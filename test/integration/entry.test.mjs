@@ -40,3 +40,20 @@ test("entry returns the next decision when the reflex stage throws", async () =>
   assert.equal(out, decision);
   assert.equal(out.messages.length, 0);
 });
+
+test("all eight host events are registered exactly once", () => {
+  const handlers = harness();
+  assert.deepEqual([...handlers.keys()].sort(), [
+    "agent/created", "agent/disposed", "agent/pre-step", "agent/turn-stopping",
+    "session/event", "tools/post-execute", "tools/pre-execute", "tools/result"
+  ]);
+});
+
+test("an upstream next() failure propagates instead of being swallowed", async () => {
+  const handlers = harness();
+  const boom = new Error("upstream-reject");
+  await assert.rejects(
+    handlers.get("agent/pre-step")({ agent: { id: "s" }, turn: 1, step: 1, messages: [] }, async () => { throw boom; }),
+    (error) => error === boom
+  );
+});

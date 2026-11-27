@@ -1,0 +1,33 @@
+# G08 child-session isolation (live headless probe)
+
+Date: 2026-11-28 (Asia/Shanghai)
+DSH 0.2.2-rc.3, Cordis 4.1.0, OpenViking 0.5.3, mock provider.
+
+## Default mode (multiAgent.childMode=disabled)
+
+Root session: session-1e361be5-8227-4136-a2e1-caeb3711e210
+Child session: d2a2ddb1-95d4-4c54-87d8-f18bc7d9a48b
+Child header: {"type":"session","version":4,"id":"d2a2ddb1-95d4-4c54-87d8-f18bc7d9a48b","cwd":"D:\\OpenVikingData","parentSession":"session-1e361be5-8227-4136-a2e1-caeb3711e210","isSeeded":false,"origin":"subagent","delegationDepth":1}
+
+Audit line:
+{"kind":"agent_disabled","agentId":"d2a2ddb1-95d4-4c54-87d8-f18bc7d9a48b","source":"startup","mode":"active","reason":"child_session:origin:subagent","childMode":"disabled"}
+
+The child did not produce any pre_step_decision, injection, HTTP recall, or ledger line.
+The parent produced two pre_step_decision entries (both abstain) and two provider requests.
+
+## Opt-in mode (multiAgent.childMode=inherit)
+
+Root session: session-f51cd3ce-d588-46b4-84fc-b52f9e7bf114
+Child session: 52e49c57-9880-453b-905a-3c12f16aeadf
+Child header: {"type":"session","version":4,"id":"52e49c57-9880-453b-905a-3c12f16aeadf","cwd":"D:\\OpenVikingData","parentSession":"session-f51cd3ce-d588-46b4-84fc-b52f9e7bf114","isSeeded":false,"origin":"subagent","delegationDepth":1}
+
+Audit line:
+{"kind":"agent_created","agentId":"52e49c57-9880-453b-905a-3c12f16aeadf","source":"startup","mode":"active","child":true,"childReason":"origin:subagent","childMode":"inherit"}
+
+The child then produced its own pre_step_decision (abstain, no candidates), assistant_usage, token_usage and turn_stopping. No agent_disabled line.
+This proves the parent/child link is visible to the plugin and that the default block is a policy decision, not a failure to observe the child.
+
+## Mock routing
+
+probe/mock-llm-child.mjs returns one subagent tool call for a prompt containing SUBAGENT-TASK, returns child-done for CHILD-TASK, and parent-done after the tool result.
+Patch files: probe/reflex-child.patch.yml (disabled), probe/reflex-child-inherit.patch.yml (inherit).

@@ -129,17 +129,19 @@
 
 - **识别**：`agent.session.header.origin === 'subagent'` 或 `delegationDepth > 0` 视为子 Agent。
 - **默认**：`multiAgent.childMode = 'disabled'`。子 Agent 的 `agent/created` 或首个 `agent/pre-step` 命中即置 `state.disabled`，此后所有注入、预取、Need 检测、session 事件处理直接返回；显式 `inherit` 才允许继续。
-- **真机探针**：headless + mock LLM 调 `subagent` 产生了一个 child model request，但审计中没有观测到本插件的 `agent_disabled` 事件；无法证明子 Agent 实际加载了本插件或走了禁用分支。
-- **裁决**：保留默认 disabled 作为 fail-safe；G08 记为 partial，不声称多 Agent 隔离已通过。需要单独的父子 Session 探针（或在子 Agent 内记录 apply 标记）才能把 G08 升为 pass。
+- **真机探针（2026-11-28 复测）**：headless + mock LLM 调 `subagent` 产生真实 child session。默认模式下 child header 为 `origin:'subagent', delegationDepth:1`，插件在 `agent/created` 立即写 `agent_disabled`（reason `child_session:origin:subagent`），child 无 `pre_step_decision`、无注入、无召回。`childMode:'inherit'` 时同一 child 被识别（`child:true`）且继续执行自己的 pre-step，无 `agent_disabled`。
+- **裁决**：默认 disabled 为 fail-safe；两条路径均有真机证据，G08 升 pass。多 Agent 场景仍只声称“默认禁用 + 显式继承”，不声称所有子 Session 的语义都已被覆盖。
 - **代码**：`core/runtime/app.mjs` `childSessionInfo`；`test/integration/app.test.mjs` 2 个用例（default/inherit）。
-- **状态**：partial / 待真机确认。
+- **证据**：`docs/evidence/G08-child-isolation.txt`、`G08-child-default-decisions.jsonl`、`G08-child-inherit-decisions.jsonl`；根/子 session 见文件。
+- **状态**：verified（真机）。
 
 ## D-011 异步召回超时与按 Session 取消（2026-11-28）
 
 - 调度器在获取并发槽后启动 `openviking.timeoutMs` 计时；超时即 abort 并返回 `{timeout:true}`，不调用 `onReady`。
 - `cancelSession(sessionId)` 只取消该 Session 的任务；`agent/disposed` 使用它，避免一个 Agent 卸载时误杀其他 Agent 的在途召回。
-- 证据：`test/unit/recall.test.mjs` 4 用例（cancel / timeout / cancelSession / concurrency）。
-- **状态**：implemented；真机超时/断网未复测。
+- 证据：`test/unit/recall.test.mjs` 5 用例（cancel / timeout / cancelSession / concurrency / 取消后迟到结果丢弃）；候选 TTL 过期由 `test/integration/app.test.mjs` 的 `candidates expire at their availability step` 覆盖。
+- **真机（2026-11-28）**：async 预算 1200 ms 对不响应的 18083，`recall_scheduled` 在 17:54:57.013，`pre_step_decision` 17:54:57.014 先返回，`recall_timeout` 17:54:58.223；step 2 继续；dispose 时第二个 retry 记 `recall_cancelled`。同步 500 ms 预算在 523 ms 返回 `openviking request failed: timeout`。
+- **状态**：verified（真机）；证据 `docs/evidence/G07-async-timeout-decisions.jsonl`、`G07-sync-timeout-decisions.jsonl`。
 
 ## D-012 工作记忆状态机与注入不等于满足（2026-11-28）
 
@@ -164,3 +166,10 @@
 - 恢复后账本按 `txnId` 去重；恢复失败只写 `state_restore_failed`，不阻塞会话。
 - 证据：`core/state/persistence.mjs`、`InjectionLedger.hydrate`；`test/unit/persistence.test.mjs` 2、`test/integration/app.test.mjs` 持久化恢复用例。
 - **状态**：implemented；未做跨 DSH 进程崩溃重放（U8 仍 unknown）。
+
+## D-015 禁用与回滚：off 停止新增、历史不承诺移除（2026-11-28）
+
+- `mode=off` 时不建 pre-step 决策、不调度召回、不注入、不发 HTTP；只保留宿主事件的最小观测（agent_created/token_pressure/usage/turn_stopping）。
+- 禁用不做历史删除：已落盘的注入消息继续留在 Session；`agent/disposed` 只取消本 Session 在飞任务。
+- 真机：session `session-f3329868-6cb2-4644-a726-456bf4d257e7` 先 active 注入 `reflex-a45f1a22-6d9f-4433-8a9c-3ae7220b5406`（seq=12，252 tokens），随后同一 session 以 off + 不响应的 18083 恢复，退出 0；off 审计仅 6 条，无 `pre_step_decision/txn_*/ledger/failures`；解压 17 个 zstd frame 仍见 seq=12 消息。
+- **状态**：verified；证据 `docs/evidence/G10-off-history.txt`、`G10-off-history-decisions.jsonl`。不承诺运行中热切换；回滚以重启/禁用插件为单位。

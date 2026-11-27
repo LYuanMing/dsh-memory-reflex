@@ -1,0 +1,25 @@
+G10 安全与回滚：off 模式停止新增 + 历史注入保留（真机）
+
+环境：DSH 0.2.2-rc.3，headless，OpenViking 0.5.3；同一 cwd D:/OpenVikingData。
+Active 运行：
+  patch probe/reflex-g10history-active.patch.yml
+  session session-f3329868-6cb2-4644-a726-456bf4d257e7
+  txn_prepared reflex-a45f1a22-6d9f-4433-8a9c-3ae7220b5406, 252 tokens
+  pre_step_decision inject
+  txn_submitted -> txn_persisted
+  session/event user/message seq=12, surfaceOp=append, source.kind=plugin:dsh-memory-reflex
+
+Off 恢复（同一 session）：
+  patch probe/reflex-g10history-off.patch.yml（mode=off，OpenViking baseUrl=http://127.0.0.1:18083 不响应）
+  --session-id session-f3329868-6cb2-4644-a726-456bf4d257e7
+  退出码 0，输出 done
+  decisions.jsonl 仅 6 条：agent_created 1、token_pressure 2、assistant_usage 1、token_usage 1、turn_stopping 1
+  无 pre_step_decision、无 txn_*、无 injection-ledger.jsonl、无 failures.jsonl；未向 18083 发请求
+
+历史保留：
+  解压 session.v4.jsonl.zstd（17 个 zstd frame，48 行），命中 1 条：
+  {"type":"user/message","seq":12,...,"data":{"id":"reflex-a45f1a22-6d9f-4433-8a9c-3ae7220b5406",...,"source.kind":"plugin:dsh-memory-reflex"}}
+  说明 off 不删除已写入历史；G10 不承诺移除，只要求停止新增与取消在飞。
+
+在飞取消：见 docs/evidence/G07-async-timeout.txt 的 recall_cancelled（agent/disposed）。
+结论：G10 pass。

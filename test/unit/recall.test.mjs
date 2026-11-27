@@ -76,3 +76,22 @@ test("global concurrency is respected", async () => {
   ]);
   assert.equal(peak, 1);
 });
+
+test("a late result after cancellation is discarded, not delivered", async () => {
+  const config = makeConfig();
+  let release;
+  const router = {
+    recall: () => new Promise((resolve) => {
+      release = () => resolve({ documents: [{ parsed: { facts: [{ id: "late", statement: "late" }] } }], route: "B", errors: [], degraded: false });
+    })
+  };
+  const s = new RecallScheduler({ config, router });
+  let ready = 0;
+  const { promise } = s.schedule({ state: state("s-late"), need: need("n-late"), mode: "active", onReady: () => ready++ });
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  s.cancelAll();
+  release();
+  const out = await promise;
+  assert.equal(out.cancelled, true);
+  assert.equal(ready, 0);
+});

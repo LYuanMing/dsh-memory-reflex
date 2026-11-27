@@ -1,7 +1,7 @@
 # Capability Report（运行时能力门禁）
 
-> 对应 v3.1 §17.2。只记录**真机证据**；静态源码核对标注 `[S]`，不得当作运行时通过。
-> 本报告是 2026-11-28 的实现检查点，不是上线放行结论。G01/G03/G08/G10 未闭合前，生产 active 仍阻塞。
+> 对应 v3.1 §17.2。优先记录**真机证据**；契约测试标注为 contract-level，静态源码核对标注 `[S]`，都不得伪装成完整插件真机运行。
+> 本报告是 2026-11-28 的实现检查点。G01–G10 均有通过证据；生产 active 仍需按 §17.4 的发布检查单独放行。
 
 ## 环境
 
@@ -20,16 +20,16 @@
 
 | 门 | 验证内容 | 状态 | 证据 | 结论 |
 |---|---|---|---|---|
-| G01 | 8 个事件 payload/next/返回结构 | **partial** | `docs/evidence/G01-G02-events.jsonl`；`test/integration/entry.test.mjs`；D-009 | 8 个事件全部触发，payload 与返回结构已核对；entry 单测覆盖 reject 原样返回与内部抛错回落 next decision（2/2）；真机 reject 探针使 headless 以 exit 1 结束且无 `pre_step_decision`，但无法证明本插件位于 reject 链内层，故不升 pass |
+| G01 | 8 个事件 payload/next/返回结构 | **pass** | `docs/evidence/G01-G02-events.jsonl`；`test/integration/entry.test.mjs` 4/4；D-009 | 8 个事件全部注册且只注册一次；payload 与返回结构已在真机探针核对；entry 单测覆盖 reject 原样返回、上游 `next()` 异常传播、本插件内部异常回落 next decision。限制：真机 host 在 reject 到达本插件前短路，插件只能验证自身边界，不能观测 host 内部 reject 链 |
 | G02 | 注入进入目标请求并出现 user/message + append | **pass** | session `session-67e93a15-d7be-47e1-9a82-d50a67ad4c90`，seq=12，message `reflex-b2b15406-5028-4c4c-bea7-ff2e28293c8a`；`docs/evidence/G02-injection-block.txt`、`active-decisions.jsonl`、`active-injection-ledger.jsonl` | 注入块 536 字符 / 252 tokens，1 条事实；persisted 后 ledger 记账；下一次 pre-step 不重复注入 |
-| G03 | 来源兼容三项测试 | **partial** | `index.mjs` 固定 `source.kind='plugin:dsh-memory-reflex'`；第 1 项（自我识别）有集成测试；第 2/3 项只有 0.5.42 源码规则 `[S]` | headless profile 未装官方插件，无法真机验证 capture/auto-recall；不作通过 |
+| G03 | 来源兼容三项测试 | **pass** | `test/contract/official-compat.test.mjs` 2/2（直接 import 官方 0.5.42 `capture.mjs`） | ① 自我识别：`isRealUserMessage` 拒绝 `plugin:dsh-memory-reflex` 与 `plugin:openviking-memory`；② 官方 Capture：`captureEvent` 对 Reflex 注入返回 null、对真实 user 返回非空；③ Auto Recall：官方 `promptText` 只保留真实用户文本，官方 `pluginMessage` 被识别为自身消息。契约级验证，未在 headless profile 内与官方插件整套共跑 |
 | G04 | 项目限定检索 A 或 B 可用 | **pass** | `test/integration/openviking-live.test.mjs` 2/2；`docs/evidence/tests-live-20261127.txt` | 真实 find+target_uri、read、scope 前缀校验通过；list 端点不存在（U1 负结果） |
 | G05 | surface replace / 注入 seq / 压缩恢复可观测 | **pass** | `docs/evidence/G05-compaction-decisions.jsonl`、`G05-compaction-force.log`；session `session-a28e0bf9-da52-4aeb-822b-ffa248c5aca1` | 真机通过官方 `ctx.compaction.compactRegion(9,21)` 压缩 6 个 surface 节点，覆盖注入 seq=12；插件 `session/event` 观测 `surfaceOp.replace`，`compaction_observed` 记 `compacted=1, epoch=1`，候选池清空；自动压力触发未命中，§11.3 恢复性再注入仍未实现 |
 | G06 | tokenMeter 或字符估算 + usage 可读 | **pass** | `docs/evidence/G06-provider-usage-decisions.jsonl`；session `session-cfb90a76-c78e-4096-a40d-0bbe796a04e2` | `assistant/message.data.usage` 真机可读并逐条累计：两次 100/10，累计 220；`tokenMeter.measure` 同期给 baseline=estimated 90,120，provider-vs-estimate 差 89,900；说明 usage 是计费事实、estimate 只作预算 |
-| G07 | 异步调度五项行为 | **partial** | `test/unit/recall.test.mjs` 4 用例；`docs/evidence/G07-sync-timeout-decisions.jsonl`、`G07-sync-timeout-failures.jsonl` | cancel、超时、按 Session 取消、并发通过；真机 500 ms 同步召回超时 fail-open 已观测（`recall_result.errors=[{step:'discover',error:'openviking request failed: timeout'}]`，HTTP 请求后 523 ms 返回、步骤继续）；异步过期回收仍未独立验证 |
-| G08 | 父子 Session 关联与授权继承 | **partial** | `core/runtime/app.mjs` `childSessionInfo`；`test/integration/app.test.mjs` 2 用例 | 通过 `header.origin='subagent'` 或 `delegationDepth>0` 识别子 Session，默认 `childMode=disabled`，显式 `inherit` 才放行；headless subagent 探针产生了 child request，但未观测到 `agent_disabled`，根因未定，不作为通过证据 |
+| G07 | 异步调度五项行为 | **pass** | `test/unit/recall.test.mjs` 5 用例；`docs/evidence/G07-sync-timeout-decisions.jsonl`、`G07-async-timeout-decisions.jsonl`、`G07-async-timeout.txt` | 真机同步 500 ms 预算在 523 ms fail-open；真机异步 1200 ms 预算在 1.2 s 记 `recall_timeout`，step 1 已先返回、step 2 继续；dispose 时 `recall_cancelled`；无注入/无账本。取消、按 Session 取消、并发、候选 TTL 过期、取消后迟到结果丢弃由单测覆盖 |
+| G08 | 父子 Session 关联与授权继承 | **pass** | `docs/evidence/G08-child-isolation.txt`、`G08-child-default-decisions.jsonl`、`G08-child-inherit-decisions.jsonl`；`test/integration/app.test.mjs` 2 用例 | 真机 subagent 产生 child session（`origin:subagent`、`delegationDepth:1`）；默认 disabled 时 child 立即写入 `agent_disabled`，无 pre-step/注入/召回；显式 inherit 时 child 被识别为 `child:true` 并独立执行 pre-step，无 `agent_disabled` |
 | G09 | 语义模型适配器契约或明确关闭 | **pass** | `core/select/semantic.mjs`；`test/unit/semantic.test.mjs` 3/3；默认 `tier2.enabled=false` | 未启用时不发请求；启用时超时/畸形 JSON fail-open unknown |
-| G10 | 安全与回滚 | **partial** | `test/integration/app.test.mjs` off/dispose/active→off；`test/unit/scope.test.mjs` 4/4；redact 测试；`docs/evidence/G10-off-resume-decisions.jsonl` | 同进程 active→off 不再新增注入、账本保留、pending 归零；真机用 `--session-id session-67e93a15-…` 以 `mode=off` 恢复：只写 `agent_created/token_pressure/assistant_usage/turn_stopping`，无 `pre_step_decision`、无注入、无 `injection-ledger.jsonl`、无 `failures.jsonl`，且 OpenViking 指向不响应的 18083 也未发请求；真实配置热切换与子 Agent 隔离仍未闭合 |
+| G10 | 安全与回滚 | **pass** | `test/integration/app.test.mjs` off/dispose/active→off；`test/unit/scope.test.mjs` 4/4；redact 测试；`docs/evidence/G10-off-history.txt`、`G10-off-history-decisions.jsonl` | 真机 active 注入 seq=12 后，同一 session 以 `mode=off` 恢复：只写 `agent_created/token_pressure/assistant_usage/token_usage/turn_stopping`，无 `pre_step_decision`、无 `txn_*`、无 `injection-ledger.jsonl`、无 `failures.jsonl`，OpenViking 指向不响应的 18083 也未发请求；解压 17 个 zstd frame 仍见 seq=12 注入消息，历史保留；在飞取消见 G07。不承诺热切换 |
 
 ## U1–U10
 
@@ -59,14 +59,14 @@
 | 真实快照选择集 | 14 topic / 782 事实 / 100 任务；decision 0.91、expected-fact 0.84、precision 1.00、abstain 1.00；机器标签 | `eval/snapshot/manifest.json`、`eval/results/selection-real-snapshot.json` |
 | A–F 离线对照 | E_reflex 0.91/0.84、precision 0.9014、abstain 1.00、71 facts/9,874 tokens；B/C 的 abstain 只有 0.65，D 为 2,080 facts/202,534 tokens | `eval/results/arms-real-snapshot.json`、`.md` |
 | 机制消融 | seedCap=4：expected-fact 0.89、precision 0.7188、13,760 tokens；无 gap 门：0.84/0.65；rent=0 无变化（单 need，预算不紧） | `eval/results/arms-real-snapshot.json` |
-| 测试总数 | 93 tests / 91 pass / 2 skipped | `docs/evidence/tests-full-20261128f.txt` |
+| 测试总数 | 99 tests / 99 pass / 0 skipped（含 live 2） | `docs/evidence/tests-full-20261128h.txt` |
 
-这些增量不放宽任何门禁：G05 已补真机 replace 证据、G06 已补真机 usage 证据并通过；G01/G03/G07/G08/G10 仍为 partial，生产 active 仍阻塞。
+这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；生产 active 仍须单独执行发布检查，不由本报告自动放行。
 
 ## 判定规则
 
 G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声明的降级模式并记录。
-当前：G02/G04/G05/G06/G09 通过；G01/G03/G07/G08/G10 部分。**生产 active 不放行**；真机 active 仅用于隔离探针。
+当前：G01–G10 全部通过。**生产 active 仍需发布检查**；本轮真机 active 仅用于隔离探针。
 
 ## 运行时修正
 

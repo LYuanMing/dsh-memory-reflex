@@ -1,0 +1,20 @@
+# G07 async recall timeout (live headless probe)
+
+Date: 2026-11-28 (Asia/Shanghai)
+Session: session-99bd4499-ed89-4d1d-aa53-46ccb74e8697
+Patch: probe/reflex-async-timeout.patch.yml (active, OpenViking baseUrl=http://127.0.0.1:18083, timeoutMs=1200)
+Mock: probe/mock-llm-async.mjs (first model step requests pwsh Start-Sleep -Seconds 3)
+
+Timeline from docs/evidence/G07-async-timeout-decisions.jsonl:
+- 17:54:57.013 need_admitted R7 knowledge (blocking=false), recall_scheduled task-8cc0c0e4-968e-4ac7-88fb-a360ee491fdf
+- 17:54:57.014 pre_step_decision abstain, step 1 returns without waiting for the recall
+- 17:54:57.107 assistant_usage step 1
+- 17:54:58.223 recall_timeout task-8cc0c0e4 (1200 ms budget)
+- 17:55:01.264 post_execute_supplement schedules task-1ef2795b-0817-4556-bc57-818daea9fad2
+- 17:55:01.293 pre_step_decision abstain, step 2 proceeds
+- 17:55:01.327 recall_cancelled task-1ef2795b at agent/disposed
+
+No injection decision, no injection-ledger line, no candidates, and no report of success.
+The second scheduling is a deliberate fail-open retry after the first timeout; the dispose path aborts it instead of leaking the task.
+
+Earlier sync-timeout evidence remains docs/evidence/G07-sync-timeout-decisions.jsonl (523 ms vs 500 ms budget).

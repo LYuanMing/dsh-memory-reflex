@@ -22,9 +22,7 @@ import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
 import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
 
-const SYNTHETIC_KINDS = new Set(["runtime-context", "skill-catalog", "plugin:dsh-memory-reflex", "plugin:reflex-probe"]);
-
-function isRealUserMessage(message) {
+export function isRealUserMessage(message) {
   return message?.role === "user" && message?.source?.kind === "user";
 }
 
@@ -224,7 +222,7 @@ export class MemoryReflexApp {
   }
   scheduleRecall({ state, need, mode, reason }) {
     const view = this.view(state, mode);
-    this.recall.schedule({
+    const scheduled = this.recall.schedule({
       state, need, mode, reason,
       onReady: ({ facts, result }) => {
         if (result?.errors?.length || result?.degraded) {
@@ -242,6 +240,10 @@ export class MemoryReflexApp {
         });
       }
     });
+    this.loggers.decisions.write("recall_scheduled", {
+      task: scheduled.taskId, need: need.id, reason, mode
+    });
+    return scheduled;
   }
   async onAgentCreated(agent, source) {
     const state = this.store.ensure(agent?.id ?? "unknown");

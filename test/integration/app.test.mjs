@@ -245,3 +245,16 @@ test("persistence restores ledger and avoids re-injecting the same fact", async 
   const d2 = await app2.onPreStep({ agent: a, turn: 2, step: 2, messages: [user] }, { kind: "enter", messages: [user] });
   assert.equal(d2.messages.length, 1, "restored injected fact must not be injected again");
 });
+
+test("candidates expire at their availability step and are not selected later", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  const need = { id: "need-ttl", question: "固件版本", gap: { type: "version" }, entities: ["COM15"], status: "open" };
+  state.needs.set(need.id, need);
+  state.candidates.set(need.id, { facts: [makeFact({ statement: "固件 v1.4 需要串口 COM15。" })], expiresAtStep: 3 });
+  assert.equal(app.candidatesFor(state, need.id, 2).length, 1);
+  assert.equal(app.candidatesFor(state, need.id, 3).length, 1);
+  assert.equal(app.candidatesFor(state, need.id, 4).length, 0);
+  assert.equal(app.candidatesFor(state, need.id, 9).length, 0);
+});

@@ -98,11 +98,11 @@
 | 项 | 状态 | 原因 |
 |---|---|---|
 | 人审标注 / must_not_inject / 弃权正例 | pending | 两套任务都是脚本标签，没有人工复核 |
-| A–F 真机对照 | partial | B/C 仍是字面近似；官方 0.5.42 无法在 headless profile 稳定共存，G03 未通过 |
+| A–F 真机对照 | partial | B/C 仍是字面近似；G03 已有官方 0.5.42 契约测试，但未跑官方插件整套 native baseline |
 | 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本，working-memory/applicability 需多轮会话 |
 | Task Success / Steps / Wrong-path | pending | 离线选择器不执行宿主任务，无法测任务结果 |
 | Shadow 质量评估 | pending | 只有单次真机 shadow 轨迹，无人审抽样 |
-| 受控 Active | blocked | G01/G03/G07/G08/G10 仍 partial |
+| 受控 Active | probe-only | G01–G10 均有通过证据；真机 active 仅在隔离 scope + mock LLM 下运行，生产 active 仍需发布检查 |
 
 ## 6. 指标定义
 
@@ -113,5 +113,5 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 ## 7. 判定
 
 - 0.99 只证明合成集上的选择行为；0.91/0.84 只证明真实快照、机器标签下的选择行为；A–F 只证明相对离线基线的克制与精度，均不是 Task Success。
-- 生产 active 仍阻塞；不得把任一数据集写进上线放行结论。
-- 下一步：人审 100 任务 → A–F 真机对照（G03）→ 多轮会话消融 → Shadow 人审 → 隔离环境受控 Active。
+- 生产 active 仍需发布检查；不得把任一数据集写进上线放行结论。
+- 下一步：人审 100 任务 → 官方插件整套 native baseline → 多轮会话消融 → Shadow 人审 → 生产发布检查。

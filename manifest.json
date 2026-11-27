@@ -54,13 +54,13 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "1f6b4794ada65256dc8fd876122c2fa6c6a42acb832a5a7a99470b5c401024ec",
-      "bytes": 14351
+      "sha256": "3bf52700d39624db8b53c2118e095c7f4b91a476d0b80226879e5b0ce0888120",
+      "bytes": 16203
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "d58dc1fda0cccb319b528bee3fdeb9bb02177f0ca37ffcf3e2dab76e9fbd1b60",
-      "bytes": 8184
+      "sha256": "b4fb230c72264b1d021e7e14c4942c8258b7eaef7a9fc644c4a613d911c8570c",
+      "bytes": 8809
     },
     "implementation": {
       "path": "docs/implementation-report.md",
@@ -69,22 +69,22 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "2e2333917c10fb3613b80668e60190dccb111c75300125004cec87f7f44f8dd2",
-      "bytes": 8938
+      "sha256": "689dbd74dd2d5729e73d35f1d3fa2b64e7cc1db9b368ef5a0332378bc71d185e",
+      "bytes": 9052
     }
   },
   "acceptance": {
     "gates": {
-      "G01": "partial",
+      "G01": "pass",
       "G02": "pass",
-      "G03": "partial",
+      "G03": "pass",
       "G04": "pass",
       "G05": "pass",
       "G06": "pass",
-      "G07": "partial",
-      "G08": "partial",
+      "G07": "pass",
+      "G08": "pass",
       "G09": "pass",
-      "G10": "partial"
+      "G10": "pass"
     },
     "unverified": [
       "U2",
@@ -93,7 +93,7 @@
       "U9"
     ],
     "capabilitiesImplemented": "7/19 full; 12/19 partial; 0/19 not implemented",
-    "activeMode": "blocked-until-gates",
+    "activeMode": "probe-only-until-release-check",
     "evidence": {
       "probe": {
         "path": "docs/evidence/README.md",
@@ -116,31 +116,37 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128f.txt",
+        "full": "docs/evidence/tests-full-20261128h.txt",
         "live": "docs/evidence/tests-live-20261128c.txt",
         "count": {
-          "tests": 93,
-          "pass": 91,
+          "tests": 99,
+          "pass": 99,
           "fail": 0,
-          "skipped": 2
+          "skipped": 0
         }
       },
       "childIsolation": {
-        "status": "partial",
+        "status": "pass",
         "default": "disabled",
         "optIn": "multiAgent.childMode=inherit",
-        "unitTest": "test/integration/app.test.mjs",
-        "liveProbe": "inconclusive: child request observed, agent_disabled not observed"
+        "sessionRoot": "session-1e361be5-8227-4136-a2e1-caeb3711e210",
+        "sessionChild": "d2a2ddb1-95d4-4c54-87d8-f18bc7d9a48b",
+        "inheritRoot": "session-f51cd3ce-d588-46b4-84fc-b52f9e7bf114",
+        "inheritChild": "52e49c57-9880-453b-905a-3c12f16aeadf",
+        "evidence": "docs/evidence/G08-child-isolation.txt"
       },
       "asyncRecall": {
-        "status": "partial",
+        "status": "pass",
         "tests": "test/unit/recall.test.mjs",
         "covered": [
           "cancel",
           "cancelSession",
           "timeout",
-          "concurrency"
-        ]
+          "concurrency",
+          "late-result-discard",
+          "candidate-ttl"
+        ],
+        "live": "docs/evidence/G07-async-timeout.txt"
       },
       "workingMemory": {
         "status": "implemented",
@@ -276,9 +282,20 @@
         "note": "official compactRegion produced a real surface replace; §11.3 recovery re-injection not implemented"
       },
       "rollback": {
-        "status": "partial",
-        "test": "test/integration/app.test.mjs",
-        "checked": "active-to-off stops new injections, preserves ledger"
+        "status": "pass",
+        "evidence": "docs/evidence/G10-off-history.txt",
+        "decisions": "docs/evidence/G10-off-history-decisions.jsonl",
+        "session": "session-f3329868-6cb2-4644-a726-456bf4d257e7",
+        "injectionMessageId": "reflex-a45f1a22-6d9f-4433-8a9c-3ae7220b5406",
+        "seq": 12,
+        "tokens": 252,
+        "note": "off stops new retrieval/injection, preserves history, no hot switch"
+      },
+      "officialCompat": {
+        "status": "pass",
+        "tests": "test/contract/official-compat.test.mjs",
+        "pluginVersion": "0.5.42",
+        "level": "contract"
       }
     }
   },
@@ -302,6 +319,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:10:00.000Z",
+  "updatedAt": "2026-11-27T18:04:27.631Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

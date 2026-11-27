@@ -39,7 +39,7 @@
 
 - 全量：`tests-full-20261128.txt`，69 tests / 67 pass / 2 skipped / 0 fail。
 - 新增：G08 子 Session 默认禁用与显式 inherit（2 个集成用例）；G07 超时、按 Session 取消、并发（4 个调度用例）。
-- 说明：G08 仍未跑真实 subagent；G07 的过期回收只在单测构造，未做真机延迟/断网。
+- 说明（历史）：当时 G08 尚未跑真实 subagent；后续真机证据见 `G08-child-isolation.txt`。G07 的候选 TTL 过期只在单测构造，真机只验证了超时/取消。
 
 ## 6. 2026-11-28 增量：真实 usage 与同步超时
 
@@ -54,7 +54,7 @@
 
 - API key 必须从 `~/.openviking/ovcli.conf` 的 JSON 字段读取：`ConvertFrom-Json` 后取 `api_key`；正则匹配 `api_key:\s*` 会失败并导致 401。
 - 运行 CLI 后输出可能延迟，读审计日志前先 `Start-Sleep -Seconds 2`。
-- active 仅用于隔离 scope 探针；G03/G07/G08/G10 未闭合前不得用于生产。
+- active 仅用于隔离 scope 探针；生产 active 仍需按 §17.4 单独执行发布检查。
 ## 8. 2026-11-28 工作记忆/反馈/持久化增量
 
 - 全量：`tests-full-20261128b.txt`，**86 tests / 84 pass / 2 skipped / 0 fail**。
@@ -82,3 +82,11 @@
 - entry 契约：`test/integration/entry.test.mjs` 覆盖 reject 原样返回与内部抛错回落 next decision。
 - G10 终止态：`G10-off-resume-decisions.jsonl`，用 `--session-id session-67e93a15-…` 以 mode=off 恢复；只有生命周期/usage 日志，无 pre_step_decision、无注入、无 ledger、无 failures。
 
+
+## 11. 2026-11-28 收口：G01/G03/G07/G10 与全量测试
+
+- 全量：`tests-full-20261128h.txt`，**99 tests / 99 pass / 0 skipped / 0 fail**（含 live 2）。
+- G01 entry 契约：`test/integration/entry.test.mjs` 4/4（reject 原样返回、上游 next 异常传播、内部异常回落、8 事件各注册一次）。真机限制：host 在 reject 到达插件前短路，插件无法观测 host 内部 reject 链。
+- G03 官方兼容：`test/contract/official-compat.test.mjs` 2/2，直接 import 官方 0.5.42 `capture.mjs`；Reflex 注入被官方 `captureEvent` 过滤，官方 recall 不被 Reflex 当作真实用户输入，`promptText` 只保留真实用户文本。为契约级，未与官方插件整套共跑。
+- G07 五项：`test/unit/recall.test.mjs` 5/5（cancel/timeout/cancelSession/concurrency/取消后迟到结果丢弃）；候选 TTL 过期由 `test/integration/app.test.mjs` 覆盖；真机同步 523 ms fail-open、异步 1200 ms timeout 不阻塞、dispose 取消。
+- G10 回滚：`G10-off-history.txt` / `G10-off-history-decisions.jsonl`。session `session-f3329868-6cb2-4644-a726-456bf4d257e7` 先 active 注入 seq=12（txn `reflex-a45f1a22-6d9f-4433-8a9c-3ae7220b5406`，252 tokens），同一 session 以 off + 不响应的 18083 恢复：退出 0，仅 6 条生命周期/usage 日志，无 pre_step/txn/ledger/failures；解压 17 帧仍见 seq=12。不承诺热切换。
