@@ -102,8 +102,16 @@
 
 ## 13. 2026-11-28 增量：质量自审与 strict 覆盖诊断
 
-- 全量：`tests-full-20261128n.txt`，**124 tests / 124 pass / 0 skipped / 0 fail**（含 live 2）。
+- 全量：`tests-full-20261128n.txt`，**124 tests / 124 pass / 0 skipped / 0 fail**（含 live 2；该文件现被 `tests-full-20261128o.txt` 的 126 取代，保留为历史）。
 - 发布检查：`release-check.json` / `release-check.md`。当前 **BLOCKED**：shadow-window（0/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）；capabilities 19/19 已通过。工具 `tools/release-check.mjs`，单测 `test/unit/release.test.mjs` 4/4。
 - 抽样复核：`eval/review/sample.json`（20 条：10 注入 / 10 弃权）、`eval/review/answers.self-review.json`（复核人 `assistant-self-review (not human)`）、`eval/results/review-answers.self-review.json` / `.md`。指标：注入事实必要率 20%（2/10）、不应注入率 80%、依赖完整率 n/a、弃权正确率 100%、与系统一致率 60%。工具：`eval/review-sample.mjs`、`eval/score-review.mjs`；单测 `test/unit/review.test.mjs` 4/4。
 - strict 覆盖诊断：`eval/results/selection-real-snapshot-strict.json` / `.md`。100 任务、20 干扰：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、5,305 tokens、32 次注入（22 命中机器期望事实、10 选同 gap 其他事实）；对照默认 inferred 0.91/0.84/1.00/1.00/11,446。结论是机器标签高估语义必要性，不是 strict 回归；默认仍 `inferred`（见 D-019）。
 
+## 14. 2026-11-28 增量：冻结轨迹回放
+
+- 目的：补 §12.4 的确定性验证。Active 一旦注入，后续轨迹会分叉，所以不能比较两次真实运行；必须在同一份冻结事件轨迹上分别回放 shadow 与 active 选择。
+- 实现：`core/runtime/replay.mjs` 为同一 trace 创建两个 `MemoryReflexApp` 实例（shadow/active），每一步注入相同的 user 消息与事实池；active 侧把注入消息立即以 `user/message append` 事件落账，shadow 侧只写 shadow 日志；两者都取该步 `pre_step_decision` 的 decision 与事实集比较。
+- 轨迹：`test/fixtures/turns/basic.json`，3 步（约束注入 → 已注入弃权 → 失败原因问题）。当前结果 3/3 一致，见 `docs/evidence/replay-basic.txt`。
+- 命令：`node test/contract/replay.mjs test/fixtures/turns/basic.json`；单测 `test/contract/replay.test.mjs` 2/2（一致性 + 确定性）。
+- 限制：这是选择级确定性，不是 Task Success；轨迹只含用户文本和检索返回的事实，不含真实工具执行/压缩/多 Agent 事件；2 周 shadow 观察与人审仍未完成。
+- 全量：`tests-full-20261128o.txt`，**126 tests / 126 pass / 0 skipped / 0 fail**（含 live 2）。

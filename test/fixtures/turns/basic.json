@@ -1,0 +1,61 @@
+{
+  "name": "basic-constraint-and-recovery",
+  "sessionId": "session-replay-basic",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "text": "必须用 COM15 烧录，固件版本是多少？",
+      "facts": [
+        {
+          "id": "F001",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "answersGap": [
+            "version",
+            "parameter"
+          ],
+          "entities": [
+            "COM15",
+            "v1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "text": "COM15 现在可以烧录吗？",
+      "facts": [
+        {
+          "id": "F001",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "answersGap": [
+            "version",
+            "parameter"
+          ],
+          "entities": [
+            "COM15",
+            "v1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "text": "烧录失败，原因是串口被占用。",
+      "facts": [
+        {
+          "id": "F002",
+          "statement": "烧录失败原因是串口被占用，需要先释放串口。",
+          "answersGap": [
+            "failure_cause"
+          ],
+          "entities": [
+            "串口"
+          ]
+        }
+      ]
+    }
+  ]
+}

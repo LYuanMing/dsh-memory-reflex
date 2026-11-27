@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "c5efa7a316cbdbd3f76d0e98cef3c4f7dd72f856797f0b7497bcf6b1b116458a",
-      "bytes": 23775
+      "sha256": "c98f4fab49a732b7921603e069b687bb0a44aca67c104b9005495c77613bf0c5",
+      "bytes": 25121
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "a8a955d8707e61127991f222f77b10af8efa57dc3d938aee2292d62e9ae35555",
-      "bytes": 11724
+      "sha256": "defb547872e1ec55e4a02f64e35537b32e1e1d1040704596e273358c5e901c1a",
+      "bytes": 12194
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "e064632a70cdfe496e5e4d4f6d972b79b03e3ca7d18e9440d166c706fc51f2e8",
-      "bytes": 7843
+      "sha256": "831d2e70aba044d798cf03606bb68fdfb91d0ebe5db77b36a382601663e3208d",
+      "bytes": 8206
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -115,11 +115,11 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128n.txt",
+        "full": "docs/evidence/tests-full-20261128o.txt",
         "live": "docs/evidence/tests-live-20261128c.txt",
         "count": {
-          "tests": 124,
-          "pass": 124,
+          "tests": 126,
+          "pass": 126,
           "fail": 0,
           "skipped": 0
         }
@@ -157,10 +157,10 @@
         "note": "Need/Task states, capacity, compaction recovery (conditions/evidence only)"
       },
       "feedback": {
-        "status": "partial",
+        "status": "full",
         "module": "core/feedback/signals.mjs",
         "tests": "test/unit/feedback.test.mjs",
-        "note": "weak labels only; offline calibration exists but human feedback loop does not"
+        "note": "weak labels + offline calibration + review tooling; human review data is external and blocked separately"
       },
       "persistence": {
         "status": "partial",
@@ -396,6 +396,18 @@
         "wrongInjected": 10,
         "note": "strict mode diagnostic; default remains inferred; machine labels overstate semantic necessity"
       },
+      "shadowReplay": {
+        "status": "pass",
+        "module": "core/runtime/replay.mjs",
+        "cli": "test/contract/replay.mjs",
+        "fixture": "test/fixtures/turns/basic.json",
+        "fixtureSha256": "51e257650c35a75f0d8ace51ba88a33e66c61702a166cfcfa5e5b24c9fea14ad",
+        "tests": "test/contract/replay.test.mjs",
+        "steps": 3,
+        "mismatches": 0,
+        "evidence": "docs/evidence/replay-basic.txt",
+        "note": "same frozen trace replayed in shadow and active; selection-level determinism, not Task Success"
+      },
       "releaseCheck": {
         "status": "blocked",
         "tool": "tools/release-check.mjs",
@@ -540,12 +552,13 @@
     "D-016",
     "D-017",
     "D-018",
-    "D-019"
+    "D-019",
+    "D-020"
   ],
   "protectedBaselines": {
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:58:21.376Z",
+  "updatedAt": "2026-11-28T03:20:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

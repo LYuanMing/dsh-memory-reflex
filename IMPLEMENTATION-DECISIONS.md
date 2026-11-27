@@ -223,3 +223,12 @@
 - **状态**：strict mode implemented；默认模式与生产启用仍 blocked，直到覆盖标签/人审完成。
 
 
+## D-020 冻结轨迹回放：同输入比较 shadow 与 active 选择（2026-11-28）
+
+- 依据：v3.1 §12.4 明确禁止用“两次真实运行的一致率”验证 Shadow，因为 active 一旦注入，后续轨迹就分叉；要求在同一份冻结事件轨迹上分别回放两种模式。
+- 实现：`core/runtime/replay.mjs` 读 trace（`sessionId` + `steps[{step,turn,text,facts}]`），为 shadow 与 active 各建一个 `MemoryReflexApp`；每一步两个实例收到相同的 user 消息 id/文本与相同的事实池，active 侧把注入消息立即以 `user/message append` 落账，shadow 侧不落盘；两边都取该步 `pre_step_decision` 的 `decision` 与事实集比较。
+- 为什么不是比较注入总量：active 会真实占用预算并触发持久化，shadow 只维护 `shadowInjections`；比较选择结果而不是副作用，才符合 §12.4。
+- 轨迹与命令：`test/fixtures/turns/basic.json`（3 步）；`node test/contract/replay.mjs test/fixtures/turns/basic.json`（支持目录/通配符）；结果写入 `docs/evidence/replay-basic.txt`。
+- 测试：`test/contract/replay.test.mjs` 2/2（shadow/active 每步一致 + 两次回放确定性）；全量 126 tests / 126 pass。
+- 限制：轨迹只含用户文本与检索事实，不含真实工具执行、压缩、多 Agent 与预算耗尽事件；这是选择级确定性，不是 Task Success，也不能替代 2 周 Shadow 观察与人审。
+- **状态**：implemented；发布门禁仍保留 `shadow-window`、`human-review`、`coverage-mode` 三项独立 block。
