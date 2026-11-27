@@ -85,8 +85,9 @@
 
 ## 11. 2026-11-28 收口：G01/G03/G07/G10 与全量测试
 
-- 全量：`tests-full-20261128h.txt`，**99 tests / 99 pass / 0 skipped / 0 fail**（含 live 2）。
+- 全量：`tests-full-20261128j.txt`，**102 tests / 102 pass / 0 skipped / 0 fail**（含 live 2）。
 - G01 entry 契约：`test/integration/entry.test.mjs` 4/4（reject 原样返回、上游 next 异常传播、内部异常回落、8 事件各注册一次）。真机限制：host 在 reject 到达插件前短路，插件无法观测 host 内部 reject 链。
 - G03 官方兼容：`test/contract/official-compat.test.mjs` 2/2，直接 import 官方 0.5.42 `capture.mjs`；Reflex 注入被官方 `captureEvent` 过滤，官方 recall 不被 Reflex 当作真实用户输入，`promptText` 只保留真实用户文本。为契约级，未与官方插件整套共跑。
 - G07 五项：`test/unit/recall.test.mjs` 5/5（cancel/timeout/cancelSession/concurrency/取消后迟到结果丢弃）；候选 TTL 过期由 `test/integration/app.test.mjs` 覆盖；真机同步 523 ms fail-open、异步 1200 ms timeout 不阻塞、dispose 取消。
+- G05 压缩恢复：`G05-compaction-recovery.txt`。session `session-f8c25bc6-79e6-457f-83fc-8390a7786d91`；seq=12 被 replace 9..21 压缩后，`compaction_recovery` 建新 need，seq=30 只注入条件/证据指针（160 tokens），不重复结论；`G05-compaction-recovery-block.txt` 存两次注入文本。
 - G10 回滚：`G10-off-history.txt` / `G10-off-history-decisions.jsonl`。session `session-f3329868-6cb2-4644-a726-456bf4d257e7` 先 active 注入 seq=12（txn `reflex-a45f1a22-6d9f-4433-8a9c-3ae7220b5406`，252 tokens），同一 session 以 off + 不响应的 18083 恢复：退出 0，仅 6 条生命周期/usage 日志，无 pre_step/txn/ledger/failures；解压 17 帧仍见 seq=12。不承诺热切换。

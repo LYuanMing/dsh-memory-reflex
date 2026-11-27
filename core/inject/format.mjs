@@ -1,5 +1,9 @@
 import { estimateText } from "../tokens/estimate.mjs";
 
+function isPlaceholderCondition(value) {
+  return /原文含条件\/前提|见 statement 与证据/.test(String(value ?? ""));
+}
+
 const LEVEL_LABEL = {
   verified: "已验证", static: "静态代码核对", config: "配置", decision: "决策",
   observation: "观察", conclusion: "结论", assumption: "假设", reported: "用户报告",
@@ -14,15 +18,27 @@ export function formatInjection({ groups, config, messageId }) {
   for (const g of groups) {
     // A fact that answers several needs is rendered once; re-stating it would
     // charge permanent context rent for no new information.
-    const fresh = g.facts.filter((f) => !seen.has(f.id));
+    const fresh = g.facts.filter((f) => !seen.has(f.id + (g.recovery ? ":recovery" : "")));
     if (!fresh.length) continue;
-    for (const f of fresh) seen.add(f.id);
+    for (const f of fresh) seen.add(f.id + (g.recovery ? ":recovery" : ""));
     lines.push(`<need id="${g.need.id}" kind="${g.need.kind}" gap="${g.need.gap.type}">`);
     for (const f of fresh) {
       const label = LEVEL_LABEL[f.evidenceLevel] ?? f.evidenceLevel;
-      lines.push(`- [${f.nativeId ?? f.id}｜${label}] ${f.statement}`);
-      for (const c of f.conditions ?? []) lines.push(`  条件：${c}`);
+      if (g.recovery) {
+        // §11.3: compaction may keep the conclusion but lose the conditions.
+        // Restore only conditions and evidence pointers, never re-state the conclusion.
+        lines.push(`- [${f.nativeId ?? f.id}｜${label}] 恢复条件/证据（不重复结论）`);
+      } else {
+        lines.push(`- [${f.nativeId ?? f.id}｜${label}] ${f.statement}`);
+      }
+      const conditions = (f.conditions ?? []).filter((c) => !(g.recovery && isPlaceholderCondition(c)));
+      for (const c of conditions) lines.push(`  条件：${c}`);
       for (const e of f.exceptions ?? []) lines.push(`  例外：${e}`);
+      if (g.recovery && !conditions.length) {
+        lines.push((f.conditions ?? []).some(isPlaceholderCondition)
+          ? "  条件：原文声明存在条件/前提，但未结构化；需回读来源"
+          : "  条件：原文未声明条件");
+      }
       lines.push(`  来源：${f.sourceUri ?? "unknown"}`);
     }
     if (g.contradictions?.length) {

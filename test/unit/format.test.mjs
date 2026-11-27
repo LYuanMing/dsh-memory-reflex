@@ -22,3 +22,13 @@ test("over-budget group is rejected, never truncated", () => {
   assert.equal(out.ok, false);
   assert.equal(out.reason, "over_budget");
 });
+
+test("recovery format does not point at an omitted statement", () => {
+  const config = makeConfig();
+  const fact = makeFact({ conditions: ["原文含条件/前提，见 statement 与证据"] });
+  const out = formatInjection({ groups: [{ need: makeNeed({ recoveryOf: "need-old" }), facts: [fact], contradictions: [], recovery: true }], config, messageId: "reflex-r" });
+  assert.equal(out.ok, true);
+  assert.doesNotMatch(out.text, /固件 v1\.4 需要串口 COM15。/);
+  assert.match(out.text, /需回读来源/);
+  assert.doesNotMatch(out.text, /见 statement 与证据/);
+});

@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "3bf52700d39624db8b53c2118e095c7f4b91a476d0b80226879e5b0ce0888120",
-      "bytes": 16203
+      "sha256": "b23771ab56828501b2b13ac5fd7445a5a364c97aa3dee26ea64cd32d8d747cd6",
+      "bytes": 17688
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "b4fb230c72264b1d021e7e14c4942c8258b7eaef7a9fc644c4a613d911c8570c",
-      "bytes": 8809
+      "sha256": "b36cd63be700a7689d8c5a2f34c70ea1f7c5ea3a99eb93a4464286a2168dd182",
+      "bytes": 8996
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "165992ef7b73e3d26efc79fd7b7b64de5e3e50990bf3d0ad840ffa5a92a97b8e",
-      "bytes": 6099
+      "sha256": "382c1be0483771be1c281d538ff5621cc5cd113a344e62a8721cdffb6bec41a5",
+      "bytes": 6221
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -92,7 +92,7 @@
       "U8",
       "U9"
     ],
-    "capabilitiesImplemented": "7/19 full; 12/19 partial; 0/19 not implemented",
+    "capabilitiesImplemented": "8/19 full; 11/19 partial; 0/19 not implemented",
     "activeMode": "probe-only-until-release-check",
     "evidence": {
       "probe": {
@@ -116,11 +116,11 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128h.txt",
+        "full": "docs/evidence/tests-full-20261128j.txt",
         "live": "docs/evidence/tests-live-20261128c.txt",
         "count": {
-          "tests": 99,
-          "pass": 99,
+          "tests": 102,
+          "pass": 102,
           "fail": 0,
           "skipped": 0
         }
@@ -149,10 +149,13 @@
         "live": "docs/evidence/G07-async-timeout.txt"
       },
       "workingMemory": {
-        "status": "implemented",
+        "status": "pass",
         "module": "core/state/working-memory.mjs",
-        "tests": "test/unit/working-memory.test.mjs",
-        "note": "Need/Task transitions and capacity; post-compaction recovery scheduler not implemented"
+        "tests": [
+          "test/unit/working-memory.test.mjs",
+          "test/integration/app.test.mjs"
+        ],
+        "note": "Need/Task states, capacity, compaction recovery (conditions/evidence only)"
       },
       "feedback": {
         "status": "partial",
@@ -296,6 +299,17 @@
         "tests": "test/contract/official-compat.test.mjs",
         "pluginVersion": "0.5.42",
         "level": "contract"
+      },
+      "compactionRecovery": {
+        "status": "pass",
+        "module": "core/runtime/app.mjs recoverAfterCompaction",
+        "session": "session-f8c25bc6-79e6-457f-83fc-8390a7786d91",
+        "compactedSeq": 12,
+        "recoverySeq": 30,
+        "recoveryTokens": 160,
+        "entity": "topics",
+        "evidence": "docs/evidence/G05-compaction-recovery.txt",
+        "block": "docs/evidence/G05-compaction-recovery-block.txt"
       }
     }
   },
@@ -319,6 +333,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:04:27.631Z",
+  "updatedAt": "2026-11-27T18:13:12.663Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -7,7 +7,7 @@
 
 | 模块组 | 状态 | 实现位置 | 测试/证据 |
 |---|---|---|---|
-| 运行时装配与事件 | **已实现** | `index.mjs`、`core/runtime/app.mjs` | 8 事件探针 `G01-G02-events.jsonl`；app 集成 7 用例 |
+| 运行时装配与事件 | **已实现** | `index.mjs`、`core/runtime/app.mjs` | 8 事件探针 `G01-G02-events.jsonl`；app 集成 19 用例 |
 | 感知与刺激检测 | **已实现** | `core/need/detector.mjs`、`core/need/model.mjs` | `detector.test.mjs` 5/5 |
 | 认知状态与 Need | **已实现（基础）** | 同上 + `core/need/query.mjs` | 五类 Need、去抖、maxOpen、R1–R12 规则；Need/Task 双状态机仅部分字段 |
 | 检索适配器 A/B/C/D | **A/B/C 可用，D 未启用** | `core/retrieval/client.mjs`、`router.mjs` | live 2/2；项目限定 find+read；全局显式授权路径未做 |
@@ -16,11 +16,11 @@
 | 选择流水线（必要性硬门） | **已实现** | `core/select/{necessity,dependency,applicability,conflict,value,pack,pipeline}.mjs` | necessity 3、dependency 4、app 集成；K=0 → Abstain |
 | 预算与租金 | **已实现（基础）** | `core/budget/controller.mjs`、`core/config/limits.mjs` | budget 5、contract 1；硬上限与 §4.4 对齐 |
 | 注入事务与账本 | **已实现** | `core/inject/{transaction,ledger,controller,format}.mjs` | transaction 2、format 2、app 集成；三阶段 prepared→submitted→persisted |
-| 工作记忆与压缩恢复 | **部分实现** | `core/state/working-memory.mjs`、app 的 epoch/injectedSeqs | Need/Task 状态机、容量淘汰、replace 标记；压缩后恢复调度未做 |
+| 工作记忆与压缩恢复 | **已实现** | `core/state/working-memory.mjs`、`core/runtime/app.mjs` `recoverAfterCompaction` | Need/Task 状态机、容量淘汰、replace 标记；§11.3 实体命中后仅补条件/证据（真机 seq=30，160 tokens，`G05-compaction-recovery.txt`） |
 | 反馈与离线自适应 | **部分实现** | `core/feedback/signals.mjs`、`core/policy/policy.mjs` | 弱标签 1.0/0.7/0.5/0.3/-0.2；策略文件校验与权重归一化；无离线搜索/标注 |
 | 状态所有权与持久化 | **部分实现** | `core/state/persistence.mjs`、`InjectionLedger.hydrate` | 单进程 dispose 快照 + 重启创建恢复；跨 DSH 崩溃重放未验证 |
 | 安全与隔离 | **部分实现** | `core/security/scope.mjs`、`core/log/redact.mjs` | scope 4、redact 3（含非密钥 token 字段保留）；子 Agent 默认禁用已实现（见下一行） |
-| 多 Agent | **部分实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真实 subagent 运行未测 |
+| 多 Agent | **已实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真机 subagent 已验证（`G08-child-isolation.txt`） |
 | Shadow | **已实现** | app shadow 分支、`shadowInjections` | app 集成 + 真机 shadow：只写决策，无真实账本/注入 |
 | 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
 

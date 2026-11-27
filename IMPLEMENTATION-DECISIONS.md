@@ -173,3 +173,14 @@
 - 禁用不做历史删除：已落盘的注入消息继续留在 Session；`agent/disposed` 只取消本 Session 在飞任务。
 - 真机：session `session-f3329868-6cb2-4644-a726-456bf4d257e7` 先 active 注入 `reflex-a45f1a22-6d9f-4433-8a9c-3ae7220b5406`（seq=12，252 tokens），随后同一 session 以 off + 不响应的 18083 恢复，退出 0；off 审计仅 6 条，无 `pre_step_decision/txn_*/ledger/failures`；解压 17 个 zstd frame 仍见 seq=12 消息。
 - **状态**：verified；证据 `docs/evidence/G10-off-history.txt`、`G10-off-history-decisions.jsonl`。不承诺运行中热切换；回滚以重启/禁用插件为单位。
+
+## D-016 压缩后的恢复性再注入（2026-11-28）
+
+- 触发：`session/event` 的 `surfaceOp.replace` 覆盖了某次已提交注入；只对 `constraint`/`recovery` 且状态为 open/partially_satisfied 的旧 need 恢复。
+- 实体门：摘要文本必须包含旧 need 或旧注入事实的实体名；没有实体或摘要为空不恢复，避免“压缩后无差别重取”。
+- 恢复方式：新建 `recoveryOf=oldNeed` 的 open need，复用原 question/gap/entities；候选只来自旧注入事实，TTL 默认 2 步；同一旧 need 已有在途恢复时抑制重复。
+- 注入内容：只给条件、例外、证据等级与来源指针；不重复 statement。若条件只是“见 statement 与证据”的占位文本，改写成“原文声明存在条件/前提，但未结构化；需回读来源”，不指向已压缩掉的结论。
+- 记账：恢复注入走同一 prepared→submitted→persisted 事务与同一租金账本；压缩后的旧记录标 `compacted`，不再计入 `knownFactIds`。
+- 真机：session `session-f8c25bc6-79e6-457f-83fc-8390a7786d91`；seq=12（252 tokens）被 replace 9..21 压缩；`compaction_recovery` 建 `need-86e6be25…`；seq=30 恢复注入 160 tokens，文本见 `docs/evidence/G05-compaction-recovery-block.txt`。
+- 单测：`test/integration/app.test.mjs` 的正例、knowledge/无实体负例；`test/unit/format.test.mjs` 占位条件不回指 statement。
+- **状态**：verified（真机 + 单测）。

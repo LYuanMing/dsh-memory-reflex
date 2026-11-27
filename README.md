@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 97 tests + 2 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 99 tests（含 live 2）
+node --test test/                 # 100 tests + 2 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 102 tests（含 live 2）
 ```
 
 G03 的 `test/contract/official-compat.test.mjs` 直接 import 官方 `@openviking/dsh-memory-plugin@0.5.42` 的 `capture.mjs`：默认找 `../_work/g03/node_modules/@openviking/dsh-memory-plugin`，也可用 `OPENVIKING_OFFICIAL_PLUGIN` 指向安装目录；找不到时该文件 2 个用例跳过。

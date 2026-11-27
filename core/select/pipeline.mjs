@@ -43,7 +43,7 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
       config,
       extraTokens: merged.contradictions.length * 16
     });
-    groups.push({ need, facts: merged.facts, score, contradictions: merged.contradictions, dropped: merged.dropped });
+    groups.push({ need, facts: merged.facts, score, contradictions: merged.contradictions, dropped: merged.dropped, recovery: Boolean(need.recoveryOf) });
   }
   const packed = packGroups({ groups, config });
   return {

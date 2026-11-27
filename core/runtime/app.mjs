@@ -31,6 +31,14 @@ function contentText(message) {
   return message.content.map((p) => (typeof p?.text === "string" ? p.text : "")).join("\n");
 }
 
+function eventText(event) {
+  const data = event?.data;
+  const direct = contentText(data);
+  if (direct) return direct;
+  if (Array.isArray(data?.summary)) return contentText({ content: data.summary });
+  return typeof data?.summary === "string" ? data.summary : "";
+}
+
 function childSessionInfo(agent) {
   const header = agent?.session?.header ?? agent?.session?.meta ?? {};
   const depth = Number(header?.delegationDepth ?? 0);
@@ -339,6 +347,9 @@ export class MemoryReflexApp {
     const injectedFactIds = new Set();
     const injectionRecords = mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     for (const rec of injectionRecords) {
+      // A compacted injection is no longer visible in the request: its facts may
+      // be re-fetched by §11.3 recovery, so they must not count as "already known".
+      if (rec.compacted) continue;
       for (const f of rec.facts ?? []) if (f?.id) injectedFactIds.add(f.id);
     }
     const runtimeFacts = {
@@ -509,12 +520,63 @@ export class MemoryReflexApp {
     }
     if (event?.surfaceOp && typeof event.surfaceOp === "object" && event.surfaceOp.op === "replace") {
       const { startSeq, endSeq } = event.surfaceOp;
+      const compactedRecords = [...state.injections.values()].filter((r) =>
+        Number.isInteger(r.seq) && r.seq >= startSeq && r.seq <= endSeq && !r.compacted
+      );
       const compacted = markCompacted(state, startSeq, endSeq);
       if (compacted > 0) {
         state.bumpEpoch();
         this.loggers.decisions.write("compaction_observed", { sessionId: state.sessionId, startSeq, endSeq, compacted, epoch: state.epoch });
+        this.recoverAfterCompaction(state, compactedRecords, eventText(event), state.step);
       }
     }
+  }
+  recoverAfterCompaction(state, records, summaryText, step) {
+    if (!this.config.memory?.compactionRecovery || !records.length) return [];
+    const summary = String(summaryText ?? "").toLowerCase();
+    if (!summary) return [];
+    const created = [];
+    for (const rec of records) {
+      const need = state.needs.get(rec.needId);
+      if (!need) continue;
+      if (need.kind !== "constraint" && need.kind !== "recovery") continue;
+      if (need.status !== "open" && need.status !== "partially_satisfied") continue;
+      const entities = [...new Set([
+        ...(need.entities ?? []),
+        ...extractEntities((rec.facts ?? []).map((f) => f.statement ?? "").join(" "))
+      ])].filter(Boolean);
+      const hit = entities.find((e) => summary.includes(String(e).toLowerCase()));
+      if (!hit) continue;
+      const duplicate = [...state.needs.values()].some((n) => n.recoveryOf === need.id && (n.status === "open" || n.status === "partially_satisfied"));
+      if (duplicate) continue;
+      const facts = (rec.facts ?? []).map((f) => state.facts.get(f.id)).filter(Boolean);
+      if (!facts.length) continue;
+      const recovered = {
+        ...need,
+        id: state.nextId("need"),
+        status: "open",
+        recoveryOf: need.id,
+        recoveryEntity: hit,
+        createdAtStep: step,
+        epoch: state.epoch,
+        injectionCount: 0,
+        lastInjectedStep: null,
+        closedAtStep: null,
+        closedBy: null
+      };
+      state.needs.set(recovered.id, recovered);
+      state.candidates.set(recovered.id, {
+        facts,
+        expiresAtStep: step + (this.config.memory.recoveryTtlSteps ?? 2),
+        source: "compaction_recovery"
+      });
+      created.push(recovered.id);
+      this.loggers.decisions.write("compaction_recovery", {
+        sessionId: state.sessionId, oldNeed: need.id, newNeed: recovered.id,
+        entity: hit, facts: facts.map((f) => f.id), epoch: state.epoch
+      });
+    }
+    return created;
   }
   async onDisposed(agent) {
     const id = agent?.id ?? "unknown";

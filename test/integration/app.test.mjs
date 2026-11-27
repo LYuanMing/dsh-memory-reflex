@@ -258,3 +258,74 @@ test("candidates expire at their availability step and are not selected later", 
   assert.equal(app.candidatesFor(state, need.id, 4).length, 0);
   assert.equal(app.candidatesFor(state, need.id, 9).length, 0);
 });
+
+test("compaction recovery re-injects only conditions and evidence, not the conclusion", async () => {
+  const app = makeApp({ memory: { compactionRecovery: true, recoveryTtlSteps: 2 } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  const fact = makeFact({
+    id: "F900",
+    statement: "固件 v1.4 需要串口 COM15。",
+    conditions: ["温度低于 10°C"],
+    entities: ["COM15", "v1.4"],
+    answersGap: ["version", "parameter"]
+  });
+  const need = {
+    id: "need-recover", kind: "constraint", question: "固件 v1.4 需要串口 COM15 吗？",
+    entities: ["COM15"], gap: { type: "version" }, blocking: true, status: "open",
+    epoch: 0, createdAtStep: 0, injectionCount: 0, answerCount: 0
+  };
+  state.facts.set(fact.id, fact);
+  state.needs.set(need.id, need);
+  state.candidates.set(need.id, { facts: [fact], expiresAtStep: 5 });
+
+  const first = await app.onPreStep({ agent, turn: 1, step: 1, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(first.messages.length, 1);
+  const injection = first.messages[0];
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 12, surfaceOp: "append", data: { id: injection.id, role: "user", source: injection.source } });
+  assert.equal(state.needs.get(need.id).status, "partially_satisfied");
+
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "user/message", seq: 22,
+    surfaceOp: { op: "replace", startSeq: 9, endSeq: 21 },
+    data: { role: "user", source: { kind: "compaction" }, content: [{ type: "text", text: "摘要：COM15 烧录已确认，温度条件丢失。" }] }
+  });
+  assert.equal(state.epoch, 1);
+  const recovered = [...state.needs.values()].find((n) => n.recoveryOf === need.id);
+  assert.ok(recovered);
+  assert.equal(recovered.status, "open");
+
+  const second = await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(second.messages.length, 1);
+  const text = second.messages[0].content[0].text;
+  assert.match(text, /恢复条件\/证据（不重复结论）/);
+  assert.match(text, /条件：温度低于 10°C/);
+  assert.doesNotMatch(text, /固件 v1\.4 需要串口 COM15。/);
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 23, surfaceOp: "append", data: { id: second.messages[0].id, role: "user", source: second.messages[0].source } });
+  assert.equal(app.ledger.records.length, 2, "recovery injection is charged to the same ledger");
+});
+
+async function injectForRecovery(app, kind) {
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  const fact = makeFact({ id: "F901", statement: "固件 v1.4 需要串口 COM15。", conditions: ["温度低于 10°C"], entities: ["COM15"] });
+  const need = { id: "need-neg", kind, question: "固件 v1.4 需要串口 COM15 吗？", entities: ["COM15"], gap: { type: "version" }, blocking: true, status: "open", epoch: 0, createdAtStep: 0, injectionCount: 0 };
+  state.facts.set(fact.id, fact);
+  state.needs.set(need.id, need);
+  state.candidates.set(need.id, { facts: [fact], expiresAtStep: 5 });
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [] }, { kind: "enter", messages: [] });
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 12, surfaceOp: "append", data: { id: d.messages[0].id, role: "user", source: d.messages[0].source } });
+  return { state, need };
+}
+
+test("recovery is limited to constraint/recovery needs and requires an entity in the summary", async () => {
+  const knowledge = makeApp();
+  const k = await injectForRecovery(knowledge, "knowledge");
+  knowledge.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 22, surfaceOp: { op: "replace", startSeq: 9, endSeq: 21 }, data: { role: "user", source: { kind: "compaction" }, content: [{ type: "text", text: "摘要：COM15 已确认。" }] } });
+  assert.equal([...k.state.needs.values()].some((n) => n.recoveryOf === k.need.id), false);
+
+  const unknownEntity = makeApp();
+  const u = await injectForRecovery(unknownEntity, "constraint");
+  unknownEntity.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 22, surfaceOp: { op: "replace", startSeq: 9, endSeq: 21 }, data: { role: "user", source: { kind: "compaction" }, content: [{ type: "text", text: "摘要：天气晴朗。" }] } });
+  assert.equal([...u.state.needs.values()].some((n) => n.recoveryOf === u.need.id), false);
+});

@@ -133,6 +133,12 @@ export const DEFAULT_CONFIG = Object.freeze({
       "(?i)(api[_-]?key|token|password|secret)\\s*[=:]\\s*\\S+"
     ]
   },
+  memory: {
+    // §11.3: after a compaction replaces an injection, only constraint/recovery
+    // needs whose entity survives in the summary may re-fetch conditions/evidence.
+    compactionRecovery: true,
+    recoveryTtlSteps: 2
+  },
   limits: {
     maxFactsTracked: 200,
     maxNeeds: 16,
