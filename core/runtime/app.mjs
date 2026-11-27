@@ -81,6 +81,12 @@ export class MemoryReflexApp {
   recordFailure(error) {
     this.loggers.failures.write("failure", { error: String(error?.stack ?? error?.message ?? error) });
   }
+  logNonEnter(decision) {
+    this.loggers.decisions.write("pre_step_non_enter", {
+      kind: decision?.kind ?? null,
+      reason: decision?.reason ?? null
+    });
+  }
   probeContextWindow(target) {
     const session = target?.session ?? target;
     if (!session) return null;

@@ -12,7 +12,7 @@ export function apply(ctx, config = {}) {
 
   ctx.on("agent/pre-step", async (payload, next) => {
     const decision = await next();
-    if (decision?.kind !== "enter") return decision;
+    if (decision?.kind !== "enter") { app.logNonEnter(decision); return decision; }
     try { return await app.onPreStep(payload, decision); }
     catch (error) { app.recordFailure(error); return decision; }
   });

@@ -68,7 +68,7 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 90 tests，默认跳过 live
+node --test test/                 # 92 tests，默认跳过 live
 OPENVIKING_LIVE=1 node --test test/integration/openviking-live.test.mjs
 ```
 

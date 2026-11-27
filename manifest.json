@@ -59,18 +59,18 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "bec97798bd6bb9fc21909716785a629b3c9164da1e114e4ba756dfd14fadda09",
-      "bytes": 7068
+      "sha256": "8c686a9b993ea8a8f958740ed7aa3ccf166c174c7321ef01c9d5ece0d855d49c",
+      "bytes": 7768
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "ade67b361c7ad1a7ad4cd392f9a6932979073d6c70c833e3366260cfc384c049",
+      "sha256": "165992ef7b73e3d26efc79fd7b7b64de5e3e50990bf3d0ad840ffa5a92a97b8e",
       "bytes": 6099
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "65b90f705a3b2c3d53493f5b6badf35978d4ae966aa2cfb325783b12e89f12bd",
-      "bytes": 3471
+      "sha256": "4004c00cbc565b54bc3b14d47670e49693a372634a8ba5079433401fba3ebd7d",
+      "bytes": 5700
     }
   },
   "acceptance": {
@@ -116,7 +116,7 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128d.txt",
+        "full": "docs/evidence/tests-full-20261128e.txt",
         "live": "docs/evidence/tests-live-20261128c.txt"
       },
       "childIsolation": {
@@ -155,13 +155,33 @@
         "note": "single-process snapshot; U8 crash replay unverified"
       },
       "evaluation": {
-        "status": "synthetic-only",
-        "dataset": "eval/dataset/tasks.jsonl",
-        "result": "eval/results/selection-baseline.json",
-        "tasks": 100,
-        "decisionAccuracy": 0.99,
-        "failures": 1,
-        "note": "not human-labelled; not production evidence"
+        "status": "offline-only",
+        "synthetic": {
+          "dataset": "eval/dataset/tasks.jsonl",
+          "result": "eval/results/selection-baseline.json",
+          "tasks": 100,
+          "decisionAccuracy": 0.99,
+          "failures": 1
+        },
+        "realSnapshot": {
+          "manifest": "eval/snapshot/manifest.json",
+          "manifestSha256": "44530eeed6a1d68aa01c7fd26480b9a694740467bfa11567a2fc56e494906a60",
+          "facts": "eval/snapshot/facts.jsonl",
+          "factsSha256": "f20d4487040aa67083c8f766452dc8be54b01e1255a35dff414b441e98922ccd",
+          "tasks": "eval/snapshot/tasks.jsonl",
+          "tasksSha256": "c5c730e20c47da6fba392a4d50d006bf3f421eaf022e97ce8fac14384220bd03",
+          "result": "eval/results/selection-real-snapshot.json",
+          "resultSha256": "3c192965146047f991be1123f361052175b778b1780a8cae94a3a0c0de62d88c",
+          "topics": 14,
+          "facts": 782,
+          "tasks": 100,
+          "decisionAccuracy": 0.91,
+          "expectedFactAccuracy": 0.84,
+          "injectionPrecision": 1,
+          "abstainAccuracy": 1,
+          "failures": 16
+        },
+        "note": "labels are machine-generated; not human-reviewed, not Task Success, not production evidence"
       },
       "providerUsage": {
         "status": "pass",
@@ -230,6 +250,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T16:36:40.661Z",
+  "updatedAt": "2026-11-27T17:42:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

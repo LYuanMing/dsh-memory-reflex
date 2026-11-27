@@ -43,7 +43,7 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-node --test test/                                  # 90 tests, 88 pass, 2 skipped
+node --test test/                                  # 92 tests, 90 pass, 2 skipped
 $env:OPENVIKING_LIVE="1"; node --test test/integration/openviking-live.test.mjs  # 2/2 pass
 ```
 

@@ -75,3 +75,10 @@
 - 失败路径（保留为教训）：在 `session/event` 内直接压缩触发 append 重入；只压缩注入单节点时摘要不小于原文；模型步骤进行中压缩触发 surface changed；turn 结束 idle 后取不到 compaction 服务。
 - 限制：自动压力触发（`probe/reflex-compaction.patch.yml`）未产生压缩事件；v3.1 §11.3 的恢复性再注入尚未实现，工作记忆能力仍为 partial。
 
+## 10. 2026-11-28 真实快照选择集与 entry 契约
+
+- 全量：`tests-full-20261128e.txt`，**92 tests / 90 pass / 2 skipped / 0 fail**。
+- 真实快照：`eval/snapshot/manifest.json`，14 topic / 782 事实；`eval/results/selection-real-snapshot.json`，100 任务（80 正例 / 20 负例），decision 0.91、expected-fact 0.84、precision 1.00、abstain 1.00。标签是脚本从事实实体/gap 生成，不是人审。
+- entry 契约：`test/integration/entry.test.mjs` 覆盖 reject 原样返回与内部抛错回落 next decision。
+- G10 终止态：`G10-off-resume-decisions.jsonl`，用 `--session-id session-67e93a15-…` 以 mode=off 恢复；只有生命周期/usage 日志，无 pre_step_decision、无注入、无 ledger、无 failures。
+
