@@ -1,0 +1,20 @@
+# U2：developer 消息通道探测（静态源码核对）
+
+结论：宿主有 `developer/message` surface 事件，但它不是通用记忆注入通道；本插件不通过它注入。
+
+## 证据
+
+1. `agent/pre-step` 的返回类型只接受 user 消息：
+   - `dsh-agent/src/runtime-types.ts:140-147`：`PreStepDecision` 的 `enter` 分支为 `messages: UserMessage[]`。
+   - 因此插件无法在 pre-step 控制器里按契约返回 developer 消息；强行返回不属于该类型契约，未做真机验证。
+2. `developer/message` 的语义是“增量 agent 会话变更（当前为工具增删）”：
+   - `dsh-llm/src/message.ts:157-160`：`DeveloperMessage` 的注释为 `Incremental agent session changes in conversation order, currently tool additions and removals`，`role: 'developer'`。
+   - `dsh-session/src/types.ts:319-325`：其 data 形状为 `{turn, step, message, headerSeq?}`，不是任意记忆正文。
+3. 会话层确实把 `developer/message` 列为 `SurfaceEventType`（`dsh-session/src/types.ts:449-454`），所以直接 `session.append` 理论上可写；但这会绕过 `agent/pre-step` 的唯一注入裁决点，违反 D-006 的“pre-step 唯一注入权”。
+
+## 决定
+
+- 继续使用 `user/message` + `source.kind = plugin:dsh-memory-reflex`；官方 0.5.42 的 `isSyntheticUserMessage` 已能识别并排除该来源。
+- 不把 developer 通道作为记忆注入路径；如未来要使用，必须先重新裁决注入权威与官方插件兼容性。
+
+源码核对基于宿主 `0.2.2-rc.3` 的解包源码（`D:/OpenVikingData/_work/asar-src`）。

@@ -59,12 +59,12 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "31783924f72b9a152a3c9a61d19db1cab172a6e03013b8c7cdd78c0f98403272",
-      "bytes": 12466
+      "sha256": "8af27e146f68851be449d91818b44896975fbb8f2d5ed0de4695712893523b46",
+      "bytes": 13190
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "b50575e551d211d2f9bf75a1ef28bab8b20223908cfbef2413cf86f10f8d0169",
+      "sha256": "9e82b8372334b3e4c7f408fdacbbba8ca3367fa0638f36dec304088f2f761288",
       "bytes": 8346
     },
     "evaluation": {
@@ -87,7 +87,6 @@
       "G10": "pass"
     },
     "unverified": [
-      "U2",
       "U7",
       "U9"
     ],
@@ -119,11 +118,11 @@
         "sessions": 0
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128p.txt",
-        "live": "docs/evidence/tests-live-20261128c.txt",
+        "full": "docs/evidence/tests-full-20261128q.txt",
+        "live": "docs/evidence/tests-live-20261128d.txt",
         "count": {
-          "tests": 128,
-          "pass": 128,
+          "tests": 130,
+          "pass": 130,
           "fail": 0,
           "skipped": 0
         }
@@ -366,6 +365,19 @@
         "module": "core/retrieval/router.mjs",
         "tests": "test/unit/security.test.mjs",
         "note": "out-of-scope discovery filtered; readTopic refuses out-of-scope; global re-filtered"
+      },
+      "runtimeProbes": {
+        "status": "pass",
+        "U2": "resolved-negative: pre-step accepts UserMessage[] only; developer/message is tool-add/remove change",
+        "U3": "resolved: live 400 when mode=context carries target_uri",
+        "U4": "resolved: live find read_content=true returns content",
+        "U10": "resolved: live find read_content=true returns content per item",
+        "tests": "test/integration/openviking-live.test.mjs",
+        "liveTests": 4,
+        "evidence": [
+          "docs/evidence/U2-developer-channel.txt",
+          "docs/evidence/U3-U10-openviking.txt"
+        ]
       },
       "selfReview": {
         "status": "assistant-only",

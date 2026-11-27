@@ -1,0 +1,46 @@
+{
+  "findReadContentTrue": {
+    "status": 200,
+    "itemCount": 2,
+    "itemKeys": [
+      "abstract",
+      "content",
+      "context_type",
+      "level",
+      "score",
+      "tags",
+      "uri"
+    ],
+    "hasContentField": true,
+    "firstUri": "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+    "error": null
+  },
+  "findReadContentFalse": {
+    "status": 200,
+    "itemCount": 2,
+    "itemKeys": [
+      "abstract",
+      "context_type",
+      "level",
+      "score",
+      "tags",
+      "uri"
+    ],
+    "firstUri": "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+    "error": null
+  },
+  "contextWithTargetUri": {
+    "status": 400,
+    "itemCount": 0,
+    "itemKeys": [],
+    "firstUri": null,
+    "error": "Invalid request parameters: body: Value error, target_uri is not supported in mode='context'"
+  },
+  "contextWithoutTargetUri": {
+    "status": 200,
+    "itemCount": 0,
+    "itemKeys": [],
+    "firstUri": null,
+    "error": null
+  }
+}

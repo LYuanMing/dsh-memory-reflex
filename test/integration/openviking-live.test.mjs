@@ -47,3 +47,46 @@ test("live: directory enumeration uses find context_type=memory", { skip: !live 
   assert.ok(items.length > 0);
   assert.equal(items[0].via, "find_context_type");
 });
+test("live: find read_content returns inline content", { skip: !live }, async () => {
+  const { config } = makeRouter();
+  const client = new OpenVikingClient(config);
+  const withContent = await client.find("记忆类型职责边界", {
+    targetUri: config.scope.scopeUri,
+    limit: 2,
+    readContent: true
+  });
+  const items = withContent?.result?.memories ?? [];
+  assert.ok(items.length > 0, "no items");
+  for (const item of items) {
+    assert.equal(typeof item.content, "string");
+    assert.ok(item.content.length > 0, item.uri);
+  }
+  const withoutContent = await client.find("记忆类型职责边界", {
+    targetUri: config.scope.scopeUri,
+    limit: 2,
+    readContent: false
+  });
+  for (const item of withoutContent?.result?.memories ?? []) {
+    assert.equal(item.content, undefined);
+  }
+});
+
+test("live: context mode rejects target_uri", { skip: !live }, async () => {
+  const { config } = makeRouter();
+  const client = new OpenVikingClient(config);
+  await assert.rejects(
+    () => client.search({
+      query: "记忆类型职责边界",
+      mode: "context",
+      context_type: "memory",
+      target_uri: config.scope.scopeUri,
+      max_tokens: 2000
+    }),
+    (error) => {
+      assert.equal(error.details?.status, 400);
+      assert.match(error.message, /HTTP 400/);
+      assert.match(error.details?.body ?? "", /target_uri is not supported in mode='context'/);
+      return true;
+    }
+  );
+});

@@ -123,3 +123,11 @@
 - 命令：`node tools/shadow-window.mjs`；单测 `test/unit/shadow-window.test.mjs` 2/2（跨度/会话统计、空日志）。
 - 限制：跨度不是连续覆盖；日志缺失的日期不计入。2 周门槛仍需真实时间。
 - 全量：`tests-full-20261128p.txt`，**128 tests / 128 pass / 0 skipped / 0 fail**（含 live 2）。
+
+## 16. 2026-11-28 增量：U2/U3/U4/U10 运行时探测
+
+- U2（developer 通道）：静态源码核对，`PreStepDecision.messages` 为 `UserMessage[]`（`dsh-agent/src/runtime-types.ts:140-147`）；`developer/message` 是工具增删变更（`dsh-llm/src/message.ts:157-160`），直接 append 会绕过 pre-step 唯一注入权。结论为负结果，见 `U2-developer-channel.txt`。
+- U3（context + target_uri）：真机 `POST /api/v1/search/search` 带 `mode=context`、`target_uri` → 400 `target_uri is not supported in mode='context'`；去掉 target_uri 后 200。证据 `U3-U10-openviking.txt`。
+- U4/U10（find + read_content）：真机 `POST /api/v1/search/find` 带 `read_content:true` → 200、2 条结果、每条含非空 `content`；`read_content:false` 时不返回 `content`（仍有 `abstract`）。证据同上。
+- 自动化：`test/integration/openviking-live.test.mjs` 新增 2 个 live 用例（read_content、context target_uri），live 4/4；全量 `tests-full-20261128q.txt`，**130 tests / 130 pass / 0 skipped / 0 fail**。
+- 边界：U4/U10 只证明服务端字段可用；路由仍保留 `find` + `GET /api/v1/content/read` 作为回退，不改变已验收的检索路径。

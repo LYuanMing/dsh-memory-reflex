@@ -44,12 +44,12 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 128 tests, 128 pass, 0 skipped
+$env:OPENVIKING_LIVE="1"; node --test test/     # 130 tests, 130 pass, 0 skipped
 node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs
 ```
 
-证据：`docs/evidence/tests-full-20261128p.txt`。
+证据：`docs/evidence/tests-full-20261128q.txt`。
 
 ## 真机运行结果
 
