@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "877d241b3cc3c6ae983fd98ff2de4fa510884cd57176c1fa7933990df8c13302",
-      "bytes": 23424
+      "sha256": "c5efa7a316cbdbd3f76d0e98cef3c4f7dd72f856797f0b7497bcf6b1b116458a",
+      "bytes": 23775
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "d32874ec567031420cf5ed0b466332f25654ef8f9ddddee2a4338896409f1771",
-      "bytes": 12828
+      "sha256": "99be4838b6f799f6848a97071434acfe5d46a31691afcbd34ab1dbb41f9371c7",
+      "bytes": 14331
     }
   },
   "acceptance": {
@@ -391,6 +391,9 @@
         "injectionPrecision": 1,
         "abstainAccuracy": 1,
         "injectedTokens": 5305,
+        "injections": 32,
+        "expectedInjected": 22,
+        "wrongInjected": 10,
         "note": "strict mode diagnostic; default remains inferred; machine labels overstate semantic necessity"
       },
       "releaseCheck": {
@@ -544,6 +547,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:51:49.457Z",
+  "updatedAt": "2026-11-27T18:56:27.620Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

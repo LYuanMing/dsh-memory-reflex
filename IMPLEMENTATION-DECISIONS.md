@@ -217,7 +217,7 @@
 - 新增 `select.coverageMode`：
   - `inferred`（默认，兼容路径）：沿用 parser 推断的 `answersGap`，保留既有 G02/G05 真机证据与 100 任务基线；
   - `strict`：要求事实在**同一子句**内同时出现 need 实体与答案形状（版本号/上限数字/步骤词/条件词/原因词/定义词），否则记 `coverage_unverified` 并弃权。规则在 `core/select/necessity.mjs#answerShape`。
-- 严格模式诊断：同一真实快照、20 干扰候选，`EVAL_COVERAGE_MODE=strict` 得 decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、12 次注入全部不是机器期望事实。说明机器标签把“同 gap 的事实”当正确答案，不能作为语义必要性金标准；严格模式不是“更好的分数”，而是暴露标签问题。
+- 严格模式诊断：同一真实快照、20 干扰候选，`EVAL_COVERAGE_MODE=strict` 得 decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、32 次注入（22 次命中机器期望事实、10 次选了同 gap 的其他事实）、5,305 tokens。说明机器标签把“同 gap 的事实”当正确答案，不能作为语义必要性金标准；严格模式不是“更好的分数”，而是暴露标签问题。例：R001 问“Agent 的操作步骤是什么？”，机器期望事实 `F4692b33dac` 正文是“用户指出缺口：现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒相关知识的机制”，不含操作步骤；strict 弃权比机器标签更合理。
 - 默认仍为 `inferred`，因为真机 topics 没有显式 `answersGap`，切到 strict 会使绝大多数会话弃权，需先有带覆盖标注的摄取格式或 Tier2 语义判定；这是发布前必须由用户裁决的产品选择，不由实现方擅自切换。
 - 单测：`test/unit/necessity.test.mjs` 新增 3 个 strict 用例；`test/unit/review.test.mjs` 4 个；全量 124 tests。
 - **状态**：strict mode implemented；默认模式与生产启用仍 blocked，直到覆盖标签/人审完成。
