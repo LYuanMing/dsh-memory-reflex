@@ -35,7 +35,13 @@
 - `tests-full-20261127.txt`：64 tests，62 pass，2 skipped，0 fail。
 - `tests-live-20261127.txt`：live 2/2 pass（find+read、context_type 枚举）。
 
-## 5. 复现注意
+## 5. 2026-11-28 门禁补强
+
+- 全量：`tests-full-20261128.txt`，69 tests / 67 pass / 2 skipped / 0 fail。
+- 新增：G08 子 Session 默认禁用与显式 inherit（2 个集成用例）；G07 超时、按 Session 取消、并发（4 个调度用例）。
+- 说明：G08 仍未跑真实 subagent；G07 的过期回收只在单测构造，未做真机延迟/断网。
+
+## 6. 复现注意
 
 - API key 必须从 `~/.openviking/ovcli.conf` 的 JSON 字段读取：`ConvertFrom-Json` 后取 `api_key`；正则匹配 `api_key:\s*` 会失败并导致 401。
 - 运行 CLI 后输出可能延迟，读审计日志前先 `Start-Sleep -Seconds 2`。

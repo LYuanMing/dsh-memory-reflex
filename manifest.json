@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "853d243fda74080545bd3fd9adf53c8fc3682daf53dc2128c0caeab3424c3141",
-      "bytes": 10349
+      "sha256": "3ea451a68913d053538509dc6e38f76808f171261dc678fec7d4af2ebd1f5d50",
+      "bytes": 12028
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "c658ec355603b539c4463f5cfb564a16797ae3de9d0696464237665a763ba3d7",
-      "bytes": 4917
+      "sha256": "ae36cc6daaf733bab708fd332329a76748c0ce5338cf3566bfeeaea258dab82c",
+      "bytes": 5195
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "b16af2e2e0b0ce2abc1cf028f86d866acd85b0c4d6c35149454e50baeb6c74ef",
-      "bytes": 4991
+      "sha256": "47dfb245c9e87f6147930f83b1eb39f343846798239c0341f10f7f0128456861",
+      "bytes": 5464
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -82,7 +82,7 @@
       "G05": "partial",
       "G06": "partial",
       "G07": "partial",
-      "G08": "pending",
+      "G08": "partial",
       "G09": "pass",
       "G10": "partial"
     },
@@ -92,7 +92,7 @@
       "U8",
       "U9"
     ],
-    "capabilitiesImplemented": "7/19 full; 10/19 partial; 2/19 not implemented",
+    "capabilitiesImplemented": "7/19 full; 11/19 partial; 1/19 not implemented",
     "activeMode": "blocked-until-gates",
     "evidence": {
       "probe": {
@@ -116,8 +116,25 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261127.txt",
+        "full": "docs/evidence/tests-full-20261128.txt",
         "live": "docs/evidence/tests-live-20261127.txt"
+      },
+      "childIsolation": {
+        "status": "partial",
+        "default": "disabled",
+        "optIn": "multiAgent.childMode=inherit",
+        "unitTest": "test/integration/app.test.mjs",
+        "liveProbe": "inconclusive: child request observed, agent_disabled not observed"
+      },
+      "asyncRecall": {
+        "status": "partial",
+        "tests": "test/unit/recall.test.mjs",
+        "covered": [
+          "cancel",
+          "cancelSession",
+          "timeout",
+          "concurrency"
+        ]
       }
     }
   },
@@ -133,6 +150,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T16:10:00.000Z",
+  "updatedAt": "2026-11-27T16:05:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

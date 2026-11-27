@@ -19,7 +19,8 @@
 | 工作记忆与压缩恢复 | **部分实现** | `core/state/store.mjs`、app 的 epoch/injectedSeqs | replace 单测；十状态工作记忆、恢复调度未实现 |
 | 反馈与离线自适应 | **未实现** | — | 仅记录审计事件；bandit/离线校准未做 |
 | 状态所有权与持久化 | **部分实现** | `core/state/store.mjs` | 会话内内存态；跨重启恢复未做 |
-| 安全与隔离 | **部分实现** | `core/security/scope.mjs`、`core/log/redact.mjs` | scope 4、redact 2；子 Agent 隔离未实现 |
+| 安全与隔离 | **部分实现** | `core/security/scope.mjs`、`core/log/redact.mjs` | scope 4、redact 2；子 Agent 默认禁用已实现（见下一行） |
+| 多 Agent | **部分实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真实 subagent 运行未测 |
 | Shadow | **已实现** | app shadow 分支、`shadowInjections` | app 集成 + 真机 shadow：只写决策，无真实账本/注入 |
 | 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs` | decisions/failures/injection-ledger；指标聚合未做 |
 
@@ -42,11 +43,11 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-node --test test/                                  # 64 tests, 62 pass, 2 skipped
+node --test test/                                  # 69 tests, 67 pass, 2 skipped
 $env:OPENVIKING_LIVE="1"; node --test test/integration/openviking-live.test.mjs  # 2/2 pass
 ```
 
-证据：`docs/evidence/tests-full-20261127.txt`、`docs/evidence/tests-live-20261127.txt`。
+证据：`docs/evidence/tests-full-20261128.txt`、`docs/evidence/tests-live-20261127.txt`。
 
 ## 真机运行结果
 
@@ -56,7 +57,7 @@ $env:OPENVIKING_LIVE="1"; node --test test/integration/openviking-live.test.mjs 
 
 ## 已知偏差与未完成项
 
-1. **G08 子 Agent 隔离未实现**：多 Agent 场景下不得声称隔离成立。
+1. **G08 子 Agent 隔离只到“默认禁用”**：无显式交接、无授权继承验证。headless subagent 探针确实产生了 child request，但未观测到本插件的 `agent_disabled` 事件，无法证明子 Agent 走了禁用分支；多 Agent 场景仍不得声称完全隔离。
 2. **工作记忆十状态、反馈/离线自适应未实现**：当前只有会话内状态与审计记录。
 3. **持久化未实现**：DSH 重启后 need/账本/图缓存丢失；设计允许，但需在报告中声明。
 4. **100 任务回归集与 A–F 消融未执行**：`docs/evaluation-report.md` 仍为 pending。

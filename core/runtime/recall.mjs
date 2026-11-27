@@ -40,16 +40,28 @@ export class RecallScheduler {
     const promise = (async () => {
       await this.global.acquire();
       await sessionSem.acquire();
+      let timer = null;
+      let timedOut = false;
       try {
         if (controller.signal.aborted) return { ok: false, cancelled: true };
-        const result = await this.router.recall({
-          query: buildQuery(need),
-          sessionId: state.sessionId,
-          needId: need.id,
-          sync: false,
-          timeoutMs: this.config.openviking.timeoutMs,
-          signal: controller.signal
+        const timeout = new Promise((_, reject) => {
+          timer = setTimeout(() => {
+            timedOut = true;
+            controller.abort(new Error("timeout"));
+            reject(new Error("recall timeout"));
+          }, this.config.openviking.timeoutMs);
         });
+        const result = await Promise.race([
+          this.router.recall({
+            query: buildQuery(need),
+            sessionId: state.sessionId,
+            needId: need.id,
+            sync: false,
+            timeoutMs: this.config.openviking.timeoutMs,
+            signal: controller.signal
+          }),
+          timeout
+        ]);
         if (controller.signal.aborted) {
           this.logger?.("recall_cancelled", { task: taskId, need: need.id });
           return { ok: false, cancelled: true };
@@ -60,6 +72,10 @@ export class RecallScheduler {
         this.logger?.("recall_ready", { task: taskId, need: need.id, route: result.route, facts: facts.length, errors: result.errors.length, mode });
         return { ok: true, facts, result };
       } catch (error) {
+        if (timedOut) {
+          this.logger?.("recall_timeout", { task: taskId, need: need.id, timeoutMs: this.config.openviking.timeoutMs });
+          return { ok: false, timeout: true };
+        }
         if (controller.signal.aborted) {
           this.logger?.("recall_cancelled", { task: taskId, need: need.id });
           return { ok: false, cancelled: true };
@@ -67,16 +83,24 @@ export class RecallScheduler {
         this.logger?.("recall_failed", { task: taskId, need: need.id, error: String(error?.message ?? error) });
         return { ok: false, error };
       } finally {
+        if (timer) clearTimeout(timer);
         sessionSem.release();
         this.global.release();
         if (this.tasks.get(taskId)?.controller === controller) this.tasks.delete(taskId);
       }
     })();
-    this.tasks.set(taskId, { needId: need.id, promise, controller });
+    this.tasks.set(taskId, { needId: need.id, sessionId: state.sessionId, promise, controller });
     return { taskId, promise };
   }
   async drain() {
     await Promise.allSettled([...this.tasks.values()].map((t) => t.promise));
+  }
+  cancelSession(sessionId) {
+    for (const [taskId, task] of this.tasks) {
+      if (task.sessionId !== sessionId) continue;
+      task.controller?.abort(new Error("cancelled"));
+      this.tasks.delete(taskId);
+    }
   }
   cancelAll() {
     for (const task of this.tasks.values()) task.controller?.abort(new Error("cancelled"));

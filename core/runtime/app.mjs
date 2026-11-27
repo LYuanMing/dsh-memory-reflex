@@ -29,6 +29,15 @@ function contentText(message) {
   return message.content.map((p) => (typeof p?.text === "string" ? p.text : "")).join("\n");
 }
 
+function childSessionInfo(agent) {
+  const header = agent?.session?.header ?? agent?.session?.meta ?? {};
+  const depth = Number(header?.delegationDepth ?? 0);
+  if (header?.origin === "subagent" || (Number.isSafeInteger(depth) && depth > 0)) {
+    return { child: true, reason: header?.origin === "subagent" ? "origin:subagent" : "delegationDepth:" + depth };
+  }
+  return { child: false, reason: null };
+}
+
 export class MemoryReflexApp {
   constructor(ctx, userConfig = {}, deps = {}) {
     this.ctx = ctx;
@@ -162,13 +171,37 @@ export class MemoryReflexApp {
   async onAgentCreated(agent, source) {
     const state = this.store.ensure(agent?.id ?? "unknown");
     state.sessionId = agent?.id ?? state.sessionId;
+    const child = childSessionInfo(agent);
+    if (child.child && this.config.multiAgent.childMode === "disabled") {
+      state.disabled = true;
+      state.disabledReason = "child_session:" + child.reason;
+      this.loggers.decisions.write("agent_disabled", {
+        agentId: state.agentId, source: source ?? null, mode: this.mode,
+        reason: state.disabledReason, childMode: this.config.multiAgent.childMode
+      });
+      return;
+    }
     this.probeContextWindow(agent);
-    this.loggers.decisions.write("agent_created", { agentId: state.agentId, source: source ?? null, mode: this.mode });
+    this.loggers.decisions.write("agent_created", {
+      agentId: state.agentId, source: source ?? null, mode: this.mode,
+      child: child.child, childReason: child.reason, childMode: this.config.multiAgent.childMode
+    });
   }
   async onPreStep(payload, decision) {
     if (decision.kind !== "enter") return decision;
     const state = this.store.ensure(payload.agent?.id ?? "unknown");
     state.sessionId = state.sessionId ?? payload.agent?.id;
+    if (state.disabled) return decision;
+    const child = childSessionInfo(payload.agent);
+    if (child.child && this.config.multiAgent.childMode === "disabled") {
+      state.disabled = true;
+      state.disabledReason = "child_session:" + child.reason;
+      this.loggers.decisions.write("agent_disabled", {
+        agentId: state.agentId, source: "pre-step", mode: this.mode,
+        reason: state.disabledReason, childMode: this.config.multiAgent.childMode
+      });
+      return decision;
+    }
     this.probeContextWindow(payload.agent);
     if (payload.turn !== state.turn) {
       state.turn = payload.turn;
@@ -265,6 +298,7 @@ export class MemoryReflexApp {
   }
   async onToolStart(exec) {
     const state = this.store.get(exec.agent?.id ?? "unknown") ?? this.store.ensure(exec.agent?.id ?? "unknown");
+    if (state.disabled) return;
     const args = typeof exec.arguments === "string" ? exec.arguments : JSON.stringify(exec.arguments ?? {});
     const repeated = state.execHistory.some((h) => h.name === exec.name && h.args === args);
     state.execHistory.push({ name: exec.name, args, at: Date.now() });
@@ -280,7 +314,7 @@ export class MemoryReflexApp {
   }
   async onToolResult(exec, result) {
     const state = this.store.get(exec.agent?.id ?? "unknown");
-    if (!state || this.mode === "off") return;
+    if (!state || state.disabled || this.mode === "off") return;
     const text = Array.isArray(result?.content) ? result.content.map((c) => c?.text ?? "").join("\n") : String(result?.value ?? "");
     const stimulus = {
       type: "tool-result", text: text.slice(0, 800), tool: exec.name,
@@ -306,7 +340,7 @@ export class MemoryReflexApp {
   }
   onPostExecute(exec, result) {
     const state = this.store.get(exec.agent?.id ?? "unknown");
-    if (!state || this.mode === "off") return;
+    if (!state || state.disabled || this.mode === "off") return;
     const view = this.view(state, this.mode);
     for (const need of view.needs.values()) {
       if (need.status !== "open") continue;
@@ -316,14 +350,14 @@ export class MemoryReflexApp {
   }
   onTurnStopping(agent, turn) {
     const state = this.store.get(agent?.id ?? "unknown");
-    if (!state) return;
+    if (!state || state.disabled) return;
     this.loggers.decisions.write("turn_stopping", { sessionId: state.sessionId, turn, needs: state.needs.size, candidates: state.candidates.size, injectedTokens: this.ledger.totalTokens(state.sessionId) });
     for (const expired of this.transactions.expire(state.step + 1)) this.controller.onExpired(expired, state);
     state.turnNewNeeds = 0;
   }
   onSessionEvent(session, event) {
     const state = this.store.get(session?.id ?? session?.sessionId ?? "unknown") ?? this.store.get(session?.agentId ?? "");
-    if (!state) return;
+    if (!state || state.disabled) return;
     if (event?.type === "user/message") {
       const message = event.data ?? {};
       if (event.surfaceOp === "append" && message.id) {
@@ -352,7 +386,7 @@ export class MemoryReflexApp {
   async onDisposed(agent) {
     const id = agent?.id ?? "unknown";
     this.disposed.add(id);
-    this.recall.cancelAll();
+    this.recall.cancelSession(id);
     for (const txn of this.transactions.pending()) this.controller.onExpired(txn, this.store.get(id) ?? { sessionId: txn.sessionId });
     this.store.dispose(id);
     this.graphs.delete(id);

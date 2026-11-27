@@ -22,6 +22,8 @@ export class AgentState {
     this.tier2CallsThisSession = 0;
     this.extractionsThisTurn = 0;
     this.shadow = [];
+    this.disabled = false;
+    this.disabledReason = null;
     this.createdAt = Date.now();
   }
   nextId(prefix) {

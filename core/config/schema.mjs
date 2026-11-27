@@ -88,6 +88,12 @@ export const DEFAULT_CONFIG = Object.freeze({
     maxFactsPerBlock: 8,
     includeDisclaimer: true
   },
+  multiAgent: {
+    // A DSH subagent child has its own Session (header.origin/delegationDepth).
+    // Default deny prevents a child from inheriting this plugin's injection
+    // authority; "inherit" is an explicit opt-in for controlled experiments.
+    childMode: "disabled" // disabled | inherit
+  },
   isolation: {
     strict: true,
     validateEveryRead: true,
@@ -166,6 +172,9 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isFinite(cfg.openviking.timeoutMs) || cfg.openviking.timeoutMs < 100) {
     throw new ConfigError("openviking.timeoutMs must be >= 100", { value: cfg.openviking.timeoutMs });
+  }
+  if (!["disabled", "inherit"].includes(cfg.multiAgent.childMode)) {
+    throw new ConfigError("multiAgent.childMode must be disabled|inherit", { value: cfg.multiAgent.childMode });
   }
   if (cfg.retrieval.allowGlobalOverfetch && cfg.isolation?.strict) {
     throw new ConfigError("retrieval.allowGlobalOverfetch=true contradicts isolation.strict=true; choose one", {});

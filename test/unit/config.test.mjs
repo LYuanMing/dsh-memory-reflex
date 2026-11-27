@@ -22,6 +22,11 @@ test("global overfetch requires non-strict isolation", () => {
   assert.doesNotThrow(() => normalizeConfig({ scope: { project: "x" }, retrieval: { allowGlobalOverfetch: true }, isolation: { strict: false } }));
 });
 
+test("multiAgent.childMode is validated", () => {
+  assert.doesNotThrow(() => normalizeConfig({ scope: { project: "x" }, multiAgent: { childMode: "inherit" } }));
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, multiAgent: { childMode: "open" } }), /childMode/);
+});
+
 test("scope parts disagreeing with uri fail", () => {
   assert.throws(() => normalizeConfig({ scope: { scopeUri: "viking://user/admin/memories/topics/a/", project: "b" } }), /disagrees/);
 });

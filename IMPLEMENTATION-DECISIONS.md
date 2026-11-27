@@ -91,7 +91,7 @@
   - 超时未确认（默认 2 个 step 或会话结束）→ 标 `unconfirmed` 并释放预算，不当作已注入。
 - **实现落点**：`core/inject/transaction.mjs`、`core/inject/ledger.mjs`。
 - **验收**：注入后立即取消 → 账本 0、去重 0、预算回到注入前；正常落盘 → 恰好 1 条且只记一次；重复 pre-step 重试不得二次记账。
-- **状态**：accepted / 待实现。
+- **状态**：implemented（`core/inject/transaction.mjs`、`controller.mjs`；`test/unit/transaction.test.mjs`、`test/integration/app.test.mjs`）。
 
 ## D-007 版本与文档策略
 
@@ -124,3 +124,19 @@
 10. **合成消息过滤**：`runtime-context`、`skill-catalog`、`plugin:reflex-probe` 均不是 user/tool kind，符合官方 0.5.42 的合成消息排除规则；本插件注入必须使用 `plugin:dsh-memory-reflex`。
 
 - **状态**：observed（真机）；实现与测试按此执行。
+
+## D-010 子 Agent 隔离策略（2026-11-28）
+
+- **识别**：`agent.session.header.origin === 'subagent'` 或 `delegationDepth > 0` 视为子 Agent。
+- **默认**：`multiAgent.childMode = 'disabled'`。子 Agent 的 `agent/created` 或首个 `agent/pre-step` 命中即置 `state.disabled`，此后所有注入、预取、Need 检测、session 事件处理直接返回；显式 `inherit` 才允许继续。
+- **真机探针**：headless + mock LLM 调 `subagent` 产生了一个 child model request，但审计中没有观测到本插件的 `agent_disabled` 事件；无法证明子 Agent 实际加载了本插件或走了禁用分支。
+- **裁决**：保留默认 disabled 作为 fail-safe；G08 记为 partial，不声称多 Agent 隔离已通过。需要单独的父子 Session 探针（或在子 Agent 内记录 apply 标记）才能把 G08 升为 pass。
+- **代码**：`core/runtime/app.mjs` `childSessionInfo`；`test/integration/app.test.mjs` 2 个用例（default/inherit）。
+- **状态**：partial / 待真机确认。
+
+## D-011 异步召回超时与按 Session 取消（2026-11-28）
+
+- 调度器在获取并发槽后启动 `openviking.timeoutMs` 计时；超时即 abort 并返回 `{timeout:true}`，不调用 `onReady`。
+- `cancelSession(sessionId)` 只取消该 Session 的任务；`agent/disposed` 使用它，避免一个 Agent 卸载时误杀其他 Agent 的在途召回。
+- 证据：`test/unit/recall.test.mjs` 4 用例（cancel / timeout / cancelSession / concurrency）。
+- **状态**：implemented；真机超时/断网未复测。

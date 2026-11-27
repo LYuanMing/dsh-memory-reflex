@@ -26,6 +26,36 @@ test("cancellation aborts in-flight recall and never calls onReady", async () =>
   release?.();
 });
 
+test("async recall times out without calling onReady", async () => {
+  const config = makeConfig({ openviking: { timeoutMs: 100 } });
+  const router = {
+    recall: ({ signal }) => new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(new Error("aborted")));
+    })
+  };
+  const s = new RecallScheduler({ config, router });
+  let ready = 0;
+  const out = await s.schedule({ state: state("s-timeout"), need: need("n-timeout"), mode: "active", onReady: () => ready++ }).promise;
+  assert.equal(out.timeout, true);
+  assert.equal(ready, 0);
+});
+
+test("cancelSession only cancels matching sessions", async () => {
+  const config = makeConfig();
+  const router = {
+    recall: ({ signal }) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => resolve({ documents: [], route: "B", errors: [], degraded: true }), 30);
+      signal.addEventListener("abort", () => { clearTimeout(timer); reject(new Error("aborted")); });
+    })
+  };
+  const s = new RecallScheduler({ config, router });
+  const s1 = s.schedule({ state: state("s-cancel-1"), need: need("n1"), mode: "active" });
+  const s2 = s.schedule({ state: state("s-cancel-2"), need: need("n2"), mode: "active" });
+  s.cancelSession("s-cancel-1");
+  const [o1, o2] = await Promise.all([s1.promise, s2.promise]);
+  assert.equal(o1.cancelled, true);
+  assert.equal(o2.ok, true);
+});
 test("global concurrency is respected", async () => {
   const config = makeConfig();
   let active = 0;

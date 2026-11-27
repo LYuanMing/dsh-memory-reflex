@@ -7,7 +7,7 @@
 
 | 项 | 值 |
 |---|---|
-| 采集时间 | 2026-11-27T23:55:00+08:00 |
+| 采集时间 | 2026-11-28T00:05:00+08:00 |
 | DSH | 0.2.2-rc.3 |
 | Cordis | 4.1.0 |
 | Node | v26.13.0 |
@@ -26,8 +26,8 @@
 | G04 | 项目限定检索 A 或 B 可用 | **pass** | `test/integration/openviking-live.test.mjs` 2/2；`docs/evidence/tests-live-20261127.txt` | 真实 find+target_uri、read、scope 前缀校验通过；list 端点不存在（U1 负结果） |
 | G05 | surface replace / 注入 seq / 压缩恢复可观测 | **partial** | `test/integration/app.test.mjs` replace 用例；D-009 | append 与 seq 已真机观测；真实压缩 replace 未触发，仅单测构造 |
 | G06 | tokenMeter 或字符估算 + usage 可读 | **partial** | `probeContextWindow` 记录 `contextWindow=131072`；`core/tokens/estimate.mjs` 单测 | 预算比例可用；未验证模型 usage 与估算偏差，`contextPressure` 文档声明不是计费/gating 输入 |
-| G07 | 异步调度五项行为 | **partial** | `test/unit/recall.test.mjs` 2 用例；并发上限 4/2；`cancelAll` | cancel 与并发通过；超时、迟到结果丢弃、过期回收未独立真机测试 |
-| G08 | 父子 Session 关联与授权继承 | **pending** | — | 子 Agent 禁用/继承策略未实现；多 Agent 场景不得视为安全 |
+| G07 | 异步调度五项行为 | **partial** | `test/unit/recall.test.mjs` 4 用例；并发上限 4/2；`cancelSession`/超时/迟到 | cancel、超时、按 Session 取消、并发通过；过期回收与真机超时未独立验证 |
+| G08 | 父子 Session 关联与授权继承 | **partial** | `core/runtime/app.mjs` `childSessionInfo`；`test/integration/app.test.mjs` 2 用例 | 通过 `header.origin='subagent'` 或 `delegationDepth>0` 识别子 Session，默认 `childMode=disabled`，显式 `inherit` 才放行；headless subagent 探针产生了 child request，但未观测到 `agent_disabled`，根因未定，不作为通过证据 |
 | G09 | 语义模型适配器契约或明确关闭 | **pass** | `core/select/semantic.mjs`；`test/unit/semantic.test.mjs` 3/3；默认 `tier2.enabled=false` | 未启用时不发请求；启用时超时/畸形 JSON fail-open unknown |
 | G10 | 安全与回滚 | **partial** | `test/integration/app.test.mjs` off/dispose；`test/unit/scope.test.mjs` 4/4；redact 测试 | off 模式无副作用、dispose 取消任务；真实“禁用后不新增、不撤销历史”未跑；子 Agent 隔离未闭合 |
 
@@ -49,7 +49,7 @@
 ## 判定规则
 
 G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声明的降级模式并记录。
-当前：G02/G04/G09 通过；G01/G03/G05/G06/G07/G10 部分；G08 未实现。**生产 active 不放行**；真机 active 仅用于隔离探针。
+当前：G02/G04/G09 通过；G01/G03/G05/G06/G07/G08/G10 部分。**生产 active 不放行**；真机 active 仅用于隔离探针。
 
 ## 运行时修正
 

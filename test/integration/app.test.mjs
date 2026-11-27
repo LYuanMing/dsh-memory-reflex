@@ -115,6 +115,33 @@ test("a disposed agent releases pending reservations and state", async () => {
   assert.equal(app.store.get("session-dispose"), null);
 });
 
+test("subagent child is disabled by default and never injects", async () => {
+  const app = makeApp();
+  const child = { id: "session-child", session: { header: { origin: "subagent", parentSession: "session-parent", delegationDepth: 1 } } };
+  await app.onAgentCreated(child, "startup");
+  const state = app.store.get("session-child");
+  assert.equal(state.disabled, true);
+  assert.match(state.disabledReason, /origin:subagent/);
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent: child, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 1);
+  assert.equal(state.needs.size, 0);
+  await app.onToolStart({ agent: child, name: "pwsh", arguments: JSON.stringify({ command: "flash firmware" }) });
+  assert.equal(state.needs.size, 0);
+  assert.equal(app.ledger.records.length, 0);
+});
+
+test("subagent child can be explicitly allowed with multiAgent.childMode=inherit", async () => {
+  const app = makeApp({ multiAgent: { childMode: "inherit" } });
+  const child = { id: "session-child-inherit", session: { header: { delegationDepth: 1 } } };
+  await app.onAgentCreated(child, "startup");
+  const state = app.store.get("session-child-inherit");
+  assert.equal(state.disabled, false);
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent: child, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 2);
+});
+
 test("tokenMeter context window is read from the agent session", async () => {
   const ctx = { get: (name) => name === "tokenMeter" ? { contextPressure: () => ({ pressureTokens: 1000, projectedTokens: 1200, contextWindow: 64000 }) } : null };
   const app = new MemoryReflexApp(ctx, makeConfig(), { router: fakeRouter() });
