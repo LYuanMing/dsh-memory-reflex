@@ -63,9 +63,11 @@
 | 支持证据缺失 | 保留组、risk +0.1、块内标注“证据不完整” | `test/unit/format.test.mjs`、`core/select/pipeline.mjs` |
 | 持久化重启 | persisted 后原子快照；新进程 `state_restored`，116 facts/1 injection/1 ledger | `docs/evidence/G10-persistence-restart.txt`；session `session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e` |
 | 离线策略校准 | 486 组网格、60/20/20 三分；验证 0.95/0.80，测试 1.00/0.90（20 任务，机器标签） | `eval/policy-v1.json`、`eval/results/policy-calibration.*`、`test/unit/policy.test.mjs` |
-| 测试总数 | 106 tests / 106 pass / 0 skipped（含 live 2） | `docs/evidence/tests-full-20261128k.txt` |
+| 认知上下文投影 | 12 字段全部来自事件/工具/tokenMeter/自身状态；每步审计摘要；快照恢复 | `core/need/context.mjs`、`test/unit/context.test.mjs` 4、D-018 |
+| 检索后路径复核 | 发现阶段丢弃越界项；readTopic 对越界 URI 拒绝读取；global 需显式授权且结果再过滤 | `core/retrieval/router.mjs`、`test/unit/security.test.mjs` 3 |
+| 测试总数 | 113 tests / 113 pass / 0 skipped（含 live 2） | `docs/evidence/tests-full-20261128l.txt` |
 
-这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **16/19 full、3/19 partial**（认知状态深度、反馈人审闭环、身份/ACL 隔离），0 项未实现。生产 active 仍须单独执行发布检查，不由本报告自动放行。
+这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **18/19 full、1/19 partial**（反馈的人审闭环），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。生产 active 仍须单独执行发布检查，不由本报告自动放行。
 
 ## 判定规则
 

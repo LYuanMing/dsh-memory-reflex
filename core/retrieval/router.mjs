@@ -1,5 +1,5 @@
 import { RetrievalError } from "../errors.mjs";
-import { assertWithinScope, isWithinScope } from "../security/scope.mjs";
+import { isWithinScope } from "../security/scope.mjs";
 import { parseTopicList, parseTopicsDocument } from "../facts/parser.mjs";
 import { OpenVikingClient } from "./client.mjs";
 import { sha1 } from "../util/hash.mjs";
@@ -52,7 +52,7 @@ export class RetrievalRouter {
   }
   async readTopic(item, { timeoutMs, signal } = {}) {
     if (!this.config.isolation.validateEveryRead) return null;
-    this.validate(item.uri);
+    if (!this.validate(item.uri)) throw new RetrievalError("refusing to read outside scope");
     const payload = await this.client.read(item.uri, { timeoutMs, signal });
     const text = textOf(payload);
     const docRevision = payload?.docRevision ?? payload?.data?.docRevision ?? payload?.revision ?? payload?.data?.revision ?? sha1(text);

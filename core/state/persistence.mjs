@@ -31,6 +31,13 @@ export class SessionPersistence {
       sessionId: state.sessionId,
       savedAt: new Date(now).toISOString(),
       epoch: state.epoch,
+      taskSummary: state.taskSummary ?? "",
+      recentTools: (state.recentTools ?? []).slice(-3),
+      lastError: state.lastError ?? null,
+      entities: [...(state.entities ?? [])],
+      knownTopicUris: [...(state.knownTopicUris ?? [])],
+      pressureTokens: state.pressureTokens ?? null,
+      pressureRatio: state.pressureRatio ?? null,
       facts,
       injections,
       injectedSeqs: [...state.injectedSeqs.entries()],
@@ -58,6 +65,13 @@ export class SessionPersistence {
   restore(state, snapshot, ledger = null) {
     if (!snapshot) return false;
     state.epoch = Number(snapshot.epoch ?? 0);
+    state.taskSummary = snapshot.taskSummary ?? "";
+    state.recentTools = Array.isArray(snapshot.recentTools) ? snapshot.recentTools.slice(-3) : [];
+    state.lastError = snapshot.lastError ?? null;
+    state.entities = new Set(Array.isArray(snapshot.entities) ? snapshot.entities : []);
+    state.knownTopicUris = new Set(Array.isArray(snapshot.knownTopicUris) ? snapshot.knownTopicUris : []);
+    state.pressureTokens = snapshot.pressureTokens ?? null;
+    state.pressureRatio = snapshot.pressureRatio ?? null;
     for (const f of snapshot.facts ?? []) if (f?.id) state.facts.set(f.id, f);
     for (const r of snapshot.injections ?? []) if (r?.id) state.injections.set(r.id, r);
     for (const [id, seq] of snapshot.injectedSeqs ?? []) state.injectedSeqs.set(id, seq);

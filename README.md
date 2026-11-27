@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍需发布检查**。G01–G10 均有通过证据；能力报告中仍有部分能力按产出物/人审口径标注 partial。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍需发布检查**。G01–G10 均有通过证据；19 项能力 18 项 full、1 项 partial（反馈人审闭环）。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 
@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 104 tests + 2 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 106 tests（含 live 2）
+node --test test/                 # 111 tests + 2 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 113 tests（含 live 2）
 ```
 
 G03 的 `test/contract/official-compat.test.mjs` 直接 import 官方 `@openviking/dsh-memory-plugin@0.5.42` 的 `capture.mjs`：默认找 `../_work/g03/node_modules/@openviking/dsh-memory-plugin`，也可用 `OPENVIKING_OFFICIAL_PLUGIN` 指向安装目录；找不到时该文件 2 个用例跳过。
@@ -128,7 +128,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 子 Agent 默认禁用（G08 真机已验证）；显式 `multiAgent.childMode=inherit` 时才继承，继承后的越权边界仍需按具体部署审核。
 - 已完成合成 100 任务（0.99）与真实快照 100 任务（0.91/0.84）离线评测，以及 A–F 离线对照；标签均为机器生成，不是 Task Success。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
-- 工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展与离线策略校准（`eval/policy-v1.json`）已实现；SIGKILL 时点重放、人审评测与 Shadow 质量抽样仍未完成。
+- 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展与离线策略校准（`eval/policy-v1.json`）已实现；SIGKILL 时点重放、人审评测与 Shadow 质量抽样仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 
 ## 安全

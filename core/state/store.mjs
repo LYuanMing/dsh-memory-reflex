@@ -17,6 +17,14 @@ export class AgentState {
     this.injectedSeqs = new Map();
     this.shadowInjections = new Map();
     this.execHistory = [];
+    this.taskSummary = "";
+    this.taskSummaryTurn = 0;
+    this.recentTools = [];
+    this.lastError = null;
+    this.entities = new Set();
+    this.knownTopicUris = new Set();
+    this.pressureTokens = null;
+    this.pressureRatio = null;
     this.usage = {
       inputTokens: 0, outputTokens: 0, totalTokens: 0,
       cacheReadTokens: 0, cacheWriteTokens: 0, reasoningTokens: 0,

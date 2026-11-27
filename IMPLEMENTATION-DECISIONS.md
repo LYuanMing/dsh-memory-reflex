@@ -195,3 +195,18 @@
 - `closure.complete=false` 不拒绝整组，但 risk 加 0.1，并在注入块标注“证据不完整”；这是 §10.4 规则 2，不是放宽必要性门。
 - 策略校准只用离线网格；`seedCap` 不写入 policy（policy 只应用四项权重与 budgets），所以校准固定 seedCap=1。
 - **状态**：graph expansion implemented；incomplete-evidence implemented；policy-v1 implemented（离线）。证据：`test/integration/app.test.mjs`、`test/unit/format.test.mjs`、`eval/policy-v1.json`、`eval/results/policy-calibration.*`。
+
+## D-018 认知上下文只做可观测状态投影（2026-11-28）
+
+- 依据 v3.1 §5.1：CognitiveContext 的 agentId/sessionId/contextEpoch/step/project/taskSummary/recentTools/lastError/entities/openNeeds/injectedFacts/pressureRatio/knownTopicUris 全部来自宿主事件、工具参数/结果、tokenMeter 与插件自身状态；不读取“模型内心状态”。
+- `taskSummary` 是本 turn 首条真实 user 消息的截断（200 字符），不是语义目标抽取；同一 turn 不覆盖，新 turn 重取。假设/开放问题没有被建模成字段，因为运行时没有可靠观测源。
+- `recentTools` 只留最近 3 条 `{name,argsDigest,ok}`；`argsDigest` 是 sha1(arguments JSON) 前 8 位，不保存完整参数。
+- `lastError` 只在工具结果 isError 或文本命中 error/failed/exception/denied/timeout/ENOENT/EACCES 时写入，截断 200 字符。
+- `entities` 由用户文本/工具参数的正则抽取组成，上限 32；`knownTopicUris` 只从真实 recall 返回的 topic items 记录，上限 32。
+- `pressureRatio` 只在 tokenMeter 提供 pressureTokens 与 contextWindow 时计算；缺失即 null，不猜。只用于可观测与后续策略，不作计费。
+- `openNeeds` 只含 status=open；`injectedFacts` 排除 compacted 注入。
+- 每个 pre-step 写一条 `cognitive_context` 审计（摘要形式，实体只留前 12），不改 DSH decision，不额外注入。
+- 快照持久化上述字段；恢复时重建 Set，保证重启后上下文不丢。
+- 单测：`test/unit/context.test.mjs` 4；app 集成 21 不变。
+- **状态**：implemented（认知状态投影）；不声称任务目标理解或假设推理。
+

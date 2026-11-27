@@ -21,6 +21,7 @@ import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
 import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
+import { cognitiveContext, noteToolResult, noteToolStart, noteUserText, rememberTopicUris, summarizeContext } from "../need/context.mjs";
 
 export function isRealUserMessage(message) {
   return message?.role === "user" && message?.source?.kind === "user";
@@ -252,6 +253,7 @@ export class MemoryReflexApp {
       needId: need.id, sync, route: result.route, items: result.items.length,
       documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors
     });
+    rememberTopicUris(state, result.items);
     const facts = [];
     for (const doc of result.documents) facts.push(...doc.parsed.facts);
     this.indexFacts(view, facts);
@@ -280,6 +282,7 @@ export class MemoryReflexApp {
             documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors
           });
         }
+        rememberTopicUris(state, result?.items);
         this.indexFacts(view, facts);
         const existing = view.candidates.get(need.id)?.facts ?? [];
         mergeFacts(existing, facts, { max: this.config.limits.maxCandidates });
@@ -343,7 +346,13 @@ export class MemoryReflexApp {
       });
       return decision;
     }
-    this.probeContextWindow(payload.agent);
+    const pressure = this.probeContextWindow(payload.agent);
+    if (pressure && Number.isFinite(pressure.pressureTokens)) {
+      state.pressureTokens = pressure.pressureTokens;
+      if (Number.isFinite(pressure.contextWindow) && pressure.contextWindow > 0) {
+        state.pressureRatio = pressure.pressureTokens / pressure.contextWindow;
+      }
+    }
     if (payload.turn !== state.turn) {
       state.turn = payload.turn;
       state.turnNewNeeds = 0;
@@ -358,6 +367,7 @@ export class MemoryReflexApp {
     for (const expired of this.transactions.expire(payload.step)) this.controller.onExpired(expired, state);
     const stimuli = (payload.messages ?? []).filter(isRealUserMessage).map((m) => {
       const text = contentText(m);
+      noteUserText(state, text, payload.step);
       return { type: "user-message", text, entities: extractEntities(text), confidence: 0.7 };
     });
     const syncNeeds = [];
@@ -375,6 +385,10 @@ export class MemoryReflexApp {
     }
     trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
     const open = [...view.needs.values()].filter((n) => n.status === "open");
+    this.loggers.decisions.write("cognitive_context", summarizeContext(cognitiveContext(state, {
+      project: this.config.scope.project,
+      contextWindow: this.budget.contextWindow
+    })));
     const anyCandidates = open.some((n) => this.candidatesFor(view, n.id, state.step).length > 0);
     if (!anyCandidates && syncNeeds.length && this.config.retrieval.route !== "abstain") {
       const need = syncNeeds[0];
@@ -449,6 +463,7 @@ export class MemoryReflexApp {
     const state = this.store.get(exec.agent?.id ?? "unknown") ?? this.store.ensure(exec.agent?.id ?? "unknown");
     if (state.disabled) return;
     const args = typeof exec.arguments === "string" ? exec.arguments : JSON.stringify(exec.arguments ?? {});
+    noteToolStart(state, exec);
     const repeated = state.execHistory.some((h) => h.name === exec.name && h.args === args);
     state.execHistory.push({ name: exec.name, args, at: Date.now() });
     if (state.execHistory.length > 20) state.execHistory.shift();
@@ -466,6 +481,7 @@ export class MemoryReflexApp {
     const state = this.store.get(exec.agent?.id ?? "unknown");
     if (!state || state.disabled || this.mode === "off") return;
     const text = Array.isArray(result?.content) ? result.content.map((c) => c?.text ?? "").join("\n") : String(result?.value ?? "");
+    noteToolResult(state, result, text);
     const stimulus = {
       type: "tool-result", text: text.slice(0, 800), tool: exec.name,
       isError: Boolean(result?.isError) || /error|failed|exception|denied|timeout|ENOENT|EACCES/i.test(text),

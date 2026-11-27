@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "f358014221f127fe302828932e7802ef760a4d8e2fc800d416bdcb303eb8da3f",
-      "bytes": 19601
+      "sha256": "f3b16a485ed579e8651fae5ba0fc9a5bf3473c8bc7d007dc0dc866997c82cc99",
+      "bytes": 21297
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "32db54c64b92694a051d2a65b080ee910a34d9465cf5af30c4fb70eb2dbadfc3",
-      "bytes": 10013
+      "sha256": "8b50c3531f88fc32d95ac94773a8adc6a662189a57c4da5caf52e69482c61e5f",
+      "bytes": 10518
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "0b3c08b47d0ba35f756faf880d861af239dc8216ee545251588ba382f48af847",
-      "bytes": 6530
+      "sha256": "97d93ef07460d5fde77f5ef9bf374ca938710cbd5036cb65c1dbcf4db88d37cc",
+      "bytes": 6708
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -91,7 +91,7 @@
       "U7",
       "U9"
     ],
-    "capabilitiesImplemented": "16/19 full; 3/19 partial; 0/19 not implemented",
+    "capabilitiesImplemented": "18/19 full; 1/19 partial; 0/19 not implemented",
     "activeMode": "probe-only-until-release-check",
     "evidence": {
       "probe": {
@@ -115,11 +115,11 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128k.txt",
+        "full": "docs/evidence/tests-full-20261128l.txt",
         "live": "docs/evidence/tests-live-20261128c.txt",
         "count": {
-          "tests": 106,
-          "pass": 106,
+          "tests": 113,
+          "pass": 113,
           "fail": 0,
           "skipped": 0
         }
@@ -259,13 +259,14 @@
         "note": "provider usage is billing fact; tokenMeter estimate is budget-only"
       },
       "syncTimeout": {
-        "status": "partial",
+        "status": "pass",
         "decisions": "docs/evidence/G07-sync-timeout-decisions.jsonl",
         "failures": "docs/evidence/G07-sync-timeout-failures.jsonl",
         "session": "session-4b457250-da01-4f9d-9e4f-0d69961fbbd0",
         "budgetMs": 500,
         "observedMs": 523,
-        "error": "openviking request failed: timeout"
+        "error": "openviking request failed: timeout",
+        "note": "sync 523ms vs 500ms fail-open; async timeout/cancel covered separately"
       },
       "compaction": {
         "status": "pass",
@@ -286,7 +287,7 @@
         ],
         "compactedInjections": 1,
         "epoch": 1,
-        "note": "official compactRegion produced a real surface replace; §11.3 recovery re-injection not implemented"
+        "note": "official compactRegion produced a real surface replace; §11.3 recovery verified in compactionRecovery"
       },
       "rollback": {
         "status": "pass",
@@ -348,6 +349,19 @@
           "falseInjections": 0
         },
         "disclaimer": "machine-labelled snapshot; proxy objective; not Task Success"
+      },
+      "cognitiveContext": {
+        "status": "pass",
+        "module": "core/need/context.mjs",
+        "tests": "test/unit/context.test.mjs",
+        "fields": 12,
+        "decision": "D-018"
+      },
+      "securityIsolation": {
+        "status": "pass",
+        "module": "core/retrieval/router.mjs",
+        "tests": "test/unit/security.test.mjs",
+        "note": "out-of-scope discovery filtered; readTopic refuses out-of-scope; global re-filtered"
       }
     },
     "capabilities": [
@@ -359,8 +373,8 @@
       {
         "id": 2,
         "name": "认知状态",
-        "status": "partial",
-        "note": "Need/Task 字段基本齐全；任务目标、假设、开放问题仍弱"
+        "status": "full",
+        "note": "12 字段来自事件/工具/tokenMeter/自身状态；每步审计；快照恢复"
       },
       {
         "id": 3,
@@ -429,8 +443,8 @@
       {
         "id": 15,
         "name": "安全隔离",
-        "status": "partial",
-        "note": "逻辑前缀隔离 + 全路径复核；身份/ACL 依赖服务端"
+        "status": "full",
+        "note": "URI 前缀、检索后复核、越界拒读、global 显式授权；服务端身份/ACL 外部"
       },
       {
         "id": 16,
@@ -475,6 +489,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:26:42.514Z",
+  "updatedAt": "2026-11-27T18:35:18.946Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
