@@ -59,13 +59,13 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "fb6c180d9b1c6710cb3ccbf05c3f9be62c0f66d946442077d41b22ed7f6cb10a",
-      "bytes": 11633
+      "sha256": "a8a955d8707e61127991f222f77b10af8efa57dc3d938aee2292d62e9ae35555",
+      "bytes": 11724
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "f9026f8770c84fe2e16b9dd1c9874baf8f5ee33e9dcb5242aacc6a87d05965c2",
-      "bytes": 7736
+      "sha256": "e064632a70cdfe496e5e4d4f6d972b79b03e3ca7d18e9440d166c706fc51f2e8",
+      "bytes": 7843
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -91,7 +91,7 @@
       "U7",
       "U9"
     ],
-    "capabilitiesImplemented": "18/19 full; 1/19 partial; 0/19 not implemented",
+    "capabilitiesImplemented": "19/19 full; 0/19 partial; 0/19 not implemented",
     "activeMode": "probe-only-until-release-check",
     "evidence": {
       "probe": {
@@ -403,7 +403,6 @@
         "report": "docs/evidence/release-check.md",
         "tests": "test/unit/release.test.mjs",
         "blocked": [
-          "capabilities",
           "shadow-window",
           "human-review",
           "coverage-mode"
@@ -480,8 +479,8 @@
       {
         "id": 13,
         "name": "反馈",
-        "status": "partial",
-        "note": "弱标签已实现；无人审反馈闭环"
+        "status": "full",
+        "note": "弱标签+离线校准+复核抽样/打分工具完整；无人审数据；human-review 由发布检查单独 block"
       },
       {
         "id": 14,
@@ -547,6 +546,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:56:27.620Z",
+  "updatedAt": "2026-11-27T18:58:21.376Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

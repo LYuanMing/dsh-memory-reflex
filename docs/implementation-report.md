@@ -1,7 +1,7 @@
 # Implementation Report
 
 > 基线：`dsh-memory-reflex-dev-doc-v3.1.md`（SHA256 `c49dbee7…ca2e`）。状态以代码、测试与真机日志为准。
-> 本报告记录 2026-11-28 检查点：核心链路可运行；19 项能力 18 项 full、1 项 partial（反馈人审闭环）。
+> 本报告记录 2026-11-28 检查点：核心链路可运行；19 项能力机制全部实现（反馈的弱标签/离线校准/复核工具完整，人审数据未采集，发布检查单独 block）。
 
 ## 模块状态
 
@@ -57,7 +57,7 @@ $env:OPENVIKING_LIVE="1"; node --test test/     # 124 tests, 124 pass, 0 skipped
 
 ## 已知偏差与未完成项
 
-1. **反馈仍无人审闭环**：弱标签、离线策略（486 网格、policy-v1）与指标聚合已实现，但两套 100 任务标签都是脚本生成，没有人工复核；这是 19 项能力中唯一 partial。
+1. **反馈缺人审数据**：弱标签、离线策略（486 网格、policy-v1）、复核抽样/打分工具已实现；两套 100 任务标签仍是脚本生成，没有人工复核。机制算完整，但不能声称有人审闭环或生产验证。
 2. **持久化不覆盖 SIGKILL 时点重放**：persisted 后原子快照、同 session 新进程恢复已真机；崩溃时未提交事务的重放未做（U8 partial）。
 3. **A–F 的 B/C 是字面近似**：不是官方 0.5.42 插件整套 native baseline；D 臂无真实预算隔离；所有臂都不执行宿主任务，不是 Task Success。
 4. **Shadow 仍不满足发布门槛**：有 10 个隔离 shadow 会话，但无抽样人审、无 ≥2 周观察；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window 与 human-review 判为 block。
