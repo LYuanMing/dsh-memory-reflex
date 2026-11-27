@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "policy-v1-real-snapshot",
+  "createdAt": "2026-11-27T18:24:36.959Z",
+  "select": {
+    "blockingWeight": 0.3333,
+    "evidenceWeight": 0.2667,
+    "uniquenessWeight": 0.1333,
+    "gapWeight": 0.2667
+  },
+  "budgets": {
+    "maxTokensPerInjection": 400
+  },
+  "knobs": {
+    "syncBudgetMs": 800,
+    "counterexampleGroups": 1,
+    "needOpenCap": 4,
+    "tier2Enabled": false
+  },
+  "calibration": {
+    "dataset": "eval/snapshot",
+    "datasetKind": "real-snapshot-machine-labelled-v1",
+    "split": {
+      "train": 60,
+      "validation": 20,
+      "test": 20
+    },
+    "gridSize": 243,
+    "objective": "decisionAcc + expectedFactAcc - 0.5*falseInjectionRate - 0.00002*meanTokens (proxy; not Task Success)",
+    "validation": {
+      "tasks": 20,
+      "decisionAccuracy": 0.95,
+      "expectedFactAccuracy": 0.8,
+      "injectionPrecision": 1,
+      "abstainAccuracy": 1,
+      "falseInjections": 0,
+      "injectedTokens": 2180,
+      "utility": 1.7478
+    },
+    "test": {
+      "tasks": 20,
+      "decisionAccuracy": 1,
+      "expectedFactAccuracy": 0.9,
+      "injectionPrecision": 1,
+      "abstainAccuracy": 1,
+      "falseInjections": 0,
+      "injectedTokens": 2538,
+      "utility": 1.8975
+    },
+    "train": {
+      "tasks": 60,
+      "decisionAccuracy": 0.8667,
+      "expectedFactAccuracy": 0.8167,
+      "injectionPrecision": 1,
+      "abstainAccuracy": 1,
+      "falseInjections": 0,
+      "injectedTokens": 6436,
+      "utility": 1.6812
+    },
+    "disclaimer": "Machine-labelled snapshot; proxy objective, not human Task Success. Test set reported once; no production online update."
+  }
+}

@@ -199,6 +199,47 @@ export class MemoryReflexApp {
     if (step != null && c.expiresAtStep != null && c.expiresAtStep < step) return [];
     return c.facts;
   }
+  graphEdgesFor(kind) {
+    // §9.3 ALLOWED_EDGES, reduced to the edge kinds this parser can actually
+    // produce. Never treats inferred edges as hard dependencies.
+    const map = {
+      constraint: ["required_condition", "required_definition", "required_version", "required_exception", "supporting_evidence", "contradicts"],
+      procedure: ["supporting_evidence", "required_condition", "depends_on"],
+      knowledge: ["supporting_evidence", "required_definition"],
+      counterevidence: ["contradicts", "supersedes", "supporting_evidence"],
+      recovery: ["contradicts", "supporting_evidence", "required_condition"]
+    };
+    return new Set(map[kind] ?? map.knowledge);
+  }
+  expandGraphCandidates(view, state) {
+    const added = {};
+    for (const need of view.needs.values()) {
+      if (need.status !== "open") continue;
+      const entry = view.candidates.get(need.id);
+      if (!entry?.facts?.length) continue;
+      const allowed = this.graphEdgesFor(need.kind);
+      const have = new Set(entry.facts.map((f) => f.id));
+      let count = 0;
+      for (const seed of [...entry.facts]) {
+        if (count >= 4) break;
+        const expansion = view.graph.expand(seed.id, { depth: 1, maxNodes: 8, maxEdges: 16 });
+        for (const edge of expansion.edges) {
+          if (!allowed.has(edge.type)) continue;
+          const next = view.graph.get(edge.to);
+          if (!next || have.has(next.id)) continue;
+          if (entry.facts.length >= this.config.limits.maxCandidates) break;
+          entry.facts.push(next);
+          have.add(next.id);
+          count++;
+        }
+      }
+      if (count) added[need.id] = count;
+    }
+    if (Object.keys(added).length) {
+      this.loggers.decisions.write("graph_expansion", { sessionId: state.sessionId, added });
+    }
+    return added;
+  }
   async recallFor({ state, view, need, mode, reason, sync = false }) {
     const result = await this.router.recall({
       query: (await import("../need/query.mjs")).buildQuery(need),
@@ -344,6 +385,7 @@ export class MemoryReflexApp {
         this.loggers.failures.write("sync_recall_failed", { need: need.id, error: String(error?.message ?? error) });
       }
     }
+    this.expandGraphCandidates(view, state);
     const injectedFactIds = new Set();
     const injectionRecords = mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     for (const rec of injectionRecords) {
@@ -504,6 +546,7 @@ export class MemoryReflexApp {
           }
           state.injectedSeqs.set(message.id, event.seq);
           trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
+          this.persistState(state, "after_persisted");
         } else if (message.source?.kind === this.config.injection.sourceKind) {
           state.injectedSeqs.set(message.id, event.seq);
         }
@@ -528,7 +571,19 @@ export class MemoryReflexApp {
         state.bumpEpoch();
         this.loggers.decisions.write("compaction_observed", { sessionId: state.sessionId, startSeq, endSeq, compacted, epoch: state.epoch });
         this.recoverAfterCompaction(state, compactedRecords, eventText(event), state.step);
+        this.persistState(state, "after_compaction");
       }
+    }
+  }
+  persistState(state, reason) {
+    if (!this.persistence || !state) return null;
+    try {
+      const path = this.persistence.save(state, this.ledger);
+      this.loggers.decisions.write("state_saved", { sessionId: state.sessionId, path, reason });
+      return path;
+    } catch (error) {
+      this.loggers.failures.write("state_save_failed", { sessionId: state.sessionId, reason, error: String(error?.message ?? error) });
+      return null;
     }
   }
   recoverAfterCompaction(state, records, summaryText, step) {
@@ -583,14 +638,7 @@ export class MemoryReflexApp {
     this.disposed.add(id);
     this.recall.cancelSession(id);
     const state = this.store.get(id);
-    if (this.persistence && state) {
-      try {
-        const path = this.persistence.save(state, this.ledger);
-        this.loggers.decisions.write("state_saved", { sessionId: state.sessionId, path, factCount: state.facts.size });
-      } catch (error) {
-        this.loggers.failures.write("state_save_failed", { sessionId: state.sessionId, error: String(error?.message ?? error) });
-      }
-    }
+    if (this.persistence && state) this.persistState(state, "before_dispose");
     for (const txn of this.transactions.pending()) this.controller.onExpired(txn, this.store.get(id) ?? { sessionId: txn.sessionId });
     this.store.dispose(id);
     this.graphs.delete(id);

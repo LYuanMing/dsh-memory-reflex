@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-27T18:24:36.960Z",
+  "splits": {
+    "train": 60,
+    "validation": 20,
+    "test": 20
+  },
+  "gridSize": 243,
+  "objective": "decisionAcc + expectedFactAcc - 0.5*falseInjectionRate - 0.00002*meanTokens (proxy; not Task Success)",
+  "best": {
+    "weights": {
+      "blockingWeight": 0.25,
+      "evidenceWeight": 0.2,
+      "uniquenessWeight": 0.1,
+      "gapWeight": 0.2
+    },
+    "maxTokens": 400,
+    "seedCap": 1,
+    "validation": {
+      "tasks": 20,
+      "decisionAccuracy": 0.95,
+      "expectedFactAccuracy": 0.8,
+      "injectionPrecision": 1,
+      "abstainAccuracy": 1,
+      "falseInjections": 0,
+      "injectedTokens": 2180,
+      "utility": 1.7478
+    }
+  },
+  "test": {
+    "tasks": 20,
+    "decisionAccuracy": 1,
+    "expectedFactAccuracy": 0.9,
+    "injectionPrecision": 1,
+    "abstainAccuracy": 1,
+    "falseInjections": 0,
+    "injectedTokens": 2538,
+    "utility": 1.8975
+  },
+  "train": {
+    "tasks": 60,
+    "decisionAccuracy": 0.8667,
+    "expectedFactAccuracy": 0.8167,
+    "injectionPrecision": 1,
+    "abstainAccuracy": 1,
+    "falseInjections": 0,
+    "injectedTokens": 6436,
+    "utility": 1.6812
+  },
+  "top10": [
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.2
+      },
+      "maxTokens": 400,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.2
+      },
+      "maxTokens": 500,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.2
+      },
+      "maxTokens": 600,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.25
+      },
+      "maxTokens": 400,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.25
+      },
+      "maxTokens": 500,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.25
+      },
+      "maxTokens": 600,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.3
+      },
+      "maxTokens": 400,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.3
+      },
+      "maxTokens": 500,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.1,
+        "gapWeight": 0.3
+      },
+      "maxTokens": 600,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    },
+    {
+      "weights": {
+        "blockingWeight": 0.25,
+        "evidenceWeight": 0.2,
+        "uniquenessWeight": 0.15,
+        "gapWeight": 0.2
+      },
+      "maxTokens": 400,
+      "seedCap": 1,
+      "metrics": {
+        "tasks": 20,
+        "decisionAccuracy": 0.95,
+        "expectedFactAccuracy": 0.8,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "falseInjections": 0,
+        "injectedTokens": 2180,
+        "utility": 1.7478
+      }
+    }
+  ]
+}

@@ -73,7 +73,7 @@
 - 结果：`compactRegion(9,21)` 成功，shadowed 节点 `[9,10,11,12,17,21]`（覆盖注入 seq=12）；插件收到 `session/event` 的 replace，写 `compaction_observed {startSeq:9,endSeq:21,compacted:1,epoch:1}`，候选池清空。
 - 证据：`G05-compaction-decisions.jsonl`、`G05-compaction-force.log`。
 - 失败路径（保留为教训）：在 `session/event` 内直接压缩触发 append 重入；只压缩注入单节点时摘要不小于原文；模型步骤进行中压缩触发 surface changed；turn 结束 idle 后取不到 compaction 服务。
-- 限制：自动压力触发（`probe/reflex-compaction.patch.yml`）未产生压缩事件；v3.1 §11.3 的恢复性再注入尚未实现，工作记忆能力仍为 partial。
+- 限制：自动压力触发（`probe/reflex-compaction.patch.yml`）未产生压缩事件。v3.1 §11.3 的恢复性再注入随后已实现并有真机证据（§11）。
 
 ## 10. 2026-11-28 真实快照选择集与 entry 契约
 
@@ -91,3 +91,11 @@
 - G07 五项：`test/unit/recall.test.mjs` 5/5（cancel/timeout/cancelSession/concurrency/取消后迟到结果丢弃）；候选 TTL 过期由 `test/integration/app.test.mjs` 覆盖；真机同步 523 ms fail-open、异步 1200 ms timeout 不阻塞、dispose 取消。
 - G05 压缩恢复：`G05-compaction-recovery.txt`。session `session-f8c25bc6-79e6-457f-83fc-8390a7786d91`；seq=12 被 replace 9..21 压缩后，`compaction_recovery` 建新 need，seq=30 只注入条件/证据指针（160 tokens），不重复结论；`G05-compaction-recovery-block.txt` 存两次注入文本。
 - G10 回滚：`G10-off-history.txt` / `G10-off-history-decisions.jsonl`。session `session-f3329868-6cb2-4644-a726-456bf4d257e7` 先 active 注入 seq=12（txn `reflex-a45f1a22-6d9f-4433-8a9c-3ae7220b5406`，252 tokens），同一 session 以 off + 不响应的 18083 恢复：退出 0，仅 6 条生命周期/usage 日志，无 pre_step/txn/ledger/failures；解压 17 帧仍见 seq=12。不承诺热切换。
+
+## 12. 2026-11-28 增量：持久化重启、受控图扩展、离线策略
+
+- 全量：`tests-full-20261128k.txt`，**106 tests / 106 pass / 0 skipped / 0 fail**（含 live 2）。
+- 持久化重启：`G10-persistence-restart.txt`。session `session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e`；persisted 后写原子快照（`state_saved reason=after_persisted`）；新进程同 session 恢复 `state_restored {facts:116,injections:1,ledger:1}`；第三回合重建 need 后只提交新事实，旧注入不重复。限制：正常退出，不是 SIGKILL 时点重放。
+- 受控图扩展：`core/runtime/app.mjs` `expandGraphCandidates`，每需求 1 跳、最多 4 条、只走 need 允许边型；app 集成用例 `bounded graph expansion…`。
+- 支持证据缺失：`core/select/pipeline.mjs` 对 `closure.complete=false` 加 risk 0.1，`formatInjection` 块内标注“证据不完整”；`test/unit/format.test.mjs` 覆盖。
+- 离线策略：`eval/calibrate-policy.mjs` 486 组网格、train 60 / validation 20 / test 20；选定 `eval/policy-v1.json`（weights 0.3333/0.2667/0.1333/0.2667，maxTokens 400）；验证 0.95/0.80、测试 1.00/0.90（机器标签，20 任务）。结果 `eval/results/policy-calibration.json` / `.md`。

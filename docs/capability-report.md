@@ -42,7 +42,7 @@
 | U5 | 压缩事件可观测性 | **resolved** | 真实 `compactRegion` replace 已观测：`docs/evidence/G05-compaction-decisions.jsonl`、`G05-compaction-force.log` |
 | U6 | 会话事件重放 | **partial** | 多 frame zstd 可解（D-009）；完整重放未做 |
 | U7 | embedding 端点 | unknown | Tier2 默认关闭，未接 |
-| U8 | 崩溃恢复/重放 | unknown | 状态仅内存，重启即失 |
+| U8 | 崩溃恢复/重放 | **partial** | persisted 后写原子快照；新进程同 session 可恢复（`G10-persistence-restart.txt`）；未做 SIGKILL 时点事务重放 |
 | U9 | 宿主模型服务 | unknown | 未做 |
 | U10 | find + read_content | **partial** | find 与 content/read 分开验证；未验证 find 内联 read_content |
 
@@ -59,9 +59,13 @@
 | 真实快照选择集 | 14 topic / 782 事实 / 100 任务；decision 0.91、expected-fact 0.84、precision 1.00、abstain 1.00；机器标签 | `eval/snapshot/manifest.json`、`eval/results/selection-real-snapshot.json` |
 | A–F 离线对照 | E_reflex 0.91/0.84、precision 0.9014、abstain 1.00、71 facts/9,874 tokens；B/C 的 abstain 只有 0.65，D 为 2,080 facts/202,534 tokens | `eval/results/arms-real-snapshot.json`、`.md` |
 | 机制消融 | seedCap=4：expected-fact 0.89、precision 0.7188、13,760 tokens；无 gap 门：0.84/0.65；rent=0 无变化（单 need，预算不紧） | `eval/results/arms-real-snapshot.json` |
-| 测试总数 | 102 tests / 102 pass / 0 skipped（含 live 2） | `docs/evidence/tests-full-20261128j.txt` |
+| 受控图扩展 | 每需求 1 跳、最多 4 条新事实、只走 need 允许边型；app 集成用例 | `test/integration/app.test.mjs`；`core/runtime/app.mjs` `expandGraphCandidates` |
+| 支持证据缺失 | 保留组、risk +0.1、块内标注“证据不完整” | `test/unit/format.test.mjs`、`core/select/pipeline.mjs` |
+| 持久化重启 | persisted 后原子快照；新进程 `state_restored`，116 facts/1 injection/1 ledger | `docs/evidence/G10-persistence-restart.txt`；session `session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e` |
+| 离线策略校准 | 486 组网格、60/20/20 三分；验证 0.95/0.80，测试 1.00/0.90（20 任务，机器标签） | `eval/policy-v1.json`、`eval/results/policy-calibration.*`、`test/unit/policy.test.mjs` |
+| 测试总数 | 106 tests / 106 pass / 0 skipped（含 live 2） | `docs/evidence/tests-full-20261128k.txt` |
 
-这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；生产 active 仍须单独执行发布检查，不由本报告自动放行。
+这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **16/19 full、3/19 partial**（认知状态深度、反馈人审闭环、身份/ACL 隔离），0 项未实现。生产 active 仍须单独执行发布检查，不由本报告自动放行。
 
 ## 判定规则
 

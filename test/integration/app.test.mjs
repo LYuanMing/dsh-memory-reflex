@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { MemoryReflexApp } from "../../core/runtime/app.mjs";
 import { mkdtempSync } from "node:fs";
-import { makeConfig, makeFact } from "../helpers.mjs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
 
 const agent = { id: "session-test" };
 const msg = (text) => ({ id: "m-" + Math.random(), role: "user", source: { kind: "user" }, content: [{ type: "text", text }] });
@@ -47,6 +49,32 @@ test("missing persisted event releases budget on expiry", async () => {
   assert.equal(app.ledger.records.length, 0);
 });
 
+test("persisted snapshot restores facts, injections and ledger after restart", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "reflex-persist-"));
+  const overrides = { persistence: { enabled: true, dir, ttlSec: 3600 } };
+  const app1 = makeApp(overrides);
+  await app1.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d1 = await app1.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d1.messages.length, 2);
+  const injection = d1.messages[1];
+  app1.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id } });
+  const saved = app1.persistence.load("session-test");
+  assert.ok(saved, "persisted event must write a snapshot before process exit");
+  assert.equal(saved.injections.length, 1);
+  assert.equal(saved.ledger.length, 1);
+  const tokens = app1.ledger.totalTokens("session-test");
+
+  const app2 = makeApp(overrides);
+  await app2.onAgentCreated(agent, "startup");
+  const restored = app2.store.get("session-test");
+  assert.equal(restored.injections.size, 1);
+  assert.equal(app2.ledger.records.length, 1);
+  assert.equal(app2.ledger.totalTokens("session-test"), tokens);
+  const d2 = await app2.onPreStep({ agent, turn: 1, step: 2, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d2.messages.length, 1, "restored ledger must prevent duplicate injection");
+});
+
 test("shadow runs the algorithm but never injects or writes the real ledger", async () => {
   const app = makeApp({ mode: "shadow" });
   await app.onAgentCreated(agent, "startup");
@@ -56,6 +84,22 @@ test("shadow runs the algorithm but never injects or writes the real ledger", as
   assert.equal(app.ledger.records.length, 0);
   assert.equal(app.store.get("session-test").needs.size, 0);
   assert.ok(app.store.get("session-test").shadowView.needs.size >= 1);
+});
+
+test("bounded graph expansion adds a contradicting fact only for allowed need kinds", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  const view = app.view(state, "active");
+  const f2 = makeFact({ id: "fact-2", nativeId: "F002", statement: "串口 COM15 已释放，可以烧录。", entities: ["COM15"] });
+  const f1 = makeFact({ id: "fact-1", statement: "烧录失败是因为串口未释放。contradicts F002", entities: ["COM15"] });
+  app.indexFacts(view, [f1, f2]);
+  const need = { ...makeNeed({ kind: "counterevidence", gap: { type: "counterexample", description: "反例" }, question: "COM15 烧录失败的反例" }), id: "need-c" };
+  view.needs.set(need.id, need);
+  view.candidates.set(need.id, { facts: [f1] });
+  const added = app.expandGraphCandidates(view, state);
+  assert.equal(added[need.id], 1);
+  assert.ok(view.candidates.get(need.id).facts.some((f) => f.id === "fact-2"));
 });
 
 test("compaction replace bumps epoch and drops injected seqs", async () => {

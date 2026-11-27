@@ -44,6 +44,9 @@ export function formatInjection({ groups, config, messageId }) {
     if (g.contradictions?.length) {
       lines.push(`  注：组内存在相互矛盾的事实（${g.contradictions.map((c) => c.a + "↔" + c.b).join(", ")}），已并列保留。`);
     }
+    if (g.incomplete) {
+      lines.push(`  注：证据不完整（缺少 ${(g.missingOptional ?? []).join(", ") || "supporting/optional"}）；结论可用但需自行复核。`);
+    }
     lines.push("</need>");
   }
   lines.push("</memory-reflex>");

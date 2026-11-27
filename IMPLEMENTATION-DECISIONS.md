@@ -156,16 +156,19 @@
 - 反馈信号按直接 F 号 1.0、关键短语 0.7、实体操作 0.5、间接成功 0.3、无信号 -0.2 记录，仅作弱标签，不作在线奖励。
 - 反馈只在真实注入记录上写 `feedback.jsonl`；Shadow 的模拟注入不写真实反馈。
 - 策略文件仅允许有界旋钮（四项选择权重、`maxTokensPerInjection`、`syncBudgetMs`、`needOpenCap`、`counterexampleGroups`），启动时校验并归一化权重；不实现生产在线学习。
-- 证据：`core/feedback/signals.mjs`、`core/policy/policy.mjs`；`test/unit/feedback.test.mjs` 4、`test/unit/policy.test.mjs` 3。
-- **状态**：partial；无离线网格搜索/标注集，未产出 `policy-vN.json`。
+- 证据：`core/feedback/signals.mjs`、`core/policy/policy.mjs`、`eval/calibrate-policy.mjs`；`test/unit/feedback.test.mjs` 4、`test/unit/policy.test.mjs` 4。
+- 离线校准：真实快照 100 任务，稳定切 60/20/20；486 组网格只按 validation 选型，test 只报一次；产出 `eval/policy-v1.json`（weights 0.3333/0.2667/0.1333/0.2667，maxTokens 400）。验证 0.95/0.80、测试 1.00/0.90（20 任务，机器标签）。
+- **状态**：implemented（离线）；仍无人审反馈闭环，不能把测试 1.00 外推。
 
 ## D-014 持久化边界（2026-11-28）
 
 - 只持久化派生状态：事实缓存、注入记录、已注入 seq、账本；不持久化 Need 权威、不写 OpenViking。
 - 快照带 `schemaVersion/sessionId/savedAt/epoch`，按 sha1(sessionId) 命名，原子替换；TTL 过期、解析失败、schema 不符一律 fail-open 空状态启动。
 - 恢复后账本按 `txnId` 去重；恢复失败只写 `state_restore_failed`，不阻塞会话。
-- 证据：`core/state/persistence.mjs`、`InjectionLedger.hydrate`；`test/unit/persistence.test.mjs` 2、`test/integration/app.test.mjs` 持久化恢复用例。
-- **状态**：implemented；未做跨 DSH 进程崩溃重放（U8 仍 unknown）。
+- persisted 事件后立即 `state_saved reason=after_persisted`，不只等 `agent/disposed`；这样正常退出与后续崩溃都至少保有已提交注入。
+- 证据：`core/state/persistence.mjs`、`InjectionLedger.hydrate`；`test/unit/persistence.test.mjs` 2、`test/integration/app.test.mjs` 持久化恢复用例 2。
+- 真机：session `session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e`；run1 persisted seq=12 后立即写快照；run2 新进程 `state_restored {facts:116,injections:1,ledger:1}`；见 `docs/evidence/G10-persistence-restart.txt`。
+- **状态**：partial；已做正常进程重启，不做 SIGKILL 时点事务重放（U8 partial）。
 
 ## D-015 禁用与回滚：off 停止新增、历史不承诺移除（2026-11-28）
 
@@ -184,3 +187,11 @@
 - 真机：session `session-f8c25bc6-79e6-457f-83fc-8390a7786d91`；seq=12（252 tokens）被 replace 9..21 压缩；`compaction_recovery` 建 `need-86e6be25…`；seq=30 恢复注入 160 tokens，文本见 `docs/evidence/G05-compaction-recovery-block.txt`。
 - 单测：`test/integration/app.test.mjs` 的正例、knowledge/无实体负例；`test/unit/format.test.mjs` 占位条件不回指 statement。
 - **状态**：verified（真机 + 单测）。
+
+## D-017 受控图扩展、支持证据标注与策略校准（2026-11-28）
+
+- 图扩展只做 1 跳：每需求最多新增 4 条事实，边型按 need.kind 白名单（constraint/procedure/knowledge/counterevidence/recovery），不使用 ODE 扩散，也不把推断边当硬依赖。
+- 扩展只从已有候选出发，不发起后端调用；新事实仍要过 §10.3 匹配与 §10.5 适用性，不绕过 K=0 门。
+- `closure.complete=false` 不拒绝整组，但 risk 加 0.1，并在注入块标注“证据不完整”；这是 §10.4 规则 2，不是放宽必要性门。
+- 策略校准只用离线网格；`seedCap` 不写入 policy（policy 只应用四项权重与 budgets），所以校准固定 seedCap=1。
+- **状态**：graph expansion implemented；incomplete-evidence implemented；policy-v1 implemented（离线）。证据：`test/integration/app.test.mjs`、`test/unit/format.test.mjs`、`eval/policy-v1.json`、`eval/results/policy-calibration.*`。

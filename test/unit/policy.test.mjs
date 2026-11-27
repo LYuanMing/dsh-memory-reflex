@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { applyPolicy, loadPolicy, validatePolicy } from "../../core/policy/policy.mjs";
 import { normalizeConfig } from "../../core/config/schema.mjs";
 
@@ -19,6 +20,16 @@ test("policy rejects weights outside bounds and budgets above hard caps", () => 
   assert.throws(() => validatePolicy({ schemaVersion: 1, id: "x", select: { blockingWeight: 0.9 } }), /outside/);
   assert.throws(() => validatePolicy({ schemaVersion: 1, id: "x", budgets: { maxTokensPerInjection: 900 } }), /outside/);
   assert.throws(() => validatePolicy({ schemaVersion: 2, id: "x" }), /schemaVersion/);
+});
+
+test("checked-in offline policy is valid and applicable", () => {
+  const path = fileURLToPath(new URL("../../eval/policy-v1.json", import.meta.url));
+  const policy = loadPolicy(path);
+  assert.equal(policy.id, "policy-v1-real-snapshot");
+  const out = applyPolicy(normalizeConfig({ mode: "shadow", scope: { project: "p" } }), policy);
+  assert.equal(out.budgets.maxTokensPerInjection, policy.budgets.maxTokensPerInjection);
+  const sum = out.select.blockingWeight + out.select.evidenceWeight + out.select.uniquenessWeight + out.select.gapWeight;
+  assert.ok(Math.abs(sum - 1) < 1e-9);
 });
 
 test("loadPolicy reads JSON from disk", () => {

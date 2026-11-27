@@ -23,6 +23,18 @@ test("over-budget group is rejected, never truncated", () => {
   assert.equal(out.reason, "over_budget");
 });
 
+test("missing supporting evidence is marked in the block", () => {
+  const config = makeConfig();
+  const out = formatInjection({
+    groups: [{ need: makeNeed(), facts: [makeFact()], contradictions: [], incomplete: true, missingOptional: ["F099"] }],
+    config,
+    messageId: "reflex-i"
+  });
+  assert.equal(out.ok, true);
+  assert.match(out.text, /证据不完整/);
+  assert.match(out.text, /F099/);
+});
+
 test("recovery format does not point at an omitted statement", () => {
   const config = makeConfig();
   const fact = makeFact({ conditions: ["原文含条件/前提，见 statement 与证据"] });

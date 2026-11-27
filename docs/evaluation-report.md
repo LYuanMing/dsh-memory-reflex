@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + A–F 离线对照 + 两个机制消融；人审标注、Task Success、Shadow 质量评估仍未执行。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准；人审标注、Task Success、Shadow 质量评估仍未执行。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -93,7 +93,24 @@
 
 `seedCap` 是仅在配置层暴露的诊断旋钮（默认 1，范围 1–8），不是生产调参入口；G_seed4 的精度下降说明“多召回”不等于“更必要”。
 
-## 5. 未完成
+## 5. 离线策略校准（policy-v1）
+
+- 脚本：`eval/calibrate-policy.mjs`；按任务 ID 稳定切成 train 60 / validation 20 / test 20。
+- 只在前 4 个价值权重与 `maxTokensPerInjection` 上搜索；`seedCap` 固定为 1，因为它是内部诊断旋钮、不在 policy 可应用字段内。网格 486 组。
+- 目标函数是代理值：`decisionAcc + expectedFactAcc − 0.5×误注入率 − 0.00002×平均 tokens`；不是 Task Success，也不是人审净效用。
+- 只按 validation 选型，test 只报一次；不更新生产策略、不做在线 bandit。
+
+| split | tasks | decision | expected-fact | precision | abstain | false injections | tokens |
+|---|---|---|---|---|---|---|---|
+| train | 60 | 0.8667 | 0.85 | 1.00 | 1.00 | 0 | 8,953 |
+| validation | 20 | **0.95** | 0.80 | 1.00 | 1.00 | 0 | 2,180 |
+| test | 20 | **1.00** | 0.90 | 1.00 | 1.00 | 0 | 2,538 |
+
+产出：`eval/policy-v1.json`（SHA256 ec63e823…）、`eval/results/policy-calibration.json`、`.md`。选定权重 `blocking 0.3333 / evidence 0.2667 / uniqueness 0.1333 / gap 0.2667`，`maxTokensPerInjection=400`。
+
+限制：test 只有 20 个机器标签任务，1.00 不能外推；`maxTokensPerInjection=400` 只在这个快照上更省 token，不代表真实会话更优；仍需人审与多轮任务验证后才可替换默认 600。
+
+## 6. 未完成
 
 | 项 | 状态 | 原因 |
 |---|---|---|
@@ -104,13 +121,13 @@
 | Shadow 质量评估 | pending | 只有单次真机 shadow 轨迹，无人审抽样 |
 | 受控 Active | probe-only | G01–G10 均有通过证据；真机 active 仅在隔离 scope + mock LLM 下运行，生产 active 仍需发布检查 |
 
-## 6. 指标定义
+## 7. 指标定义
 
 Task Success、Steps、Tokens、Wrong-path、Injection Precision、False Injection Rate、Abstain Correctness、On-time Recall Rate、Rent per Success、Need Precision/Recall 仍按 v3.1 §20；本报告的 decision accuracy 只对应选择决策，不等价 Task Success。fact precision/recall 是“注入事实相对机器标签期望事实”的比例，仅用于臂间相对比较。
 
 core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / injection-ledger.jsonl / feedback.jsonl 计算：admissions、injection/abstain rate、OTR（默认 2 步窗口）、committed tokens、feedback positive rate、suspected unused。真机探针运行过一次：`needsAdmitted=2`、`preSteps=2`、`injectionDecisions=1`、`abstainRate=0.5`、`OTR=0.5`、`committedTokens=252`、`uniqueFacts=1`；样本仅 1 个会话，不能外推。
 
-## 7. 判定
+## 8. 判定
 
 - 0.99 只证明合成集上的选择行为；0.91/0.84 只证明真实快照、机器标签下的选择行为；A–F 只证明相对离线基线的克制与精度，均不是 Task Success。
 - 生产 active 仍需发布检查；不得把任一数据集写进上线放行结论。

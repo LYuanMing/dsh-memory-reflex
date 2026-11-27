@@ -32,7 +32,10 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     const app = checkApplicability({ facts: closure.facts, runtimeFacts, config });
     if (!app.ok) { abstained.push({ need: need.id, reason: "not_applicable" }); continue; }
     const merged = resolveConflict({ facts: app.facts, config });
-    const risk = app.risk.reduce((n, r) => n + (r.penalty ?? 0.05), 0);
+    // §10.4 rule 2: missing supporting/optional evidence does not reject the
+    // group, but it raises C_risk by one grade and is marked in the block.
+    const incomplete = closure.complete === false;
+    const risk = app.risk.reduce((n, r) => n + (r.penalty ?? 0.05), 0) + (incomplete ? 0.1 : 0);
     const unique = merged.facts.some((f) => !runtimeFacts.knownFactIds?.has?.(f.id)) ? 1 : 0;
     const score = scoreGroup({
       need,
@@ -43,7 +46,10 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
       config,
       extraTokens: merged.contradictions.length * 16
     });
-    groups.push({ need, facts: merged.facts, score, contradictions: merged.contradictions, dropped: merged.dropped, recovery: Boolean(need.recoveryOf) });
+    groups.push({
+      need, facts: merged.facts, score, contradictions: merged.contradictions, dropped: merged.dropped,
+      recovery: Boolean(need.recoveryOf), incomplete, missingOptional: closure.missingOptional
+    });
   }
   const packed = packGroups({ groups, config });
   return {

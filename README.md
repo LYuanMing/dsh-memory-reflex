@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 100 tests + 2 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 102 tests（含 live 2）
+node --test test/                 # 104 tests + 2 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 106 tests（含 live 2）
 ```
 
 G03 的 `test/contract/official-compat.test.mjs` 直接 import 官方 `@openviking/dsh-memory-plugin@0.5.42` 的 `capture.mjs`：默认找 `../_work/g03/node_modules/@openviking/dsh-memory-plugin`，也可用 `OPENVIKING_OFFICIAL_PLUGIN` 指向安装目录；找不到时该文件 2 个用例跳过。
@@ -128,7 +128,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 子 Agent 默认禁用（G08 真机已验证）；显式 `multiAgent.childMode=inherit` 时才继承，继承后的越权边界仍需按具体部署审核。
 - 已完成合成 100 任务（0.99）与真实快照 100 任务（0.91/0.84）离线评测，以及 A–F 离线对照；标签均为机器生成，不是 Task Success。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
-- 工作记忆状态机与单进程持久化已实现；离线策略校准、跨崩溃重放、人审评测与 Shadow 质量抽样仍未完成。
+- 工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展与离线策略校准（`eval/policy-v1.json`）已实现；SIGKILL 时点重放、人审评测与 Shadow 质量抽样仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 
 ## 安全

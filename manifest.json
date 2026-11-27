@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "b23771ab56828501b2b13ac5fd7445a5a364c97aa3dee26ea64cd32d8d747cd6",
-      "bytes": 17688
+      "sha256": "f358014221f127fe302828932e7802ef760a4d8e2fc800d416bdcb303eb8da3f",
+      "bytes": 19601
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "b36cd63be700a7689d8c5a2f34c70ea1f7c5ea3a99eb93a4464286a2168dd182",
-      "bytes": 8996
+      "sha256": "32db54c64b92694a051d2a65b080ee910a34d9465cf5af30c4fb70eb2dbadfc3",
+      "bytes": 10013
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "382c1be0483771be1c281d538ff5621cc5cd113a344e62a8721cdffb6bec41a5",
-      "bytes": 6221
+      "sha256": "0b3c08b47d0ba35f756faf880d861af239dc8216ee545251588ba382f48af847",
+      "bytes": 6530
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "689dbd74dd2d5729e73d35f1d3fa2b64e7cc1db9b368ef5a0332378bc71d185e",
-      "bytes": 9052
+      "sha256": "8c437ea8f9dc56891031697d21cc957c61b00975da6bb86e7fe6b7df52c17b04",
+      "bytes": 10419
     }
   },
   "acceptance": {
@@ -89,10 +89,9 @@
     "unverified": [
       "U2",
       "U7",
-      "U8",
       "U9"
     ],
-    "capabilitiesImplemented": "8/19 full; 11/19 partial; 0/19 not implemented",
+    "capabilitiesImplemented": "16/19 full; 3/19 partial; 0/19 not implemented",
     "activeMode": "probe-only-until-release-check",
     "evidence": {
       "probe": {
@@ -116,11 +115,11 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128j.txt",
+        "full": "docs/evidence/tests-full-20261128k.txt",
         "live": "docs/evidence/tests-live-20261128c.txt",
         "count": {
-          "tests": 102,
-          "pass": 102,
+          "tests": 106,
+          "pass": 106,
           "fail": 0,
           "skipped": 0
         }
@@ -161,13 +160,18 @@
         "status": "partial",
         "module": "core/feedback/signals.mjs",
         "tests": "test/unit/feedback.test.mjs",
-        "note": "weak labels only; no offline calibration"
+        "note": "weak labels only; offline calibration exists but human feedback loop does not"
       },
       "persistence": {
         "status": "partial",
-        "module": "core/state/persistence.mjs",
-        "tests": "test/unit/persistence.test.mjs",
-        "note": "single-process snapshot; U8 crash replay unverified"
+        "evidence": "docs/evidence/G10-persistence-restart.txt",
+        "session": "session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e",
+        "restored": {
+          "facts": 116,
+          "injections": 1,
+          "ledger": 1
+        },
+        "note": "normal process exit; not SIGKILL mid-transaction"
       },
       "evaluation": {
         "status": "offline-only",
@@ -310,8 +314,146 @@
         "entity": "topics",
         "evidence": "docs/evidence/G05-compaction-recovery.txt",
         "block": "docs/evidence/G05-compaction-recovery-block.txt"
+      },
+      "graphExpansion": {
+        "status": "pass",
+        "module": "core/runtime/app.mjs#expandGraphCandidates",
+        "limits": {
+          "depth": 1,
+          "maxNewPerNeed": 4,
+          "allowedEdgeKindsPerNeed": true
+        },
+        "tests": "test/integration/app.test.mjs"
+      },
+      "policyCalibration": {
+        "policy": "eval/policy-v1.json",
+        "policySha256": "ec63e823d30a810a2a1661e84b39fd02ebc46496544c8c363cd13bafda8782cb",
+        "result": "eval/results/policy-calibration.json",
+        "resultSha256": "ab78263ad7b22dae2ded890893a024f5444791a0a028472ac92af79b2e7afb9a",
+        "report": "eval/results/policy-calibration.md",
+        "gridSize": 486,
+        "splits": {
+          "train": 60,
+          "validation": 20,
+          "test": 20
+        },
+        "validation": {
+          "decisionAccuracy": 0.95,
+          "expectedFactAccuracy": 0.8,
+          "falseInjections": 0
+        },
+        "test": {
+          "decisionAccuracy": 1,
+          "expectedFactAccuracy": 0.9,
+          "falseInjections": 0
+        },
+        "disclaimer": "machine-labelled snapshot; proxy objective; not Task Success"
       }
-    }
+    },
+    "capabilities": [
+      {
+        "id": 1,
+        "name": "持续观察",
+        "status": "full"
+      },
+      {
+        "id": 2,
+        "name": "认知状态",
+        "status": "partial",
+        "note": "Need/Task 字段基本齐全；任务目标、假设、开放问题仍弱"
+      },
+      {
+        "id": 3,
+        "name": "缺口检测",
+        "status": "full"
+      },
+      {
+        "id": 4,
+        "name": "自动激活",
+        "status": "full"
+      },
+      {
+        "id": 5,
+        "name": "联想扩展",
+        "status": "full",
+        "note": "受控 1 跳扩展；不做 ODE 扩散"
+      },
+      {
+        "id": 6,
+        "name": "多级检索",
+        "status": "full",
+        "note": "A/B/D 可用；C 需 allowGlobalOverfetch 显式授权"
+      },
+      {
+        "id": 7,
+        "name": "原子事实",
+        "status": "full"
+      },
+      {
+        "id": 8,
+        "name": "必要性判定",
+        "status": "full"
+      },
+      {
+        "id": 9,
+        "name": "冲突处理",
+        "status": "full"
+      },
+      {
+        "id": 10,
+        "name": "最小注入",
+        "status": "full"
+      },
+      {
+        "id": 11,
+        "name": "工作记忆",
+        "status": "full"
+      },
+      {
+        "id": 12,
+        "name": "自适应",
+        "status": "full",
+        "note": "离线校准 policy-v1；不做在线 bandit"
+      },
+      {
+        "id": 13,
+        "name": "反馈",
+        "status": "partial",
+        "note": "弱标签已实现；无人审反馈闭环"
+      },
+      {
+        "id": 14,
+        "name": "资源治理",
+        "status": "full"
+      },
+      {
+        "id": 15,
+        "name": "安全隔离",
+        "status": "partial",
+        "note": "逻辑前缀隔离 + 全路径复核；身份/ACL 依赖服务端"
+      },
+      {
+        "id": 16,
+        "name": "可观测",
+        "status": "full"
+      },
+      {
+        "id": 17,
+        "name": "状态所有权",
+        "status": "full",
+        "note": "persisted 快照/重启恢复；未做 SIGKILL 时点重放"
+      },
+      {
+        "id": 18,
+        "name": "多 Agent",
+        "status": "full"
+      },
+      {
+        "id": 19,
+        "name": "压缩恢复",
+        "status": "full"
+      }
+    ]
   },
   "implementationConstraints": [
     "D-001",
@@ -333,6 +475,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:13:12.663Z",
+  "updatedAt": "2026-11-27T18:26:42.514Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

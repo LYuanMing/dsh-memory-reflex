@@ -1,0 +1,25 @@
+# U8 / G10 persistence restart probe
+
+session: session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e
+patch: probe/reflex-persist-active.patch.yml (run1/run2/run3 only differ in audit dir)
+state: D:/OpenVikingData/_work/reflex-persist/state
+
+## run1: persisted event saves snapshot before process exit
+{"ts":"2026-11-27T18:22:03.913Z","kind":"txn_persisted","txn":"txn-2707a585-a456-4b09-a15a-91ada3d16bff","messageId":"reflex-19c9690e-fd57-44ed-a204-e8cd5c2d3b43","seq":12}
+{"ts":"2026-11-27T18:22:03.916Z","kind":"state_saved","sessionId":"session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e","path":"D:\\OpenVikingData\\_work\\reflex-persist\\state\\af8a7aa35f2ccb2676c23e4f.json","reason":"after_persisted"}
+{"ts":"2026-11-27T18:22:06.149Z","kind":"state_saved","sessionId":"session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e","path":"D:\\OpenVikingData\\_work\\reflex-persist\\state\\af8a7aa35f2ccb2676c23e4f.json","reason":"before_dispose"}
+
+## run2: same session resumed in a new process
+{"ts":"2026-11-27T18:23:00.441Z","kind":"state_restored","sessionId":"session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e","epoch":0,"facts":116,"injections":1,"ledger":1}
+
+## run3: needs rebuilt; old fact not re-injected, one new fact committed
+{"ts":"2026-11-27T18:23:31.783Z","kind":"state_restored","sessionId":"session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e","epoch":0,"facts":116,"injections":1,"ledger":1}
+{"ts":"2026-11-27T18:23:31.784Z","kind":"token_pressure","sessionId":"session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e","pressureTokens":112000,"projectedTokens":null,"contextWindow":131072}
+{"ts":"2026-11-27T18:23:31.784Z","kind":"agent_created","agentId":"session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e","source":"resume","mode":"active","child":false,"childReason":null,"childMode":"disabled"}
+{"ts":"2026-11-27T18:23:31.830Z","kind":"token_pressure","sessionId":"session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e","pressureTokens":112000,"projectedTokens":null,"contextWindow":131072}
+{"ts":"2026-11-27T18:23:31.834Z","kind":"need_admitted","id":"need-948779b8-16ca-4874-9841-a21acf91205c","needKind":"constraint","gap":"condition","blocking":true,"ruleId":"R2","step":1,"turn":3}
+{"ts":"2026-11-27T18:23:31.835Z","kind":"need_admitted","id":"need-93c639f2-7f45-4a5b-addd-cc3e31078adf","needKind":"knowledge","gap":"definition","blocking":false,"ruleId":"R1","step":1,"turn":3}
+{"ts":"2026-11-27T18:23:31.835Z","kind":"recall_scheduled","task":"task-4b247002-e565-4c87-a53b-a2c583d2c7f7","need":"need-93c639f2-7f45-4a5b-addd-cc3e31078adf","reason":"stimulus","mode":"active"}
+{"ts":"2026-11-27T18:23:31.985Z","kind":"injection_committed","txnId":"txn-b3618ff5-7b53-4144-ac80-4cc7fd499304","sessionId":"session-e6a3e3e6-a0e7-4b18-88a9-98945ab4ee2e","needId":"need-948779b8-16ca-4874-9841-a21acf91205c","messageId":"reflex-98dccb77-8ec5-479e-92f5-7d33748297cd","seq":56,"tokens":220,"estimated":true,"facts":[{"id":"F9e91b2a55b","statement":"0.5.3 的 `CommitRequest` 没有 `memory_policy` 字段，HTTP commit 无 commit-level override，实际生效的是 admin 用户级 `memory_types=[\"topics\"]`；证据 `D:/OpenVikingData/_work/verify-topics/phase41-validation-b2.md`，未修改生产记忆。","evidenceLevel":"conclusion","sourceUri":"viking://user/admin/memories/topics/openviking/memory-type-ownership.md"}],"turn":3,"step":1,"at":"2026-11-27T18:23:31.985Z"}
+
+Limitation: normal process exit, not SIGKILL; snapshot is written immediately after txn_persisted and atomically renamed, so a later crash can only lose post-snapshot feedback.
