@@ -68,8 +68,17 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 92 tests，默认跳过 live
+node --test test/                 # 93 tests，默认跳过 live
 OPENVIKING_LIVE=1 node --test test/integration/openviking-live.test.mjs
+```
+
+离线评测（真实快照已冻结，不需要联网）：
+
+```bash
+node eval/run-selection.mjs   # 合成集
+EVAL_DATASET_DIR=eval/snapshot EVAL_RESULT_NAME=selection-real-snapshot EVAL_DISTRACTORS=20 \
+  node eval/run-selection.mjs
+node eval/compare-arms.mjs    # A–F + 消融
 ```
 
 Windows PowerShell：
@@ -115,9 +124,9 @@ docs/                      设计文档、能力报告、实现报告、评测�
 
 - 不修改 OpenViking 生产记忆基线，也不修改官方插件。
 - 子 Agent 默认禁用（G08），但没有显式交接/授权继承验证；多 Agent 场景禁止声称完全隔离。
-- 100 任务回归集与 A–F 消融尚未执行；评测报告中的数字均为 pending。
-- 工作记忆状态机与单进程持久化已实现；离线策略校准、真实快照评测、跨崩溃重放仍未完成。
-- 100 任务评测是合成选择集（99% decision accuracy，1 个失败），不是生产能力证明。
+- 已完成合成 100 任务（0.99）与真实快照 100 任务（0.91/0.84）离线评测，以及 A–F 离线对照；标签均为机器生成，不是 Task Success。
+- A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
+- 工作记忆状态机与单进程持久化已实现；离线策略校准、跨崩溃重放、人审评测与 Shadow 质量抽样仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 
 ## 安全

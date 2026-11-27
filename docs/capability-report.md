@@ -57,7 +57,9 @@
 | 指标聚合 | OTR/abstain/feedback/tokens | `core/observability/metrics.mjs`、`tools/metrics.mjs`；`test/unit/metrics.test.mjs` |
 | 合成选择集 | 100 任务，decision accuracy 0.99，1 失败 | `eval/results/selection-baseline.json`；`docs/evaluation-report.md` |
 | 真实快照选择集 | 14 topic / 782 事实 / 100 任务；decision 0.91、expected-fact 0.84、precision 1.00、abstain 1.00；机器标签 | `eval/snapshot/manifest.json`、`eval/results/selection-real-snapshot.json` |
-| 测试总数 | 92 tests / 90 pass / 2 skipped | `docs/evidence/tests-full-20261128e.txt` |
+| A–F 离线对照 | E_reflex 0.91/0.84、precision 0.9014、abstain 1.00、71 facts/9,874 tokens；B/C 的 abstain 只有 0.65，D 为 2,080 facts/202,534 tokens | `eval/results/arms-real-snapshot.json`、`.md` |
+| 机制消融 | seedCap=4：expected-fact 0.89、precision 0.7188、13,760 tokens；无 gap 门：0.84/0.65；rent=0 无变化（单 need，预算不紧） | `eval/results/arms-real-snapshot.json` |
+| 测试总数 | 93 tests / 91 pass / 2 skipped | `docs/evidence/tests-full-20261128f.txt` |
 
 这些增量不放宽任何门禁：G05 已补真机 replace 证据、G06 已补真机 usage 证据并通过；G01/G03/G07/G08/G10 仍为 partial，生产 active 仍阻塞。
 

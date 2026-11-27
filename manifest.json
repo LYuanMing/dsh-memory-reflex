@@ -59,8 +59,8 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "8c686a9b993ea8a8f958740ed7aa3ccf166c174c7321ef01c9d5ece0d855d49c",
-      "bytes": 7768
+      "sha256": "d58dc1fda0cccb319b528bee3fdeb9bb02177f0ca37ffcf3e2dab76e9fbd1b60",
+      "bytes": 8184
     },
     "implementation": {
       "path": "docs/implementation-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "4004c00cbc565b54bc3b14d47670e49693a372634a8ba5079433401fba3ebd7d",
-      "bytes": 5700
+      "sha256": "2e2333917c10fb3613b80668e60190dccb111c75300125004cec87f7f44f8dd2",
+      "bytes": 8938
     }
   },
   "acceptance": {
@@ -116,8 +116,14 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128e.txt",
-        "live": "docs/evidence/tests-live-20261128c.txt"
+        "full": "docs/evidence/tests-full-20261128f.txt",
+        "live": "docs/evidence/tests-live-20261128c.txt",
+        "count": {
+          "tests": 93,
+          "pass": 91,
+          "fail": 0,
+          "skipped": 2
+        }
       },
       "childIsolation": {
         "status": "partial",
@@ -166,22 +172,68 @@
         "realSnapshot": {
           "manifest": "eval/snapshot/manifest.json",
           "manifestSha256": "44530eeed6a1d68aa01c7fd26480b9a694740467bfa11567a2fc56e494906a60",
-          "facts": "eval/snapshot/facts.jsonl",
+          "facts": 782,
           "factsSha256": "f20d4487040aa67083c8f766452dc8be54b01e1255a35dff414b441e98922ccd",
-          "tasks": "eval/snapshot/tasks.jsonl",
+          "tasks": 100,
           "tasksSha256": "c5c730e20c47da6fba392a4d50d006bf3f421eaf022e97ce8fac14384220bd03",
           "result": "eval/results/selection-real-snapshot.json",
           "resultSha256": "3c192965146047f991be1123f361052175b778b1780a8cae94a3a0c0de62d88c",
           "topics": 14,
-          "facts": 782,
-          "tasks": 100,
           "decisionAccuracy": 0.91,
           "expectedFactAccuracy": 0.84,
           "injectionPrecision": 1,
           "abstainAccuracy": 1,
           "failures": 16
         },
-        "note": "labels are machine-generated; not human-reviewed, not Task Success, not production evidence"
+        "note": "labels are machine-generated; not human-reviewed, not Task Success, not production evidence",
+        "arms": {
+          "result": "eval/results/arms-real-snapshot.json",
+          "resultSha256": "290e9eb2a46c90fc94187c568799e9cd3be8d290be46dd01d45c637812ec2ae2",
+          "tasks": 100,
+          "arms": [
+            "A_none",
+            "B_native_top1",
+            "C_native_top3",
+            "D_indiscriminate",
+            "E_reflex",
+            "F_reflex_no_gap"
+          ],
+          "reflex": {
+            "decisionAccuracy": 0.91,
+            "expectedFactAccuracy": 0.84,
+            "factPrecision": 0.9014,
+            "factRecall": 0.8,
+            "abstainAccuracy": 1,
+            "injectedFacts": 71,
+            "injectedTokens": 9874
+          },
+          "nativeTop1": {
+            "decisionAccuracy": 0.84,
+            "expectedFactAccuracy": 0.66,
+            "factPrecision": 0.6795,
+            "abstainAccuracy": 0.65
+          },
+          "indiscriminate": {
+            "factPrecision": 0.0385,
+            "injectedFacts": 2080,
+            "injectedTokens": 202534
+          },
+          "ablations": {
+            "seedCap4": {
+              "expectedFactAccuracy": 0.89,
+              "factPrecision": 0.7188,
+              "injectedTokens": 13760
+            },
+            "noGapGate": {
+              "decisionAccuracy": 0.84,
+              "abstainAccuracy": 0.65
+            },
+            "noRent": {
+              "note": "no change on single-need unconstrained snapshot"
+            }
+          },
+          "note": "B/C are lexical top-k approximations, not official plugin runtime; offline selection only, not Task Success"
+        }
       },
       "providerUsage": {
         "status": "pass",
@@ -250,6 +302,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T17:42:00.000Z",
+  "updatedAt": "2026-11-27T18:10:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

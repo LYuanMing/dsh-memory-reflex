@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集；A–F 对照、消融、人审标注与 Task Success 仍未执行。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + A–F 离线对照 + 两个机制消融；人审标注、Task Success、Shadow 质量评估仍未执行。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -59,25 +59,59 @@
 
 **限制**：标签由脚本从事实自身实体/gap 生成，不是人审；问句模板不自然，且“同 gap 的其他事实”可能同样正确，expected-fact accuracy 会低估实际可用性。该结果只证明选择流水线在真实数据上仍能保持弃权与精确注入，不证明真实用户任务成功。
 
-## 3. 未完成
+## 3. A–F 离线对照
+
+脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。
+
+| 臂 | 定义 | decision | expected-fact | fact precision | fact recall | injection rate | abstain | facts | tokens |
+|---|---|---|---|---|---|---|---|---|---|
+| A_none | 无记忆，始终弃权 | 0.20 | 0.20 | – | 0 | 0 | 1.00 | 0 | 0 |
+| B_native_top1 | 原生召回近似：字面 top1，无 gap 门 | 0.84 | 0.66 | 0.6795 | 0.6625 | 0.78 | 0.65 | 78 | 10,989 |
+| C_native_top3 | 原生召回近似：字面 top3 | 0.84 | 0.78 | 0.3736 | 0.8125 | 0.78 | 0.65 | 174 | 24,543 |
+| D_indiscriminate | 每任务注入全部候选，无预算 | 0.80 | 0.80 | 0.0385 | 1.00 | 1.00 | 0 | 2,080 | 202,534 |
+| E_reflex | 完整八步选择 | **0.91** | **0.84** | **0.9014** | 0.80 | 0.71 | **1.00** | 71 | **9,874** |
+| F_reflex_no_gap | 去掉 K=0 门，Reflex 弃权时取字面 top1 | 0.84 | 0.77 | 0.8205 | 0.80 | 0.78 | 0.65 | 78 | 11,164 |
+
+解释：
+
+- E 比 B/C 少注入（71 vs 78/174 条）、少花 token（9,874 vs 10,989/24,543），同时 decision 与 expected-fact 更高；代价是 fact recall 低于 C（0.80 vs 0.8125）。
+- B/C 的 abstain 只有 0.65：20 个负例里有 7 个被字面 top1/top3 强行注入。E 的 abstain 1.00。
+- D 覆盖全部期望事实（recall 1.00），但 precision 0.0385、202,534 tokens，是“检索积极、注入不克制”的对照下界。
+- F 证明 K=0 门不是装饰：去掉后 decision 从 0.91 降到 0.84，abstain 从 1.00 降到 0.65，token 增加 13%。
+
+**限制**：B/C 是字面 top-k 的近似，不是官方 0.5.42 插件的真机行为；D 没有真实预算隔离；所有臂都不执行宿主任务。因此这些数字只支持“选择器相对基线更克制且更准”，不支持 Task Success 或上线放行。
+
+## 4. 机制消融（诊断用，非生产配置）
+
+在 E 基础上单改一个机制；同一数据与候选池。
+
+| 变体 | 改动 | decision | expected-fact | fact precision | facts | tokens | 结论 |
+|---|---|---|---|---|---|---|---|
+| E_reflex | 完整 | 0.91 | 0.84 | 0.9014 | 71 | 9,874 | 基线 |
+| G_seed4 | `select.seedCap=4`，放宽“每需求 1 条种子” | 0.89 | **0.89** | 0.7188 | 96 | 13,760 | 多注入能补 expected-fact（+0.05），但 precision −0.18、token +39%；最小种子是精度/成本的主要来源 |
+| H_no_rent | `select.lambdaToken=0`，不计永久租金 | 0.91 | 0.84 | 0.9014 | 71 | 9,874 | 本数据集每个任务只有 1 个 need 且预算不紧，租金项不改变结果；不能据此说租金无效，只说明此快照缺少组间竞争 |
+
+`seedCap` 是仅在配置层暴露的诊断旋钮（默认 1，范围 1–8），不是生产调参入口；G_seed4 的精度下降说明“多召回”不等于“更必要”。
+
+## 5. 未完成
 
 | 项 | 状态 | 原因 |
 |---|---|---|
 | 人审标注 / must_not_inject / 弃权正例 | pending | 两套任务都是脚本标签，没有人工复核 |
-| A–F 对照 | pending | B 臂需要把官方 0.5.42 装进隔离 profile；D 臂需要独立预算隔离 |
-| 消融 F−T2/−R/−C/−S/−I/−W/−A | pending | 需要可重复的真实快照 + 人审任务 |
+| A–F 真机对照 | partial | B/C 仍是字面近似；官方 0.5.42 无法在 headless profile 稳定共存，G03 未通过 |
+| 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本，working-memory/applicability 需多轮会话 |
 | Task Success / Steps / Wrong-path | pending | 离线选择器不执行宿主任务，无法测任务结果 |
 | Shadow 质量评估 | pending | 只有单次真机 shadow 轨迹，无人审抽样 |
 | 受控 Active | blocked | G01/G03/G07/G08/G10 仍 partial |
 
-## 4. 指标定义
+## 6. 指标定义
 
-Task Success、Steps、Tokens、Wrong-path、Injection Precision、False Injection Rate、Abstain Correctness、On-time Recall Rate、Rent per Success、Need Precision/Recall 仍按 v3.1 §20；本报告的 decision accuracy 只对应选择决策，不等价 Task Success。
+Task Success、Steps、Tokens、Wrong-path、Injection Precision、False Injection Rate、Abstain Correctness、On-time Recall Rate、Rent per Success、Need Precision/Recall 仍按 v3.1 §20；本报告的 decision accuracy 只对应选择决策，不等价 Task Success。fact precision/recall 是“注入事实相对机器标签期望事实”的比例，仅用于臂间相对比较。
 
 core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / injection-ledger.jsonl / feedback.jsonl 计算：admissions、injection/abstain rate、OTR（默认 2 步窗口）、committed tokens、feedback positive rate、suspected unused。真机探针运行过一次：`needsAdmitted=2`、`preSteps=2`、`injectionDecisions=1`、`abstainRate=0.5`、`OTR=0.5`、`committedTokens=252`、`uniqueFacts=1`；样本仅 1 个会话，不能外推。
 
-## 5. 判定
+## 7. 判定
 
-- 0.99 只证明合成集上的选择行为；0.91/0.84 只证明真实快照、机器标签下的选择行为，两者都不是 Task Success。
+- 0.99 只证明合成集上的选择行为；0.91/0.84 只证明真实快照、机器标签下的选择行为；A–F 只证明相对离线基线的克制与精度，均不是 Task Success。
 - 生产 active 仍阻塞；不得把任一数据集写进上线放行结论。
-- 下一步：人审 100 任务 → A–F 对照 → 消融 → Shadow 人审 → 隔离环境受控 Active。
+- 下一步：人审 100 任务 → A–F 真机对照（G03）→ 多轮会话消融 → Shadow 人审 → 隔离环境受控 Active。

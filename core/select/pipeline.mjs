@@ -22,7 +22,7 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     if (!freshCovered.length) { abstained.push({ need: need.id, reason: "already_injected" }); continue; }
     // Covered facts are ranked before closure: a need asks for the few facts
     // that answer it, not for every semantically related statement in a topic.
-    const seedCap = 1;
+    const seedCap = config.select.seedCap ?? 1;
     const seeds = [...freshCovered]
       .sort((a, b) => (b.confidence - a.confidence) || (a.fact.statement.length - b.fact.statement.length))
       .slice(0, seedCap)

@@ -17,6 +17,13 @@ test("budget values outside policy range are rejected, not clamped", () => {
   assert.throws(() => normalizeConfig({ scope: { project: "x" }, budgets: { syncBudgetMs: 1200 } }), /outside allowed range/);
 });
 
+test("diagnostic seedCap is bounded and defaults to one", () => {
+  assert.equal(normalizeConfig({ scope: { project: "x" } }).select.seedCap, 1);
+  assert.equal(normalizeConfig({ scope: { project: "x" }, select: { seedCap: 4 } }).select.seedCap, 4);
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, select: { seedCap: 0 } }), /seedCap/);
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, select: { seedCap: 9 } }), /seedCap/);
+});
+
 test("global overfetch requires non-strict isolation", () => {
   assert.throws(() => normalizeConfig({ scope: { project: "x" }, retrieval: { allowGlobalOverfetch: true } }), /contradicts/);
   assert.doesNotThrow(() => normalizeConfig({ scope: { project: "x" }, retrieval: { allowGlobalOverfetch: true }, isolation: { strict: false } }));

@@ -71,6 +71,9 @@ export const DEFAULT_CONFIG = Object.freeze({
   select: {
     minGapConfidence: 0.55,
     minRelevance: 0.25,
+    // Diagnostic only: the eight-step selector uses one seed per need. Raising
+    // it is an ablation knob for measuring minimality, not a production tuning.
+    seedCap: 1,
     lambdaToken: 0.0002,
     remainingRequests: 10,
     valueEpsilon: 0,
@@ -198,6 +201,9 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isFinite(cfg.feedback.maxAgeSteps) || cfg.feedback.maxAgeSteps < 1 || cfg.feedback.maxAgeSteps > 10) {
     throw new ConfigError("feedback.maxAgeSteps must be within [1, 10]", { value: cfg.feedback.maxAgeSteps });
+  }
+  if (!Number.isInteger(cfg.select.seedCap) || cfg.select.seedCap < 1 || cfg.select.seedCap > 8) {
+    throw new ConfigError("select.seedCap must be an integer within [1, 8]", { value: cfg.select.seedCap });
   }
   if (cfg.retrieval.allowGlobalOverfetch && cfg.isolation?.strict) {
     throw new ConfigError("retrieval.allowGlobalOverfetch=true contradicts isolation.strict=true; choose one", {});
