@@ -54,17 +54,17 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "bcfed40710359d5bb7384335e661133d9415e054d817ffde47148e0d023bab0b",
-      "bytes": 26891
+      "sha256": "15b084b354e678aad641465813820d7440e8c5d563834f8e5c73ce4b6aa144e1",
+      "bytes": 26907
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "41ce6767de2ab57667b338080ec8e714ead093b86b1dee7f8968c50c8aa5755e",
+      "sha256": "152fbc381bbfdde56ce3ed8486723f73e67744efe99072ee2b61fd764646416b",
       "bytes": 13725
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "f61f542a3a1bf0ebbbbfaab145db65614c8cb460bca738836916c0f7a4a4ce90",
+      "sha256": "5f80182a571ee5e49610f0e804fbd753bb05c69c3a564ff51abbe79e523ad445",
       "bytes": 8471
     },
     "evaluation": {
@@ -119,11 +119,11 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128s.txt",
+        "full": "docs/evidence/tests-full-20261128t.txt",
         "live": "docs/evidence/tests-live-20261128d.txt",
         "count": {
-          "tests": 133,
-          "pass": 133,
+          "tests": 135,
+          "pass": 135,
           "fail": 0,
           "skipped": 0
         }
@@ -436,6 +436,7 @@
           "perSession": 40,
           "timeoutMs": 1500
         },
+        "budgetTests": "test/unit/budget.test.mjs (7 pass: per-step, per-turn, session reset)",
         "behavior": "one candidate per need; covers=true admits, covers=false rejects, unknown falls back to rule gate",
         "activeCandidate": false,
         "note": "real wiring, but default disabled and no production model-quality validation"

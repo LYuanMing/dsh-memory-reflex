@@ -30,6 +30,23 @@ test("release returns budget", () => {
   assert.doesNotThrow(() => b.reserveInjection({ sessionId: "s", txnId: "t2", tokens: 600, turn: 1, step: 1 }));
 });
 
+test("tier2 calls are capped per step and per turn", () => {
+  const b = new BudgetController(makeConfig(), { contextWindow: 100000 });
+  b.reserveTier2("s", 1, 1);
+  assert.throws(() => b.reserveTier2("s", 1, 1), /tier2PerStep/);
+  b.reserveTier2("s", 1, 2);
+  b.reserveTier2("s", 1, 3);
+  b.reserveTier2("s", 1, 4);
+  assert.throws(() => b.reserveTier2("s", 1, 5), /tier2PerTurn/);
+});
+
+test("tier2 session cap survives a turn reset", () => {
+  const b = new BudgetController(makeConfig({ budgets: { tier2PerTurn: 4, tier2PerSession: 2 } }), { contextWindow: 100000 });
+  b.reserveTier2("s", 1, 1);
+  b.reserveTier2("s", 2, 1);
+  assert.throws(() => b.reserveTier2("s", 3, 1), /tier2PerSession/);
+});
+
 test("http calls per need are capped", () => {
   const b = new BudgetController(makeConfig(), { contextWindow: 100000 });
   b.reserveHttp("s", "n");
