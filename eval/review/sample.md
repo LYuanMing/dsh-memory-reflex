@@ -6,7 +6,7 @@
 
 ## 填写方法
 
-1. 复制 `eval/review/answers.template.json` 为 `eval/review/answers.human.json`。
+1. 优先在浏览器打开 `eval/review/form.html`，逐条判定并下载；或复制 `eval/review/answers.template.json` 为 `eval/review/answers.human.json` 手工填写。
 2. 每条填 `necessary`/`dependencyComplete`/`shouldAbstain`（yes|no|unsure）与 `notes`。
    - 注入条目：事实是否必要、依赖是否完整、是否本应弃权。
    - 弃权条目：`necessary` 与 `dependencyComplete` 可填 `unsure`，`shouldAbstain` 必填。

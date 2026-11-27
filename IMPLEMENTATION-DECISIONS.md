@@ -242,6 +242,6 @@
   4. 判定为 `covers=true` 时写入 `fact.semanticCoverageByNeed[needId]`，`necessityGate` 以 `method:"tier2"` 准入；`covers=false` 明确拒绝，即使事实声明了 `answersGap`。
   5. 超时、非 2xx、畸形 JSON 一律 `ok:null`，不写 annotation，回落到规则门；Tier2 不能把 unknown 变成 covered。
   6. 评估结果按 need 隔离，同一事实可对一个 need 覆盖、对另一个不覆盖。
-- 测试：`test/integration/app.test.mjs` 新增 2 例——Tier2 可准入规则门拒绝的事实；Tier2 否定可阻断规则门接受的事实。全量 132 tests / 132 pass；补 review 结果路径与 Tier2 预算单测后 135 tests / 135 pass（证据 `tests-full-20261128t.txt`）。
+- 测试：`test/integration/app.test.mjs` 新增 2 例——Tier2 可准入规则门拒绝的事实；Tier2 否定可阻断规则门接受的事实。全量 132 tests / 132 pass；补 review 结果路径、Tier2 预算与复核表单单测后 136 tests / 136 pass（证据 `tests-full-20261128u.txt`）。
 - 限制：只做每 need 单候选，不做全候选排序；真实模型质量、延迟和成本未做生产验证；默认仍关闭，activeCandidate.tier2 仍为 false。
 - **状态**：wired；coverage-mode 的 tier2 分支从此有真实实现，但默认不启用。

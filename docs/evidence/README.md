@@ -136,5 +136,5 @@
 - 发现：`SemanticAssessor` 只有契约单测，选择流水线从未调用；仅把 `activeCandidate.tier2` 设为 true 就能过 coverage-mode，是假门禁。
 - 实现：`core/runtime/app.mjs#assessSemantics` 在 `select` 前对每个 open need 选 1 条最相关候选（bigram containment + 短句优先），先 `budget.reserveTier2`，再调用 assessor；`covers=true` 写 `fact.semanticCoverageByNeed[needId]`，`covers=false` 明确拒绝，`ok=null` 回落规则门；`core/select/necessity.mjs` 读取该 annotation，method="tier2"。
 - 预算：每步 1 / 每回合 4 / 每会话 40；超限停止评估，不回退成无限调用。
-- 测试：`test/integration/app.test.mjs` 2 例（Tier2 准入规则门拒绝的事实；Tier2 否定阻断规则门接受的事实）。全量 `tests-full-20261128t.txt`：**135 tests / 135 pass / 0 skipped / 0 fail**（新增 1 个 review 结果路径单测、2 个 Tier2 预算单测）。
+- 测试：`test/integration/app.test.mjs` 2 例（Tier2 准入规则门拒绝的事实；Tier2 否定阻断规则门接受的事实）。全量 `tests-full-20261128u.txt`：**136 tests / 136 pass / 0 skipped / 0 fail**（新增 1 个 review 结果路径单测、2 个 Tier2 预算单测、1 个复核表单转义单测）。
 - 状态：默认 `tier2.enabled=false`、`activeCandidate.tier2=false`；真实模型质量/延迟/成本未做生产验证，coverage-mode 仍 block。

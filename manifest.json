@@ -54,17 +54,17 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "15b084b354e678aad641465813820d7440e8c5d563834f8e5c73ce4b6aa144e1",
-      "bytes": 26907
+      "sha256": "5f3fe835bf7e2da0c9b0a6e1b8df44a86a49ca88736baaf065b13c6b8d0de838",
+      "bytes": 26921
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "152fbc381bbfdde56ce3ed8486723f73e67744efe99072ee2b61fd764646416b",
-      "bytes": 13725
+      "sha256": "d6e9a94fc029edd087175c711bc0a833ac70a133c6f765c5edd34c4c2be4c3a0",
+      "bytes": 13945
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "5f80182a571ee5e49610f0e804fbd753bb05c69c3a564ff51abbe79e523ad445",
+      "sha256": "3dd0f5d80578b8360cb8f6bf6b141d1db86f2304ac2393963dc0ed0b792e06ae",
       "bytes": 8471
     },
     "evaluation": {
@@ -119,11 +119,11 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128t.txt",
+        "full": "docs/evidence/tests-full-20261128u.txt",
         "live": "docs/evidence/tests-live-20261128d.txt",
         "count": {
-          "tests": 135,
-          "pass": 135,
+          "tests": 136,
+          "pass": 136,
           "fail": 0,
           "skipped": 0
         }
@@ -379,6 +379,13 @@
           "docs/evidence/U2-developer-channel.txt",
           "docs/evidence/U3-U10-openviking.txt"
         ]
+      },
+      "humanReviewTooling": {
+        "form": "eval/review/form.html",
+        "generator": "eval/review-form.mjs",
+        "test": "test/unit/review-form.test.mjs",
+        "rows": 20,
+        "note": "self-contained local form; downloads answers.human.json; no human data yet"
       },
       "selfReview": {
         "status": "assistant-only",

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Reflex 人工复核</title>
+<style>
+:root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#d8dee8; --accent:#2457c5; --warn:#9a3412; }
+@media (prefers-color-scheme: dark) { :root { --bg:#11151c; --card:#181f2a; --ink:#e6edf7; --muted:#9aa7b8; --line:#2d394a; --accent:#7aa2ff; --warn:#fdba74; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:14px 22px; }
+h1 { font-size:19px; margin:0 0 4px; }
+.sub { color:var(--muted); font-size:13px; }
+.bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+input[type=text] { padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); min-width:220px; }
+button { padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer; }
+button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+button:disabled { opacity:.45; cursor:not-allowed; }
+main { max-width:980px; margin:0 auto; padding:18px 18px 80px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:14px 0; }
+.card h2 { font-size:16px; margin:0 0 8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.pill { font-size:12px; border:1px solid var(--line); border-radius:999px; padding:2px 8px; color:var(--muted); font-weight:400; }
+.pill.inject { color:#166534; border-color:#86efac; }
+.pill.abstain { color:#92400e; border-color:#fcd34d; }
+.q { font-weight:600; margin:8px 0 10px; }
+.facts { margin:8px 0 12px; padding-left:20px; }
+.facts li { margin:4px 0; }
+.muted { color:var(--muted); font-size:13px; }
+.ask { border-top:1px dashed var(--line); padding-top:10px; margin-top:10px; }
+.ask .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+.ask .label { min-width:220px; }
+.ask label { display:inline-flex; gap:4px; align-items:center; }
+textarea { width:100%; min-height:44px; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); }
+details { margin:8px 0; }
+summary { cursor:pointer; color:var(--muted); font-size:13px; }
+.warn { color:var(--warn); }
+.done { color:#166534; }
+@media (max-width:640px) { .ask .label { min-width:100%; } header { padding:12px; } main { padding:12px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Memory Reflex 人工复核</h1>
+  <div class="sub">20 条离线选择样本。请只根据问题、系统决策和选中事实判断；机器标签可能错误，默认折叠。生成时间：2026-11-27T20:36:53.108Z</div>
+  <div class="bar">
+    <input id="reviewer" type="text" placeholder="复核人（必填，不能写 assistant/self）" autocomplete="off">
+    <span id="progress" class="muted">0 / 20 已判定</span>
+    <button id="download" class="primary" disabled>下载 answers.human.json</button>
+    <button id="reset">重置</button>
+  </div>
+  <div class="sub" style="margin-top:8px">下载后把文件移到 <code>eval/review/answers.human.json</code>，再运行 <code>node eval/score-review.mjs eval/review/answers.human.json</code>，最后运行 <code>node tools/release-check.mjs</code>。</div>
+</header>
+<main id="root"></main>
+<script>
+const ROWS = [{"id":"REV-001","taskId":"R001","question":"Agent 的操作步骤是什么？","needKind":"procedure","gapType":"step","expectedDecision":"inject","decided":"inject","reason":null,"tokens":116,"expectedFacts":[{"id":"F4692b33dac","statement":"用户指出缺口：现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒相关知识的机制；现有 DSH Memory Plugin 明确排除工具执行结果作为自动召回触发源，只在收到新真实用户输入时召回。"}],"selected":[{"id":"F4692b33dac","statement":"用户指出缺口：现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒相关知识的机制；现有 DSH Memory Plugin 明确排除工具执行结果作为自动召回触发源，只在收到新真实用户输入时召回。"}]},{"id":"REV-002","taskId":"R009","question":"Baseline 的取值或限制是什么？","needKind":"constraint","gapType":"parameter","expectedDecision":"inject","decided":"inject","reason":null,"tokens":210,"expectedFacts":[{"id":"Fd76de96cf4","statement":"用户要求用实验证明插件改善任务执行表现，而非仅证明能自动检索；实验组 Baseline A（无长期记忆）、B（OpenViking 原生 Auto Recall）、C（原生+Agent 主动检索）、D（每次工具执行后自动检索）、Proposed（Memory Reflex + Memory Gain Filtering）；指标含任务完成率、重复工具调用/实验次数、历史知识利用率、无效注入率、总 Token、完成时间、额外检索延迟；强调 Baseline D 用于证明刺激检测与增益机制优于无差别检索。"}],"selected":[{"id":"Fd76de96cf4","statement":"用户要求用实验证明插件改善任务执行表现，而非仅证明能自动检索；实验组 Baseline A（无长期记忆）、B（OpenViking 原生 Auto Recall）、C（原生+Agent 主动检索）、D（每次工具执行后自动检索）、Proposed（Memory Reflex + Memory Gain Filtering）；指标含任务完成率、重复工具调用/实验次数、历史知识利用率、无效注入率、总 Token、完成时间、额外检索延迟；强调 Baseline D 用于证明刺激检测与增益机制优于无差别检索。"}]},{"id":"REV-003","taskId":"R017","question":"DSHarness 对应哪个版本？","needKind":"knowledge","gapType":"version","expectedDecision":"inject","decided":"inject","reason":null,"tokens":109,"expectedFacts":[{"id":"F4dc64ba115","statement":"助手解包 `D:\\DSHarness\\resources\\app.asar`（手写 asar 解析器，索引 21717 条目），读取 asar 内官方插件文档 `@deepseek-ai/dsh-agent-preset/skills/dsh-doc/references/*.md`，并对照已安装 `@openviking/dsh-memory-plugin@0.5.42` 源码核验调用点。"}],"selected":[{"id":"F4dc64ba115","statement":"助手解包 `D:\\DSHarness\\resources\\app.asar`（手写 asar 解析器，索引 21717 条目），读取 asar 内官方插件文档 `@deepseek-ai/dsh-agent-preset/skills/dsh-doc/references/*.md`，并对照已安装 `@openviking/dsh-memory-plugin@0.5.42` 源码核验调用点。"}]},{"id":"REV-004","taskId":"R024","question":"JSON 的取值或限制是什么？","needKind":"constraint","gapType":"parameter","expectedDecision":"inject","decided":"inject","reason":null,"tokens":116,"expectedFacts":[{"id":"F5194e3a22f","statement":"文档含完整配置 JSON 与可运行骨架 `index.mjs` / `core/stimulus.mjs` / `core/gain.mjs` / `adapters/openviking.mjs`，新增 `need.mjs` / `facts.mjs` / `select.mjs`；4 个 JSON 块通过 `JSON.parse`，13 个 JS 块全部通过 `node --check`，代码围栏 60 条配对，无残留占位符。"}],"selected":[{"id":"F5194e3a22f","statement":"文档含完整配置 JSON 与可运行骨架 `index.mjs` / `core/stimulus.mjs` / `core/gain.mjs` / `adapters/openviking.mjs`，新增 `need.mjs` / `facts.mjs` / `select.mjs`；4 个 JSON 块通过 `JSON.parse`，13 个 JS 块全部通过 `node --check`，代码围栏 60 条配对，无残留占位符。"}]},{"id":"REV-005","taskId":"R031","question":"MVP 对应哪个版本？","needKind":"knowledge","gapType":"version","expectedDecision":"inject","decided":"inject","reason":null,"tokens":138,"expectedFacts":[{"id":"Fa1e08f1684","statement":"用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。"}],"selected":[{"id":"Fa1e08f1684","statement":"用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。"}]},{"id":"REV-006","taskId":"R041","question":"事实七条强制原则 对应哪个版本？","needKind":"knowledge","gapType":"version","expectedDecision":"inject","decided":"inject","reason":null,"tokens":157,"expectedFacts":[{"id":"F4de3774986","statement":"用户给出原子事实七条强制原则：事实 ID 必须带命名空间；内容更新必须产生不同版本标识；原始条件、例外、否定词及证据状态必须完整保留；解析失败不得用章节摘要冒充原子事实；支持跨文档事实去重；支持同一事实多证据来源；允许矛盾但适用条件不同的事实共存。"}],"selected":[{"id":"F4de3774986","statement":"用户给出原子事实七条强制原则：事实 ID 必须带命名空间；内容更新必须产生不同版本标识；原始条件、例外、否定词及证据状态必须完整保留；解析失败不得用章节摘要冒充原子事实；支持跨文档事实去重；支持同一事实多证据来源；允许矛盾但适用条件不同的事实共存。"}]},{"id":"REV-007","taskId":"R050","question":"cited 的取值或限制是什么？","needKind":"constraint","gapType":"parameter","expectedDecision":"inject","decided":"inject","reason":null,"tokens":188,"expectedFacts":[{"id":"F18bf125f0e","statement":"用户要求完整实现反馈与自适应：事实利用检测反馈类型 cited、applied、verified、corrected、contradicted、ignored、unknown，且 ignored 不得简单解释为事实无价值、更不能据此删除长期记忆；自适应可调触发阈值、需求优先级、检索宽度、必要性评分权重、联想传播系数、注入预算、任务类型策略、额外语义模型调用条件、召回冷却与缓存策略。"}],"selected":[{"id":"F18bf125f0e","statement":"用户要求完整实现反馈与自适应：事实利用检测反馈类型 cited、applied、verified、corrected、contradicted、ignored、unknown，且 ignored 不得简单解释为事实无价值、更不能据此删除长期记忆；自适应可调触发阈值、需求优先级、检索宽度、必要性评分权重、联想传播系数、注入预算、任务类型策略、额外语义模型调用条件、召回冷却与缓存策略。"}]},{"id":"REV-008","taskId":"R058","question":"Memory 的操作步骤是什么？","needKind":"procedure","gapType":"step","expectedDecision":"inject","decided":"inject","reason":null,"tokens":161,"expectedFacts":[{"id":"F2037f24303","statement":"用户给出 Memory Reflex 与 RAG / 普通 Auto Recall 的能力对比表（知识检索、自动回忆、Agent 执行期回忆、认知需求检测、动态记忆激活、联想回忆、原子事实选择、最小充分知识选择、工作记忆生命周期、事实利用反馈、自适应策略），并声明比较针对典型实现、不声称其他系统不存在类似机制。"}],"selected":[{"id":"F2037f24303","statement":"用户给出 Memory Reflex 与 RAG / 普通 Auto Recall 的能力对比表（知识检索、自动回忆、Agent 执行期回忆、认知需求检测、动态记忆激活、联想回忆、原子事实选择、最小充分知识选择、工作记忆生命周期、事实利用反馈、自适应策略），并声明比较针对典型实现、不声称其他系统不存在类似机制。"}]},{"id":"REV-009","taskId":"R065","question":"request 的取值或限制是什么？","needKind":"constraint","gapType":"parameter","expectedDecision":"inject","decided":"inject","reason":null,"tokens":104,"expectedFacts":[{"id":"F4a338fef4f","statement":"与运行时事实冲突 5：只有 `request/context.contextWindow`（`types.ts:262-271`）与 assistant `usage` 记账（`types.ts:343-357`），无 per-message token 账，预算只能估算，`maxTokensPerTurn: 3000` 无法硬保证。"}],"selected":[{"id":"F4a338fef4f","statement":"与运行时事实冲突 5：只有 `request/context.contextWindow`（`types.ts:262-271`）与 assistant `usage` 记账（`types.ts:343-357`），无 per-message token 账，预算只能估算，`maxTokensPerTurn: 3000` 无法硬保证。"}]},{"id":"REV-010","taskId":"R072","question":"turn 的操作步骤是什么？","needKind":"procedure","gapType":"step","expectedDecision":"inject","decided":"inject","reason":null,"tokens":269,"expectedFacts":[{"id":"F57b56e26c4","statement":"助手指出两处定义问题：①「独立、持续运行」不成立——插件不是守护进程，没有 turn 就没有事件，「持续感知」实为「回合内感知」，跨会话持久状态需落盘+锁+重启恢复+多实例隔离，是一整个子系统，与「不引入独立自主 Memory Agent」的裁决自相矛盾；②分类学膨胀——12 need/10 fact/10 lifecycle/8 relation，判据应是「触发条件可区分+处置动作不同」，`historical_gap`/`verification_gap`/`causal_gap` 在 Tier 0 无法区分、Tier 2 判定噪声大于区分度，建议按处置合并到 3–5 类（缺条件/缺历史结果/缺反例/缺步骤/上下文恢复），其余降为标签。"}],"selected":[{"id":"F57b56e26c4","statement":"助手指出两处定义问题：①「独立、持续运行」不成立——插件不是守护进程，没有 turn 就没有事件，「持续感知」实为「回合内感知」，跨会话持久状态需落盘+锁+重启恢复+多实例隔离，是一整个子系统，与「不引入独立自主 Memory Agent」的裁决自相矛盾；②分类学膨胀——12 need/10 fact/10 lifecycle/8 relation，判据应是「触发条件可区分+处置动作不同」，`historical_gap`/`verification_gap`/`causal_gap` 在 Tier 0 无法区分、Tier 2 判定噪声大于区分度，建议按处置合并到 3–5 类（缺条件/缺历史结果/缺反例/缺步骤/上下文恢复），其余降为标签。"}]},{"id":"REV-011","taskId":"R002","question":"LLM 的取值或限制是什么？","needKind":"constraint","gapType":"parameter","expectedDecision":"inject","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[{"id":"Ff43b6ee34f","statement":"用户主张采用双层/轻量事件驱动架构，不引入独立 LLM Agent 专门负责回忆（避免资源消耗与决策延迟）；模块为 Stimulus Detector、Recall Gate、OpenViking Retrieval、Memory Relevance Filter、Working Memory Injection；真正有设计价值的是第 1、2、4 模块，检索复用 OpenViking。"}],"selected":[]},{"id":"REV-012","taskId":"R032","question":"RAG 的操作步骤是什么？","needKind":"procedure","gapType":"step","expectedDecision":"inject","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[{"id":"Ff8416e8611","statement":"用户定义最终目标：不是开发更精细的 RAG 插件，而是为 Agent 建立独立、持续运行、需求驱动的自动记忆唤醒系统；项目正式定名 Memory Reflex: Cognitive Need-driven Autonomous Memory Activation for Agents（中文：认知需求驱动的 Agent 自主记忆激活系统）。"}],"selected":[]},{"id":"REV-013","taskId":"R045","question":"在什么条件下 覆盖 成立？","needKind":"constraint","gapType":"condition","expectedDecision":"inject","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[{"id":"F20ee02d997","statement":"用户给出概念模拟（明确非实际实验数据）：仅 F1 覆盖 45%（缺条件）、F1+F2 80%、F1+F2+F4 100%（含关键反例）、全部六条 100%（额外事实未改善覆盖），故选择 F1+F2+F4；实现可用边际增益贪心、带依赖约束的集合优化、事实覆盖模型，并通过实际任务数据比较算法而非预设某公式最优。"}],"selected":[]},{"id":"REV-014","taskId":"R080","question":"D_f 的取值或限制是什么？","needKind":"constraint","gapType":"parameter","expectedDecision":"inject","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[{"id":"F31e3cf0ad0","statement":"用户定义事实净收益 V(f)=E[ΔD_f]−C_rent(f)−C_retrieval(f)−C_latency(f)−C_risk(f)，长期上下文租金 C_rent(f)=L_f·Σ_{k=1}^{H} p_k·c_k（L_f 事实完整注入 Token 数、H 预计剩余推理请求数、p_k 第 k 次请求仍存在概率、c_k 单位上下文成本可考虑 Prompt Cache）；空集收益定义为零，只有预计净收益大于零的事实集合才值得注入。"}],"selected":[]},{"id":"REV-015","taskId":"R083","question":"ZZZ-UNKNOWN-3 是什么？","needKind":"knowledge","gapType":"definition","expectedDecision":"abstain","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[],"selected":[]},{"id":"REV-016","taskId":"R086","question":"ZZZ-UNKNOWN-6 是什么？","needKind":"knowledge","gapType":"definition","expectedDecision":"abstain","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[],"selected":[]},{"id":"REV-017","taskId":"R089","question":"ZZZ-UNKNOWN-9 是什么？","needKind":"knowledge","gapType":"definition","expectedDecision":"abstain","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[],"selected":[]},{"id":"REV-018","taskId":"R092","question":"ZZZ-UNKNOWN-12 是什么？","needKind":"knowledge","gapType":"definition","expectedDecision":"abstain","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[],"selected":[]},{"id":"REV-019","taskId":"R095","question":"ZZZ-UNKNOWN-15 是什么？","needKind":"knowledge","gapType":"definition","expectedDecision":"abstain","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[],"selected":[]},{"id":"REV-020","taskId":"R098","question":"ZZZ-UNKNOWN-18 是什么？","needKind":"knowledge","gapType":"definition","expectedDecision":"abstain","decided":"abstain","reason":"gap_not_covered","tokens":0,"expectedFacts":[],"selected":[]}];
+const state = {};
+for (const r of ROWS) state[r.id] = { necessary: "unsure", dependencyComplete: "unsure", shouldAbstain: "unsure", notes: "" };
+const root = document.getElementById("root");
+const progress = document.getElementById("progress");
+const download = document.getElementById("download");
+const reviewer = document.getElementById("reviewer");
+
+function el(tag, attrs = {}, text = null) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else n.setAttribute(k, v); }
+  if (text !== null) n.textContent = text;
+  return n;
+}
+function factList(items) {
+  const ul = el("ul", { class: "facts" });
+  if (!items.length) ul.appendChild(el("li", { class: "muted" }, "（无）"));
+  for (const f of items) ul.appendChild(el("li", {}, f.id + "：" + (f.statement ?? "(missing)")));
+  return ul;
+}
+function radio(group, value, current, onPick) {
+  const label = el("label");
+  const input = el("input", { type: "radio", name: group + "-" + value, value });
+  input.checked = current === value;
+  input.addEventListener("change", () => onPick(value));
+  label.appendChild(input);
+  label.appendChild(document.createTextNode(value === "yes" ? " 是" : value === "no" ? " 否" : " 不确定"));
+  return label;
+}
+function answered(id) { return state[id].shouldAbstain === "yes" || state[id].shouldAbstain === "no"; }
+function refresh() {
+  const done = ROWS.filter((r) => answered(r.id)).length;
+  progress.textContent = done + " / " + ROWS.length + " 已判定";
+  progress.className = done === ROWS.length ? "done" : "muted";
+  download.disabled = done !== ROWS.length || !reviewer.value.trim();
+}
+for (const row of ROWS) {
+  const card = el("section", { class: "card" });
+  const h = el("h2", {}, row.id + " · " + row.taskId);
+  h.appendChild(el("span", { class: "pill " + row.decided }, row.decided === "inject" ? "系统：注入" : "系统：弃权"));
+  h.appendChild(el("span", { class: "pill" }, "need=" + (row.needKind ?? "-") + " / gap=" + (row.gapType ?? "-")));
+  card.appendChild(h);
+  card.appendChild(el("div", { class: "q" }, row.question));
+  card.appendChild(el("div", { class: "muted" }, row.decided === "inject" ? "选中事实：" : "未注入事实；请判断弃权是否正确。"));
+  if (row.decided === "inject") card.appendChild(factList(row.selected));
+  const details = el("details");
+  details.appendChild(el("summary", {}, "机器标签与期望事实（仅供参考，可能错误）"));
+  details.appendChild(el("div", { class: "muted" }, "机器期望决策：" + row.expectedDecision));
+  if (row.expectedFacts?.length) details.appendChild(factList(row.expectedFacts));
+  card.appendChild(details);
+
+  const ask = el("div", { class: "ask" });
+  if (row.decided === "inject") {
+    const r1 = el("div", { class: "row" });
+    r1.appendChild(el("span", { class: "label" }, "这些事实对回答该问题是否必要？"));
+    for (const v of ["yes", "no", "unsure"]) r1.appendChild(radio("necessary-" + row.id, v, state[row.id].necessary, (x) => { state[row.id].necessary = x; }));
+    ask.appendChild(r1);
+    const r2 = el("div", { class: "row" });
+    r2.appendChild(el("span", { class: "label" }, "依赖是否完整（不缺少前提/条件）？"));
+    for (const v of ["yes", "no", "unsure"]) r2.appendChild(radio("dependency-" + row.id, v, state[row.id].dependencyComplete, (x) => { state[row.id].dependencyComplete = x; }));
+    ask.appendChild(r2);
+  }
+  const r3 = el("div", { class: "row" });
+  r3.appendChild(el("span", { class: "label" }, row.decided === "inject" ? "系统本应弃权（不注入）吗？" : "系统弃权是否正确？"));
+  for (const v of ["yes", "no"]) r3.appendChild(radio("abstain-" + row.id, v, state[row.id].shouldAbstain, (x) => { state[row.id].shouldAbstain = x; refresh(); }));
+  ask.appendChild(r3);
+  const note = el("textarea", { placeholder: "备注（可选）：为什么必要/不必要，或缺少什么前提", "aria-label": "备注 " + row.id });
+  note.addEventListener("input", () => { state[row.id].notes = note.value; });
+  ask.appendChild(note);
+  card.appendChild(ask);
+  root.appendChild(card);
+}
+reviewer.addEventListener("input", refresh);
+download.addEventListener("click", () => {
+  const missing = ROWS.filter((r) => !answered(r.id)).map((r) => r.id);
+  const incomplete = ROWS.filter((r) => r.decided === "inject" && (state[r.id].necessary === "unsure" || state[r.id].dependencyComplete === "unsure")).map((r) => r.id);
+  if (missing.length) { alert("还有未判定条目：" + missing.join(", ")); return; }
+  if (incomplete.length) { alert("注入条目还有 necessary/dependency 未判定：" + incomplete.join(", ")); return; }
+  const name = reviewer.value.trim();
+  if (!name || /assistant|self/i.test(name)) { alert("复核人必填，且不能是 assistant/self。"); return; }
+  const payload = { reviewer: name, reviewedAt: new Date().toISOString(), source: "offline-selection", answers: state };
+  const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "answers.human.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+document.getElementById("reset").addEventListener("click", () => { if (confirm("清空所有判定？")) location.reload(); });
+refresh();
+</script>
+</body>
+</html>
+

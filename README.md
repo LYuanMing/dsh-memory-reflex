@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 131 pass + 4 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 135 tests（含 live 4）
+node --test test/                 # 132 pass + 4 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 136 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -87,9 +87,10 @@ node eval/compare-arms.mjs    # A–F + 消融
 EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
   EVAL_RESULT_NAME=selection-real-snapshot-strict node eval/run-selection.mjs
 
-# 20 条抽样复核：生成 sample.md / answers.template.json，再打分
+# 20 条抽样复核：浏览器打开 eval/review/form.html，逐条判定并下载
+# 把下载文件放到 eval/review/answers.human.json；样本变化时才重跑 review-sample
 node eval/review-sample.mjs
-node eval/score-review.mjs eval/review/answers.self-review.json
+node eval/score-review.mjs eval/review/answers.human.json
 ```
 
 发布检查（会按证据阻塞生产 active）：
@@ -99,7 +100,7 @@ node tools/release-check.mjs
 node tools/shadow-window.mjs   # 从 shadow_decision 日志生成 eval/review/shadow-window.json
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（缺 `eval/review/answers.human.json`）、`coverage-mode`（inferred，tier2=false）。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（缺 `eval/results/review-answers.human.json`，由 `score-review` 生成）、`coverage-mode`（inferred，tier2=false）。
 
 Windows PowerShell：
 
