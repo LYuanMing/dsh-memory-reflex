@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { renderReviewForm } from "../../eval/review-form.mjs";
+
+const ROOT = resolve(import.meta.dirname, "../..");
 
 test("review form embeds rows and escapes script-closing text", () => {
   const rows = [{
@@ -13,4 +17,9 @@ test("review form embeds rows and escapes script-closing text", () => {
   assert.match(html, /answers\.human\.json/);
   assert.ok(!html.includes("</script><script>bad()"), "raw script close must not appear");
   assert.ok(html.includes(String.raw`\u003c/script`), "escaped payload is embedded");
+
+  const sample = JSON.parse(readFileSync(resolve(ROOT, "eval/review/sample.json"), "utf8"));
+  const form = readFileSync(resolve(ROOT, "eval/review/form.html"), "utf8");
+  assert.equal(sample.length, 20);
+  for (const row of sample) assert.ok(form.includes(row.id), "form is missing " + row.id);
 });
