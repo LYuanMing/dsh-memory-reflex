@@ -1,7 +1,7 @@
 # Release check
 
 - result: **BLOCKED**
-- generatedAt: 2026-11-27T19:48:52.974Z
+- generatedAt: 2026-11-27T19:55:36.249Z
 
 | check | result | detail |
 |---|---|---|
@@ -9,7 +9,7 @@
 | tests | pass | {"tests":130,"pass":130,"fail":0,"skipped":0} |
 | gates | pass | G01-G10 pass |
 | capabilities | pass | 19/19 full |
-| shadow-window | **block** | days=0.12 decisions=3 (requires >=14 days) |
+| shadow-window | **block** | days=0.18 decisions=4 (requires >=14 days) |
 | human-review | **block** | missing eval/review/answers.human.json |
 | coverage-mode | **block** | coverageMode=inferred tier2=false |
 

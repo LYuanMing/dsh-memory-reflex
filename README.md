@@ -99,7 +99,7 @@ node tools/release-check.mjs
 node tools/shadow-window.mjs   # 从 shadow_decision 日志生成 eval/review/shadow-window.json
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.12/14 天）、`human-review`（缺 `eval/review/answers.human.json`）、`coverage-mode`（inferred，tier2=false）。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（缺 `eval/review/answers.human.json`）、`coverage-mode`（inferred，tier2=false）。
 
 Windows PowerShell：
 

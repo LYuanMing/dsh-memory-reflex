@@ -103,7 +103,7 @@
 ## 13. 2026-11-28 增量：质量自审与 strict 覆盖诊断
 
 - 全量：`tests-full-20261128n.txt`，**124 tests / 124 pass / 0 skipped / 0 fail**（含 live 2；该文件现被 `tests-full-20261128o.txt` 的 126 取代，保留为历史）。
-- 发布检查：`release-check.json` / `release-check.md`。当前 **BLOCKED**：shadow-window（0.12/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）；capabilities 19/19 已通过。工具 `tools/release-check.mjs`，单测 `test/unit/release.test.mjs` 4/4。
+- 发布检查：`release-check.json` / `release-check.md`。当前 **BLOCKED**：shadow-window（0.18/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）；capabilities 19/19 已通过。工具 `tools/release-check.mjs`，单测 `test/unit/release.test.mjs` 4/4。
 - 抽样复核：`eval/review/sample.json`（20 条：10 注入 / 10 弃权）、`eval/review/answers.self-review.json`（复核人 `assistant-self-review (not human)`）、`eval/results/review-answers.self-review.json` / `.md`。指标：注入事实必要率 20%（2/10）、不应注入率 80%、依赖完整率 n/a、弃权正确率 100%、与系统一致率 60%。工具：`eval/review-sample.mjs`、`eval/score-review.mjs`；单测 `test/unit/review.test.mjs` 4/4。
 - strict 覆盖诊断：`eval/results/selection-real-snapshot-strict.json` / `.md`。100 任务、20 干扰：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、5,305 tokens、32 次注入（22 命中机器期望事实、10 选同 gap 其他事实）；对照默认 inferred 0.91/0.84/1.00/1.00/11,446。结论是机器标签高估语义必要性，不是 strict 回归；默认仍 `inferred`（见 D-019）。
 
@@ -119,7 +119,7 @@
 
 - 目的：发布门禁要求 shadow ≥14 天，但此前 `manifest.acceptance.evidence.shadow.observationDays` 没有来源，release-check 只能显示 0 天、0 决策，和实际跑过的 shadow 会话不一致。
 - 实现：`tools/shadow-window.mjs` 读 `decisions.jsonl`，只取 `shadow_decision` 行，按首末 `ts` 计算实际时间跨度，并统计决策数与会话数；输出 `eval/review/shadow-window.json`，release-check 优先读它。
-- 当前真实结果：3 次 shadow 决策，firstAt 2026-11-27T15:38:53.605Z，lastAt 2026-11-27T18:37:00.065Z，跨度 **0.12 天**，sessions=0（旧日志没有 sessionId；已给新 `shadow_decision` 加 sessionId/turn/step）。这证明“跑过一次”不等于“观察 2 周”。
+- 当前真实结果：4 次 shadow 决策（新增 session `session-bd73fa5b-730d-40ef-bc20-0d9bd49a2ef2` 的 1 次注入决策），firstAt 2026-11-27T15:38:53.605Z，lastAt 2026-11-27T19:53:19.892Z，跨度 **0.18 天**，sessions=1（旧日志没有 sessionId；新 `shadow_decision` 已带 sessionId/turn/step）。这证明“跑过一次”不等于“观察 2 周”。
 - 命令：`node tools/shadow-window.mjs`；单测 `test/unit/shadow-window.test.mjs` 2/2（跨度/会话统计、空日志）。
 - 限制：跨度不是连续覆盖；日志缺失的日期不计入。2 周门槛仍需真实时间。
 - 全量：`tests-full-20261128p.txt`，**128 tests / 128 pass / 0 skipped / 0 fail**（含 live 2）。

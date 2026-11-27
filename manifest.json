@@ -59,12 +59,12 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "8af27e146f68851be449d91818b44896975fbb8f2d5ed0de4695712893523b46",
+      "sha256": "783b609dd098c4932be5463e4dab32fd081ef55b39412e5a9ed27d813bca5f65",
       "bytes": 13190
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "9e82b8372334b3e4c7f408fdacbbba8ca3367fa0638f36dec304088f2f761288",
+      "sha256": "502b28a23ba59c5400bbbf96c476fcb4144a4dcdfc77b654b4c99bf5586c7d8e",
       "bytes": 8346
     },
     "evaluation": {
@@ -113,9 +113,9 @@
         "noRealLedger": true,
         "log": "docs/evidence/shadow-decisions.jsonl",
         "window": "eval/review/shadow-window.json",
-        "observationDays": 0.12,
-        "decisions": 3,
-        "sessions": 0
+        "observationDays": 0.18,
+        "decisions": 4,
+        "sessions": 1
       },
       "tests": {
         "full": "docs/evidence/tests-full-20261128q.txt",
@@ -417,12 +417,12 @@
         "module": "tools/shadow-window.mjs",
         "output": "eval/review/shadow-window.json",
         "tests": "test/unit/shadow-window.test.mjs",
-        "observationDays": 0.12,
-        "decisions": 3,
-        "sessions": 0,
+        "observationDays": 0.18,
+        "decisions": 4,
+        "sessions": 1,
         "firstAt": "2026-11-27T15:38:53.605Z",
-        "lastAt": "2026-11-27T18:37:00.065Z",
-        "note": "elapsed time from shadow_decision rows; 0.12 of 14 days, not continuous coverage"
+        "lastAt": "2026-11-27T19:53:19.892Z",
+        "note": "elapsed time from shadow_decision rows; 0.18 of 14 days, not continuous coverage"
       },
       "shadowReplay": {
         "status": "pass",

@@ -69,11 +69,11 @@
 | strict 覆盖诊断 | 同快照 100 任务：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00；暴露机器标签高估语义必要性 | `eval/results/selection-real-snapshot-strict.json`；D-019 |
 | U2/U3/U4/U10 闭合 | U2 负结果（pre-step 只收 user 消息）；U3 真机 400 拒绝 context+target_uri；U4/U10 真机 `read_content:true` 返回 `content` | `docs/evidence/U2-developer-channel.txt`、`U3-U10-openviking.txt`；live 测试 4/4 |
 | 冻结轨迹回放 | 同一份 3 步轨迹在 shadow 与 active 两个实例上重放，事实池与用户消息逐字相同；比较每步 `pre_step_decision` 的 decision/事实集，当前 3/3 一致 | `core/runtime/replay.mjs`、`test/contract/replay.mjs`、`test/fixtures/turns/basic.json`、`test/contract/replay.test.mjs` 2 |
-| Shadow 观察窗统计 | `tools/shadow-window.mjs` 从 `shadow_decision` 计算首末时间跨度和会话数，拒绝把“跑过一次”当成 14 天；当前 3 次决策 / 0.12 天跨度 | `eval/review/shadow-window.json`；`test/unit/shadow-window.test.mjs` 2 |
+| Shadow 观察窗统计 | `tools/shadow-window.mjs` 从 `shadow_decision` 计算首末时间跨度和会话数，拒绝把“跑过一次”当成 14 天；当前 4 次决策 / 0.18 天跨度 | `eval/review/shadow-window.json`；`test/unit/shadow-window.test.mjs` 2 |
 | 发布检查 | `tools/release-check.mjs` 校验文档哈希、测试、G01–G10、19 能力、Shadow 天数、人审文件、coverageMode；当前 3 项 block | `docs/evidence/release-check.json` / `.md`；`test/unit/release.test.mjs` 4 |
 | 测试总数 | 130 tests / 130 pass / 0 skipped（含 live 4） | `docs/evidence/tests-full-20261128q.txt` |
 
-这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **19/19 full**（反馈的弱标签、离线校准与复核工具均已实现；人审数据尚未采集，发布检查单独 block human-review），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条自审显示覆盖标签的语义质量不足（仅 20% 注入事实回答问句）；strict 模式把 decision 降到 0.52，证明机器标签高估了必要性。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（shadow-window 0.12/14 天、human-review 缺失、coverage-mode 为 inferred；文档、测试、G01–G10、19 能力均已通过）；这份阻塞是预期结果，不是脚本失败。冻结轨迹回放已补 §12.4 的确定性验证，但 2 周观察窗与人审仍不能由代码替代。生产 active 仍须单独执行发布检查，不由本报告自动放行。
+这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **19/19 full**（反馈的弱标签、离线校准与复核工具均已实现；人审数据尚未采集，发布检查单独 block human-review），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条自审显示覆盖标签的语义质量不足（仅 20% 注入事实回答问句）；strict 模式把 decision 降到 0.52，证明机器标签高估了必要性。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（shadow-window 0.18/14 天、human-review 缺失、coverage-mode 为 inferred；文档、测试、G01–G10、19 能力均已通过）；这份阻塞是预期结果，不是脚本失败。冻结轨迹回放已补 §12.4 的确定性验证，但 2 周观察窗与人审仍不能由代码替代。生产 active 仍须单独执行发布检查，不由本报告自动放行。
 
 ## 判定规则
 
