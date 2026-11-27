@@ -1,0 +1,2277 @@
+{
+  "summary": {
+    "schemaVersion": 1,
+    "dataset": "eval\\snapshot\\tasks.jsonl",
+    "datasetKind": "real-snapshot-machine-labelled-v1",
+    "disclaimer": "Real OpenViking snapshot; task labels are machine-generated from each fact's entity/gap, not human-reviewed.",
+    "tasks": 100,
+    "positives": 80,
+    "negatives": 20,
+    "decisionAccuracy": 0.52,
+    "expectedFactAccuracy": 0.42,
+    "injectionPrecision": 1,
+    "abstainAccuracy": 1,
+    "injectedTokens": 5305,
+    "avgCandidates": 20.8,
+    "failures": [
+      {
+        "id": "R001",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F4692b33dac"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R002",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Ff43b6ee34f"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R006",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F18064b6a7c"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R007",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F6b81ef8fb5"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R009",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "Fd76de96cf4"
+        ],
+        "selected": [
+          "F30fbb5d868"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 299,
+        "reason": null
+      },
+      {
+        "id": "R011",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "F21bbeb4052"
+        ],
+        "selected": [
+          "Fc8f373101c"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 138,
+        "reason": null
+      },
+      {
+        "id": "R012",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F7055d97674"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R013",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F34807ba0a6"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R015",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "F52c2d9ae07"
+        ],
+        "selected": [
+          "F8a860ce9bd"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 113,
+        "reason": null
+      },
+      {
+        "id": "R016",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "Ff5edbf7e7e"
+        ],
+        "selected": [
+          "Fc037b37f48"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 152,
+        "reason": null
+      },
+      {
+        "id": "R018",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F4ee2b9716b"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R019",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F67020a8838"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R021",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F7c3ca7c9b3"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R022",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F3361cc4edd"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R023",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fd8bcfa7cf3"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R028",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "Ff55161a482"
+        ],
+        "selected": [
+          "F9e9551ede3"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 57,
+        "reason": null
+      },
+      {
+        "id": "R030",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Ff9adf09b5c"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R032",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Ff8416e8611"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R033",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fa030dec12f"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R034",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F208de87170"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R035",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Faf1b70a046"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R037",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F992f6d26e6"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R038",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F12c0a81f75"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R039",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F41f0a48cfd"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R040",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "F220c82ebc3"
+        ],
+        "selected": [
+          "Fa7fa6c760f"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 109,
+        "reason": null
+      },
+      {
+        "id": "R041",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F4de3774986"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R042",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F39e622a1cb"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R043",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F27600604b8"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R045",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F20ee02d997"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R046",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fcaff80c501"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R047",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "F96461ee6a7"
+        ],
+        "selected": [
+          "F41e2f3a74d"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 397,
+        "reason": null
+      },
+      {
+        "id": "R048",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F0ffe1ee0a2"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R049",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fd854c7d49d"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R050",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F18bf125f0e"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R051",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Ffe1998d174"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R053",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fb4403305e7"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R054",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fe891f3687c"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R055",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F52da08370e"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R056",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F24a15f44ea"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R057",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F3e193958c0"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R058",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F2037f24303"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R059",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fc7a64f95ef"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R060",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fdef5a446f1"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R061",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F600c9afc28"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R062",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F320201d415"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R063",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F6899e60413"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R064",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F71ed007f46"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R066",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "F4cba3ef8e5"
+        ],
+        "selected": [
+          "Fcf1685def1"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 51,
+        "reason": null
+      },
+      {
+        "id": "R068",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F180cd28621"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R070",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F34b5d2aa32"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R071",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "Fca33355a67"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R072",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F57b56e26c4"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R074",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "F9e86b56319"
+        ],
+        "selected": [
+          "Fae36471004"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 62,
+        "reason": null
+      },
+      {
+        "id": "R075",
+        "expectedDecision": "inject",
+        "decided": "inject",
+        "expectedFacts": [
+          "F51d84563a2"
+        ],
+        "selected": [
+          "F88e1a103a6"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 132,
+        "reason": null
+      },
+      {
+        "id": "R076",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F6c73455769"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R077",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F2d0ca5e1fb"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R078",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F15dce3e8c3"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      },
+      {
+        "id": "R080",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F31e3cf0ad0"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 21,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "R001",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F4692b33dac"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R002",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Ff43b6ee34f"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R003",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F238aae486d"
+      ],
+      "selected": [
+        "F238aae486d"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 168,
+      "reason": null
+    },
+    {
+      "id": "R004",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F0577084f91"
+      ],
+      "selected": [
+        "F0577084f91"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 121,
+      "reason": null
+    },
+    {
+      "id": "R005",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fa7fa6c760f"
+      ],
+      "selected": [
+        "Fa7fa6c760f"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 109,
+      "reason": null
+    },
+    {
+      "id": "R006",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F18064b6a7c"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R007",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F6b81ef8fb5"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R008",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "selected": [
+        "F5509240b09"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 171,
+      "reason": null
+    },
+    {
+      "id": "R009",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fd76de96cf4"
+      ],
+      "selected": [
+        "F30fbb5d868"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 299,
+      "reason": null
+    },
+    {
+      "id": "R010",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fa37532210c"
+      ],
+      "selected": [
+        "Fa37532210c"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 160,
+      "reason": null
+    },
+    {
+      "id": "R011",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F21bbeb4052"
+      ],
+      "selected": [
+        "Fc8f373101c"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 138,
+      "reason": null
+    },
+    {
+      "id": "R012",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F7055d97674"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R013",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F34807ba0a6"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R014",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F3b4df0a4f2"
+      ],
+      "selected": [
+        "F3b4df0a4f2"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 189,
+      "reason": null
+    },
+    {
+      "id": "R015",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F52c2d9ae07"
+      ],
+      "selected": [
+        "F8a860ce9bd"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 113,
+      "reason": null
+    },
+    {
+      "id": "R016",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Ff5edbf7e7e"
+      ],
+      "selected": [
+        "Fc037b37f48"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 152,
+      "reason": null
+    },
+    {
+      "id": "R017",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F4dc64ba115"
+      ],
+      "selected": [
+        "F4dc64ba115"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 109,
+      "reason": null
+    },
+    {
+      "id": "R018",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F4ee2b9716b"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R019",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F67020a8838"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R020",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Ff2e39f94dc"
+      ],
+      "selected": [
+        "Ff2e39f94dc"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 92,
+      "reason": null
+    },
+    {
+      "id": "R021",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F7c3ca7c9b3"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R022",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F3361cc4edd"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R023",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fd8bcfa7cf3"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R024",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5194e3a22f"
+      ],
+      "selected": [
+        "F5194e3a22f"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 116,
+      "reason": null
+    },
+    {
+      "id": "R025",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F85d5c68615"
+      ],
+      "selected": [
+        "F85d5c68615"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 212,
+      "reason": null
+    },
+    {
+      "id": "R026",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fb0a3e53294"
+      ],
+      "selected": [
+        "Fb0a3e53294"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 184,
+      "reason": null
+    },
+    {
+      "id": "R027",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fbf0a7b2549"
+      ],
+      "selected": [
+        "Fbf0a7b2549"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 105,
+      "reason": null
+    },
+    {
+      "id": "R028",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Ff55161a482"
+      ],
+      "selected": [
+        "F9e9551ede3"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "R029",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F15698a04f1"
+      ],
+      "selected": [
+        "F15698a04f1"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 115,
+      "reason": null
+    },
+    {
+      "id": "R030",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Ff9adf09b5c"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R031",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fa1e08f1684"
+      ],
+      "selected": [
+        "Fa1e08f1684"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 138,
+      "reason": null
+    },
+    {
+      "id": "R032",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Ff8416e8611"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R033",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fa030dec12f"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R034",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F208de87170"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R035",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Faf1b70a046"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R036",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F9363129721"
+      ],
+      "selected": [
+        "F9363129721"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 244,
+      "reason": null
+    },
+    {
+      "id": "R037",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F992f6d26e6"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R038",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F12c0a81f75"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R039",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F41f0a48cfd"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R040",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F220c82ebc3"
+      ],
+      "selected": [
+        "Fa7fa6c760f"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 109,
+      "reason": null
+    },
+    {
+      "id": "R041",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F4de3774986"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R042",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F39e622a1cb"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R043",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F27600604b8"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R044",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fc41cb321b1"
+      ],
+      "selected": [
+        "Fc41cb321b1"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 167,
+      "reason": null
+    },
+    {
+      "id": "R045",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F20ee02d997"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R046",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fcaff80c501"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R047",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F96461ee6a7"
+      ],
+      "selected": [
+        "F41e2f3a74d"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 397,
+      "reason": null
+    },
+    {
+      "id": "R048",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F0ffe1ee0a2"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R049",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fd854c7d49d"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R050",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F18bf125f0e"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R051",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Ffe1998d174"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R052",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F17836d9325"
+      ],
+      "selected": [
+        "F17836d9325"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 333,
+      "reason": null
+    },
+    {
+      "id": "R053",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fb4403305e7"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R054",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fe891f3687c"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R055",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F52da08370e"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R056",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F24a15f44ea"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R057",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F3e193958c0"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R058",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F2037f24303"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R059",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fc7a64f95ef"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R060",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fdef5a446f1"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R061",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F600c9afc28"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R062",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F320201d415"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R063",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F6899e60413"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R064",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F71ed007f46"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R065",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F4a338fef4f"
+      ],
+      "selected": [
+        "F4a338fef4f"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 104,
+      "reason": null
+    },
+    {
+      "id": "R066",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F4cba3ef8e5"
+      ],
+      "selected": [
+        "Fcf1685def1"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 51,
+      "reason": null
+    },
+    {
+      "id": "R067",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F92c4446091"
+      ],
+      "selected": [
+        "F92c4446091"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 253,
+      "reason": null
+    },
+    {
+      "id": "R068",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F180cd28621"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R069",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F3c6414c114"
+      ],
+      "selected": [
+        "F3c6414c114"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 268,
+      "reason": null
+    },
+    {
+      "id": "R070",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F34b5d2aa32"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R071",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "Fca33355a67"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R072",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F57b56e26c4"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R073",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F442a29dada"
+      ],
+      "selected": [
+        "F442a29dada"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 244,
+      "reason": null
+    },
+    {
+      "id": "R074",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F9e86b56319"
+      ],
+      "selected": [
+        "Fae36471004"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 62,
+      "reason": null
+    },
+    {
+      "id": "R075",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F51d84563a2"
+      ],
+      "selected": [
+        "F88e1a103a6"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 132,
+      "reason": null
+    },
+    {
+      "id": "R076",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F6c73455769"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R077",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F2d0ca5e1fb"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R078",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F15dce3e8c3"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R079",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F28c98cfad4"
+      ],
+      "selected": [
+        "F28c98cfad4"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 21,
+      "tokens": 193,
+      "reason": null
+    },
+    {
+      "id": "R080",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F31e3cf0ad0"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 21,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R081",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R082",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R083",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R084",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R085",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R086",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R087",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R088",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R089",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R090",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R091",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R092",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R093",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R094",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R095",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R096",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R097",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R098",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R099",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "R100",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 20,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    }
+  ]
+}

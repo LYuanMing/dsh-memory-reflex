@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "f3b16a485ed579e8651fae5ba0fc9a5bf3473c8bc7d007dc0dc866997c82cc99",
-      "bytes": 21297
+      "sha256": "be596caeeff4df7b2cfdcef2ff3fd8cc2c1dbae2bfc22cd72144568a8c5400a0",
+      "bytes": 23424
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "8b50c3531f88fc32d95ac94773a8adc6a662189a57c4da5caf52e69482c61e5f",
-      "bytes": 10518
+      "sha256": "038d576fd91d54d0d803c52d3a0ec3196bf96050d324b9e2a3cfb80b8e00d7c8",
+      "bytes": 11169
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "97d93ef07460d5fde77f5ef9bf374ca938710cbd5036cb65c1dbcf4db88d37cc",
-      "bytes": 6708
+      "sha256": "ea60f8fc48be227d313a3716a60418cbc2e7a0304a5e0a95f7949bd961d07660",
+      "bytes": 7079
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "8c437ea8f9dc56891031697d21cc957c61b00975da6bb86e7fe6b7df52c17b04",
-      "bytes": 10419
+      "sha256": "d32874ec567031420cf5ed0b466332f25654ef8f9ddddee2a4338896409f1771",
+      "bytes": 12828
     }
   },
   "acceptance": {
@@ -115,11 +115,11 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128l.txt",
+        "full": "docs/evidence/tests-full-20261128m.txt",
         "live": "docs/evidence/tests-live-20261128c.txt",
         "count": {
-          "tests": 113,
-          "pass": 113,
+          "tests": 120,
+          "pass": 120,
           "fail": 0,
           "skipped": 0
         }
@@ -198,7 +198,7 @@
           "abstainAccuracy": 1,
           "failures": 16
         },
-        "note": "labels are machine-generated; not human-reviewed, not Task Success, not production evidence",
+        "note": "labels are machine-generated; assistant self-review shows 80% wrong injections; not human-reviewed, not Task Success, not production evidence",
         "arms": {
           "result": "eval/results/arms-real-snapshot.json",
           "resultSha256": "290e9eb2a46c90fc94187c568799e9cd3be8d290be46dd01d45c637812ec2ae2",
@@ -362,6 +362,36 @@
         "module": "core/retrieval/router.mjs",
         "tests": "test/unit/security.test.mjs",
         "note": "out-of-scope discovery filtered; readTopic refuses out-of-scope; global re-filtered"
+      },
+      "selfReview": {
+        "status": "assistant-only",
+        "reviewer": "assistant-self-review (not human)",
+        "sample": "eval/review/sample.json",
+        "sampleSha256": "bd5a8b9ba3190caf6443fcf366bb1a14e3ba95696b31c0604f297ec9c36035bd",
+        "answers": "eval/review/answers.self-review.json",
+        "answersSha256": "2924bd2555d9681e51b14a0bd980373173d3b84fd1eded414481eb026f616d10",
+        "result": "eval/results/review-answers.self-review.json",
+        "resultSha256": "407d20383715da9189b13657d4dc70116a2c949ce8f98b34759bdffc892e3f7f",
+        "rows": 20,
+        "injectedNecessaryRate": 0.2,
+        "wrongInjectionRate": 0.8,
+        "abstainCorrectRate": 1,
+        "agreement": 0.6,
+        "note": "assistant self-review, not human review; not Task Success"
+      },
+      "strictCoverage": {
+        "status": "diagnostic",
+        "mode": "strict",
+        "result": "eval/results/selection-real-snapshot-strict.json",
+        "resultSha256": "10d48762b0868c46e5fc65c4a489695f56e34a9cbf101d583393f446190a7263",
+        "report": "eval/results/selection-real-snapshot-strict.md",
+        "tasks": 100,
+        "decisionAccuracy": 0.52,
+        "expectedFactAccuracy": 0.42,
+        "injectionPrecision": 1,
+        "abstainAccuracy": 1,
+        "injectedTokens": 5305,
+        "note": "strict mode diagnostic; default remains inferred; machine labels overstate semantic necessity"
       }
     },
     "capabilities": [
@@ -406,7 +436,8 @@
       {
         "id": 8,
         "name": "必要性判定",
-        "status": "full"
+        "status": "full",
+        "note": "机制完成；但 20 条自审注入必要率仅 20%，strict 诊断 0.52；默认 inferred，active 不放行"
       },
       {
         "id": 9,
@@ -483,12 +514,17 @@
     "D-011",
     "D-012",
     "D-013",
-    "D-014"
+    "D-014",
+    "D-015",
+    "D-016",
+    "D-017",
+    "D-018",
+    "D-019"
   ],
   "protectedBaselines": {
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:35:18.946Z",
+  "updatedAt": "2026-11-27T18:45:41.244Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

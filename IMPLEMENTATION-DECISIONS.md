@@ -210,3 +210,16 @@
 - 单测：`test/unit/context.test.mjs` 4；app 集成 21 不变。
 - **状态**：implemented（认知状态投影）；不声称任务目标理解或假设推理。
 
+## D-019 覆盖模式与机器标签的质量缺口（2026-11-28）
+
+- 发现：`parseTopicsDocument` 的 `answersGap` 由 `inferGapKinds(statement,tags)` 词面推断，`necessity` 把同 gap 视为 0.9 覆盖。这满足“有结构化枚举”的字面，但不满足 D-001 的“不得把词面匹配当覆盖”：事实只要提到“版本/参数/步骤”就可能通过，即使没有回答问句。
+- 证据：对 `eval/snapshot` 的 20 条离线选择抽样做 assistant 自审（不是人审），10 条注入中只有 2 条事实回答了问题；自审结论为 injection necessary 20%、wrong injection 80%、与系统决策一致 60%。样本与答案见 `eval/review/sample.json`、`eval/review/answers.self-review.json`、`eval/results/review-answers.self-review.*`。
+- 新增 `select.coverageMode`：
+  - `inferred`（默认，兼容路径）：沿用 parser 推断的 `answersGap`，保留既有 G02/G05 真机证据与 100 任务基线；
+  - `strict`：要求事实在**同一子句**内同时出现 need 实体与答案形状（版本号/上限数字/步骤词/条件词/原因词/定义词），否则记 `coverage_unverified` 并弃权。规则在 `core/select/necessity.mjs#answerShape`。
+- 严格模式诊断：同一真实快照、20 干扰候选，`EVAL_COVERAGE_MODE=strict` 得 decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、12 次注入全部不是机器期望事实。说明机器标签把“同 gap 的事实”当正确答案，不能作为语义必要性金标准；严格模式不是“更好的分数”，而是暴露标签问题。
+- 默认仍为 `inferred`，因为真机 topics 没有显式 `answersGap`，切到 strict 会使绝大多数会话弃权，需先有带覆盖标注的摄取格式或 Tier2 语义判定；这是发布前必须由用户裁决的产品选择，不由实现方擅自切换。
+- 单测：`test/unit/necessity.test.mjs` 新增 3 个 strict 用例；`test/unit/review.test.mjs` 4 个；全量 120 tests。
+- **状态**：strict mode implemented；默认模式与生产启用仍 blocked，直到覆盖标签/人审完成。
+
+

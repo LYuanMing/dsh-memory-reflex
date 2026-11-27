@@ -71,6 +71,9 @@ export const DEFAULT_CONFIG = Object.freeze({
   select: {
     minGapConfidence: 0.55,
     minRelevance: 0.25,
+    // "inferred": current compatibility path, trusts parser-inferred answersGap.
+    // "strict": requires an answer-shape rule over the question's own gap.
+    coverageMode: "inferred",
     // Diagnostic only: the eight-step selector uses one seed per need. Raising
     // it is an ablation knob for measuring minimality, not a production tuning.
     seedCap: 1,
@@ -207,6 +210,9 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isFinite(cfg.feedback.maxAgeSteps) || cfg.feedback.maxAgeSteps < 1 || cfg.feedback.maxAgeSteps > 10) {
     throw new ConfigError("feedback.maxAgeSteps must be within [1, 10]", { value: cfg.feedback.maxAgeSteps });
+  }
+  if (!["inferred", "strict"].includes(cfg.select.coverageMode)) {
+    throw new ConfigError("select.coverageMode must be inferred or strict", { value: cfg.select.coverageMode });
   }
   if (!Number.isInteger(cfg.select.seedCap) || cfg.select.seedCap < 1 || cfg.select.seedCap > 8) {
     throw new ConfigError("select.seedCap must be an integer within [1, 8]", { value: cfg.select.seedCap });

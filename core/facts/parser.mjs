@@ -122,6 +122,7 @@ function finalizeFact(f, meta) {
     conditions,
     exceptions,
     answersGap: inferGapKinds(statement, f.tags),
+    answersGapSource: "inferred",
     entities: extractEntities(statement),
     relations: [],
     requires: [],

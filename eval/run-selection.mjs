@@ -20,6 +20,7 @@ const config = normalizeConfig({
   mode: "active",
   scope: { project: "eval" },
   retrieval: { route: "find" },
+  select: { coverageMode: process.env.EVAL_COVERAGE_MODE ?? "inferred" },
   audit: { dir: "state/eval-audit" }
 });
 config.scope.scopeUri = scope;

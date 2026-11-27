@@ -36,6 +36,7 @@ export function extractMarkedFacts({ text, uri, docRevision, scopeUri, evidenceS
       conditions,
       exceptions,
       answersGap: inferGapKinds(statement, []),
+      answersGapSource: "inferred",
       entities: [],
       relations: [],
       requires: [],

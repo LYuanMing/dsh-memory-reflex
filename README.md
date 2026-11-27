@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 111 tests + 2 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 113 tests（含 live 2）
+node --test test/                 # 118 tests + 2 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 120 tests（含 live 2）
 ```
 
 G03 的 `test/contract/official-compat.test.mjs` 直接 import 官方 `@openviking/dsh-memory-plugin@0.5.42` 的 `capture.mjs`：默认找 `../_work/g03/node_modules/@openviking/dsh-memory-plugin`，也可用 `OPENVIKING_OFFICIAL_PLUGIN` 指向安装目录；找不到时该文件 2 个用例跳过。
@@ -81,6 +81,14 @@ node eval/run-selection.mjs   # 合成集
 EVAL_DATASET_DIR=eval/snapshot EVAL_RESULT_NAME=selection-real-snapshot EVAL_DISTRACTORS=20 \
   node eval/run-selection.mjs
 node eval/compare-arms.mjs    # A–F + 消融
+
+# strict 覆盖诊断（默认 inferred；strict 会大量弃权，仅用于暴露标签问题）
+EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
+  EVAL_RESULT_NAME=selection-real-snapshot-strict node eval/run-selection.mjs
+
+# 20 条抽样复核：生成 sample.md / answers.template.json，再打分
+node eval/review-sample.mjs
+node eval/score-review.mjs eval/review/answers.self-review.json
 ```
 
 Windows PowerShell：
@@ -127,6 +135,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 不修改 OpenViking 生产记忆基线，也不修改官方插件。
 - 子 Agent 默认禁用（G08 真机已验证）；显式 `multiAgent.childMode=inherit` 时才继承，继承后的越权边界仍需按具体部署审核。
 - 已完成合成 100 任务（0.99）与真实快照 100 任务（0.91/0.84）离线评测，以及 A–F 离线对照；标签均为机器生成，不是 Task Success。
+- 20 条 assistant 自审显示注入事实必要率仅 20%（8/10 未回答问句）；strict 覆盖模式把 decision 降到 0.52（见评测报告 §6）。默认 select.coverageMode=inferred 是兼容路径，不能据此宣称语义必要性；active 放行前需补人审覆盖标签或 Tier2。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展与离线策略校准（`eval/policy-v1.json`）已实现；SIGKILL 时点重放、人审评测与 Shadow 质量抽样仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。

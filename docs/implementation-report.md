@@ -13,7 +13,7 @@
 | 检索适配器 A/B/C/D | **已实现（C 需显式授权）** | `core/retrieval/client.mjs`、`router.mjs` | live 2/2；项目限定 find+read；`retrieval.route='global'` + `allowGlobalOverfetch=true` 才走 C，且与 `isolation.strict` 冲突时 ConfigError；默认 D 弃权 |
 | 事实解析/抽取/验证 | **已实现** | `core/facts/{identity,parser,verify,extract}.mjs` | parser 4、verify 6、extract 2；真实 104 事实解析 |
 | 关联图 | **已实现（受控扩展）** | `core/graph/index.mjs`、`core/runtime/app.mjs` `expandGraphCandidates` | 解析依赖/版本/例外/矛盾、跨文档 nativeIndex；每需求 1 跳、最多 4 条新事实、只走允许边型；app 集成用例 |
-| 选择流水线（必要性硬门） | **已实现** | `core/select/{necessity,dependency,applicability,conflict,value,pack,pipeline}.mjs` | necessity 3、dependency 4、app 集成；K=0 → Abstain |
+| 选择流水线（必要性硬门） | **已实现（默认 inferred；strict 可选）** | `core/select/{necessity,dependency,applicability,conflict,value,pack,pipeline}.mjs` | necessity 6、dependency 4、app 集成；K=0 → Abstain；strict 用同子句答案形状，诊断见 D-019，默认仍 inferred |
 | 预算与租金 | **已实现（基础）** | `core/budget/controller.mjs`、`core/config/limits.mjs` | budget 5、contract 1；硬上限与 §4.4 对齐 |
 | 注入事务与账本 | **已实现** | `core/inject/{transaction,ledger,controller,format}.mjs` | transaction 2、format 2、app 集成；三阶段 prepared→submitted→persisted |
 | 工作记忆与压缩恢复 | **已实现** | `core/state/working-memory.mjs`、`core/runtime/app.mjs` `recoverAfterCompaction` | Need/Task 状态机、容量淘汰、replace 标记；§11.3 实体命中后仅补条件/证据（真机 seq=30，160 tokens，`G05-compaction-recovery.txt`） |
@@ -43,10 +43,10 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 113 tests, 113 pass, 0 skipped
+$env:OPENVIKING_LIVE="1"; node --test test/     # 120 tests, 120 pass, 0 skipped
 ```
 
-证据：`docs/evidence/tests-full-20261128l.txt`。
+证据：`docs/evidence/tests-full-20261128m.txt`。
 
 ## 真机运行结果
 
@@ -61,8 +61,9 @@ $env:OPENVIKING_LIVE="1"; node --test test/     # 113 tests, 113 pass, 0 skipped
 3. **A–F 的 B/C 是字面近似**：不是官方 0.5.42 插件整套 native baseline；D 臂无真实预算隔离；所有臂都不执行宿主任务，不是 Task Success。
 4. **Shadow 只有单条真机轨迹**：无抽样人审，也没有 ≥2 周发布观察；受控 Active 仅限隔离 scope + mock LLM。
 5. **U2/U3/U10 未真机复测**：developer 写入未探测；context 模式拒绝 target_uri 只有源码核对；find 内联 read_content 未依赖。
-6. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
-7. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
+6. **覆盖标签的语义质量不足**：20 条 assistant 自审中 8/10 注入事实未回答问句；strict 模式 decision 0.52。默认 inferred 是兼容路径，不能据此宣称语义必要性；active 放行前必须补人审覆盖标签或 Tier2。
+7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
+8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
 
 ## 构建与运行
 

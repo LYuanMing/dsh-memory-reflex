@@ -99,3 +99,10 @@
 - 受控图扩展：`core/runtime/app.mjs` `expandGraphCandidates`，每需求 1 跳、最多 4 条、只走 need 允许边型；app 集成用例 `bounded graph expansion…`。
 - 支持证据缺失：`core/select/pipeline.mjs` 对 `closure.complete=false` 加 risk 0.1，`formatInjection` 块内标注“证据不完整”；`test/unit/format.test.mjs` 覆盖。
 - 离线策略：`eval/calibrate-policy.mjs` 486 组网格、train 60 / validation 20 / test 20；选定 `eval/policy-v1.json`（weights 0.3333/0.2667/0.1333/0.2667，maxTokens 400）；验证 0.95/0.80、测试 1.00/0.90（机器标签，20 任务）。结果 `eval/results/policy-calibration.json` / `.md`。
+
+## 13. 2026-11-28 增量：质量自审与 strict 覆盖诊断
+
+- 全量：`tests-full-20261128m.txt`，**120 tests / 120 pass / 0 skipped / 0 fail**（含 live 2）。
+- 抽样复核：`eval/review/sample.json`（20 条：10 注入 / 10 弃权）、`eval/review/answers.self-review.json`（复核人 `assistant-self-review (not human)`）、`eval/results/review-answers.self-review.json` / `.md`。指标：注入事实必要率 20%（2/10）、不应注入率 80%、依赖完整率 n/a、弃权正确率 100%、与系统一致率 60%。工具：`eval/review-sample.mjs`、`eval/score-review.mjs`；单测 `test/unit/review.test.mjs` 4/4。
+- strict 覆盖诊断：`eval/results/selection-real-snapshot-strict.json` / `.md`。100 任务、20 干扰：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、5,305 tokens、12 次注入全部不是机器期望事实；对照默认 inferred 0.91/0.84/1.00/1.00/11,446。结论是机器标签高估语义必要性，不是 strict 回归；默认仍 `inferred`（见 D-019）。
+
