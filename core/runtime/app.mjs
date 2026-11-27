@@ -1,0 +1,361 @@
+import { randomUUID } from "node:crypto";
+import { normalizeConfig } from "../config/schema.mjs";
+import { BudgetController } from "../budget/controller.mjs";
+import { Redactor } from "../log/redact.mjs";
+import { JsonlLogger } from "../log/jsonl.mjs";
+import { StateStore } from "../state/store.mjs";
+import { OpenVikingClient } from "../retrieval/client.mjs";
+import { RetrievalRouter } from "../retrieval/router.mjs";
+import { FactGraph } from "../graph/index.mjs";
+import { NeedDetector } from "../need/detector.mjs";
+import { InjectionTransactions } from "../inject/transaction.mjs";
+import { InjectionLedger } from "../inject/ledger.mjs";
+import { InjectionController } from "../inject/controller.mjs";
+import { RecallScheduler, mergeFacts } from "./recall.mjs";
+import { select } from "../select/pipeline.mjs";
+import { estimateText } from "../tokens/estimate.mjs";
+import { detectHedge } from "../util/text.mjs";
+import { extractMarkedFacts } from "../facts/extract.mjs";
+import { extractEntities } from "../facts/parser.mjs";
+
+const SYNTHETIC_KINDS = new Set(["runtime-context", "skill-catalog", "plugin:dsh-memory-reflex", "plugin:reflex-probe"]);
+
+function isRealUserMessage(message) {
+  return message?.role === "user" && message?.source?.kind === "user";
+}
+
+function contentText(message) {
+  if (!Array.isArray(message?.content)) return "";
+  return message.content.map((p) => (typeof p?.text === "string" ? p.text : "")).join("\n");
+}
+
+export class MemoryReflexApp {
+  constructor(ctx, userConfig = {}, deps = {}) {
+    this.ctx = ctx;
+    this.config = deps.config ?? normalizeConfig(userConfig);
+    this.mode = this.config.mode;
+    this.redactor = deps.redactor ?? new Redactor(this.config.redaction.patterns, this.config.redaction.enabled);
+    const auditDir = this.config.audit.dir;
+    const mk = (name) => new JsonlLogger(`${auditDir}/${name}`, { redactor: this.redactor });
+    this.loggers = {
+      decisions: deps.decisionLogger ?? mk(this.config.audit.decisionLog),
+      failures: deps.failureLogger ?? mk(this.config.audit.failureLog),
+      ledger: deps.ledgerLogger ?? mk(this.config.audit.ledger),
+      shadow: deps.shadowLogger ?? new JsonlLogger(this.config.shadow.logPath, { redactor: this.redactor })
+    };
+    this.store = deps.store ?? new StateStore(this.config);
+    this.budget = deps.budget ?? new BudgetController(this.config, { contextWindow: 100000 });
+    this.client = deps.client ?? new OpenVikingClient(this.config, { redactor: this.redactor, fetchImpl: deps.fetchImpl });
+    this.router = deps.router ?? new RetrievalRouter({ config: this.config, client: this.client, logger: (k, f) => this.loggers.failures.write(k, f), budget: this.budget });
+    this.detector = new NeedDetector({ config: this.config, logger: (k, f) => this.loggers.failures.write(k, f) });
+    this.transactions = deps.transactions ?? new InjectionTransactions({ pendingTtlSteps: this.config.injection.pendingTtlSteps, logger: (k, f) => this.loggers.decisions.write(k, f) });
+    this.ledger = deps.ledger ?? new InjectionLedger({ logger: (k, f) => this.loggers.ledger.write(k, f) });
+    this.controller = new InjectionController({
+      config: this.config, budget: this.budget, transactions: this.transactions, ledger: this.ledger,
+      logger: (k, f) => this.loggers.decisions.write(k, f), redactor: this.redactor
+    });
+    this.recall = new RecallScheduler({ config: this.config, router: this.router, logger: (k, f) => this.loggers.decisions.write(k, f) });
+    this.graphs = new Map();
+    this.shadowGraphs = new Map();
+    this.disposed = new Set();
+    this.contextWindowSeen = false;
+  }
+  recordFailure(error) {
+    this.loggers.failures.write("failure", { error: String(error?.stack ?? error?.message ?? error) });
+  }
+  probeContextWindow(target) {
+    const session = target?.session ?? target;
+    if (!session) return null;
+    try {
+      const meter = this.ctx?.get?.("tokenMeter");
+      const p = meter?.contextPressure?.(session);
+      if (Number.isFinite(p?.contextWindow)) {
+        this.budget.setContextWindow(p.contextWindow);
+        this.contextWindowSeen = true;
+      }
+      if (p && (Number.isFinite(p.pressureTokens) || Number.isFinite(p.projectedTokens))) {
+        this.loggers.decisions.write("token_pressure", {
+          sessionId: session.id ?? null,
+          pressureTokens: p.pressureTokens ?? null,
+          projectedTokens: p.projectedTokens ?? null,
+          contextWindow: p.contextWindow ?? null
+        });
+      }
+      return p ?? null;
+    } catch { return null; }
+  }
+  graphFor(state, mode) {
+    const map = mode === "shadow" ? this.shadowGraphs : this.graphs;
+    let g = map.get(state.agentId);
+    if (!g) { g = new FactGraph(); map.set(state.agentId, g); }
+    return g;
+  }
+  view(state, mode) {
+    if (mode !== "shadow") return {
+      needs: state.needs, candidates: state.candidates, facts: state.facts, graph: this.graphFor(state, mode)
+    };
+    if (!state.shadowView) state.shadowView = { needs: new Map(), candidates: new Map(), facts: new Map() };
+    return { ...state.shadowView, graph: this.graphFor(state, mode) };
+  }
+  indexFacts(view, facts) {
+    for (const f of facts) {
+      view.facts.set(f.id, f);
+      view.graph.addFact(f);
+    }
+  }
+  candidatesFor(view, needId, step = null) {
+    const c = view.candidates.get(needId);
+    if (!c) return [];
+    if (step != null && c.expiresAtStep != null && c.expiresAtStep < step) return [];
+    return c.facts;
+  }
+  async recallFor({ state, view, need, mode, reason, sync = false }) {
+    const result = await this.router.recall({
+      query: (await import("../need/query.mjs")).buildQuery(need),
+      sessionId: state.sessionId,
+      needId: need.id,
+      sync,
+      timeoutMs: sync ? this.config.budgets.syncBudgetMs : this.config.openviking.timeoutMs
+    });
+    this.loggers.failures.write("recall_result", {
+      needId: need.id, sync, route: result.route, items: result.items.length,
+      documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors
+    });
+    const facts = [];
+    for (const doc of result.documents) facts.push(...doc.parsed.facts);
+    this.indexFacts(view, facts);
+    const existing = view.candidates.get(need.id)?.facts ?? [];
+    mergeFacts(existing, facts, { max: this.config.limits.maxCandidates });
+    view.candidates.set(need.id, {
+      needId: need.id,
+      facts: existing,
+      readyAt: Date.now(),
+      createdAtStep: state.step,
+      expiresAtStep: state.step + this.config.injection.pendingTtlSteps + 2,
+      route: result.route,
+      degraded: result.degraded,
+      errors: result.errors
+    });
+    return { facts: existing, result };
+  }
+  scheduleRecall({ state, need, mode, reason }) {
+    const view = this.view(state, mode);
+    this.recall.schedule({
+      state, need, mode, reason,
+      onReady: ({ facts, result }) => {
+        if (result?.errors?.length || result?.degraded) {
+          this.loggers.failures.write("async_recall_result", {
+            needId: need.id, route: result.route, items: result.items.length,
+            documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors
+          });
+        }
+        this.indexFacts(view, facts);
+        const existing = view.candidates.get(need.id)?.facts ?? [];
+        mergeFacts(existing, facts, { max: this.config.limits.maxCandidates });
+        view.candidates.set(need.id, {
+          needId: need.id, facts: existing, readyAt: Date.now(), createdAtStep: state.step,
+          expiresAtStep: state.step + this.config.injection.pendingTtlSteps + 2, route: "async"
+        });
+      }
+    });
+  }
+  async onAgentCreated(agent, source) {
+    const state = this.store.ensure(agent?.id ?? "unknown");
+    state.sessionId = agent?.id ?? state.sessionId;
+    this.probeContextWindow(agent);
+    this.loggers.decisions.write("agent_created", { agentId: state.agentId, source: source ?? null, mode: this.mode });
+  }
+  async onPreStep(payload, decision) {
+    if (decision.kind !== "enter") return decision;
+    const state = this.store.ensure(payload.agent?.id ?? "unknown");
+    state.sessionId = state.sessionId ?? payload.agent?.id;
+    this.probeContextWindow(payload.agent);
+    if (payload.turn !== state.turn) {
+      state.turn = payload.turn;
+      state.turnNewNeeds = 0;
+      state.tier2CallsThisTurn = 0;
+      state.extractionsThisTurn = 0;
+    }
+    state.step = payload.step;
+    this.budget.startTurn(state.sessionId, payload.turn);
+    const mode = this.mode;
+    if (mode === "off") return decision;
+    const view = this.view(state, mode);
+    for (const expired of this.transactions.expire(payload.step)) this.controller.onExpired(expired, state);
+    const stimuli = (payload.messages ?? []).filter(isRealUserMessage).map((m) => {
+      const text = contentText(m);
+      return { type: "user-message", text, entities: extractEntities(text), confidence: 0.7 };
+    });
+    const syncNeeds = [];
+    for (const s of stimuli) for (const n of this.detector.detectAndAdmit(s, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
+      state.turnNewNeeds++;
+      // A blocking need is answered by the bounded synchronous path below;
+      // launching an async task for the same need would duplicate HTTP calls
+      // inside the per-need budget. Non-blocking needs stay async.
+      if (n.blocking) syncNeeds.push(n);
+      else this.scheduleRecall({ state, need: n, mode, reason: "stimulus" });
+    }
+    const open = [...view.needs.values()].filter((n) => n.status === "open");
+    const anyCandidates = open.some((n) => this.candidatesFor(view, n.id, state.step).length > 0);
+    if (!anyCandidates && syncNeeds.length && this.config.retrieval.route !== "abstain") {
+      const need = syncNeeds[0];
+      try {
+        this.budget.reserveHttp(state.sessionId, need.id);
+        await this.recallFor({ state, view, need, mode, reason: "sync_blocking", sync: true });
+      } catch (error) {
+        this.loggers.failures.write("sync_recall_failed", { need: need.id, error: String(error?.message ?? error) });
+      }
+    }
+    const injectedFactIds = new Set();
+    const injectionRecords = mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
+    for (const rec of injectionRecords) {
+      for (const f of rec.facts ?? []) if (f?.id) injectedFactIds.add(f.id);
+    }
+    const runtimeFacts = {
+      platform: process.platform,
+      scopeUri: this.config.scope.scopeUri,
+      knownFactIds: injectedFactIds
+    };
+    const selection = select({
+      needs: open,
+      candidatesFor: (needId) => this.candidatesFor(view, needId, state.step),
+      graph: view.graph,
+      runtimeFacts,
+      config: this.config,
+      logger: (k, f) => this.loggers.decisions.write(k, f)
+    });
+    const alreadyInjectedNeeds = new Set(selection.abstained.filter((a) => a.reason === "already_injected").map((a) => a.need));
+    for (const need of open) {
+      if (need.status !== "open" || !alreadyInjectedNeeds.has(need.id)) continue;
+      need.status = "satisfied";
+      need.closedAtStep = payload.step;
+      need.closedBy = "existing_context";
+      this.loggers.decisions.write("need_satisfied_by_existing_context", { need: need.id });
+    }
+    const attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
+    this.loggers.decisions.write("pre_step_decision", {
+      sessionId: state.sessionId, turn: payload.turn, step: payload.step, mode,
+      needs: open.map((n) => ({ id: n.id, kind: n.kind, gap: n.gap.type, blocking: n.blocking })),
+      decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, tokens: g.score.tokens })),
+      abstained: selection.abstained, rejected: selection.rejected, attempt: attempt.reason
+    });
+    if (attempt.shadow) {
+      // Shadow stops before any external effect, but it still maintains its own
+      // simulated ledger so repeated steps are judged against simulated context.
+      state.shadowInjections.set("shadow-" + attempt.facts.map((f) => f.id).join("-"), {
+        id: "shadow-" + payload.step + "-" + payload.turn,
+        facts: attempt.facts, tokens: attempt.tokens, needIds: attempt.needIds, step: payload.step
+      });
+      for (const g of selection.groups) {
+        g.need.status = "satisfied";
+        g.need.closedAtStep = payload.step;
+        g.need.closedBy = "shadow_context";
+      }
+      return decision;
+    }
+    if (attempt.message) {
+      for (const g of selection.groups) {
+        g.need.status = "satisfied";
+        g.need.closedAtStep = payload.step;
+      }
+      this.transactions.submitted(attempt.message.id);
+      return { ...decision, messages: [...decision.messages, attempt.message] };
+    }
+    return decision;
+  }
+  async onToolStart(exec) {
+    const state = this.store.get(exec.agent?.id ?? "unknown") ?? this.store.ensure(exec.agent?.id ?? "unknown");
+    const args = typeof exec.arguments === "string" ? exec.arguments : JSON.stringify(exec.arguments ?? {});
+    const repeated = state.execHistory.some((h) => h.name === exec.name && h.args === args);
+    state.execHistory.push({ name: exec.name, args, at: Date.now() });
+    if (state.execHistory.length > 20) state.execHistory.shift();
+    if (this.mode === "off") return;
+    const text = `${exec.name} ${args}`.slice(0, 500);
+    if (!/烧录|flash|配置|config|版本|firmware|固件|com\d+|串口/i.test(text) && !repeated) return;
+    const stimulus = { type: "tool-start", text, tool: exec.name, entities: extractEntities(text), repeated, confidence: 0.55 };
+    const view = this.view(state, this.mode);
+    for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
+      this.scheduleRecall({ state, need, mode: this.mode, reason: "predictive_prefetch" });
+    }
+  }
+  async onToolResult(exec, result) {
+    const state = this.store.get(exec.agent?.id ?? "unknown");
+    if (!state || this.mode === "off") return;
+    const text = Array.isArray(result?.content) ? result.content.map((c) => c?.text ?? "").join("\n") : String(result?.value ?? "");
+    const stimulus = {
+      type: "tool-result", text: text.slice(0, 800), tool: exec.name,
+      isError: Boolean(result?.isError) || /error|failed|exception|denied|timeout|ENOENT|EACCES/i.test(text),
+      empty: !text.trim(), entities: [], confidence: 0.75
+    };
+    const view = this.view(state, this.mode);
+    if (this.config.extraction.enabled && text.includes(this.config.extraction.marker)) {
+      const extracted = extractMarkedFacts({
+        text,
+        uri: "tool://" + String(exec.callId ?? exec.name ?? "result"),
+        docRevision: String(exec.callId ?? Date.now()),
+        scopeUri: this.config.scope.scopeUri,
+        evidenceStatus: this.config.extraction.evidenceStatus,
+        limit: this.config.extraction.maxFactsPerResult
+      });
+      this.indexFacts(view, extracted);
+      this.loggers.decisions.write("extraction", { callId: exec.callId ?? null, accepted: extracted.length });
+    }
+    for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
+      this.scheduleRecall({ state, need, mode: this.mode, reason: "tool_result" });
+    }
+  }
+  onPostExecute(exec, result) {
+    const state = this.store.get(exec.agent?.id ?? "unknown");
+    if (!state || this.mode === "off") return;
+    const view = this.view(state, this.mode);
+    for (const need of view.needs.values()) {
+      if (need.status !== "open") continue;
+      if (this.candidatesFor(view, need.id, state.step).length > 0) continue;
+      this.scheduleRecall({ state, need, mode: this.mode, reason: "post_execute_supplement" });
+    }
+  }
+  onTurnStopping(agent, turn) {
+    const state = this.store.get(agent?.id ?? "unknown");
+    if (!state) return;
+    this.loggers.decisions.write("turn_stopping", { sessionId: state.sessionId, turn, needs: state.needs.size, candidates: state.candidates.size, injectedTokens: this.ledger.totalTokens(state.sessionId) });
+    for (const expired of this.transactions.expire(state.step + 1)) this.controller.onExpired(expired, state);
+    state.turnNewNeeds = 0;
+  }
+  onSessionEvent(session, event) {
+    const state = this.store.get(session?.id ?? session?.sessionId ?? "unknown") ?? this.store.get(session?.agentId ?? "");
+    if (!state) return;
+    if (event?.type === "user/message") {
+      const message = event.data ?? {};
+      if (event.surfaceOp === "append" && message.id) {
+        const txn = this.transactions.byMessageId.get(message.id);
+        if (txn && txn.state !== "persisted") {
+          const committed = this.controller.onPersisted({ state, messageId: message.id, seq: event.seq });
+          if (committed) state.injections.set(committed.id, committed);
+          state.injectedSeqs.set(message.id, event.seq);
+        } else if (message.source?.kind === this.config.injection.sourceKind) {
+          state.injectedSeqs.set(message.id, event.seq);
+        }
+      }
+    }
+    if (event?.surfaceOp && typeof event.surfaceOp === "object" && event.surfaceOp.op === "replace") {
+      const { startSeq, endSeq } = event.surfaceOp;
+      let compacted = 0;
+      for (const [messageId, seq] of state.injectedSeqs) {
+        if (seq >= startSeq && seq <= endSeq) { compacted++; state.injectedSeqs.delete(messageId); }
+      }
+      if (compacted > 0) {
+        state.bumpEpoch();
+        this.loggers.decisions.write("compaction_observed", { sessionId: state.sessionId, startSeq, endSeq, compacted, epoch: state.epoch });
+      }
+    }
+  }
+  async onDisposed(agent) {
+    const id = agent?.id ?? "unknown";
+    this.disposed.add(id);
+    this.recall.cancelAll();
+    for (const txn of this.transactions.pending()) this.controller.onExpired(txn, this.store.get(id) ?? { sessionId: txn.sessionId });
+    this.store.dispose(id);
+    this.graphs.delete(id);
+    this.shadowGraphs.delete(id);
+  }
+}

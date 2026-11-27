@@ -1,0 +1,96 @@
+import { createNeed, needKey } from "./model.mjs";
+import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
+
+const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|仅|必须用|不要)/;
+const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|吗\?|\?)/;
+const HISTORY = /(上次|之前|原来|当时|前面提到|先前|以前)/;
+const CORRECTION = /(不对|不是|错了|我指的是|纠正)/;
+const ERROR = /(error|failed|exception|denied|timeout|ENOENT|EACCES|报错|失败|异常)/i;
+
+const RULES = [
+  { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && (s.isError || ERROR.test(s.text)) },
+  { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.repeated },
+  { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(s.text) },
+  { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
+  { id: "R7", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && HISTORY.test(s.text) },
+  { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) },
+  { id: "R5", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-start" && (s.newEntities?.length ?? 0) > 0 },
+  { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty },
+  { id: "R11", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "tool-result" && s.conflictsWithInjected },
+  { id: "R9", kind: "recovery", gap: "condition", blocking: false, test: (s) => s.type === "compaction" }
+];
+
+export class NeedDetector {
+  constructor({ config, logger = null } = {}) {
+    this.config = config;
+    this.logger = logger;
+  }
+  knownStatements(st) {
+    const out = [];
+    for (const f of st.facts.values()) out.push(f.statement);
+    for (const rec of st.injections.values()) for (const f of rec.facts ?? []) out.push(f.statement);
+    return out;
+  }
+  isNovel(st, text) {
+    const s = normalizeSpace(text);
+    if (!s) return false;
+    for (const known of this.knownStatements(st)) {
+      if (jaccardBigrams(s, known) >= 0.55) return false;
+    }
+    return true;
+  }
+  detect(stimulus, st) {
+    const drafts = [];
+    for (const rule of RULES) {
+      let hit = false;
+      try { hit = rule.test(stimulus); } catch { hit = false; }
+      if (!hit) continue;
+      const text = normalizeSpace(stimulus.text ?? "");
+      if (!text && stimulus.type !== "compaction") continue;
+      if (rule.kind === "knowledge" && !this.isNovel(st, text)) continue;
+      const entities = stimulus.entities ?? [];
+      const question = stimulus.question ?? text.slice(0, 160);
+      const need = createNeed({
+        id: st.nextId("need"),
+        kind: rule.kind,
+        question,
+        entities,
+        gap: { type: rule.gap, description: stimulus.gapDescription ?? text.slice(0, 120) },
+        blocking: rule.blocking,
+        confidence: stimulus.confidence ?? (rule.blocking ? 0.8 : 0.6),
+        ruleId: rule.id,
+        epoch: st.epoch,
+        step: st.step,
+        scopeUri: this.config.scope.scopeUri,
+        source: { type: stimulus.type, tool: stimulus.tool ?? null }
+      });
+      drafts.push(need);
+    }
+    return drafts;
+  }
+  admit(st, need) {
+    const key = needKey(need);
+    for (const existing of st.needs.values()) {
+      if (existing.status !== "open") continue;
+      if (needKey(existing) !== key) continue;
+      if (st.step - existing.createdAtStep <= (this.config.need?.debounceSteps ?? 3)) return { admitted: false, reason: "debounced" };
+    }
+    const open = [...st.needs.values()].filter((n) => n.status === "open");
+    if (open.length >= (this.config.need?.maxOpen ?? this.config.limits.maxNeeds)) return { admitted: false, reason: "cap" };
+    if (st.turnNewNeeds >= this.config.budgets.needThrottlePerTurn && !need.blocking) {
+      return { admitted: false, reason: "throttle" };
+    }
+    st.needs.set(need.id, need);
+    st.turnNewNeeds++;
+    return { admitted: true };
+  }
+  detectAndAdmit(stimulus, st) {
+    const admitted = [];
+    for (const need of this.detect(stimulus, st)) {
+      const r = this.admit(st, need);
+      if (r.admitted) admitted.push(need);
+      else this.logger?.("need_rejected", { need: need.id, rule: need.ruleId, reason: r.reason });
+    }
+    return admitted;
+  }
+}

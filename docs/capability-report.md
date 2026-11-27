@@ -1,0 +1,56 @@
+# Capability Report（运行时能力门禁）
+
+> 对应 v3.1 §17.2。只记录**真机证据**；静态源码核对标注 `[S]`，不得当作运行时通过。
+> 本报告是 2026-11-27 的实现检查点，不是上线放行结论。G03/G07/G08/G10 未闭合前，生产 active 仍阻塞。
+
+## 环境
+
+| 项 | 值 |
+|---|---|
+| 采集时间 | 2026-11-27T23:55:00+08:00 |
+| DSH | 0.2.2-rc.3 |
+| Cordis | 4.1.0 |
+| Node | v26.13.0 |
+| OpenViking | 0.5.3 |
+| 官方插件 | 0.5.42（未安装进 headless profile） |
+| headless 模式 | `--permission-mode workspace-write --approval-policy never` |
+| 记忆 scope | `viking://user/admin/memories/topics/openviking/` |
+
+## G01–G10
+
+| 门 | 验证内容 | 状态 | 证据 | 结论 |
+|---|---|---|---|---|
+| G01 | 8 个事件 payload/next/返回结构 | **partial** | `docs/evidence/G01-G02-events.jsonl`；D-009 | 8 个事件全部触发，payload 与返回结构已核对；`reject` 分支与“pre-step 抛错使 step 失败”尚未实测 |
+| G02 | 注入进入目标请求并出现 user/message + append | **pass** | session `session-67e93a15-d7be-47e1-9a82-d50a67ad4c90`，seq=12，message `reflex-b2b15406-5028-4c4c-bea7-ff2e28293c8a`；`docs/evidence/G02-injection-block.txt`、`active-decisions.jsonl`、`active-injection-ledger.jsonl` | 注入块 536 字符 / 252 tokens，1 条事实；persisted 后 ledger 记账；下一次 pre-step 不重复注入 |
+| G03 | 来源兼容三项测试 | **partial** | `index.mjs` 固定 `source.kind='plugin:dsh-memory-reflex'`；第 1 项（自我识别）有集成测试；第 2/3 项只有 0.5.42 源码规则 `[S]` | headless profile 未装官方插件，无法真机验证 capture/auto-recall；不作通过 |
+| G04 | 项目限定检索 A 或 B 可用 | **pass** | `test/integration/openviking-live.test.mjs` 2/2；`docs/evidence/tests-live-20261127.txt` | 真实 find+target_uri、read、scope 前缀校验通过；list 端点不存在（U1 负结果） |
+| G05 | surface replace / 注入 seq / 压缩恢复可观测 | **partial** | `test/integration/app.test.mjs` replace 用例；D-009 | append 与 seq 已真机观测；真实压缩 replace 未触发，仅单测构造 |
+| G06 | tokenMeter 或字符估算 + usage 可读 | **partial** | `probeContextWindow` 记录 `contextWindow=131072`；`core/tokens/estimate.mjs` 单测 | 预算比例可用；未验证模型 usage 与估算偏差，`contextPressure` 文档声明不是计费/gating 输入 |
+| G07 | 异步调度五项行为 | **partial** | `test/unit/recall.test.mjs` 2 用例；并发上限 4/2；`cancelAll` | cancel 与并发通过；超时、迟到结果丢弃、过期回收未独立真机测试 |
+| G08 | 父子 Session 关联与授权继承 | **pending** | — | 子 Agent 禁用/继承策略未实现；多 Agent 场景不得视为安全 |
+| G09 | 语义模型适配器契约或明确关闭 | **pass** | `core/select/semantic.mjs`；`test/unit/semantic.test.mjs` 3/3；默认 `tier2.enabled=false` | 未启用时不发请求；启用时超时/畸形 JSON fail-open unknown |
+| G10 | 安全与回滚 | **partial** | `test/integration/app.test.mjs` off/dispose；`test/unit/scope.test.mjs` 4/4；redact 测试 | off 模式无副作用、dispose 取消任务；真实“禁用后不新增、不撤销历史”未跑；子 Agent 隔离未闭合 |
+
+## U1–U10
+
+| 项 | 问题 | 状态 | 证据 |
+|---|---|---|---|
+| U1 | list + target_uri 是否返回 topics | **resolved-negative** | `GET /api/v1/content/list` → 404 NOT_FOUND；改用 `find` + `target_uri`，无 query 时用 `context_type:'memory'` 枚举 |
+| U2 | developer 能否写入（仅探测） | unknown | 未探测；默认仍走 user 角色 |
+| U3 | context 模式是否拒绝 target_uri | `[S]` 拒绝 | `server/routers/search.py:276-277`；未真机复测 |
+| U4 | read_content 行为 | **partial** | `find` 的 `read_content` 未依赖；改用 `GET /api/v1/content/read?uri=`，200 返回全文，读目录报错 |
+| U5 | 压缩事件可观测性 | **partial** | surfaceOp 结构已观测（D-009）；真实压缩 replace 未触发 |
+| U6 | 会话事件重放 | **partial** | 多 frame zstd 可解（D-009）；完整重放未做 |
+| U7 | embedding 端点 | unknown | Tier2 默认关闭，未接 |
+| U8 | 崩溃恢复/重放 | unknown | 状态仅内存，重启即失 |
+| U9 | 宿主模型服务 | unknown | 未做 |
+| U10 | find + read_content | **partial** | find 与 content/read 分开验证；未验证 find 内联 read_content |
+
+## 判定规则
+
+G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声明的降级模式并记录。
+当前：G02/G04/G09 通过；G01/G03/G05/G06/G07/G10 部分；G08 未实现。**生产 active 不放行**；真机 active 仅用于隔离探针。
+
+## 运行时修正
+
+事件 payload、session/event 形状、pre-step 消息语义等实测修正见 `IMPLEMENTATION-DECISIONS.md` **D-009**；实现以 D-009 为准。

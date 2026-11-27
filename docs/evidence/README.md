@@ -1,0 +1,42 @@
+# 运行时证据索引（2026-11-27）
+
+## 1. G01/G02 事件探针
+
+- 运行方式：headless profile + `probe/probe.patch.yml`，本地 mock LLM（openai-completions）确定性返回一次 pwsh 工具调用。
+- 会话：`session-03d41261-79ed-45e4-ba59-bf99c9b21fbd`
+- 注入消息 id：`probe-d462782a-d694-4944-9bad-96b941a9f974`
+- 证据：
+  1. `G01-G02-events.jsonl`：8 个事件全部触发；pre-step 的 payload/decision；tools 三事件；turn-stopping；session/event。
+  2. 会话记录：`user/message` seq=12，`surfaceOp=append`，`source.kind=plugin:reflex-probe`。
+  3. `G02-request-roles.jsonl`：第二次模型请求含 4 个 user 消息、assistant tool_call、tool 结果 → 注入消息已进入后续上下文。
+  4. `tools/pre-execute` 的 `arguments` 是 JSON 字符串；`tools/result` 返回 `{isError,content,meta,value}`。
+- 限制：第 2 个 step 的 `pre-step payload.messages` 为空数组——payload 只含本步新认领消息，不含历史；不能用它判断历史注入是否可见。
+
+## 2. Active 真机注入（dsh-memory-reflex）
+
+- prompt：`必须按 topics 记忆类型职责边界处理，具体是什么？`
+- 会话：`session-67e93a15-d7be-47e1-9a82-d50a67ad4c90`
+- 注入消息：`reflex-b2b15406-5028-4c4c-bea7-ff2e28293c8a`，seq=12，252 tokens。
+- 命中：`Fb201c2d390`（原文 F004，配置级），`viking://user/admin/memories/topics/openviking/memory-type-ownership.md`。
+- 注入块全文：`G02-injection-block.txt`（536 字符）。
+- 时序：`recall_ready → txn_prepared → pre_step_decision(inject) → txn_submitted → txn_persisted(seq=12) → token_pressure → pre_step_decision(abstain) → turn_stopping`。
+- 证据：`active-decisions.jsonl`、`active-injection-ledger.jsonl`、`active-failures.jsonl`。
+- 结论：只注入 1 条事实；第二次 pre-step 因 `already_injected` 弃权，无重复注入。
+
+## 3. Shadow 真机
+
+- 同 prompt；`mode=shadow`。
+- 时序：`recall_ready → shadow_decision(252 tokens) → pre_step_decision(inject) → … → abstain`。
+- 审计目录无 `injection-ledger.jsonl`，无真实 user/message；`shadowInjections` 只存在内存。
+- 证据：`shadow-decisions.jsonl`、`shadow-failures.jsonl`。
+
+## 4. 测试输出
+
+- `tests-full-20261127.txt`：64 tests，62 pass，2 skipped，0 fail。
+- `tests-live-20261127.txt`：live 2/2 pass（find+read、context_type 枚举）。
+
+## 5. 复现注意
+
+- API key 必须从 `~/.openviking/ovcli.conf` 的 JSON 字段读取：`ConvertFrom-Json` 后取 `api_key`；正则匹配 `api_key:\s*` 会失败并导致 401。
+- 运行 CLI 后输出可能延迟，读审计日志前先 `Start-Sleep -Seconds 2`。
+- active 仅用于隔离 scope 探针；G03/G07/G08/G10 未闭合前不得用于生产。

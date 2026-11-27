@@ -1,0 +1,174 @@
+import { ConfigError } from "../errors.mjs";
+import { HARD_LIMITS, POLICY_RANGES, assertWithinPolicy } from "./limits.mjs";
+
+export const DEFAULT_CONFIG = Object.freeze({
+  mode: "shadow", // off | shadow | active
+  scope: {
+    scopeUri: "",
+    space: "admin",
+    project: "",
+    allowCrossProject: false
+  },
+  openviking: {
+    baseUrl: "http://127.0.0.1:1934",
+    apiKeyEnv: "OPENVIKING_API_KEY",
+    apiKey: "",
+    authScheme: "bearer", // bearer | x-api-key | both
+    timeoutMs: 4000,
+    searchPath: "/api/v1/search/search",
+    findPath: "/api/v1/search/find",
+    readPath: "/api/v1/content/read",
+    listPath: "/api/v1/content/list"
+  },
+  retrieval: {
+    route: "auto", // auto | list | find | global | abstain
+    allowGlobalOverfetch: false,
+    maxTopics: 3,
+    maxTransportTokens: 8000,
+    maxFactsPerTopic: 60
+  },
+  budgets: {
+    maxTokensPerInjection: 600,
+    maxTokensPerTurn: 1200,
+    sessionRatio: 0.05,
+    syncBudgetMs: 800,
+    syncBackendCalls: 1,
+    taskConcurrencyPerSession: 2,
+    taskConcurrencyGlobal: 4,
+    httpConcurrency: 2,
+    httpCallsPerNeed: 3,
+    tier2PerStep: 1,
+    tier2PerTurn: 4,
+    tier2PerSession: 40,
+    tier2TimeoutMs: 1500,
+    extractionPerTurn: 3,
+    extractionPerTopicPerEpoch: 1,
+    extractionTimeoutMs: 4000,
+    graphDepth: 2,
+    graphNodes: 24,
+    graphEdges: 60,
+    needOpenCap: 4,
+    needThrottlePerTurn: 4,
+    counterexampleGroups: 1,
+    counterexampleTokens: 200
+  },
+  extraction: {
+    enabled: false,
+    marker: "事实：",
+    maxFactsPerResult: 4,
+    evidenceStatus: "unverified"
+  },
+  tier2: {
+    enabled: false,
+    endpoint: "",
+    model: "",
+    apiKeyEnv: "OPENVIKING_TIER2_API_KEY"
+  },
+  need: {
+    debounceSteps: 3,
+    maxOpen: 4
+  },
+  select: {
+    minGapConfidence: 0.55,
+    minRelevance: 0.25,
+    lambdaToken: 0.0002,
+    remainingRequests: 10,
+    valueEpsilon: 0,
+    evidenceWeight: 0.25,
+    blockingWeight: 0.35,
+    uniquenessWeight: 0.2,
+    gapWeight: 0.2,
+    unknownConditionPenalty: 0.1,
+    redundancyThreshold: 0.9
+  },
+  injection: {
+    sourceKind: "plugin:dsh-memory-reflex",
+    plugin: "dsh-memory-reflex",
+    pendingTtlSteps: 2,
+    maxFactsPerBlock: 8,
+    includeDisclaimer: true
+  },
+  isolation: {
+    strict: true,
+    validateEveryRead: true,
+    validateEveryGraphNode: true,
+    validateBeforeInjection: true
+  },
+  shadow: {
+    logPath: "state/shadow.jsonl",
+    simulateBudget: true
+  },
+  audit: {
+    dir: "state/audit",
+    ledger: "injection-ledger.jsonl",
+    decisionLog: "decisions.jsonl",
+    failureLog: "failures.jsonl"
+  },
+  redaction: {
+    enabled: true,
+    patterns: [
+      "sk-[A-Za-z0-9_-]{16,}",
+      "ghp_[A-Za-z0-9]{20,}",
+      "AKIA[0-9A-Z]{16}",
+      "(?i)(api[_-]?key|token|password|secret)\\s*[=:]\\s*\\S+"
+    ]
+  },
+  limits: {
+    maxFactsTracked: 200,
+    maxNeeds: 16,
+    maxCandidates: 64,
+    maxInjectionRecords: 256
+  }
+});
+
+const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+
+export function deepMerge(base, patch) {
+  if (!isObject(base) || !isObject(patch)) return patch === undefined ? base : patch;
+  const out = { ...base };
+  for (const [k, v] of Object.entries(patch)) {
+    out[k] = isObject(v) && isObject(base[k]) ? deepMerge(base[k], v) : v;
+  }
+  return out;
+}
+
+export function normalizeConfig(user = {}) {
+  const cfg = deepMerge(structuredClone(DEFAULT_CONFIG), user ?? {});
+  if (!["off", "shadow", "active"].includes(cfg.mode)) {
+    throw new ConfigError(`mode must be off|shadow|active, got ${cfg.mode}`, { mode: cfg.mode });
+  }
+  if (cfg.scope.scopeUri && !/^viking:\/\/user\/[^/]+\/memories\/topics\/[^/]+\/$/.test(cfg.scope.scopeUri)) {
+    throw new ConfigError("scope.scopeUri must look like viking://user/<space>/memories/topics/<project>/", { scopeUri: cfg.scope.scopeUri });
+  }
+  if (cfg.scope.scopeUri) {
+    const m = cfg.scope.scopeUri.match(/^viking:\/\/user\/([^/]+)\/memories\/topics\/([^/]+)\/$/);
+    cfg.scope.space = cfg.scope.space === "admin" ? m[1] : cfg.scope.space;
+    if (cfg.scope.space !== m[1]) throw new ConfigError("scope.space disagrees with scopeUri", { space: cfg.scope.space, uri: cfg.scope.scopeUri });
+    if (cfg.scope.project && cfg.scope.project !== m[2]) throw new ConfigError("scope.project disagrees with scopeUri", { project: cfg.scope.project, uri: cfg.scope.scopeUri });
+    cfg.scope.project = m[2];
+  }
+  if (!cfg.scope.project && cfg.mode !== "off") {
+    throw new ConfigError("scope.project (or scope.scopeUri) is required when mode is shadow/active");
+  }
+  if (!cfg.scope.scopeUri && cfg.scope.project) {
+    cfg.scope.scopeUri = `viking://user/${cfg.scope.space}/memories/topics/${cfg.scope.project}/`;
+  }
+  for (const [key, value] of Object.entries(cfg.budgets)) {
+    if (key in POLICY_RANGES) assertWithinPolicy(key, value);
+  }
+  const ceil = (k, v) => {
+    if (v > HARD_LIMITS[k]) throw new ConfigError(`budget ${k} exceeds hard cap ${HARD_LIMITS[k]}`, { key: k, value: v });
+    return v;
+  };
+  for (const [k, v] of Object.entries(cfg.budgets)) if (k in HARD_LIMITS) ceil(k, v);
+  if (cfg.retrieval.maxTransportTokens < 64 || cfg.retrieval.maxTransportTokens > 32000) {
+    throw new ConfigError("retrieval.maxTransportTokens must be within [64, 32000]", { value: cfg.retrieval.maxTransportTokens });
+  }
+  if (!Number.isFinite(cfg.openviking.timeoutMs) || cfg.openviking.timeoutMs < 100) {
+    throw new ConfigError("openviking.timeoutMs must be >= 100", { value: cfg.openviking.timeoutMs });
+  }
+  if (cfg.retrieval.allowGlobalOverfetch && cfg.isolation?.strict) {
+    throw new ConfigError("retrieval.allowGlobalOverfetch=true contradicts isolation.strict=true; choose one", {});
+  }
+  return cfg;
+}

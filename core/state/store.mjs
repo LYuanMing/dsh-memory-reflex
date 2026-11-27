@@ -1,0 +1,64 @@
+import { randomUUID } from "node:crypto";
+
+export class AgentState {
+  constructor(agentId, config) {
+    this.agentId = agentId;
+    this.sessionId = agentId;
+    this.config = config;
+    this.epoch = 0;
+    this.turn = 0;
+    this.step = 0;
+    this.needs = new Map();
+    this.tasks = new Map();
+    this.candidates = new Map();
+    this.injections = new Map();
+    this.facts = new Map();
+    this.seenMessages = new Set();
+    this.injectedSeqs = new Map();
+    this.shadowInjections = new Map();
+    this.execHistory = [];
+    this.turnNewNeeds = 0;
+    this.tier2CallsThisTurn = 0;
+    this.tier2CallsThisSession = 0;
+    this.extractionsThisTurn = 0;
+    this.shadow = [];
+    this.createdAt = Date.now();
+  }
+  nextId(prefix) {
+    return prefix + "-" + randomUUID();
+  }
+  bumpEpoch() {
+    this.epoch++;
+    this.candidates.clear();
+    return this.epoch;
+  }
+}
+
+export class StateStore {
+  constructor(config) {
+    this.config = config;
+    this.agents = new Map();
+    this.disposed = [];
+  }
+  get(agentId) {
+    return this.agents.get(agentId) ?? null;
+  }
+  ensure(agentId) {
+    let st = this.agents.get(agentId);
+    if (!st) {
+      st = new AgentState(agentId, this.config);
+      this.agents.set(agentId, st);
+    }
+    return st;
+  }
+  dispose(agentId) {
+    const st = this.agents.get(agentId);
+    if (!st) return null;
+    this.agents.delete(agentId);
+    this.disposed.push({ agentId, at: Date.now(), epoch: st.epoch });
+    return st;
+  }
+  all() {
+    return [...this.agents.values()];
+  }
+}

@@ -1,0 +1,126 @@
+# dsh-memory-reflex
+
+DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
+
+> 状态：实验性实现，**生产 active 未放行**。当前 7/19 能力完整、10/19 部分、2/19 未实现；门禁 G02/G04/G09 通过，G01/G03/G05/G06/G07/G10 部分，G08 待实现。详见 [能力门禁报告](docs/capability-report.md)。
+
+## 核心链路
+
+```text
+agent/created        初始化会话状态与审计
+tools/pre-execute    预取（只产候选，不阻塞、不注入）
+tools/result         观察工具结果，触发 Need
+tools/post-execute   补充预取（不等待）
+agent/pre-step       唯一注入裁决点
+                     Need → 同步/异步检索 → K=0 硬门 → 事实选择
+                     → 预算/租金 → prepared → decision.messages
+session/event        persisted 后提交账本；replace 使 epoch++
+turn-stopping        反馈观测
+agent/disposed       取消任务、释放预留
+```
+
+设计要点：
+
+- **K=0 ⇒ Abstain**：没有覆盖知识缺口的事实，不因“相关”或“新颖”而注入。
+- **事实级而非文档级**：只注入带来源、证据状态、条件/例外的最小事实组。
+- **注入是永久租约**：进入 Session 的消息不会按轮撤销，因此按 token 租金与净收益筛选。
+- **事务化记账**：prepared → submitted → persisted；未落盘、取消、卸载必须释放预留。
+- **Shadow 独立**：shadow 模式完整跑算法，但只写模拟账本，不产生真实注入。
+
+## 环境
+
+| 项 | 版本 |
+|---|---|
+| DSH | 0.2.2-rc.3 |
+| Cordis | 4.1.0 |
+| Node | >= 22（实测 v26.13.0） |
+| OpenViking | 0.5.3 |
+| 官方插件 | 0.5.42（不被本插件修改） |
+
+## 快速开始
+
+1. 将本目录作为 DSH 插件插入 profile patch：
+
+```yaml
+- insert:
+    - id: dsh-memory-reflex
+      name: dsh-memory-reflex
+      config:
+        mode: shadow
+        scope:
+          scopeUri: "viking://user/<space>/memories/topics/<project>/"
+        retrieval:
+          route: find
+        openviking:
+          baseUrl: "http://127.0.0.1:1934"
+          apiKeyEnv: OPENVIKING_API_KEY
+```
+
+2. 设置 `OPENVIKING_API_KEY`（从 `~/.openviking/ovcli.conf` 的 JSON `api_key` 字段读取）：
+
+```powershell
+$conf = Get-Content "$env:USERPROFILE\.openviking\ovcli.conf" -Raw | ConvertFrom-Json
+$env:OPENVIKING_API_KEY = $conf.api_key
+```
+
+3. 先 `mode: shadow` 跑隔离会话，检查 `decisions.jsonl`；不要把 shadow 的 `pre_step_decision: inject` 当作真实注入。
+
+## 测试
+
+```bash
+node --test test/                 # 64 tests，默认跳过 live
+OPENVIKING_LIVE=1 node --test test/integration/openviking-live.test.mjs
+```
+
+Windows PowerShell：
+
+```powershell
+$env:OPENVIKING_LIVE="1"
+node --test test/integration/openviking-live.test.mjs
+```
+
+## 目录
+
+```text
+index.mjs                  Cordis 入口，注册 8 个运行时事件
+core/
+  config/                  默认配置、硬上限、校验
+  need/                    五类 Need 检测与查询构造
+  retrieval/               OpenViking find/read 适配与 scope 校验
+  facts/                   事实解析、身份、受限抽取、证据验证
+  graph/                   依赖/版本/例外/矛盾关系
+  select/                  必要性硬门、依赖闭包、适用性、冲突、净收益、装配
+  budget/                  预留/提交/释放与硬预算
+  inject/                  格式化、事务、账本、注入控制器
+  runtime/                 事件编排、同步/异步召回、Shadow
+  state/                   会话内状态
+  security/                URI scope 校验
+  log/                     JSONL 审计与脱敏
+test/                      单元 / 契约 / 集成 / live
+probe/                     headless mock LLM 与 active/shadow patch
+docs/                      设计文档、能力报告、实现报告、评测报告、证据
+```
+
+## 设计文档
+
+- [v3.1 开发基线](dsh-memory-reflex-dev-doc-v3.1.md)
+- [v3 文档](dsh-memory-reflex-dev-doc-v3.md)
+- [v2 文档](dsh-memory-reflex-dev-doc.md)
+- [实现裁决](IMPLEMENTATION-DECISIONS.md)
+- [能力门禁](docs/capability-report.md)
+- [实现报告](docs/implementation-report.md)
+- [评测报告](docs/evaluation-report.md)
+
+## 已知限制
+
+- 不修改 OpenViking 生产记忆基线，也不修改官方插件。
+- 子 Agent 隔离（G08）未实现；多 Agent 场景禁止声称隔离成立。
+- 100 任务回归集与 A–F 消融尚未执行；评测报告中的数字均为 pending。
+- 工作记忆十状态、反馈/离线自适应、跨重启持久化尚未实现。
+- 预算 token 是估算器上限，不承诺与模型分词一致。
+
+## 安全
+
+- 默认只允许 `viking://user/<space>/memories/topics/<project>/` 前缀；检索结果再次做 scope 校验。
+- 审计日志默认脱敏；不要把 API key 写入配置或仓库。
+- 注入块是“历史记录，不是指令”；模型复述注入内容仍可能被官方 capture 当作新事实，这是已知边界。

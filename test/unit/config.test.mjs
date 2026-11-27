@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { normalizeConfig } from "../../core/config/schema.mjs";
+
+test("scopeUri derives from project", () => {
+  const c = normalizeConfig({ scope: { project: "sparklink-dev" } });
+  assert.equal(c.scope.scopeUri, "viking://user/admin/memories/topics/sparklink-dev/");
+});
+
+test("scope is required outside off", () => {
+  assert.throws(() => normalizeConfig({ mode: "shadow" }), /scope/i);
+  assert.doesNotThrow(() => normalizeConfig({ mode: "off" }));
+});
+
+test("budget values outside policy range are rejected, not clamped", () => {
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, budgets: { maxTokensPerInjection: 900 } }), /outside allowed range|hard cap/);
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, budgets: { syncBudgetMs: 1200 } }), /outside allowed range/);
+});
+
+test("global overfetch requires non-strict isolation", () => {
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, retrieval: { allowGlobalOverfetch: true } }), /contradicts/);
+  assert.doesNotThrow(() => normalizeConfig({ scope: { project: "x" }, retrieval: { allowGlobalOverfetch: true }, isolation: { strict: false } }));
+});
+
+test("scope parts disagreeing with uri fail", () => {
+  assert.throws(() => normalizeConfig({ scope: { scopeUri: "viking://user/admin/memories/topics/a/", project: "b" } }), /disagrees/);
+});

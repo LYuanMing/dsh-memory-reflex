@@ -1,0 +1,72 @@
+import { randomUUID } from "node:crypto";
+
+/**
+ * prepared -> submitted -> persisted. Only persisted touches the real ledger
+ * (D-006); expiry/cancel releases the budget reservation.
+ */
+export class InjectionTransactions {
+  constructor({ pendingTtlSteps = 2, logger = null } = {}) {
+    this.ttl = pendingTtlSteps;
+    this.logger = logger;
+    this.byMessageId = new Map();
+  }
+  prepare({ sessionId, need, facts, tokens, step, turn, text, messageId }) {
+    const txn = {
+      id: "txn-" + randomUUID(),
+      messageId: messageId ?? configSafeMessageId(),
+      sessionId,
+      needId: need.id,
+      facts: facts.map((f) => ({ id: f.id, statement: f.statement, evidenceLevel: f.evidenceLevel, sourceUri: f.sourceUri })),
+      tokens,
+      step,
+      turn,
+      state: "prepared",
+      createdAt: Date.now(),
+      text
+    };
+    this.byMessageId.set(txn.messageId, txn);
+    this.logger?.("txn_prepared", { txn: txn.id, messageId: txn.messageId, tokens });
+    return txn;
+  }
+  submitted(messageId) {
+    const txn = this.byMessageId.get(messageId);
+    if (!txn) return null;
+    txn.state = "submitted";
+    txn.submittedAt = Date.now();
+    this.logger?.("txn_submitted", { txn: txn.id, messageId });
+    return txn;
+  }
+  persisted({ messageId, seq }) {
+    const txn = this.byMessageId.get(messageId);
+    if (!txn) return null;
+    txn.state = "persisted";
+    txn.seq = seq;
+    txn.persistedAt = Date.now();
+    this.logger?.("txn_persisted", { txn: txn.id, messageId, seq });
+    return txn;
+  }
+  expire(step) {
+    const expired = [];
+    for (const txn of this.byMessageId.values()) {
+      if (txn.state === "persisted") continue;
+      if (step - txn.step > this.ttl) {
+        txn.state = "expired";
+        expired.push(txn);
+      }
+    }
+    for (const txn of expired) this.byMessageId.delete(txn.messageId);
+    return expired;
+  }
+  remove(messageId) {
+    const txn = this.byMessageId.get(messageId);
+    if (txn) this.byMessageId.delete(messageId);
+    return txn ?? null;
+  }
+  pending() {
+    return [...this.byMessageId.values()].filter((t) => t.state !== "persisted");
+  }
+}
+
+function configSafeMessageId() {
+  return "reflex-" + randomUUID();
+}

@@ -1,0 +1,126 @@
+# IMPLEMENTATION-DECISIONS
+
+> 本文件记录 v3.1 冻结后的实施期裁决。权威顺序：**运行时源码事实 > v3.1 §4.4 硬上限 > 本文件 > v3.1 其他叙述**。
+> 总体架构、核心原则、接口契约与交付范围不再重开审查；只有"真实运行时能力推翻核心架构前提"或"不可接受的安全风险"才升级为设计裁决。
+> 基线文档：`dsh-memory-reflex-dev-doc-v3.1.md`（SHA256 见 `manifest.json`）。
+> 创建时间：2026-11-27T22:46:36+08:00
+
+## D-001 知识缺口覆盖是注入的必要条件
+
+- **背景**：v3.1 §10.7 把 `gapCoverage` 当作 `B̂_decision` 的加权项，高证据/高新颖/blocking 的事实即使不覆盖任何缺口也可能净收益为正。
+- **裁决**：`K(S,q) = 0 ⇒ Abstain`。K 是硬准入，不是加权项；不因 `need.blocking`、证据等级或相关性放宽。
+- **K 的估计**：只用结构化信号，禁止把词面重叠直接当作"缺口已解决"：
+  1. Need 携带显式 `gap`（缺什么：参数/条件/版本/步骤/反例/失败原因/实体定义）；
+  2. 事实必须声明 `answersGap`（结构化枚举）或经受限语义判定映射到该 gap；
+  3. 映射置信度低于阈值 → 视为未覆盖；
+  4. 覆盖判定记录 `gapId + method + confidence`，进入账本与审计。
+- **实现落点**：`core/select/necessity.mjs`（硬门），在依赖闭包与适用性之后、净收益之前执行。
+- **验收**：单测 `necessity.test.mjs`：证据=高、新颖=高、blocking=true、K=0 → 必须 abstain；K>0 但 V≤0 → 仍 abstain。评测集统计 False Injection 必须下降。
+- **状态**：accepted / 待实现。
+
+## D-002 Shadow 允许独立运行完整算法
+
+- **背景**：v3.1 §12.4 原文"Shadow 不得写候选池"，会使异步预取与下一步选择无法测试。
+- **裁决**：
+
+| 状态 | Shadow | Active |
+|---|---|---|
+| 独立候选池 | 允许 | 允许 |
+| 独立 Need 状态 | 允许 | 允许 |
+| 模拟预算账本 | 允许 | 可选 |
+| 实际注入账本 | 禁止 | 允许 |
+| 修改 DSH decision | 禁止 | 允许 |
+| 修改官方插件召回状态 | 禁止 | 禁止 |
+
+- Shadow 完整执行"观察→Need→检索→事实→选择→格式化→预算预留"，在**产生外部副作用之前**停止；预留必须在 shadow 结束时释放，模拟账本单独落盘。
+- **实现落点**：`core/runtime/shadow.mjs`；真实注入路径只在 `injectionController` 中。
+- **验收**：shadow 运行后真实 session 事件数不变、真实账本 0 条、官方插件状态文件哈希不变；shadow 日志含完整候选与拒绝原因。
+- **状态**：accepted / 待实现。
+
+## D-003 事实抽取的完整性验证（Span 只是必要条件）
+
+- **背景**：Span 匹配只能证明原文含该文字，不能证明抽取结论正确；否定、条件、例外、不确定性都会丢失。
+- **裁决**：抽取事实进入候选前必须通过五项检查，任一失败即丢弃（宁弃权）：
+  1. **支持关系**：claim 的谓词/极性由原文句子蕴含，而非仅词面重合；
+  2. **否定与不确定**：检测否定词、双重否定、"尚未/未能/未证实/可能/据称"等；极性不符即丢弃；
+  3. **条件**：原文的条件/前提必须进入 `conditions`，不得只留结论；
+  4. **例外**：原文的 except/unless/仅/除…外 必须保留为 `exceptions`；
+  5. **证据状态**：观察/结论/假设/未验证/静态核对等状态必须随事实携带，不得升级。
+- **稳定身份**（无原生 F001 的抽取事实）：`id = "X" + sha1(scopeUri + "|" + docRevision + "|" + spanStart + "|" + spanEnd + "|" + normalize(statement)).slice(0,12)`；`revision = sha1(docRevision + "|" + extractionVersion + "|" + normalize(statement))`。同一原文重复抽取必须得到同一 id。
+- **实现落点**：`core/facts/extract-verify.mjs`、`core/facts/identity.mjs`。
+- **验收**：注入"尚未证实 urgent 能够改变排期"必须**不得**产出"urgent 能够改变排期"；否定/条件/例外/传闻四组反例测试；重复抽取 id 稳定。
+- **状态**：accepted / 待实现。
+
+## D-004 BudgetController 是唯一资源权威
+
+- **背景**：v3.1 仍有章节残留更宽的可调值，人工跨章保持一致不可靠。
+- **裁决**：
+  - 全部运行参数只从 `core/budget/limits.mjs` 读取；`§4.4` 硬上限为不可越过的 ceiling，策略文件只能在其中收窄。
+  - token 上限是**估算器上限**（`estimateTokens`），不承诺与模型分词一致；账单同时记录 `estimated:true`。
+  - 任何模块不得再定义并行常量；CI 测试解析 v3.1 §4.4 表格与 `limits.mjs` 对比，漂移即失败。
+- **已修正的 v3.1 数值**（冻结前完成）：
+  | 位置 | 原值 | 改为 |
+  |---|---|---|
+  | §3.5 同步召回 | ≤2 次后端调用 | ≤1 次 |
+  | §12.3 maxTokensPerInjection | 400–800 | 400–600 |
+  | §12.3 syncBudgetMs | 0–1200 | 0–800 |
+  | §12.3 反例通道配额 | 0–2 组 | 0–1 组 |
+  | §12.3 needOpenCap | 2–6 | 2–4 |
+- **验收**：`budget-authority.test.mjs` 解析文档表格；所有 reserve 调用在超限时抛 `BudgetExceeded`；预算遵守率 100%。
+- **状态**：accepted / 待实现。
+
+## D-005 预测预取的作用边界
+
+- **背景**：`tools/pre-execute` 触发时，当前工具参数已由模型决定，预取不可能改善这次调用。
+- **裁决**：
+  - 预取候选只对**后续模型决策**可见；不得声称对正在执行的工具提供操作前安全保护。
+  - Memory Reflex 不替代宿主的工具审批、权限检查与执行前安全检查。
+  - 候选携带 `availableFromStep`；pre-step 只消费 `availableFromStep ≤ 当前 step` 的候选。
+- **实现落点**：`core/recall/prefetch.mjs` 与 `core/select/pipeline.mjs` 的时间门。
+- **验收**：时间线测试证明 pre-execute 发起的任务在工具结束后才 ready，且未改变该工具的参数/结果/审批；报告与 UI 文案不得出现"烧录前保护"类表述。
+- **状态**：accepted / 待实现。
+
+## D-006 注入三阶段事务记账
+
+- **背景**：pre-step 返回 decision 不等于消息落盘；中途取消/拒绝会造成"未注入却已去重"。
+- **裁决**：状态机 `prepared → submitted → persisted`：
+  - `prepared`：已选择、已预留预算、写 pending 事务（含 needId/epoch/facts/tokens/messageDraft）。
+  - `submitted`：pre-step 已把消息放进返回的 decision。
+  - `persisted`：`session/event` 观察到对应 `user/message` + `append`（messageId 与 seq 匹配）。
+  - 只有 `persisted` 写入正式注入账本与去重集合；失败/取消/卸载/被下游拒绝 → `release()` 释放预留并删除 pending，不写账本、不去重。
+  - 超时未确认（默认 2 个 step 或会话结束）→ 标 `unconfirmed` 并释放预算，不当作已注入。
+- **实现落点**：`core/inject/transaction.mjs`、`core/inject/ledger.mjs`。
+- **验收**：注入后立即取消 → 账本 0、去重 0、预算回到注入前；正常落盘 → 恰好 1 条且只记一次；重复 pre-step 重试不得二次记账。
+- **状态**：accepted / 待实现。
+
+## D-007 版本与文档策略
+
+- 保留 v2、v3、v3.1 三份历史文档，不覆盖；v3.1 为开发基线。
+- 允许对 v3.1 做**数值/笔误级**修订（如 D-004 表），每次修订更新 `manifest.json` 的 SHA256 并在本文件追加记录。
+- 不因实现细节重写架构章节；实施裁决只进本文件。
+
+## D-008 证据政策
+
+- 文档完成、语法检查、单测通过都不等于功能验收。
+- 每项能力必须绑定：通道、契约、时序、算法、预算、失效条件、验收用例；运行时能力以 G01–G10 的真机证据为准。
+- 报告必须区分：已验证 / 推断 / 未验证 / 失败；不得用"预期通过"代替运行结果。
+- 不改 OpenViking 生产记忆基线与官方 `@openviking/dsh-memory-plugin`。
+
+
+## D-009 运行时契约实测修正（探针证据）
+
+> 证据：`docs/evidence/G01-G02-events.jsonl`、`G02-request-roles.jsonl`；会话 `session-03d41261-79ed-45e4-ba59-bf99c9b21fbd`。
+> 这些是**运行时事实**，优先级高于 v3.1 中基于源码阅读的推断；实现以本文件为准。
+
+1. **pre-step payload.messages 的语义**：它只含**本步新认领**的消息。step 1 是用户消息；step 2 为空数组，历史注入不在其中。禁止用 `payload.messages` 判断"历史注入是否可见"；可见性只能靠 `session/event` 的 seq/append/replace 追踪。
+2. **decision.messages 含终端合成消息**：终端 next 会追加 `runtime-context` 与 `skill-catalog`（source.kind 均非 user/tool）。我们只能在其后追加，不能替换或重排。
+3. **session/event 形状**：事件为 `{type, seq, surfaceOp?, data}`；`user/message` 的 `data` 就是 message 本体（id/role/content/source），`surfaceOp` 与 `seq` 在**事件顶层**，不在 data 内；`system/message`、`assistant/message` 的 data 为 `{turn,step,message}`。v3.1 §3/§13 中 `data.surfaceOp` 的写法按此修正。
+4. **tools/pre-execute 的 exec.arguments 是 JSON 字符串**，不是对象；解析失败按"无参数"处理，不得因此拒绝工具。
+5. **tools/result 的 result** 为 `{isError, content, meta, value}`；content 是数组（元素含 type/text）。
+6. **tools/post-execute 的 decision 仅见 `{kind}`**；本次运行未出现 `additionalContexts`。实现不得依赖该字段注入；注入仍只走 pre-step。
+7. **agent/session-start 在 0.2.2 未触发**；初始化只能挂在 `agent/created`。
+8. **会话文件是多 zstd frame 拼接**（本次 5 帧）；Node `zstdDecompressSync` 只解第一帧。重放需按 magic `28 B5 2F FD` 切帧逐帧解压。
+9. **注入落盘实证**：`user/message` seq=12、`surfaceOp=append`、`source.kind=plugin:reflex-probe`；下一次模型请求包含该 user 消息、assistant tool_call 与 tool 结果。D-006 的 `persisted` 判定以该形状为准。
+10. **合成消息过滤**：`runtime-context`、`skill-catalog`、`plugin:reflex-probe` 均不是 user/tool kind，符合官方 0.5.42 的合成消息排除规则；本插件注入必须使用 `plugin:dsh-memory-reflex`。
+
+- **状态**：observed（真机）；实现与测试按此执行。

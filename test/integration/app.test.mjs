@@ -1,0 +1,124 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { MemoryReflexApp } from "../../core/runtime/app.mjs";
+import { makeConfig, makeFact } from "../helpers.mjs";
+
+const agent = { id: "session-test" };
+const msg = (text) => ({ id: "m-" + Math.random(), role: "user", source: { kind: "user" }, content: [{ type: "text", text }] });
+const fact = makeFact({ statement: "固件 v1.4 需要串口 COM15。", answersGap: ["version", "parameter"], entities: ["COM15"] });
+
+function fakeRouter(docs = [{ parsed: { facts: [fact] } }]) {
+  return { recall: async () => ({ route: "B", items: [{ uri: fact.sourceUri }], documents: docs, errors: [], degraded: false }) };
+}
+
+function makeApp(overrides = {}, deps = {}) {
+  return new MemoryReflexApp({ get: () => null }, makeConfig(overrides), { router: fakeRouter(), ...deps });
+}
+
+test("active mode injects only via pre-step and commits only after persisted event", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 2);
+  const injection = d.messages[1];
+  assert.equal(injection.source.kind, "plugin:dsh-memory-reflex");
+  assert.equal(app.ledger.records.length, 0);
+  assert.ok(app.budget.pendingTokens("session-test") > 0);
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id, role: "user", source: injection.source } });
+  assert.equal(app.ledger.records.length, 1);
+  assert.equal(app.budget.pendingTokens("session-test"), 0);
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id, role: "user", source: injection.source } });
+  assert.equal(app.ledger.records.length, 1);
+  const d2 = await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [user] });
+  assert.equal(d2.messages.length, 1, "a satisfied need must not inject the same fact twice");
+});
+
+test("missing persisted event releases budget on expiry", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 2);
+  const state = app.store.get("session-test");
+  for (const txn of app.transactions.expire(5)) app.controller.onExpired(txn, state);
+  assert.equal(app.budget.pendingTokens("session-test"), 0);
+  assert.equal(app.ledger.records.length, 0);
+});
+
+test("shadow runs the algorithm but never injects or writes the real ledger", async () => {
+  const app = makeApp({ mode: "shadow" });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 1);
+  assert.equal(app.ledger.records.length, 0);
+  assert.equal(app.store.get("session-test").needs.size, 0);
+  assert.ok(app.store.get("session-test").shadowView.needs.size >= 1);
+});
+
+test("compaction replace bumps epoch and drops injected seqs", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const injection = d.messages[1];
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id } });
+  app.onSessionEvent({ id: "session-test" }, { type: "assistant/message", surfaceOp: { op: "replace", startSeq: 5, endSeq: 12 }, data: {} });
+  assert.equal(app.store.get("session-test").epoch, 1);
+  assert.equal(app.store.get("session-test").injectedSeqs.size, 0);
+});
+
+test("prefetch on tool start does not touch the current tool or ledger", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  await app.onToolStart({ agent, name: "pwsh", arguments: JSON.stringify({ command: "flash firmware" }) });
+  assert.equal(app.ledger.records.length, 0);
+  assert.equal(app.budget.pendingTokens("session-test"), 0);
+});
+
+test("off mode does nothing", async () => {
+  const app = makeApp({ mode: "off" });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 1);
+  assert.equal(app.store.get("session-test").needs.size, 0);
+});
+
+test("sessions are isolated: injection for one agent never leaks to another", async () => {
+  const app = makeApp();
+  const a = { id: "session-a" };
+  const b = { id: "session-b" };
+  await app.onAgentCreated(a, "startup");
+  await app.onAgentCreated(b, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const da = await app.onPreStep({ agent: a, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const db = await app.onPreStep({ agent: b, turn: 1, step: 1, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(da.messages.length, 2);
+  assert.equal(db.messages.length, 0);
+  app.onSessionEvent({ id: "session-a" }, { type: "user/message", seq: 3, surfaceOp: "append", data: { id: da.messages[1].id } });
+  assert.equal(app.ledger.totalTokens("session-a") > 0, true);
+  assert.equal(app.ledger.totalTokens("session-b"), 0);
+});
+
+test("a disposed agent releases pending reservations and state", async () => {
+  const app = makeApp();
+  const a = { id: "session-dispose" };
+  await app.onAgentCreated(a, "startup");
+  const user = msg("必须用 COM15 烧录");
+  const d = await app.onPreStep({ agent: a, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 2);
+  assert.ok(app.budget.pendingTokens("session-dispose") > 0);
+  await app.onDisposed(a);
+  assert.equal(app.budget.pendingTokens("session-dispose"), 0);
+  assert.equal(app.store.get("session-dispose"), null);
+});
+
+test("tokenMeter context window is read from the agent session", async () => {
+  const ctx = { get: (name) => name === "tokenMeter" ? { contextPressure: () => ({ pressureTokens: 1000, projectedTokens: 1200, contextWindow: 64000 }) } : null };
+  const app = new MemoryReflexApp(ctx, makeConfig(), { router: fakeRouter() });
+  const a = { id: "session-meter", session: { id: "session-meter" } };
+  await app.onAgentCreated(a, "startup");
+  assert.equal(app.budget.sessionCap("session-meter"), 3200);
+});

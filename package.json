@@ -1,0 +1,18 @@
+{
+  "name": "dsh-memory-reflex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Need-driven, fact-level memory reflex plugin for DeepSeek Harness",
+  "main": "index.mjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test",
+    "test:unit": "node --test test/unit",
+    "test:contract": "node --test test/contract",
+    "test:integration": "node --test test/integration",
+    "test:live": "node --test test/integration/openviking-live.test.mjs"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "dsh-memory-reflex-manifest/v1",
+  "project": "dsh-memory-reflex",
+  "createdAt": "2026-11-27T23:10:00+08:00",
+  "designBaseline": {
+    "document": "dsh-memory-reflex-dev-doc-v3.1.md",
+    "sha256": "c49dbee76a532ee45ed7bb1f02f9d381b5a4c22e7aef2d7640ede1f1c889ca2e",
+    "bytes": 121080,
+    "lines": 2195,
+    "frozen": true,
+    "authority": [
+      "runtime source facts",
+      "doc §4.4 hard caps",
+      "IMPLEMENTATION-DECISIONS.md",
+      "doc narration"
+    ]
+  },
+  "supersededDocuments": [
+    {
+      "path": "dsh-memory-reflex-dev-doc-v3.md",
+      "sha256": "3c0a61796cf0daa81865ac9af06786863b39f337c336d340be55b223ba543e79",
+      "bytes": 96024
+    },
+    {
+      "path": "dsh-memory-reflex-dev-doc.md",
+      "sha256": "de331ff98fc51d1944e90ee02531cfa2dcf40998c1a1e9bfdad3cc98360206f8",
+      "bytes": 65836
+    }
+  ],
+  "runtime": {
+    "dsh": "0.2.2-rc.3",
+    "corePackages": "0.2.2-rc.3",
+    "cordis": "4.1.0",
+    "node": "v26.13.0",
+    "openviking": "0.5.3",
+    "officialPlugin": "0.5.42",
+    "officialPluginPeerRange": ">=0.1.0-rc.6 <1.0.0-0"
+  },
+  "documents": {
+    "baseline": {
+      "path": "dsh-memory-reflex-dev-doc-v3.1.md",
+      "sha256": "c49dbee76a532ee45ed7bb1f02f9d381b5a4c22e7aef2d7640ede1f1c889ca2e",
+      "bytes": 121080
+    },
+    "v3": {
+      "path": "dsh-memory-reflex-dev-doc-v3.md",
+      "sha256": "3c0a61796cf0daa81865ac9af06786863b39f337c336d340be55b223ba543e79",
+      "bytes": 96024
+    },
+    "v2": {
+      "path": "dsh-memory-reflex-dev-doc.md",
+      "sha256": "de331ff98fc51d1944e90ee02531cfa2dcf40998c1a1e9bfdad3cc98360206f8",
+      "bytes": 65836
+    },
+    "decisions": {
+      "path": "IMPLEMENTATION-DECISIONS.md",
+      "sha256": "853d243fda74080545bd3fd9adf53c8fc3682daf53dc2128c0caeab3424c3141",
+      "bytes": 10349
+    },
+    "capability": {
+      "path": "docs/capability-report.md",
+      "sha256": "c658ec355603b539c4463f5cfb564a16797ae3de9d0696464237665a763ba3d7",
+      "bytes": 4917
+    },
+    "implementation": {
+      "path": "docs/implementation-report.md",
+      "sha256": "b16af2e2e0b0ce2abc1cf028f86d866acd85b0c4d6c35149454e50baeb6c74ef",
+      "bytes": 4991
+    },
+    "evaluation": {
+      "path": "docs/evaluation-report.md",
+      "sha256": "0b1c584ffe893bc0f49d1236fef2d75579f0777cb3356e03030f064064ac4c4a",
+      "bytes": 2340
+    }
+  },
+  "acceptance": {
+    "gates": {
+      "G01": "partial",
+      "G02": "pass",
+      "G03": "partial",
+      "G04": "pass",
+      "G05": "partial",
+      "G06": "partial",
+      "G07": "partial",
+      "G08": "pending",
+      "G09": "pass",
+      "G10": "partial"
+    },
+    "unverified": [
+      "U2",
+      "U7",
+      "U8",
+      "U9"
+    ],
+    "capabilitiesImplemented": "7/19 full; 10/19 partial; 2/19 not implemented",
+    "activeMode": "blocked-until-gates",
+    "evidence": {
+      "probe": {
+        "path": "docs/evidence/README.md",
+        "session": "session-03d41261-79ed-45e4-ba59-bf99c9b21fbd",
+        "injectionMessageId": "probe-d462782a-d694-4944-9bad-96b941a9f974",
+        "seq": 12
+      },
+      "active": {
+        "session": "session-67e93a15-d7be-47e1-9a82-d50a67ad4c90",
+        "injectionMessageId": "reflex-b2b15406-5028-4c4c-bea7-ff2e28293c8a",
+        "seq": 12,
+        "tokens": 252,
+        "facts": 1,
+        "block": "docs/evidence/G02-injection-block.txt"
+      },
+      "shadow": {
+        "decisionTokens": 252,
+        "facts": 1,
+        "noRealLedger": true,
+        "log": "docs/evidence/shadow-decisions.jsonl"
+      },
+      "tests": {
+        "full": "docs/evidence/tests-full-20261127.txt",
+        "live": "docs/evidence/tests-live-20261127.txt"
+      }
+    }
+  },
+  "implementationConstraints": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006"
+  ],
+  "protectedBaselines": {
+    "openvikingProduction": "untouched",
+    "officialPlugin": "0.5.42 untouched"
+  },
+  "updatedAt": "2026-11-27T16:10:00.000Z"
+}

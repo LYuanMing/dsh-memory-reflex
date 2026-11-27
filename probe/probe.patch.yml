@@ -1,0 +1,29 @@
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- insert:
+    - id: llm-pi-ai
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          mock:
+            api: openai-completions
+            baseURL: http://127.0.0.1:18081/v1
+            apiKeyEnv: MOCK_API_KEY
+            models:
+              - id: mock-agent
+                name: Mock Agent
+                contextWindow: 131072
+                maxTokens: 8192
+                reasoningEfforts: false
+- id: agent-default-model
+  config:
+    provider: mock
+    model: mock-agent
+- insert:
+    - id: reflex-probe
+      name: 'D:/OpenVikingData/dsh-memory-reflex/probe/index.mjs'
+      config:
+        logPath: 'D:/OpenVikingData/_work/probe/events-mock.jsonl'
+        inject: true

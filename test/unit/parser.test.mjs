@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { parseTopicsDocument, inferGapKinds } from "../../core/facts/parser.mjs";
+
+const uri = "viking://user/admin/memories/topics/test-project/";
+const text = "# 测试话题\n\n- F001 [观察；用户报告，未独立核验] 尚未证实 urgent 能够改变排期优先级。\n  第二行补充。\n- F002 [已验证；配置] 固件 v1.4 需要串口 COM15。\n";
+
+test("parses native facts, tags and continuation", () => {
+  const d = parseTopicsDocument(text, { uri, docRevision: "d1", scopeUri: uri });
+  assert.equal(d.degraded, false);
+  assert.equal(d.facts.length, 2);
+  assert.equal(d.facts[0].nativeId, "F001");
+  assert.match(d.facts[0].id, /^F[0-9a-f]{10}$/);
+  assert.match(d.facts[0].statement, /第二行补充/);
+  assert.equal(d.facts[1].evidenceLevel, "verified");
+  assert.ok(d.facts[1].answersGap.includes("version"));
+});
+
+test("empty fact list with body is degraded, not silently empty", () => {
+  const d = parseTopicsDocument("# topic\n\n这是一段 overview，没有 F 行。", { uri, docRevision: "d1", scopeUri: uri });
+  assert.equal(d.degraded, true);
+  assert.equal(d.facts.length, 0);
+});
+
+test("revision is stable for the same document and statement", () => {
+  const a = parseTopicsDocument(text, { uri, docRevision: "d1", scopeUri: uri }).facts[0];
+  const b = parseTopicsDocument(text, { uri, docRevision: "d1", scopeUri: uri }).facts[0];
+  assert.equal(a.revision, b.revision);
+  assert.equal(a.id, b.id);
+});
+
+test("gap inference covers version/parameter/condition", () => {
+  assert.ok(inferGapKinds("固件 v1.4 需要串口 COM15", []).includes("version"));
+  assert.ok(inferGapKinds("仅当温度低于 10 度时适用", []).includes("condition"));
+});

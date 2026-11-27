@@ -1,0 +1,100 @@
+import { buildQuery } from "../need/query.mjs";
+import { estimateText } from "../tokens/estimate.mjs";
+
+class Semaphore {
+  constructor(max) { this.max = max; this.active = 0; this.queue = []; }
+  acquire() {
+    if (this.active < this.max) { this.active++; return Promise.resolve(); }
+    return new Promise((resolve) => this.queue.push(resolve));
+  }
+  release() {
+    this.active--;
+    const next = this.queue.shift();
+    if (next) { this.active++; next(); }
+  }
+}
+
+/**
+ * Async recall. Never injects and never blocks pre-step; results only become
+ * candidates with an availability step/cutoff. Shadow runs use a separate pool.
+ */
+export class RecallScheduler {
+  constructor({ config, router, logger = null, globalConcurrency = null }) {
+    this.config = config;
+    this.router = router;
+    this.logger = logger;
+    this.global = new Semaphore(globalConcurrency ?? config.budgets.taskConcurrencyGlobal);
+    this.perSession = new Map();
+    this.tasks = new Map();
+  }
+  semaphore(sessionId) {
+    if (!this.perSession.has(sessionId)) {
+      this.perSession.set(sessionId, new Semaphore(this.config.budgets.taskConcurrencyPerSession));
+    }
+    return this.perSession.get(sessionId);
+  }
+  schedule({ state, need, mode, reason = "async", onReady = null }) {
+    const taskId = state.nextId("task");
+    const sessionSem = this.semaphore(state.sessionId);
+    const controller = new AbortController();
+    const promise = (async () => {
+      await this.global.acquire();
+      await sessionSem.acquire();
+      try {
+        if (controller.signal.aborted) return { ok: false, cancelled: true };
+        const result = await this.router.recall({
+          query: buildQuery(need),
+          sessionId: state.sessionId,
+          needId: need.id,
+          sync: false,
+          timeoutMs: this.config.openviking.timeoutMs,
+          signal: controller.signal
+        });
+        if (controller.signal.aborted) {
+          this.logger?.("recall_cancelled", { task: taskId, need: need.id });
+          return { ok: false, cancelled: true };
+        }
+        const facts = [];
+        for (const doc of result.documents) facts.push(...doc.parsed.facts);
+        if (onReady) onReady({ need, facts, result, mode, reason });
+        this.logger?.("recall_ready", { task: taskId, need: need.id, route: result.route, facts: facts.length, errors: result.errors.length, mode });
+        return { ok: true, facts, result };
+      } catch (error) {
+        if (controller.signal.aborted) {
+          this.logger?.("recall_cancelled", { task: taskId, need: need.id });
+          return { ok: false, cancelled: true };
+        }
+        this.logger?.("recall_failed", { task: taskId, need: need.id, error: String(error?.message ?? error) });
+        return { ok: false, error };
+      } finally {
+        sessionSem.release();
+        this.global.release();
+        if (this.tasks.get(taskId)?.controller === controller) this.tasks.delete(taskId);
+      }
+    })();
+    this.tasks.set(taskId, { needId: need.id, promise, controller });
+    return { taskId, promise };
+  }
+  async drain() {
+    await Promise.allSettled([...this.tasks.values()].map((t) => t.promise));
+  }
+  cancelAll() {
+    for (const task of this.tasks.values()) task.controller?.abort(new Error("cancelled"));
+    this.tasks.clear();
+  }
+}
+
+export function mergeFacts(target, facts, { max = 64 } = {}) {
+  const seen = new Set(target.map((f) => f.id));
+  for (const f of facts) {
+    if (seen.has(f.id)) continue;
+    target.push(f);
+    seen.add(f.id);
+    if (target.length >= max) break;
+  }
+  return target;
+}
+
+export function tokenSizes(facts) {
+  return facts.reduce((n, f) => n + estimateText(f.statement), 0);
+}
