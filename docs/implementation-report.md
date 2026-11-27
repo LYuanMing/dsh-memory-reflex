@@ -19,10 +19,10 @@
 | 工作记忆与压缩恢复 | **部分实现** | `core/state/working-memory.mjs`、app 的 epoch/injectedSeqs | Need/Task 状态机、容量淘汰、replace 标记；压缩后恢复调度未做 |
 | 反馈与离线自适应 | **部分实现** | `core/feedback/signals.mjs`、`core/policy/policy.mjs` | 弱标签 1.0/0.7/0.5/0.3/-0.2；策略文件校验与权重归一化；无离线搜索/标注 |
 | 状态所有权与持久化 | **部分实现** | `core/state/persistence.mjs`、`InjectionLedger.hydrate` | 单进程 dispose 快照 + 重启创建恢复；跨 DSH 崩溃重放未验证 |
-| 安全与隔离 | **部分实现** | `core/security/scope.mjs`、`core/log/redact.mjs` | scope 4、redact 2；子 Agent 默认禁用已实现（见下一行） |
+| 安全与隔离 | **部分实现** | `core/security/scope.mjs`、`core/log/redact.mjs` | scope 4、redact 3（含非密钥 token 字段保留）；子 Agent 默认禁用已实现（见下一行） |
 | 多 Agent | **部分实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真实 subagent 运行未测 |
 | Shadow | **已实现** | app shadow 分支、`shadowInjections` | app 集成 + 真机 shadow：只写决策，无真实账本/注入 |
-| 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；无真实运行数据 |
+| 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
 
 ## 核心链路
 
@@ -43,7 +43,7 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-node --test test/                                  # 86 tests, 84 pass, 2 skipped
+node --test test/                                  # 90 tests, 88 pass, 2 skipped
 $env:OPENVIKING_LIVE="1"; node --test test/integration/openviking-live.test.mjs  # 2/2 pass
 ```
 

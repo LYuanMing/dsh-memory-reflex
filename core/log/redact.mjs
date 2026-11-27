@@ -32,9 +32,8 @@ export class Redactor {
     if (value && typeof value === "object") {
       const out = {};
       for (const [k, v] of Object.entries(value)) {
-        out[k] = /key|token|secret|password|authorization/i.test(k) && typeof v === "string"
-          ? "[REDACTED]"
-          : this.object(v, depth + 1);
+        const sensitive = /^(?:api[_-]?key|apikey|access[_-]?token|refresh[_-]?token|token|secret|password|authorization|credential)$/i.test(k);
+        out[k] = sensitive && typeof v === "string" ? "[REDACTED]" : this.object(v, depth + 1);
       }
       return out;
     }

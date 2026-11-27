@@ -59,18 +59,18 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "b904553880a2afe1a3be239754016c0333dc63e41888cda8dd64694f5dd3074b",
-      "bytes": 6230
+      "sha256": "bec97798bd6bb9fc21909716785a629b3c9164da1e114e4ba756dfd14fadda09",
+      "bytes": 7068
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "c6af60695e0abc6a512352a143d4d18c8387d4608488f3b7baf55bbe8ca41480",
-      "bytes": 5964
+      "sha256": "ade67b361c7ad1a7ad4cd392f9a6932979073d6c70c833e3366260cfc384c049",
+      "bytes": 6099
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "e0a986292736669d5a828103f59f3968bf232842da967471e2b0c18c8ad85d26",
-      "bytes": 3309
+      "sha256": "65b90f705a3b2c3d53493f5b6badf35978d4ae966aa2cfb325783b12e89f12bd",
+      "bytes": 3471
     }
   },
   "acceptance": {
@@ -79,8 +79,8 @@
       "G02": "pass",
       "G03": "partial",
       "G04": "pass",
-      "G05": "partial",
-      "G06": "partial",
+      "G05": "pass",
+      "G06": "pass",
       "G07": "partial",
       "G08": "partial",
       "G09": "pass",
@@ -116,8 +116,8 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128b.txt",
-        "live": "docs/evidence/tests-live-20261128.txt"
+        "full": "docs/evidence/tests-full-20261128d.txt",
+        "live": "docs/evidence/tests-live-20261128c.txt"
       },
       "childIsolation": {
         "status": "partial",
@@ -162,6 +162,51 @@
         "decisionAccuracy": 0.99,
         "failures": 1,
         "note": "not human-labelled; not production evidence"
+      },
+      "providerUsage": {
+        "status": "pass",
+        "log": "docs/evidence/G06-provider-usage-decisions.jsonl",
+        "session": "session-cfb90a76-c78e-4096-a40d-0bbe796a04e2",
+        "providerTotalTokens": 220,
+        "requests": 2,
+        "estimateBaselineKind": "estimated",
+        "estimateTokens": 90120,
+        "note": "provider usage is billing fact; tokenMeter estimate is budget-only"
+      },
+      "syncTimeout": {
+        "status": "partial",
+        "decisions": "docs/evidence/G07-sync-timeout-decisions.jsonl",
+        "failures": "docs/evidence/G07-sync-timeout-failures.jsonl",
+        "session": "session-4b457250-da01-4f9d-9e4f-0d69961fbbd0",
+        "budgetMs": 500,
+        "observedMs": 523,
+        "error": "openviking request failed: timeout"
+      },
+      "compaction": {
+        "status": "pass",
+        "decisions": "docs/evidence/G05-compaction-decisions.jsonl",
+        "forceLog": "docs/evidence/G05-compaction-force.log",
+        "session": "session-a28e0bf9-da52-4aeb-822b-ffa248c5aca1",
+        "range": {
+          "start": 9,
+          "end": 21
+        },
+        "shadowed": [
+          9,
+          10,
+          11,
+          12,
+          17,
+          21
+        ],
+        "compactedInjections": 1,
+        "epoch": 1,
+        "note": "official compactRegion produced a real surface replace; §11.3 recovery re-injection not implemented"
+      },
+      "rollback": {
+        "status": "partial",
+        "test": "test/integration/app.test.mjs",
+        "checked": "active-to-off stops new injections, preserves ledger"
       }
     }
   },
@@ -185,6 +230,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T16:30:00.000Z",
+  "updatedAt": "2026-11-27T16:36:40.661Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

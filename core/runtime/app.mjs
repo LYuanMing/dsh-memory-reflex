@@ -102,6 +102,66 @@ export class MemoryReflexApp {
       return p ?? null;
     } catch { return null; }
   }
+  recordProviderUsage(state, event) {
+    const usage = event?.data?.usage;
+    const messageId = event?.data?.message?.id ?? null;
+    if (!usage || !Number.isFinite(usage.inputTokens) || !Number.isFinite(usage.outputTokens)) return null;
+    const seenKey = messageId ?? [
+      event?.seq ?? "?", event?.data?.turn ?? "?", event?.data?.step ?? "?",
+      usage.inputTokens, usage.outputTokens, usage.totalTokens ?? "?"
+    ].join(":");
+    if (state.usage.seen.has(seenKey)) return null;
+    state.usage.seen.add(seenKey);
+    state.usage.inputTokens += usage.inputTokens;
+    state.usage.outputTokens += usage.outputTokens;
+    state.usage.totalTokens += Number.isFinite(usage.totalTokens)
+      ? usage.totalTokens
+      : usage.inputTokens + (usage.cacheReadTokens ?? 0) + (usage.cacheWriteTokens ?? 0) + usage.outputTokens;
+    state.usage.cacheReadTokens += Number.isFinite(usage.cacheReadTokens) ? usage.cacheReadTokens : 0;
+    state.usage.cacheWriteTokens += Number.isFinite(usage.cacheWriteTokens) ? usage.cacheWriteTokens : 0;
+    state.usage.reasoningTokens += Number.isFinite(usage.reasoningTokens) ? usage.reasoningTokens : 0;
+    state.usage.requests += 1;
+    const record = {
+      sessionId: state.sessionId, messageId, turn: event.data?.turn ?? state.turn,
+      step: event.data?.step ?? state.step,
+      inputTokens: usage.inputTokens, outputTokens: usage.outputTokens,
+      totalTokens: usage.totalTokens ?? null,
+      cacheReadTokens: usage.cacheReadTokens ?? null, cacheWriteTokens: usage.cacheWriteTokens ?? null,
+      cumulativeTokens: state.usage.totalTokens, requests: state.usage.requests
+    };
+    this.loggers.decisions.write("assistant_usage", record);
+    return record;
+  }
+  probeTokenUsage(agent, state, turn) {
+    const session = agent?.session ?? agent;
+    if (!session) return null;
+    try {
+      const meter = this.ctx?.get?.("tokenMeter");
+      const measurement = meter?.measure?.(session);
+      if (!measurement) return null;
+      const baseline = measurement.baseline ?? {};
+      const record = {
+        sessionId: state?.sessionId ?? session.id ?? null,
+        turn,
+        baselineKind: baseline.kind ?? "none",
+        baselineTokens: Number.isFinite(baseline.tokens) ? baseline.tokens : null,
+        totalTokens: Number.isFinite(measurement.totalTokens) ? measurement.totalTokens : null,
+        surfaceTokens: Number.isFinite(measurement.surfaceTokens) ? measurement.surfaceTokens : null,
+        surfaceDeltaTokens: Number.isFinite(measurement.surfaceDeltaTokens) ? measurement.surfaceDeltaTokens : null,
+        logRevision: measurement.logRevision ?? null,
+        providerTotalTokens: state?.usage?.totalTokens ?? null,
+        providerRequests: state?.usage?.requests ?? null,
+        estimateVsProviderDelta: state?.usage
+          ? (Number.isFinite(measurement.totalTokens) ? measurement.totalTokens - state.usage.totalTokens : null)
+          : null
+      };
+      this.loggers.decisions.write("token_usage", record);
+      return record;
+    } catch (error) {
+      this.loggers.failures.write("token_usage_probe_failed", { sessionId: state?.sessionId ?? null, error: String(error?.message ?? error) });
+      return null;
+    }
+  }
   graphFor(state, mode) {
     const map = mode === "shadow" ? this.shadowGraphs : this.graphs;
     let g = map.get(state.agentId);
@@ -395,8 +455,14 @@ export class MemoryReflexApp {
         transitionNeed(need, "expired", { closedAtStep: state.step, closedBy: "no_feedback" });
       }
     }
+    const tokenUsage = this.probeTokenUsage(agent, state, turn);
     this.loggers.decisions.write("turn_stopping", {
       sessionId: state.sessionId, turn, needs: state.needs.size, candidates: state.candidates.size,
+      tokenUsageKind: tokenUsage?.baselineKind ?? null,
+      providerInputTokens: state.usage.inputTokens,
+      providerOutputTokens: state.usage.outputTokens,
+      providerTotalTokens: state.usage.totalTokens,
+      providerRequests: state.usage.requests,
       injectedTokens: this.ledger.totalTokens(state.sessionId), feedbackFinalized: finalized.length
     });
     for (const expired of this.transactions.expire(state.step + 1)) this.controller.onExpired(expired, state);
@@ -426,6 +492,7 @@ export class MemoryReflexApp {
     }
     if (event?.type === "assistant/message") {
       const inner = event.data?.message ?? event.data ?? {};
+      this.recordProviderUsage(state, event);
       this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "assistant" });
     }
     if (event?.type === "tool/message") {

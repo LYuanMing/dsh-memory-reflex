@@ -37,13 +37,13 @@
 | A–F 对照 | pending | B 臂需要把官方 0.5.42 装进隔离 profile；D 臂需要独立预算隔离 |
 | 消融 F−T2/−R/−C/−S/−I/−W/−A | pending | 需要可重复的 100 任务真实快照 |
 | Shadow 质量评估 | pending | 只有单次真机 shadow 轨迹，无人审抽样 |
-| 受控 Active | blocked | G01/G03/G05/G06/G07/G08/G10 仍 partial |
+| 受控 Active | blocked | G01/G03/G07/G08/G10 仍 partial |
 
 ## 3. 指标定义
 
 Task Success、Steps、Tokens、Wrong-path、Injection Precision、False Injection Rate、Abstain Correctness、On-time Recall Rate、Rent per Success、Need Precision/Recall 仍按 v3.1 §20；本报告的 decision accuracy 只对应选择决策，不等价 Task Success。
 
-core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / injection-ledger.jsonl / feedback.jsonl 计算：admissions、injection/abstain rate、OTR（默认 2 步窗口）、committed tokens、feedback positive rate、suspected unused。尚无真实运行数据填入。
+core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / injection-ledger.jsonl / feedback.jsonl 计算：admissions、injection/abstain rate、OTR（默认 2 步窗口）、committed tokens、feedback positive rate、suspected unused。真机探针运行过一次：`needsAdmitted=2`、`preSteps=2`、`injectionDecisions=1`、`abstainRate=0.5`、`OTR=0.5`、`committedTokens=252`、`uniqueFacts=1`；样本仅 1 个会话，不能外推。
 
 ## 4. 判定
 

@@ -127,9 +127,6 @@ export const DEFAULT_CONFIG = Object.freeze({
   redaction: {
     enabled: true,
     patterns: [
-      "sk-[A-Za-z0-9_-]{16,}",
-      "ghp_[A-Za-z0-9]{20,}",
-      "AKIA[0-9A-Z]{16}",
       "(?i)(api[_-]?key|token|password|secret)\\s*[=:]\\s*\\S+"
     ]
   },

@@ -1,4 +1,4 @@
-# 运行时证据索引（2026-11-27）
+# 运行时证据索引（2026-11-28）
 
 ## 1. G01/G02 事件探针
 
@@ -41,16 +41,37 @@
 - 新增：G08 子 Session 默认禁用与显式 inherit（2 个集成用例）；G07 超时、按 Session 取消、并发（4 个调度用例）。
 - 说明：G08 仍未跑真实 subagent；G07 的过期回收只在单测构造，未做真机延迟/断网。
 
-## 6. 复现注意
+## 6. 2026-11-28 增量：真实 usage 与同步超时
+
+- 全量：`tests-full-20261128d.txt`，**90 tests / 88 pass / 2 skipped / 0 fail**。
+- live：`tests-live-20261128c.txt`，**2/2 pass**。
+- G06 usage：`G06-provider-usage-decisions.jsonl`。session `session-cfb90a76-c78e-4096-a40d-0bbe796a04e2`；两条 `assistant/message.data.usage` 均为 100 input / 10 output / 110 total，累计 220；同一回合 `tokenMeter.measure` 的 baseline 为 estimated 90,120，与 provider 差 89,900。结论：provider usage 是真机可读事实，估算只用于预算，不应写成模型实际用量。
+- G07 同步超时：`G07-sync-timeout-decisions.jsonl` / `G07-sync-timeout-failures.jsonl`。session `session-4b457250-da01-4f9d-9e4f-0d69961fbbd0`；`syncBudgetMs=500`，向只接受不响应的 127.0.0.1:18083 发请求；`pre_step_decision` 从 13.971 到 14.494（523 ms），`recall_result` 记录 `openviking request failed: timeout`，随后步骤照常完成并返回 done。
+- 复现：`probe/hang-server.mjs` + `probe/reflex-timeout.patch.yml`；mock LLM 仍是 `probe/mock-llm.mjs`。
+- 限制：这是同步召回超时；异步过期回收仍未真机验证。真实 compaction replace 见 §9。
+
+## 7. 复现注意
 
 - API key 必须从 `~/.openviking/ovcli.conf` 的 JSON 字段读取：`ConvertFrom-Json` 后取 `api_key`；正则匹配 `api_key:\s*` 会失败并导致 401。
 - 运行 CLI 后输出可能延迟，读审计日志前先 `Start-Sleep -Seconds 2`。
 - active 仅用于隔离 scope 探针；G03/G07/G08/G10 未闭合前不得用于生产。
-## 7. 2026-11-28 工作记忆/反馈/持久化增量
+## 8. 2026-11-28 工作记忆/反馈/持久化增量
 
 - 全量：`tests-full-20261128b.txt`，**86 tests / 84 pass / 2 skipped / 0 fail**。
 - live：`tests-live-20261128.txt`，**2/2 pass**（find+read、context_type 枚举）。
 - 新增：Need/Task 状态机与容量淘汰；反馈 direct/phrase/entity/indirect/none；策略文件校验与归一化；单进程快照恢复；指标聚合。
 - 合成评测：`eval/results/selection-baseline.json` / `.md`，100 任务，decision accuracy 0.99，唯一失败 T010。
 - 限制：持久化只在单进程 dispose/创建间验证；无 DSH 崩溃重放；合成评测不是真实快照/人审。
+
+## 9. 2026-11-28 G05 真实 surface replace
+
+- 目的：绕过自动压力触发，直接调用官方 compaction 服务，产生真实 `surfaceOp.replace`。
+- 探针：`probe/force-compact.mjs`。它只监听注入消息并在 `agent/pre-step` 的 step>=2 调用：
+  `await ctx.get("compaction").compactRegion(start, end, agent)`，start 取 `session.surface.nodes[1].seq`，end 取最后节点 seq。
+- 运行 patch：`probe/reflex-compact-region.patch.yml`。
+- 会话：`session-a28e0bf9-da52-4aeb-822b-ffa248c5aca1`。
+- 结果：`compactRegion(9,21)` 成功，shadowed 节点 `[9,10,11,12,17,21]`（覆盖注入 seq=12）；插件收到 `session/event` 的 replace，写 `compaction_observed {startSeq:9,endSeq:21,compacted:1,epoch:1}`，候选池清空。
+- 证据：`G05-compaction-decisions.jsonl`、`G05-compaction-force.log`。
+- 失败路径（保留为教训）：在 `session/event` 内直接压缩触发 append 重入；只压缩注入单节点时摘要不小于原文；模型步骤进行中压缩触发 surface changed；turn 结束 idle 后取不到 compaction 服务。
+- 限制：自动压力触发（`probe/reflex-compaction.patch.yml`）未产生压缩事件；v3.1 §11.3 的恢复性再注入尚未实现，工作记忆能力仍为 partial。
 

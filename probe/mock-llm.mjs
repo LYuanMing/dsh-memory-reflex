@@ -12,9 +12,21 @@ const toolCall = {
   function: { name: "pwsh", arguments: JSON.stringify({ command: "echo probe-ok", description: "Run probe echo" }) },
 };
 
+function lastText(messages) {
+  const last = messages[messages.length - 1];
+  if (!last) return "";
+  if (typeof last.content === "string") return last.content;
+  if (Array.isArray(last.content)) return last.content.map((c) => c?.text ?? "").join("\n");
+  return "";
+}
+
 function bodyFor(messages, stream) {
-  const hasTool = (messages || []).some(m => m.role === "tool" || m.role === "tool_result");
-  if (hasTool) return { content: "done", toolCalls: null };
+  if (lastText(messages).includes("compaction engine")) {
+    return { content: "## Primary Request and Intent\n- probe request\n\n## Key Technical Concepts\n- probe\n\n## Files and Code\n- (none)\n\n## Errors and Fixes\n- (none)\n\n## Pending Jobs\n- (none)\n\n## Current Work\n- probe\n\n## Next Step\n- continue\n\n## Critical Context\n- probe checkpoint", toolCalls: null };
+  }
+  const toolCount = (messages || []).filter(m => m.role === "tool" || m.role === "tool_result").length;
+  if (toolCount >= 2) return { content: "done", toolCalls: null };
+  if (toolCount === 1) return { content: null, toolCalls: [{ ...toolCall, id: "call_probe_2" }] };
   return { content: null, toolCalls: [toolCall] };
 }
 
@@ -36,6 +48,8 @@ const server = http.createServer((req, res) => {
     const messages = body.messages || [];
     const stream = body.stream === true;
     const { content, toolCalls } = bodyFor(messages, stream);
+    const hasTool = messages.some(m => m.role === "tool" || m.role === "tool_result");
+    const promptTokens = hasTool ? 112000 : 100;
     try {
       appendFileSync(LOG, JSON.stringify({
         i: ++n, stream, model: body.model,
@@ -55,7 +69,7 @@ const server = http.createServer((req, res) => {
           message: { role: "assistant", content, tool_calls: toolCalls || undefined },
           finish_reason: toolCalls ? "tool_calls" : "stop",
         }],
-        usage: { prompt_tokens: 100, completion_tokens: 10, total_tokens: 110 },
+        usage: { prompt_tokens: promptTokens, completion_tokens: 10, total_tokens: promptTokens + 10 },
       }));
       return;
     }
@@ -74,6 +88,7 @@ const server = http.createServer((req, res) => {
       send({ ...base, choices: [{ index: 0, delta: { content }, finish_reason: null }] });
       send({ ...base, choices: [{ index: 0, delta: {}, finish_reason: "stop" }] });
     }
+    send({ ...base, choices: [], usage: { prompt_tokens: promptTokens, completion_tokens: 10, total_tokens: promptTokens + 10 } });
     res.write("data: [DONE]\n\n");
     res.end();
   });

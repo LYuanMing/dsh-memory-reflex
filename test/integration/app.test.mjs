@@ -70,11 +70,66 @@ test("compaction replace bumps epoch and drops injected seqs", async () => {
   assert.equal(app.store.get("session-test").injectedSeqs.size, 0);
 });
 
+test("assistant message usage is accumulated exactly once", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const event = { type: "assistant/message", seq: 17, data: {
+    turn: 1, step: 1,
+    message: { id: "assistant-1", role: "assistant", content: [{ type: "text", text: "done" }] },
+    usage: { inputTokens: 100, outputTokens: 10, totalTokens: 110 }
+  } };
+  app.onSessionEvent({ id: "session-test" }, event);
+  app.onSessionEvent({ id: "session-test" }, event);
+  const state = app.store.get("session-test");
+  assert.equal(state.usage.requests, 1);
+  assert.equal(state.usage.inputTokens, 100);
+  assert.equal(state.usage.outputTokens, 10);
+  assert.equal(state.usage.totalTokens, 110);
+});
+
+test("turn stopping records provider usage from tokenMeter.measure", async () => {
+  const app = new MemoryReflexApp(
+    { get: (name) => name === "tokenMeter" ? { measure: () => ({
+      baseline: { kind: "usage", tokens: 900, usage: { inputTokens: 800, outputTokens: 100, totalTokens: 900 } },
+      totalTokens: 925, surfaceTokens: 925, surfaceDeltaTokens: 25, logRevision: 42
+    }) } : null },
+    makeConfig(),
+    { router: fakeRouter() }
+  );
+  const records = [];
+  app.loggers.decisions.write = (kind, fields) => records.push({ kind, ...fields });
+  const sessionAgent = { id: "session-test", session: { id: "session-test" } };
+  await app.onAgentCreated(sessionAgent, "startup");
+  app.onTurnStopping(sessionAgent, 1);
+  const usage = records.find((r) => r.kind === "token_usage");
+  assert.equal(usage.baselineKind, "usage");
+  assert.equal(usage.baselineTokens, 900);
+  assert.equal(usage.totalTokens, 925);
+  const stopping = records.find((r) => r.kind === "turn_stopping");
+  assert.equal(stopping.tokenUsageKind, "usage");
+});
+
 test("prefetch on tool start does not touch the current tool or ledger", async () => {
   const app = makeApp();
   await app.onAgentCreated(agent, "startup");
   await app.onToolStart({ agent, name: "pwsh", arguments: JSON.stringify({ command: "flash firmware" }) });
   assert.equal(app.ledger.records.length, 0);
+  assert.equal(app.budget.pendingTokens("session-test"), 0);
+});
+
+test("switching active to off stops new injections and preserves committed history", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const injection = d.messages[1];
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id } });
+  assert.equal(app.ledger.records.length, 1);
+  app.mode = "off";
+  const next = msg("还要注意什么条件？");
+  const d2 = await app.onPreStep({ agent, turn: 2, step: 2, messages: [next] }, { kind: "enter", messages: [next] });
+  assert.equal(d2.messages.length, 1);
+  assert.equal(app.ledger.records.length, 1, "history is not retracted");
   assert.equal(app.budget.pendingTokens("session-test"), 0);
 });
 

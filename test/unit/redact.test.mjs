@@ -22,3 +22,11 @@ test("numeric token estimates and task ids are not redacted", () => {
   assert.equal(r.object({ tokens: 131, task: "task-1723b7b7-631e-4918" }).tokens, 131);
   assert.equal(r.object({ task: "task-1723b7b7-631e-4918" }).task, "task-1723b7b7-631e-4918");
 });
+
+test("non-secret keys containing token are preserved", () => {
+  const r = new Redactor([], true);
+  const out = r.object({ tokenUsageKind: "usage", providerTotalTokens: 110, api_key: "secret" });
+  assert.equal(out.tokenUsageKind, "usage");
+  assert.equal(out.providerTotalTokens, 110);
+  assert.equal(out.api_key, "[REDACTED]");
+});
