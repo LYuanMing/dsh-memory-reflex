@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 未放行**。当前 7/19 能力完整、11/19 部分、1/19 未实现；门禁 G02/G04/G09 通过，G01/G03/G05/G06/G07/G08/G10 部分。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 未放行**。当前 7/19 能力完整、12/19 部分、0/19 未实现；门禁 G02/G04/G09 通过，G01/G03/G05/G06/G07/G08/G10 部分。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 
@@ -68,7 +68,7 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 69 tests，默认跳过 live
+node --test test/                 # 86 tests，默认跳过 live
 OPENVIKING_LIVE=1 node --test test/integration/openviking-live.test.mjs
 ```
 
@@ -116,7 +116,8 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 不修改 OpenViking 生产记忆基线，也不修改官方插件。
 - 子 Agent 默认禁用（G08），但没有显式交接/授权继承验证；多 Agent 场景禁止声称完全隔离。
 - 100 任务回归集与 A–F 消融尚未执行；评测报告中的数字均为 pending。
-- 工作记忆十状态、反馈/离线自适应、跨重启持久化尚未实现。
+- 工作记忆状态机与单进程持久化已实现；离线策略校准、真实快照评测、跨崩溃重放仍未完成。
+- 100 任务评测是合成选择集（99% decision accuracy，1 个失败），不是生产能力证明。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 
 ## 安全

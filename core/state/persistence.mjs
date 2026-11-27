@@ -1,0 +1,67 @@
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { sha1 } from "../util/hash.mjs";
+
+export const SNAPSHOT_SCHEMA = 1;
+
+function fileFor(dir, sessionId) {
+  return join(dir, sha1(String(sessionId)).slice(0, 24) + ".json");
+}
+
+export class SessionPersistence {
+  constructor({ dir, ttlSec = 7 * 24 * 3600, maxFacts = 200 } = {}) {
+    if (!dir) throw new Error("persistence.dir is required");
+    this.dir = dir;
+    this.ttlSec = ttlSec;
+    this.maxFacts = maxFacts;
+  }
+
+  save(state, ledger = null) {
+    mkdirSync(this.dir, { recursive: true });
+    const now = Date.now();
+    const facts = [...state.facts.values()].slice(-this.maxFacts);
+    const injections = [...state.injections.values()].slice(-256).map((r) => ({
+      id: r.id, needId: r.needId, messageId: r.messageId ?? null, seq: r.seq ?? null,
+      tokens: r.tokens ?? 0, turn: r.turn ?? null, step: r.step ?? null,
+      facts: (r.facts ?? []).map((f) => ({ id: f.id, nativeId: f.nativeId ?? null, statement: f.statement ?? "" })),
+      feedback: r.feedback ?? null
+    }));
+    const snapshot = {
+      schemaVersion: SNAPSHOT_SCHEMA,
+      sessionId: state.sessionId,
+      savedAt: new Date(now).toISOString(),
+      epoch: state.epoch,
+      facts,
+      injections,
+      injectedSeqs: [...state.injectedSeqs.entries()],
+      ledger: (ledger?.bySession?.get(state.sessionId) ?? []).slice(-256)
+    };
+    const target = fileFor(this.dir, state.sessionId);
+    const tmp = target + ".tmp-" + process.pid;
+    writeFileSync(tmp, JSON.stringify(snapshot));
+    renameSync(tmp, target);
+    return target;
+  }
+
+  load(sessionId) {
+    const target = fileFor(this.dir, sessionId);
+    if (!existsSync(target)) return null;
+    let snap;
+    try { snap = JSON.parse(readFileSync(target, "utf8")); }
+    catch { return null; }
+    if (snap?.schemaVersion !== SNAPSHOT_SCHEMA || snap.sessionId !== sessionId) return null;
+    const savedAt = Date.parse(snap.savedAt);
+    if (Number.isFinite(savedAt) && this.ttlSec > 0 && Date.now() - savedAt > this.ttlSec * 1000) return null;
+    return snap;
+  }
+
+  restore(state, snapshot, ledger = null) {
+    if (!snapshot) return false;
+    state.epoch = Number(snapshot.epoch ?? 0);
+    for (const f of snapshot.facts ?? []) if (f?.id) state.facts.set(f.id, f);
+    for (const r of snapshot.injections ?? []) if (r?.id) state.injections.set(r.id, r);
+    for (const [id, seq] of snapshot.injectedSeqs ?? []) state.injectedSeqs.set(id, seq);
+    ledger?.hydrate?.(snapshot.ledger ?? []);
+    return true;
+  }
+}

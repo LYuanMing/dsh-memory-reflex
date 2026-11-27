@@ -46,6 +46,20 @@
 | U9 | 宿主模型服务 | unknown | 未做 |
 | U10 | find + read_content | **partial** | find 与 content/read 分开验证；未验证 find 内联 read_content |
 
+## 2026-11-28 增量
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 工作记忆状态机 | Need/Task 合法迁移、容量淘汰、compacted 标记 | `test/unit/working-memory.test.mjs` 4；D-012 |
+| 反馈弱标签 | direct/phrase/entity/indirect/none；真实注入才写 | `test/unit/feedback.test.mjs` 4；D-013 |
+| 离线策略 | 有界旋钮、硬上限校验、权重归一化 | `test/unit/policy.test.mjs` 3；D-013 |
+| 持久化 | 单进程快照、账本去重、TTL/损坏 fail-open | `test/unit/persistence.test.mjs` 2；app 恢复用例；D-014 |
+| 指标聚合 | OTR/abstain/feedback/tokens | `core/observability/metrics.mjs`、`tools/metrics.mjs`；`test/unit/metrics.test.mjs` |
+| 合成选择集 | 100 任务，decision accuracy 0.99，1 失败 | `eval/results/selection-baseline.json`；`docs/evaluation-report.md` |
+| 测试总数 | 86 tests / 84 pass / 2 skipped | `docs/evidence/tests-full-20261128b.txt` |
+
+这些增量不放宽任何门禁：G01/G03/G05/G06/G07/G08/G10 仍为 partial，生产 active 仍阻塞。
+
 ## 判定规则
 
 G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声明的降级模式并记录。

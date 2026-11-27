@@ -13,7 +13,9 @@
     "test:unit": "node --test test/unit",
     "test:contract": "node --test test/contract",
     "test:integration": "node --test test/integration",
-    "test:live": "node --test test/integration/openviking-live.test.mjs"
+    "test:live": "node --test test/integration/openviking-live.test.mjs",
+    "eval": "node eval/run-selection.mjs",
+    "metrics": "node tools/metrics.mjs"
   },
   "repository": {
     "type": "git",

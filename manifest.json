@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "3ea451a68913d053538509dc6e38f76808f171261dc678fec7d4af2ebd1f5d50",
-      "bytes": 12028
+      "sha256": "1f6b4794ada65256dc8fd876122c2fa6c6a42acb832a5a7a99470b5c401024ec",
+      "bytes": 14351
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "ae36cc6daaf733bab708fd332329a76748c0ce5338cf3566bfeeaea258dab82c",
-      "bytes": 5195
+      "sha256": "b904553880a2afe1a3be239754016c0333dc63e41888cda8dd64694f5dd3074b",
+      "bytes": 6230
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "47dfb245c9e87f6147930f83b1eb39f343846798239c0341f10f7f0128456861",
-      "bytes": 5464
+      "sha256": "c6af60695e0abc6a512352a143d4d18c8387d4608488f3b7baf55bbe8ca41480",
+      "bytes": 5964
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "0b1c584ffe893bc0f49d1236fef2d75579f0777cb3356e03030f064064ac4c4a",
-      "bytes": 2340
+      "sha256": "e0a986292736669d5a828103f59f3968bf232842da967471e2b0c18c8ad85d26",
+      "bytes": 3309
     }
   },
   "acceptance": {
@@ -92,7 +92,7 @@
       "U8",
       "U9"
     ],
-    "capabilitiesImplemented": "7/19 full; 11/19 partial; 1/19 not implemented",
+    "capabilitiesImplemented": "7/19 full; 12/19 partial; 0/19 not implemented",
     "activeMode": "blocked-until-gates",
     "evidence": {
       "probe": {
@@ -116,8 +116,8 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128.txt",
-        "live": "docs/evidence/tests-live-20261127.txt"
+        "full": "docs/evidence/tests-full-20261128b.txt",
+        "live": "docs/evidence/tests-live-20261128.txt"
       },
       "childIsolation": {
         "status": "partial",
@@ -135,6 +135,33 @@
           "timeout",
           "concurrency"
         ]
+      },
+      "workingMemory": {
+        "status": "implemented",
+        "module": "core/state/working-memory.mjs",
+        "tests": "test/unit/working-memory.test.mjs",
+        "note": "Need/Task transitions and capacity; post-compaction recovery scheduler not implemented"
+      },
+      "feedback": {
+        "status": "partial",
+        "module": "core/feedback/signals.mjs",
+        "tests": "test/unit/feedback.test.mjs",
+        "note": "weak labels only; no offline calibration"
+      },
+      "persistence": {
+        "status": "partial",
+        "module": "core/state/persistence.mjs",
+        "tests": "test/unit/persistence.test.mjs",
+        "note": "single-process snapshot; U8 crash replay unverified"
+      },
+      "evaluation": {
+        "status": "synthetic-only",
+        "dataset": "eval/dataset/tasks.jsonl",
+        "result": "eval/results/selection-baseline.json",
+        "tasks": 100,
+        "decisionAccuracy": 0.99,
+        "failures": 1,
+        "note": "not human-labelled; not production evidence"
       }
     }
   },
@@ -144,12 +171,20 @@
     "D-003",
     "D-004",
     "D-005",
-    "D-006"
+    "D-006",
+    "D-007",
+    "D-008",
+    "D-009",
+    "D-010",
+    "D-011",
+    "D-012",
+    "D-013",
+    "D-014"
   ],
   "protectedBaselines": {
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T16:05:00.000Z",
+  "updatedAt": "2026-11-27T16:30:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

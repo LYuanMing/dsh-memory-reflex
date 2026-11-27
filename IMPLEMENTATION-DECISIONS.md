@@ -140,3 +140,27 @@
 - `cancelSession(sessionId)` 只取消该 Session 的任务；`agent/disposed` 使用它，避免一个 Agent 卸载时误杀其他 Agent 的在途召回。
 - 证据：`test/unit/recall.test.mjs` 4 用例（cancel / timeout / cancelSession / concurrency）。
 - **状态**：implemented；真机超时/断网未复测。
+
+## D-012 工作记忆状态机与注入不等于满足（2026-11-28）
+
+- Need 状态限定为 `open / partially_satisfied / satisfied / expired / cancelled`；Task 状态限定为 `scheduled / running / ready / consumed / discarded / cancelled / expired`（`core/state/working-memory.mjs`）。
+- 注入只把 Need 置为 `partially_satisfied`，不置 `satisfied`；只有反馈信号为正或后续成功才关闭，避免“已注入=已解决”的伪记账。
+- `surface.replace` 覆盖注入 seq 时，把对应注入记录标 `compacted` 并删除 seq；容量按 §11.4 淘汰，但 `injected` 事实不淘汰。
+- 证据：`test/unit/working-memory.test.mjs` 4 用例；`test/integration/app.test.mjs` 反馈关闭用例。
+- **状态**：implemented（十状态完整覆盖仍以 §11.1 的两个状态机为准，未声称外部可观测全部十态）。
+
+## D-013 反馈弱标签与离线策略（2026-11-28）
+
+- 反馈信号按直接 F 号 1.0、关键短语 0.7、实体操作 0.5、间接成功 0.3、无信号 -0.2 记录，仅作弱标签，不作在线奖励。
+- 反馈只在真实注入记录上写 `feedback.jsonl`；Shadow 的模拟注入不写真实反馈。
+- 策略文件仅允许有界旋钮（四项选择权重、`maxTokensPerInjection`、`syncBudgetMs`、`needOpenCap`、`counterexampleGroups`），启动时校验并归一化权重；不实现生产在线学习。
+- 证据：`core/feedback/signals.mjs`、`core/policy/policy.mjs`；`test/unit/feedback.test.mjs` 4、`test/unit/policy.test.mjs` 3。
+- **状态**：partial；无离线网格搜索/标注集，未产出 `policy-vN.json`。
+
+## D-014 持久化边界（2026-11-28）
+
+- 只持久化派生状态：事实缓存、注入记录、已注入 seq、账本；不持久化 Need 权威、不写 OpenViking。
+- 快照带 `schemaVersion/sessionId/savedAt/epoch`，按 sha1(sessionId) 命名，原子替换；TTL 过期、解析失败、schema 不符一律 fail-open 空状态启动。
+- 恢复后账本按 `txnId` 去重；恢复失败只写 `state_restore_failed`，不阻塞会话。
+- 证据：`core/state/persistence.mjs`、`InjectionLedger.hydrate`；`test/unit/persistence.test.mjs` 2、`test/integration/app.test.mjs` 持久化恢复用例。
+- **状态**：implemented；未做跨 DSH 进程崩溃重放（U8 仍 unknown）。

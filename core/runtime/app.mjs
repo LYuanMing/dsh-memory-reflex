@@ -17,6 +17,10 @@ import { estimateText } from "../tokens/estimate.mjs";
 import { detectHedge } from "../util/text.mjs";
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities } from "../facts/parser.mjs";
+import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
+import { SessionPersistence } from "../state/persistence.mjs";
+import { FeedbackRecorder } from "../feedback/signals.mjs";
+import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
 
 const SYNTHETIC_KINDS = new Set(["runtime-context", "skill-catalog", "plugin:dsh-memory-reflex", "plugin:reflex-probe"]);
 
@@ -41,7 +45,9 @@ function childSessionInfo(agent) {
 export class MemoryReflexApp {
   constructor(ctx, userConfig = {}, deps = {}) {
     this.ctx = ctx;
-    this.config = deps.config ?? normalizeConfig(userConfig);
+    let cfg = deps.config ?? normalizeConfig(userConfig);
+    if (!deps.config && cfg.policy?.enabled) cfg = applyPolicy(cfg, loadPolicy(cfg.policy.path));
+    this.config = cfg;
     this.mode = this.config.mode;
     this.redactor = deps.redactor ?? new Redactor(this.config.redaction.patterns, this.config.redaction.enabled);
     const auditDir = this.config.audit.dir;
@@ -50,7 +56,8 @@ export class MemoryReflexApp {
       decisions: deps.decisionLogger ?? mk(this.config.audit.decisionLog),
       failures: deps.failureLogger ?? mk(this.config.audit.failureLog),
       ledger: deps.ledgerLogger ?? mk(this.config.audit.ledger),
-      shadow: deps.shadowLogger ?? new JsonlLogger(this.config.shadow.logPath, { redactor: this.redactor })
+      shadow: deps.shadowLogger ?? new JsonlLogger(this.config.shadow.logPath, { redactor: this.redactor }),
+      feedback: deps.feedbackLogger ?? mk(this.config.audit.feedbackLog ?? "feedback.jsonl")
     };
     this.store = deps.store ?? new StateStore(this.config);
     this.budget = deps.budget ?? new BudgetController(this.config, { contextWindow: 100000 });
@@ -64,6 +71,8 @@ export class MemoryReflexApp {
       logger: (k, f) => this.loggers.decisions.write(k, f), redactor: this.redactor
     });
     this.recall = new RecallScheduler({ config: this.config, router: this.router, logger: (k, f) => this.loggers.decisions.write(k, f) });
+    this.feedback = deps.feedbackRecorder ?? new FeedbackRecorder({ logger: (k, f) => this.loggers.feedback.write(k, f), maxAgeSteps: this.config.feedback.maxAgeSteps });
+    this.persistence = deps.persistence ?? (this.config.persistence.enabled ? new SessionPersistence({ dir: this.config.persistence.dir, ttlSec: this.config.persistence.ttlSec, maxFacts: this.config.limits.maxFactsTracked }) : null);
     this.graphs = new Map();
     this.shadowGraphs = new Map();
     this.disposed = new Set();
@@ -181,6 +190,21 @@ export class MemoryReflexApp {
       });
       return;
     }
+    if (this.persistence) {
+      try {
+        const snap = this.persistence.load(state.sessionId);
+        if (snap && this.persistence.restore(state, snap, this.ledger)) {
+          const graph = this.graphFor(state, this.mode);
+          for (const fact of state.facts.values()) graph.addFact(fact);
+          this.loggers.decisions.write("state_restored", {
+            sessionId: state.sessionId, epoch: state.epoch, facts: state.facts.size,
+            injections: state.injections.size, ledger: this.ledger.bySession.get(state.sessionId)?.length ?? 0
+          });
+        }
+      } catch (error) {
+        this.loggers.failures.write("state_restore_failed", { sessionId: state.sessionId, error: String(error?.message ?? error) });
+      }
+    }
     this.probeContextWindow(agent);
     this.loggers.decisions.write("agent_created", {
       agentId: state.agentId, source: source ?? null, mode: this.mode,
@@ -222,12 +246,17 @@ export class MemoryReflexApp {
     const syncNeeds = [];
     for (const s of stimuli) for (const n of this.detector.detectAndAdmit(s, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       state.turnNewNeeds++;
+      this.loggers.decisions.write("need_admitted", {
+        id: n.id, needKind: n.kind, gap: n.gap?.type ?? null, blocking: Boolean(n.blocking),
+        ruleId: n.ruleId ?? null, step: state.step, turn: state.turn
+      });
       // A blocking need is answered by the bounded synchronous path below;
       // launching an async task for the same need would duplicate HTTP calls
       // inside the per-need budget. Non-blocking needs stay async.
       if (n.blocking) syncNeeds.push(n);
       else this.scheduleRecall({ state, need: n, mode, reason: "stimulus" });
     }
+    trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
     const open = [...view.needs.values()].filter((n) => n.status === "open");
     const anyCandidates = open.some((n) => this.candidatesFor(view, n.id, state.step).length > 0);
     if (!anyCandidates && syncNeeds.length && this.config.retrieval.route !== "abstain") {
@@ -260,9 +289,7 @@ export class MemoryReflexApp {
     const alreadyInjectedNeeds = new Set(selection.abstained.filter((a) => a.reason === "already_injected").map((a) => a.need));
     for (const need of open) {
       if (need.status !== "open" || !alreadyInjectedNeeds.has(need.id)) continue;
-      need.status = "satisfied";
-      need.closedAtStep = payload.step;
-      need.closedBy = "existing_context";
+      transitionNeed(need, "satisfied", { closedAtStep: payload.step, closedBy: "existing_context" });
       this.loggers.decisions.write("need_satisfied_by_existing_context", { need: need.id });
     }
     const attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
@@ -280,16 +307,17 @@ export class MemoryReflexApp {
         facts: attempt.facts, tokens: attempt.tokens, needIds: attempt.needIds, step: payload.step
       });
       for (const g of selection.groups) {
-        g.need.status = "satisfied";
-        g.need.closedAtStep = payload.step;
-        g.need.closedBy = "shadow_context";
+        for (const f of g.facts) f.lastUsedStep = payload.step;
+        transitionNeed(g.need, "partially_satisfied", { lastInjectedStep: payload.step, injectionCount: (g.need.injectionCount ?? 0) + 1 });
       }
       return decision;
     }
     if (attempt.message) {
       for (const g of selection.groups) {
-        g.need.status = "satisfied";
-        g.need.closedAtStep = payload.step;
+        for (const f of g.facts) f.lastUsedStep = payload.step;
+        // Injection is not satisfaction (§11.1). The need stays partially
+        // satisfied until a feedback signal or a later success closes it.
+        transitionNeed(g.need, "partially_satisfied", { lastInjectedStep: payload.step, injectionCount: (g.need.injectionCount ?? 0) + 1 });
       }
       this.transactions.submitted(attempt.message.id);
       return { ...decision, messages: [...decision.messages, attempt.message] };
@@ -308,6 +336,7 @@ export class MemoryReflexApp {
     if (!/烧录|flash|配置|config|版本|firmware|固件|com\d+|串口/i.test(text) && !repeated) return;
     const stimulus = { type: "tool-start", text, tool: exec.name, entities: extractEntities(text), repeated, confidence: 0.55 };
     const view = this.view(state, this.mode);
+    this.feedback.observe({ state, text: "", toolArgs: args, step: state.step, outcome: "tool_start" });
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       this.scheduleRecall({ state, need, mode: this.mode, reason: "predictive_prefetch" });
     }
@@ -322,6 +351,10 @@ export class MemoryReflexApp {
       empty: !text.trim(), entities: [], confidence: 0.75
     };
     const view = this.view(state, this.mode);
+    this.feedback.observe({
+      state, text, toolArgs: typeof exec.arguments === "string" ? exec.arguments : JSON.stringify(exec.arguments ?? {}),
+      step: state.step, outcome: stimulus.isError ? "tool_error" : "tool_ok"
+    });
     if (this.config.extraction.enabled && text.includes(this.config.extraction.marker)) {
       const extracted = extractMarkedFacts({
         text,
@@ -351,7 +384,21 @@ export class MemoryReflexApp {
   onTurnStopping(agent, turn) {
     const state = this.store.get(agent?.id ?? "unknown");
     if (!state || state.disabled) return;
-    this.loggers.decisions.write("turn_stopping", { sessionId: state.sessionId, turn, needs: state.needs.size, candidates: state.candidates.size, injectedTokens: this.ledger.totalTokens(state.sessionId) });
+    const finalized = this.feedback.finalizeStale({ state, step: state.step });
+    for (const need of state.needs.values()) {
+      if (need.status !== "partially_satisfied") continue;
+      const recs = [...state.injections.values()].filter((r) => r.needId === need.id);
+      const positive = recs.some((r) => Number(r.feedback?.weight ?? 0) > 0);
+      if (positive) {
+        transitionNeed(need, "satisfied", { closedAtStep: state.step, closedBy: "feedback" });
+      } else if (Number(need.lastInjectedStep ?? 0) + 2 < state.step) {
+        transitionNeed(need, "expired", { closedAtStep: state.step, closedBy: "no_feedback" });
+      }
+    }
+    this.loggers.decisions.write("turn_stopping", {
+      sessionId: state.sessionId, turn, needs: state.needs.size, candidates: state.candidates.size,
+      injectedTokens: this.ledger.totalTokens(state.sessionId), feedbackFinalized: finalized.length
+    });
     for (const expired of this.transactions.expire(state.step + 1)) this.controller.onExpired(expired, state);
     state.turnNewNeeds = 0;
   }
@@ -364,19 +411,30 @@ export class MemoryReflexApp {
         const txn = this.transactions.byMessageId.get(message.id);
         if (txn && txn.state !== "persisted") {
           const committed = this.controller.onPersisted({ state, messageId: message.id, seq: event.seq });
-          if (committed) state.injections.set(committed.id, committed);
+          if (committed) {
+            committed.messageId = message.id;
+            committed.seq = event.seq;
+            committed.memoryId = injectionMemoryId(message.id, committed.facts);
+            state.injections.set(committed.memoryId, committed);
+          }
           state.injectedSeqs.set(message.id, event.seq);
+          trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
         } else if (message.source?.kind === this.config.injection.sourceKind) {
           state.injectedSeqs.set(message.id, event.seq);
         }
       }
     }
+    if (event?.type === "assistant/message") {
+      const inner = event.data?.message ?? event.data ?? {};
+      this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "assistant" });
+    }
+    if (event?.type === "tool/message") {
+      const inner = event.data?.message ?? event.data ?? {};
+      this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "tool" });
+    }
     if (event?.surfaceOp && typeof event.surfaceOp === "object" && event.surfaceOp.op === "replace") {
       const { startSeq, endSeq } = event.surfaceOp;
-      let compacted = 0;
-      for (const [messageId, seq] of state.injectedSeqs) {
-        if (seq >= startSeq && seq <= endSeq) { compacted++; state.injectedSeqs.delete(messageId); }
-      }
+      const compacted = markCompacted(state, startSeq, endSeq);
       if (compacted > 0) {
         state.bumpEpoch();
         this.loggers.decisions.write("compaction_observed", { sessionId: state.sessionId, startSeq, endSeq, compacted, epoch: state.epoch });
@@ -387,6 +445,15 @@ export class MemoryReflexApp {
     const id = agent?.id ?? "unknown";
     this.disposed.add(id);
     this.recall.cancelSession(id);
+    const state = this.store.get(id);
+    if (this.persistence && state) {
+      try {
+        const path = this.persistence.save(state, this.ledger);
+        this.loggers.decisions.write("state_saved", { sessionId: state.sessionId, path, factCount: state.facts.size });
+      } catch (error) {
+        this.loggers.failures.write("state_save_failed", { sessionId: state.sessionId, error: String(error?.message ?? error) });
+      }
+    }
     for (const txn of this.transactions.pending()) this.controller.onExpired(txn, this.store.get(id) ?? { sessionId: txn.sessionId });
     this.store.dispose(id);
     this.graphs.delete(id);

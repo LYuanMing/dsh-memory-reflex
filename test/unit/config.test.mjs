@@ -22,6 +22,12 @@ test("global overfetch requires non-strict isolation", () => {
   assert.doesNotThrow(() => normalizeConfig({ scope: { project: "x" }, retrieval: { allowGlobalOverfetch: true }, isolation: { strict: false } }));
 });
 
+test("policy and persistence require paths when enabled", () => {
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, policy: { enabled: true } }), /policy.path/);
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, persistence: { enabled: true, dir: "" } }), /persistence.dir/);
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, feedback: { maxAgeSteps: 0 } }), /maxAgeSteps/);
+});
+
 test("multiAgent.childMode is validated", () => {
   assert.doesNotThrow(() => normalizeConfig({ scope: { project: "x" }, multiAgent: { childMode: "inherit" } }));
   assert.throws(() => normalizeConfig({ scope: { project: "x" }, multiAgent: { childMode: "open" } }), /childMode/);

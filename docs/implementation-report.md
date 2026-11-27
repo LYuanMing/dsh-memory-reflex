@@ -16,13 +16,13 @@
 | 选择流水线（必要性硬门） | **已实现** | `core/select/{necessity,dependency,applicability,conflict,value,pack,pipeline}.mjs` | necessity 3、dependency 4、app 集成；K=0 → Abstain |
 | 预算与租金 | **已实现（基础）** | `core/budget/controller.mjs`、`core/config/limits.mjs` | budget 5、contract 1；硬上限与 §4.4 对齐 |
 | 注入事务与账本 | **已实现** | `core/inject/{transaction,ledger,controller,format}.mjs` | transaction 2、format 2、app 集成；三阶段 prepared→submitted→persisted |
-| 工作记忆与压缩恢复 | **部分实现** | `core/state/store.mjs`、app 的 epoch/injectedSeqs | replace 单测；十状态工作记忆、恢复调度未实现 |
-| 反馈与离线自适应 | **未实现** | — | 仅记录审计事件；bandit/离线校准未做 |
-| 状态所有权与持久化 | **部分实现** | `core/state/store.mjs` | 会话内内存态；跨重启恢复未做 |
+| 工作记忆与压缩恢复 | **部分实现** | `core/state/working-memory.mjs`、app 的 epoch/injectedSeqs | Need/Task 状态机、容量淘汰、replace 标记；压缩后恢复调度未做 |
+| 反馈与离线自适应 | **部分实现** | `core/feedback/signals.mjs`、`core/policy/policy.mjs` | 弱标签 1.0/0.7/0.5/0.3/-0.2；策略文件校验与权重归一化；无离线搜索/标注 |
+| 状态所有权与持久化 | **部分实现** | `core/state/persistence.mjs`、`InjectionLedger.hydrate` | 单进程 dispose 快照 + 重启创建恢复；跨 DSH 崩溃重放未验证 |
 | 安全与隔离 | **部分实现** | `core/security/scope.mjs`、`core/log/redact.mjs` | scope 4、redact 2；子 Agent 默认禁用已实现（见下一行） |
 | 多 Agent | **部分实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真实 subagent 运行未测 |
 | Shadow | **已实现** | app shadow 分支、`shadowInjections` | app 集成 + 真机 shadow：只写决策，无真实账本/注入 |
-| 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs` | decisions/failures/injection-ledger；指标聚合未做 |
+| 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；无真实运行数据 |
 
 ## 核心链路
 
@@ -43,7 +43,7 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-node --test test/                                  # 69 tests, 67 pass, 2 skipped
+node --test test/                                  # 86 tests, 84 pass, 2 skipped
 $env:OPENVIKING_LIVE="1"; node --test test/integration/openviking-live.test.mjs  # 2/2 pass
 ```
 
@@ -58,12 +58,13 @@ $env:OPENVIKING_LIVE="1"; node --test test/integration/openviking-live.test.mjs 
 ## 已知偏差与未完成项
 
 1. **G08 子 Agent 隔离只到“默认禁用”**：无显式交接、无授权继承验证。headless subagent 探针确实产生了 child request，但未观测到本插件的 `agent_disabled` 事件，无法证明子 Agent 走了禁用分支；多 Agent 场景仍不得声称完全隔离。
-2. **工作记忆十状态、反馈/离线自适应未实现**：当前只有会话内状态与审计记录。
-3. **持久化未实现**：DSH 重启后 need/账本/图缓存丢失；设计允许，但需在报告中声明。
-4. **100 任务回归集与 A–F 消融未执行**：`docs/evaluation-report.md` 仍为 pending。
-5. **真实压缩 replace、超时/迟到结果、禁用回滚未真机验证**：只有单测构造。
-6. **官方插件 capture/auto-recall 兼容未真机验证**：headless profile 未安装 0.5.42。
-7. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
+2. **反馈/离线自适应只有弱标签与策略校验**：没有标注集、网格搜索或 `policy-vN.json`；不得声称已完成离线校准。
+3. **持久化只覆盖单进程快照**：DSH 崩溃重放（U8）未验证；恢复以空状态 fail-open。
+4. **100 任务为合成选择集**：80 正例 + 20 负例，decision accuracy 0.99、唯一失败 T010；不是真实 OpenViking 快照，也不是人审标注。
+5. **A–F 对照与消融未执行**：B 臂需要隔离 profile 安装官方 0.5.42；D 臂需要独立预算。
+6. **真实压缩 replace、超时/迟到结果、禁用回滚未独立真机验证**：只有单测构造。
+7. **官方插件 capture/auto-recall 兼容未真机验证**：headless profile 未安装 0.5.42。
+8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
 
 ## 构建与运行
 

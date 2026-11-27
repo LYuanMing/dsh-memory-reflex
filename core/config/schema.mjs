@@ -94,6 +94,19 @@ export const DEFAULT_CONFIG = Object.freeze({
     // authority; "inherit" is an explicit opt-in for controlled experiments.
     childMode: "disabled" // disabled | inherit
   },
+  policy: {
+    enabled: false,
+    path: ""
+  },
+  persistence: {
+    enabled: false,
+    dir: "state/sessions",
+    ttlSec: 604800
+  },
+  feedback: {
+    enabled: true,
+    maxAgeSteps: 2
+  },
   isolation: {
     strict: true,
     validateEveryRead: true,
@@ -108,7 +121,8 @@ export const DEFAULT_CONFIG = Object.freeze({
     dir: "state/audit",
     ledger: "injection-ledger.jsonl",
     decisionLog: "decisions.jsonl",
-    failureLog: "failures.jsonl"
+    failureLog: "failures.jsonl",
+    feedbackLog: "feedback.jsonl"
   },
   redaction: {
     enabled: true,
@@ -175,6 +189,18 @@ export function normalizeConfig(user = {}) {
   }
   if (!["disabled", "inherit"].includes(cfg.multiAgent.childMode)) {
     throw new ConfigError("multiAgent.childMode must be disabled|inherit", { value: cfg.multiAgent.childMode });
+  }
+  if (cfg.policy.enabled && !cfg.policy.path) {
+    throw new ConfigError("policy.path is required when policy.enabled=true", {});
+  }
+  if (cfg.persistence.enabled && !cfg.persistence.dir) {
+    throw new ConfigError("persistence.dir is required when persistence.enabled=true", {});
+  }
+  if (!Number.isFinite(cfg.persistence.ttlSec) || cfg.persistence.ttlSec < 0) {
+    throw new ConfigError("persistence.ttlSec must be >= 0", { value: cfg.persistence.ttlSec });
+  }
+  if (!Number.isFinite(cfg.feedback.maxAgeSteps) || cfg.feedback.maxAgeSteps < 1 || cfg.feedback.maxAgeSteps > 10) {
+    throw new ConfigError("feedback.maxAgeSteps must be within [1, 10]", { value: cfg.feedback.maxAgeSteps });
   }
   if (cfg.retrieval.allowGlobalOverfetch && cfg.isolation?.strict) {
     throw new ConfigError("retrieval.allowGlobalOverfetch=true contradicts isolation.strict=true; choose one", {});

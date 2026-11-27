@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { MemoryReflexApp } from "../../core/runtime/app.mjs";
+import { mkdtempSync } from "node:fs";
 import { makeConfig, makeFact } from "../helpers.mjs";
 
 const agent = { id: "session-test" };
@@ -148,4 +149,44 @@ test("tokenMeter context window is read from the agent session", async () => {
   const a = { id: "session-meter", session: { id: "session-meter" } };
   await app.onAgentCreated(a, "startup");
   assert.equal(app.budget.sessionCap("session-meter"), 3200);
+});
+
+test("assistant reference creates feedback and closes a partially satisfied need", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const injection = d.messages[1];
+  const state = app.store.get("session-test");
+  assert.equal([...state.needs.values()][0].status, "partially_satisfied");
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id } });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "assistant/message", seq: 10,
+    data: { turn: 1, step: 1, message: { role: "assistant", content: [{ type: "text", text: "按 F001 使用 COM15。" }] } }
+  });
+  assert.ok([...state.injections.values()][0].feedback);
+  app.onTurnStopping(agent, 1);
+  assert.equal([...state.needs.values()][0].status, "satisfied");
+  assert.equal([...state.needs.values()][0].closedBy, "feedback");
+});
+
+test("persistence restores ledger and avoids re-injecting the same fact", async () => {
+  const dir = mkdtempSync("D:/OpenVikingData/_work/test-app-persist-");
+  const overrides = { persistence: { enabled: true, dir } };
+  const app = makeApp(overrides);
+  const a = { id: "session-persist" };
+  await app.onAgentCreated(a, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent: a, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 2);
+  app.onSessionEvent({ id: "session-persist" }, { type: "user/message", seq: 12, surfaceOp: "append", data: { id: d.messages[1].id } });
+  await app.onDisposed(a);
+
+  const app2 = makeApp(overrides);
+  await app2.onAgentCreated(a, "startup");
+  const restored = app2.store.get("session-persist");
+  assert.equal(restored.injectedSeqs.get(d.messages[1].id), 12);
+  assert.ok(app2.ledger.totalTokens("session-persist") > 0);
+  const d2 = await app2.onPreStep({ agent: a, turn: 2, step: 2, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d2.messages.length, 1, "restored injected fact must not be injected again");
 });

@@ -24,6 +24,16 @@ export class InjectionLedger {
     this.logger?.("injection_committed", record);
     return record;
   }
+  hydrate(records = []) {
+    for (const record of records) {
+      if (!record?.txnId || !record?.sessionId) continue;
+      if (this.records.some((r) => r.txnId === record.txnId)) continue;
+      const r = { ...record, estimated: record.estimated !== false, restored: true };
+      this.records.push(r);
+      if (!this.bySession.has(r.sessionId)) this.bySession.set(r.sessionId, []);
+      this.bySession.get(r.sessionId).push(r);
+    }
+  }
   wasInjected(sessionId, factId) {
     return (this.bySession.get(sessionId) ?? []).some((r) => r.facts.some((f) => f.id === factId));
   }

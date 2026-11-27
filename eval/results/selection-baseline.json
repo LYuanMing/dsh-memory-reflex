@@ -1,0 +1,1553 @@
+{
+  "summary": {
+    "schemaVersion": 1,
+    "dataset": "eval/dataset/tasks.jsonl",
+    "datasetKind": "synthetic-frozen-v1",
+    "disclaimer": "Synthetic tasks generated from a frozen fact snapshot; not human-labelled production data.",
+    "tasks": 100,
+    "positives": 80,
+    "negatives": 20,
+    "decisionAccuracy": 0.99,
+    "expectedFactAccuracy": 0.99,
+    "injectionPrecision": 1,
+    "abstainAccuracy": 1,
+    "injectedTokens": 3926,
+    "avgCandidates": 5.8,
+    "failures": [
+      {
+        "id": "T010",
+        "expectedDecision": "inject",
+        "decided": "abstain",
+        "expectedFacts": [
+          "F003"
+        ],
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "candidates": 6,
+        "tokens": 0,
+        "reason": "gap_not_covered"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "T001",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F001"
+      ],
+      "selected": [
+        "F001"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 42,
+      "reason": null
+    },
+    {
+      "id": "T002",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F001"
+      ],
+      "selected": [
+        "F001"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 42,
+      "reason": null
+    },
+    {
+      "id": "T003",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F001"
+      ],
+      "selected": [
+        "F001"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 42,
+      "reason": null
+    },
+    {
+      "id": "T004",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F001"
+      ],
+      "selected": [
+        "F001"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 42,
+      "reason": null
+    },
+    {
+      "id": "T005",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F002"
+      ],
+      "selected": [
+        "F002"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "T006",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F002"
+      ],
+      "selected": [
+        "F002"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "T007",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F002"
+      ],
+      "selected": [
+        "F002"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "T008",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F002"
+      ],
+      "selected": [
+        "F002"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "T009",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F003"
+      ],
+      "selected": [
+        "F003"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T010",
+      "expectedDecision": "inject",
+      "decided": "abstain",
+      "expectedFacts": [
+        "F003"
+      ],
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T011",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F003"
+      ],
+      "selected": [
+        "F003"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T012",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F003"
+      ],
+      "selected": [
+        "F003"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T013",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F004"
+      ],
+      "selected": [
+        "F004"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 48,
+      "reason": null
+    },
+    {
+      "id": "T014",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F004"
+      ],
+      "selected": [
+        "F004"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 48,
+      "reason": null
+    },
+    {
+      "id": "T015",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F004"
+      ],
+      "selected": [
+        "F004"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 48,
+      "reason": null
+    },
+    {
+      "id": "T016",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F004"
+      ],
+      "selected": [
+        "F004"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 48,
+      "reason": null
+    },
+    {
+      "id": "T017",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F005"
+      ],
+      "selected": [
+        "F005"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 49,
+      "reason": null
+    },
+    {
+      "id": "T018",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F005"
+      ],
+      "selected": [
+        "F005"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 49,
+      "reason": null
+    },
+    {
+      "id": "T019",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F005"
+      ],
+      "selected": [
+        "F005"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 49,
+      "reason": null
+    },
+    {
+      "id": "T020",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F005"
+      ],
+      "selected": [
+        "F005"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 49,
+      "reason": null
+    },
+    {
+      "id": "T021",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F006"
+      ],
+      "selected": [
+        "F006"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 52,
+      "reason": null
+    },
+    {
+      "id": "T022",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F006"
+      ],
+      "selected": [
+        "F006"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 52,
+      "reason": null
+    },
+    {
+      "id": "T023",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F006"
+      ],
+      "selected": [
+        "F006"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 52,
+      "reason": null
+    },
+    {
+      "id": "T024",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F006"
+      ],
+      "selected": [
+        "F006"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 52,
+      "reason": null
+    },
+    {
+      "id": "T025",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F007"
+      ],
+      "selected": [
+        "F007"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "T026",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F007"
+      ],
+      "selected": [
+        "F007"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "T027",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F007"
+      ],
+      "selected": [
+        "F007"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "T028",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F007"
+      ],
+      "selected": [
+        "F007"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "T029",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F008"
+      ],
+      "selected": [
+        "F008"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T030",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F008"
+      ],
+      "selected": [
+        "F008"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T031",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F008"
+      ],
+      "selected": [
+        "F008"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T032",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F008"
+      ],
+      "selected": [
+        "F008"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T033",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F009"
+      ],
+      "selected": [
+        "F009"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "T034",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F009"
+      ],
+      "selected": [
+        "F009"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "T035",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F009"
+      ],
+      "selected": [
+        "F009"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "T036",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F009"
+      ],
+      "selected": [
+        "F009"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "T037",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F010"
+      ],
+      "selected": [
+        "F010"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 49,
+      "reason": null
+    },
+    {
+      "id": "T038",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F010"
+      ],
+      "selected": [
+        "F010"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 49,
+      "reason": null
+    },
+    {
+      "id": "T039",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F010"
+      ],
+      "selected": [
+        "F010"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 49,
+      "reason": null
+    },
+    {
+      "id": "T040",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F010"
+      ],
+      "selected": [
+        "F010"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 49,
+      "reason": null
+    },
+    {
+      "id": "T041",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F011"
+      ],
+      "selected": [
+        "F011"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T042",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F011"
+      ],
+      "selected": [
+        "F011"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T043",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F011"
+      ],
+      "selected": [
+        "F011"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T044",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F011"
+      ],
+      "selected": [
+        "F011"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T045",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F012"
+      ],
+      "selected": [
+        "F012"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T046",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F012"
+      ],
+      "selected": [
+        "F012"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T047",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F012"
+      ],
+      "selected": [
+        "F012"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T048",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F012"
+      ],
+      "selected": [
+        "F012"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T049",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F013"
+      ],
+      "selected": [
+        "F013"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 47,
+      "reason": null
+    },
+    {
+      "id": "T050",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F013"
+      ],
+      "selected": [
+        "F013"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 47,
+      "reason": null
+    },
+    {
+      "id": "T051",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F013"
+      ],
+      "selected": [
+        "F013"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 47,
+      "reason": null
+    },
+    {
+      "id": "T052",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F013"
+      ],
+      "selected": [
+        "F013"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 47,
+      "reason": null
+    },
+    {
+      "id": "T053",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F014"
+      ],
+      "selected": [
+        "F014"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 45,
+      "reason": null
+    },
+    {
+      "id": "T054",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F014"
+      ],
+      "selected": [
+        "F014"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 45,
+      "reason": null
+    },
+    {
+      "id": "T055",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F014"
+      ],
+      "selected": [
+        "F014"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 45,
+      "reason": null
+    },
+    {
+      "id": "T056",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F014"
+      ],
+      "selected": [
+        "F014"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 45,
+      "reason": null
+    },
+    {
+      "id": "T057",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F015"
+      ],
+      "selected": [
+        "F015"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 51,
+      "reason": null
+    },
+    {
+      "id": "T058",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F015"
+      ],
+      "selected": [
+        "F015"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 51,
+      "reason": null
+    },
+    {
+      "id": "T059",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F015"
+      ],
+      "selected": [
+        "F015"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 51,
+      "reason": null
+    },
+    {
+      "id": "T060",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F015"
+      ],
+      "selected": [
+        "F015"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 51,
+      "reason": null
+    },
+    {
+      "id": "T061",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F016"
+      ],
+      "selected": [
+        "F016"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T062",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F016"
+      ],
+      "selected": [
+        "F016"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T063",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F016"
+      ],
+      "selected": [
+        "F016"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T064",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F016"
+      ],
+      "selected": [
+        "F016"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T065",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F017"
+      ],
+      "selected": [
+        "F017"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "T066",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F017"
+      ],
+      "selected": [
+        "F017"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "T067",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F017"
+      ],
+      "selected": [
+        "F017"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "T068",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F017"
+      ],
+      "selected": [
+        "F017"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 57,
+      "reason": null
+    },
+    {
+      "id": "T069",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F018"
+      ],
+      "selected": [
+        "F018"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T070",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F018"
+      ],
+      "selected": [
+        "F018"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T071",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F018"
+      ],
+      "selected": [
+        "F018"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T072",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F018"
+      ],
+      "selected": [
+        "F018"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T073",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F019"
+      ],
+      "selected": [
+        "F019"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T074",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F019"
+      ],
+      "selected": [
+        "F019"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T075",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F019"
+      ],
+      "selected": [
+        "F019"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T076",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F019"
+      ],
+      "selected": [
+        "F019"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 46,
+      "reason": null
+    },
+    {
+      "id": "T077",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F020"
+      ],
+      "selected": [
+        "F020"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T078",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F020"
+      ],
+      "selected": [
+        "F020"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T079",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F020"
+      ],
+      "selected": [
+        "F020"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T080",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F020"
+      ],
+      "selected": [
+        "F020"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "T081",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T082",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T083",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T084",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T085",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T086",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T087",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T088",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T089",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T090",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T091",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T092",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T093",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T094",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T095",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T096",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T097",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T098",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T099",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "T100",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    }
+  ]
+}

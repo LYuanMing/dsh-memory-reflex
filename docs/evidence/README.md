@@ -46,3 +46,11 @@
 - API key 必须从 `~/.openviking/ovcli.conf` 的 JSON 字段读取：`ConvertFrom-Json` 后取 `api_key`；正则匹配 `api_key:\s*` 会失败并导致 401。
 - 运行 CLI 后输出可能延迟，读审计日志前先 `Start-Sleep -Seconds 2`。
 - active 仅用于隔离 scope 探针；G03/G07/G08/G10 未闭合前不得用于生产。
+## 7. 2026-11-28 工作记忆/反馈/持久化增量
+
+- 全量：`tests-full-20261128b.txt`，**86 tests / 84 pass / 2 skipped / 0 fail**。
+- live：`tests-live-20261128.txt`，**2/2 pass**（find+read、context_type 枚举）。
+- 新增：Need/Task 状态机与容量淘汰；反馈 direct/phrase/entity/indirect/none；策略文件校验与归一化；单进程快照恢复；指标聚合。
+- 合成评测：`eval/results/selection-baseline.json` / `.md`，100 任务，decision accuracy 0.99，唯一失败 T010。
+- 限制：持久化只在单进程 dispose/创建间验证；无 DSH 崩溃重放；合成评测不是真实快照/人审。
+
