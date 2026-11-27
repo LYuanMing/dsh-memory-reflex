@@ -102,7 +102,8 @@
 
 ## 13. 2026-11-28 增量：质量自审与 strict 覆盖诊断
 
-- 全量：`tests-full-20261128m.txt`，**120 tests / 120 pass / 0 skipped / 0 fail**（含 live 2）。
+- 全量：`tests-full-20261128n.txt`，**124 tests / 124 pass / 0 skipped / 0 fail**（含 live 2）。
+- 发布检查：`release-check.json` / `release-check.md`。当前 **BLOCKED**：capabilities（13:partial）、shadow-window（0/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）。工具 `tools/release-check.mjs`，单测 `test/unit/release.test.mjs` 4/4。
 - 抽样复核：`eval/review/sample.json`（20 条：10 注入 / 10 弃权）、`eval/review/answers.self-review.json`（复核人 `assistant-self-review (not human)`）、`eval/results/review-answers.self-review.json` / `.md`。指标：注入事实必要率 20%（2/10）、不应注入率 80%、依赖完整率 n/a、弃权正确率 100%、与系统一致率 60%。工具：`eval/review-sample.mjs`、`eval/score-review.mjs`；单测 `test/unit/review.test.mjs` 4/4。
 - strict 覆盖诊断：`eval/results/selection-real-snapshot-strict.json` / `.md`。100 任务、20 干扰：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、5,305 tokens、12 次注入全部不是机器期望事实；对照默认 inferred 0.91/0.84/1.00/1.00/11,446。结论是机器标签高估语义必要性，不是 strict 回归；默认仍 `inferred`（见 D-019）。
 

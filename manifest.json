@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "be596caeeff4df7b2cfdcef2ff3fd8cc2c1dbae2bfc22cd72144568a8c5400a0",
+      "sha256": "877d241b3cc3c6ae983fd98ff2de4fa510884cd57176c1fa7933990df8c13302",
       "bytes": 23424
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "038d576fd91d54d0d803c52d3a0ec3196bf96050d324b9e2a3cfb80b8e00d7c8",
-      "bytes": 11169
+      "sha256": "fb6c180d9b1c6710cb3ccbf05c3f9be62c0f66d946442077d41b22ed7f6cb10a",
+      "bytes": 11633
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "ea60f8fc48be227d313a3716a60418cbc2e7a0304a5e0a95f7949bd961d07660",
-      "bytes": 7079
+      "sha256": "f9026f8770c84fe2e16b9dd1c9874baf8f5ee33e9dcb5242aacc6a87d05965c2",
+      "bytes": 7736
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -115,11 +115,11 @@
         "log": "docs/evidence/shadow-decisions.jsonl"
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128m.txt",
+        "full": "docs/evidence/tests-full-20261128n.txt",
         "live": "docs/evidence/tests-live-20261128c.txt",
         "count": {
-          "tests": 120,
-          "pass": 120,
+          "tests": 124,
+          "pass": 124,
           "fail": 0,
           "skipped": 0
         }
@@ -392,6 +392,20 @@
         "abstainAccuracy": 1,
         "injectedTokens": 5305,
         "note": "strict mode diagnostic; default remains inferred; machine labels overstate semantic necessity"
+      },
+      "releaseCheck": {
+        "status": "blocked",
+        "tool": "tools/release-check.mjs",
+        "result": "docs/evidence/release-check.json",
+        "report": "docs/evidence/release-check.md",
+        "tests": "test/unit/release.test.mjs",
+        "blocked": [
+          "capabilities",
+          "shadow-window",
+          "human-review",
+          "coverage-mode"
+        ],
+        "note": "expected block; not a script failure"
       }
     },
     "capabilities": [
@@ -498,7 +512,12 @@
         "name": "压缩恢复",
         "status": "full"
       }
-    ]
+    ],
+    "activeCandidate": {
+      "coverageMode": "inferred",
+      "tier2": false,
+      "note": "default; release check requires strict or tier2 before production active"
+    }
   },
   "implementationConstraints": [
     "D-001",
@@ -525,6 +544,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-27T18:45:41.244Z",
+  "updatedAt": "2026-11-27T18:51:49.457Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

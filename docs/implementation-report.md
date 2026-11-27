@@ -23,6 +23,7 @@
 | 多 Agent | **已实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真机 subagent 已验证（`G08-child-isolation.txt`） |
 | Shadow | **已实现** | app shadow 分支、`shadowInjections` | app 集成 + 真机 shadow：只写决策，无真实账本/注入 |
 | 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
+| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、人审文件、coverageMode；当前 4 项 block，不代替人工裁决 |
 
 ## 核心链路
 
@@ -43,10 +44,10 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 120 tests, 120 pass, 0 skipped
+$env:OPENVIKING_LIVE="1"; node --test test/     # 124 tests, 124 pass, 0 skipped
 ```
 
-证据：`docs/evidence/tests-full-20261128m.txt`。
+证据：`docs/evidence/tests-full-20261128n.txt`。
 
 ## 真机运行结果
 
@@ -59,11 +60,12 @@ $env:OPENVIKING_LIVE="1"; node --test test/     # 120 tests, 120 pass, 0 skipped
 1. **反馈仍无人审闭环**：弱标签、离线策略（486 网格、policy-v1）与指标聚合已实现，但两套 100 任务标签都是脚本生成，没有人工复核；这是 19 项能力中唯一 partial。
 2. **持久化不覆盖 SIGKILL 时点重放**：persisted 后原子快照、同 session 新进程恢复已真机；崩溃时未提交事务的重放未做（U8 partial）。
 3. **A–F 的 B/C 是字面近似**：不是官方 0.5.42 插件整套 native baseline；D 臂无真实预算隔离；所有臂都不执行宿主任务，不是 Task Success。
-4. **Shadow 只有单条真机轨迹**：无抽样人审，也没有 ≥2 周发布观察；受控 Active 仅限隔离 scope + mock LLM。
+4. **Shadow 仍不满足发布门槛**：有 10 个隔离 shadow 会话，但无抽样人审、无 ≥2 周观察；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window 与 human-review 判为 block。
 5. **U2/U3/U10 未真机复测**：developer 写入未探测；context 模式拒绝 target_uri 只有源码核对；find 内联 read_content 未依赖。
 6. **覆盖标签的语义质量不足**：20 条 assistant 自审中 8/10 注入事实未回答问句；strict 模式 decision 0.52。默认 inferred 是兼容路径，不能据此宣称语义必要性；active 放行前必须补人审覆盖标签或 Tier2。
 7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
 8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
+9. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 capabilities（13:partial）、shadow-window（0/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）四项；其中任一项不消，生产 active 不得启用。
 
 ## 构建与运行
 

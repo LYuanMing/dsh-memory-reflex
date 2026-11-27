@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍需发布检查**。G01–G10 均有通过证据；19 项能力 18 项 full、1 项 partial（反馈人审闭环）。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力 18 项 full、1 项 partial（反馈人审闭环）。`tools/release-check.mjs` 当前输出 BLOCKED（capabilities / shadow-window / human-review / coverage-mode）。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 
@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 118 tests + 2 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 120 tests（含 live 2）
+node --test test/                 # 122 tests + 2 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 124 tests（含 live 2）
 ```
 
 G03 的 `test/contract/official-compat.test.mjs` 直接 import 官方 `@openviking/dsh-memory-plugin@0.5.42` 的 `capture.mjs`：默认找 `../_work/g03/node_modules/@openviking/dsh-memory-plugin`，也可用 `OPENVIKING_OFFICIAL_PLUGIN` 指向安装目录；找不到时该文件 2 个用例跳过。
@@ -90,6 +90,14 @@ EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
 node eval/review-sample.mjs
 node eval/score-review.mjs eval/review/answers.self-review.json
 ```
+
+发布检查（会按证据阻塞生产 active）：
+
+```bash
+node tools/release-check.mjs
+```
+
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`capabilities`（13:partial）、`shadow-window`（0/14 天）、`human-review`（缺 `eval/review/answers.human.json`）、`coverage-mode`（inferred，tier2=false）。
 
 Windows PowerShell：
 

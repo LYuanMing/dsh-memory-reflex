@@ -67,9 +67,10 @@
 | 检索后路径复核 | 发现阶段丢弃越界项；readTopic 对越界 URI 拒绝读取；global 需显式授权且结果再过滤 | `core/retrieval/router.mjs`、`test/unit/security.test.mjs` 3 |
 | 覆盖质量自审 | 20 条抽样：必要率 20%、不应注入率 80%、弃权正确率 100%、与系统一致 60%；assistant 自审非人审 | `eval/review/*`、`eval/results/review-answers.self-review.*`；D-019 |
 | strict 覆盖诊断 | 同快照 100 任务：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00；暴露机器标签高估语义必要性 | `eval/results/selection-real-snapshot-strict.json`；D-019 |
-| 测试总数 | 120 tests / 120 pass / 0 skipped（含 live 2） | `docs/evidence/tests-full-20261128m.txt` |
+| 发布检查 | `tools/release-check.mjs` 校验文档哈希、测试、G01–G10、19 能力、Shadow 天数、人审文件、coverageMode；当前 4 项 block | `docs/evidence/release-check.json` / `.md`；`test/unit/release.test.mjs` 4 |
+| 测试总数 | 124 tests / 124 pass / 0 skipped（含 live 2） | `docs/evidence/tests-full-20261128n.txt` |
 
-这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **18/19 full、1/19 partial**（反馈的人审闭环），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条自审显示覆盖标签的语义质量不足（仅 20% 注入事实回答问句）；strict 模式把 decision 降到 0.52，证明机器标签高估了必要性。生产 active 仍须单独执行发布检查，不由本报告自动放行。
+这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **18/19 full、1/19 partial**（反馈的人审闭环），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条自审显示覆盖标签的语义质量不足（仅 20% 注入事实回答问句）；strict 模式把 decision 降到 0.52，证明机器标签高估了必要性。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（capabilities 13:partial、shadow-window 0/14 天、human-review 缺失、coverage-mode 为 inferred）；这份阻塞是预期结果，不是脚本失败。生产 active 仍须单独执行发布检查，不由本报告自动放行。
 
 ## 判定规则
 
