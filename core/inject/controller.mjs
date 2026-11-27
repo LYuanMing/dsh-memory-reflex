@@ -29,6 +29,7 @@ export class InjectionController {
     if (mode === "shadow") {
       this.logger?.("shadow_decision", {
         needIds: groups.map((g) => g.need.id),
+        needs: groups.map((g) => ({ id: g.need.id, kind: g.need.kind, gap: g.need.gap?.type, question: g.need.question })),
         tokens: formatted.tokens,
         factIds: groups.flatMap((g) => g.facts.map((f) => f.id)),
         text: this.redactor ? this.redactor.text(formatted.text) : formatted.text

@@ -430,7 +430,7 @@ export class MemoryReflexApp {
     const attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
     this.loggers.decisions.write("pre_step_decision", {
       sessionId: state.sessionId, turn: payload.turn, step: payload.step, mode,
-      needs: open.map((n) => ({ id: n.id, kind: n.kind, gap: n.gap.type, blocking: n.blocking })),
+      needs: open.map((n) => ({ id: n.id, kind: n.kind, gap: n.gap.type, question: n.question, blocking: n.blocking })),
       decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, tokens: g.score.tokens })),
       abstained: selection.abstained, rejected: selection.rejected, attempt: attempt.reason
     });

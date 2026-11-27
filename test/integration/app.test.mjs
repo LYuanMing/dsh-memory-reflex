@@ -76,7 +76,8 @@ test("persisted snapshot restores facts, injections and ledger after restart", a
 });
 
 test("shadow runs the algorithm but never injects or writes the real ledger", async () => {
-  const app = makeApp({ mode: "shadow" });
+  const captured = [];
+  const app = makeApp({ mode: "shadow" }, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
   await app.onAgentCreated(agent, "startup");
   const user = msg("必须用 COM15 烧录，固件版本是多少？");
   const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
@@ -84,6 +85,14 @@ test("shadow runs the algorithm but never injects or writes the real ledger", as
   assert.equal(app.ledger.records.length, 0);
   assert.equal(app.store.get("session-test").needs.size, 0);
   assert.ok(app.store.get("session-test").shadowView.needs.size >= 1);
+  // Shadow audit is the review corpus for the gate; it must carry the question
+  // that the need was raised for, not just opaque ids.
+  const shadow = captured.find((entry) => entry.kind === "shadow_decision");
+  assert.ok(shadow, "shadow decision must be audited");
+  assert.ok(shadow.fields.needs.length >= 1);
+  assert.ok(shadow.fields.needs.every((need) => typeof need.question === "string" && need.question.length > 0));
+  const preStep = captured.find((entry) => entry.kind === "pre_step_decision");
+  assert.ok(preStep.fields.needs.every((need) => typeof need.question === "string" && need.question.length > 0));
 });
 
 test("bounded graph expansion adds a contradicting fact only for allowed need kinds", async () => {
