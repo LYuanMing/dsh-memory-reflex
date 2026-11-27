@@ -14,6 +14,13 @@ export function parseTestSummary(text) {
   return { tests: get("tests"), pass: get("pass"), fail: get("fail"), skipped: get("skipped") };
 }
 
+export function readHumanReview(root) {
+  for (const rel of ["eval/results/review-answers.human.json", "eval/review/answers.human.json"]) {
+    try { return JSON.parse(readFileSync(resolve(root, rel), "utf8")); } catch { /* try next */ }
+  }
+  return null;
+}
+
 export function evaluateRelease({
   manifest,
   documentHashes = {},
@@ -85,8 +92,7 @@ export function main() {
   }
   const testFile = resolve(root, manifest.acceptance?.evidence?.tests?.full ?? "docs/evidence/tests-full-20261128n.txt");
   const testSummary = parseTestSummary(readFileSync(testFile, "utf8"));
-  let humanReview = null;
-  try { humanReview = JSON.parse(readFileSync(resolve(root, "eval/review/answers.human.json"), "utf8")); } catch {}
+  const humanReview = readHumanReview(root);
   let shadow = null;
   try { shadow = JSON.parse(readFileSync(resolve(root, "eval/review/shadow-window.json"), "utf8")); } catch { shadow = manifest.acceptance?.evidence?.shadow ?? null; }
   const activeConfig = manifest.acceptance?.activeCandidate ?? { coverageMode: "inferred", tier2: false };

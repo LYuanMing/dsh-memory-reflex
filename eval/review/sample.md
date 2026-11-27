@@ -6,11 +6,12 @@
 
 ## 填写方法
 
-1. 复制 `answers.template.json` 为 `answers.json`。
+1. 复制 `eval/review/answers.template.json` 为 `eval/review/answers.human.json`。
 2. 每条填 `necessary`/`dependencyComplete`/`shouldAbstain`（yes|no|unsure）与 `notes`。
    - 注入条目：事实是否必要、依赖是否完整、是否本应弃权。
    - 弃权条目：`necessary` 与 `dependencyComplete` 可填 `unsure`，`shouldAbstain` 必填。
-3. 运行 `node eval/score-review.mjs eval/review/answers.json`；缺项会报错。
+3. 运行 `node eval/score-review.mjs eval/review/answers.human.json`；缺项会报错，并生成 `eval/results/review-answers.human.json`。
+4. 运行 `node tools/release-check.mjs`；发布检查读取上述结果文件。
 
 ## REV-001 · R001 · inject
 

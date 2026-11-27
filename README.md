@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 128 pass + 4 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 132 tests（含 live 4）
+node --test test/                 # 129 pass + 4 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 133 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 

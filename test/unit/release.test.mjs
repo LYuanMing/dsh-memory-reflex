@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { evaluateRelease, parseTestSummary } from "../../tools/release-check.mjs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { evaluateRelease, parseTestSummary, readHumanReview } from "../../tools/release-check.mjs";
 
 function manifest(overrides = {}) {
   return {
@@ -49,6 +52,17 @@ test("failed or skipped tests and incomplete capabilities block release", () => 
   assert.equal(r.ok, false);
   assert.ok(r.checks.find((c) => c.id === "tests").detail.includes("skipped"));
   assert.ok(r.checks.find((c) => c.id === "capabilities").detail.includes("1:partial"));
+});
+
+test("human review summary is read from the score output", () => {
+  const root = mkdtempSync(join(tmpdir(), "reflex-release-"));
+  try {
+    mkdirSync(join(root, "eval/results"), { recursive: true });
+    writeFileSync(join(root, "eval/results/review-answers.human.json"), JSON.stringify({ reviewer: "evan", reviewed: 20, missing: [], invalid: [] }));
+    assert.equal(readHumanReview(root)?.reviewer, "evan");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("test summary parser reads node:test counters", () => {
