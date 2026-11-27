@@ -89,6 +89,8 @@ test("shadow runs the algorithm but never injects or writes the real ledger", as
   // that the need was raised for, not just opaque ids.
   const shadow = captured.find((entry) => entry.kind === "shadow_decision");
   assert.ok(shadow, "shadow decision must be audited");
+  assert.equal(shadow.fields.sessionId, "session-test");
+  assert.equal(shadow.fields.step, 1);
   assert.ok(shadow.fields.needs.length >= 1);
   assert.ok(shadow.fields.needs.every((need) => typeof need.question === "string" && need.question.length > 0));
   const preStep = captured.find((entry) => entry.kind === "pre_step_decision");

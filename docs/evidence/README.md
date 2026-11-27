@@ -115,3 +115,11 @@
 - 命令：`node test/contract/replay.mjs test/fixtures/turns/basic.json`；单测 `test/contract/replay.test.mjs` 2/2（一致性 + 确定性）。
 - 限制：这是选择级确定性，不是 Task Success；轨迹只含用户文本和检索返回的事实，不含真实工具执行/压缩/多 Agent 事件；2 周 shadow 观察与人审仍未完成。
 - 全量：`tests-full-20261128o.txt`，**126 tests / 126 pass / 0 skipped / 0 fail**（含 live 2）。
+## 15. 2026-11-28 增量：Shadow 观察窗统计
+
+- 目的：发布门禁要求 shadow ≥14 天，但此前 `manifest.acceptance.evidence.shadow.observationDays` 没有来源，release-check 只能显示 0 天、0 决策，和实际跑过的 shadow 会话不一致。
+- 实现：`tools/shadow-window.mjs` 读 `decisions.jsonl`，只取 `shadow_decision` 行，按首末 `ts` 计算实际时间跨度，并统计决策数与会话数；输出 `eval/review/shadow-window.json`，release-check 优先读它。
+- 当前真实结果：3 次 shadow 决策，firstAt 2026-11-27T15:38:53.605Z，lastAt 2026-11-27T18:37:00.065Z，跨度 **0.12 天**，sessions=0（旧日志没有 sessionId；已给新 `shadow_decision` 加 sessionId/turn/step）。这证明“跑过一次”不等于“观察 2 周”。
+- 命令：`node tools/shadow-window.mjs`；单测 `test/unit/shadow-window.test.mjs` 2/2（跨度/会话统计、空日志）。
+- 限制：跨度不是连续覆盖；日志缺失的日期不计入。2 周门槛仍需真实时间。
+- 全量：`tests-full-20261128p.txt`，**128 tests / 128 pass / 0 skipped / 0 fail**（含 live 2）。

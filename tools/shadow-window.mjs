@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+// Turn the shadow audit log into the evidence the release gate consumes.
+// The gate must not treat "we ran shadow once" as "we observed for 14 days":
+// days are elapsed wall-clock time between the first and last shadow decision.
+export function summarizeShadowWindow(lines) {
+  const decisions = [];
+  for (const line of lines) {
+    const text = String(line).trim();
+    if (!text) continue;
+    let entry;
+    try {
+      entry = JSON.parse(text);
+    } catch {
+      continue;
+    }
+    if (entry.kind !== "shadow_decision") continue;
+    decisions.push({
+      at: entry.ts ?? null,
+      sessionId: entry.sessionId ?? null,
+      tokens: entry.tokens ?? null,
+      needIds: entry.needIds ?? []
+    });
+  }
+  const observed = decisions.filter((entry) => entry.at && !Number.isNaN(Date.parse(entry.at)));
+  observed.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const firstAt = observed[0]?.at ?? null;
+  const lastAt = observed.at(-1)?.at ?? null;
+  const spanMs = firstAt && lastAt ? Math.max(0, Date.parse(lastAt) - Date.parse(firstAt)) : 0;
+  const sessions = new Set(observed.map((entry) => entry.sessionId).filter(Boolean));
+  return {
+    observationDays: Number((spanMs / 86400000).toFixed(2)),
+    decisions: observed.length,
+    sessions: sessions.size,
+    firstAt,
+    lastAt,
+    generatedAt: new Date().toISOString(),
+    source: "shadow_decision rows; days are elapsed time, not calendar coverage"
+  };
+}
+
+export function loadShadowWindow(paths) {
+  const lines = [];
+  for (const path of paths) {
+    if (!existsSync(path)) continue;
+    lines.push(...readFileSync(path, "utf8").split(/\r?\n/));
+  }
+  return summarizeShadowWindow(lines);
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const logs = [];
+  let out = "eval/review/shadow-window.json";
+  for (let index = 0; index < args.length; index += 1) {
+    if (args[index] === "--log") logs.push(resolve(args[++index]));
+    else if (args[index] === "--out") out = resolve(args[++index]);
+  }
+  if (!logs.length) logs.push(resolve("../_work/reflex-live-shadow/decisions.jsonl"));
+  const summary = loadShadowWindow(logs);
+  writeFileSync(out, JSON.stringify(summary, null, 2) + "\n");
+  console.log(JSON.stringify(summary));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

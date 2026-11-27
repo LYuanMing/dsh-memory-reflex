@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 124 pass + 2 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 126 tests（含 live 2）
+node --test test/                 # 126 pass + 2 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 128 tests（含 live 2）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -96,9 +96,10 @@ node eval/score-review.mjs eval/review/answers.self-review.json
 
 ```bash
 node tools/release-check.mjs
+node tools/shadow-window.mjs   # 从 shadow_decision 日志生成 eval/review/shadow-window.json
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0/14 天）、`human-review`（缺 `eval/review/answers.human.json`）、`coverage-mode`（inferred，tier2=false）。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.12/14 天）、`human-review`（缺 `eval/review/answers.human.json`）、`coverage-mode`（inferred，tier2=false）。
 
 Windows PowerShell：
 

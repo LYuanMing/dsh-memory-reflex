@@ -28,6 +28,9 @@ export class InjectionController {
     }
     if (mode === "shadow") {
       this.logger?.("shadow_decision", {
+        sessionId: state.sessionId,
+        turn,
+        step,
         needIds: groups.map((g) => g.need.id),
         needs: groups.map((g) => ({ id: g.need.id, kind: g.need.kind, gap: g.need.gap?.type, question: g.need.question })),
         tokens: formatted.tokens,

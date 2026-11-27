@@ -59,13 +59,13 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "defb547872e1ec55e4a02f64e35537b32e1e1d1040704596e273358c5e901c1a",
-      "bytes": 12194
+      "sha256": "dae9873240d7755abf3ab98f44f106e376de70cb3aad27b69968153dce856ee6",
+      "bytes": 12463
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "831d2e70aba044d798cf03606bb68fdfb91d0ebe5db77b36a382601663e3208d",
-      "bytes": 8206
+      "sha256": "e24e4da796c390265e14b771d915d326d0837031c65b19d796ee1303f1eac870",
+      "bytes": 8343
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -112,14 +112,18 @@
         "decisionTokens": 252,
         "facts": 1,
         "noRealLedger": true,
-        "log": "docs/evidence/shadow-decisions.jsonl"
+        "log": "docs/evidence/shadow-decisions.jsonl",
+        "window": "eval/review/shadow-window.json",
+        "observationDays": 0.12,
+        "decisions": 3,
+        "sessions": 0
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128o.txt",
+        "full": "docs/evidence/tests-full-20261128p.txt",
         "live": "docs/evidence/tests-live-20261128c.txt",
         "count": {
-          "tests": 126,
-          "pass": 126,
+          "tests": 128,
+          "pass": 128,
           "fail": 0,
           "skipped": 0
         }
@@ -395,6 +399,18 @@
         "expectedInjected": 22,
         "wrongInjected": 10,
         "note": "strict mode diagnostic; default remains inferred; machine labels overstate semantic necessity"
+      },
+      "shadowWindow": {
+        "status": "insufficient",
+        "module": "tools/shadow-window.mjs",
+        "output": "eval/review/shadow-window.json",
+        "tests": "test/unit/shadow-window.test.mjs",
+        "observationDays": 0.12,
+        "decisions": 3,
+        "sessions": 0,
+        "firstAt": "2026-11-27T15:38:53.605Z",
+        "lastAt": "2026-11-27T18:37:00.065Z",
+        "note": "elapsed time from shadow_decision rows; 0.12 of 14 days, not continuous coverage"
       },
       "shadowReplay": {
         "status": "pass",
