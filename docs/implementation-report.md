@@ -67,7 +67,7 @@ node tools/shadow-window.mjs
 6. **覆盖标签的语义质量不足**：20 条 assistant 自审中 8/10 注入事实未回答问句；strict 模式 decision 0.52。默认 inferred 是兼容路径，不能据此宣称语义必要性；active 放行前必须补人审覆盖标签或 Tier2。
 7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
 8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
-9. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
+9. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.12/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
 
 ## 构建与运行
 

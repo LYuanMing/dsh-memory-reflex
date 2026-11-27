@@ -72,7 +72,7 @@
 | 发布检查 | `tools/release-check.mjs` 校验文档哈希、测试、G01–G10、19 能力、Shadow 天数、人审文件、coverageMode；当前 3 项 block | `docs/evidence/release-check.json` / `.md`；`test/unit/release.test.mjs` 4 |
 | 测试总数 | 128 tests / 128 pass / 0 skipped（含 live 2） | `docs/evidence/tests-full-20261128p.txt` |
 
-这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **19/19 full**（反馈的弱标签、离线校准与复核工具均已实现；人审数据尚未采集，发布检查单独 block human-review），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条自审显示覆盖标签的语义质量不足（仅 20% 注入事实回答问句）；strict 模式把 decision 降到 0.52，证明机器标签高估了必要性。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（shadow-window 0/14 天、human-review 缺失、coverage-mode 为 inferred；文档、测试、G01–G10、19 能力均已通过）；这份阻塞是预期结果，不是脚本失败。冻结轨迹回放已补 §12.4 的确定性验证，但 2 周观察窗与人审仍不能由代码替代。生产 active 仍须单独执行发布检查，不由本报告自动放行。
+这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **19/19 full**（反馈的弱标签、离线校准与复核工具均已实现；人审数据尚未采集，发布检查单独 block human-review），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条自审显示覆盖标签的语义质量不足（仅 20% 注入事实回答问句）；strict 模式把 decision 降到 0.52，证明机器标签高估了必要性。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（shadow-window 0.12/14 天、human-review 缺失、coverage-mode 为 inferred；文档、测试、G01–G10、19 能力均已通过）；这份阻塞是预期结果，不是脚本失败。冻结轨迹回放已补 §12.4 的确定性验证，但 2 周观察窗与人审仍不能由代码替代。生产 active 仍须单独执行发布检查，不由本报告自动放行。
 
 ## 判定规则
 
