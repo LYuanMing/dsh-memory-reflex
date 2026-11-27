@@ -10,10 +10,10 @@
 | 运行时装配与事件 | **已实现** | `index.mjs`、`core/runtime/app.mjs` | 8 事件探针 `G01-G02-events.jsonl`；app 集成 21 用例 |
 | 感知与刺激检测 | **已实现** | `core/need/detector.mjs`、`core/need/model.mjs` | `detector.test.mjs` 5/5 |
 | 认知状态与 Need | **已实现** | `core/need/context.mjs`、`core/need/detector.mjs`、`core/need/model.mjs`、`core/need/query.mjs` | 12 字段 CognitiveContext 投影、每步审计、快照恢复；五类 Need、去抖、maxOpen、R1–R12；`context.test.mjs` 4 |
-| 检索适配器 A/B/C/D | **已实现（C 需显式授权）** | `core/retrieval/client.mjs`、`router.mjs` | live 2/2；项目限定 find+read；`retrieval.route='global'` + `allowGlobalOverfetch=true` 才走 C，且与 `isolation.strict` 冲突时 ConfigError；默认 D 弃权 |
+| 检索适配器 A/B/C/D | **已实现（C 需显式授权）** | `core/retrieval/client.mjs`、`router.mjs` | live 4/4；项目限定 find+read；`retrieval.route='global'` + `allowGlobalOverfetch=true` 才走 C，且与 `isolation.strict` 冲突时 ConfigError；默认 D 弃权 |
 | 事实解析/抽取/验证 | **已实现** | `core/facts/{identity,parser,verify,extract}.mjs` | parser 4、verify 6、extract 2；真实 104 事实解析 |
 | 关联图 | **已实现（受控扩展）** | `core/graph/index.mjs`、`core/runtime/app.mjs` `expandGraphCandidates` | 解析依赖/版本/例外/矛盾、跨文档 nativeIndex；每需求 1 跳、最多 4 条新事实、只走允许边型；app 集成用例 |
-| 选择流水线（必要性硬门） | **已实现（默认 inferred；strict 可选）** | `core/select/{necessity,dependency,applicability,conflict,value,pack,pipeline}.mjs` | necessity 6、dependency 4、app 集成；K=0 → Abstain；strict 用同子句答案形状，诊断见 D-019，默认仍 inferred |
+| 选择流水线（必要性硬门） | **已实现（默认 inferred；strict/Tier2 可选）** | `core/select/{necessity,dependency,applicability,conflict,value,pack,pipeline,semantic}.mjs`、`core/runtime/app.mjs#assessSemantics` | necessity 6、dependency 4、app 集成；K=0 → Abstain；strict 用同子句答案形状；Tier2 每 need 单候选、预算预留、true 准入/false 拒绝/unknown 回落；诊断见 D-019/D-021 |
 | 预算与租金 | **已实现（基础）** | `core/budget/controller.mjs`、`core/config/limits.mjs` | budget 5、contract 1；硬上限与 §4.4 对齐 |
 | 注入事务与账本 | **已实现** | `core/inject/{transaction,ledger,controller,format}.mjs` | transaction 2、format 2、app 集成；三阶段 prepared→submitted→persisted |
 | 工作记忆与压缩恢复 | **已实现** | `core/state/working-memory.mjs`、`core/runtime/app.mjs` `recoverAfterCompaction` | Need/Task 状态机、容量淘汰、replace 标记；§11.3 实体命中后仅补条件/证据（真机 seq=30，160 tokens，`G05-compaction-recovery.txt`） |
@@ -44,12 +44,12 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 130 tests, 130 pass, 0 skipped
+$env:OPENVIKING_LIVE="1"; node --test test/     # 132 tests, 132 pass, 0 skipped
 node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs
 ```
 
-证据：`docs/evidence/tests-full-20261128q.txt`。
+证据：`docs/evidence/tests-full-20261128r.txt`。
 
 ## 真机运行结果
 

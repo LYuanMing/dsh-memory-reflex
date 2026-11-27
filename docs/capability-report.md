@@ -41,9 +41,9 @@
 | U4 | read_content 行为 | **resolved** | 真机 `find` + `read_content:true` 返回 `content` 字段；`false` 时无该字段（仍可用 `abstract`）；`docs/evidence/U3-U10-openviking.txt` |
 | U5 | 压缩事件可观测性 | **resolved** | 真实 `compactRegion` replace 已观测：`docs/evidence/G05-compaction-decisions.jsonl`、`G05-compaction-force.log` |
 | U6 | 会话事件重放 | **partial** | 多 frame zstd 可解（D-009）；完整重放未做 |
-| U7 | embedding 端点 | unknown | Tier2 默认关闭，未接 |
+| U7 | embedding 端点 | **not-applicable** | Tier2 只用 chat-completions JSON verdict（`core/select/semantic.mjs:26-38`），Tier1 用规则/结构信号；插件不依赖 embedding 端点 |
 | U8 | 崩溃恢复/重放 | **partial** | persisted 后写原子快照；新进程同 session 可恢复（`G10-persistence-restart.txt`）；未做 SIGKILL 时点事务重放 |
-| U9 | 宿主模型服务 | unknown | 未做 |
+| U9 | 宿主模型服务 | **not-applicable** | 宿主选择模型；插件只在显式启用 Tier2 时调用配置的 chat endpoint，默认关闭，不直接依赖宿主模型服务 |
 | U10 | find + read_content | **resolved** | 真机 200、2 条结果、每条含 `content`；路径仍保留 `find` + `content/read` 作为回退，不依赖内联内容 |
 
 ## 2026-11-28 增量
@@ -68,10 +68,11 @@
 | 覆盖质量自审 | 20 条抽样：必要率 20%、不应注入率 80%、弃权正确率 100%、与系统一致 60%；assistant 自审非人审 | `eval/review/*`、`eval/results/review-answers.self-review.*`；D-019 |
 | strict 覆盖诊断 | 同快照 100 任务：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00；暴露机器标签高估语义必要性 | `eval/results/selection-real-snapshot-strict.json`；D-019 |
 | U2/U3/U4/U10 闭合 | U2 负结果（pre-step 只收 user 消息）；U3 真机 400 拒绝 context+target_uri；U4/U10 真机 `read_content:true` 返回 `content` | `docs/evidence/U2-developer-channel.txt`、`U3-U10-openviking.txt`；live 测试 4/4 |
+| Tier2 接线 | 默认关闭；启用后每个 open need 评估 1 条候选，预算预留，true 准入 / false 拒绝 / unknown 回落；按 need 隔离 | `core/runtime/app.mjs#assessSemantics`、`core/select/necessity.mjs`；`test/integration/app.test.mjs` 2 |
 | 冻结轨迹回放 | 同一份 3 步轨迹在 shadow 与 active 两个实例上重放，事实池与用户消息逐字相同；比较每步 `pre_step_decision` 的 decision/事实集，当前 3/3 一致 | `core/runtime/replay.mjs`、`test/contract/replay.mjs`、`test/fixtures/turns/basic.json`、`test/contract/replay.test.mjs` 2 |
 | Shadow 观察窗统计 | `tools/shadow-window.mjs` 从 `shadow_decision` 计算首末时间跨度和会话数，拒绝把“跑过一次”当成 14 天；当前 4 次决策 / 0.18 天跨度 | `eval/review/shadow-window.json`；`test/unit/shadow-window.test.mjs` 2 |
 | 发布检查 | `tools/release-check.mjs` 校验文档哈希、测试、G01–G10、19 能力、Shadow 天数、人审文件、coverageMode；当前 3 项 block | `docs/evidence/release-check.json` / `.md`；`test/unit/release.test.mjs` 4 |
-| 测试总数 | 130 tests / 130 pass / 0 skipped（含 live 4） | `docs/evidence/tests-full-20261128q.txt` |
+| 测试总数 | 132 tests / 132 pass / 0 skipped（含 live 4） | `docs/evidence/tests-full-20261128r.txt` |
 
 这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **19/19 full**（反馈的弱标签、离线校准与复核工具均已实现；人审数据尚未采集，发布检查单独 block human-review），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条自审显示覆盖标签的语义质量不足（仅 20% 注入事实回答问句）；strict 模式把 decision 降到 0.52，证明机器标签高估了必要性。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（shadow-window 0.18/14 天、human-review 缺失、coverage-mode 为 inferred；文档、测试、G01–G10、19 能力均已通过）；这份阻塞是预期结果，不是脚本失败。冻结轨迹回放已补 §12.4 的确定性验证，但 2 周观察窗与人审仍不能由代码替代。生产 active 仍须单独执行发布检查，不由本报告自动放行。
 

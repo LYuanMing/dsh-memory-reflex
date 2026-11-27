@@ -131,3 +131,10 @@
 - U4/U10（find + read_content）：真机 `POST /api/v1/search/find` 带 `read_content:true` → 200、2 条结果、每条含非空 `content`；`read_content:false` 时不返回 `content`（仍有 `abstract`）。证据同上。
 - 自动化：`test/integration/openviking-live.test.mjs` 新增 2 个 live 用例（read_content、context target_uri），live 4/4；全量 `tests-full-20261128q.txt`，**130 tests / 130 pass / 0 skipped / 0 fail**。
 - 边界：U4/U10 只证明服务端字段可用；路由仍保留 `find` + `GET /api/v1/content/read` 作为回退，不改变已验收的检索路径。
+## 17. 2026-11-28 增量：Tier2 真实接线
+
+- 发现：`SemanticAssessor` 只有契约单测，选择流水线从未调用；仅把 `activeCandidate.tier2` 设为 true 就能过 coverage-mode，是假门禁。
+- 实现：`core/runtime/app.mjs#assessSemantics` 在 `select` 前对每个 open need 选 1 条最相关候选（bigram containment + 短句优先），先 `budget.reserveTier2`，再调用 assessor；`covers=true` 写 `fact.semanticCoverageByNeed[needId]`，`covers=false` 明确拒绝，`ok=null` 回落规则门；`core/select/necessity.mjs` 读取该 annotation，method="tier2"。
+- 预算：每步 1 / 每回合 4 / 每会话 40；超限停止评估，不回退成无限调用。
+- 测试：`test/integration/app.test.mjs` 2 例（Tier2 准入规则门拒绝的事实；Tier2 否定阻断规则门接受的事实）。全量 `tests-full-20261128r.txt`：**132 tests / 132 pass / 0 skipped / 0 fail**。
+- 状态：默认 `tier2.enabled=false`、`activeCandidate.tier2=false`；真实模型质量/延迟/成本未做生产验证，coverage-mode 仍 block。

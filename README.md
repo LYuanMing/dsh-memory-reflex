@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 126 pass + 4 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 130 tests（含 live 4）
+node --test test/                 # 128 pass + 4 skipped（无 live / 无官方插件）
+OPENVIKING_LIVE=1 node --test test/   # 132 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -145,7 +145,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 不修改 OpenViking 生产记忆基线，也不修改官方插件。
 - 子 Agent 默认禁用（G08 真机已验证）；显式 `multiAgent.childMode=inherit` 时才继承，继承后的越权边界仍需按具体部署审核。
 - 已完成合成 100 任务（0.99）与真实快照 100 任务（0.91/0.84）离线评测，以及 A–F 离线对照；标签均为机器生成，不是 Task Success。
-- 20 条 assistant 自审显示注入事实必要率仅 20%（8/10 未回答问句）；strict 覆盖模式把 decision 降到 0.52（见评测报告 §6）。默认 select.coverageMode=inferred 是兼容路径，不能据此宣称语义必要性；active 放行前需补人审覆盖标签或 Tier2。
+- 20 条 assistant 自审显示注入事实必要率仅 20%（8/10 未回答问句）；strict 覆盖模式把 decision 降到 0.52（见评测报告 §6）。默认 select.coverageMode=inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线（每 need 单候选、预算预留、unknown 回落），但默认关闭且未做生产模型验证；active 放行前需补人审覆盖标签或验证后的 Tier2。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、人审评测与 2 周 Shadow 观察仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。

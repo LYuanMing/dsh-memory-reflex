@@ -384,3 +384,42 @@ test("recovery is limited to constraint/recovery needs and requires an entity in
   unknownEntity.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 22, surfaceOp: { op: "replace", startSeq: 9, endSeq: 21 }, data: { role: "user", source: { kind: "compaction" }, content: [{ type: "text", text: "摘要：天气晴朗。" }] } });
   assert.equal([...u.state.needs.values()].some((n) => n.recoveryOf === u.need.id), false);
 });
+test("tier2 verdict can admit a fact the rule gate would reject", async () => {
+  const calls = [];
+  const assessor = {
+    enabled: true,
+    assess: async ({ need, fact }) => {
+      calls.push({ need: need.id, fact: fact.id });
+      return { ok: true, confidence: 0.95, method: "tier2" };
+    }
+  };
+  const factNoGap = makeFact({
+    statement: "固件 v1.4 需要串口 COM15。",
+    answersGap: ["counterexample"],
+    entities: ["COM15", "v1.4"]
+  });
+  const app = makeApp(
+    { tier2: { enabled: true, endpoint: "http://127.0.0.1:9/v1" } },
+    { assessor, router: fakeRouter([{ parsed: { facts: [factNoGap] } }]) }
+  );
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(calls.length, 1, "one tier2 call for the need");
+  assert.equal(d.messages.length, 2, "tier2 coverage admits the fact despite no declared gap");
+});
+
+test("tier2 negative verdict blocks a fact the rule gate would accept", async () => {
+  const assessor = {
+    enabled: true,
+    assess: async () => ({ ok: false, confidence: 0.9, method: "tier2" })
+  };
+  const app = makeApp(
+    { tier2: { enabled: true, endpoint: "http://127.0.0.1:9/v1" } },
+    { assessor, router: fakeRouter([{ parsed: { facts: [fact] } }]) }
+  );
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 1, "negative tier2 verdict must abstain");
+});

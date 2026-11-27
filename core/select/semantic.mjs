@@ -1,9 +1,9 @@
 /**
  * Optional Tier-2 semantic coverage assessor. Default is explicitly disabled:
- * the deterministic gap gate (D-001) is the authority and must never depend on
- * a model. When enabled, this adapter only annotates an already-covered fact;
- * timeout, malformed JSON and non-2xx all fail open to "unknown", never to
- * "covered".
+ * the deterministic gap gate (D-001) remains the default authority. When
+ * enabled, the adapter annotates at most one candidate per open need and can
+ * confirm or reject coverage; timeout, malformed JSON and non-2xx all fail
+ * open to "unknown", never to "covered".
  */
 export class SemanticAssessor {
   constructor(config, { fetchImpl = globalThis.fetch, logger = null, redactor = null } = {}) {

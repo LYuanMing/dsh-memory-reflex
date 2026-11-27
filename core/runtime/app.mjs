@@ -13,8 +13,9 @@ import { InjectionLedger } from "../inject/ledger.mjs";
 import { InjectionController } from "../inject/controller.mjs";
 import { RecallScheduler, mergeFacts } from "./recall.mjs";
 import { select } from "../select/pipeline.mjs";
+import { SemanticAssessor } from "../select/semantic.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
-import { detectHedge } from "../util/text.mjs";
+import { bigramContainment, detectHedge } from "../util/text.mjs";
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities } from "../facts/parser.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
@@ -76,6 +77,13 @@ export class MemoryReflexApp {
     this.controller = new InjectionController({
       config: this.config, budget: this.budget, transactions: this.transactions, ledger: this.ledger,
       logger: (k, f) => this.loggers.decisions.write(k, f), redactor: this.redactor
+    });
+    // Tier-2 is optional and disabled by default. It annotates a candidate for
+    // one need; it never decides on its own and never sees a fact as covered
+    // when the adapter fails open.
+    this.assessor = deps.assessor ?? new SemanticAssessor(this.config, {
+      logger: (k, f) => this.loggers.failures.write(k, f),
+      redactor: this.redactor
     });
     this.recall = new RecallScheduler({ config: this.config, router: this.router, logger: (k, f) => this.loggers.decisions.write(k, f) });
     this.feedback = deps.feedbackRecorder ?? new FeedbackRecorder({ logger: (k, f) => this.loggers.feedback.write(k, f), maxAgeSteps: this.config.feedback.maxAgeSteps });
@@ -211,6 +219,38 @@ export class MemoryReflexApp {
       recovery: ["contradicts", "supporting_evidence", "required_condition"]
     };
     return new Set(map[kind] ?? map.knowledge);
+  }
+  async assessSemantics({ open, view, state, turn }) {
+    if (!this.assessor?.enabled) return;
+    for (const need of open) {
+      if (need.status !== "open") continue;
+      const facts = this.candidatesFor(view, need.id, state.step)
+        .filter((fact) => !fact.semanticCoverageByNeed?.[need.id]);
+      if (!facts.length) continue;
+      const fact = [...facts].sort((a, b) => {
+        const relevance = bigramContainment(need.question ?? "", b.statement ?? "") - bigramContainment(need.question ?? "", a.statement ?? "");
+        if (relevance !== 0) return relevance;
+        return (a.statement?.length ?? 0) - (b.statement?.length ?? 0);
+      })[0];
+      try {
+        this.budget.reserveTier2(state.sessionId, turn, state.step);
+      } catch (error) {
+        this.loggers.failures.write("tier2_budget_exhausted", { need: need.id, error: String(error?.message ?? error) });
+        return;
+      }
+      const verdict = await this.assessor.assess({ need, fact });
+      if (verdict.ok === null) {
+        this.loggers.decisions.write("tier2_unknown", { need: need.id, fact: fact.id, method: verdict.method, reason: verdict.reason });
+        continue;
+      }
+      fact.semanticCoverageByNeed = {
+        ...(fact.semanticCoverageByNeed ?? {}),
+        [need.id]: { covers: verdict.ok, confidence: verdict.confidence, method: verdict.method }
+      };
+      this.loggers.decisions.write("tier2_assessed", {
+        need: need.id, fact: fact.id, covers: verdict.ok, confidence: verdict.confidence, method: verdict.method
+      });
+    }
   }
   expandGraphCandidates(view, state) {
     const added = {};
@@ -400,6 +440,7 @@ export class MemoryReflexApp {
       }
     }
     this.expandGraphCandidates(view, state);
+    await this.assessSemantics({ open, view, state, turn: payload.turn });
     const injectedFactIds = new Set();
     const injectionRecords = mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     for (const rec of injectionRecords) {

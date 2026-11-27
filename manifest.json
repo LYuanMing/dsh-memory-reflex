@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "c98f4fab49a732b7921603e069b687bb0a44aca67c104b9005495c77613bf0c5",
-      "bytes": 25121
+      "sha256": "3d9083a7d06d35f4d235e9b63e9d796f21940f791e522cad5530089f8b19330a",
+      "bytes": 26796
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "783b609dd098c4932be5463e4dab32fd081ef55b39412e5a9ed27d813bca5f65",
-      "bytes": 13190
+      "sha256": "1ed0e1fbe781766d92526c64d08e925859c0ec78b96f017f1f70a725e8e5bb03",
+      "bytes": 13725
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "502b28a23ba59c5400bbbf96c476fcb4144a4dcdfc77b654b4c99bf5586c7d8e",
-      "bytes": 8346
+      "sha256": "6b31ca19e89e02a85961acadc7b539733eeda105ea5949ea2f128e224631c837",
+      "bytes": 8471
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -86,7 +86,8 @@
       "G09": "pass",
       "G10": "pass"
     },
-    "unverified": [
+    "unverified": [],
+    "notApplicable": [
       "U7",
       "U9"
     ],
@@ -118,11 +119,11 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128q.txt",
+        "full": "docs/evidence/tests-full-20261128r.txt",
         "live": "docs/evidence/tests-live-20261128d.txt",
         "count": {
-          "tests": 130,
-          "pass": 130,
+          "tests": 132,
+          "pass": 132,
           "fail": 0,
           "skipped": 0
         }
@@ -424,6 +425,21 @@
         "lastAt": "2026-11-27T19:53:19.892Z",
         "note": "elapsed time from shadow_decision rows; 0.18 of 14 days, not continuous coverage"
       },
+      "tier2": {
+        "status": "wired-disabled",
+        "module": "core/runtime/app.mjs#assessSemantics",
+        "gate": "core/select/necessity.mjs",
+        "tests": "test/integration/app.test.mjs",
+        "budget": {
+          "perStep": 1,
+          "perTurn": 4,
+          "perSession": 40,
+          "timeoutMs": 1500
+        },
+        "behavior": "one candidate per need; covers=true admits, covers=false rejects, unknown falls back to rule gate",
+        "activeCandidate": false,
+        "note": "real wiring, but default disabled and no production model-quality validation"
+      },
       "shadowReplay": {
         "status": "pass",
         "module": "core/runtime/replay.mjs",
@@ -581,7 +597,8 @@
     "D-017",
     "D-018",
     "D-019",
-    "D-020"
+    "D-020",
+    "D-021"
   ],
   "protectedBaselines": {
     "openvikingProduction": "untouched",

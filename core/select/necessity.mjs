@@ -64,6 +64,15 @@ export function assessGapCoverage({ need, facts, config }) {
   for (const fact of facts) {
     let confidence = 0;
     let method = "none";
+    const semantic = fact.semanticCoverageByNeed?.[need.id];
+    if (semantic?.covers === true) {
+      covered.push({ fact, confidence: Math.max(min, semantic.confidence ?? min), method: "tier2" });
+      continue;
+    }
+    if (semantic?.covers === false) {
+      rejected.push({ fact, confidence: 0, method: "tier2", reason: "tier2_rejected" });
+      continue;
+    }
     const relevance = lexicalRelevance(need, fact);
     if (relevance < config.select.minRelevance) {
       rejected.push({ fact, confidence: 0, method: "low_relevance", reason: "low_relevance", relevance });
