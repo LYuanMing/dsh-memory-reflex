@@ -142,7 +142,7 @@
 ## 18. 2026-11-28 增量：20 条人审、Grounding 硬门与 v2 数据集
 
 - 人审：`eval/review/answers.human.json`（reviewer=human-reviewer，20 条全按用户表格）；`node eval/score-review.mjs eval/review/answers.human.json` 输出 reviewed=20、missing=0、agreement=0.55、injected necessaryRate=0.125（1/8，unsure 不入分母）、wrongInjectionRate=0.9、abstainCorrectRate=1.0。结果 `eval/results/review-answers.human.json` / `.md`。发布检查 human-review 已放行。
-- Grounding：`core/select/grounding.mjs` 在实体、scope、同子句属性/缺口上做硬门；Tier2 不能绕过 entity/scope；`answersGap` 不再是第二道硬门。`test/unit/grounding.test.mjs` 14、`test/unit/necessity.test.mjs` 8、`test/unit/detector.test.mjs` 6。
+- Grounding：`core/select/grounding.mjs` 在实体、scope、同子句属性/缺口上做硬门；Tier2 不能绕过 entity/scope；`answersGap` 不再是第二道硬门。`test/unit/grounding.test.mjs` 21、`test/unit/necessity.test.mjs` 8、`test/unit/detector.test.mjs` 6。
 - v2 数据集：`eval/snapshot-v2/`，100 任务 = 20 人审 + 40 curated 场景正例 + 20 硬负例 + 20 未知控制（41 正/59 负）；factsSha256 `ca11b2cde5b499dd75437522f7e4dc1abac8a75779e6f39ba02c05adefb2da2f`，tasksSha256 `3ab4805366516efbd354666ab4369ae7e7915c4953982595f5982187cdcd84ef`。每个 curated 正例有独立 scenario/nextDecision，正例通用模板 0 条，`realTraceTasks=0`；10 条 wrong-entity 硬负例使用 10 个不同实体。v2 结果按 correct_injection/correct_abstention/selection_miss/retrieval_miss/false_injection/partial_selection 分类。`tools/audit-dataset.mjs` 输出 `eval/results/dataset-audit-v2.json` / `.md`：0 failures，但只证明结构与锚定，不是语义金标准。
 - v2 选择：inferred 与 strict 均为 decision 1.00 / expected-fact 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens；human 子集 20/20（1 注入、19 弃权）。`eval/results/selection-v2-inferred.*`、`selection-v2-strict.*`。旧机器标签集加 grounding 为 decision 0.27 / expected-fact 0.26（`selection-v1-grounding.*`），证明旧关键词模板不能作为 Gold Standard。
 - 全量：`tests-full-20261128z.txt`，**153 tests / 153 pass / 0 skipped / 0 fail**（含 live 4）；标准套件 149 pass + 4 live-only skipped；live `tests-live-20261128e.txt`，4/4。
@@ -167,14 +167,15 @@
 ## 20. 2026-11-28 增量：真实检索端到端
 
 - 目的：v2 的 1.00 使用 oracle 候选池（期望事实直接放入候选集），不能回答"真实检索能否把事实取回来"。新增 `eval/run-retrieval-eval.mjs`，对 v2 的 100 条任务逐条调用真实 OpenViking 0.5.3 `POST /api/v1/search/find`，`target_uri=viking://user/admin/memories/topics/openviking/`，`read_content:true`；候选池只来自返回 topic 正文解析出的 F 行，不回填 expected fact；查询用生产 `buildQuery(need)`。
-- 结果（buildQuery，100 任务，topics limit = 3/5/8/14）：
-  - top3：recall 0.3171、decision 0.72、expected-fact 0.66、precision 0.9333、abstain 0.9831、avg candidates 250.64、tokens 1,714。
-  - top5（§7.3 limit，现默认）：recall 0.4390、decision 0.76、expected-fact 0.70、precision 0.9474、abstain 0.9831、avg candidates 387.80、tokens 2,196；23 retrieval_miss、6 partial_selection、1 false_injection。
-  - top8：recall 0.6585、decision 0.86、expected-fact 0.78、precision 0.9355、abstain 0.9661、avg candidates 567.39、tokens 3,726。
-  - top14（诊断上界）：recall 0.9024、decision 0.93、expected-fact 0.85、precision 0.9250、abstain 0.9492、avg candidates 829.63、tokens 4,896。
-- 文件与 SHA256：`selection-v2-retrieval-top3.json` `7a504bdcb5ba614bc7d85b39448a5f53a4fc6120c0e3d012e7ffb88312dc0d33`；top5 `292a729f6c94aaf4f568797ec6a4bef2ee14833d20d38990f16170e0a7f18965`；top8 `29e5be8195760d006211f3ead3468ef2609197eb4e116d9bd06454e4361e27e4`；top14 `e493e61f1739af90b27c9ca823816c6d3c9d86e169fae22fa80c9d2ef3c5c96d`。
-- 诊断：`node eval/diagnose-retrieval.mjs` → `eval/results/retrieval-miss-diagnosis-top5.json`：top5 的 23 个 `retrieval_miss` 中，23 个都是期望事实所在 topic 未进入 top5；0 个 topic 已返回但解析失败，0 个空检索。损失在 topic 召回/排序层。
-- 等价检查：`node eval/diagnose-retrieval-equivalence.mjs` → `eval/results/retrieval-equivalence-top5.json`：0/23 在返回 topic 中找到等价陈述；20/23 出现同 nativeId 不同内容，说明 native F 号不能当全局身份。
-- 结论：v2 的 1.00 是 **oracle-candidate selection score**，不是端到端；5-topic 真实检索只把 41 个正例中的 18 个期望事实带回候选池，主要损失在检索层（选择器 precision 仍 0.9474）。默认 `retrieval.maxTopics` 从 3 改为 5，8/14 只作诊断；不通过调低阈值来追 recall。
-- 限制：真实只读 find + 机器/assistant 标签，不是 Task Success；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定。
-- 测试：全量 `tests-full-20261128ai.txt` **156 tests / 152 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128aj.txt` **156 tests / 156 pass / 0 skipped / 0 fail**。
+- 结果（grounding 修复后复跑，buildQuery，100 任务，topics limit = 3/5/8/14）：
+  - top3：recall 0.3171、decision 0.73、expected-fact 0.67、precision 1.00、abstain 1.00、avg candidates 252.01、tokens 1,526。
+  - top5（当前默认，§7.3 示例值）：recall 0.4146、decision 0.76、expected-fact 0.70、precision 1.00、abstain 1.00、avg candidates 387.61、tokens 1,899；24 retrieval_miss、6 partial_selection、0 false_injection。
+  - top8：recall 0.6829、decision 0.89、expected-fact 0.81、precision 1.00、abstain 1.00、avg candidates 572.87、tokens 3,416。
+  - top14（诊断上界）：recall 0.9024、decision 0.96、expected-fact 0.88、precision 1.00、abstain 1.00、avg candidates 824.12、tokens 4,453。
+- 修复前对照：top5 recall 0.4390、precision 0.9474、1 false_injection；top14 expected-fact 0.85、precision 0.9250、3 false_injection。grounding 修复（否定句、显式命名属性、长属性提取）把四个档位的 false injection 清零，但 top5 的 recall 仍只有 0.4146。
+- 文件与 SHA256：`selection-v2-retrieval-top3.json` `e51d91e68b1a0bb6f393f132b5e453cc47f063557bb1ccfef0f86d517b87ab48`；top5 `f98f59e98abda1dff7536c39e6fa67a98d86cac00d2d0fac82b5f7078401a311`；top8 `15e17eebe8fcf08903df04eac614dc26dad1c8beac496f5824c89255c9783112`；top14 `f63c703bdfca5c3440406edf3919d992883087d6e0435f211c27383b4ead3069`。
+- 诊断：`node eval/diagnose-retrieval.mjs` → `eval/results/retrieval-miss-diagnosis-top5.json`（SHA256 `8c8ee16b65a79a9c11fe44c379051f86adb90fb5191c17060681838dfad151c1`）：top5 的 24 个 `retrieval_miss` 中，24 个都是期望事实所在 topic 未进入 top5；0 个 topic 已返回但解析失败，0 个空检索。损失在 topic 召回/排序层。
+- 等价检查：`node eval/diagnose-retrieval-equivalence.mjs` → `eval/results/retrieval-equivalence-top5.json`（SHA256 `e33c5b714c38fac9f0f9841b3d02b71a5c3ac613984eae7a52b8f4211f2b4c2b`）：0/24 在返回 topic 中找到等价陈述；21/24 出现同 nativeId 不同内容，说明 native F 号不能当全局身份。
+- 结论：v2 的 1.00 是 **oracle-candidate selection score**，不是端到端；5-topic 真实检索只把 41 个正例中的 17 个期望事实带回候选池，主要损失在检索层（选择器 precision 1.00）。默认 `retrieval.maxTopics` 仍为 5；8/14 只作诊断。5 现在是成本折中，不再是精度优先；是否上调未裁决。
+- 限制：真实只读 find + 机器/assistant 标签，不是 Task Success；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定；检索排序有轻微非确定性（top5 recall 曾在两次运行间从 0.4390 变到 0.4146）。
+- 测试：标准 `tests-full-20261128ak.txt` **163 tests / 159 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128al.txt` **163 tests / 163 pass / 0 skipped / 0 fail**。

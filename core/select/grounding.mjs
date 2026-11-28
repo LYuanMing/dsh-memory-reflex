@@ -2,7 +2,7 @@ import { normalizeSpace } from "../util/text.mjs";
 
 const STOP = new Set(["用户", "助手", "我们", "这里", "因此", "所以", "但是", "并且", "以及", "可以", "需要", "进行", "通过", "对于", "其中", "同时", "这个", "那个", "一个", "没有", "不是", "第一版", "第二版", "第三版"]);
 
-const QUESTION_ATTR = /的\s*([^，。？?]{1,20}?)(?:是什么|是多少|为多少|如何|怎么|有哪些|是啥|必须是多少)/;
+const QUESTION_ATTR = /的\s*([^，。？?]{1,40}?)\s*(?:(?:应设|应该|应当|需要|必须|设为|取|设)\s*)?(?:为|是)?\s*(?:多少|什么|啥|如何|怎么|有哪些|是什么|是多少|为多少|是啥)/;
 
 const SEQ = /(操作步骤|步骤如下|流程如下|先[^。；]{2,80}(?:然后|再)|第[一二三1-3]步|执行以下|运行以下)/;
 const COND = /(仅当|如果|当(?!前)|前提是|条件是|只有[^。；]{0,80}才)/;
@@ -15,6 +15,20 @@ const PREMISE = /(不再|取消|没有|并非|不是|废弃|撤销).{0,30}(版�
 
 function clauses(text) {
   return String(text ?? "").split(/[，,；;。\n]/).map((s) => s.trim()).filter(Boolean);
+}
+
+const NEGATED_GAP = {
+  step: /(?:无|没有|未|缺少|不含|不包括|并无|并没有|未提供|未给出|未说明)[^，。；]{0,12}(?:操作步骤|步骤|流程|执行步骤)/,
+  version: /(?:无|没有|未|缺少|不含|不包括|未提供|未说明)[^，。；]{0,12}(?:版本|version)/i,
+  parameter: /(?:无|没有|未|缺少|不含|不包括|未提供|未说明)[^，。；]{0,12}(?:取值|限制|参数|阈值|默认值)/,
+  condition: /(?:无|没有|未|缺少|不含|不包括)[^，。；]{0,12}(?:条件|前提)/,
+  failure_cause: /(?:无|没有|未|缺少|不含|不包括)[^，。；]{0,12}(?:原因|根因)/,
+  counterexample: /(?:无|没有|未|缺少|不含|不包括)[^，。；]{0,12}(?:反例|失败记录)/,
+  definition: /(?:无|没有|未|缺少|不含|不包括)[^，。；]{0,12}(?:定义|含义)/
+};
+
+function negatedGap(text, type) {
+  return NEGATED_GAP[type]?.test(String(text ?? "")) ?? false;
 }
 
 function escapeRegex(s) {
@@ -47,13 +61,17 @@ export function primaryEntity(need) {
   return null;
 }
 
+function cleanAttribute(raw) {
+  return String(raw ?? "")
+    .replace(/必须|到底|究竟|大概|一般|具体/g, "")
+    .replace(/\s*(?:应|应该|应当|需要|必须|可|可以)?\s*(?:设为|设置为|调整为|改为|改到|降到|调到|减少到|增加到|降低到|提高到|调低|提高|降低|减少|增加|调整|设|取)\s*(?:到|为|成)?\s*$/g, "")
+    .trim();
+}
+
 export function attributeTokens(need) {
   const q = String(need?.question ?? "");
   const m = q.match(QUESTION_ATTR);
-  const raw = (m?.[1] ?? "")
-    .replace(/必须|到底|究竟|大概|一般|具体/g, "")
-    .replace(/(?:应设|应该|应当|需要|必须|设为|取|设)+$/g, "")
-    .trim();
+  const raw = cleanAttribute(m?.[1] ?? "");
   // No explicit attribute phrase: treat it as a scenario question and let
   // parameterSupport require a concrete entity binding instead of inventing a
   // token from the gap type (which would demand the literal word "parameter").
@@ -63,6 +81,7 @@ export function attributeTokens(need) {
 
 function versionSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
+    if (negatedGap(c, "version")) continue;
     if (entityIn(c, entity) && VERSION.test(c)) return true;
   }
   return false;
@@ -73,6 +92,7 @@ function parameterSupport(need, fact, entity) {
   const binding = new RegExp(escapeRegex(entity) + "\\s*(?:[=:：]|定为|设为|为|是|默认)\\s*[^，,；;。]{0,20}\\d", "i");
   const limitMarker = /(上限|下限|默认|最大|最小|阈值|范围|不超过|至少|最多|限制)/;
   for (const c of clauses(fact.statement)) {
+    if (negatedGap(c, "parameter")) continue;
     if (!entityIn(c, entity)) continue;
     if (tokens.length) {
       const namesAttribute = tokens.some((t) => c.toLowerCase().includes(t.toLowerCase()));
@@ -89,6 +109,7 @@ function parameterSupport(need, fact, entity) {
 
 function stepSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
+    if (negatedGap(c, "step")) continue;
     if (!entityIn(c, entity)) continue;
     if (quoteWrapped(c)) continue;
     if (SEQ.test(c)) return true;
@@ -98,6 +119,7 @@ function stepSupport(need, fact, entity) {
 
 function conditionSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
+    if (negatedGap(c, "condition")) continue;
     if (entityIn(c, entity) && COND.test(c)) return true;
   }
   return false;
@@ -105,6 +127,7 @@ function conditionSupport(need, fact, entity) {
 
 function failureSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
+    if (negatedGap(c, "failure_cause")) continue;
     if (entityIn(c, entity) && FAIL.test(c) && CAUSE.test(c)) return true;
   }
   return false;
@@ -112,6 +135,7 @@ function failureSupport(need, fact, entity) {
 
 function counterSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
+    if (negatedGap(c, "counterexample")) continue;
     if (entityIn(c, entity) && COUNTER.test(c)) return true;
   }
   return false;
@@ -119,6 +143,7 @@ function counterSupport(need, fact, entity) {
 
 function definitionSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
+    if (negatedGap(c, "definition")) continue;
     if (entityIn(c, entity) && DEF.test(c)) return true;
   }
   return false;

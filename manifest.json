@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "4e0dc903c8d73992ed48019f6852ab6c277a6d289d898eca503d57f1d6d9eafc",
-      "bytes": 35357
+      "sha256": "0b8a238504691dac066c5bd76b62cb1a24f77af914cca387909728b4aa87917a",
+      "bytes": 39758
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "25504b09421ee00c8adc9bb19aed256e7db50e6cc7c06ddac01cc682a24db09d",
-      "bytes": 17171
+      "sha256": "a9437e702172093115415900b53be28b8f4c8b759f6fb6fa6724a2ce8935fa2f",
+      "bytes": 17396
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "88cab31d99be37e32754fcd7eb0aac9a1750c3b09180de97c7b8885d8b670d60",
-      "bytes": 9637
+      "sha256": "2af0caf690d97ba5ad465b3cd5d19a229f7ffb4109774cf99c54170b07e165b7",
+      "bytes": 9947
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "56bef33ad38f0feffb65ff69d3b1a66ebbf70376acacc09b0e816c688adec012",
-      "bytes": 28115
+      "sha256": "3395730c6ba100e6407579eb16f9d06767c9a9092cd63f4ba4d3cd1530d91860",
+      "bytes": 28781
     }
   },
   "acceptance": {
@@ -119,22 +119,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128aj.txt",
-        "live": "docs/evidence/tests-full-20261128aj.txt",
+        "full": "docs/evidence/tests-full-20261128al.txt",
+        "live": "docs/evidence/tests-full-20261128al.txt",
         "count": {
-          "tests": 156,
-          "pass": 156,
+          "tests": 163,
+          "pass": 163,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 156,
-            "pass": 152,
+            "tests": 163,
+            "pass": 159,
             "skipped": 4
           }
         },
-        "standard": "docs/evidence/tests-full-20261128ai.txt"
+        "standard": "docs/evidence/tests-full-20261128ak.txt"
       },
       "childIsolation": {
         "status": "pass",
@@ -330,72 +330,72 @@
             {
               "maxTopics": 3,
               "recall": 0.3171,
-              "decisionAccuracy": 0.72,
-              "expectedFactAccuracy": 0.66,
-              "injectionPrecision": 0.9333,
-              "abstainAccuracy": 0.9831,
-              "avgCandidates": 250.64,
-              "injectedTokens": 1714,
+              "decisionAccuracy": 0.73,
+              "expectedFactAccuracy": 0.67,
+              "injectionPrecision": 1,
+              "abstainAccuracy": 1,
+              "avgCandidates": 252.01,
+              "injectedTokens": 1526,
               "result": "eval/results/selection-v2-retrieval-top3.json",
-              "resultSha256": "7a504bdcb5ba614bc7d85b39448a5f53a4fc6120c0e3d012e7ffb88312dc0d33"
+              "resultSha256": "e51d91e68b1a0bb6f393f132b5e453cc47f063557bb1ccfef0f86d517b87ab48"
             },
             {
               "maxTopics": 5,
-              "recall": 0.439,
+              "recall": 0.4146,
               "decisionAccuracy": 0.76,
               "expectedFactAccuracy": 0.7,
-              "injectionPrecision": 0.9474,
-              "abstainAccuracy": 0.9831,
-              "avgCandidates": 387.8,
-              "injectedTokens": 2196,
+              "injectionPrecision": 1,
+              "abstainAccuracy": 1,
+              "avgCandidates": 387.61,
+              "injectedTokens": 1899,
               "result": "eval/results/selection-v2-retrieval-top5.json",
-              "resultSha256": "292a729f6c94aaf4f568797ec6a4bef2ee14833d20d38990f16170e0a7f18965"
+              "resultSha256": "f98f59e98abda1dff7536c39e6fa67a98d86cac00d2d0fac82b5f7078401a311"
             },
             {
               "maxTopics": 8,
-              "recall": 0.6585,
-              "decisionAccuracy": 0.86,
-              "expectedFactAccuracy": 0.78,
-              "injectionPrecision": 0.9355,
-              "abstainAccuracy": 0.9661,
-              "avgCandidates": 567.39,
-              "injectedTokens": 3726,
+              "recall": 0.6829,
+              "decisionAccuracy": 0.89,
+              "expectedFactAccuracy": 0.81,
+              "injectionPrecision": 1,
+              "abstainAccuracy": 1,
+              "avgCandidates": 572.87,
+              "injectedTokens": 3416,
               "result": "eval/results/selection-v2-retrieval-top8.json",
-              "resultSha256": "29e5be8195760d006211f3ead3468ef2609197eb4e116d9bd06454e4361e27e4"
+              "resultSha256": "15e17eebe8fcf08903df04eac614dc26dad1c8beac496f5824c89255c9783112"
             },
             {
               "maxTopics": 14,
               "recall": 0.9024,
-              "decisionAccuracy": 0.93,
-              "expectedFactAccuracy": 0.85,
-              "injectionPrecision": 0.925,
-              "abstainAccuracy": 0.9492,
-              "avgCandidates": 829.63,
-              "injectedTokens": 4896,
+              "decisionAccuracy": 0.96,
+              "expectedFactAccuracy": 0.88,
+              "injectionPrecision": 1,
+              "abstainAccuracy": 1,
+              "avgCandidates": 824.12,
+              "injectedTokens": 4453,
               "result": "eval/results/selection-v2-retrieval-top14.json",
-              "resultSha256": "e493e61f1739af90b27c9ca823816c6d3c9d86e169fae22fa80c9d2ef3c5c96d"
+              "resultSha256": "f63c703bdfca5c3440406edf3919d992883087d6e0435f211c27383b4ead3069"
             }
           ],
-          "note": "live read-only OpenViking find + read_content; expected facts are not seeded into the candidate pool; loss is mainly retrieval (18/41 recall at 5 topics) while selection precision stays 0.9474; 14 topics is a diagnostic upper bound, not the default",
+          "note": "live read-only OpenViking find + read_content; expected facts are not seeded into the candidate pool; after the 2026-11-28 grounding fix all four limits have precision 1.00 but 5-topic recall is only 0.4146 (17/41) and expected-fact 0.70; the 24 top5 misses are all topic-ranking misses; 14 topics reaches 0.88 expected-fact but costs 824 candidates/4,453 tokens, so the default stays 5 as a cost tradeoff pending an explicit decision",
           "diagnosis": {
             "tool": "eval/diagnose-retrieval.mjs",
             "result": "eval/results/retrieval-miss-diagnosis-top5.json",
-            "resultSha256": "eeacc46eeb34f10339201dbb25ea5e922b16bc138688d0f32587884431987aae",
-            "misses": 23,
+            "resultSha256": "8c8ee16b65a79a9c11fe44c379051f86adb90fb5191c17060681838dfad151c1",
+            "misses": 24,
             "sameTopic": 0,
-            "otherTopic": 23,
+            "otherTopic": 24,
             "noTopic": 0,
             "parseZero": 0,
-            "conclusion": "all 23 top5 retrieval misses are topic-ranking misses; the expected source topic was not returned; none are read/parse failures"
+            "conclusion": "all 24 top5 retrieval misses are topic-ranking misses; the expected source topic was not returned; none are read/parse failures"
           },
           "equivalence": {
             "tool": "eval/diagnose-retrieval-equivalence.mjs",
             "result": "eval/results/retrieval-equivalence-top5.json",
-            "resultSha256": "52f1445c570171dd50d88352283fa0bcb6dbc5c5b8763512e2c0c06d87f5d7d9",
-            "tasks": 23,
+            "resultSha256": "e33c5b714c38fac9f0f9841b3d02b71a5c3ac613984eae7a52b8f4211f2b4c2b",
+            "tasks": 24,
             "withEquivalent": 0,
-            "withNativeCollision": 20,
-            "conclusion": "no returned topic contained an equivalent statement; all 23 misses are true retrieval misses. 20/23 returned a different fact with the same native F number, proving nativeId is not globally unique."
+            "withNativeCollision": 21,
+            "conclusion": "no returned topic contained an equivalent statement; all 24 misses are true retrieval misses. 21/24 returned a different fact with the same native F number, proving nativeId is not globally unique."
           }
         }
       },

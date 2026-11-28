@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { assessGapCoverage } from "../../core/select/necessity.mjs";
-import { assessGrounding } from "../../core/select/grounding.mjs";
+import { assessGrounding, attributeTokens } from "../../core/select/grounding.mjs";
 import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
 
 const config = makeConfig({ select: { grounding: true, minRelevance: 0 } });
@@ -185,6 +185,76 @@ test("premise correction does not satisfy a generic version question without a p
     entities: ["Memory Reflex"],
     gap: "version",
     statement: "Memory Reflex 不再按 MVP 版本限制功能范围。",
+    answersGap: ["version"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});
+
+test("extracts a long parameter attribute without truncating it", () => {
+  assert.deepEqual(
+    attributeTokens({ question: "配置项 turn 的 pending_token_threshold 应设为多少？" }),
+    ["pending_token_threshold"]
+  );
+});
+
+test("grounding rejects a negated step statement", () => {
+  const r = gate({
+    question: "Agent 的操作步骤是什么？",
+    entities: ["Agent"],
+    gap: "step",
+    statement: "REV-001 事实描述 Agent 能力缺口与召回触发机制但无操作步骤。",
+    answersGap: ["step"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});
+
+test("grounding rejects a parameter fact for a different named attribute", () => {
+  const r = gate({
+    question: "配置项 turn 的 pending_token_threshold 应设为多少？",
+    entities: ["turn"],
+    gap: "parameter",
+    statement: "带 preset 的会话无法用 CLI 接管，turn=1。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});
+
+test("grounding accepts the named parameter with a default", () => {
+  const r = gate({
+    question: "配置项 turn 的 pending_token_threshold 应设为多少？",
+    entities: ["turn"],
+    gap: "parameter",
+    statement: "turn 的 pending_token_threshold 默认为 100。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, true);
+});
+test("strips a modal decrease verb from a parameter attribute", () => {
+  assert.deepEqual(
+    attributeTokens({ question: "长文档 embedding 的 max_input_tokens 应降到多少？" }),
+    ["max_input_tokens"]
+  );
+});
+
+test("grounding accepts a parameter with an explicit value after a modal decrease", () => {
+  const r = gate({
+    question: "长文档 embedding 的 max_input_tokens 应降到多少？",
+    entities: ["max_input_tokens"],
+    gap: "parameter",
+    statement: "现 max_input_tokens=4096 截断已生效，同类长文档不会再撞。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, true);
+});
+test("grounding does not let a version fact answer a named parameter", () => {
+  const r = gate({
+    question: "配置项 Agent 的 commitTokenThreshold 应设为多少？",
+    entities: ["Agent"],
+    gap: "parameter",
+    statement: "任务 Agent 模型曾固定 opencode-go-openai-completions / deepseek-v4.1-flash。",
     answersGap: ["version"]
   });
   assert.equal(r.ok, false);

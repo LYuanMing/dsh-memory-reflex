@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "retrieval-equivalence-diagnosis-v1",
   "diagnosis": "eval\\results\\retrieval-miss-diagnosis-top5.json",
-  "tasks": 23,
+  "tasks": 24,
   "withEquivalent": 0,
-  "withNativeCollision": 20,
+  "withNativeCollision": 21,
   "equivalenceRule": "normalized statement equality, containment, or bigram Jaccard >= 0.8",
   "conclusion": "no returned topic contained an equivalent statement for any expected fact; the 23 misses are true retrieval misses, not duplicate-topic labels",
   "rows": [
@@ -373,6 +373,28 @@
           },
           "equivalent": null,
           "nativeIdCollision": null
+        }
+      ]
+    },
+    {
+      "id": "V2-P051",
+      "question": "@openviking/dsh-memory-plugin 的版本是什么？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F4dc64ba115",
+            "nativeId": "F013",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "助手解包 `D:\\DSHarness\\resources\\app.asar`（手写 asar 解析器，索引 21717 条目），读取 asar 内官方插件文档 `@deepseek-ai/dsh-agent-preset/skills/dsh-doc/references/*.md`，并对照已安装 `@openviking/dsh-memory-plugin@0.5.42` 源码核验调用点。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F457d041cbd",
+            "nativeId": "F013",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "statement": "`profileTokenBudget=4000`：prompt 顶部 `<openviking-context source=\"profile\">` 已注入。",
+            "sim": 0.104
+          }
         }
       ]
     },

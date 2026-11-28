@@ -105,23 +105,25 @@ $env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-eval.mjs
 
 | topics limit | retrieval recall | decision | expected-fact | precision | abstain | avg candidates | tokens |
 |---|---|---|---|---|---|---|---|
-| 3（旧默认） | 0.3171 | 0.72 | 0.66 | 0.9333 | 0.9831 | 250.64 | 1,714 |
-| 5（§7.3 请求上限，现默认） | **0.4390** | **0.76** | **0.70** | **0.9474** | 0.9831 | 387.80 | 2,196 |
-| 8（诊断） | 0.6585 | 0.86 | 0.78 | 0.9355 | 0.9661 | 567.39 | 3,726 |
-| 14（诊断上界，全部 scope topic） | 0.9024 | 0.93 | 0.85 | 0.9250 | 0.9492 | 829.63 | 4,896 |
+| 3（旧默认） | 0.3171 | 0.73 | 0.67 | 1.00 | 1.00 | 252.01 | 1,526 |
+| 5（当前默认，§7.3 示例值） | **0.4146** | **0.76** | **0.70** | **1.00** | **1.00** | 387.61 | 1,899 |
+| 8（诊断） | 0.6829 | 0.89 | 0.81 | 1.00 | 1.00 | 572.87 | 3,416 |
+| 14（诊断上界，全部 scope topic） | 0.9024 | 0.96 | 0.88 | 1.00 | 1.00 | 824.12 | 4,453 |
 
-文件：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`。失败结构（top5）：23 个 `retrieval_miss`、6 个 `partial_selection`、1 个 `false_injection`；top14 仍有 4 个 retrieval_miss、8 个 partial_selection、3 个 false_injection。
+上表是 2026-11-28 grounding 修复后的复跑结果；修复前同一脚本的 top5 为 recall 0.4390、precision 0.9474、1 个 false_injection，top14 为 expected-fact 0.85、precision 0.9250、3 个 false_injection。修复后四个档位 precision 均为 1.00，top14 的 false_injection 降到 0；代价是 top14 的候选规模（824）和 token（4,453）仍显著高于 top5。
 
-对 23 个 top5 `retrieval_miss` 的诊断（`eval/diagnose-retrieval.mjs` → `eval/results/retrieval-miss-diagnosis-top5.json`）：**23/23 是期望事实所在的 topic 没有进入 top5**，0 个是“topic 已返回但正文解析失败”，0 个是空检索。也就是说，损失发生在 topic 召回/排序层，不是 `read_content` 或事实解析器；继续调低选择阈值不会找回这些事实。
+文件：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`。失败结构（top5）：24 个 `retrieval_miss`、6 个 `partial_selection`、0 个 `false_injection`；top14 仍有 4 个 retrieval_miss、8 个 partial_selection、0 个 false_injection。
 
-再做等价事实检查（`eval/diagnose-retrieval-equivalence.mjs` → `eval/results/retrieval-equivalence-top5.json`）：返回 topic 中 **0/23** 能找到与期望事实等价的陈述（规范化相等、包含或 bigram Jaccard≥0.8），因此这 23 条是真 miss，不是“同义事实换了个 topic”。同一检查还发现 **20/23** 的返回候选里有 nativeId 相同但内容不同的事实（如不同 topic 都叫 F010），直接证明 F 号不能当全局事实身份，必须用 `F+sha1(scope|uri|nativeId)`。
+对 24 个 top5 `retrieval_miss` 的诊断（`eval/diagnose-retrieval.mjs` → `eval/results/retrieval-miss-diagnosis-top5.json`）：**24/24 是期望事实所在的 topic 没有进入 top5**，0 个是“topic 已返回但正文解析失败”，0 个是空检索。也就是说，损失发生在 topic 召回/排序层，不是 `read_content` 或事实解析器；继续调低选择阈值不会找回这些事实。
+
+再做等价事实检查（`eval/diagnose-retrieval-equivalence.mjs` → `eval/results/retrieval-equivalence-top5.json`）：返回 topic 中 **0/24** 能找到与期望事实等价的陈述（规范化相等、包含或 bigram Jaccard≥0.8），因此这 24 条是真 miss，不是“同义事实换了个 topic”。同一检查还发现 **21/24** 的返回候选里有 nativeId 相同但内容不同的事实（如不同 topic 都叫 F010），直接证明 F 号不能当全局事实身份，必须用 `F+sha1(scope|uri|nativeId)`。
 
 解释：
 
-- **v2 的 1.00 是 oracle-candidate 选择分数，不是端到端分数。** 真实 5-topic `find` 只把 41 个正例中的 18 个期望事实带进候选池（recall 0.439），因此端到端 expected-fact 降至 0.70；选择器本身仍保持 0.9474 注入精确率，说明主要损失在检索层，不是"多注入"。
-- 提高 `maxTopics` 能单调提高 recall 与 decision，但候选数、token 和 false injection 同步上升。5 是 §7.3 的示例请求值，且在本数据上 false_injection=1、abstain=0.9831，优于 8（expected-fact 0.78 但 false_injection=2、tokens 3,726）和 14（0.85、3、4,896，且接近 §7.4 的批量抓取禁令）。因此默认取 5 是**精度优先**的选择，不是硬上限；8/14 只作诊断。
+- **v2 的 1.00 是 oracle-candidate 选择分数，不是端到端分数。** 真实 5-topic `find` 只把 41 个正例中的 17 个期望事实带进候选池（recall 0.4146），因此端到端 expected-fact 降至 0.70；选择器 precision 为 1.00，说明主要损失在检索层，不是"多注入"。
+- 提高 `maxTopics` 能单调提高 recall 与 decision，但候选数、token 同步上升。修复后 5 不再是"精度优先"：3/5/8/14 的 precision 都是 1.00，5 现在是**传输成本与候选规模的折中**。8（expected-fact 0.81、3,416 tokens）和 14（0.88、4,453 tokens、824 候选）在精度上更好，但是否上调默认值尚未裁决；14 也接近 §7.4 的批量抓取禁令，不能仅凭本数据集改默认。
 - 这次结果与 §6.3 的 1.00 不矛盾：前者测"给定正确候选池时选得对不对"，这里测"真实检索后还能不能选对"。两个数字必须同时出现，不能只引用 1.00。
-- 限制：这是真实 OpenViking 只读检索 + 当前选择器 + v2 机器/assistant 标签，不是 Task Success；`find` 的 topic 排序由服务端决定，未做人审问句改写；没有测 `route=auto/list` 或官方 context 模式。
+- 限制：这是真实 OpenViking 只读检索 + 当前选择器 + v2 机器/assistant 标签，不是 Task Success；`find` 的 topic 排序由服务端决定，未做人审问句改写；没有测 `route=auto/list` 或官方 context 模式。同一脚本重跑会出现少量 topic 排序差异，top5 的 0.4146 是本次结果、0.4390 是修复前另一次结果，不能当作固定常量。
 
 ## 3. A–F 离线对照
 
@@ -207,7 +209,7 @@ core/select/grounding.mjs 在任何阈值之前要求：
 4. fact 在同一子句内携带所需属性/知识缺口（version 字面量、parameter 键绑定、步骤、条件、失败原因、反例、定义）；
 5. 前提纠正（例如“不再按 MVP 版本限制功能范围”）只作为显式例外，method=premise_correction。
 
-Tier-2 只能覆盖属性/缺口规则，不能绕过 entity/scope。answersGap 是可选解析标注，不再是第二道硬门；grounding 成功即可进入价值排序。已加入 14 条 grounding 单测与 2 条“无 answersGap 但 grounding 成立”的必要性单测。
+Tier-2 只能覆盖属性/缺口规则，不能绕过 entity/scope。answersGap 是可选解析标注，不再是第二道硬门；grounding 成功即可进入价值排序。已加入 21 条 grounding 单测与 2 条“无 answersGap 但 grounding 成立”的必要性单测。
 
 ### 6.3 verified-anchored-v2（100 任务，已冻结）
 
@@ -249,7 +251,7 @@ Tier-2 只能覆盖属性/缺口规则，不能绕过 entity/scope。answersGap 
 
 失败分类：run-selection 现在为每条任务输出 outcome，而不是只给一个失败总数：correct_injection（41）、correct_abstention（59）、selection_miss（候选池有期望事实但未选中）、retrieval_miss（期望事实不在候选池）、false_injection（负例被注入）、partial_selection（注入了部分但不满足期望集）。v2 没有失败，因此 outcome 只有前两类；旧机器标签集加 grounding 后的失败全部是 selection_miss。自动分类不能识别“标签本身错误”，那只能靠人审；20 条人审已直接暴露旧机器标签的问题。
 
-**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**v2 的 realTraceTasks=0**；另见 §2.2 的 5 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹、1 条真实 active 弃权），但仍没有多轮、人审轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。更关键的是，这 100 条的候选池仍是 oracle 候选池；§2.3 的真实检索端到端结果（5-topic 下 retrieval recall 0.439、expected-fact 0.70）说明本节的 1.00 不能替代端到端数字。
+**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**v2 的 realTraceTasks=0**；另见 §2.2 的 5 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹、1 条真实 active 弃权），但仍没有多轮、人审轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。更关键的是，这 100 条的候选池仍是 oracle 候选池；§2.3 的真实检索端到端结果（5-topic 下 retrieval recall 0.4146、expected-fact 0.70）说明本节的 1.00 不能替代端到端数字。
 
 ### 6.4 旧机器标签集的负结果
 
@@ -285,6 +287,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 ## 9. 判定
 
 - 0.99 只证明合成集上的选择行为；0.91/0.84 是旧机器标签集上的结果，0.27/0.26 是加入 grounding 后对同一旧集的结果，说明旧标签不可作为 Gold Standard。
-- v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。§2.2 另有 5 条真实 runtime trace pilot，也不能替代人审。
+- v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。§2.2 另有 5 条真实 runtime trace pilot，也不能替代人审。grounding 修复后，真实 5-topic 端到端 precision 从 0.9474 升到 1.00，但 recall 仍只有 0.4146，损失在检索层。
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）与 coverage-mode（inferred）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 下一步：把 40 条 curated 与 20 条硬负例交人审，补真实执行轨迹与 known/next-decision 标注，再决定 strict/Tier2；之后才是官方插件整套 native baseline 与 Shadow 人审。

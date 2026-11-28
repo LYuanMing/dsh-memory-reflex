@@ -1,5 +1,5 @@
 import { bigramContainment } from "../util/text.mjs";
-import { assessGrounding, containsEntity, primaryEntity, scopeCompatible } from "./grounding.mjs";
+import { assessGrounding, attributeTokens, containsEntity, primaryEntity, scopeCompatible } from "./grounding.mjs";
 
 const RELATED = {
   condition: { types: ["parameter", "condition", "version"], confidence: 0.65 },
@@ -96,12 +96,19 @@ export function assessGapCoverage({ need, facts, config }) {
     }
 
     const exact = (fact.answersGap ?? []).includes(need.gap.type);
+    // A named attribute cannot be answered by a different gap family. For
+    // example "commitTokenThreshold 应设为多少" must not accept a version fact
+    // just because the fact carries both the entity and a version literal.
+    const explicitAttribute = attributeTokens(need)
+      .filter((token) => !/^(取值或限制|取值|限制|参数|多少|版本|操作步骤|步骤|流程)$/.test(token))
+      .length > 0;
     let grounding = { ok: true, method: "ungrounded" };
     if (groundingOn) {
       grounding = assessGrounding({ need, fact });
       if (!grounding.ok) {
         // The exact/related label is not a bypass: grounding stays a hard gate.
         for (const t of RELATED[need.gap.type]?.types ?? []) {
+          if (explicitAttribute && t !== need.gap.type) continue;
           if (!(fact.answersGap ?? []).includes(t)) continue;
           const related = assessGrounding({ need: { ...need, gap: { ...need.gap, type: t } }, fact });
           if (related.ok) {

@@ -4,9 +4,9 @@
   "result": "eval\\results\\selection-v2-retrieval-top5.json",
   "tasks": 100,
   "positives": 41,
-  "misses": 23,
+  "misses": 24,
   "sameTopic": 0,
-  "otherTopic": 23,
+  "otherTopic": 24,
   "noTopic": 0,
   "parseZero": 0,
   "conclusion": "all misses are topic-ranking misses: the expected fact's source topic was not in the returned set; none are read/parse failures",
@@ -50,7 +50,7 @@
         "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 377,
+      "returnedFactCount": 397,
       "expectedTopicReturned": false
     },
     {
@@ -113,7 +113,7 @@
         "viking://user/admin/memories/topics/openviking/operations-handbook.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 301,
+      "returnedFactCount": 321,
       "expectedTopicReturned": false
     },
     {
@@ -134,7 +134,7 @@
         "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 438,
+      "returnedFactCount": 458,
       "expectedTopicReturned": false
     },
     {
@@ -152,10 +152,10 @@
         "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
         "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
         "viking://user/admin/memories/topics/openviking/operations-handbook.md",
-        "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 380,
+      "returnedFactCount": 321,
       "expectedTopicReturned": false
     },
     {
@@ -171,12 +171,12 @@
       "returnedTopicUris": [
         "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
         "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
-        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 393,
+      "returnedFactCount": 413,
       "expectedTopicReturned": false
     },
     {
@@ -197,7 +197,7 @@
         "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 438,
+      "returnedFactCount": 458,
       "expectedTopicReturned": false
     },
     {
@@ -215,10 +215,10 @@
         "viking://user/admin/memories/topics/openviking/.overview.md",
         "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
         "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
-        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 393,
+      "returnedFactCount": 513,
       "expectedTopicReturned": false
     },
     {
@@ -234,12 +234,12 @@
       "returnedTopicUris": [
         "viking://user/admin/memories/topics/openviking/context-notes.md",
         "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
-        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
         "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 441,
+      "returnedFactCount": 461,
       "expectedTopicReturned": false
     },
     {
@@ -260,7 +260,7 @@
         "viking://user/admin/memories/topics/openviking/operations-handbook.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 330,
+      "returnedFactCount": 350,
       "expectedTopicReturned": false
     },
     {
@@ -302,7 +302,7 @@
         "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 412,
+      "returnedFactCount": 432,
       "expectedTopicReturned": false
     },
     {
@@ -344,7 +344,7 @@
         "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 438,
+      "returnedFactCount": 458,
       "expectedTopicReturned": false
     },
     {
@@ -366,6 +366,26 @@
       ],
       "returnedTopicCount": 5,
       "returnedFactCount": 308,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P051",
+      "question": "@openviking/dsh-memory-plugin 的版本是什么？",
+      "expected": [
+        {
+          "id": "F4dc64ba115",
+          "nativeId": "F013",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/usage-guide.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "returnedTopicCount": 4,
+      "returnedFactCount": 170,
       "expectedTopicReturned": false
     },
     {
@@ -403,11 +423,11 @@
         "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
         "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
         "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
-        "viking://user/admin/memories/topics/openviking/context-notes.md",
-        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 386,
+      "returnedFactCount": 308,
       "expectedTopicReturned": false
     },
     {
@@ -421,14 +441,14 @@
         }
       ],
       "returnedTopicUris": [
-        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/openvikingdata-directory-cleanup.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
         "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
         "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 154,
+      "returnedFactCount": 174,
       "expectedTopicReturned": false
     },
     {
@@ -488,10 +508,10 @@
         "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
         "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
         "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
-        "viking://user/admin/memories/topics/openviking/context-notes.md"
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
       ],
       "returnedTopicCount": 5,
-      "returnedFactCount": 433,
+      "returnedFactCount": 333,
       "expectedTopicReturned": false
     }
   ]

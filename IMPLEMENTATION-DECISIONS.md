@@ -288,4 +288,29 @@
 - 诊断：对 top5 的 23 个 `retrieval_miss` 运行 `eval/diagnose-retrieval.mjs`，结果 `eval/results/retrieval-miss-diagnosis-top5.json`：23/23 是期望事实所在 topic 未进入 top5，0 个 topic 已返回但解析失败，0 个空检索。损失在 topic 召回/排序层，不是 `read_content` 或解析器；调低选择阈值无法找回。
 - 等价检查：`eval/diagnose-retrieval-equivalence.mjs` 对同一 23 条重放 `find`，按规范化陈述相等/包含/bigram Jaccard≥0.8 检查返回候选：0/23 有等价事实，说明是真 miss；同时 20/23 出现 nativeId 相同但内容不同的候选，再次证明 F 号跨 topic 不唯一，不能用 nativeId 当全局身份。
 - 证据：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`；`eval/results/retrieval-miss-diagnosis-top5.json`；`docs/evaluation-report.md` §2.3。限制：真实只读 find + 机器/assistant 标签；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定；不是 Task Success。
-- **状态**：implemented；默认 5；生产 active 仍被 shadow-window 与 coverage-mode 阻塞，本决策不改变 activeCandidate。
+- **状态**：implemented；默认 5；生产 active 仍被 shadow-window 与 coverage-mode 阻塞，本决策不改变 activeCandidate。D-025 之后的 grounding 复跑数字见 D-025；本节的 0.4390/0.9474 保留为修复前基线。
+
+## D-025 显式属性、否定句与长属性名的 grounding 修复（2026-11-28）
+
+- 背景：D-024 的 top14 端到端复跑出现 3 个 false injection，逐个定位后都不是检索问题，而是 grounding 把"包含实体和相关词"误判成"回答了缺口"：
+  1. REV-001 问"Agent 的操作步骤是什么？"，选中 F5e7d89b762（F221）：事实原文是"…但无操作步骤"。`stepSupport` 只匹配"操作步骤"，没有识别前面的"无"。
+  2. V2-N067 问"配置项 turn 的 pending_token_threshold 应设为多少？"，选中 F702b6d831c（turn=1 的会话接管事实）。`QUESTION_ATTR` 只允许 20 字符，长属性名被截断成空数组，`parameterSupport` 退化为"实体 + 任意数字绑定"。
+  3. V2-N068 问"配置项 Agent 的 commitTokenThreshold 应设为多少？"，选中 F3879c7b6f8（F006 的版本事实）。parameter grounding 失败后，necessity 的 RELATED 回退尝试 version，因为事实同时含 Agent 与 v4.1 而放行。
+- 修复：
+  1. `core/select/grounding.mjs` 的 `QUESTION_ATTR` 扩到 40 字符，允许"应设/应该/需要/必须/设为/取/设/为/是"等模态后缀；新增 `cleanAttribute` 去掉"应降到/调低/提高/改为"等动词及"到/为/成"。
+  2. 新增 `NEGATED_GAP` 与 `negatedGap(text,type)`，覆盖 step/version/parameter/condition/failure_cause/counterexample/definition；每个 Support 先跳过否定子句，避免"无操作步骤/未说明版本/无取值"被当成满足。
+  3. `core/select/necessity.mjs` 在 exact 之后计算 `explicitAttribute`（过滤"取值或限制/取值/限制/参数/多少/版本/操作步骤/步骤/流程"等泛化词）；有显式命名属性时，RELATED 回退只允许同一 gap 家族，禁止用 version 事实回答命名 parameter。
+- 回归：`test/unit/grounding.test.mjs` 从 18 增到 21，新增长属性提取、否定步骤、不同命名属性、命名参数默认值、模态"应降到"、显式值、version 事实不得回答命名 parameter。
+- 结果（全部真实 OpenViking 0.5.3 `find` + `read_content`，100 任务，buildQuery）：
+  - v2 oracle：decision 1.00 / expected-fact 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens；grounding 修复未损失 oracle 1.00。
+  - top3：recall 0.3171，decision 0.73，expected 0.67，precision 1.00，1,526 tokens。
+  - top5：recall 0.4146，decision 0.76，expected 0.70，precision 1.00，1,899 tokens；24 retrieval_miss、6 partial_selection、0 false_injection。
+  - top8：recall 0.6829，decision 0.89，expected 0.81，precision 1.00，3,416 tokens；13 miss、6 partial。
+  - top14：recall 0.9024，decision 0.96，expected 0.88，precision 1.00，4,453 tokens；4 miss、8 partial、0 false_injection。
+- 裁决：
+  1. 不放宽 `minRelevance` / `scoreThreshold` 追 recall；修复的是 grounding 语义，不是阈值。
+  2. 四个档位 precision 均为 1.00 后，默认 5 不再是"精度优先"，而是传输成本/候选规模折中；8/14 更准但成本更高，是否上调默认未裁决，本决策不改 `retrieval.maxTopics=5`。
+  3. 仍不把端到端分数当 Task Success；top5 recall 0.4146 的损失在 topic 召回/排序层（24/24 miss 的期望 topic 未进入前五），不是选择器误注入。
+- 证据：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`；top3 SHA256 `e51d91e68b1a0bb6f393f132b5e453cc47f063557bb1ccfef0f86d517b87ab48`，top5 `f98f59e98abda1dff7536c39e6fa67a98d86cac00d2d0fac82b5f7078401a311`，top8 `15e17eebe8fcf08903df04eac614dc26dad1c8beac496f5824c89255c9783112`，top14 `f63c703bdfca5c3440406edf3919d992883087d6e0435f211c27383b4ead3069`；诊断 `eval/results/retrieval-miss-diagnosis-top5.json`（24/24 topic miss）、`eval/results/retrieval-equivalence-top5.json`（0/24 等价、21/24 nativeId 冲突）；测试 `docs/evidence/tests-full-20261128ak.txt`（标准 163 tests / 159 pass / 4 skipped）、`tests-full-20261128al.txt`（含 live 163/163）。
+- 限制：检索排序有轻微非确定性（top5 recall 曾在两次运行间 0.4390→0.4146），报告同时保留两次数字；40 条 curated 仍非人审，`realTraceTasks=0`；本决策不改变 activeCandidate。
+- **状态**：implemented；默认 5；生产 active 仍被 shadow-window 与 coverage-mode 阻塞。

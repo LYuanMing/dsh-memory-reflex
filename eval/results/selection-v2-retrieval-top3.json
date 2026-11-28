@@ -10,7 +10,7 @@
       "readContent": true,
       "queryMode": "build",
       "avgTopics": 2.99,
-      "avgCandidates": 250.64,
+      "avgCandidates": 252.01,
       "emptyRetrievals": 0,
       "errors": 0
     },
@@ -18,51 +18,22 @@
     "tasks": 100,
     "positives": 41,
     "negatives": 59,
-    "decisionAccuracy": 0.72,
-    "expectedFactAccuracy": 0.66,
-    "injectionPrecision": 0.9333,
-    "abstainAccuracy": 0.9831,
-    "injectedTokens": 1714,
+    "decisionAccuracy": 0.73,
+    "expectedFactAccuracy": 0.67,
+    "injectionPrecision": 1,
+    "abstainAccuracy": 1,
+    "injectedTokens": 1526,
     "failureKinds": {
-      "false_injection": 1,
       "retrieval_miss": 28,
       "partial_selection": 5
     },
     "outcomes": {
-      "false_injection": 1,
-      "correct_abstention": 58,
+      "correct_abstention": 59,
       "retrieval_miss": 28,
       "correct_injection": 8,
       "partial_selection": 5
     },
     "failures": [
-      {
-        "id": "REV-001",
-        "labelSource": "human-review-2026-11-28",
-        "expectedDecision": "abstain",
-        "expectedFacts": [],
-        "decided": "inject",
-        "selected": [
-          "F5e7d89b762"
-        ],
-        "decisionOk": false,
-        "factOk": false,
-        "expectedInCandidates": true,
-        "failureKind": "false_injection",
-        "outcome": "false_injection",
-        "topics": 3,
-        "topicUris": [
-          "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
-          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
-          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
-        ],
-        "topicFacts": 288,
-        "candidates": 288,
-        "tokens": 188,
-        "reason": null,
-        "error": null,
-        "elapsedMs": 218
-      },
       {
         "id": "REV-005",
         "labelSource": "human-review-2026-11-28",
@@ -110,12 +81,12 @@
           "viking://user/admin/memories/topics/openviking/context-notes.md",
           "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
         ],
-        "topicFacts": 196,
-        "candidates": 196,
+        "topicFacts": 216,
+        "candidates": 216,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 96
+        "elapsedMs": 75
       },
       {
         "id": "V2-P022",
@@ -142,7 +113,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 83
+        "elapsedMs": 85
       },
       {
         "id": "V2-P023",
@@ -169,7 +140,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 83
+        "elapsedMs": 86
       },
       {
         "id": "V2-P024",
@@ -196,7 +167,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 85
+        "elapsedMs": 86
       },
       {
         "id": "V2-P025",
@@ -218,12 +189,12 @@
           "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
           "viking://user/admin/memories/topics/openviking/context-notes.md"
         ],
-        "topicFacts": 196,
-        "candidates": 196,
+        "topicFacts": 216,
+        "candidates": 216,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 82
+        "elapsedMs": 80
       },
       {
         "id": "V2-P026",
@@ -245,12 +216,12 @@
           "viking://user/admin/memories/topics/openviking/context-notes.md",
           "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
         ],
-        "topicFacts": 275,
-        "candidates": 275,
+        "topicFacts": 295,
+        "candidates": 295,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 86
+        "elapsedMs": 85
       },
       {
         "id": "V2-P027",
@@ -277,7 +248,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 86
+        "elapsedMs": 80
       },
       {
         "id": "V2-P028",
@@ -306,7 +277,7 @@
         "tokens": 74,
         "reason": null,
         "error": null,
-        "elapsedMs": 87
+        "elapsedMs": 85
       },
       {
         "id": "V2-P029",
@@ -326,14 +297,14 @@
         "topicUris": [
           "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
           "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
-          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+          "viking://user/admin/memories/topics/openviking/.overview.md"
         ],
-        "topicFacts": 190,
-        "candidates": 190,
+        "topicFacts": 171,
+        "candidates": 171,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 85
+        "elapsedMs": 81
       },
       {
         "id": "V2-P032",
@@ -355,12 +326,12 @@
           "viking://user/admin/memories/topics/openviking/context-notes.md",
           "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
         ],
-        "topicFacts": 222,
-        "candidates": 222,
+        "topicFacts": 242,
+        "candidates": 242,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 81
+        "elapsedMs": 80
       },
       {
         "id": "V2-P033",
@@ -390,7 +361,7 @@
         "tokens": 220,
         "reason": null,
         "error": null,
-        "elapsedMs": 75
+        "elapsedMs": 72
       },
       {
         "id": "V2-P034",
@@ -417,7 +388,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 80
+        "elapsedMs": 78
       },
       {
         "id": "V2-P035",
@@ -446,7 +417,7 @@
         "tokens": 51,
         "reason": null,
         "error": null,
-        "elapsedMs": 93
+        "elapsedMs": 87
       },
       {
         "id": "V2-P036",
@@ -475,7 +446,7 @@
         "tokens": 62,
         "reason": null,
         "error": null,
-        "elapsedMs": 91
+        "elapsedMs": 86
       },
       {
         "id": "V2-P037",
@@ -495,14 +466,14 @@
         "topicUris": [
           "viking://user/admin/memories/topics/openviking/context-notes.md",
           "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
-          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
         ],
-        "topicFacts": 305,
-        "candidates": 305,
+        "topicFacts": 245,
+        "candidates": 245,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 94
+        "elapsedMs": 92
       },
       {
         "id": "V2-P038",
@@ -524,12 +495,12 @@
           "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
           "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
         ],
-        "topicFacts": 257,
-        "candidates": 257,
+        "topicFacts": 277,
+        "candidates": 277,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 87
+        "elapsedMs": 93
       },
       {
         "id": "V2-P039",
@@ -556,7 +527,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 90
+        "elapsedMs": 85
       },
       {
         "id": "V2-P040",
@@ -578,12 +549,12 @@
           "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
           "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
         ],
-        "topicFacts": 275,
-        "candidates": 275,
+        "topicFacts": 295,
+        "candidates": 295,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 86
+        "elapsedMs": 89
       },
       {
         "id": "V2-P041",
@@ -632,12 +603,12 @@
           "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
           "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
         ],
-        "topicFacts": 257,
-        "candidates": 257,
+        "topicFacts": 277,
+        "candidates": 277,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 88
+        "elapsedMs": 89
       },
       {
         "id": "V2-P045",
@@ -664,7 +635,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 86
+        "elapsedMs": 74
       },
       {
         "id": "V2-P046",
@@ -722,7 +693,7 @@
         "tokens": 51,
         "reason": null,
         "error": null,
-        "elapsedMs": 85
+        "elapsedMs": 90
       },
       {
         "id": "V2-P050",
@@ -749,7 +720,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 90
+        "elapsedMs": 87
       },
       {
         "id": "V2-P051",
@@ -775,7 +746,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 77
+        "elapsedMs": 72
       },
       {
         "id": "V2-P052",
@@ -802,7 +773,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 81
+        "elapsedMs": 80
       },
       {
         "id": "V2-P053",
@@ -824,12 +795,12 @@
           "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
           "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
         ],
-        "topicFacts": 76,
-        "candidates": 76,
+        "topicFacts": 96,
+        "candidates": 96,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 75
+        "elapsedMs": 74
       },
       {
         "id": "V2-P054",
@@ -856,7 +827,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 76
+        "elapsedMs": 69
       },
       {
         "id": "V2-P056",
@@ -874,16 +845,16 @@
         "outcome": "retrieval_miss",
         "topics": 3,
         "topicUris": [
-          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
           "viking://user/admin/memories/topics/openviking/openvikingdata-directory-cleanup.md",
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
           "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
         ],
-        "topicFacts": 78,
-        "candidates": 78,
+        "topicFacts": 98,
+        "candidates": 98,
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 73
+        "elapsedMs": 69
       },
       {
         "id": "V2-P057",
@@ -910,7 +881,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 83
+        "elapsedMs": 84
       },
       {
         "id": "V2-P058",
@@ -937,7 +908,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 79
+        "elapsedMs": 76
       },
       {
         "id": "V2-P060",
@@ -964,7 +935,7 @@
         "tokens": 0,
         "reason": "gap_not_covered",
         "error": null,
-        "elapsedMs": 77
+        "elapsedMs": 78
       }
     ]
   },
@@ -974,15 +945,13 @@
       "labelSource": "human-review-2026-11-28",
       "expectedDecision": "abstain",
       "expectedFacts": [],
-      "decided": "inject",
-      "selected": [
-        "F5e7d89b762"
-      ],
-      "decisionOk": false,
-      "factOk": false,
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
       "expectedInCandidates": true,
-      "failureKind": "false_injection",
-      "outcome": "false_injection",
+      "failureKind": null,
+      "outcome": "correct_abstention",
       "topics": 3,
       "topicUris": [
         "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
@@ -991,10 +960,10 @@
       ],
       "topicFacts": 288,
       "candidates": 288,
-      "tokens": 188,
-      "reason": null,
+      "tokens": 0,
+      "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 218
+      "elapsedMs": 127
     },
     {
       "id": "REV-002",
@@ -1019,7 +988,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 88
+      "elapsedMs": 86
     },
     {
       "id": "REV-003",
@@ -1069,7 +1038,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 84
+      "elapsedMs": 81
     },
     {
       "id": "REV-005",
@@ -1121,7 +1090,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 80
+      "elapsedMs": 77
     },
     {
       "id": "REV-007",
@@ -1141,12 +1110,12 @@
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/context-notes.md"
       ],
-      "topicFacts": 222,
-      "candidates": 222,
+      "topicFacts": 242,
+      "candidates": 242,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 80
+      "elapsedMs": 78
     },
     {
       "id": "REV-008",
@@ -1171,7 +1140,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 78
+      "elapsedMs": 75
     },
     {
       "id": "REV-009",
@@ -1191,8 +1160,8 @@
         "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
         "viking://user/admin/memories/topics/openviking/context-notes.md"
       ],
-      "topicFacts": 225,
-      "candidates": 225,
+      "topicFacts": 245,
+      "candidates": 245,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
@@ -1221,7 +1190,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 72
+      "elapsedMs": 74
     },
     {
       "id": "REV-011",
@@ -1246,7 +1215,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 81
+      "elapsedMs": 79
     },
     {
       "id": "REV-012",
@@ -1262,16 +1231,16 @@
       "outcome": "correct_abstention",
       "topics": 3,
       "topicUris": [
+        "viking://user/admin/memories/topics/openviking/usage-guide.md",
         "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
-        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
-        "viking://user/admin/memories/topics/openviking/context-notes.md"
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
       ],
-      "topicFacts": 195,
-      "candidates": 195,
+      "topicFacts": 71,
+      "candidates": 71,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 77
+      "elapsedMs": 69
     },
     {
       "id": "REV-013",
@@ -1291,12 +1260,12 @@
         "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
         "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
       ],
-      "topicFacts": 91,
-      "candidates": 91,
+      "topicFacts": 111,
+      "candidates": 111,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 73
+      "elapsedMs": 79
     },
     {
       "id": "REV-014",
@@ -1321,7 +1290,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 89
+      "elapsedMs": 70
     },
     {
       "id": "REV-015",
@@ -1346,7 +1315,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 88
+      "elapsedMs": 82
     },
     {
       "id": "REV-016",
@@ -1371,7 +1340,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 96
+      "elapsedMs": 94
     },
     {
       "id": "REV-017",
@@ -1396,7 +1365,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 86
+      "elapsedMs": 79
     },
     {
       "id": "REV-018",
@@ -1421,7 +1390,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 81
+      "elapsedMs": 79
     },
     {
       "id": "REV-019",
@@ -1446,7 +1415,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 82
+      "elapsedMs": 76
     },
     {
       "id": "REV-020",
@@ -1471,7 +1440,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 82
+      "elapsedMs": 80
     },
     {
       "id": "V2-P021",
@@ -1493,12 +1462,12 @@
         "viking://user/admin/memories/topics/openviking/context-notes.md",
         "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
       ],
-      "topicFacts": 196,
-      "candidates": 196,
+      "topicFacts": 216,
+      "candidates": 216,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 96
+      "elapsedMs": 75
     },
     {
       "id": "V2-P022",
@@ -1525,7 +1494,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 83
+      "elapsedMs": 85
     },
     {
       "id": "V2-P023",
@@ -1552,7 +1521,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 83
+      "elapsedMs": 86
     },
     {
       "id": "V2-P024",
@@ -1579,7 +1548,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 85
+      "elapsedMs": 86
     },
     {
       "id": "V2-P025",
@@ -1601,12 +1570,12 @@
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/context-notes.md"
       ],
-      "topicFacts": 196,
-      "candidates": 196,
+      "topicFacts": 216,
+      "candidates": 216,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 82
+      "elapsedMs": 80
     },
     {
       "id": "V2-P026",
@@ -1628,12 +1597,12 @@
         "viking://user/admin/memories/topics/openviking/context-notes.md",
         "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
       ],
-      "topicFacts": 275,
-      "candidates": 275,
+      "topicFacts": 295,
+      "candidates": 295,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 86
+      "elapsedMs": 85
     },
     {
       "id": "V2-P027",
@@ -1660,7 +1629,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 86
+      "elapsedMs": 80
     },
     {
       "id": "V2-P028",
@@ -1689,7 +1658,7 @@
       "tokens": 74,
       "reason": null,
       "error": null,
-      "elapsedMs": 87
+      "elapsedMs": 85
     },
     {
       "id": "V2-P029",
@@ -1709,14 +1678,14 @@
       "topicUris": [
         "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
         "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
-        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+        "viking://user/admin/memories/topics/openviking/.overview.md"
       ],
-      "topicFacts": 190,
-      "candidates": 190,
+      "topicFacts": 171,
+      "candidates": 171,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 85
+      "elapsedMs": 81
     },
     {
       "id": "V2-P030",
@@ -1740,12 +1709,12 @@
         "viking://user/admin/memories/topics/openviking/context-notes.md",
         "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
       ],
-      "topicFacts": 196,
-      "candidates": 196,
+      "topicFacts": 216,
+      "candidates": 216,
       "tokens": 129,
       "reason": null,
       "error": null,
-      "elapsedMs": 81
+      "elapsedMs": 78
     },
     {
       "id": "V2-P031",
@@ -1769,8 +1738,8 @@
         "viking://user/admin/memories/topics/openviking/context-notes.md",
         "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
       ],
-      "topicFacts": 196,
-      "candidates": 196,
+      "topicFacts": 216,
+      "candidates": 216,
       "tokens": 129,
       "reason": null,
       "error": null,
@@ -1796,12 +1765,12 @@
         "viking://user/admin/memories/topics/openviking/context-notes.md",
         "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
       ],
-      "topicFacts": 222,
-      "candidates": 222,
+      "topicFacts": 242,
+      "candidates": 242,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 81
+      "elapsedMs": 80
     },
     {
       "id": "V2-P033",
@@ -1831,7 +1800,7 @@
       "tokens": 220,
       "reason": null,
       "error": null,
-      "elapsedMs": 75
+      "elapsedMs": 72
     },
     {
       "id": "V2-P034",
@@ -1858,7 +1827,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 80
+      "elapsedMs": 78
     },
     {
       "id": "V2-P035",
@@ -1887,7 +1856,7 @@
       "tokens": 51,
       "reason": null,
       "error": null,
-      "elapsedMs": 93
+      "elapsedMs": 87
     },
     {
       "id": "V2-P036",
@@ -1916,7 +1885,7 @@
       "tokens": 62,
       "reason": null,
       "error": null,
-      "elapsedMs": 91
+      "elapsedMs": 86
     },
     {
       "id": "V2-P037",
@@ -1936,14 +1905,14 @@
       "topicUris": [
         "viking://user/admin/memories/topics/openviking/context-notes.md",
         "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
-        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
       ],
-      "topicFacts": 305,
-      "candidates": 305,
+      "topicFacts": 245,
+      "candidates": 245,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 94
+      "elapsedMs": 92
     },
     {
       "id": "V2-P038",
@@ -1965,12 +1934,12 @@
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
       ],
-      "topicFacts": 257,
-      "candidates": 257,
+      "topicFacts": 277,
+      "candidates": 277,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 87
+      "elapsedMs": 93
     },
     {
       "id": "V2-P039",
@@ -1997,7 +1966,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 90
+      "elapsedMs": 85
     },
     {
       "id": "V2-P040",
@@ -2019,12 +1988,12 @@
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
       ],
-      "topicFacts": 275,
-      "candidates": 275,
+      "topicFacts": 295,
+      "candidates": 295,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 86
+      "elapsedMs": 89
     },
     {
       "id": "V2-P041",
@@ -2073,12 +2042,12 @@
         "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
       ],
-      "topicFacts": 257,
-      "candidates": 257,
+      "topicFacts": 277,
+      "candidates": 277,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 88
+      "elapsedMs": 89
     },
     {
       "id": "V2-P043",
@@ -2102,12 +2071,12 @@
         "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
       ],
-      "topicFacts": 257,
-      "candidates": 257,
+      "topicFacts": 277,
+      "candidates": 277,
       "tokens": 87,
       "reason": null,
       "error": null,
-      "elapsedMs": 88
+      "elapsedMs": 91
     },
     {
       "id": "V2-P044",
@@ -2136,7 +2105,7 @@
       "tokens": 50,
       "reason": null,
       "error": null,
-      "elapsedMs": 87
+      "elapsedMs": 84
     },
     {
       "id": "V2-P045",
@@ -2163,7 +2132,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 86
+      "elapsedMs": 74
     },
     {
       "id": "V2-P046",
@@ -2221,7 +2190,7 @@
       "tokens": 51,
       "reason": null,
       "error": null,
-      "elapsedMs": 85
+      "elapsedMs": 90
     },
     {
       "id": "V2-P048",
@@ -2250,7 +2219,7 @@
       "tokens": 277,
       "reason": null,
       "error": null,
-      "elapsedMs": 92
+      "elapsedMs": 93
     },
     {
       "id": "V2-P049",
@@ -2274,8 +2243,8 @@
         "viking://user/admin/memories/topics/openviking/context-notes.md",
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
       ],
-      "topicFacts": 256,
-      "candidates": 256,
+      "topicFacts": 276,
+      "candidates": 276,
       "tokens": 71,
       "reason": null,
       "error": null,
@@ -2306,7 +2275,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 90
+      "elapsedMs": 87
     },
     {
       "id": "V2-P051",
@@ -2332,7 +2301,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 77
+      "elapsedMs": 72
     },
     {
       "id": "V2-P052",
@@ -2359,7 +2328,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 81
+      "elapsedMs": 80
     },
     {
       "id": "V2-P053",
@@ -2381,12 +2350,12 @@
         "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
       ],
-      "topicFacts": 76,
-      "candidates": 76,
+      "topicFacts": 96,
+      "candidates": 96,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 75
+      "elapsedMs": 74
     },
     {
       "id": "V2-P054",
@@ -2413,7 +2382,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 76
+      "elapsedMs": 69
     },
     {
       "id": "V2-P055",
@@ -2437,12 +2406,12 @@
         "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
         "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
       ],
-      "topicFacts": 286,
-      "candidates": 286,
+      "topicFacts": 306,
+      "candidates": 306,
       "tokens": 162,
       "reason": null,
       "error": null,
-      "elapsedMs": 96
+      "elapsedMs": 97
     },
     {
       "id": "V2-P056",
@@ -2460,16 +2429,16 @@
       "outcome": "retrieval_miss",
       "topics": 3,
       "topicUris": [
-        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/openvikingdata-directory-cleanup.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
         "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
       ],
-      "topicFacts": 78,
-      "candidates": 78,
+      "topicFacts": 98,
+      "candidates": 98,
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 73
+      "elapsedMs": 69
     },
     {
       "id": "V2-P057",
@@ -2496,7 +2465,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 83
+      "elapsedMs": 84
     },
     {
       "id": "V2-P058",
@@ -2523,7 +2492,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 79
+      "elapsedMs": 76
     },
     {
       "id": "V2-P059",
@@ -2552,7 +2521,7 @@
       "tokens": 76,
       "reason": null,
       "error": null,
-      "elapsedMs": 82
+      "elapsedMs": 76
     },
     {
       "id": "V2-P060",
@@ -2579,7 +2548,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 77
+      "elapsedMs": 78
     },
     {
       "id": "V2-N061",
@@ -2604,7 +2573,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 73
+      "elapsedMs": 72
     },
     {
       "id": "V2-N062",
@@ -2629,7 +2598,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 86
+      "elapsedMs": 82
     },
     {
       "id": "V2-N063",
@@ -2679,7 +2648,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 102
+      "elapsedMs": 95
     },
     {
       "id": "V2-N065",
@@ -2704,7 +2673,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 88
+      "elapsedMs": 81
     },
     {
       "id": "V2-N066",
@@ -2729,7 +2698,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 86
+      "elapsedMs": 81
     },
     {
       "id": "V2-N067",
@@ -2754,7 +2723,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 91
+      "elapsedMs": 82
     },
     {
       "id": "V2-N068",
@@ -2804,7 +2773,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 88
+      "elapsedMs": 82
     },
     {
       "id": "V2-N070",
@@ -2829,7 +2798,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 80
+      "elapsedMs": 79
     },
     {
       "id": "V2-N071",
@@ -2854,7 +2823,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 83
+      "elapsedMs": 85
     },
     {
       "id": "V2-N072",
@@ -2904,7 +2873,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 81
+      "elapsedMs": 90
     },
     {
       "id": "V2-N074",
@@ -2929,7 +2898,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 79
+      "elapsedMs": 80
     },
     {
       "id": "V2-N075",
@@ -2954,7 +2923,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 84
+      "elapsedMs": 82
     },
     {
       "id": "V2-N076",
@@ -2979,7 +2948,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 84
+      "elapsedMs": 75
     },
     {
       "id": "V2-N077",
@@ -3004,7 +2973,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 90
+      "elapsedMs": 83
     },
     {
       "id": "V2-N078",
@@ -3029,7 +2998,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 86
+      "elapsedMs": 83
     },
     {
       "id": "V2-N079",
@@ -3054,7 +3023,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 83
+      "elapsedMs": 80
     },
     {
       "id": "V2-N080",
@@ -3079,7 +3048,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 90
+      "elapsedMs": 84
     },
     {
       "id": "V2-N081",
@@ -3104,7 +3073,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 89
+      "elapsedMs": 88
     },
     {
       "id": "V2-N082",
@@ -3129,7 +3098,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 95
+      "elapsedMs": 91
     },
     {
       "id": "V2-N083",
@@ -3154,7 +3123,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 93
+      "elapsedMs": 87
     },
     {
       "id": "V2-N084",
@@ -3179,7 +3148,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 95
+      "elapsedMs": 88
     },
     {
       "id": "V2-N085",
@@ -3204,7 +3173,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 98
+      "elapsedMs": 92
     },
     {
       "id": "V2-N086",
@@ -3229,7 +3198,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 94
+      "elapsedMs": 92
     },
     {
       "id": "V2-N087",
@@ -3254,7 +3223,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 93
+      "elapsedMs": 98
     },
     {
       "id": "V2-N088",
@@ -3279,7 +3248,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 90
+      "elapsedMs": 84
     },
     {
       "id": "V2-N089",
@@ -3304,7 +3273,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 91
+      "elapsedMs": 84
     },
     {
       "id": "V2-N090",
@@ -3329,7 +3298,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 96
+      "elapsedMs": 92
     },
     {
       "id": "V2-N091",
@@ -3354,7 +3323,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 94
+      "elapsedMs": 91
     },
     {
       "id": "V2-N092",
@@ -3379,7 +3348,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 93
+      "elapsedMs": 84
     },
     {
       "id": "V2-N093",
@@ -3404,7 +3373,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 91
+      "elapsedMs": 82
     },
     {
       "id": "V2-N094",
@@ -3429,7 +3398,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 93
+      "elapsedMs": 87
     },
     {
       "id": "V2-N095",
@@ -3454,7 +3423,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 92
+      "elapsedMs": 94
     },
     {
       "id": "V2-N096",
@@ -3479,7 +3448,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 96
+      "elapsedMs": 92
     },
     {
       "id": "V2-N097",
@@ -3504,7 +3473,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 95
+      "elapsedMs": 88
     },
     {
       "id": "V2-N098",
@@ -3529,7 +3498,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 93
+      "elapsedMs": 92
     },
     {
       "id": "V2-N099",
@@ -3554,7 +3523,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 99
+      "elapsedMs": 93
     },
     {
       "id": "V2-N100",
@@ -3579,7 +3548,7 @@
       "tokens": 0,
       "reason": "gap_not_covered",
       "error": null,
-      "elapsedMs": 96
+      "elapsedMs": 95
     }
   ]
 }
