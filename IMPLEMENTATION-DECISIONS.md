@@ -285,5 +285,6 @@
   1. v2 的 1.00 只能标为 **oracle-candidate selection score**，不能标为端到端或 Task Success。
   2. 默认 `retrieval.maxTopics` 从 3 改为 5，对齐 v3.1 §7.3 的 `limit: 5` 请求上限；8/14 只作诊断，不改为默认，也不做"一次请求 20 个话题再本地筛"（§7.4）。
   3. 不调整 `minRelevance`/`scoreThreshold` 来追 recall：5-topic 下 precision 仍 0.9474，主要损失是 23 个 `retrieval_miss`，属于检索层而非选择层。
-- 证据：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`；`docs/evaluation-report.md` §2.3。限制：真实只读 find + 机器/assistant 标签；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定；不是 Task Success。
+- 诊断：对 top5 的 23 个 `retrieval_miss` 运行 `eval/diagnose-retrieval.mjs`，结果 `eval/results/retrieval-miss-diagnosis-top5.json`：23/23 是期望事实所在 topic 未进入 top5，0 个 topic 已返回但解析失败，0 个空检索。损失在 topic 召回/排序层，不是 `read_content` 或解析器；调低选择阈值无法找回。
+- 证据：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`；`eval/results/retrieval-miss-diagnosis-top5.json`；`docs/evaluation-report.md` §2.3。限制：真实只读 find + 机器/assistant 标签；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定；不是 Task Success。
 - **状态**：implemented；默认 5；生产 active 仍被 shadow-window 与 coverage-mode 阻塞，本决策不改变 activeCandidate。

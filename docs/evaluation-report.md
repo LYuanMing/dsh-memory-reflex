@@ -112,6 +112,8 @@ $env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-eval.mjs
 
 文件：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`。失败结构（top5）：23 个 `retrieval_miss`、6 个 `partial_selection`、1 个 `false_injection`；top14 仍有 4 个 retrieval_miss、8 个 partial_selection、3 个 false_injection。
 
+对 23 个 top5 `retrieval_miss` 的诊断（`eval/diagnose-retrieval.mjs` → `eval/results/retrieval-miss-diagnosis-top5.json`）：**23/23 是期望事实所在的 topic 没有进入 top5**，0 个是“topic 已返回但正文解析失败”，0 个是空检索。也就是说，损失发生在 topic 召回/排序层，不是 `read_content` 或事实解析器；继续调低选择阈值不会找回这些事实。
+
 解释：
 
 - **v2 的 1.00 是 oracle-candidate 选择分数，不是端到端分数。** 真实 5-topic `find` 只把 41 个正例中的 18 个期望事实带进候选池（recall 0.439），因此端到端 expected-fact 降至 0.70；选择器本身仍保持 0.9474 注入精确率，说明主要损失在检索层，不是"多注入"。

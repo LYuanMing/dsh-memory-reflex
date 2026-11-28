@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "kind": "retrieval-miss-diagnosis-v1",
+  "result": "eval\\results\\selection-v2-retrieval-top5.json",
+  "tasks": 100,
+  "positives": 41,
+  "misses": 23,
+  "sameTopic": 0,
+  "otherTopic": 23,
+  "noTopic": 0,
+  "parseZero": 0,
+  "conclusion": "all misses are topic-ranking misses: the expected fact's source topic was not in the returned set; none are read/parse failures",
+  "rows": [
+    {
+      "id": "REV-005",
+      "question": "MVP 对应哪个版本？",
+      "expected": [
+        {
+          "id": "Fa1e08f1684",
+          "nativeId": "F078",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 377,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P021",
+      "question": "调整 recall 候选数量时，topK 应设为多少？",
+      "expected": [
+        {
+          "id": "F5509240b09",
+          "nativeId": "F010",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 377,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P022",
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "expected": [
+        {
+          "id": "F5509240b09",
+          "nativeId": "F010",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 441,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P023",
+      "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+      "expected": [
+        {
+          "id": "F5509240b09",
+          "nativeId": "F010",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 409,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P025",
+      "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+      "expected": [
+        {
+          "id": "F5509240b09",
+          "nativeId": "F010",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 301,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P026",
+      "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+      "expected": [
+        {
+          "id": "F5509240b09",
+          "nativeId": "F010",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 438,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P027",
+      "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+      "expected": [
+        {
+          "id": "F5509240b09",
+          "nativeId": "F010",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 380,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P029",
+      "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+      "expected": [
+        {
+          "id": "F8bf8b47c85",
+          "nativeId": "F012",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 393,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P032",
+      "question": "recall 最多使用多少 token（recallMaxTokens）？",
+      "expected": [
+        {
+          "id": "F54971e3e0d",
+          "nativeId": "F020",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 438,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P034",
+      "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+      "expected": [
+        {
+          "id": "F3e8b92eae4",
+          "nativeId": "F016",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 393,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P037",
+      "question": "自动提交前 pending_token_threshold 应设为多少？",
+      "expected": [
+        {
+          "id": "F2c7ecf76dd",
+          "nativeId": "F009",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 441,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P038",
+      "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+      "expected": [
+        {
+          "id": "F2c7ecf76dd",
+          "nativeId": "F009",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 330,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P039",
+      "question": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+      "expected": [
+        {
+          "id": "F2c7ecf76dd",
+          "nativeId": "F009",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 392,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P040",
+      "question": "自动提交后 keep_recent_count 保留多少条消息？",
+      "expected": [
+        {
+          "id": "F2c7ecf76dd",
+          "nativeId": "F009",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 412,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P041",
+      "question": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+      "expected": [
+        {
+          "id": "F2c7ecf76dd",
+          "nativeId": "F009",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 460,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P042",
+      "question": "commitTokenThreshold 应设为多少 token？",
+      "expected": [
+        {
+          "id": "F8bdf5badf8",
+          "nativeId": "F008",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 438,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P045",
+      "question": "相关性阈值最终定成了多少？",
+      "expected": [
+        {
+          "id": "F0293207646",
+          "nativeId": "F206",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 308,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P052",
+      "question": "fail-open 是什么？",
+      "expected": [
+        {
+          "id": "F4100beeec2",
+          "nativeId": "F165",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/cli-language-setting-bug.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 324,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P054",
+      "question": "在什么条件下事实才进入上下文？",
+      "expected": [
+        {
+          "id": "F992f6d26e6",
+          "nativeId": "F088",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 386,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P056",
+      "question": "在什么条件下关闭 Need？",
+      "expected": [
+        {
+          "id": "F06f053dd02",
+          "nativeId": "F177",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/openvikingdata-directory-cleanup.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 154,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P057",
+      "question": "MVP 版本划分是否仍然有效？",
+      "expected": [
+        {
+          "id": "Fa1e08f1684",
+          "nativeId": "F078",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 377,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P058",
+      "question": "记忆提取失败的原因是什么？",
+      "expected": [
+        {
+          "id": "F611c5a86b2",
+          "nativeId": "F076",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-dangling-links-cleanup.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 441,
+      "expectedTopicReturned": false
+    },
+    {
+      "id": "V2-P060",
+      "question": "重要反例能否因可信度低被排除？",
+      "expected": [
+        {
+          "id": "F34807ba0a6",
+          "nativeId": "F065",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        }
+      ],
+      "returnedTopicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "returnedTopicCount": 5,
+      "returnedFactCount": 433,
+      "expectedTopicReturned": false
+    }
+  ]
+}

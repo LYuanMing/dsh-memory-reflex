@@ -88,6 +88,7 @@ node eval/run-traces.mjs              # 与运行时观察比较（漂移，不�
 
 # 真实检索端到端（需本机 OpenViking 0.5.3；候选池不回填 expected fact）
 EVAL_MAX_TOPICS=5 node eval/run-retrieval-eval.mjs
+node eval/diagnose-retrieval.mjs    # 诊断 retrieval_miss 是 topic 排序还是解析
 
 # strict 覆盖诊断（默认 inferred；strict 会大量弃权，仅用于暴露标签问题）
 EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \

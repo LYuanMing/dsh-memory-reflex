@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "71ba6e18278402f7938b1107f52dce1e59b0a803b4d8c76c54d88e46f19cd5c0",
-      "bytes": 34439
+      "sha256": "5b6b534de2ce20c03377861cea1bb0bd836f04f96ba200b1c9a4321c7e6e4c63",
+      "bytes": 34849
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "d83f49af2dba426555018c6dd612469f78a52b4d7a6da5149258330193ca3740",
-      "bytes": 27034
+      "sha256": "0adfbb9b35e97f64a263a93fcbaf199462dd78469abfd1411e7e34c3e6105153",
+      "bytes": 27454
     }
   },
   "acceptance": {
@@ -376,7 +376,18 @@
               "resultSha256": "e493e61f1739af90b27c9ca823816c6d3c9d86e169fae22fa80c9d2ef3c5c96d"
             }
           ],
-          "note": "live read-only OpenViking find + read_content; expected facts are not seeded into the candidate pool; loss is mainly retrieval (18/41 recall at 5 topics) while selection precision stays 0.9474; 14 topics is a diagnostic upper bound, not the default"
+          "note": "live read-only OpenViking find + read_content; expected facts are not seeded into the candidate pool; loss is mainly retrieval (18/41 recall at 5 topics) while selection precision stays 0.9474; 14 topics is a diagnostic upper bound, not the default",
+          "diagnosis": {
+            "tool": "eval/diagnose-retrieval.mjs",
+            "result": "eval/results/retrieval-miss-diagnosis-top5.json",
+            "resultSha256": "eeacc46eeb34f10339201dbb25ea5e922b16bc138688d0f32587884431987aae",
+            "misses": 23,
+            "sameTopic": 0,
+            "otherTopic": 23,
+            "noTopic": 0,
+            "parseZero": 0,
+            "conclusion": "all 23 top5 retrieval misses are topic-ranking misses; the expected source topic was not returned; none are read/parse failures"
+          }
         }
       },
       "providerUsage": {
@@ -758,6 +769,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T07:46:57.447Z",
+  "updatedAt": "2026-11-28T07:55:10.084Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
