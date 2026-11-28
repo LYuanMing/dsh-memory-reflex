@@ -13,6 +13,10 @@ export const DEFAULT_CONFIG = Object.freeze({
     baseUrl: "http://127.0.0.1:1934",
     apiKeyEnv: "OPENVIKING_API_KEY",
     apiKey: "",
+    // Optional JSON file with {"api_key": "..."} (e.g. the official CLI's
+    // ~/.openviking/ovcli.conf). Used only when neither apiKey nor the env var
+    // provide one, so a profile can run without putting a secret in YAML.
+    credentialsFile: "",
     authScheme: "bearer", // bearer | x-api-key | both
     timeoutMs: 4000,
     searchPath: "/api/v1/search/search",

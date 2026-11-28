@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { RetrievalError } from "../errors.mjs";
 
 const pickText = (payload) => {
@@ -18,9 +21,23 @@ export class OpenVikingClient {
   get enabled() {
     return Boolean(this.config.openviking.baseUrl);
   }
+  credentialsFromFile() {
+    if (this._fileKey !== undefined) return this._fileKey;
+    this._fileKey = "";
+    const file = this.config.openviking.credentialsFile;
+    if (!file) return this._fileKey;
+    try {
+      const path = file.startsWith("~") ? join(homedir(), file.slice(1)) : file;
+      const parsed = JSON.parse(readFileSync(path, "utf8"));
+      this._fileKey = String(parsed?.api_key ?? parsed?.apiKey ?? "");
+    } catch {
+      this._fileKey = "";
+    }
+    return this._fileKey;
+  }
   headers() {
     const h = { "content-type": "application/json", accept: "application/json" };
-    const key = this.config.openviking.apiKey || (this.config.openviking.apiKeyEnv ? process.env[this.config.openviking.apiKeyEnv] : "") || "";
+    const key = this.config.openviking.apiKey || (this.config.openviking.apiKeyEnv ? process.env[this.config.openviking.apiKeyEnv] : "") || this.credentialsFromFile() || "";
     if (key) {
       if (this.config.openviking.authScheme === "x-api-key") h["x-api-key"] = key;
       else if (this.config.openviking.authScheme === "both") {
