@@ -326,3 +326,21 @@
 - 原因：D-041 回放显示 45 条用户消息中 19 条 delegated、5 条长 human，3 次注入中 2 次来自 160 字截断的长 brief；没有标签，先观测不改行为。
 - 桌面仍在跑旧代码，重启前不会写这些字段。
 - 弃权深度诊断：`node eval/diagnose-replay-breadth.mjs`（stride=2）→ `eval/results/workload-breadth.json`（SHA256 118a07b6b687182816b3376dc0993961766c7bc6cfcf25345bad1fa18ed78525）：36 条抽样中 34 条 top14 仍 `gap_not_covered`、2 条转为注入，候选池 2.46×；实体从 160 字问题重抽，不是原始实体，默认 `maxTopics=5` 不变（D-043）。
+
+
+## 34. m11422 修复前后同条件回放、Tier2 与标注模板（2026-11-29）
+
+- 目的：m11422 认可第 19 轮真实负载审计，要求针对性修复后做同条件对照，不混用不同提交版本的质量数据。这里只做机制级对照；必要性、漏召回、Task Success 仍未测。
+- 修复前：`git worktree add D:/OpenVikingData/_work/pre-repair 6be7933`，同 `EVAL_MAX_SESSIONS=28`、同 24 会话、同 scope、同 top5 重放。
+- 修复后：`EVAL_RESULT_NAME=workload-replay-v9 node eval/replay-workload.mjs`，参数相同。
+- 结果：pre 56 need / 0 注入（R2 17、R12 11、R7 10、R1 6、R3 11、R4 1）；post 29 need / 1 注入 52 tokens（R5 18、R13 5、R3 5、R1 1）；重复 rule+question 35→8；检索 p50/p95 123/166ms。
+- 唯一 post 注入：session `21e6abe9-8e49-401c-aaf5-4cc69762e10d`，R5 工具启动，事实 `F064`（OpenViking 0.5.3 原生自定义话题 Schema），52 tokens；没有人工标签证明必要。
+- 未测：必要性、漏召回、重复检索率、重复选择率、OTR、真实决策收益。回放是一次性 need→检索，不模拟 `post_execute_supplement`；不得用 need 数下降冒充漏检减少。
+- Tier2 隔离评估：`node eval/tier2-real-eval.mjs`，Ollama `qwen3.5:4b`，20 条 v2 任务；coverage tp8/tn10/fp0/fn2=0.90、gap 19/20=0.95、p50 4,189ms/p95 6,097ms；生产 cap 1,500ms，不能直接进同步路径；两个 false negative 是标签问题。`tier2.enabled=false` 不变。
+- 标注模板：`node eval/annotation/build-annotation-set.mjs` → `eval/annotation/real-workload-20261129.json`，59 行（29 准入 + 30 silent），隐藏检测器决策/候选/gate/选中事实，`labelSource=unannotated`；只有人填 `human_review` 才算人审。
+- 证据哈希：
+  - `eval/results/workload-replay-pre-repair-6be7933.json` `d6cb30ba349858ca0f9390950cb774d8f58c56e5ea3b9b3aca31120d49b6af5b`
+  - `eval/results/workload-replay-v9.json` `37ded4fdbdaf15eb82376dea163f405cbff1b574f90e833271e3d19b4f4a2c55`
+  - `eval/results/tier2-real-20261129.json`（见文件头生成时间；结果表由脚本写出）
+  - `eval/annotation/real-workload-20261129.json` `e513940d3dbe730e0cb0802e1caa21da04f634d18b0f5e2fbbf942121d5a01ae`
+- 决定：D-044..D-052。

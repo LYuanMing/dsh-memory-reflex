@@ -53,7 +53,12 @@ export function stimuliFromEvents(events) {
     if (ev.type === "tool/call") {
       const d = ev.data ?? {};
       const id = d.callId ?? d.id ?? d.message?.toolCallId;
-      if (id) callNames.set(id, d.name ?? d.tool ?? d.message?.name ?? null);
+      const name = d.name ?? d.tool ?? d.message?.name ?? null;
+      if (id) callNames.set(id, name);
+      out.push({
+        type: "tool-start", text: String(d.arguments ?? d.message?.arguments ?? ""),
+        tool: name, args: String(d.arguments ?? ""), seq: ev.seq ?? null, turn, step
+      });
       continue;
     }
     if (ev.type === "user/message") {
@@ -82,7 +87,7 @@ export function stimuliFromEvents(events) {
 }
 
 /** Deterministic session sample across workspaces, bounded by size. */
-export function pickSessions(root, { perWorkspace = 4, minBytes = 15_000, maxBytes = 2_000_000 } = {}) {
+export function pickSessions(root, { perWorkspace = 4, minBytes = 15_000, maxBytes = 2_000_000, only = null } = {}) {
   const picked = [];
   const workspaces = readdirSync(root).filter((d) => {
     try { return statSync(join(root, d)).isDirectory(); } catch { return false; }
@@ -94,10 +99,11 @@ export function pickSessions(root, { perWorkspace = 4, minBytes = 15_000, maxByt
       const file = join(dir, name, "session.v4.jsonl.zstd");
       try {
         const st = statSync(file);
-        if (st.size >= minBytes && st.size <= maxBytes) candidates.push({ workspace: ws, session: name, file, bytes: st.size });
+        if (st.size >= minBytes && st.size <= maxBytes && (!only || only.has(name))) candidates.push({ workspace: ws, session: name, file, bytes: st.size });
       } catch { /* not a session directory */ }
     }
     if (!candidates.length) continue;
+    if (only) { picked.push(...candidates); continue; }
     const stride = Math.max(1, Math.floor(candidates.length / perWorkspace));
     for (let i = 0; i < candidates.length && picked.filter((p) => p.workspace === ws).length < perWorkspace; i += stride) {
       picked.push(candidates[i]);

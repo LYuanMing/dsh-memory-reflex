@@ -17,6 +17,9 @@ export class AgentState {
     this.injectedSeqs = new Map();
     this.shadowInjections = new Map();
     this.execHistory = [];
+    this.recallMeta = new Map();
+    this.evidenceVersion = 0;
+    this.taskFrame = null;
     this.taskSummary = "";
     this.taskSummaryTurn = 0;
     this.recentTools = [];
@@ -41,6 +44,10 @@ export class AgentState {
   }
   nextId(prefix) {
     return prefix + "-" + randomUUID();
+  }
+  bumpEvidence() {
+    this.evidenceVersion++;
+    return this.evidenceVersion;
   }
   bumpEpoch() {
     this.epoch++;

@@ -26,3 +26,18 @@ test("malformed tier2 fails open to unknown", async () => {
   assert.equal(out.ok, null);
   assert.equal(out.reason, "fail_open");
 });
+
+test("ollama style disables thinking and reads message.content", async () => {
+  const config = makeConfig({ tier2: { enabled: true, apiStyle: "ollama", endpoint: "http://127.0.0.1:11434/api/chat", model: "qwen3.5:4b" } });
+  let seen = null;
+  const a = new SemanticAssessor(config, {
+    fetchImpl: async (_url, init) => {
+      seen = JSON.parse(init.body);
+      return { ok: true, json: async () => ({ message: { content: JSON.stringify({ covers: false, confidence: 0.2, reason: "no" }) } }) };
+    }
+  });
+  const out = await a.assess({ need: { gap: { type: "condition" }, question: "q" }, fact: { statement: "s" } });
+  assert.equal(out.ok, false);
+  assert.equal(seen.think, false);
+  assert.equal(seen.format, "json");
+});

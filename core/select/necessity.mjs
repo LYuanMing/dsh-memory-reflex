@@ -1,5 +1,5 @@
 import { bigramContainment } from "../util/text.mjs";
-import { assessGrounding, attributeTokens, containsEntity, primaryEntity, scopeCompatible } from "./grounding.mjs";
+import { assessGrounding, attributeTokens, containsEntity, isLimitationQuestion, primaryEntity, scopeCompatible } from "./grounding.mjs";
 
 const RELATED = {
   condition: { types: ["parameter", "condition", "version"], confidence: 0.65 },
@@ -112,7 +112,9 @@ export function assessGapCoverage({ need, facts, config }) {
       grounding = assessGrounding({ need, fact });
       if (!grounding.ok) {
         // The exact/related label is not a bypass: grounding stays a hard gate.
-        for (const t of RELATED[need.gap.type]?.types ?? []) {
+        // A known-limitations question must not fall back to a version or
+        // parameter fact: that is the CASE-C failure mode.
+        for (const t of (isLimitationQuestion(need) ? [] : RELATED[need.gap.type]?.types ?? [])) {
           if (explicitAttribute && t !== need.gap.type) continue;
           if (!(fact.answersGap ?? []).includes(t)) continue;
           const related = assessGrounding({ need: { ...need, gap: { ...need.gap, type: t } }, fact });

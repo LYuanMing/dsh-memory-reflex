@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-28T17:45:41.966Z",
+  "kind": "human-annotation-template",
+  "source": "eval/results/workload-replay-v9.json (current-memory counterfactual)",
+  "warning": "Detector decisions and selected facts are not included in rows. Do not label from the plugin output; read the task text and the agent's next observable step. This file is unlabelled until a human edits annotation.*.",
+  "fields": {
+    "needPresent": [
+      "yes",
+      "no",
+      "uncertain",
+      "invalid_sample"
+    ],
+    "expectedNeedKind": [
+      "constraint",
+      "knowledge",
+      "counterevidence",
+      "procedure",
+      "recovery",
+      "none",
+      "uncertain"
+    ],
+    "expectedGap": [
+      "parameter",
+      "condition",
+      "version",
+      "step",
+      "counterexample",
+      "failure_cause",
+      "definition",
+      "none",
+      "uncertain"
+    ],
+    "necessaryFactsHint": "short free text; name the fact or the missing knowledge, not a fact id guessed from the plugin",
+    "labelSource": [
+      "human_review",
+      "external_llm_review",
+      "assistant_curated",
+      "synthetic_control",
+      "unannotated"
+    ],
+    "confidence": [
+      "high",
+      "medium",
+      "low",
+      "uncertain"
+    ]
+  },
+  "counts": {
+    "admitted": 29,
+    "silent": 200,
+    "sampledAdmitted": 29,
+    "sampledSilent": 30,
+    "total": 59
+  },
+  "rows": [
+    {
+      "id": "ANN-001",
+      "stratum": "detector_admitted",
+      "session": "mnemon-run-v1-815502a0-4202-4de7-8bbb-0e2507168a9e",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：**provider 这一项已经验证通过，但“咨询窗口”这个会话无法用 CLI 启动并继续原有对话。；- 选 **B**：需要你确认可以动桌面运行时，并解决 64204 的 token/接口问题；；即将执行工具 run_code：Create document on DSH headless preset res",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-002",
+      "stratum": "detector_admitted",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：你是 Phase 5.9.1 的实现 subagent（独立工作区）。；完成后返回：文件清单+SHA256、测试结果、如何启动/停止、已知限制。；即将执行工具 run_code：List memory_ops and topics.json head；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-003",
+      "stratum": "detector_admitted",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：你是 Phase 5.9.1 的实现 subagent（独立工作区）。；完成后返回：文件清单+SHA256、测试结果、如何启动/停止、已知限制。；即将执行工具 run_code：Read FactRegistryV2 init and fact record shape；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-004",
+      "stratum": "detector_admitted",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：你是 Phase 5.9.1 的实现 subagent（独立工作区）。；完成后返回：文件清单+SHA256、测试结果、如何启动/停止、已知限制。；即将执行工具 run_code：List DSH plugin files；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-005",
+      "stratum": "detector_admitted",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：你是 Phase 5.9.1 的实现 subagent（独立工作区）。；完成后返回：文件清单+SHA256、测试结果、如何启动/停止、已知限制。；即将执行工具 run_code：Read recall-core context face handling；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-006",
+      "stratum": "detector_admitted",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "stimulus": "user-message",
+      "tool": null,
+      "question": "为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；；返回源码入口、调用签名和推荐测试最小构造。",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-007",
+      "stratum": "detector_admitted",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；；返回源码入口、调用签名和推荐测试最小构造。；即将执行工具 run_code：Read operational guidance for",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-008",
+      "stratum": "detector_admitted",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；；返回源码入口、调用签名和推荐测试最小构造。；新观察：{ \"name\": \"ov-experience-memory\", \"provid",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-009",
+      "stratum": "detector_admitted",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；；返回源码入口、调用签名和推荐测试最小构造。；新观察：{ cwd: 'D:\\\\OpenVikingData' } { root: 've",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-010",
+      "stratum": "detector_admitted",
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。；返回带源码路径行号的具体推荐。；新观察：{ name: 'openviking-memory', provider: 'openviking', resourceBa",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-011",
+      "stratum": "detector_admitted",
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。；返回带源码路径行号的具体推荐。；即将执行工具 run_code：Read exact YAML fields and account override contrac",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-012",
+      "stratum": "detector_admitted",
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。；返回带源码路径行号的具体推荐。；新观察：{ matches: [ { path: 'venv\\\\Lib\\\\site-packages\\\\openviking\\\\cor",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-013",
+      "stratum": "detector_admitted",
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。；返回带源码路径行号的具体推荐。；新观察：D:\\OpenVikingData\\venv\\Lib\\site-packages\\openviking\\session\\mem",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-014",
+      "stratum": "detector_admitted",
+      "session": "mnemon-run-v1-59e423b8-3470-406b-925c-a0a31bced623",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：**复位原因是 CPU LOCKUP，触发点是「关掉 HFXO（32 MHz 晶振）之后进入睡眠」——CPU 死在 `board_sleep()` 的 `__WFE` 唤醒路径上，唤醒中断的异常入口还没完成就锁死。；另外两个实验说明问题在哪：；即将执行工具 run_code：Create document on ",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-015",
+      "stratum": "detector_admitted",
+      "session": "mnemon-run-v1-919533b3-5092-467e-91fa-507442811c72",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：## 3. 两个需要你决定的发现；如果 0 明显更好，说明补偿反而在伤它。；即将执行工具 run_code：Create follow-up document on XTAL compensation A/B results；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-016",
+      "stratum": "detector_admitted",
+      "session": "mnemon-run-v1-c5b45db6-39a1-4505-b809-3179f2b249b3",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：13: 动机：界面不需要 2 s 刷新；；- text 段长度没变（只换了立即数），所以靠反汇编确认：`3d5c: cmp r3, #8`（原来是 `#16`）。；工具 run_code 失败：Error: code run failed (exception): ToolCallError: result.re",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-017",
+      "stratum": "detector_admitted",
+      "session": "07673a0f-736a-4e02-958d-09105ebbede4",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：Read-only task for first English IEEE TII paper draft. In this repository read research_plan/RESEARCH_PLAN.md and inventory current research_plan/figures and",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-018",
+      "stratum": "detector_admitted",
+      "session": "07673a0f-736a-4e02-958d-09105ebbede4",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：Read-only task for first English IEEE TII paper draft. In this repository read research_plan/RESEARCH_PLAN.md and inventory current research_plan/figures and",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-019",
+      "stratum": "detector_admitted",
+      "session": "07673a0f-736a-4e02-958d-09105ebbede4",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：Read-only task for first English IEEE TII paper draft. In this repository read research_plan/RESEARCH_PLAN.md and inventory current research_plan/figures and",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-020",
+      "stratum": "detector_admitted",
+      "session": "eefedcef-f747-4c59-a5ab-1ffb64e8fcac",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：READ ONLY scholarly audit;；即将执行工具 run_code：Read FAN mechanisms and network formation assumptions；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-021",
+      "stratum": "detector_admitted",
+      "session": "eefedcef-f747-4c59-a5ab-1ffb64e8fcac",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：READ ONLY scholarly audit;；即将执行工具 run_code：Inspect FAN request resources metrics and experiments；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-022",
+      "stratum": "detector_admitted",
+      "session": "eefedcef-f747-4c59-a5ab-1ffb64e8fcac",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：READ ONLY scholarly audit;；即将执行工具 run_code：Verify FAN testbed scale and bibliography；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-023",
+      "stratum": "detector_admitted",
+      "session": "eefedcef-f747-4c59-a5ab-1ffb64e8fcac",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：READ ONLY scholarly audit;；即将执行工具 run_code：Flag Fastboot security-aware formation comparison；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-024",
+      "stratum": "detector_admitted",
+      "session": "mnemon-run-v1-6c5e3ad3-ae73-4113-bf02-d1511c6a85b6",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：JIoT 2024 能量密集型 joining [S20] | 安装时间目标 [S6]；；确认后我直接清掉，这样连归档痕迹也不留。；即将执行工具 run_code：Create literature-round document and record subagent result；需要哪些历史条件或限制？",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-025",
+      "stratum": "detector_admitted",
+      "session": "11cd9d85-04f6-46a1-a44d-04e3de624ef3",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：任务：把 E:\\Project\\SparkLink\\Dev\\sparklink-eval_bak20261113\\docs\\COMMAND_TABLE.md 整理成一份可导航的文档，**不改变任何技术结论、不删除任何取证内容**。；## 交付报告（这就是你的最终答复）；工具 run_code 失败：Error: ",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-026",
+      "stratum": "detector_admitted",
+      "session": "11cd9d85-04f6-46a1-a44d-04e3de624ef3",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：任务：把 E:\\Project\\SparkLink\\Dev\\sparklink-eval_bak20261113\\docs\\COMMAND_TABLE.md 整理成一份可导航的文档，**不改变任何技术结论、不删除任何取证内容**。；## 交付报告（这就是你的最终答复）；即将执行工具 run_code：Genera",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-027",
+      "stratum": "detector_admitted",
+      "session": "11cd9d85-04f6-46a1-a44d-04e3de624ef3",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：任务：把 E:\\Project\\SparkLink\\Dev\\sparklink-eval_bak20261113\\docs\\COMMAND_TABLE.md 整理成一份可导航的文档，**不改变任何技术结论、不删除任何取证内容**。；## 交付报告（这就是你的最终答复）；即将执行工具 run_code：Grep R",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-028",
+      "stratum": "detector_admitted",
+      "session": "11cd9d85-04f6-46a1-a44d-04e3de624ef3",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：任务：把 E:\\Project\\SparkLink\\Dev\\sparklink-eval_bak20261113\\docs\\COMMAND_TABLE.md 整理成一份可导航的文档，**不改变任何技术结论、不删除任何取证内容**。；## 交付报告（这就是你的最终答复）；工具 run_code 失败：Error: ",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-029",
+      "stratum": "detector_admitted",
+      "session": "mnemon-run-v1-bc1ff2b1-3e5c-45a1-96b3-25d424fb0f71",
+      "stimulus": "tool",
+      "tool": null,
+      "question": "任务：- 地址命名空间门禁需要认识新构建的命名空间：给 `tools/check_address_namespace.py` 登记了 `R3183A_LENGTH_SYNC_BUILD`（`NS_RE` + `EXPECTED_NS` + `syms_for`→`output/_t/nm_r3183a_sorted.t",
+      "text": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-030",
+      "stratum": "detector_silent",
+      "session": "mnemon-run-v1-160abcd3-cdfc-4eab-ab63-6dde655f9962",
+      "project": "openviking",
+      "stimulus": "user-message",
+      "tool": null,
+      "question": null,
+      "text": "- 锁屏：已验证稳定（16:12 一次完整成功）；；副作用说明：探针在 `6af170ca…` 输入框里写过 `PROBEX`，最后一轮 clean 读回 `\"\\n\"`（空），全程未按 Enter、未发消息，`sessions` 为 0。",
+      "suppressed": "delegated_checkpoint",
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-031",
+      "stratum": "detector_silent",
+      "session": "mnemon-run-v1-57332e8a-5cfe-45f8-be9b-1795c9255e2b",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Submit skipped maintenance result",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-032",
+      "stratum": "detector_silent",
+      "session": "mnemon-run-v1-815502a0-4202-4de7-8bbb-0e2507168a9e",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "{\"recorded\":true}",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-033",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Read prototype proxy and registry manifest",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-034",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "1\t# -*- coding: utf-8 -*-\n2\t\"\"\"Phase 5.8.3/5.8.4: fact-level two-stage recall and query-aware projection.\n3\t\n4\tStage 1 is native OpenViking topic retrieval (HTTP /api/v1/search/search with\n5\tmode=context).  Stage 2 retrieves facts from matched topic full text, from\n6\tquery-scored sections, or from the Phase 5.8.2 Fact Registry V2.  There is no\n7\tindependent fact vector database: Stage 2 is lexical BM25 plus exact-identifier,\n8\tcondition and status filtering over the registry.\n9\t\n10\tDesign constr",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-035",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "539\t/**\n540\t * Entry field compatibility: the context face returns `category`/`text`, while\n541\t * the deprecated /recall v1 shape used `type` plus `content`/`summary`.\n542\t */\n543\texport function normalizeContextEntry(entry = {}) {\n544\t  return {\n545\t    uri: String(entry.uri || \"\").trim(),\n546\t    category: String(entry.category || entry.type || \"memory\").trim() || \"memory\",\n547\t    detail: String(entry.detail || entry.mode || \"\").trim(),\n548\t    score: Number(entry.score) || 0,\n549\t    text: ",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-036",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Read scan_corpus sha computation",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-037",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Analyze registry facts structure and identifiers",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-038",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "[\n {\n  \"path\": \"memory_ops\\\\common.py\",\n  \"lineNumber\": 151,\n  \"line\": \"def sha256_text(text: str) -> str:\"\n },\n {\n  \"path\": \"memory_ops\\\\common.py\",\n  \"lineNumber\": 203,\n  \"line\": \"def normalize_space(text: str) -> str:\"\n },\n {\n  \"path\": \"memory_ops\\\\common.py\",\n  \"lineNumber\": 219,\n  \"line\": \"def tokenize(text: str) -> List[str]:\"\n },\n {\n  \"path\": \"memory_ops\\\\common.py\",\n  \"lineNumber\": 386,\n  \"line\": \"def extract_conditions(text: str = \\\"\\\", label: str = \\\"\\\", section: str = \\\"\\\",\"\n }\n]\n'evt",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-039",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Grep plugin for auth and base url config",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-040",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Write package init, config, logging modules",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-041",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "Error: code run failed (exception): Expected ',', got 'ident'\nFile sandbox: danger-full-access.",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-042",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Read stage1 contract and projection arm",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-043",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Write projection and assembly modules",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-044",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "5 edits applied\nCOMPILE OK\r\n  exit 0",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-045",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Write start and stop PowerShell scripts",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-046",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Probe identifier queries and history sections",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-047",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "support patched\nCOMPILE OK\r\n ",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-048",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Fix deadline test and rerun units",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-049",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Verify PowerShell start and stop scripts",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-050",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "_probe.py | 2138B | 2026-11-28 21:51\r\n_probe2.py | 1881B | 2026-11-28 21:51\r\n_probe3.py | 1371B | 2026-11-28 21:52\r\n_probe4.py | 1503B | 2026-11-28 21:52\r\n_probe5.py | 1956B | 2026-11-28 21:53\r\n_probe6.py | 2129B | 2026-11-28 21:54\r\n_probe7.py | 1656B | 2026-11-28 21:55\r\n_probe8.py | 2007B | 2026-11-28 21:55\r\n--- dirs ---\r\nlogs\r\ntests\r\n\n=== _probe.py\r\n# -*- coding: utf-8 -*-\r\n\"\"\"Read-only probe of the production OpenViking HTTP surface (structure only).\"\"\"\r\nimport json, sys, urllib.request, urll",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-051",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Verify final environment state",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-052",
+      "stratum": "detector_silent",
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Write REPORT.md and final tree hash",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-053",
+      "stratum": "detector_silent",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Read extraction schema and memory update implementations",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-054",
+      "stratum": "detector_silent",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "{\n  keys: [\n    'storage',\n    'server',\n    'embedding',\n    'vlm',\n    'memory',\n    'output_language_override',\n    'semantic',\n    'queue_workers'\n  ],\n  memory: { extraction_output_format: 'json' },\n  session: undefined,\n  redactedTopLevelFields: [ { line: 43, text: '    \"memory\": {' } ]\n}\nvenv/Lib/site-packages/openviking/session/memory/extract_loop.py:62: class _EventRepairOperations:\nvenv/Lib/site-packages/openviking/session/memory/extract_loop.py:85: def _looks_like_canned_refusal(conte",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-055",
+      "stratum": "detector_silent",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "D:\\OpenVikingData\\venv\\Lib\\site-packages\\openviking\\session\\memory\\extract_loop.py\n797:     async def resolve_operations(self, operations) -> tuple[ResolvedOperations, List]:\n798:         tracer.info(f\"operations={JsonUtils.dumps(operations)}\")\n799:         upsert_operations: List[ResolvedOperation] = []\n800:         delete_file_contents: List[MemoryFile] = []\n801:         errors: List[str] = []\n802:         invalid_reference_page_ids: set[int] = set()\n803: \n804:         role_scope = self._isola",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-056",
+      "stratum": "detector_silent",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Report safety traps in proposed isolated extraction tests",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-057",
+      "stratum": "detector_silent",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "project": "openviking",
+      "stimulus": "tool-result",
+      "tool": "run_code",
+      "question": null,
+      "text": "D:\\OpenVikingData\\venv\\Lib\\site-packages\\openviking_cli\\utils\\config\\open_viking_config.py\n229: class OpenVikingConfig(BaseModel):\n230:     \"\"\"Main configuration for OpenViking.\"\"\"\n231: \n232:     default_account: Optional[str] = Field(\n233:         default=\"default\", description=\"Default account identifier\"\n234:     )\n235:     default_user: Optional[str] = Field(default=\"default\", description=\"Default user identifier\")\n236:     default_agent: Optional[str] = Field(\n237:         default=None,\n238",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-058",
+      "stratum": "detector_silent",
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Load memory guidance and confirm source workspace",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "ANN-059",
+      "stratum": "detector_silent",
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "project": "openviking",
+      "stimulus": "tool-start",
+      "tool": "run_code",
+      "question": null,
+      "text": "Identify schema definitions and account registry lifecycle",
+      "suppressed": null,
+      "annotation": {
+        "needPresent": null,
+        "expectedNeedKind": null,
+        "expectedGap": null,
+        "necessaryFactsHint": null,
+        "labelSource": "unannotated",
+        "reviewer": null,
+        "confidence": null,
+        "notes": null
+      }
+    }
+  ]
+}

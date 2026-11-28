@@ -34,6 +34,11 @@ test("gap inference covers version/parameter/condition", () => {
   assert.ok(inferGapKinds("仅当温度低于 10 度时适用", []).includes("condition"));
 });
 
+test("entities drop generic actions and keep a phase identifier together", () => {
+  assert.deepEqual(extractEntities("分析 Phase 5.9.3 的下一步"), ["Phase 5.9.3"]);
+  assert.deepEqual(extractEntities("COM15 打不开，为什么？"), ["COM15"]);
+});
+
 test("entities survive full-width question marks and drop interrogative prefixes", () => {
   assert.deepEqual(extractEntities("什么是合成消息？"), ["合成消息"]);
   assert.ok(extractEntities("如何配置 maxTopics？").includes("maxTopics"));

@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "5b9d8b4e7621288d5f4294d96d0373808c02854948ecdb5c0b37d8ab4db8d50f",
-      "bytes": 71460
+      "sha256": "30d359b07aa5d795a8053375a3ae77312056f81fbbfd8014ce5d394770df9e7e",
+      "bytes": 85384
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "7905c7ecfab318f26160ee75967881f3c29a53f372db04c98d687beb8348736b",
-      "bytes": 24522
+      "sha256": "8c717752bba1a5887b9bf686a03a4183b2c58cfb4f103e49d200cefe0013fd55",
+      "bytes": 27272
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "07f4711ad018eeb5f5bbd9b23122ecb167080ce114e02ee5069f451159aa650f",
-      "bytes": 13896
+      "sha256": "3c030688137b7d5160cc61d1b801e104dd87dc3d55a02c435458956d2a0dc894",
+      "bytes": 15075
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "838bccc3abf2f33559b232db7c5c34a41606d0564da65cca5dbc3677545e3f61",
-      "bytes": 47057
+      "sha256": "a6d0ccf6d66a17e9548a3116773fabe5f163d5152f6477c1f5589476e16a52a7",
+      "bytes": 51099
     }
   },
   "acceptance": {
@@ -119,19 +119,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128bj.txt",
-        "live": "docs/evidence/tests-full-20261128bj.txt",
-        "standard": "docs/evidence/tests-full-20261128bi.txt",
+        "full": "docs/evidence/tests-full-20261129a.txt",
+        "live": "docs/evidence/tests-full-20261129a.txt",
+        "standard": "docs/evidence/tests-full-20261129b.txt",
         "count": {
-          "tests": 195,
-          "pass": 195,
+          "tests": 220,
+          "pass": 220,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 195,
-            "pass": 191,
+            "tests": 220,
+            "pass": 216,
             "skipped": 4
           }
         }
@@ -738,12 +738,13 @@
         "module": "tools/shadow-window.mjs",
         "output": "eval/review/shadow-window.json",
         "tests": "test/unit/shadow-window.test.mjs",
-        "observationDays": 0.18,
-        "decisions": 4,
-        "sessions": 1,
-        "firstAt": "2026-11-27T15:38:53.605Z",
-        "lastAt": "2026-11-27T19:53:19.892Z",
-        "note": "elapsed time from shadow_decision rows; 0.18 of 14 days, not continuous coverage"
+        "observationDays": 0.05,
+        "decisions": 431,
+        "sessions": 2,
+        "firstAt": "2026-11-28T16:15:53.541Z",
+        "lastAt": "2026-11-28T17:32:29.768Z",
+        "note": "elapsed time from shadow_decision plus shadow-mode pre_step_decision rows; 0.05 of 14 days; desktop still runs pre-m11422 code until restart",
+        "generatedAt": "2026-11-28T17:32:34.793Z"
       },
       "tier2": {
         "status": "wired-disabled",
@@ -1025,6 +1026,103 @@
           "D-038 anchored tool-failure detection",
           "D-039 shadow window counts shadow-mode pre-step rows"
         ]
+      },
+      "m11422Repair": {
+        "status": "mechanism-compared",
+        "beforeCommit": "6be7933",
+        "afterResult": "workload-replay-v9",
+        "params": {
+          "sessions": 24,
+          "events": 3511,
+          "perWorkspace": 4,
+          "maxSessions": 28,
+          "maxTopics": 5,
+          "sessionIdsFile": "eval/snapshot/workload-sessions-20261129.txt",
+          "sessionIdsFileSha256": "2298a2c433dfe7241e2a57073bfdc9494627cf0e0e27b93e2034bcdce43e95cf"
+        },
+        "before": {
+          "result": "eval/results/workload-replay-pre-repair-6be7933.json",
+          "sha256": "d6cb30ba349858ca0f9390950cb774d8f58c56e5ea3b9b3aca31120d49b6af5b",
+          "admitted": 56,
+          "injections": 0,
+          "tokens": 0,
+          "rules": {
+            "R2": 17,
+            "R12": 11,
+            "R7": 10,
+            "R1": 6,
+            "R3": 11,
+            "R4": 1
+          },
+          "duplicateRuleQuestionNeeds": 35
+        },
+        "after": {
+          "result": "eval/results/workload-replay-v9.json",
+          "sha256": "37ded4fdbdaf15eb82376dea163f405cbff1b574f90e833271e3d19b4f4a2c55",
+          "admitted": 29,
+          "injections": 1,
+          "tokens": 52,
+          "rules": {
+            "R5": 18,
+            "R13": 5,
+            "R3": 5,
+            "R1": 1
+          },
+          "duplicateRuleQuestionNeeds": 8,
+          "silentSteps": 527,
+          "latencyMs": {
+            "p50": 123,
+            "p95": 166
+          }
+        },
+        "notMeasured": [
+          "necessity",
+          "missedRecall",
+          "duplicateRetrievalRate",
+          "duplicateSelectionRate",
+          "onTimeRecallRate",
+          "taskSuccess"
+        ],
+        "note": "current-memory counterfactual; same sessions/scope/top5; need count change is not a miss-rate change"
+      },
+      "tier2Real": {
+        "status": "isolated-pilot",
+        "model": "qwen3.5:4b",
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "tasks": 20,
+        "result": "eval/results/tier2-real-20261129.json",
+        "coverage": {
+          "tp": 8,
+          "tn": 10,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9,
+          "precision": 1,
+          "recall": 0.8
+        },
+        "gapInference": {
+          "correct": 19,
+          "total": 20,
+          "accuracy": 0.95
+        },
+        "latencyMs": {
+          "p50": 4189,
+          "p95": 6097
+        },
+        "productionCapMs": 1500,
+        "enabledInProduction": false,
+        "note": "not gold; two false negatives are label-quality cases; latency exceeds production cap"
+      },
+      "annotationSet": {
+        "status": "unlabelled-template",
+        "builder": "eval/annotation/build-annotation-set.mjs",
+        "result": "eval/annotation/real-workload-20261129.json",
+        "sha256": "e513940d3dbe730e0cb0802e1caa21da04f634d18b0f5e2fbbf942121d5a01ae",
+        "rows": 59,
+        "admitted": 29,
+        "silent": 30,
+        "labelSource": "unannotated",
+        "note": "detector decision/candidates/gate/facts hidden; only human-edited rows with labelSource=human_review count"
       }
     },
     "capabilities": [
@@ -1168,6 +1266,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T15:10:00.000Z",
+  "updatedAt": "2026-11-29T01:40:00+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

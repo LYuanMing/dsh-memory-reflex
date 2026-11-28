@@ -23,22 +23,26 @@ export class SemanticAssessor {
     signal?.addEventListener?.("abort", onAbort, { once: true });
     try {
       const key = this.config.tier2.apiKeyEnv ? process.env[this.config.tier2.apiKeyEnv] : "";
+      const messages = [
+        { role: "system", content: "Return JSON {\"covers\":boolean,\"confidence\":0..1,\"reason\":string}. Judge only whether the fact answers the stated gap." },
+        { role: "user", content: JSON.stringify({ kind: need?.kind, gap: need?.gap?.type, question: need?.question, fact: fact?.statement }) }
+      ];
+      // Ollama's OpenAI-compatible endpoint ignores think=false for reasoning
+      // models and burns the budget inside "reasoning"; its native /api/chat
+      // honors think=false and format=json. Keep both styles explicit.
+      const ollama = this.config.tier2.apiStyle === "ollama";
+      const body = ollama
+        ? { model: this.config.tier2.model || "qwen3.5:4b", messages, stream: false, think: false, format: "json", options: { temperature: 0, num_predict: 160 } }
+        : { model: this.config.tier2.model || "semantic-assessor", messages, temperature: 0 };
       const res = await this.fetchImpl(this.config.tier2.endpoint, {
         method: "POST",
         headers: { "content-type": "application/json", ...(key ? { authorization: "Bearer " + key } : {}) },
-        body: JSON.stringify({
-          model: this.config.tier2.model || "semantic-assessor",
-          messages: [
-            { role: "system", content: "Return JSON {\"covers\":boolean,\"confidence\":0..1,\"reason\":string}. Judge only whether the fact answers the stated gap." },
-            { role: "user", content: JSON.stringify({ kind: need?.kind, gap: need?.gap?.type, question: need?.question, fact: fact?.statement }) }
-          ],
-          temperature: 0
-        }),
+        body: JSON.stringify(body),
         signal: controller.signal
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const json = await res.json();
-      const text = json?.choices?.[0]?.message?.content ?? json?.content ?? "";
+      const text = ollama ? json?.message?.content ?? "" : json?.choices?.[0]?.message?.content ?? json?.content ?? "";
       const parsed = typeof text === "string" ? JSON.parse(text) : text;
       if (typeof parsed?.covers !== "boolean" || !Number.isFinite(parsed?.confidence)) {
         return { ok: null, method: "tier2", reason: "malformed_response" };

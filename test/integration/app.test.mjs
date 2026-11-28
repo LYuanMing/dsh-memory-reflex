@@ -557,3 +557,141 @@ test("shadow coverage comparison records all modes without injecting", async () 
   assert.equal(typeof row.fields.disagree, "boolean");
   assert.ok(row.fields.results.every((r) => r.status !== "ok" || Array.isArray(r.groups)));
 });
+
+test("R5 passes only genuinely new technical entities from tool start", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  await app.onToolStart({ agent, name: "read", callId: "c1", arguments: JSON.stringify({ description: "inspect brandNewWidgetAPI" }) });
+  const admitted = captured.filter((e) => e.kind === "need_admitted");
+  assert.equal(admitted.length, 1);
+  assert.equal(admitted[0].fields.ruleId, "R5");
+  assert.equal(admitted[0].fields.stimulus, "tool-start");
+});
+
+test("R4 observes repeated tool failures, not repeated success", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  const call = { agent, name: "pwsh", arguments: JSON.stringify({ command: "same" }) };
+  await app.onToolResult({ ...call, callId: "c1" }, { isError: true, content: [{ type: "text", text: "[stderr]\nException: alpha failure" }] });
+  await app.onToolResult({ ...call, callId: "c2" }, { isError: true, content: [{ type: "text", text: "[stderr]\nException: beta failure" }] });
+  assert.ok(captured.some((e) => e.kind === "need_admitted" && e.fields.ruleId === "R4"));
+});
+
+test("R11 detects a value contradiction with a visible injected fact", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  state.injections.set("m1", {
+    needId: "need-old", messageId: "m1", seq: 9, compacted: false,
+    facts: [{ id: "F1", revision: "r1", nativeId: "F001", statement: "captureToolMaxChars 默认值是 1000000。", entities: ["captureToolMaxChars"] }]
+  });
+  await app.onToolResult(
+    { agent, name: "read", callId: "c1", arguments: "{}" },
+    { isError: false, content: [{ type: "text", text: "captureToolMaxChars 默认值是 2000000。" }] }
+  );
+  const hit = captured.find((e) => e.kind === "need_admitted" && e.fields.ruleId === "R11");
+  assert.ok(hit, "a changed value for the same setting is a counterevidence need");
+});
+
+test("R13 only fires for a novel successful observation in an investigative task", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  state.taskFrame = { question: "分析 OpenViking 配置限制" };
+  state.taskSummary = "分析 OpenViking 配置限制";
+  await app.onToolResult(
+    { agent, name: "read", callId: "c1", arguments: "{}" },
+    { isError: false, content: [{ type: "text", text: "发现 brandNewWidgetAPI 提供新的配置入口。" }] }
+  );
+  assert.ok(captured.some((e) => e.kind === "need_admitted" && e.fields.ruleId === "R13"));
+});
+
+test("a delegated checkpoint is suppressed instead of becoming a task", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  const text = "[dsh-mnemon:delegated review] Bounded completed checkpoint\n[user/message] 锁屏再跑一次回归";
+  const user = msg(text);
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(captured.filter((e) => e.kind === "need_admitted").length, 0);
+  assert.ok(captured.some((e) => e.kind === "stimulus_suppressed" && e.fields.reason === "delegated_checkpoint"));
+});
+
+test("supplemental recall is suppressed without new evidence", async () => {
+  const captured = [];
+  let scheduled = 0;
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig(), {
+    router: fakeRouter([]),
+    recall: {
+      schedule: () => { scheduled++; return { taskId: "t" + scheduled, promise: Promise.resolve({ ok: false }) }; },
+      cancelAll() {}, cancelSession() {}
+    },
+    decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) }
+  });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  state.needs.set("need-x", makeNeed({ id: "need-x", status: "open" }));
+  state.step = 2;
+  app.onPostExecute({ agent }, {});
+  await new Promise((resolve) => setImmediate(resolve));
+  app.onPostExecute({ agent }, {});
+  assert.equal(scheduled, 1);
+  assert.ok(captured.some((e) => e.kind === "recall_suppressed" && e.fields.why === "no_new_evidence"));
+});
+
+test("R9 turns a compaction into a condition need", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  state.taskFrame = { question: "继续烧录 BS21E" };
+  state.taskSummary = "继续烧录 BS21E";
+  state.injectedSeqs.set("m-old", 12);
+  state.injections.set("m-old", {
+    needId: "need-old", messageId: "m-old", seq: 12, compacted: false,
+    facts: [{ id: "F1", revision: "r1", nativeId: "F001", statement: "必须释放 COM15 后再烧录。" }]
+  });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "user/message", seq: 30,
+    surfaceOp: { op: "replace", startSeq: 9, endSeq: 21 },
+    data: { summary: [{ type: "text", text: "上下文压缩：串口占用与固件版本条件已丢失。" }] }
+  });
+  assert.ok(captured.some((e) => e.kind === "compaction_observed" && e.fields.compacted === 1));
+  assert.ok(captured.some((e) => e.kind === "need_admitted" && e.fields.ruleId === "R9"));
+});
+
+test("a delegated task never creates a success-observation need", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  state.taskFrame = { question: "你是 Phase 5.9.1 的实现 subagent。", delegated: true };
+  state.taskSummary = state.taskFrame.question;
+  await app.onToolResult(
+    { agent, name: "read", callId: "c1", arguments: "{}" },
+    { isError: false, content: [{ type: "text", text: "发现 brandNewWidgetAPI 的新行为。" }] }
+  );
+  assert.equal(captured.filter((e) => e.kind === "need_admitted" && e.fields.ruleId === "R13").length, 0);
+});
+
+test("an exhausted sync budget is not retried for every blocking need", async () => {
+  const captured = [];
+  let scheduled = 0;
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig(), {
+    router: fakeRouter([]),
+    recall: { schedule: () => { scheduled++; return { taskId: "t", promise: Promise.resolve({}) }; }, cancelAll() {}, cancelSession() {} },
+    decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) }
+  });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  state.turn = 1;
+  state.syncTurnExhausted = true;
+  state.needs.set("need-sync", makeNeed({ id: "need-sync", blocking: true }));
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [] }, { kind: "enter", messages: [] });
+  assert.ok(captured.some((e) => e.kind === "sync_turn_suppressed" && e.fields.why === "budget_exhausted"));
+  assert.equal(scheduled, 0);
+});

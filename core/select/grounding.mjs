@@ -6,6 +6,8 @@ const QUESTION_ATTR = /的\s*([^，。？?]{1,40}?)\s*(?:(?:应设|应该|应当
 
 const SEQ = /(操作步骤|步骤如下|流程如下|先[^。；]{2,80}(?:然后|再)|第[一二三1-3]步|执行以下|运行以下)/;
 const COND = /(仅当|如果|当(?!前)|前提是|条件是|只有[^。；]{0,80}才)/;
+const LIMIT_Q = /(已知限制|有哪些限制|功能边界|职责边界|能力边界|未解决问题|运行限制|使用限制|已知问题|局限|边界是什么|限制是什么)/;
+const LIMIT_FACT = /(限制|不支持|仅支持|无法|不能|边界|局限|尚未|未实现|已知问题|风险|注意)/;
 const FAIL = /(失败|错误|异常|超时|无法|不能|不可)/;
 const CAUSE = /(原因|因为|由于|导致|根因)/;
 const COUNTER = /(反例|失败记录|未验证|未证实|不支持|相反|例外|推翻|否证)/;
@@ -33,6 +35,11 @@ function negatedGap(text, type) {
 
 function escapeRegex(s) {
   return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function isLimitationQuestion(need) {
+  const q = String(need?.question ?? "");
+  return LIMIT_Q.test(q) && !/(取值|上限|下限|阈值|参数|默认值|默认|配置项|配置)/.test(q);
 }
 
 export function containsEntity(text, entity) { return entityIn(text, entity); }
@@ -117,7 +124,16 @@ function stepSupport(need, fact, entity) {
   return false;
 }
 
+function limitationSupport(fact, entity) {
+  for (const c of clauses(fact.statement)) {
+    if (negatedGap(c, "condition")) continue;
+    if (entityIn(c, entity) && LIMIT_FACT.test(c)) return true;
+  }
+  return false;
+}
+
 function conditionSupport(need, fact, entity) {
+  if (isLimitationQuestion(need) && limitationSupport(fact, entity)) return true;
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "condition")) continue;
     if (entityIn(c, entity) && COND.test(c)) return true;

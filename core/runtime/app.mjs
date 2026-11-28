@@ -19,6 +19,8 @@ import { estimateText } from "../tokens/estimate.mjs";
 import { bigramContainment, detectHedge, looksLikeFailure } from "../util/text.mjs";
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities } from "../facts/parser.mjs";
+import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
+import { conflictsWithInjected, isInvestigativeTask, novelEntities, resultSignature } from "../need/signals.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
@@ -27,6 +29,17 @@ import { recoverSurfaceInjections } from "../state/recover.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
 const GENERIC_ERROR_WORDS = new Set(["stderr", "stdout", "exception", "error", "errors", "failed", "failure", "cannot", "could", "open", "access", "denied", "timeout", "exit", "code", "command", "probe", "traceback", "warning"]);
+function toolIntentText(args) {
+  try {
+    const parsed = typeof args === "string" ? JSON.parse(args) : args;
+    for (const key of ["description", "query", "intent", "reason", "purpose"]) {
+      const value = parsed?.[key];
+      if (typeof value === "string" && value.trim()) return value.trim().slice(0, 300);
+    }
+  } catch { /* not JSON */ }
+  return "";
+}
+
 function isIdentifierLike(entity) {
   const s = String(entity ?? "");
   if (s.length < 2) return false;
@@ -104,7 +117,7 @@ export class MemoryReflexApp {
       logger: (k, f) => this.loggers.failures.write(k, f),
       redactor: this.redactor
     });
-    this.recall = new RecallScheduler({ config: this.config, router: this.router, logger: (k, f) => this.loggers.decisions.write(k, f) });
+    this.recall = deps.recall ?? new RecallScheduler({ config: this.config, router: this.router, logger: (k, f) => this.loggers.decisions.write(k, f) });
     this.feedback = deps.feedbackRecorder ?? new FeedbackRecorder({ logger: (k, f) => this.loggers.feedback.write(k, f), maxAgeSteps: this.config.feedback.maxAgeSteps });
     this.persistence = deps.persistence ?? (this.config.persistence.enabled ? new SessionPersistence({ dir: this.config.persistence.dir, ttlSec: this.config.persistence.ttlSec, maxFacts: this.config.limits.maxFactsTracked }) : null);
     this.graphs = new Map();
@@ -334,6 +347,33 @@ export class MemoryReflexApp {
   }
   scheduleRecall({ state, need, mode, reason }) {
     const view = this.view(state, mode);
+    const meta = state.recallMeta.get(need.id) ?? {
+      attempts: 0, lastStep: null, evidenceVersion: null, inflight: false, lastStatus: null
+    };
+    const suppress = (why) => {
+      this.loggers.decisions.write("recall_suppressed", {
+        sessionId: state.sessionId, need: need.id, reason, why,
+        attempts: meta.attempts, step: state.step, evidenceVersion: state.evidenceVersion
+      });
+      return null;
+    };
+    if (meta.inflight) return suppress("inflight");
+    if (reason === "post_execute_supplement") {
+      const maxAttempts = this.config.need.supplementMaxAttempts ?? 3;
+      const backoff = this.config.need.supplementBackoffSteps ?? 2;
+      if (meta.attempts >= maxAttempts) return suppress("attempts_exhausted");
+      // A tool completion is not new evidence. Once a need has been queried at
+      // the current evidence version, further completions must not re-query it;
+      // only a new entity, observation, conflict or compaction bumps evidence.
+      if (meta.evidenceVersion === state.evidenceVersion && meta.lastStep != null) {
+        return suppress("no_new_evidence");
+      }
+    }
+    meta.inflight = true;
+    meta.attempts += 1;
+    meta.lastStep = state.step;
+    meta.evidenceVersion = state.evidenceVersion;
+    state.recallMeta.set(need.id, meta);
     const scheduled = this.recall.schedule({
       state, need, mode, reason,
       onReady: ({ facts, result, durationMs }) => {
@@ -358,8 +398,17 @@ export class MemoryReflexApp {
         });
       }
     });
+    if (scheduled?.promise?.then) {
+      scheduled.promise.then((r) => {
+        meta.inflight = false;
+        meta.lastStatus = r?.ok ? "ready" : (r?.timeout ? "timeout" : r?.cancelled ? "cancelled" : "failed");
+      }).catch(() => { meta.inflight = false; meta.lastStatus = "failed"; });
+    } else {
+      meta.inflight = false;
+    }
     this.loggers.decisions.write("recall_scheduled", {
-      task: scheduled.taskId, need: need.id, reason, mode
+      task: scheduled.taskId, need: need.id, reason, mode, attempt: meta.attempts,
+      evidenceVersion: state.evidenceVersion
     });
     return scheduled;
   }
@@ -443,6 +492,7 @@ export class MemoryReflexApp {
       state.turnNewNeeds = 0;
       state.tier2CallsThisTurn = 0;
       state.extractionsThisTurn = 0;
+      state.syncTurnExhausted = false;
     }
     state.step = payload.step;
     this.budget.startTurn(state.sessionId, payload.turn);
@@ -450,11 +500,31 @@ export class MemoryReflexApp {
     if (mode === "off") return decision;
     const view = this.view(state, mode);
     for (const expired of this.transactions.expire(payload.step)) this.controller.onExpired(expired, state);
-    const stimuli = (payload.messages ?? []).filter(isRealUserMessage).map((m) => {
+    const stimuli = [];
+    for (const m of (payload.messages ?? []).filter(isRealUserMessage)) {
       const text = contentText(m);
-      noteUserText(state, text, payload.step);
-      return { type: "user-message", text, entities: extractEntities(text), confidence: 0.7 };
-    });
+      const frame = extractTaskFrame(text);
+      // Keep the delegated brief as execution context even though it must not
+      // become a user need; tool failures later still need its subject.
+      state.taskFrame = frame;
+      state.taskSummary = frame.question;
+      for (const e of extractEntities(frame.question)) state.entities.add(e);
+      if (isCheckpointMessage(text) || isDelegatedMessage(text)) {
+        // A dsh-mnemon checkpoint is a machine envelope, not a user decision
+        // request. Treating it as a task produced R12/R7 needs with no subject.
+        this.loggers.decisions.write("stimulus_suppressed", {
+          sessionId: state.sessionId, step: payload.step, type: "user-message",
+          reason: "delegated_checkpoint", chars: text.length
+        });
+        continue;
+      }
+      state.bumpEvidence();
+      noteUserText(state, frame.question || text, payload.step);
+      stimuli.push({
+        type: "user-message", text, entities: extractEntities(frame.question || text),
+        question: frame.question, taskFrame: frame, confidence: 0.7
+      });
+    }
     const syncNeeds = [];
     for (const s of stimuli) for (const n of this.detector.detectAndAdmit(s, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       state.turnNewNeeds++;
@@ -476,12 +546,15 @@ export class MemoryReflexApp {
       // A blocking need admitted by a tool result was prefetched asynchronously
       // (D-006); if that prefetch has not landed by this decision, the bounded
       // synchronous path is the only way to answer it in time.
-      const fallback = open.find((n) => n.blocking && !n.syncAttempted
+      const fallback = open.find((n) => n.blocking && !n.syncAttempted && !n.syncBudgetExhausted
         && this.candidatesFor(view, n.id, state.step).length === 0);
       if (fallback) syncNeeds.push(fallback);
     }
     if (!anyCandidates && syncNeeds.length && this.config.retrieval.route !== "abstain") {
       const need = syncNeeds[0];
+      if (state.syncTurnExhausted) {
+        this.loggers.decisions.write("sync_turn_suppressed", { need: need.id, turn: payload.turn, why: "budget_exhausted" });
+      } else {
       try {
         this.budget.reserveSync(state.sessionId, payload.turn, need.id);
         this.budget.reserveHttp(state.sessionId, need.id);
@@ -489,23 +562,31 @@ export class MemoryReflexApp {
         await this.recallFor({ state, view, need, mode, reason: "sync_blocking", sync: true });
       } catch (error) {
         if (error?.name === "BudgetExceeded") {
+          need.syncAttempted = true;
+          need.syncBudgetExhausted = true;
+          state.syncTurnExhausted = true;
           this.loggers.decisions.write("sync_budget_exhausted", { need: need.id, turn: payload.turn, limit: error.limit ?? null });
         } else {
           this.loggers.failures.write("sync_recall_failed", { need: need.id, error: String(error?.message ?? error) });
         }
+      }
       }
     }
     this.expandGraphCandidates(view, state);
     await this.assessSemantics({ open, view, state, turn: payload.turn });
     const injectedFactIds = new Set();
     const injectedNativeIds = new Set();
+    const knownFactRevisions = new Map();
     const injectionRecords = mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     for (const rec of injectionRecords) {
       // A compacted injection is no longer visible in the request: its facts may
       // be re-fetched by §11.3 recovery, so they must not count as "already known".
       if (rec.compacted) continue;
       for (const f of rec.facts ?? []) {
-        if (f?.id) injectedFactIds.add(f.id);
+        if (f?.id) {
+          injectedFactIds.add(f.id);
+          knownFactRevisions.set(f.id, f.revision ?? null);
+        }
         if (f?.nativeId) injectedNativeIds.add(f.nativeId);
       }
     }
@@ -513,7 +594,8 @@ export class MemoryReflexApp {
       platform: process.platform,
       scopeUri: this.config.scope.scopeUri,
       knownFactIds: injectedFactIds,
-      knownNativeIds: injectedNativeIds
+      knownNativeIds: injectedNativeIds,
+      knownFactRevisions
     };
     const selection = select({
       needs: open,
@@ -596,16 +678,32 @@ export class MemoryReflexApp {
   }
   async onToolStart(exec) {
     const state = this.store.get(exec.agent?.id ?? "unknown") ?? this.store.ensure(exec.agent?.id ?? "unknown");
-    if (state.disabled) return;
+    if (state.disabled || this.mode === "off") return;
     const args = typeof exec.arguments === "string" ? exec.arguments : JSON.stringify(exec.arguments ?? {});
+    const known = new Set(state.entities ?? []);
+    const repeated = state.execHistory.some((h) =>
+      h.name === exec.name && h.args === args && (exec.callId == null || h.callId !== exec.callId));
     noteToolStart(state, exec);
-    const repeated = state.execHistory.some((h) => h.name === exec.name && h.args === args);
-    state.execHistory.push({ name: exec.name, args, at: Date.now() });
     if (state.execHistory.length > 20) state.execHistory.shift();
-    if (this.mode === "off") return;
-    const text = `${exec.name} ${args}`.slice(0, 500);
-    if (!/烧录|flash|配置|config|版本|firmware|固件|com\d+|串口/i.test(text) && !repeated) return;
-    const stimulus = { type: "tool-start", text, tool: exec.name, entities: extractEntities(text), repeated, confidence: 0.55 };
+    const text = `${exec.name} ${args}`.slice(0, 800);
+    // R5 must not fire on every path or code identifier. Read the tool's own
+    // natural-language intent (description/query/reason), not the raw payload.
+    const intent = toolIntentText(args);
+    const newEntities = intent
+      ? novelEntities({ text: intent, known, max: 3 })
+        .filter((e) => isIdentifierLike(e))
+        .filter((e) => !/\.(mjs|js|cjs|ts|py|json|jsonl|md|txt|ya?ml|ps1|sh|log|csv|html)$/i.test(e))
+        .slice(0, 1)
+      : [];
+    if (!newEntities.length) return;
+    const question = toolQuestion({
+      taskSummary: state.taskFrame?.question ?? state.taskSummary,
+      tool: exec.name, args: intent, outcome: "start"
+    });
+    const stimulus = {
+      type: "tool-start", text, tool: exec.name,
+      entities: newEntities, newEntities, repeated, question, confidence: 0.55
+    };
     const view = this.view(state, this.mode);
     this.feedback.observe({ state, text: "", toolArgs: args, step: state.step, outcome: "tool_start" });
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
@@ -616,32 +714,60 @@ export class MemoryReflexApp {
   async onToolResult(exec, result) {
     const state = this.store.get(exec.agent?.id ?? "unknown");
     if (!state || state.disabled || this.mode === "off") return;
+    const args = typeof exec.arguments === "string" ? exec.arguments : JSON.stringify(exec.arguments ?? {});
     const text = Array.isArray(result?.content) ? result.content.map((c) => c?.text ?? "").join("\n") : String(result?.value ?? "");
+    const repeated = state.execHistory.some((h) =>
+      h.name === exec.name && h.args === args && (exec.callId == null || h.callId !== exec.callId));
+    // The result callback must stand on its own: a host that emits results
+    // without a matching pre-execute still needs repeat detection.
+    state.execHistory.push({ name: exec.name, args, callId: exec.callId ?? null, atStep: state.step });
+    if (state.execHistory.length > 20) state.execHistory.shift();
     noteToolResult(state, result, text);
     // D-035: a tool result rarely names the task's subject by itself, so an empty
     // entity list made every recovery need fail grounding with no_focus_entity.
-    // The error text's own identifiers plus the task entities already observed in
-    // this session are the honest context of "this tool failed while doing X".
     const errorEntities = extractEntities(text.slice(0, 800)).filter((e) => isIdentifierLike(e));
+    const isError = Boolean(result?.isError) || looksLikeFailure(text);
+    const visible = this.mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
+    const conflicts = conflictsWithInjected({
+      text, entities: [...new Set([...(state.entities ?? []), ...errorEntities])], injections: [...visible]
+    });
+    const known = new Set(state.entities ?? []);
+    const newEntities = novelEntities({ text: text.slice(0, 1200), known, max: 2 })
+      .filter((e) => isIdentifierLike(e))
+      .filter((e) => !/\.(mjs|js|cjs|ts|py|json|jsonl|md|txt|ya?ml|ps1|sh|log|csv|html)$/i.test(e));
+    const investigative = isInvestigativeTask(state.taskFrame?.question ?? state.taskSummary);
+    // A successful observation may reveal a new subject worth recalling, but
+    // only during investigative work, only for identifier-like entities, and at
+    // most two per result. Every new word is not a cognitive need.
+    const delegatedTask = Boolean(state.taskFrame?.delegated) || isDelegatedMessage(state.taskFrame?.question ?? "");
+    const successNovelty = !isError && !repeated && investigative && !delegatedTask && newEntities.length > 0;
+    if (conflicts.length || (isError && newEntities.length) || successNovelty) state.bumpEvidence();
+    // The failure's subject is in the error text, not the task title. Using the
+    // task entities as the focus made every recovery need fail entity grounding.
+    const focusEntities = isError
+      ? (errorEntities.length ? errorEntities : [...(state.entities ?? [])])
+      : (newEntities.length ? newEntities : errorEntities);
     const stimulus = {
-      type: "tool-result", text: text.slice(0, 800), tool: exec.name,
-      // Anchored, not "contains error": a file read that merely quotes
-      // BudgetExceeded is not a tool failure (D-038).
-      isError: Boolean(result?.isError) || looksLikeFailure(text),
-      empty: !text.trim(),
-      // Task entities lead: "COM15 打不开" + "cannot open COM15" must ground on
-      // COM15, not on the first English word the naive extractor saw ("stderr").
-      entities: [...new Set([...(state.entities ?? []), ...errorEntities])].slice(0, 8),
-      confidence: 0.75
+      type: "tool-result", text: text.slice(0, 1200), tool: exec.name,
+      isError, empty: !text.trim(), repeated,
+      entities: [...new Set(focusEntities)].slice(0, 8),
+      newEntities, conflictsWithInjected: conflicts.length > 0 ? conflicts : null,
+      successNovelty, investigative,
+      question: toolQuestion({
+        taskSummary: state.taskFrame?.question ?? state.taskSummary,
+        tool: exec.name, args, detail: text.slice(0, 200), outcome: isError ? "error" : "success"
+      }),
+      confidence: isError ? 0.75 : 0.45
     };
     const view = this.view(state, this.mode);
     this.feedback.observe({
-      state, text, toolArgs: typeof exec.arguments === "string" ? exec.arguments : JSON.stringify(exec.arguments ?? {}),
-      step: state.step, outcome: stimulus.isError ? "tool_error" : "tool_ok"
+      state, text, toolArgs: args,
+      step: state.step, outcome: isError ? "tool_error" : "tool_ok"
     });
     this.loggers.decisions.write("tool_result_observed", {
-      sessionId: state.sessionId, tool: exec.name ?? null, isError: stimulus.isError, empty: stimulus.empty,
-      chars: text.length, head: text.slice(0, 120), step: state.step
+      sessionId: state.sessionId, tool: exec.name ?? null, isError, empty: stimulus.empty,
+      repeated, newEntities, conflicts: conflicts.map((c) => ({ factId: c.factId, reason: c.reason })),
+      successNovelty, investigative, chars: text.length, head: text.slice(0, 120), step: state.step
     });
     if (this.config.extraction.enabled && text.includes(this.config.extraction.marker)) {
       const extracted = extractMarkedFacts({
@@ -657,7 +783,7 @@ export class MemoryReflexApp {
     }
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       this.logAdmission(need, stimulus, state);
-      this.scheduleRecall({ state, need, mode: this.mode, reason: "tool_result" });
+      this.scheduleRecall({ state, need, mode: this.mode, reason: isError ? "tool_result" : "success_observation" });
     }
   }
   onPostExecute(exec, result) {
@@ -739,6 +865,26 @@ export class MemoryReflexApp {
         state.bumpEpoch();
         this.loggers.decisions.write("compaction_observed", { sessionId: state.sessionId, startSeq, endSeq, compacted, epoch: state.epoch });
         this.recoverAfterCompaction(state, compactedRecords, eventText(event), state.step);
+        // R9: compaction removes visible conditions. The recovery path above
+        // only handles constraint/recovery needs; the detector path records the
+        // condition gap itself so it can be selected at the next pre-step.
+        const summary = eventText(event);
+        if (summary) {
+          state.bumpEvidence();
+          const stimulus = {
+            type: "compaction", text: summary, entities: extractEntities(summary),
+            question: "上下文压缩后需要恢复的条件：" + (extractTaskFrame(summary).question || summary.slice(0, 200)),
+            confidence: 0.5
+          };
+          const view = this.view(state, this.mode);
+          for (const need of this.detector.detectAndAdmit(stimulus, {
+            ...state, needs: view.needs, facts: view.facts, injections: state.injections,
+            step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state)
+          })) {
+            this.logAdmission(need, stimulus, state);
+            this.scheduleRecall({ state, need, mode: this.mode, reason: "compaction" });
+          }
+        }
         this.persistState(state, "after_compaction");
       }
     }

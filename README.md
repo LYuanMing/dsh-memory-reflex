@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度、允许 uncertain/invalid_sample）待人工填写，当前 human_review = 0 条。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 0.02/14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Tier2 已在隔离环境接真实本地模型，但默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 
@@ -89,8 +89,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 191 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 195 tests（含 live 4）
+node --test test/                 # 216 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 220 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -130,13 +130,16 @@ node eval/score-review.mjs eval/review/answers.human.json
 发布检查（会按证据阻塞生产 active）：
 
 ```bash
+node eval/replay-workload.mjs           # 修复后 current-memory counterfactual (v9)
+node eval/annotation/build-annotation-set.mjs  # 59 行未标注模板
+node eval/tier2-real-eval.mjs          # 需要本地 Ollama qwen3.5:4b
 node tools/release-check.mjs
 node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit \
   --out eval/review/shadow-window.json   # 从部署审计目录的 shadow_decision 计算跨度
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（没有任何 `human_review` 标签数据）、`coverage-quality`（`coverage-comparison.json` 仍是 `pending-review`）。20 条 `external_llm_review` 不计入 human-review。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（未满 14 天）、`human-review`（没有任何 `human_review` 标签数据）、`coverage-quality`（`coverage-comparison.json` 仍是 `pending-review`）。20 条 `external_llm_review` 不计入 human-review。
 
 Windows PowerShell：
 
@@ -181,10 +184,11 @@ docs/                      设计文档、能力报告、实现报告、评测�
 
 - 不修改 OpenViking 生产记忆基线，也不修改官方插件。
 - 子 Agent 默认禁用（G08 真机已验证）；显式 `multiAgent.childMode=inherit` 时才继承，继承后的越权边界仍需按具体部署审核。
-- 20 条人工复核：注入样本仅 1/10 明确必要、7/10 不必要、2/10 不确定；弃权 10/10 合理；必要精确率 10%。这直接否定了旧机器标签的可信度，见 eval/review/answers.human.json。
+- 20 条外部模型复核：注入样本仅 1/10 明确必要、7/10 不必要、2/10 不确定；弃权 10/10 合理；必要精确率 10%。这不是人审，见 eval/review/answers.external-llm.json；它直接否定了旧机器标签的可信度。
 - 旧真实快照 100 任务（0.91/0.84）标签为机器生成，问题与事实语义不匹配；加入 grounding 后同一旧集降到 0.27/0.26，说明不能用旧标签调阈值。
 - 新 verified-anchored-v2：20 条 external_llm_review + 40 条 assistant 场景正例 + 40 条硬负例/控制，100/100 结构审计通过，选择 1.00/1.00；该 20 条子集 20/20（1 注入），但标签来自外部模型、非人审。40 条正例均有独立 scenario/nextDecision，正例通用模板 0 条；评估结果按 correct_injection / correct_abstention / selection_miss / retrieval_miss / false_injection / partial_selection 分类。但它们不是人审，`realTraceTasks=0`，1.00 不是语义金标准，也不是 Task Success。更关键的是，这个 1.00 是 **oracle 候选池**上的选择分数：真实 5-topic `find` 只把 41 个正例中的 17 个期望事实召回（retrieval recall 0.4146），端到端 expected-fact 0.70；14-topic 诊断上界 0.9024/0.88。grounding 修复后四个档位 precision 均为 1.00，主要损失在检索层（24/24 top5 miss 都是期望 topic 未进入前五）；5 现在是成本折中，不再是精度优先。另补了 5 条真实 runtime trace pilot（2 条 active 注入、1 条真实 pwsh 工具轨迹、2 条真实 active 弃权；其中 2 条带完整候选 id 可重放），当前选择器仅 TRACE-001 漂移，TRACE-005 在同一 57 候选池上注入同一事实；这是行为漂移记录，不是准确率。
-- strict 覆盖模式与 inferred 在 v2 同值；旧集上 strict 更低。默认 inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线但默认关闭且未做生产模型验证；active 放行前需补 `human_review` 标签、覆盖判定质量复核与真实轨迹。
+- strict 覆盖模式与 inferred 在 v2 同值；旧集上 strict 更低。默认 inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线并在隔离环境用 qwen3.5:4b 评估（coverage 0.90、gap 0.95，p95 6.1s 超生产 cap），默认仍关闭；active 放行前需补 `human_review` 标签、覆盖判定质量复核与真实轨迹。
+- m11422 修复前后同条件回放（24 会话）：need 56→29、注入 0→1（52 tokens）、R5 18/R13 5、重复 rule+question 35→8；这是机制对照，不是必要性/漏召回/Task Success。59 行真实工作负载标注模板仍为 `unannotated`。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
 - 同一真实 top5 候选池上的 A–F/G/H 对照（§2.4）：E 只注入 17/100 个任务、18 条事实，task 级注入精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；H 与 E 相同（单 need、预算不紧）。这些是离线选择对照，不是 Task Success。
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条人工复核、覆盖三模式对照与 2 周 Shadow 观察仍未完成。

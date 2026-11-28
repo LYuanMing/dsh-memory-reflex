@@ -9,17 +9,25 @@ import { packGroups } from "./pack.mjs";
  * Eight-step selection (doc §10). Returns a decision object; never throws for
  * ordinary low-value cases, and never injects when K=0.
  */
+function factKey(fact) {
+  return fact.id + ":" + (fact.revision ?? "");
+}
+
 function isKnown(runtimeFacts, fact) {
   if (!fact) return false;
-  if (runtimeFacts.knownFactIds?.has?.(fact.id)) return true;
-  // A recovered block only carries the human-readable F-number, because the
-  // internal id is a per-scope hash that the block does not print.
+  if (runtimeFacts.knownFactIds?.has?.(fact.id)) {
+    const knownRevision = runtimeFacts.knownFactRevisions?.get?.(fact.id);
+    // A recovered block only exposes the F-number, so its revision is unknown;
+    // an explicit revision mismatch means the visible statement is stale.
+    if (!knownRevision || !fact.revision || knownRevision === fact.revision) return true;
+  }
   return Boolean(fact.nativeId && runtimeFacts.knownNativeIds?.has?.(fact.nativeId));
 }
 
 export function select({ needs, candidatesFor, graph, runtimeFacts, config, logger = null }) {
   const groups = [];
   const abstained = [];
+  const claimed = new Set();
   for (const need of needs) {
     if (need.status !== "open") continue;
     const raw = candidatesFor(need.id);
@@ -28,16 +36,20 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     if (!gate.ok) { abstained.push({ need: need.id, reason: "gap_not_covered" }); continue; }
     const freshCovered = gate.covered.filter((c) => !isKnown(runtimeFacts, c.fact));
     if (!freshCovered.length) { abstained.push({ need: need.id, reason: "already_injected" }); continue; }
+    const unclaimed = freshCovered.filter((c) => !claimed.has(factKey(c.fact)));
+    if (!unclaimed.length) { abstained.push({ need: need.id, reason: "already_selected" }); continue; }
     // Covered facts are ranked before closure: a need asks for the few facts
     // that answer it, not for every semantically related statement in a topic.
     const seedCap = config.select.seedCap ?? 1;
-    const seeds = [...freshCovered]
+    const seeds = [...unclaimed]
       .sort((a, b) => (b.confidence - a.confidence) || (a.fact.statement.length - b.fact.statement.length))
       .slice(0, seedCap)
       .map((c) => c.fact);
     const closure = closeDependencies({ seeds, graph, maxFacts: config.injection.maxFactsPerBlock });
     if (!closure.ok) { abstained.push({ need: need.id, reason: closure.reason, missing: closure.missingRequired }); continue; }
-    const app = checkApplicability({ facts: closure.facts, runtimeFacts, config });
+    const unclaimedFacts = closure.facts.filter((f) => !claimed.has(factKey(f)));
+    if (!unclaimedFacts.length) { abstained.push({ need: need.id, reason: "already_selected" }); continue; }
+    const app = checkApplicability({ facts: unclaimedFacts, runtimeFacts, config });
     if (!app.ok) { abstained.push({ need: need.id, reason: "not_applicable" }); continue; }
     const merged = resolveConflict({ facts: app.facts, config });
     // §10.4 rule 2: missing supporting/optional evidence does not reject the
@@ -54,6 +66,7 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
       config,
       extraTokens: merged.contradictions.length * 16
     });
+    for (const f of merged.facts) claimed.add(factKey(f));
     groups.push({
       need, facts: merged.facts, score, contradictions: merged.contradictions, dropped: merged.dropped,
       recovery: Boolean(need.recoveryOf), incomplete, missingOptional: closure.missingOptional

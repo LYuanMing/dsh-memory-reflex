@@ -1,6 +1,6 @@
 import { sha1 } from "../util/hash.mjs";
 import { extractEntities } from "../facts/parser.mjs";
-import { clip } from "../util/text.mjs";
+import { clip, looksLikeFailure } from "../util/text.mjs";
 
 const MAX_ENTITIES = 32;
 const MAX_TOPICS = 32;
@@ -24,6 +24,7 @@ export function noteToolStart(state, exec) {
     name: String(exec?.name ?? "unknown"),
     argsDigest: sha1(args).slice(0, 8),
     ok: null,
+    callId: exec?.callId ?? null,
     atStep: state.step
   });
   if (state.recentTools.length > MAX_TOOLS) state.recentTools.shift();
@@ -31,7 +32,7 @@ export function noteToolStart(state, exec) {
 }
 
 export function noteToolResult(state, result, text) {
-  const error = Boolean(result?.isError) || /error|failed|exception|denied|timeout|ENOENT|EACCES/i.test(String(text ?? ""));
+  const error = Boolean(result?.isError) || looksLikeFailure(String(text ?? ""));
   const latest = state.recentTools?.[state.recentTools.length - 1];
   if (latest && latest.ok == null) latest.ok = !error;
   if (error) state.lastError = { text: clip(String(text ?? "").slice(0, 300), 200), atStep: state.step };

@@ -260,3 +260,25 @@ test("grounding does not let a version fact answer a named parameter", () => {
   assert.equal(r.ok, false);
   assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
 });
+
+test("grounding rejects a version fact for a known-limitations question", () => {
+  const r = gate({
+    question: "目前 OpenViking 自定义话题记忆架构有哪些已知限制？",
+    entities: ["OpenViking", "自定义话题记忆架构"],
+    gap: "condition",
+    statement: "本机是 OpenViking 0.5.3，支持原生自定义话题 Schema 和精确补丁。",
+    answersGap: ["version"]
+  });
+  assert.equal(r.ok, false);
+});
+
+test("grounding accepts a real limitation fact for a known-limitations question", () => {
+  const r = gate({
+    question: "目前 OpenViking 自定义话题记忆架构有哪些已知限制？",
+    entities: ["OpenViking", "自定义话题记忆架构"],
+    gap: "condition",
+    statement: "OpenViking 自定义话题记忆目前不支持按事实级检索，只能先取回整个 topic。",
+    answersGap: ["condition"]
+  });
+  assert.equal(r.ok, true);
+});

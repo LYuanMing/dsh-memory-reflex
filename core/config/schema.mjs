@@ -74,7 +74,11 @@ export const DEFAULT_CONFIG = Object.freeze({
     // Repeated identical tool failures must not create a new recovery need
     // (and a new injection) every step. 0 disables the check.
     failureDedupeSteps: 10,
-    failureSimilarity: 0.75
+    failureSimilarity: 0.75,
+    // A tool completion is not new evidence. Bound supplemental re-queries per
+    // open need and require either a new observation or a backoff interval.
+    supplementMaxAttempts: 3,
+    supplementBackoffSteps: 2
   },
   select: {
     minGapConfidence: 0.55,
@@ -239,6 +243,12 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isFinite(cfg.need.failureSimilarity) || cfg.need.failureSimilarity < 0 || cfg.need.failureSimilarity > 1) {
     throw new ConfigError("need.failureSimilarity must be within [0, 1]", { value: cfg.need.failureSimilarity });
+  }
+  if (!Number.isInteger(cfg.need.supplementMaxAttempts) || cfg.need.supplementMaxAttempts < 1 || cfg.need.supplementMaxAttempts > 10) {
+    throw new ConfigError("need.supplementMaxAttempts must be an integer within [1, 10]", { value: cfg.need.supplementMaxAttempts });
+  }
+  if (!Number.isInteger(cfg.need.supplementBackoffSteps) || cfg.need.supplementBackoffSteps < 0 || cfg.need.supplementBackoffSteps > 20) {
+    throw new ConfigError("need.supplementBackoffSteps must be an integer within [0, 20]", { value: cfg.need.supplementBackoffSteps });
   }
   if (cfg.coverageComparison.enabled && cfg.mode !== "shadow") {
     throw new ConfigError("coverageComparison.enabled is shadow-only", { mode: cfg.mode });

@@ -1,7 +1,7 @@
 # Capability Report（运行时能力门禁）
 
 > 对应 v3.1 §17.2。优先记录**真机证据**；契约测试标注为 contract-level，静态源码核对标注 `[S]`，都不得伪装成完整插件真机运行。
-> 本报告是 2026-11-28 的实现检查点。G01–G10 均有通过证据；grounding 硬门与 verified-anchored-v2 数据集已补；生产 active 仍需按 §17.4 的发布检查单独放行。
+> 本报告是 2026-11-29 的实现检查点。G01–G10 均有通过证据；grounding 硬门与 verified-anchored-v2 数据集已补；m11422 的运行时接线/调度去重/实体与任务框架修复已落地，并完成修复前后同条件回放；生产 active 仍需按 §17.4 的发布检查单独放行。
 > 标签口径（D-027）：此前称为“人审”的 20 条由外部模型按用户提供的原则逐条判定，现统一记为 `external_llm_review`；**本仓库目前没有任何 `human_review` 标签数据**。100 条复核包（8 维度、允许 uncertain/invalid_sample、隐藏机器期望）已生成，人工填写尚未发生。
 
 ## 环境
@@ -92,6 +92,24 @@
 | 测试总数 | 195 tests / 191 pass / 4 skipped（标准套件）；含 live **195 pass / 0 skip / 0 fail** | `docs/evidence/tests-full-20261128bi.txt`、`docs/evidence/tests-full-20261128bj.txt` |
 
 这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **19/19 full**（反馈的弱标签、离线校准与复核工具均已实现；但**复核数据只有 external_llm_review 20 条，没有任何 human_review 数据**，发布检查的 human-review 项当前为 block），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条外部模型复核显示旧实现仅 1/10 注入事实明确必要；strict 模式在旧机器标签集上把 decision 降到 0.52，证明机器标签高估了必要性。v2 的 1.00 是 **oracle 候选池**上的选择分数，不是端到端：真实 5-topic 检索只把 41 个正例中的 17 个期望事实带回候选池（recall 0.4146），端到端 expected-fact 降至 0.70；grounding 修复后选择器 precision 为 1.00，损失主要在检索层（24/24 top5 miss 都是期望 topic 未进入前五）。同一真实候选池上的 A–F 对照进一步把 B/C/D 的 false injection 定为 54/54/59、task 精确率 0.413/0.413/0.410、token 15,551/43,083/3,254,571，而 E 为 1.00/0/1,539；去掉 K=0 门的 F 退化到 0.413/54，说明门是载荷路径。真实工作负载回放（§2.10）把 32 个历史会话重放给检测器：75 条 need、3 次注入（4.0%）、72 次弃权，工具失败触发的 recovery need 全部 K=0 弃权，检索 p50/p95 103/141ms；这是描述性运行数据，不是准确率。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（shadow-window 0.18/14 天、human-review 无 human_review 标签数据、coverage-quality 未复核；文档、测试、G01–G10、19 能力均已通过）；这份阻塞是预期结果，不是脚本失败。外部模型复核显示旧实现仅 1/10 注入明确必要、7/10 不必要，grounding 修复后该子集 20/20 与机器期望一致，但 40 条 curated 场景与 40 条硬负例/控制仍为 assistant 构造或合成控制；v2 的 realTraceTasks=0，另有 5 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹、2 条真实 active 弃权、2 条 active 注入），但仍无人审轨迹。冻结轨迹回放已补 §12.4 的确定性验证，但 2 周观察窗仍不能由代码替代。生产 active 仍须单独执行发布检查，不由本报告自动放行。
+
+## 2026-11-29 m11422 修复增量
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 四条规则真实接线 | R5 只读工具意图；R4 结果路径也写 execHistory；R11 从可见注入取冲突；R9 从 surface replace 建条件 need；每条都有事件→Need 集成测试 | `test/integration/app.test.mjs` 36；D-046 |
+| 成功工具观察 | R13 只在调查型、非 delegated、非重复且有新标识符实体时触发；回放 v9 准入 5 条、全部弃权 | `core/need/signals.mjs`；D-045 |
+| 任务框架 | `extractTaskFrame` 取代 160 字唯一依据；delegated/checkpoint 抑制用户 need；18/24 条真实用户消息被抑制 | `core/need/task-frame.mjs`；`test/unit/task-frame.test.mjs` 4；D-044 |
+| 实体质量 | Phase 5.9.3 整体保留；动作词/疑问词/参数名过滤；`COM15 打不开怎么办` → [COM15] | `core/facts/parser.mjs`；`test/unit/parser.test.mjs` 6 |
+| 补充召回去重 | 证据版本未变时 `no_new_evidence`；同步预算耗尽后每回合只记一次 `sync_turn_suppressed` | app 集成用例；D-047 |
+| 跨 need/版本去重 | `id:revision`；同 id 不同 revision 可重选；`claimed` 防同 step 重复；`already_selected` | `test/unit/selection-dedupe.test.mjs` 3；D-048 |
+| 修复前后同条件回放 | 24 会话/3,511 事件：need 56→29，注入 0→1（52 tokens），R5 18/R13 5；重复 rule+question 35→8 | `eval/results/workload-replay-pre-repair-6be7933.json`、`workload-replay-v9.json`；§2.11；D-050 |
+| Tier2 真实模型隔离评估 | qwen3.5:4b：coverage 0.90（tp8/tn10/fp0/fn2）、gap 0.95；p50 4,189ms/p95 6,097ms，超生产 cap 1,500ms | `eval/results/tier2-real-20261129.json`；D-049 |
+| 独立标注模板 | 从 v9 的 29 准入 + 527 silent 分层抽 59 行；隐藏检测器决策、候选、gate、事实；`labelSource=unannotated` | `eval/annotation/real-workload-20261129.json`、`eval/annotation/README.md` |
+| 认知上下文审计 | 12 字段此前只写日志；现在只有 taskFrame 进入 question/entities/工具问题，其余字段仍审计；不声称能预测 nextDecision | D-051 |
+| CASE-C 限制类问题 | “已知限制/职责边界”归 condition；限制事实须同子句含实体+限制标记；关闭 parameter→version 的 RELATED 回退；新增 2 条 grounding 回归 | `core/select/grounding.mjs`、`core/need/detector.mjs`；D-053 |
+
+**仍未证明**：必要性、漏召回、Task Success、真实决策收益都需要 59 行人工标注与模型执行；回放是 current-memory counterfactual，不是时间正确的历史验证；Tier2 的 0.90 不是 gold，且延迟不适合同步路径。
 
 ## 判定规则
 

@@ -43,20 +43,60 @@ export function inferGapKinds(statement, tags = []) {
   return GAP_HINTS.filter((h) => h.re.test(text)).map((h) => h.gap);
 }
 
+const ENTITY_STOP = new Set([
+  "the","and","with","for","from","this","that","these","those","then","than","into","onto","over","under",
+  "error","errors","failed","failure","cannot","could","would","should","exception","stderr","stdout","traceback",
+  "access","denied","timeout","timed","exit","code","command","output","result","value","file","path","task",
+  "user","agent","tool","call","args","argument","function","return","async","await","true","false","null",
+  "undefined","const","let","var","run_code","pwsh","read","grep","glob","edit","write","bash","shell","phase"
+]);
+const ENTITY_ACTION = new Set([
+  "分析","检查","查看","解释","说明","总结","比较","修复","实现","记录","评估","确认","判断","处理","继续","开始","完成",
+  "下一步","为什么","问题","原因","结果","方法","情况","影响","作用","内容","信息","数据","代码","功能","时候",
+  "打不开","跑不通","找不到","读不到","写不进","连不上"
+]);
+const PARAM_ENTITY = new Set(["默认值","默认","上限","下限","阈值","参数","配置","版本","步骤","流程","限制","原因","问题","方法","情况","时候","地方","东西","已知限制","已知问题"]);
+const CJK_SPLIT = /(?:的|了|是|在|和|与|或|及|并|而|但|就|都|也|很|要|会|能|可以|如何|怎么|什么|多少|哪些|是否|目前|现在|然后|因此|所以|但是|并且|以及|对于|通过|进行|需要|必须|应该|可能|已经|没有|一个|这个|那个|我们|你们|他们|其中|同时)/g;
+
 export function extractEntities(statement) {
-  const out = new Set();
   const s = String(statement ?? "");
-  for (const m of s.matchAll(/[A-Za-z][A-Za-z0-9_.-]{2,}/g)) out.add(m[0]);
-  // Full-width questions marks are common in Chinese prompts; without them
-  // "什么是合成消息？" yields no entity and every candidate fails the focus gate.
-  for (const m of s.matchAll(/(?:[\u4e00-\u9fff]{2,8})(?=[：:，,。；;、？！?!\s]|$)/g)) {
-    // A greedy CJK run swallows the interrogative prefix ("什么是合成消息");
-    // strip it so the focus entity is the object the question is about.
-    const t = m[0].replace(/^(请|说明|请问|什么是|什么叫|什么|如何|怎么|怎样|为什么|哪些|哪个|哪种|多少|是否)+/, "");
-    if (t.length < 2) continue;
-    if (!/^(这是|如果|因此|所以|但是|并且|以及|可以|需要|进行|通过|对于|其中|同时)$/.test(t)) out.add(t);
+  const out = [];
+  const seen = new Set();
+  const push = (raw) => {
+    const token = String(raw ?? "").replace(/[),.;:!?]+$/g, "").replace(/^[(]+/g, "");
+    if (!token || token.length < 3 || token.length > 64) return;
+    const lower = token.toLowerCase();
+    if (ENTITY_STOP.has(lower) || PARAM_ENTITY.has(token)) return;
+    if (/^[a-z]+$/i.test(token) && !/[A-Z0-9_]/.test(token) && token.length < 5) return;
+    if (seen.has(lower)) return;
+    seen.add(lower);
+    out.push(token);
+  };
+  for (const m of s.matchAll(/\bPhase\s+\d+(?:\.\d+)*/gi)) push(m[0].replace(/\s+/g, " "));
+  for (const m of s.matchAll(/[A-Za-z][A-Za-z0-9_.-]{2,}/g)) {
+    const token = m[0];
+    if (/^[A-Za-z]:[\\/]/.test(token)) continue;
+    if (token.includes("/") || token.includes("\\")) {
+      const base = token.split(/[\\/]/).pop();
+      if (base && base.length >= 3 && /[._-]/.test(base)) push(base);
+      continue;
+    }
+    push(token);
   }
-  return [...out].slice(0, 20);
+  for (const m of s.matchAll(/[\u4e00-\u9fff]{2,24}/g)) {
+    const run = m[0].replace(/^(请|说明|请问|什么是|什么叫|什么|如何|怎么|怎样|为什么|哪些|哪个|哪种|多少|是否|目前|现在)/, "");
+    for (const piece of run.split(CJK_SPLIT)) {
+      const token = piece.replace(/^(有哪些|有什么|是多少|怎么办|为什么|是否|如何|怎么|怎样)/, "")
+        .replace(/(有哪些|有什么|是多少|怎么办|有为|是有|的是|[有为是])$/, "");
+      if (token.length < 2 || token.length > 16) continue;
+      if (PARAM_ENTITY.has(token) || ENTITY_ACTION.has(token) || ENTITY_STOP.has(token.toLowerCase())) continue;
+      if (seen.has(token.toLowerCase())) continue;
+      seen.add(token.toLowerCase());
+      out.push(token);
+      if (out.length >= 20) return out;
+    }
+  }
+  return out.slice(0, 20);
 }
 
 /**

@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照 + 1 个 m11422 修复前后的同条件 24 会话回放。Task Success 与 human_review 轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数；回放是 current-memory counterfactual。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -285,6 +285,40 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 产物：`eval/results/workload-replay.json`（SHA256 a8d1c71f…1ee5）、`workload-replay.md`；`eval/replay-workload.mjs`、`eval/lib/session-log.mjs`、`eval/diagnose-replay-breadth.mjs`；单测 `test/unit/session-log.test.mjs`。
 
+## 2.11 m11422 修复前后同条件回放（24 会话，current-memory counterfactual）
+
+目的：m11422 要求“完成修复前后同条件对照，报告必要性、漏召回、重复检索率、重复选择率、按时召回率和真实决策收益”。本轮先做**机制级同条件对照**，并把无法用回放计算的指标明确留空；不把机制变化冒充质量提升。
+
+方法：在修复前提交 `6be7933` 建独立 git worktree，使用同一 `EVAL_MAX_SESSIONS=28`、同一 24 个真实 session、同一 scope、同一 OpenViking top5 与同一选择器配置重放；修复后在同条件跑 `workload-replay-v9`。两者都只重放历史刺激，不调用模型、不注入、不记账。标签仍为 0 条人工标注。
+
+| 指标 | 修复前 6be7933 | 修复后 v9 |
+|---|---|---|
+| sessions / events | 24 / 3,511 | 24 / 3,511 |
+| 用户消息（delegated） | 24（18） | 24（18） |
+| 工具启动 / 结果 | 0 / 278 | 278 / 278 |
+| 准入 need | 56 | 29 |
+| by rule | R2 17、R12 11、R7 10、R1 6、R3 11、R4 1 | R5 18、R13 5、R3 5、R1 1 |
+| 注入 / token | 0 / 0 | 1 / 52 |
+| 重复 rule+question need | 35 条（4 个键） | 8 条（4 个键） |
+| 检索 p50 / p95 | 未记录 | 123 / 166 ms |
+| silent steps（未准入） | 未统计 | 527 |
+
+解释与限制：
+
+- 修复前 56 条 need 主要来自 delegated brief 的关键词规则；修复后 delegated 被抑制，R5/R13 接管，need 数下降 48%。这**不能**直接称为“漏检减少”，因为它同时改变了刺激类型；漏检率必须用独立标注。
+- 唯一注入是 session `21e6abe9-8e49-401c-aaf5-4cc69762e10d` 的 R5 工具启动：事实 `F064`（OpenViking 0.5.3 支持原生自定义话题 Schema，52 tokens），与“为本机 Schema 层设计验证方案”的任务相关，但**没有人工标签证明它必要**。
+- 重复 need 的下降只说明同一 rule+question 的重复准入减少，不等于“重复检索率”下降；回放是一次性 need→检索，不模拟 `post_execute_supplement` 调度。重复检索率与 OTR 仍要看 shadow 日志（§2.6/§2.9）。
+- 真实决策收益、Task Success、必要性、漏召回：**未测**。没有模型凭据与 human_review 标签，不得用本表替代。
+- 独立性：`eval/annotation/build-annotation-set.mjs` 已从 v9 的 29 条准入与 527 条 silent 中分层抽 59 行（29+30），隐藏检测器决策、候选数、gate 与选中事实，`labelSource=unannotated`；只有人填为 `human_review` 才算人审。该模板尚未填写。
+
+证据：
+
+| 文件 | SHA256 |
+|---|---|
+| eval/results/workload-replay-pre-repair-6be7933.json | d6cb30ba349858ca0f9390950cb774d8f58c56e5ea3b9b3aca31120d49b6af5b |
+| eval/results/workload-replay-v9.json | 37ded4fdbdaf15eb82376dea163f405cbff1b574f90e833271e3d19b4f4a2c55 |
+| eval/annotation/real-workload-20261129.json | e513940d3dbe730e0cb0802e1caa21da04f634d18b0f5e2fbbf942121d5a01ae |
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。
@@ -435,6 +469,9 @@ strict 要求在子句内同时出现 need 实体与答案形状。v2 上 strict
 | A–F 真机对照 | partial | 已有真实检索候选池上的 A–F/G/H 对照（§2.4），但 B/C 仍是字面近似；G03 已有官方 0.5.42 契约测试，未跑官方插件整套 native baseline |
 | 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本 |
 | Shadow 质量评估 | partial | 有真机 shadow 轨迹、离线回放、冻结轨迹回放与首个工具触发回忆的指标统计（§2.6），但仍无 ≥2 周观察、无跨项目/任务类型分布、无 Coverage 三模式在 shadow 中的人工复核 |
+| m11422 修复前后同条件对照 | partial | §2.11：24 会话 need 56→29、注入 0→1、重复 rule+question 35→8；必要性/漏召回/OTR/Task Success 仍未测 |
+| Tier2 真实模型隔离评估 | partial | §2.11：qwen3.5:4b coverage 0.90、gap 0.95，p95 6.1s 超生产 cap；默认仍关闭 |
+| 真实工作负载独立标注 | pending | 59 行模板已生成但 `labelSource=unannotated`，0 条 human_review |
 | 受控 Active | probe-only | G01–G10 均有通过证据；真机 active 仅在隔离 scope + mock LLM 下运行，生产 active 仍需发布检查 |
 
 
@@ -451,5 +488,7 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 真实检索候选池上的对照把“注入克制”变成可比较数字：E 注入 17/100 个任务、18 条事实，task 级精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；默认 seedCap=1 的取舍有数据支持，但不是全局最优证明。
 - Coverage 对照（§2.5）在 100 条真实检索候选池上给出 inferred 与 strict **0 分歧**（各 18 次注入）：grounding 之后 strict 在这套数据上不再改变决策。这只是“同判”，不是“等价”，更不是“正确”；门禁仍要求人审样本，不接受模式名。
 - Shadow 指标（§2.6）第一次量到工具结果触发的回忆：报错触发 recovery need，异步召回 111ms 在下一步决策前就绪（candidate OTR 1/1），最终因 K=0 正确弃权（injection OTR 0/1、answered 1/1）。样本 1 个会话，只能证明链路通，不能证明质量。
+- m11422 修复前后同条件回放（§2.11）只支持机制变化：24 个真实会话里 need 56→29、注入 0→1（52 tokens）、重复 rule+question 35→8；delegated 抑制与 R5/R13 改变了刺激构成，不能把 need 数下降当成漏检减少。必要性、漏召回、重复检索率、OTR 与决策收益仍未测。
+- Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap，且两个 false negative 是标签问题；`tier2.enabled=false` 不变。
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

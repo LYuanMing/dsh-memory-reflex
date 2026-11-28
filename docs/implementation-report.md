@@ -1,14 +1,14 @@
 # Implementation Report
 
 > 基线：`dsh-memory-reflex-dev-doc-v3.1.md`（SHA256 `c49dbee7…ca2e`）。状态以代码、测试与真机日志为准。
-> 本报告记录 2026-11-28 检查点：核心链路可运行；19 项能力机制全部实现；grounding 硬门与 verified-anchored-v2 数据集已补；20 条复核为 external_llm_review（非人审，D-027），100 条复核包待人工填写；发布检查仍单独 block shadow-window、human-review 与 coverage-quality（D-028）。
+> 本报告记录 2026-11-29 检查点：核心链路可运行；19 项能力机制全部实现；m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重与 Tier2 隔离评估已落地；20 条复核为 external_llm_review（非人审，D-027），100 条复核包与 59 行真实工作负载标注模板待人工填写；发布检查仍单独 block shadow-window、human-review 与 coverage-quality（D-028）。
 
 ## 模块状态
 
 | 模块组 | 状态 | 实现位置 | 测试/证据 |
 |---|---|---|---|
-| 运行时装配与事件 | **已实现** | `index.mjs`、`core/runtime/app.mjs` | 8 事件探针 `G01-G02-events.jsonl`；app 集成 21 用例 |
-| 感知与刺激检测 | **已实现** | `core/need/detector.mjs`、`core/need/model.mjs` | `detector.test.mjs` 5/5 |
+| 运行时装配与事件 | **已实现** | `index.mjs`、`core/runtime/app.mjs` | 8 事件探针 `G01-G02-events.jsonl`；app 集成 36 用例 |
+| 感知与刺激检测 | **已实现** | `core/need/detector.mjs`、`core/need/model.mjs`、`core/need/task-frame.mjs`、`core/need/signals.mjs` | `detector.test.mjs`、`task-frame.test.mjs` 4、`signals.test.mjs` 3；R5/R4/R11/R13/R9 事件→Need 集成用例 |
 | 认知状态与 Need | **已实现** | `core/need/context.mjs`、`core/need/detector.mjs`、`core/need/model.mjs`、`core/need/query.mjs` | 12 字段 CognitiveContext 投影、每步审计、快照恢复；五类 Need、去抖、maxOpen、R1–R12；`context.test.mjs` 4 |
 | 检索适配器 A/B/C/D | **已实现（C 需显式授权）** | `core/retrieval/client.mjs`、`router.mjs` | live 4/4；项目限定 find+read；`retrieval.route='global'` + `allowGlobalOverfetch=true` 才走 C，且与 `isolation.strict` 冲突时 ConfigError；默认 D 弃权 |
 | 事实解析/抽取/验证 | **已实现** | `core/facts/{identity,parser,verify,extract}.mjs` | parser 4、verify 6、extract 2；真实 104 事实解析 |
@@ -54,12 +54,14 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 181 tests, 181 pass, 0 skipped (live 4 included)
+$env:OPENVIKING_LIVE="1"; node --test test/     # 220 tests, 220 pass, 0 skipped (live 4 included)
+node eval/replay-workload.mjs                  # current-memory counterfactual, v9
+node eval/annotation/build-annotation-set.mjs  # 59 行未标注模板
 node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit --out eval/review/shadow-window.json
 ```
 
-证据：`docs/evidence/tests-full-20261128av.txt`（含 live 180/180）、`docs/evidence/tests-full-20261128au.txt`（标准 176 pass + 4 skipped）；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`。
+证据：`docs/evidence/tests-full-20261129a.txt`（含 live 220/220）、`docs/evidence/tests-full-20261129b.txt`（标准 216 pass + 4 skipped）；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`；修复前后回放见 `eval/results/workload-replay-{pre-repair-6be7933,v9}.json`；Tier2 见 `eval/results/tier2-real-20261129.json`。
 
 ## 真机运行结果
 
@@ -79,7 +81,9 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 6. **覆盖标签的语义质量仍不足**：外部模型复核仅 1/10 注入事实明确必要、7/10 不必要、2/10 不确定；grounding 修复后该子集 20/20 与机器期望一致，但 40 条 curated 是 assistant 构造，v2 的 1.00 不能当语义金标准；active 放行前必须补 human_review 覆盖标签或 Tier2 质量证据。
 7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
 8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
-9. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（未复核）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
+9. **m11422 修复后的质量仍未标注**：修复前后同条件回放只证明 need 数从 56 降到 29、注入从 0 到 1、重复 rule+question 从 35 降到 8；必要性、漏召回、重复检索率、OTR、Task Success 仍需 59 行人工标注与 shadow 调度日志。Tier2 的 0.90 coverage 是 20 条隔离实验，不是 gold；本地模型 p95 6.1s 超生产 1.5s cap，不能直接启用。
+10. **回放不是时间正确的历史验证**：它用当前记忆库回答历史问题，只能标为 current-memory counterfactual；topic mtime 晚于会话结束不能证明每条事实都产生于会话之后。
+11. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（未复核）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
 
 ## 构建与运行
 

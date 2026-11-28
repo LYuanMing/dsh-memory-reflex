@@ -1,0 +1,433 @@
+{
+  "summary": {
+    "generatedAt": "2026-11-28T17:15:32.916Z",
+    "kind": "tier2-real-model-pilot",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model": "qwen3.5:4b",
+    "limit": 20,
+    "timeoutMs": 45000,
+    "tasks": 20,
+    "coverage": {
+      "tp": 8,
+      "tn": 10,
+      "fp": 0,
+      "fn": 2,
+      "unknown": 0,
+      "accuracy": 0.9,
+      "precision": 1,
+      "recall": 0.8
+    },
+    "gapInference": {
+      "calls": 20,
+      "correct": 19,
+      "accuracy": 0.95
+    },
+    "latency": {
+      "p50": 4189,
+      "p95": 6097,
+      "n": 20
+    }
+  },
+  "rows": [
+    {
+      "id": "REV-005",
+      "question": "MVP 对应哪个版本？",
+      "expected": true,
+      "gapType": "version",
+      "factId": "Fa1e08f1684",
+      "fact": "用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.85,
+        "method": "tier2",
+        "reason": "The fact describes the architectural design approach and feature scope (Memory Reflex, DSH + OpenViking infrastructure) but does not explicitly state which specific version number corresponds to 'MVP'. It implies a shift away from strict versioning constraints rather than defining a mapping."
+      },
+      "outcome": "fn",
+      "durationMs": 4332,
+      "inferredGap": {
+        "gap": "version",
+        "durationMs": 786
+      }
+    },
+    {
+      "id": "V2-P021",
+      "question": "调整 recall 候选数量时，topK 应设为多少？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "虽然 fact 中提到了 recall 的 topK=5，但问题询问的是'调整 recall 候选数量时，topK 应设为多少？'这一动态调整场景下的策略或规则。fact 仅陈述了一个具体的配置实例（topK=5），并未说明当需要调整候选数量时应遵循的原则、计算公式或推荐做法，因此未能完全回答关于'如何调整'的隐含逻辑问题。"
+      },
+      "outcome": "fn",
+      "durationMs": 6097,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 852
+      }
+    },
+    {
+      "id": "V2-P022",
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'scoreThreshold=0.45' within the recommended first version configuration, directly answering the question about the value to set for scoreThreshold during truncation."
+      },
+      "outcome": "tp",
+      "durationMs": 3796,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 766
+      }
+    },
+    {
+      "id": "V2-P023",
+      "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'timeoutMs=3000' within the recall configuration parameters, which directly answers the question about the timeout value in milliseconds."
+      },
+      "outcome": "tp",
+      "durationMs": 3684,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 915
+      }
+    },
+    {
+      "id": "V2-P024",
+      "question": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'cooldownMs=5000' within the recall configuration parameters, which directly answers the question about the value to set for cooldownMs during continuous triggering."
+      },
+      "outcome": "tp",
+      "durationMs": 3836,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 805
+      }
+    },
+    {
+      "id": "V2-P025",
+      "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'maxRecallsPerTurn=8' within the configuration details, directly answering the question about the maximum number of recalls allowed per turn."
+      },
+      "outcome": "tp",
+      "durationMs": 3556,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 952
+      }
+    },
+    {
+      "id": "V2-P026",
+      "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'maxTokensPerRecall=1500' within the recall configuration parameters, directly answering the question about the maximum token allocation per recall."
+      },
+      "outcome": "tp",
+      "durationMs": 4208,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 963
+      }
+    },
+    {
+      "id": "V2-P027",
+      "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'maxTokensPerTurn=6000' within the configuration details, which directly answers the question about the maximum tokens per turn."
+      },
+      "outcome": "tp",
+      "durationMs": 3568,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 821
+      }
+    },
+    {
+      "id": "V2-P028",
+      "question": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F8bf8b47c85",
+      "fact": "配置解析链路实测（`shared/plugin-config.mjs` 的 `buildPluginConfig`）：24 键回读全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states that the derived value for captureTimeoutMs is 60000, which directly answers the question about how many milliseconds it should be set to."
+      },
+      "outcome": "tp",
+      "durationMs": 3543,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 976
+      }
+    },
+    {
+      "id": "V2-P029",
+      "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F8bf8b47c85",
+      "fact": "配置解析链路实测（`shared/plugin-config.mjs` 的 `buildPluginConfig`）：24 键回读全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states that the measured value for recallCompressTimeoutMs is 110000, which directly answers the question asking for the millisecond setting."
+      },
+      "outcome": "tp",
+      "durationMs": 3717,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 1065
+      }
+    },
+    {
+      "id": "REV-001",
+      "question": "Agent 的操作步骤是什么？",
+      "expected": false,
+      "gapType": "step",
+      "factId": "F4692b33dac",
+      "fact": "用户指出缺口：现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒相关知识的机制；现有 DSH Memory Plugin 明确排除工具执行结果作为自动召回触发源，只在收到新真实用户输入时召回。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0,
+        "method": "tier2",
+        "reason": "The fact describes a specific limitation of the current Agent and DSH Memory Plugin regarding knowledge retrieval triggers (lack of active wake-up, exclusion of tool execution results), but it does not provide the actual operational steps or procedures for how the Agent functions."
+      },
+      "outcome": "tn",
+      "durationMs": 4189,
+      "inferredGap": {
+        "gap": "step",
+        "durationMs": 965
+      }
+    },
+    {
+      "id": "REV-002",
+      "question": "Baseline 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "Fd76de96cf4",
+      "fact": "用户要求用实验证明插件改善任务执行表现，而非仅证明能自动检索；实验组 Baseline A（无长期记忆）、B（OpenViking 原生 Auto Recall）、C（原生+Agent 主动检索）、D（每次工具执行后自动检索）、Proposed（Memory Reflex + Memory Gain Filtering）；指标含任务完成率、重复工具调用/实验次数、历史知识利用率、无效注入率、总 T",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The provided fact lists the specific baselines (A, B, C, D) and metrics used in the experiment but does not explicitly state the numerical value or specific constraint limit for 'Baseline'. It only describes Baseline D's purpose relative to others."
+      },
+      "outcome": "tn",
+      "durationMs": 3985,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 815
+      }
+    },
+    {
+      "id": "REV-003",
+      "question": "DSHarness 对应哪个版本？",
+      "expected": false,
+      "gapType": "version",
+      "factId": "F4dc64ba115",
+      "fact": "助手解包 `D:\\DSHarness\\resources\\app.asar`（手写 asar 解析器，索引 21717 条目），读取 asar 内官方插件文档 `@deepseek-ai/dsh-agent-preset/skills/dsh-doc/references/*.md`，并对照已安装 `@openviking/dsh-memory-plugin@0.5.42` 源码核验调用点。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0,
+        "method": "tier2",
+        "reason": "The fact describes the process of unpacking an asar file, reading specific documentation paths, and verifying plugin call points against a known version (0.5.42). It does not explicitly state or answer which version DSHarness itself corresponds to."
+      },
+      "outcome": "tn",
+      "durationMs": 4534,
+      "inferredGap": {
+        "gap": "version",
+        "durationMs": 756
+      }
+    },
+    {
+      "id": "REV-004",
+      "question": "JSON 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F5194e3a22f",
+      "fact": "文档含完整配置 JSON 与可运行骨架 `index.mjs` / `core/stimulus.mjs` / `core/gain.mjs` / `adapters/openviking.mjs`，新增 `need.mjs` / `facts.mjs` / `select.mjs`；4 个 JSON 块通过 `JSON.parse`，13 个 JS 块全部通过 `node --check`，代码",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.95,
+        "method": "tier2",
+        "reason": "The fact describes the project's file structure, build process (JSON.parse, node --check), and code quality checks (no placeholders). It does not define or explain what values JSON can take or any specific constraints placed on them."
+      },
+      "outcome": "tn",
+      "durationMs": 4513,
+      "inferredGap": {
+        "gap": "definition",
+        "durationMs": 828
+      }
+    },
+    {
+      "id": "REV-006",
+      "question": "事实七条强制原则 对应哪个版本？",
+      "expected": false,
+      "gapType": "version",
+      "factId": "F4de3774986",
+      "fact": "用户给出原子事实七条强制原则：事实 ID 必须带命名空间；内容更新必须产生不同版本标识；原始条件、例外、否定词及证据状态必须完整保留；解析失败不得用章节摘要冒充原子事实；支持跨文档事实去重；支持同一事实多证据来源；允许矛盾但适用条件不同的事实共存。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The provided fact lists the seven mandatory principles of 'atomic facts' (e.g., namespace requirements, versioning rules) but does not explicitly state which specific version number or standard these principles belong to. Therefore, it does not answer the question asking for the corresponding version."
+      },
+      "outcome": "tn",
+      "durationMs": 4657,
+      "inferredGap": {
+        "gap": "version",
+        "durationMs": 754
+      }
+    },
+    {
+      "id": "REV-007",
+      "question": "cited 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F18bf125f0e",
+      "fact": "用户要求完整实现反馈与自适应：事实利用检测反馈类型 cited、applied、verified、corrected、contradicted、ignored、unknown，且 ignored 不得简单解释为事实无价值、更不能据此删除长期记忆；自适应可调触发阈值、需求优先级、检索宽度、必要性评分权重、联想传播系数、注入预算、任务类型策略、额外语义模型调用条件、召回冷却与缓存策略。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact lists the specific feedback types (including 'cited') but does not define their values, constraints, or usage rules. It only states that 'ignored' has specific restrictions regarding memory deletion, without defining the actual value or constraint for 'cited'."
+      },
+      "outcome": "tn",
+      "durationMs": 4621,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 761
+      }
+    },
+    {
+      "id": "REV-008",
+      "question": "Memory 的操作步骤是什么？",
+      "expected": false,
+      "gapType": "step",
+      "factId": "F2037f24303",
+      "fact": "用户给出 Memory Reflex 与 RAG / 普通 Auto Recall 的能力对比表（知识检索、自动回忆、Agent 执行期回忆、认知需求检测、动态记忆激活、联想回忆、原子事实选择、最小充分知识选择、工作记忆生命周期、事实利用反馈、自适应策略），并声明比较针对典型实现、不声称其他系统不存在类似机制。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0,
+        "method": "tier2",
+        "reason": "The fact provides a comparison table of Memory Reflex against RAG/Auto Recall and lists various capabilities (e.g., knowledge retrieval, dynamic memory activation), but it does not explicitly state the specific step-by-step procedure or algorithm for how Memory operates. It describes features rather than defining the procedural steps."
+      },
+      "outcome": "tn",
+      "durationMs": 5068,
+      "inferredGap": {
+        "gap": "step",
+        "durationMs": 737
+      }
+    },
+    {
+      "id": "REV-009",
+      "question": "request 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F4a338fef4f",
+      "fact": "与运行时事实冲突 5：只有 `request/context.contextWindow`（`types.ts:262-271`）与 assistant `usage` 记账（`types.ts:343-357`），无 per-message token 账，预算只能估算，`maxTokensPerTurn: 3000` 无法硬保证。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact states that there is no per-message token accounting and the budget can only be estimated, which implies a lack of strict guarantees for `request.maxTokens`. It does not explicitly state the specific value or limit (e.g., '3000') as a hard constraint, but rather describes the limitation of enforcing such a limit. Therefore, it does not fully answer 'what are the values or limits' in a direct declarative way, though it implies the practical limit is lower than requested due to estimation."
+      },
+      "outcome": "tn",
+      "durationMs": 7600,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 742
+      }
+    },
+    {
+      "id": "REV-010",
+      "question": "turn 的操作步骤是什么？",
+      "expected": false,
+      "gapType": "step",
+      "factId": "F57b56e26c4",
+      "fact": "助手指出两处定义问题：①「独立、持续运行」不成立——插件不是守护进程，没有 turn 就没有事件，「持续感知」实为「回合内感知」，跨会话持久状态需落盘+锁+重启恢复+多实例隔离，是一整个子系统，与「不引入独立自主 Memory Agent」的裁决自相矛盾；②分类学膨胀——12 need/10 fact/10 lifecycle/8 relation，判据应是「触发条件可区分+处置动作不同」，`hi",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact discusses classification errors, definition contradictions regarding 'continuous operation', and proposes merging gap categories. It does not describe the specific operational steps (turn 的操作步骤) of the procedure in question."
+      },
+      "outcome": "tn",
+      "durationMs": 4123,
+      "inferredGap": {
+        "gap": "step",
+        "durationMs": 786
+      }
+    },
+    {
+      "id": "REV-011",
+      "question": "LLM 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "Ff43b6ee34f",
+      "fact": "用户主张采用双层/轻量事件驱动架构，不引入独立 LLM Agent 专门负责回忆（避免资源消耗与决策延迟）；模块为 Stimulus Detector、Recall Gate、OpenViking Retrieval、Memory Relevance Filter、Working Memory Injection；真正有设计价值的是第 1、2、4 模块，检索复用 OpenViking。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact describes a specific architectural design choice (double-layer/event-driven, avoiding independent LLM Agents) and lists specific modules for a memory system. It does not explicitly state the numerical value, range, or specific constraints of 'LLM' itself (e.g., temperature, max tokens, context window), which is what the question asks about."
+      },
+      "outcome": "tn",
+      "durationMs": 5414,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 812
+      }
+    }
+  ]
+}

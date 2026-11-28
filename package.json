@@ -30,7 +30,9 @@
     "eval:retrieval:arms": "node eval/run-retrieval-arms.mjs",
     "shadow:coverage": "node tools/coverage-shadow.mjs",
     "eval:replay": "node eval/replay-workload.mjs",
-    "eval:diagnose:breadth": "node eval/diagnose-replay-breadth.mjs"
+    "eval:diagnose:breadth": "node eval/diagnose-replay-breadth.mjs",
+    "eval:annotate": "node eval/annotation/build-annotation-set.mjs",
+    "eval:tier2": "node eval/tier2-real-eval.mjs"
   },
   "repository": {
     "type": "git",

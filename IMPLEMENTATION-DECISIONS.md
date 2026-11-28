@@ -573,3 +573,142 @@
 **决定**：不把默认 `retrieval.maxTopics` 从 5 调大。理由：(a) 没有 human_review/Task Success 标签，2 条翻转可能是必要背景也可能是噪声；(b) 14 topic 的候选与传输成本是 5 的 2.46×，而 shadow 观测窗的主证据仍是 step 级注入质量；(c) 该诊断保留为“弃权结构”证据：真实弃权以知识缺口为主，检索深度不是主因。
 
 **边界**：抽样 36/72、实体重抽、无标签；`gap_not_covered` 里仍可能混有 5-topic 能覆盖但解析/抽取失败的情况，本诊断不能区分。
+
+
+## D-044 任务框架取代前 160 字作为需求语义来源（2026-11-29）
+
+**问题**：m11422 审计指出，检测器把用户消息截到 160 字作为唯一任务理解依据；长 brief 的真实决策需求常在后半段，且 delegated/subagent prompt 与人类输入在 `source.kind` 上不可区分，导致 18 条 delegated brief 被当成用户知识需求。
+
+**决定**：
+1. 新增 `core/need/task-frame.mjs`：`extractTaskFrame(text)` 提取 `goal`、`ask`、`question`（≤600 字，不再 160）、`constraints`、`deliverable`、`checkpoint`、`delegated`、`backgroundChars`；goal 排除约束句，没有 goal 时 question 只取最后的 ASK，不拼约束。
+2. `isCheckpointMessage`/`isDelegatedMessage` 命中时不产生用户 need，只写 `stimulus_suppressed reason=delegated_checkpoint`；任务框架仍存入 state，供后续工具问题继承上下文。
+3. R13 成功观察在 delegated 任务中关闭；工具问题通过 `toolQuestion({taskSummary,tool,args,detail,outcome})` 明确 start/success/error 三种语义。
+4. 仍保留 600 字上限作为资源边界，但它是任务框架的 budget，不再是唯一理解依据。
+
+**验证**：`test/unit/task-frame.test.mjs` 4/4；app 集成测试覆盖 checkpoint、delegated 与 delegated 下的 R13 抑制；真实回放 v9 中 18/24 条用户消息被识别为 delegated 并抑制准入。
+
+**边界**：文本启发式无法解析所有委托格式；checkpoint 判据是格式标记，不读取宿主元数据；taskFrame 仍不是模型的真实 nextDecision。
+
+## D-045 事件焦点实体与成功工具观察（2026-11-29）
+
+**问题**：旧实体抽取把整段文本里的动作词、路径、问题词都当实体（如“打不开怎么办”），R13 不存在；成功工具结果几乎不产生需求。
+
+**决定**：
+1. `core/facts/parser.mjs` 重写 `extractEntities`：`Phase 5.9.3` 作为整体短语；英文标识符 3–64 字符，中文 2–16 字；过滤动作/疑问/泛化词与参数名；路径取 basename；剥离“什么是/如何/为什么”等前缀与尾部“有为是”。
+2. `core/need/signals.mjs` 新增 `technicalEntities`、`novelEntities`、`conflictsWithInjected`、`isInvestigativeTask`。
+3. 工具结果的成功路径只在“调查型任务 + 非重复 + 非 delegated + 有新的标识符型实体”时触发 R13；错误路径的焦点实体优先取错误文本，成功路径优先取新观察。
+4. R11 只在注入事实与新观察共享同一 subject 时判 polarity/value/version 冲突，避免“任意数字不同”式误报。
+
+**验证**：`test/unit/signals.test.mjs` 3/3；`test/unit/parser.test.mjs` 6/6；app 测试 R11/R13；回放 v9 中 R13 准入 5 条、R5 18 条，且 R13 全部弃权而非强行注入。
+
+**边界**：新实体不等于知识需求；R13 故意窄，宁可漏检也不把每个新词变成检索。别名只支持文本中显式出现的写法，不做 embedding 消歧。
+
+## D-046 R5/R4/R11/R9 的真实路径接线（2026-11-29）
+
+**问题**：m11422 指出四条规则此前只在 detector 单测里成立，真实路径没有输入：R5 未从工具启动取实体、R4 只看错误且未在结果路径记录调用、R11 没有可见注入、R9 没有压缩事件。
+
+**决定**：
+1. R5 只读工具参数的自然语言意图（`description/query/intent/reason/purpose`），不读代码/路径；`isIdentifierLike` 过滤后最多 1 个新实体，扩展名文件不触发。
+2. R4 在 `onToolResult` 也写入 `state.execHistory`，因此宿主只发结果、不发 pre-execute 时仍能检测重复；同一 `callId` 排除自身。
+3. R11 从可见注入（shadow 用 shadowInjections）取事实，检测 polarity/value/version 冲突。
+4. R9 在该 step 的 `surfaceOp.replace` 覆盖已注入 seq 时，以压缩摘要构造 condition need。
+5. 每条规则都有真实事件→Need 的集成测试，不只测 detector 函数；测试输入是 `onToolStart`/`onToolResult`/`onSessionEvent`，断言 `need_admitted.ruleId`。
+
+**验证**：`test/integration/app.test.mjs` 36 条，覆盖 R5/R4/R11/R13/R9/checkpoint/delegated；回放 v9 的 byRule 为 R5 18、R13 5、R3 5、R1 1。
+
+**边界**：R5 的意图字段只覆盖本机常见工具；工具参数没有自然语言描述时不会触发。R9 只处理可观测的 surface replace，不处理压缩服务内部状态。
+
+## D-047 补充召回的证据版本门与同步回合上限（2026-11-29）
+
+**问题**：真实 shadow 中 95.2% 的异步召回来自 `post_execute_supplement`，同一未变化 need 被反复调度；同步预算耗尽后每个 need 仍各试一次。
+
+**决定**：
+1. `AgentState.evidenceVersion` 在用户任务框架、新的冲突/失败实体、成功新观察、压缩摘要时递增；`RecallScheduler` 的 supplement 在 `meta.evidenceVersion === state.evidenceVersion` 时直接 `recall_suppressed why=no_new_evidence`，不再依赖 backoff 次数。
+2. 无害成功结果里的新路径不再 bump evidence；只有 `conflicts || (isError && newEntities.length) || successNovelty` 才算新证据。
+3. `syncTurnExhausted` 每回合重置；同步预算第一次耗尽后，同回合后续 need 写一次 `sync_turn_suppressed why=budget_exhausted` 并跳过，不再逐 need 重试。
+4. 调度器可通过 `deps.recall` 注入，便于集成测试断言调用次数。
+
+**验证**：app 测试 “supplemental recall is suppressed without new evidence” 断言第一次 schedule、第二次 `no_new_evidence`；“sync budget exhaustion is not retried per need” 断言只尝试一次；`test/unit/recall.test.mjs` 覆盖取消与 TTL。
+
+**边界**：证据版本是保守门；如果新证据来自未被观测的状态变化，supplement 会漏一次，等下一次 bump 再补。同步预算是每回合 1 次，不是每 need。
+
+## D-048 跨 Need 与版本感知的事实去重（2026-11-29）
+
+**问题**：不同 need 可以在同一 step 选中同一条可见事实；旧 `isKnown` 只看 fact id，文档 revision 变化后仍被当作已注入。
+
+**决定**：
+1. `factKey = id + ":" + revision`；`knownFactRevisions` 记录每个可见事实的 revision。
+2. 同一 id 但 revision 不同视为 stale，可重新选择；恢复块没有 revision 时仍按 nativeId 认已知。
+3. `select()` 在一次调用内维护 `claimed` Set，`freshCovered` 与依赖闭包都排除已声明事实；全部被声明时返回 `already_selected`。
+4. 选择流水线仍按完整事实组装配，不截断。
+
+**验证**：`test/unit/selection-dedupe.test.mjs` 3/3（跨 need 去重、revision 变化可再注入、同 revision 视为已注入）；app 测试的二次 pre-step 弃权。
+
+**边界**：revision 来自解析时的 `docRevision`/正文哈希；如果源文档没有 revision 且正文变化未被检索到，仍可能把旧事实当已知。
+
+## D-049 Tier2 真实模型隔离评估（2026-11-29）
+
+**目的**：m11422 要求 Tier2 不再停留在“接口已实现、默认关闭”，在隔离环境接真实模型，评估其对 need 生成/修正与事实必要性的增量贡献。
+
+**方法**：`eval/tier2-real-eval.mjs` 取 v2 的 20 条任务（10 正/10 负），事实来自 `eval/snapshot-v2`，调用本地 Ollama `qwen3.5:4b` 原生 `/api/chat`（`stream:false, think:false, format:"json"`），同时测事实覆盖判定与 gap 推断；eval-only 超时 45,000ms，生产 cap 仍是 1,500ms。
+
+**结果**：`eval/results/tier2-real-20261129.json`：coverage tp8/tn10/fp0/fn2，accuracy 0.90，precision 1.00，recall 0.80；gap inference 19/20=0.95；延迟 p50 4,189ms、p95 6,097ms。4 条 pilot 的 coverage 只有 0.50，说明小样本波动大。
+
+**裁决**：
+1. 只作为隔离实验证据，不改变 `tier2.enabled=false` 的生产默认，也不把 0.90 当 gold。
+2. 两个 false negative 是标签问题（REV-005 的期望事实本身否定 MVP 版本；V2-P021 的期望事实是“第一版配置”里的 topK），说明机器标签会奖励词面重叠。
+3. 本地模型延迟是生产 cap 的 2.7–4 倍，不能直接进同步路径；若未来启用，只能异步/离线复核。
+4. 真实模型评估不绕过权限与项目隔离：Tier2 输入仍受 scope 校验，结果只影响属性/缺口判定。
+
+**证据**：`eval/tier2-real-eval.mjs`、`eval/results/tier2-real-20261129.json/.md`；D-021 的接线不变。
+
+## D-050 修复前后同条件回放与真实标注模板（2026-11-29）
+
+**方法**：在 `6be7933`（修复前）建独立 worktree，用同一 `EVAL_MAX_SESSIONS=28`、同一 24 个真实 session、同一 OpenViking scope、同一 top5 重放；修复后同条件跑 `workload-replay-v9`。两者都是 current-memory counterfactual，不是时间正确的历史验证。
+
+| 指标 | 修复前 6be7933 | 修复后 v9 |
+|---|---|---|
+| sessions / events | 24 / 3,511 | 24 / 3,511 |
+| user messages | 24（delegated 18） | 24（delegated 18） |
+| tool starts / results | 0 / 278 | 278 / 278 |
+| admitted needs | 56 | 29 |
+| by rule | R2 17、R12 11、R7 10、R1 6、R3 11、R4 1 | R5 18、R13 5、R3 5、R1 1 |
+| injections / tokens | 0 / 0 | 1 / 52 |
+| 重复 rule+question need | 35 条（4 个键） | 8 条（4 个键） |
+| 检索 p50/p95 | 未记录 | 123/166 ms |
+
+**解释**：修复前 56 条 need 主要来自 delegated brief 的关键词规则，且没有工具启动/成功观察路径；修复后 delegated 被抑制、R5/R13 接管，need 数下降 48%，同时出现 1 次有来源的注入。不能把“need 数下降”直接称为漏检减少；真正的漏检/误检要用标注模板测。
+
+**标注模板**：`eval/annotation/build-annotation-set.mjs` 从 v9 的 29 条准入 need 与 527 条 silent step 中分层抽 59 行（29 准入 + 30 silent），隐藏检测器决策、候选数、gate 与选中事实；`labelSource` 初始为 `unannotated`，只有人填 `human_review` 才算人审。模板不包含机器期望标签，避免用插件输出自证。
+
+**未测**：必要性、漏召回、Task Success、决策收益都需要这 59 行的人工标签；重复检索率与 OTR 需要 shadow 调度日志，而回放是一次性 need→检索，不模拟 supplement 调度。不得用本表替代这些指标。
+
+**证据**：`eval/results/workload-replay-v9.json/.md`、`eval/results/workload-replay-pre-repair-6be7933.json`、`eval/annotation/real-workload-20261129.json`、`workload-replay-v9` 的 SHA256 见 docs/evidence/README.md。
+
+## D-051 认知上下文审计：只有 taskFrame 进入算法（2026-11-29）
+
+**审计结论**：修复前 `cognitiveContext()` 的 12 个字段只被 `summarizeContext` 写进 `cognitive_context` 日志，detector/query/select 都不接收；`taskSummary` 来自 `noteUserText` 对首段 clip 200 字，没有 taskStage/nextDecision。
+
+**修复**：把 `taskFrame` 作为真正输入：用户消息的 question/entities 来自 taskFrame；工具问题用 taskFrame.question 作为任务上下文；delegated 任务保留 frame 但抑制需求。其余 recentTools/lastError/knownTopicUris/pressure/entities 仍只用于审计与查询构造的辅助字段，不声称它们参与必要性判定。
+
+**边界**：没有运行时 API 暴露模型即将作出的具体决策；插件只能用 taskFrame + 最近工具结果近似“下一步需要什么”，不得声称能预测 nextDecision。
+
+## D-052 本机 OpenViking 0.5.3 的检索事实复核（2026-11-29）
+
+**复核**：`POST /api/v1/search/find` 空 query + `target_uri` 返回 400；加 `context_type:"memory"` 可枚举目录。`POST /api/v1/search/search` 的 context 模式拒绝 `target_uri`。top5 真实检索 p50 123ms/p95 166ms。每个 topic 返回全文，解析器一次可产生 300–500 条 F 行，但生产 app 的 `limits.maxCandidates=64` 会在进入选择器前截断；回放统计的是截断前的原始解析数，不能把 419/333/341 说成选择器实际评估数。
+
+**决定**：默认 `retrieval.maxTopics=5` 保持；不因候选数大而调阈值；事实级检索端点不存在，topic 级检索是当前能力边界。
+
+## D-053 已知限制问题不得被版本/参数事实满足（CASE-C，2026-11-29）
+
+**问题**：`inferQuestionGap` 把任何含“限制”的问题归为 `parameter`；`assessGapCoverage` 的 RELATED 回退又允许 `parameter → version`。因此“目前 OpenViking 自定义话题记忆架构有哪些已知限制？”这类问题会被一条只讲版本号/能力的事实满足——这是 m11422 的 CASE-C 误注入。
+
+**决定**：
+1. `inferQuestionGap` 先匹配“已知限制/有哪些限制/功能边界/职责边界/能力边界/未解决问题/运行限制/使用限制/已知问题/局限/边界是什么/限制是什么”，归为 `condition`，不再落入 `parameter`。
+2. `core/select/grounding.mjs` 新增 `LIMIT_Q` 与 `limitationSupport`：限制类问题的事实必须在同一子句同时包含焦点实体与限制标记（限制/不支持/仅支持/无法/不能/边界/局限/尚未/未实现/已知问题/风险/注意），而不是任意版本字面量。
+3. `assessGapCoverage` 对限制类问题**关闭 RELATED 回退**：即使 `answersGap` 声明 version/parameter，也不能用另一 gap 家族通过。Tier2 仍只能覆盖属性/缺口，不能绕过实体与 scope。
+4. 新增 grounding 回归：版本事实必须拒绝、真实限制事实必须接受。
+
+**验证**：`test/unit/grounding.test.mjs` 23/23（新增 2 条限制回归）；`test/unit/necessity.test.mjs` 11/11。未用真实 CASE-C 会话重跑，因为该会话的候选池没有人工标注；规则级回归与 S03/S08 的“职责边界”问句同族。
+
+**边界**：限制标记是词面规则，仍可能把“支持 X”误判为无限制；真正的语义判断需 Tier2。该修复只保证“版本号本身不能满足限制类问题”，不保证所有限制类问题都能被找到。

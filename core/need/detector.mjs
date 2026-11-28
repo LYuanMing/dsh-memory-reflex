@@ -9,6 +9,11 @@ const CORRECTION = /(不对|不是|错了|我指的是|纠正)/;
 /** Infer the answer shape the user is asking for, not just "knowledge". */
 export function inferQuestionGap(text) {
   const s = String(text ?? "");
+  // A question about known limitations is a constraint/condition question, not
+  // a request for a setting value. Without this ordering, "已知限制" matched the
+  // generic "限制" parameter branch and a version fact could satisfy it (CASE-C).
+  if (/(取值|上限|下限|阈值|参数|默认值|默认|配置项|配置|多少)/.test(s)) return "parameter";
+  if (/(已知限制|有哪些限制|功能边界|职责边界|能力边界|未解决问题|运行限制|使用限制|已知问题|局限|边界是什么|限制是什么)/.test(s)) return "condition";
   if (/(版本|哪个版本|version|v\d+\.\d+)/i.test(s)) return "version";
   if (/(操作步骤|步骤|流程|怎么操作|如何操作)/.test(s)) return "step";
   if (/(在什么条件下|什么条件|前提|条件是什么|何时)/.test(s)) return "condition";
@@ -20,7 +25,7 @@ export function inferQuestionGap(text) {
 
 const RULES = [
   { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.isError === true },
-  { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.repeated },
+  { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.repeated && s.isError === true },
   { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(s.text) },
   { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
   { id: "R7", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && HISTORY.test(s.text) },
@@ -28,7 +33,8 @@ const RULES = [
   { id: "R5", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-start" && (s.newEntities?.length ?? 0) > 0 },
   { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty },
   { id: "R11", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "tool-result" && s.conflictsWithInjected },
-  { id: "R9", kind: "recovery", gap: "condition", blocking: false, test: (s) => s.type === "compaction" }
+  { id: "R9", kind: "recovery", gap: "condition", blocking: false, test: (s) => s.type === "compaction" },
+  { id: "R13", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-result" && s.successNovelty === true }
 ];
 
 export class NeedDetector {
@@ -87,8 +93,8 @@ export class NeedDetector {
       if (!text && stimulus.type !== "compaction") continue;
       if (rule.kind === "knowledge" && !this.isNovel(st, text)) continue;
       const entities = stimulus.entities ?? [];
-      const question = stimulus.question ?? text.slice(0, 160);
-      const gapType = rule.kind === "knowledge" ? inferQuestionGap(text) : rule.gap;
+      const question = stimulus.question ?? text.slice(0, 600);
+      const gapType = rule.kind === "knowledge" ? inferQuestionGap(question) : rule.gap;
       const need = createNeed({
         id: st.nextId("need"),
         kind: rule.kind,

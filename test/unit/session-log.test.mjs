@@ -31,13 +31,14 @@ test("keeps real user input and drops synthetic user-role messages", () => {
     { type: "tool/result", seq: 6, data: { message: { role: "tool", toolCallId: "c1", isError: true, content: [{ type: "text", text: "[stderr]\nException: cannot open COM15" }] } } }
   ];
   const stimuli = stimuliFromEvents(events);
-  assert.equal(stimuli.length, 3);
+  assert.equal(stimuli.length, 4);
   assert.deepEqual(stimuli[0], { type: "user-message", text: "COM15 打不开怎么办？", seq: 1, turn: 0, step: 0 });
-  assert.equal(stimuli[1].type, "tool-result");
+  assert.equal(stimuli[1].type, "tool-start");
   assert.equal(stimuli[1].tool, "pwsh");
-  assert.equal(stimuli[1].isError, true);
-  assert.equal(stimuli[1].repeated, false);
-  assert.equal(stimuli[2].repeated, true);
+  assert.equal(stimuli[2].type, "tool-result");
+  assert.equal(stimuli[2].isError, true);
+  assert.equal(stimuli[2].repeated, false);
+  assert.equal(stimuli[3].repeated, true);
 });
 
 test("parseSessionFile reads a compressed session from disk", () => {
