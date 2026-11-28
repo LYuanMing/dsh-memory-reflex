@@ -117,7 +117,7 @@ $env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-eval.mjs
 解释：
 
 - **v2 的 1.00 是 oracle-candidate 选择分数，不是端到端分数。** 真实 5-topic `find` 只把 41 个正例中的 18 个期望事实带进候选池（recall 0.439），因此端到端 expected-fact 降至 0.70；选择器本身仍保持 0.9474 注入精确率，说明主要损失在检索层，不是"多注入"。
-- 提高 `maxTopics` 能单调提高 recall 与 decision，但候选数和 token 同步上升；14 个 topic 是诊断上界，不是建议默认。§7.4 明确禁止"一次请求 20 个话题再本地筛"，5 是 §7.3 契约里的请求上限，故把默认从 3 修正为 5，并把 8/14 仅留作诊断。
+- 提高 `maxTopics` 能单调提高 recall 与 decision，但候选数、token 和 false injection 同步上升。5 是 §7.3 的示例请求值，且在本数据上 false_injection=1、abstain=0.9831，优于 8（expected-fact 0.78 但 false_injection=2、tokens 3,726）和 14（0.85、3、4,896，且接近 §7.4 的批量抓取禁令）。因此默认取 5 是**精度优先**的选择，不是硬上限；8/14 只作诊断。
 - 这次结果与 §6.3 的 1.00 不矛盾：前者测"给定正确候选池时选得对不对"，这里测"真实检索后还能不能选对"。两个数字必须同时出现，不能只引用 1.00。
 - 限制：这是真实 OpenViking 只读检索 + 当前选择器 + v2 机器/assistant 标签，不是 Task Success；`find` 的 topic 排序由服务端决定，未做人审问句改写；没有测 `route=auto/list` 或官方 context 模式。
 
