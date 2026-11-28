@@ -431,3 +431,15 @@
 **结果**：同一 headless 会话内官方完成 session 创建、5 次 capture、commit；Reflex step2 注入 seq=28；官方 capture 的 5 条消息不含自己的 seq13，也不含 Reflex 的 seq28（日志中搜 `<memory-reflex`/事实正文均 false）。契约测试与运行时观测一致。
 
 **边界**：服务端是 stub，因此本证据只证明“两个插件能同时运行且官方摄取会跳过合成消息”，不证明官方在真实 OpenViking 上的排序、去重、commit 语义；一个会话、一个 prompt、mock LLM。
+
+## D-034 SIGKILL 窗口：注入已落盘、快照丢失的恢复（2026-11-28）
+
+**实测窗口**：一次真机注入的审计时序是 `txn_prepared` 13:36:06.746 → `txn_persisted` 13:36:06.752（seq=25）→ `state_saved` 13:36:06.756。宿主落盘与插件写快照相隔 5–10 ms。进程若死在这段窗口，注入消息永久留在会话，快照却不存在。
+
+**后果（修复前复现）**：删除该会话快照后恢复同一会话，turn 12 step 2 再次注入同一事实，`txn_persisted` seq=165、164 tokens，而 seq=25 的同一事实仍在请求里。同一事实的永久租金翻倍，账本计了两笔。
+
+**决定**：新增 `core/state/recover.mjs`。在 `agent/created` 且恢复后的 `injectedSeqs` 为空时，扫描 `agent.session.log` 中 `source.kind === "plugin:dsh-memory-reflex"`、`surfaceOp === "append"` 的 `user/message`，重建 seq、need id、F 编号与估算 token，写入 `state.injections`（`recovered:true`）与 `state.injectedSeqs`，并以 `estimated:true` 水合账本，同时写 `state_recovered_from_surface`。`core/select/pipeline.mjs` 的“已知事实”判断改为内部 id 或 nativeId 任一匹配（块里只打印 F 编号）。
+
+**验证**：修复后同一会话 `state_recovered_from_surface {injections:2, facts:2, tokens:328, seqs:[25,165]}`；turn 14 step 2 `abstain already_injected`，该回合 `txn_prepared` 为 0。单测 `test/unit/recover.test.mjs` 3 条；集成 `test/integration/app.test.mjs`「recovers an injection whose snapshot was lost between publish and save」。
+
+**边界（必须随结论一起引用）**：删除快照是窗口建模，不是真 SIGKILL；恢复依赖 `agent.session.log` 保留旧消息，日志被折叠/截断后仍会重复；块只含 F 编号，nativeId 仅与经过 scope 校验的候选池联合使用，不能当全局键；need 状态不恢复，恢复回合靠 `already_injected` 弃权而非续用旧 need。证据 `docs/evidence/G04-sigkill-recovery.txt`。

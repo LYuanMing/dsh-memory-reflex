@@ -9,6 +9,14 @@ import { packGroups } from "./pack.mjs";
  * Eight-step selection (doc §10). Returns a decision object; never throws for
  * ordinary low-value cases, and never injects when K=0.
  */
+function isKnown(runtimeFacts, fact) {
+  if (!fact) return false;
+  if (runtimeFacts.knownFactIds?.has?.(fact.id)) return true;
+  // A recovered block only carries the human-readable F-number, because the
+  // internal id is a per-scope hash that the block does not print.
+  return Boolean(fact.nativeId && runtimeFacts.knownNativeIds?.has?.(fact.nativeId));
+}
+
 export function select({ needs, candidatesFor, graph, runtimeFacts, config, logger = null }) {
   const groups = [];
   const abstained = [];
@@ -18,7 +26,7 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     if (!raw.length) { abstained.push({ need: need.id, reason: "no_candidates" }); continue; }
     const gate = necessityGate({ need, facts: raw, config, logger });
     if (!gate.ok) { abstained.push({ need: need.id, reason: "gap_not_covered" }); continue; }
-    const freshCovered = gate.covered.filter((c) => !runtimeFacts.knownFactIds?.has?.(c.fact.id));
+    const freshCovered = gate.covered.filter((c) => !isKnown(runtimeFacts, c.fact));
     if (!freshCovered.length) { abstained.push({ need: need.id, reason: "already_injected" }); continue; }
     // Covered facts are ranked before closure: a need asks for the few facts
     // that answer it, not for every semantically related statement in a topic.
@@ -36,7 +44,7 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     // group, but it raises C_risk by one grade and is marked in the block.
     const incomplete = closure.complete === false;
     const risk = app.risk.reduce((n, r) => n + (r.penalty ?? 0.05), 0) + (incomplete ? 0.1 : 0);
-    const unique = merged.facts.some((f) => !runtimeFacts.knownFactIds?.has?.(f.id)) ? 1 : 0;
+    const unique = merged.facts.some((f) => !isKnown(runtimeFacts, f)) ? 1 : 0;
     const score = scoreGroup({
       need,
       facts: merged.facts,

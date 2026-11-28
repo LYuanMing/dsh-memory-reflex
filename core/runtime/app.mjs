@@ -22,6 +22,7 @@ import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
 import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
+import { recoverSurfaceInjections } from "../state/recover.mjs";
 import { cognitiveContext, noteToolResult, noteToolStart, noteUserText, rememberTopicUris, summarizeContext } from "../need/context.mjs";
 
 export function isRealUserMessage(message) {
@@ -372,6 +373,25 @@ export class MemoryReflexApp {
         this.loggers.failures.write("state_restore_failed", { sessionId: state.sessionId, error: String(error?.message ?? error) });
       }
     }
+    // D-034: the snapshot is written a few milliseconds after the host publishes
+    // the injected message. If the process dies inside that window the message is
+    // permanent but the snapshot is not, so a resume would re-inject the same fact.
+    // Rebuild the minimum knowledge from the plugin's own earlier blocks.
+    if (state.injectedSeqs.size === 0 && this.mode !== "off") {
+      const recovered = recoverSurfaceInjections(state, agent?.session?.log);
+      if (recovered.length) {
+        this.ledger.hydrate(recovered.map((rec) => ({
+          txnId: rec.id, sessionId: state.sessionId, needId: rec.needId, messageId: rec.messageId,
+          seq: rec.seq, tokens: rec.tokens, estimated: true, facts: rec.facts, turn: null, step: null
+        })));
+        this.loggers.decisions.write("state_recovered_from_surface", {
+          sessionId: state.sessionId, injections: recovered.length,
+          facts: recovered.reduce((n, r) => n + r.facts.length, 0),
+          tokens: recovered.reduce((n, r) => n + r.tokens, 0),
+          seqs: recovered.map((r) => r.seq)
+        });
+      }
+    }
     this.probeContextWindow(agent);
     this.loggers.decisions.write("agent_created", {
       agentId: state.agentId, source: source ?? null, mode: this.mode,
@@ -460,17 +480,22 @@ export class MemoryReflexApp {
     this.expandGraphCandidates(view, state);
     await this.assessSemantics({ open, view, state, turn: payload.turn });
     const injectedFactIds = new Set();
+    const injectedNativeIds = new Set();
     const injectionRecords = mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     for (const rec of injectionRecords) {
       // A compacted injection is no longer visible in the request: its facts may
       // be re-fetched by §11.3 recovery, so they must not count as "already known".
       if (rec.compacted) continue;
-      for (const f of rec.facts ?? []) if (f?.id) injectedFactIds.add(f.id);
+      for (const f of rec.facts ?? []) {
+        if (f?.id) injectedFactIds.add(f.id);
+        if (f?.nativeId) injectedNativeIds.add(f.nativeId);
+      }
     }
     const runtimeFacts = {
       platform: process.platform,
       scopeUri: this.config.scope.scopeUri,
-      knownFactIds: injectedFactIds
+      knownFactIds: injectedFactIds,
+      knownNativeIds: injectedNativeIds
     };
     const selection = select({
       needs: open,

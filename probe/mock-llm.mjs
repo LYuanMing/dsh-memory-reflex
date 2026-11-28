@@ -27,7 +27,8 @@ function bodyFor(messages, stream) {
     return { content: "## Primary Request and Intent\n- probe request\n\n## Key Technical Concepts\n- probe\n\n## Files and Code\n- (none)\n\n## Errors and Fixes\n- (none)\n\n## Pending Jobs\n- (none)\n\n## Current Work\n- probe\n\n## Next Step\n- continue\n\n## Critical Context\n- probe checkpoint", toolCalls: null };
   }
   const toolCount = (messages || []).filter(m => m.role === "tool" || m.role === "tool_result").length;
-  if (toolCount >= 2) return { content: "done", toolCalls: null };
+  const maxTools = Number(process.env.MOCK_MAX_TOOLS || 2);
+  if (toolCount >= maxTools) return { content: "done", toolCalls: null };
   if (toolCount === 1) return { content: null, toolCalls: [{ ...toolCall, id: "call_probe_2" }] };
   return { content: null, toolCalls: [toolCall] };
 }

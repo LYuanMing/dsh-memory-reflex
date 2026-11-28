@@ -258,3 +258,12 @@
 - **关键观测**：官方 5 次 capture 的 body 只有真实 prompt、两次 assistant tool call、两条 tool result；既没有它自己的 seq13，也没有 Reflex 的 seq28；在 stub 日志里搜 `合成消息指的是` 与 `<memory-reflex` 均为 false。这就是 0.5.42 `isSyntheticUserMessage` 的运行时形态。
 - 期间修掉一个真实 bug（D-032）：`extractEntities` 不识别全角问号，且把“什么是”当作实体前缀，导致中文定义问句没有 focus entity、候选全被 `no_focus_entity` 拒；修复后 `什么是合成消息？` → `["合成消息"]`，同问句在 offline gate 上准入 F005。`test/unit/parser.test.mjs` 增 1 例。
 - 限制：stub 服务端不等于真实 OpenViking；一个会话、一个 prompt、mock LLM；未测真实排序/摄取去重/commit 语义。
+
+## 27. SIGKILL 窗口：注入已发布、快照丢失（2026-11-28）
+
+- 实测窗口：`txn_prepared` → `txn_persisted`(seq=25) → `state_saved` 仅隔 5–10 ms。
+- 修复前：删除快照再恢复同一会话，turn 12 step 2 再注入同一事实（seq=165，164 tokens），而 seq=25 仍在请求里。
+- 修复后（D-034，`core/state/recover.mjs`）：`state_recovered_from_surface {injections:2, facts:2, tokens:328, seqs:[25,165]}`；turn 14 step 2 `abstain already_injected`，`txn_prepared`=0。
+- 证据：`G04-sigkill-recovery.txt`；单测 `test/unit/recover.test.mjs` 3 条；集成 `test/integration/app.test.mjs`（快照丢失恢复用例）。
+- 边界：删快照是窗口建模而非真 SIGKILL；恢复依赖 `agent.session.log` 保留旧消息；块只含 F 编号，nativeId 仅与 scope 校验后的候选池联合使用；need 状态不恢复。
+- 测试基线：标准 `tests-full-20261128as.txt` **178 tests / 174 pass / 4 skipped**；含 live `tests-full-20261128at.txt` **178 / 178 / 0 skipped**。

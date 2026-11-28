@@ -1,0 +1,69 @@
+# G04 / D-034 — SIGKILL window: injection published, snapshot lost
+
+Date: 2026-11-28
+Mode: active, mock LLM, local OpenViking stub (production memory baseline untouched)
+Session: session-acad81d1-fcc6-4cb6-9bdd-a10a1614d3fc
+Patch: probe/reflex-crash-recovery.patch.yml (override MOCK port with MOCK_PORT=18090,
+MOCK_MAX_TOOLS=20 so a turn can take several steps; stub on 127.0.0.1:18087)
+
+## The window being tested
+
+Live audit of the first injection:
+
+    txn_prepared   13:36:06.746
+    txn_submitted  13:36:06.747
+    txn_persisted  13:36:06.752   seq=25, 164 estimated tokens
+    state_saved    13:36:06.756   reason=after_persisted
+
+The host publishes the message and the plugin writes its snapshot ~5–10 ms apart.
+A kill between them leaves the block permanently in the session but no snapshot.
+
+## Reproduction
+
+1. Run one turn that injects (question: 什么是合成消息？). The snapshot records
+   injectedSeqs = [reflex-16cd80d7… → 25] and one ledger record.
+2. Delete the snapshot file to model a kill inside that window
+   (D:/OpenVikingData/_work/reflex-persist-stub/<sha1(session)>.json).
+3. Resume the same session and force a multi-step turn.
+
+## Pre-fix result (duplicate)
+
+Turn 12, step 2: txn_prepared/ txn_submitted / txn_persisted seq=165 with the same
+fact F005 and the same 164 estimated tokens, while seq=25 (same fact) was still in
+the request. Permanent context cost doubled for one fact; the ledger counted both.
+
+## Fix (D-034)
+
+core/state/recover.mjs rebuilds the minimum state from the session log
+(agent.session.log): every user/message with source.kind
+"plugin:dsh-memory-reflex" and surfaceOp append contributes its seq, need ids,
+fact F-numbers and an estimated token count. core/runtime/app.mjs calls it from
+agent/created only when the restored state has no injectedSeqs, hydrates the
+ledger with the recovered records (estimated:true) and logs
+state_recovered_from_surface. core/select/pipeline.mjs treats a fact as already
+known by internal id or by nativeId, because the printed block only carries the
+human-readable F-number.
+
+## Post-fix result (no duplicate)
+
+    state_recovered_from_surface  injections=2 facts=2 tokens=328 seqs=[25,165]
+    turn 14 step 2  abstain  reason=already_injected
+    txn_prepared in turn 14: 0
+
+Test: test/integration/app.test.mjs "recovers an injection whose snapshot was
+lost between publish and save" (snapshot deleted between publish and save; resume
+must abstain already_injected and must account recovered rent).
+Unit: test/unit/recover.test.mjs (3).
+
+## Honest limits
+
+- Deleting the snapshot models the crash window; it is not a real SIGKILL. A real
+  kill also loses in-memory state, which this path already assumes is gone.
+- Recovery depends on the host keeping old messages in agent.session.log. A log
+  that has been folded or truncated drops the block and the duplicate risk returns;
+  that boundary is not measured here.
+- The block prints F-numbers, not internal ids, so recovery matches on nativeId.
+  Two topics can both use F010; nativeId is therefore only used together with the
+  scope-checked candidate pool, never as a global fact key.
+- Need state is not recovered: the resumed turn creates a new need and relies on
+  already_injected to abstain, rather than resuming the old need.

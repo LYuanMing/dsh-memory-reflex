@@ -54,17 +54,17 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "574e635df73f96472848e074255d5c9d77fcdb70be851fc25b8db572dc658fe0",
-      "bytes": 53778
+      "sha256": "4c13744c06a7f1092fc293100516e7b8bf7a99f0792572aed24f0a5f406c2bf8",
+      "bytes": 55777
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "6535ba0d8323751e46bc1d6981b509e7b240de3eb8af9caca766f99442f8373f",
-      "bytes": 21120
+      "sha256": "ec23b23f4283439da3af89d1cc281c56a429223a453555f833dc7bb9f1b1fff5",
+      "bytes": 21305
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "de5e7b0cd6539a8f434b6b6509ac427b046b0fd1ff32c04b45b558279f7d6014",
+      "sha256": "3a2e5def2816114bc155583dd9a70921b22def31b9b4a34c83cfc7a26d67cbab",
       "bytes": 12313
     },
     "evaluation": {
@@ -119,22 +119,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128ar.txt",
-        "live": "docs/evidence/tests-full-20261128ar.txt",
+        "full": "docs/evidence/tests-full-20261128at.txt",
+        "live": "docs/evidence/tests-full-20261128at.txt",
+        "standard": "docs/evidence/tests-full-20261128as.txt",
         "count": {
-          "tests": 174,
-          "pass": 174,
+          "tests": 178,
+          "pass": 178,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 174,
-            "pass": 170,
+            "tests": 178,
+            "pass": 174,
             "skipped": 4
           }
-        },
-        "standard": "docs/evidence/tests-full-20261128aq.txt"
+        }
       },
       "childIsolation": {
         "status": "pass",
@@ -878,6 +878,30 @@
         "tests": "test/unit/parser.test.mjs",
         "decision": "D-032",
         "note": "full-width question marks and interrogative prefixes no longer produce missing or polluted focus entities"
+      },
+      "sigkillRecovery": {
+        "status": "pass",
+        "decision": "D-034",
+        "module": "core/state/recover.mjs",
+        "windowMs": "5-10 (txn_persisted -> state_saved)",
+        "session": "session-acad81d1-fcc6-4cb6-9bdd-a10a1614d3fc",
+        "preFixDuplicateSeq": 165,
+        "recovered": {
+          "injections": 2,
+          "facts": 2,
+          "tokens": 328,
+          "seqs": [
+            25,
+            165
+          ]
+        },
+        "postFix": "turn 14 step 2 abstain already_injected; txn_prepared 0",
+        "tests": [
+          "test/unit/recover.test.mjs",
+          "test/integration/app.test.mjs"
+        ],
+        "evidence": "docs/evidence/G04-sigkill-recovery.txt",
+        "limits": "snapshot deletion models the window, not a real SIGKILL; depends on session.log retention"
       }
     },
     "capabilities": [
@@ -1021,6 +1045,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T13:30:13.700Z",
+  "updatedAt": "2026-11-28T13:47:27.782Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

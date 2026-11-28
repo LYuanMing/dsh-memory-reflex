@@ -463,3 +463,43 @@ test("a blocking need admitted by a tool error gets the one bounded sync recall"
   assert.equal(syncCalls, 1, "the second sync attempt in the same turn must be refused by budget");
   assert.ok(captured.some((e) => e.kind === "sync_budget_exhausted"));
 });
+
+test("recovers an injection whose snapshot was lost between publish and save", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "reflex-crash-"));
+  const overrides = { persistence: { enabled: true, dir, ttlSec: 3600 } };
+  const crashFact = makeFact({ id: "Fabc123", nativeId: "F901", statement: "固件 v1.4 需要串口 COM15。", answersGap: ["version", "parameter"] });
+  const app1 = new MemoryReflexApp({ get: () => null }, makeConfig(overrides), { router: fakeRouter([{ parsed: { facts: [crashFact] } }]) });
+  await app1.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d1 = await app1.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d1.messages.length, 2);
+  const injection = d1.messages[1];
+  app1.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 12, surfaceOp: "append", data: { id: injection.id } });
+  assert.ok(app1.persistence.load("session-test"));
+
+  // SIGKILL window: the message is permanent in the session, the snapshot is gone.
+  const { readdirSync, unlinkSync } = await import("node:fs");
+  for (const f of readdirSync(dir)) unlinkSync(join(dir, f));
+
+  const decisions = [];
+  const log = [{ type: "user/message", seq: 12, surfaceOp: "append", data: { ...injection, content: injection.content } }];
+  const resumed = { id: "session-test", session: { log } };
+  const app2 = new MemoryReflexApp({ get: () => null }, makeConfig(overrides), {
+    router: fakeRouter([{ parsed: { facts: [crashFact] } }]),
+    decisionLogger: { write: (kind, fields) => decisions.push({ kind, fields }) }
+  });
+  await app2.onAgentCreated(resumed, "resume");
+  const recovered = decisions.find((d) => d.kind === "state_recovered_from_surface");
+  assert.ok(recovered, "state must be rebuilt from the session surface");
+  assert.equal(recovered.fields.injections, 1);
+  assert.equal(app2.store.get("session-test").injections.size, 1);
+  assert.equal(app2.ledger.records.length, 1, "recovered rent must be accounted");
+
+  const d2 = await app2.onPreStep({ agent: resumed, turn: 2, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d2.messages.length, 1, "a fact already visible in the session must not be injected again");
+  const decided = decisions.filter((d) => d.kind === "pre_step_decision").pop();
+  assert.equal(decided.fields.decision, "abstain");
+  const reasons = decided.fields.abstained.map((a) => a.reason);
+  assert.ok(reasons.length > 0);
+  assert.ok(reasons.every((reason) => reason === "already_injected"), JSON.stringify(reasons));
+});
