@@ -95,6 +95,7 @@ test("shadow runs the algorithm but never injects or writes the real ledger", as
   assert.ok(shadow.fields.needs.every((need) => typeof need.question === "string" && need.question.length > 0));
   const preStep = captured.find((entry) => entry.kind === "pre_step_decision");
   assert.ok(preStep.fields.needs.every((need) => typeof need.question === "string" && need.question.length > 0));
+  assert.ok(preStep.fields.candidates.every((entry) => Array.isArray(entry.candidateIds)));
 });
 
 test("bounded graph expansion adds a contradicting fact only for allowed need kinds", async () => {

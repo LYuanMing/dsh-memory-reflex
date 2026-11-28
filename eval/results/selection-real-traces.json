@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "dataset": "eval/snapshot-traces",
   "datasetKind": "real-runtime-trace-pilot-v1",
-  "limitation": "Two real runtime sessions recorded from DSH headless runs on 2026-11-27. Observed decisions are runtime observations, not independent gold labels; selection output is compared to what the plugin actually did.",
-  "tasks": 2,
-  "sessions": 2,
-  "observedInjections": 1,
-  "observedAbstentions": 1,
-  "decisionAgreement": 0.5,
-  "factAgreement": 0.5,
+  "limitation": "Five real runtime sessions recorded from DSH headless runs on 2026-11-27/28. Observed decisions are runtime observations, not independent gold labels; selection output is compared to what the plugin actually did. TRACE-003 did not log its 64 candidate fact ids; TRACE-004 carries its exact 64-id pool; TRACE-005 is a real active injection with the exact 57-id pool and persisted seq=23.",
+  "tasks": 5,
+  "sessions": 5,
+  "observedInjections": 2,
+  "observedAbstentions": 3,
+  "decisionAgreement": 0.8,
+  "factAgreement": 0.8,
   "mismatches": [
     {
       "id": "TRACE-001",
@@ -24,6 +24,8 @@
   "disclaimers": [
     "Observed decisions are runtime recordings, not independent correctness labels.",
     "TRACE-002 has no dsh-memory-reflex decision; its observed abstention is a negative control, not a recorded plugin outcome.",
+    "TRACE-003 is a real active abstention, but its audit log did not record candidate fact ids; the offline run therefore replays only the decision shape, not the 64-fact pool.",
+    "TRACE-004 carries the exact 64 candidate ids and reproduces the observed gap_not_covered abstention offline.",
     "Agreement measures behavioral drift, not task success."
   ],
   "results": [
@@ -45,8 +47,10 @@
       "decisionMatchesObserved": false,
       "factsMatchObserved": false,
       "reason": "gap_not_covered",
+      "observedReason": null,
       "tokens": 0,
-      "candidates": 7
+      "candidates": 7,
+      "candidateCountObserved": null
     },
     {
       "id": "TRACE-002",
@@ -63,8 +67,74 @@
       "decisionMatchesObserved": true,
       "factsMatchObserved": true,
       "reason": "gap_not_covered",
+      "observedReason": null,
       "tokens": 0,
-      "candidates": 6
+      "candidates": 6,
+      "candidateCountObserved": null
+    },
+    {
+      "id": "TRACE-003",
+      "sessionId": "session-09d23ed9-a62c-4b07-859c-96f97da4e61d",
+      "sourceEvidence": [
+        "docs/evidence/active-abstain-decisions.jsonl"
+      ],
+      "labelStatus": "recorded-observation-not-gold",
+      "question": "recall 的 topK 应设为多少？",
+      "observed": "abstain",
+      "observedFacts": [],
+      "current": "abstain",
+      "selected": [],
+      "decisionMatchesObserved": true,
+      "factsMatchObserved": true,
+      "reason": "no_candidates",
+      "observedReason": "gap_not_covered",
+      "tokens": 0,
+      "candidates": 0,
+      "candidateCountObserved": 64
+    },
+    {
+      "id": "TRACE-004",
+      "sessionId": "session-e3e99efe-596b-4515-9b2c-139597b9f411",
+      "sourceEvidence": [
+        "docs/evidence/active-abstain-candidates-decisions.jsonl"
+      ],
+      "labelStatus": "recorded-observation-not-gold",
+      "question": "recall 的 topK 应设为多少？",
+      "observed": "abstain",
+      "observedFacts": [],
+      "current": "abstain",
+      "selected": [],
+      "decisionMatchesObserved": true,
+      "factsMatchObserved": true,
+      "reason": "gap_not_covered",
+      "observedReason": "gap_not_covered",
+      "tokens": 0,
+      "candidates": 64,
+      "candidateCountObserved": 64
+    },
+    {
+      "id": "TRACE-005",
+      "sessionId": "session-76e2092c-3e82-4323-a6ab-c3d1895742c6",
+      "sourceEvidence": [
+        "docs/evidence/active-injection-candidates-decisions.jsonl"
+      ],
+      "labelStatus": "recorded-observation-not-gold",
+      "question": "captureToolMaxChars 默认值和上限是多少？",
+      "observed": "inject",
+      "observedFacts": [
+        "F54971e3e0d"
+      ],
+      "current": "inject",
+      "selected": [
+        "F54971e3e0d"
+      ],
+      "decisionMatchesObserved": true,
+      "factsMatchObserved": true,
+      "reason": null,
+      "observedReason": null,
+      "tokens": 129,
+      "candidates": 57,
+      "candidateCountObserved": 57
     }
   ]
 }

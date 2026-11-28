@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "real-runtime-trace-pilot-v1",
-  "generatedAt": "2026-11-28T14:55:00.000Z",
+  "generatedAt": "2026-11-28T15:30:00.000Z",
   "scopeUri": "viking://user/admin/memories/topics/openviking/",
-  "limitation": "Two real runtime sessions recorded from DSH headless runs on 2026-11-27. Observed decisions are runtime observations, not independent gold labels; selection output is compared to what the plugin actually did.",
+  "limitation": "Five real runtime sessions recorded from DSH headless runs on 2026-11-27/28. Observed decisions are runtime observations, not independent gold labels; selection output is compared to what the plugin actually did. TRACE-003 did not log its 64 candidate fact ids; TRACE-004 carries its exact 64-id pool; TRACE-005 is a real active injection with the exact 57-id pool and persisted seq=23.",
   "traces": [
     {
       "id": "TRACE-001",
@@ -84,6 +84,254 @@
         "tokens": 0,
         "step": 1,
         "note": "This session used the G01 probe plugin, not dsh-memory-reflex; no Reflex decision exists. The task records the real tool execution context and is a negative control for retrieval. The probe marker is excluded from dsh-memory-reflex grounding."
+      },
+      "labelStatus": "recorded-observation-not-gold"
+    },
+    {
+      "id": "TRACE-003",
+      "sessionId": "session-09d23ed9-a62c-4b07-859c-96f97da4e61d",
+      "sourceEvidence": [
+        "docs/evidence/active-abstain-decisions.jsonl"
+      ],
+      "recordedAt": "2026-11-28T07:09:54.566Z",
+      "userMessage": "recall 的 topK 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "entities": [
+        "recall",
+        "topK"
+      ],
+      "candidateIds": [],
+      "context": {
+        "taskSummary": "recall 的 topK 应设为多少？",
+        "recentTools": [
+          {
+            "name": "pwsh",
+            "ok": true
+          },
+          {
+            "name": "pwsh",
+            "ok": true
+          }
+        ],
+        "lastError": null,
+        "knownFactIds": [],
+        "candidateCount": 64,
+        "nextDecision": "给出 recall topK 建议，或明确记忆中没有依据"
+      },
+      "observed": {
+        "decision": "abstain",
+        "facts": [],
+        "tokens": 0,
+        "step": 2,
+        "reason": "gap_not_covered",
+        "note": "Real dsh-memory-reflex active run. Step 1 abstained with no_candidates; steps 2 and 3 abstained with gap_not_covered over 64 candidates. The audit log recorded the candidate count but not candidate fact ids, so this trace is a negative control for abstention, not a re-simulation of the exact pool."
+      },
+      "labelStatus": "recorded-observation-not-gold"
+    },
+    {
+      "id": "TRACE-004",
+      "sessionId": "session-e3e99efe-596b-4515-9b2c-139597b9f411",
+      "sourceEvidence": [
+        "docs/evidence/active-abstain-candidates-decisions.jsonl"
+      ],
+      "recordedAt": "2026-11-28T07:18:30.697Z",
+      "userMessage": "recall 的 topK 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "entities": [
+        "recall",
+        "topK"
+      ],
+      "candidateIds": [
+        "Fa68592f3a2",
+        "Fd8bb25c43c",
+        "F45822e3180",
+        "F1b0f13924b",
+        "F651ea49b65",
+        "Fc0ce9847e5",
+        "Fe5afe5ed47",
+        "Ff7f716165a",
+        "Fda6de3dd8a",
+        "Fd164e1014a",
+        "F54a55eb17b",
+        "Fa25c513d9e",
+        "F05af0658b8",
+        "Fcc8039a8f4",
+        "Fad575accf2",
+        "F01501bc8d4",
+        "Ffae3605d0f",
+        "F19e9a695f1",
+        "F43f8a0a308",
+        "Fc5074d0676",
+        "F2240ec3957",
+        "F1b6ab78f8f",
+        "Fcdfa47197a",
+        "Fb3853024d7",
+        "Fc1c1b5487d",
+        "Fac37181322",
+        "F288d74c1cf",
+        "Fb774c197fa",
+        "F223a274423",
+        "F7b48b954ec",
+        "Fdb1ff0a2c8",
+        "Fd87a9660a9",
+        "Fd497dcb5ab",
+        "Feae4523f73",
+        "Faa5501c979",
+        "Fc2870146e5",
+        "Fb737cd7bc6",
+        "Fe4ed2a8ffe",
+        "Fcdec3cea28",
+        "Fab2bc0aac2",
+        "F4012497344",
+        "Fb88f48157d",
+        "Fb02605d6a9",
+        "F17ad2ce635",
+        "F005ac1dfb0",
+        "Fcf1685def1",
+        "Ff985a79734",
+        "F7c2d11588d",
+        "F68c7ab22ca",
+        "F1afdc5d065",
+        "Ff836d9cc64",
+        "F953b720e03",
+        "F0e3d729923",
+        "F92a7eef9f2",
+        "F85b60081cb",
+        "F70c317bc9f",
+        "F1634333470",
+        "F9e9551ede3",
+        "F66425e094a",
+        "Fee7f49135c",
+        "F3feeeb9ea8",
+        "Fa51bf03969",
+        "Ff7f11fce16",
+        "Fb145ccddf9"
+      ],
+      "context": {
+        "taskSummary": "recall 的 topK 应设为多少？",
+        "recentTools": [
+          {
+            "name": "pwsh",
+            "ok": true
+          },
+          {
+            "name": "pwsh",
+            "ok": true
+          }
+        ],
+        "lastError": null,
+        "knownFactIds": [],
+        "candidateCount": 64,
+        "nextDecision": "给出 recall topK 建议，或明确记忆中没有依据"
+      },
+      "observed": {
+        "decision": "abstain",
+        "facts": [],
+        "tokens": 0,
+        "step": 2,
+        "reason": "gap_not_covered",
+        "note": "Real dsh-memory-reflex active run after audit logging was extended to record candidate ids. Steps 2 and 3 abstained with gap_not_covered over the same 64 candidates; no injection."
+      },
+      "labelStatus": "recorded-observation-not-gold"
+    },
+    {
+      "id": "TRACE-005",
+      "sessionId": "session-76e2092c-3e82-4323-a6ab-c3d1895742c6",
+      "sourceEvidence": [
+        "docs/evidence/active-injection-candidates-decisions.jsonl"
+      ],
+      "recordedAt": "2026-11-28T07:24:19.700Z",
+      "userMessage": "captureToolMaxChars 默认值和上限是多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "entities": [
+        "captureToolMaxChars"
+      ],
+      "candidateIds": [
+        "Fe1e2271093",
+        "Fb7182cfa68",
+        "Fe1ca9b0490",
+        "Fd2cee4e05c",
+        "F79d0cd1e35",
+        "F05d67e252d",
+        "Ff9484cc511",
+        "Fe0da6146aa",
+        "F7a93f6ecb7",
+        "F1ed94c3e42",
+        "F77b89b831e",
+        "F3cca22492b",
+        "F99d1d9986f",
+        "Fa3fc570847",
+        "F6c1c0f9288",
+        "Fc253e6df9e",
+        "Fe686a25fd5",
+        "F6135bcc6e9",
+        "F968d752b15",
+        "Fb0ea500c90",
+        "Fb4ca65db92",
+        "F7d43d9b73c",
+        "F41849f5df6",
+        "F3a18602efb",
+        "Fbde534d9a0",
+        "F6061de2b7f",
+        "F8bdf5badf8",
+        "F9b2f91a453",
+        "F617122af7f",
+        "Fc74839b40e",
+        "Fcc2845b904",
+        "F457d041cbd",
+        "Ffcc72350c0",
+        "F0afc908240",
+        "F3e8b92eae4",
+        "F869940bfd1",
+        "F50be693542",
+        "Fe20bf8a9f7",
+        "F54971e3e0d",
+        "Fb7157fd91e",
+        "Fa3a191b231",
+        "F732fd73c09",
+        "F71d9ff59a2",
+        "F2cbfa69566",
+        "Fdccc8028d6",
+        "F819bcfdb0d",
+        "F600a558ad6",
+        "Fa84265cc76",
+        "F4347be2272",
+        "Fc433a3cd9e",
+        "F6f9b52af48",
+        "Fa836868702",
+        "F5139adf9bd",
+        "F1c3e9b5573",
+        "F33e407bf0b",
+        "F29b84f1d72",
+        "F99f2fad768"
+      ],
+      "context": {
+        "taskSummary": "确认 captureToolMaxChars 的默认值与上限",
+        "recentTools": [
+          {
+            "name": "pwsh",
+            "ok": true
+          }
+        ],
+        "lastError": null,
+        "knownFactIds": [],
+        "candidateCount": 57,
+        "nextDecision": "确定 captureToolMaxChars 后重跑捕获"
+      },
+      "observed": {
+        "decision": "inject",
+        "facts": [
+          "F54971e3e0d"
+        ],
+        "tokens": 228,
+        "step": 2,
+        "persistedSeq": 23,
+        "messageId": "reflex-9a9978d0-bc5e-42e8-b7bd-b64bb6eae778",
+        "reason": null,
+        "note": "Real dsh-memory-reflex active run; 57 candidates, selected F54971e3e0d, persisted as user/message seq=23; next step had no open needs."
       },
       "labelStatus": "recorded-observation-not-gold"
     }

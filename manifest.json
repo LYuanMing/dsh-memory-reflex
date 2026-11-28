@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "3b682bc536bf3914906bf3b3becbde65acaf2d46a9feeb2e4742bd26eb266c82",
-      "bytes": 30878
+      "sha256": "bf5265bace646e755fe7df3dbacba449057f40645d816882200eea8bbced4230",
+      "bytes": 32162
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "1d04469e394c9908b069e52490ae6c543c607d9f8cf20763b3ddd0c2f2ab86d2",
-      "bytes": 16273
+      "sha256": "8c1087ca0f0e5e7b8b9e4eb87189b5b5e4c09cffecec8a99ecd84eeeb2f49e69",
+      "bytes": 16475
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "599c3c98b8da3f447c8a0d732830ca0fb62da100f4c046d8ac11bce59c544d15",
+      "sha256": "9b1404aac5a93024ecbae66684e0a8eedfe0fd27feed64cd4c15ac1a0ccb7104",
       "bytes": 9049
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "7b3efd965af52a219930b43f719057f3f612559bb71a78faa795ee419d35d540",
-      "bytes": 22469
+      "sha256": "e575184c541944568d79f899941923fc0c68df07b01cda9b59b4aa86ee0feeea",
+      "bytes": 24090
     }
   },
   "acceptance": {
@@ -119,11 +119,11 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128ab.txt",
-        "live": "docs/evidence/tests-live-20261128f.txt",
+        "full": "docs/evidence/tests-full-20261128ah.txt",
+        "live": "docs/evidence/tests-full-20261128ah.txt",
         "count": {
-          "tests": 154,
-          "pass": 154,
+          "tests": 155,
+          "pass": 155,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
@@ -288,20 +288,20 @@
         },
         "realTracePilot": {
           "dataset": "eval/traces/real-runtime-20261128.json",
-          "datasetSha256": "bcbfc9da4b9b94e966c016a1d56192633a3bd011a1530b5f17299b9e892e2ed0",
+          "datasetSha256": "485c6ef977cf3ddcffca5f89ff9291805e71161bad05d86dc618e4af8fd3870b",
           "tasks": "eval/snapshot-traces/tasks.jsonl",
-          "tasksSha256": "a7f0e14776c41b252a75694a152c6dc83541db6dbe997f8704d0980f302c337d",
+          "tasksSha256": "14f1b61839987dbc84d9cd93256f1a20dd0b38df44d5cbeab4f2d12278c309fb",
           "manifest": "eval/snapshot-traces/manifest.json",
-          "manifestSha256": "49892517547d953b1873c090f4140da3411a4323019779dc836db3a024bcba5b",
+          "manifestSha256": "85001173e2bafa42719604efa335fb1d5342358a431bbde21ad29c1bc0664777",
           "result": "eval/results/selection-real-traces.json",
-          "resultSha256": "ee493a753b2ee153e3accb82a5b3dfe06e7dddafcd842f496ef8efef760066b2",
-          "sessions": 2,
+          "resultSha256": "99ec2c412ce12c3bfd7d8d851c59e94ae77c5977ce2f4aa7e49251b64cf36704",
+          "sessions": 5,
           "realToolTraces": 1,
-          "observedInjections": 1,
-          "observedAbstentions": 1,
-          "decisionAgreement": 0.5,
-          "factAgreement": 0.5,
-          "note": "recorded runtime observations, not independent gold; TRACE-002 is a G01 probe session without a Reflex decision; agreement measures drift, not accuracy"
+          "observedInjections": 2,
+          "observedAbstentions": 3,
+          "decisionAgreement": 0.8,
+          "factAgreement": 0.8,
+          "note": "recorded runtime observations, not independent gold; TRACE-002 is a G01 probe session without a Reflex decision; TRACE-003 candidate ids missing; TRACE-004 and TRACE-005 carry exact pools and reproduce the observed decision offline; agreement measures drift, not accuracy"
         },
         "oldMachineGrounding": {
           "dataset": "eval/snapshot/tasks.jsonl",

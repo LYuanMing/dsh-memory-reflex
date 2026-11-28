@@ -80,3 +80,13 @@ test("entity mismatch blocks coverage", () => {
   const gate = necessityGate({ need, facts: [fact], config });
   assert.equal(gate.ok, false);
 });
+
+
+test("abstention audit records candidate ids for replay", () => {
+  const need = makeNeed({ question: "未知实体 ZZZ 的版本是什么", entities: ["ZZZ"], gap: { type: "version", description: "version" } });
+  const fact = makeFact({ id: "Ftest-candidate", statement: "BS21E 固件版本为 v1.4。", answersGap: ["version"], entities: ["BS21E"] });
+  const events = [];
+  necessityGate({ need, facts: [fact], config, logger: (kind, data) => events.push({ kind, data }) });
+  assert.equal(events[0].kind, "abstain_no_gap_coverage");
+  assert.deepEqual(events[0].data.candidateIds, ["Ftest-candidate"]);
+});

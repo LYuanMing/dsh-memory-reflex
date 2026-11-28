@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + 2 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -77,19 +77,22 @@
 
 | 文件 | SHA256 | 说明 |
 |---|---|---|
-| eval/traces/real-runtime-20261128.json | bcbfc9da4b9b94e966c016a1d56192633a3bd011a1530b5f17299b9e892e2ed0 | 2 个真实 headless 会话的输入、候选、已知事实与观察结果 |
+| eval/traces/real-runtime-20261128.json | 485c6ef977cf3ddcffca5f89ff9291805e71161bad05d86dc618e4af8fd3870b | 5 个真实 headless 会话的输入、候选、已知事实与观察结果 |
 | eval/snapshot-traces/facts.jsonl | f20d4487040aa67083c8f766452dc8be54b01e1255a35dff414b441e98922ccd | 复用 782 条真实快照事实 |
-| eval/snapshot-traces/tasks.jsonl | a7f0e14776c41b252a75694a152c6dc83541db6dbe997f8704d0980f302c337d | 2 个轨迹任务 |
-| eval/snapshot-traces/manifest.json | 49892517547d953b1873c090f4140da3411a4323019779dc836db3a024bcba5b | 来源、会话数、realToolTraces=1 |
-| eval/results/selection-real-traces.json | ee493a753b2ee153e3accb82a5b3dfe06e7dddafcd842f496ef8efef760066b2 | 当前选择与观察的逐任务比较 |
+| eval/snapshot-traces/tasks.jsonl | 14f1b61839987dbc84d9cd93256f1a20dd0b38df44d5cbeab4f2d12278c309fb | 5 个轨迹任务 |
+| eval/snapshot-traces/manifest.json | 85001173e2bafa42719604efa335fb1d5342358a431bbde21ad29c1bc0664777 | 来源、会话数、realToolTraces=1 |
+| eval/results/selection-real-traces.json | 99ec2c412ce12c3bfd7d8d851c59e94ae77c5977ce2f4aa7e49251b64cf36704 | 当前选择与观察的逐任务比较 |
 
 - **TRACE-001**：`session-67e93a15-d7be-47e1-9a82-d50a67ad4c90`，真实 active 会话，问句“必须按 topics 记忆类型职责边界处理，具体是什么？”。运行时观察为注入 `Fb201c2d390`，252 tokens，`user/message` seq=12；来源 `docs/evidence/active-decisions.jsonl`。
 - **TRACE-002**：`session-03d41261-79ed-45e4-ba59-bf99c9b21fbd`，真实 `pwsh` 工具执行，问句“用 pwsh 执行 echo probe-ok”。该会话使用 G01 探针插件而不是 Reflex，因此没有 Reflex 决策；把它作为检索负控制，并在任务中明确标注，不能算真实插件的 abstain 记录。
-- 当前选择器对 TRACE-001 弃权（`gap_not_covered`），对 TRACE-002 弃权。**decision agreement 0.5、fact agreement 0.5**。
+- **TRACE-003**：`session-09d23ed9-a62c-4b07-859c-96f97da4e61d`，真实 active 会话，问句“recall 的 topK 应设为多少？”，需求为 knowledge/parameter。第 1 步无候选（`no_candidates`），第 2、3 步在 64 个候选上弃权（`gap_not_covered`），无注入；来源 `docs/evidence/active-abstain-decisions.jsonl`。审计日志只记录候选数、没有记录候选 fact id，所以离线比较只能复现决策形状，不能复现 64 条候选池。
+- **TRACE-004**：`session-e3e99efe-596b-4515-9b2c-139597b9f411`，同问句的真实 active 复跑；审计日志已扩展记录候选 id，携带完整 64 条候选池。离线比较以同一候选池弃权（`gap_not_covered`），与记录一致；来源 `docs/evidence/active-abstain-candidates-decisions.jsonl`。
+- **TRACE-005**：`session-76e2092c-3e82-4323-a6ab-c3d1895742c6`，真实 active 会话，问句“captureToolMaxChars 默认值和上限是多少？”，knowledge/parameter；57 个候选，选中 `F54971e3e0d`，真实注入 228 tokens，`user/message` seq=23；来源 `docs/evidence/active-injection-candidates-decisions.jsonl`。离线在同一候选池上选中同一事实，decision/fact 均与记录一致。
+- 当前选择器对 TRACE-001 弃权（`gap_not_covered`），对 TRACE-002、003、004 弃权，对 TRACE-005 注入同一事实。**decision agreement 0.8、fact agreement 0.8**；TRACE-003 的离线原因 `no_candidates` 与记录的 `gap_not_covered` 不同，差异来自候选 id 未记录；TRACE-004 连原因与候选数都一致，TRACE-005 连事实与候选数都一致。
 
-解释：TRACE-001 是 grounding 收紧后的行为漂移——旧 active 记录发生在 `assessGrounding` 之前，当前同一问句无法通过实体/同子句 gap 硬门；这是“当前系统比旧记录更克制”的证据，不是对旧观察的正确性判决。由于观察结果不是独立 gold，这两个数字只能说明与运行时记录的漂移，不能称为 accuracy，也不能替代人审。
+解释：TRACE-001 是 grounding 收紧后的行为漂移——旧 active 记录发生在 `assessGrounding` 之前，当前同一问句无法通过实体/同子句 gap 硬门；这是“当前系统比旧记录更克制”的证据，不是对旧观察的正确性判决。TRACE-003/004 是当前版本的真实弃权；004 证明该弃权不是离线简化造成的。由于观察结果不是独立 gold，这些数字只能说明与运行时记录的漂移，不能称为 accuracy，也不能替代人审。
 
-限制：只有 2 个任务、1 条真实工具轨迹；`knownFactIds` 为空、`nextDecision` 来自会话上下文，acceptable fact 集合尚未人工标注；没有执行 Task Success。
+限制：只有 5 个任务、1 条真实工具轨迹；`knownFactIds` 为空、`nextDecision` 来自会话上下文，acceptable fact 集合尚未人工标注；TRACE-003 候选 id 缺失；没有执行 Task Success。
 
 ## 3. A–F 离线对照
 
@@ -217,7 +220,7 @@ Tier-2 只能覆盖属性/缺口规则，不能绕过 entity/scope。answersGap 
 
 失败分类：run-selection 现在为每条任务输出 outcome，而不是只给一个失败总数：correct_injection（41）、correct_abstention（59）、selection_miss（候选池有期望事实但未选中）、retrieval_miss（期望事实不在候选池）、false_injection（负例被注入）、partial_selection（注入了部分但不满足期望集）。v2 没有失败，因此 outcome 只有前两类；旧机器标签集加 grounding 后的失败全部是 selection_miss。自动分类不能识别“标签本身错误”，那只能靠人审；20 条人审已直接暴露旧机器标签的问题。
 
-**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**v2 的 realTraceTasks=0**；另见 §2.2 的 2 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹），但仍没有多轮、人审轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。
+**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**v2 的 realTraceTasks=0**；另见 §2.2 的 5 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹、1 条真实 active 弃权），但仍没有多轮、人审轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。
 
 ### 6.4 旧机器标签集的负结果
 
@@ -253,6 +256,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 ## 9. 判定
 
 - 0.99 只证明合成集上的选择行为；0.91/0.84 是旧机器标签集上的结果，0.27/0.26 是加入 grounding 后对同一旧集的结果，说明旧标签不可作为 Gold Standard。
-- v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。§2.2 另有 2 条真实 runtime trace pilot，也不能替代人审。
+- v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。§2.2 另有 5 条真实 runtime trace pilot，也不能替代人审。
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）与 coverage-mode（inferred）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 下一步：把 40 条 curated 与 20 条硬负例交人审，补真实执行轨迹与 known/next-decision 标注，再决定 strict/Tier2；之后才是官方插件整套 native baseline 与 Shadow 人审。

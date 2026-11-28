@@ -150,13 +150,16 @@
 
 ## 19. 2026-11-28 增量：真实运行时轨迹 pilot
 
-- 目的：v2 的 `realTraceTasks=0` 是明确的缺口。先做 2 个真实 DSH headless 会话的可复现轨迹，不用合成问句冒充真实轨迹。
-- 输入：`eval/traces/real-runtime-20261128.json`，SHA256 `bcbfc9da4b9b94e966c016a1d56192633a3bd011a1530b5f17299b9e892e2ed0`。
+- 目的：v2 的 `realTraceTasks=0` 是明确的缺口。先做 5 个真实 DSH headless 会话的可复现轨迹，不用合成问句冒充真实轨迹。
+- 输入：`eval/traces/real-runtime-20261128.json`，SHA256 `485c6ef977cf3ddcffca5f89ff9291805e71161bad05d86dc618e4af8fd3870b`。
 - TRACE-001：`session-67e93a15-d7be-47e1-9a82-d50a67ad4c90`，真实 active 会话；问句“必须按 topics 记忆类型职责边界处理，具体是什么？”；观察注入 `Fb201c2d390`、252 tokens、user/message seq=12；来源 `docs/evidence/active-decisions.jsonl`。
 - TRACE-002：`session-03d41261-79ed-45e4-ba59-bf99c9b21fbd`，真实 `pwsh` 工具轨迹；问句“用 pwsh 执行 echo probe-ok”；来源 `docs/evidence/G01-G02-events.jsonl`。该会话使用 G01 探针插件，不是 Reflex，因此没有 Reflex 决策；只作为检索负控制。
-- 构建：`node eval/build-trace-dataset.mjs` → `eval/snapshot-traces/`，facts 复用真实快照 782 条；tasks SHA256 `a7f0e14776c41b252a75694a152c6dc83541db6dbe997f8704d0980f302c337d`，manifest `49892517547d953b1873c090f4140da3411a4323019779dc836db3a024bcba5b`。
-- 比较：`node eval/run-traces.mjs` → `eval/results/selection-real-traces.json`。当前选择器对两条都弃权，TRACE-001 原因 `gap_not_covered`；decision agreement 0.5、fact agreement 0.5。
-- 解释：TRACE-001 是 grounding 收紧后的行为漂移（旧 active 在 `assessGrounding` 之前），不是“旧观察=金标准”。这些数字只表示与运行时记录的一致/漂移，不是 accuracy，也不是 Task Success。
-- 测试：`test/unit/trace.test.mjs` 1/1；标准套件 `tests-full-20261128aa.txt`，**154 tests / 150 pass / 4 skipped / 0 fail**；含 live 的发布证据 `tests-full-20261128ab.txt`，**154 tests / 154 pass / 0 skipped / 0 fail**（live 单独 4/4，`tests-live-20261128f.txt`）。
-- 限制：2 个任务、1 条真实工具轨迹；`knownFactIds` 为空、`nextDecision` 来自会话上下文；没有人工 acceptable fact 集合，也没有真实多轮工具/压缩/多 Agent 轨迹。
+- TRACE-003：`session-09d23ed9-a62c-4b07-859c-96f97da4e61d`，真实 active 会话；问句“recall 的 topK 应设为多少？”，knowledge/parameter；第 1 步 `no_candidates`，第 2、3 步在 64 个候选上 `gap_not_covered`，无注入；来源 `docs/evidence/active-abstain-decisions.jsonl`。审计只记录候选数、未记录候选 id，离线只能复现决策形状。
+- TRACE-004：`session-e3e99efe-596b-4515-9b2c-139597b9f411`，同问句的真实 active 复跑；审计日志已扩展记录完整 64 条候选 id；来源 `docs/evidence/active-abstain-candidates-decisions.jsonl`。离线在相同候选池上弃权 `gap_not_covered`，与记录一致，证明弃权不是离线简化造成的。
+- TRACE-005：`session-76e2092c-3e82-4323-a6ab-c3d1895742c6`，真实 active 注入；问句“captureToolMaxChars 默认值和上限是多少？”，57 个候选，选中 `F54971e3e0d`，228 tokens，user/message seq=23；来源 `docs/evidence/active-injection-candidates-decisions.jsonl`。离线在同一候选池上选中同一事实，decision/fact 均一致。
+- 构建：`node eval/build-trace-dataset.mjs` → `eval/snapshot-traces/`，facts 复用真实快照 782 条；tasks SHA256 `14f1b61839987dbc84d9cd93256f1a20dd0b38df44d5cbeab4f2d12278c309fb`，manifest `85001173e2bafa42719604efa335fb1d5342358a431bbde21ad29c1bc0664777`。
+- 比较：`node eval/run-traces.mjs` → `eval/results/selection-real-traces.json`（SHA256 `99ec2c412ce12c3bfd7d8d851c59e94ae77c5977ce2f4aa7e49251b64cf36704`）。当前选择器仅 TRACE-001 漂移，其余四条一致，TRACE-005 选中同一事实；decision agreement 0.8、fact agreement 0.8。
+- 解释：TRACE-001 是 grounding 收紧后的行为漂移（旧 active 在 `assessGrounding` 之前），不是“旧观察=金标准”。TRACE-003 的离线原因 `no_candidates` 与记录的 `gap_not_covered` 不同，因为候选 id 未入审计；TRACE-004 原因与候选数都一致。这些数字只表示与运行时记录的一致/漂移，不是 accuracy，也不是 Task Success。
+- 测试：`test/unit/trace.test.mjs` 1/1；标准套件与含 live 的发布证据在提交后刷新（当前断言 tasks=5、decision/fact agreement=0.8、mismatch 仅 TRACE-001）。
+- 限制：5 个任务、1 条真实工具轨迹；`knownFactIds` 为空、`nextDecision` 来自会话上下文；TRACE-003 候选 id 缺失；没有人工 acceptable fact 集合，也没有真实多轮工具/压缩/多 Agent 轨迹。
 

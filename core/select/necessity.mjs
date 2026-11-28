@@ -168,7 +168,13 @@ export function assessGapCoverage({ need, facts, config }) {
 export function necessityGate({ need, facts, config, logger = null }) {
   const coverage = assessGapCoverage({ need, facts, config });
   if (!coverage.ok) {
-    logger?.("abstain_no_gap_coverage", { need: need.id, gap: need.gap.type, candidates: facts.length, mode: config.select.coverageMode });
+    logger?.("abstain_no_gap_coverage", {
+      need: need.id,
+      gap: need.gap.type,
+      candidates: facts.length,
+      candidateIds: facts.map((fact) => fact.id),
+      mode: config.select.coverageMode
+    });
     return { ok: false, reason: "gap_not_covered", ...coverage };
   }
   return { ok: true, reason: null, ...coverage };

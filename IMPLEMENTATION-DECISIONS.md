@@ -260,3 +260,13 @@
 - 限制：40 条 curated 是 assistant 构造，虽已场景化且正例通用模板为 0，但仍非人审；20 条硬负例与 20 条控制非人审；context 只有 taskSummary/nextDecision/knownFactIds，realTraceTasks=0，没有真实多轮工具执行轨迹。生产 Active 仍被 shadow-window 与 coverage-mode 阻塞。
 - 场景化回归修复：attributeTokens 不再在无显式属性短语时回退为 gap 类型；parameter 只接受实体/键绑定或属性词+数值；新增模态后缀清理（应设/应该/需要/必须/设为/取/设）。场景化后 v2 先降到 0.70（30 selection_miss），修复后回到 1.00；这是拆模板偏置，不是调阈值。
 - **状态**：implemented；grounding 默认开启；v2 已冻结；100 条全量人审、真实轨迹与 coverage 裁决仍 open。
+
+
+## D-023 弃权审计记录候选 fact id（2026-11-28）
+
+- 背景：TRACE-003 是真实 active 弃权，但审计只记录 `candidates=64`，没有候选 id；离线回放只能复现“弃权”这个形状，无法验证同一候选池上是否仍弃权。
+- 变更：`core/select/necessity.mjs#necessityGate` 的 `abstain_no_gap_coverage` 日志新增 `candidateIds: facts.map(fact => fact.id)`。只写稳定事实 id（含短哈希），不写事实正文；不改变选择逻辑、阈值或注入行为。
+- 代价：单条弃权日志增加最多候选数 × id 长度的字节；当前 64 候选约 1 KB，可接受。
+- 验证：`test/unit/necessity.test.mjs` 新增 1 条断言；真实 active 会话 `session-e3e99efe-596b-4515-9b2c-139597b9f411` 记录完整 64 id，离线 re-run 在同一池上弃权 `gap_not_covered`，与运行时一致。这是 TRACE-004 可重放的基础。
+- 追加：`pre_step_decision` 现在也记录每个 need 的 `candidateIds`，因此注入决策同样可重放；真实 active 会话 `session-76e2092c-3e82-4323-a6ab-c3d1895742c6` 记录 57 个候选并注入 `F54971e3e0d`（228 tokens，seq=23），离线在同一池上选中同一事实（TRACE-005）。
+- **状态**：implemented；日志 schema 增量，旧日志仍可读。

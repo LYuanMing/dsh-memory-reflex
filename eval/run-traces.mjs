@@ -69,8 +69,10 @@ for (const task of tasks) {
     decisionMatchesObserved,
     factsMatchObserved,
     reason: selection.abstained?.[0]?.reason ?? selection.rejected?.[0]?.reason ?? null,
+    observedReason: task.observed?.reason ?? null,
     tokens: selection.groups.reduce((sum, group) => sum + (group.score?.tokens ?? 0), 0),
-    candidates: candidates.length
+    candidates: candidates.length,
+    candidateCountObserved: task.context?.candidateCount ?? null
   });
 }
 
@@ -97,6 +99,8 @@ const summary = {
   disclaimers: [
     "Observed decisions are runtime recordings, not independent correctness labels.",
     "TRACE-002 has no dsh-memory-reflex decision; its observed abstention is a negative control, not a recorded plugin outcome.",
+    "TRACE-003 is a real active abstention, but its audit log did not record candidate fact ids; the offline run therefore replays only the decision shape, not the 64-fact pool.",
+    "TRACE-004 carries the exact 64 candidate ids and reproduces the observed gap_not_covered abstention offline.",
     "Agreement measures behavioral drift, not task success."
   ],
   results
