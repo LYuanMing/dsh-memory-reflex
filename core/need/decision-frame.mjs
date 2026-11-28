@@ -147,7 +147,11 @@ export function updateDecisionFrame({ state, stimulus = null, openNeeds = [], kn
     updatedAtStep: state.step,
     decisionKey: null
   };
-  frame.decisionKey = "df-" + sha1(JSON.stringify([frame.taskId, frame.contextEpoch, frame.objective, frame.pendingDecision, required, missing])).slice(0, 12);
+  // The key identifies the decision, not its current knowledge slots. Required
+  // and missing knowledge change as needs are admitted or satisfied; folding
+  // them into the key made every need point at a stale decision id and broke
+  // same-decision matching in the selector.
+  frame.decisionKey = "df-" + sha1(JSON.stringify([frame.taskId, frame.contextEpoch, frame.objective, frame.pendingDecision])).slice(0, 12);
   state.decisionFrame = frame;
   return frame;
 }

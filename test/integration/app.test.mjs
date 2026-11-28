@@ -712,6 +712,7 @@ test("decision frame and fact ranking are actual pre-step inputs, not audit-only
   assert.ok(pre.fields.decisionFrame, "pre-step audit must carry the frame summary");
   assert.ok(pre.fields.decisionFrame.required >= 1, "the admitted need must be reflected before selection");
   assert.ok(pre.fields.needs.every((n) => n.decisionId));
+  assert.equal(pre.fields.needs[0].decisionId, pre.fields.decisionFrame.decisionKey, "admitted need must point at the current decision");
   const rank = captured.find((entry) => entry.kind === "fact_ranking");
   assert.ok(rank, "fact ranking must run before selection");
   assert.ok(rank.fields.top.length >= 1);

@@ -826,3 +826,14 @@
 **验证**：修复后同 prompt 的新 shadow（session `session-37c699ae-0676-4259-b948-09b733861695`）step1 `no_candidates`、step2/step3 `gap_not_covered`，无 `shadow_decision`；同一事实的 `grounded` 分量 1→0。证据 `docs/evidence/shadow-quote-echo-pre-fix.jsonl`、`shadow-quote-echo-post-fix.jsonl`；测试 242。
 
 **边界**：两次是不同 session 的同 prompt 观察，不是严格 A/B；只证明这条引述问句误判及修复，不外推整体精确率。桌面 DSH 仍加载旧代码，真实桌面 Shadow 需用户重启后继续积累。
+
+
+## D-062 工具触发的恢复需求成立，但 DecisionFrame 键必须稳定（2026-11-29）
+
+**真机观察**：headless shadow + 真实 OpenViking，mock pwsh 固定失败（'Write-Error "reflex tool failure"; exit 1'）。工具结果被识别为 'isError=true'，检测器创建 R3 recovery/failure_cause blocking need（focus 'Write-Error'），23 条候选全部 grounded=0，最终 'gap_not_covered' 弃权。DecisionFrame 的 pendingDecision 从“回答或推进”切到“恢复 pwsh 的失败”，status=blocked。
+
+**发现的 bug**：旧 'decisionKey' 把 required/missing 一起哈希。Need 在 admitted 时得到 'df-02d8edce4eb2'，pre-step 重新计算 frame 变成 'df-ca7a7cc9a491'，导致 Need 指向过期决策，选择器的 'sameDecision' 永远为 false。这不是审计字段问题，是 DecisionFrame 没有真正被 Need 引用。
+
+**修复**：'decisionKey' 只用 '[taskId, contextEpoch, objective, pendingDecision]' 计算；required/missing 只改变 frame 内容，不改变决策身份。修复后同一失败会话的 Need.decisionId 与当前 frame.decisionKey 同为 'df-f73b95e5712c'。新增单测“decision key stays stable when needs change but the pending decision does not”，app 集成断言 Need.decisionId 等于当前 frame key。
+
+**判定**：工具触发路径可用；弃权合理，因为该合成错误没有知识库事实可覆盖。没有真实失败案例可证明“找对事实”，也没有把 focus 从 'Write-Error' 改为工具名/任务实体。证据 'docs/evidence/shadow-tool-key-pre-fix.jsonl'、'shadow-tool-key-post-fix.jsonl'；测试 243。

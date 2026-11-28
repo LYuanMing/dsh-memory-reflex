@@ -38,6 +38,16 @@ test("known injected knowledge removes a missing slot; tool failure makes the fr
   assert.equal(frame.decisionConfidence, 0.7);
 });
 
+test("decision key stays stable when needs change but the pending decision does not", () => {
+  const st = state();
+  const stim = { type: "user-message", text: "为本机 Schema 层设计验证方案", question: "OpenViking 的 Schema 版本是多少？", step: 1 };
+  const without = updateDecisionFrame({ state: st, stimulus: stim, openNeeds: [], knownFacts: [], epoch: 0 });
+  const need = makeNeed({ id: "need-1", kind: "knowledge", gap: { type: "parameter" }, question: "OpenViking 的 Schema 版本是多少？", entities: ["OpenViking"], structure: { focus: "OpenViking", requiredAttribute: "parameter" } });
+  const withNeed = updateDecisionFrame({ state: st, stimulus: stim, openNeeds: [need], knownFacts: [], epoch: 0 });
+  assert.equal(withNeed.requiredKnowledge.length, 1);
+  assert.equal(without.decisionKey, withNeed.decisionKey);
+});
+
 test("a different entity does not count as known", () => {
   const st = state();
   st.injections.set("m1", { facts: [makeFact({ id: "F009", statement: "另一个项目的 Schema 版本是 1.0。", answersGap: ["parameter"] })] });

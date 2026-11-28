@@ -413,3 +413,12 @@
 - 修复后（`session-37c699ae-0676-4259-b948-09b733861695`）：step1 `no_candidates`、step2/3 `gap_not_covered`，三次均弃权；同一事实 `grounded` 1→0。
 - 文件：`docs/evidence/shadow-quote-echo-pre-fix.jsonl`（SHA256 `a345435a…`）、`shadow-quote-echo-post-fix.jsonl`（`89b7c084…`）；D-061。
 - 限制：不同 session 的同 prompt 观察，不是严格 A/B；只证明该条误判与修复。
+
+## 39. 工具触发的恢复需求与 DecisionFrame 键（2026-11-29）
+
+- 方法：headless shadow + 真实 OpenViking + mock LLM（18100）；mock pwsh 固定 `Write-Error "reflex tool failure"; exit 1`；prompt「执行一个会失败的命令，并解释失败原因。」。
+- 结果：工具结果 `isError=true`；R3 recovery/failure_cause blocking need，focus `Write-Error`；23 候选全部 grounded=0，`gap_not_covered` 弃权；DecisionFrame pending 变为「恢复 pwsh 的失败」、status=blocked。
+- 修复前：`need.decisionId=df-02d8edce4eb2`，pre-step frame `df-ca7a7cc9a491`，不一致。
+- 修复：`decisionKey` 只哈希 taskId/contextEpoch/objective/pendingDecision；required/missing 不再改变键。修复后 `need.decisionId=df-f73b95e5712c` 与 frame 一致。
+- 文件：`docs/evidence/shadow-tool-key-pre-fix.jsonl`（SHA256 `1e4db042…`）、`shadow-tool-key-post-fix.jsonl`（`c8fd83bc…`）；D-062。
+- 限制：单条合成失败；弃权只证明 K=0 门能拒绝无覆盖候选，不证明真实失败能找到正确事实。

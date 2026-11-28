@@ -447,6 +447,28 @@ m12456 要求新实现进入真实 Shadow，并重点看工具结果触发、而
 
 限制：两次不是同一 session 的严格 A/B（新会话、同一 prompt、同一 scope）；只证明这条事实的误判与修复，不证明整体精确率提升。证据 `docs/evidence/shadow-quote-echo-pre-fix.jsonl`、`shadow-quote-echo-post-fix.jsonl`；D-061。
 
+## 2.16 工具触发的恢复需求与 DecisionFrame 键一致性（2026-11-29，真机 Shadow）
+
+目的：m12456 要求验证工具结果触发的执行期回忆，而不只是用户输入；同时检查 DecisionFrame 是否真的被 Need 引用，而不是只在审计里出现。
+
+方法：headless + 当前代码 + 真实 OpenViking 0.5.3 + 本地 mock LLM（端口 18100），mock 的 pwsh 命令固定 'Write-Error "reflex tool failure"; exit 1'；prompt「执行一个会失败的命令，并解释失败原因。」；shadow 模式，不注入。两次运行：修复 decisionKey 前（'session-82943ded-6485-43f8-9b11-96cd81a219a5'）与修复后（'session-33283d6f-7779-45dc-b637-ddfdc8d92cb2'）。
+
+| 观察 | 修复前 | 修复后 |
+|---|---|---|
+| 工具结果 | 'isError=true'，head '[stderr] Write-Error: reflex tool failure [exit code: 1]' | 同 |
+| Need | R3 recovery / failure_cause，blocking，focus 'Write-Error' | 同 |
+| 候选 / 结果 | 23 条，全部 grounded 0，'gap_not_covered' 弃权 | 同 |
+| DecisionFrame | 'df-ca7a7cc9a491'，pending「恢复 pwsh 的失败并决定下一步」，status blocked | 'df-f73b95e5712c'，同 pending/blocked |
+| Need.decisionId | 'df-02d8edce4eb2'（与当前 frame 不一致） | 'df-f73b95e5712c'（与当前 frame 一致） |
+
+结论：
+
+- **工具路径确实产生执行期 Need**，DecisionFrame 也把 pendingDecision 从“回答或推进”切到“恢复 pwsh 的失败”，status=blocked；这是 m12456 要求的工具触发回忆路径，不是用户消息模板。
+- **弃权是合理的**：mock 的 'reflex tool failure' 是本会话人为错误，OpenViking 的 23 条候选没有一条断言该失败的原因；'grounded=0' 时拒注正是 K=0 门的目的。但这条只证明“能拒”，不证明“遇到真实工具失败能找对事实”。
+- **DecisionFrame 键不稳定是真 bug**：旧实现把 required/missing 折进 'decisionKey'，Need 在 admitted 时写入 'df-02d…'，pre-step 重新计算成 'df-ca7…'，导致 'sameDecision' 永远为 false、Need 指向过期决策。修复为只用 'taskId/contextEpoch/objective/pendingDecision' 计算键；修复后 Need 的 decisionId 与当前 frame 完全一致。这是让 DecisionFrame 真正参与裁决的必要条件，不是审计美化。
+
+限制：单条合成失败、单会话前后各一次，不是严格 A/B；没有真实工具失败的知识库事实可验证“找对”；focus 仍是 'Write-Error'，未改为工具名/任务实体。证据 'docs/evidence/shadow-tool-key-pre-fix.jsonl'、'shadow-tool-key-post-fix.jsonl'；D-062。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

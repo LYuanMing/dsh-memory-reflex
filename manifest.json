@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "62e5c37671eab7e5bdf13fa263459630a985698041945f85b3e5da1541db5016",
-      "bytes": 96040
+      "sha256": "48c94c4c8dfc6b0f7715f5c341299ff303d9b91971ebf96dbaac36305f7184ad",
+      "bytes": 97666
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "3baf21e27db3c6a074472824b7c821734748ab22944b4e4fa18fc58d866b8b92",
-      "bytes": 30457
+      "sha256": "94a8ab03fd477ad369aba65804ceda50d146987604f044fb4a5232570c83f108",
+      "bytes": 30899
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "f7c653214554f1624d94cfe40e48142280aa32764fc7470817b03049f20aff11",
-      "bytes": 17428
+      "sha256": "f9f79fad9063c7217eb3092f60916f8f5474eb91d8a093760104c82c611a5fbf",
+      "bytes": 17710
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "35538562720b4cfb15724a5d2ae17f4de5e66c1a31e63d29696cc438abb49237",
-      "bytes": 62843
+      "sha256": "7c2d34611af7df05c9aa6673a761cc1c9ba6c33eecafbc7e69fb1206481ddb77",
+      "bytes": 65453
     }
   },
   "acceptance": {
@@ -119,19 +119,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129i.txt",
-        "live": "docs/evidence/tests-full-20261129i.txt",
-        "standard": "docs/evidence/tests-full-20261129j.txt",
+        "full": "docs/evidence/tests-full-20261129k.txt",
+        "live": "docs/evidence/tests-full-20261129k.txt",
+        "standard": "docs/evidence/tests-full-20261129m.txt",
         "count": {
-          "tests": 242,
-          "pass": 242,
+          "tests": 243,
+          "pass": 243,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 242,
-            "pass": 238,
+            "tests": 243,
+            "pass": 239,
             "skipped": 4
           }
         }
@@ -1275,6 +1275,22 @@
         "postFixDecision": "abstain",
         "note": "fact only quoted the question; stripQuotedSpans prevents quoted text from satisfying limitation support; different sessions, not a controlled A/B"
       },
+      "shadowToolKey": {
+        "status": "tool-recovery-abstained-key-fixed",
+        "preFixSession": "session-82943ded-6485-43f8-9b11-96cd81a219a5",
+        "postFixSession": "session-33283d6f-7779-45dc-b637-ddfdc8d92cb2",
+        "preFix": "docs/evidence/shadow-tool-key-pre-fix.jsonl",
+        "preFixSha256": "1e4db042e3bbf2dd5fa0426bc682926d78ff78c9f99ddda2efa06c8608091114",
+        "postFix": "docs/evidence/shadow-tool-key-post-fix.jsonl",
+        "postFixSha256": "c8fd83bc5dc328726524073108d43ae2ebd3e3041f71d1334d947643ec5ed65d",
+        "need": "R3 recovery/failure_cause blocking",
+        "candidates": 23,
+        "grounded": 0,
+        "decision": "abstain",
+        "preFixNeedDecisionId": "df-02d8edce4eb2",
+        "postFixNeedDecisionId": "df-f73b95e5712c",
+        "note": "tool result triggers a real need; all candidates fail grounding and abstention is correct for the synthetic error; decisionKey had included required/missing and is now stable"
+      },
       "annotationSet": {
         "status": "unlabelled-template",
         "builder": "eval/annotation/build-annotation-set.mjs",
@@ -1428,6 +1444,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T03:02:00+08:00",
+  "updatedAt": "2026-11-29T03:10:00+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

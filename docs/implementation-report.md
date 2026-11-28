@@ -19,6 +19,7 @@
 | 机制消融回放 | **已实现（24 会话）** | `eval/replay-workload.mjs`、`eval/compare-replay-arms.mjs` | 固定 24 个 v9 session；A/B/C/D/F 与 F−Frame/F−Rank/F−Provisional 同条件；排序是唯一把 F064 带回 top64 的机制，frame 把 R13 5→1，Provisional 0 命中，Tier2 未运行；D-059 |
 | Tier2 三任务评估 | **已实现（隔离 pilot，生产关闭）** | `eval/tier2-three-tasks.mjs`、`core/select/semantic.mjs` | qwen3.5:4b 5 任务：decisionUnderstanding 4/5、needRefinement gap/focus 各 1/5、factSet accuracy 0.40、选中期望 0.20、p95 8.4s；结论为不能承担选择裁决；`tier2.enabled=false` 不变；D-060 |
 | 引述问句防护 | **已修复（真机 Shadow 驱动）** | `core/select/grounding.mjs` | `stripQuotedSpans` 在 limitation 支持判断前剥离引述；只引述问题的 F001 由注入转为弃权；grounding 25 用例；D-061 |
+| 工具触发与决策键 | **已修复（真机 Shadow 驱动）** | `core/need/decision-frame.mjs`、`core/runtime/app.mjs` | 失败工具触发 R3 need；decisionKey 去掉 required/missing，Need.decisionId 与 frame 一致；`decision-frame.test.mjs` 4、app 集成；D-062 |
 | 数据集与审计 | **已实现（v2 锚定集）** | `eval/build-verified-dataset.mjs`、`eval/curated-v2.json`、`tools/audit-dataset.mjs` | 100 任务 = 20 external_llm_review + 40 curated + 20 硬负例 + 20 控制；审计 0 failures；结果见 `eval/results/dataset-audit-v2.*`、`selection-v2-*` |
 | 端到端检索评测 | **已实现（真实只读）** | `eval/run-retrieval-eval.mjs` | 100 条 v2 问题逐条真实 `find` + `read_content`；候选池不回填 expected fact；top3/5/8/14 对照见 `eval/results/selection-v2-retrieval-top*`；5-topic retrieval recall 0.4146、expected-fact 0.70、precision 1.00 |
 | 真实检索 A–F/G/H 消融 | **已实现（诊断）** | `eval/run-retrieval-arms.mjs` | 同一真实 top5 候选池；E 17 任务/18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59、15,551/43,083/3,254,571 token；F 去 K=0 门退化到 0.413/54；G seed4 expected 0.75、fact 精确率 0.5517、2,225 token；结果 `eval/results/arms-retrieval-top5.*` |
@@ -59,14 +60,14 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 242 tests, 242 pass, 0 skipped (live 4 included)
+$env:OPENVIKING_LIVE="1"; node --test test/     # 243 tests, 243 pass, 0 skipped (live 4 included)
 node eval/replay-workload.mjs                  # current-memory counterfactual, v9
 node eval/annotation/build-annotation-set.mjs  # 59 行未标注模板
 node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit --out eval/review/shadow-window.json
 ```
 
-证据：`docs/evidence/tests-full-20261129i.txt`（含 live 242/242）、`docs/evidence/tests-full-20261129j.txt`（标准 238 pass + 4 skipped）；Tier2 三任务见 `eval/results/tier2-three-tasks-20261129.json`；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`；修复前后回放见 `eval/results/workload-replay-{pre-repair-6be7933,v9}.json`；Tier2 见 `eval/results/tier2-real-20261129.json`。
+证据：`docs/evidence/tests-full-20261129k.txt`（含 live 243/243）、`docs/evidence/tests-full-20261129m.txt`（标准 239 pass + 4 skipped）；Tier2 三任务见 `eval/results/tier2-three-tasks-20261129.json`；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`；修复前后回放见 `eval/results/workload-replay-{pre-repair-6be7933,v9}.json`；Tier2 见 `eval/results/tier2-real-20261129.json`。
 
 ## 真机运行结果
 
