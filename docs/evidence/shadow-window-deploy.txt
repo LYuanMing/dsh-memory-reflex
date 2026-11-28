@@ -1,0 +1,66 @@
+# Shadow deployment in the desktop profile (2026-11-28)
+
+Authorized by the user on 2026-11-28 (shadow only; Active remains blocked).
+
+## Backup
+
+    source   C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml
+    bytes    5800
+    sha256   36a49e76890c6a8d8eb83317899817efac168a1b474f7058a1f4661aea9e6127
+    backup   C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128
+    verified identical by sha256 after copy
+
+## Change (append only, nothing existing edited)
+
+    - insert:
+        - id: dsh-memory-reflex
+          name: 'D:/OpenVikingData/dsh-memory-reflex/index.mjs'
+          config:
+            mode: shadow
+            scope: { project: openviking }
+            retrieval: { route: find, maxTopics: 5 }
+            select: { coverageMode: inferred }
+            tier2: { enabled: false }
+            openviking:
+              baseUrl: http://127.0.0.1:1934
+              apiKeyEnv: ''
+              credentialsFile: '~/.openviking/ovcli.conf'
+              timeoutMs: 4000
+            persistence: { enabled: true, dir: 'D:/OpenVikingData/_work/reflex-shadow-window/state' }
+            audit: { dir: 'D:/OpenVikingData/_work/reflex-shadow-window/audit' }
+            shadow: { logPath: 'D:/OpenVikingData/_work/reflex-shadow-window/shadow.jsonl' }
+
+The official @openviking/dsh-memory-plugin 0.5.42 is loaded through the profile
+bundle list and was not modified. The API key is read at request time from the
+CLI credentials file; it is not written to YAML, logs or the audit directory.
+
+## Validation
+
+- YAML parsed with PyYAML: 18 top-level entries, our insert present, existing
+  entries unchanged.
+- CLI refuses `--profile desktop --dump-config` ("managed exclusively by the
+  Electron application"), so load is verified by an equivalent headless patch:
+  - with a local stub (127.0.0.1:18088): shadow_decision written, 157 estimated
+    tokens, fact Fc631569c41, shadow.jsonl created, 0 txn_prepared, no
+    injection-ledger.jsonl -> shadow cannot inject or spend injection budget.
+  - against the real OpenViking 0.5.3 (127.0.0.1:1934) with the same
+    credentialsFile: find returned 5 items / 3 documents, no 401, no injection.
+    Read calls then hit the per-need HTTP budget (3): errors recorded as
+    "budget exceeded for httpCallsPerNeed", fail-open.
+- D-036: shadow_decision was only written to the decisions log; the configured
+  shadow.logPath was created but never written. It now receives the same record.
+
+## Rollback / disable
+
+    # revert to the backed-up profile
+    Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128' -Destination 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml' -Force
+
+    # or disable without deleting the block: set mode: off in the same file, then restart DSH
+
+## What this does and does not prove
+
+Proves: the plugin loads from the desktop profile path, runs shadow-mode
+selection with real retrieval, writes decisions and shadow records, and performs
+no injection and no ledger write. Does not prove: GUI start-up with the plugin
+(this session is the running app; a restart is required), long-run stability over
+14 days, or quality of the decisions on real work (labels are not human yet).

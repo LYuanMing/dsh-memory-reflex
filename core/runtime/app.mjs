@@ -88,7 +88,13 @@ export class MemoryReflexApp {
     this.ledger = deps.ledger ?? new InjectionLedger({ logger: (k, f) => this.loggers.ledger.write(k, f) });
     this.controller = new InjectionController({
       config: this.config, budget: this.budget, transactions: this.transactions, ledger: this.ledger,
-      logger: (k, f) => this.loggers.decisions.write(k, f), redactor: this.redactor
+      logger: (k, f) => {
+        this.loggers.decisions.write(k, f);
+        // The dedicated shadow record (§15 shadow.logPath) must actually exist,
+        // not just be a configured path nobody writes to.
+        if (k === "shadow_decision") this.loggers.shadow.write(k, f);
+      },
+      redactor: this.redactor
     });
     // Tier-2 is optional and disabled by default. It annotates a candidate for
     // one need; it never decides on its own and never sees a fact as covered

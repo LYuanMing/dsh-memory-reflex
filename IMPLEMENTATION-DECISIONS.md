@@ -455,3 +455,27 @@
 **验证**：真机会话 `session-5a0de4aa-2fcf-46ce-9163-6f584650f5d5`，单条用户消息「COM15 打不开怎么办？」；step1 工具报错 `cannot open COM15: access denied` → 准入 recovery/failure_cause；step2 无新用户消息即注入 F006（seq=25，157 估算 token；事实组 59 token）；step3 该 need `already_injected` 弃权。注入块见 `docs/evidence/G02-tool-triggered-recall.txt`；审计 `G02-tool-triggered-recall.jsonl`。
 
 **边界**：stub 只有固定小话题且该事实专为这个错误而写，证明的是机制而非真实语料上的召回质量；LLM 与工具失败都是脚本化的，宿主/会话/pre-step/持久化是真的。连续同类失败会按步重复准入新的 recovery need，属于检测器去重问题，本轮未处理。
+
+## D-036 Shadow 部署到桌面 profile 与 shadow 日志修复（2026-11-28）
+
+**背景**：m09221 要求真实会话 shadow 连续运行 ≥14 天，当前离线审计只有 0.18 天。用户同日批准方案 1：把插件加载到日常 desktop profile，仅 shadow、不注入、不改 OpenViking 与官方插件，并要求备份、可回滚、禁止自动转 Active。
+
+**部署**（`C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml`）：
+1. 先备份为 `cordis.patch.yml.bak-reflex-20261128`，复制前后 SHA256 均为 `36a49e76890c6a8d8eb83317899817efac168a1b474f7058a1f4661aea9e6127`。
+2. 只**追加**一个 `- insert` 条目；原有条目未改。官方插件由 profile 的 bundle list 加载，未触碰。
+3. 配置：`mode: shadow`、`coverageMode: inferred`、`tier2.enabled: false`、`retrieval.route: find`、`maxTopics: 5`、`credentialsFile: ~/.openviking/ovcli.conf`、审计与快照落在 `D:/OpenVikingData/_work/reflex-shadow-window/`。
+4. 凭据只在请求时从 CLI 凭据文件读取，不写入 YAML、日志或审计目录；`shadow: { logPath }` 指向独立 shadow 记录。
+
+**修复**：`shadow_decision` 原先只写 decisions 日志，`shadow.logPath` 会被创建但从不写入（配置项是死的）。`core/runtime/app.mjs` 的 controller logger 现在对 `shadow_decision` 同时写 `loggers.shadow`；集成测试读该文件断言。
+
+**验证**：
+- CLI 拒绝 `--profile desktop --dump-config`（“profile desktop is managed exclusively by the Electron application”），改用 PyYAML 解析：18 个顶层条目、insert 存在、其余条目逐字未变。
+- 等价 headless patch（stub）：`shadow_decision` 157 估算 token、事实 `Fc631569c41`、`shadow.jsonl` 有 1 行、`txn_prepared` 0、无 `injection-ledger.jsonl` ⇒ shadow 既不注入也不占注入预算。
+- 同一配置指向真实 OpenViking 0.5.3：`find` 返回 5 items / 3 documents、无 401（凭据文件生效）；随后的 `read` 触发 `httpCallsPerNeed` 预算错误，按 fail-open 记录，未注入。
+
+**回滚**：`Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128' -Destination 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml' -Force`；或把该条目 `mode` 改为 `off` 后重启 DSH。
+
+**边界**：本会话就是正在运行的桌面应用，GUI 重启后的装配尚未观测；14 天窗口从部署后开始累计；这不改变 Active 的 blocked 状态，也不产生人审标签。
+
+**证据**：`docs/evidence/shadow-window-deploy.txt`；`manifest.json` 的 `acceptance.evidence.shadowDeployment`。
+

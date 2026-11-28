@@ -195,6 +195,22 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 同一 CLI 对旧 shadow 日志（`_work/reflex-live-shadow`，12 个会话、35 次决策、0.18 天）的输出是**改造前**的诚实照片，也解释了为什么必须补日志：8 条 admitted need 的 stimulus 全是 `unknown`（当时工具路径不写 `need_admitted`），4 条注入、OTR 0.5、answered 8/8，但 latency 与 candidate OTR 都是 `n/a`（旧行没有 `durationMs` 与 `candidates` 字段）。指标不会把“没记录”伪装成 0：`never-available` 显示 `unknown` 而不是 0。文件 `eval/review/shadow-metrics.json` / `.md`。
 
+### 2.7 桌面 Shadow 部署：窗口从「离线审计」转为「真实日常会话」（2026-11-28）
+
+用户批准把插件加载到桌面 profile，仅 shadow。部署本身不是质量证据，但它把 14 天窗口的观测源从离线审计换成真实桌面会话；`tools/shadow-window.mjs` 现在应指向部署审计目录，而不是仓库内的 `state/audit`。
+
+| 项 | 值 |
+|---|---|
+| profile | `C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml`（追加单条 insert） |
+| 备份 | `cordis.patch.yml.bak-reflex-20261128`，SHA256 `36a49e76…ae9e6127` |
+| 模式 | `shadow`、`coverageMode: inferred`、`tier2: false` |
+| 审计目录 | `D:/OpenVikingData/_work/reflex-shadow-window/audit` |
+| 独立 shadow 记录 | `D:/OpenVikingData/_work/reflex-shadow-window/shadow.jsonl` |
+| 等价 headless 验证 | 157 估算 token、事实 `Fc631569c41`、`txn_prepared` 0、无 `injection-ledger.jsonl` |
+| 真实检索验证 | `find` 5 items / 3 documents、无 401；`read` 超 `httpCallsPerNeed` 按 fail-open 记录 |
+
+必须说明：本会话就是正在运行的桌面应用，插件在 GUI 重启后才会装配；部署当天的窗口仍为 0 天，累积时间不能由代码加速。旧窗口的 0.18 天/4 次决策保留在 `eval/review/shadow-window.json`，两者不可相加为 14 天。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

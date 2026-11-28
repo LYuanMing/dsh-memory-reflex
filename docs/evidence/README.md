@@ -275,4 +275,15 @@
 - 修复（D-035）：工具结果刺激继承会话任务实体并过滤通用英文词；词面下限不适用于 tool-result need，grounding 仍是硬门。
 - 证据：`G02-tool-triggered-recall.txt`、`G02-tool-triggered-recall.jsonl`；集成测试 `test/integration/app.test.mjs`（工具错误单步触发注入）、单测 `test/unit/necessity.test.mjs`（工具 need 无词面重叠仍过门）。
 - 边界：stub 固定小话题、事实为该错误定制；LLM 与工具失败脚本化；只验证机制，不代表真实语料召回质量。
-- 测试基线：标准 `tests-full-20261128au.txt` **180 tests / 176 pass / 4 skipped**；含 live `tests-full-20261128av.txt` **180 / 180 / 0 skipped**。
+- 测试基线：标准 `tests-full-20261128ay.txt` **181 tests / 177 pass / 4 skipped**；含 live `tests-full-20261128az.txt` **181 / 181 / 0 skipped**。
+
+## 29. 桌面 profile 的 shadow 部署（2026-11-28，用户批准）
+
+- profile `C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml` 追加单条 `dsh-memory-reflex`；备份 `cordis.patch.yml.bak-reflex-20261128`，复制前后 SHA256 同为 `36a49e76890c6a8d8eb83317899817efac168a1b474f7058a1f4661aea9e6127`。原有 17 个条目未改；官方插件仍由 profile bundle list 加载，未触碰。
+- 配置：`mode: shadow`、`coverageMode: inferred`、`tier2.enabled: false`、`retrieval.route: find`、`maxTopics: 5`、`credentialsFile: ~/.openviking/ovcli.conf`；审计 `D:/OpenVikingData/_work/reflex-shadow-window/audit`，独立 shadow 记录 `.../shadow.jsonl`。
+- 装配校验：CLI 拒绝 `--profile desktop --dump-config`（“managed exclusively by the Electron application”），改用 PyYAML 解析：18 个顶层条目、insert 存在、其余逐字未变。
+- 等价 headless（stub，18088）：`shadow_decision` 157 估算 token、事实 `Fc631569c41`、`shadow.jsonl` 1 行、`txn_prepared` 0、无 `injection-ledger.jsonl`。
+- 等价 headless（真实 OpenViking 0.5.3）：`find` 5 items / 3 documents、无 401；`read` 触发 `httpCallsPerNeed` 预算错误并按 fail-open 记录；无注入。
+- 修复 D-036：`shadow_decision` 此前只写 decisions 日志，`shadow.logPath` 从不写入；现同时写 `loggers.shadow`，集成测试读文件断言。
+- 回滚：`Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128' -Destination 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml' -Force`；或把条目 `mode` 改为 `off` 后重启。
+- 边界：本会话即运行中的桌面应用，GUI 重启后装配尚未观测；14 天窗口从部署后开始累计，不能与旧窗口 0.18 天相加。

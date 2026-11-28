@@ -65,6 +65,27 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 
 3. 先 `mode: shadow` 跑隔离会话，检查 `decisions.jsonl`；不要把 shadow 的 `pre_step_decision: inject` 当作真实注入。
 
+## 桌面 profile（当前部署：仅 shadow）
+
+用户批准后，插件已加载到桌面 profile 的 shadow 模式，用于积累 ≥14 天真实会话窗口：
+
+| 项 | 值 |
+|---|---|
+| profile | `C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml`（追加单条 insert，原有条目未改） |
+| 备份 | `cordis.patch.yml.bak-reflex-20261128` |
+| 模式 | `shadow`、`coverageMode: inferred`、`tier2: false` |
+| 审计 / 快照 | `D:/OpenVikingData/_work/reflex-shadow-window/` |
+| 独立 shadow 记录 | `D:/OpenVikingData/_work/reflex-shadow-window/shadow.jsonl` |
+| 凭据 | 请求时读 `~/.openviking/ovcli.conf`，不写入 YAML/日志 |
+
+回滚：
+
+```powershell
+Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128' `
+  -Destination 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml' -Force
+```
+
+或把该条目 `mode` 改成 `off` 后重启 DSH。shadow 不注入、不写账本；它不会自动转 Active。
 ## 测试
 
 ```bash

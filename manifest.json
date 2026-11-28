@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "a7242c04854146f802c4c26fc0c7c0e90429a03cf6c6a59fb79c70cd4cd8848c",
-      "bytes": 57660
+      "sha256": "947b37d9aa9a9739fa450495c8faa06c07231d546749aea52ad2ee6c2e097342",
+      "bytes": 60279
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "cc0eda240cc4d666abb2d27916634cb1eee00eeb87b90cb8d068835ee21a9059",
-      "bytes": 21305
+      "sha256": "390f7f6317707116297804798cad4c948ccf1b26b5835086a9d8db56579f6fd5",
+      "bytes": 22196
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "9280c31978702348cf573f9abba82030c91313f55d5883b3037d7bbc6cd90b3a",
-      "bytes": 12313
+      "sha256": "139ecf99ebfd8293b31cd9be5e206646e3a69d778f4ae0250c64ab8ee7731f83",
+      "bytes": 12778
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "dff173f96375b670770c15c1c005468fec17acf74e068e426f8d08bb4f1e52b5",
-      "bytes": 38840
+      "sha256": "35ac90ef9c55255b49363cc413032941ae01de1e5dff0cc2cffb3f256032bb39",
+      "bytes": 40160
     }
   },
   "acceptance": {
@@ -119,9 +119,9 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128ax.txt",
-        "live": "docs/evidence/tests-full-20261128ax.txt",
-        "standard": "docs/evidence/tests-full-20261128aw.txt",
+        "full": "docs/evidence/tests-full-20261128az.txt",
+        "live": "docs/evidence/tests-full-20261128az.txt",
+        "standard": "docs/evidence/tests-full-20261128ay.txt",
         "count": {
           "tests": 181,
           "pass": 181,
@@ -922,6 +922,27 @@
           "docs/evidence/G02-tool-triggered-recall.jsonl"
         ],
         "limits": "stub corpus and scripted failure; demonstrates the mechanism, not retrieval quality"
+      },
+      "shadowDeployment": {
+        "status": "deployed-shadow-only",
+        "approvedBy": "user 2026-11-28",
+        "profile": "C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml",
+        "profileSha256Before": "36a49e76890c6a8d8eb83317899817efac168a1b474f7058a1f4661aea9e6127",
+        "backup": "C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128",
+        "mode": "shadow",
+        "coverageMode": "inferred",
+        "tier2": false,
+        "auditDir": "D:/OpenVikingData/_work/reflex-shadow-window/audit",
+        "shadowLog": "D:/OpenVikingData/_work/reflex-shadow-window/shadow.jsonl",
+        "officialPlugin": "unchanged; loaded by the profile bundle list",
+        "credentials": "read at request time from ~/.openviking/ovcli.conf; never written to YAML or logs",
+        "verifiedBy": "equivalent headless patch (CLI refuses --profile desktop --dump-config)",
+        "stubRun": { "shadowDecisionTokens": 157, "fact": "Fc631569c41", "txnPrepared": 0, "ledgerWritten": false },
+        "realRun": { "findItems": 5, "documents": 3, "authErrors": 0, "injections": 0, "readErrors": "httpCallsPerNeed budget, fail-open" },
+        "rollback": "Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128' -Destination 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml' -Force; or set mode: off and restart",
+        "decision": "D-036",
+        "evidence": "docs/evidence/shadow-window-deploy.txt",
+        "limits": "GUI start-up with the plugin not yet observed (this session is the running app); 14-day window still running; decisions are not human-labelled"
       }
     },
     "capabilities": [
@@ -1065,6 +1086,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T14:00:41.219Z",
+  "updatedAt": "2026-11-28T14:15:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
