@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "ba29127cc6916edc14dd66212b6e7e65acb11f8f1f4e38192ef672d2d7b96c1e",
-      "bytes": 94299
+      "sha256": "62e5c37671eab7e5bdf13fa263459630a985698041945f85b3e5da1541db5016",
+      "bytes": 96040
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "1e970f4044ad859280ec90daab6556d237191513a81e20c2834cca1f60df6467",
-      "bytes": 30015
+      "sha256": "3baf21e27db3c6a074472824b7c821734748ab22944b4e4fa18fc58d866b8b92",
+      "bytes": 30457
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "9e4e895d2b02ba101d2b8ba3581d6fd298643a552b071daf6dcb1caddf627185",
-      "bytes": 17191
+      "sha256": "f7c653214554f1624d94cfe40e48142280aa32764fc7470817b03049f20aff11",
+      "bytes": 17428
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "6f635a39df2e6f43c91d862b5224a3d3a8b6c4534685f122cfac2413af679556",
-      "bytes": 61020
+      "sha256": "35538562720b4cfb15724a5d2ae17f4de5e66c1a31e63d29696cc438abb49237",
+      "bytes": 62843
     }
   },
   "acceptance": {
@@ -119,19 +119,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129g.txt",
-        "live": "docs/evidence/tests-full-20261129g.txt",
-        "standard": "docs/evidence/tests-full-20261129f.txt",
+        "full": "docs/evidence/tests-full-20261129i.txt",
+        "live": "docs/evidence/tests-full-20261129i.txt",
+        "standard": "docs/evidence/tests-full-20261129j.txt",
         "count": {
-          "tests": 241,
-          "pass": 241,
+          "tests": 242,
+          "pass": 242,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 241,
-            "pass": 237,
+            "tests": 242,
+            "pass": 238,
             "skipped": 4
           }
         }
@@ -1262,6 +1262,19 @@
         "enabledInProduction": false,
         "note": "5 tasks, one local small model, machine/assistant labels; false negatives are disagreement with labels, not proven label errors; latency far above 1500ms cap"
       },
+      "shadowQuoteEcho": {
+        "status": "fixed-after-live-shadow",
+        "preFixSession": "session-a699e980-3470-49d5-a85b-29d97b7a8451",
+        "postFixSession": "session-37c699ae-0676-4259-b948-09b733861695",
+        "preFix": "docs/evidence/shadow-quote-echo-pre-fix.jsonl",
+        "preFixSha256": "a345435a896cd6356ba14ff9e11d3e03c342d373898770106d703dae55eb93cf",
+        "postFix": "docs/evidence/shadow-quote-echo-post-fix.jsonl",
+        "postFixSha256": "89b7c084840e1c234b9ba92de3cc7885a3f8ac752f0117f1f182a2aa2843ede3",
+        "falseInjectionTokens": 228,
+        "fact": "Fe1e2271093",
+        "postFixDecision": "abstain",
+        "note": "fact only quoted the question; stripQuotedSpans prevents quoted text from satisfying limitation support; different sessions, not a controlled A/B"
+      },
       "annotationSet": {
         "status": "unlabelled-template",
         "builder": "eval/annotation/build-annotation-set.mjs",
@@ -1415,6 +1428,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T02:55:00+08:00",
+  "updatedAt": "2026-11-29T03:02:00+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

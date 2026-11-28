@@ -19,6 +19,16 @@ function clauses(text) {
   return String(text ?? "").split(/[，,；;。\n]/).map((s) => s.trim()).filter(Boolean);
 }
 
+// A fact may quote the user's question ("问题「…有哪些限制？」") or an earlier
+// message. Quoted text records what was asked, not what the fact asserts; keep
+// it from satisfying a limitation/condition support check on its own.
+function stripQuotedSpans(text) {
+  return String(text ?? "")
+    .replace(/「[^」]*」/g, " ")
+    .replace(/“[^”]*”/g, " ")
+    .replace(/"[^"]*"/g, " ");
+}
+
 const NEGATED_GAP = {
   step: /(?:无|没有|未|缺少|不含|不包括|并无|并没有|未提供|未给出|未说明)[^，。；]{0,12}(?:操作步骤|步骤|流程|执行步骤)/,
   version: /(?:无|没有|未|缺少|不含|不包括|未提供|未说明)[^，。；]{0,12}(?:版本|version)/i,
@@ -127,7 +137,8 @@ function stepSupport(need, fact, entity) {
 function limitationSupport(fact, entity) {
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "condition")) continue;
-    if (entityIn(c, entity) && LIMIT_FACT.test(c)) return true;
+    const asserted = stripQuotedSpans(c);
+    if (entityIn(asserted, entity) && LIMIT_FACT.test(asserted)) return true;
   }
   return false;
 }

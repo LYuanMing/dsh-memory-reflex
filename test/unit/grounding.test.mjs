@@ -282,3 +282,15 @@ test("grounding accepts a real limitation fact for a known-limitations question"
   });
   assert.equal(r.ok, true);
 });
+
+test("grounding rejects a fact that only quotes the limitation question", () => {
+  const r = gate({
+    question: "目前 OpenViking 自定义话题记忆架构有哪些已知限制？",
+    entities: ["OpenViking", "自定义话题记忆架构"],
+    gap: "condition",
+    statement: "Validation A：问题「目前 OpenViking 自定义话题记忆架构有哪些已知限制？」；自动召回块含 topics 7 条。",
+    answersGap: ["condition"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});

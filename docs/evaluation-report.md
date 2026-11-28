@@ -434,6 +434,19 @@ v2 100 任务，真实 find top5，41 正例/59 负例。
 - **延迟仍超生产 cap**：p95 8.4 s，远高于同步 800 ms 与 Tier2 1,500 ms 预算；即使质量改善，也只能用于工具执行期间的异步批量判断，并且必须缓存。
 - **生产不启用**：`tier2.enabled=false` 保持不变；本结果只用于否定“把 qwen3.5:4b 直接接入生产”的路线，并为后续独立模型/批量判断实验提供基线。
 
+## 2.15 当前代码的真实 Shadow：引述问句导致的限制类假阳性（2026-11-29）
+
+m12456 要求新实现进入真实 Shadow，并重点看工具结果触发、而不只是用户输入。桌面 DSH 仍加载旧代码，不能在本会话内重启自己；因此先用 headless + 真实 OpenViking 0.5.3 + 同一 mock LLM，跑当前工作树的 shadow。两次会话使用同一问题「目前 OpenViking 自定义话题记忆架构有哪些已知限制？」，scope 为 `viking://user/admin/memories/topics/openviking/`。
+
+| 会话 | 代码 | 结果 |
+|---|---|---|
+| `session-a699e980-3470-49d5-a85b-29d97b7a8451` | 引述修复前 | step1 无候选弃权；step2 `shadow_decision` 决定注入 228 tokens，选中 `Fe1e2271093`（native F001） |
+| `session-37c699ae-0676-4259-b948-09b733861695` | 引述修复后 | step1 `no_candidates`、step2/step3 `gap_not_covered`，三次均弃权，无 `shadow_decision` |
+
+误判机制：F001 的陈述是「Validation A…问题「目前 OpenViking 自定义话题记忆架构有哪些已知限制？」…」，它**记录了问题本身**，却在同一子句里含有「限制」和实体 OpenViking。`limitationSupport` 只看子句词面，于是把引述问句当成限制事实，`grounded:condition` 通过；排序分数 0.919、step2 价值 0.455，进入 shadow 注入。修复为在 limitation 支持判断前剥离中文引号/双引号内的引述文本；引述中的问题不再算事实断言。修复后同一事实的 `grounded` 分量从 1 变 0，gate 拒绝。
+
+限制：两次不是同一 session 的严格 A/B（新会话、同一 prompt、同一 scope）；只证明这条事实的误判与修复，不证明整体精确率提升。证据 `docs/evidence/shadow-quote-echo-pre-fix.jsonl`、`shadow-quote-echo-post-fix.jsonl`；D-061。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

@@ -813,3 +813,16 @@
 3. 保持 `tier2.enabled=false`；Tier2 只保留接口、缓存与隔离评估能力。后续若继续，应先解决批量判断质量与延迟（p95 8.4 s 远超 1.5 s cap），而不是扩大候选调用次数。
 
 **限制**：5 个任务、单一本地小模型、机器/assistant 标签；不是人审，不是 Task Success，不能外推到其他模型。
+
+
+## D-061 Shadow 暴露引述问句造成的限制类假阳性（2026-11-29）
+
+**发现**：当前代码的 headless shadow（真实 OpenViking，session `session-a699e980-3470-49d5-a85b-29d97b7a8451`）在问题「目前 OpenViking 自定义话题记忆架构有哪些已知限制？」的 step2 决定注入 228 tokens，选中 F001（`Fe1e2271093`）。该事实是「Validation A…问题「…有哪些已知限制？」…自动召回块…」，只引述了用户问题，没有陈述任何限制。
+
+**机制**：`conditionSupport` 对限制类问题走 `limitationSupport`，逐子句做 `LIMIT_FACT.test`。引述问句的子句同时含实体 OpenViking 和「限制」，因此被当成限制事实；`grounded:condition` 通过，排序分数 0.919，价值 0.455，进入 shadow。这不是阈值问题，是“引述文本被当作断言”。
+
+**修复**：`core/select/grounding.mjs` 新增 `stripQuotedSpans`，在 `limitationSupport` 内先剥离 `「…」`、`“…”`、`"…"` 再检查实体与限制词；引述中的问题不再满足限制支持。新增单测「grounding rejects a fact that only quotes the limitation question」。
+
+**验证**：修复后同 prompt 的新 shadow（session `session-37c699ae-0676-4259-b948-09b733861695`）step1 `no_candidates`、step2/step3 `gap_not_covered`，无 `shadow_decision`；同一事实的 `grounded` 分量 1→0。证据 `docs/evidence/shadow-quote-echo-pre-fix.jsonl`、`shadow-quote-echo-post-fix.jsonl`；测试 242。
+
+**边界**：两次是不同 session 的同 prompt 观察，不是严格 A/B；只证明这条引述问句误判及修复，不外推整体精确率。桌面 DSH 仍加载旧代码，真实桌面 Shadow 需用户重启后继续积累。

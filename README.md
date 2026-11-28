@@ -89,8 +89,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 237 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 241 tests（含 live 4）
+node --test test/                 # 238 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 242 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -199,6 +199,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - Recall 核心复核（§2.12）：F064 可重建（top64 第 3、52 tokens）但必要性未标注；5 个历史 R13 都是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断。五层召回 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00；排序 top64 把到达顺序的 4 次注入提升到 20 次，但不证明语义质量。
 - 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 0）；DecisionFrame 把 R13 5→1 但不改变本次注入数；Provisional 0 命中；Tier2 未运行。1 次注入不是 Recall 改善，也不是 Task Success。
 - Tier2 三任务 pilot（§2.14）：qwen3.5:4b 在 5 个任务上 decisionUnderstanding 产出 4/5、needRefinement gap/focus 各 1/5、factSet accuracy 0.40、选中期望事实 0.20、p95 8.4s；不能承担选择裁决，3 个 FN 也不得归因为标签错误。生产 `tier2.enabled=false` 不变。
+- 当前代码真实 Shadow（§2.15）：修复前 session `session-a699e980…` 把只引述问题的 F001 当作限制事实，step2 决定注入 228 tokens；修复 `stripQuotedSpans` 后 session `session-37c699ae…` step2/3 弃权，同一事实 grounded 1→0。这是单条误判与修复，不是整体精确率提升；桌面 DSH 仍需重启才会加载新代码。
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条人工复核、覆盖三模式对照与 2 周 Shadow 观察仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 

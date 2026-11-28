@@ -403,3 +403,13 @@
 - 结果：Decision Understanding 产出 pending 4/5、missing 4/5；Need Refinement gap 1/5、focus 1/5；Fact Set Assessment tp0/tn2/fp0/fn3、accuracy 0.40、selectedExpected 0.20；15 次调用 p50 4,707 ms、p95 8,366 ms。
 - 解释：当前小模型不能承担选择裁决；3 个 FN 只能说与机器标签不一致，本 pilot 无人审，不能宣布模型正确或标签错误。
 - 文件：`eval/results/tier2-three-tasks-20261129.json`（SHA256 `a349412c…`）、`.md`；完整日志 `docs/evidence/tier2-three-tasks-20261129.log`。D-060。
+
+## 38. 当前代码真实 Shadow：引述问句假阳性（2026-11-29）
+
+- 目的：m12456 要求新实现进入真实 Shadow；桌面进程仍加载旧代码，先用 headless + 真实 OpenViking + mock LLM 跑当前工作树。
+- 问题：「目前 OpenViking 自定义话题记忆架构有哪些已知限制？」，scope `viking://user/admin/memories/topics/openviking/`。
+- 修复前（`session-a699e980-3470-49d5-a85b-29d97b7a8451`）：step2 `shadow_decision` 决定注入 228 tokens，事实 F001 只是引述问题本身；排序分 0.919，价值 0.455。
+- 修复：`core/select/grounding.mjs` 在 limitation 支持判断前 `stripQuotedSpans`；引述中的问题不再算断言。
+- 修复后（`session-37c699ae-0676-4259-b948-09b733861695`）：step1 `no_candidates`、step2/3 `gap_not_covered`，三次均弃权；同一事实 `grounded` 1→0。
+- 文件：`docs/evidence/shadow-quote-echo-pre-fix.jsonl`（SHA256 `a345435a…`）、`shadow-quote-echo-post-fix.jsonl`（`89b7c084…`）；D-061。
+- 限制：不同 session 的同 prompt 观察，不是严格 A/B；只证明该条误判与修复。
