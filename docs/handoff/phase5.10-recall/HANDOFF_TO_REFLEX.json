@@ -1,0 +1,4556 @@
+{
+ "schema": "p510-recall-handoff-v1",
+ "generated_at": "2026-11-29T01:50+08:00",
+ "phase": "5.10.1",
+ "status": "stopped_by_lead_repartition",
+ "authority": "用户 m08113 重新划分 Phase 5.10：召回策略归 dsh-memory-reflex，memory_ops 专注记忆演进。已停止 recall_proxy 进一步优化；未部署、未重启 live 1939、未修改 DSH 配置。",
+ "fact_level_recall_scope": "fact-level recall 仅作为共享检索基础设施保留，不再作为 DSH 主动召回控制器；G4/G5 移交 Reflex 门禁。",
+ "production_safety": {
+  "live_1939": "未触碰；旧代码继续运行。",
+  "openviking_1934": "只读；所有测试只发只读 search/context 请求，无写入。",
+  "schema_memory_policy_quota_scoreThreshold": "未修改；未降低语义阈值；未启用生产 Executor/Admin Strict/Canary 写；未批量改删迁移 Topic；未冻结 V4；未创建全库周期 LLM 任务。",
+  "recall_proxy_tree": "保留工作树改动，未 revert；live 1939 仍跑 5.9.1 旧代码；工作树是未完整验证的实验版本。",
+  "test_instances": "测试实例 1940/1941/1942/1943 已停止（当前仅 live 1939 的 5184 在监听）；未重启/未替换 live 1939。"
+ },
+ "changed_working_tree": [
+  {
+   "file": "D:/OpenVikingData/recall_proxy/README.md",
+   "name": "README.md",
+   "sha256": "27e71ab54ca7b360b43f0da91cdbf233a877bda4f0a0bc24dcd3409b7c490dd7",
+   "bytes": 7121,
+   "baseline_sha256": "27e71ab54ca7b360b43f0da91cdbf233a877bda4f0a0bc24dcd3409b7c490dd7",
+   "change": "unchanged",
+   "behavior": "未改，SHA 与 5.9.1 相同。"
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/__init__.py",
+   "name": "__init__.py",
+   "sha256": "7dd4dfb0b9dd95ff0e8922f0db45dcc6b004b32967cf3847057949acf61c839f",
+   "bytes": 724,
+   "baseline_sha256": "949c8ab7507fb74aaa86b6fed42ce0359ee61163d8e4dc0f0c27d26c3284d00f",
+   "change": "changed",
+   "behavior": "包版本号 5.9.1 -> 5.10.1。"
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/__main__.py",
+   "name": "__main__.py",
+   "sha256": "f3b8624b991230a7ce91982d2e15e184418c816893e852c9ca56903563591c66",
+   "bytes": 186,
+   "baseline_sha256": "f3b8624b991230a7ce91982d2e15e184418c816893e852c9ca56903563591c66",
+   "change": "unchanged",
+   "behavior": null
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/assembly.py",
+   "name": "assembly.py",
+   "sha256": "6a6b04fb7cade80b319834c4c437aef4868619fc38de11b35c29c5d68cbd15b2",
+   "bytes": 9017,
+   "baseline_sha256": "ec74e8669014d7d9e4c26a4fd60cbddcdcce1114e03570947d8fe6c6a608445b",
+   "change": "changed",
+   "behavior": "新增 reserved_non_topic_tokens：先从同一预算为 Profile/Preferences/Resources 等非 Topic 块预留额度，再放投影 Topic，剩余回填；新增 kept/dropped 统计，最终 used<=budget。"
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/candidate_pool.py",
+   "name": "candidate_pool.py",
+   "sha256": "4fff680d1bc96a879ab3a24475d5c8139e1b218ad928eb7dd7b949ab813a35fe",
+   "bytes": 15022,
+   "baseline_sha256": null,
+   "change": "new",
+   "behavior": "新文件。用同一只读 search API 的 mode=list 向 <space>/memories/topics（必要时 peers）请求未裁剪候选，客户端按 exclude_uris、Registry 已知 topic、sidecar、peer_scope、上限过滤并记录丢弃原因；失败降级 native entries。"
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/config.py",
+   "name": "config.py",
+   "sha256": "80f91b484db0f65be63c77a23957bf3b364a5bfcec48984875cb89f9abfb73bf",
+   "bytes": 9883,
+   "baseline_sha256": "6a9546cb8512539358693a6899888ca7b51235f76351046b1cdee10167e0cdb7",
+   "change": "changed",
+   "behavior": "新增候选池/投影控制与 CLI 开关：candidate_pool_enabled=True, candidate_pool_limit=400, candidate_pool_timeout=1.5, candidate_pool_peers=True, peer_pool_limit=20, max_projection_topics=400, min_projection_tokens=512, freshness_workers=8。"
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/logging_util.py",
+   "name": "logging_util.py",
+   "sha256": "12edbb2d2f784a0270f3a1586d844770d68db8c9fbbc27282d6320d4f48146e6",
+   "bytes": 3343,
+   "baseline_sha256": "12edbb2d2f784a0270f3a1586d844770d68db8c9fbbc27282d6320d4f48146e6",
+   "change": "unchanged",
+   "behavior": null
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/projection.py",
+   "name": "projection.py",
+   "sha256": "0fd37f44d38d02b2e1f8565a55fbc363a316a7ae2f815063a4640967cdd6e1af",
+   "bytes": 18429,
+   "baseline_sha256": "1a4dd3c8013a354e37040ae84bbb08ddf4c1f2941ecb0149698287ad6296ec6e",
+   "change": "changed",
+   "behavior": "新增优先级投影 arm：按历史/假说/冲突/差异意图重排区块并补齐中文意图词，记录 selection 诊断；BM25 索引进程内缓存；冲突检测仅在需要时、限 top160+80。"
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/proxy.py",
+   "name": "proxy.py",
+   "sha256": "35d8a6d2de7db57ff9cba9fa23413638c818fb7512be961b0b3142aad20b65e9",
+   "bytes": 36102,
+   "baseline_sha256": "f5535e6ec919c8c02262cef74cdda99b99c8d77c9217663230e0714df5ed3d78",
+   "change": "changed",
+   "behavior": "重排 _enhance：候选池 -> 并行 freshness -> 投影（先于 freshness）-> assembly；stale 重建一次且不泄漏；assembly 只把实际投递 topic 作为 projected_uris；新增 candidate_pool/fact_selection 等字段。"
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/registry_view.py",
+   "name": "registry_view.py",
+   "sha256": "25c75f149e417d639cd0d583f8029df502b4004bae175fa1467851906d4d957a",
+   "bytes": 10568,
+   "baseline_sha256": "25c75f149e417d639cd0d583f8029df502b4004bae175fa1467851906d4d957a",
+   "change": "unchanged",
+   "behavior": null
+  },
+  {
+   "file": "D:/OpenVikingData/recall_proxy/upstream.py",
+   "name": "upstream.py",
+   "sha256": "8fa5323a5d5981d9b654b5913afa8f53bb8bb9bf489a60a76f30c2c3789a1bbc",
+   "bytes": 6866,
+   "baseline_sha256": "8fa5323a5d5981d9b654b5913afa8f53bb8bb9bf489a60a76f30c2c3789a1bbc",
+   "change": "unchanged",
+   "behavior": null
+  }
+ ],
+ "query_sets": {
+  "regression_20": {
+   "path": "D:/OpenVikingData/_work/p510-recall/harness/queries.py",
+   "sha256": "116dd26d21547f499c9ad4570bc129277ac882a1c9425d0d27f19c623c1b383c",
+   "cases": [
+    {
+     "id": "R01",
+     "query": "目前 OpenViking 自定义话题记忆架构有哪些已知限制？",
+     "targets": [
+      "openviking/topic-memory-schema",
+      "openviking/topic-recall-capacity"
+     ]
+    },
+    {
+     "id": "R02",
+     "query": "sparklink-eval 的 BS21E 测试模式收发链路的关键约束是什么？",
+     "targets": [
+      "sparklink-eval/test-mode-与高吞吐收发路径",
+      "sparklink-eval/rx-admission-domain",
+      "sparklink-eval/es-rx-window-admission"
+     ]
+    },
+    {
+     "id": "R03",
+     "query": "6TiSCH battery-free 的 perf3 实验里，负载轴为什么要由固件自报？",
+     "targets": [
+      "6tisch-battery-free/power-and-performance",
+      "6tisch-battery-free/experiment-data"
+     ]
+    },
+    {
+     "id": "R04",
+     "query": "Hi2821/BS21E 的 SLE 数据路径目前卡在哪一步？",
+     "targets": [
+      "sparklink-eval/sle-multi-data-per-event",
+      "sparklink-eval/bs21e-sle-multi-data-goal"
+     ]
+    },
+    {
+     "id": "R05",
+     "query": "6TiSCH parallel join 的合并请求为什么容易丢？",
+     "targets": [
+      "6tisch-parallel-join/simulator"
+     ]
+    },
+    {
+     "id": "R06",
+     "query": "A 股盘前日报的外部市场数据取数有哪些硬约束？",
+     "targets": [
+      "a-share/data-interfaces",
+      "a-share/daily-workflow"
+     ]
+    },
+    {
+     "id": "R07",
+     "query": "OpenViking 的 Baseline V3 冻结了哪些内容？",
+     "targets": [
+      "openviking/memory-type-ownership",
+      "openviking/topic-recall-capacity",
+      "openviking/legacy-events-20261127"
+     ]
+    },
+    {
+     "id": "R08",
+     "query": "DSH OpenViking 插件当前 recallExcludeUris 排除了哪些类别？",
+     "targets": [
+      "openviking/dsh-plugin-config"
+     ]
+    },
+    {
+     "id": "R09",
+     "query": "r4537a window program minimal radiating set 的关键结论是什么？",
+     "targets": [
+      "sparklink-eval/r4537a-window-program-minimal-radiating-set"
+     ]
+    },
+    {
+     "id": "R10",
+     "query": "BS21E 烧录正确判断有哪些可靠信号？",
+     "targets": [
+      "sparklink-eval/board-a-burn-recipe-and-identity",
+      "sparklink-eval/hi2821-burn-and-bench"
+     ]
+    },
+    {
+     "id": "R11",
+     "query": "6TiSCH perf3 的功率模型为什么要改成单 cell？",
+     "targets": [
+      "6tisch-battery-free/firmware-and-flash",
+      "6tisch-battery-free/power-and-performance"
+     ]
+    },
+    {
+     "id": "R12",
+     "query": "OpenViking 记忆类型职责边界 Phase 4 规定 topics 主存什么？",
+     "targets": [
+      "openviking/memory-type-ownership"
+     ]
+    },
+    {
+     "id": "R13",
+     "query": "Hi2821 射频引擎的发送停止是怎么解出来的？",
+     "targets": [
+      "sparklink-eval/test-mode-tx-stop-failure"
+     ]
+    },
+    {
+     "id": "R14",
+     "query": "sparklink-eval 的 libbgtp blob 分层结构是什么？",
+     "targets": [
+      "sparklink-eval/bs21e-libbgtp-blob-layering"
+     ]
+    },
+    {
+     "id": "R15",
+     "query": "6TiSCH perf3 图 A 的纵轴是什么？",
+     "targets": [
+      "6tisch-battery-free/power-and-performance"
+     ]
+    },
+    {
+     "id": "R16",
+     "query": "A 股复盘里 8 月 28 日涨停占比为什么不可得？",
+     "targets": [
+      "a-share/daily-review"
+     ]
+    },
+    {
+     "id": "R17",
+     "query": "OpenViking Context Search 的 topics quota 是否真是硬上限？",
+     "targets": [
+      "openviking/topic-recall-capacity"
+     ]
+    },
+    {
+     "id": "R18",
+     "query": "BS21E 的 UART 探测顺序有什么真实 bug？",
+     "targets": [
+      "sparklink-eval/bs21e-uart-and-pinmux"
+     ]
+    },
+    {
+     "id": "R19",
+     "query": "DSH 插件 autoCapture 的 commit 触发阈值是什么？",
+     "targets": [
+      "openviking/dsh-plugin-config",
+      "openviking/context-notes"
+     ]
+    },
+    {
+     "id": "R20",
+     "query": "OpenViking Fact Registry V2 的字段有哪些？",
+     "targets": [
+      "openviking/memory-consistency-observability"
+     ]
+    }
+   ]
+  },
+  "new_20": {
+   "path": "D:/OpenVikingData/_work/p510-recall/harness/queries_new.py",
+   "sha256": "5fa93c056bfb20215f6f0c458cf8470ccb65871f23e981e44a9e9083e0c78214",
+   "cases": [
+    {
+     "id": "N01",
+     "category": "large-topic",
+     "query": "Hi2821 射频引擎的 E2 最终结论是什么：应用能否指定发射时刻，发射时刻被量化到什么栅格？",
+     "targets": [
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F134",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F083",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F154",
+       "sparklink-eval/hi2821-rf-engine"
+      ]
+     ],
+     "gold_current": [
+      "F134",
+      "F083"
+     ]
+    },
+    {
+     "id": "N02",
+     "category": "body-tail",
+     "query": "urgent 在 evt_sched 里的真实语义是什么？广播/扫描/发起与测试模式分别走哪条调度路径？",
+     "targets": [
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F266",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F054",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F053",
+       "sparklink-eval/hi2821-rf-engine"
+      ]
+     ],
+     "gold_current": [
+      "F266",
+      "F054",
+      "F053"
+     ]
+    },
+    {
+     "id": "N03",
+     "category": "exact-identifier",
+     "query": "evt_prog_program_eeq 0x489D6 有哪三道门？g_es_process_range 0x20002714 的 15 tick / 480 us 表示什么？",
+     "targets": [
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F255",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F257",
+       "sparklink-eval/hi2821-rf-engine"
+      ]
+     ],
+     "gold_current": [
+      "F255"
+     ]
+    },
+    {
+     "id": "N04",
+     "category": "current-value",
+     "query": "BS21E 实测最高吞吐 5.44 Mbit/s 用的 rate/phy/帧长/units 是多少？",
+     "targets": [
+      "sparklink-eval/hi2821-hardware-platform"
+     ],
+     "gold": [
+      [
+       "F001",
+       "sparklink-eval/hi2821-hardware-platform"
+      ]
+     ],
+     "gold_current": [
+      "F001"
+     ]
+    },
+    {
+     "id": "N05",
+     "category": "historical-superseded",
+     "query": "PERF3_MAX_TX_CELLS 到底是不是无效开关？此前结论与 2026-10-13 更正分别是什么？",
+     "targets": [
+      "6tisch-battery-free/experiment-data"
+     ],
+     "gold": [
+      [
+       "F021",
+       "6tisch-battery-free/experiment-data"
+      ],
+      [
+       "F029",
+       "6tisch-battery-free/experiment-data"
+      ],
+      [
+       "F017",
+       "6tisch-battery-free/experiment-data"
+      ]
+     ],
+     "gold_current": [
+      "F021"
+     ],
+     "gold_historical": [
+      "F029",
+      "F017"
+     ]
+    },
+    {
+     "id": "N06",
+     "category": "historical-superseded",
+     "query": "100 字节帧不上空的 16 字节缓冲/链式 TXPD 假说后来怎么被推翻的？",
+     "targets": [
+      "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+     ],
+     "gold": [
+      [
+       "F077",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ],
+      [
+       "F074",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ],
+      [
+       "F073",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ]
+     ],
+     "gold_current": [
+      "F074",
+      "F073"
+     ],
+     "gold_historical": [
+      "F077"
+     ]
+    },
+    {
+     "id": "N07",
+     "category": "hypothesis",
+     "query": "把 0x00800000 写到 TXPD +0x24/+0x40 能否让 100 字节帧上空？这个假设的证据状态如何？",
+     "targets": [
+      "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+     ],
+     "gold": [
+      [
+       "F177",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ],
+      [
+       "F188",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ]
+     ],
+     "gold_current": [],
+     "gold_hypothesis": [
+      "F177",
+      "F188"
+     ]
+    },
+    {
+     "id": "N08",
+     "category": "conflict",
+     "query": "E2 结论存在冲突：一处说发射时刻可由应用指定，另一处说不可指定，哪个是当前结论？",
+     "targets": [
+      "sparklink-eval/hi2821-hardware-platform",
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F083",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F134",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F097",
+       "sparklink-eval/hi2821-hardware-platform"
+      ]
+     ],
+     "gold_current": [
+      "F083",
+      "F134"
+     ],
+     "gold_conflict": [
+      "F097"
+     ]
+    },
+    {
+     "id": "N09",
+     "category": "cross-topic",
+     "query": "为什么 16 字节帧能上空而 17 字节不能？这与 T_air > units x 125 us 只发 1 帧的冻结定律、TXPD 载荷描述符有什么关系？",
+     "targets": [
+      "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated",
+      "sparklink-eval/hi2821-hardware-platform",
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F073",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ],
+      [
+       "F074",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ],
+      [
+       "F006",
+       "sparklink-eval/hi2821-hardware-platform"
+      ],
+      [
+       "F103",
+       "sparklink-eval/hi2821-rf-engine"
+      ]
+     ],
+     "gold_current": [
+      "F073",
+      "F074",
+      "F006",
+      "F103"
+     ]
+    },
+    {
+     "id": "N10",
+     "category": "current-value",
+     "query": "补齐 SED 的哪 8 个半字后 witness 能解出 16 帧 burst？0xB2/0xB4 与 0xB6/0xB8 分别是什么？",
+     "targets": [
+      "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+     ],
+     "gold": [
+      [
+       "F245",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ],
+      [
+       "F246",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ],
+      [
+       "F247",
+       "sparklink-eval/r4574a-r4576a-100b-tx-accepted-not-radiated"
+      ]
+     ],
+     "gold_current": [
+      "F245",
+      "F246",
+      "F247"
+     ]
+    },
+    {
+     "id": "N11",
+     "category": "current-value",
+     "query": "接收描述符环的初始化顺序会不会决定交付？正序与反序差多少？",
+     "targets": [
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F146",
+       "sparklink-eval/hi2821-rf-engine"
+      ]
+     ],
+     "gold_current": [
+      "F146"
+     ]
+    },
+    {
+     "id": "N12",
+     "category": "current-value",
+     "query": "元素数量或窗口密度是否决定接收交付？单元素能不能收？",
+     "targets": [
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F147",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F155",
+       "sparklink-eval/hi2821-rf-engine"
+      ]
+     ],
+     "gold_current": [
+      "F147"
+     ],
+     "gold_qualified": [
+      "F155"
+     ]
+    },
+    {
+     "id": "N13",
+     "category": "exact-identifier",
+     "query": "厂商 RX 开启链 create_env 0x9013f376 分配多少字节、写哪个全局？set_env 写了 env+42/+48/+44 什么？",
+     "targets": [
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F111",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F110",
+       "sparklink-eval/hi2821-rf-engine"
+      ]
+     ],
+     "gold_current": [
+      "F111",
+      "F110"
+     ]
+    },
+    {
+     "id": "N14",
+     "category": "current-value",
+     "query": "为什么不能连续 open 93 次？单元素单 cell 要 100% 交付的间隔与 93 cell 总时长是多少？",
+     "targets": [
+      "sparklink-eval/hi2821-hardware-platform"
+     ],
+     "gold": [
+      [
+       "F070",
+       "sparklink-eval/hi2821-hardware-platform"
+      ],
+      [
+       "F100",
+       "sparklink-eval/hi2821-hardware-platform"
+      ],
+      [
+       "F016",
+       "sparklink-eval/hi2821-hardware-platform"
+      ],
+      [
+       "F101",
+       "sparklink-eval/hi2821-hardware-platform"
+      ]
+     ],
+     "gold_current": [
+      "F070",
+      "F100",
+      "F016"
+     ]
+    },
+    {
+     "id": "N15",
+     "category": "exact-identifier",
+     "query": "为什么不能把 ROM 地址跨镜像搬用？哪些地址稳定、哪些会漂移？",
+     "targets": [
+      "sparklink-eval/hi2821-rf-engine"
+     ],
+     "gold": [
+      [
+       "F176",
+       "sparklink-eval/hi2821-rf-engine"
+      ],
+      [
+       "F191",
+       "sparklink-eval/hi2821-rf-engine"
+      ]
+     ],
+     "gold_current": [
+      "F176",
+      "F191"
+     ]
+    },
+    {
+     "id": "N16",
+     "category": "historical-superseded",
+     "query": "A 股预注册里为什么禁止双阈值型？M-22 铁律内容与被废止的旧规则是什么？",
+     "targets": [
+      "a-share/strategy-rules"
+     ],
+     "gold": [
+      [
+       "F013",
+       "a-share/strategy-rules"
+      ],
+      [
+       "F032",
+       "a-share/strategy-rules"
+      ],
+      [
+       "F014",
+       "a-share/strategy-rules"
+      ]
+     ],
+     "gold_current": [
+      "F013",
+      "F014"
+     ],
+     "gold_historical": [
+      "F032"
+     ]
+    },
+    {
+     "id": "N17",
+     "category": "current-value",
+     "query": "极端溢价反吐规则和昨日涨停溢价/连板晋级率的使用纪律是什么？",
+     "targets": [
+      "a-share/strategy-rules"
+     ],
+     "gold": [
+      [
+       "F017",
+       "a-share/strategy-rules"
+      ],
+      [
+       "F031",
+       "a-share/strategy-rules"
+      ],
+      [
+       "F011",
+       "a-share/strategy-rules"
+      ]
+     ],
+     "gold_current": [
+      "F017",
+      "F031",
+      "F011"
+     ]
+    },
+    {
+     "id": "N18",
+     "category": "current-value",
+     "query": "东财 push2 接口的限流规律与哪些域免疫？此前 CDP 绕过限速造成过什么事故？",
+     "targets": [
+      "a-share/data-interfaces"
+     ],
+     "gold": [
+      [
+       "F012",
+       "a-share/data-interfaces"
+      ],
+      [
+       "F005",
+       "a-share/data-interfaces"
+      ],
+      [
+       "F019",
+       "a-share/data-interfaces"
+      ]
+     ],
+     "gold_current": [
+      "F012",
+      "F005",
+      "F019"
+     ]
+    },
+    {
+     "id": "N19",
+     "category": "current-value",
+     "query": "美股/港股/商品/外汇/A股各走哪个数据通道？东财明确没有哪些品种的数据？",
+     "targets": [
+      "a-share/data-interfaces"
+     ],
+     "gold": [
+      [
+       "F044",
+       "a-share/data-interfaces"
+      ],
+      [
+       "F042",
+       "a-share/data-interfaces"
+      ]
+     ],
+     "gold_current": [
+      "F044",
+      "F042"
+     ]
+    },
+    {
+     "id": "N20",
+     "category": "current-value",
+     "query": "6TiSCH 链路不通的根因是什么？SETROOT 前缀错误导致了什么链式后果？",
+     "targets": [
+      "6tisch-battery-free/experiment-data"
+     ],
+     "gold": [
+      [
+       "F015",
+       "6tisch-battery-free/experiment-data"
+      ],
+      [
+       "F016",
+       "6tisch-battery-free/experiment-data"
+      ],
+      [
+       "F006",
+       "6tisch-battery-free/experiment-data"
+      ],
+      [
+       "F013",
+       "6tisch-battery-free/experiment-data"
+      ]
+     ],
+     "gold_current": [
+      "F015",
+      "F016",
+      "F006",
+      "F013"
+     ]
+    }
+   ]
+  }
+ },
+ "regression_20_results": {
+  "proxy_5_10_1_fresh": {
+   "label": "proxy_5_10_1_fresh",
+   "n": 20,
+   "target_fact_hit": 20,
+   "hit_rate": 1,
+   "target_topic_in_projection": 20,
+   "fallback": 0,
+   "overflow": 0,
+   "excluded_injected": 0,
+   "latency_mean_ms": 1217.4,
+   "latency_p95_ms": 2553.8,
+   "misses": [],
+   "rows": [
+    {
+     "id": "R01",
+     "targets": [
+      "openviking/topic-memory-schema",
+      "openviking/topic-recall-capacity"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 31,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F006",
+      "F012",
+      "F041",
+      "F048",
+      "F049",
+      "F052"
+     ],
+     "injected_facts": 62,
+     "final_tokens": 5919,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 31,
+     "pool_native": 7,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 38,
+     "pool_drops": {
+      "registry_unknown": 7
+     },
+     "reserved": 448,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1442.7,
+     "native_ms": 197.7,
+     "excluded_injected": [],
+     "rendered_len": 23673
+    },
+    {
+     "id": "R02",
+     "targets": [
+      "sparklink-eval/test-mode-与高吞吐收发路径",
+      "sparklink-eval/rx-admission-domain",
+      "sparklink-eval/es-rx-window-admission"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F010",
+      "F103"
+     ],
+     "injected_facts": 66,
+     "final_tokens": 5922,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 1,
+      "pool_cap": 6
+     },
+     "reserved": 421,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1145.7,
+     "native_ms": 304.7,
+     "excluded_injected": [],
+     "rendered_len": 23685
+    },
+    {
+     "id": "R03",
+     "targets": [
+      "6tisch-battery-free/power-and-performance",
+      "6tisch-battery-free/experiment-data"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F020",
+      "F023",
+      "F030"
+     ],
+     "injected_facts": 52,
+     "final_tokens": 5979,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 7,
+      "pool_cap": 1
+     },
+     "reserved": 1586,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1050.9,
+     "native_ms": 195.2,
+     "excluded_injected": [],
+     "rendered_len": 23913
+    },
+    {
+     "id": "R04",
+     "targets": [
+      "sparklink-eval/sle-multi-data-per-event",
+      "sparklink-eval/bs21e-sle-multi-data-goal"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F027",
+      "F073",
+      "F076",
+      "F077",
+      "F079",
+      "F083",
+      "F099"
+     ],
+     "injected_facts": 51,
+     "final_tokens": 5930,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 4
+     },
+     "reserved": 501,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 2553.8,
+     "native_ms": 173.6,
+     "excluded_injected": [],
+     "rendered_len": 23717
+    },
+    {
+     "id": "R05",
+     "targets": [
+      "6tisch-parallel-join/simulator"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F004",
+      "F006",
+      "F010",
+      "F020",
+      "F023",
+      "F028"
+     ],
+     "injected_facts": 45,
+     "final_tokens": 5509,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 3,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 4,
+      "pool_cap": 3
+     },
+     "reserved": 2188,
+     "kept_non_topic": 7,
+     "dropped_non_topic": 0,
+     "proxy_ms": 866.7,
+     "native_ms": 221.5,
+     "excluded_injected": [],
+     "rendered_len": 22036
+    },
+    {
+     "id": "R06",
+     "targets": [
+      "a-share/data-interfaces",
+      "a-share/daily-workflow"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F006",
+      "F007",
+      "F008",
+      "F009",
+      "F015",
+      "F018"
+     ],
+     "injected_facts": 70,
+     "final_tokens": 5934,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 5
+     },
+     "reserved": 470,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1013,
+     "native_ms": 226.8,
+     "excluded_injected": [],
+     "rendered_len": 23734
+    },
+    {
+     "id": "R07",
+     "targets": [
+      "openviking/memory-type-ownership",
+      "openviking/topic-recall-capacity",
+      "openviking/legacy-events-20261127"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 28,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F005",
+      "F006",
+      "F007",
+      "F014",
+      "F017",
+      "F021"
+     ],
+     "injected_facts": 73,
+     "final_tokens": 5931,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 28,
+     "pool_native": 7,
+     "pool_self": 35,
+     "pool_peer": 0,
+     "pool_union": 36,
+     "pool_drops": {
+      "registry_unknown": 8
+     },
+     "reserved": 392,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 866.2,
+     "native_ms": 248,
+     "excluded_injected": [],
+     "rendered_len": 23723
+    },
+    {
+     "id": "R08",
+     "targets": [
+      "openviking/dsh-plugin-config"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F005",
+      "F025",
+      "F029",
+      "F036",
+      "F042"
+     ],
+     "injected_facts": 63,
+     "final_tokens": 5945,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 2,
+      "pool_cap": 6
+     },
+     "reserved": 488,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1681.1,
+     "native_ms": 230,
+     "excluded_injected": [],
+     "rendered_len": 23777
+    },
+    {
+     "id": "R09",
+     "targets": [
+      "sparklink-eval/r4537a-window-program-minimal-radiating-set"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F015",
+      "F030",
+      "F032",
+      "F055",
+      "F058",
+      "F072",
+      "F081"
+     ],
+     "injected_facts": 48,
+     "final_tokens": 5598,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 3,
+     "pool_self": 40,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "pool_cap": 8
+     },
+     "reserved": 1043,
+     "kept_non_topic": 7,
+     "dropped_non_topic": 0,
+     "proxy_ms": 716.3,
+     "native_ms": 132.5,
+     "excluded_injected": [],
+     "rendered_len": 22389
+    },
+    {
+     "id": "R10",
+     "targets": [
+      "sparklink-eval/board-a-burn-recipe-and-identity",
+      "sparklink-eval/hi2821-burn-and-bench"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F017",
+      "F018",
+      "F019",
+      "F082",
+      "F088",
+      "F089",
+      "F090",
+      "F091"
+     ],
+     "injected_facts": 57,
+     "final_tokens": 5919,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 38,
+     "pool_drops": {
+      "registry_unknown": 2,
+      "pool_cap": 4
+     },
+     "reserved": 222,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 997.6,
+     "native_ms": 117.4,
+     "excluded_injected": [],
+     "rendered_len": 23674
+    },
+    {
+     "id": "R11",
+     "targets": [
+      "6tisch-battery-free/firmware-and-flash",
+      "6tisch-battery-free/power-and-performance"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F007",
+      "F008",
+      "F010",
+      "F012",
+      "F017",
+      "F024",
+      "F025"
+     ],
+     "injected_facts": 49,
+     "final_tokens": 5975,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 6,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 5,
+      "pool_cap": 2
+     },
+     "reserved": 2187,
+     "kept_non_topic": 4,
+     "dropped_non_topic": 0,
+     "proxy_ms": 948.2,
+     "native_ms": 133.4,
+     "excluded_injected": [],
+     "rendered_len": 23899
+    },
+    {
+     "id": "R12",
+     "targets": [
+      "openviking/memory-type-ownership"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F002",
+      "F004",
+      "F005",
+      "F006",
+      "F009",
+      "F015",
+      "F022",
+      "F024"
+     ],
+     "injected_facts": 69,
+     "final_tokens": 5914,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 37,
+     "pool_peer": 0,
+     "pool_union": 38,
+     "pool_drops": {
+      "registry_unknown": 6
+     },
+     "reserved": 81,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1463.7,
+     "native_ms": 190.2,
+     "excluded_injected": [],
+     "rendered_len": 23656
+    },
+    {
+     "id": "R13",
+     "targets": [
+      "sparklink-eval/test-mode-tx-stop-failure"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F003",
+      "F004",
+      "F005",
+      "F007"
+     ],
+     "injected_facts": 71,
+     "final_tokens": 5903,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 4,
+     "pool_self": 40,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "pool_cap": 7,
+      "registry_unknown": 1
+     },
+     "reserved": 934,
+     "kept_non_topic": 6,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1267.5,
+     "native_ms": 239.8,
+     "excluded_injected": [],
+     "rendered_len": 23612
+    },
+    {
+     "id": "R14",
+     "targets": [
+      "sparklink-eval/bs21e-libbgtp-blob-layering"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F009",
+      "F013",
+      "F015",
+      "F016",
+      "F017",
+      "F018",
+      "F023"
+     ],
+     "injected_facts": 62,
+     "final_tokens": 5891,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 2,
+      "pool_cap": 6
+     },
+     "reserved": 612,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 719.1,
+     "native_ms": 248,
+     "excluded_injected": [],
+     "rendered_len": 23563
+    },
+    {
+     "id": "R15",
+     "targets": [
+      "6tisch-battery-free/power-and-performance"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F008",
+      "F009",
+      "F030",
+      "F033"
+     ],
+     "injected_facts": 44,
+     "final_tokens": 5968,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 5,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 4
+     },
+     "reserved": 2172,
+     "kept_non_topic": 5,
+     "dropped_non_topic": 0,
+     "proxy_ms": 719.4,
+     "native_ms": 191,
+     "excluded_injected": [],
+     "rendered_len": 23871
+    },
+    {
+     "id": "R16",
+     "targets": [
+      "a-share/daily-review"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F003",
+      "F005",
+      "F031",
+      "F046",
+      "F047",
+      "F049"
+     ],
+     "injected_facts": 71,
+     "final_tokens": 5955,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 5
+     },
+     "reserved": 366,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 3242.3,
+     "native_ms": 192.8,
+     "excluded_injected": [],
+     "rendered_len": 23817
+    },
+    {
+     "id": "R17",
+     "targets": [
+      "openviking/topic-recall-capacity"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F013",
+      "F014",
+      "F015",
+      "F017",
+      "F020",
+      "F028"
+     ],
+     "injected_facts": 75,
+     "final_tokens": 5901,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 37,
+     "pool_peer": 0,
+     "pool_union": 37,
+     "pool_drops": {
+      "registry_unknown": 5
+     },
+     "reserved": 146,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 757.4,
+     "native_ms": 147.6,
+     "excluded_injected": [],
+     "rendered_len": 23603
+    },
+    {
+     "id": "R18",
+     "targets": [
+      "sparklink-eval/bs21e-uart-and-pinmux"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F006",
+      "F016",
+      "F022",
+      "F026"
+     ],
+     "injected_facts": 64,
+     "final_tokens": 5883,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 1,
+      "pool_cap": 6
+     },
+     "reserved": 426,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1241.3,
+     "native_ms": 128.8,
+     "excluded_injected": [],
+     "rendered_len": 23531
+    },
+    {
+     "id": "R19",
+     "targets": [
+      "openviking/dsh-plugin-config",
+      "openviking/context-notes"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F005",
+      "F006",
+      "F021",
+      "F023",
+      "F025",
+      "F026",
+      "F027",
+      "F029"
+     ],
+     "injected_facts": 64,
+     "final_tokens": 5919,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 40,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 5
+     },
+     "reserved": 503,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 916.4,
+     "native_ms": 150.6,
+     "excluded_injected": [],
+     "rendered_len": 23675
+    },
+    {
+     "id": "R20",
+     "targets": [
+      "openviking/memory-consistency-observability"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 28,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F053",
+      "F129",
+      "F130",
+      "F131",
+      "F136",
+      "F139",
+      "F140",
+      "F151"
+     ],
+     "injected_facts": 42,
+     "final_tokens": 5939,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 28,
+     "pool_native": 5,
+     "pool_self": 34,
+     "pool_peer": 0,
+     "pool_union": 34,
+     "pool_drops": {
+      "registry_unknown": 6
+     },
+     "reserved": 2175,
+     "kept_non_topic": 5,
+     "dropped_non_topic": 0,
+     "proxy_ms": 739.3,
+     "native_ms": 123.8,
+     "excluded_injected": [],
+     "rendered_len": 23753
+    }
+   ]
+  },
+  "proxy_5_10_1_fresh_nopool": {
+   "label": "proxy_5_10_1_fresh_nopool",
+   "n": 20,
+   "target_fact_hit": 19,
+   "hit_rate": 0.95,
+   "target_topic_in_projection": 19,
+   "fallback": 0,
+   "overflow": 0,
+   "excluded_injected": 0,
+   "latency_mean_ms": 369.7,
+   "latency_p95_ms": 599.5,
+   "misses": [
+    "R20"
+   ],
+   "rows": [
+    {
+     "id": "R01",
+     "targets": [
+      "openviking/topic-memory-schema",
+      "openviking/topic-recall-capacity"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F004",
+      "F006",
+      "F008",
+      "F012",
+      "F014",
+      "F035"
+     ],
+     "injected_facts": 64,
+     "final_tokens": 5884,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 448,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 599.5,
+     "native_ms": 317.7,
+     "excluded_injected": [],
+     "rendered_len": 23534
+    },
+    {
+     "id": "R02",
+     "targets": [
+      "sparklink-eval/test-mode-与高吞吐收发路径",
+      "sparklink-eval/rx-admission-domain",
+      "sparklink-eval/es-rx-window-admission"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F015",
+      "F016",
+      "F018",
+      "F019",
+      "F020",
+      "F027",
+      "F032"
+     ],
+     "injected_facts": 68,
+     "final_tokens": 5918,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 421,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 291.3,
+     "native_ms": 187.5,
+     "excluded_injected": [],
+     "rendered_len": 23672
+    },
+    {
+     "id": "R03",
+     "targets": [
+      "6tisch-battery-free/power-and-performance",
+      "6tisch-battery-free/experiment-data"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 5,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F009",
+      "F012",
+      "F017",
+      "F020",
+      "F023",
+      "F030"
+     ],
+     "injected_facts": 42,
+     "final_tokens": 5327,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 1586,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 307.7,
+     "native_ms": 174.1,
+     "excluded_injected": [],
+     "rendered_len": 21307
+    },
+    {
+     "id": "R04",
+     "targets": [
+      "sparklink-eval/sle-multi-data-per-event",
+      "sparklink-eval/bs21e-sle-multi-data-goal"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F011",
+      "F015"
+     ],
+     "injected_facts": 65,
+     "final_tokens": 5968,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 501,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 514.4,
+     "native_ms": 133.6,
+     "excluded_injected": [],
+     "rendered_len": 23871
+    },
+    {
+     "id": "R05",
+     "targets": [
+      "6tisch-parallel-join/simulator"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 3,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F004",
+      "F006",
+      "F010",
+      "F020",
+      "F023",
+      "F028"
+     ],
+     "injected_facts": 20,
+     "final_tokens": 3347,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 2188,
+     "kept_non_topic": 7,
+     "dropped_non_topic": 0,
+     "proxy_ms": 314.6,
+     "native_ms": 213.9,
+     "excluded_injected": [],
+     "rendered_len": 13387
+    },
+    {
+     "id": "R06",
+     "targets": [
+      "a-share/data-interfaces",
+      "a-share/daily-workflow"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F006",
+      "F007",
+      "F008",
+      "F009",
+      "F010",
+      "F011"
+     ],
+     "injected_facts": 70,
+     "final_tokens": 5057,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 470,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 255.7,
+     "native_ms": 328.6,
+     "excluded_injected": [],
+     "rendered_len": 20227
+    },
+    {
+     "id": "R07",
+     "targets": [
+      "openviking/memory-type-ownership",
+      "openviking/topic-recall-capacity",
+      "openviking/legacy-events-20261127"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F005",
+      "F006",
+      "F007",
+      "F008",
+      "F012",
+      "F014"
+     ],
+     "injected_facts": 57,
+     "final_tokens": 5534,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 392,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 313.8,
+     "native_ms": 207.7,
+     "excluded_injected": [],
+     "rendered_len": 22134
+    },
+    {
+     "id": "R08",
+     "targets": [
+      "openviking/dsh-plugin-config"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F005",
+      "F021",
+      "F023",
+      "F025",
+      "F029",
+      "F036",
+      "F042"
+     ],
+     "injected_facts": 62,
+     "final_tokens": 5921,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 488,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 606.4,
+     "native_ms": 225.1,
+     "excluded_injected": [],
+     "rendered_len": 23682
+    },
+    {
+     "id": "R09",
+     "targets": [
+      "sparklink-eval/r4537a-window-program-minimal-radiating-set"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 3,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F015",
+      "F030",
+      "F032",
+      "F055",
+      "F058",
+      "F072",
+      "F081"
+     ],
+     "injected_facts": 15,
+     "final_tokens": 2504,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 1043,
+     "kept_non_topic": 7,
+     "dropped_non_topic": 0,
+     "proxy_ms": 208.4,
+     "native_ms": 161.6,
+     "excluded_injected": [],
+     "rendered_len": 10015
+    },
+    {
+     "id": "R10",
+     "targets": [
+      "sparklink-eval/board-a-burn-recipe-and-identity",
+      "sparklink-eval/hi2821-burn-and-bench"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F006",
+      "F007",
+      "F013",
+      "F015",
+      "F016",
+      "F017"
+     ],
+     "injected_facts": 77,
+     "final_tokens": 5796,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 222,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 241.4,
+     "native_ms": 127.9,
+     "excluded_injected": [],
+     "rendered_len": 23184
+    },
+    {
+     "id": "R11",
+     "targets": [
+      "6tisch-battery-free/firmware-and-flash",
+      "6tisch-battery-free/power-and-performance"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 5,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F007",
+      "F008",
+      "F009",
+      "F010",
+      "F011",
+      "F012"
+     ],
+     "injected_facts": 50,
+     "final_tokens": 5972,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 2187,
+     "kept_non_topic": 4,
+     "dropped_non_topic": 0,
+     "proxy_ms": 212.4,
+     "native_ms": 126.8,
+     "excluded_injected": [],
+     "rendered_len": 23886
+    },
+    {
+     "id": "R12",
+     "targets": [
+      "openviking/memory-type-ownership"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F006",
+      "F009",
+      "F015",
+      "F021"
+     ],
+     "injected_facts": 68,
+     "final_tokens": 5936,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 81,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 560.5,
+     "native_ms": 261,
+     "excluded_injected": [],
+     "rendered_len": 23741
+    },
+    {
+     "id": "R13",
+     "targets": [
+      "sparklink-eval/test-mode-tx-stop-failure"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 4,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F004",
+      "F005",
+      "F007"
+     ],
+     "injected_facts": 64,
+     "final_tokens": 5915,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 934,
+     "kept_non_topic": 6,
+     "dropped_non_topic": 0,
+     "proxy_ms": 470.1,
+     "native_ms": 224.8,
+     "excluded_injected": [],
+     "rendered_len": 23657
+    },
+    {
+     "id": "R14",
+     "targets": [
+      "sparklink-eval/bs21e-libbgtp-blob-layering"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F009",
+      "F013",
+      "F015",
+      "F016",
+      "F017",
+      "F018",
+      "F023"
+     ],
+     "injected_facts": 26,
+     "final_tokens": 2456,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 612,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 267.5,
+     "native_ms": 152.7,
+     "excluded_injected": [],
+     "rendered_len": 9823
+    },
+    {
+     "id": "R15",
+     "targets": [
+      "6tisch-battery-free/power-and-performance"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 4,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F008",
+      "F009",
+      "F017",
+      "F030",
+      "F033"
+     ],
+     "injected_facts": 31,
+     "final_tokens": 4992,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 2172,
+     "kept_non_topic": 5,
+     "dropped_non_topic": 0,
+     "proxy_ms": 321.6,
+     "native_ms": 195.6,
+     "excluded_injected": [],
+     "rendered_len": 19966
+    },
+    {
+     "id": "R16",
+     "targets": [
+      "a-share/daily-review"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 5,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F026",
+      "F028",
+      "F031"
+     ],
+     "injected_facts": 70,
+     "final_tokens": 5579,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 366,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 251.5,
+     "native_ms": 148.2,
+     "excluded_injected": [],
+     "rendered_len": 22315
+    },
+    {
+     "id": "R17",
+     "targets": [
+      "openviking/topic-recall-capacity"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F008",
+      "F013",
+      "F014",
+      "F015",
+      "F017",
+      "F020"
+     ],
+     "injected_facts": 82,
+     "final_tokens": 5891,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 146,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 483.7,
+     "native_ms": 235.3,
+     "excluded_injected": [],
+     "rendered_len": 23562
+    },
+    {
+     "id": "R18",
+     "targets": [
+      "sparklink-eval/bs21e-uart-and-pinmux"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F006",
+      "F007",
+      "F008"
+     ],
+     "injected_facts": 52,
+     "final_tokens": 5928,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 426,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 377.3,
+     "native_ms": 325.5,
+     "excluded_injected": [],
+     "rendered_len": 23710
+    },
+    {
+     "id": "R19",
+     "targets": [
+      "openviking/dsh-plugin-config",
+      "openviking/context-notes"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F005",
+      "F006",
+      "F021",
+      "F023",
+      "F024",
+      "F025",
+      "F026",
+      "F027"
+     ],
+     "injected_facts": 63,
+     "final_tokens": 5888,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 503,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 501.1,
+     "native_ms": 193.2,
+     "excluded_injected": [],
+     "rendered_len": 23552
+    },
+    {
+     "id": "R20",
+     "targets": [
+      "openviking/memory-consistency-observability"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 5,
+     "target_topic_in_projection": false,
+     "target_fact_hit": false,
+     "target_fact_ids": [],
+     "injected_facts": 43,
+     "final_tokens": 5925,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 0,
+     "pool_native": 0,
+     "pool_self": 0,
+     "pool_peer": 0,
+     "pool_union": 0,
+     "pool_drops": {},
+     "reserved": 2175,
+     "kept_non_topic": 5,
+     "dropped_non_topic": 0,
+     "proxy_ms": 294.3,
+     "native_ms": 295.2,
+     "excluded_injected": [],
+     "rendered_len": 23697
+    }
+   ]
+  },
+  "proxy_5_10_1_old": {
+   "label": "proxy_5_10_1_old",
+   "n": 20,
+   "target_fact_hit": 17,
+   "hit_rate": 0.85,
+   "target_topic_in_projection": 17,
+   "fallback": 0,
+   "overflow": 0,
+   "excluded_injected": 0,
+   "latency_mean_ms": 1162.5,
+   "latency_p95_ms": 2466.5,
+   "misses": [
+    "R08",
+    "R19",
+    "R20"
+   ],
+   "rows": [
+    {
+     "id": "R01",
+     "targets": [
+      "openviking/topic-memory-schema",
+      "openviking/topic-recall-capacity"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 29,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F006",
+      "F012",
+      "F014",
+      "F041",
+      "F048",
+      "F049"
+     ],
+     "injected_facts": 60,
+     "final_tokens": 5920,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+     ],
+     "pool_accepted": 31,
+     "pool_native": 7,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 38,
+     "pool_drops": {
+      "registry_unknown": 7
+     },
+     "reserved": 448,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1242.2,
+     "native_ms": 212,
+     "excluded_injected": [],
+     "rendered_len": 23677
+    },
+    {
+     "id": "R02",
+     "targets": [
+      "sparklink-eval/test-mode-与高吞吐收发路径",
+      "sparklink-eval/rx-admission-domain",
+      "sparklink-eval/es-rx-window-admission"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F010",
+      "F103"
+     ],
+     "injected_facts": 66,
+     "final_tokens": 5922,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 1,
+      "pool_cap": 6
+     },
+     "reserved": 421,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1277.1,
+     "native_ms": 153.5,
+     "excluded_injected": [],
+     "rendered_len": 23685
+    },
+    {
+     "id": "R03",
+     "targets": [
+      "6tisch-battery-free/power-and-performance",
+      "6tisch-battery-free/experiment-data"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F020",
+      "F023",
+      "F030"
+     ],
+     "injected_facts": 52,
+     "final_tokens": 5979,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 7,
+      "pool_cap": 1
+     },
+     "reserved": 1586,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1166.4,
+     "native_ms": 271.1,
+     "excluded_injected": [],
+     "rendered_len": 23913
+    },
+    {
+     "id": "R04",
+     "targets": [
+      "sparklink-eval/sle-multi-data-per-event",
+      "sparklink-eval/bs21e-sle-multi-data-goal"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F027",
+      "F073",
+      "F076",
+      "F077",
+      "F079",
+      "F083",
+      "F099"
+     ],
+     "injected_facts": 51,
+     "final_tokens": 5930,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 4
+     },
+     "reserved": 501,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 2466.5,
+     "native_ms": 167.9,
+     "excluded_injected": [],
+     "rendered_len": 23717
+    },
+    {
+     "id": "R05",
+     "targets": [
+      "6tisch-parallel-join/simulator"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F004",
+      "F006",
+      "F010",
+      "F020",
+      "F023",
+      "F028"
+     ],
+     "injected_facts": 45,
+     "final_tokens": 5509,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 3,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 4,
+      "pool_cap": 3
+     },
+     "reserved": 2188,
+     "kept_non_topic": 7,
+     "dropped_non_topic": 0,
+     "proxy_ms": 769.1,
+     "native_ms": 207.6,
+     "excluded_injected": [],
+     "rendered_len": 22036
+    },
+    {
+     "id": "R06",
+     "targets": [
+      "a-share/data-interfaces",
+      "a-share/daily-workflow"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 31,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F006",
+      "F007",
+      "F008",
+      "F009",
+      "F015",
+      "F018"
+     ],
+     "injected_facts": 71,
+     "final_tokens": 5899,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/sparklink-eval/release-check-and-coverage.md"
+     ],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 5
+     },
+     "reserved": 470,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 964.6,
+     "native_ms": 187,
+     "excluded_injected": [],
+     "rendered_len": 23596
+    },
+    {
+     "id": "R07",
+     "targets": [
+      "openviking/memory-type-ownership",
+      "openviking/topic-recall-capacity",
+      "openviking/legacy-events-20261127"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 25,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F005",
+      "F006",
+      "F007",
+      "F012",
+      "F014",
+      "F015"
+     ],
+     "injected_facts": 70,
+     "final_tokens": 5919,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "viking://user/admin/memories/topics/sparklink-eval/release-check-and-coverage.md"
+     ],
+     "pool_accepted": 28,
+     "pool_native": 7,
+     "pool_self": 35,
+     "pool_peer": 0,
+     "pool_union": 36,
+     "pool_drops": {
+      "registry_unknown": 8
+     },
+     "reserved": 392,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 821.9,
+     "native_ms": 232.3,
+     "excluded_injected": [],
+     "rendered_len": 23676
+    },
+    {
+     "id": "R08",
+     "targets": [
+      "openviking/dsh-plugin-config"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 29,
+     "target_topic_in_projection": false,
+     "target_fact_hit": false,
+     "target_fact_ids": [],
+     "injected_facts": 67,
+     "final_tokens": 5938,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+      "viking://user/admin/memories/topics/sparklink-eval/release-check-and-coverage.md"
+     ],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 2,
+      "pool_cap": 6
+     },
+     "reserved": 488,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1176.2,
+     "native_ms": 264.2,
+     "excluded_injected": [],
+     "rendered_len": 23751
+    },
+    {
+     "id": "R09",
+     "targets": [
+      "sparklink-eval/r4537a-window-program-minimal-radiating-set"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F015",
+      "F030",
+      "F032",
+      "F055",
+      "F058",
+      "F072",
+      "F081"
+     ],
+     "injected_facts": 48,
+     "final_tokens": 5598,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 3,
+     "pool_self": 40,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "pool_cap": 8
+     },
+     "reserved": 1043,
+     "kept_non_topic": 7,
+     "dropped_non_topic": 0,
+     "proxy_ms": 791.2,
+     "native_ms": 138.5,
+     "excluded_injected": [],
+     "rendered_len": 22389
+    },
+    {
+     "id": "R10",
+     "targets": [
+      "sparklink-eval/board-a-burn-recipe-and-identity",
+      "sparklink-eval/hi2821-burn-and-bench"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F017",
+      "F018",
+      "F019",
+      "F082",
+      "F088",
+      "F089",
+      "F090",
+      "F091"
+     ],
+     "injected_facts": 57,
+     "final_tokens": 5919,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 38,
+     "pool_drops": {
+      "registry_unknown": 2,
+      "pool_cap": 4
+     },
+     "reserved": 222,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1142.7,
+     "native_ms": 133.3,
+     "excluded_injected": [],
+     "rendered_len": 23674
+    },
+    {
+     "id": "R11",
+     "targets": [
+      "6tisch-battery-free/firmware-and-flash",
+      "6tisch-battery-free/power-and-performance"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F007",
+      "F008",
+      "F010",
+      "F012",
+      "F017",
+      "F024",
+      "F025"
+     ],
+     "injected_facts": 49,
+     "final_tokens": 5975,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 6,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 5,
+      "pool_cap": 2
+     },
+     "reserved": 2187,
+     "kept_non_topic": 4,
+     "dropped_non_topic": 0,
+     "proxy_ms": 663,
+     "native_ms": 140.4,
+     "excluded_injected": [],
+     "rendered_len": 23899
+    },
+    {
+     "id": "R12",
+     "targets": [
+      "openviking/memory-type-ownership"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 30,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F002",
+      "F004",
+      "F005",
+      "F006",
+      "F008",
+      "F009",
+      "F012",
+      "F013"
+     ],
+     "injected_facts": 74,
+     "final_tokens": 5931,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+     ],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 37,
+     "pool_peer": 0,
+     "pool_union": 38,
+     "pool_drops": {
+      "registry_unknown": 6
+     },
+     "reserved": 81,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1103.3,
+     "native_ms": 214.3,
+     "excluded_injected": [],
+     "rendered_len": 23723
+    },
+    {
+     "id": "R13",
+     "targets": [
+      "sparklink-eval/test-mode-tx-stop-failure"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F003",
+      "F004",
+      "F005",
+      "F007"
+     ],
+     "injected_facts": 71,
+     "final_tokens": 5903,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 4,
+     "pool_self": 40,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "pool_cap": 7,
+      "registry_unknown": 1
+     },
+     "reserved": 934,
+     "kept_non_topic": 6,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1145.5,
+     "native_ms": 157.4,
+     "excluded_injected": [],
+     "rendered_len": 23612
+    },
+    {
+     "id": "R14",
+     "targets": [
+      "sparklink-eval/bs21e-libbgtp-blob-layering"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F009",
+      "F013",
+      "F015",
+      "F016",
+      "F017",
+      "F018",
+      "F023"
+     ],
+     "injected_facts": 62,
+     "final_tokens": 5891,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 2,
+      "pool_cap": 6
+     },
+     "reserved": 612,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 657.9,
+     "native_ms": 130.8,
+     "excluded_injected": [],
+     "rendered_len": 23563
+    },
+    {
+     "id": "R15",
+     "targets": [
+      "6tisch-battery-free/power-and-performance"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F008",
+      "F009",
+      "F030",
+      "F033"
+     ],
+     "injected_facts": 44,
+     "final_tokens": 5968,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 5,
+     "pool_self": 38,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 4
+     },
+     "reserved": 2172,
+     "kept_non_topic": 5,
+     "dropped_non_topic": 0,
+     "proxy_ms": 691.1,
+     "native_ms": 145.7,
+     "excluded_injected": [],
+     "rendered_len": 23871
+    },
+    {
+     "id": "R16",
+     "targets": [
+      "a-share/daily-review"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 31,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F031",
+      "F046",
+      "F047"
+     ],
+     "injected_facts": 69,
+     "final_tokens": 5955,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/sparklink-eval/release-check-and-coverage.md"
+     ],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 5
+     },
+     "reserved": 366,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 3535.7,
+     "native_ms": 132.5,
+     "excluded_injected": [],
+     "rendered_len": 23820
+    },
+    {
+     "id": "R17",
+     "targets": [
+      "openviking/topic-recall-capacity"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 30,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F008",
+      "F013",
+      "F014",
+      "F015",
+      "F017",
+      "F020"
+     ],
+     "injected_facts": 81,
+     "final_tokens": 5875,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+     ],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 37,
+     "pool_peer": 0,
+     "pool_union": 37,
+     "pool_drops": {
+      "registry_unknown": 5
+     },
+     "reserved": 146,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 631.2,
+     "native_ms": 151.6,
+     "excluded_injected": [],
+     "rendered_len": 23497
+    },
+    {
+     "id": "R18",
+     "targets": [
+      "sparklink-eval/bs21e-uart-and-pinmux"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 32,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F006",
+      "F016",
+      "F022",
+      "F026"
+     ],
+     "injected_facts": 64,
+     "final_tokens": 5883,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 39,
+     "pool_peer": 0,
+     "pool_union": 39,
+     "pool_drops": {
+      "registry_unknown": 1,
+      "pool_cap": 6
+     },
+     "reserved": 426,
+     "kept_non_topic": 3,
+     "dropped_non_topic": 0,
+     "proxy_ms": 1254.5,
+     "native_ms": 145.7,
+     "excluded_injected": [],
+     "rendered_len": 23531
+    },
+    {
+     "id": "R19",
+     "targets": [
+      "openviking/dsh-plugin-config",
+      "openviking/context-notes"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 31,
+     "target_topic_in_projection": false,
+     "target_fact_hit": false,
+     "target_fact_ids": [],
+     "injected_facts": 63,
+     "final_tokens": 5681,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+     ],
+     "pool_accepted": 32,
+     "pool_native": 7,
+     "pool_self": 40,
+     "pool_peer": 0,
+     "pool_union": 40,
+     "pool_drops": {
+      "registry_unknown": 3,
+      "pool_cap": 5
+     },
+     "reserved": 503,
+     "kept_non_topic": 2,
+     "dropped_non_topic": 1,
+     "proxy_ms": 902.9,
+     "native_ms": 133.1,
+     "excluded_injected": [],
+     "rendered_len": 22721
+    },
+    {
+     "id": "R20",
+     "targets": [
+      "openviking/memory-consistency-observability"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 26,
+     "target_topic_in_projection": false,
+     "target_fact_hit": false,
+     "target_fact_ids": [],
+     "injected_facts": 41,
+     "final_tokens": 5933,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+     ],
+     "pool_accepted": 28,
+     "pool_native": 5,
+     "pool_self": 34,
+     "pool_peer": 0,
+     "pool_union": 34,
+     "pool_drops": {
+      "registry_unknown": 6
+     },
+     "reserved": 2175,
+     "kept_non_topic": 5,
+     "dropped_non_topic": 0,
+     "proxy_ms": 847.1,
+     "native_ms": 213.1,
+     "excluded_injected": [],
+     "rendered_len": 23731
+    }
+   ]
+  },
+  "baseline_5_9_1": {
+   "label": "baseline_5_9_1",
+   "n": 20,
+   "target_fact_hit": 17,
+   "hit_rate": 0.85,
+   "target_topic_in_projection": 17,
+   "fallback": 0,
+   "overflow": 0,
+   "excluded_injected": 0,
+   "latency_mean_ms": 293.2,
+   "latency_p95_ms": 369.7,
+   "misses": [
+    "R08",
+    "R19",
+    "R20"
+   ],
+   "rows": [
+    {
+     "id": "R01",
+     "targets": [
+      "openviking/topic-memory-schema",
+      "openviking/topic-recall-capacity"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F006",
+      "F008",
+      "F009",
+      "F010"
+     ],
+     "injected_facts": 76,
+     "final_tokens": 5950,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+     ],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 1,
+     "proxy_ms": 346.6,
+     "native_ms": 167.6,
+     "excluded_injected": [],
+     "rendered_len": 23799
+    },
+    {
+     "id": "R02",
+     "targets": [
+      "sparklink-eval/test-mode-与高吞吐收发路径",
+      "sparklink-eval/rx-admission-domain",
+      "sparklink-eval/es-rx-window-admission"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F015",
+      "F016",
+      "F018",
+      "F019",
+      "F020",
+      "F027",
+      "F030"
+     ],
+     "injected_facts": 73,
+     "final_tokens": 5935,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 1,
+     "proxy_ms": 341.3,
+     "native_ms": 124.5,
+     "excluded_injected": [],
+     "rendered_len": 23738
+    },
+    {
+     "id": "R03",
+     "targets": [
+      "6tisch-battery-free/power-and-performance",
+      "6tisch-battery-free/experiment-data"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 5,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F009",
+      "F012",
+      "F017",
+      "F020",
+      "F023",
+      "F030"
+     ],
+     "injected_facts": 42,
+     "final_tokens": 5327,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 232.9,
+     "native_ms": 146.6,
+     "excluded_injected": [],
+     "rendered_len": 21307
+    },
+    {
+     "id": "R04",
+     "targets": [
+      "sparklink-eval/sle-multi-data-per-event",
+      "sparklink-eval/bs21e-sle-multi-data-goal"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F011",
+      "F015"
+     ],
+     "injected_facts": 74,
+     "final_tokens": 5978,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 2,
+     "proxy_ms": 309.7,
+     "native_ms": 121.8,
+     "excluded_injected": [],
+     "rendered_len": 23911
+    },
+    {
+     "id": "R05",
+     "targets": [
+      "6tisch-parallel-join/simulator"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 3,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F004",
+      "F006",
+      "F010",
+      "F020",
+      "F023",
+      "F028"
+     ],
+     "injected_facts": 20,
+     "final_tokens": 3347,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 149.1,
+     "native_ms": 115,
+     "excluded_injected": [],
+     "rendered_len": 13387
+    },
+    {
+     "id": "R06",
+     "targets": [
+      "a-share/data-interfaces",
+      "a-share/daily-workflow"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F006",
+      "F007",
+      "F008",
+      "F009",
+      "F010",
+      "F011"
+     ],
+     "injected_facts": 70,
+     "final_tokens": 5057,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 245.3,
+     "native_ms": 119.6,
+     "excluded_injected": [],
+     "rendered_len": 20227
+    },
+    {
+     "id": "R07",
+     "targets": [
+      "openviking/memory-type-ownership",
+      "openviking/topic-recall-capacity",
+      "openviking/legacy-events-20261127"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F005",
+      "F006",
+      "F007",
+      "F008",
+      "F012",
+      "F014"
+     ],
+     "injected_facts": 57,
+     "final_tokens": 5534,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 295.9,
+     "native_ms": 107.9,
+     "excluded_injected": [],
+     "rendered_len": 22134
+    },
+    {
+     "id": "R08",
+     "targets": [
+      "openviking/dsh-plugin-config"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 4,
+     "target_topic_in_projection": false,
+     "target_fact_hit": false,
+     "target_fact_ids": [],
+     "injected_facts": 63,
+     "final_tokens": 5968,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+     ],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 2,
+     "proxy_ms": 356.8,
+     "native_ms": 164.6,
+     "excluded_injected": [],
+     "rendered_len": 23871
+    },
+    {
+     "id": "R09",
+     "targets": [
+      "sparklink-eval/r4537a-window-program-minimal-radiating-set"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 3,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F015",
+      "F030",
+      "F032",
+      "F055",
+      "F058",
+      "F072",
+      "F081"
+     ],
+     "injected_facts": 15,
+     "final_tokens": 2504,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 219.4,
+     "native_ms": 106.4,
+     "excluded_injected": [],
+     "rendered_len": 10015
+    },
+    {
+     "id": "R10",
+     "targets": [
+      "sparklink-eval/board-a-burn-recipe-and-identity",
+      "sparklink-eval/hi2821-burn-and-bench"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F006",
+      "F007",
+      "F013",
+      "F015",
+      "F016",
+      "F017"
+     ],
+     "injected_facts": 77,
+     "final_tokens": 5796,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 326.2,
+     "native_ms": 109.2,
+     "excluded_injected": [],
+     "rendered_len": 23184
+    },
+    {
+     "id": "R11",
+     "targets": [
+      "6tisch-battery-free/firmware-and-flash",
+      "6tisch-battery-free/power-and-performance"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 5,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F004",
+      "F007",
+      "F008",
+      "F009",
+      "F010",
+      "F011",
+      "F012"
+     ],
+     "injected_facts": 59,
+     "final_tokens": 5835,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 2,
+     "proxy_ms": 257.2,
+     "native_ms": 264.5,
+     "excluded_injected": [],
+     "rendered_len": 23338
+    },
+    {
+     "id": "R12",
+     "targets": [
+      "openviking/memory-type-ownership"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 5,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F006",
+      "F008",
+      "F009",
+      "F012"
+     ],
+     "injected_facts": 79,
+     "final_tokens": 5980,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+     ],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 377.6,
+     "native_ms": 156.1,
+     "excluded_injected": [],
+     "rendered_len": 23918
+    },
+    {
+     "id": "R13",
+     "targets": [
+      "sparklink-eval/test-mode-tx-stop-failure"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 4,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F004",
+      "F005",
+      "F007"
+     ],
+     "injected_facts": 75,
+     "final_tokens": 5998,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 5,
+     "proxy_ms": 369.7,
+     "native_ms": 186.6,
+     "excluded_injected": [],
+     "rendered_len": 23989
+    },
+    {
+     "id": "R14",
+     "targets": [
+      "sparklink-eval/bs21e-libbgtp-blob-layering"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F009",
+      "F013",
+      "F015",
+      "F016",
+      "F017",
+      "F018",
+      "F023"
+     ],
+     "injected_facts": 26,
+     "final_tokens": 2456,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 290.1,
+     "native_ms": 164.9,
+     "excluded_injected": [],
+     "rendered_len": 9823
+    },
+    {
+     "id": "R15",
+     "targets": [
+      "6tisch-battery-free/power-and-performance"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 4,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F004",
+      "F008",
+      "F009",
+      "F017",
+      "F030",
+      "F033"
+     ],
+     "injected_facts": 31,
+     "final_tokens": 4992,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 213,
+     "native_ms": 123,
+     "excluded_injected": [],
+     "rendered_len": 19966
+    },
+    {
+     "id": "R16",
+     "targets": [
+      "a-share/daily-review"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 5,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F026",
+      "F028",
+      "F031"
+     ],
+     "injected_facts": 70,
+     "final_tokens": 5579,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 0,
+     "proxy_ms": 278.1,
+     "native_ms": 108.4,
+     "excluded_injected": [],
+     "rendered_len": 22315
+    },
+    {
+     "id": "R17",
+     "targets": [
+      "openviking/topic-recall-capacity"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F003",
+      "F008",
+      "F013",
+      "F014",
+      "F015",
+      "F017",
+      "F020"
+     ],
+     "injected_facts": 84,
+     "final_tokens": 5994,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 1,
+     "proxy_ms": 366.5,
+     "native_ms": 124.5,
+     "excluded_injected": [],
+     "rendered_len": 23973
+    },
+    {
+     "id": "R18",
+     "targets": [
+      "sparklink-eval/bs21e-uart-and-pinmux"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 7,
+     "target_topic_in_projection": true,
+     "target_fact_hit": true,
+     "target_fact_ids": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F006",
+      "F007",
+      "F008"
+     ],
+     "injected_facts": 58,
+     "final_tokens": 5944,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 2,
+     "proxy_ms": 279.4,
+     "native_ms": 100.4,
+     "excluded_injected": [],
+     "rendered_len": 23776
+    },
+    {
+     "id": "R19",
+     "targets": [
+      "openviking/dsh-plugin-config",
+      "openviking/context-notes"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 6,
+     "target_topic_in_projection": false,
+     "target_fact_hit": false,
+     "target_fact_ids": [],
+     "injected_facts": 65,
+     "final_tokens": 5920,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": true,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+     ],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 2,
+     "proxy_ms": 325,
+     "native_ms": 119.6,
+     "excluded_injected": [],
+     "rendered_len": 23678
+    },
+    {
+     "id": "R20",
+     "targets": [
+      "openviking/memory-consistency-observability"
+     ],
+     "fallback": false,
+     "reason": null,
+     "projected_topics": 4,
+     "target_topic_in_projection": false,
+     "target_fact_hit": false,
+     "target_fact_ids": [],
+     "injected_facts": 53,
+     "final_tokens": 5682,
+     "budget": 6000,
+     "overflow": false,
+     "truncated": false,
+     "stale_uris": [
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+     ],
+     "pool_accepted": null,
+     "pool_native": null,
+     "pool_self": null,
+     "pool_peer": null,
+     "pool_union": null,
+     "pool_drops": null,
+     "reserved": null,
+     "kept_non_topic": null,
+     "dropped_non_topic": 2,
+     "proxy_ms": 285,
+     "native_ms": 118.8,
+     "excluded_injected": [],
+     "rendered_len": 22728
+    }
+   ]
+  }
+ },
+ "regression_20_note": "命中定义：目标 topic 下任一注入 fact 行（topic 级宽松命中），不是 fact 级精确匹配。",
+ "new20_results": {
+  "v1": {
+   "path": "D:/OpenVikingData/_work/p510-recall/results/new20_fresh_pool.json",
+   "sha256": "7673660218dabb4ee4ca1016517d15b01e308194c34317cf20d2d37485287d37",
+   "fact_hit": 14,
+   "strict_ok": 10,
+   "latency_mean_ms": 1117.3,
+   "latency_max_ms": 2094.2,
+   "final_tokens_mean": 5876,
+   "misses": [
+    "N07",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15"
+   ]
+  },
+  "v2": {
+   "path": "D:/OpenVikingData/_work/p510-recall/results/new20_fresh_pool_v2.json",
+   "sha256": "fb0d2e2d5e988d1ae59a2c51f0519c2e72cc300b62157f806b2d89f12e40d579",
+   "fact_hit": 15,
+   "strict_ok": 12,
+   "latency_mean_ms": 1670.1,
+   "latency_max_ms": 3686.4,
+   "final_tokens_mean": 5892,
+   "misses": [
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15"
+   ],
+   "strict_misses": [
+    "N06",
+    "N08",
+    "N09",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15"
+   ]
+  }
+ },
+ "new20_final_code_unvalidated": "最终工作树（limit=400 + cached BM25 + conditional conflicts）只做 N11 smoke；未跑完整 NEW_20。v1/v2 是 32-projection-cap 代码结果。",
+ "six_gui_defect_queries": {
+  "gui_stats": {
+   "turns": 20,
+   "query_projection": 19,
+   "native_fallback": 1,
+   "auto_recall_blocks": 20,
+   "target_topic_hit": 11,
+   "fact_hit": 11,
+   "content_delivery_miss": 9,
+   "native_retrievable_but_not_delivered": 6,
+   "excluded_category_hits": 0,
+   "stale_topic_protected": 3,
+   "truncated": 5,
+   "total_fact_lines": 759,
+   "total_topics_delivered": 74,
+   "proxy_tokens_total": 75911,
+   "proxy_tokens_mean": 3995.3,
+   "native_tokens_mean": 3824.4,
+   "proxy_ms_mean": 309.3,
+   "proxy_ms_p95": 610.1,
+   "proxy_ms_max": 614.9,
+   "turn_wall_ms_mean": 10662.5,
+   "turn_wall_ms_max": 20779,
+   "model_input_tokens": 239949,
+   "model_output_tokens": 12146,
+   "answer_correct": 13,
+   "answer_partial_stale": 2,
+   "answer_invalid": 2,
+   "answer_false_negative": 2,
+   "answer_premise_abstain": 1
+  },
+  "turns": [
+   {
+    "turn": 7,
+    "query": "OpenViking 的 Baseline V3 冻结了哪些内容？",
+    "mode": "query_projection",
+    "recall_chars": 9968,
+    "fact_lines": 18,
+    "unique_fact_ids": 18,
+    "topics": 1,
+    "statuses": {
+     "current": 18
+    },
+    "excluded_hits": 0,
+    "target_topics": [
+     "openviking/memory-type-ownership",
+     "openviking/topic-recall-capacity",
+     "openviking/legacy-events-20261127"
+    ],
+    "target_topic_hit": false,
+    "target_topic_matched": [],
+    "fact_hit": false,
+    "native_target_retrievable": true,
+    "proxy_tokens": 2434,
+    "native_tokens": 2908,
+    "proxy_ms": 201.3,
+    "proxy_projection_ms": 9.3,
+    "stale_uris": [],
+    "truncated": false,
+    "turn_wall_ms": 5092,
+    "answer": "\n\n\n\n冻结的是 Baseline V3-RC1：它包含 Baseline V2 的全部内容、新的 admin Memory Policy（`memory_types` 只留 topics）、脱敏的 `ovcli.conf`、召回排除列表、兼容补丁、验收报告以及完整的 SHA256 manifest，同时保留现有生产配置，不改动 Schema、服务端源码、DSH 插件与检索参数，等两项生产验证通过后才正式冻结 Baseline V3。",
+    "answer_verdict": "partial_stale",
+    "answer_note": "按 V3-RC1 描述，仍称「两项验证通过后才正式冻结」；正式 V3 已冻结，属陈旧",
+    "usage": {
+     "inputTokens": 4898,
+     "outputTokens": 284,
+     "totalTokens": 156990,
+     "cacheReadTokens": 151808
+    }
+   },
+   {
+    "turn": 11,
+    "query": "6TiSCH perf3 的功率模型为什么要改成单 cell？",
+    "mode": "native_fallback",
+    "recall_chars": 15677,
+    "fact_lines": 0,
+    "unique_fact_ids": 0,
+    "topics": 0,
+    "statuses": {},
+    "excluded_hits": 0,
+    "target_topics": [
+     "6tisch-battery-free/firmware-and-flash",
+     "6tisch-battery-free/power-and-performance"
+    ],
+    "target_topic_hit": false,
+    "target_topic_matched": [],
+    "fact_hit": false,
+    "native_target_retrievable": true,
+    "proxy_tokens": null,
+    "native_tokens": 4950,
+    "proxy_ms": 153,
+    "proxy_projection_ms": null,
+    "stale_uris": [],
+    "truncated": null,
+    "turn_wall_ms": 6935,
+    "answer": "\n<｜DSML｜ parameter name=\"description\" string=\"true\">Nothing</｜DSML｜ parameter>\n</｜DSML｜ invoke>\n</｜DSML｜ calls>",
+    "answer_verdict": "invalid_output",
+    "answer_note": "答案输出为工具调用标记文本，非有效回答；目标 Topic 未被投影（native fallback）",
+    "usage": {
+     "inputTokens": 5622,
+     "outputTokens": 308,
+     "totalTokens": 187306,
+     "cacheReadTokens": 181376
+    }
+   },
+   {
+    "turn": 12,
+    "query": "OpenViking 记忆类型职责边界 Phase 4 规定 topics 主存什么？",
+    "mode": "query_projection",
+    "recall_chars": 4294,
+    "fact_lines": 4,
+    "unique_fact_ids": 4,
+    "topics": 2,
+    "statuses": {
+     "current": 4
+    },
+    "excluded_hits": 0,
+    "target_topics": [
+     "openviking/memory-type-ownership"
+    ],
+    "target_topic_hit": false,
+    "target_topic_matched": [],
+    "fact_hit": false,
+    "native_target_retrievable": true,
+    "proxy_tokens": 1015,
+    "native_tokens": 2681,
+    "proxy_ms": 332.9,
+    "proxy_projection_ms": 3.9,
+    "stale_uris": [],
+    "truncated": false,
+    "turn_wall_ms": 9301,
+    "answer": "\n\n\n\nPhase 4 的职责边界把 topics 定为唯一的主存类型，用来保存按话题组织的跨会话可复用项目技术知识；它只保存结论或事实本身，以及成立条件、证据等级和来源；它不保存身份画像与用户偏好，因为这两类分别归 profile、preferences，由人工维护；它也不保存一次性的会话流水和实体流水账，因为 events、entities、cases、trajectories、experiences 已停止自动提取。",
+    "answer_verdict": "correct",
+    "answer_note": "与召回事实一致",
+    "usage": {
+     "inputTokens": 2342,
+     "outputTokens": 597,
+     "totalTokens": 189819,
+     "cacheReadTokens": 186880
+    }
+   },
+   {
+    "turn": 15,
+    "query": "6TiSCH perf3 图 A 的纵轴是什么？",
+    "mode": "query_projection",
+    "recall_chars": 16757,
+    "fact_lines": 5,
+    "unique_fact_ids": 5,
+    "topics": 1,
+    "statuses": {
+     "current": 5
+    },
+    "excluded_hits": 0,
+    "target_topics": [
+     "6tisch-battery-free/power-and-performance"
+    ],
+    "target_topic_hit": false,
+    "target_topic_matched": [],
+    "fact_hit": false,
+    "native_target_retrievable": true,
+    "proxy_tokens": 4131,
+    "native_tokens": 5810,
+    "proxy_ms": 181.8,
+    "proxy_projection_ms": 5.7,
+    "stale_uris": [],
+    "truncated": false,
+    "turn_wall_ms": 5799,
+    "answer": "\n\n\n\n图 A 的纵轴是 goodput（有效吞吐，包/分钟），横轴是 offered load λ_req，每个功率档一条线，回答“这一档能跑多快”。",
+    "answer_verdict": "correct",
+    "answer_note": "与召回事实一致",
+    "usage": {
+     "inputTokens": 6851,
+     "outputTokens": 209,
+     "totalTokens": 205588,
+     "cacheReadTokens": 198528
+    }
+   },
+   {
+    "turn": 16,
+    "query": "A 股复盘里 8 月 28 日涨停占比为什么不可得？",
+    "mode": "query_projection",
+    "recall_chars": 24167,
+    "fact_lines": 75,
+    "unique_fact_ids": 63,
+    "topics": 3,
+    "statuses": {
+     "current": 75
+    },
+    "excluded_hits": 0,
+    "target_topics": [
+     "a-share/daily-review"
+    ],
+    "target_topic_hit": false,
+    "target_topic_matched": [],
+    "fact_hit": false,
+    "native_target_retrievable": true,
+    "proxy_tokens": 5983,
+    "native_tokens": 3181,
+    "proxy_ms": 304.5,
+    "proxy_projection_ms": 78,
+    "stale_uris": [
+     "viking://user/admin/memories/topics/sparklink-eval/release-check-and-coverage.md"
+    ],
+    "truncated": true,
+    "turn_wall_ms": 15633,
+    "answer": "\n\n\n\n\n据我记忆，2026-08-28 的涨停占比没有记录；按现在的算法，涨停占比（尤其 M8 尾盘涨停占比）只能从上游复盘日报 4.1 节的涨停时间分布中算出——缺那份日报或该节就没有来源，只能按纪律标“数据缺失”；而工作区已确证缺失的是 9/21 与 9/23 两份复盘日报，不是 8/28，所以如果你问的是 8/28，我需要先在 E:\\Document\\trade 里核对当天是否真有这份日报。",
+    "answer_verdict": "premise_abstain",
+    "answer_note": "记忆无 8/28 事实；回答指出无记录并建议核对，未回答「为什么不可得」",
+    "usage": {
+     "inputTokens": 11177,
+     "outputTokens": 880,
+     "totalTokens": 217369,
+     "cacheReadTokens": 205312
+    }
+   },
+   {
+    "turn": 17,
+    "query": "OpenViking Context Search 的 topics quota 是否真是硬上限？",
+    "mode": "query_projection",
+    "recall_chars": 4113,
+    "fact_lines": 12,
+    "unique_fact_ids": 11,
+    "topics": 3,
+    "statuses": {
+     "current": 12
+    },
+    "excluded_hits": 0,
+    "target_topics": [
+     "openviking/topic-recall-capacity"
+    ],
+    "target_topic_hit": false,
+    "target_topic_matched": [],
+    "fact_hit": false,
+    "native_target_retrievable": true,
+    "proxy_tokens": 970,
+    "native_tokens": 1619,
+    "proxy_ms": 253.3,
+    "proxy_projection_ms": 6.5,
+    "stale_uris": [],
+    "truncated": false,
+    "turn_wall_ms": 4853,
+    "answer": "\n\n\n\n不是。默认 `topics quota=1` 并非硬上限：实测实际注入 3–5 条 topics。真正的约束来自总 10 条槽位、跨类别排序和候选池大小，不由单个 quota 决定。",
+    "answer_verdict": "correct",
+    "answer_note": "与召回事实一致",
+    "usage": {
+     "inputTokens": 2480,
+     "outputTokens": 236,
+     "totalTokens": 219164,
+     "cacheReadTokens": 216448
+    }
+   }
+  ],
+  "reproduction": "未逐条复现成功/失败：GUI transcript 丢失，只有 per-turn 汇总；重建 R07/R11/R12/R15/R16/R17 在 fresh+pool 与 5.9.1 baseline 下都按“topic 内任一 fact”命中。原 5.9 的 6 个 content-delivery miss 只能保留为历史证据。",
+  "original_defect_conclusion": "5.9.1 报告 Q7/Q11/Q12/Q15/Q16/Q17 为 native-retrievable-but-not-delivered；根因归为 Stage-1 selection/projection。本轮源码核查支持：proxy 从 context face result.entries 取 topic，再投影 facts；entries 已被 quota/token plan 裁剪。"
+ },
+ "candidate_pool_and_projection": {
+  "root_cause": "fact projection 只把 context face（mode=context）的 result.entries 当作 topic 来源；该列表已被 quota/token 预算裁剪，相关 topic 可能在 assembly race 中丢失。",
+  "fix": "只读 mode=list topic 候选池（同一 server/凭据），客户端按 exclude_uris、Registry V2、sidecar、peer_scope、上限过滤并记录原因；投影只使用过滤后的候选。",
+  "permissions": "未绕过权限：复用调用方 headers 和同一 search API；仅查询 stage-1 派生 self/peer 空间；peer pool 仅 peer_scope!=actor 时请求；最终投影仍限制在 stage-1 accepted topic uri；excluded_injected=0。",
+  "budget": "统一 token 预算：先预留非 Topic 上下文，再投影 fact、再 assembly；used<=budget（overflow=0）。",
+  "drop_reasons": [
+   "excluded_uri",
+   "sidecar_entry",
+   "not_topic_uri",
+   "registry_unknown",
+   "other_peer_scope",
+   "pool_cap"
+  ],
+  "design_boundary": "共享检索基础设施层面的候选池+投影实验，不是 DSH 主动召回控制器。"
+ },
+ "latency_and_tokens": {
+  "baseline_5_9_1_ms_mean_p95": "293.2 / 369.7",
+  "fresh_pool_ms_mean_p95": "1217.4 / 2553.8",
+  "fresh_nopool_ms_mean_p95": "369.7 / 599.5",
+  "old_registry_pool_ms_mean_p95": "1162.5 / 2466.5",
+  "new20_v1_ms_mean_max": "1117.2 / 2094.2",
+  "new20_v2_ms_mean_max": "1670.1 / 3686.4",
+  "final_tokens": "mean 5.3k-5.9k, budget 6000, overflow 0。",
+  "note": "候选池显著增加延迟；BM25 缓存编辑后未完整计时。"
+ },
+ "fallback_matrix": [
+  "| Fact Projection 内部异常 -> native fallback | 已实现，未故障注入 | proxy._enhance 的 projection.build try/except 会置 fallback 并沿用 native blocks；本轮未构造异常。5.9 GUI Q11 有过一次 native_fallback，但属旧进程旧代码。 |",
+  "| Proxy 整个进程停止/超时 -> DSH 可用/恢复 | 未验证 | 未实测插件对 proxy 超时/失败的恢复；不修改 DSH 配置，不停止 live 1939。 |",
+  "| OpenViking 1934 暂时不可用 | 未验证 | 测试实例都依赖 1934，未做上游宕机注入。 |",
+  "| Registry 过期/不可读 | 部分验证（过期 yes；不可读 no） | 旧 registry 3 个 STALE topic 实测被 freshness 拒绝、无 stale 注入；未测文件缺失/损坏。 |",
+  "| DSH 重启/新会话 | 未验证 | 5.9 GUI 为一次性新会话，无重启复测。 |"
+ ],
+ "evidence_paths": {
+  "phase59_report": "D:/OpenVikingData/memory_ops/PHASE5_9_DEPLOYMENT_REPORT.md",
+  "gui20_results": "D:/OpenVikingData/_work/p59-gui/gui20-results.json",
+  "analysis_20queries": "D:/OpenVikingData/_work/p510-recall/results/analysis_20queries.json",
+  "baseline_5_9_1_source": "D:/OpenVikingData/_work/p510-recall/baseline_src/",
+  "baseline_sha_list": "D:/OpenVikingData/_work/p510-recall/baseline_src/SHA256_5_9_1.txt",
+  "registry_fresh": "D:/OpenVikingData/_work/p510-recall/registry-fresh",
+  "registry_old": "D:/OpenVikingData/_work/p59-registry/registry",
+  "new20_v1": "D:/OpenVikingData/_work/p510-recall/results/new20_fresh_pool.json",
+  "new20_v2": "D:/OpenVikingData/_work/p510-recall/results/new20_fresh_pool_v2.json",
+  "regression_result_fresh": "D:/OpenVikingData/_work/p510-recall/results/proxy_5_10_1_fresh.json",
+  "regression_result_nopool": "D:/OpenVikingData/_work/p510-recall/results/proxy_5_10_1_fresh_nopool.json",
+  "regression_result_old": "D:/OpenVikingData/_work/p510-recall/results/proxy_5_10_1_old.json",
+  "regression_result_baseline": "D:/OpenVikingData/_work/p510-recall/results/baseline_5_9_1.json"
+ },
+ "harness": {
+  "ovclient.py": "fa690f572bf8b998f4952881cee90106f3a5850e335ea529ea26ca0fbd024f92",
+  "queries.py": "116dd26d21547f499c9ad4570bc129277ac882a1c9425d0d27f19c623c1b383c",
+  "queries_new.py": "5fa93c056bfb20215f6f0c458cf8470ccb65871f23e981e44a9e9083e0c78214",
+  "run_baseline.py": "cb0e567fc6eb7a71f60c01e15d00f92c150beaf0169da451cb663130d69d9067",
+  "run_new.py": "13c7760ba8558184d11df70f30015033e0d22f7056e361e9b1cbaf14923be6c7",
+  "analyze_20queries.py": "7ddcbe07d8a1ce2523fad5167cd6e7f3d4bcd7d561470af0988b30948e1aad29",
+  "build_registry.py": "0ea35bf34dbec3a9e65e2465753fc9c4d3eb9445c28105ed119d40fa2abc122b",
+  "dump_new20_candidates.py": "a0f029c678bbcd407cdfedd83fb1480704435ba70f843d8298ea9b21ec56606b"
+ },
+ "registry": {
+  "fresh": {
+   "path": "D:/OpenVikingData/_work/p510-recall/registry-fresh",
+   "topics": 332,
+   "facts": 9273,
+   "status_totals": {
+    "current": 8618,
+    "hypothesis": 415,
+    "superseded": 240
+   },
+   "stale_topics": 0
+  },
+  "old": {
+   "path": "D:/OpenVikingData/_work/p59-registry/registry",
+   "topics": 332,
+   "facts": 9199,
+   "stale_topics": 3,
+   "stale_list": [
+    "openviking/dsh-plugin-config",
+    "openviking/memory-consistency-observability",
+    "sparklink-eval/release-check-and-coverage"
+   ]
+  }
+ },
+ "commands": [
+  "cd D:/OpenVikingData",
+  "# 启动测试实例（不要用于生产 1939）",
+  "venv/Scripts/python.exe -m recall_proxy --port 1941 --registry D:/OpenVikingData/_work/p510-recall/registry-fresh --log-dir D:/OpenVikingData/_work/p510-recall/logs-fixed-fresh --upstream http://127.0.0.1:1934",
+  "venv/Scripts/python.exe -m recall_proxy --port 1942 --registry D:/OpenVikingData/_work/p59-registry/registry --log-dir D:/OpenVikingData/_work/p510-recall/logs-fixed-old --upstream http://127.0.0.1:1934",
+  "venv/Scripts/python.exe -m recall_proxy --port 1943 --no-candidate-pool --registry D:/OpenVikingData/_work/p510-recall/registry-fresh --log-dir D:/OpenVikingData/_work/p510-recall/logs-ab-fresh --upstream http://127.0.0.1:1934",
+  "venv/Scripts/python.exe _work/p510-recall/harness/run_baseline.py --port 1941 --out _work/p510-recall/results/proxy_5_10_1_fresh.json",
+  "venv/Scripts/python.exe _work/p510-recall/harness/run_new.py --port 1941 --label new20_fresh_pool_v2 --out _work/p510-recall/results/new20_fresh_pool_v2.json",
+  "venv/Scripts/python.exe _work/p510-recall/harness/analyze_20queries.py"
+ ],
+ "unverified_risks": [
+  "最终工作树（limit=400 + BM25 进程缓存 + 条件冲突）未完整复跑 20+20：最后一次全量 NEW_20 v2 仍是 32 投影上限的代码；之后仅 N11 单条 smoke（gold F146 命中，3930.5ms）。final code 的 fact_hit/strict 未实测。",
+  "候选池把 topic 候选扩到 mode=list 全量（limit 400），依赖本地 Fact Registry V2；若生产 registry 与线上 topic 不同步，存在 registry_unknown 丢弃或权限边界误判风险，需 Reflex 复核。",
+  "候选池增加约 0.8-1.0s 延迟（fresh 1217ms vs baseline 293ms；p95 2554 vs 370）；首请求 BM25 全量索引另约 0.97s（缓存编辑后未端到端计时）。",
+  "R20 只有 fresh registry + candidate pool 命中；旧 registry 下目标 topic stale 被正确拒绝。生产 registry 仍 332/9199、3 个 stale，未重建。",
+  "六个 5.9 GUI 缺陷查询未逐条精确复现：GUI transcript 丢失，gui20-results.json 无当时注入 fact 明细；重建 R07/R11/R12/R15/R16/R17 以“目标 topic 任一 fact”宽松判定全通过，不能证明原期望具体 fact 已投递。",
+  "回归 target_fact_hit 是目标 topic 下任一注入 fact 行（topic 级），不是 fact 级精确匹配；NEW_20 用预登记 gold fact，两者不可混用。",
+  "未做 excluded 类别独立权限审计；仅验证输出无 recallExcludeUris 命中（所有跑分 excluded_injected=0）。",
+  "未验证 DSH autoRecall=true 时最终模型回答质量；本阶段只到 proxy 注入文本层。"
+ ],
+ "gate_recommendation": {
+  "measured_before_stop": {
+   "fact_hit": "15/20 = 75% (NEW_20 v2, exact gold)",
+   "strict_ok": "12/20 = 60%",
+   "targets_required": "fact_hit>=90%, strict>=85%"
+  },
+  "recommendation": "不满足 autoRecall 启用门槛；不要基于当前证据开启。Fact-level recall 仅作为共享检索基础设施移交给 dsh-memory-reflex；G4/G5 门禁由 Reflex 负责，不计为 memory_ops 失败。建议 Reflex 在独立分支用 fresh registry + candidate pool 完成 20 回归 + 20 held-out 后，再决定是否进入部署评审。"
+ },
+ "unresolved_items": [
+  "最终代码未完整复跑 20+20；需要 Reflex 在独立实例完成。",
+  "六个 GUI 缺陷查询无 transcript，无法逐条 fact 级复现。",
+  "fallback 五类场景只做了 stale registry 的间接验证，其余未测。",
+  "生产 registry 未重建，仍为 332/9199 + 3 stale topics。",
+  "候选池首次请求 BM25 索引构建耗时未端到端计时。",
+  "DSH 端回答质量未在 autoRecall=true 下复测。"
+ ]
+}

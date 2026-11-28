@@ -1,0 +1,801 @@
+{
+ "schema": "p59-gui-fact-recall-eval-v1",
+ "generated_at": "2026-11-28T23:52+08:00",
+ "session_id": "session-cb4bcbcb-3403-41cd-9d59-e71d283fe3f8",
+ "mode": "real DSH Web GUI new session; autoRecall=true temporary, autoCapture=false; 20 independent queries; query_projection via proxy 1939",
+ "stats": {
+  "turns": 20,
+  "query_projection": 19,
+  "native_fallback": 1,
+  "auto_recall_blocks": 20,
+  "target_topic_hit": 11,
+  "fact_hit": 11,
+  "content_delivery_miss": 9,
+  "native_retrievable_but_not_delivered": 6,
+  "excluded_category_hits": 0,
+  "stale_topic_protected": 3,
+  "truncated": 5,
+  "total_fact_lines": 759,
+  "total_topics_delivered": 74,
+  "proxy_tokens_total": 75911,
+  "proxy_tokens_mean": 3995.3,
+  "native_tokens_mean": 3824.4,
+  "proxy_ms_mean": 309.3,
+  "proxy_ms_p95": 610.1,
+  "proxy_ms_max": 614.9,
+  "turn_wall_ms_mean": 10662.5,
+  "turn_wall_ms_max": 20779,
+  "model_input_tokens": 239949,
+  "model_output_tokens": 12146,
+  "answer_correct": 13,
+  "answer_partial_stale": 2,
+  "answer_invalid": 2,
+  "answer_false_negative": 2,
+  "answer_premise_abstain": 1
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "query": "目前 OpenViking 自定义话题记忆架构有哪些已知限制？",
+   "mode": "query_projection",
+   "recall_chars": 24021,
+   "fact_lines": 79,
+   "unique_fact_ids": 61,
+   "topics": 7,
+   "statuses": {
+    "current": 79
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "openviking/topic-memory-schema",
+    "openviking/topic-recall-capacity"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+    "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 5947,
+   "native_tokens": 3638,
+   "proxy_ms": 376.0,
+   "proxy_projection_ms": 105.2,
+   "stale_uris": [],
+   "truncated": true,
+   "turn_wall_ms": 12339,
+   "answer": "已知限制包括：话题生命周期管理尚未实现；动态话题的划分与边界质量存在已知缺陷，例如 Nova 被错误并入 Orion；跨记忆类型去重与历史重复事实清理仍待优化；部分配额式检索默认不含自定义 topics，且 topics 的实际注入数量受总槽位、跨类别排序和候选池大小约束；话题正文存在事实编号非单调、Related 缺反向链接等结构问题；Phase 5 的 Consolidation 目前仅 Report Only，尚未自动改写或清理生产记忆。",
+   "answer_verdict": "partial_stale",
+   "answer_note": "回答覆盖大部分限制，但重复已修复的旧限制「部分配额式检索默认不含 topics」，属陈旧事实未 SUPERSEDED",
+   "usage": {
+    "inputTokens": 103481,
+    "outputTokens": 344,
+    "totalTokens": 104465,
+    "cacheReadTokens": 640
+   }
+  },
+  {
+   "turn": 2,
+   "query": "sparklink-eval 的 BS21E 测试模式收发链路的关键约束是什么？",
+   "mode": "query_projection",
+   "recall_chars": 21821,
+   "fact_lines": 67,
+   "unique_fact_ids": 52,
+   "topics": 7,
+   "statuses": {
+    "current": 63,
+    "hypothesis": 4
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "sparklink-eval/test-mode-与高吞吐收发路径",
+    "sparklink-eval/rx-admission-domain",
+    "sparklink-eval/es-rx-window-admission"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/sparklink-eval/es-rx-window-admission.md",
+    "viking://user/admin/memories/topics/sparklink-eval/rx-admission-domain.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 5397,
+   "native_tokens": 3659,
+   "proxy_ms": 372.5,
+   "proxy_projection_ms": 62.7,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 13202,
+   "answer": "\n测试模式收发链路的关键约束是：发射侧引擎一旦起振就自由跑，单次发射不可控（R629 判为 engine-limited）；接收侧窗口是一次性的（即 one-shot），同一时刻只允许一个 pending 窗口，因此 `retime()` 的 delay 必须 ≥320 计（约 40 ms），否则就会“准入并消耗窗口，却收不到任何帧”；arm 后头几秒不能读写 RX EM 区（否则会致聋，导致收不到帧）；真正的卡点是 ES 窗口与 RX 描述符引擎之间缺少接收准入：描述符必须由 `set_es` 自己产出，元素本身不携带描述符字段，而 `rx_window_push()` 只是 TX 环推送且不推进 producer index。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 9931,
+    "outputTokens": 545,
+    "totalTokens": 114540,
+    "cacheReadTokens": 104064
+   }
+  },
+  {
+   "turn": 3,
+   "query": "6TiSCH battery-free 的 perf3 实验里，负载轴为什么要由固件自报？",
+   "mode": "query_projection",
+   "recall_chars": 24170,
+   "fact_lines": 51,
+   "unique_fact_ids": 41,
+   "topics": 5,
+   "statuses": {
+    "current": 49,
+    "superseded": 2
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "6tisch-battery-free/power-and-performance",
+    "6tisch-battery-free/experiment-data"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/6tisch-battery-free/experiment-data.md",
+    "viking://user/admin/memories/topics/6tisch-battery-free/power-and-performance.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 5984,
+   "native_tokens": 5677,
+   "proxy_ms": 297.1,
+   "proxy_projection_ms": 32.0,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 10470,
+   "answer": "\n\n因为 CSV 里的 λ 只是脚本以为的设定值，实际烧进板子的固件编译周期常与它对不上（曾出现记录 15000 ms 而板子实跑 1000 ms、整条 λ 梯饱和，也出现过 λ=8 固件被当 λ=4 采集、心跳 8/min 却标 4），只有让 P3 状态行第 22 个字段自报固件真实编译的 `UINJECT_PERIOD_MS`，parse.py 才能拿它与 60000/λ 比对、不符时开 LOAD MISMATCH 闸门，否则整批格子都是白跑。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 10675,
+    "outputTokens": 474,
+    "totalTokens": 125069,
+    "cacheReadTokens": 113920
+   }
+  },
+  {
+   "turn": 4,
+   "query": "Hi2821/BS21E 的 SLE 数据路径目前卡在哪一步？",
+   "mode": "query_projection",
+   "recall_chars": 24177,
+   "fact_lines": 77,
+   "unique_fact_ids": 59,
+   "topics": 6,
+   "statuses": {
+    "current": 77
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "sparklink-eval/sle-multi-data-per-event",
+    "sparklink-eval/bs21e-sle-multi-data-goal"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/sparklink-eval/sle-multi-data-per-event.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 5986,
+   "native_tokens": 4192,
+   "proxy_ms": 491.5,
+   "proxy_projection_ms": 224.0,
+   "stale_uris": [],
+   "truncated": true,
+   "turn_wall_ms": 9566,
+   "answer": "\n\n卡在“链路从未加密”这一步：`sle_pair_remote_device()` 在整个 demo 里调用次数为 0，导致 `ssapc_exchange_info_req(mtu 260)` 返回 `0x80006004 ERRCODE_SSAP_INVALID_HANDLE`、`sle_set_data_len(251)` 返回 `0x8000600A ERRCODE_SSAP_BEARER_NOT_ENCRYPTED`，255 B 消息因此成不了一个 PDU，每事件 PDU 仍停在 1.0–1.2（目标 8–9）；而“保留 SLE 连接态、把 TSCH cell 叠在连接事件上”的架构也已被证否——低时延档位提供量 1/2/4/8 无差别，无线电调度权始终在控制器手里。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 10829,
+    "outputTokens": 584,
+    "totalTokens": 135957,
+    "cacheReadTokens": 124544
+   }
+  },
+  {
+   "turn": 5,
+   "query": "6TiSCH parallel join 的合并请求为什么容易丢？",
+   "mode": "query_projection",
+   "recall_chars": 15200,
+   "fact_lines": 21,
+   "unique_fact_ids": 21,
+   "topics": 2,
+   "statuses": {
+    "current": 19,
+    "hypothesis": 2
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "6tisch-parallel-join/simulator"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/6tisch-parallel-join/simulator.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 3742,
+   "native_tokens": 4697,
+   "proxy_ms": 215.5,
+   "proxy_projection_ms": 6.3,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 7684,
+   "answer": "\n\n\n因为合并请求的目标时频点和子网头自己的匿名监听 cell 几乎完全重合：SNH 在 join slotframe 每个 free slot group 的 first-RX slot（偶数 2g+2）都装了监听 cell，而 merge 握手可用的目标 slot 也正是目标的 free group head（同样偶数），单电台每 slot 只能服务一个 cell，两边又同为 101 slot 周期，胜负每 slotframe 重复，于是应答把整个 16 SF 窗口都错过——实测归因是目标零事件 67–84%（主因）、目标 RX 失败 15–33%，再叠加 38 个请求抢 32 个 slot 的 46.2% 硬重复。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 6043,
+    "outputTokens": 516,
+    "totalTokens": 141855,
+    "cacheReadTokens": 135296
+   }
+  },
+  {
+   "turn": 6,
+   "query": "A 股盘前日报的外部市场数据取数有哪些硬约束？",
+   "mode": "query_projection",
+   "recall_chars": 23227,
+   "fact_lines": 85,
+   "unique_fact_ids": 63,
+   "topics": 5,
+   "statuses": {
+    "current": 85
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "a-share/data-interfaces",
+    "a-share/daily-workflow"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/a-share/daily-workflow.md",
+    "viking://user/admin/memories/topics/a-share/data-interfaces.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 5748,
+   "native_tokens": 4680,
+   "proxy_ms": 276.4,
+   "proxy_projection_ms": 57.8,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 11673,
+   "answer": "\n\n\n硬约束是：美债走美国财政部官方 CSV，VIX 走 CBOE 官方 CSV（尾部常滞后 1–2 日），美股和港股走腾讯 ifzq，商品与外汇走新浪，A 股走 hithink-*、a-share-mcp、cn-funds-mcp，且所有 A 股接口都必须经 `fetch_throttle.py` 限速；隔夜外盘一律取前一交易日美股，周末映射到最后一个交易日（标注「最后交易日 X 收盘」而非「待补」），A 股基准取前一交易日收盘；固定缺口如 CBOE Put/Call 全 403、CNN 恐惧贪婪 DNS 不解析、AAII 需会员、ETH/稳定币不可得，直接标「数据缺失」不反复重试，东财 HTTP 200 空壳不算取到；媒体二次推送的宏观数据必须回核一手原文发布日期与时戳，因其常见旧数据重发与正负号写反。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 10618,
+    "outputTokens": 759,
+    "totalTokens": 152689,
+    "cacheReadTokens": 141312
+   }
+  },
+  {
+   "turn": 7,
+   "query": "OpenViking 的 Baseline V3 冻结了哪些内容？",
+   "mode": "query_projection",
+   "recall_chars": 9968,
+   "fact_lines": 18,
+   "unique_fact_ids": 18,
+   "topics": 1,
+   "statuses": {
+    "current": 18
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "openviking/memory-type-ownership",
+    "openviking/topic-recall-capacity",
+    "openviking/legacy-events-20261127"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": true,
+   "proxy_tokens": 2434,
+   "native_tokens": 2908,
+   "proxy_ms": 201.3,
+   "proxy_projection_ms": 9.3,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 5092,
+   "answer": "\n\n\n\n冻结的是 Baseline V3-RC1：它包含 Baseline V2 的全部内容、新的 admin Memory Policy（`memory_types` 只留 topics）、脱敏的 `ovcli.conf`、召回排除列表、兼容补丁、验收报告以及完整的 SHA256 manifest，同时保留现有生产配置，不改动 Schema、服务端源码、DSH 插件与检索参数，等两项生产验证通过后才正式冻结 Baseline V3。",
+   "answer_verdict": "partial_stale",
+   "answer_note": "按 V3-RC1 描述，仍称「两项验证通过后才正式冻结」；正式 V3 已冻结，属陈旧",
+   "usage": {
+    "inputTokens": 4898,
+    "outputTokens": 284,
+    "totalTokens": 156990,
+    "cacheReadTokens": 151808
+   }
+  },
+  {
+   "turn": 8,
+   "query": "DSH OpenViking 插件当前 recallExcludeUris 排除了哪些类别？",
+   "mode": "query_projection",
+   "recall_chars": 24084,
+   "fact_lines": 67,
+   "unique_fact_ids": 64,
+   "topics": 2,
+   "statuses": {
+    "current": 67
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "openviking/dsh-plugin-config"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": false,
+   "proxy_tokens": 5963,
+   "native_tokens": 3868,
+   "proxy_ms": 417.8,
+   "proxy_projection_ms": 90.3,
+   "stale_uris": [
+    "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+    "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+   ],
+   "truncated": true,
+   "turn_wall_ms": 15638,
+   "answer": "\n\n\n当前 `recallExcludeUris` 排除的是 `viking://user/admin/memories/` 下 topics 之外的旧类别目录，例如 entities、events、cases、trajectories、experiences；它们就是已停止自动提取的历史低质量记忆。而 topics 仍正常自动召回，preferences 与 resources 依旧参与召回、继续被观察。",
+   "answer_verdict": "correct",
+   "answer_note": "类别列表正确；目标 Topic dsh-plugin-config 因 registry stale 被排除，答案来自其他事实/先验",
+   "usage": {
+    "inputTokens": 9775,
+    "outputTokens": 734,
+    "totalTokens": 167181,
+    "cacheReadTokens": 156672
+   }
+  },
+  {
+   "turn": 9,
+   "query": "r4537a window program minimal radiating set 的关键结论是什么？",
+   "mode": "query_projection",
+   "recall_chars": 14213,
+   "fact_lines": 36,
+   "unique_fact_ids": 35,
+   "topics": 4,
+   "statuses": {
+    "current": 36
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "sparklink-eval/r4537a-window-program-minimal-radiating-set"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/sparklink-eval/r4537a-window-program-minimal-radiating-set.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 3495,
+   "native_tokens": 4324,
+   "proxy_ms": 283.2,
+   "proxy_projection_ms": 47.2,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 20779,
+   "answer": "\n\n\n\n关键结论是：那段 196 B 的 window 里，真正决定能否发射的只是一个很小的非零字节集合（头 A 0x00–0x07 共 8 B、头 B 0x30–0x3F 共 16 B、尾 0x360–0x377 与 0x388–0x393 和 0x399–0x39F 共 43 B，48 B 记录块保持原大小）；0 字节是可省的填充，去掉仍发 39 次，但删掉任何一个非零字节（哪怕 4 B）就完全不发，所以它是解析器顺指针走的长度/偏移图而非校验和，指针碰到 0 或指错即断。\n\n相关文档：[r4537a-window-program-minimal-radiating-set.md](viking://user/admin/memories/topics/sparklink-eval/r4537a-window-program-minimal-radiating-set.md)",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 7038,
+    "outputTokens": 2099,
+    "totalTokens": 175537,
+    "cacheReadTokens": 166400
+   }
+  },
+  {
+   "turn": 10,
+   "query": "BS21E 烧录正确判断有哪些可靠信号？",
+   "mode": "query_projection",
+   "recall_chars": 14084,
+   "fact_lines": 39,
+   "unique_fact_ids": 24,
+   "topics": 7,
+   "statuses": {
+    "current": 39
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "sparklink-eval/board-a-burn-recipe-and-identity",
+    "sparklink-eval/hi2821-burn-and-bench"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/sparklink-eval/board-a-burn-recipe-and-identity.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 3463,
+   "native_tokens": 4164,
+   "proxy_ms": 614.9,
+   "proxy_projection_ms": 22.8,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 13574,
+   "answer": "\n\n\n\n可靠的烧录判据有两层：第一层是从 fwpkg 包头 52 B 入口表算出 `flash_address + offset_of(\"BUILD_STAMP\")`，再用 J-Link mem8 回读 flash 中的 BUILD_STAMP 并与包内值比对，打印 `VERIFIED in flash: BUILD_STAMP R####A`；第二层是复位后从 UART 启动 banner 中抓到 `BUILD_STAMP <tag>`，并且确认板子确实在说话。镜像身份要以包内成员 sha256 加逐字节比对确定，BUILD_STAMP 字符串本身不算身份；BurnTool 的退出码、耗时和日志（重定向常为 0 字节）都不能作为写入成功的判据。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 8183,
+    "outputTokens": 699,
+    "totalTokens": 182194,
+    "cacheReadTokens": 173312
+   }
+  },
+  {
+   "turn": 11,
+   "query": "6TiSCH perf3 的功率模型为什么要改成单 cell？",
+   "mode": "native_fallback",
+   "recall_chars": 15677,
+   "fact_lines": 0,
+   "unique_fact_ids": 0,
+   "topics": 0,
+   "statuses": {},
+   "excluded_hits": 0,
+   "target_topics": [
+    "6tisch-battery-free/firmware-and-flash",
+    "6tisch-battery-free/power-and-performance"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": true,
+   "proxy_tokens": null,
+   "native_tokens": 4950,
+   "proxy_ms": 153.0,
+   "proxy_projection_ms": null,
+   "stale_uris": [],
+   "truncated": null,
+   "turn_wall_ms": 6935,
+   "answer": "\n<｜DSML｜ parameter name=\"description\" string=\"true\">Nothing</｜DSML｜ parameter>\n</｜DSML｜ invoke>\n</｜DSML｜ calls>",
+   "answer_verdict": "invalid_output",
+   "answer_note": "答案输出为工具调用标记文本，非有效回答；目标 Topic 未被投影（native fallback）",
+   "usage": {
+    "inputTokens": 5622,
+    "outputTokens": 308,
+    "totalTokens": 187306,
+    "cacheReadTokens": 181376
+   }
+  },
+  {
+   "turn": 12,
+   "query": "OpenViking 记忆类型职责边界 Phase 4 规定 topics 主存什么？",
+   "mode": "query_projection",
+   "recall_chars": 4294,
+   "fact_lines": 4,
+   "unique_fact_ids": 4,
+   "topics": 2,
+   "statuses": {
+    "current": 4
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "openviking/memory-type-ownership"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": true,
+   "proxy_tokens": 1015,
+   "native_tokens": 2681,
+   "proxy_ms": 332.9,
+   "proxy_projection_ms": 3.9,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 9301,
+   "answer": "\n\n\n\nPhase 4 的职责边界把 topics 定为唯一的主存类型，用来保存按话题组织的跨会话可复用项目技术知识；它只保存结论或事实本身，以及成立条件、证据等级和来源；它不保存身份画像与用户偏好，因为这两类分别归 profile、preferences，由人工维护；它也不保存一次性的会话流水和实体流水账，因为 events、entities、cases、trajectories、experiences 已停止自动提取。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 2342,
+    "outputTokens": 597,
+    "totalTokens": 189819,
+    "cacheReadTokens": 186880
+   }
+  },
+  {
+   "turn": 13,
+   "query": "Hi2821 射频引擎的发送停止是怎么解出来的？",
+   "mode": "query_projection",
+   "recall_chars": 5517,
+   "fact_lines": 6,
+   "unique_fact_ids": 6,
+   "topics": 1,
+   "statuses": {
+    "current": 6
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "sparklink-eval/test-mode-tx-stop-failure"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/sparklink-eval/test-mode-tx-stop-failure.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 1321,
+   "native_tokens": 2823,
+   "proxy_ms": 163.4,
+   "proxy_projection_ms": 1.2,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 9736,
+   "answer": "\n</｜DSML｜ invoke>\n</｜DSML｜ calls>",
+   "answer_verdict": "invalid_output",
+   "answer_note": "答案输出为工具调用标记文本，非有效回答；回忆事实正确",
+   "usage": {
+    "inputTokens": 3072,
+    "outputTokens": 420,
+    "totalTokens": 192676,
+    "cacheReadTokens": 189184
+   }
+  },
+  {
+   "turn": 14,
+   "query": "sparklink-eval 的 libbgtp blob 分层结构是什么？",
+   "mode": "query_projection",
+   "recall_chars": 13939,
+   "fact_lines": 43,
+   "unique_fact_ids": 27,
+   "topics": 6,
+   "statuses": {
+    "current": 43
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "sparklink-eval/bs21e-libbgtp-blob-layering"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/sparklink-eval/bs21e-libbgtp-blob-layering.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 3426,
+   "native_tokens": 3965,
+   "proxy_ms": 281.1,
+   "proxy_projection_ms": 14.7,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 12217,
+   "answer": "\n\n\n\n\nlibbgtp blob 是按链接后代码所在位置划分的三层结构，并非“源码层对 blob 层”：L1 是硅固化在 ROM 中的 mask ROM，地址范围是 `0x0xxxx–0x1xxxx`，负责协议栈主体、EM、ES 数学、平台、加密、RF 校准与 ISR 骨架，完全不可改；L2 是同一个 `.a` 里的普通成员，在 `hi282x/protocol/bt/controller/bgtp/standard-bs21e-1100e/libbgtp.a` 中，如 `evt_task_*`、`evt_task_gle_test_mode_*`、`tx_set_*`，链接到 `.text 0x9012xxxx`，直接 flash XIP、可调用但无源码；L3 是覆盖层 `evt_sched_ram*.o*`、`*plt*`，它们被链接脚本点名进 `.btc_ramtext`/`.plt_ramtext`，LMA 在 flash、VMA 在 ITCM `0x4xxxx`，启动时搬进 RAM 执行，负责调度器与派发器（94 个 `.btc_ramtext` 符号 = 20 个 `evt_sched_*` + 74 个 `es_*`），并提供 178 个跳板实现；这三层再向下才到硬件层，也就是 SED 表、TXPD 环与 EM 寄存器。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 6494,
+    "outputTokens": 926,
+    "totalTokens": 199548,
+    "cacheReadTokens": 192128
+   }
+  },
+  {
+   "turn": 15,
+   "query": "6TiSCH perf3 图 A 的纵轴是什么？",
+   "mode": "query_projection",
+   "recall_chars": 16757,
+   "fact_lines": 5,
+   "unique_fact_ids": 5,
+   "topics": 1,
+   "statuses": {
+    "current": 5
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "6tisch-battery-free/power-and-performance"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": true,
+   "proxy_tokens": 4131,
+   "native_tokens": 5810,
+   "proxy_ms": 181.8,
+   "proxy_projection_ms": 5.7,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 5799,
+   "answer": "\n\n\n\n图 A 的纵轴是 goodput（有效吞吐，包/分钟），横轴是 offered load λ_req，每个功率档一条线，回答“这一档能跑多快”。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 6851,
+    "outputTokens": 209,
+    "totalTokens": 205588,
+    "cacheReadTokens": 198528
+   }
+  },
+  {
+   "turn": 16,
+   "query": "A 股复盘里 8 月 28 日涨停占比为什么不可得？",
+   "mode": "query_projection",
+   "recall_chars": 24167,
+   "fact_lines": 75,
+   "unique_fact_ids": 63,
+   "topics": 3,
+   "statuses": {
+    "current": 75
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "a-share/daily-review"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": true,
+   "proxy_tokens": 5983,
+   "native_tokens": 3181,
+   "proxy_ms": 304.5,
+   "proxy_projection_ms": 78.0,
+   "stale_uris": [
+    "viking://user/admin/memories/topics/sparklink-eval/release-check-and-coverage.md"
+   ],
+   "truncated": true,
+   "turn_wall_ms": 15633,
+   "answer": "\n\n\n\n\n据我记忆，2026-08-28 的涨停占比没有记录；按现在的算法，涨停占比（尤其 M8 尾盘涨停占比）只能从上游复盘日报 4.1 节的涨停时间分布中算出——缺那份日报或该节就没有来源，只能按纪律标“数据缺失”；而工作区已确证缺失的是 9/21 与 9/23 两份复盘日报，不是 8/28，所以如果你问的是 8/28，我需要先在 E:\\Document\\trade 里核对当天是否真有这份日报。",
+   "answer_verdict": "premise_abstain",
+   "answer_note": "记忆无 8/28 事实；回答指出无记录并建议核对，未回答「为什么不可得」",
+   "usage": {
+    "inputTokens": 11177,
+    "outputTokens": 880,
+    "totalTokens": 217369,
+    "cacheReadTokens": 205312
+   }
+  },
+  {
+   "turn": 17,
+   "query": "OpenViking Context Search 的 topics quota 是否真是硬上限？",
+   "mode": "query_projection",
+   "recall_chars": 4113,
+   "fact_lines": 12,
+   "unique_fact_ids": 11,
+   "topics": 3,
+   "statuses": {
+    "current": 12
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "openviking/topic-recall-capacity"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": true,
+   "proxy_tokens": 970,
+   "native_tokens": 1619,
+   "proxy_ms": 253.3,
+   "proxy_projection_ms": 6.5,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 4853,
+   "answer": "\n\n\n\n不是。默认 `topics quota=1` 并非硬上限：实测实际注入 3–5 条 topics。真正的约束来自总 10 条槽位、跨类别排序和候选池大小，不由单个 quota 决定。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 2480,
+    "outputTokens": 236,
+    "totalTokens": 219164,
+    "cacheReadTokens": 216448
+   }
+  },
+  {
+   "turn": 18,
+   "query": "BS21E 的 UART 探测顺序有什么真实 bug？",
+   "mode": "query_projection",
+   "recall_chars": 24088,
+   "fact_lines": 43,
+   "unique_fact_ids": 38,
+   "topics": 5,
+   "statuses": {
+    "current": 43
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "sparklink-eval/bs21e-uart-and-pinmux"
+   ],
+   "target_topic_hit": true,
+   "target_topic_matched": [
+    "viking://user/admin/memories/topics/sparklink-eval/bs21e-uart-and-pinmux.md"
+   ],
+   "fact_hit": true,
+   "native_target_retrievable": true,
+   "proxy_tokens": 5964,
+   "native_tokens": 3562,
+   "proxy_ms": 519.6,
+   "proxy_projection_ms": 241.8,
+   "stale_uris": [],
+   "truncated": true,
+   "turn_wall_ms": 13074,
+   "answer": "\n\n\n真实 bug 出在原先的探测顺序上：它把 UART0 排在最前，还用了错引脚组（试 19/20）；而 BS21E 在 PRE_ASIC+SW_UART_DEBUG 下把 debug UART 固定映射到 MGPIO30/31，标准 blinky 样例开机就把 pin31 设成 GPIO，占走了控制台 TX；所以一探就永久静默。修法是改成 UART_BUS_2 → UART_BUS_1 → UART_BUS_0，对 UART0 只试 SDK 自己那组 31/30，并在任何 `uapi_uart_init` 前先用 `osal_printk` 打标记行、全部探完再打 `end: console still alive` 做存活证明。",
+   "answer_verdict": "correct",
+   "answer_note": "与召回事实一致",
+   "usage": {
+    "inputTokens": 11443,
+    "outputTokens": 832,
+    "totalTokens": 231155,
+    "cacheReadTokens": 218880
+   }
+  },
+  {
+   "turn": 19,
+   "query": "DSH 插件 autoCapture 的 commit 触发阈值是什么？",
+   "mode": "query_projection",
+   "recall_chars": 7688,
+   "fact_lines": 21,
+   "unique_fact_ids": 14,
+   "topics": 6,
+   "statuses": {
+    "current": 21
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "openviking/dsh-plugin-config",
+    "openviking/context-notes"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": false,
+   "proxy_tokens": 1864,
+   "native_tokens": 2082,
+   "proxy_ms": 277.8,
+   "proxy_projection_ms": 7.1,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 8070,
+   "answer": "\n\n\n\n\n我记忆里只记下了自动捕获与 Commit 存在这一事实，以及它们的验收情况（6 个 Session 各约 15–20 s 完成，无显式 Session Policy 的会话在 Commit 时读取最新用户策略），没有记下 autoCapture 的具体触发阈值（条数或轮数）。要准确给出这个数值，需要查已安装的 @openviking/dsh-memory-plugin 的 config schema 或源码，我不猜。",
+   "answer_verdict": "false_negative",
+   "answer_note": "记忆中存在 commitTokenThreshold=8000 及相关不确定事实，但未被召回，回答称「没有记下」",
+   "usage": {
+    "inputTokens": 3979,
+    "outputTokens": 399,
+    "totalTokens": 234650,
+    "cacheReadTokens": 230272
+   }
+  },
+  {
+   "turn": 20,
+   "query": "OpenViking Fact Registry V2 的字段有哪些？",
+   "mode": "query_projection",
+   "recall_chars": 12544,
+   "fact_lines": 10,
+   "unique_fact_ids": 10,
+   "topics": 1,
+   "statuses": {
+    "current": 10
+   },
+   "excluded_hits": 0,
+   "target_topics": [
+    "openviking/memory-consistency-observability"
+   ],
+   "target_topic_hit": false,
+   "target_topic_matched": [],
+   "fact_hit": false,
+   "native_target_retrievable": false,
+   "proxy_tokens": 3078,
+   "native_tokens": 4008,
+   "proxy_ms": 172.3,
+   "proxy_projection_ms": 2.0,
+   "stale_uris": [],
+   "truncated": false,
+   "turn_wall_ms": 7614,
+   "answer": "\n\n\n\n\n\n我记忆里没有「Fact Registry V2」的字段记录，只能确认现存 topics 事实条目的书写形态是 `Fxxx | status(type) | evidence-level | 正文 | conditions | 来源 URI`（如 `F001 | current | conclusion:reported | ... | viking://...`）；所以在不查对应代码或文档的情况下，我给不出 V2 的字段清单。",
+   "answer_verdict": "false_negative",
+   "answer_note": "记忆中存在 Fact Registry 字段清单，但未被召回，回答称「没有记录」",
+   "usage": {
+    "inputTokens": 5018,
+    "outputTokens": 301,
+    "totalTokens": 239559,
+    "cacheReadTokens": 234240
+   }
+  }
+ ]
+}
