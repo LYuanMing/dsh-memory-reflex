@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "0b8a238504691dac066c5bd76b62cb1a24f77af914cca387909728b4aa87917a",
-      "bytes": 39758
+      "sha256": "801c514c29bb84a39dc46fbfda4a9398b30445450a0b3edcda9c9ce6cee3abb3",
+      "bytes": 43209
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "a9437e702172093115415900b53be28b8f4c8b759f6fb6fa6724a2ce8935fa2f",
-      "bytes": 17396
+      "sha256": "e5a601d872d2d5568a94b20696efdf7f83c01e671f75e10cfc6624c2b506fd84",
+      "bytes": 18187
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "2af0caf690d97ba5ad465b3cd5d19a229f7ffb4109774cf99c54170b07e165b7",
-      "bytes": 9947
+      "sha256": "b33909026f9c576e5007499f62ba58934089d3709e172c95956c7c41c4d107ac",
+      "bytes": 10641
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "3395730c6ba100e6407579eb16f9d06767c9a9092cd63f4ba4d3cd1530d91860",
-      "bytes": 28781
+      "sha256": "ff134cd9efccb77e03399773e6fb209ba923ac401f9a2953f45b207038221bba",
+      "bytes": 33378
     }
   },
   "acceptance": {
@@ -397,6 +397,121 @@
             "withNativeCollision": 21,
             "conclusion": "no returned topic contained an equivalent statement; all 24 misses are true retrieval misses. 21/24 returned a different fact with the same native F number, proving nativeId is not globally unique."
           }
+        },
+        "realRetrievalArms": {
+          "status": "measured",
+          "script": "eval/run-retrieval-arms.mjs",
+          "dataset": "eval/snapshot-v2/tasks.jsonl",
+          "scope": "viking://user/admin/memories/topics/openviking/",
+          "route": "find",
+          "maxTopics": 5,
+          "readContent": true,
+          "tasks": 100,
+          "positives": 41,
+          "negatives": 59,
+          "avgCandidates": 387.61,
+          "retrievalRecall": 0.4146,
+          "result": "eval/results/arms-retrieval-top5.json",
+          "resultSha256": "641ce274b0dc5dd84abb1a24dda03d6b355caf05c6bbb181e9a18e31dfd2df88",
+          "arms": {
+            "A_none": {
+              "decisionAccuracy": 0.59,
+              "expectedFactAccuracy": 0.59,
+              "injectionPrecision": null,
+              "falseInjections": 0,
+              "factPrecision": null,
+              "factRecall": 0,
+              "injectionRate": 0,
+              "abstainAccuracy": 1,
+              "injectedFacts": 0,
+              "injectedTokens": 0
+            },
+            "B_native_top1": {
+              "decisionAccuracy": 0.43,
+              "expectedFactAccuracy": 0.18,
+              "injectionPrecision": 0.413,
+              "falseInjections": 54,
+              "factPrecision": 0.1413,
+              "factRecall": 0.3171,
+              "injectionRate": 0.92,
+              "abstainAccuracy": 0.0847,
+              "injectedFacts": 92,
+              "injectedTokens": 15551
+            },
+            "C_native_top3": {
+              "decisionAccuracy": 0.43,
+              "expectedFactAccuracy": 0.21,
+              "injectionPrecision": 0.413,
+              "falseInjections": 54,
+              "factPrecision": 0.0604,
+              "factRecall": 0.3902,
+              "injectionRate": 0.92,
+              "abstainAccuracy": 0.0847,
+              "injectedFacts": 265,
+              "injectedTokens": 43083
+            },
+            "D_indiscriminate": {
+              "decisionAccuracy": 0.41,
+              "expectedFactAccuracy": 0.17,
+              "injectionPrecision": 0.41,
+              "falseInjections": 59,
+              "factPrecision": 0.0004,
+              "factRecall": 0.4146,
+              "injectionRate": 1,
+              "abstainAccuracy": 0,
+              "injectedFacts": 38761,
+              "injectedTokens": 3254571
+            },
+            "E_reflex": {
+              "decisionAccuracy": 0.76,
+              "expectedFactAccuracy": 0.7,
+              "injectionPrecision": 1,
+              "falseInjections": 0,
+              "factPrecision": 0.6111,
+              "factRecall": 0.2683,
+              "injectionRate": 0.17,
+              "abstainAccuracy": 1,
+              "injectedFacts": 18,
+              "injectedTokens": 1539
+            },
+            "F_reflex_no_gap": {
+              "decisionAccuracy": 0.43,
+              "expectedFactAccuracy": 0.16,
+              "injectionPrecision": 0.413,
+              "falseInjections": 54,
+              "factPrecision": 0.1183,
+              "factRecall": 0.2683,
+              "injectionRate": 0.92,
+              "abstainAccuracy": 0.0847,
+              "injectedFacts": 93,
+              "injectedTokens": 15444
+            },
+            "G_seed4": {
+              "decisionAccuracy": 0.75,
+              "expectedFactAccuracy": 0.75,
+              "injectionPrecision": 1,
+              "falseInjections": 0,
+              "factPrecision": 0.5517,
+              "factRecall": 0.3902,
+              "injectionRate": 0.16,
+              "abstainAccuracy": 1,
+              "injectedFacts": 29,
+              "injectedTokens": 2225
+            },
+            "H_no_rent": {
+              "decisionAccuracy": 0.76,
+              "expectedFactAccuracy": 0.7,
+              "injectionPrecision": 1,
+              "falseInjections": 0,
+              "factPrecision": 0.6111,
+              "factRecall": 0.2683,
+              "injectionRate": 0.17,
+              "abstainAccuracy": 1,
+              "injectedFacts": 18,
+              "injectedTokens": 1539
+            }
+          },
+          "note": "same real top5 candidate pool per task, expected facts not seeded; E has task injection precision 1.00 and 0 false injections with 18 facts/1539 tokens, while B/C/D inject 92/92/100 tasks with 54/54/59 false injections; F (no gap gate) regresses to B level; G seed4 raises expected-fact to 0.75 but costs 29 facts/2225 tokens; H equals E because this snapshot has one need per task and no budget pressure"
         }
       },
       "providerUsage": {
@@ -778,6 +893,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T08:00:59.976Z",
+  "updatedAt": "2026-11-28T08:36:10.044Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

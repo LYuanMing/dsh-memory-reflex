@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -123,11 +123,41 @@ $env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-eval.mjs
 - **v2 的 1.00 是 oracle-candidate 选择分数，不是端到端分数。** 真实 5-topic `find` 只把 41 个正例中的 17 个期望事实带进候选池（recall 0.4146），因此端到端 expected-fact 降至 0.70；选择器 precision 为 1.00，说明主要损失在检索层，不是"多注入"。
 - 提高 `maxTopics` 能单调提高 recall 与 decision，但候选数、token 同步上升。修复后 5 不再是"精度优先"：3/5/8/14 的 precision 都是 1.00，5 现在是**传输成本与候选规模的折中**。8（expected-fact 0.81、3,416 tokens）和 14（0.88、4,453 tokens、824 候选）在精度上更好，但是否上调默认值尚未裁决；14 也接近 §7.4 的批量抓取禁令，不能仅凭本数据集改默认。
 - 这次结果与 §6.3 的 1.00 不矛盾：前者测"给定正确候选池时选得对不对"，这里测"真实检索后还能不能选对"。两个数字必须同时出现，不能只引用 1.00。
-- 限制：这是真实 OpenViking 只读检索 + 当前选择器 + v2 机器/assistant 标签，不是 Task Success；`find` 的 topic 排序由服务端决定，未做人审问句改写；没有测 `route=auto/list` 或官方 context 模式。同一脚本重跑会出现少量 topic 排序差异，top5 的 0.4146 是本次结果、0.4390 是修复前另一次结果，不能当作固定常量。
+- 限制：这是真实 OpenViking 只读检索 + 当前选择器 + v2 机器/assistant 标签，不是 Task Success；`find` 的 topic 排序由服务端决定，未做人审问句改写；没有测 `route=auto/list` 或官方 context 模式。同一脚本重跑会出现少量 topic 排序差异，top5 的 0.4146 是本次结果、0.4390 是修复前另一次结果，不能当作固定常量。把同一候选池交给 A–F/G/H 的对照见 §2.4，那里同时给出 task 级注入精确率与 false injection。
+
+### 2.4 真实检索候选池上的 A–F 与消融（2026-11-28）
+
+§2.3 只测 Reflex 在真实候选池上的选择，没有把 A–F 基线放到同一候选池。新增 `eval/run-retrieval-arms.mjs`：每条任务只发一次真实 `find`（同一 scope、`read_content:true`、top5），把返回 topic 解析出的全部事实作为该任务的**同一候选池**，再分别交给 A–F/G/H。候选池不回填 expected fact；A_none 始终弃权，B/C 为字面 top1/top3（`bigramContainment≥0.25`），D 注入全部候选，E 为完整 Reflex，F 去掉 K=0 门后退回字面 top1，G 为 `seedCap=4`，H 为 `lambdaToken=0`。
+
+| 臂 | decision | expected-fact | task 注入精确率 | fact 精确率 | fact recall | 注入率 | false injection | abstain | facts | fact tokens |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A_none | 0.59 | 0.59 | – | – | 0 | 0 | 0 | 1.00 | 0 | 0 |
+| B_native_top1 | 0.43 | 0.18 | 0.413 | 0.1413 | 0.3171 | 0.92 | 54 | 0.0847 | 92 | 15,551 |
+| C_native_top3 | 0.43 | 0.21 | 0.413 | 0.0604 | 0.3902 | 0.92 | 54 | 0.0847 | 265 | 43,083 |
+| D_indiscriminate | 0.41 | 0.17 | 0.410 | 0.0004 | 0.4146 | 1.00 | 59 | 0 | 38,761 | 3,254,571 |
+| E_reflex | **0.76** | **0.70** | **1.00** | **0.6111** | 0.2683 | **0.17** | **0** | **1.00** | 18 | **1,539** |
+| F_reflex_no_gap | 0.43 | 0.16 | 0.413 | 0.1183 | 0.2683 | 0.92 | 54 | 0.0847 | 93 | 15,444 |
+| G_seed4 | 0.75 | **0.75** | 1.00 | 0.5517 | **0.3902** | 0.16 | 0 | 1.00 | 29 | 2,225 |
+| H_no_rent | 0.76 | 0.70 | 1.00 | 0.6111 | 0.2683 | 0.17 | 0 | 1.00 | 18 | 1,539 |
+
+task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，不衡量该任务是否选中期望事实；后者看 fact 精确率与 expected-fact。
+
+解释：
+
+- E 与 B/C/D 的差别是注入门槛，不是检索更多：E 只注入 17/100 个任务、18 条事实，task 级注入精确率 1.00、false injection 0；B/C/D 分别注入 92/92/100 个任务，false 54/54/59，task 级精确率 0.413/0.413/0.410。
+- E 的 expected-fact 0.70 主要不是负例被误注入（false injection 0），而是 24 个 `retrieval_miss` + 6 个 `partial_selection`；18 条注入里 11 条是期望事实，其余是同一正例里的同 gap 事实，所以 task 级注入精确率仍为 1.00，fact 精确率只有 0.6111。
+- F 去掉 gap 门后注入率从 0.17 跳到 0.92，false 54，task 精确率 0.413，几乎复现 B；这是 K=0 门是载荷路径的直接证据。
+- G_seed4 把 expected-fact 从 0.70 提到 0.75、fact recall 从 0.2683 提到 0.3902，但 facts 18→29、tokens 1,539→2,225、fact 精确率 0.6111→0.5517，仍无 false injection；支持默认 `seedCap=1` 是精度/成本折中，不支持“越多越好”。
+- H 与 E 完全相同：本快照每个任务只有一个 need、预算不紧，租金项没有竞争可扣；不能据此说租金无效。
+- 与 §3/§4 的 oracle 候选池数字不可直接比较：那里每个任务固定 20 条真实干扰，E 的 decision 0.91 / expected 0.84；这里候选池来自真实检索，平均 387.61 条、recall 0.4146，E 为 0.76/0.70。两组数字回答不同问题。
+
+限制：100 条标签仍是 v2 机器/assistant 标签，不是人审或 Task Success；模板都是场景化决策问句，`realTraceTasks=0`；tokens 是事实 statement 的估算之和，不含注入块框架，不能与 §2.3 的 group tokens 相加；B/C 是字面近似，不是官方 0.5.42 插件真机；G/H 只改一个配置项，不是完整消融。结果 `eval/results/arms-retrieval-top5.json`，SHA256 `641ce274…df88`。
+
+---
 
 ## 3. A–F 离线对照
 
-脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。
+脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。
 
 | 臂 | 定义 | decision | expected-fact | fact precision | fact recall | injection rate | abstain | facts | tokens |
 |---|---|---|---|---|---|---|---|---|---|
@@ -149,7 +179,7 @@ $env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-eval.mjs
 
 ## 4. 机制消融（诊断用，非生产配置）
 
-在 E 基础上单改一个机制；同一数据与候选池。
+在 E 基础上单改一个机制；同一数据与 oracle 候选池。真实检索候选池上的 `seedCap=4`/`lambdaToken=0` 见 §2.4。
 
 | 变体 | 改动 | decision | expected-fact | fact precision | facts | tokens | 结论 |
 |---|---|---|---|---|---|---|---|
@@ -272,7 +302,7 @@ strict 要求在子句内同时出现 need 实体与答案形状。v2 上 strict
 | 100 条全量人审 | partial | 20 条已人审；40 条 curated、20 硬负例、20 控制仍为 assistant 构造 |
 | 真实 Agent 执行轨迹 / 已知知识 / 下一步决策标注 | pending | 当前 context 只有 taskSummary、nextDecision、knownFactIds；没有带工具结果与真实 turn 的轨迹 |
 | Task Success / Steps / Wrong-path | pending | 离线选择器不执行宿主任务 |
-| A–F 真机对照 | partial | B/C 仍是字面近似；G03 已有官方 0.5.42 契约测试，但未跑官方插件整套 native baseline |
+| A–F 真机对照 | partial | 已有真实检索候选池上的 A–F/G/H 对照（§2.4），但 B/C 仍是字面近似；G03 已有官方 0.5.42 契约测试，未跑官方插件整套 native baseline |
 | 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本 |
 | Shadow 质量评估 | partial | 有真机 shadow 轨迹与离线回放，但无人审抽样、无 ≥2 周观察 |
 | 受控 Active | probe-only | G01–G10 均有通过证据；真机 active 仅在隔离 scope + mock LLM 下运行，生产 active 仍需发布检查 |
@@ -288,5 +318,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 
 - 0.99 只证明合成集上的选择行为；0.91/0.84 是旧机器标签集上的结果，0.27/0.26 是加入 grounding 后对同一旧集的结果，说明旧标签不可作为 Gold Standard。
 - v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。§2.2 另有 5 条真实 runtime trace pilot，也不能替代人审。grounding 修复后，真实 5-topic 端到端 precision 从 0.9474 升到 1.00，但 recall 仍只有 0.4146，损失在检索层。
+- 真实检索候选池上的对照把“注入克制”变成可比较数字：E 注入 17/100 个任务、18 条事实，task 级精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；默认 seedCap=1 的取舍有数据支持，但不是全局最优证明。
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）与 coverage-mode（inferred）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 下一步：把 40 条 curated 与 20 条硬负例交人审，补真实执行轨迹与 known/next-decision 标注，再决定 strict/Tier2；之后才是官方插件整套 native baseline 与 Shadow 人审。

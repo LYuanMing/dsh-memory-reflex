@@ -179,3 +179,27 @@
 - 结论：v2 的 1.00 是 **oracle-candidate selection score**，不是端到端；5-topic 真实检索只把 41 个正例中的 17 个期望事实带回候选池，主要损失在检索层（选择器 precision 1.00）。默认 `retrieval.maxTopics` 仍为 5；8/14 只作诊断。5 现在是成本折中，不再是精度优先；是否上调未裁决。
 - 限制：真实只读 find + 机器/assistant 标签，不是 Task Success；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定；检索排序有轻微非确定性（top5 recall 曾在两次运行间从 0.4390 变到 0.4146）。
 - 测试：标准 `tests-full-20261128ak.txt` **163 tests / 159 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128al.txt` **163 tests / 163 pass / 0 skipped / 0 fail**。
+
+## 21. 2026-11-28 增量：真实检索候选池 A–F/G/H
+
+- 目的：§20 只测 Reflex，没有把 A–F 基线放到同一真实候选池；新增 `eval/run-retrieval-arms.mjs`，每条任务只发一次真实 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`），把返回 topic 的 F 行作为同一候选池，再交给 A–F/G/H；候选池不回填 expected fact。
+- 臂：A_none 全弃权；B/C 字面 top1/top3（`bigramContainment≥0.25`）；D 注入全部候选；E 完整 Reflex；F 去掉 K=0 门后退回字面 top1；G `seedCap=4`；H `lambdaToken=0`。E/G/H 对 `structuredClone` 的候选池和新 `FactGraph` 运行，避免注解污染。
+- 结果（100 任务，41 正/59 负，avg candidates 387.61，retrieval recall 0.4146）：
+
+| 臂 | decision | expected-fact | task 注入精确率 | fact 精确率 | fact recall | 注入率 | false inject | abstain | facts | fact tokens |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A_none | 0.59 | 0.59 | – | – | 0 | 0 | 0 | 1.00 | 0 | 0 |
+| B_native_top1 | 0.43 | 0.18 | 0.413 | 0.1413 | 0.3171 | 0.92 | 54 | 0.0847 | 92 | 15,551 |
+| C_native_top3 | 0.43 | 0.21 | 0.413 | 0.0604 | 0.3902 | 0.92 | 54 | 0.0847 | 265 | 43,083 |
+| D_indiscriminate | 0.41 | 0.17 | 0.410 | 0.0004 | 0.4146 | 1.00 | 59 | 0 | 38,761 | 3,254,571 |
+| E_reflex | **0.76** | **0.70** | **1.00** | **0.6111** | 0.2683 | **0.17** | **0** | **1.00** | 18 | **1,539** |
+| F_reflex_no_gap | 0.43 | 0.16 | 0.413 | 0.1183 | 0.2683 | 0.92 | 54 | 0.0847 | 93 | 15,444 |
+| G_seed4 | 0.75 | **0.75** | 1.00 | 0.5517 | **0.3902** | 0.16 | 0 | 1.00 | 29 | 2,225 |
+| H_no_rent | 0.76 | 0.70 | 1.00 | 0.6111 | 0.2683 | 0.17 | 0 | 1.00 | 18 | 1,539 |
+
+- task 注入精确率只回答“注入的任务是否本应注入”，不回答“是否选中期望事实”；E 的 18 条注入里 11 条是期望事实。
+- 关键读数：E 只注入 17/100 个任务、18 条事实，task 级注入精确率 1.00、false injection 0；B/C/D 注入 92/92/100 个任务，false 54/54/59，task 精确率 0.413/0.413/0.410，fact tokens 15,551/43,083/3,254,571。F 去掉 K=0 门后退化到 B 级（false 54、精确率 0.413），说明 gap 门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75、fact recall 0.3902，仍无 false injection，但 fact 精确率降到 0.5517。H 与 E 相同，仅因本快照每任务一个 need、预算不紧。
+- 修正：初版 `retrievalRecall` 把负例也算进分子，得到 1.8537；已改为只统计 `expectedDecision=inject` 的 41 条，得 0.4146。初版 G/H 对配置重新 `normalizeConfig` 触发 `scope.project disagrees with scopeUri`；改为 `structuredClone(baseConfig)` 后直接改 select 字段。
+- 文件与 SHA256：`eval/results/arms-retrieval-top5.json` `641ce274b0dc5dd84abb1a24dda03d6b355caf05c6bbb181e9a18e31dfd2df88`；`.md` 同源。
+- 限制：tokens 是事实 statement 的估算之和，不含注入块框架，不能与 §20 的 group tokens 相加；B/C 是字面近似，不是官方 0.5.42 插件真机；100 条标签为 v2 机器/assistant 标签，不是人审或 Task Success；G/H 只改一个配置项，不是完整消融。
+- 复现：`$env:OPENVIKING_API_KEY=(Get-Content $HOME/.openviking/ovcli.conf | ConvertFrom-Json).api_key; $env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-arms.mjs`。

@@ -82,12 +82,13 @@ node eval/build-verified-dataset.mjs   # 重建 verified-anchored-v2
 node tools/audit-dataset.mjs          # 100 条结构/锚定审计
 EVAL_DATASET_DIR=eval/snapshot-v2 EVAL_RESULT_NAME=selection-v2-inferred \
   node eval/run-selection.mjs         # v2 选择集
-node eval/compare-arms.mjs            # A–F + 消融
+node eval/compare-arms.mjs            # A–F + 消融（oracle 候选池）
 node eval/build-trace-dataset.mjs     # 5 条真实 runtime trace pilot
 node eval/run-traces.mjs              # 与运行时观察比较（漂移，不是 accuracy）
 
 # 真实检索端到端（需本机 OpenViking 0.5.3；候选池不回填 expected fact）
 EVAL_MAX_TOPICS=5 node eval/run-retrieval-eval.mjs
+EVAL_MAX_TOPICS=5 node eval/run-retrieval-arms.mjs  # 同一真实候选池 A–F/G/H
 node eval/diagnose-retrieval.mjs    # 诊断 retrieval_miss 是 topic 排序还是解析
 node eval/diagnose-retrieval-equivalence.mjs  # 检查返回 topic 是否有等价事实 / nativeId 冲突
 
@@ -158,6 +159,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 新 verified-anchored-v2：20 条人审 + 40 条 assistant 场景正例 + 40 条硬负例/控制，100/100 结构审计通过，选择 1.00/1.00；人审子集 20/20（1 注入）。40 条正例均有独立 scenario/nextDecision，正例通用模板 0 条；评估结果按 correct_injection / correct_abstention / selection_miss / retrieval_miss / false_injection / partial_selection 分类。但它们不是人审，`realTraceTasks=0`，1.00 不是语义金标准，也不是 Task Success。更关键的是，这个 1.00 是 **oracle 候选池**上的选择分数：真实 5-topic `find` 只把 41 个正例中的 17 个期望事实召回（retrieval recall 0.4146），端到端 expected-fact 0.70；14-topic 诊断上界 0.9024/0.88。grounding 修复后四个档位 precision 均为 1.00，主要损失在检索层（24/24 top5 miss 都是期望 topic 未进入前五）；5 现在是成本折中，不再是精度优先。另补了 5 条真实 runtime trace pilot（2 条 active 注入、1 条真实 pwsh 工具轨迹、2 条真实 active 弃权；其中 2 条带完整候选 id 可重放），当前选择器仅 TRACE-001 漂移，TRACE-005 在同一 57 候选池上注入同一事实；这是行为漂移记录，不是准确率。
 - strict 覆盖模式与 inferred 在 v2 同值；旧集上 strict 更低。默认 inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线但默认关闭且未做生产模型验证；active 放行前需补 100 条人审与真实轨迹。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
+- 同一真实 top5 候选池上的 A–F/G/H 对照（§2.4）：E 只注入 17/100 个任务、18 条事实，task 级注入精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；H 与 E 相同（单 need、预算不紧）。这些是离线选择对照，不是 Task Success。
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条全量人审与 2 周 Shadow 观察仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 

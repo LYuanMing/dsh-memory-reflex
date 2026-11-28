@@ -314,3 +314,32 @@
 - 证据：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`；top3 SHA256 `e51d91e68b1a0bb6f393f132b5e453cc47f063557bb1ccfef0f86d517b87ab48`，top5 `f98f59e98abda1dff7536c39e6fa67a98d86cac00d2d0fac82b5f7078401a311`，top8 `15e17eebe8fcf08903df04eac614dc26dad1c8beac496f5824c89255c9783112`，top14 `f63c703bdfca5c3440406edf3919d992883087d6e0435f211c27383b4ead3069`；诊断 `eval/results/retrieval-miss-diagnosis-top5.json`（24/24 topic miss）、`eval/results/retrieval-equivalence-top5.json`（0/24 等价、21/24 nativeId 冲突）；测试 `docs/evidence/tests-full-20261128ak.txt`（标准 163 tests / 159 pass / 4 skipped）、`tests-full-20261128al.txt`（含 live 163/163）。
 - 限制：检索排序有轻微非确定性（top5 recall 曾在两次运行间 0.4390→0.4146），报告同时保留两次数字；40 条 curated 仍非人审，`realTraceTasks=0`；本决策不改变 activeCandidate。
 - **状态**：implemented；默认 5；生产 active 仍被 shadow-window 与 coverage-mode 阻塞。
+
+## D-026 真实检索候选池上的 A–F/G/H 对照（2026-11-28）
+
+- 背景：此前的 A–F 与消融都用 oracle 候选池（v2 把 expected fact 放进候选集），只能回答"给定正确候选时选得对不对"，不能回答"真实检索后 A–F 的相对行为"。D-024/D-025 的端到端评测只跑了 E（Reflex），没有把 B/C/D/F/G/H 放到同一候选池。
+- 方法：新增 `eval/run-retrieval-arms.mjs`。每条任务只发一次真实 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`），把返回 topic 的 F 行作为该任务的同一候选池；候选池不回填 expected fact。A_none 全弃权；B/C 字面 top1/top3（`bigramContainment≥0.25`）；D 注入全部候选；E 为生产 select；F 在 E 弃权时退回字面 top1（即去掉 K=0 门）；G `seedCap=4`；H `lambdaToken=0`。E/G/H 对 `structuredClone` 的候选池和新 `FactGraph` 运行，避免注解污染。
+- 结果（100 任务，avg candidates 387.61，retrieval recall 0.4146）：
+
+| 臂 | decision | expected-fact | task 注入精确率 | false inject | facts | fact tokens |
+|---|---|---|---|---|---|---|
+| A_none | 0.59 | 0.59 | – | 0 | 0 | 0 |
+| B_native_top1 | 0.43 | 0.18 | 0.413 | 54 | 92 | 15,551 |
+| C_native_top3 | 0.43 | 0.21 | 0.413 | 54 | 265 | 43,083 |
+| D_indiscriminate | 0.41 | 0.17 | 0.410 | 59 | 38,761 | 3,254,571 |
+| E_reflex | **0.76** | **0.70** | **1.00** | **0** | 18 | **1,539** |
+| F_reflex_no_gap | 0.43 | 0.16 | 0.413 | 54 | 93 | 15,444 |
+| G_seed4 | 0.75 | **0.75** | 1.00 | 0 | 29 | 2,225 |
+| H_no_rent | 0.76 | 0.70 | 1.00 | 0 | 18 | 1,539 |
+
+表中的 task 注入精确率只回答“注入的任务是否本应注入”，不回答“是否选中期望事实”；后者看 fact 精确率与 expected-fact。E 的 18 条注入里 11 条是期望事实，其余是同 gap 其他事实。
+
+- 裁决：
+  1. E 的 task 级注入精确率 1.00、false injection 0；B/C/D 的 false injection 为 54/54/59。保留 E 为参考实现，不因 B/C 的 expected-fact 较低而调低门槛。
+  2. 去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），确认 D-001 的硬门是载荷路径，不是装饰。
+  3. G_seed4 把 expected-fact 从 0.70 提到 0.75、fact recall 0.2683→0.3902，但 facts 18→29、tokens 1,539→2,225、fact 精确率 0.6111→0.5517；保持 `select.seedCap=1` 默认，不因单一快照改配置。
+  4. H 与 E 相同：本快照每任务只有一个 need、预算不紧，租金项没有竞争可扣；不能据此说租金无效，也不能据此证明有效。
+  5. 本对照是离线选择评测，不执行宿主任务，不是 Task Success；不改变 activeCandidate，不放行生产 active。
+- 证据：`eval/results/arms-retrieval-top5.json`（SHA256 `641ce274b0dc5dd84abb1a24dda03d6b355caf05c6bbb181e9a18e31dfd2df88`）、`.md`；`docs/evaluation-report.md` §2.4；`docs/evidence/README.md` §21；测试基线未变（163 tests / 159 pass / 4 skipped；含 live 163/163）。
+- 限制：B/C 是字面近似，不是官方 0.5.42 插件真机；100 条标签仍为 v2 机器/assistant 标签；tokens 是事实 statement 估算，不含注入块框架；G/H 只改一个配置项，不是完整消融；检索排序有轻微非确定性。
+- **状态**：implemented（诊断）；默认 `seedCap=1`、`lambdaToken=0.0002` 不变；生产 active 仍被 shadow-window 与 coverage-mode 阻塞。
