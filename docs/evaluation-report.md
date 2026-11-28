@@ -300,7 +300,7 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 | by rule | R2 17、R12 11、R7 10、R1 6、R3 11、R4 1 | R5 18、R13 5、R3 5、R1 1 |
 | 注入 / token | 0 / 0 | 1 / 52 |
 | 重复 rule+question need | 35 条（4 个键） | 8 条（4 个键） |
-| 检索 p50 / p95 | 未记录 | 123 / 166 ms |
+| 检索 p50 / p95 | 未记录 | 141 / 186 ms |
 | silent steps（未准入） | 未统计 | 527 |
 
 解释与限制：
