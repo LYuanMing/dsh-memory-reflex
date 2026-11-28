@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现；20 条人工复核已落地（旧实现仅 1/10 注入明确必要，grounding 修复后 human 子集 20/20）。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window / coverage-mode）。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度、允许 uncertain/invalid_sample）待人工填写，当前 human_review = 0 条。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window / human-review / coverage-quality）。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 
@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 160 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 166 tests（含 live 4）
+node --test test/                 # 169 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 173 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -96,6 +96,9 @@ node eval/diagnose-retrieval-equivalence.mjs  # 检查返回 topic 是否有等�
 EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
   EVAL_RESULT_NAME=selection-real-snapshot-strict node eval/run-selection.mjs
 
+# Coverage 三模式对照（同一真实候选池；只记录、不注入）
+node eval/compare-coverage.mjs        # inferred vs strict；tier2 未接端点记为 unavailable
+
 # 100 条复核包（8 维度；允许 uncertain / invalid_sample；不暴露机器期望标签）
 node eval/build-review-package.mjs
 # 浏览器打开 eval/review/form-v2.html（全量）或 form-v2-remaining.html（剩余待填）
@@ -108,9 +111,10 @@ node eval/score-review.mjs eval/review/answers.human.json
 ```bash
 node tools/release-check.mjs
 node tools/shadow-window.mjs   # 从 shadow_decision 日志生成 eval/review/shadow-window.json
+node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（没有任何 `human_review` 标签数据）、`coverage-quality`（覆盖判定质量未复核）。20 条 `external_llm_review` 不计入 human-review。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（没有任何 `human_review` 标签数据）、`coverage-quality`（`coverage-comparison.json` 仍是 `pending-review`）。20 条 `external_llm_review` 不计入 human-review。
 
 Windows PowerShell：
 

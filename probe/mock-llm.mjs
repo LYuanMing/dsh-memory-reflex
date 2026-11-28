@@ -6,10 +6,12 @@ const LOG = process.env.MOCK_LOG || "D:/OpenVikingData/_work/probe/mock-requests
 const MODEL = "mock-agent";
 let n = 0;
 
+const TOOL_COMMAND = process.env.MOCK_TOOL_COMMAND || "echo probe-ok";
+const TOOL_DESCRIPTION = process.env.MOCK_TOOL_DESCRIPTION || "Run probe echo";
 const toolCall = {
   id: "call_probe_1",
   type: "function",
-  function: { name: "pwsh", arguments: JSON.stringify({ command: "echo probe-ok", description: "Run probe echo" }) },
+  function: { name: "pwsh", arguments: JSON.stringify({ command: TOOL_COMMAND, description: TOOL_DESCRIPTION }) },
 };
 
 function lastText(messages) {

@@ -88,10 +88,20 @@ export function evaluateRelease({
 
   const cov = coverageComparison;
   const covReviewer = String(cov?.reviewer ?? "");
+  const covSamples = Number(cov?.samples ?? 0);
+  const covDisagreements = Number(cov?.disagreements ?? 0);
+  const covDisagreementsReviewed = Number(cov?.disagreementsReviewed ?? 0);
+  const covSamplesReviewed = Number(cov?.samplesReviewed ?? 0);
+  // Either the reviewer judged >=10 mode disagreements, or the comparison found
+  // none at all and the reviewer still judged >=30 samples. "No disagreements"
+  // is a legitimate outcome; an unreviewed file is not.
+  const covCoverage = covDisagreements > 0
+    ? covDisagreementsReviewed >= 10
+    : covSamplesReviewed >= 30;
   const covOk = Boolean(cov) && cov.status === "reviewed" && cov.labelSource === "human_review" &&
-    !NON_HUMAN_REVIEWER.test(covReviewer) && Number(cov.samples ?? 0) >= 30 && Number(cov.disagreementsReviewed ?? 0) >= 10;
+    !NON_HUMAN_REVIEWER.test(covReviewer) && covSamples >= 30 && covCoverage;
   add("coverage-quality", covOk, cov
-    ? "status=" + String(cov.status) + " labelSource=" + String(cov.labelSource ?? "unknown") + " samples=" + Number(cov.samples ?? 0) + " disagreementsReviewed=" + Number(cov.disagreementsReviewed ?? 0) + " (requires reviewed human assessment of >=10 mode disagreements)"
+    ? "status=" + String(cov.status) + " labelSource=" + String(cov.labelSource ?? "unknown") + " samples=" + covSamples + " disagreements=" + covDisagreements + " disagreementsReviewed=" + covDisagreementsReviewed + " samplesReviewed=" + covSamplesReviewed + " (requires a human-reviewed coverage comparison)"
     : "missing eval/review/coverage-comparison.json");
 
   return { ok: checks.every((c) => c.ok), checks, generatedAt: new Date().toISOString() };

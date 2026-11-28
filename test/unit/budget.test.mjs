@@ -54,3 +54,12 @@ test("http calls per need are capped", () => {
   b.reserveHttp("s", "n");
   assert.throws(() => b.reserveHttp("s", "n"), /httpCallsPerNeed/);
 });
+
+test("only one bounded sync backend call per turn", () => {
+  const b = new BudgetController(makeConfig(), { contextWindow: 100000 });
+  assert.equal(b.reserveSync("s", 1, "need-a"), 1);
+  assert.throws(() => b.reserveSync("s", 1, "need-b"), /syncBackendCalls/);
+  assert.equal(b.syncUsed("s"), 1);
+  assert.equal(b.reserveSync("s", 2, "need-c"), 1, "a new turn gets a fresh sync allowance");
+  assert.equal(b.syncUsed("s"), 1);
+});

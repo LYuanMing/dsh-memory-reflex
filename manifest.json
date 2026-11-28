@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "7661f853c4edc21b5d3d97ea1cb3838a17ae1921cddcbf0a4c65f721e48f9919",
-      "bytes": 46631
+      "sha256": "034b216c8b1e91604f807ab71f9d7d71397de90e5dbc991443a98c0efd03adaa",
+      "bytes": 51399
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "0fe0feb7e595c9f234a55cccc17074906e4a1a2aa6e3148493c1827c33f8c212",
-      "bytes": 18956
+      "sha256": "2cdd7031e05837c5e778416f381aec0dbeb99abc233fa196ab69f08f6529cd08",
+      "bytes": 20858
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "28a4d5f88ee8e2dba68ee6136b8224e30d7895144110084ed2e719f6ae1f0b37",
-      "bytes": 10959
+      "sha256": "92138d137312611ab0db90ad2eb0d29d0bc0000d8b1b3783f0633dbfe0ed4337",
+      "bytes": 11863
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "97f71d91c3b1019ffebbfab58e83ea6fe847be8d6868a235141c2363a2215eec",
-      "bytes": 34527
+      "sha256": "dff173f96375b670770c15c1c005468fec17acf74e068e426f8d08bb4f1e52b5",
+      "bytes": 38840
     }
   },
   "acceptance": {
@@ -119,22 +119,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128ap.txt",
-        "live": "docs/evidence/tests-full-20261128ap.txt",
+        "full": "docs/evidence/tests-full-20261128ar.txt",
+        "live": "docs/evidence/tests-full-20261128ar.txt",
         "count": {
-          "tests": 166,
-          "pass": 166,
+          "tests": 173,
+          "pass": 173,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 166,
-            "pass": 162,
+            "tests": 173,
+            "pass": 169,
             "skipped": 4
           }
         },
-        "standard": "docs/evidence/tests-full-20261128ao.txt"
+        "standard": "docs/evidence/tests-full-20261128aq.txt"
       },
       "childIsolation": {
         "status": "pass",
@@ -742,7 +742,7 @@
           "human-review",
           "coverage-quality"
         ],
-        "note": "expected block: shadow window <14 days, no human_review labels, coverage quality unreviewed; coverageMode stays inferred by decision"
+        "note": "expected block: shadow window <14 days, no human_review labels, coverage quality still pending-review; coverageMode stays inferred"
       },
       "humanReview": {
         "status": "blocked",
@@ -766,7 +766,7 @@
       "coverageQuality": {
         "status": "blocked",
         "file": "eval/review/coverage-comparison.json",
-        "status_": "pending",
+        "status_": "pending-review",
         "labelSource": null,
         "samples": 0,
         "disagreementsReviewed": 0,
@@ -775,7 +775,89 @@
           "strict",
           "tier2"
         ],
-        "note": "D-028: gate checks verified coverage quality, not the mode name; placeholder is pending and must not be treated as reviewed"
+        "note": "D-028/D-031: the gate checks verified coverage quality; with 0 disagreements it needs samplesReviewed>=30; the file is still pending-review",
+        "disagreements": 0,
+        "samplesReviewed": 0
+      },
+      "shadowMetrics": {
+        "status": "measured-one-session",
+        "module": "core/observability/shadow.mjs",
+        "cli": "tools/shadow-metrics.mjs",
+        "tests": "test/unit/shadow-metrics.test.mjs",
+        "result": "eval/results/shadow-tool-metrics.json",
+        "report": "eval/results/shadow-tool-metrics.md",
+        "session": "session-fded711d-8154-4ebf-b473-6aa31b350ce9",
+        "stimulus": "tool-result",
+        "toolError": {
+          "tool": "pwsh",
+          "isError": true,
+          "chars": 73
+        },
+        "need": "recovery/failure_cause (R3, blocking)",
+        "recall": {
+          "route": "B",
+          "facts": 275,
+          "durationMs": 111,
+          "readyBeforeDecision": true
+        },
+        "decisions": {
+          "preSteps": 3,
+          "injected": 0,
+          "abstainReasons": {
+            "gap_not_covered": 2
+          }
+        },
+        "candidateOnTime": "1/1",
+        "injectionOnTime": "0/1",
+        "answered": "1/1",
+        "rent": 0,
+        "note": "D-029: injection OTR is confounded by the K=0 gate, so a candidate OTR measures the recall layer separately; one session cannot generalise",
+        "aggregate": {
+          "auditDir": "D:/OpenVikingData/_work/reflex-live-shadow",
+          "window": {
+            "days": 0.18,
+            "decisions": 35,
+            "sessions": 12
+          },
+          "admitted": 8,
+          "injected": 4,
+          "onTimeRate": 0.5,
+          "answered": "8/8",
+          "stimulusKnown": false,
+          "latency": "n/a (no durationMs before instrumentation)",
+          "candidateOtr": null,
+          "note": "pre-instrumentation window: every admission is stimulus=unknown and candidates were never logged, so unknown is reported instead of a false zero"
+        }
+      },
+      "coverageComparison": {
+        "status": "pending-review",
+        "script": "eval/compare-coverage.mjs",
+        "raw": "eval/results/coverage-comparison-raw.json",
+        "gateInput": "eval/review/coverage-comparison.json",
+        "disagreementsFile": "eval/review/coverage-disagreements.json",
+        "tests": "test/unit/release.test.mjs",
+        "samples": 100,
+        "modes": [
+          "inferred",
+          "strict",
+          "tier2"
+        ],
+        "inferredInject": 18,
+        "strictInject": 18,
+        "disagreements": 0,
+        "tier2": "unavailable: no model endpoint, not fabricated",
+        "note": "D-031: grounding makes strict agree with inferred on this set; 0 disagreements is not equivalence and the gate still requires human samples (samplesReviewed>=30 when disagreements=0)"
+      },
+      "syncBudget": {
+        "status": "pass",
+        "module": "core/budget/controller.mjs reserveSync",
+        "cap": "one synchronous backend call per turn",
+        "tests": [
+          "test/integration/app.test.mjs",
+          "test/unit/budget.test.mjs"
+        ],
+        "log": "sync_budget_exhausted",
+        "note": "D-030: the §4.4 cap is now enforced in code; a blocking need admitted by a tool error gets one bounded sync recall"
       }
     },
     "capabilities": [
@@ -919,6 +1001,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T12:44:30.603Z",
+  "updatedAt": "2026-11-28T13:16:06.086Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

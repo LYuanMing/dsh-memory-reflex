@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-11-28T13:14:52.064Z",
+  "auditDir": "D:/OpenVikingData/_work/reflex-shadow-tool",
+  "schemaVersion": 1,
+  "window": {
+    "firstAt": "2026-11-28T12:59:34.706Z",
+    "lastAt": "2026-11-28T12:59:36.717Z",
+    "days": 0,
+    "decisions": 3,
+    "sessions": 1
+  },
+  "needs": {
+    "admitted": 1,
+    "byStimulus": {
+      "user-message": {
+        "admitted": 0,
+        "injected": 0,
+        "onTime": 0
+      },
+      "tool-result": {
+        "admitted": 1,
+        "injected": 0,
+        "onTime": 0
+      },
+      "tool-start": {
+        "admitted": 0,
+        "injected": 0,
+        "onTime": 0
+      },
+      "unknown": {
+        "admitted": 0,
+        "injected": 0,
+        "onTime": 0
+      }
+    },
+    "byKind": {
+      "recovery": 1
+    },
+    "byGap": {
+      "failure_cause": 1
+    },
+    "toolTriggered": {
+      "admitted": 1,
+      "injected": 0,
+      "recallRate": 0,
+      "neverAvailable": 0
+    }
+  },
+  "decisions": {
+    "preSteps": 3,
+    "injected": 0,
+    "abstained": 3,
+    "abstainReasons": {
+      "gap_not_covered": 2
+    }
+  },
+  "onTime": {
+    "windowSteps": 2,
+    "admitted": 1,
+    "injected": 0,
+    "candidateAvailable": 1,
+    "candidateRate": 1,
+    "neverAvailable": 0,
+    "rate": 0,
+    "answered": 1,
+    "answeredRate": 1,
+    "byStimulus": {
+      "user-message": {
+        "rate": null,
+        "injected": 0
+      },
+      "tool-result": {
+        "rate": null,
+        "injected": 0
+      },
+      "tool-start": {
+        "rate": null,
+        "injected": 0
+      },
+      "unknown": {
+        "rate": null,
+        "injected": 0
+      }
+    }
+  },
+  "latency": {
+    "samples": 1,
+    "p50": 111,
+    "p95": 111,
+    "max": 111,
+    "sync": {
+      "samples": 0,
+      "p50": null,
+      "p95": null
+    },
+    "async": {
+      "samples": 1,
+      "p50": 111,
+      "p95": 111
+    }
+  },
+  "rent": {
+    "committedInjections": 0,
+    "committedTokens": 0,
+    "uniqueFacts": 0,
+    "lambdaToken": 0.0002,
+    "horizonRequests": 10,
+    "estimatedRentUnits": 0,
+    "note": "estimate only: tokens x lambda x remaining requests; not a measured task cost"
+  },
+  "phases": {
+    "first_turn": {
+      "decisions": 3,
+      "injected": 0,
+      "tokens": 0
+    }
+  }
+}

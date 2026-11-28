@@ -282,6 +282,7 @@ export class MemoryReflexApp {
     return added;
   }
   async recallFor({ state, view, need, mode, reason, sync = false }) {
+    const startedAt = Date.now();
     const result = await this.router.recall({
       query: (await import("../need/query.mjs")).buildQuery(need),
       sessionId: state.sessionId,
@@ -291,7 +292,8 @@ export class MemoryReflexApp {
     });
     this.loggers.failures.write("recall_result", {
       needId: need.id, sync, route: result.route, items: result.items.length,
-      documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors
+      documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors,
+      durationMs: Date.now() - startedAt
     });
     rememberTopicUris(state, result.items);
     const facts = [];
@@ -315,11 +317,16 @@ export class MemoryReflexApp {
     const view = this.view(state, mode);
     const scheduled = this.recall.schedule({
       state, need, mode, reason,
-      onReady: ({ facts, result }) => {
+      onReady: ({ facts, result, durationMs }) => {
+        this.loggers.decisions.write("async_recall_ready", {
+          sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
+          facts: facts.length, durationMs: durationMs ?? null, route: result?.route ?? null
+        });
         if (result?.errors?.length || result?.degraded) {
           this.loggers.failures.write("async_recall_result", {
             needId: need.id, route: result.route, items: result.items.length,
-            documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors
+            documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors,
+            durationMs: durationMs ?? null
           });
         }
         rememberTopicUris(state, result?.items);
@@ -413,10 +420,7 @@ export class MemoryReflexApp {
     const syncNeeds = [];
     for (const s of stimuli) for (const n of this.detector.detectAndAdmit(s, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       state.turnNewNeeds++;
-      this.loggers.decisions.write("need_admitted", {
-        id: n.id, needKind: n.kind, gap: n.gap?.type ?? null, blocking: Boolean(n.blocking),
-        ruleId: n.ruleId ?? null, step: state.step, turn: state.turn
-      });
+      this.logAdmission(n, s, state);
       // A blocking need is answered by the bounded synchronous path below;
       // launching an async task for the same need would duplicate HTTP calls
       // inside the per-need budget. Non-blocking needs stay async.
@@ -430,13 +434,27 @@ export class MemoryReflexApp {
       contextWindow: this.budget.contextWindow
     })));
     const anyCandidates = open.some((n) => this.candidatesFor(view, n.id, state.step).length > 0);
+    if (syncNeeds.length === 0) {
+      // A blocking need admitted by a tool result was prefetched asynchronously
+      // (D-006); if that prefetch has not landed by this decision, the bounded
+      // synchronous path is the only way to answer it in time.
+      const fallback = open.find((n) => n.blocking && !n.syncAttempted
+        && this.candidatesFor(view, n.id, state.step).length === 0);
+      if (fallback) syncNeeds.push(fallback);
+    }
     if (!anyCandidates && syncNeeds.length && this.config.retrieval.route !== "abstain") {
       const need = syncNeeds[0];
       try {
+        this.budget.reserveSync(state.sessionId, payload.turn, need.id);
         this.budget.reserveHttp(state.sessionId, need.id);
+        need.syncAttempted = true;
         await this.recallFor({ state, view, need, mode, reason: "sync_blocking", sync: true });
       } catch (error) {
-        this.loggers.failures.write("sync_recall_failed", { need: need.id, error: String(error?.message ?? error) });
+        if (error?.name === "BudgetExceeded") {
+          this.loggers.decisions.write("sync_budget_exhausted", { need: need.id, turn: payload.turn, limit: error.limit ?? null });
+        } else {
+          this.loggers.failures.write("sync_recall_failed", { need: need.id, error: String(error?.message ?? error) });
+        }
       }
     }
     this.expandGraphCandidates(view, state);
@@ -501,6 +519,13 @@ export class MemoryReflexApp {
     }
     return decision;
   }
+  logAdmission(need, stimulus, state) {
+    this.loggers.decisions.write("need_admitted", {
+      id: need.id, needKind: need.kind, gap: need.gap?.type ?? null, blocking: Boolean(need.blocking),
+      ruleId: need.ruleId ?? null, stimulus: stimulus.type, tool: stimulus.tool ?? null,
+      step: state.step, turn: state.turn
+    });
+  }
   async onToolStart(exec) {
     const state = this.store.get(exec.agent?.id ?? "unknown") ?? this.store.ensure(exec.agent?.id ?? "unknown");
     if (state.disabled) return;
@@ -516,6 +541,7 @@ export class MemoryReflexApp {
     const view = this.view(state, this.mode);
     this.feedback.observe({ state, text: "", toolArgs: args, step: state.step, outcome: "tool_start" });
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
+      this.logAdmission(need, stimulus, state);
       this.scheduleRecall({ state, need, mode: this.mode, reason: "predictive_prefetch" });
     }
   }
@@ -534,6 +560,10 @@ export class MemoryReflexApp {
       state, text, toolArgs: typeof exec.arguments === "string" ? exec.arguments : JSON.stringify(exec.arguments ?? {}),
       step: state.step, outcome: stimulus.isError ? "tool_error" : "tool_ok"
     });
+    this.loggers.decisions.write("tool_result_observed", {
+      sessionId: state.sessionId, tool: exec.name ?? null, isError: stimulus.isError, empty: stimulus.empty,
+      chars: text.length, head: text.slice(0, 120), step: state.step
+    });
     if (this.config.extraction.enabled && text.includes(this.config.extraction.marker)) {
       const extracted = extractMarkedFacts({
         text,
@@ -547,6 +577,7 @@ export class MemoryReflexApp {
       this.loggers.decisions.write("extraction", { callId: exec.callId ?? null, accepted: extracted.length });
     }
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
+      this.logAdmission(need, stimulus, state);
       this.scheduleRecall({ state, need, mode: this.mode, reason: "tool_result" });
     }
   }

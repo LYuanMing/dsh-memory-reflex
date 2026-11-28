@@ -17,7 +17,7 @@
 | 数据集与审计 | **已实现（v2 锚定集）** | `eval/build-verified-dataset.mjs`、`eval/curated-v2.json`、`tools/audit-dataset.mjs` | 100 任务 = 20 external_llm_review + 40 curated + 20 硬负例 + 20 控制；审计 0 failures；结果见 `eval/results/dataset-audit-v2.*`、`selection-v2-*` |
 | 端到端检索评测 | **已实现（真实只读）** | `eval/run-retrieval-eval.mjs` | 100 条 v2 问题逐条真实 `find` + `read_content`；候选池不回填 expected fact；top3/5/8/14 对照见 `eval/results/selection-v2-retrieval-top*`；5-topic retrieval recall 0.4146、expected-fact 0.70、precision 1.00 |
 | 真实检索 A–F/G/H 消融 | **已实现（诊断）** | `eval/run-retrieval-arms.mjs` | 同一真实 top5 候选池；E 17 任务/18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59、15,551/43,083/3,254,571 token；F 去 K=0 门退化到 0.413/54；G seed4 expected 0.75、fact 精确率 0.5517、2,225 token；结果 `eval/results/arms-retrieval-top5.*` |
-| 预算与租金 | **已实现（基础）** | `core/budget/controller.mjs`、`core/config/limits.mjs` | budget 5、contract 1；硬上限与 §4.4 对齐 |
+| 预算与租金 | **已实现（基础）** | `core/budget/controller.mjs`、`core/config/limits.mjs` | budget 7、contract 1；硬上限与 §4.4 对齐；`reserveSync` 落实“同步后端调用每回合 ≤1 次”，超限写 `sync_budget_exhausted`（D-030） |
 | 注入事务与账本 | **已实现** | `core/inject/{transaction,ledger,controller,format}.mjs` | transaction 2、format 2、app 集成；三阶段 prepared→submitted→persisted |
 | 工作记忆与压缩恢复 | **已实现** | `core/state/working-memory.mjs`、`core/runtime/app.mjs` `recoverAfterCompaction` | Need/Task 状态机、容量淘汰、replace 标记；§11.3 实体命中后仅补条件/证据（真机 seq=30，160 tokens，`G05-compaction-recovery.txt`） |
 | 反馈与离线自适应 | **已实现（离线）** | `core/feedback/signals.mjs`、`core/policy/policy.mjs`、`eval/calibrate-policy.mjs` | 弱标签 1.0/0.7/0.5/0.3/-0.2；486 组网格、60/20/20 三分、只在验证集选型；产出 `eval/policy-v1.json`；标签仍为机器生成 |
@@ -25,7 +25,9 @@
 | 安全与隔离 | **已实现（服务端 ACL 除外）** | `core/security/scope.mjs`、`core/retrieval/router.mjs`、`core/log/redact.mjs` | scope 4、security 3、redact 3；发现阶段过滤越界项、readTopic 越界拒读、global 显式授权且再过滤；子 Agent 默认禁用（见下一行）。服务端身份/ACL 不在插件内 |
 | 多 Agent | **已实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真机 subagent 已验证（`G08-child-isolation.txt`） |
 | Shadow | **已实现（含冻结轨迹回放）** | app shadow 分支、`shadowInjections`、`core/runtime/replay.mjs`、`tools/shadow-window.mjs` | app 集成 + 真机 shadow：只写决策，无真实账本/注入；同一冻结轨迹分别回放 shadow 与 active，比较每步 `pre_step_decision`，3/3 一致；观察窗统计 4 次决策 / 0.18 天；`test/contract/replay.test.mjs` 2、`test/unit/shadow-window.test.mjs` 2 |
-| 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
+| 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/observability/shadow.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
+| Shadow 质量指标 | **已实现（真机首次）** | `core/observability/shadow.mjs`、`tools/shadow-metrics.mjs`、日志补 `need_admitted.stimulus/tool`、`tool_result_observed`、`async_recall_ready` | 按刺激源分组、注入 OTR 与 candidate OTR、延迟 p50/p95、租金估计、阶段分布；真机工具触发会话 candidate OTR 1/1、answered 1/1；`test/unit/shadow-metrics.test.mjs` 3；D-029 |
+| 覆盖三模式对照 | **已实现（待人工复核）** | `eval/compare-coverage.mjs` | 100 条真实 top5 候选池：inferred/strict 各 18 注入、0 分歧、0 检索错误；tier2 unavailable；输出 `eval/results/coverage-comparison-raw.json` 与门禁输入 `eval/review/coverage-comparison.json`（pending-review）；D-031 |
 | 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
 
 ## 核心链路
@@ -47,12 +49,12 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 164 tests, 164 pass, 0 skipped (live 4 included)
+$env:OPENVIKING_LIVE="1"; node --test test/     # 173 tests, 173 pass, 0 skipped (live 4 included)
 node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs
 ```
 
-证据：`docs/evidence/tests-full-20261128an.txt`（含 live 164/164）、`docs/evidence/tests-full-20261128am.txt`（标准 160 pass + 4 skipped）；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`。
+证据：`docs/evidence/tests-full-20261128ar.txt`（含 live 173/173）、`docs/evidence/tests-full-20261128aq.txt`（标准 169 pass + 4 skipped）；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`。
 
 ## 真机运行结果
 

@@ -157,6 +157,44 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 ---
 
+### 2.5 Coverage 三模式对照（2026-11-28，真实检索）
+
+脚本 `eval/compare-coverage.mjs`：100 条 v2 任务各发一次真实 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`），候选池不回填期望事实；同一个 need、同一份候选池、同一预算分别跑 `inferred` 与 `strict`，**不注入、不改 Agent 决策**。tier2 未接模型端点，如实记为 `unavailable`，不伪造结果。
+
+| 模式 | 注入决策 | 说明 |
+|---|---|---|
+| inferred | 18 / 100 | 生产默认 |
+| strict | 18 / 100 | 同子句答案形状 |
+| tier2 | unavailable | 本轮无模型端点，未评估 |
+| 决策不一致 | **0** | 18 条注入逐条相同（事实集也相同） |
+| 检索错误 | 0 | 100 次真实请求 |
+
+结论与限制：
+
+- grounding 硬门生效后，strict 在这 100 条上不再改变任何决策。此前“strict 0.52”来自旧机器标签集且无 grounding，不能与本次结果并列引用。
+- 0 分歧 **不等于** 两种模式等价：只说明在这 100 条、这套候选池上二者同判；两者也可能一起错。因此门禁不接受“模式名”，只接受人审过的覆盖判定质量（D-028 / D-031）。
+- 由于本轮没有分歧样本，门禁的“≥10 条分歧复核”不适用；改为“0 分歧时须复核 ≥30 条样本”。`eval/review/coverage-comparison.json` 当前为 `pending-review`，coverage-quality 仍 block。
+
+### 2.6 Shadow 指标与工具结果触发的回忆（2026-11-28，真机）
+
+新增 `core/observability/shadow.mjs` + `tools/shadow-metrics.mjs`，从 `decisions.jsonl` 聚合：按刺激源分组的 admitted/injected、注入 OTR 与候选 OTR、异步/同步延迟、已提交 token 与租金估计、首回合/后续回合分布、弃权原因。真机 shadow 会话 `session-fded711d-8154-4ebf-b473-6aa31b350ce9`（prompt「执行一个会报错的命令，说明失败原因」，mock LLM，审计目录 `_work/reflex-shadow-tool`）：
+
+| 观测 | 值 |
+|---|---|
+| 窗口 | 3 次 pre-step 决策 / 1 会话 / 0 天 |
+| 工具结果 | `pwsh` isError=true、73 字符、head=`[stderr] Exception: reflex probe error…` |
+| 触发 | `need_admitted` stimulus=tool-result、ruleId=R3、recovery/failure_cause、blocking |
+| 召回 | route B、275 条、111ms（异步），step2 决策前就绪 |
+| 决策 | step2、step3 均 `abstain_no_gap_coverage`（64 候选），无注入、无账本 |
+| candidate OTR（>2 步窗口） | 1/1 |
+| injection OTR | 0/1（K=0 正确弃权，不是迟到） |
+| answered（注入或覆盖性弃权） | 1/1 |
+| 租金 | 0 注入 / 0 token |
+
+这张表回答的是 m09221 的关键问题——**工具结果能触发记忆需求，并且召回在下一步决策前到达**；它同时暴露了指标口径问题：注入 OTR 会被 K=0 门混淆，所以新增 candidate OTR 单独度量召回层。样本只有 1 个会话，不能外推；14 天窗口、跨项目/任务类型分布仍未采集。
+
+同一 CLI 对旧 shadow 日志（`_work/reflex-live-shadow`，12 个会话、35 次决策、0.18 天）的输出是**改造前**的诚实照片，也解释了为什么必须补日志：8 条 admitted need 的 stimulus 全是 `unknown`（当时工具路径不写 `need_admitted`），4 条注入、OTR 0.5、answered 8/8，但 latency 与 candidate OTR 都是 `n/a`（旧行没有 `durationMs` 与 `candidates` 字段）。指标不会把“没记录”伪装成 0：`never-available` 显示 `unknown` 而不是 0。文件 `eval/review/shadow-metrics.json` / `.md`。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。
@@ -306,7 +344,7 @@ strict 要求在子句内同时出现 need 实体与答案形状。v2 上 strict
 | Task Success / Steps / Wrong-path | pending | 离线选择器不执行宿主任务 |
 | A–F 真机对照 | partial | 已有真实检索候选池上的 A–F/G/H 对照（§2.4），但 B/C 仍是字面近似；G03 已有官方 0.5.42 契约测试，未跑官方插件整套 native baseline |
 | 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本 |
-| Shadow 质量评估 | partial | 有真机 shadow 轨迹与离线回放，但无 ≥2 周观察、无工具触发回忆的指标统计 |
+| Shadow 质量评估 | partial | 有真机 shadow 轨迹、离线回放、冻结轨迹回放与首个工具触发回忆的指标统计（§2.6），但仍无 ≥2 周观察、无跨项目/任务类型分布、无 Coverage 三模式在 shadow 中的人工复核 |
 | 受控 Active | probe-only | G01–G10 均有通过证据；真机 active 仅在隔离 scope + mock LLM 下运行，生产 active 仍需发布检查 |
 
 
@@ -321,5 +359,7 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 0.99 只证明合成集上的选择行为；0.91/0.84 是旧机器标签集上的结果，0.27/0.26 是加入 grounding 后对同一旧集的结果，说明旧标签不可作为 Gold Standard。
 - v2 的 1.00 是 20 条 external_llm_review + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人工复核，也不是 Task Success；该 20 条子集 20/20 是当前最可信的**回归**证据，但不是人审结论。§2.2 另有 5 条真实 runtime trace pilot，也不能替代人审。grounding 修复后，真实 5-topic 端到端 precision 从 0.9474 升到 1.00，但 recall 仍只有 0.4146，损失在检索层。
 - 真实检索候选池上的对照把“注入克制”变成可比较数字：E 注入 17/100 个任务、18 条事实，task 级精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；默认 seedCap=1 的取舍有数据支持，但不是全局最优证明。
-- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（未复核）阻塞；不得把 v2 的 1.00 写进上线放行结论。
+- Coverage 对照（§2.5）在 100 条真实检索候选池上给出 inferred 与 strict **0 分歧**（各 18 次注入）：grounding 之后 strict 在这套数据上不再改变决策。这只是“同判”，不是“等价”，更不是“正确”；门禁仍要求人审样本，不接受模式名。
+- Shadow 指标（§2.6）第一次量到工具结果触发的回忆：报错触发 recovery need，异步召回 111ms 在下一步决策前就绪（candidate OTR 1/1），最终因 K=0 正确弃权（injection OTR 0/1、answered 1/1）。样本 1 个会话，只能证明链路通，不能证明质量。
+- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

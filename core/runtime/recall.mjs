@@ -40,6 +40,7 @@ export class RecallScheduler {
     const promise = (async () => {
       await this.global.acquire();
       await sessionSem.acquire();
+      const startedAt = Date.now();
       let timer = null;
       let timedOut = false;
       try {
@@ -68,12 +69,13 @@ export class RecallScheduler {
         }
         const facts = [];
         for (const doc of result.documents) facts.push(...doc.parsed.facts);
-        if (onReady) onReady({ need, facts, result, mode, reason });
-        this.logger?.("recall_ready", { task: taskId, need: need.id, route: result.route, facts: facts.length, errors: result.errors.length, mode });
+        const durationMs = Date.now() - startedAt;
+        if (onReady) onReady({ need, facts, result, mode, reason, durationMs });
+        this.logger?.("recall_ready", { task: taskId, need: need.id, route: result.route, facts: facts.length, errors: result.errors.length, mode, durationMs });
         return { ok: true, facts, result };
       } catch (error) {
         if (timedOut) {
-          this.logger?.("recall_timeout", { task: taskId, need: need.id, timeoutMs: this.config.openviking.timeoutMs });
+          this.logger?.("recall_timeout", { task: taskId, need: need.id, timeoutMs: this.config.openviking.timeoutMs, durationMs: Date.now() - startedAt });
           return { ok: false, timeout: true };
         }
         if (controller.signal.aborted) {

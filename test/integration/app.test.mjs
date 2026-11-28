@@ -424,3 +424,42 @@ test("tier2 negative verdict blocks a fact the rule gate would accept", async ()
   const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
   assert.equal(d.messages.length, 1, "negative tier2 verdict must abstain for the only need");
 });
+
+test("a blocking need admitted by a tool error gets the one bounded sync recall", async () => {
+  const captured = [];
+  let syncCalls = 0;
+  let asyncCalls = 0;
+  const router = {
+    recall: async ({ sync }) => {
+      if (sync) syncCalls++; else asyncCalls++;
+      return { route: "B", items: [], documents: [{ parsed: { facts: [] } }], errors: [], degraded: false };
+    }
+  };
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig(), {
+    router,
+    recall: { schedule: () => ({ taskId: "task-stub" }), cancelAll() {}, cancelSession() {} },
+    decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) }
+  });
+  await app.onAgentCreated(agent, "startup");
+  await app.onToolResult(
+    { agent, name: "pwsh", callId: "call-1", arguments: "{}" },
+    { isError: true, content: [{ type: "text", text: "[stderr]\nException: simulated failure" }] }
+  );
+  const admitted = captured.filter((e) => e.kind === "need_admitted");
+  assert.equal(admitted.length, 1);
+  assert.equal(admitted[0].fields.stimulus, "tool-result");
+  assert.equal(admitted[0].fields.blocking, true);
+
+  const d2 = await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(syncCalls, 1, "the pending blocking need must be answered synchronously");
+  assert.ok(asyncCalls <= 1, "the tool-result prefetch stays asynchronous and never replaces the sync path");
+  assert.equal(d2.messages.length, 0, "empty candidates must not produce an injection");
+
+  await app.onToolResult(
+    { agent, name: "pwsh", callId: "call-2", arguments: "{}" },
+    { isError: true, content: [{ type: "text", text: "[stderr]\nException: second failure" }] }
+  );
+  await app.onPreStep({ agent, turn: 1, step: 3, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(syncCalls, 1, "the second sync attempt in the same turn must be refused by budget");
+  assert.ok(captured.some((e) => e.kind === "sync_budget_exhausted"));
+});

@@ -367,3 +367,47 @@
 - 证据：`tools/release-check.mjs`、`test/unit/release.test.mjs`、`docs/evidence/release-check.md`（`{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`）。
 - 限制：对照脚本尚未实现，占位文件没有样本；三模式对照需在 Shadow 中真实运行并人工复核不一致样本后才可能变绿。
 - **状态**：implemented；覆盖质量证据仍缺。
+
+## D-029 Shadow 指标口径：注入 OTR 与 candidate OTR 分开（2026-11-28）
+
+**问题**：m09221 要求 Shadow 期间统计触发来源、OTR、延迟与租金。原实现只有 `core/observability/metrics.mjs`，按 need 记录注入、没有刺激源维度；而且工具结果路径**完全不写 `need_admitted`**，指标看不到“工具触发的回忆”。
+
+**决定**：
+1. 新增 `core/observability/shadow.mjs`（纯函数）+ `tools/shadow-metrics.mjs`（CLI）。刺激源固定为 `user-message` / `tool-result` / `tool-start` / `unknown`；pre-step 与工具路径统一走 `logAdmission(need, stimulus, state)`。
+2. **OTR 分母是全部 admitted needs**，不是只算注入的；`answered` = 注入 ∪ 有覆盖理由的弃权（`gap_not_covered` 等），`no_candidates` 不算回答。
+3. 新增 **candidate OTR**：某 need 在 admission 后 `onTimeSteps` 步内是否在决策里出现过非空候选。原因：注入 OTR 被 K=0 门混淆——事实按时到达但不覆盖缺口是正确弃权，不是迟到召回。两个指标分开，避免把“克制”读成“失败”。
+4. `neverAvailable` 按“之后任何 pre_step 决策都没有该 need 的候选”判定，不用 `stepAtReady` 算术，因为异步回调的 step 计数滞后。
+5. 租金是估计值：`committedTokens × lambdaToken × horizonRequests`，报告里明确标注不是实测任务成本。
+
+**真机证据**：`session-fded711d-8154-4ebf-b473-6aa31b350ce9`（shadow、mock LLM、`_work/reflex-shadow-tool`）。`pwsh` 报错 → `need_admitted`(stimulus=tool-result, R3, recovery/failure_cause) → 异步 route B 275 条 / 111ms → step2 决策前就绪 → K=0 两次 `abstain_no_gap_coverage`（64 候选）。指标：toolTriggered 1/0、candidate OTR 1/1、injection OTR 0/1、answered 1/1、rent 0。
+
+**限制**：1 会话 3 决策；不能外推。14 天窗口、跨项目/任务类型分布仍需真实时间。
+
+## D-030 同步召回预算真正强制 + 工具触发的兜底同步（2026-11-28）
+
+**问题**：`syncBackendCalls: 1` 只存在于 `core/config/limits.mjs` 与文档 §4.4，代码从未检查；m01001 第 4 条要求“预算校验做成自动化测试”。
+
+**决定**：
+1. `BudgetController.reserveSync(sessionId, turn, needId)`：每回合 1 次，超限抛 `BudgetExceeded("syncBackendCalls")`；`startTurn` 重置 `syncTurn`。
+2. pre-step 同步召回前先 `reserveSync` + `reserveHttp`，并置 `need.syncAttempted = true`；`BudgetExceeded` 写 `sync_budget_exhausted`，其它异常写 `sync_recall_failed`。
+3. **兜底**：如果本步没有新的 blocking need，但存在“由工具错误 admitted、blocking、当前无候选、尚未 syncAttempted”的 open need，就走这条一次性的有界同步召回。否则工具错误的 need 只能等异步预取，赶不上紧接着的决策。
+
+**代价**：同步召回最多阻塞 500ms（`syncBudgetMs`），超时 fail-open。这是 v3.1 §3.3 允许的唯一同步通道，不是新增通道。
+
+**测试**：`test/integration/app.test.mjs`「a blocking need admitted by a tool error gets the one bounded sync recall」（同回合第二次被 `sync_budget_exhausted` 拒）；`test/unit/budget.test.mjs` 两个用例。
+
+## D-031 Coverage 三模式对照与“零分歧”门禁（2026-11-28）
+
+**要求**（m09221）：同一真实认知需求、同上下文、同候选池、同预算，inferred/strict/tier2 各自独立选择，记录三种结果但不注入、不改 Agent 决策；三模式不一致样本是重点复核对象；最终模式由独立评估决定，门禁检查覆盖判定质量而不是模式名。
+
+**实现**：`eval/compare-coverage.mjs` 对 100 条 v2 任务各发一次真实 `find`（top5、read_content），候选池不回填期望；`structuredClone(baseConfig)` 后只改 `select.coverageMode`，逐条比较决策与事实集。tier2 未接端点，写 `unavailable`，不伪造。
+
+**结果**：inferred 18 注入、strict 18 注入、disagreements 0、检索错误 0。grounding 硬门生效后 strict 在这套数据上不再改变决策（旧 0.52 来自无 grounding 的旧机器标签集，不可并列引用）。
+
+**门禁**（改 `tools/release-check.mjs`）：`coverage-quality` 要求 `status="reviewed"`、`labelSource="human_review"`、reviewer 非模型、samples ≥ 30，并且：
+- 有分歧（`disagreements > 0`）→ `disagreementsReviewed ≥ 10`；
+- 无分歧（`disagreements === 0`）→ `samplesReviewed ≥ 30`。
+
+理由：0 分歧是合法结果，但“没人看过”不是证据；不能因为对照没找到分歧就自动放行。
+
+**当前状态**：`eval/review/coverage-comparison.json` = `pending-review`，coverage-quality 仍 block。0 分歧 ≠ 等价 ≠ 正确。

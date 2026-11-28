@@ -28,6 +28,7 @@ export class BudgetController {
         tier2Step: new Map(),
         tier2Turn: 0,
         tier2Session: 0,
+        syncTurn: 0,
         extractionsTurn: 0,
         extractionEpochs: new Map()
       };
@@ -45,6 +46,7 @@ export class BudgetController {
       s.turn = turn;
       s.turnTokens = 0;
       s.tier2Turn = 0;
+      s.syncTurn = 0;
       s.tier2Step.clear();
       s.extractionsTurn = 0;
     }
@@ -112,6 +114,19 @@ export class BudgetController {
     s.tier2Turn++;
     s.tier2Session++;
     return true;
+  }
+  // §4.4: at most one bounded synchronous backend call per turn. The cap is a
+  // ceiling; policy may narrow it but never widen it.
+  reserveSync(sessionId, turn, needId = null) {
+    const s = this.startTurn(sessionId, turn);
+    if (s.syncTurn >= this.config.budgets.syncBackendCalls) {
+      throw new BudgetExceeded("syncBackendCalls", 1, 0, { turn, needId });
+    }
+    s.syncTurn++;
+    return s.syncTurn;
+  }
+  syncUsed(sessionId) {
+    return this.state(sessionId).syncTurn ?? 0;
   }
   reserveExtraction(sessionId, turn, topicUri, epoch) {
     const s = this.startTurn(sessionId, turn);

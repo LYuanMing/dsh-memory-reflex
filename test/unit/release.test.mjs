@@ -22,7 +22,7 @@ const good = {
   testSummary: { tests: 10, pass: 10, fail: 0, skipped: 0 },
   humanReview: { labelSource: "human_review", reviewer: "evan", reviewed: 20, missing: [], malformed: [] },
   shadow: { observationDays: 14, decisions: 12 },
-  coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 40, disagreementsReviewed: 12 }
+  coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 40, disagreements: 12, disagreementsReviewed: 12 }
 };
 
 test("release passes only when every gate has evidence", () => {
@@ -46,7 +46,7 @@ test("external model review, short shadow window and unverified coverage quality
 test("coverage quality needs reviewed human assessment of mode disagreements", () => {
   const thin = evaluateRelease({
     ...good,
-    coverageComparison: { status: "pending", labelSource: "human_review", reviewer: "evan", samples: 40, disagreementsReviewed: 2 }
+    coverageComparison: { status: "pending", labelSource: "human_review", reviewer: "evan", samples: 40, disagreements: 12, disagreementsReviewed: 2 }
   });
   assert.equal(thin.ok, false);
   assert.ok(thin.checks.find((c) => c.id === "coverage-quality").detail.includes("disagreementsReviewed=2"));
@@ -56,6 +56,23 @@ test("coverage quality needs reviewed human assessment of mode disagreements", (
     coverageComparison: { ...good.coverageComparison, labelSource: "external_llm_review" }
   });
   assert.equal(modelReviewed.ok, false);
+});
+
+test("coverage quality accepts a reviewed comparison that found no disagreements", () => {
+  const none = evaluateRelease({
+    ...good,
+    coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 100, disagreements: 0, samplesReviewed: 40 }
+  });
+  assert.equal(none.ok, true);
+  const detail = none.checks.find((c) => c.id === "coverage-quality").detail;
+  assert.ok(detail.includes("disagreements=0"));
+  assert.ok(detail.includes("samplesReviewed=40"));
+
+  const underReviewed = evaluateRelease({
+    ...good,
+    coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 100, disagreements: 0, samplesReviewed: 12 }
+  });
+  assert.equal(underReviewed.ok, false);
 });
 
 test("failed or skipped tests and incomplete capabilities block release", () => {

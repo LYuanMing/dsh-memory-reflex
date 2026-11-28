@@ -214,3 +214,35 @@
 - 当前门禁：`{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`；shadow 0.18/14 天，human-review 无 human_review 数据，coverage-quality 未复核。
 - 测试：`tests-full-20261128ao.txt` **166 tests / 162 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128ap.txt` **166 / 166 / 0 skipped**。
 - 限制：复核包由 assistant 构造并使用机器标签；`form-v2.html` 只是采集工具，填完并评分前不产生任何新证据。三模式对照脚本尚未实现，`coverage-comparison.json` 只是占位。
+
+## 23. 2026-11-28 增量：Shadow 指标与工具结果触发的回忆
+
+- 依据：用户 m09221 要求 Shadow 期间统计“触发的认知需求、候选事实与选择/拒绝理由、必要事实遗漏与无效注入倾向、正确弃权、On-time Recall Rate、检索延迟与预计上下文租金”，并**尤其关注工具结果触发的回忆**。
+- 新增：`core/observability/shadow.mjs`（纯函数聚合）、`tools/shadow-metrics.mjs`（CLI）。日志侧补齐 `need_admitted.stimulus/tool`（此前工具路径完全不写 `need_admitted`，指标看不见工具触发）、`tool_result_observed`、`async_recall_ready`，`recall_result` 增 `durationMs`（D-029）。
+- 真机会话：`session-fded711d-8154-4ebf-b473-6aa31b350ce9`，mode=shadow，mock LLM（端口 18086），审计目录 `_work/reflex-shadow-tool`，prompt「执行一个会报错的命令，说明失败原因」。
+  - `tool_result_observed`：tool=pwsh、isError=true、chars=73、head=`[stderr] Exception: reflex probe error: simulated failure [exit code: 1]`。
+  - `need_admitted`：stimulus=tool-result、ruleId=R3、kind=recovery、gap=failure_cause、blocking=true。
+  - `async_recall_ready`：route=B、facts=275、durationMs=111、stepAtReady=2（下一步决策前就绪）。
+  - 决策：step2、step3 均 `abstain_no_gap_coverage`（64 候选，K=0），无注入、无 `injection-ledger.jsonl`。
+- 指标：`eval/results/shadow-tool-metrics.json` / `.md` —— window 3 决策 / 1 会话 / 0 天；toolTriggered admitted=1 injected=0；candidate OTR 1/1；injection OTR 0/1；answered 1/1；latency p50=p95=111ms；rent 0。
+- 口径修正：注入 OTR 会被 K=0 门混淆（召回按时到达但未覆盖缺口 = 正确弃权，不是迟到），因此新增 candidate OTR 单独度量召回层（D-029）。
+- 测试：`test/unit/shadow-metrics.test.mjs` 4/4；全量 173 / 173（含 live）。
+- 改造前的旧日志（\`_work/reflex-live-shadow\`，12 会话 / 35 决策 / 0.18 天）：8 条 admitted 全为 stimulus=unknown（当时工具路径不写 \`need_admitted\`）、4 条注入、OTR 0.5、answered 8/8、latency 与 candidate OTR 均为 \`n/a\`（旧行没有 \`durationMs\` / \`candidates\`）。报告输出 \`eval/review/shadow-metrics.json\` / \`.md\`。指标把“没记录”显示为 unknown / n/a，不伪装成 0。
+- 限制：工具触发样本只有 1 个会话、一天内三次决策；没有跨项目/任务类型/阶段分布，也没有 14 天窗口。headless 下 stdout 常为空，判断成功与否只能看审计目录。
+
+## 24. 2026-11-28 增量：Coverage 三模式对照（真实检索）
+
+- 依据：用户 m09221 要求“同一真实认知需求、同上下文、同候选池、同预算，inferred/strict/tier2 各自独立选择，记录三种结果但不注入、不改 Agent 决策”。
+- 脚本：`eval/compare-coverage.mjs`（100 条 v2 任务各一次真实 `find`，top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`，候选池不回填期望事实；`structuredClone(baseConfig)` 后只改 `select.coverageMode`）。
+- 结果 `eval/results/coverage-comparison-raw.json`：samples 100、inferredInject 18、strictInject 18、bothInject 18、onlyInferred 0、onlyStrict 0、**disagreements 0**、检索错误 0。
+- tier2：本轮无模型端点，如实记为 `unavailable`，没有伪造判定。
+- 门禁输入：`eval/review/coverage-comparison.json` → `status="pending-review"`、`labelSource=null`、`samples=0`、`disagreementsReviewed=0`；`eval/review/coverage-disagreements.json` 为空行集。coverage-quality 仍 block。
+- 门禁逻辑调整（D-031）：有分歧时要求复核 ≥10 条分歧；**无分歧时**要求复核 ≥30 条样本（`samplesReviewed`），否则“一次都没人看过”仍不能放行。
+- 结论：grounding 硬门之后，strict 在这 100 条真实候选池上与 inferred 决策完全一致（18 条注入逐条相同）。此前“strict 0.52”来自旧机器标签集且无 grounding，不可并列引用。0 分歧 ≠ 等价 ≠ 正确。
+- 测试：`test/unit/release.test.mjs` 7/7（新增零分歧通过 / 样本不足不通过两例）。
+
+## 25. 2026-11-28 增量：同步召回预算与测试基线
+
+- 发现 `syncBackendCalls: 1` 只写在文档与 `limits.mjs`，代码从未强制；补 `BudgetController.reserveSync` 与 `sync_budget_exhausted` 日志（D-030）。
+- 新增 fallback：pre-step 若没有新 blocking need，但存在“工具错误 admitted、blocking、无候选、尚未同步试过”的 open need，则走一次有界同步召回，避免异步预取赶不上本次决策。
+- 测试基线：标准 `node --test test/` → `tests-full-20261128aq.txt` **173 tests / 169 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128ar.txt` **173 / 173 / 0 skipped**；live 单跑 `tests-live-20261128g.txt` 4/4。
