@@ -1,0 +1,383 @@
+[
+  {
+    "session": "9d5b2b78-4fad-4dde-a3df-c1250083e5f9",
+    "project": "openviking",
+    "rule": "R2",
+    "question": "Phase 5.9.3 生产只读事件 Worker Shadow 实现（用户 m06216 授权，生产只读）。 背景：memory_ops/event_worker.py 是 Phase 5.8.5 ",
+    "sessionEnd": 1795879111246,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F143"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "inject",
+      "facts": [
+        {
+          "id": "F143",
+          "statement": "用户规定 Phase 5.8.6 要求：验证 Session Commit → Topic Update → Memory Change Event → Fact Registry Update → Consolidation/Correction → CAS Transaction → Index Refresh → Automatic Fact Recall → Agent Answer 完整"
+        }
+      ]
+    },
+    "kept": 5,
+    "dropped": 0,
+    "droppedTopics": []
+  },
+  {
+    "session": "9d5b2b78-4fad-4dde-a3df-c1250083e5f9",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "Phase 5.9.3 生产只读事件 Worker Shadow 实现（用户 m06216 授权，生产只读）。 背景：memory_ops/event_worker.py 是 Phase 5.8.5 ",
+    "sessionEnd": 1795879111246,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F143"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "inject",
+      "facts": [
+        {
+          "id": "F143",
+          "statement": "用户规定 Phase 5.8.6 要求：验证 Session Commit → Topic Update → Memory Change Event → Fact Registry Update → Consolidation/Correction → CAS Transaction → Index Refresh → Automatic Fact Recall → Agent Answer 完整"
+        }
+      ]
+    },
+    "kept": 5,
+    "dropped": 0,
+    "droppedTopics": []
+  },
+  {
+    "session": "a0c885a9-9bf1-4834-a8c8-262378b2d8a7",
+    "project": "openviking",
+    "rule": "R2",
+    "question": "你是 Phase 5.9.2 的验证 subagent（独立工作区，只读生产）。环境：Windows，D:/OpenVikingData；隔离服务源码副本 D:/OpenVikingData/_wor",
+    "sessionEnd": 1795877251589,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F094"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 3,
+    "dropped": 2,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "mtime": 1795878722922.8274
+      }
+    ]
+  },
+  {
+    "session": "a0c885a9-9bf1-4834-a8c8-262378b2d8a7",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "你是 Phase 5.9.2 的验证 subagent（独立工作区，只读生产）。环境：Windows，D:/OpenVikingData；隔离服务源码副本 D:/OpenVikingData/_wor",
+    "sessionEnd": 1795877251589,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F140"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 3,
+    "dropped": 2,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "mtime": 1795878722922.8274
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  },
+  {
+    "session": "d23b72b4-074d-492d-91f6-ad50a2bab6e1",
+    "project": "openviking",
+    "rule": "R2",
+    "question": "你是 Phase 5.9 Deployment Manifest / Canary 准备 subagent（只读生产）。环境 Windows，D:/OpenVikingData。禁止修改生产记忆、生产",
+    "sessionEnd": 1795875449736,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F138"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 3,
+    "dropped": 2,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "mtime": 1795878722922.8274
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  },
+  {
+    "session": "session-082bf401-9f34-45bf-a0a2-d226e894de3c",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "目前 OpenViking 自定义话题记忆架构有哪些已知限制？",
+    "sessionEnd": 1795801257135,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F021"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 1,
+    "dropped": 4,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "mtime": 1795855088841.4414
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "mtime": 1795849579799.3093
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "mtime": 1795870753357.5493
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/usage-guide.md",
+        "mtime": 1795852481687.6833
+      }
+    ]
+  },
+  {
+    "session": "session-0b61c14b-d2db-45ac-8327-f6e6d69cf27f",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "captureToolMaxChars 默认值和上限是多少？",
+    "sessionEnd": 1795850595102,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F020"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 2,
+    "dropped": 3,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "mtime": 1795870753357.5493
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "mtime": 1795855088841.4414
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  },
+  {
+    "session": "session-3d5ba9b7-696d-47c6-a6a8-2ff7bcbe8e57",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "工具输出最多保留多少字符 captureToolMaxChars？",
+    "sessionEnd": 1795850551732,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F020"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 2,
+    "dropped": 3,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "mtime": 1795855088841.4414
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "mtime": 1795870753357.5493
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  },
+  {
+    "session": "session-76e2092c-3e82-4323-a6ab-c3d1895742c6",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "captureToolMaxChars 默认值和上限是多少？",
+    "sessionEnd": 1795850660693,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F020"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 2,
+    "dropped": 3,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "mtime": 1795870753357.5493
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "mtime": 1795855088841.4414
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  },
+  {
+    "session": "session-1f899a92-b727-4b8b-b9cf-ac4f4f0aa727",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "captureToolMaxChars 这个配置项限制什么？",
+    "sessionEnd": 1795872787914,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F020"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 4,
+    "dropped": 1,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  },
+  {
+    "session": "session-815f0701-d840-4b06-ac48-d0a22600ca13",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "captureToolMaxChars 默认值和上限是多少？",
+    "sessionEnd": 1795855951205,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F020"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 3,
+    "dropped": 2,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "mtime": 1795870753357.5493
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  },
+  {
+    "session": "session-0e24406b-cb8c-466b-90d8-b937717c99ab",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "captureToolMaxChars 默认值和上限是多少？",
+    "sessionEnd": 1795855897403,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F020"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 3,
+    "dropped": 2,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "mtime": 1795870753357.5493
+      },
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  },
+  {
+    "session": "session-d713651d-d8b1-4348-b720-204b66a0f55b",
+    "project": "openviking",
+    "rule": "R1",
+    "question": "captureToolMaxChars 的取值是什么？",
+    "sessionEnd": 1795871922361,
+    "original": {
+      "decision": "inject",
+      "facts": [
+        "F020"
+      ]
+    },
+    "timeFiltered": {
+      "decision": "abstain",
+      "facts": []
+    },
+    "kept": 4,
+    "dropped": 1,
+    "droppedTopics": [
+      {
+        "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "mtime": 1795878741280.645
+      }
+    ]
+  }
+]

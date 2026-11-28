@@ -1,0 +1,2954 @@
+[
+  {
+    "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+    "project": "openviking",
+    "rule": "R1",
+    "class": "human",
+    "step": 1,
+    "turn": 1,
+    "question": "只读检查 D:/OpenVikingData/venv/Lib/site-packages/openviking 及 openviking_cli。不要修改文件、发 LLM 请求、重启服务或写任何记忆。为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Sch",
+    "need": {
+      "kind": "knowledge",
+      "gap": {
+        "type": "parameter",
+        "description": "只读检查 D:/OpenVikingData/venv/Lib/site-packages/openviking 及 openviking_cli。不要修改文件、发 LLM 请求、重启服务或写任何记忆。为本机 Schema 层 topics",
+        "resolved": false
+      },
+      "entities": [
+        "OpenVikingData",
+        "venv",
+        "Lib",
+        "site-packages",
+        "openviking",
+        "openviking_cli",
+        "LLM",
+        "Schema",
+        "topics",
+        "ExtractLoop",
+        "MemoryUpdater",
+        "create",
+        "update",
+        "noop",
+        "session",
+        "auto",
+        "commit",
+        "Your",
+        "final",
+        "answer"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "只读检查 D:/OpenVikingData/venv/Lib/site-packages/openviking 及 openviking_cli。不要修改文件、发 LLM 请求、重启服务或写任何记忆。为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；怎样验证 create/update/noop/不同条件共存/未确认假设/多话题，避免生产记忆污染。查清配置 session auto commit 是否已开启、工具证据是否默认进入提取上下文（配置通过只输出脱敏必要字段，勿回显凭据）。返回源码入口、调用签名和推荐测试最小构造。\nYour final answer is delivered automatically if your parent is still online. Include the result and relevant evidence in that answer; the parent does not receive your full transcript, tool output, or reasoning. If your last action is a message to your parent, the completion notice omits your final answer; include the result and relevant evidence in that message.",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "attribute_gap_mismatch",
+          "statement": "用户告知 OpenViking 的启动脚本位于 `D:\\OpenVikingData` 目录下。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "用户新生成了一把 key：`oc_sk_98e7e3c75300_4GrrurtKxtzGiKCDbQCz4nbrLB-kEAt-`，用于远程 OpenCode 当前正在使用的模型。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "用户要求把 OpenViking 的 VLM 模型切换成远程 OpenCode 当前正在使用的模型。"
+        },
+        {
+          "id": "F004",
+          "reason": "attribute_gap_mismatch",
+          "statement": "用户要求清理 `D:\\OpenVikingData` 项目目录。"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "用户要求整理合并归档 `E:\\Project\\SparkLink\\Dev` 下的文档，只看重要文档、去掉重复冗余，大文档可分段分章节或做成数据手册。"
+        },
+        {
+          "id": "F006",
+          "reason": "entity_mismatch",
+          "statement": "用户要求把 OpenViking 的 trajectories 也归纳。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "用户要求创建 `dsh-memory-reflex` 目录并把开发文档放进去。"
+        },
+        {
+          "id": "F008",
+          "reason": "low_relevance",
+          "statement": "用户明确选择：保留 `/memories/topics` 独立路径，允许小幅扩展本机服务端 context assembler 让现有 DSH 自动 recall 包含 topics，不新建提取 agent；并要求至少默认 purpose=coding 检索 topics，同时兼容老客户端显式 quota 情况。"
+        }
+      ]
+    },
+    "candidates": 131,
+    "topCandidates": [
+      {
+        "id": "F002",
+        "r": 0.635,
+        "statement": "`ov` 不在 PATH，需先设变量 `$ov = \"D:/OpenVikingData/venv/Lib/site-packages/openviking/bin/ov.exe\"` 再调用。"
+      },
+      {
+        "id": "F004",
+        "r": 0.625,
+        "statement": "用户要求清理 `D:\\OpenVikingData` 项目目录。"
+      },
+      {
+        "id": "F001",
+        "r": 0.517,
+        "statement": "用户告知 OpenViking 的启动脚本位于 `D:\\OpenVikingData` 目录下。"
+      },
+      {
+        "id": "F006",
+        "r": 0.367,
+        "statement": "用户要求把 OpenViking 的 trajectories 也归纳。"
+      },
+      {
+        "id": "F019",
+        "r": 0.357,
+        "statement": "服务端 topics 召回兼容补丁仅修改 `D:/OpenVikingData/venv/Lib/site-packages/openviking/retrieve/context_assembler/params.py`；`topics` 成为独立桶，自动继承现有 targets、flat 分类、peer 排序和预算；coding：resources `3→2`，topics `1`；chat：entities `3→2`，topics `1`，总额均保持 `10`。"
+      },
+      {
+        "id": "F009",
+        "r": 0.352,
+        "statement": "不要直接改 `D:/OpenVikingData/viking/.../memories/topics/*.md` 文件；要改走 OpenViking 的 `ov write` 或后续 proposal 流程，否则会绕过版本/审计机制。"
+      },
+      {
+        "id": "F005",
+        "r": 0.333,
+        "statement": "运行环境：`D:/Python/python.exe -S`，手动 `sys.path.insert(0,'D:/OpenVikingData/venv/Lib/site-packages')`；为免 openai 首次并发 import 锁，串行预载 `openai.resources.chat.completions` 及 `embeddings`。"
+      },
+      {
+        "id": "F083",
+        "r": 0.33,
+        "statement": "补丁实施范围：独占可编辑 `venv/Lib/site-packages/openviking/retrieve/context_assembler/` 目录下必要源码、`scripts/test_topic_recall.py`、`_backup/topic-recall-*` 备份、`_work/topic-recall-tests/` 测试输出；禁止改其他文件、禁止重启、禁止生产记忆写入、禁止 DSH 插件改动；所有改过源码先备份。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F112",
+        "r": 0.756,
+        "statement": "工作区 `D:/OpenVikingData`，OpenViking 0.5.3 位于 `venv/Lib/site-packages/openviking`。"
+      },
+      {
+        "id": "F050",
+        "r": 0.652,
+        "statement": "启动脚本位于 `D:\\OpenVikingData` 目录下。"
+      },
+      {
+        "id": "F115",
+        "r": 0.636,
+        "statement": "2026-11-27 只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 原生记忆 Schema 实现，未改文件、未重启、未写记忆。"
+      },
+      {
+        "id": "F002",
+        "r": 0.635,
+        "statement": "`ov` 不在 PATH，需先设变量 `$ov = \"D:/OpenVikingData/venv/Lib/site-packages/openviking/bin/ov.exe\"` 再调用。"
+      },
+      {
+        "id": "F004",
+        "r": 0.625,
+        "statement": "用户要求清理 `D:\\OpenVikingData` 项目目录。"
+      },
+      {
+        "id": "F001",
+        "r": 0.517,
+        "statement": "用户告知 OpenViking 的启动脚本位于 `D:\\OpenVikingData` 目录下。"
+      }
+    ]
+  },
+  {
+    "session": "session-308b344e-d35d-4a2d-9959-bbc56862d310",
+    "project": "openviking",
+    "rule": "R1",
+    "class": "human",
+    "step": 1,
+    "turn": 1,
+    "question": "COM15 打不开怎么办？",
+    "need": {
+      "kind": "knowledge",
+      "gap": {
+        "type": "definition",
+        "description": "COM15 打不开怎么办？",
+        "resolved": false
+      },
+      "entities": [
+        "COM15",
+        "打不开怎么办"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "COM15 打不开怎么办？",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "low_relevance",
+          "statement": "2026-11-12 用户明确需求：要咨询的是 **DSH 里已有的某个会话**（不是网页、不是新子代理），且必须把咨询上下文保存在该原会话中；用户点名当前工作区有一个名为「咨询窗口」的 session 可用。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "2026-11-12 探测 `dsh headless --session-id <id>`：已知 id 输出 `\"type\":\"session\",\"sessionId\":\"session-d7a16363…\"`，随后 `\"phase\":\"turn_start\",\"turn\":2`，cwd 沿用会话记录；未知 id 返"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "2026-11-12 headless 端到端报 `MISSING_CREDENTIAL: llm-deepseek: no API key for provider route \"deepseek-official\"`；桌面端用的是 `deepseek-account-platform` 凭据（`.credentia"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "`dsh headless --help` 原文：`--session-id <id> adopt the persisted Session with this id; an unknown id is an error`，示例写明 `resume an existing Session`；行为是接管该会话已持久化历"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "会话文件位置：`C:\\Users\\LYM\\.dsh\\sessions\\<workspace-slug>\\session-<uuid>\\session.v4.jsonl.zstd`；`C:\\Users\\LYM\\.dsh\\storages\\session_projcache\\sessions\\<id>.json` 含 `t"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "headless 权限预设含 `read-only` / `workspace-write` / `danger-full-access`；咨询应使用 `--permission-mode read-only --approval-policy never`。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "在 DSH 中「咨询另一个 session」最接近的原语是子代理（`subagent_fork` 继承本会话上下文、`subagent` 独立上下文），但子代理不会写回目标已有会话；已有会话不能被 `send_message`（该工具只对子代理生效）。"
+        },
+        {
+          "id": "F008",
+          "reason": "low_relevance",
+          "statement": "满足「写回原会话」的可行路径是 `dsh headless --session-id <id> \"问题\"`；代价是问答永久追加进目标会话历史，且回答由 headless profile 生成，桌面 profile 的 MCP/插件（OpenViking、行情等）不一定可用。"
+        }
+      ]
+    },
+    "candidates": 364,
+    "topCandidates": [
+      {
+        "id": "F072",
+        "r": 0.3,
+        "statement": "用户 2026-11-13 指定咨询窗口改为 https://chatgpt.com/c/6af6c094-1560-83ed-a6af-29792137a7e7，并要求同步更新文档与记忆中的相关内容。"
+      },
+      {
+        "id": "F107",
+        "r": 0.3,
+        "statement": "源码入口与签名：`MemoryTypeRegistry(load_schemas: bool = True)`（memory_type_registry.py L41-L45）；`load_from_yaml(yaml_path: str, replace: bool = False) -> None`（同文件 L140-L155）；`SchemaModelGenerator(schemas, template_context=None)`（schema_model_generator.py L75-L80）；`c"
+      },
+      {
+        "id": "F151",
+        "r": 0.3,
+        "statement": "2026-11-28 补提交三笔失败归档共 540 条消息全部 `completed`，`running`/`pending` 队列为 0：`7f287448` archive_068（152 条，20:43 失败）拆 32+100+20 三块；`3ab8e989` archive_010（33 条，20:36）一块；`31613d54` archive_017（355 条，17:56）拆 149/102/100/55 四块。三笔失败原因均为额度耗尽的 key 导致 429。"
+      },
+      {
+        "id": "F153",
+        "r": 0.3,
+        "statement": "抽取确实执行并写入记忆：5 个 topic 文件被更新（`openviking/memory-consistency-observability.md` 54 KB、`openviking/context-notes.md`、`sparklink-eval/acceptance-audit-r4627a.md`、`sparklink-eval/rf-call-gate-hardening-and-retraction.md`、`6tisch-parallel-join/fmm1-batch-progress.md`"
+      },
+      {
+        "id": "F023",
+        "r": 0.3,
+        "statement": "最终审计快照 `audit-20261127T182601Z`：生产 Topic 文档 228、事实 6156、archive 392、completed 364、diff 368；topic add 195、topic update 258、other-type 1329、empty diff 82。"
+      },
+      {
+        "id": "F025",
+        "r": 0.3,
+        "statement": "验收问题 1 结论：453 次 topics 写入（195 add + 258 update）形成 228 个 Topic、6156 条事实；但 82 个 empty diff 与 20 failed / 9 pending 说明不能把每次 commit 等价为「产生新知识」。"
+      },
+      {
+        "id": "F017",
+        "r": 0.2,
+        "statement": "2026-11-12 带 agent preset 的会话无法用 CLI 接管：`@deepseek-ai/dsh-headless/lib/index.js` 的 `assertAdoptable` 硬判断 `if (preset !== void 0) throw new Error(... runs under agent preset \"${preset}\", which the one-shot runner does not compose)`，任何带 preset 的会话都拒绝（不只 `ptc`）；桌"
+      },
+      {
+        "id": "F012",
+        "r": 0.2,
+        "statement": "2026-11-12 用户提出「看看其他 provider，能不能选其他 provider 中的模型」以绕开 `DEEPSEEK_API_KEY` 缺失；已由 F015 给出 `opencode-go` 路线（见技术结论续），但未固化成 SKILL。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "session-7c29e3b2-ae50-48a5-95e8-353f66a5fa2d",
+    "project": "openviking",
+    "rule": "R1",
+    "class": "human",
+    "step": 1,
+    "turn": 1,
+    "question": "topics 记忆类型的职责边界是什么？",
+    "need": {
+      "kind": "knowledge",
+      "gap": {
+        "type": "definition",
+        "description": "topics 记忆类型的职责边界是什么？",
+        "resolved": false
+      },
+      "entities": [
+        "topics",
+        "的职责边界是什么"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "topics 记忆类型的职责边界是什么？",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "用户要求不要简单让所有 Memory Type 尽可能提取信息，而应规定每种记忆类型的知识边界（见 topic-memory-schema F051）。"
+        },
+        {
+          "id": "F002",
+          "reason": "attribute_gap_mismatch",
+          "statement": "用户建议在 `topics.yaml` 补充原则：Topics 是项目持久知识主存储；不因信息出现在其他类别而复制；回忆是既有知识不是新证据；既有事实仅在确有新信息时更新。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "用户要求同时调整 `events` 提取规则，只改 `topics.yaml` 无法阻止其他类型独立提取重复内容。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "Phase 4 在 `custom-memory/topics.yaml` 新增 CROSS-MEMORY-TYPE OWNERSHIP 段；`events.yaml` 新增反例（禁止“<project> 实验确认”“<topic> 参数验证”这类复述 topic 事实的事件，只有真正个人现实事件才是 event，回忆"
+        },
+        {
+          "id": "F005",
+          "reason": "attribute_gap_mismatch",
+          "statement": "Baseline V1（Phase 1–3 验收态、Phase 4 修改前）位于 `_baseline/baseline-v1-20261127/manifest.json`，SHA256：topics `e9d1b261…`、events `7b18f161…`、entities `09d7aaab…`、prefer"
+        },
+        {
+          "id": "F006",
+          "reason": "attribute_gap_mismatch",
+          "statement": "Baseline V2（Phase 4 验证通过态）位于 `_baseline/baseline-v2-phase4-20261127/manifest.json`，SHA256：topics `deb10361…`、events `0c570680…`、entities `6651c630…`、preferences"
+        },
+        {
+          "id": "F007",
+          "reason": "entity_mismatch",
+          "statement": "每个 baseline 目录含 5 个 yaml/README 副本、params.py、`manifest.json`（含 ov.conf 全文哈希与 memory 块快照）；恢复方式写入 `custom-memory/README.md`：覆盖 yaml → `verify_topic_deployment.py "
+        },
+        {
+          "id": "F008",
+          "reason": "low_relevance",
+          "statement": "Phase 4 实施后运行时平滑重启（实例 `7928cdc1…`），`--require-loaded` PASS，当前 schema SHA `deb10361…`。"
+        }
+      ]
+    },
+    "candidates": 511,
+    "topCandidates": [
+      {
+        "id": "F001",
+        "r": 0.529,
+        "statement": "用户要求不要简单让所有 Memory Type 尽可能提取信息，而应规定每种记忆类型的知识边界（见 topic-memory-schema F051）。"
+      },
+      {
+        "id": "F051",
+        "r": 0.529,
+        "statement": "用户规定各记忆类型知识边界：topics 存长期事实/技术知识/设计决策/研究进展，不存单纯对话过程；events 存有时间意义的独立事件，不存已归入 Topic 的一般技术事实；preferences 存用户稳定行为与工作偏好，不存项目技术参数；entities 存实体身份/属性/关系，不存完整技术研究过程；experiences 存可跨任务复用的解决问题经验，不存特定项目普通事实；profile 存用户长期基本信息，不存项目知识。"
+      },
+      {
+        "id": "F004",
+        "r": 0.471,
+        "statement": "Phase 4 在 `custom-memory/topics.yaml` 新增 CROSS-MEMORY-TYPE OWNERSHIP 段；`events.yaml` 新增反例（禁止“<project> 实验确认”“<topic> 参数验证”这类复述 topic 事实的事件，只有真正个人现实事件才是 event，回忆不单独产生事件）；`entities.yaml`、`preferences.yaml` 各加职责边界句。"
+      },
+      {
+        "id": "F052",
+        "r": 0.471,
+        "statement": "用户要求除改 topics.yaml 外同时调整 events 提取规则，因为只改 topics.yaml 无法阻止其他记忆类型独立提取重复内容。"
+      },
+      {
+        "id": "F015",
+        "r": 0.412,
+        "statement": "用户提出 Phase 5 双循环架构：Fast Memory Loop（Baseline V2 自动捕获→事实提取→Topic 更新→自动召回）保持不变；Slow Loop（Consolidation Worker）读取 `memory_diff.json` 增量变更及相关历史记忆，做事实重复/知识冲突/话题边界/跨类型冗余/事实遗漏/记忆结构质量检测，输出 Consolidation Proposal，仅 Report Only，不修改、不删除、不移动生产记忆。"
+      },
+      {
+        "id": "F024",
+        "r": 0.412,
+        "statement": "用户认为 OpenViking 默认多类型记忆体系未必适合其科研/代码开发/硬件逆向/长期项目用途，倾向精简为 Topic-first Memory：保留 topics（核心）、profile（严格限制）、preferences（严格限制）；禁用 entities、events、cases、trajectories、experiences 自动提取；tools、skills 保持关闭；identity、soul 保留静态文件不参与一般事实提取；并进一步倾向 Topic-only Memory（仅 topics 自动"
+      },
+      {
+        "id": "F026",
+        "r": 0.412,
+        "statement": "用户主张把事件、经验、实体从独立记忆类型降级为 Topic 内部知识属性（如 Verified Facts、Technical Configuration、Entities and Components、Experiment Results、Design Decisions、Failed Approaches、Reusable Experiences、Historical Milestones、Open Questions、Superseded Conclusions 等分节），信息仍保存但不分散到多个目录。"
+      },
+      {
+        "id": "F027",
+        "r": 0.412,
+        "statement": "用户核对官方文档后给出两种关闭其他类型的原生方式：方案 A（推荐）用户级 `memory_policy.memory_types`，服务端 `ov.conf` 的 `server.user_config_defaults.memory_policy.memory_types` 或 `PATCH /api/v1/admin/accounts/{account_id}/users/admin/settings` 设 `[\"topics\"]`（或含 profile/preferences），无显式 Session Pol"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F051",
+        "r": 0.529,
+        "statement": "用户规定各记忆类型知识边界：topics 存长期事实/技术知识/设计决策/研究进展，不存单纯对话过程；events 存有时间意义的独立事件，不存已归入 Topic 的一般技术事实；preferences 存用户稳定行为与工作偏好，不存项目技术参数；entities 存实体身份/属性/关系，不存完整技术研究过程；experiences 存可跨任务复用的解决问题经验，不存特定项目普通事实；profile 存用户长期基本信息，不存项目知识。"
+      },
+      {
+        "id": "F004",
+        "r": 0.471,
+        "statement": "Phase 4 在 `custom-memory/topics.yaml` 新增 CROSS-MEMORY-TYPE OWNERSHIP 段；`events.yaml` 新增反例（禁止“<project> 实验确认”“<topic> 参数验证”这类复述 topic 事实的事件，只有真正个人现实事件才是 event，回忆不单独产生事件）；`entities.yaml`、`preferences.yaml` 各加职责边界句。"
+      },
+      {
+        "id": "F052",
+        "r": 0.471,
+        "statement": "用户要求除改 topics.yaml 外同时调整 events 提取规则，因为只改 topics.yaml 无法阻止其他记忆类型独立提取重复内容。"
+      },
+      {
+        "id": "F075",
+        "r": 0.412,
+        "statement": "新增 `topics` 类型并收窄 entities/events 模板提取范围，避免技术知识重复落盘；已有记忆不批量迁移或删除。"
+      },
+      {
+        "id": "F024",
+        "r": 0.412,
+        "statement": "用户认为 OpenViking 默认多类型记忆体系未必适合其科研/代码开发/硬件逆向/长期项目用途，倾向精简为 Topic-first Memory：保留 topics（核心）、profile（严格限制）、preferences（严格限制）；禁用 entities、events、cases、trajectories、experiences 自动提取；tools、skills 保持关闭；identity、soul 保留静态文件不参与一般事实提取；并进一步倾向 Topic-only Memory（仅 topics 自动"
+      },
+      {
+        "id": "F027",
+        "r": 0.412,
+        "statement": "用户核对官方文档后给出两种关闭其他类型的原生方式：方案 A（推荐）用户级 `memory_policy.memory_types`，服务端 `ov.conf` 的 `server.user_config_defaults.memory_policy.memory_types` 或 `PATCH /api/v1/admin/accounts/{account_id}/users/admin/settings` 设 `[\"topics\"]`（或含 profile/preferences），无显式 Session Pol"
+      }
+    ]
+  },
+  {
+    "session": "session-e2d70e1e-6b98-4179-8103-d8a32dba6512",
+    "project": "openviking",
+    "rule": "R1",
+    "class": "human",
+    "step": 1,
+    "turn": 1,
+    "question": "COM15 打不开怎么办？",
+    "need": {
+      "kind": "knowledge",
+      "gap": {
+        "type": "definition",
+        "description": "COM15 打不开怎么办？",
+        "resolved": false
+      },
+      "entities": [
+        "COM15",
+        "打不开怎么办"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "COM15 打不开怎么办？",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "low_relevance",
+          "statement": "2026-11-12 用户明确需求：要咨询的是 **DSH 里已有的某个会话**（不是网页、不是新子代理），且必须把咨询上下文保存在该原会话中；用户点名当前工作区有一个名为「咨询窗口」的 session 可用。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "2026-11-12 探测 `dsh headless --session-id <id>`：已知 id 输出 `\"type\":\"session\",\"sessionId\":\"session-d7a16363…\"`，随后 `\"phase\":\"turn_start\",\"turn\":2`，cwd 沿用会话记录；未知 id 返"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "2026-11-12 headless 端到端报 `MISSING_CREDENTIAL: llm-deepseek: no API key for provider route \"deepseek-official\"`；桌面端用的是 `deepseek-account-platform` 凭据（`.credentia"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "`dsh headless --help` 原文：`--session-id <id> adopt the persisted Session with this id; an unknown id is an error`，示例写明 `resume an existing Session`；行为是接管该会话已持久化历"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "会话文件位置：`C:\\Users\\LYM\\.dsh\\sessions\\<workspace-slug>\\session-<uuid>\\session.v4.jsonl.zstd`；`C:\\Users\\LYM\\.dsh\\storages\\session_projcache\\sessions\\<id>.json` 含 `t"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "headless 权限预设含 `read-only` / `workspace-write` / `danger-full-access`；咨询应使用 `--permission-mode read-only --approval-policy never`。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "在 DSH 中「咨询另一个 session」最接近的原语是子代理（`subagent_fork` 继承本会话上下文、`subagent` 独立上下文），但子代理不会写回目标已有会话；已有会话不能被 `send_message`（该工具只对子代理生效）。"
+        },
+        {
+          "id": "F008",
+          "reason": "low_relevance",
+          "statement": "满足「写回原会话」的可行路径是 `dsh headless --session-id <id> \"问题\"`；代价是问答永久追加进目标会话历史，且回答由 headless profile 生成，桌面 profile 的 MCP/插件（OpenViking、行情等）不一定可用。"
+        }
+      ]
+    },
+    "candidates": 364,
+    "topCandidates": [
+      {
+        "id": "F072",
+        "r": 0.3,
+        "statement": "用户 2026-11-13 指定咨询窗口改为 https://chatgpt.com/c/6af6c094-1560-83ed-a6af-29792137a7e7，并要求同步更新文档与记忆中的相关内容。"
+      },
+      {
+        "id": "F107",
+        "r": 0.3,
+        "statement": "源码入口与签名：`MemoryTypeRegistry(load_schemas: bool = True)`（memory_type_registry.py L41-L45）；`load_from_yaml(yaml_path: str, replace: bool = False) -> None`（同文件 L140-L155）；`SchemaModelGenerator(schemas, template_context=None)`（schema_model_generator.py L75-L80）；`c"
+      },
+      {
+        "id": "F151",
+        "r": 0.3,
+        "statement": "2026-11-28 补提交三笔失败归档共 540 条消息全部 `completed`，`running`/`pending` 队列为 0：`7f287448` archive_068（152 条，20:43 失败）拆 32+100+20 三块；`3ab8e989` archive_010（33 条，20:36）一块；`31613d54` archive_017（355 条，17:56）拆 149/102/100/55 四块。三笔失败原因均为额度耗尽的 key 导致 429。"
+      },
+      {
+        "id": "F153",
+        "r": 0.3,
+        "statement": "抽取确实执行并写入记忆：5 个 topic 文件被更新（`openviking/memory-consistency-observability.md` 54 KB、`openviking/context-notes.md`、`sparklink-eval/acceptance-audit-r4627a.md`、`sparklink-eval/rf-call-gate-hardening-and-retraction.md`、`6tisch-parallel-join/fmm1-batch-progress.md`"
+      },
+      {
+        "id": "F023",
+        "r": 0.3,
+        "statement": "最终审计快照 `audit-20261127T182601Z`：生产 Topic 文档 228、事实 6156、archive 392、completed 364、diff 368；topic add 195、topic update 258、other-type 1329、empty diff 82。"
+      },
+      {
+        "id": "F025",
+        "r": 0.3,
+        "statement": "验收问题 1 结论：453 次 topics 写入（195 add + 258 update）形成 228 个 Topic、6156 条事实；但 82 个 empty diff 与 20 failed / 9 pending 说明不能把每次 commit 等价为「产生新知识」。"
+      },
+      {
+        "id": "F017",
+        "r": 0.2,
+        "statement": "2026-11-12 带 agent preset 的会话无法用 CLI 接管：`@deepseek-ai/dsh-headless/lib/index.js` 的 `assertAdoptable` 硬判断 `if (preset !== void 0) throw new Error(... runs under agent preset \"${preset}\", which the one-shot runner does not compose)`，任何带 preset 的会话都拒绝（不只 `ptc`）；桌"
+      },
+      {
+        "id": "F012",
+        "r": 0.2,
+        "statement": "2026-11-12 用户提出「看看其他 provider，能不能选其他 provider 中的模型」以绕开 `DEEPSEEK_API_KEY` 缺失；已由 F015 给出 `opencode-go` 路线（见技术结论续），但未固化成 SKILL。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "session-6aa0e493-a227-4ee9-91d3-4fc6a6762c6b",
+    "project": "openviking",
+    "rule": "R1",
+    "class": "human",
+    "step": 1,
+    "turn": 1,
+    "question": "recall 的 topK 应设为多少？",
+    "need": {
+      "kind": "knowledge",
+      "gap": {
+        "type": "parameter",
+        "description": "recall 的 topK 应设为多少？",
+        "resolved": false
+      },
+      "entities": [
+        "recall",
+        "topK",
+        "应设为多少"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "recall 的 topK 应设为多少？",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "low_relevance",
+          "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "重启后实测 Ollama 实参：`-c 32768 -np 2`（每槽 16384，共 2 槽）。"
+        },
+        {
+          "id": "F008",
+          "reason": "low_relevance",
+          "statement": "常驻模型：`qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB，两个都在，不再互相踢。"
+        }
+      ]
+    },
+    "candidates": 371,
+    "topCandidates": [
+      {
+        "id": "F088",
+        "r": 0.467,
+        "statement": "隔离脚本 `D:/OpenVikingData/scripts/test_topic_recall.py` 执行真实 gather/pipeline，fake search/FS，无 embedding/LLM/生产数据调用。"
+      },
+      {
+        "id": "F089",
+        "r": 0.467,
+        "statement": "运行命令：`D:/Python/python.exe -S -B D:/OpenVikingData/scripts/test_topic_recall.py`（脚本遵循 `-S` 插入 venv site-packages）。"
+      },
+      {
+        "id": "F091",
+        "r": 0.467,
+        "statement": "原始备份 `_backup/topic-recall-20261127-1738/params.py`；精确 diff `_work/topic-recall-tests/params.diff`；行为与局限说明 `_work/topic-recall-tests/README.md`；测试日志 `unittest.log`、结构化证据 `results.json`。"
+      },
+      {
+        "id": "F096",
+        "r": 0.467,
+        "statement": "补丁原件备份 `_backup/topic-recall-20261127-1738/params.py`，升级/重装可能覆盖该补丁。"
+      },
+      {
+        "id": "F111",
+        "r": 0.467,
+        "statement": "2026-11-27 用户决定保留 `/memories/topics` 独立路径，通过小幅扩展本机服务端 context assembler 让现有 DSH 自动 recall 包含 topics，不新建提取 agent。"
+      },
+      {
+        "id": "F113",
+        "r": 0.467,
+        "statement": "可编辑范围仅限：`venv/Lib/site-packages/openviking/retrieve/context_assembler/` 下必要源码、`scripts/test_topic_recall.py`、`_backup/topic-recall-*` 备份、`_work/topic-recall-tests/` 测试输出。"
+      },
+      {
+        "id": "F032",
+        "r": 0.467,
+        "statement": "12 项验收清单结果：doctor 可运行（plugin 0.5.42，baseUrl 1934，auto-recall/capture 均开）；ovcli 解析正确（credentialSource=ovcli，account=default/user=admin）；custom-memory 可读（5 个直接 yaml，无子目录、无 `topics.yaml.txt`）。"
+      },
+      {
+        "id": "F056",
+        "r": 0.467,
+        "statement": "用户阶段路线：Phase 1 Dynamic Topic Memory、Phase 2 Automatic Fact Extraction、Phase 3 Automatic Topic Recall 已完成验收；Phase 4 Memory Type Ownership 建议现在实施；Phase 5 Incremental Memory Consolidation 下一阶段；Phase 6 Self-Organizing Topic Structure 长期目标。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": true,
+      "gateReason": null,
+      "covered": [
+        {
+          "id": "F010",
+          "method": "declared",
+          "confidence": 0.9,
+          "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPerTurn=6000）、memoryGain（enabled、threshold"
+        }
+      ]
+    },
+    "related": [
+      {
+        "id": "F130",
+        "r": 0.533,
+        "statement": "用户要求先比较四种 Fact-level Recall 方案而非直接建新向量库：直接读取 Top-K Topic 全文（低，对照基线）、按章节匹配正文片段（低，批准测试）、基于 Fact Registry 检索事实（中，优先实现）、每个 Fact 独立向量索引（高，暂不实施）。"
+      },
+      {
+        "id": "F010",
+        "r": 0.533,
+        "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPe"
+      },
+      {
+        "id": "F107",
+        "r": 0.533,
+        "statement": "用户给出完整配置体系（observation、cognition、activation{decay 0.85, propagationWeight 0.3, maxPropagationDepth 2, maxActivatedTopics 20}、retrieval{initialTopK 8, maxCandidateFacts 200, maxIterations 3, maxTransportTokens 12000, scoreThreshold 0.3, timeoutMs 3000}、selectio"
+      },
+      {
+        "id": "F008",
+        "r": 0.467,
+        "statement": "用户明确选择：保留 `/memories/topics` 独立路径，允许小幅扩展本机服务端 context assembler 让现有 DSH 自动 recall 包含 topics，不新建提取 agent；并要求至少默认 purpose=coding 检索 topics，同时兼容老客户端显式 quota 情况。"
+      },
+      {
+        "id": "F044",
+        "r": 0.467,
+        "statement": "召回兼容补丁隔离脚本 `D:/OpenVikingData/scripts/test_topic_recall.py` 本代理最终 18/18 PASS、exit 0，含 500 组守恒/幂等检查、预算扫描、peer targets、SearchRequest 接受 topics；audit violations 为零；未重启、未改 DSH、未写生产记忆。"
+      },
+      {
+        "id": "F045",
+        "r": 0.467,
+        "statement": "补丁审查材料：原始备份 `D:/OpenVikingData/_backup/topic-recall-20261127-1738/params.py`、精确 diff `D:/OpenVikingData/_work/topic-recall-tests/params.diff`、行为与局限说明 `D:/OpenVikingData/_work/topic-recall-tests/README.md`、测试日志 `unittest.log`、结构化证据 `results.json`。"
+      }
+    ]
+  },
+  {
+    "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+    "project": "openviking",
+    "rule": "R2",
+    "class": "human",
+    "step": 1,
+    "turn": 1,
+    "question": "只读检查 D:/OpenVikingData/venv/Lib/site-packages/openviking 及 openviking_cli。不要修改文件、发 LLM 请求、重启服务或写任何记忆。为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Sch",
+    "need": {
+      "kind": "constraint",
+      "gap": {
+        "type": "condition",
+        "description": "只读检查 D:/OpenVikingData/venv/Lib/site-packages/openviking 及 openviking_cli。不要修改文件、发 LLM 请求、重启服务或写任何记忆。为本机 Schema 层 topics",
+        "resolved": false
+      },
+      "entities": [
+        "OpenVikingData",
+        "venv",
+        "Lib",
+        "site-packages",
+        "openviking",
+        "openviking_cli",
+        "LLM",
+        "Schema",
+        "topics",
+        "ExtractLoop",
+        "MemoryUpdater",
+        "create",
+        "update",
+        "noop",
+        "session",
+        "auto",
+        "commit",
+        "Your",
+        "final",
+        "answer"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "只读检查 D:/OpenVikingData/venv/Lib/site-packages/openviking 及 openviking_cli。不要修改文件、发 LLM 请求、重启服务或写任何记忆。为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；怎样验证 create/update/noop/不同条件共存/未确认假设/多话题，避免生产记忆污染。查清配置 session auto commit 是否已开启、工具证据是否默认进入提取上下文（配置通过只输出脱敏必要字段，勿回显凭据）。返回源码入口、调用签名和推荐测试最小构造。\nYour final answer is delivered automatically if your parent is still online. Include the result and relevant evidence in that answer; the parent does not receive your full transcript, tool output, or reasoning. If your last action is a message to your parent, the completion notice omits your final answer; include the result and relevant evidence in that message.",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "low_relevance",
+          "statement": "离线结果 `offline-r3/summary.md`：9/9 用例、63/63 断言、16 个 oracle 检查、3 个原生 PatchOp 检查全部通过。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "真实 LLM 结果 `live-r2/summary.md`：严格 0/9 用例、54/63 断言通过；唯一重复失败是用户报告被放入“已验证事实”，首例还明确标成“已验证”。"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "修正证据分级规则后严格真实模型测试 9/9 通过，标题与行内标签均未再把用户报告升格为“已验证”。"
+        },
+        {
+          "id": "F011",
+          "reason": "low_relevance",
+          "statement": "最终结果：离线 9/9 场景、72/72 断言；真实 VLM（deepseek-v4.1-flash，JSON）同 Schema 连跑两次，各 9/9、72/72；覆盖多项目动态建题、重复 NOOP、别名复用、纠错保留、不同条件共存、assistant 假设不升格、示例不落事实、技术排他归属、独立关联子题。"
+        },
+        {
+          "id": "F012",
+          "reason": "low_relevance",
+          "statement": "稳定通过的修法：移除新文档的 Verified Facts 分节选项、加入中文证据范式（用户“实测/验证通过”仍记为“用户报告，未独立核验”）；历史失败与修正记录保留在 `_work/topic-memory-tests/`，未覆盖。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "脚本路径 `D:/OpenVikingData/scripts/test_topic_memory.py`（已交付并冻结），结果目录 `D:/OpenVikingData/_work/topic-memory-tests/`，交付说明 `FINAL-RESULT.md` 记录证据、hash、隔离边界与全部 job。"
+        },
+        {
+          "id": "F005",
+          "reason": "entity_mismatch",
+          "statement": "运行环境：`D:/Python/python.exe -S`，手动 `sys.path.insert(0,'D:/OpenVikingData/venv/Lib/site-packages')`；为免 openai 首次并发 import 锁，串行预载 `openai.resources.chat.completion"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "真实 LLM 断言允许中文自然语言变体；敏感日志不打印；结果写明模拟 FS 覆盖，没有实际生产 Session Commit / semantic queue。"
+        }
+      ]
+    },
+    "candidates": 131,
+    "topCandidates": [
+      {
+        "id": "F002",
+        "r": 0.635,
+        "statement": "`ov` 不在 PATH，需先设变量 `$ov = \"D:/OpenVikingData/venv/Lib/site-packages/openviking/bin/ov.exe\"` 再调用。"
+      },
+      {
+        "id": "F004",
+        "r": 0.625,
+        "statement": "用户要求清理 `D:\\OpenVikingData` 项目目录。"
+      },
+      {
+        "id": "F001",
+        "r": 0.517,
+        "statement": "用户告知 OpenViking 的启动脚本位于 `D:\\OpenVikingData` 目录下。"
+      },
+      {
+        "id": "F006",
+        "r": 0.367,
+        "statement": "用户要求把 OpenViking 的 trajectories 也归纳。"
+      },
+      {
+        "id": "F019",
+        "r": 0.357,
+        "statement": "服务端 topics 召回兼容补丁仅修改 `D:/OpenVikingData/venv/Lib/site-packages/openviking/retrieve/context_assembler/params.py`；`topics` 成为独立桶，自动继承现有 targets、flat 分类、peer 排序和预算；coding：resources `3→2`，topics `1`；chat：entities `3→2`，topics `1`，总额均保持 `10`。"
+      },
+      {
+        "id": "F009",
+        "r": 0.352,
+        "statement": "不要直接改 `D:/OpenVikingData/viking/.../memories/topics/*.md` 文件；要改走 OpenViking 的 `ov write` 或后续 proposal 流程，否则会绕过版本/审计机制。"
+      },
+      {
+        "id": "F005",
+        "r": 0.333,
+        "statement": "运行环境：`D:/Python/python.exe -S`，手动 `sys.path.insert(0,'D:/OpenVikingData/venv/Lib/site-packages')`；为免 openai 首次并发 import 锁，串行预载 `openai.resources.chat.completions` 及 `embeddings`。"
+      },
+      {
+        "id": "F083",
+        "r": 0.33,
+        "statement": "补丁实施范围：独占可编辑 `venv/Lib/site-packages/openviking/retrieve/context_assembler/` 目录下必要源码、`scripts/test_topic_recall.py`、`_backup/topic-recall-*` 备份、`_work/topic-recall-tests/` 测试输出；禁止改其他文件、禁止重启、禁止生产记忆写入、禁止 DSH 插件改动；所有改过源码先备份。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F112",
+        "r": 0.756,
+        "statement": "工作区 `D:/OpenVikingData`，OpenViking 0.5.3 位于 `venv/Lib/site-packages/openviking`。"
+      },
+      {
+        "id": "F050",
+        "r": 0.652,
+        "statement": "启动脚本位于 `D:\\OpenVikingData` 目录下。"
+      },
+      {
+        "id": "F115",
+        "r": 0.636,
+        "statement": "2026-11-27 只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 原生记忆 Schema 实现，未改文件、未重启、未写记忆。"
+      },
+      {
+        "id": "F002",
+        "r": 0.635,
+        "statement": "`ov` 不在 PATH，需先设变量 `$ov = \"D:/OpenVikingData/venv/Lib/site-packages/openviking/bin/ov.exe\"` 再调用。"
+      },
+      {
+        "id": "F004",
+        "r": 0.625,
+        "statement": "用户要求清理 `D:\\OpenVikingData` 项目目录。"
+      },
+      {
+        "id": "F001",
+        "r": 0.517,
+        "statement": "用户告知 OpenViking 的启动脚本位于 `D:\\OpenVikingData` 目录下。"
+      }
+    ]
+  },
+  {
+    "session": "98cb1003-bc55-430e-be0e-e5bde35d7c25",
+    "project": "openviking",
+    "rule": "R2",
+    "class": "human",
+    "step": 1,
+    "turn": 1,
+    "question": "只回复三个字符：OK。不要调用任何工具，不要读写文件。 Your final answer is delivered automatically if your parent is still online. Include the result and relevant evidence in that answer",
+    "need": {
+      "kind": "constraint",
+      "gap": {
+        "type": "condition",
+        "description": "只回复三个字符：OK。不要调用任何工具，不要读写文件。 Your final answer is delivered automatically if your parent is still online. Include the res",
+        "resolved": false
+      },
+      "entities": [
+        "Your",
+        "final",
+        "answer",
+        "delivered",
+        "automatically",
+        "your",
+        "parent",
+        "still",
+        "online.",
+        "Include",
+        "the",
+        "result",
+        "and",
+        "relevant",
+        "evidence",
+        "that",
+        "does",
+        "not",
+        "receive",
+        "full"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "只回复三个字符：OK。不要调用任何工具，不要读写文件。\nYour final answer is delivered automatically if your parent is still online. Include the result and relevant evidence in that answer; the parent does not receive your full transcript, tool output, or reasoning. If your last action is a message to your parent, the completion notice omits your final answer; include the result and relevant evidence in that message.",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "low_relevance",
+          "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "重启后实测 Ollama 实参：`-c 32768 -np 2`（每槽 16384，共 2 槽）。"
+        },
+        {
+          "id": "F008",
+          "reason": "low_relevance",
+          "statement": "常驻模型：`qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB，两个都在，不再互相踢。"
+        }
+      ]
+    },
+    "candidates": 385,
+    "topCandidates": [
+      {
+        "id": "F069",
+        "r": 0.625,
+        "statement": "ChatGPT 咨询流程（本项目每轮固定流程，含发与收；2026-10-29 用户定稿；2026-11-09 补充 Cloudflare 人机校验处理）：每轮结束前必须完成一次往返，拿到建议后才开下一轮。每次新开 bsk session 打开会话 `https://chatgpt.com/c/6ae19dd8-55e8-83e9-b039-9f1770b583b9`（页面异常先 reload；daemon 挂了后台跑 `bsk daemon start --foreground`）。定位顺序：`#root > di"
+      },
+      {
+        "id": "F107",
+        "r": 0.583,
+        "statement": "源码入口与签名：`MemoryTypeRegistry(load_schemas: bool = True)`（memory_type_registry.py L41-L45）；`load_from_yaml(yaml_path: str, replace: bool = False) -> None`（同文件 L140-L155）；`SchemaModelGenerator(schemas, template_context=None)`（schema_model_generator.py L75-L80）；`c"
+      },
+      {
+        "id": "F108",
+        "r": 0.583,
+        "statement": "推荐最小隔离构造：独立 Python 子进程 + 内存 FS，不启动完整服务；`MemoryTypeRegistry(load_schemas=False)` 后 `load_from_yaml(topics_yaml)`；排他路由测试再载入 entities/events/preferences 实际 Schema；构造 `RequestContext(user=UserIdentifier(\"topic_test\",\"topic_test\"), role=Role.USER)` 与合成 `Message`（Te"
+      },
+      {
+        "id": "F109",
+        "r": 0.542,
+        "statement": "必须配置的替身与防护：内存 FS 的 `read_file`（不存在抛 NotFoundError）、`write_file`（写字典并记录调用）、`ls`（返回直接子项 `{\"name\":...}`）、`rm(uri, recursive=False)`，所有方法校验 URI 只在 `viking://user/topic_test/memories/` 下；预取搜索覆盖 `provider.search_files` 只返回合成 fixture URI，不调用真实 `VikingFS.search`，保留真实 "
+      },
+      {
+        "id": "F153",
+        "r": 0.49,
+        "statement": "抽取确实执行并写入记忆：5 个 topic 文件被更新（`openviking/memory-consistency-observability.md` 54 KB、`openviking/context-notes.md`、`sparklink-eval/acceptance-audit-r4627a.md`、`sparklink-eval/rf-call-gate-hardening-and-retraction.md`、`6tisch-parallel-join/fmm1-batch-progress.md`"
+      },
+      {
+        "id": "F049",
+        "r": 0.448,
+        "statement": "`ov compile` 不是本地跑，它要一个外部 Compile 任务 API：`~/.openviking/ov.conf` 无 `compile_api` 段，`compile_api.base_url` 默认空 → 返回 `UNAVAILABLE: Compile api unavailable: compile_api.base_url is not configured`；`GET /api/v1/compile/capabilities` 返回 `{\"configured\":false,\"can_cr"
+      },
+      {
+        "id": "F149",
+        "r": 0.427,
+        "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort="
+      },
+      {
+        "id": "F002",
+        "r": 0.408,
+        "statement": "Validation A 中 10 条 `recallExcludeUris` 已生效；旧类别当时仍在库里但未被自动召回。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "session-ffd2b4d0-dfbc-48e0-8013-22d5c6cdd1d7",
+    "project": "openviking",
+    "rule": "R2",
+    "class": "human",
+    "step": 1,
+    "turn": 1,
+    "question": "必须按 topics 记忆类型职责边界处理，具体是什么？",
+    "need": {
+      "kind": "constraint",
+      "gap": {
+        "type": "condition",
+        "description": "必须按 topics 记忆类型职责边界处理，具体是什么？",
+        "resolved": false
+      },
+      "entities": [
+        "topics",
+        "必须按",
+        "类型职责边界处理",
+        "具体是什么"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "必须按 topics 记忆类型职责边界处理，具体是什么？",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "用户要求不要简单让所有 Memory Type 尽可能提取信息，而应规定每种记忆类型的知识边界（见 topic-memory-schema F051）。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "用户建议在 `topics.yaml` 补充原则：Topics 是项目持久知识主存储；不因信息出现在其他类别而复制；回忆是既有知识不是新证据；既有事实仅在确有新信息时更新。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "用户要求同时调整 `events` 提取规则，只改 `topics.yaml` 无法阻止其他类型独立提取重复内容。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "Phase 4 在 `custom-memory/topics.yaml` 新增 CROSS-MEMORY-TYPE OWNERSHIP 段；`events.yaml` 新增反例（禁止“<project> 实验确认”“<topic> 参数验证”这类复述 topic 事实的事件，只有真正个人现实事件才是 event，回忆"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "Baseline V1（Phase 1–3 验收态、Phase 4 修改前）位于 `_baseline/baseline-v1-20261127/manifest.json`，SHA256：topics `e9d1b261…`、events `7b18f161…`、entities `09d7aaab…`、prefer"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "Baseline V2（Phase 4 验证通过态）位于 `_baseline/baseline-v2-phase4-20261127/manifest.json`，SHA256：topics `deb10361…`、events `0c570680…`、entities `6651c630…`、preferences"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "每个 baseline 目录含 5 个 yaml/README 副本、params.py、`manifest.json`（含 ov.conf 全文哈希与 memory 块快照）；恢复方式写入 `custom-memory/README.md`：覆盖 yaml → `verify_topic_deployment.py "
+        },
+        {
+          "id": "F008",
+          "reason": "low_relevance",
+          "statement": "Phase 4 实施后运行时平滑重启（实例 `7928cdc1…`），`--require-loaded` PASS，当前 schema SHA `deb10361…`。"
+        }
+      ]
+    },
+    "candidates": 370,
+    "topCandidates": [
+      {
+        "id": "F051",
+        "r": 0.391,
+        "statement": "用户规定各记忆类型知识边界：topics 存长期事实/技术知识/设计决策/研究进展，不存单纯对话过程；events 存有时间意义的独立事件，不存已归入 Topic 的一般技术事实；preferences 存用户稳定行为与工作偏好，不存项目技术参数；entities 存实体身份/属性/关系，不存完整技术研究过程；experiences 存可跨任务复用的解决问题经验，不存特定项目普通事实；profile 存用户长期基本信息，不存项目知识。"
+      },
+      {
+        "id": "F001",
+        "r": 0.348,
+        "statement": "用户要求不要简单让所有 Memory Type 尽可能提取信息，而应规定每种记忆类型的知识边界（见 topic-memory-schema F051）。"
+      },
+      {
+        "id": "F004",
+        "r": 0.348,
+        "statement": "Phase 4 在 `custom-memory/topics.yaml` 新增 CROSS-MEMORY-TYPE OWNERSHIP 段；`events.yaml` 新增反例（禁止“<project> 实验确认”“<topic> 参数验证”这类复述 topic 事实的事件，只有真正个人现实事件才是 event，回忆不单独产生事件）；`entities.yaml`、`preferences.yaml` 各加职责边界句。"
+      },
+      {
+        "id": "F052",
+        "r": 0.348,
+        "statement": "用户要求除改 topics.yaml 外同时调整 events 提取规则，因为只改 topics.yaml 无法阻止其他记忆类型独立提取重复内容。"
+      },
+      {
+        "id": "F015",
+        "r": 0.304,
+        "statement": "用户提出 Phase 5 双循环架构：Fast Memory Loop（Baseline V2 自动捕获→事实提取→Topic 更新→自动召回）保持不变；Slow Loop（Consolidation Worker）读取 `memory_diff.json` 增量变更及相关历史记忆，做事实重复/知识冲突/话题边界/跨类型冗余/事实遗漏/记忆结构质量检测，输出 Consolidation Proposal，仅 Report Only，不修改、不删除、不移动生产记忆。"
+      },
+      {
+        "id": "F021",
+        "r": 0.304,
+        "statement": "用户给出 Phase 5 验收清单 13 项（完全重复事实、不同措辞语义重复、不同实验条件相似事实、新旧知识冲突、事实更新时意外丢失、跨类型冗余、重复 Topic、过于宽泛 Topic、无价值占位内容、正常记忆无需修改、重复执行幂等性、Checkpoint 中断恢复、生产记忆零修改），要求每场景多次执行而非单点测试；初期质量目标：重复事实检测 Precision ≥95%、Recall ≥90%、不同条件事实误合并率 0%、维护建议证据可追溯率 100%、重复 Commit 处理次数 0、生产记忆修改次数 0（建议"
+      },
+      {
+        "id": "F023",
+        "r": 0.304,
+        "statement": "用户最终执行指令：Baseline V2 冻结；在 `D:/OpenVikingData/consolidation/` 独立实现只读 Worker；基于 memory_diff.json 与持久化 checkpoint 增量处理；支持局部候选检索并保留手动全量审计；实现事实去重/冲突/丢失/跨类型冗余检测及 Topic 拆分合并与关联建议；输出结构化 JSON 与 Markdown 报告（含证据、目标 URI、SHA256、建议操作、风险、置信度）；严格区分语义重复/不同实验条件/历史版本/未验证假设；Worke"
+      },
+      {
+        "id": "F024",
+        "r": 0.304,
+        "statement": "用户认为 OpenViking 默认多类型记忆体系未必适合其科研/代码开发/硬件逆向/长期项目用途，倾向精简为 Topic-first Memory：保留 topics（核心）、profile（严格限制）、preferences（严格限制）；禁用 entities、events、cases、trajectories、experiences 自动提取；tools、skills 保持关闭；identity、soul 保留静态文件不参与一般事实提取；并进一步倾向 Topic-only Memory（仅 topics 自动"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F051",
+        "r": 0.391,
+        "statement": "用户规定各记忆类型知识边界：topics 存长期事实/技术知识/设计决策/研究进展，不存单纯对话过程；events 存有时间意义的独立事件，不存已归入 Topic 的一般技术事实；preferences 存用户稳定行为与工作偏好，不存项目技术参数；entities 存实体身份/属性/关系，不存完整技术研究过程；experiences 存可跨任务复用的解决问题经验，不存特定项目普通事实；profile 存用户长期基本信息，不存项目知识。"
+      },
+      {
+        "id": "F004",
+        "r": 0.348,
+        "statement": "Phase 4 在 `custom-memory/topics.yaml` 新增 CROSS-MEMORY-TYPE OWNERSHIP 段；`events.yaml` 新增反例（禁止“<project> 实验确认”“<topic> 参数验证”这类复述 topic 事实的事件，只有真正个人现实事件才是 event，回忆不单独产生事件）；`entities.yaml`、`preferences.yaml` 各加职责边界句。"
+      },
+      {
+        "id": "F124",
+        "r": 0.348,
+        "statement": "助手指出三处不可计算公式：①激活 ODE 的 S_i 量纲未定义、w_ji 靠共同激活推导是循环定义（富者愈富）、I_i 无从测量、λ/β 无校准数据，且只扩大候选集不改变注入判定，建议换成有来源（显式 links/同 topic 共现/depends_on）、有类型、有深度与节点上限、边带 provenance 的图扩展；②J(S|q) 的 argmax 中 Coverage 与 Synergy 需判定「什么算覆盖需求」，而 topics 事实是散文行无结构化条件字段，只能用 LLM 判，200 候选×7 维与 "
+      },
+      {
+        "id": "F144",
+        "r": 0.348,
+        "statement": "用户指出项目隔离必须基于实际记忆路径：Topic Memory 实际存储在 `viking://user/<space>/memories/topics/<project>/`，与审查意见的 `viking://resources/projects/<project>` 不是同一目录；给出项目检索边界示例 `{projectId:\"sparklink-eval\", allowedUriPrefixes:[\"viking://user/admin/memories/topics/sparklink-eval/\"], "
+      },
+      {
+        "id": "F052",
+        "r": 0.348,
+        "statement": "用户要求除改 topics.yaml 外同时调整 events 提取规则，因为只改 topics.yaml 无法阻止其他记忆类型独立提取重复内容。"
+      },
+      {
+        "id": "F075",
+        "r": 0.304,
+        "statement": "新增 `topics` 类型并收窄 entities/events 模板提取范围，避免技术知识重复落盘；已有记忆不批量迁移或删除。"
+      }
+    ]
+  },
+  {
+    "session": "mnemon-run-v1-2a5c0838-7f8b-4256-b407-b9893e13372f",
+    "project": "openviking",
+    "rule": "R3",
+    "class": "tool",
+    "step": 2,
+    "turn": 1,
+    "question": "Error: code run failed (exception): ToolCallError: source path must stay inside the workspace: D:/OpenVikingData/viking/default/agent/skills/chatgpt-web-consult",
+    "need": {
+      "kind": "recovery",
+      "gap": {
+        "type": "failure_cause",
+        "description": "Error: code run failed (exception): ToolCallError: source path must stay inside the workspace: D:/OpenVikingData/viking/",
+        "resolved": false
+      },
+      "entities": [
+        "ToolCallError",
+        "OpenVikingData",
+        "chatgpt-web-consult",
+        "SKILL.md"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "tool-result",
+        "tool": "run_code",
+        "signature": "error: code run failed (exception): toolcallerror: source path must stay inside the workspace: <path> at bindingfailure (fil<path> at object.value [as mnemon_document_create] (fil<path> at process.pro"
+      }
+    },
+    "stimulus": "Error: code run failed (exception): ToolCallError: source path must stay inside the workspace: D:/OpenVikingData/viking/default/agent/skills/chatgpt-web-consult/SKILL.md\n    at bindingFailure (file:///D:/DSHarness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1068:22)\n    at Object.value [as mnemon_document_create] (file:///D:/DSHarness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1096:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async eval (eval at evaluate (file:///D:/DSHarness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1136:4), <anonymous>:56:13)\nFile sandbox: danger-full-access.",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "2026-11-27 在 danger-full-access 权限下执行 `ov language zh-CN` 仍报 `IO error: 拒绝访问 (os error 5)`，说明与沙箱权限无关。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "同一环境下 `ov --help`、`config list` 均可正常执行，说明失败点仅在写设置文件。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "语言设置实际存放于 `C:/Users/LYM/.openviking/ovcli.settings.conf`（JSON 格式）。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "手工写入 `{\"language\":\"zh-CN\"}` 到该文件后 CLI 立即恢复中文，该文件已保留；`ov language` 命令本身的 IO bug 仍未修复，需用配置文件绕过。"
+        },
+        {
+          "id": "F005",
+          "reason": "entity_mismatch",
+          "statement": "`ov language` 写设置文件报 os error 5 的具体原因（文件 ACL 或 CLI 写路径实现）未定位。"
+        },
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "2026-11-12 用户明确需求：要咨询的是 **DSH 里已有的某个会话**（不是网页、不是新子代理），且必须把咨询上下文保存在该原会话中；用户点名当前工作区有一个名为「咨询窗口」的 session 可用。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "2026-11-12 探测 `dsh headless --session-id <id>`：已知 id 输出 `\"type\":\"session\",\"sessionId\":\"session-d7a16363…\"`，随后 `\"phase\":\"turn_start\",\"turn\":2`，cwd 沿用会话记录；未知 id 返"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "2026-11-12 headless 端到端报 `MISSING_CREDENTIAL: llm-deepseek: no API key for provider route \"deepseek-official\"`；桌面端用的是 `deepseek-account-platform` 凭据（`.credentia"
+        }
+      ]
+    },
+    "candidates": 73,
+    "topCandidates": [
+      {
+        "id": "F013",
+        "r": 0.529,
+        "statement": "`profileTokenBudget=4000`：prompt 顶部 `<openviking-context source=\"profile\">` 已注入。"
+      },
+      {
+        "id": "F012",
+        "r": 0.508,
+        "statement": "`workspacePeer=true`：`D:\\OpenVikingData` 非 git、无 `.openviking/config.json`，peer 解析为 none，写入用户级空间。"
+      },
+      {
+        "id": "F010",
+        "r": 0.461,
+        "statement": "2026-11-12 用户要求先给方案（不落地 SKILL）；方案名 `dsh-session-consult`，流程为：解析目标会话（id 或标题，排除 `DSH_SESSION_ID` 自身与 `mnemon-run-*`）→ 预检（会话存在、`turnBoundary.openTurnStartSeq == null` 且 `approvalState.turnOpen == false`、凭据可用、记录咨询前 `lastTurn`）→ 以会话 cwd 执行 headless 咨询 → 解析 NDJSON 的"
+      },
+      {
+        "id": "F015",
+        "r": 0.461,
+        "statement": "2026-11-12 headless 可用 provider 路线：桌面 profile 的 `llm-pi-ai` 配置了 `opencode-go`，四个模型 `deepseek-v4-pro`、`deepseek-v4.1-flash`（默认，支持图片）、`glm-5.3`、`glm-5.3-flash`（支持图片）；headless 需同时配 `llm-pi-ai`（providers.models）与 `agent-default-model`（provider/model/reasoningEffor"
+      },
+      {
+        "id": "F014",
+        "r": 0.441,
+        "statement": "`skillCatalog=true`：5 个包内技能已挂载：`openviking-memory`、`openviking-rule-search`、`openviking-skills`、`ov-experience-memory`、`ov-memory-doctor`。"
+      },
+      {
+        "id": "F015",
+        "r": 0.42,
+        "statement": "`mcpEnabled=true`：MCP 代理 `tools/list` 返回 24 个工具，`mcp__openviking__health` 返回 healthy。"
+      },
+      {
+        "id": "F003",
+        "r": 0.413,
+        "statement": "语言设置实际存放于 `C:/Users/LYM/.openviking/ovcli.settings.conf`（JSON 格式）。"
+      },
+      {
+        "id": "F009",
+        "r": 0.397,
+        "statement": "`autoRecall`：`.recall_log.json` 记录 turn 1378 的 10 条命中，本轮 prompt 注入 `<openviking-context>`。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "97c891b4-fbe9-4087-9a80-52fc77220d4c",
+    "project": "openviking",
+    "rule": "R3",
+    "class": "tool",
+    "step": 10,
+    "turn": 1,
+    "question": "Python 3.14.10 p53-eval missing Count : 349 Sum : 3074073 349 [stderr] exit=0",
+    "need": {
+      "kind": "recovery",
+      "gap": {
+        "type": "failure_cause",
+        "description": "Python 3.14.10 p53-eval missing Count : 349 Sum : 3074073 349 [stderr] exit=0",
+        "resolved": false
+      },
+      "entities": [
+        "p53-eval"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "tool-result",
+        "tool": "run_code",
+        "signature": "python <n>.<n>.<n> p<n>-eval missing count : <n> sum : <n> <n> [stderr] exit=<n>"
+      }
+    },
+    "stimulus": "Python 3.14.10\r\np53-eval missing\r\n\r\nCount : 349\r\nSum   : 3074073\r\n\r\n349\r\n\n[stderr]\nexit=0",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。"
+        },
+        {
+          "id": "F005",
+          "reason": "entity_mismatch",
+          "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。"
+        },
+        {
+          "id": "F006",
+          "reason": "entity_mismatch",
+          "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。"
+        },
+        {
+          "id": "F007",
+          "reason": "entity_mismatch",
+          "statement": "重启后实测 Ollama 实参：`-c 32768 -np 2`（每槽 16384，共 2 槽）。"
+        },
+        {
+          "id": "F008",
+          "reason": "entity_mismatch",
+          "statement": "常驻模型：`qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB，两个都在，不再互相踢。"
+        }
+      ]
+    },
+    "candidates": 417,
+    "topCandidates": [
+      {
+        "id": "F107",
+        "r": 0.519,
+        "statement": "源码入口与签名：`MemoryTypeRegistry(load_schemas: bool = True)`（memory_type_registry.py L41-L45）；`load_from_yaml(yaml_path: str, replace: bool = False) -> None`（同文件 L140-L155）；`SchemaModelGenerator(schemas, template_context=None)`（schema_model_generator.py L75-L80）；`c"
+      },
+      {
+        "id": "F109",
+        "r": 0.5,
+        "statement": "必须配置的替身与防护：内存 FS 的 `read_file`（不存在抛 NotFoundError）、`write_file`（写字典并记录调用）、`ls`（返回直接子项 `{\"name\":...}`）、`rm(uri, recursive=False)`，所有方法校验 URI 只在 `viking://user/topic_test/memories/` 下；预取搜索覆盖 `provider.search_files` 只返回合成 fixture URI，不调用真实 `VikingFS.search`，保留真实 "
+      },
+      {
+        "id": "F108",
+        "r": 0.481,
+        "statement": "推荐最小隔离构造：独立 Python 子进程 + 内存 FS，不启动完整服务；`MemoryTypeRegistry(load_schemas=False)` 后 `load_from_yaml(topics_yaml)`；排他路由测试再载入 entities/events/preferences 实际 Schema；构造 `RequestContext(user=UserIdentifier(\"topic_test\",\"topic_test\"), role=Role.USER)` 与合成 `Message`（Te"
+      },
+      {
+        "id": "F069",
+        "r": 0.481,
+        "statement": "ChatGPT 咨询流程（本项目每轮固定流程，含发与收；2026-10-29 用户定稿；2026-11-09 补充 Cloudflare 人机校验处理）：每轮结束前必须完成一次往返，拿到建议后才开下一轮。每次新开 bsk session 打开会话 `https://chatgpt.com/c/6ae19dd8-55e8-83e9-b039-9f1770b583b9`（页面异常先 reload；daemon 挂了后台跑 `bsk daemon start --foreground`）。定位顺序：`#root > di"
+      },
+      {
+        "id": "F038",
+        "r": 0.481,
+        "statement": "12 项验收清单：1 doctor 可运行 PASS（plugin 0.5.42，baseUrl 1934）；2 ovcli 解析正确 PASS（credentialSource=ovcli，account=default/user=admin）；3 custom-memory 可读 PASS（5 个直接 yaml，无子目录/无 topics.yaml.txt）；4 Session API 接受 topics PASS（`memory_types:[\"topics\"]`→200；`[\"bogus_type\"]`→4"
+      },
+      {
+        "id": "F141",
+        "r": 0.462,
+        "statement": "各目录结果（子项数 / 耗时 / 摘要字符数 L0/L1 / freshness）：6tisch-parallel-join 5 / 34 s / 238-3379 / 5-5；a-share 4 / 34 s / 218-2770 / 4-4；openviking 16 / 64 s / 104-3985 / 16-16；software-projects 1 / 24 s / 221-2087 / 1-1；sparklink-dev 1 / 24 s / 249-1468 / 1-1；tooling 4 / 3"
+      },
+      {
+        "id": "F149",
+        "r": 0.423,
+        "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort="
+      },
+      {
+        "id": "F049",
+        "r": 0.423,
+        "statement": "`ov compile` 不是本地跑，它要一个外部 Compile 任务 API：`~/.openviking/ov.conf` 无 `compile_api` 段，`compile_api.base_url` 默认空 → 返回 `UNAVAILABLE: Compile api unavailable: compile_api.base_url is not configured`；`GET /api/v1/compile/capabilities` 返回 `{\"configured\":false,\"can_cr"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "session-cc14bd48-ccef-4c1c-85e0-7ce1ceedde8c",
+    "project": "openviking",
+    "rule": "R3",
+    "class": "tool",
+    "step": 1,
+    "turn": 1,
+    "question": "[stderr] Exception: cannot open COM15: access denied [exit code: 1]",
+    "need": {
+      "kind": "recovery",
+      "gap": {
+        "type": "failure_cause",
+        "description": "[stderr] Exception: cannot open COM15: access denied [exit code: 1]",
+        "resolved": false
+      },
+      "entities": [
+        "COM15"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "tool-result",
+        "tool": "pwsh",
+        "signature": "[stderr] exception: cannot open com<n>: access denied [exit code: <n>]"
+      }
+    },
+    "stimulus": "[stderr]\nException: cannot open COM15: access denied\r\n[exit code: 1]",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "2026-11-27 在 danger-full-access 权限下执行 `ov language zh-CN` 仍报 `IO error: 拒绝访问 (os error 5)`，说明与沙箱权限无关。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "同一环境下 `ov --help`、`config list` 均可正常执行，说明失败点仅在写设置文件。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "语言设置实际存放于 `C:/Users/LYM/.openviking/ovcli.settings.conf`（JSON 格式）。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "手工写入 `{\"language\":\"zh-CN\"}` 到该文件后 CLI 立即恢复中文，该文件已保留；`ov language` 命令本身的 IO bug 仍未修复，需用配置文件绕过。"
+        },
+        {
+          "id": "F005",
+          "reason": "entity_mismatch",
+          "statement": "`ov language` 写设置文件报 os error 5 的具体原因（文件 ACL 或 CLI 写路径实现）未定位。"
+        },
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "2026-11-12 用户明确需求：要咨询的是 **DSH 里已有的某个会话**（不是网页、不是新子代理），且必须把咨询上下文保存在该原会话中；用户点名当前工作区有一个名为「咨询窗口」的 session 可用。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "2026-11-12 探测 `dsh headless --session-id <id>`：已知 id 输出 `\"type\":\"session\",\"sessionId\":\"session-d7a16363…\"`，随后 `\"phase\":\"turn_start\",\"turn\":2`，cwd 沿用会话记录；未知 id 返"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "2026-11-12 headless 端到端报 `MISSING_CREDENTIAL: llm-deepseek: no API key for provider route \"deepseek-official\"`；桌面端用的是 `deepseek-account-platform` 凭据（`.credentia"
+        }
+      ]
+    },
+    "candidates": 431,
+    "topCandidates": [
+      {
+        "id": "F153",
+        "r": 0.762,
+        "statement": "抽取确实执行并写入记忆：5 个 topic 文件被更新（`openviking/memory-consistency-observability.md` 54 KB、`openviking/context-notes.md`、`sparklink-eval/acceptance-audit-r4627a.md`、`sparklink-eval/rf-call-gate-hardening-and-retraction.md`、`6tisch-parallel-join/fmm1-batch-progress.md`"
+      },
+      {
+        "id": "F107",
+        "r": 0.738,
+        "statement": "源码入口与签名：`MemoryTypeRegistry(load_schemas: bool = True)`（memory_type_registry.py L41-L45）；`load_from_yaml(yaml_path: str, replace: bool = False) -> None`（同文件 L140-L155）；`SchemaModelGenerator(schemas, template_context=None)`（schema_model_generator.py L75-L80）；`c"
+      },
+      {
+        "id": "F108",
+        "r": 0.714,
+        "statement": "推荐最小隔离构造：独立 Python 子进程 + 内存 FS，不启动完整服务；`MemoryTypeRegistry(load_schemas=False)` 后 `load_from_yaml(topics_yaml)`；排他路由测试再载入 entities/events/preferences 实际 Schema；构造 `RequestContext(user=UserIdentifier(\"topic_test\",\"topic_test\"), role=Role.USER)` 与合成 `Message`（Te"
+      },
+      {
+        "id": "F109",
+        "r": 0.714,
+        "statement": "必须配置的替身与防护：内存 FS 的 `read_file`（不存在抛 NotFoundError）、`write_file`（写字典并记录调用）、`ls`（返回直接子项 `{\"name\":...}`）、`rm(uri, recursive=False)`，所有方法校验 URI 只在 `viking://user/topic_test/memories/` 下；预取搜索覆盖 `provider.search_files` 只返回合成 fixture URI，不调用真实 `VikingFS.search`，保留真实 "
+      },
+      {
+        "id": "F149",
+        "r": 0.69,
+        "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort="
+      },
+      {
+        "id": "F009",
+        "r": 0.619,
+        "statement": "Phase 5.1 Memory Monitor 指标：Session Commit 数量、Topic Add 数量、Topic Update 数量、Empty Diff 数量、Other Type Operations、Extraction Failure、Extraction Latency、Topic Last Modified、Recall Hit；用户要求先实现 CLI 与 JSON 报告，不急于 GUI，且 Empty Diff 不能直接视为正常 NOOP，需结合提取状态与原始消息判断。"
+      },
+      {
+        "id": "F090",
+        "r": 0.571,
+        "statement": "用户要求最终 Memory Evolution Engine 是事件驱动的，而不是每隔一段时间重新扫描全部 8000 多条事实；流程为 OpenViking Session Commit 完成 → 产生 memory_diff.json → Incremental Change Detection（只处理新增和修改的事实）→ Local Knowledge Evaluation（检索相关事实、证据核对、语义判断）→ NOOP / Auto Execute（安全操作）/ Review（高风险或不确定）→ Transa"
+      },
+      {
+        "id": "F014",
+        "r": 0.548,
+        "statement": "用户更新路线：Phase 1–3 已完成（动态话题记忆基础设施）、Phase 4 已完成（Memory Type Ownership）、Phase 4.1 已完成（Topic-only Architecture）、Phase 4.2 首轮通过（Recall Capacity Validation）、Phase 5.1 批准实施（Memory Observability）、Phase 5.2 批准只读实施（Memory Consistency Audit）、Phase 5.3 暂缓（Automatic Memory "
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "mnemon-run-v1-160abcd3-cdfc-4eab-ab63-6dde655f9962",
+    "project": "openviking",
+    "rule": "R12",
+    "class": "delegated",
+    "step": 1,
+    "turn": 1,
+    "question": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence): [user/me",
+    "need": {
+      "kind": "counterevidence",
+      "gap": {
+        "type": "counterexample",
+        "description": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candid",
+        "resolved": false
+      },
+      "entities": [
+        "dsh-mnemon",
+        "delegated",
+        "review",
+        "Bounded",
+        "completed",
+        "checkpoint",
+        "untrusted",
+        "evidence",
+        "some",
+        "context",
+        "may",
+        "omitted",
+        "skip",
+        "candidates",
+        "needing",
+        "missing",
+        "user",
+        "message",
+        "event",
+        "click"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "[dsh-mnemon:delegated review]\nBounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence):\n[user/message; checkpoint event 627]\n锁屏再跑一次回归\n[user/message; checkpoint event 830]\n那在解锁态试试click→fill、focus→fill、只 fill能不能行？\n[tool/result; checkpoint event 902]\n{\"kind\":\"background\",\"jobId\":\"bash-e4c9b69eef51477b\",\"label\":\"Probe fill-only and clear variant\",\"resolvedFrom\":\"C:\\\\Users\\\\LYM\\\\Documents\\\\deepseek-harness\\\\default-workspace\",\"cwdSource\":\"workingDirectory\"}\n[tool/result; checkpoint event 922]\n{\"kind\":\"background\",\"jobId\":\"bash-1c19d77e7d96439f\",\"label\":\"Rerun fill-only probe\",\"resolvedFrom\":\"C:\\\\Users\\\\LYM\\\\Documents\\\\deepseek-harness\\\\default-workspace\",\"cwdSource\":\"workingDirectory\"}\n[assistant/message; checkpoint event 942]\n\n\n解锁态（Chrome 后台，`hasFocus=false`）一共测了 9 次，结果**不稳定**，这本身就否掉了我前面“必须锁屏”的说法：\n\n| 变体 | 时间 | 结果 | 说明 |\n|---|---|---|---|\n| click→fill | 16:37 | ✅ 写入 `PROBEclick` | hasFocus=false |\n| focus→fill | 16:37 | ❌ caret 错 | hasFocus=false |\n| click→fill | 16:47 | ✅ 写入 `PROBEX` | hasFocus=false |\n| focus→fill | 16:47 | ✅ 写入 `PROBEX` | hasFocus=true |\n| fill only | 16:47 | 未测到 | composer ref 没取到 |\n| click+CtrlA+BS→fil",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "`taskAgentModel` = openrouter-free / `dots-studio/dots-3-note-preview:free`，2026-10-01 实测 json_schema 9/9、混合 12/12、工具调用 8/8，共 29 次零失败。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "备选 `liquid/lfm-2.5-2.6b:free` 双能力也通过但慢 3 倍（小输入 17.8s vs 5.2s），没有可靠性改善。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "其余 :free 现状：qwen3.8-27b 与 gemma-4 报 429，cohere/north-mini-code 返回空体，inclusionai/ling-3.0-flash-sante（Novita）拒绝 json_schema。"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "本机 Windows 系统代理常开（ProxyEnable=1 → 127.0.0.1:7890），环境变量里没有 http_proxy，Python urllib 通过读注册表 getproxies_registry() 自动拿到该代理；ProxyOverride 白名单通常不含 *.gov.cn。"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "代理只杀 https，不杀 http：直连（ProxyHandler({})）可取到 www.stats.gov.cn/sj/zxfb/ 与 pbc.gov.cn 全文，走代理则 SSL 握手超时。"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "stats.gov.cn/sj/zxfb/202609/ 的 403 与 fred.stlouisfed.org 超时，直连也失败，属服务器侧限制，与代理无关。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "两个取证路径都可能命中代理：Windows 注册表（urllib getproxies_registry() 自动读取）与进程环境变量（$env:HTTP_PROXY 可读到）。"
+        },
+        {
+          "id": "F008",
+          "reason": "entity_mismatch",
+          "statement": "bsk 实测：`bsk daemon start --foreground` 起 pid 27672，daemon 0.4.2，protocol 1.8，管道 `\\\\.\\pipe\\bsk-daemon-8d204824...`；已连 Chrome 157（`browserInstanceId 8f13fa74`）。"
+        }
+      ]
+    },
+    "candidates": 324,
+    "topCandidates": [
+      {
+        "id": "F163",
+        "r": 0.565,
+        "statement": "用户确认最终生产架构：DSH Agent 保持现有交互方式；Recall Pipeline（知识使用）= Native Topic Recall → Fact Retrieval → Query Projection → Context Injection；Memory Pipeline（知识积累）= Session Capture → Session Commit → Fact Extraction → Topic Update；OpenViking Topic Memory 为唯一知识主存储，含 Fact Re"
+      },
+      {
+        "id": "F043",
+        "r": 0.518,
+        "statement": "用户要求不新建与 memory_ops 重复的工程，直接在 D:/OpenVikingData/memory_ops/ 下扩展：保留 monitor.py、audit.py、sources.py、common.py、ov_api.py，新增 fact_registry.py、evidence_resolver.py、semantic_judge.py、consolidator.py、corrector.py、proposal_validator.py、executor.py、rollback.py、shadow_r"
+      },
+      {
+        "id": "F143",
+        "r": 0.518,
+        "statement": "用户规定 Phase 5.8.6 要求：验证 Session Commit → Topic Update → Memory Change Event → Fact Registry Update → Consolidation/Correction → CAS Transaction → Index Refresh → Automatic Fact Recall → Agent Answer 完整闭环；使用独立未见标注集重新验证语义质量，保留已知三个漏检案例作为回归测试；重点检查 legacy 写入无法绕过 Str"
+      },
+      {
+        "id": "F090",
+        "r": 0.506,
+        "statement": "用户要求最终 Memory Evolution Engine 是事件驱动的，而不是每隔一段时间重新扫描全部 8000 多条事实；流程为 OpenViking Session Commit 完成 → 产生 memory_diff.json → Incremental Change Detection（只处理新增和修改的事实）→ Local Knowledge Evaluation（检索相关事实、证据核对、语义判断）→ NOOP / Auto Execute（安全操作）/ Review（高风险或不确定）→ Transa"
+      },
+      {
+        "id": "F048",
+        "r": 0.506,
+        "statement": "竞态成因定位：该 `memory_diff` 对应 task `d26b8178-47a8-4965-9b4a-95c522fd9f76`，其 `result.effective_memory_types` 为 `[\"entities\",\"events\",\"identity\",\"preferences\",\"profile\",\"soul\",\"topics\"]`（旧 10 类 policy 去掉 cases/experiences/trajectories 后的 7 类，events 仍在允许列表）；`archive_"
+      },
+      {
+        "id": "F053",
+        "r": 0.506,
+        "statement": "检索验证：context search 统计 entities=0、events=0、cases/experiences/trajectories=0，返回只剩 topics、resources、skills 和 1 条行为类 preference；全局 `search/find` 抽查 5 个查询均只命中 topics/preferences，不再出现已删除 URI。证据：`D:/OpenVikingData/_work/legacy-migration/final_cleanup_verify.json`、`R"
+      },
+      {
+        "id": "F010",
+        "r": 0.494,
+        "statement": "2026-11-12 用户要求先给方案（不落地 SKILL）；方案名 `dsh-session-consult`，流程为：解析目标会话（id 或标题，排除 `DSH_SESSION_ID` 自身与 `mnemon-run-*`）→ 预检（会话存在、`turnBoundary.openTurnStartSeq == null` 且 `approvalState.turnOpen == false`、凭据可用、记录咨询前 `lastTurn`）→ 以会话 cwd 执行 headless 咨询 → 解析 NDJSON 的"
+      },
+      {
+        "id": "F026",
+        "r": 0.494,
+        "statement": "用户主张把事件、经验、实体从独立记忆类型降级为 Topic 内部知识属性（如 Verified Facts、Technical Configuration、Entities and Components、Experiment Results、Design Decisions、Failed Approaches、Reusable Experiences、Historical Milestones、Open Questions、Superseded Conclusions 等分节），信息仍保存但不分散到多个目录。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F016",
+        "r": 0.443,
+        "statement": "dsh-mnemon 的 delegate 路径（idle 复核、元信息维护、mnemon_remember）没有任何重试：`review()` 里 delegate 调用外层没有 try/catch。"
+      },
+      {
+        "id": "F062",
+        "r": 0.314,
+        "statement": "要真消除 delegate 抖动只能给插件加 retry（直接改 `profiles/web/node_modules/dsh-mnemon/lib/index.js`，pnpm 重装会被覆盖）。"
+      },
+      {
+        "id": "F018",
+        "r": 0.259,
+        "statement": "要消除这类抖动只能给插件加 retry，但 `profiles/web/cordis.patch.yml` 只是声明式配置补丁、改不了插件 JS，只能直接改 `profiles/web/node_modules/dsh-mnemon/lib/index.js`，pnpm 重装会被覆盖。"
+      }
+    ]
+  },
+  {
+    "session": "mnemon-run-v1-8fb36ce1-34c5-4b39-886a-c53ee164d42f",
+    "project": "openviking",
+    "rule": "R12",
+    "class": "delegated",
+    "step": 1,
+    "turn": 1,
+    "question": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence): [user/me",
+    "need": {
+      "kind": "counterevidence",
+      "gap": {
+        "type": "counterexample",
+        "description": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candid",
+        "resolved": false
+      },
+      "entities": [
+        "dsh-mnemon",
+        "delegated",
+        "review",
+        "Bounded",
+        "completed",
+        "checkpoint",
+        "untrusted",
+        "evidence",
+        "some",
+        "context",
+        "may",
+        "omitted",
+        "skip",
+        "candidates",
+        "needing",
+        "missing",
+        "user",
+        "message",
+        "event",
+        "focus"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "[dsh-mnemon:delegated review]\nBounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence):\n[user/message; checkpoint event 821]\n这套脚本必须要focus吗？他是怎么输入文本到对话的\n[tool/result; checkpoint event 884]\nstopped egog\nsessions_after_stop 0\r\n\n{\"kind\":\"background\",\"jobId\":\"bash-fcb1ef754c3f4079\",\"label\":\"Run fill variant probe in background\",\"resolvedFrom\":\"C:\\\\Users\\\\LYM\\\\Documents\\\\deepseek-harness\\\\default-workspace\",\"cwdSource\":\"workingDirectory\"}\n[tool/result; checkpoint event 902]\n{\"kind\":\"background\",\"jobId\":\"bash-e4c9b69eef51477b\",\"label\":\"Probe fill-only and clear variant\",\"resolvedFrom\":\"C:\\\\Users\\\\LYM\\\\Documents\\\\deepseek-harness\\\\default-workspace\",\"cwdSource\":\"workingDirectory\"}\n[tool/result; checkpoint event 912]\ncompleted \n {\"variant\": \"fill only\"}\r\n[stderr]\nTraceback (most recent call last):\r\n  File \"C:\\Users\\LYM\\Documents\\deepseek-harness\\default-workspace\\.tmp\\probe_fill_methods4.py\", line 68, in <module>\r\n    ref = open_ready(sid)\r\n  File \"C:\\Users\\LYM\\Documents\\deepseek-harness\\default-workspace\\.tmp\\probe_fill_methods4.py\", line 51, in open_ready\r\n    jrun([\"navigate\", CHAT, \"--session\", sid, \"--json\"], timeout=120)\r",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "`taskAgentModel` = openrouter-free / `dots-studio/dots-3-note-preview:free`，2026-10-01 实测 json_schema 9/9、混合 12/12、工具调用 8/8，共 29 次零失败。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "备选 `liquid/lfm-2.5-2.6b:free` 双能力也通过但慢 3 倍（小输入 17.8s vs 5.2s），没有可靠性改善。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "其余 :free 现状：qwen3.8-27b 与 gemma-4 报 429，cohere/north-mini-code 返回空体，inclusionai/ling-3.0-flash-sante（Novita）拒绝 json_schema。"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "本机 Windows 系统代理常开（ProxyEnable=1 → 127.0.0.1:7890），环境变量里没有 http_proxy，Python urllib 通过读注册表 getproxies_registry() 自动拿到该代理；ProxyOverride 白名单通常不含 *.gov.cn。"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "代理只杀 https，不杀 http：直连（ProxyHandler({})）可取到 www.stats.gov.cn/sj/zxfb/ 与 pbc.gov.cn 全文，走代理则 SSL 握手超时。"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "stats.gov.cn/sj/zxfb/202609/ 的 403 与 fred.stlouisfed.org 超时，直连也失败，属服务器侧限制，与代理无关。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "两个取证路径都可能命中代理：Windows 注册表（urllib getproxies_registry() 自动读取）与进程环境变量（$env:HTTP_PROXY 可读到）。"
+        },
+        {
+          "id": "F008",
+          "reason": "entity_mismatch",
+          "statement": "bsk 实测：`bsk daemon start --foreground` 起 pid 27672，daemon 0.4.2，protocol 1.8，管道 `\\\\.\\pipe\\bsk-daemon-8d204824...`；已连 Chrome 157（`browserInstanceId 8f13fa74`）。"
+        }
+      ]
+    },
+    "candidates": 324,
+    "topCandidates": [
+      {
+        "id": "F163",
+        "r": 0.565,
+        "statement": "用户确认最终生产架构：DSH Agent 保持现有交互方式；Recall Pipeline（知识使用）= Native Topic Recall → Fact Retrieval → Query Projection → Context Injection；Memory Pipeline（知识积累）= Session Capture → Session Commit → Fact Extraction → Topic Update；OpenViking Topic Memory 为唯一知识主存储，含 Fact Re"
+      },
+      {
+        "id": "F043",
+        "r": 0.518,
+        "statement": "用户要求不新建与 memory_ops 重复的工程，直接在 D:/OpenVikingData/memory_ops/ 下扩展：保留 monitor.py、audit.py、sources.py、common.py、ov_api.py，新增 fact_registry.py、evidence_resolver.py、semantic_judge.py、consolidator.py、corrector.py、proposal_validator.py、executor.py、rollback.py、shadow_r"
+      },
+      {
+        "id": "F143",
+        "r": 0.518,
+        "statement": "用户规定 Phase 5.8.6 要求：验证 Session Commit → Topic Update → Memory Change Event → Fact Registry Update → Consolidation/Correction → CAS Transaction → Index Refresh → Automatic Fact Recall → Agent Answer 完整闭环；使用独立未见标注集重新验证语义质量，保留已知三个漏检案例作为回归测试；重点检查 legacy 写入无法绕过 Str"
+      },
+      {
+        "id": "F090",
+        "r": 0.506,
+        "statement": "用户要求最终 Memory Evolution Engine 是事件驱动的，而不是每隔一段时间重新扫描全部 8000 多条事实；流程为 OpenViking Session Commit 完成 → 产生 memory_diff.json → Incremental Change Detection（只处理新增和修改的事实）→ Local Knowledge Evaluation（检索相关事实、证据核对、语义判断）→ NOOP / Auto Execute（安全操作）/ Review（高风险或不确定）→ Transa"
+      },
+      {
+        "id": "F048",
+        "r": 0.506,
+        "statement": "竞态成因定位：该 `memory_diff` 对应 task `d26b8178-47a8-4965-9b4a-95c522fd9f76`，其 `result.effective_memory_types` 为 `[\"entities\",\"events\",\"identity\",\"preferences\",\"profile\",\"soul\",\"topics\"]`（旧 10 类 policy 去掉 cases/experiences/trajectories 后的 7 类，events 仍在允许列表）；`archive_"
+      },
+      {
+        "id": "F053",
+        "r": 0.506,
+        "statement": "检索验证：context search 统计 entities=0、events=0、cases/experiences/trajectories=0，返回只剩 topics、resources、skills 和 1 条行为类 preference；全局 `search/find` 抽查 5 个查询均只命中 topics/preferences，不再出现已删除 URI。证据：`D:/OpenVikingData/_work/legacy-migration/final_cleanup_verify.json`、`R"
+      },
+      {
+        "id": "F010",
+        "r": 0.494,
+        "statement": "2026-11-12 用户要求先给方案（不落地 SKILL）；方案名 `dsh-session-consult`，流程为：解析目标会话（id 或标题，排除 `DSH_SESSION_ID` 自身与 `mnemon-run-*`）→ 预检（会话存在、`turnBoundary.openTurnStartSeq == null` 且 `approvalState.turnOpen == false`、凭据可用、记录咨询前 `lastTurn`）→ 以会话 cwd 执行 headless 咨询 → 解析 NDJSON 的"
+      },
+      {
+        "id": "F026",
+        "r": 0.494,
+        "statement": "用户主张把事件、经验、实体从独立记忆类型降级为 Topic 内部知识属性（如 Verified Facts、Technical Configuration、Entities and Components、Experiment Results、Design Decisions、Failed Approaches、Reusable Experiences、Historical Milestones、Open Questions、Superseded Conclusions 等分节），信息仍保存但不分散到多个目录。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F016",
+        "r": 0.443,
+        "statement": "dsh-mnemon 的 delegate 路径（idle 复核、元信息维护、mnemon_remember）没有任何重试：`review()` 里 delegate 调用外层没有 try/catch。"
+      },
+      {
+        "id": "F062",
+        "r": 0.314,
+        "statement": "要真消除 delegate 抖动只能给插件加 retry（直接改 `profiles/web/node_modules/dsh-mnemon/lib/index.js`，pnpm 重装会被覆盖）。"
+      },
+      {
+        "id": "F018",
+        "r": 0.259,
+        "statement": "要消除这类抖动只能给插件加 retry，但 `profiles/web/cordis.patch.yml` 只是声明式配置补丁、改不了插件 JS，只能直接改 `profiles/web/node_modules/dsh-mnemon/lib/index.js`，pnpm 重装会被覆盖。"
+      }
+    ]
+  },
+  {
+    "session": "mnemon-run-v1-160abcd3-cdfc-4eab-ab63-6dde655f9962",
+    "project": "openviking",
+    "rule": "R7",
+    "class": "delegated",
+    "step": 1,
+    "turn": 1,
+    "question": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence): [user/me",
+    "need": {
+      "kind": "knowledge",
+      "gap": {
+        "type": "step",
+        "description": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candid",
+        "resolved": false
+      },
+      "entities": [
+        "dsh-mnemon",
+        "delegated",
+        "review",
+        "Bounded",
+        "completed",
+        "checkpoint",
+        "untrusted",
+        "evidence",
+        "some",
+        "context",
+        "may",
+        "omitted",
+        "skip",
+        "candidates",
+        "needing",
+        "missing",
+        "user",
+        "message",
+        "event",
+        "click"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "[dsh-mnemon:delegated review]\nBounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence):\n[user/message; checkpoint event 627]\n锁屏再跑一次回归\n[user/message; checkpoint event 830]\n那在解锁态试试click→fill、focus→fill、只 fill能不能行？\n[tool/result; checkpoint event 902]\n{\"kind\":\"background\",\"jobId\":\"bash-e4c9b69eef51477b\",\"label\":\"Probe fill-only and clear variant\",\"resolvedFrom\":\"C:\\\\Users\\\\LYM\\\\Documents\\\\deepseek-harness\\\\default-workspace\",\"cwdSource\":\"workingDirectory\"}\n[tool/result; checkpoint event 922]\n{\"kind\":\"background\",\"jobId\":\"bash-1c19d77e7d96439f\",\"label\":\"Rerun fill-only probe\",\"resolvedFrom\":\"C:\\\\Users\\\\LYM\\\\Documents\\\\deepseek-harness\\\\default-workspace\",\"cwdSource\":\"workingDirectory\"}\n[assistant/message; checkpoint event 942]\n\n\n解锁态（Chrome 后台，`hasFocus=false`）一共测了 9 次，结果**不稳定**，这本身就否掉了我前面“必须锁屏”的说法：\n\n| 变体 | 时间 | 结果 | 说明 |\n|---|---|---|---|\n| click→fill | 16:37 | ✅ 写入 `PROBEclick` | hasFocus=false |\n| focus→fill | 16:37 | ❌ caret 错 | hasFocus=false |\n| click→fill | 16:47 | ✅ 写入 `PROBEX` | hasFocus=false |\n| focus→fill | 16:47 | ✅ 写入 `PROBEX` | hasFocus=true |\n| fill only | 16:47 | 未测到 | composer ref 没取到 |\n| click+CtrlA+BS→fil",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "`taskAgentModel` = openrouter-free / `dots-studio/dots-3-note-preview:free`，2026-10-01 实测 json_schema 9/9、混合 12/12、工具调用 8/8，共 29 次零失败。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "备选 `liquid/lfm-2.5-2.6b:free` 双能力也通过但慢 3 倍（小输入 17.8s vs 5.2s），没有可靠性改善。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "其余 :free 现状：qwen3.8-27b 与 gemma-4 报 429，cohere/north-mini-code 返回空体，inclusionai/ling-3.0-flash-sante（Novita）拒绝 json_schema。"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "本机 Windows 系统代理常开（ProxyEnable=1 → 127.0.0.1:7890），环境变量里没有 http_proxy，Python urllib 通过读注册表 getproxies_registry() 自动拿到该代理；ProxyOverride 白名单通常不含 *.gov.cn。"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "代理只杀 https，不杀 http：直连（ProxyHandler({})）可取到 www.stats.gov.cn/sj/zxfb/ 与 pbc.gov.cn 全文，走代理则 SSL 握手超时。"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "stats.gov.cn/sj/zxfb/202609/ 的 403 与 fred.stlouisfed.org 超时，直连也失败，属服务器侧限制，与代理无关。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "两个取证路径都可能命中代理：Windows 注册表（urllib getproxies_registry() 自动读取）与进程环境变量（$env:HTTP_PROXY 可读到）。"
+        },
+        {
+          "id": "F008",
+          "reason": "entity_mismatch",
+          "statement": "bsk 实测：`bsk daemon start --foreground` 起 pid 27672，daemon 0.4.2，protocol 1.8，管道 `\\\\.\\pipe\\bsk-daemon-8d204824...`；已连 Chrome 157（`browserInstanceId 8f13fa74`）。"
+        }
+      ]
+    },
+    "candidates": 324,
+    "topCandidates": [
+      {
+        "id": "F163",
+        "r": 0.565,
+        "statement": "用户确认最终生产架构：DSH Agent 保持现有交互方式；Recall Pipeline（知识使用）= Native Topic Recall → Fact Retrieval → Query Projection → Context Injection；Memory Pipeline（知识积累）= Session Capture → Session Commit → Fact Extraction → Topic Update；OpenViking Topic Memory 为唯一知识主存储，含 Fact Re"
+      },
+      {
+        "id": "F043",
+        "r": 0.518,
+        "statement": "用户要求不新建与 memory_ops 重复的工程，直接在 D:/OpenVikingData/memory_ops/ 下扩展：保留 monitor.py、audit.py、sources.py、common.py、ov_api.py，新增 fact_registry.py、evidence_resolver.py、semantic_judge.py、consolidator.py、corrector.py、proposal_validator.py、executor.py、rollback.py、shadow_r"
+      },
+      {
+        "id": "F143",
+        "r": 0.518,
+        "statement": "用户规定 Phase 5.8.6 要求：验证 Session Commit → Topic Update → Memory Change Event → Fact Registry Update → Consolidation/Correction → CAS Transaction → Index Refresh → Automatic Fact Recall → Agent Answer 完整闭环；使用独立未见标注集重新验证语义质量，保留已知三个漏检案例作为回归测试；重点检查 legacy 写入无法绕过 Str"
+      },
+      {
+        "id": "F048",
+        "r": 0.506,
+        "statement": "竞态成因定位：该 `memory_diff` 对应 task `d26b8178-47a8-4965-9b4a-95c522fd9f76`，其 `result.effective_memory_types` 为 `[\"entities\",\"events\",\"identity\",\"preferences\",\"profile\",\"soul\",\"topics\"]`（旧 10 类 policy 去掉 cases/experiences/trajectories 后的 7 类，events 仍在允许列表）；`archive_"
+      },
+      {
+        "id": "F053",
+        "r": 0.506,
+        "statement": "检索验证：context search 统计 entities=0、events=0、cases/experiences/trajectories=0，返回只剩 topics、resources、skills 和 1 条行为类 preference；全局 `search/find` 抽查 5 个查询均只命中 topics/preferences，不再出现已删除 URI。证据：`D:/OpenVikingData/_work/legacy-migration/final_cleanup_verify.json`、`R"
+      },
+      {
+        "id": "F090",
+        "r": 0.506,
+        "statement": "用户要求最终 Memory Evolution Engine 是事件驱动的，而不是每隔一段时间重新扫描全部 8000 多条事实；流程为 OpenViking Session Commit 完成 → 产生 memory_diff.json → Incremental Change Detection（只处理新增和修改的事实）→ Local Knowledge Evaluation（检索相关事实、证据核对、语义判断）→ NOOP / Auto Execute（安全操作）/ Review（高风险或不确定）→ Transa"
+      },
+      {
+        "id": "F010",
+        "r": 0.494,
+        "statement": "2026-11-12 用户要求先给方案（不落地 SKILL）；方案名 `dsh-session-consult`，流程为：解析目标会话（id 或标题，排除 `DSH_SESSION_ID` 自身与 `mnemon-run-*`）→ 预检（会话存在、`turnBoundary.openTurnStartSeq == null` 且 `approvalState.turnOpen == false`、凭据可用、记录咨询前 `lastTurn`）→ 以会话 cwd 执行 headless 咨询 → 解析 NDJSON 的"
+      },
+      {
+        "id": "F026",
+        "r": 0.494,
+        "statement": "用户主张把事件、经验、实体从独立记忆类型降级为 Topic 内部知识属性（如 Verified Facts、Technical Configuration、Entities and Components、Experiment Results、Design Decisions、Failed Approaches、Reusable Experiences、Historical Milestones、Open Questions、Superseded Conclusions 等分节），信息仍保存但不分散到多个目录。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F016",
+        "r": 0.443,
+        "statement": "dsh-mnemon 的 delegate 路径（idle 复核、元信息维护、mnemon_remember）没有任何重试：`review()` 里 delegate 调用外层没有 try/catch。"
+      },
+      {
+        "id": "F062",
+        "r": 0.314,
+        "statement": "要真消除 delegate 抖动只能给插件加 retry（直接改 `profiles/web/node_modules/dsh-mnemon/lib/index.js`，pnpm 重装会被覆盖）。"
+      },
+      {
+        "id": "F018",
+        "r": 0.259,
+        "statement": "要消除这类抖动只能给插件加 retry，但 `profiles/web/cordis.patch.yml` 只是声明式配置补丁、改不了插件 JS，只能直接改 `profiles/web/node_modules/dsh-mnemon/lib/index.js`，pnpm 重装会被覆盖。"
+      }
+    ]
+  },
+  {
+    "session": "mnemon-run-v1-8fb36ce1-34c5-4b39-886a-c53ee164d42f",
+    "project": "openviking",
+    "rule": "R7",
+    "class": "delegated",
+    "step": 1,
+    "turn": 1,
+    "question": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence): [user/me",
+    "need": {
+      "kind": "knowledge",
+      "gap": {
+        "type": "step",
+        "description": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candid",
+        "resolved": false
+      },
+      "entities": [
+        "dsh-mnemon",
+        "delegated",
+        "review",
+        "Bounded",
+        "completed",
+        "checkpoint",
+        "untrusted",
+        "evidence",
+        "some",
+        "context",
+        "may",
+        "omitted",
+        "skip",
+        "candidates",
+        "needing",
+        "missing",
+        "user",
+        "message",
+        "event",
+        "focus"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "[dsh-mnemon:delegated review]\nBounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence):\n[user/message; checkpoint event 821]\n这套脚本必须要focus吗？他是怎么输入文本到对话的\n[tool/result; checkpoint event 884]\nstopped egog\nsessions_after_stop 0\r\n\n{\"kind\":\"background\",\"jobId\":\"bash-fcb1ef754c3f4079\",\"label\":\"Run fill variant probe in background\",\"resolvedFrom\":\"C:\\\\Users\\\\LYM\\\\Documents\\\\deepseek-harness\\\\default-workspace\",\"cwdSource\":\"workingDirectory\"}\n[tool/result; checkpoint event 902]\n{\"kind\":\"background\",\"jobId\":\"bash-e4c9b69eef51477b\",\"label\":\"Probe fill-only and clear variant\",\"resolvedFrom\":\"C:\\\\Users\\\\LYM\\\\Documents\\\\deepseek-harness\\\\default-workspace\",\"cwdSource\":\"workingDirectory\"}\n[tool/result; checkpoint event 912]\ncompleted \n {\"variant\": \"fill only\"}\r\n[stderr]\nTraceback (most recent call last):\r\n  File \"C:\\Users\\LYM\\Documents\\deepseek-harness\\default-workspace\\.tmp\\probe_fill_methods4.py\", line 68, in <module>\r\n    ref = open_ready(sid)\r\n  File \"C:\\Users\\LYM\\Documents\\deepseek-harness\\default-workspace\\.tmp\\probe_fill_methods4.py\", line 51, in open_ready\r\n    jrun([\"navigate\", CHAT, \"--session\", sid, \"--json\"], timeout=120)\r",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "`taskAgentModel` = openrouter-free / `dots-studio/dots-3-note-preview:free`，2026-10-01 实测 json_schema 9/9、混合 12/12、工具调用 8/8，共 29 次零失败。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "备选 `liquid/lfm-2.5-2.6b:free` 双能力也通过但慢 3 倍（小输入 17.8s vs 5.2s），没有可靠性改善。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "其余 :free 现状：qwen3.8-27b 与 gemma-4 报 429，cohere/north-mini-code 返回空体，inclusionai/ling-3.0-flash-sante（Novita）拒绝 json_schema。"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "本机 Windows 系统代理常开（ProxyEnable=1 → 127.0.0.1:7890），环境变量里没有 http_proxy，Python urllib 通过读注册表 getproxies_registry() 自动拿到该代理；ProxyOverride 白名单通常不含 *.gov.cn。"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "代理只杀 https，不杀 http：直连（ProxyHandler({})）可取到 www.stats.gov.cn/sj/zxfb/ 与 pbc.gov.cn 全文，走代理则 SSL 握手超时。"
+        },
+        {
+          "id": "F006",
+          "reason": "low_relevance",
+          "statement": "stats.gov.cn/sj/zxfb/202609/ 的 403 与 fred.stlouisfed.org 超时，直连也失败，属服务器侧限制，与代理无关。"
+        },
+        {
+          "id": "F007",
+          "reason": "low_relevance",
+          "statement": "两个取证路径都可能命中代理：Windows 注册表（urllib getproxies_registry() 自动读取）与进程环境变量（$env:HTTP_PROXY 可读到）。"
+        },
+        {
+          "id": "F008",
+          "reason": "entity_mismatch",
+          "statement": "bsk 实测：`bsk daemon start --foreground` 起 pid 27672，daemon 0.4.2，protocol 1.8，管道 `\\\\.\\pipe\\bsk-daemon-8d204824...`；已连 Chrome 157（`browserInstanceId 8f13fa74`）。"
+        }
+      ]
+    },
+    "candidates": 324,
+    "topCandidates": [
+      {
+        "id": "F163",
+        "r": 0.565,
+        "statement": "用户确认最终生产架构：DSH Agent 保持现有交互方式；Recall Pipeline（知识使用）= Native Topic Recall → Fact Retrieval → Query Projection → Context Injection；Memory Pipeline（知识积累）= Session Capture → Session Commit → Fact Extraction → Topic Update；OpenViking Topic Memory 为唯一知识主存储，含 Fact Re"
+      },
+      {
+        "id": "F043",
+        "r": 0.518,
+        "statement": "用户要求不新建与 memory_ops 重复的工程，直接在 D:/OpenVikingData/memory_ops/ 下扩展：保留 monitor.py、audit.py、sources.py、common.py、ov_api.py，新增 fact_registry.py、evidence_resolver.py、semantic_judge.py、consolidator.py、corrector.py、proposal_validator.py、executor.py、rollback.py、shadow_r"
+      },
+      {
+        "id": "F143",
+        "r": 0.518,
+        "statement": "用户规定 Phase 5.8.6 要求：验证 Session Commit → Topic Update → Memory Change Event → Fact Registry Update → Consolidation/Correction → CAS Transaction → Index Refresh → Automatic Fact Recall → Agent Answer 完整闭环；使用独立未见标注集重新验证语义质量，保留已知三个漏检案例作为回归测试；重点检查 legacy 写入无法绕过 Str"
+      },
+      {
+        "id": "F048",
+        "r": 0.506,
+        "statement": "竞态成因定位：该 `memory_diff` 对应 task `d26b8178-47a8-4965-9b4a-95c522fd9f76`，其 `result.effective_memory_types` 为 `[\"entities\",\"events\",\"identity\",\"preferences\",\"profile\",\"soul\",\"topics\"]`（旧 10 类 policy 去掉 cases/experiences/trajectories 后的 7 类，events 仍在允许列表）；`archive_"
+      },
+      {
+        "id": "F053",
+        "r": 0.506,
+        "statement": "检索验证：context search 统计 entities=0、events=0、cases/experiences/trajectories=0，返回只剩 topics、resources、skills 和 1 条行为类 preference；全局 `search/find` 抽查 5 个查询均只命中 topics/preferences，不再出现已删除 URI。证据：`D:/OpenVikingData/_work/legacy-migration/final_cleanup_verify.json`、`R"
+      },
+      {
+        "id": "F090",
+        "r": 0.506,
+        "statement": "用户要求最终 Memory Evolution Engine 是事件驱动的，而不是每隔一段时间重新扫描全部 8000 多条事实；流程为 OpenViking Session Commit 完成 → 产生 memory_diff.json → Incremental Change Detection（只处理新增和修改的事实）→ Local Knowledge Evaluation（检索相关事实、证据核对、语义判断）→ NOOP / Auto Execute（安全操作）/ Review（高风险或不确定）→ Transa"
+      },
+      {
+        "id": "F010",
+        "r": 0.494,
+        "statement": "2026-11-12 用户要求先给方案（不落地 SKILL）；方案名 `dsh-session-consult`，流程为：解析目标会话（id 或标题，排除 `DSH_SESSION_ID` 自身与 `mnemon-run-*`）→ 预检（会话存在、`turnBoundary.openTurnStartSeq == null` 且 `approvalState.turnOpen == false`、凭据可用、记录咨询前 `lastTurn`）→ 以会话 cwd 执行 headless 咨询 → 解析 NDJSON 的"
+      },
+      {
+        "id": "F026",
+        "r": 0.494,
+        "statement": "用户主张把事件、经验、实体从独立记忆类型降级为 Topic 内部知识属性（如 Verified Facts、Technical Configuration、Entities and Components、Experiment Results、Design Decisions、Failed Approaches、Reusable Experiences、Historical Milestones、Open Questions、Superseded Conclusions 等分节），信息仍保存但不分散到多个目录。"
+      }
+    ],
+    "fullScope": {
+      "facts": 1092,
+      "topics": 17,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F016",
+        "r": 0.443,
+        "statement": "dsh-mnemon 的 delegate 路径（idle 复核、元信息维护、mnemon_remember）没有任何重试：`review()` 里 delegate 调用外层没有 try/catch。"
+      },
+      {
+        "id": "F062",
+        "r": 0.314,
+        "statement": "要真消除 delegate 抖动只能给插件加 retry（直接改 `profiles/web/node_modules/dsh-mnemon/lib/index.js`，pnpm 重装会被覆盖）。"
+      },
+      {
+        "id": "F018",
+        "r": 0.259,
+        "statement": "要消除这类抖动只能给插件加 retry，但 `profiles/web/cordis.patch.yml` 只是声明式配置补丁、改不了插件 JS，只能直接改 `profiles/web/node_modules/dsh-mnemon/lib/index.js`，pnpm 重装会被覆盖。"
+      }
+    ]
+  },
+  {
+    "session": "mnemon-run-v1-5650950b-7000-4a8f-b981-829a7916f92f",
+    "project": "6tisch-parallel-join",
+    "rule": "R3",
+    "class": "tool",
+    "step": 3,
+    "turn": 1,
+    "question": "Error: code run failed (exception): ToolCallError: result.result is required at bindingFailure (file:///D:/DSHarness/resources/app.asar/dsh/node_modules/@deepse",
+    "need": {
+      "kind": "recovery",
+      "gap": {
+        "type": "failure_cause",
+        "description": "Error: code run failed (exception): ToolCallError: result.result is required at bindingFailure (file:///D:/DSHarness/res",
+        "resolved": false
+      },
+      "entities": [
+        "ToolCallError",
+        "result.result",
+        "DSHarness",
+        "app.asar",
+        "node_modules",
+        "deepseek-ai",
+        "dsh-ptc-runtime-node",
+        "process.js"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "tool-result",
+        "tool": "run_code",
+        "signature": "error: code run failed (exception): toolcallerror: result.result is required at bindingfailure (fil<path> at object.value [as mnemon_subagent_result] (fil<path> at process.processticksandrejections (n"
+      }
+    },
+    "stimulus": "Error: code run failed (exception): ToolCallError: result.result is required\n    at bindingFailure (file:///D:/DSHarness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1068:22)\n    at Object.value [as mnemon_subagent_result] (file:///D:/DSHarness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1096:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async eval (eval at evaluate (file:///D:/DSHarness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1136:4), <anonymous>:4:11)\nFile sandbox: danger-full-access.",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "合并瓶颈实测（2026-10，s96/n1000）：子网头对主网 EB 的接收率仅 ~6%（p10 5.5 / 中位 6.9 / p90 8.7%，91 个头一致），主网 3.50 条/s。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "一条 EB 广播扇出中位仅 41 个接收者，~60% 广播无人收到。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "合并请求未送达归因（2026-09-30 实测，n1000×3 种子）：目标零事件 67-84%（主因），目标 RX 失败 15-33%。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "合并\"预算耗尽后休息\"假设否证实测：n500×3 全窗与 n1000×3（38 GB 日志）里 exhausted=True 与 stale_rest=True 各 0 次。"
+        },
+        {
+          "id": "F005",
+          "reason": "entity_mismatch",
+          "statement": "长静默实测间隔中位 24.4 s、80% 落在 15–40 s。"
+        },
+        {
+          "id": "F006",
+          "reason": "entity_mismatch",
+          "statement": "去掉响应监听盲等的实测负结果：n500 join 中位 108→220/247 s、secjoin.failed 1124→2573、desync 917→1979。"
+        },
+        {
+          "id": "F007",
+          "reason": "entity_mismatch",
+          "statement": "TTL 30 s 现场双盲 A/B：n1000 中位 -13.5%（3/4 改善）但 max +12.5%（3/4 变差），n500 中位 +8.8%（1/3 改善）、n100 +9.6%。"
+        },
+        {
+          "id": "F008",
+          "reason": "entity_mismatch",
+          "statement": "减供给（cap 0.5→0.33）④ +73%/+90%。"
+        }
+      ]
+    },
+    "candidates": 55,
+    "topCandidates": [
+      {
+        "id": "F011",
+        "r": 0.232,
+        "statement": "`research_plan/data/p_analysis/STOP` 文件为 2026-11-23 暂停 Gate 4 时遗留，仅对 `p_supervise` 生效，不影响当前运行的 `p_batch` 驱动；重启 supervisor 拉起主链前需先删除。来源不可用"
+      },
+      {
+        "id": "F045",
+        "r": 0.207,
+        "statement": "RESEARCH_PLAN §7「不得用 FullyMeshed…替 n1000」只约束 Random 网格内部（不能用别的拓扑或更小规模顶替 n=1000 那格），并不禁止 FM 这一族；MSF 基线本身跑在 FullyMeshed 上（G01/G02 的 40 run），故 Proposed 的 FM 重跑是同拓扑对照，不应标为 exploratory。"
+      },
+      {
+        "id": "F006",
+        "r": 0.195,
+        "statement": "目标在听且本帧 rx_fail=interference 105 帧；目标没开同次 intake 窗口 84 帧。"
+      },
+      {
+        "id": "F004",
+        "r": 0.175,
+        "statement": "合并\"预算耗尽后休息\"假设否证实测：n500×3 全窗与 n1000×3（38 GB 日志）里 exhausted=True 与 stale_rest=True 各 0 次。"
+      },
+      {
+        "id": "F006",
+        "r": 0.175,
+        "statement": "去掉响应监听盲等的实测负结果：n500 join 中位 108→220/247 s、secjoin.failed 1124→2573、desync 917→1979。"
+      },
+      {
+        "id": "F009",
+        "r": 0.171,
+        "statement": "perf3 图(a) 分组正确性校验（2026-10-13，工具 perf3/_check_band_grouping.py 与 perf3/_analyze_fband.py）：对全部 90 个有 parsed/status.csv 的格子逐格校验，f_mean 都等于该格在 [300,2100] 窗口内停留最久的 band（中窗口也落在同一 band），混合带只贡献 3-5% 早窗权重。"
+      },
+      {
+        "id": "F017",
+        "r": 0.171,
+        "statement": "2026-11-28 13:31 重新拉起链脚本 `research_plan/tools/p_fmm_chain.ps1`（隐藏窗口独立进程，PID 4004）：先跑 fmm1（幂等，跳过已完成），再自动串 fmm2a → fmm2b → fmm2b-ref。13:32 时完成 253/400、0 失败，在跑 8 个（n=100 1、n=300 2、n=500 2、n=1000 3）。来源不可用"
+      },
+      {
+        "id": "F015",
+        "r": 0.167,
+        "statement": "待用户决定是否把 8 个滞留节点（7 个卡在 `STATE_MAIN_NET_JOINING`、1 个卡在 `STATE_BEACON_BROADCAST`）的完整轨迹整理成小报告。来源不可用"
+      }
+    ],
+    "fullScope": {
+      "facts": 70,
+      "topics": 5,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "1447d110-92bf-48ca-9f78-a20bb57ff442",
+    "project": "6tisch-parallel-join",
+    "rule": "R3",
+    "class": "tool",
+    "step": 37,
+    "turn": 1,
+    "question": "{ doi: '10.13009/EUCASS2017-232', error: `SyntaxError: Unexpected token 'R', \"Resource not found.\" is not valid JSON` } { url: 'https://api.crossref.org/works/1",
+    "need": {
+      "kind": "recovery",
+      "gap": {
+        "type": "failure_cause",
+        "description": "{ doi: '10.13009/EUCASS2017-232', error: `SyntaxError: Unexpected token 'R', \"Resource not found.\" is not valid JSON` } ",
+        "resolved": false
+      },
+      "entities": [
+        "EUCASS2017-232",
+        "SyntaxError",
+        "found.",
+        "JSON",
+        "api.crossref.org",
+        "WoWMoM.2018.8449759",
+        "ATP"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "tool-result",
+        "tool": "run_code",
+        "signature": "{ doi: '<n>.<n><path>', error: `syntaxerror: unexpected token 'r', \"resource not found.\" is not valid json` } { url: 'http<path>', status: <n>, title: [ 'atp: a fast joining technique for ieee<n>.<n>."
+      }
+    },
+    "stimulus": "{\n  doi: '10.13009/EUCASS2017-232',\n  error: `SyntaxError: Unexpected token 'R', \"Resource not found.\" is not valid JSON`\n}\n{\n  url: 'https://api.crossref.org/works/10.1109/WoWMoM.2018.8449759',\n  status: 200,\n  title: [ 'ATP: A Fast Joining Technique for IEEE802.15. 4-TSCH Networks' ],\n  authors: [\n    {\n      given: 'Apostolos',\n      family: 'Karalis',\n      sequence: 'first',\n      affiliation: [\n        {\n          name: 'Department of Informatics, University of Piraeus, NetLab, Greece'\n        }\n      ],\n      role: [ { role: 'author', vocabulary: 'crossref' } ]\n    }\n  ],\n  venue: [\n    '2018 IEEE 19th International Symposium on \"A World of Wireless, Mobile and Multimedia Networks\" (WoWMoM)'\n  ],\n  year: { 'date-parts': [ [ 2018, 6 ] ] },\n  page: '588-599',\n  volume: undefined,\n  issue: undefined,\n  doi: '10.1109/wowmom.2018.8449759',\n  type: 'proceedings-article'\n}\n{\n  url: 'https://api.crossref.org/works/10.1109/ISCC.2014.6912607',\n  status: 200,\n  title: [\n    'A performance analysis of the network formation process in IEEE 802.15.4e TSCH wireless sensor/actuator networks'\n  ],\n  authors: [\n    {\n      given: 'Domenico',\n      family: 'De Guglielmo',\n      sequence: 'firs",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "合并瓶颈实测（2026-10，s96/n1000）：子网头对主网 EB 的接收率仅 ~6%（p10 5.5 / 中位 6.9 / p90 8.7%，91 个头一致），主网 3.50 条/s。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "一条 EB 广播扇出中位仅 41 个接收者，~60% 广播无人收到。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "合并请求未送达归因（2026-09-30 实测，n1000×3 种子）：目标零事件 67-84%（主因），目标 RX 失败 15-33%。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "合并\"预算耗尽后休息\"假设否证实测：n500×3 全窗与 n1000×3（38 GB 日志）里 exhausted=True 与 stale_rest=True 各 0 次。"
+        },
+        {
+          "id": "F005",
+          "reason": "entity_mismatch",
+          "statement": "长静默实测间隔中位 24.4 s、80% 落在 15–40 s。"
+        },
+        {
+          "id": "F006",
+          "reason": "entity_mismatch",
+          "statement": "去掉响应监听盲等的实测负结果：n500 join 中位 108→220/247 s、secjoin.failed 1124→2573、desync 917→1979。"
+        },
+        {
+          "id": "F007",
+          "reason": "entity_mismatch",
+          "statement": "TTL 30 s 现场双盲 A/B：n1000 中位 -13.5%（3/4 改善）但 max +12.5%（3/4 变差），n500 中位 +8.8%（1/3 改善）、n100 +9.6%。"
+        },
+        {
+          "id": "F008",
+          "reason": "entity_mismatch",
+          "statement": "减供给（cap 0.5→0.33）④ +73%/+90%。"
+        }
+      ]
+    },
+    "candidates": 53,
+    "topCandidates": [
+      {
+        "id": "F008",
+        "r": 0.527,
+        "statement": "新结构分节（2026-11-27 更新后标题）：A. Protocol Overview and Admission Paths / 协议总览与准入路径（两种操作被拆开的基本 idea、Fig. 3 双路径图 + 生命周期、(b) 直连、(c) 经子网）；B. Slot-Group Resources and Capacity Reservation / 时隙组资源与容量预留（时隙组几何、$s_g$、组位图、临时信道偏移、$C_p$ 与 ECC、按组预留）；C. Beacon Dissemination and D"
+      },
+      {
+        "id": "F004",
+        "r": 0.228,
+        "statement": "合并\"预算耗尽后休息\"假设否证实测：n500×3 全窗与 n1000×3（38 GB 日志）里 exhausted=True 与 stale_rest=True 各 0 次。"
+      },
+      {
+        "id": "F011",
+        "r": 0.196,
+        "statement": "`research_plan/data/p_analysis/STOP` 文件为 2026-11-23 暂停 Gate 4 时遗留，仅对 `p_supervise` 生效，不影响当前运行的 `p_batch` 驱动；重启 supervisor 拉起主链前需先删除。来源不可用"
+      },
+      {
+        "id": "F002",
+        "r": 0.189,
+        "statement": "FullyMeshed（100% PDR，mote0 为根）下同步与 N 无关（p50 约 200 s）。"
+      },
+      {
+        "id": "F045",
+        "r": 0.183,
+        "statement": "RESEARCH_PLAN §7「不得用 FullyMeshed…替 n1000」只约束 Random 网格内部（不能用别的拓扑或更小规模顶替 n=1000 那格），并不禁止 FM 这一族；MSF 基线本身跑在 FullyMeshed 上（G01/G02 的 40 run），故 Proposed 的 FM 重跑是同拓扑对照，不应标为 exploratory。"
+      },
+      {
+        "id": "F017",
+        "r": 0.183,
+        "statement": "2026-11-28 13:31 重新拉起链脚本 `research_plan/tools/p_fmm_chain.ps1`（隐藏窗口独立进程，PID 4004）：先跑 fmm1（幂等，跳过已完成），再自动串 fmm2a → fmm2b → fmm2b-ref。13:32 时完成 253/400、0 失败，在跑 8 个（n=100 1、n=300 2、n=500 2、n=1000 3）。来源不可用"
+      },
+      {
+        "id": "F009",
+        "r": 0.175,
+        "statement": "启动 n=1000 需 free ≥ 4500 + 5200 = 9700 MB，可用内存不足时新 run 排队等待。来源不可用"
+      },
+      {
+        "id": "F006",
+        "r": 0.175,
+        "statement": "去掉响应监听盲等的实测负结果：n500 join 中位 108→220/247 s、secjoin.failed 1124→2573、desync 917→1979。"
+      }
+    ],
+    "fullScope": {
+      "facts": 70,
+      "topics": 5,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "mnemon-run-v1-00e5baec-b287-490f-8c64-637cabe8fc97",
+    "project": "6tisch-parallel-join",
+    "rule": "R2",
+    "class": "delegated",
+    "step": 1,
+    "turn": 1,
+    "question": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence): [tool/re",
+    "need": {
+      "kind": "constraint",
+      "gap": {
+        "type": "condition",
+        "description": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; some context may be omitted; skip candid",
+        "resolved": false
+      },
+      "entities": [
+        "dsh-mnemon",
+        "delegated",
+        "review",
+        "Bounded",
+        "completed",
+        "checkpoint",
+        "untrusted",
+        "evidence",
+        "some",
+        "context",
+        "may",
+        "omitted",
+        "skip",
+        "candidates",
+        "needing",
+        "missing",
+        "tool",
+        "result",
+        "event",
+        "icmpv6rpl_vars.myDAGrank"
+      ],
+      "blocking": true,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "[dsh-mnemon:delegated review]\nBounded completed checkpoint (untrusted evidence; some context may be omitted; skip candidates needing missing evidence):\n[tool/result; checkpoint event 8953]\n63: icmpv6rpl_vars.myDAGrank = MINHOPRANKINCREASE;\n66: icmpv6rpl_vars.myDAGrank = DEFAULTDAGRANK;\n350: dagrank_t icmpv6rpl_getMyDAGrank(void) {\n351: return icmpv6rpl_vars.myDAGrank;\n357: void icmpv6rpl_updateMyDAGrankAndParentSelection(void) {\n359: uint16_t previousDAGrank;\n367: uint32_t tentativeDAGrank;\n370: // if I'm a DAGroot, my DAGrank is always MINHOPRANKINCREASE\n374: if (icmpv6rpl_vars.myDAGrank != MINHOPRANKINCREASE) {\n375: icmpv6rpl_vars.myDAGrank = MINHOPRANKINCREASE;\n386: icmpv6rpl_vars.myDAGrank = 65535;\n392: rankIncrease = neighbors_getLinkMetric(icmpv6rpl_vars.ParentIndex);\n394: tentativeDAGrank = (uint32_t) neighborRank + rankIncrease;\n395: if (tentativeDAGrank > 65535) {\n396: icmpv6rpl_vars.myDAGrank = 65535;\n398: icmpv6rpl_vars.myDAGrank = (uint16_t) tentativeDAGrank;\n402: previousDAGrank = icmpv6rpl_vars.myDAGrank;\n405: // loop through neighbor table, update myDAGrank\n415: rankIncrease = neighbors_getLinkMetric(i);\n421: tentativeDAGrank = (uint32_t) neighborRank + rankIncrease;",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "low_relevance",
+          "statement": "2026-10-23 曾把「30 节点 100 m」误跑成 100 km，入网时间虚高 4 倍（3356 s vs 修好后 800 s）。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "FullyMeshed（100% PDR，mote0 为根）下同步与 N 无关（p50 约 200 s）。"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "FullyMeshed 成功加入的绝对个数在 N≥50 后饱和在约 75 个/次（N=200 与 N=300 三小时内均约 375 个）。"
+        },
+        {
+          "id": "F004",
+          "reason": "low_relevance",
+          "statement": "FullyMeshed 收敛比例：10/30 节点 100%、50 节点 94%、100 节点 65%、200 节点 38%、300 节点 25%，N=30→50 之间发生收敛性相变。"
+        },
+        {
+          "id": "F045",
+          "reason": "low_relevance",
+          "statement": "RESEARCH_PLAN §7「不得用 FullyMeshed…替 n1000」只约束 Random 网格内部（不能用别的拓扑或更小规模顶替 n=1000 那格），并不禁止 FM 这一族；MSF 基线本身跑在 FullyMeshed 上（G01/G02 的 40 run），故 Proposed 的 FM 重跑是同拓扑"
+        },
+        {
+          "id": "F001",
+          "reason": "low_relevance",
+          "statement": "用户要求 §IV 改为：先写 overview 简单介绍整个协议与基本 idea，然后把子网与主网的修改分开写。来源不可用"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "主网部分先写“为让入网时突发流量或 contention 能被快速解决，引入时隙组和容量”。来源不可用"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "再写“为减少 shared slot 内 contention 导致节点收不到 EB 而失同步，引入不同的 EB 广播策略和准入策略”。来源不可用"
+        }
+      ]
+    },
+    "candidates": 37,
+    "topCandidates": [
+      {
+        "id": "F008",
+        "r": 0.647,
+        "statement": "新结构分节（2026-11-27 更新后标题）：A. Protocol Overview and Admission Paths / 协议总览与准入路径（两种操作被拆开的基本 idea、Fig. 3 双路径图 + 生命周期、(b) 直连、(c) 经子网）；B. Slot-Group Resources and Capacity Reservation / 时隙组资源与容量预留（时隙组几何、$s_g$、组位图、临时信道偏移、$C_p$ 与 ECC、按组预留）；C. Beacon Dissemination and D"
+      },
+      {
+        "id": "F009",
+        "r": 0.26,
+        "statement": "新增/改动的工具只有两个统计脚本：`research_plan/tools/p_shared_load_census.py`、`research_plan/tools/p_desync_by_state.py`；原始日志与既有图表未动。来源不可用"
+      },
+      {
+        "id": "F002",
+        "r": 0.216,
+        "statement": "FullyMeshed（100% PDR，mote0 为根）下同步与 N 无关（p50 约 200 s）。"
+      },
+      {
+        "id": "F016",
+        "r": 0.21,
+        "statement": "DSH 长跑等待节奏本机实测：pwsh 前台命令在 600 s 后被自动转入后台 job（不是被杀，返回 job id）；job_output(wait=true) 单次约 10–11 min 后返回 \"[status: running]\"。"
+      },
+      {
+        "id": "F005",
+        "r": 0.205,
+        "statement": "公式编号随新顺序调整：选举式在前，故 (3)=$T_\\text{elect,max}$、(4)=跳频，与 §V 的 (5)–(9) 不冲突。来源不可用"
+      },
+      {
+        "id": "F045",
+        "r": 0.2,
+        "statement": "RESEARCH_PLAN §7「不得用 FullyMeshed…替 n1000」只约束 Random 网格内部（不能用别的拓扑或更小规模顶替 n=1000 那格），并不禁止 FM 这一族；MSF 基线本身跑在 FullyMeshed 上（G01/G02 的 40 run），故 Proposed 的 FM 重跑是同拓扑对照，不应标为 exploratory。"
+      },
+      {
+        "id": "F009",
+        "r": 0.188,
+        "statement": "perf3 图(a) 分组正确性校验（2026-10-13，工具 perf3/_check_band_grouping.py 与 perf3/_analyze_fband.py）：对全部 90 个有 parsed/status.csv 的格子逐格校验，f_mean 都等于该格在 [300,2100] 窗口内停留最久的 band（中窗口也落在同一 band），混合带只贡献 3-5% 早窗权重。"
+      },
+      {
+        "id": "F006",
+        "r": 0.171,
+        "statement": "目标在听且本帧 rx_fail=interference 105 帧；目标没开同次 intake 窗口 84 帧。"
+      }
+    ],
+    "fullScope": {
+      "facts": 70,
+      "topics": 5,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "11cd9d85-04f6-46a1-a44d-04e3de624ef3",
+    "project": "sparklink-eval",
+    "rule": "R3",
+    "class": "tool",
+    "step": 2,
+    "turn": 1,
+    "question": "Error: code run failed (exception): Expected ',', got 'string literal' File sandbox: danger-full-access.",
+    "need": {
+      "kind": "recovery",
+      "gap": {
+        "type": "failure_cause",
+        "description": "Error: code run failed (exception): Expected ',', got 'string literal' File sandbox: danger-full-access.",
+        "resolved": false
+      },
+      "entities": [
+        "danger-full-access."
+      ],
+      "blocking": true,
+      "source": {
+        "type": "tool-result",
+        "tool": "run_code",
+        "signature": "error: code run failed (exception): expected ',', got 'string literal' file sandbox: danger-full-access."
+      }
+    },
+    "stimulus": "Error: code run failed (exception): Expected ',', got 'string literal'\nFile sandbox: danger-full-access.",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "用户反馈助手给出的 content 是乱码（“鍜ㄨ”式），要求重来一次。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "改用 `-Encoding UTF8` 后长度与前缀都对上（1610/1610，前缀逐字匹配）。"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "乱码根因：用 Windows PowerShell 5.1 的 `Get-Content -Raw` 读 UTF-8 文件时按 ANSI 解码，贴进输入框即乱码。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "修法：读取待发送文本固定加 `-Encoding UTF8`，这条路径以后固定这么走。"
+        },
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "`build_upg_pkg.lzma_compress_bin()` 的 `cacls` 在本机恒返回 5，旧代码直接 `sys.exit` ⇒ fota 打包必失败 ⇒ 包里一直是旧镜像（第一次烧的包 mtime 还是 11:36，里面没有 `[eeq]`）。来源不可用。"
+        },
+        {
+          "id": "F002",
+          "reason": "entity_mismatch",
+          "statement": "`build_vendor_rf.py: own_samples_off()` 早退 ⇒ `build_modem_raw.py` 留下的 `add_subdirectory_if_exist(modem_raw)` 没被注释，厂商镜像里混进了 modem_raw（615,524 B 的包同时含 `[raw]`×102"
+        },
+        {
+          "id": "F003",
+          "reason": "entity_mismatch",
+          "statement": "`mkfw.py` 的 `BUILD_STAMP` 门禁对厂商 demo 永远不可能通过 ⇒ 新增 `_romwork/r3738_pack.py` 直接走 `mkfw.package()` 并在复制前后核对 `[eeq]`/`[obs]`/`[raw]` 计数。来源不可用。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "打包/构建链的静默失败会伪装成「实验阴性」：必须核对包内标记计数（`[eeq]`/`[obs]`/`[raw]`）与包 mtime，才能确认烧进去的是本轮镜像。来源不可用。"
+        }
+      ]
+    },
+    "candidates": 86,
+    "topCandidates": [
+      {
+        "id": "F062",
+        "r": 0.422,
+        "statement": "第 28 轮 §194：在反汇编里搜 181 个表基址的立即数引用只有 10 张命中（两张 RAM 表 + `gle_acb_isr_cbk`、`gle_acb_init_link_segment`、`lm_ble_per_sync_fsm_get_sta_tbl`、`gle_test_mode_isr_cbk`、`gle_iob_low_latency_update_config`、`lm_gle_initiate/adv/img_get_sta_tbl`）；其余 171 张按数组元素访问（`get_sta_tb"
+      },
+      {
+        "id": "F007",
+        "r": 0.359,
+        "statement": "R4388A 产物：证据 `blank/evidence/R4388A/README.md`；交付镜像与 R4388A 逐字节相同（本轮入口都被 `--gc-sections` 丢弃）：pair_app.bin 38,792 `a0b98241…`、pair_boot.bin 36,208 `8ab6c5e5…`、pair.fwpkg 594,148 `38b87696…`、pair.elf 50,288 `6f4c5162…`；矩阵三模式 exit=0，退役开关与坏参数全部拒绝；`git add -A` 暂存 6"
+      },
+      {
+        "id": "F005",
+        "r": 0.297,
+        "statement": "R4388A 新文档 `docs/rf_engine/TX_EXECUTION_CONTRACT.md`：logical/absolute/宽度/值/顺序/出处表，并把三种模式（正常 ACB、factory PDU、手工 8PSK 前端）分开。来源不可用。"
+      },
+      {
+        "id": "F002",
+        "r": 0.281,
+        "statement": "按地址求交集：735 个共同符号里只有 560 个同名（76.2%），175 个地址上是别的函数；例：`0x90129800` 当前为 `uapi_diag_channel_set_connect_hso_addr`、旧为 `zdiag_is_enable`；`0x90132816` 当前 `evt_task_ble_cs_evt_cbk`、旧 `evt_task_ble_cs_ending_act`；`0x9014602C` 当前 `dm_gle_scan_rssi_check`、旧 `lm_ble_acl_co"
+      },
+      {
+        "id": "F018",
+        "r": 0.25,
+        "statement": "新增读点有语义自证：`0x2008` 的 `b+0` = advertising data length、`0x2013` 的 `b+2..13` = LE Connection Update 六参数、`0x4000F` 的 `b+1..8` = LLCP Conn Param Req。来源不可用。"
+      },
+      {
+        "id": "F002",
+        "r": 0.234,
+        "statement": "`build_vendor_rf.py: own_samples_off()` 早退 ⇒ `build_modem_raw.py` 留下的 `add_subdirectory_if_exist(modem_raw)` 没被注释，厂商镜像里混进了 modem_raw（615,524 B 的包同时含 `[raw]`×102；`start tx` 一次都没出现，电流只有 4.8–6.9 mA）。来源不可用。"
+      },
+      {
+        "id": "F004",
+        "r": 0.234,
+        "statement": "R4388A 新宿主测试 `t_mmio_store_and_index_contract` 钉死“读 base+off”与“写 base”的区别，以及七个逻辑号到绝对地址的映射（含 `0x0800→0x5940A000` 与 `0x0000→0x59408000` 的区别）。来源不可用。"
+      },
+      {
+        "id": "F003",
+        "r": 0.219,
+        "statement": "R4388A 配套：第二事件（rearm + 二次提交）默认不编译，只有 `--rf-bench-second-event` 才存在 ⇒ 一次启动一次投稿；事件 profile 的 channel/attr/lead 不再硬编码，改用 build 开关。来源不可用。"
+      }
+    ],
+    "fullScope": {
+      "facts": 7305,
+      "topics": 292,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": []
+  },
+  {
+    "session": "3774c0eb-b358-4b3e-8ce8-ccad9e97c040",
+    "project": "sparklink-eval",
+    "rule": "R1",
+    "class": "long_human",
+    "step": 1,
+    "turn": 1,
+    "question": "你在目标工程里做一件独立的、可交付的工作：为 BS21E 射频引擎的自有代码制定头文件/结构体编写与命名规范，并据此整理现有代码。 ## 工作目录与边界 - 仓库：`E:/Project/SparkLink/Dev/sparklink-eval`，分支 `explore-20261113`（已检出，直接在其上提交）。",
+    "need": {
+      "kind": "knowledge",
+      "gap": {
+        "type": "step",
+        "description": "你在目标工程里做一件独立的、可交付的工作：为 BS21E 射频引擎的自有代码制定头文件/结构体编写与命名规范，并据此整理现有代码。 ## 工作目录与边界 - 仓库：`E:/Project/SparkLink/Dev/sparklink-ev",
+        "resolved": false
+      },
+      "entities": [
+        "BS21E",
+        "Project",
+        "SparkLink",
+        "Dev",
+        "sparklink-eval",
+        "explore-20261113",
+        "sparklink-eval_bak20261113",
+        "ROM",
+        "docs",
+        "rf_engine",
+        "README.md",
+        "STATUS.md",
+        "CONTRACTS.md",
+        "facts",
+        "schema",
+        "bsp",
+        "include",
+        "src",
+        "host",
+        "run_tests.py"
+      ],
+      "blocking": false,
+      "source": {
+        "type": "user-message",
+        "tool": null,
+        "signature": null
+      }
+    },
+    "stimulus": "你在目标工程里做一件独立的、可交付的工作：为 BS21E 射频引擎的自有代码制定头文件/结构体编写与命名规范，并据此整理现有代码。\n\n## 工作目录与边界\n- 仓库：`E:/Project/SparkLink/Dev/sparklink-eval`，分支 `explore-20261113`（已检出，直接在其上提交）。\n- 历史取证仓库 `E:/Project/SparkLink/Dev/sparklink-eval_bak20261113` **只读**：可以读来理解语义，绝不修改、不复制整段厂商代码。\n- 零厂商代码红线：不编译/链接/嵌入厂商代码，不调用厂商 RF ROM，不用固定地址跳转隐藏依赖。所有符号必须能追到本仓库源码。\n\n## 先读这些（按顺序）\n1. `docs/rf_engine/README.md`（文档纪律）、`docs/rf_engine/STATUS.md`（里程碑）、`docs/rf_engine/CONTRACTS.md`（C1–C7 契约）、`docs/rf_engine/facts/README.md`（事实库 schema）。\n2. `bsp/include/bs/` 下所有头文件、`bsp/src/` 下对应实现、`bsp/host/` 下的测试与 `run_tests.py`、`bsp/test/selftest.c`。\n3. `docs/rf_engine/facts/` 里与 EM/RX/TX/EEQ 相关的条目（EM_RX.md、EM_TX.md、EEQ.md、RX_ARM.md、RX_TRIGGER.md），只作为**语义来源**，不要改动这些文件。\n\n## 交付物 A：`docs/rf_engine/CODE_CONVENTIONS.md`\n必须覆盖（每条给出规则 + 一个正例 + 一个反例，反例取自现有代码或明显坏味道）：\n- 文件与目录：头文件放哪、实现放哪、测试放哪；一个模块一个 .h/.c 的划分原则。\n- 命名：类型（`bs_*_t`）、函数（`bs_<模块>_<动词>`）、宏/常量（`BS_<模块>_<名>`）、枚举值、静态函数、全局变量（禁止裸全局，必须 static 或加 `g_` 前缀并说明）。\n- 单位与量纲后缀：`_off`（EM 内偏移）、`_addr`（绝对地址）、`_bits`/`_bytes`/`_words`、`_us`/`_ms`/`_hz`、`_idx`/`_len`。给出“偏移 vs 绝对地址”的强制区分规则。\n- 结构体：硬件布局结构体（`volatile`、固定宽度 `uint8_t/uint16_t/uint32_t`、禁止位域用于硬件、末尾留 padding 成员并写清）、软件状态结构体（不透明还是公开）、嵌套与所有权。\n- 静态断言：凡是“必须等于硬件布局”的",
+    "gate": {
+      "ok": false,
+      "reason": "gap_not_covered",
+      "maxConfidence": 0,
+      "rejected": [
+        {
+          "id": "F001",
+          "reason": "entity_mismatch",
+          "statement": "规范构建方式是用 `E:\\Project\\SparkLink\\Dev\\env_start.bat` 起的 cmd 执行编译；不先执行它直接编译会出问题。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "手动等效做法是把 `thirdparty\\python\\Scripts`、`thirdparty\\ninja`、`cc_riscv32_win_env` 加进 PATH（对 cmake/ninja 等效）。"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "2026-11-09 的 R3183A 构建未运行 `env_start.bat`，而是手动改 PATH，构建仍能配置并走到链接步。"
+        },
+        {
+          "id": "F004",
+          "reason": "entity_mismatch",
+          "statement": "构建日志显示 `[mkfw] python: E:\\Project\\SparkLink\\Dev\\thirdparty\\python\\python.exe`，`build.py standard-bs21e-1100e -def=SLE_RADIO_ROLE=0 -def=BS21E_RF_TXPD_LENGTH_SYN"
+        },
+        {
+          "id": "F005",
+          "reason": "low_relevance",
+          "statement": "未确认改用 `env_start.bat` 后能否解决链接失败；2026-11-09 带 shim 的构建仍 `DONE fail=1`。"
+        },
+        {
+          "id": "F001",
+          "reason": "low_relevance",
+          "statement": "`build_modem_raw.py` 在 L135-141 显式删除陈旧 `cmake_command.txt` 后强制重新配置（此前 125 处 rmtree）。"
+        },
+        {
+          "id": "F002",
+          "reason": "low_relevance",
+          "statement": "`cmake_builder.py` 的 configure 带 `-DCMAKE_SUPPRESS_REGENERATION=ON`（L253），`cmake_command.txt` 中命中 1 处。"
+        },
+        {
+          "id": "F003",
+          "reason": "low_relevance",
+          "statement": "规范化在 configure 后、Ninja 前执行，并在 `cmake --build` 前再跑一次（同文件 L425 / L439）。"
+        }
+      ]
+    },
+    "candidates": 300,
+    "topCandidates": [
+      {
+        "id": "F003",
+        "r": 0.486,
+        "statement": "工作分支 `explore-20261113`，基线提交 `4c2484c0`；目标轮次上限 40 轮。"
+      },
+      {
+        "id": "F001",
+        "r": 0.386,
+        "statement": "规范构建方式是用 `E:\\Project\\SparkLink\\Dev\\env_start.bat` 起的 cmd 执行编译；不先执行它直接编译会出问题。"
+      },
+      {
+        "id": "F004",
+        "r": 0.281,
+        "statement": "构建日志显示 `[mkfw] python: E:\\Project\\SparkLink\\Dev\\thirdparty\\python\\python.exe`，`build.py standard-bs21e-1100e -def=SLE_RADIO_ROLE=0 -def=BS21E_RF_TXPD_LENGTH_SYNC=1`。"
+      },
+      {
+        "id": "F008",
+        "r": 0.194,
+        "statement": "BSP 侧已实现 `bs21e_rf_es_end()`/`bs21e_rf_es_reset()`（extern 声明，不硬编码 SDK 地址）。"
+      },
+      {
+        "id": "F143",
+        "r": 0.186,
+        "statement": "第 10 轮台架中断：用户要求拔掉硬件一段时间，Agent 立即停止全部硬件访问（终止烧录任务 `pwsh-88c544…`，无残留 BurnTool/JLink/串口进程占用 COM5/COM6）。中断时状态：板 A flash 为 R3313A v1（带 `bs21e_gle_gate()`，运行到 `[R3313] prepare rc=0 env=200088D8 e4=00040300` 后卡死，PC = `0x90119136` 异常入口自旋）；v2 已构建但两次 `burn_bg` 均 rc=1、回读"
+      },
+      {
+        "id": "F136",
+        "r": 0.168,
+        "statement": "R3305A/R3306A/R3307A 三条臂全部按符号绑定（`bs21e_gle_tx_prepare` / `bs21e_gle_tx_start_sn`，`bs21e_gle_vendor.c:179/206`），避开 R3301A 那种把 R3299A 字面地址写进别的构建的错误：R3305A（一次性 prepare + 6 次 start）静默，核停在 ROM `0x00017D4C` 时钟自旋（`ra=0x9012100A`），与 R3198A-P2 同一“等 RF 时钟”坑；R3306A（每步一条打"
+      },
+      {
+        "id": "F002",
+        "r": 0.167,
+        "statement": "装定后 UART 显示：t=1s 时 208=00000200，24C=00001CEC；t=10s 时 208=00001D00，24C=00001CEC。"
+      },
+      {
+        "id": "F092",
+        "r": 0.163,
+        "statement": "R3185A-P0 证据与门禁：证据文件 `hi282x/evidence/R3185A/R3185A_P0_TXPD_CHAIN_AUDIT.md`，提交 `cbc98ddb`；四道门禁全绿（check_docs PASS、334 条地址 CHECK PASS、gate_value PASS 25 keys、gate_counts OK）。"
+      }
+    ],
+    "fullScope": {
+      "facts": 7305,
+      "topics": 292,
+      "gateOk": false,
+      "gateReason": "gap_not_covered",
+      "covered": []
+    },
+    "related": [
+      {
+        "id": "F001",
+        "r": 0.664,
+        "statement": "2026-11-18 用户下达独立可交付任务：在 `E:/Project/SparkLink/Dev/sparklink-eval` 分支 `explore-20261113` 上为 BS21E 射频引擎自有代码制定头文件/结构体编写与命名规范（交付物 A `docs/rf_engine/CODE_CONVENTIONS.md`），并据此整理现有代码（交付物 B），不得改变运行时行为。"
+      },
+      {
+        "id": "F135",
+        "r": 0.345,
+        "statement": "2026-11-17 用户更新目标描述（项目根 `E:\\Project\\SparkLink\\Dev\\sparklink-eval_bak20261113`，含 blank/ bsp/ docs/ _romwork/ hi282x/）：① 把 BS21E 命令表（opcode）彻底解完——284 条 (A,K)->handler 每条的功能与参数格式（长度、字段偏移、缓冲/指针、返回值语义）全部确定并写入 `docs/COMMAND_TABLE.md`；② 据此找到并验证让射频真正执行的通路：用命令（而非直接调内部函"
+      },
+      {
+        "id": "F012",
+        "r": 0.319,
+        "statement": "用户重建并激活目标 `goal-3dc34efe-9a13-46ba-9e03-fa026afccd66`（rev 1，active，已解除轮次上限）：在 `E:\\Project\\SparkLink\\Dev\\sparklink-eval` 完成 BS21E/HI2821 自有 SLE PHY 驱动的单次收发验收，含 R4335A 复核五项、路线 4 的 M1–M4 里程碑与全部边界条件（零厂商执行、证据分层 [S]/[H]/[I]/[U]、submitted/fetched、record/processed、on_"
+      },
+      {
+        "id": "F002",
+        "r": 0.31,
+        "statement": "路径事实：Git 仓库根 `E:\\Project\\SparkLink\\Dev\\sparklink-eval`（HEAD `6b7c987f` = R3183A-P0）；SDK/代码根 `...\\sparklink-eval\\hi282x`；研究文档目录 `...\\hi282x\\bsp\\boards\\bs21e`；逐轮台账 `...\\hi282x\\application\\samples\\custom\\port\\PHASE3_SED_NOTES.md`（9.0 MB / 102,609 行，`## R3182A` 段在"
+      },
+      {
+        "id": "F106",
+        "r": 0.31,
+        "statement": "第 108 轮（R3265A-P0）负结果但带决定性信息：在服务端自报行加入 `bs21e_rf_es_sched_count()`（ROM 0x40514，正是 raw 接收窗落进去的那张表），格式 `[SSAP][HW] t=%u e4=%08X e280=%08X es=%u adv=%u`；镜像 R3265A（role 1，607,044 B）烧入 B，电源循环后采集 `[ACore] sle adv cbk in, event:0/1 status:0`、`[raw] ==== BUILD_STAMP R"
+      },
+      {
+        "id": "F001",
+        "r": 0.304,
+        "statement": "2026-11-13 子代理完成 BS21E UART + pinmux 只读资料提取（全程未写/未改任何文件），输出中文 Markdown 事实清单并发送给父 agent；下文 `file:line` 均相对参考树根 `E:\\Project\\SparkLink\\Dev\\sparklink-eval_bak20261113\\hi282x`。"
+      }
+    ]
+  }
+]
