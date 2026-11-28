@@ -517,3 +517,16 @@
 **验证**：真机桌面审计 `D:/OpenVikingData/_work/reflex-shadow-window/audit`：227 次决策、2 个 session、0.02 天（first 2026-11-28T14:04:31.709Z，last 2026-11-28T14:34:59.319Z）。证据 `docs/evidence/shadow-window-desktop-20261128.json`；单测更新为“shadow pre-step 计入、active 不计入”。
 
 **边界**：0.02 天仍远低于 14 天门禁，只证明计数口径正确；决策质量另见 D-038 与评估报告。
+
+## D-040 重复的工具失败不重复创建 recovery need（2026-11-28）
+
+**问题**：每次相同的工具失败都会新建一个 recovery need。第一次注入后 need 变为 `partially_satisfied`，`admit()` 的去抖只检查 `status === "open"`，所以第二次相同失败会再次准入、再次检索、再次注入同一事实。桌面 shadow 首小时里连续失败会放大 need 数与召回开销。
+
+**决定**：
+1. 工具失败计算 `failureSignature(text)`：小写、UUID/路径/十六进制/数字归一为占位符、取前 200 字符。
+2. `admit()` 新增 `isDuplicateFailure`：同工具、status 为 `open|partially_satisfied`、`createdAtStep` 在 `need.failureDedupeSteps`（默认 10）内、signature 的 bigram Jaccard ≥ `need.failureSimilarity`（默认 0.75）→ 拒绝，理由 `duplicate_failure` 并记录 `existing`。
+3. 用户提问不参与该去重（`source.type !== "tool-result"` 不生成 signature），不同失败（denied vs timeout）签名不同，仍各自建 need。
+
+**验证**：真机 active 会话 `session-a128c6e4-c81a-4ce4-8a8d-9a02add5935e`（`probe/reflex-failure-dedupe.patch.yml`，mock 连续两次相同 `cannot open COM15: access denied`）：第 1 次准入并注入 F006，第 2 次 `need_rejected reason=duplicate_failure existing=need-1ff161f4…`，三次 pre-step 决策为 abstain/inject/abstain，账本 1 条。
+
+**边界**：按相似度合并，两个措辞不同但根因相同的失败可能各建一个 need；10 步窗口外会重新准入；签名只看工具失败文本，不看退出码结构。
