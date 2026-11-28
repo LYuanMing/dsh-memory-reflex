@@ -16,7 +16,7 @@ import { select } from "../select/pipeline.mjs";
 import { compareCoverageModes } from "../select/compare-coverage.mjs";
 import { SemanticAssessor } from "../select/semantic.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
-import { bigramContainment, detectHedge } from "../util/text.mjs";
+import { bigramContainment, detectHedge, looksLikeFailure } from "../util/text.mjs";
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities } from "../facts/parser.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
@@ -622,7 +622,9 @@ export class MemoryReflexApp {
     const errorEntities = extractEntities(text.slice(0, 800)).filter((e) => isIdentifierLike(e));
     const stimulus = {
       type: "tool-result", text: text.slice(0, 800), tool: exec.name,
-      isError: Boolean(result?.isError) || /error|failed|exception|denied|timeout|ENOENT|EACCES/i.test(text),
+      // Anchored, not "contains error": a file read that merely quotes
+      // BudgetExceeded is not a tool failure (D-038).
+      isError: Boolean(result?.isError) || looksLikeFailure(text),
       empty: !text.trim(),
       // Task entities lead: "COM15 打不开" + "cannot open COM15" must ground on
       // COM15, not on the first English word the naive extractor saw ("stderr").

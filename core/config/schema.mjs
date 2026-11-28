@@ -70,7 +70,11 @@ export const DEFAULT_CONFIG = Object.freeze({
   },
   need: {
     debounceSteps: 3,
-    maxOpen: 4
+    maxOpen: 4,
+    // Repeated identical tool failures must not create a new recovery need
+    // (and a new injection) every step. 0 disables the check.
+    failureDedupeSteps: 10,
+    failureSimilarity: 0.75
   },
   select: {
     minGapConfidence: 0.55,
@@ -229,6 +233,12 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isInteger(cfg.select.seedCap) || cfg.select.seedCap < 1 || cfg.select.seedCap > 8) {
     throw new ConfigError("select.seedCap must be an integer within [1, 8]", { value: cfg.select.seedCap });
+  }
+  if (!Number.isInteger(cfg.need.failureDedupeSteps) || cfg.need.failureDedupeSteps < 0 || cfg.need.failureDedupeSteps > 100) {
+    throw new ConfigError("need.failureDedupeSteps must be an integer within [0, 100]", { value: cfg.need.failureDedupeSteps });
+  }
+  if (!Number.isFinite(cfg.need.failureSimilarity) || cfg.need.failureSimilarity < 0 || cfg.need.failureSimilarity > 1) {
+    throw new ConfigError("need.failureSimilarity must be within [0, 1]", { value: cfg.need.failureSimilarity });
   }
   if (cfg.coverageComparison.enabled && cfg.mode !== "shadow") {
     throw new ConfigError("coverageComparison.enabled is shadow-only", { mode: cfg.mode });

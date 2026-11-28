@@ -5,7 +5,6 @@ const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|仅|必
 const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|哪个|哪些|多少|吗[?？]|[?？])/;
 const HISTORY = /(上次|之前|原来|当时|前面提到|先前|以前)/;
 const CORRECTION = /(不对|不是|错了|我指的是|纠正)/;
-const ERROR = /(error|failed|exception|denied|timeout|ENOENT|EACCES|报错|失败|异常)/i;
 
 /** Infer the answer shape the user is asking for, not just "knowledge". */
 export function inferQuestionGap(text) {
@@ -20,7 +19,7 @@ export function inferQuestionGap(text) {
 }
 
 const RULES = [
-  { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && (s.isError || ERROR.test(s.text)) },
+  { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.isError === true },
   { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.repeated },
   { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(s.text) },
   { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
@@ -42,6 +41,33 @@ export class NeedDetector {
     for (const f of st.facts.values()) out.push(f.statement);
     for (const rec of st.injections.values()) for (const f of rec.facts ?? []) out.push(f.statement);
     return out;
+  }
+  /**
+   * Failure signature: tool failures repeat verbatim or with volatile numbers
+   * (`COM15` vs `COM16`, pids, timestamps) that must not create a new recovery
+   * need every step. Digits/hex/paths collapse to placeholders.
+   */
+  failureSignature(text) {
+    return normalizeSpace(String(text ?? "")
+      .toLowerCase()
+      .replace(/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/g, "<uuid>")
+      .replace(/(?:[a-z]:)?[\\/][^\s"']+/g, "<path>")
+      .replace(/\b[0-9a-f]{8,}\b/g, "<hex>")
+      .replace(/\d+/g, "<n>"))
+      .slice(0, 200);
+  }
+  isDuplicateFailure(st, need) {
+    const window = this.config.need?.failureDedupeSteps ?? 0;
+    if (!window || need.kind !== "recovery" || !need.source?.signature) return null;
+    const similarity = this.config.need?.failureSimilarity ?? 0.75;
+    for (const existing of st.needs.values()) {
+      if (existing.kind !== "recovery" || !existing.source?.signature) continue;
+      if (!["open", "partially_satisfied"].includes(existing.status)) continue;
+      if (existing.source.tool !== need.source.tool) continue;
+      if (st.step - existing.createdAtStep > window) continue;
+      if (jaccardBigrams(existing.source.signature, need.source.signature) >= similarity) return existing;
+    }
+    return null;
   }
   isNovel(st, text) {
     const s = normalizeSpace(text);
@@ -75,13 +101,20 @@ export class NeedDetector {
         epoch: st.epoch,
         step: st.step,
         scopeUri: this.config.scope.scopeUri,
-        source: { type: stimulus.type, tool: stimulus.tool ?? null }
+        source: {
+          type: stimulus.type,
+          tool: stimulus.tool ?? null,
+          // Only tool failures get a signature; user questions must not be merged.
+          signature: stimulus.type === "tool-result" && rule.kind === "recovery" ? this.failureSignature(text) : null
+        }
       });
       drafts.push(need);
     }
     return drafts;
   }
   admit(st, need) {
+    const duplicate = this.isDuplicateFailure(st, need);
+    if (duplicate) return { admitted: false, reason: "duplicate_failure", existing: duplicate.id };
     const key = needKey(need);
     for (const existing of st.needs.values()) {
       if (existing.status !== "open") continue;
@@ -102,7 +135,7 @@ export class NeedDetector {
     for (const need of this.detect(stimulus, st)) {
       const r = this.admit(st, need);
       if (r.admitted) admitted.push(need);
-      else this.logger?.("need_rejected", { need: need.id, rule: need.ruleId, reason: r.reason });
+      else this.logger?.("need_rejected", { need: need.id, rule: need.ruleId, reason: r.reason, existing: r.existing ?? null });
     }
     return admitted;
   }

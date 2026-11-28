@@ -228,6 +228,30 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 与 §2.6 的 100 任务对照一致：grounding 硬门之后 strict 不再改变决策。0 分歧只说明这批 need 没有触发答案形状差异，**不是两模式等价**；真正的分歧样本需要“事实提到实体但回答的不是所问属性”的真实问句，不能靠调阈值制造。tier2 的三模式对照仍未完成。
 
+
+### 2.9 真实桌面 shadow 的首批观测（2026-11-28，0.02 天）
+
+桌面 profile 在 14:04 被运行中的应用加载（未重启），到 14:35 积累了第一段**真实会话** shadow 数据。注意：这段窗口里包含本 agent 自己的诊断命令，不全是用户工作负载。
+
+| 指标 | 值 |
+|---|---|
+| 窗口 | 0.02 天（227 次 shadow pre-step，2–5 个 session） |
+| 工具触发 need | 20 条（全部 `stimulus=tool-result`），注入 0 |
+| 候选 OTR（2 步窗） | 0.7（14/20 在窗口内看到候选） |
+| answered（注入或覆盖性弃权） | 0.8（16/20） |
+| never available | 4/20 |
+| 召回延迟 | p50 164ms / p95 374ms（291 次异步召回） |
+| 弃权原因 | `gap_not_covered` 633、`no_candidates` 173 |
+| 注入租金 | 0 token |
+
+两个真实缺陷由这段数据暴露，都已修复（D-038/D-039）：
+1. **失败判定过宽**：成功读源码只要正文出现 `error`（如 `BudgetExceeded`）就被当成工具失败，制造 recovery need；16 个唯一问句里多数是假阳性。现改为锚定行首失败标记。
+2. **窗口口径错误**：只统计 `shadow_decision` 会让“227 次全部正确弃权”显示成 0 天；现同时统计 shadow-mode `pre_step_decision`。
+
+这段窗口的 0 注入不能读成“选择器太保守”：候选 OTR 0.7 说明召回基本到达，K=0 弃权是 `gap_not_covered`，即候选里没有覆盖 failure_cause 的事实；而桌面语料是 `openviking` 项目的事实，多数不是这台机器的 COM/固件故障。它真正说明的是：实时 shadow 能暴露离线集看不到的检测器噪声与口径问题。
+
+证据：`docs/evidence/shadow-window-desktop-20261128.json`、`shadow-metrics-desktop-20261128.json/.md`；D-038/D-039。修复后的数据集重评不追溯这段日志。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

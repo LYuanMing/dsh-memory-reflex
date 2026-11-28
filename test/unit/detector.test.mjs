@@ -77,3 +77,39 @@ test("non-blocking needs are throttled per turn", () => {
   const r = det.detectAndAdmit({ type: "user-message", text: "第五个问题是什么？" }, st);
   assert.equal(r.length, 0);
 });
+
+test("a repeated identical tool failure does not create a second recovery need", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const first = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true }, st);
+  assert.equal(first.length, 1);
+  // Simulate the first need being answered/injected: it is no longer "open",
+  // so the ordinary debounce would not catch the repeat.
+  first[0].status = "partially_satisfied";
+  st.step = 2;
+  const second = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true }, st);
+  assert.equal(second.length, 0);
+  const rejected = [];
+  // The reject reason is logged, not returned: assert via a fresh detector logger.
+  det.logger = (kind, fields) => rejected.push({ kind, fields });
+  st.step = 3;
+  det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true }, st);
+  assert.equal(rejected.at(-1).fields.reason, "duplicate_failure");
+});
+
+test("different failures from the same tool are still separate needs", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const first = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "cannot open COM15: access denied", isError: true }, st);
+  first[0].status = "partially_satisfied";
+  st.step = 2;
+  const second = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "operation timed out after 30 seconds", isError: true }, st);
+  assert.equal(second.length, 1);
+});
+
+test("a tool result that merely mentions an error is not a failure", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const admitted = det.detectAndAdmit({ type: "tool-result", tool: "read", text: "1: import { BudgetExceeded } from \"../errors.mjs\"; // error class", isError: false }, st);
+  assert.equal(admitted.length, 0);
+});

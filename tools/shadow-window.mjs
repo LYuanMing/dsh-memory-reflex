@@ -17,7 +17,12 @@ export function summarizeShadowWindow(lines) {
     } catch {
       continue;
     }
-    if (entry.kind !== "shadow_decision") continue;
+    // A shadow observation is any shadow-mode pre-step decision, not only the
+    // subset where the algorithm would have injected. Counting only
+    // shadow_decision made a long, correctly-abstaining shadow run look like a
+    // zero-day window.
+    const shadowStep = entry.kind === "pre_step_decision" && entry.mode === "shadow";
+    if (entry.kind !== "shadow_decision" && !shadowStep) continue;
     decisions.push({
       at: entry.ts ?? null,
       sessionId: entry.sessionId ?? null,
@@ -38,7 +43,7 @@ export function summarizeShadowWindow(lines) {
     firstAt,
     lastAt,
     generatedAt: new Date().toISOString(),
-    source: "shadow_decision rows; days are elapsed time, not calendar coverage"
+    source: "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage"
   };
 }
 

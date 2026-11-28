@@ -89,8 +89,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 184 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 188 tests（含 live 4）
+node --test test/                 # 187 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 191 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 

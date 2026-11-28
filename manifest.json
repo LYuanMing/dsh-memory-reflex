@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e0fbb7847e7d8fec1c30f3309cfea12e0e94ccf73a61065e59550bef79eb3534",
-      "bytes": 62608
+      "sha256": "07dea1c5da1d82a0a4c765b89501b4d325ca89852ba923b39e448a7806873be5",
+      "bytes": 65250
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "93976ea0dc57bc1bc143a485f4a96b9964e05e639f4fdeb6f5495989fd6afb42",
-      "bytes": 22895
+      "sha256": "f55fd97d5341e8581bb7dae6d9272e934a59a5bbd5a12fd82ee6b6a24d3c4c8a",
+      "bytes": 23511
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "494697efcbc7a4f5d4bdf19c37ee113526c1d0383b333c6c7e8e9d580bd536ab",
-      "bytes": 13239
+      "sha256": "b8047f042d527203306fa9d822739d4080751928a479e02fd03881ae502a7e12",
+      "bytes": 13522
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "bff7f25232f8a1e2cb0b727eaab414b419180eb3850791633ab509983041c678",
-      "bytes": 41323
+      "sha256": "4d9a407403645017bf409189b1a6ac38e731a6ac4b072577c01a13a23d285797",
+      "bytes": 43140
     }
   },
   "acceptance": {
@@ -119,12 +119,12 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128bd.txt",
-        "live": "docs/evidence/tests-full-20261128bd.txt",
-        "standard": "docs/evidence/tests-full-20261128bc.txt",
+        "full": "docs/evidence/tests-full-20261128bf.txt",
+        "live": "docs/evidence/tests-full-20261128bf.txt",
+        "standard": "docs/evidence/tests-full-20261128be.txt",
         "count": {
-          "tests": 188,
-          "pass": 188,
+          "tests": 191,
+          "pass": 191,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
@@ -954,7 +954,25 @@
         "rollback": "Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128' -Destination 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml' -Force; or set mode: off and restart",
         "decision": "D-036",
         "evidence": "docs/evidence/shadow-window-deploy.txt",
-        "limits": "GUI start-up with the plugin not yet observed (this session is the running app); 14-day window still running; decisions are not human-labelled"
+        "limits": "window started before the comparison flag was added; the running app has not reloaded the new config; decisions are not human-labelled",
+        "liveObservation": {
+          "window": "docs/evidence/shadow-window-desktop-20261128.json",
+          "metrics": "docs/evidence/shadow-metrics-desktop-20261128.json",
+          "days": 0.02,
+          "decisions": 227,
+          "sessions": 2,
+          "toolTriggeredNeeds": 20,
+          "injected": 0,
+          "candidateOtr": 0.7,
+          "answered": 0.8,
+          "neverAvailable": 4,
+          "latencyP50Ms": 164,
+          "latencyP95Ms": 374,
+          "abstainReasons": { "gap_not_covered": 633, "no_candidates": 173 },
+          "rentTokens": 0,
+          "note": "window includes this agent's own diagnostic tool calls; 0 injections reflect K=0, not a conservative selector"
+        },
+        "fixesFromLiveData": ["D-038 anchored tool-failure detection", "D-039 shadow window counts shadow-mode pre-step rows"]
       }
     },
     "capabilities": [
@@ -1098,6 +1116,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T15:00:00.000Z",
+  "updatedAt": "2026-11-28T15:10:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

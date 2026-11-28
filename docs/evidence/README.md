@@ -245,6 +245,15 @@
 
 - 发现 `syncBackendCalls: 1` 只写在文档与 `limits.mjs`，代码从未强制；补 `BudgetController.reserveSync` 与 `sync_budget_exhausted` 日志（D-030）。
 - 新增 fallback：pre-step 若没有新 blocking need，但存在“工具错误 admitted、blocking、无候选、尚未同步试过”的 open need，则走一次有界同步召回，避免异步预取赶不上本次决策。
+
+## 31. 真实桌面 Shadow 首批观测（2026-11-28）
+
+- 桌面 profile 被运行中的应用加载后，14:04–14:35 的真实会话：227 次 shadow pre-step、0.02 天、20 条工具触发 need、0 注入。
+- 指标：candidate OTR 0.7（14/20）、answered 0.8（16/20）、never available 4、召回 p50 164ms / p95 374ms、`gap_not_covered` 633 / `no_candidates` 173、租金 0。
+- 文件：`shadow-window-desktop-20261128.json`、`shadow-metrics-desktop-20261128.json/.md`。
+- 暴露并修复两个真实缺陷：D-038 失败判定改为行首锚定（成功读源码含 `error` 不再触发 recovery need）；D-039 窗口统计 shadow-mode pre-step，而不是只看 `shadow_decision`。
+- 诚实边界：窗口含本 agent 自己的诊断命令；0 注入不等于选择器保守，候选已到达 0.7；桌面语料与故障主题不匹配。
+
 - 测试基线：标准 `node --test test/` → `tests-full-20261128aq.txt` **174 tests / 170 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128ar.txt` **174 / 174 / 0 skipped**；live 单跑 `tests-live-20261128g.txt` 4/4。
 
 ## 26. 2026-11-28 增量：官方插件与 Reflex 真机共跑（G03）
@@ -285,7 +294,7 @@
 - 桌面 profile 同步打开该开关（`coverageComparison.enabled: true`），仍为 shadow。
 - 观察窗命令现在接受审计目录：`node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit --out eval/review/shadow-window.json`；桌面应用重启前该目录没有 `shadow_decision`，输出 0 天/0 决策是诚实结果。单测 3/3（新增目录展开用例）。
 
-- 测试基线：标准 `tests-full-20261128bc.txt` **188 tests / 184 pass / 4 skipped**；含 live `tests-full-20261128bd.txt` **188 / 188 / 0 skipped**。
+- 测试基线：标准 `tests-full-20261128be.txt` **191 tests / 187 pass / 4 skipped**；含 live `tests-full-20261128bf.txt` **191 / 191 / 0 skipped**。
 
 ## 29. 桌面 profile 的 shadow 部署（2026-11-28，用户批准）
 

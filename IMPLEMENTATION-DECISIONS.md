@@ -495,3 +495,25 @@
 **解读**：这与 D-031 的 100 任务对照一致——grounding 硬门生效后，strict 在该语料上不再改变决策；0 分歧**不是等价证明**，只说明这批 need 没有触发答案形状差异。分歧样本需要真实会话里出现“事实提及实体但答案形状不符”的情况，不能靠调阈值制造。
 
 **边界**：tier2 仍无模型端点，三模式对照实际只有两模式；shadow 对照的候选池与真实选择相同，但它的“正确性”仍需人审；`coverage-quality` 门禁仍要求人工复核，不因本对照自动放行。
+
+## D-038 工具失败判定必须锚定行首标记（2026-11-28）
+
+**问题**：`onToolResult` 用 `isError || /error|failed|exception|denied|timeout|ENOENT|EACCES/i.test(text)` 判定失败。真实桌面 shadow 首小时里，“读源码/读日志/回显文档”这类**成功**结果只要正文出现 `error`（例如 `BudgetExceeded`、错误类注释）就被当成工具失败，产生 recovery need：16 个真实 need 中多数是这种假阳性，候选池 64 条、全部 `gap_not_covered` 弃权。
+
+**决定**：
+1. 新增 `core/util/text.mjs` 的 `looksLikeFailure(text, head=400)`：只认**行首**失败标记（`[stderr]`、`[error]`、`Traceback`、`Exception`、`Fatal`、`error:`、`failed`、`npm ERR!`、`access denied`、`permission denied`、`timed out`、`timeout`、`ENOENT`、`EACCES`、`exit code: N`），只看前 400 字符。
+2. `app.mjs` 的 `stimulus.isError = Boolean(result.isError) || looksLikeFailure(text)`；`detector` 的 R3 只看 `s.isError === true`，删除原先任意位置匹配的 `ERROR` 正则。
+
+**验证**：真机 `probe/reflex-not-an-error.patch.yml`（mock 返回成功输出 `1: import BudgetExceeded from errors.mjs // error class`）：`tool_result_observed.isError=false`，只准入 user-message need，无 recovery need、无注入。回归 `test/unit/detector.test.mjs` 新增“仅提及 error 的结果不是失败”。
+
+**边界**：锚定规则按行首，若某工具把失败信息放在长前缀之后（超过 400 字符或非行首）会漏判；宁可漏判也不制造假 recovery need。该修复只影响后续会话，已写入的桌面 shadow 日志保留原样。
+
+## D-039 Shadow 观察窗按 shadow-mode pre-step 计数（2026-11-28）
+
+**问题**：`tools/shadow-window.mjs` 只统计 `shadow_decision` 行。`shadow_decision` 只在 shadow 算法**决定注入**时写；真实桌面 shadow 连续 227 次决策全部正确弃权，因此窗口显示 0 天/0 决策，把“长时间正确弃权”误判成“没跑”。
+
+**决定**：窗口同时统计 `kind=shadow_decision` 与 `kind=pre_step_decision && mode==="shadow"` 的行；`active` 的 pre-step 不计入。来源字符串写明口径。
+
+**验证**：真机桌面审计 `D:/OpenVikingData/_work/reflex-shadow-window/audit`：227 次决策、2 个 session、0.02 天（first 2026-11-28T14:04:31.709Z，last 2026-11-28T14:34:59.319Z）。证据 `docs/evidence/shadow-window-desktop-20261128.json`；单测更新为“shadow pre-step 计入、active 不计入”。
+
+**边界**：0.02 天仍远低于 14 天门禁，只证明计数口径正确；决策质量另见 D-038 与评估报告。

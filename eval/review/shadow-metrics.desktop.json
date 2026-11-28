@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-11-28T14:35:19.598Z",
+  "auditDir": "D:/OpenVikingData/_work/reflex-shadow-window/audit",
+  "schemaVersion": 1,
+  "window": {
+    "firstAt": "2026-11-28T14:04:31.502Z",
+    "lastAt": "2026-11-28T14:35:17.431Z",
+    "days": 0.02,
+    "decisions": 228,
+    "sessions": 5
+  },
+  "needs": {
+    "admitted": 20,
+    "byStimulus": {
+      "user-message": {
+        "admitted": 0,
+        "injected": 0,
+        "onTime": 0
+      },
+      "tool-result": {
+        "admitted": 20,
+        "injected": 0,
+        "onTime": 0
+      },
+      "tool-start": {
+        "admitted": 0,
+        "injected": 0,
+        "onTime": 0
+      },
+      "unknown": {
+        "admitted": 0,
+        "injected": 0,
+        "onTime": 0
+      }
+    },
+    "byKind": {
+      "recovery": 20
+    },
+    "byGap": {
+      "failure_cause": 20
+    },
+    "toolTriggered": {
+      "admitted": 20,
+      "injected": 0,
+      "recallRate": 0,
+      "neverAvailable": 4
+    }
+  },
+  "decisions": {
+    "preSteps": 228,
+    "injected": 0,
+    "abstained": 228,
+    "abstainReasons": {
+      "gap_not_covered": 625,
+      "no_candidates": 173
+    }
+  },
+  "onTime": {
+    "windowSteps": 2,
+    "admitted": 20,
+    "injected": 0,
+    "candidateAvailable": 14,
+    "candidateRate": 0.7,
+    "neverAvailable": 4,
+    "rate": 0,
+    "answered": 16,
+    "answeredRate": 0.8,
+    "byStimulus": {
+      "user-message": {
+        "rate": null,
+        "injected": 0
+      },
+      "tool-result": {
+        "rate": null,
+        "injected": 0
+      },
+      "tool-start": {
+        "rate": null,
+        "injected": 0
+      },
+      "unknown": {
+        "rate": null,
+        "injected": 0
+      }
+    }
+  },
+  "latency": {
+    "samples": 291,
+    "p50": 164,
+    "p95": 374,
+    "max": 608,
+    "sync": {
+      "samples": 0,
+      "p50": null,
+      "p95": null
+    },
+    "async": {
+      "samples": 291,
+      "p50": 164,
+      "p95": 374
+    }
+  },
+  "rent": {
+    "committedInjections": 0,
+    "committedTokens": 0,
+    "uniqueFacts": 0,
+    "lambdaToken": 0.0002,
+    "horizonRequests": 10,
+    "estimatedRentUnits": 0,
+    "note": "estimate only: tokens x lambda x remaining requests; not a measured task cost"
+  },
+  "phases": {
+    "later_turn": {
+      "decisions": 228,
+      "injected": 0,
+      "tokens": 0
+    }
+  }
+}
