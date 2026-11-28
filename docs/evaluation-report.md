@@ -410,6 +410,30 @@ v2 100 任务，真实 find top5，41 正例/59 负例。
 
 证据：`eval/results/replay-arms.json` / `.md`；每个臂的完整结果 `eval/results/workload-replay-v9arm*.json`。测试 241（237 pass + 4 skipped）。
 
+## 2.14 Tier2 三任务 pilot（2026-11-29，5 任务，隔离本地模型）
+
+目的：m12456 要求把 Tier2 从“单条事实覆盖判定”扩展到三种任务——Decision Understanding、Need Refinement、Fact Set Assessment，并在隔离环境评估真实模型质量；生产 `tier2.enabled=false` 不变。
+
+方法：从 `eval/snapshot-v2/tasks.jsonl` 取 5 个任务（3 个 expectedDecision=inject、2 个 abstain），对每个任务调用 `SemanticAssessor.understandDecision`、`refineNeed`、`assessFactSet`；模型 Ollama `qwen3.5:4b`，endpoint `http://127.0.0.1:11434/api/chat`，单次超时 30 s；`assessFactSet` 一次提交该任务的完整小候选集，不逐候选调用。标签仍来自 v2 的 external_llm/assistant 标注，不是人审，也不是 Task Success。脚本 `eval/tier2-three-tasks.mjs`；结果 `eval/results/tier2-three-tasks-20261129.json`（SHA256 `a349412c…`）。
+
+| 任务 | 指标 | 结果 |
+|---|---|---:|
+| Decision Understanding | 产出非空 pendingDecision | 4/5 |
+| Decision Understanding | 产出非空 missingKnowledge | 4/5 |
+| Need Refinement | gapType 与任务标签一致 | 1/5 |
+| Need Refinement | focus 命中任务实体 | 1/5 |
+| Fact Set Assessment | 覆盖判定 tp/tn/fp/fn | 0/2/0/3 |
+| Fact Set Assessment | accuracy | 0.40 |
+| Fact Set Assessment | 选中期望事实 | 0.20 |
+| 延迟 | p50 / p95（n=15 次调用） | 4,707 / 8,366 ms |
+
+解释与限制：
+
+- **这不是“Tier2 略有潜力”的证据**。单条事实覆盖的旧 pilot（20 任务，coverage 0.90）与本 pilot 不是同一任务：这里要求模型同时做决策理解、需求精炼和事实集判定，且 5 条里 3 条正例全部被判为“不覆盖”（fn=3），说明它当前不能承担选择裁决。
+- **不能把 3 个 FN 归因为标签错误**。本 pilot 没有逐条人审这些样本；只能记录“与机器标签不一致”，不能宣布模型正确、标签错误。
+- **延迟仍超生产 cap**：p95 8.4 s，远高于同步 800 ms 与 Tier2 1,500 ms 预算；即使质量改善，也只能用于工具执行期间的异步批量判断，并且必须缓存。
+- **生产不启用**：`tier2.enabled=false` 保持不变；本结果只用于否定“把 qwen3.5:4b 直接接入生产”的路线，并为后续独立模型/批量判断实验提供基线。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

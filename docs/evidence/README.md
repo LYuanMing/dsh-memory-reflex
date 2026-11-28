@@ -389,3 +389,17 @@
 - 解释：排序是唯一把 F064 带回 top64 的机制；frame 把 R13 5→1 但没改变本次注入数；Provisional 在本样本 0 命中；Tier2 未运行。A 不是 db8703a 的逐字节复现（旧 v9 无 64 截断，曾有 1 次注入）。
 - 开关：`decision.enabled`、`retrieval.factRanking`；后者默认 true，仅诊断用。
 - 测试：241（237 pass + 4 skipped），证据 `tests-full-20261129f.txt`；D-059。
+
+## 37. Tier2 三任务隔离 pilot（2026-11-29）
+
+- 目的：m12456 要求分别验证 Decision Understanding、Need Refinement、Fact Set Assessment；生产 `tier2.enabled=false` 不变。
+- 方法：`eval/tier2-three-tasks.mjs` 取 5 个 v2 任务（3 正/2 负），每任务调用三种方法；Ollama `qwen3.5:4b`，`/api/chat`，单次 30 s；`assessFactSet` 一次提交完整小候选集。
+- 运行：
+  ```powershell
+  $env:TIER2_LIMIT='5'
+  $env:TIER2_TIMEOUT_MS='30000'
+  node eval/tier2-three-tasks.mjs
+  ```
+- 结果：Decision Understanding 产出 pending 4/5、missing 4/5；Need Refinement gap 1/5、focus 1/5；Fact Set Assessment tp0/tn2/fp0/fn3、accuracy 0.40、selectedExpected 0.20；15 次调用 p50 4,707 ms、p95 8,366 ms。
+- 解释：当前小模型不能承担选择裁决；3 个 FN 只能说与机器标签不一致，本 pilot 无人审，不能宣布模型正确或标签错误。
+- 文件：`eval/results/tier2-three-tasks-20261129.json`（SHA256 `a349412c…`）、`.md`；完整日志 `docs/evidence/tier2-three-tasks-20261129.log`。D-060。

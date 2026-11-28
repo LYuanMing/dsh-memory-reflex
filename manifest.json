@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "11cc15d4b6fa3f4e823f7f9bf3e033e3af86f8fa95cc19653d5585b63ec3f8ff",
-      "bytes": 92747
+      "sha256": "ba29127cc6916edc14dd66212b6e7e65acb11f8f1f4e38192ef672d2d7b96c1e",
+      "bytes": 94299
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "75e2334fc6f6cae05bfb574a063ad831393d8aa1743faaffdac4fd464055990a",
-      "bytes": 29583
+      "sha256": "1e970f4044ad859280ec90daab6556d237191513a81e20c2834cca1f60df6467",
+      "bytes": 30015
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "792ed3ee79db955db9c1988f640e0b091d402405183f8c92e5d4850989b2df01",
-      "bytes": 16773
+      "sha256": "9e4e895d2b02ba101d2b8ba3581d6fd298643a552b071daf6dcb1caddf627185",
+      "bytes": 17191
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "441e637d08d5de3b9903a6d84ee3842b7e31f28ae99be3f985f2052f9a2bcd6b",
-      "bytes": 58675
+      "sha256": "6f635a39df2e6f43c91d862b5224a3d3a8b6c4534685f122cfac2413af679556",
+      "bytes": 61020
     }
   },
   "acceptance": {
@@ -1228,6 +1228,40 @@
         "enabledInProduction": false,
         "note": "not gold; two false negatives are label-quality cases; latency exceeds production cap"
       },
+      "tier2ThreeTasks": {
+        "status": "isolated-pilot-negative",
+        "script": "eval/tier2-three-tasks.mjs",
+        "result": "eval/results/tier2-three-tasks-20261129.json",
+        "resultSha256": "a349412cfedaa9bcf663dcfb3c93144ad0c116d1f955a83b0383f848ab0e03cb",
+        "model": "qwen3.5:4b",
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "tasks": 5,
+        "positives": 3,
+        "negatives": 2,
+        "decisionUnderstanding": {
+          "producedPending": 4,
+          "producedMissing": 4
+        },
+        "needRefinement": {
+          "gapCorrect": 1,
+          "focusCorrect": 1
+        },
+        "factSet": {
+          "tp": 0,
+          "tn": 2,
+          "fp": 0,
+          "fn": 3,
+          "accuracy": 0.4,
+          "selectedExpected": 0.2
+        },
+        "latencyMs": {
+          "p50": 4707,
+          "p95": 8366,
+          "n": 15
+        },
+        "enabledInProduction": false,
+        "note": "5 tasks, one local small model, machine/assistant labels; false negatives are disagreement with labels, not proven label errors; latency far above 1500ms cap"
+      },
       "annotationSet": {
         "status": "unlabelled-template",
         "builder": "eval/annotation/build-annotation-set.mjs",
@@ -1381,6 +1415,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T02:45:00+08:00",
+  "updatedAt": "2026-11-29T02:55:00+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

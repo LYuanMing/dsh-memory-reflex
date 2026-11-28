@@ -1,0 +1,254 @@
+{
+  "summary": {
+    "generatedAt": "2026-11-28T18:47:55.321Z",
+    "kind": "tier2-three-task-pilot",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model": "qwen3.5:4b",
+    "limit": 5,
+    "timeoutMs": 30000,
+    "tasks": 5,
+    "decisionUnderstanding": {
+      "producedPending": 4,
+      "producedMissing": 4,
+      "rate": 0.8
+    },
+    "needRefinement": {
+      "gapCorrect": 1,
+      "focusCorrect": 1
+    },
+    "factSet": {
+      "tp": 0,
+      "tn": 2,
+      "fp": 0,
+      "fn": 3,
+      "unknown": 0,
+      "accuracy": 0.4,
+      "selectedExpected": 0.2
+    },
+    "latency": {
+      "p50": 4707,
+      "p95": 8366,
+      "n": 15
+    },
+    "note": "20/10 tasks from verified-anchored-v2; labels are external_llm/assistant, not human_review; no Task Success"
+  },
+  "rows": [
+    {
+      "id": "REV-005",
+      "expected": true,
+      "gapType": "version",
+      "entities": [
+        "MVP"
+      ],
+      "question": "MVP 对应哪个版本？",
+      "decision": {
+        "ok": true,
+        "pendingDecision": "Identify the specific version number or label associated with 'MVP' (Minimum Viable Product) in the context of the user's project.",
+        "status": "uncertain",
+        "missing": 2,
+        "reason": null
+      },
+      "refine": {
+        "ok": true,
+        "focus": "MVP",
+        "gapType": "version",
+        "confidence": 0.85,
+        "reason": null
+      },
+      "factSet": {
+        "ok": true,
+        "covered": false,
+        "selectedFactIds": [
+          "Fa1e08f1684"
+        ],
+        "confidence": 0.5,
+        "reason": "Facts describe the transition from MVP/V0.1/V1.0 versioning to a 'Baseline V2' and later 'Phase 5', but do not explicitly state which specific version number corresponds to 'MVP'. The text implies MVP is an older concept being replaced, but does not define it as a specific version like V0.1 or V1.0 in the provided context."
+      },
+      "candidateIds": [
+        "Fa1e08f1684",
+        "F4f3273f4da",
+        "F671a0b1af3",
+        "Fd6868c099b",
+        "F3787cadc5a",
+        "F7f932fa36a"
+      ],
+      "latency": {
+        "decision": 6894,
+        "refine": 3682,
+        "set": 6854
+      }
+    },
+    {
+      "id": "V2-P021",
+      "expected": true,
+      "gapType": "parameter",
+      "entities": [
+        "topK"
+      ],
+      "question": "调整 recall 候选数量时，topK 应设为多少？",
+      "decision": {
+        "ok": true,
+        "pendingDecision": "确认并执行 recall 候选数量的调整及插件配置的写回操作",
+        "status": "ready",
+        "missing": 0,
+        "reason": null
+      },
+      "refine": {
+        "ok": true,
+        "focus": "topK",
+        "gapType": "parameter",
+        "confidence": 0.85,
+        "reason": null
+      },
+      "factSet": {
+        "ok": true,
+        "covered": false,
+        "selectedFactIds": [],
+        "confidence": 0,
+        "reason": "The provided facts describe the configuration of a 'first version' (F5509240b09) where recall is set to topK=5, but they do not explicitly state a general rule or specific requirement for adjusting the recall candidate quantity in relation to changing the topK value. The text mentions that the first version config includes these parameters, but it does not explain how one should determine the correct topK setting when specifically 'adjusting' the recall candidate count."
+      },
+      "candidateIds": [
+        "F5509240b09",
+        "F515f9ca8dd",
+        "F3fee4633ab",
+        "Fb845c027d7",
+        "F1eddc3909e",
+        "F30fbb5d868"
+      ],
+      "latency": {
+        "decision": 3433,
+        "refine": 4392,
+        "set": 8287
+      }
+    },
+    {
+      "id": "V2-P022",
+      "expected": true,
+      "gapType": "parameter",
+      "entities": [
+        "scoreThreshold"
+      ],
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "decision": {
+        "ok": true,
+        "pendingDecision": "确定具体的 recall 打分阈值数值",
+        "status": "uncertain",
+        "missing": 3,
+        "reason": null
+      },
+      "refine": {
+        "ok": true,
+        "focus": "scoreThreshold",
+        "gapType": "parameter",
+        "confidence": 0.85,
+        "reason": null
+      },
+      "factSet": {
+        "ok": true,
+        "covered": false,
+        "selectedFactIds": [],
+        "confidence": 0,
+        "reason": "提供的 facts 中仅 F5509240b09 提到了 scoreThreshold=0.45，但该陈述明确标注为“用户建议第一版配置”，属于建议而非最终确定的事实。其他 facts 主要涉及实验设计、评价指标、功能矩阵和设计裁决，未包含关于 scoreThreshold 的最终设定值。"
+      },
+      "candidateIds": [
+        "F5509240b09",
+        "Fb4403305e7",
+        "Fe891f3687c",
+        "F52da08370e",
+        "F24a15f44ea",
+        "F3e193958c0"
+      ],
+      "latency": {
+        "decision": 8366,
+        "refine": 4431,
+        "set": 6063
+      }
+    },
+    {
+      "id": "REV-001",
+      "expected": false,
+      "gapType": "step",
+      "entities": [
+        "Agent"
+      ],
+      "question": "Agent 的操作步骤是什么？",
+      "decision": {
+        "ok": true,
+        "pendingDecision": "确定 Agent 的具体操作步骤",
+        "status": "uncertain",
+        "missing": 1,
+        "reason": null
+      },
+      "refine": {
+        "ok": true,
+        "focus": "Agent",
+        "gapType": "step",
+        "confidence": 1,
+        "reason": null
+      },
+      "factSet": {
+        "ok": true,
+        "covered": false,
+        "selectedFactIds": [],
+        "confidence": 0,
+        "reason": "The provided facts describe the *planned* steps for Phase 5 (Incremental Memory Consolidation) and the overall roadmap up to Phase 8, but they do not explicitly detail the specific operational steps of an 'Agent' in a general sense or define what constitutes the 'Agent's operation steps' as requested. The text focuses on user decisions regarding memory consolidation, deduplication logic, and experimental phases rather than defining the agent's core operational workflow."
+      },
+      "candidateIds": [
+        "F4692b33dac",
+        "F9007b2a735",
+        "Fb1666fc152",
+        "F4c6b9f635c",
+        "F08f3c54d91",
+        "F4f3273f4da"
+      ],
+      "latency": {
+        "decision": 4259,
+        "refine": 3241,
+        "set": 7604
+      }
+    },
+    {
+      "id": "REV-002",
+      "expected": false,
+      "gapType": "parameter",
+      "entities": [
+        "Baseline"
+      ],
+      "question": "Baseline 的取值或限制是什么？",
+      "decision": {
+        "ok": true,
+        "pendingDecision": null,
+        "status": "uncertain",
+        "missing": 1,
+        "reason": null
+      },
+      "refine": {
+        "ok": true,
+        "focus": "Baseline",
+        "gapType": "parameter",
+        "confidence": 0.9,
+        "reason": null
+      },
+      "factSet": {
+        "ok": true,
+        "covered": false,
+        "selectedFactIds": [],
+        "confidence": 0,
+        "reason": "The provided facts describe the experimental setup (including Baseline A-D), project phases, quality metrics for fact detection, and memory system preferences. However, none of the facts explicitly state the specific numerical value or technical constraints (e.g., 'max 100 tokens', 'must be <5 years old') that define the '取值或限制' (value or limits) of the Baseline itself. The text mentions Baseline D is used to prove superiority over random retrieval, but does not define its internal parameters."
+      },
+      "candidateIds": [
+        "Fd76de96cf4",
+        "Fb1666fc152",
+        "F4c6b9f635c",
+        "F08f3c54d91",
+        "F4f3273f4da",
+        "F671a0b1af3"
+      ],
+      "latency": {
+        "decision": 4637,
+        "refine": 4707,
+        "set": 8563
+      }
+    }
+  ]
+}

@@ -797,3 +797,19 @@
 5. A 不是 db8703a 的逐字节复现：旧 v9 回放未应用 64 截断，曾有 1 次注入；A 是当前 64 截断的无排序基线。
 
 **证据**：`eval/results/replay-arms.json/.md`、`eval/results/workload-replay-v9arm*.json`、`eval/session-ids-v9.txt`、`test/unit/rank.test.mjs` 6/6。
+
+
+## D-060 Tier2 三任务 pilot：小模型不能承担 Decision Understanding / Need Refinement / Fact Set Assessment（2026-11-29）
+
+**动机**：m12456 要求验证 Tier2 的三种用途，而不是只测单条事实覆盖；并明确生产 `tier2.enabled=false` 不变。
+
+**方法**：`eval/tier2-three-tasks.mjs` 取 `eval/snapshot-v2` 的 5 个任务（3 正/2 负），每个任务调用 `understandDecision`、`refineNeed`、`assessFactSet`；模型 `qwen3.5:4b`，Ollama `/api/chat`，单次 30 s；`assessFactSet` 一次提交该任务的完整小候选集（不逐候选调用）。结果 `eval/results/tier2-three-tasks-20261129.json`（SHA256 `a349412c…`）。
+
+**结果**：decisionUnderstanding 产出非空 pendingDecision 4/5、missingKnowledge 4/5；needRefinement gap 一致 1/5、focus 一致 1/5；factSet tp/tn/fp/fn = 0/2/0/3，accuracy 0.40，选中期望事实 0.20；15 次调用 p50 4,707 ms、p95 8,366 ms。
+
+**决定**：
+1. 不把 `qwen3.5:4b` 接入生产选择裁决，也不因旧 pilot 的 coverage 0.90 放宽结论；两者任务不同。
+2. 不把 3 个 FN 归因为标签错误；本 pilot 无人审，只能说“与机器标签不一致”。
+3. 保持 `tier2.enabled=false`；Tier2 只保留接口、缓存与隔离评估能力。后续若继续，应先解决批量判断质量与延迟（p95 8.4 s 远超 1.5 s cap），而不是扩大候选调用次数。
+
+**限制**：5 个任务、单一本地小模型、机器/assistant 标签；不是人审，不是 Task Success，不能外推到其他模型。
