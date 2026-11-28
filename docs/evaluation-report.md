@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -93,6 +93,31 @@
 解释：TRACE-001 是 grounding 收紧后的行为漂移——旧 active 记录发生在 `assessGrounding` 之前，当前同一问句无法通过实体/同子句 gap 硬门；这是“当前系统比旧记录更克制”的证据，不是对旧观察的正确性判决。TRACE-003/004 是当前版本的真实弃权；004 证明该弃权不是离线简化造成的。由于观察结果不是独立 gold，这些数字只能说明与运行时记录的漂移，不能称为 accuracy，也不能替代人审。
 
 限制：只有 5 个任务、1 条真实工具轨迹；`knownFactIds` 为空、`nextDecision` 来自会话上下文，acceptable fact 集合尚未人工标注；TRACE-003 候选 id 缺失；没有执行 Task Success。
+
+### 2.3 真实检索 + 选择端到端（2026-11-28）
+
+v2 的 1.00 是"期望事实已经在候选池"的选择结果，没有测试检索能否把期望事实取回来。为补这一层，新增 `eval/run-retrieval-eval.mjs`：对 v2 的 100 条问题逐条调用真实 OpenViking 0.5.3 `POST /api/v1/search/find`，`target_uri` 限定 `viking://user/admin/memories/topics/openviking/`，`read_content:true`；候选池只来自返回 topic 正文解析出的 F 行，**不把 expected fact 回填候选池**；查询使用生产 `buildQuery(need)`；选择器与生产配置一致。
+
+```bash
+$env:OPENVIKING_API_KEY=(Get-Content $HOME/.openviking/ovcli.conf | ConvertFrom-Json).api_key
+$env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-eval.mjs
+```
+
+| topics limit | retrieval recall | decision | expected-fact | precision | abstain | avg candidates | tokens |
+|---|---|---|---|---|---|---|---|
+| 3（旧默认） | 0.3171 | 0.72 | 0.66 | 0.9333 | 0.9831 | 250.64 | 1,714 |
+| 5（§7.3 请求上限，现默认） | **0.4390** | **0.76** | **0.70** | **0.9474** | 0.9831 | 387.80 | 2,196 |
+| 8（诊断） | 0.6585 | 0.86 | 0.78 | 0.9355 | 0.9661 | 567.39 | 3,726 |
+| 14（诊断上界，全部 scope topic） | 0.9024 | 0.93 | 0.85 | 0.9250 | 0.9492 | 829.63 | 4,896 |
+
+文件：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`。失败结构（top5）：23 个 `retrieval_miss`、6 个 `partial_selection`、1 个 `false_injection`；top14 仍有 4 个 retrieval_miss、8 个 partial_selection、3 个 false_injection。
+
+解释：
+
+- **v2 的 1.00 是 oracle-candidate 选择分数，不是端到端分数。** 真实 5-topic `find` 只把 41 个正例中的 18 个期望事实带进候选池（recall 0.439），因此端到端 expected-fact 降至 0.70；选择器本身仍保持 0.9474 注入精确率，说明主要损失在检索层，不是"多注入"。
+- 提高 `maxTopics` 能单调提高 recall 与 decision，但候选数和 token 同步上升；14 个 topic 是诊断上界，不是建议默认。§7.4 明确禁止"一次请求 20 个话题再本地筛"，5 是 §7.3 契约里的请求上限，故把默认从 3 修正为 5，并把 8/14 仅留作诊断。
+- 这次结果与 §6.3 的 1.00 不矛盾：前者测"给定正确候选池时选得对不对"，这里测"真实检索后还能不能选对"。两个数字必须同时出现，不能只引用 1.00。
+- 限制：这是真实 OpenViking 只读检索 + 当前选择器 + v2 机器/assistant 标签，不是 Task Success；`find` 的 topic 排序由服务端决定，未做人审问句改写；没有测 `route=auto/list` 或官方 context 模式。
 
 ## 3. A–F 离线对照
 
@@ -220,7 +245,7 @@ Tier-2 只能覆盖属性/缺口规则，不能绕过 entity/scope。answersGap 
 
 失败分类：run-selection 现在为每条任务输出 outcome，而不是只给一个失败总数：correct_injection（41）、correct_abstention（59）、selection_miss（候选池有期望事实但未选中）、retrieval_miss（期望事实不在候选池）、false_injection（负例被注入）、partial_selection（注入了部分但不满足期望集）。v2 没有失败，因此 outcome 只有前两类；旧机器标签集加 grounding 后的失败全部是 selection_miss。自动分类不能识别“标签本身错误”，那只能靠人审；20 条人审已直接暴露旧机器标签的问题。
 
-**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**v2 的 realTraceTasks=0**；另见 §2.2 的 5 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹、1 条真实 active 弃权），但仍没有多轮、人审轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。
+**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**v2 的 realTraceTasks=0**；另见 §2.2 的 5 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹、1 条真实 active 弃权），但仍没有多轮、人审轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。更关键的是，这 100 条的候选池仍是 oracle 候选池；§2.3 的真实检索端到端结果（5-topic 下 retrieval recall 0.439、expected-fact 0.70）说明本节的 1.00 不能替代端到端数字。
 
 ### 6.4 旧机器标签集的负结果
 

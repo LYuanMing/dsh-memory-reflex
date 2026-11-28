@@ -23,7 +23,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   retrieval: {
     route: "auto", // auto | list | find | global | abstain
     allowGlobalOverfetch: false,
-    maxTopics: 3,
+    maxTopics: 5,
     maxTransportTokens: 8000,
     maxFactsPerTopic: 60
   },

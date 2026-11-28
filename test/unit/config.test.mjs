@@ -17,6 +17,10 @@ test("budget values outside policy range are rejected, not clamped", () => {
   assert.throws(() => normalizeConfig({ scope: { project: "x" }, budgets: { syncBudgetMs: 1200 } }), /outside allowed range/);
 });
 
+test("retrieval.maxTopics defaults to the design request limit", () => {
+  assert.equal(normalizeConfig({ scope: { project: "x" } }).retrieval.maxTopics, 5);
+});
+
 test("diagnostic seedCap is bounded and defaults to one", () => {
   assert.equal(normalizeConfig({ scope: { project: "x" } }).select.seedCap, 1);
   assert.equal(normalizeConfig({ scope: { project: "x" }, select: { seedCap: 4 } }).select.seedCap, 4);

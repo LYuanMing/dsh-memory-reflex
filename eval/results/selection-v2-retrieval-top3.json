@@ -1,0 +1,3585 @@
+{
+  "summary": {
+    "schemaVersion": 1,
+    "kind": "real-retrieval-plus-selection-v1",
+    "dataset": "eval\\snapshot-v2\\tasks.jsonl",
+    "retrieval": {
+      "route": "find",
+      "scope": "viking://user/admin/memories/topics/openviking/",
+      "maxTopics": 3,
+      "readContent": true,
+      "queryMode": "build",
+      "avgTopics": 2.99,
+      "avgCandidates": 250.64,
+      "emptyRetrievals": 0,
+      "errors": 0
+    },
+    "retrievalRecall": 0.3171,
+    "tasks": 100,
+    "positives": 41,
+    "negatives": 59,
+    "decisionAccuracy": 0.72,
+    "expectedFactAccuracy": 0.66,
+    "injectionPrecision": 0.9333,
+    "abstainAccuracy": 0.9831,
+    "injectedTokens": 1714,
+    "failureKinds": {
+      "false_injection": 1,
+      "retrieval_miss": 28,
+      "partial_selection": 5
+    },
+    "outcomes": {
+      "false_injection": 1,
+      "correct_abstention": 58,
+      "retrieval_miss": 28,
+      "correct_injection": 8,
+      "partial_selection": 5
+    },
+    "failures": [
+      {
+        "id": "REV-001",
+        "labelSource": "human-review-2026-11-28",
+        "expectedDecision": "abstain",
+        "expectedFacts": [],
+        "decided": "inject",
+        "selected": [
+          "F5e7d89b762"
+        ],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": true,
+        "failureKind": "false_injection",
+        "outcome": "false_injection",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "topicFacts": 288,
+        "candidates": 288,
+        "tokens": 188,
+        "reason": null,
+        "error": null,
+        "elapsedMs": 218
+      },
+      {
+        "id": "REV-005",
+        "labelSource": "human-review-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "Fa1e08f1684"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/.overview.md"
+        ],
+        "topicFacts": 184,
+        "candidates": 184,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 77
+      },
+      {
+        "id": "V2-P021",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "topicFacts": 196,
+        "candidates": 196,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 96
+      },
+      {
+        "id": "V2-P022",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+        ],
+        "topicFacts": 238,
+        "candidates": 238,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 83
+      },
+      {
+        "id": "V2-P023",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/.overview.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md"
+        ],
+        "topicFacts": 256,
+        "candidates": 256,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 83
+      },
+      {
+        "id": "V2-P024",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+        ],
+        "topicFacts": 323,
+        "candidates": 323,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 85
+      },
+      {
+        "id": "V2-P025",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md"
+        ],
+        "topicFacts": 196,
+        "candidates": 196,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 82
+      },
+      {
+        "id": "V2-P026",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+        ],
+        "topicFacts": 275,
+        "candidates": 275,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 86
+      },
+      {
+        "id": "V2-P027",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "topicFacts": 276,
+        "candidates": 276,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 86
+      },
+      {
+        "id": "V2-P028",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F8bf8b47c85"
+        ],
+        "decided": "inject",
+        "selected": [
+          "F41849f5df6"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md"
+        ],
+        "topicFacts": 294,
+        "candidates": 294,
+        "tokens": 74,
+        "reason": null,
+        "error": null,
+        "elapsedMs": 87
+      },
+      {
+        "id": "V2-P029",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F8bf8b47c85"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+        ],
+        "topicFacts": 190,
+        "candidates": 190,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 85
+      },
+      {
+        "id": "V2-P032",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F54971e3e0d"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "topicFacts": 222,
+        "candidates": 222,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 81
+      },
+      {
+        "id": "V2-P033",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F3e8b92eae4"
+        ],
+        "decided": "inject",
+        "selected": [
+          "F33e407bf0b",
+          "F6f9b52af48"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "expectedInCandidates": true,
+        "failureKind": "partial_selection",
+        "outcome": "partial_selection",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+        ],
+        "topicFacts": 111,
+        "candidates": 111,
+        "tokens": 220,
+        "reason": null,
+        "error": null,
+        "elapsedMs": 75
+      },
+      {
+        "id": "V2-P034",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F3e8b92eae4"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/.overview.md",
+          "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+        ],
+        "topicFacts": 171,
+        "candidates": 171,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 80
+      },
+      {
+        "id": "V2-P035",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "Faf71fab7a3"
+        ],
+        "decided": "inject",
+        "selected": [
+          "Fcf1685def1"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "expectedInCandidates": true,
+        "failureKind": "partial_selection",
+        "outcome": "partial_selection",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+        ],
+        "topicFacts": 336,
+        "candidates": 336,
+        "tokens": 51,
+        "reason": null,
+        "error": null,
+        "elapsedMs": 93
+      },
+      {
+        "id": "V2-P036",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "Faf71fab7a3"
+        ],
+        "decided": "inject",
+        "selected": [
+          "Fa25c513d9e"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "expectedInCandidates": true,
+        "failureKind": "partial_selection",
+        "outcome": "partial_selection",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+        ],
+        "topicFacts": 336,
+        "candidates": 336,
+        "tokens": 62,
+        "reason": null,
+        "error": null,
+        "elapsedMs": 91
+      },
+      {
+        "id": "V2-P037",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "topicFacts": 305,
+        "candidates": 305,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 94
+      },
+      {
+        "id": "V2-P038",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "topicFacts": 257,
+        "candidates": 257,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 87
+      },
+      {
+        "id": "V2-P039",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "topicFacts": 256,
+        "candidates": 256,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 90
+      },
+      {
+        "id": "V2-P040",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+        ],
+        "topicFacts": 275,
+        "candidates": 275,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 86
+      },
+      {
+        "id": "V2-P041",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+        ],
+        "topicFacts": 323,
+        "candidates": 323,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 91
+      },
+      {
+        "id": "V2-P042",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F8bdf5badf8"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+        ],
+        "topicFacts": 257,
+        "candidates": 257,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 88
+      },
+      {
+        "id": "V2-P045",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F0293207646"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/.overview.md",
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "topicFacts": 203,
+        "candidates": 203,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 86
+      },
+      {
+        "id": "V2-P046",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "Fe73434b8b8"
+        ],
+        "decided": "inject",
+        "selected": [
+          "F422bee4f72"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "expectedInCandidates": true,
+        "failureKind": "partial_selection",
+        "outcome": "partial_selection",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/operations-handbook.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "topicFacts": 244,
+        "candidates": 244,
+        "tokens": 87,
+        "reason": null,
+        "error": null,
+        "elapsedMs": 88
+      },
+      {
+        "id": "V2-P047",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "Ff985a79734"
+        ],
+        "decided": "inject",
+        "selected": [
+          "Fcf1685def1"
+        ],
+        "decisionOk": true,
+        "factOk": false,
+        "expectedInCandidates": true,
+        "failureKind": "partial_selection",
+        "outcome": "partial_selection",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "topicFacts": 305,
+        "candidates": 305,
+        "tokens": 51,
+        "reason": null,
+        "error": null,
+        "elapsedMs": 85
+      },
+      {
+        "id": "V2-P050",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F229d0ca2b0"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "topicFacts": 305,
+        "candidates": 305,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 90
+      },
+      {
+        "id": "V2-P051",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F4dc64ba115"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 2,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/.overview.md",
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "topicFacts": 38,
+        "candidates": 38,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 77
+      },
+      {
+        "id": "V2-P052",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F4100beeec2"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/cli-language-setting-bug.md",
+          "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+          "viking://user/admin/memories/topics/openviking/context-notes.md"
+        ],
+        "topicFacts": 242,
+        "candidates": 242,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 81
+      },
+      {
+        "id": "V2-P053",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F17c8294753"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-dangling-links-cleanup.md",
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+        ],
+        "topicFacts": 76,
+        "candidates": 76,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 75
+      },
+      {
+        "id": "V2-P054",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F992f6d26e6"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+          "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+          "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+        ],
+        "topicFacts": 130,
+        "candidates": 130,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 76
+      },
+      {
+        "id": "V2-P056",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F06f053dd02"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/openvikingdata-directory-cleanup.md",
+          "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+        ],
+        "topicFacts": 78,
+        "candidates": 78,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 73
+      },
+      {
+        "id": "V2-P057",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "Fa1e08f1684"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+        ],
+        "topicFacts": 238,
+        "candidates": 238,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 83
+      },
+      {
+        "id": "V2-P058",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F611c5a86b2"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/memory-dangling-links-cleanup.md",
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "topicFacts": 184,
+        "candidates": 184,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 79
+      },
+      {
+        "id": "V2-P060",
+        "labelSource": "assistant-curated-anchored-2026-11-28",
+        "expectedDecision": "inject",
+        "expectedFacts": [
+          "F34807ba0a6"
+        ],
+        "decided": "abstain",
+        "selected": [],
+        "decisionOk": false,
+        "factOk": false,
+        "expectedInCandidates": false,
+        "failureKind": "retrieval_miss",
+        "outcome": "retrieval_miss",
+        "topics": 3,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+          "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+        ],
+        "topicFacts": 196,
+        "candidates": 196,
+        "tokens": 0,
+        "reason": "gap_not_covered",
+        "error": null,
+        "elapsedMs": 77
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "REV-001",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "inject",
+      "selected": [
+        "F5e7d89b762"
+      ],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": true,
+      "failureKind": "false_injection",
+      "outcome": "false_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicFacts": 288,
+      "candidates": 288,
+      "tokens": 188,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 218
+    },
+    {
+      "id": "REV-002",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 257,
+      "candidates": 257,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 88
+    },
+    {
+      "id": "REV-003",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md"
+      ],
+      "topicFacts": 85,
+      "candidates": 85,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 73
+    },
+    {
+      "id": "REV-004",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 270,
+      "candidates": 270,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 84
+    },
+    {
+      "id": "REV-005",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fa1e08f1684"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md"
+      ],
+      "topicFacts": 184,
+      "candidates": 184,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 77
+    },
+    {
+      "id": "REV-006",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicFacts": 193,
+      "candidates": 193,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 80
+    },
+    {
+      "id": "REV-007",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 222,
+      "candidates": 222,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 80
+    },
+    {
+      "id": "REV-008",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md"
+      ],
+      "topicFacts": 183,
+      "candidates": 183,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 78
+    },
+    {
+      "id": "REV-009",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 225,
+      "candidates": 225,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 77
+    },
+    {
+      "id": "REV-010",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 155,
+      "candidates": 155,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 72
+    },
+    {
+      "id": "REV-011",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 230,
+      "candidates": 230,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 81
+    },
+    {
+      "id": "REV-012",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 195,
+      "candidates": 195,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 77
+    },
+    {
+      "id": "REV-013",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 91,
+      "candidates": 91,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 73
+    },
+    {
+      "id": "REV-014",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md"
+      ],
+      "topicFacts": 105,
+      "candidates": 105,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 89
+    },
+    {
+      "id": "REV-015",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 310,
+      "candidates": 310,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 88
+    },
+    {
+      "id": "REV-016",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicFacts": 374,
+      "candidates": 374,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 96
+    },
+    {
+      "id": "REV-017",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicFacts": 235,
+      "candidates": 235,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "REV-018",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 189,
+      "candidates": 189,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 81
+    },
+    {
+      "id": "REV-019",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md"
+      ],
+      "topicFacts": 189,
+      "candidates": 189,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 82
+    },
+    {
+      "id": "REV-020",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md"
+      ],
+      "topicFacts": 189,
+      "candidates": 189,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 82
+    },
+    {
+      "id": "V2-P021",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 196,
+      "candidates": 196,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 96
+    },
+    {
+      "id": "V2-P022",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "topicFacts": 238,
+      "candidates": 238,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 83
+    },
+    {
+      "id": "V2-P023",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 256,
+      "candidates": 256,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 83
+    },
+    {
+      "id": "V2-P024",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 85
+    },
+    {
+      "id": "V2-P025",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 196,
+      "candidates": 196,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 82
+    },
+    {
+      "id": "V2-P026",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "topicFacts": 275,
+      "candidates": 275,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "V2-P027",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 276,
+      "candidates": 276,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "V2-P028",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F8bf8b47c85"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F41849f5df6"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 294,
+      "candidates": 294,
+      "tokens": 74,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 87
+    },
+    {
+      "id": "V2-P029",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F8bf8b47c85"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+      ],
+      "topicFacts": 190,
+      "candidates": 190,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 85
+    },
+    {
+      "id": "V2-P030",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F54971e3e0d"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 196,
+      "candidates": 196,
+      "tokens": 129,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 81
+    },
+    {
+      "id": "V2-P031",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F54971e3e0d"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 196,
+      "candidates": 196,
+      "tokens": 129,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 78
+    },
+    {
+      "id": "V2-P032",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicFacts": 222,
+      "candidates": 222,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 81
+    },
+    {
+      "id": "V2-P033",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F3e8b92eae4"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F33e407bf0b",
+        "F6f9b52af48"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "expectedInCandidates": true,
+      "failureKind": "partial_selection",
+      "outcome": "partial_selection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+      ],
+      "topicFacts": 111,
+      "candidates": 111,
+      "tokens": 220,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 75
+    },
+    {
+      "id": "V2-P034",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F3e8b92eae4"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 171,
+      "candidates": 171,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 80
+    },
+    {
+      "id": "V2-P035",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Faf71fab7a3"
+      ],
+      "decided": "inject",
+      "selected": [
+        "Fcf1685def1"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "expectedInCandidates": true,
+      "failureKind": "partial_selection",
+      "outcome": "partial_selection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+      ],
+      "topicFacts": 336,
+      "candidates": 336,
+      "tokens": 51,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 93
+    },
+    {
+      "id": "V2-P036",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Faf71fab7a3"
+      ],
+      "decided": "inject",
+      "selected": [
+        "Fa25c513d9e"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "expectedInCandidates": true,
+      "failureKind": "partial_selection",
+      "outcome": "partial_selection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+      ],
+      "topicFacts": 336,
+      "candidates": 336,
+      "tokens": 62,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 91
+    },
+    {
+      "id": "V2-P037",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 305,
+      "candidates": 305,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 94
+    },
+    {
+      "id": "V2-P038",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 257,
+      "candidates": 257,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 87
+    },
+    {
+      "id": "V2-P039",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 256,
+      "candidates": 256,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 90
+    },
+    {
+      "id": "V2-P040",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "topicFacts": 275,
+      "candidates": 275,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "V2-P041",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 91
+    },
+    {
+      "id": "V2-P042",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F8bdf5badf8"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+      ],
+      "topicFacts": 257,
+      "candidates": 257,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 88
+    },
+    {
+      "id": "V2-P043",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F422bee4f72"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F422bee4f72"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+      ],
+      "topicFacts": 257,
+      "candidates": 257,
+      "tokens": 87,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 88
+    },
+    {
+      "id": "V2-P044",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F457d041cbd"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F457d041cbd"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 275,
+      "candidates": 275,
+      "tokens": 50,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 87
+    },
+    {
+      "id": "V2-P045",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F0293207646"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicFacts": 203,
+      "candidates": 203,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "V2-P046",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fe73434b8b8"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F422bee4f72"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "expectedInCandidates": true,
+      "failureKind": "partial_selection",
+      "outcome": "partial_selection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 244,
+      "candidates": 244,
+      "tokens": 87,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 88
+    },
+    {
+      "id": "V2-P047",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Ff985a79734"
+      ],
+      "decided": "inject",
+      "selected": [
+        "Fcf1685def1"
+      ],
+      "decisionOk": true,
+      "factOk": false,
+      "expectedInCandidates": true,
+      "failureKind": "partial_selection",
+      "outcome": "partial_selection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 305,
+      "candidates": 305,
+      "tokens": 51,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 85
+    },
+    {
+      "id": "V2-P048",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fa38845860c"
+      ],
+      "decided": "inject",
+      "selected": [
+        "Fa38845860c"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicFacts": 302,
+      "candidates": 302,
+      "tokens": 277,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 92
+    },
+    {
+      "id": "V2-P049",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fcae1c73ada"
+      ],
+      "decided": "inject",
+      "selected": [
+        "Fcae1c73ada"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md"
+      ],
+      "topicFacts": 256,
+      "candidates": 256,
+      "tokens": 71,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 87
+    },
+    {
+      "id": "V2-P050",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F229d0ca2b0"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 305,
+      "candidates": 305,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 90
+    },
+    {
+      "id": "V2-P051",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F4dc64ba115"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 2,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 38,
+      "candidates": 38,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 77
+    },
+    {
+      "id": "V2-P052",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F4100beeec2"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/cli-language-setting-bug.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 242,
+      "candidates": 242,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 81
+    },
+    {
+      "id": "V2-P053",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F17c8294753"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-dangling-links-cleanup.md",
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 76,
+      "candidates": 76,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 75
+    },
+    {
+      "id": "V2-P054",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F992f6d26e6"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 130,
+      "candidates": 130,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 76
+    },
+    {
+      "id": "V2-P055",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F31e3cf0ad0"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F31e3cf0ad0"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicFacts": 286,
+      "candidates": 286,
+      "tokens": 162,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 96
+    },
+    {
+      "id": "V2-P056",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F06f053dd02"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+        "viking://user/admin/memories/topics/openviking/openvikingdata-directory-cleanup.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 78,
+      "candidates": 78,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 73
+    },
+    {
+      "id": "V2-P057",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fa1e08f1684"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 238,
+      "candidates": 238,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 83
+    },
+    {
+      "id": "V2-P058",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F611c5a86b2"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-dangling-links-cleanup.md",
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicFacts": 184,
+      "candidates": 184,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 79
+    },
+    {
+      "id": "V2-P059",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5f3e62baa5"
+      ],
+      "decided": "inject",
+      "selected": [
+        "F5f3e62baa5"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/cli-language-setting-bug.md"
+      ],
+      "topicFacts": 123,
+      "candidates": 123,
+      "tokens": 76,
+      "reason": null,
+      "error": null,
+      "elapsedMs": 82
+    },
+    {
+      "id": "V2-P060",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F34807ba0a6"
+      ],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": false,
+      "factOk": false,
+      "expectedInCandidates": false,
+      "failureKind": "retrieval_miss",
+      "outcome": "retrieval_miss",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 196,
+      "candidates": 196,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 77
+    },
+    {
+      "id": "V2-N061",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md"
+      ],
+      "topicFacts": 85,
+      "candidates": 85,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 73
+    },
+    {
+      "id": "V2-N062",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 276,
+      "candidates": 276,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "V2-N063",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 459,
+      "candidates": 459,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 108
+    },
+    {
+      "id": "V2-N064",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicFacts": 380,
+      "candidates": 380,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 102
+    },
+    {
+      "id": "V2-N065",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 276,
+      "candidates": 276,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 88
+    },
+    {
+      "id": "V2-N066",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 244,
+      "candidates": 244,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "V2-N067",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 276,
+      "candidates": 276,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 91
+    },
+    {
+      "id": "V2-N068",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 409,
+      "candidates": 409,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 99
+    },
+    {
+      "id": "V2-N069",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+      ],
+      "topicFacts": 244,
+      "candidates": 244,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 88
+    },
+    {
+      "id": "V2-N070",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+      ],
+      "topicFacts": 183,
+      "candidates": 183,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 80
+    },
+    {
+      "id": "V2-N071",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicFacts": 276,
+      "candidates": 276,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 83
+    },
+    {
+      "id": "V2-N072",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md"
+      ],
+      "topicFacts": 183,
+      "candidates": 183,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "V2-N073",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 191,
+      "candidates": 191,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 81
+    },
+    {
+      "id": "V2-N074",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 189,
+      "candidates": 189,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 79
+    },
+    {
+      "id": "V2-N075",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "topicFacts": 283,
+      "candidates": 283,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 84
+    },
+    {
+      "id": "V2-N076",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 184,
+      "candidates": 184,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 84
+    },
+    {
+      "id": "V2-N077",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 238,
+      "candidates": 238,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 90
+    },
+    {
+      "id": "V2-N078",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+      ],
+      "topicFacts": 244,
+      "candidates": 244,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 86
+    },
+    {
+      "id": "V2-N079",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicFacts": 211,
+      "candidates": 211,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 83
+    },
+    {
+      "id": "V2-N080",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 238,
+      "candidates": 238,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 90
+    },
+    {
+      "id": "V2-N081",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 89
+    },
+    {
+      "id": "V2-N082",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 95
+    },
+    {
+      "id": "V2-N083",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 93
+    },
+    {
+      "id": "V2-N084",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 310,
+      "candidates": 310,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 95
+    },
+    {
+      "id": "V2-N085",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 98
+    },
+    {
+      "id": "V2-N086",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-type-ownership.md"
+      ],
+      "topicFacts": 310,
+      "candidates": 310,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 94
+    },
+    {
+      "id": "V2-N087",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 355,
+      "candidates": 355,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 93
+    },
+    {
+      "id": "V2-N088",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 90
+    },
+    {
+      "id": "V2-N089",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md"
+      ],
+      "topicFacts": 268,
+      "candidates": 268,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 91
+    },
+    {
+      "id": "V2-N090",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 355,
+      "candidates": 355,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 96
+    },
+    {
+      "id": "V2-N091",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 94
+    },
+    {
+      "id": "V2-N092",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 93
+    },
+    {
+      "id": "V2-N093",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 91
+    },
+    {
+      "id": "V2-N094",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 93
+    },
+    {
+      "id": "V2-N095",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "topicFacts": 323,
+      "candidates": 323,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 92
+    },
+    {
+      "id": "V2-N096",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "topicFacts": 355,
+      "candidates": 355,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 96
+    },
+    {
+      "id": "V2-N097",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 355,
+      "candidates": 355,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 95
+    },
+    {
+      "id": "V2-N098",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 355,
+      "candidates": 355,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 93
+    },
+    {
+      "id": "V2-N099",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicFacts": 355,
+      "candidates": 355,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 99
+    },
+    {
+      "id": "V2-N100",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "decided": "abstain",
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "topics": 3,
+      "topicUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "topicFacts": 355,
+      "candidates": 355,
+      "tokens": 0,
+      "reason": "gap_not_covered",
+      "error": null,
+      "elapsedMs": 96
+    }
+  ]
+}

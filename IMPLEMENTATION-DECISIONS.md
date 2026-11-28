@@ -270,3 +270,20 @@
 - 验证：`test/unit/necessity.test.mjs` 新增 1 条断言；真实 active 会话 `session-e3e99efe-596b-4515-9b2c-139597b9f411` 记录完整 64 id，离线 re-run 在同一池上弃权 `gap_not_covered`，与运行时一致。这是 TRACE-004 可重放的基础。
 - 追加：`pre_step_decision` 现在也记录每个 need 的 `candidateIds`，因此注入决策同样可重放；真实 active 会话 `session-76e2092c-3e82-4323-a6ab-c3d1895742c6` 记录 57 个候选并注入 `F54971e3e0d`（228 tokens，seq=23），离线在同一池上选中同一事实（TRACE-005）。
 - **状态**：implemented；日志 schema 增量，旧日志仍可读。
+
+
+## D-024 真实检索端到端评测与 maxTopics 默认 5（2026-11-28）
+
+- 背景：v2 的 100 条 verified-anchored 选择集使用 oracle 候选池——期望事实被直接放进候选集，选择器只需判断"在不在、要不要"。因此 1.00 不能说明真实 `find` 能否把期望事实取回来；发布报告若只引用 1.00 会高估端到端能力。
+- 新增：`eval/run-retrieval-eval.mjs` 读取 v2 任务，逐条真实调用 OpenViking 0.5.3 `POST /api/v1/search/find`，`target_uri` 固定 `viking://user/admin/memories/topics/openviking/`，`read_content:true`；候选池只来自返回 topic 正文解析出的 F 行，**不把 expected fact 回填**；查询用生产 `buildQuery(need)`；选择器与生产配置一致。
+- 结果（100 任务，buildQuery）：
+  - `maxTopics=3`：retrieval recall 0.3171，decision 0.72，expected-fact 0.66，precision 0.9333，abstain 0.9831，avg candidates 250.64，tokens 1,714。
+  - `maxTopics=5`：recall 0.4390，decision 0.76，expected-fact 0.70，precision 0.9474，abstain 0.9831，avg candidates 387.80，tokens 2,196。
+  - `maxTopics=8`（诊断）：recall 0.6585，decision 0.86，expected-fact 0.78，precision 0.9355，tokens 3,726。
+  - `maxTopics=14`（诊断上界，全部 scope topic）：recall 0.9024，decision 0.93，expected-fact 0.85，precision 0.9250，tokens 4,896。
+- 裁决：
+  1. v2 的 1.00 只能标为 **oracle-candidate selection score**，不能标为端到端或 Task Success。
+  2. 默认 `retrieval.maxTopics` 从 3 改为 5，对齐 v3.1 §7.3 的 `limit: 5` 请求上限；8/14 只作诊断，不改为默认，也不做"一次请求 20 个话题再本地筛"（§7.4）。
+  3. 不调整 `minRelevance`/`scoreThreshold` 来追 recall：5-topic 下 precision 仍 0.9474，主要损失是 23 个 `retrieval_miss`，属于检索层而非选择层。
+- 证据：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`；`docs/evaluation-report.md` §2.3。限制：真实只读 find + 机器/assistant 标签；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定；不是 Task Success。
+- **状态**：implemented；默认 5；生产 active 仍被 shadow-window 与 coverage-mode 阻塞，本决策不改变 activeCandidate。

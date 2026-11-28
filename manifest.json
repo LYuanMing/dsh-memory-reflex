@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "bf5265bace646e755fe7df3dbacba449057f40645d816882200eea8bbced4230",
-      "bytes": 32162
+      "sha256": "71ba6e18278402f7938b1107f52dce1e59b0a803b4d8c76c54d88e46f19cd5c0",
+      "bytes": 34439
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "8c1087ca0f0e5e7b8b9e4eb87189b5b5e4c09cffecec8a99ecd84eeeb2f49e69",
-      "bytes": 16475
+      "sha256": "25504b09421ee00c8adc9bb19aed256e7db50e6cc7c06ddac01cc682a24db09d",
+      "bytes": 17171
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "9b1404aac5a93024ecbae66684e0a8eedfe0fd27feed64cd4c15ac1a0ccb7104",
-      "bytes": 9049
+      "sha256": "88cab31d99be37e32754fcd7eb0aac9a1750c3b09180de97c7b8885d8b670d60",
+      "bytes": 9637
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "e575184c541944568d79f899941923fc0c68df07b01cda9b59b4aa86ee0feeea",
-      "bytes": 24090
+      "sha256": "d83f49af2dba426555018c6dd612469f78a52b4d7a6da5149258330193ca3740",
+      "bytes": 27034
     }
   },
   "acceptance": {
@@ -119,16 +119,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128ah.txt",
-        "live": "docs/evidence/tests-full-20261128ah.txt",
+        "full": "docs/evidence/tests-full-20261128aj.txt",
+        "live": "docs/evidence/tests-full-20261128aj.txt",
         "count": {
-          "tests": 155,
-          "pass": 155,
+          "tests": 156,
+          "pass": 156,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
-          "livePass": 4
-        }
+          "livePass": 4,
+          "standard": {
+            "tests": 156,
+            "pass": 152,
+            "skipped": 4
+          }
+        },
+        "standard": "docs/evidence/tests-full-20261128ai.txt"
       },
       "childIsolation": {
         "status": "pass",
@@ -204,7 +210,7 @@
           "abstainAccuracy": 1,
           "failures": 16
         },
-        "note": "v2 is an offline necessity benchmark, not Task Success; only 20 rows are human-reviewed; 40 curated rows are assistant-authored scenarios with 0 real execution traces; old machine labels are not usable for threshold tuning",
+        "note": "v2 is an offline necessity benchmark with an oracle candidate pool, not end-to-end and not Task Success; only 20 rows are human-reviewed; 40 curated rows are assistant-authored scenarios with 0 real execution traces; old machine labels are not usable for threshold tuning; see endToEndRetrieval for the live 3/5/8/14-topic comparison",
         "arms": {
           "result": "eval/results/arms-real-snapshot.json",
           "resultSha256": "290e9eb2a46c90fc94187c568799e9cd3be8d290be46dd01d45c637812ec2ae2",
@@ -284,7 +290,7 @@
             "curated": 60,
             "unknownControls": 20
           },
-          "note": "20 human rows + 40 assistant-authored scenario positives + 20 hard negatives + 20 controls; all 40 positives have scenario/nextDecision, generic positive templates 0, realTraceTasks 0; audit is structural/anchoring only, not semantic gold"
+          "note": "20 human rows + 40 assistant-authored scenario positives + 20 hard negatives + 20 controls; all 40 positives have scenario/nextDecision, generic positive templates 0, realTraceTasks 0; audit is structural/anchoring only, not semantic gold; 1.00 is an oracle-candidate selection score, not end-to-end"
         },
         "realTracePilot": {
           "dataset": "eval/traces/real-runtime-20261128.json",
@@ -310,6 +316,67 @@
           "decisionAccuracy": 0.27,
           "expectedFactAccuracy": 0.26,
           "note": "same grounding implementation on old machine-labelled questions; low score is expected because old questions are keyword templates and do not match the expected facts"
+        },
+        "endToEndRetrieval": {
+          "status": "measured",
+          "script": "eval/run-retrieval-eval.mjs",
+          "scope": "viking://user/admin/memories/topics/openviking/",
+          "queryMode": "build",
+          "dataset": "eval/snapshot-v2/tasks.jsonl",
+          "tasks": 100,
+          "positives": 41,
+          "selectedDefault": 5,
+          "runs": [
+            {
+              "maxTopics": 3,
+              "recall": 0.3171,
+              "decisionAccuracy": 0.72,
+              "expectedFactAccuracy": 0.66,
+              "injectionPrecision": 0.9333,
+              "abstainAccuracy": 0.9831,
+              "avgCandidates": 250.64,
+              "injectedTokens": 1714,
+              "result": "eval/results/selection-v2-retrieval-top3.json",
+              "resultSha256": "7a504bdcb5ba614bc7d85b39448a5f53a4fc6120c0e3d012e7ffb88312dc0d33"
+            },
+            {
+              "maxTopics": 5,
+              "recall": 0.439,
+              "decisionAccuracy": 0.76,
+              "expectedFactAccuracy": 0.7,
+              "injectionPrecision": 0.9474,
+              "abstainAccuracy": 0.9831,
+              "avgCandidates": 387.8,
+              "injectedTokens": 2196,
+              "result": "eval/results/selection-v2-retrieval-top5.json",
+              "resultSha256": "292a729f6c94aaf4f568797ec6a4bef2ee14833d20d38990f16170e0a7f18965"
+            },
+            {
+              "maxTopics": 8,
+              "recall": 0.6585,
+              "decisionAccuracy": 0.86,
+              "expectedFactAccuracy": 0.78,
+              "injectionPrecision": 0.9355,
+              "abstainAccuracy": 0.9661,
+              "avgCandidates": 567.39,
+              "injectedTokens": 3726,
+              "result": "eval/results/selection-v2-retrieval-top8.json",
+              "resultSha256": "29e5be8195760d006211f3ead3468ef2609197eb4e116d9bd06454e4361e27e4"
+            },
+            {
+              "maxTopics": 14,
+              "recall": 0.9024,
+              "decisionAccuracy": 0.93,
+              "expectedFactAccuracy": 0.85,
+              "injectionPrecision": 0.925,
+              "abstainAccuracy": 0.9492,
+              "avgCandidates": 829.63,
+              "injectedTokens": 4896,
+              "result": "eval/results/selection-v2-retrieval-top14.json",
+              "resultSha256": "e493e61f1739af90b27c9ca823816c6d3c9d86e169fae22fa80c9d2ef3c5c96d"
+            }
+          ],
+          "note": "live read-only OpenViking find + read_content; expected facts are not seeded into the candidate pool; loss is mainly retrieval (18/41 recall at 5 topics) while selection precision stays 0.9474; 14 topics is a diagnostic upper bound, not the default"
         }
       },
       "providerUsage": {
@@ -682,12 +749,15 @@
     "D-018",
     "D-019",
     "D-020",
-    "D-021"
+    "D-021",
+    "D-022",
+    "D-023",
+    "D-024"
   ],
   "protectedBaselines": {
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T03:20:00.000Z",
+  "updatedAt": "2026-11-28T07:46:57.447Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
