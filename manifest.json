@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "5f3fe835bf7e2da0c9b0a6e1b8df44a86a49ca88736baaf065b13c6b8d0de838",
-      "bytes": 26921
+      "sha256": "3b682bc536bf3914906bf3b3becbde65acaf2d46a9feeb2e4742bd26eb266c82",
+      "bytes": 30878
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "d6e9a94fc029edd087175c711bc0a833ac70a133c6f765c5edd34c4c2be4c3a0",
-      "bytes": 13945
+      "sha256": "7f7200c8de3b2a90f96a8eafb668f63244219f75d7b9e03544415f07c79757b1",
+      "bytes": 15799
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "3dd0f5d80578b8360cb8f6bf6b141d1db86f2304ac2393963dc0ed0b792e06ae",
-      "bytes": 8471
+      "sha256": "5cdfe52f2b7382b015aeb4463ab33742f35244912ef6d74b5910e493b632c82d",
+      "bytes": 8984
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "99be4838b6f799f6848a97071434acfe5d46a31691afcbd34ab1dbb41f9371c7",
-      "bytes": 14331
+      "sha256": "21486a85077604a03b3b79f128a795841d60fc9eca5479e1a2222a586af44bbc",
+      "bytes": 20005
     }
   },
   "acceptance": {
@@ -119,13 +119,15 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128u.txt",
-        "live": "docs/evidence/tests-live-20261128d.txt",
+        "full": "docs/evidence/tests-full-20261128z.txt",
+        "live": "docs/evidence/tests-live-20261128e.txt",
         "count": {
-          "tests": 136,
-          "pass": 136,
+          "tests": 153,
+          "pass": 153,
           "fail": 0,
-          "skipped": 0
+          "skipped": 0,
+          "liveTests": 4,
+          "livePass": 4
         }
       },
       "childIsolation": {
@@ -202,7 +204,7 @@
           "abstainAccuracy": 1,
           "failures": 16
         },
-        "note": "labels are machine-generated; assistant self-review shows 80% wrong injections; not human-reviewed, not Task Success, not production evidence",
+        "note": "v2 is an offline necessity benchmark, not Task Success; only 20 rows are human-reviewed; 40 curated rows are assistant-authored scenarios with 0 real execution traces; old machine labels are not usable for threshold tuning",
         "arms": {
           "result": "eval/results/arms-real-snapshot.json",
           "resultSha256": "290e9eb2a46c90fc94187c568799e9cd3be8d290be46dd01d45c637812ec2ae2",
@@ -250,6 +252,47 @@
             }
           },
           "note": "B/C are lexical top-k approximations, not official plugin runtime; offline selection only, not Task Success"
+        },
+        "verifiedAnchored": {
+          "dataset": "eval/snapshot-v2/tasks.jsonl",
+          "manifest": "eval/snapshot-v2/manifest.json",
+          "manifestSha256": "7185648fe51b0c06f46400a0a8a4952fabc8f17056ce3f7e63c92466cdd80841",
+          "facts": 782,
+          "factsSha256": "ca11b2cde5b499dd75437522f7e4dc1abac8a75779e6f39ba02c05adefb2da2f",
+          "tasks": 100,
+          "tasksSha256": "3ab4805366516efbd354666ab4369ae7e7915c4953982595f5982187cdcd84ef",
+          "positives": 41,
+          "negatives": 59,
+          "audit": "eval/results/dataset-audit-v2.json",
+          "auditMd": "eval/results/dataset-audit-v2.md",
+          "auditPass": true,
+          "auditFailures": 0,
+          "scenarioBound": 40,
+          "genericPositiveTemplates": 0,
+          "realTraceTasks": 0,
+          "result": "eval/results/selection-v2-inferred.json",
+          "resultSha256": "9acd0d9356f9b232cf7cb83466d83211e207ea99060ac50d21c53d11a7e59d52",
+          "strictResult": "eval/results/selection-v2-strict.json",
+          "strictResultSha256": "9acd0d9356f9b232cf7cb83466d83211e207ea99060ac50d21c53d11a7e59d52",
+          "decisionAccuracy": 1,
+          "expectedFactAccuracy": 1,
+          "injectionPrecision": 1,
+          "abstainAccuracy": 1,
+          "injectedTokens": 5111,
+          "bySource": {
+            "humanReview": 20,
+            "curated": 60,
+            "unknownControls": 20
+          },
+          "note": "20 human rows + 40 assistant-authored scenario positives + 20 hard negatives + 20 controls; all 40 positives have scenario/nextDecision, generic positive templates 0, realTraceTasks 0; audit is structural/anchoring only, not semantic gold"
+        },
+        "oldMachineGrounding": {
+          "dataset": "eval/snapshot/tasks.jsonl",
+          "result": "eval/results/selection-v1-grounding.json",
+          "resultSha256": "489bfb917afb01d09eb7a26900116b8fcaa2a343ded47599025891ce31e5d6a5",
+          "decisionAccuracy": 0.27,
+          "expectedFactAccuracy": 0.26,
+          "note": "same grounding implementation on old machine-labelled questions; low score is expected because old questions are keyword templates and do not match the expected facts"
         }
       },
       "providerUsage": {
@@ -385,7 +428,7 @@
         "generator": "eval/review-form.mjs",
         "test": "test/unit/review-form.test.mjs",
         "rows": 20,
-        "note": "self-contained local form; downloads answers.human.json; no human data yet"
+        "note": "form and scoring path verified; human answers now present in eval/review/answers.human.json"
       },
       "selfReview": {
         "status": "assistant-only",
@@ -468,10 +511,26 @@
         "tests": "test/unit/release.test.mjs",
         "blocked": [
           "shadow-window",
-          "human-review",
           "coverage-mode"
         ],
-        "note": "expected block; not a script failure"
+        "note": "human-review cleared 2026-11-28; expected block remains shadow-window and coverage-mode"
+      },
+      "humanReview": {
+        "status": "pass",
+        "reviewer": "human-reviewer",
+        "reviewedAt": "2026-11-28T05:55:00.000Z",
+        "answers": "eval/review/answers.human.json",
+        "result": "eval/results/review-answers.human.json",
+        "resultMd": "eval/results/review-answers.human.md",
+        "reviewed": 20,
+        "agreement": 0.55,
+        "necessaryRate": 0.125,
+        "wrongInjectionRate": 0.9,
+        "abstainCorrectRate": 1,
+        "necessaryYes": 1,
+        "necessaryNo": 7,
+        "necessaryUnsure": 2,
+        "note": "user 2026-11-28 review; 1/10 necessary, 7/10 unnecessary, 2/10 unsure; 10/10 abstain reasonable on visible material"
       }
     },
     "capabilities": [

@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断；人审标注、Task Success、Shadow 人审仍未执行。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断。Task Success、真实执行轨迹、Shadow 人审仍未执行。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -122,55 +122,107 @@
 
 限制：test 只有 20 个机器标签任务，1.00 不能外推；`maxTokensPerInjection=400` 只在这个快照上更省 token，不代表真实会话更优；仍需人审与多轮任务验证后才可替换默认 600。
 
-## 6. 质量复核与严格覆盖诊断
+## 6. 人审、数据集修复与严格覆盖诊断
 
-### 6.1 assistant 自审（不是人审）
+### 6.1 20 条人工复核（用户 2026-11-28）
 
-从真实快照选择结果中确定性抽 20 条（10 注入 / 10 弃权），按“事实是否回答该问题、依赖是否完整、是否应弃权”逐条复核。复核人标记为 `assistant-self-review (not human)`，不能冒充人审。
+用户按 Memory Reflex 原则逐条复核了 20 条真实快照样本：只注入能直接填补当前知识缺口、支撑下一步推理的事实；命中关键词或属于相关话题不算必要。
 
 | 指标 | 值 |
 |---|---|
-| 注入事实必要率 | **20.0%**（2/10） |
-| 不应注入率 | **80.0%**（8/10） |
-| 依赖完整率 | n/a（样本未包含闭包上下文，全部 unsure） |
-| 弃权正确率 | **100%**（10/10） |
-| 与系统决策一致率 | **60.0%** |
+| 注入样本中明确必要 | 1/10（REV-005） |
+| 明确不必要 | 7/10 |
+| 不确定 | 2/10（REV-002、REV-009） |
+| 合理弃权 | 10/10（仅基于可见材料，不能排除完整候选池漏召回） |
+| 必要事实精确率 | 10%（1/10；两条不确定不计为正确） |
+| 即使两条不确定全算正确 | 30% |
+| 评分工具 agreement | 0.55 |
+| necessaryRate（unsure 不入分母） | 0.125（1/8） |
+| wrongInjectionRate | 0.9 |
+| abstainCorrectRate | 1.0 |
 
-文件：`eval/review/sample.md`、`sample.json`、`answers.self-review.json`、`eval/results/review-answers.self-review.json` / `.md`；工具：`eval/review-sample.mjs`、`eval/score-review.mjs`。
+文件：eval/review/answers.human.json、eval/results/review-answers.human.json / .md。release-check 的 human-review 项已放行；剩余 block 为 shadow-window 与 coverage-mode。
 
-**结论**：0.91/0.84 的 expected-fact 指标被“同 gap 即正确”的机器标签放大；在这 20 条里，选择器仍会注入只沾边、不回答问句的事实。弃权侧表现好，说明 K=0 门有效；注入侧的语义必要性不足。
+人审指出两个核心问题：REV-003 问 DSHarness 版本，却注入 OpenViking DSH 插件 0.5.42，说明选择器仍停留在实体相关性匹配；机器问句由“关键词 + 通用模板”生成，问句与期望事实语义不匹配，不能作为 Gold Standard，也不能用来调阈值。
 
-### 6.2 strict 覆盖诊断
+### 6.2 Grounding 硬门（实现修复）
 
-`select.coverageMode=strict` 要求事实在同一子句内同时出现 need 实体与答案形状（版本号/上限/步骤/条件/原因/定义），否则弃权。同一 100 任务快照、20 干扰候选：
+core/select/grounding.mjs 在任何阈值之前要求：
 
-| 指标 | inferred（默认） | strict |
+1. question/need 有 focus entity；
+2. fact 与 need 的 scope 兼容；
+3. focus entity 出现在 fact 中；
+4. fact 在同一子句内携带所需属性/知识缺口（version 字面量、parameter 键绑定、步骤、条件、失败原因、反例、定义）；
+5. 前提纠正（例如“不再按 MVP 版本限制功能范围”）只作为显式例外，method=premise_correction。
+
+Tier-2 只能覆盖属性/缺口规则，不能绕过 entity/scope。answersGap 是可选解析标注，不再是第二道硬门；grounding 成功即可进入价值排序。已加入 14 条 grounding 单测与 2 条“无 answersGap 但 grounding 成立”的必要性单测。
+
+### 6.3 verified-anchored-v2（100 任务，已冻结）
+
+数据集：eval/snapshot-v2/{facts,tasks,manifest}.jsonl/json。构造脚本 eval/build-verified-dataset.mjs，审计 tools/audit-dataset.mjs。
+
+| 组成 | 数量 | 标签来源 |
 |---|---|---|
-| decision accuracy | 0.91 | **0.52** |
-| expected-fact accuracy | 0.84 | **0.42** |
+| 人审行 REV-001..020 | 20 | 用户 2026-11-28；仅 REV-005 正例 |
+| curated 正例 | 40 | assistant 从锚定事实构造；每条有独立 scenario/nextDecision；检查 question 含 entity、fact 含 entity 与 answer span；30 条 parameter 问句为场景化决策问句 |
+| wrong-entity 硬负例 | 10 | assistant 构造；near-miss fact 在候选池，正确结果弃权 |
+| wrong-attribute 硬负例 | 10 | assistant 构造；near-miss fact 在候选池，正确结果弃权 |
+| ZZZ 未知控制 | 20 | 无任何事实提及该实体 |
+
+结果：41 正例 / 59 负例；facts 782；factsSha256 ca11b2cde5b499dd75437522f7e4dc1abac8a75779e6f39ba02c05adefb2da2f；tasksSha256 3ab4805366516efbd354666ab4369ae7e7915c4953982595f5982187cdcd84ef。
+
+审计：100/100 question 含 task entity；40 个 curated 正例的 expected fact 含 answer span 与 entity；40/40 正例有独立 scenario/nextDecision；正例通用问句模板 0 条；所有 fact 引用存在；负例有明确 abstain reason；20 个 near-miss 的 entity/attribute 关系与标签一致；0 failures。审计只证明可机检的结构与锚定，不证明每问语义必要。审计同时统计 realTraceTasks=0；100 条都没有真实工具执行轨迹。硬负例也已去除重复问句：10 条 wrong-entity 使用 10 个不同实体，10 条 wrong-attribute 保持原实体但改问不同缺口；40 条正例全部有独立场景。
+
+场景化重写与选择器修复（本轮关键回归）：
+
+- 原 30 条 parameter 正例全是“配置项 X 的取值或限制是什么？”，属于用户禁止的关键词+通用模板；已改为带任务场景与 nextDecision 的决策问句，例如“调整 recall 候选数量时，topK 应设为多少？”。
+- 改写后 v2 立即从 1.00 掉到 0.70（30 个 selection_miss），暴露旧分数依赖模板：attributeTokens 在无显式属性短语时回退为 gap 类型（parameter），要求事实字面包含 parameter。
+- 修复：无显式属性短语时 attributeTokens 返回空，改由 parameterSupport 要求实体绑定或键值绑定；并清理“应设/应该/需要”等模态后缀，避免把“max_concurrent 应设”当成属性名。
+- 修复后 0.98（仅 P047/P049），再修模态后缀后恢复到 1.00。先降后升说明这次不是调阈值，而是拆掉了模板偏置。
+
+选择结果（eval/results/selection-v2-inferred.json，strict 版同值）：
+
+| 指标 | v2 inferred | v2 strict |
+|---|---|---|
+| tasks | 100 | 100 |
+| decision accuracy | 1.00 | 1.00 |
+| expected-fact accuracy | 1.00 | 1.00 |
 | injection precision | 1.00 | 1.00 |
 | abstain accuracy | 1.00 | 1.00 |
-| injected tokens | 11,446 | 5,305 |
-| 注入次数 | 71 | 32（22 命中机器期望事实，10 选同 gap 其他事实） |
+| injected tokens（估算） | 5,111 | 5,111 |
+| 平均候选数 | 5.74 | 5.74 |
+| failures | 0 | 0 |
 
-strict 的低分不是回归，而是证明机器标签不是语义必要性金标准：它把“提到同一 gap 的其它事实”标成期望事实。一个可直接核对的例子是 R001：问句是“Agent 的操作步骤是什么？”，机器期望事实 `F4692b33dac` 的正文却是“用户指出缺口：现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒相关知识的机制”，既没有操作步骤，也不是在回答该问句；strict 对它弃权反而比机器标签更合理。默认仍为 `inferred`，因为真机 topics 没有显式 `answersGap`，strict 会让绝大多数会话弃权；是否切换必须先有覆盖标注或 Tier2 语义判定，属于发布前裁决（D-019）。
+按来源：human-review 20/20（1 注入、19 弃权）；curated 60/60（40 注入）；unknown controls 20/20。人审子集从旧实现的 9 次错误注入变为 9 次正确弃权，REV-005 保留注入，这是本轮最直接的回归证据。
 
-### 6.3 限制
+失败分类：run-selection 现在为每条任务输出 outcome，而不是只给一个失败总数：correct_injection（41）、correct_abstention（59）、selection_miss（候选池有期望事实但未选中）、retrieval_miss（期望事实不在候选池）、false_injection（负例被注入）、partial_selection（注入了部分但不满足期望集）。v2 没有失败，因此 outcome 只有前两类；旧机器标签集加 grounding 后的失败全部是 selection_miss。自动分类不能识别“标签本身错误”，那只能靠人审；20 条人审已直接暴露旧机器标签的问题。
 
-- 复核是 assistant 自审，不是人审；样本只有 20 条，问句是机器模板。
-- strict 规则是词面-结构规则，不是语义模型；它能挡掉明显不回答的问句，也会误杀跨句表达。
-- 两个结果都不能替代 Task Success；生产 active 仍未放行。
+**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**realTraceTasks=0**，没有真实多轮工具执行轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。
+
+### 6.4 旧机器标签集的负结果
+
+同一 grounding 实现跑旧 real-snapshot-machine-labelled-v1：decision 0.27、expected-fact 0.26、precision 1.00、abstain 1.00（eval/results/selection-v1-grounding.json）。旧集 80 个正例的问题多为“Agent 的操作步骤是什么？”这类关键词模板，事实并不回答该问句；grounding 大量弃权是正确行为，不是回归。这个负结果证明：不能用旧机器标签调阈值，否则会把正确弃权当失败。
+
+### 6.5 strict 覆盖诊断
+
+strict 要求在子句内同时出现 need 实体与答案形状。v2 上 strict 与 inferred 同为 1.00；旧机器集在 grounding 之前的 strict 诊断为 0.52，加入 grounding 后未单独复跑 strict。strict 不是语义模型，会误杀跨句表达；默认仍为 inferred，切换必须先有覆盖标注或 Tier2 生产质量证据（D-019）。
+
+### 6.6 assistant 自审（不是人审）
+
+旧 20 条抽样自审：注入必要率 20%（2/10）、不应注入率 80%、弃权正确率 100%、与系统一致率 60%。文件 eval/review/answers.self-review.json 与 eval/results/review-answers.self-review.json。自审随后被用户人审推翻/细化：用户判定 1/10 必要，说明 assistant 自审仍偏宽，不能替代人审。
 
 ## 7. 未完成
 
 | 项 | 状态 | 原因 |
 |---|---|---|
-| 人审标注 / must_not_inject / 弃权正例 | pending | 两套任务都是脚本标签；已有自审样本与填写工具，尚无人审 |
+| 100 条全量人审 | partial | 20 条已人审；40 条 curated、20 硬负例、20 控制仍为 assistant 构造 |
+| 真实 Agent 执行轨迹 / 已知知识 / 下一步决策标注 | pending | 当前 context 只有 taskSummary、nextDecision、knownFactIds；没有带工具结果与真实 turn 的轨迹 |
+| Task Success / Steps / Wrong-path | pending | 离线选择器不执行宿主任务 |
 | A–F 真机对照 | partial | B/C 仍是字面近似；G03 已有官方 0.5.42 契约测试，但未跑官方插件整套 native baseline |
-| 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本，working-memory/applicability 需多轮会话 |
-| Task Success / Steps / Wrong-path | pending | 离线选择器不执行宿主任务，无法测任务结果 |
-| Shadow 质量评估 | partial | 有真机 shadow 轨迹与离线自审，但无人审抽样、无 ≥2 周观察 |
+| 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本 |
+| Shadow 质量评估 | partial | 有真机 shadow 轨迹与离线回放，但无人审抽样、无 ≥2 周观察 |
 | 受控 Active | probe-only | G01–G10 均有通过证据；真机 active 仅在隔离 scope + mock LLM 下运行，生产 active 仍需发布检查 |
+
 
 ## 8. 指标定义
 
@@ -180,6 +232,7 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 
 ## 9. 判定
 
-- 0.99 只证明合成集上的选择行为；0.91/0.84 只证明真实快照、机器标签下的选择行为；A–F 只证明相对离线基线的克制与精度，均不是 Task Success。
-- 生产 active 仍需发布检查；不得把任一数据集写进上线放行结论。
-- 下一步：人审 100 任务 → 官方插件整套 native baseline → 多轮会话消融 → Shadow 人审 → 生产发布检查。
+- 0.99 只证明合成集上的选择行为；0.91/0.84 是旧机器标签集上的结果，0.27/0.26 是加入 grounding 后对同一旧集的结果，说明旧标签不可作为 Gold Standard。
+- v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。
+- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）与 coverage-mode（inferred）阻塞；不得把 v2 的 1.00 写进上线放行结论。
+- 下一步：把 40 条 curated 与 20 条硬负例交人审，补真实执行轨迹与 known/next-decision 标注，再决定 strict/Tier2；之后才是官方插件整套 native baseline 与 Shadow 人审。

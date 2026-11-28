@@ -56,6 +56,24 @@ test("strict coverage keeps a version literal in a different clause from passing
   assert.equal(gate.ok, false);
 });
 
+test("grounding admits an explicit parameter binding without answersGap metadata", () => {
+  const cfg = makeConfig({ select: { grounding: true } });
+  const need = makeNeed({ question: "配置项 timeoutMs 的取值或限制是什么？", entities: ["timeoutMs"], gap: { type: "parameter", description: "parameter" } });
+  const fact = makeFact({ statement: "`timeoutMs=30000`：doctor 显示 request timeout。", answersGap: [], entities: ["timeoutMs"] });
+  const gate = necessityGate({ need, facts: [fact], config: cfg });
+  assert.equal(gate.ok, true);
+  assert.equal(gate.covered[0].method, "grounded:parameter");
+});
+
+test("grounding admits a failure cause without answersGap metadata", () => {
+  const cfg = makeConfig({ select: { grounding: true } });
+  const need = makeNeed({ question: "只改 topics.yaml 为什么无法阻止重复内容？", entities: ["topics.yaml"], gap: { type: "failure_cause", description: "failure" } });
+  const fact = makeFact({ statement: "用户要求除改 topics.yaml 外同时调整提取规则，因为只改 topics.yaml 无法阻止其他记忆类型独立提取重复内容。", answersGap: [], entities: ["topics.yaml"] });
+  const gate = necessityGate({ need, facts: [fact], config: cfg });
+  assert.equal(gate.ok, true);
+  assert.equal(gate.covered[0].method, "grounded:failure_cause");
+});
+
 test("entity mismatch blocks coverage", () => {
   const need = makeNeed({ entities: ["BS21E"], gap: { type: "condition", description: "x" } });
   const fact = makeFact({ statement: "固件 v1.4 需要串口 COM15。", answersGap: ["condition"], entities: ["COM15"] });

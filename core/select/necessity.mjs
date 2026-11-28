@@ -1,4 +1,5 @@
 import { bigramContainment } from "../util/text.mjs";
+import { assessGrounding, containsEntity, primaryEntity, scopeCompatible } from "./grounding.mjs";
 
 const RELATED = {
   condition: { types: ["parameter", "condition", "version"], confidence: 0.65 },
@@ -48,17 +49,27 @@ export function answerShape(type, statement, entities = []) {
   return false;
 }
 
+function semanticHardGate(need, fact) {
+  const entity = primaryEntity(need);
+  if (!entity) return { ok: false, reason: "no_focus_entity" };
+  if (!scopeCompatible(need, fact)) return { ok: false, reason: "scope_mismatch" };
+  if (!containsEntity(fact.statement ?? "", entity)) return { ok: false, reason: "entity_mismatch" };
+  return { ok: true };
+}
+
 /**
  * D-001 hard gate. A fact must cover the need's explicit gap; evidence quality,
  * novelty and blocking never substitute for coverage.
  *
- * coverageMode=inferred keeps the compatibility path based on parser-inferred
- * answersGap. coverageMode=strict additionally requires answerShape(), so a
- * fact that only shares a keyword with the gap family cannot pass.
+ * Grounding is always on by default: the focus entity must occur in the fact,
+ * the fact must stay in scope, and the fact must carry the requested attribute
+ * or gap in the same clause. Tier-2 may override the attribute/gap rule, but
+ * never the entity or scope hard gate.
  */
 export function assessGapCoverage({ need, facts, config }) {
   const min = config.select.minGapConfidence;
   const strict = config.select.coverageMode === "strict";
+  const groundingOn = config.select.grounding !== false;
   const covered = [];
   const rejected = [];
   for (const fact of facts) {
@@ -66,6 +77,11 @@ export function assessGapCoverage({ need, facts, config }) {
     let method = "none";
     const semantic = fact.semanticCoverageByNeed?.[need.id];
     if (semantic?.covers === true) {
+      const hard = semanticHardGate(need, fact);
+      if (!hard.ok) {
+        rejected.push({ fact, confidence: 0, method: "tier2", reason: "tier2_" + hard.reason });
+        continue;
+      }
       covered.push({ fact, confidence: Math.max(min, semantic.confidence ?? min), method: "tier2" });
       continue;
     }
@@ -78,26 +94,68 @@ export function assessGapCoverage({ need, facts, config }) {
       rejected.push({ fact, confidence: 0, method: "low_relevance", reason: "low_relevance", relevance });
       continue;
     }
+
+    const exact = (fact.answersGap ?? []).includes(need.gap.type);
+    let grounding = { ok: true, method: "ungrounded" };
+    if (groundingOn) {
+      grounding = assessGrounding({ need, fact });
+      if (!grounding.ok) {
+        // The exact/related label is not a bypass: grounding stays a hard gate.
+        for (const t of RELATED[need.gap.type]?.types ?? []) {
+          if (!(fact.answersGap ?? []).includes(t)) continue;
+          const related = assessGrounding({ need: { ...need, gap: { ...need.gap, type: t } }, fact });
+          if (related.ok) {
+            grounding = { ...related, relatedType: t };
+            break;
+          }
+        }
+      }
+      if (!grounding.ok) {
+        rejected.push({ fact, confidence: 0, method: "grounding", reason: grounding.reason, grounding, relevance });
+        continue;
+      }
+    }
+
     const shape = strict ? answerShape(need.gap.type, fact.statement, need.entities) : true;
     if (entityMatch(need, fact) && shape) {
-      if ((fact.answersGap ?? []).includes(need.gap.type)) {
-        confidence = strict ? 0.85 : 0.9;
-        method = strict ? "rule:" + need.gap.type : "declared";
+      if (exact) {
+        if (grounding.method === "premise_correction") {
+          confidence = Math.max(min, 0.75);
+          method = "premise_correction";
+        } else {
+          confidence = strict ? 0.85 : 0.9;
+          method = strict ? "rule:" + need.gap.type : "declared";
+        }
+      } else if (groundingOn && grounding.ok) {
+        // The grounding rule itself establishes that the fact carries the
+        // requested attribute/gap. answersGap is an optional parser annotation,
+        // not a second hard gate; otherwise most anchored facts are dropped.
+        confidence = grounding.method === "premise_correction" ? Math.max(min, 0.75) : 0.8;
+        method = grounding.method === "premise_correction" ? "premise_correction" : "grounded:" + need.gap.type;
       } else {
         const rel = RELATED[need.gap.type];
         if (rel) {
           for (const t of rel.types) {
-            if ((fact.answersGap ?? []).includes(t) && (!strict || answerShape(t, fact.statement, need.entities))) {
-              confidence = rel.confidence * (0.6 + 0.4 * Math.min(1, relevance * 3));
-              method = "related:" + t;
-              break;
+            if (!(fact.answersGap ?? []).includes(t)) continue;
+            if (strict && !answerShape(t, fact.statement, need.entities)) continue;
+            if (groundingOn) {
+              const relatedGrounding = assessGrounding({ need: { ...need, gap: { ...need.gap, type: t } }, fact });
+              if (!relatedGrounding.ok) continue;
             }
+            confidence = rel.confidence * (0.6 + 0.4 * Math.min(1, relevance * 3));
+            method = "related:" + t;
+            break;
           }
         }
       }
     }
     if (confidence >= min) covered.push({ fact, confidence, method });
-    else rejected.push({ fact, confidence, method, reason: confidence === 0 ? (strict && !shape ? "coverage_unverified" : "no_gap_coverage") : "below_threshold" });
+    else rejected.push({
+      fact,
+      confidence,
+      method,
+      reason: confidence === 0 ? (groundingOn ? "no_gap_coverage" : "coverage_unverified") : "below_threshold"
+    });
   }
   return {
     ok: covered.length > 0,

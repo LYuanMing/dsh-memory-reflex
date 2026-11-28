@@ -2,10 +2,22 @@ import { createNeed, needKey } from "./model.mjs";
 import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
 
 const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|仅|必须用|不要)/;
-const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|吗\?|\?)/;
+const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|哪个|哪些|多少|吗[?？]|[?？])/;
 const HISTORY = /(上次|之前|原来|当时|前面提到|先前|以前)/;
 const CORRECTION = /(不对|不是|错了|我指的是|纠正)/;
 const ERROR = /(error|failed|exception|denied|timeout|ENOENT|EACCES|报错|失败|异常)/i;
+
+/** Infer the answer shape the user is asking for, not just "knowledge". */
+export function inferQuestionGap(text) {
+  const s = String(text ?? "");
+  if (/(版本|哪个版本|version|v\d+\.\d+)/i.test(s)) return "version";
+  if (/(操作步骤|步骤|流程|怎么操作|如何操作)/.test(s)) return "step";
+  if (/(在什么条件下|什么条件|前提|条件是什么|何时)/.test(s)) return "condition";
+  if (/(失败的原因|失败原因|根因|为什么.*失败|为什么.*(?:无法|不能)|为何.*(?:无法|不能)|报错原因)/.test(s)) return "failure_cause";
+  if (/(反例|失败记录|失败情形|未验证)/.test(s)) return "counterexample";
+  if (/(取值|限制|上限|下限|阈值|参数|默认值|默认|配置|多少)/.test(s)) return "parameter";
+  return "definition";
+}
 
 const RULES = [
   { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && (s.isError || ERROR.test(s.text)) },
@@ -50,12 +62,13 @@ export class NeedDetector {
       if (rule.kind === "knowledge" && !this.isNovel(st, text)) continue;
       const entities = stimulus.entities ?? [];
       const question = stimulus.question ?? text.slice(0, 160);
+      const gapType = rule.kind === "knowledge" ? inferQuestionGap(text) : rule.gap;
       const need = createNeed({
         id: st.nextId("need"),
         kind: rule.kind,
         question,
         entities,
-        gap: { type: rule.gap, description: stimulus.gapDescription ?? text.slice(0, 120) },
+        gap: { type: gapType, description: stimulus.gapDescription ?? text.slice(0, 120) },
         blocking: rule.blocking,
         confidence: stimulus.confidence ?? (rule.blocking ? 0.8 : 0.6),
         ruleId: rule.id,

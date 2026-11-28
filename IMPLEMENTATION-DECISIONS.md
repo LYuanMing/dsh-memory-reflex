@@ -220,7 +220,7 @@
 - 严格模式诊断：同一真实快照、20 干扰候选，`EVAL_COVERAGE_MODE=strict` 得 decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、32 次注入（22 次命中机器期望事实、10 次选了同 gap 的其他事实）、5,305 tokens。说明机器标签把“同 gap 的事实”当正确答案，不能作为语义必要性金标准；严格模式不是“更好的分数”，而是暴露标签问题。例：R001 问“Agent 的操作步骤是什么？”，机器期望事实 `F4692b33dac` 正文是“用户指出缺口：现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒相关知识的机制”，不含操作步骤；strict 弃权比机器标签更合理。
 - 默认仍为 `inferred`，因为真机 topics 没有显式 `answersGap`，切到 strict 会使绝大多数会话弃权，需先有带覆盖标注的摄取格式或 Tier2 语义判定；这是发布前必须由用户裁决的产品选择，不由实现方擅自切换。
 - 单测：`test/unit/necessity.test.mjs` 新增 3 个 strict 用例；`test/unit/review.test.mjs` 4 个；全量 124 tests。
-- **状态**：strict mode implemented；默认模式与生产启用仍 blocked，直到覆盖标签/人审完成。
+- **状态**：strict mode implemented；默认模式与生产启用仍 blocked。2026-11-28 用户完成 20 条人审并否定旧覆盖口径；后续由 D-022 的 grounding 硬门与 verified-anchored-v2 取代“同 gap 即覆盖”的默认路径，coverage 裁决仍未完成。
 
 
 ## D-020 冻结轨迹回放：同输入比较 shadow 与 active 选择（2026-11-28）
@@ -231,7 +231,7 @@
 - 轨迹与命令：`test/fixtures/turns/basic.json`（3 步）；`node test/contract/replay.mjs test/fixtures/turns/basic.json`（支持目录/通配符）；结果写入 `docs/evidence/replay-basic.txt`。
 - 测试：`test/contract/replay.test.mjs` 2/2（shadow/active 每步一致 + 两次回放确定性）；全量 126 tests / 126 pass。
 - 限制：轨迹只含用户文本与检索事实，不含真实工具执行、压缩、多 Agent 与预算耗尽事件；这是选择级确定性，不是 Task Success，也不能替代 2 周 Shadow 观察与人审。
-- **状态**：implemented；发布门禁仍保留 `shadow-window`、`human-review`、`coverage-mode` 三项独立 block。
+- **状态**：implemented；发布门禁保留 `shadow-window` 与 `coverage-mode` 两项独立 block；`human-review` 已由 2026-11-28 人审放行。
 ## D-021 Tier2 语义判定的接线方式（2026-11-28）
 
 - 背景：`core/select/semantic.mjs` 早有 `SemanticAssessor` 契约测试，但选择流水线从未调用它；只把 `activeCandidate.tier2` 设为 true 就能过 coverage-mode，是假门禁。本轮把它接成真实前置评估。
@@ -245,3 +245,18 @@
 - 测试：`test/integration/app.test.mjs` 新增 2 例——Tier2 可准入规则门拒绝的事实；Tier2 否定可阻断规则门接受的事实。全量 132 tests / 132 pass；补 review 结果路径、Tier2 预算与复核表单单测后 136 tests / 136 pass（证据 `tests-full-20261128u.txt`）。
 - 限制：只做每 need 单候选，不做全候选排序；真实模型质量、延迟和成本未做生产验证；默认仍关闭，activeCandidate.tier2 仍为 false。
 - **状态**：wired；coverage-mode 的 tier2 分支从此有真实实现，但默认不启用。
+
+## D-022 事实级 Grounding 硬门与 verified-anchored-v2 数据集（2026-11-28）
+
+- 触发：用户 2026-11-28 对 20 条真实快照样本的人审结论是 1/10 必要、7/10 不必要、2/10 不确定；典型错误是问 DSHarness 版本却注入 OpenViking DSH 插件 0.5.42。旧实现的 `answersGap` + 词面 gap 覆盖不足以判断“这条事实是否回答这个问题”。
+- 裁决：
+  1. `core/select/grounding.mjs` 成为比阈值更早的硬门：focus entity、scope、fact 中的 entity、同子句属性/缺口四项同时成立；parameter 必须有显式键绑定或属性词 + 数值/范围，version 必须有同子句版本字面量，step/failure/counterexample/definition 必须有对应结构，不能只看关键词。
+  2. 前提纠正（如“不再按 MVP 版本限制功能范围”）是唯一显式例外，`method=premise_correction`；它用于纠正问题中的过时前提，不适用于普通属性错配。
+  3. Tier2 只能覆盖属性/缺口规则，不能绕过 entity/scope；`answersGap` 是可选解析标注，不再是第二道硬门，grounding 成功即可以 0.8 进入价值排序。
+  4. 即使 `answersGap` 精确命中，grounding 失败也必须拒绝；不能用一个标签绕过实体/属性硬门。
+- 数据集：`eval/build-verified-dataset.mjs` 生成 `eval/snapshot-v2`，100 任务 = 20 条人审（仅 REV-005 正例）+ 40 条 assistant 场景正例 + 10 条 wrong-entity + 10 条 wrong-attribute + 20 条 ZZZ 未知控制；41 正/59 负。`eval/curated-v2.json` 冻结每条 curated 的 `factId` 与 `sourceUri`；不能用 nativeId 建索引，因为不同 topic 的 F001/F010 会冲突（实际构建时 F010 topK 被另一条同名事实覆盖）。30 条 parameter 问句已从“配置项 X 的取值或限制是什么？”改为带 scenario/nextDecision 的决策问句；10 条非 parameter 正例也补了独立场景。tasksSha256 3ab4805366516efbd354666ab4369ae7e7915c4953982595f5982187cdcd84ef。
+- 审计：`tools/audit-dataset.mjs` 检查 question 含 entity、positive 的 fact 含 entity/answer span、所有 fact 引用存在、negative 有 abstain reason、near-miss 的 entity/attribute 与标签一致，并统计 scenarioBound/genericTemplateQuestions/realTraceTasks。100/100 通过：scenarioBound=40、正例通用模板=0、realTraceTasks=0；10 条 wrong-entity 使用 10 个不同实体，避免重复问句，但明确声明“机器可检结构/锚定，不是语义金标准”。
+- 结果：v2 inferred 与 strict 均 decision 1.00 / expected-fact 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens；outcome 41 correct_injection + 59 correct_abstention；human 子集 20/20（1 注入），curated 60/60，unknown 20/20。run-selection 现在区分 selection_miss/retrieval_miss/false_injection/partial_selection；旧机器标签集在 grounding 后降到 0.27/0.26，作为“旧标签不可用于调阈值”的负结果保留。
+- 限制：40 条 curated 是 assistant 构造，虽已场景化且正例通用模板为 0，但仍非人审；20 条硬负例与 20 条控制非人审；context 只有 taskSummary/nextDecision/knownFactIds，realTraceTasks=0，没有真实多轮工具执行轨迹。生产 Active 仍被 shadow-window 与 coverage-mode 阻塞。
+- 场景化回归修复：attributeTokens 不再在无显式属性短语时回退为 gap 类型；parameter 只接受实体/键绑定或属性词+数值；新增模态后缀清理（应设/应该/需要/必须/设为/取/设）。场景化后 v2 先降到 0.70（30 selection_miss），修复后回到 1.00；这是拆模板偏置，不是调阈值。
+- **状态**：implemented；grounding 默认开启；v2 已冻结；100 条全量人审、真实轨迹与 coverage 裁决仍 open。

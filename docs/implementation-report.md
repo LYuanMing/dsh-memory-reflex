@@ -1,7 +1,7 @@
 # Implementation Report
 
 > 基线：`dsh-memory-reflex-dev-doc-v3.1.md`（SHA256 `c49dbee7…ca2e`）。状态以代码、测试与真机日志为准。
-> 本报告记录 2026-11-28 检查点：核心链路可运行；19 项能力机制全部实现（反馈的弱标签/离线校准/复核工具完整，人审数据未采集，发布检查单独 block）。
+> 本报告记录 2026-11-28 检查点：核心链路可运行；19 项能力机制全部实现；20 条人审已落地，grounding 硬门与 verified-anchored-v2 数据集已补；发布检查仍单独 block shadow-window 与 coverage-mode。
 
 ## 模块状态
 
@@ -13,7 +13,8 @@
 | 检索适配器 A/B/C/D | **已实现（C 需显式授权）** | `core/retrieval/client.mjs`、`router.mjs` | live 4/4；项目限定 find+read；`retrieval.route='global'` + `allowGlobalOverfetch=true` 才走 C，且与 `isolation.strict` 冲突时 ConfigError；默认 D 弃权 |
 | 事实解析/抽取/验证 | **已实现** | `core/facts/{identity,parser,verify,extract}.mjs` | parser 4、verify 6、extract 2；真实 104 事实解析 |
 | 关联图 | **已实现（受控扩展）** | `core/graph/index.mjs`、`core/runtime/app.mjs` `expandGraphCandidates` | 解析依赖/版本/例外/矛盾、跨文档 nativeIndex；每需求 1 跳、最多 4 条新事实、只走允许边型；app 集成用例 |
-| 选择流水线（必要性硬门） | **已实现（默认 inferred；strict/Tier2 可选）** | `core/select/{necessity,dependency,applicability,conflict,value,pack,pipeline,semantic}.mjs`、`core/runtime/app.mjs#assessSemantics` | necessity 6、dependency 4、app 集成；K=0 → Abstain；strict 用同子句答案形状；Tier2 每 need 单候选、预算预留、true 准入/false 拒绝/unknown 回落；诊断见 D-019/D-021 |
+| 选择流水线（必要性硬门） | **已实现（默认 inferred；strict/Tier2 可选）** | `core/select/{necessity,grounding,dependency,applicability,conflict,value,pack,pipeline,semantic}.mjs`、`core/runtime/app.mjs#assessSemantics` | necessity 8、grounding 9、dependency 4、app 集成；K=0 → Abstain；entity+scope+同子句属性/缺口硬门，Tier2 不能绕过 entity/scope；strict 用同子句答案形状；诊断见 D-019/D-021/D-022 |
+| 数据集与审计 | **已实现（v2 锚定集）** | `eval/build-verified-dataset.mjs`、`eval/curated-v2.json`、`tools/audit-dataset.mjs` | 100 任务 = 20 人审 + 40 curated + 20 硬负例 + 20 控制；审计 0 failures；结果见 `eval/results/dataset-audit-v2.*`、`selection-v2-*` |
 | 预算与租金 | **已实现（基础）** | `core/budget/controller.mjs`、`core/config/limits.mjs` | budget 5、contract 1；硬上限与 §4.4 对齐 |
 | 注入事务与账本 | **已实现** | `core/inject/{transaction,ledger,controller,format}.mjs` | transaction 2、format 2、app 集成；三阶段 prepared→submitted→persisted |
 | 工作记忆与压缩恢复 | **已实现** | `core/state/working-memory.mjs`、`core/runtime/app.mjs` `recoverAfterCompaction` | Need/Task 状态机、容量淘汰、replace 标记；§11.3 实体命中后仅补条件/证据（真机 seq=30，160 tokens，`G05-compaction-recovery.txt`） |
@@ -23,7 +24,7 @@
 | 多 Agent | **已实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真机 subagent 已验证（`G08-child-isolation.txt`） |
 | Shadow | **已实现（含冻结轨迹回放）** | app shadow 分支、`shadowInjections`、`core/runtime/replay.mjs`、`tools/shadow-window.mjs` | app 集成 + 真机 shadow：只写决策，无真实账本/注入；同一冻结轨迹分别回放 shadow 与 active，比较每步 `pre_step_decision`，3/3 一致；观察窗统计 4 次决策 / 0.18 天；`test/contract/replay.test.mjs` 2、`test/unit/shadow-window.test.mjs` 2 |
 | 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
-| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、人审文件、coverageMode；当前 3 项 block（shadow-window / human-review / coverage-mode），不代替人工裁决 |
+| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、人审文件、coverageMode；当前 2 项 block（shadow-window / coverage-mode），不代替人工裁决 |
 
 ## 核心链路
 
@@ -44,12 +45,12 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 136 tests, 136 pass, 0 skipped
+$env:OPENVIKING_LIVE="1"; node --test test/     # 153 tests, 153 pass, 0 skipped (live 4 included)
 node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs
 ```
 
-证据：`docs/evidence/tests-full-20261128u.txt`。
+证据：`docs/evidence/tests-full-20261128x.txt`；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`。
 
 ## 真机运行结果
 
@@ -59,15 +60,15 @@ node tools/shadow-window.mjs
 
 ## 已知偏差与未完成项
 
-1. **反馈缺人审数据**：弱标签、离线策略（486 网格、policy-v1）、复核抽样/打分工具已实现；两套 100 任务标签仍是脚本生成，没有人工复核。机制算完整，但不能声称有人审闭环或生产验证。
+1. **人审只覆盖 20 条**：用户 2026-11-28 复核的 20 条已写入并按 1/10 必要、7/10 不必要、2/10 不确定评分；40 条 curated、20 条硬负例与 20 条未知控制仍非人审。机制算完整，但不能声称 100 条人审或生产验证。
 2. **持久化不覆盖 SIGKILL 时点重放**：persisted 后原子快照、同 session 新进程恢复已真机；崩溃时未提交事务的重放未做（U8 partial）。
 3. **A–F 的 B/C 是字面近似**：不是官方 0.5.42 插件整套 native baseline；D 臂无真实预算隔离；所有臂都不执行宿主任务，不是 Task Success。
 4. **Shadow 仍不满足发布门槛**：有 10 个隔离 shadow 会话与冻结轨迹回放，但无抽样人审、无 ≥2 周观察；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window、human-review 与 coverage-mode 判为 block。
-5. **U2/U3/U10 未真机复测**：developer 写入未探测；context 模式拒绝 target_uri 只有源码核对；find 内联 read_content 未依赖。
-6. **覆盖标签的语义质量不足**：20 条 assistant 自审中 8/10 注入事实未回答问句；strict 模式 decision 0.52。默认 inferred 是兼容路径，不能据此宣称语义必要性；active 放行前必须补人审覆盖标签或 Tier2。
+5. **U2 已闭合为负结果，U6/U8 仍 partial**：pre-step 只接受 UserMessage[]，developer 通道不可用；会话多 frame zstd 可解但完整重放未做；崩溃时点事务重放未做。
+6. **覆盖标签的语义质量仍不足**：用户人审 9/10 注入不必要；grounding 修复后 human 子集 20/20 正确，但 40 条 curated 是 assistant 构造、不是人审，v2 的 1.00 不能当语义金标准；active 放行前必须补 100 条人审覆盖标签或 Tier2 质量证据。
 7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
 8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
-9. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
+9. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）与 coverage-mode（inferred，tier2=false）两项；human-review 已放行；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
 
 ## 构建与运行
 

@@ -3,14 +3,19 @@ import { normalizeConfig } from "../core/config/schema.mjs";
 let seq = 0;
 export function makeConfig(overrides = {}) {
   const dir = `D:/OpenVikingData/_work/test-audit/${process.pid}-${++seq}`;
-  return normalizeConfig({
+  const cfg = normalizeConfig({
     mode: "active",
     scope: { project: "test-project" },
     retrieval: { route: "find" },
+    // Legacy tests target scheduling/injection mechanics with terse fixtures.
+    // The production default is grounding:true; grounding-specific tests opt in.
+    select: { grounding: false },
     audit: { dir },
     shadow: { logPath: dir + "/shadow.jsonl" },
     ...overrides
   });
+  if (overrides.select?.grounding === undefined) cfg.select.grounding = false;
+  return cfg;
 }
 
 export function makeFact(overrides = {}) {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { NeedDetector } from "../../core/need/detector.mjs";
+import { NeedDetector, inferQuestionGap } from "../../core/need/detector.mjs";
 import { makeConfig, makeFact } from "../helpers.mjs";
 
 let n = 0;
@@ -54,6 +54,17 @@ test("debounce prevents the same need within 3 steps", () => {
   st.step = 6;
   const third = det.detectAndAdmit({ type: "user-message", text: "上次的版本是什么？" }, st);
   assert.equal(third.length, 1);
+});
+
+test("question shape sets the knowledge gap", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const [need] = det.detectAndAdmit({ type: "user-message", text: "DSHarness 对应哪个版本？" }, st);
+  assert.equal(need.gap.type, "version");
+  assert.equal(inferQuestionGap("在什么条件下覆盖成立？"), "condition");
+  assert.equal(inferQuestionGap("Agent 的操作步骤是什么？"), "step");
+  assert.equal(inferQuestionGap("JSON 的取值或限制是什么？"), "parameter");
+  assert.equal(inferQuestionGap("只改 topics.yaml 为什么无法阻止重复内容？"), "failure_cause");
 });
 
 test("non-blocking needs are throttled per turn", () => {

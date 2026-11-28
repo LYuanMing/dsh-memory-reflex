@@ -1,7 +1,7 @@
 # Capability Report（运行时能力门禁）
 
 > 对应 v3.1 §17.2。优先记录**真机证据**；契约测试标注为 contract-level，静态源码核对标注 `[S]`，都不得伪装成完整插件真机运行。
-> 本报告是 2026-11-28 的实现检查点。G01–G10 均有通过证据；生产 active 仍需按 §17.4 的发布检查单独放行。
+> 本报告是 2026-11-28 的实现检查点。G01–G10 均有通过证据；20 条人审已落地，grounding 硬门与 verified-anchored-v2 数据集已补；生产 active 仍需按 §17.4 的发布检查单独放行。
 
 ## 环境
 
@@ -65,17 +65,22 @@
 | 离线策略校准 | 486 组网格、60/20/20 三分；验证 0.95/0.80，测试 1.00/0.90（20 任务，机器标签） | `eval/policy-v1.json`、`eval/results/policy-calibration.*`、`test/unit/policy.test.mjs` |
 | 认知上下文投影 | 12 字段全部来自事件/工具/tokenMeter/自身状态；每步审计摘要；快照恢复 | `core/need/context.mjs`、`test/unit/context.test.mjs` 4、D-018 |
 | 检索后路径复核 | 发现阶段丢弃越界项；readTopic 对越界 URI 拒绝读取；global 需显式授权且结果再过滤 | `core/retrieval/router.mjs`、`test/unit/security.test.mjs` 3 |
-| 覆盖质量自审 | 20 条抽样：必要率 20%、不应注入率 80%、弃权正确率 100%、与系统一致 60%；assistant 自审非人审 | `eval/review/*`、`eval/results/review-answers.self-review.*`；D-019 |
+| 覆盖质量自审 | 旧 20 条抽样：必要率 20%、不应注入率 80%、弃权正确率 100%、与系统一致 60%；assistant 自审非人审 | `eval/review/*`、`eval/results/review-answers.self-review.*`；D-019 |
+| **人工复核（2026-11-28）** | 20 条：注入样本仅 1/10 明确必要、7/10 不必要、2/10 不确定；弃权 10/10 合理；必要精确率 10%（30% 上限）；agreement 0.55 | `eval/review/answers.human.json`、`eval/results/review-answers.human.json` / `.md`；用户 m06421 |
+| **Grounding 硬门** | entity + scope + 同子句属性/缺口；Tier2 不能绕过 entity/scope；`answersGap` 不再是第二道硬门 | `core/select/grounding.mjs`、`core/select/necessity.mjs`；`test/unit/grounding.test.mjs` 14、`test/unit/necessity.test.mjs` 8 |
+| **verified-anchored-v2** | 100 任务 = 20 人审 + 40 curated 场景正例 + 20 硬负例 + 20 未知控制；41 正/59 负；40 正例有独立 scenario/nextDecision；正例通用模板 0 条；审计 0 failures；realTraceTasks=0 | `eval/snapshot-v2/*`、`eval/build-verified-dataset.mjs`、`tools/audit-dataset.mjs`、`eval/results/dataset-audit-v2.*` |
+| **v2 选择结果** | inferred 与 strict 均 decision 1.00 / expected-fact 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens；human 子集 20/20（1 注入）；outcome 41 correct_injection + 59 correct_abstention，0 failure | `eval/results/selection-v2-inferred.*`、`selection-v2-strict.*` |
+| **旧机器标签负结果** | 同一 grounding 实现跑旧 100 任务：decision 0.27 / expected-fact 0.26；证明旧关键词模板不可作为 Gold Standard | `eval/results/selection-v1-grounding.*` |
 | 人审表单 | 自包含 HTML，嵌入 20 条样本，脚本闭合转义；浏览器内逐条判定并下载 `answers.human.json` | `eval/review/form.html`、`eval/review-form.mjs`、`test/unit/review-form.test.mjs` |
 | strict 覆盖诊断 | 同快照 100 任务：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00；暴露机器标签高估语义必要性 | `eval/results/selection-real-snapshot-strict.json`；D-019 |
 | U2/U3/U4/U10 闭合 | U2 负结果（pre-step 只收 user 消息）；U3 真机 400 拒绝 context+target_uri；U4/U10 真机 `read_content:true` 返回 `content` | `docs/evidence/U2-developer-channel.txt`、`U3-U10-openviking.txt`；live 测试 4/4 |
 | Tier2 接线 | 默认关闭；启用后每个 open need 评估 1 条候选，预算预留，true 准入 / false 拒绝 / unknown 回落；按 need 隔离 | `core/runtime/app.mjs#assessSemantics`、`core/select/necessity.mjs`；`test/integration/app.test.mjs` 2 |
 | 冻结轨迹回放 | 同一份 3 步轨迹在 shadow 与 active 两个实例上重放，事实池与用户消息逐字相同；比较每步 `pre_step_decision` 的 decision/事实集，当前 3/3 一致 | `core/runtime/replay.mjs`、`test/contract/replay.mjs`、`test/fixtures/turns/basic.json`、`test/contract/replay.test.mjs` 2 |
 | Shadow 观察窗统计 | `tools/shadow-window.mjs` 从 `shadow_decision` 计算首末时间跨度和会话数，拒绝把“跑过一次”当成 14 天；当前 4 次决策 / 0.18 天跨度 | `eval/review/shadow-window.json`；`test/unit/shadow-window.test.mjs` 2 |
-| 发布检查 | `tools/release-check.mjs` 校验文档哈希、测试、G01–G10、19 能力、Shadow 天数、人审文件、coverageMode；当前 3 项 block | `docs/evidence/release-check.json` / `.md`；`test/unit/release.test.mjs` 4 |
-| 测试总数 | 136 tests / 136 pass / 0 skipped（含 live 4） | `docs/evidence/tests-full-20261128u.txt` |
+| 发布检查 | `tools/release-check.mjs` 校验文档哈希、测试、G01–G10、19 能力、Shadow 天数、人审文件、coverageMode；当前 **2 项 block**（shadow-window、coverage-mode） | `docs/evidence/release-check.json` / `.md`；`test/unit/release.test.mjs` 4 |
+| 测试总数 | 153 tests / 153 pass / 0 skipped（含 live 4）；标准套件 149 pass + 4 live-only skipped，0 fail | `docs/evidence/tests-full-20261128z.txt`、`docs/evidence/tests-live-20261128e.txt` |
 
-这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **19/19 full**（反馈的弱标签、离线校准与复核工具均已实现；人审数据尚未采集，发布检查单独 block human-review），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条自审显示覆盖标签的语义质量不足（仅 20% 注入事实回答问句）；strict 模式把 decision 降到 0.52，证明机器标签高估了必要性。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（shadow-window 0.18/14 天、human-review 缺失、coverage-mode 为 inferred；文档、测试、G01–G10、19 能力均已通过）；这份阻塞是预期结果，不是脚本失败。冻结轨迹回放已补 §12.4 的确定性验证，但 2 周观察窗与人审仍不能由代码替代。生产 active 仍须单独执行发布检查，不由本报告自动放行。
+这些增量不放宽任何门禁：G01 补 entry 契约、G03 补官方 0.5.42 契约测试、G07 补 TTL 与迟到结果、G08 补真机父子 Session、G10 补真机 off+历史保留。当前 G01–G10 均有通过证据；19 项能力按产出物口径为 **19/19 full**（反馈的弱标签、离线校准与复核工具均已实现；20 条人工复核已于 2026-11-28 落地，发布检查 human-review 已放行），0 项未实现。安全隔离的“逻辑/URI 隔离、检索后复核、越界拒读”已完成；服务端身份与 ACL 仍由 OpenViking 负责，插件不冒充。必要性判定的机制已完成，但 20 条人工复核显示旧实现仅 1/10 注入事实明确必要；strict 模式在旧机器标签集上把 decision 降到 0.52，证明机器标签高估了必要性。发布检查 `tools/release-check.mjs` 当前输出 **BLOCKED**（shadow-window 0.18/14 天、coverage-mode 为 inferred；human-review 已放行，文档、测试、G01–G10、19 能力均已通过）；这份阻塞是预期结果，不是脚本失败。人审显示旧实现 9/10 注入不必要，grounding 修复后 human 子集 20/20 正确，但 40 条 curated 场景与 40 条硬负例/控制仍非人审，且 realTraceTasks=0。冻结轨迹回放已补 §12.4 的确定性验证，但 2 周观察窗仍不能由代码替代。生产 active 仍须单独执行发布检查，不由本报告自动放行。
 
 ## 判定规则
 

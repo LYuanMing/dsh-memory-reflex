@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "dataset": "eval\\snapshot-v2",
+  "checkedAt": "2026-11-28T06:37:03.688Z",
+  "stats": {
+    "tasks": 100,
+    "positives": 41,
+    "negatives": 59,
+    "human": 20,
+    "curated": 40,
+    "hardNegatives": 20,
+    "unknown": 20,
+    "entityBound": 100,
+    "answerBound": 40,
+    "scenarioBound": 40,
+    "genericTemplateQuestions": 0,
+    "realTraceTasks": 0,
+    "traceSources": {
+      "human-review-visible-material-no-tool-trace": 20,
+      "assistant-authored-scenario-no-tool-trace": 40,
+      "synthetic-control-no-tool-trace": 40
+    }
+  },
+  "failures": [],
+  "pass": true,
+  "disclaimer": "Machine-checkable structure and anchoring only. A pass does not prove that every question is semantically necessary or that the positive labels are correct. Human review covers only the 20 REV rows; the other 80 rows are assistant-curated or controls. No task contains a real Agent tool-execution trace."
+}

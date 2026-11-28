@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "positives": [
+    {
+      "nativeId": "F010",
+      "gap": "parameter",
+      "entity": "topK",
+      "question": "调整 recall 候选数量时，topK 应设为多少？",
+      "answer": "5",
+      "factId": "F5509240b09",
+      "scenario": "调整 recall 候选数量，准备写回插件配置",
+      "nextDecision": "确定 topK 后写回配置并跑选择回归"
+    },
+    {
+      "nativeId": "F010",
+      "gap": "parameter",
+      "entity": "scoreThreshold",
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "answer": "0.45",
+      "factId": "F5509240b09",
+      "scenario": "校准 recall 打分阈值，避免把必要事实挡掉",
+      "nextDecision": "确定 scoreThreshold 后重跑注入回归"
+    },
+    {
+      "nativeId": "F010",
+      "gap": "parameter",
+      "entity": "timeoutMs",
+      "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+      "answer": "3000",
+      "factId": "F5509240b09",
+      "scenario": "排查 recall 请求超时",
+      "nextDecision": "确定 timeoutMs 后写回配置"
+    },
+    {
+      "nativeId": "F010",
+      "gap": "parameter",
+      "entity": "cooldownMs",
+      "question": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+      "answer": "5000",
+      "factId": "F5509240b09",
+      "scenario": "限制同一需求的重复召回",
+      "nextDecision": "确定 cooldownMs 后继续注入策略测试"
+    },
+    {
+      "nativeId": "F010",
+      "gap": "parameter",
+      "entity": "maxRecallsPerTurn",
+      "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+      "answer": "8",
+      "factId": "F5509240b09",
+      "scenario": "控制单个 turn 的召回次数",
+      "nextDecision": "确定 maxRecallsPerTurn 后跑预算测试"
+    },
+    {
+      "nativeId": "F010",
+      "gap": "parameter",
+      "entity": "maxTokensPerRecall",
+      "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+      "answer": "1500",
+      "factId": "F5509240b09",
+      "scenario": "限制单次召回注入量",
+      "nextDecision": "确定 maxTokensPerRecall 后检查租金账本"
+    },
+    {
+      "nativeId": "F010",
+      "gap": "parameter",
+      "entity": "maxTokensPerTurn",
+      "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+      "answer": "6000",
+      "factId": "F5509240b09",
+      "scenario": "限制单个 turn 的召回注入总量",
+      "nextDecision": "确定 maxTokensPerTurn 后跑预算测试"
+    },
+    {
+      "nativeId": "F012",
+      "gap": "parameter",
+      "entity": "captureTimeoutMs",
+      "question": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+      "answer": "60000",
+      "factId": "F8bf8b47c85",
+      "scenario": "排查 capture 超时",
+      "nextDecision": "确定 captureTimeoutMs 后重跑捕获"
+    },
+    {
+      "nativeId": "F012",
+      "gap": "parameter",
+      "entity": "recallCompressTimeoutMs",
+      "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+      "answer": "110000",
+      "factId": "F8bf8b47c85",
+      "scenario": "排查 recall 压缩超时",
+      "nextDecision": "确定 recallCompressTimeoutMs 后重跑压缩"
+    },
+    {
+      "nativeId": "F020",
+      "gap": "parameter",
+      "entity": "captureMaxLength",
+      "question": "单条 capture 最多保留多少字符（captureMaxLength）？",
+      "answer": "50000",
+      "factId": "F54971e3e0d",
+      "scenario": "限制单条 capture 的长度",
+      "nextDecision": "确定 captureMaxLength 后检查截断行为"
+    },
+    {
+      "nativeId": "F020",
+      "gap": "parameter",
+      "entity": "captureToolMaxChars",
+      "question": "工具输出最多保留多少字符（captureToolMaxChars）？",
+      "answer": "100000",
+      "factId": "F54971e3e0d",
+      "scenario": "限制工具结果的 capture 长度",
+      "nextDecision": "确定 captureToolMaxChars 后重跑捕获"
+    },
+    {
+      "nativeId": "F020",
+      "gap": "parameter",
+      "entity": "recallMaxTokens",
+      "question": "recall 最多使用多少 token（recallMaxTokens）？",
+      "answer": "6000",
+      "factId": "F54971e3e0d",
+      "scenario": "限制 recall 的 token 预算",
+      "nextDecision": "确定 recallMaxTokens 后检查注入成本"
+    },
+    {
+      "nativeId": "F016",
+      "gap": "parameter",
+      "entity": "timeoutMs",
+      "question": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+      "answer": "30000",
+      "factId": "F3e8b92eae4",
+      "scenario": "排查 DSH 插件请求超时",
+      "nextDecision": "确定 timeoutMs 后写回插件配置"
+    },
+    {
+      "nativeId": "F016",
+      "gap": "parameter",
+      "entity": "recallTimeoutMs",
+      "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+      "answer": "120000",
+      "factId": "F3e8b92eae4",
+      "scenario": "排查 recall 超时",
+      "nextDecision": "确定 recallTimeoutMs 后重跑 recall"
+    },
+    {
+      "nativeId": "F024",
+      "gap": "parameter",
+      "entity": "max_concurrent",
+      "question": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+      "answer": "2",
+      "factId": "Faf71fab7a3",
+      "scenario": "调整 Ollama 并发",
+      "nextDecision": "确定 max_concurrent 后重跑 embedding"
+    },
+    {
+      "nativeId": "F024",
+      "gap": "parameter",
+      "entity": "timeout",
+      "question": "Ollama 请求超时，timeout 应设为多少秒？",
+      "answer": "900",
+      "factId": "Faf71fab7a3",
+      "scenario": "排查 Ollama 请求超时",
+      "nextDecision": "确定 timeout 后重跑本地模型"
+    },
+    {
+      "nativeId": "F009",
+      "gap": "parameter",
+      "entity": "pending_token_threshold",
+      "question": "自动提交前 pending_token_threshold 应设为多少？",
+      "answer": "8000",
+      "factId": "F2c7ecf76dd",
+      "scenario": "调整会话自动提交阈值",
+      "nextDecision": "确定 pending_token_threshold 后观察提交"
+    },
+    {
+      "nativeId": "F009",
+      "gap": "parameter",
+      "entity": "message_count_threshold",
+      "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+      "answer": "30",
+      "factId": "F2c7ecf76dd",
+      "scenario": "调整会话自动提交的消息数阈值",
+      "nextDecision": "确定 message_count_threshold 后观察提交"
+    },
+    {
+      "nativeId": "F009",
+      "gap": "parameter",
+      "entity": "idle_timeout_seconds",
+      "question": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+      "answer": "600",
+      "factId": "F2c7ecf76dd",
+      "scenario": "调整会话空闲提交策略",
+      "nextDecision": "确定 idle_timeout_seconds 后观察提交"
+    },
+    {
+      "nativeId": "F009",
+      "gap": "parameter",
+      "entity": "keep_recent_count",
+      "question": "自动提交后 keep_recent_count 保留多少条消息？",
+      "answer": "6",
+      "factId": "F2c7ecf76dd",
+      "scenario": "调整自动提交后的保留窗口",
+      "nextDecision": "确定 keep_recent_count 后检查会话历史"
+    },
+    {
+      "nativeId": "F009",
+      "gap": "parameter",
+      "entity": "min_commit_interval_seconds",
+      "question": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+      "answer": "120",
+      "factId": "F2c7ecf76dd",
+      "scenario": "限制自动提交频率",
+      "nextDecision": "确定 min_commit_interval_seconds 后观察提交"
+    },
+    {
+      "nativeId": "F008",
+      "gap": "parameter",
+      "entity": "commitTokenThreshold",
+      "question": "commitTokenThreshold 应设为多少 token？",
+      "answer": "8000",
+      "factId": "F8bdf5badf8",
+      "scenario": "调整 commit 的 token 阈值",
+      "nextDecision": "确定 commitTokenThreshold 后观察排队提交"
+    },
+    {
+      "nativeId": "F025",
+      "gap": "parameter",
+      "entity": "max_input_tokens",
+      "question": "embedding 输入最多保留多少 token（max_input_tokens）？",
+      "answer": "4096",
+      "factId": "F422bee4f72",
+      "scenario": "避免 embedding 输入超过模型上下文",
+      "nextDecision": "确定 max_input_tokens 后重跑长文档"
+    },
+    {
+      "nativeId": "F013",
+      "gap": "parameter",
+      "entity": "profileTokenBudget",
+      "question": "profileTokenBudget 应给多少 token？",
+      "answer": "4000",
+      "factId": "F457d041cbd",
+      "scenario": "调整 profile 注入预算",
+      "nextDecision": "确定 profileTokenBudget 后检查上下文"
+    },
+    {
+      "nativeId": "F206",
+      "gap": "parameter",
+      "entity": "相关性阈值",
+      "question": "相关性阈值最终定成了多少？",
+      "answer": "0.25",
+      "factId": "F0293207646",
+      "scenario": "排查 recall 相关性门",
+      "nextDecision": "确定相关性阈值后重跑选择"
+    },
+    {
+      "nativeId": "F065",
+      "gap": "parameter",
+      "entity": "max_input_tokens",
+      "question": "长文档 embedding 的 max_input_tokens 应降到多少？",
+      "answer": "4096",
+      "factId": "Fe73434b8b8",
+      "scenario": "处理长文档 embedding 的 413",
+      "nextDecision": "确定 max_input_tokens 后重跑长文档"
+    },
+    {
+      "nativeId": "F047",
+      "gap": "parameter",
+      "entity": "max_concurrent",
+      "question": "embedding 的 max_concurrent 应设为多少？",
+      "answer": "2",
+      "factId": "Ff985a79734",
+      "scenario": "调整本地 embedding 并发",
+      "nextDecision": "确定 max_concurrent 后重跑 embedding"
+    },
+    {
+      "nativeId": "F107",
+      "gap": "parameter",
+      "entity": "max_iterations",
+      "question": "schema 生成最多迭代多少次（max_iterations）？",
+      "answer": "3",
+      "factId": "Fa38845860c",
+      "scenario": "限制 schema 生成迭代",
+      "nextDecision": "确定 max_iterations 后重跑生成"
+    },
+    {
+      "nativeId": "F045",
+      "gap": "parameter",
+      "entity": "node_limit",
+      "question": "KB 文件枚举的 node_limit 应设为多少？",
+      "answer": "50000",
+      "factId": "Fcae1c73ada",
+      "scenario": "避免 KB 枚举被静默截断",
+      "nextDecision": "确定 node_limit 后重跑 batch_write"
+    },
+    {
+      "nativeId": "F052",
+      "gap": "parameter",
+      "entity": "timeout_secs",
+      "question": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+      "answer": "0.0",
+      "factId": "F229d0ca2b0",
+      "scenario": "排查 pathlock 租约泄漏",
+      "nextDecision": "确定 timeout_secs 后清理锁并重跑"
+    },
+    {
+      "nativeId": "F013",
+      "gap": "version",
+      "entity": "@openviking/dsh-memory-plugin",
+      "question": "@openviking/dsh-memory-plugin 的版本是什么？",
+      "answer": "0.5.42",
+      "factId": "F4dc64ba115",
+      "scenario": "核对已安装的 DSH 插件版本",
+      "nextDecision": "确定版本后选择兼容的调用点"
+    },
+    {
+      "nativeId": "F165",
+      "gap": "definition",
+      "entity": "fail-open",
+      "question": "fail-open 是什么？",
+      "answer": "保持宿主原有行为",
+      "factId": "F4100beeec2",
+      "scenario": "排查注入失败时宿主应如何继续",
+      "nextDecision": "按 fail-open 定义决定是否继续执行"
+    },
+    {
+      "nativeId": "F173",
+      "gap": "definition",
+      "entity": "返回结构",
+      "question": "闭包返回结构应包含哪些字段？",
+      "answer": "{ok, facts, missingRequired, missingOptional, complete}",
+      "factId": "F17c8294753",
+      "scenario": "实现依赖闭包的返回结构",
+      "nextDecision": "按返回结构补齐 missing 字段"
+    },
+    {
+      "nativeId": "F088",
+      "gap": "condition",
+      "entity": "事实",
+      "question": "在什么条件下事实才进入上下文？",
+      "answer": "只有最终满足认知需求",
+      "factId": "F992f6d26e6",
+      "scenario": "判断已激活事实是否应进入上下文",
+      "nextDecision": "只保留最终满足认知需求的事实"
+    },
+    {
+      "nativeId": "F139",
+      "gap": "condition",
+      "entity": "事实集合",
+      "question": "在什么条件下事实集合值得注入？",
+      "answer": "预计净收益大于零",
+      "factId": "F31e3cf0ad0",
+      "scenario": "判断候选事实集合是否值得注入",
+      "nextDecision": "比较净收益与永久租金后决定"
+    },
+    {
+      "nativeId": "F177",
+      "gap": "condition",
+      "entity": "Need",
+      "question": "在什么条件下关闭 Need？",
+      "answer": "需求覆盖、后续观察或决策结果支持",
+      "factId": "F06f053dd02",
+      "scenario": "处理已进入 candidate_ready 的 Need",
+      "nextDecision": "按状态机决定 Need 的关闭条件"
+    },
+    {
+      "nativeId": "F078",
+      "gap": "version",
+      "entity": "MVP",
+      "question": "MVP 版本划分是否仍然有效？",
+      "answer": "不再按 MVP / V0.1 / V1.0 等版本限制功能范围",
+      "factId": "Fa1e08f1684",
+      "scenario": "确认 MVP 版本划分是否仍然有效",
+      "nextDecision": "按前提纠正继续完整形态设计"
+    },
+    {
+      "nativeId": "F076",
+      "gap": "failure_cause",
+      "entity": "记忆提取",
+      "question": "记忆提取失败的原因是什么？",
+      "answer": "datetime is not JSON serializable",
+      "factId": "F611c5a86b2",
+      "scenario": "排查会话记忆提取失败",
+      "nextDecision": "修复序列化后重跑提取"
+    },
+    {
+      "nativeId": "F052",
+      "gap": "failure_cause",
+      "entity": "topics.yaml",
+      "question": "只改 topics.yaml 为什么无法阻止重复内容？",
+      "answer": "只改 topics.yaml 无法阻止其他记忆类型",
+      "factId": "F5f3e62baa5",
+      "scenario": "排查 topics 重复内容",
+      "nextDecision": "同时调整 events 提取规则"
+    },
+    {
+      "nativeId": "F065",
+      "gap": "counterexample",
+      "entity": "反例",
+      "question": "重要反例能否因可信度低被排除？",
+      "answer": "不能仅因可信度低就被排除",
+      "factId": "F34807ba0a6",
+      "scenario": "审查反例是否因可信度低被丢弃",
+      "nextDecision": "把反例独立保留并评估"
+    }
+  ]
+}

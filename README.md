@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现（反馈的人审数据尚未采集）。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window / human-review / coverage-mode）。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现；20 条人工复核已落地（旧实现仅 1/10 注入明确必要，grounding 修复后 human 子集 20/20）。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window / coverage-mode）。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 
@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 132 pass + 4 skipped（无 live / 无官方插件）
-OPENVIKING_LIVE=1 node --test test/   # 136 tests（含 live 4）
+node --test test/                 # 145 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 153 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -78,10 +78,11 @@ G03 的 `test/contract/official-compat.test.mjs` 直接 import 官方 `@openviki
 离线评测（真实快照已冻结，不需要联网）：
 
 ```bash
-node eval/run-selection.mjs   # 合成集
-EVAL_DATASET_DIR=eval/snapshot EVAL_RESULT_NAME=selection-real-snapshot EVAL_DISTRACTORS=20 \
-  node eval/run-selection.mjs
-node eval/compare-arms.mjs    # A–F + 消融
+node eval/build-verified-dataset.mjs   # 重建 verified-anchored-v2
+node tools/audit-dataset.mjs          # 100 条结构/锚定审计
+EVAL_DATASET_DIR=eval/snapshot-v2 EVAL_RESULT_NAME=selection-v2-inferred \
+  node eval/run-selection.mjs         # v2 选择集
+node eval/compare-arms.mjs            # A–F + 消融
 
 # strict 覆盖诊断（默认 inferred；strict 会大量弃权，仅用于暴露标签问题）
 EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
@@ -100,7 +101,7 @@ node tools/release-check.mjs
 node tools/shadow-window.mjs   # 从 shadow_decision 日志生成 eval/review/shadow-window.json
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（缺 `eval/results/review-answers.human.json`，由 `score-review` 生成）、`coverage-mode`（inferred，tier2=false）。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`coverage-mode`（inferred，tier2=false）。`human-review` 已由 `eval/review/answers.human.json` 放行。
 
 Windows PowerShell：
 
@@ -145,10 +146,12 @@ docs/                      设计文档、能力报告、实现报告、评测�
 
 - 不修改 OpenViking 生产记忆基线，也不修改官方插件。
 - 子 Agent 默认禁用（G08 真机已验证）；显式 `multiAgent.childMode=inherit` 时才继承，继承后的越权边界仍需按具体部署审核。
-- 已完成合成 100 任务（0.99）与真实快照 100 任务（0.91/0.84）离线评测，以及 A–F 离线对照；标签均为机器生成，不是 Task Success。
-- 20 条 assistant 自审显示注入事实必要率仅 20%（8/10 未回答问句）；strict 覆盖模式把 decision 降到 0.52（见评测报告 §6）。默认 select.coverageMode=inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线（每 need 单候选、预算预留、unknown 回落），但默认关闭且未做生产模型验证；active 放行前需补人审覆盖标签或验证后的 Tier2。
+- 20 条人工复核：注入样本仅 1/10 明确必要、7/10 不必要、2/10 不确定；弃权 10/10 合理；必要精确率 10%。这直接否定了旧机器标签的可信度，见 eval/review/answers.human.json。
+- 旧真实快照 100 任务（0.91/0.84）标签为机器生成，问题与事实语义不匹配；加入 grounding 后同一旧集降到 0.27/0.26，说明不能用旧标签调阈值。
+- 新 verified-anchored-v2：20 条人审 + 40 条 assistant 场景正例 + 40 条硬负例/控制，100/100 结构审计通过，选择 1.00/1.00；人审子集 20/20（1 注入）。40 条正例均有独立 scenario/nextDecision，正例通用模板 0 条；评估结果按 correct_injection / correct_abstention / selection_miss / retrieval_miss / false_injection / partial_selection 分类。但它们不是人审，`realTraceTasks=0`，1.00 不是语义金标准，也不是 Task Success。
+- strict 覆盖模式与 inferred 在 v2 同值；旧集上 strict 更低。默认 inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线但默认关闭且未做生产模型验证；active 放行前需补 100 条人审与真实轨迹。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
-- 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、人审评测与 2 周 Shadow 观察仍未完成。
+- 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条全量人审与 2 周 Shadow 观察仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 
 ## 安全

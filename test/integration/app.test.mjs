@@ -419,7 +419,7 @@ test("tier2 negative verdict blocks a fact the rule gate would accept", async ()
     { assessor, router: fakeRouter([{ parsed: { facts: [fact] } }]) }
   );
   await app.onAgentCreated(agent, "startup");
-  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const user = msg("COM15 固件版本是多少？");
   const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
-  assert.equal(d.messages.length, 1, "negative tier2 verdict must abstain");
+  assert.equal(d.messages.length, 1, "negative tier2 verdict must abstain for the only need");
 });

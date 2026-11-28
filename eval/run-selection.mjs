@@ -28,9 +28,10 @@ config.scope.scopeUri = scope;
 const results = [];
 for (const [index, task] of tasks.entries()) {
   const expected = task.expectedFacts.map((id) => byId.get(id)).filter(Boolean);
-  const pool = facts.filter((f) => !task.expectedFacts.includes(f.id));
+  const explicit = Array.isArray(task.candidateIds) ? task.candidateIds.map((id) => byId.get(id)).filter(Boolean) : [];
+  const pool = facts.filter((f) => !task.expectedFacts.includes(f.id) && !explicit.some((c) => c.id === f.id));
   const distractors = Array.from({ length: Math.min(distractorCount, pool.length) }, (_, k) => pool[(index * Math.max(1, distractorCount) + k) % pool.length]);
-  const candidates = [...expected, ...distractors];
+  const candidates = explicit.length ? [...expected.filter((f) => !explicit.some((c) => c.id === f.id)), ...explicit] : [...expected, ...distractors];
   const graph = new FactGraph();
   for (const f of candidates) graph.addFact(f);
   const need = createNeed({
@@ -51,9 +52,28 @@ for (const [index, task] of tasks.entries()) {
   const factOk = task.expectedDecision === "abstain"
     ? selected.length === 0
     : task.expectedFacts.every((id) => selected.includes(id));
+  const expectedInCandidates = task.expectedDecision !== "inject" || task.expectedFacts.every((id) => candidates.some((f) => f.id === id));
+  let failureKind = null;
+  let outcome = null;
+  if (decisionOk && factOk) {
+    outcome = decided === "inject" ? "correct_injection" : "correct_abstention";
+  } else if (task.expectedDecision === "inject" && !expectedInCandidates) {
+    failureKind = "retrieval_miss";
+    outcome = "retrieval_miss";
+  } else if (task.expectedDecision === "inject" && decided === "abstain") {
+    failureKind = "selection_miss";
+    outcome = "selection_miss";
+  } else if (task.expectedDecision === "abstain") {
+    failureKind = "false_injection";
+    outcome = "false_injection";
+  } else {
+    failureKind = "partial_selection";
+    outcome = "partial_selection";
+  }
   results.push({
-    id: task.id, expectedDecision: task.expectedDecision, decided,
+    id: task.id, labelSource: task.labelSource ?? "unknown", expectedDecision: task.expectedDecision, decided,
     expectedFacts: task.expectedFacts, selected, decisionOk, factOk,
+    expectedInCandidates, failureKind, outcome,
     candidates: candidateCount,
     tokens: selection.groups.reduce((n, g) => n + (g.score?.tokens ?? 0), 0),
     reason: selection.abstained?.[0]?.reason ?? selection.rejected?.[0]?.reason ?? null
@@ -63,13 +83,22 @@ for (const [index, task] of tasks.entries()) {
 const positives = results.filter((r) => r.expectedDecision === "inject");
 const negatives = results.filter((r) => r.expectedDecision === "abstain");
 const injected = results.filter((r) => r.decided === "inject");
+const bySource = {};
+for (const r of results) {
+  const s = bySource[r.labelSource] ?? { tasks: 0, positives: 0, negatives: 0, correct: 0, injected: 0 };
+  s.tasks++;
+  if (r.expectedDecision === "inject") s.positives++; else s.negatives++;
+  if (r.decisionOk && r.factOk) s.correct++;
+  if (r.decided === "inject") s.injected++;
+  bySource[r.labelSource] = s;
+}
 const summary = {
   schemaVersion: 1,
   dataset: relative(process.cwd(), join(dataset, "tasks.jsonl")),
   datasetKind: manifest?.kind ?? "synthetic-frozen-v1",
-  disclaimer: manifest?.kind === "real-snapshot-machine-labelled-v1"
+  disclaimer: manifest?.limitation ?? (manifest?.kind === "real-snapshot-machine-labelled-v1"
     ? "Real OpenViking snapshot; task labels are machine-generated from each fact's entity/gap, not human-reviewed."
-    : "Synthetic tasks generated from a frozen fact snapshot; not human-labelled production data.",
+    : "Synthetic tasks generated from a frozen fact snapshot; not human-labelled production data."),
   tasks: results.length,
   positives: positives.length,
   negatives: negatives.length,
@@ -79,6 +108,9 @@ const summary = {
   abstainAccuracy: negatives.length ? +(negatives.filter((r) => r.decided === "abstain").length / negatives.length).toFixed(4) : null,
   injectedTokens: results.reduce((n, r) => n + r.tokens, 0),
   avgCandidates: +(results.reduce((n, r) => n + r.candidates, 0) / results.length).toFixed(2),
+  bySource,
+  failureKinds: results.filter((r) => r.failureKind).reduce((acc, r) => { acc[r.failureKind] = (acc[r.failureKind] ?? 0) + 1; return acc; }, {}),
+  outcomes: results.reduce((acc, r) => { acc[r.outcome] = (acc[r.outcome] ?? 0) + 1; return acc; }, {}),
   failures: results.filter((r) => !r.decisionOk || !r.factOk)
 };
 mkdirSync(join(root, "eval", "results"), { recursive: true });
@@ -97,6 +129,7 @@ const md = [
   "| abstain accuracy | " + summary.abstainAccuracy + " |",
   "| injected tokens | " + summary.injectedTokens + " |",
   "| failures | " + summary.failures.length + " |",
+  "| outcomes | " + JSON.stringify(summary.outcomes) + " |",
   ""
 ].join("\n");
 writeFileSync(join(root, "eval", "results", resultName + ".md"), md);

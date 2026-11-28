@@ -74,6 +74,9 @@ export const DEFAULT_CONFIG = Object.freeze({
     // "inferred": current compatibility path, trusts parser-inferred answersGap.
     // "strict": requires an answer-shape rule over the question's own gap.
     coverageMode: "inferred",
+    // Hard entity/scope/attribute grounding before any relevance or Tier-2 path.
+    // Disable only for diagnostics; production must keep this on.
+    grounding: true,
     // Diagnostic only: the eight-step selector uses one seed per need. Raising
     // it is an ablation knob for measuring minimality, not a production tuning.
     seedCap: 1,

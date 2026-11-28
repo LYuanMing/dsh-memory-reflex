@@ -1,0 +1,192 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assessGapCoverage } from "../../core/select/necessity.mjs";
+import { assessGrounding } from "../../core/select/grounding.mjs";
+import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
+
+const config = makeConfig({ select: { grounding: true, minRelevance: 0 } });
+
+function gate({ question, entities, gap, statement, answersGap, scopeUri }) {
+  const need = makeNeed({ question, entities, gap: { type: gap, description: gap }, scopeUri });
+  const fact = makeFact({ statement, answersGap, entities, scopeUri });
+  return assessGapCoverage({ need, facts: [fact], config });
+}
+
+test("grounding rejects a version that belongs to another entity", () => {
+  const r = gate({
+    question: "DSHarness 对应哪个版本？",
+    entities: ["DSHarness"],
+    gap: "version",
+    statement: "解包 DSHarness 资源；已安装插件 @openviking/dsh-memory-plugin@0.5.42。",
+    answersGap: ["version"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});
+
+test("grounding accepts a version literal in the focus entity's clause", () => {
+  const r = gate({
+    question: "BS21E 的版本是什么？",
+    entities: ["BS21E"],
+    gap: "version",
+    statement: "BS21E 固件版本为 v1.4。",
+    answersGap: ["version"]
+  });
+  assert.equal(r.ok, true);
+  assert.equal(r.covered[0].method, "declared");
+});
+
+test("grounding accepts a premise correction even without a version value", () => {
+  const r = gate({
+    question: "MVP 对应哪个版本？",
+    entities: ["MVP"],
+    gap: "version",
+    statement: "用户决定不再按 MVP 版本限制功能范围。",
+    answersGap: ["version"]
+  });
+  assert.equal(r.ok, true);
+  assert.equal(r.covered[0].method, "premise_correction");
+});
+
+test("grounding rejects a parameter keyword that does not state a value or limit", () => {
+  const r = gate({
+    question: "JSON 的取值或限制是什么？",
+    entities: ["JSON"],
+    gap: "parameter",
+    statement: "4 个 JSON 块通过 JSON.parse。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});
+
+test("grounding rejects a generic limit label with an unrelated number", () => {
+  const r = gate({
+    question: "JSON 的取值或限制是什么？",
+    entities: ["JSON"],
+    gap: "parameter",
+    statement: "JSON 的取值或限制没有记录共 4 个块。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});
+
+test("grounding accepts a scenario parameter question with a modal verb", () => {
+  const r = gate({
+    question: "embedding 的 max_concurrent 应设为多少？",
+    entities: ["max_concurrent"],
+    gap: "parameter",
+    statement: "embedding 仍本地 bge-m3-8k（max_concurrent=2）。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, true);
+});
+
+test("grounding accepts an explicit key binding for a parameter", () => {
+  const r = gate({
+    question: "配置项 topK 的取值或限制是什么？",
+    entities: ["topK"],
+    gap: "parameter",
+    statement: "recall（topK=5、scoreThreshold=0.45）。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, true);
+});
+
+test("grounding rejects capability prose for an operation-step question", () => {
+  const r = gate({
+    question: "Agent 的操作步骤是什么？",
+    entities: ["Agent"],
+    gap: "step",
+    statement: "现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒知识的机制。",
+    answersGap: ["procedure"]
+  });
+  assert.equal(r.ok, false);
+});
+
+test("grounding rejects a fact from another project scope", () => {
+  const need = makeNeed({
+    question: "BS21E 的版本是什么？",
+    entities: ["BS21E"],
+    gap: { type: "version", description: "version" },
+    scopeUri: "viking://user/admin/memories/topics/project-a/"
+  });
+  const fact = makeFact({
+    statement: "BS21E 固件版本为 v1.4。",
+    answersGap: ["version"],
+    entities: ["BS21E"],
+    scopeUri: "viking://user/admin/memories/topics/project-b/"
+  });
+  const r = assessGapCoverage({ need, facts: [fact], config });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "scope_mismatch");
+});
+
+test("grounding does not let tier2 bypass entity mismatch", () => {
+  const need = makeNeed({
+    question: "DSHarness 对应哪个版本？",
+    entities: ["DSHarness"],
+    gap: { type: "version", description: "version" }
+  });
+  const fact = makeFact({
+    statement: "插件 OpenViking 版本为 0.5.42。",
+    answersGap: ["version"],
+    entities: ["OpenViking"],
+    semanticCoverageByNeed: { [need.id]: { covers: true, confidence: 0.99, method: "tier2" } }
+  });
+  const r = assessGapCoverage({ need, facts: [fact], config });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "tier2_entity_mismatch");
+});
+
+test("grounding returns entity and attribute detail for audit", () => {
+  const need = makeNeed({ question: "DSHarness 对应哪个版本？", entities: ["DSHarness"], gap: { type: "version", description: "version" } });
+  const fact = makeFact({ statement: "插件 OpenViking 版本为 0.5.42。", answersGap: ["version"] });
+  const r = assessGrounding({ need, fact });
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, "entity_mismatch");
+  assert.equal(r.entity, "DSHarness");
+});
+
+
+test("premise correction does not turn an unrelated step question into coverage", () => {
+  const r = gate({
+    question: "Memory Reflex 的操作步骤是什么？",
+    entities: ["Memory Reflex"],
+    gap: "step",
+    statement: "Memory Reflex 不再按 MVP 版本限制功能范围。",
+    answersGap: ["step"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});
+
+test("disabling premise correction rejects a premise-only answer", () => {
+  const need = makeNeed({
+    question: "MVP 对应哪个版本？",
+    entities: ["MVP"],
+    gap: { type: "version", description: "version" }
+  });
+  const fact = makeFact({
+    statement: "用户决定不再按 MVP 版本限制功能范围。",
+    answersGap: ["version"],
+    entities: ["MVP"]
+  });
+  const r = assessGrounding({ need, fact, allowPremiseCorrection: false });
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, "attribute_gap_mismatch");
+});
+
+
+test("premise correction does not satisfy a generic version question without a premise", () => {
+  const r = gate({
+    question: "Memory Reflex 的版本是什么？",
+    entities: ["Memory Reflex"],
+    gap: "version",
+    statement: "Memory Reflex 不再按 MVP 版本限制功能范围。",
+    answersGap: ["version"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});
