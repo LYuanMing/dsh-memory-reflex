@@ -530,3 +530,21 @@
 **验证**：真机 active 会话 `session-a128c6e4-c81a-4ce4-8a8d-9a02add5935e`（`probe/reflex-failure-dedupe.patch.yml`，mock 连续两次相同 `cannot open COM15: access denied`）：第 1 次准入并注入 F006，第 2 次 `need_rejected reason=duplicate_failure existing=need-1ff161f4…`，三次 pre-step 决策为 abstain/inject/abstain，账本 1 条。
 
 **边界**：按相似度合并，两个措辞不同但根因相同的失败可能各建一个 need；10 步窗口外会重新准入；签名只看工具失败文本，不看退出码结构。
+
+## D-041 真实工作负载回放（2026-11-28）
+
+**背景**：m09221 要求真实多步 Agent 轨迹与「工具结果触发的回忆」证据；当前没有可用模型凭据，不能做 Task Success。历史 session 日志本身包含真实用户消息与真实工具结果，可以在不调用模型的前提下驱动检测器与检索。
+
+**方法**：`eval/lib/session-log.mjs` 解码多帧 zstd；`stimuliFromEvents` 只保留 `user/message` 的 `source.kind==="user"` 和 `tool/result`；`eval/replay-workload.mjs` 对每个会话重放检测器，对每条准入 need 用 `buildQuery` + 真实 OpenViking `find`（top5、`read_content:true`）+ 生产 `select` 决策。样本 32 会话、45 条用户消息、467 条工具结果。
+
+**结果**：75 条 need，3 次注入（4.0%）、72 次弃权；检索 p50/p95 103/141ms、0 错误；27 次工具失败（5.8%）触发的 14 条 recovery need 全部 K=0 弃权；覆盖拒绝以 `entity_mismatch`/`low_relevance` 为主。
+
+**决定**：
+1. 只作为**描述性运行证据**，不据此调阈值，也不把注入/弃权称为正确；没有标签。
+2. 口径是 need 级，不是 step 级：并发 need 在生产块内按 fact 去重，因此 token 数是上限；不得与 shadow 的 step 级 OTR 混算。
+3. 观察到长任务 brief 的 `question` 截断到 160 字（两次注入都来自此类消息），但无法判断必要性，**不修改行为**；待人工标签后单独裁决。
+4. delegated/subagent prompt 的 `source.kind` 仍是 `user`，回放用文本启发式分类，仅用于描述，不作为检测规则。
+
+**证据**：`eval/results/workload-replay.json`（SHA256 a8d1c71f…1ee5）、`.md`；`test/unit/session-log.test.mjs` 3/3；docs/evidence/README.md §32。
+
+**限制**：无模型、无注入、无任务结果；检测器状态每会话重置；不模拟跨步重试；没有 human_review 标签。

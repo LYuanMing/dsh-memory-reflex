@@ -1,0 +1,284 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join, resolve } from "node:path";
+import { normalizeConfig } from "../core/config/schema.mjs";
+import { NeedDetector } from "../core/need/detector.mjs";
+import { buildQuery } from "../core/need/query.mjs";
+import { extractEntities, parseTopicsDocument } from "../core/facts/parser.mjs";
+import { FactGraph } from "../core/graph/index.mjs";
+import { select } from "../core/select/pipeline.mjs";
+import { necessityGate } from "../core/select/necessity.mjs";
+import { OpenVikingClient } from "../core/retrieval/client.mjs";
+import { isWithinScope } from "../core/security/scope.mjs";
+import { looksLikeFailure } from "../core/util/text.mjs";
+import { estimateText } from "../core/tokens/estimate.mjs";
+import { sha1 } from "../core/util/hash.mjs";
+import { parseSessionFile, pickSessions, stimuliFromEvents } from "./lib/session-log.mjs";
+
+const root = resolve(import.meta.dirname, "..");
+const sessionsRoot = process.env.EVAL_SESSIONS_ROOT ?? join(homedir(), ".dsh", "sessions");
+const perWorkspace = Number(process.env.EVAL_PER_WORKSPACE ?? 4);
+const maxSessions = Number(process.env.EVAL_MAX_SESSIONS ?? 28);
+const maxNeedsPerSession = Number(process.env.EVAL_MAX_NEEDS_PER_SESSION ?? 6);
+const maxRetrievals = Number(process.env.EVAL_MAX_RETRIEVALS ?? 160);
+const maxTopics = Number(process.env.EVAL_MAX_TOPICS ?? 5);
+const resultName = process.env.EVAL_RESULT_NAME ?? "workload-replay";
+
+const PROJECT_MAP = [
+  [/sparklink-eval/i, "sparklink-eval"],
+  [/sparklink/i, "sparklink-dev"],
+  [/6tisch/i, "6tisch-parallel-join"],
+  [/document-trade|a-share|trade/i, null],
+  [/openviking|dsh-memory-reflex|deepseek-harness/i, "openviking"]
+];
+function projectFor(workspace) {
+  for (const [re, project] of PROJECT_MAP) if (re.test(workspace)) return project;
+  return null;
+}
+
+function credential() {
+  if (process.env.OPENVIKING_API_KEY) return process.env.OPENVIKING_API_KEY;
+  try { return JSON.parse(readFileSync(join(homedir(), ".openviking", "ovcli.conf"), "utf8")).api_key || ""; } catch { return ""; }
+}
+
+const configs = new Map();
+function configFor(project) {
+  if (configs.has(project)) return configs.get(project);
+  const config = normalizeConfig({
+    mode: "active",
+    scope: { project },
+    retrieval: { route: "find", maxTopics },
+    openviking: { apiKey: credential(), timeoutMs: 15000 },
+    audit: { dir: "state/eval-audit" }
+  });
+  config.scope.scopeUri = "viking://user/admin/memories/topics/" + project + "/";
+  configs.set(project, config);
+  return config;
+}
+
+function percentile(values, p) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))];
+}
+
+function makeState() {
+  let seq = 0;
+  return {
+    needs: new Map(), facts: new Map(), injections: new Map(),
+    turnNewNeeds: 0, step: 1, epoch: 0,
+    nextId(prefix) { return prefix + "-r" + (++seq); }
+  };
+}
+
+const clients = new Map();
+function clientFor(project) {
+  if (!clients.has(project)) clients.set(project, new OpenVikingClient(configFor(project), { redactor: null }));
+  return clients.get(project);
+}
+
+const retrievalCache = new Map();
+async function retrieve(project, scope, need) {
+  const query = buildQuery(need);
+  const key = scope + "|" + query;
+  if (retrievalCache.has(key)) return retrievalCache.get(key);
+  const started = Date.now();
+  let payload = null;
+  let error = null;
+  try {
+    payload = await clientFor(project).find(query, { targetUri: scope, limit: maxTopics, readContent: true, timeoutMs: 15000 });
+  } catch (e) { error = String(e?.message ?? e); }
+  const durationMs = Date.now() - started;
+  const raw = payload?.result?.memories ?? payload?.result?.items ?? payload?.data?.item ?? [];
+  const items = (Array.isArray(raw) ? raw : []).filter((it) => isWithinScope(String(it?.uri ?? ""), scope));
+  const candidates = [];
+  const seen = new Set();
+  for (const item of items) {
+    const text = String(item?.content ?? item?.abstract ?? "");
+    const doc = parseTopicsDocument(text, { uri: String(item.uri), docRevision: sha1(text), scopeUri: scope });
+    for (const fact of doc.facts ?? []) {
+      if (seen.has(fact.id)) continue;
+      seen.add(fact.id);
+      candidates.push(fact);
+    }
+  }
+  const out = { query, candidates, durationMs, topics: items.length, error };
+  retrievalCache.set(key, out);
+  return out;
+}
+
+const picked = pickSessions(sessionsRoot, { perWorkspace }).slice(0, maxSessions);
+const sessions = [];
+function messageClass(text) {
+  const s = String(text ?? "");
+  if (/^\[dsh-/.test(s) || /你是 .*subagent/i.test(s) || /delegated review/i.test(s)) return "delegated";
+  return s.length > 800 ? "long_human" : "human";
+}
+const totals = {
+  sessions: 0, events: 0, userMessages: 0, toolResults: 0, toolErrors: 0, toolFailures: 0,
+  admitted: 0, rejected: 0, retrievals: 0, retrievalErrors: 0,
+  humanMessages: 0, delegatedMessages: 0, longHumanMessages: 0,
+  decisions: { inject: 0, abstain: 0 }, injectedTokens: 0
+};
+const gateReasons = {};
+const rejectionReasons = {};
+const byRule = {};
+const byStimulus = {};
+const byProject = {};
+const samples = [];
+const latencies = [];
+let retrievals = 0;
+
+for (const entry of picked) {
+  const project = projectFor(entry.workspace);
+  let parsed;
+  try { parsed = parseSessionFile(entry.file); } catch (e) {
+    sessions.push({ session: entry.session, workspace: entry.workspace, project, error: String(e.message) });
+    continue;
+  }
+  const stimuli = stimuliFromEvents(parsed.events);
+  const config = project ? configFor(project) : null;
+  const detector = config ? new NeedDetector({ config }) : null;
+  const state = makeState();
+  const admitted = [];
+  const counts = { userMessages: 0, toolResults: 0, toolErrors: 0, toolFailures: 0, humanMessages: 0, delegatedMessages: 0, longHumanMessages: 0 };
+  for (const stimulus of stimuli) {
+    if (stimulus.type === "user-message") {
+      counts.userMessages++;
+      const cls = messageClass(stimulus.text);
+      if (cls === "delegated") counts.delegatedMessages++;
+      else if (cls === "long_human") counts.longHumanMessages++;
+      else counts.humanMessages++;
+      if (!detector) continue;
+      const list = detector.detectAndAdmit({ type: "user-message", text: stimulus.text, entities: extractEntities(stimulus.text), messageClass: cls }, state);
+      for (const n of list) { n.__messageClass = cls; admitted.push({ need: n, step: stimulus.step, turn: stimulus.turn }); }
+    } else {
+      counts.toolResults++;
+      if (stimulus.isError) counts.toolErrors++;
+      const failed = stimulus.isError || looksLikeFailure(stimulus.text);
+      if (failed) counts.toolFailures++;
+      if (!detector) continue;
+      const list = detector.detectAndAdmit({
+        type: "tool-result", text: stimulus.text, tool: stimulus.tool,
+        isError: failed, empty: stimulus.empty, repeated: stimulus.repeated
+      }, state);
+      for (const n of list) admitted.push({ need: n, step: stimulus.step, turn: stimulus.turn });
+    }
+  }
+  const selected = admitted.slice(0, maxNeedsPerSession);
+  const needResults = [];
+  for (const { need } of selected) {
+    if (!project || retrievals >= maxRetrievals) break;
+    const scope = config.scope.scopeUri;
+    retrievals++;
+    let result;
+    try { result = await retrieve(project, scope, need); } catch (e) { result = { error: String(e.message ?? e), candidates: [], durationMs: 0, topics: 0 }; }
+    if (result.error) totals.retrievalErrors++;
+    if (result.durationMs) latencies.push(result.durationMs);
+    const candidates = result.candidates;
+    const graph = new FactGraph();
+    for (const fact of candidates) graph.addFact(fact);
+    const gate = candidates.length ? necessityGate({ need, facts: candidates, config }) : { ok: false, reason: "no_candidates" };
+    let selection = { decision: "abstain", groups: [] };
+    try {
+      selection = select({
+        needs: [need], candidatesFor: () => candidates, graph,
+        runtimeFacts: { platform: process.platform, scopeUri: scope, knownFactIds: new Set() }, config
+      });
+    } catch { /* keep abstain */ }
+    const chosen = selection.groups.flatMap((g) => g.facts);
+    const tokens = chosen.reduce((n, f) => n + estimateText(f.statement), 0);
+    totals.decisions[selection.decision]++;
+    totals.injectedTokens += tokens;
+    if (!gate.ok) {
+      gateReasons[gate.reason] = (gateReasons[gate.reason] || 0) + 1;
+      const seenReasons = new Set();
+      for (const r of gate.rejected ?? []) {
+        const key = String(r.reason ?? "unknown");
+        if (seenReasons.has(key)) continue;
+        seenReasons.add(key);
+        rejectionReasons[key] = (rejectionReasons[key] || 0) + 1;
+      }
+    }
+    needResults.push({
+      need: need.id, rule: need.ruleId, stimulus: need.source.type, kind: need.kind, gap: need.gap.type,
+      question: String(need.question).slice(0, 160), messageClass: need.__messageClass ?? null, candidates: candidates.length,
+      gate: gate.ok ? "ok" : gate.reason, decision: selection.decision, facts: chosen.length, tokens
+    });
+    if (samples.length < 24) {
+      samples.push({
+        session: entry.session, project, messageClass: need.__messageClass ?? null, question: String(need.question).slice(0, 140),
+        rule: need.ruleId, candidates: candidates.length, gate: gate.ok ? "ok" : gate.reason,
+        decision: selection.decision,
+        facts: chosen.slice(0, 3).map((f) => ({ id: f.nativeId ?? f.id, statement: String(f.statement).slice(0, 130) }))
+      });
+    }
+  }
+  totals.sessions++;
+  totals.events += parsed.events.length;
+  totals.userMessages += counts.userMessages;
+  totals.toolResults += counts.toolResults;
+  totals.toolErrors += counts.toolErrors;
+  totals.toolFailures += counts.toolFailures;
+  totals.humanMessages += counts.humanMessages;
+  totals.delegatedMessages += counts.delegatedMessages;
+  totals.longHumanMessages += counts.longHumanMessages;
+  totals.admitted += admitted.length;
+  totals.retrievals += needResults.length;
+  if (admitted.length) byProject[project ?? "unmapped"] = (byProject[project ?? "unmapped"] || 0) + admitted.length;
+  for (const { need } of admitted) {
+    byRule[need.ruleId] = (byRule[need.ruleId] || 0) + 1;
+    byStimulus[need.source.type] = (byStimulus[need.source.type] || 0) + 1;
+  }
+  sessions.push({
+    session: entry.session, workspace: entry.workspace, project, bytes: entry.bytes, frames: parsed.frames,
+    events: parsed.events.length, userMessages: counts.userMessages, humanMessages: counts.humanMessages, delegatedMessages: counts.delegatedMessages, longHumanMessages: counts.longHumanMessages, toolResults: counts.toolResults,
+    toolErrors: counts.toolErrors, toolFailures: counts.toolFailures, admitted: admitted.length,
+    evaluated: needResults.length, results: needResults
+  });
+}
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  kind: "real-workload-replay",
+  source: sessionsRoot,
+  scope: "descriptive replay of historical session stimuli; no model, no injection, no labels",
+  params: { perWorkspace, maxSessions, maxNeedsPerSession, maxRetrievals, maxTopics },
+  totals: {
+    ...totals,
+    injectionRate: totals.retrievals ? Number((totals.decisions.inject / totals.retrievals).toFixed(4)) : null,
+    toolFailureRate: totals.toolResults ? Number((totals.toolFailures / totals.toolResults).toFixed(4)) : null
+  },
+  byProject, byRule, byStimulus, gateReasons, rejectionReasons,
+  latency: { p50: percentile(latencies, 0.5), p95: percentile(latencies, 0.95), n: latencies.length },
+  sessions, samples
+};
+mkdirSync(join(root, "eval", "results"), { recursive: true });
+const jsonPath = join(root, "eval", "results", resultName + ".json");
+writeFileSync(jsonPath, JSON.stringify(report, null, 2), "utf8");
+
+const lines = [
+  "# Real workload replay",
+  "",
+  "Generated: " + report.generatedAt,
+  "Sessions: " + report.totals.sessions + " · user messages: " + report.totals.userMessages + " (human " + report.totals.humanMessages + ", long human " + report.totals.longHumanMessages + ", delegated " + report.totals.delegatedMessages + ") · tool results: " + report.totals.toolResults + " · tool failures: " + report.totals.toolFailures,
+  "Admitted needs: " + report.totals.admitted + " · evaluated (bounded): " + report.totals.retrievals + " · injection: " + report.totals.decisions.inject + " · abstain: " + report.totals.decisions.abstain + " · tokens: " + report.totals.injectedTokens,
+  "Retrieval p50/p95: " + report.latency.p50 + "/" + report.latency.p95 + " ms · errors: " + report.totals.retrievalErrors,
+  "", "## By project", "",
+  ...Object.entries(byProject).map(([k, v]) => "- " + k + ": " + v + " admitted"),
+  "", "## By rule", "",
+  ...Object.entries(byRule).map(([k, v]) => "- " + k + ": " + v),
+  "", "## Gate reasons", "",
+  ...Object.entries(gateReasons).map(([k, v]) => "- " + k + ": " + v),
+  "", "## Coverage rejections (per need)", "",
+  ...Object.entries(rejectionReasons).map(([k, v]) => "- " + k + ": " + v),
+  "", "## Samples", ""
+];
+for (const s of samples) {
+  lines.push("- [" + s.decision + "] " + s.project + " · " + s.rule + " · " + (s.messageClass ?? "tool") + " · candidates " + s.candidates + " · gate " + s.gate);
+  lines.push("  Q: " + s.question);
+  for (const f of s.facts) lines.push("  " + f.id + ": " + f.statement);
+}
+const mdPath = join(root, "eval", "results", resultName + ".md");
+writeFileSync(mdPath, lines.join("\n"), "utf8");
+console.log(JSON.stringify({ jsonPath, mdPath, totals: report.totals, byProject, gateReasons, rejectionReasons, latency: report.latency, byRule }, null, 1));

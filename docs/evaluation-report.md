@@ -252,6 +252,37 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 证据：`docs/evidence/shadow-window-desktop-20261128.json`、`shadow-metrics-desktop-20261128.json/.md`；D-038/D-039。修复后的数据集重评不追溯这段日志。
 
+## 2.10 真实工作负载回放（32 会话，descriptive）
+
+目的：回答“在真实历史会话里，Reflex 会多频繁地产生认知需求、多久能拿到候选、最终注入还是弃权”。这里**没有标签**，不做正确率判断，也不调用模型；只把 32 个真实 session 的用户消息与工具结果重放给检测器，再对每条被准入的 need 调一次真实 OpenViking `find`（top5、`read_content:true`），用生产 `select` 决策。
+
+方法：`eval/lib/session-log.mjs` 按 zstd magic 切帧解码 `session.v4.jsonl.zstd`；只取 `user/message` 中 `source.kind==="user"` 的消息与 `tool/result`，`runtime-context`、`skill-catalog`、插件注入块都被排除。样本是 `~/.dsh/sessions` 下 9 个 workspace 的确定性抽样（每 workspace 至多 4 个、15KB–2MB），共 32 个会话。检测器状态按会话隔离。
+
+| 指标 | 值 |
+|---|---|
+| 会话 / 事件 | 32 / 5,152 |
+| 用户消息 | 45（human 21、长 human >800 字 5、delegated 19） |
+| 工具结果 / 失败 | 467 / 27（25 个 `isError` + 2 个行首锚定） |
+| 准入 need | 75（R2 16、R12 12、R7 11、R1 12、R3 14、R4 10） |
+| 决策 | 注入 3（4.0%）、弃权 72 |
+| 注入 token | 685（need 级上限；并发 need 在生产格式器里会按 fact 去重） |
+| 检索延迟 | p50 103ms / p95 141ms，0 错误 |
+| 按项目 | openviking 43、6tisch-parallel-join 22、sparklink-eval 10 |
+| 覆盖拒绝原因（按 need，可重叠） | entity_mismatch 46、low_relevance 48、attribute_gap_mismatch 21、no_focus_entity 24 |
+
+3 次注入的实情：
+1. `captureToolMaxChars 默认值和上限是多少？` → 109 token 的配置事实（真实人类问题，与本次探针历史一致）。
+2. 同一条 Phase 5.9.3 长任务 brief 同时触发 R2（constraint）与 R1（knowledge），need 级各注入同一条 288 token 事实。生产 `formatInjection` 会在一个块内按 fact 去重，所以实际应计 288 而不是 576；这也是本回放 **need 级而非 step 级** 的口径上限。
+
+可直接读出的结论：
+- 真实工作负载里工具失败率约 **5.8%**（27/467），失败触发的 14 条 recovery need **全部弃权**：语料是项目知识，不覆盖本机 COM/ACL/构建错误，K=0 门按设计工作。
+- 42%（19/45）的用户消息是 delegated/subagent 任务 brief，但 `source.kind` 仍是 `user`，结构上无法与人类输入区分；回放用文本启发式分类，仅用于描述。
+- 长 brief 的 `need.question` 被截成前 160 字，检索查询与 grounding 都只看前缀；两次注入都来自这种消息。当前没有标签判断它是否必要，因此**不改行为**，记录为后续检测器风险。
+
+限制：need 级评估不是 step 级仿真（不模拟跨步重试与同一步多 need 的合并）；没有模型、没有注入、没有任务结果；检测器状态每会话重置；delegated 分类是启发式；无标签，**任何决策都不能称为正确**。
+
+产物：`eval/results/workload-replay.json`（SHA256 a8d1c71f…1ee5）、`workload-replay.md`；`eval/replay-workload.mjs`、`eval/lib/session-log.mjs`；单测 `test/unit/session-log.test.mjs`。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

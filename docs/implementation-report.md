@@ -32,6 +32,7 @@
 | Shadow 检测器与窗口修复 | **已实现（真机驱动）** | `core/util/text.mjs`、`core/runtime/app.mjs`、`tools/shadow-window.mjs` | 失败判定锚定行首（D-038）；窗口统计 shadow-mode pre-step（D-039）；真机 227 次决策显示为 0.02 天而不是 0 |
 | Shadow 内覆盖对照 | **已实现（真机 0 分歧）** | `core/select/compare-coverage.mjs`、`tools/coverage-shadow.mjs`、`core/runtime/app.mjs` | 仅 shadow；同一候选池跑 inferred/strict，tier2 未接端点记 unavailable；日志 `coverage_comparison`（disagree/decision/facts/tokens），不注入不写账本；真机 3 次比较、0 分歧；D-037 |
 | 桌面 profile 部署（shadow） | **已部署（仅 shadow）** | `C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml`、`core/runtime/app.mjs` | 用户批准；追加单条 insert，原有 17 条未改，官方插件与 OpenViking 未触碰；`mode: shadow`、`coverageMode: inferred`、`tier2: false`、凭据读 `~/.openviking/ovcli.conf`；等价 headless 验证无注入/无账本、真实检索无 401；修复 `shadow.logPath` 从不写入（D-036） |
+| 真实工作负载回放 | **已实现（描述性）** | `eval/replay-workload.mjs`、`eval/lib/session-log.mjs` | 32 个历史真实会话、45 条用户消息、467 条工具结果：75 条 need、3 次注入（4.0%）、72 次弃权，检索 p50/p95 103/141ms；无标签、无注入、need 级口径；长 brief 的 160 字问题截断列为观察风险（D-041） |
 | 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
 
 ## 核心链路

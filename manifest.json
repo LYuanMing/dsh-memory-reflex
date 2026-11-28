@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "8a59cd0ba37e6b420a6515762d7e4bb94a4403dd8c71e80a074cce05a5f8ec95",
-      "bytes": 66842
+      "sha256": "ad1492e0a7e9262415243d5004032b0fbe8f6e57b447e8db1d825833de1ebf54",
+      "bytes": 68744
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "79ad64c4f2184fabe8b95557e0c89de9e5dfbd0a9a0cc496712e1a974729af64",
-      "bytes": 23551
+      "sha256": "b7687bf4af8b36446e6b038b824511a78eb9c51df0e861970dc5169069d41904",
+      "bytes": 24384
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "b8047f042d527203306fa9d822739d4080751928a479e02fd03881ae502a7e12",
-      "bytes": 13522
+      "sha256": "07f4711ad018eeb5f5bbd9b23122ecb167080ce114e02ee5069f451159aa650f",
+      "bytes": 13896
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "4d9a407403645017bf409189b1a6ac38e731a6ac4b072577c01a13a23d285797",
-      "bytes": 43140
+      "sha256": "20546591cf66161fffc968fe36148054e534bedb92a6ffbc5672b947aab98fa0",
+      "bytes": 46338
     }
   },
   "acceptance": {
@@ -119,19 +119,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128bf.txt",
-        "live": "docs/evidence/tests-full-20261128bf.txt",
-        "standard": "docs/evidence/tests-full-20261128be.txt",
+        "full": "docs/evidence/tests-full-20261128bh.txt",
+        "live": "docs/evidence/tests-full-20261128bh.txt",
+        "standard": "docs/evidence/tests-full-20261128bg.txt",
         "count": {
-          "tests": 191,
-          "pass": 191,
+          "tests": 194,
+          "pass": 194,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 181,
-            "pass": 177,
+            "tests": 194,
+            "pass": 190,
             "skipped": 4
           }
         }
@@ -512,6 +512,25 @@
             }
           },
           "note": "same real top5 candidate pool per task, expected facts not seeded; E has task injection precision 1.00 and 0 false injections with 18 facts/1539 tokens, while B/C/D inject 92/92/100 tasks with 54/54/59 false injections; F (no gap gate) regresses to B level; G seed4 raises expected-fact to 0.75 but costs 29 facts/2225 tokens; H equals E because this snapshot has one need per task and no budget pressure"
+        },
+        "realWorkloadReplay": {
+          "result": "eval/results/workload-replay.json",
+          "resultSha256": "a8d1c71fd497a6c3f1a0c288963e5bbe1ee010ce23da7bf1ba6f3adaedf21ee5",
+          "sessions": 32,
+          "userMessages": 45,
+          "humanMessages": 21,
+          "delegatedMessages": 19,
+          "toolResults": 467,
+          "toolFailures": 27,
+          "admittedNeeds": 75,
+          "injections": 3,
+          "abstentions": 72,
+          "injectedTokens": 685,
+          "retrievalLatencyMs": {
+            "p50": 103,
+            "p95": 141
+          },
+          "note": "descriptive need-level replay of historical sessions; no labels, no model, no injection; not Task Success"
         }
       },
       "providerUsage": {
@@ -866,7 +885,13 @@
           "config": "coverageComparison.enabled (shadow-only)",
           "log": "coverage_comparison",
           "probe": "probe/reflex-coverage-shadow.patch.yml",
-          "live": { "comparisons": 3, "inferred": "abstain x3", "strict": "abstain x3", "tier2": "unavailable", "disagreements": 0 },
+          "live": {
+            "comparisons": 3,
+            "inferred": "abstain x3",
+            "strict": "abstain x3",
+            "tier2": "unavailable",
+            "disagreements": 0
+          },
           "output": "eval/review/coverage-shadow.json",
           "outputSha256": "846f50fa600d1b6c63699aad16a5dd1308623700ecd7561dd442d5c693e5768c",
           "decision": "D-037",
@@ -949,8 +974,19 @@
         "officialPlugin": "unchanged; loaded by the profile bundle list",
         "credentials": "read at request time from ~/.openviking/ovcli.conf; never written to YAML or logs",
         "verifiedBy": "equivalent headless patch (CLI refuses --profile desktop --dump-config)",
-        "stubRun": { "shadowDecisionTokens": 157, "fact": "Fc631569c41", "txnPrepared": 0, "ledgerWritten": false },
-        "realRun": { "findItems": 5, "documents": 3, "authErrors": 0, "injections": 0, "readErrors": "httpCallsPerNeed budget, fail-open" },
+        "stubRun": {
+          "shadowDecisionTokens": 157,
+          "fact": "Fc631569c41",
+          "txnPrepared": 0,
+          "ledgerWritten": false
+        },
+        "realRun": {
+          "findItems": 5,
+          "documents": 3,
+          "authErrors": 0,
+          "injections": 0,
+          "readErrors": "httpCallsPerNeed budget, fail-open"
+        },
         "rollback": "Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128' -Destination 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml' -Force; or set mode: off and restart",
         "decision": "D-036",
         "evidence": "docs/evidence/shadow-window-deploy.txt",
@@ -968,11 +1004,17 @@
           "neverAvailable": 4,
           "latencyP50Ms": 164,
           "latencyP95Ms": 374,
-          "abstainReasons": { "gap_not_covered": 633, "no_candidates": 173 },
+          "abstainReasons": {
+            "gap_not_covered": 633,
+            "no_candidates": 173
+          },
           "rentTokens": 0,
           "note": "window includes this agent's own diagnostic tool calls; 0 injections reflect K=0, not a conservative selector"
         },
-        "fixesFromLiveData": ["D-038 anchored tool-failure detection", "D-039 shadow window counts shadow-mode pre-step rows"]
+        "fixesFromLiveData": [
+          "D-038 anchored tool-failure detection",
+          "D-039 shadow window counts shadow-mode pre-step rows"
+        ]
       }
     },
     "capabilities": [
@@ -1116,6 +1158,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T15:20:00.000Z",
+  "updatedAt": "2026-11-28T15:10:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

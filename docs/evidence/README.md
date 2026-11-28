@@ -294,7 +294,7 @@
 - 桌面 profile 同步打开该开关（`coverageComparison.enabled: true`），仍为 shadow。
 - 观察窗命令现在接受审计目录：`node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit --out eval/review/shadow-window.json`；桌面应用重启前该目录没有 `shadow_decision`，输出 0 天/0 决策是诚实结果。单测 3/3（新增目录展开用例）。
 
-- 测试基线：标准 `tests-full-20261128be.txt` **191 tests / 187 pass / 4 skipped**；含 live `tests-full-20261128bf.txt` **191 / 191 / 0 skipped**。
+- 测试基线（本节完成后）：标准 `tests-full-20261128bg.txt` **194 tests / 190 pass / 4 skipped**；含 live `tests-full-20261128bh.txt` **194 / 194 / 0 skipped**。
 
 ## 29. 桌面 profile 的 shadow 部署（2026-11-28，用户批准）
 
@@ -306,3 +306,15 @@
 - 修复 D-036：`shadow_decision` 此前只写 decisions 日志，`shadow.logPath` 从不写入；现同时写 `loggers.shadow`，集成测试读文件断言。
 - 回滚：`Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-reflex-20261128' -Destination 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml' -Force`；或把条目 `mode` 改为 `off` 后重启。
 - 边界：本会话即运行中的桌面应用，GUI 重启后装配尚未观测；14 天窗口从部署后开始累计，不能与旧窗口 0.18 天相加。
+
+## 32. 真实工作负载回放（2026-11-28，descriptive）
+
+- 目的：用历史真实 session 日志驱动检测器，再对每条准入 need 调真实 OpenViking `find`（top5、`read_content:true`）和生产 `select`，看真实工作负载下的注入/弃权分布。**没有标签、没有模型、没有注入**，不是准确率。
+- 命令：`node eval/replay-workload.mjs`（`EVAL_PER_WORKSPACE=4`、`EVAL_MAX_SESSIONS=40`、`EVAL_MAX_RETRIEVALS=160`、`EVAL_MAX_TOPICS=5`）。
+- 解码：`eval/lib/session-log.mjs` 按 `28 B5 2F FD` 切帧；只保留 `user/message` 的 `source.kind==="user"` 和 `tool/result`，排除 runtime-context、skill-catalog、插件块。
+- 样本：`~/.dsh/sessions` 下 9 个 workspace 的确定性抽样，32 个会话 / 5,152 事件；45 条用户消息（human 21、长 human 5、delegated 19）、467 条工具结果、27 次失败（25 `isError` + 2 行首锚定）。
+- 结果：75 条 need（R2 16、R12 12、R7 11、R1 12、R3 14、R4 10），注入 3（4.0%）、弃权 72；注入 token 685（need 级上限）；检索 p50 103ms / p95 141ms、0 错误；按项目 openviking 43、6tisch-parallel-join 22、sparklink-eval 10。
+- 覆盖拒绝（按 need，可重叠）：`entity_mismatch` 46、`low_relevance` 48、`attribute_gap_mismatch` 21、`no_focus_entity` 24。
+- 3 次注入：`captureToolMaxChars` 真实问题 109 token；Phase 5.9.3 长 brief 同时触发 R2/R1，need 级各 288 token，生产块内按 fact 去重后应为 288。
+- 诚实边界：need 级不是 step 级仿真（不模拟跨步重试、并发 need 合并），delegated 分类是文本启发式，检测器状态每会话重置；无标签，不能把任何决策称为正确。长 brief 的 `question` 截断到 160 字是观察到的风险，未改行为。
+- 产物：`eval/results/workload-replay.json`（SHA256 `a8d1c71fd497a6c3f1a0c288963e5bbe1ee010ce23da7bf1ba6f3adaedf21ee5`）、`.md`；单测 `test/unit/session-log.test.mjs` 3/3；D-041。
