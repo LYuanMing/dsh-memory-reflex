@@ -325,3 +325,4 @@
 - `computeShadowMetrics` 输出 `needs.longMessage`（admitted/userMessages/share/questionChars p50/p95）；旧日志缺字段时记 0 并在 Markdown 标明，不反推。
 - 原因：D-041 回放显示 45 条用户消息中 19 条 delegated、5 条长 human，3 次注入中 2 次来自 160 字截断的长 brief；没有标签，先观测不改行为。
 - 桌面仍在跑旧代码，重启前不会写这些字段。
+- 弃权深度诊断：`node eval/diagnose-replay-breadth.mjs`（stride=2）→ `eval/results/workload-breadth.json`（SHA256 118a07b6b687182816b3376dc0993961766c7bc6cfcf25345bad1fa18ed78525）：36 条抽样中 34 条 top14 仍 `gap_not_covered`、2 条转为注入，候选池 2.46×；实体从 160 字问题重抽，不是原始实体，默认 `maxTopics=5` 不变（D-043）。

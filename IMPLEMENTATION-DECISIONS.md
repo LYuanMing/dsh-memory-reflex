@@ -561,3 +561,15 @@
 **验证**：`test/unit/shadow-metrics.test.mjs` 新增长消息用例（1/2、p50 101、p95 154.1，线性插值）；`test/integration/app.test.mjs` 断言工具结果 `longMessage=null`、`questionChars>0`。标准套件 195 tests / 191 pass / 4 skipped；live 195/195。
 
 **边界**：桌面正在运行的应用加载的是修复前代码，重启前不会写这三个字段；旧窗口的 `longMessage=0` 是“未记录”不是“没有长消息”。
+
+## D-043 真实弃权的检索深度诊断（2026-11-28）
+
+**问题**：D-041 的 72 条真实弃权里，有多少是“知识不存在”（K=0 正确）而不是“top5 没把 topic 带回来”？
+
+**方法**：`eval/diagnose-replay-breadth.mjs` 对弃权按 stride=2 抽样（36 条），用同样的 `buildQuery` 把 `maxTopics` 从 5 提到 14，其余配置不变；实体从存储的 160 字问题重抽，**不是原始整条消息的实体**，所以只能作为方向性诊断。
+
+**结果**：34/36 仍 `gap_not_covered`，2/36 转为注入；候选池平均 2.46×。两条翻转都是 R1 长问题/brief，事实主题相关但无法判定必要性。
+
+**决定**：不把默认 `retrieval.maxTopics` 从 5 调大。理由：(a) 没有 human_review/Task Success 标签，2 条翻转可能是必要背景也可能是噪声；(b) 14 topic 的候选与传输成本是 5 的 2.46×，而 shadow 观测窗的主证据仍是 step 级注入质量；(c) 该诊断保留为“弃权结构”证据：真实弃权以知识缺口为主，检索深度不是主因。
+
+**边界**：抽样 36/72、实体重抽、无标签；`gap_not_covered` 里仍可能混有 5-topic 能覆盖但解析/抽取失败的情况，本诊断不能区分。

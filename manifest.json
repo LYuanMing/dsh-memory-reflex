@@ -54,13 +54,13 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "347e408c8156614ef6c66d91eaa78a75e5f421a846f20c8c49f467ed4e7b57f8",
-      "bytes": 70219
+      "sha256": "5b9d8b4e7621288d5f4294d96d0373808c02854948ecdb5c0b37d8ab4db8d50f",
+      "bytes": 71460
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "cdffa0199536468d2d5e86b01e8c29027c40d89fca233c3553d7f3c4b4956080",
-      "bytes": 24384
+      "sha256": "7905c7ecfab318f26160ee75967881f3c29a53f372db04c98d687beb8348736b",
+      "bytes": 24522
     },
     "implementation": {
       "path": "docs/implementation-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "20546591cf66161fffc968fe36148054e534bedb92a6ffbc5672b947aab98fa0",
-      "bytes": 46338
+      "sha256": "838bccc3abf2f33559b232db7c5c34a41606d0564da65cca5dbc3677545e3f61",
+      "bytes": 47057
     }
   },
   "acceptance": {
@@ -530,7 +530,17 @@
             "p50": 103,
             "p95": 141
           },
-          "note": "descriptive need-level replay of historical sessions; no labels, no model, no injection; not Task Success"
+          "note": "descriptive need-level replay of historical sessions; no labels, no model, no injection; not Task Success",
+          "breadth": {
+            "result": "eval/results/workload-breadth.json",
+            "resultSha256": "118a07b6b687182816b3376dc0993961766c7bc6cfcf25345bad1fa18ed78525",
+            "sampled": 36,
+            "abstains": 72,
+            "stillAbstain": 34,
+            "injections": 2,
+            "candidateGrowth": 2.46,
+            "note": "stride 2; entities re-extracted from stored questions; no labels"
+          }
         }
       },
       "providerUsage": {

@@ -281,7 +281,9 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 限制：need 级评估不是 step 级仿真（不模拟跨步重试与同一步多 need 的合并）；没有模型、没有注入、没有任务结果；检测器状态每会话重置；delegated 分类是启发式；无标签，**任何决策都不能称为正确**。
 
-产物：`eval/results/workload-replay.json`（SHA256 a8d1c71f…1ee5）、`workload-replay.md`；`eval/replay-workload.mjs`、`eval/lib/session-log.mjs`；单测 `test/unit/session-log.test.mjs`。
+补充诊断（top5 → top14）：对 72 条弃权每 2 条取 1（36 条）在相同 scope 上用 14 个 topic 重跑，**34 条仍 `gap_not_covered`，2 条转为注入**，候选池平均 2.46×。两条翻转都是 R1 长问题/brief（一条 Phase 5.9.1 任务 brief、一条 `recall 的 topK 应设为多少？`），事实与问题有主题关联但无法判定必要性。结论只能写到：真实弃权以知识缺口为主，**检索深度不是主因但会改变少数决策**；没有标签，不能据此把默认 `maxTopics` 从 5 调大。产物 `eval/results/workload-breadth.json`（SHA256 118a07b6b687182816b3376dc0993961766c7bc6cfcf25345bad1fa18ed78525）。
+
+产物：`eval/results/workload-replay.json`（SHA256 a8d1c71f…1ee5）、`workload-replay.md`；`eval/replay-workload.mjs`、`eval/lib/session-log.mjs`、`eval/diagnose-replay-breadth.mjs`；单测 `test/unit/session-log.test.mjs`。
 
 ## 3. A–F 离线对照
 
