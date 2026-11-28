@@ -59,18 +59,18 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "7f7200c8de3b2a90f96a8eafb668f63244219f75d7b9e03544415f07c79757b1",
-      "bytes": 15799
+      "sha256": "1d04469e394c9908b069e52490ae6c543c607d9f8cf20763b3ddd0c2f2ab86d2",
+      "bytes": 16273
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "5cdfe52f2b7382b015aeb4463ab33742f35244912ef6d74b5910e493b632c82d",
-      "bytes": 8984
+      "sha256": "599c3c98b8da3f447c8a0d732830ca0fb62da100f4c046d8ac11bce59c544d15",
+      "bytes": 9049
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "21486a85077604a03b3b79f128a795841d60fc9eca5479e1a2222a586af44bbc",
-      "bytes": 20005
+      "sha256": "7b3efd965af52a219930b43f719057f3f612559bb71a78faa795ee419d35d540",
+      "bytes": 22469
     }
   },
   "acceptance": {
@@ -119,11 +119,11 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128z.txt",
-        "live": "docs/evidence/tests-live-20261128e.txt",
+        "full": "docs/evidence/tests-full-20261128ab.txt",
+        "live": "docs/evidence/tests-live-20261128f.txt",
         "count": {
-          "tests": 153,
-          "pass": 153,
+          "tests": 154,
+          "pass": 154,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
@@ -285,6 +285,23 @@
             "unknownControls": 20
           },
           "note": "20 human rows + 40 assistant-authored scenario positives + 20 hard negatives + 20 controls; all 40 positives have scenario/nextDecision, generic positive templates 0, realTraceTasks 0; audit is structural/anchoring only, not semantic gold"
+        },
+        "realTracePilot": {
+          "dataset": "eval/traces/real-runtime-20261128.json",
+          "datasetSha256": "bcbfc9da4b9b94e966c016a1d56192633a3bd011a1530b5f17299b9e892e2ed0",
+          "tasks": "eval/snapshot-traces/tasks.jsonl",
+          "tasksSha256": "a7f0e14776c41b252a75694a152c6dc83541db6dbe997f8704d0980f302c337d",
+          "manifest": "eval/snapshot-traces/manifest.json",
+          "manifestSha256": "49892517547d953b1873c090f4140da3411a4323019779dc836db3a024bcba5b",
+          "result": "eval/results/selection-real-traces.json",
+          "resultSha256": "ee493a753b2ee153e3accb82a5b3dfe06e7dddafcd842f496ef8efef760066b2",
+          "sessions": 2,
+          "realToolTraces": 1,
+          "observedInjections": 1,
+          "observedAbstentions": 1,
+          "decisionAgreement": 0.5,
+          "factAgreement": 0.5,
+          "note": "recorded runtime observations, not independent gold; TRACE-002 is a G01 probe session without a Reflex decision; agreement measures drift, not accuracy"
         },
         "oldMachineGrounding": {
           "dataset": "eval/snapshot/tasks.jsonl",

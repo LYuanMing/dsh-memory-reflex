@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "dataset": "eval/snapshot-traces",
+  "datasetKind": "real-runtime-trace-pilot-v1",
+  "limitation": "Two real runtime sessions recorded from DSH headless runs on 2026-11-27. Observed decisions are runtime observations, not independent gold labels; selection output is compared to what the plugin actually did.",
+  "tasks": 2,
+  "sessions": 2,
+  "observedInjections": 1,
+  "observedAbstentions": 1,
+  "decisionAgreement": 0.5,
+  "factAgreement": 0.5,
+  "mismatches": [
+    {
+      "id": "TRACE-001",
+      "observed": "inject",
+      "current": "abstain",
+      "observedFacts": [
+        "Fb201c2d390"
+      ],
+      "selected": [],
+      "reason": "gap_not_covered"
+    }
+  ],
+  "disclaimers": [
+    "Observed decisions are runtime recordings, not independent correctness labels.",
+    "TRACE-002 has no dsh-memory-reflex decision; its observed abstention is a negative control, not a recorded plugin outcome.",
+    "Agreement measures behavioral drift, not task success."
+  ],
+  "results": [
+    {
+      "id": "TRACE-001",
+      "sessionId": "session-67e93a15-d7be-47e1-9a82-d50a67ad4c90",
+      "sourceEvidence": [
+        "docs/evidence/active-decisions.jsonl",
+        "docs/evidence/G02-injection-block.txt"
+      ],
+      "labelStatus": "recorded-observation-not-gold",
+      "question": "必须按 topics 记忆类型职责边界处理，具体是什么？",
+      "observed": "inject",
+      "observedFacts": [
+        "Fb201c2d390"
+      ],
+      "current": "abstain",
+      "selected": [],
+      "decisionMatchesObserved": false,
+      "factsMatchObserved": false,
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "candidates": 7
+    },
+    {
+      "id": "TRACE-002",
+      "sessionId": "session-03d41261-79ed-45e4-ba59-bf99c9b21fbd",
+      "sourceEvidence": [
+        "docs/evidence/G01-G02-events.jsonl"
+      ],
+      "labelStatus": "recorded-observation-not-gold",
+      "question": "用 pwsh 执行 echo probe-ok",
+      "observed": "abstain",
+      "observedFacts": [],
+      "current": "abstain",
+      "selected": [],
+      "decisionMatchesObserved": true,
+      "factsMatchObserved": true,
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "candidates": 6
+    }
+  ]
+}

@@ -68,8 +68,8 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 ## 测试
 
 ```bash
-node --test test/                 # 145 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 153 tests（含 live 4）
+node --test test/                 # 150 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 154 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -83,6 +83,8 @@ node tools/audit-dataset.mjs          # 100 条结构/锚定审计
 EVAL_DATASET_DIR=eval/snapshot-v2 EVAL_RESULT_NAME=selection-v2-inferred \
   node eval/run-selection.mjs         # v2 选择集
 node eval/compare-arms.mjs            # A–F + 消融
+node eval/build-trace-dataset.mjs     # 2 条真实 runtime trace pilot
+node eval/run-traces.mjs              # 与运行时观察比较（漂移，不是 accuracy）
 
 # strict 覆盖诊断（默认 inferred；strict 会大量弃权，仅用于暴露标签问题）
 EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
@@ -148,7 +150,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 子 Agent 默认禁用（G08 真机已验证）；显式 `multiAgent.childMode=inherit` 时才继承，继承后的越权边界仍需按具体部署审核。
 - 20 条人工复核：注入样本仅 1/10 明确必要、7/10 不必要、2/10 不确定；弃权 10/10 合理；必要精确率 10%。这直接否定了旧机器标签的可信度，见 eval/review/answers.human.json。
 - 旧真实快照 100 任务（0.91/0.84）标签为机器生成，问题与事实语义不匹配；加入 grounding 后同一旧集降到 0.27/0.26，说明不能用旧标签调阈值。
-- 新 verified-anchored-v2：20 条人审 + 40 条 assistant 场景正例 + 40 条硬负例/控制，100/100 结构审计通过，选择 1.00/1.00；人审子集 20/20（1 注入）。40 条正例均有独立 scenario/nextDecision，正例通用模板 0 条；评估结果按 correct_injection / correct_abstention / selection_miss / retrieval_miss / false_injection / partial_selection 分类。但它们不是人审，`realTraceTasks=0`，1.00 不是语义金标准，也不是 Task Success。
+- 新 verified-anchored-v2：20 条人审 + 40 条 assistant 场景正例 + 40 条硬负例/控制，100/100 结构审计通过，选择 1.00/1.00；人审子集 20/20（1 注入）。40 条正例均有独立 scenario/nextDecision，正例通用模板 0 条；评估结果按 correct_injection / correct_abstention / selection_miss / retrieval_miss / false_injection / partial_selection 分类。但它们不是人审，`realTraceTasks=0`，1.00 不是语义金标准，也不是 Task Success。另补了 2 条真实 runtime trace pilot（1 条 active 注入、1 条真实 pwsh 工具轨迹），当前选择器对两条都弃权；这是行为漂移记录，不是准确率。
 - strict 覆盖模式与 inferred 在 v2 同值；旧集上 strict 更低。默认 inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线但默认关闭且未做生产模型验证；active 放行前需补 100 条人审与真实轨迹。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条全量人审与 2 周 Shadow 观察仍未完成。

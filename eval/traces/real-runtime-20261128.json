@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "kind": "real-runtime-trace-pilot-v1",
+  "generatedAt": "2026-11-28T14:55:00.000Z",
+  "scopeUri": "viking://user/admin/memories/topics/openviking/",
+  "limitation": "Two real runtime sessions recorded from DSH headless runs on 2026-11-27. Observed decisions are runtime observations, not independent gold labels; selection output is compared to what the plugin actually did.",
+  "traces": [
+    {
+      "id": "TRACE-001",
+      "sessionId": "session-67e93a15-d7be-47e1-9a82-d50a67ad4c90",
+      "sourceEvidence": [
+        "docs/evidence/active-decisions.jsonl",
+        "docs/evidence/G02-injection-block.txt"
+      ],
+      "recordedAt": "2026-11-27T15:39:06.105Z",
+      "userMessage": "必须按 topics 记忆类型职责边界处理，具体是什么？",
+      "needKind": "constraint",
+      "gapType": "condition",
+      "entities": [
+        "topics.yaml",
+        "Phase"
+      ],
+      "candidateIds": [
+        "Fb201c2d390",
+        "F84c2766b20",
+        "F4692b33dac",
+        "Ff43b6ee34f",
+        "F238aae486d",
+        "F0577084f91",
+        "Fa7fa6c760f"
+      ],
+      "context": {
+        "taskSummary": "必须按 topics 记忆类型职责边界处理，具体是什么？",
+        "recentTools": [],
+        "lastError": null,
+        "knownFactIds": [],
+        "nextDecision": "决定 topics/events/entities/preferences 的职责边界如何落地"
+      },
+      "observed": {
+        "decision": "inject",
+        "facts": [
+          "Fb201c2d390"
+        ],
+        "tokens": 252,
+        "step": 1,
+        "persistedSeq": 12,
+        "messageId": "reflex-b2b15406-5028-4c4c-bea7-ff2e28293c8a",
+        "note": "Active run injected one fact; the same turn abstained on step 2 after the need was satisfied."
+      },
+      "labelStatus": "recorded-observation-not-gold"
+    },
+    {
+      "id": "TRACE-002",
+      "sessionId": "session-03d41261-79ed-45e4-ba59-bf99c9b21fbd",
+      "sourceEvidence": [
+        "docs/evidence/G01-G02-events.jsonl"
+      ],
+      "recordedAt": "2026-11-27T14:57:10.565Z",
+      "userMessage": "用 pwsh 执行 echo probe-ok",
+      "needKind": "procedure",
+      "gapType": "step",
+      "entities": [
+        "pwsh",
+        "probe-ok"
+      ],
+      "candidateIds": [
+        "F84c2766b20",
+        "F4692b33dac",
+        "Ff43b6ee34f",
+        "F238aae486d",
+        "F0577084f91",
+        "Fa7fa6c760f"
+      ],
+      "context": {
+        "taskSummary": "用 pwsh 执行 echo probe-ok",
+        "recentTools": [],
+        "lastError": null,
+        "knownFactIds": [],
+        "nextDecision": "确认 pwsh 返回 probe-ok 后结束"
+      },
+      "observed": {
+        "decision": "abstain",
+        "facts": [],
+        "tokens": 0,
+        "step": 1,
+        "note": "This session used the G01 probe plugin, not dsh-memory-reflex; no Reflex decision exists. The task records the real tool execution context and is a negative control for retrieval. The probe marker is excluded from dsh-memory-reflex grounding."
+      },
+      "labelStatus": "recorded-observation-not-gold"
+    }
+  ]
+}

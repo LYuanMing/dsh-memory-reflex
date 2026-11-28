@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断。Task Success、真实执行轨迹、Shadow 人审仍未执行。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + 2 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -70,6 +70,26 @@
 | R004 | Tier 的取值或限制是什么？ | 用户建议三级触发机制：Tier 0 规则检测、Tier 1 Embedding、Tier 2 LLM | 正文描述三级机制，不是“Tier 的取值/限制” |
 
 因此 0.91（inferred）与 0.52（strict）都只是“与机器标签的一致率”，不是语义正确率；两者都不能作为 active 放行依据。要得到语义指标，必须换成人审问句或可回答性过滤后的数据集（见 §6、§7）。
+
+### 2.2 真实运行时轨迹 pilot（2026-11-28）
+
+固定文件：
+
+| 文件 | SHA256 | 说明 |
+|---|---|---|
+| eval/traces/real-runtime-20261128.json | bcbfc9da4b9b94e966c016a1d56192633a3bd011a1530b5f17299b9e892e2ed0 | 2 个真实 headless 会话的输入、候选、已知事实与观察结果 |
+| eval/snapshot-traces/facts.jsonl | f20d4487040aa67083c8f766452dc8be54b01e1255a35dff414b441e98922ccd | 复用 782 条真实快照事实 |
+| eval/snapshot-traces/tasks.jsonl | a7f0e14776c41b252a75694a152c6dc83541db6dbe997f8704d0980f302c337d | 2 个轨迹任务 |
+| eval/snapshot-traces/manifest.json | 49892517547d953b1873c090f4140da3411a4323019779dc836db3a024bcba5b | 来源、会话数、realToolTraces=1 |
+| eval/results/selection-real-traces.json | ee493a753b2ee153e3accb82a5b3dfe06e7dddafcd842f496ef8efef760066b2 | 当前选择与观察的逐任务比较 |
+
+- **TRACE-001**：`session-67e93a15-d7be-47e1-9a82-d50a67ad4c90`，真实 active 会话，问句“必须按 topics 记忆类型职责边界处理，具体是什么？”。运行时观察为注入 `Fb201c2d390`，252 tokens，`user/message` seq=12；来源 `docs/evidence/active-decisions.jsonl`。
+- **TRACE-002**：`session-03d41261-79ed-45e4-ba59-bf99c9b21fbd`，真实 `pwsh` 工具执行，问句“用 pwsh 执行 echo probe-ok”。该会话使用 G01 探针插件而不是 Reflex，因此没有 Reflex 决策；把它作为检索负控制，并在任务中明确标注，不能算真实插件的 abstain 记录。
+- 当前选择器对 TRACE-001 弃权（`gap_not_covered`），对 TRACE-002 弃权。**decision agreement 0.5、fact agreement 0.5**。
+
+解释：TRACE-001 是 grounding 收紧后的行为漂移——旧 active 记录发生在 `assessGrounding` 之前，当前同一问句无法通过实体/同子句 gap 硬门；这是“当前系统比旧记录更克制”的证据，不是对旧观察的正确性判决。由于观察结果不是独立 gold，这两个数字只能说明与运行时记录的漂移，不能称为 accuracy，也不能替代人审。
+
+限制：只有 2 个任务、1 条真实工具轨迹；`knownFactIds` 为空、`nextDecision` 来自会话上下文，acceptable fact 集合尚未人工标注；没有执行 Task Success。
 
 ## 3. A–F 离线对照
 
@@ -197,7 +217,7 @@ Tier-2 只能覆盖属性/缺口规则，不能绕过 entity/scope。answersGap 
 
 失败分类：run-selection 现在为每条任务输出 outcome，而不是只给一个失败总数：correct_injection（41）、correct_abstention（59）、selection_miss（候选池有期望事实但未选中）、retrieval_miss（期望事实不在候选池）、false_injection（负例被注入）、partial_selection（注入了部分但不满足期望集）。v2 没有失败，因此 outcome 只有前两类；旧机器标签集加 grounding 后的失败全部是 selection_miss。自动分类不能识别“标签本身错误”，那只能靠人审；20 条人审已直接暴露旧机器标签的问题。
 
-**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**realTraceTasks=0**，没有真实多轮工具执行轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。
+**限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**v2 的 realTraceTasks=0**；另见 §2.2 的 2 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹），但仍没有多轮、人审轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。
 
 ### 6.4 旧机器标签集的负结果
 
@@ -233,6 +253,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 ## 9. 判定
 
 - 0.99 只证明合成集上的选择行为；0.91/0.84 是旧机器标签集上的结果，0.27/0.26 是加入 grounding 后对同一旧集的结果，说明旧标签不可作为 Gold Standard。
-- v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。
+- v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。§2.2 另有 2 条真实 runtime trace pilot，也不能替代人审。
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）与 coverage-mode（inferred）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 下一步：把 40 条 curated 与 20 条硬负例交人审，补真实执行轨迹与 known/next-decision 标注，再决定 strict/Tier2；之后才是官方插件整套 native baseline 与 Shadow 人审。

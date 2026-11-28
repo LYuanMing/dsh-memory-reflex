@@ -147,3 +147,16 @@
 - v2 选择：inferred 与 strict 均为 decision 1.00 / expected-fact 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens；human 子集 20/20（1 注入、19 弃权）。`eval/results/selection-v2-inferred.*`、`selection-v2-strict.*`。旧机器标签集加 grounding 为 decision 0.27 / expected-fact 0.26（`selection-v1-grounding.*`），证明旧关键词模板不能作为 Gold Standard。
 - 全量：`tests-full-20261128z.txt`，**153 tests / 153 pass / 0 skipped / 0 fail**（含 live 4）；标准套件 149 pass + 4 live-only skipped；live `tests-live-20261128e.txt`，4/4。
 - 限制：40 条 curated 与 20 条硬负例/20 条控制仍非人审；context 只有 taskSummary/nextDecision/knownFactIds，没有真实多轮工具轨迹；1.00 不是 Task Success。当前 release-check **BLOCKED: shadow-window, coverage-mode**。
+
+## 19. 2026-11-28 增量：真实运行时轨迹 pilot
+
+- 目的：v2 的 `realTraceTasks=0` 是明确的缺口。先做 2 个真实 DSH headless 会话的可复现轨迹，不用合成问句冒充真实轨迹。
+- 输入：`eval/traces/real-runtime-20261128.json`，SHA256 `bcbfc9da4b9b94e966c016a1d56192633a3bd011a1530b5f17299b9e892e2ed0`。
+- TRACE-001：`session-67e93a15-d7be-47e1-9a82-d50a67ad4c90`，真实 active 会话；问句“必须按 topics 记忆类型职责边界处理，具体是什么？”；观察注入 `Fb201c2d390`、252 tokens、user/message seq=12；来源 `docs/evidence/active-decisions.jsonl`。
+- TRACE-002：`session-03d41261-79ed-45e4-ba59-bf99c9b21fbd`，真实 `pwsh` 工具轨迹；问句“用 pwsh 执行 echo probe-ok”；来源 `docs/evidence/G01-G02-events.jsonl`。该会话使用 G01 探针插件，不是 Reflex，因此没有 Reflex 决策；只作为检索负控制。
+- 构建：`node eval/build-trace-dataset.mjs` → `eval/snapshot-traces/`，facts 复用真实快照 782 条；tasks SHA256 `a7f0e14776c41b252a75694a152c6dc83541db6dbe997f8704d0980f302c337d`，manifest `49892517547d953b1873c090f4140da3411a4323019779dc836db3a024bcba5b`。
+- 比较：`node eval/run-traces.mjs` → `eval/results/selection-real-traces.json`。当前选择器对两条都弃权，TRACE-001 原因 `gap_not_covered`；decision agreement 0.5、fact agreement 0.5。
+- 解释：TRACE-001 是 grounding 收紧后的行为漂移（旧 active 在 `assessGrounding` 之前），不是“旧观察=金标准”。这些数字只表示与运行时记录的一致/漂移，不是 accuracy，也不是 Task Success。
+- 测试：`test/unit/trace.test.mjs` 1/1；标准套件 `tests-full-20261128aa.txt`，**154 tests / 150 pass / 4 skipped / 0 fail**；含 live 的发布证据 `tests-full-20261128ab.txt`，**154 tests / 154 pass / 0 skipped / 0 fail**（live 单独 4/4，`tests-live-20261128f.txt`）。
+- 限制：2 个任务、1 条真实工具轨迹；`knownFactIds` 为空、`nextDecision` 来自会话上下文；没有人工 acceptable fact 集合，也没有真实多轮工具/压缩/多 Agent 轨迹。
+
