@@ -764,3 +764,36 @@
 **决定**：不通过调 `minRelevance`/`scoreThreshold` 或扩大 `maxTopics` 来粉饰召回；topic 召回是当前主瓶颈，后续应优先做事实级索引/别名/更好查询，而不是继续压选择器。排序把到达顺序的 4 次注入提升到 20 次，证明“先排序再截断”是必要修复，但不证明语义质量。
 
 **证据**：`eval/diagnose-recall-layers.mjs`、`eval/results/recall-layers.json`（SHA256 1a2e0f35…）、docs/evidence/recall-core-20261129.md。
+
+
+## D-059 同 24 会话机制消融：排序、决策帧与 Provisional 的独立增量（2026-11-29）
+
+**动机**：m12456 要求用同一批真实会话比较 A/B/C/D/F 与 F−X，不能再以注入次数增加作为成功标准。为避免“不同版本不同 session 集”，先从 `eval/results/workload-replay-v9.json` 固定 24 个 session id 到 `eval/session-ids-v9.txt`，所有臂共用 3,511 个事件、同一 OpenViking top5 与同一选择配置。
+
+**可复现开关**：
+- `decision.enabled=false` 时 app 与回放不构建 DecisionFrame，Need/查询/排序/价值都退回无 frame 路径。
+- `retrieval.factRanking=false` 时 `factsFromDocuments` 按 topic 到达顺序取 `maxFactsPerTopic`，`mergeRanked` 按到达顺序取 `maxCandidates`，用于复现排序前行为。
+- `EVAL_ARM` 在 `eval/replay-workload.mjs` 中设置上述开关；`eval/compare-replay-arms.mjs` 生成汇总。
+- Tier2 在所有臂关闭：回放没有模型端点，不为凑臂而伪造。
+
+**结果（24 会话，current-memory counterfactual）**：
+
+| 臂 | admitted | inject | tokens | R13 |
+|---|---:|---:|---:|---:|
+| A 无 frame/无排序 | 29 | 0 | 0 | 5 |
+| B 仅排序 | 29 | 1 | 52 | 5 |
+| C 仅 frame | 28 | 0 | 0 | 1 |
+| D frame+provisional | 28 | 0 | 0 | 1 |
+| F 全部 | 28 | 1 | 52 | 1 |
+| F−Frame | 29 | 1 | 52 | 5 |
+| F−Rank | 28 | 0 | 0 | 1 |
+| F−Provisional | 28 | 1 | 52 | 1 |
+
+**判定**：
+1. 排序是本次唯一把 F064 带回 top64 的机制；去掉排序即 0 注入。该结论只适用于这条事实和当前 64 截断。
+2. DecisionFrame 把 R13 从 5 降到 1，改善的是 Need 的 focus/gap，不是本次注入数；F−Frame 仍注入 F064，但多出 4 条错误 R13。不得用“注入数不变”否定 frame。
+3. Provisional 在本样本 0 命中（D=C，F=F−Provisional）；缓存探测未产生 P1 need。该样本既不能支持也不能否定 Provisional。
+4. Tier2 未运行；E 臂缺席，不得用其他臂代替。
+5. A 不是 db8703a 的逐字节复现：旧 v9 回放未应用 64 截断，曾有 1 次注入；A 是当前 64 截断的无排序基线。
+
+**证据**：`eval/results/replay-arms.json/.md`、`eval/results/workload-replay-v9arm*.json`、`eval/session-ids-v9.txt`、`test/unit/rank.test.mjs` 6/6。

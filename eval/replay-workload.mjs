@@ -16,6 +16,9 @@ import { sha1 } from "../core/util/hash.mjs";
 import { parseSessionFile, pickSessions, stimuliFromEvents } from "./lib/session-log.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../core/need/task-frame.mjs";
 import { conflictsWithInjected, isInvestigativeTask, novelEntities } from "../core/need/signals.mjs";
+import { updateDecisionFrame } from "../core/need/decision-frame.mjs";
+import { mergeRanked } from "../core/retrieval/rank.mjs";
+import { probeProvisional } from "../core/need/provisional.mjs";
 function isIdentifierLike(entity) {
   const s = String(entity ?? "");
   if (s.length < 2) return false;
@@ -30,6 +33,18 @@ const maxNeedsPerSession = Number(process.env.EVAL_MAX_NEEDS_PER_SESSION ?? 6);
 const maxRetrievals = Number(process.env.EVAL_MAX_RETRIEVALS ?? 160);
 const maxTopics = Number(process.env.EVAL_MAX_TOPICS ?? 5);
 const resultName = process.env.EVAL_RESULT_NAME ?? "workload-replay";
+const armName = String(process.env.EVAL_ARM ?? "F").toUpperCase();
+const ARM_CONFIG = {
+  A: { decision: false, rank: false, provisional: false, tier2: false },
+  B: { decision: false, rank: true, provisional: false, tier2: false },
+  C: { decision: true, rank: false, provisional: false, tier2: false },
+  D: { decision: true, rank: false, provisional: true, tier2: false },
+  F: { decision: true, rank: true, provisional: true, tier2: false },
+  "F-NO-FRAME": { decision: false, rank: true, provisional: true, tier2: false },
+  "F-NO-RANK": { decision: true, rank: false, provisional: true, tier2: false },
+  "F-NO-PROVISIONAL": { decision: true, rank: true, provisional: false, tier2: false }
+};
+const arm = ARM_CONFIG[armName] ?? ARM_CONFIG.F;
 
 const PROJECT_MAP = [
   [/sparklink-eval/i, "sparklink-eval"],
@@ -59,6 +74,11 @@ function configFor(project) {
     audit: { dir: "state/eval-audit" }
   });
   config.scope.scopeUri = "viking://user/admin/memories/topics/" + project + "/";
+  config.decision.enabled = arm.decision;
+  config.retrieval.factRanking = arm.rank;
+  config.provisional.enabled = arm.provisional;
+  // No model is used in this replay; tier2 stays off even in an E arm.
+  config.tier2.enabled = false;
   configs.set(project, config);
   return config;
 }
@@ -73,7 +93,8 @@ function makeState() {
   let seq = 0;
   return {
     needs: new Map(), facts: new Map(), injections: new Map(), entities: new Set(),
-    taskFrame: null, taskSummary: "", turnNewNeeds: 0, step: 1, epoch: 0,
+    taskFrame: null, taskSummary: "", turnNewNeeds: 0, step: 1, turn: 0, epoch: 0,
+    decisionFrame: null, observations: [], lastObservation: null, provisionalMeta: new Map(), provisionalThisTurn: 0,
     nextId(prefix) { return prefix + "-r" + (++seq); }
   };
 }
@@ -85,8 +106,8 @@ function clientFor(project) {
 }
 
 const retrievalCache = new Map();
-async function retrieve(project, scope, need) {
-  const query = buildQuery(need);
+async function retrieve(project, scope, need, decisionFrame = null) {
+  const query = buildQuery(need, { decisionFrame });
   const key = scope + "|" + query;
   if (retrievalCache.has(key)) return retrievalCache.get(key);
   const started = Date.now();
@@ -150,10 +171,27 @@ for (const entry of picked) {
   const config = project ? configFor(project) : null;
   const detector = config ? new NeedDetector({ config }) : null;
   const state = makeState();
+  const view = { needs: state.needs, facts: state.facts, candidates: new Map() };
+  const maybeProvisional = () => {
+    if (!config?.provisional?.enabled) return null;
+    try {
+      const p = probeProvisional({ state, frame: state.decisionFrame, view, config, detector });
+      if (p?.need) admitted.push({ need: p.need, step: state.step, turn: state.turn });
+      return p;
+    } catch { return null; }
+  };
+  const refresh = (stimulus) => {
+    if (!config) return null;
+    state.step = stimulus.step ?? state.step;
+    if (state.turn !== stimulus.turn) { state.turn = stimulus.turn; state.provisionalThisTurn = 0; state.turnNewNeeds = 0; }
+    if (!config.decision.enabled) { state.decisionFrame = null; return null; }
+    return updateDecisionFrame({ state, stimulus, openNeeds: state.needs.values(), knownFacts: [], epoch: state.epoch });
+  };
   const admitted = [];
   const silent = [];
   const counts = { userMessages: 0, toolStarts: 0, toolResults: 0, toolErrors: 0, toolFailures: 0, humanMessages: 0, delegatedMessages: 0, longHumanMessages: 0 };
   for (const stimulus of stimuli) {
+    state.step = stimulus.step ?? state.step;
     if (stimulus.type === "user-message") {
       counts.userMessages++;
       const cls = messageClass(stimulus.text);
@@ -163,6 +201,7 @@ for (const entry of picked) {
       if (!detector) continue;
       const frame = extractTaskFrame(stimulus.text);
       state.taskFrame = frame;
+      refresh(stimulus);
       state.taskSummary = frame.question;
       const entities = extractEntities(frame.question);
       for (const e of entities) state.entities.add(e);
@@ -175,6 +214,8 @@ for (const entry of picked) {
         type: "user-message", text: frame.question, entities, question: frame.question, taskFrame: frame, messageClass: cls
       }, state);
       for (const n of list) { n.__messageClass = cls; admitted.push({ need: n, step: stimulus.step, turn: stimulus.turn }); }
+      refresh(stimulus);
+      maybeProvisional();
       if (!list.length) silent.push({ type: "user-message", text: frame.question.slice(0, 600), project, session: entry.session, admitted: 0 });
     } else if (stimulus.type === "tool-start") {
       counts.toolStarts++;
@@ -195,6 +236,8 @@ for (const entry of picked) {
         question: toolQuestion({ taskSummary: state.taskFrame?.question ?? state.taskSummary, tool: stimulus.tool, args: intent, outcome: "start" })
       }, state);
       for (const n of list) admitted.push({ need: n, step: stimulus.step, turn: stimulus.turn });
+      refresh(stimulus);
+      maybeProvisional();
       if (!list.length) silent.push({ type: "tool-start", tool: stimulus.tool, text: intent.slice(0, 300), project, session: entry.session, admitted: 0, reason: "not_admitted" });
     } else {
       counts.toolResults++;
@@ -223,6 +266,8 @@ for (const entry of picked) {
         question: toolQuestion({ taskSummary: state.taskFrame?.question ?? state.taskSummary, tool: stimulus.tool, args: "", detail: text.slice(0, 200), outcome: failed ? "error" : "success" })
       }, state);
       for (const n of list) admitted.push({ need: n, step: stimulus.step, turn: stimulus.turn });
+      refresh(stimulus);
+      maybeProvisional();
       if (!list.length) silent.push({ type: "tool-result", tool: stimulus.tool, text: text.slice(0, 500), failed, project, session: entry.session, admitted: 0, reason: "not_admitted" });
     }
   }
@@ -234,10 +279,12 @@ for (const entry of picked) {
     const scope = config.scope.scopeUri;
     retrievals++;
     let result;
-    try { result = await retrieve(project, scope, need); } catch (e) { result = { error: String(e.message ?? e), candidates: [], durationMs: 0, topics: 0 }; }
+    try { result = await retrieve(project, scope, need, state.decisionFrame); } catch (e) { result = { error: String(e.message ?? e), candidates: [], durationMs: 0, topics: 0 }; }
     if (result.error) totals.retrievalErrors++;
     if (result.durationMs) latencies.push(result.durationMs);
-    const candidates = result.candidates;
+    const candidatesAll = result.candidates;
+    for (const f of candidatesAll) state.facts.set(f.id, f);
+    const candidates = mergeRanked([], candidatesAll, { max: config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config });
     const graph = new FactGraph();
     for (const fact of candidates) graph.addFact(fact);
     const gate = candidates.length ? necessityGate({ need, facts: candidates, config }) : { ok: false, reason: "no_candidates" };
@@ -245,7 +292,7 @@ for (const entry of picked) {
     try {
       selection = select({
         needs: [need], candidatesFor: () => candidates, graph,
-        runtimeFacts: { platform: process.platform, scopeUri: scope, knownFactIds: new Set() }, config
+        runtimeFacts: { platform: process.platform, scopeUri: scope, knownFactIds: new Set(), decisionFrame: state.decisionFrame }, config
       });
     } catch { /* keep abstain */ }
     const chosen = selection.groups.flatMap((g) => g.facts);
@@ -264,7 +311,7 @@ for (const entry of picked) {
     }
     needResults.push({
       need: need.id, rule: need.ruleId, stimulus: need.source.type, kind: need.kind, gap: need.gap.type,
-      question: String(need.question).slice(0, 160), messageClass: need.__messageClass ?? null, candidates: candidates.length,
+      question: String(need.question).slice(0, 160), messageClass: need.__messageClass ?? null, candidates: candidates.length, candidatesAll: candidatesAll.length,
       gate: gate.ok ? "ok" : gate.reason, decision: selection.decision, facts: chosen.length, tokens
     });
     if (samples.length < 24) {
@@ -308,7 +355,7 @@ const report = {
   kind: "current-memory-counterfactual",
   source: sessionsRoot,
   scope: "descriptive replay of historical session stimuli; no model, no injection, no labels",
-  params: { perWorkspace, maxSessions, maxNeedsPerSession, maxRetrievals, maxTopics, sessionIdsFile: idsFile ? idsFile.replace(/\\/g, "/").split("/").pop() : null },
+  params: { perWorkspace, maxSessions, maxNeedsPerSession, maxRetrievals, maxTopics, arm: armName, toggles: arm, sessionIdsFile: idsFile ? idsFile.replace(/\\/g, "/").split("/").pop() : null },
   totals: {
     ...totals,
     injectionRate: totals.retrievals ? Number((totals.decisions.inject / totals.retrievals).toFixed(4)) : null,
@@ -325,6 +372,7 @@ writeFileSync(jsonPath, JSON.stringify(report, null, 2), "utf8");
 const lines = [
   "# Real workload replay",
   "",
+  "Arm: " + armName + " (decision=" + arm.decision + ", rank=" + arm.rank + ", provisional=" + arm.provisional + ")  \n",
   "Generated: " + report.generatedAt,
   "Sessions: " + report.totals.sessions + " · user messages: " + report.totals.userMessages + " (human " + report.totals.humanMessages + ", long human " + report.totals.longHumanMessages + ", delegated " + report.totals.delegatedMessages + ") · tool results: " + report.totals.toolResults + " · tool failures: " + report.totals.toolFailures,
   "Admitted needs: " + report.totals.admitted + " · evaluated (bounded): " + report.totals.retrievals + " · injection: " + report.totals.decisions.inject + " · abstain: " + report.totals.decisions.abstain + " · tokens: " + report.totals.injectedTokens,

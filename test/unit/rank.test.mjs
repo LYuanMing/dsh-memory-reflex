@@ -61,3 +61,13 @@ test("ranking credits a related-gap fact that the hard gate would accept", () =>
   assert.equal(ranked[0].components.relatedGap, 1);
   assert.equal(ranked[0].components.grounded, 1);
 });
+
+test("factRanking=false preserves arrival order for the ablation", () => {
+  const first = makeFact({ id: "F001", statement: "COM15 已释放。" });
+  const second = makeFact({ id: "F002", statement: "COM15 的波特率上限是 115200。" });
+  const abl = makeConfig({ retrieval: { maxFactsPerTopic: 2, factRanking: false } });
+  const merged = mergeRanked([], [first, second], { max: 1, need, decisionFrame: null, config: abl });
+  assert.equal(merged[0].id, "F001");
+  const docs = [{ parsed: { facts: [first, second] } }];
+  assert.deepEqual(factsFromDocuments(docs, { need, decisionFrame: null, config: abl }).map((f) => f.id), ["F001", "F002"]);
+});

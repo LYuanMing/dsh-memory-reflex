@@ -29,7 +29,10 @@ export const DEFAULT_CONFIG = Object.freeze({
     allowGlobalOverfetch: false,
     maxTopics: 5,
     maxTransportTokens: 8000,
-    maxFactsPerTopic: 60
+    maxFactsPerTopic: 60,
+    // Diagnostic ablation: false preserves arrival-order truncation (the
+    // pre-D-055 behavior). Production keeps this true.
+    factRanking: true
   },
   budgets: {
     maxTokensPerInjection: 600,
@@ -269,6 +272,9 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isInteger(cfg.provisional.maxProbesPerTurn) || cfg.provisional.maxProbesPerTurn < 0 || cfg.provisional.maxProbesPerTurn > 8) {
     throw new ConfigError("provisional.maxProbesPerTurn must be an integer within [0, 8]", { value: cfg.provisional.maxProbesPerTurn });
+  }
+  if (typeof cfg.retrieval.factRanking !== "boolean") {
+    throw new ConfigError("retrieval.factRanking must be boolean", { value: cfg.retrieval.factRanking });
   }
   if (!Number.isFinite(cfg.provisional.minScore) || cfg.provisional.minScore < 0 || cfg.provisional.minScore > 1) {
     throw new ConfigError("provisional.minScore must be within [0, 1]", { value: cfg.provisional.minScore });

@@ -1,0 +1,191 @@
+{
+  "generatedAt": "2026-11-28T18:39:24.598Z",
+  "sessions": 24,
+  "rows": [
+    {
+      "arm": "A",
+      "definition": "no DecisionFrame, arrival order (64 cap)",
+      "sessions": 24,
+      "admitted": 29,
+      "inject": 0,
+      "abstain": 29,
+      "tokens": 0,
+      "silent": 527,
+      "byRule": {
+        "R5": 18,
+        "R1": 1,
+        "R13": 5,
+        "R3": 5
+      },
+      "gate": {
+        "gap_not_covered": 29
+      },
+      "latencyP50": 117,
+      "latencyP95": 138,
+      "provisionalHits": 0,
+      "source": "eval/results/workload-replay-v9armA.json"
+    },
+    {
+      "arm": "B",
+      "definition": "fact ranking, no DecisionFrame",
+      "sessions": 24,
+      "admitted": 29,
+      "inject": 1,
+      "abstain": 28,
+      "tokens": 52,
+      "silent": 527,
+      "byRule": {
+        "R5": 18,
+        "R1": 1,
+        "R13": 5,
+        "R3": 5
+      },
+      "gate": {
+        "gap_not_covered": 28
+      },
+      "latencyP50": 109,
+      "latencyP95": 136,
+      "provisionalHits": 0,
+      "source": "eval/results/workload-replay-v9armB.json"
+    },
+    {
+      "arm": "C",
+      "definition": "DecisionFrame, arrival order (64 cap)",
+      "sessions": 24,
+      "admitted": 28,
+      "inject": 0,
+      "abstain": 28,
+      "tokens": 0,
+      "silent": 528,
+      "byRule": {
+        "R5": 20,
+        "R1": 1,
+        "R3": 6,
+        "R13": 1
+      },
+      "gate": {
+        "gap_not_covered": 28
+      },
+      "latencyP50": 115,
+      "latencyP95": 142,
+      "provisionalHits": 0,
+      "source": "eval/results/workload-replay-v9armC.json"
+    },
+    {
+      "arm": "D",
+      "definition": "DecisionFrame + Provisional Recall",
+      "sessions": 24,
+      "admitted": 28,
+      "inject": 0,
+      "abstain": 28,
+      "tokens": 0,
+      "silent": 528,
+      "byRule": {
+        "R5": 20,
+        "R1": 1,
+        "R3": 6,
+        "R13": 1
+      },
+      "gate": {
+        "gap_not_covered": 28
+      },
+      "latencyP50": 114,
+      "latencyP95": 144,
+      "provisionalHits": 0,
+      "source": "eval/results/workload-replay-v9armD2.json"
+    },
+    {
+      "arm": "F",
+      "definition": "DecisionFrame + ranking + provisional",
+      "sessions": 24,
+      "admitted": 28,
+      "inject": 1,
+      "abstain": 27,
+      "tokens": 52,
+      "silent": 528,
+      "byRule": {
+        "R5": 20,
+        "R1": 1,
+        "R3": 6,
+        "R13": 1
+      },
+      "gate": {
+        "gap_not_covered": 27
+      },
+      "latencyP50": 109,
+      "latencyP95": 138,
+      "provisionalHits": 0,
+      "source": "eval/results/workload-replay-v9armF2.json"
+    },
+    {
+      "arm": "F-NO-FRAME",
+      "definition": "F minus DecisionFrame",
+      "sessions": 24,
+      "admitted": 29,
+      "inject": 1,
+      "abstain": 28,
+      "tokens": 52,
+      "silent": 527,
+      "byRule": {
+        "R5": 18,
+        "R1": 1,
+        "R13": 5,
+        "R3": 5
+      },
+      "gate": {
+        "gap_not_covered": 28
+      },
+      "latencyP50": 110,
+      "latencyP95": 137,
+      "provisionalHits": 0,
+      "source": "eval/results/workload-replay-v9armFNOFRAME.json"
+    },
+    {
+      "arm": "F-NO-RANK",
+      "definition": "F minus fact ranking",
+      "sessions": 24,
+      "admitted": 28,
+      "inject": 0,
+      "abstain": 28,
+      "tokens": 0,
+      "silent": 528,
+      "byRule": {
+        "R5": 20,
+        "R1": 1,
+        "R3": 6,
+        "R13": 1
+      },
+      "gate": {
+        "gap_not_covered": 28
+      },
+      "latencyP50": 111,
+      "latencyP95": 140,
+      "provisionalHits": 0,
+      "source": "eval/results/workload-replay-v9armFNORANK.json"
+    },
+    {
+      "arm": "F-NO-PROVISIONAL",
+      "definition": "F minus provisional",
+      "sessions": 24,
+      "admitted": 28,
+      "inject": 1,
+      "abstain": 27,
+      "tokens": 52,
+      "silent": 528,
+      "byRule": {
+        "R5": 20,
+        "R1": 1,
+        "R3": 6,
+        "R13": 1
+      },
+      "gate": {
+        "gap_not_covered": 27
+      },
+      "latencyP50": 108,
+      "latencyP95": 139,
+      "provisionalHits": 0,
+      "source": "eval/results/workload-replay-v9armFNOPROVISIONAL.json"
+    }
+  ],
+  "note": "same 24 historical sessions; one-shot need->find; no model, no injection, no labels; Tier2 is not exercised"
+}

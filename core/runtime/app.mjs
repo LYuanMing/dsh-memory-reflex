@@ -348,8 +348,17 @@ export class MemoryReflexApp {
     });
     return { facts: merged, result };
   }
+  refreshDecisionFrame(state, stimulus, view, { log = false } = {}) {
+    if (!this.config.decision.enabled) {
+      state.decisionFrame = null;
+      return null;
+    }
+    const frame = updateDecisionFrame({ state, stimulus, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
+    if (log) this.loggers.decisions.write("decision_frame", summarizeDecisionFrame(frame));
+    return frame;
+  }
   logFactRanking(need, facts, state) {
-    if (!facts.length) return;
+    if (!facts.length || this.config.retrieval.factRanking === false) return;
     const top = rankFacts({ facts, need, decisionFrame: state.decisionFrame, config: this.config }).slice(0, 5)
       .map((r) => ({ id: r.fact.id, score: r.score, components: r.components }));
     this.loggers.decisions.write("fact_ranking", { sessionId: state.sessionId, need: need.id, decisionKey: state.decisionFrame?.decisionKey ?? null, candidates: facts.length, top });
@@ -537,8 +546,7 @@ export class MemoryReflexApp {
         question: frame.question, taskFrame: frame, confidence: 0.7
       });
     }
-    updateDecisionFrame({ state, stimulus: stimuli.at(-1) ?? null, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
-    this.loggers.decisions.write("decision_frame", summarizeDecisionFrame(state.decisionFrame));
+    this.refreshDecisionFrame(state, stimuli.at(-1) ?? null, view, { log: true });
     const syncNeeds = [];
     for (const s of stimuli) for (const n of this.detector.detectAndAdmit(s, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       state.turnNewNeeds++;
@@ -563,7 +571,7 @@ export class MemoryReflexApp {
         this.loggers.failures.write("provisional_probe_failed", { error: String(error?.message ?? error) });
       }
     }
-    updateDecisionFrame({ state, stimulus: stimuli.at(-1) ?? null, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
+    this.refreshDecisionFrame(state, stimuli.at(-1) ?? null, view);
     trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
     const open = [...view.needs.values()].filter((n) => n.status === "open");
     this.loggers.decisions.write("cognitive_context", summarizeContext(cognitiveContext(state, {
@@ -737,7 +745,7 @@ export class MemoryReflexApp {
       entities: newEntities, newEntities, repeated, question, confidence: 0.55
     };
     const view = this.view(state, this.mode);
-    updateDecisionFrame({ state, stimulus, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
+    this.refreshDecisionFrame(state, stimulus, view);
     this.feedback.observe({ state, text: "", toolArgs: args, step: state.step, outcome: "tool_start" });
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       this.logAdmission(need, stimulus, state);
@@ -793,7 +801,7 @@ export class MemoryReflexApp {
       confidence: isError ? 0.75 : 0.45
     };
     const view = this.view(state, this.mode);
-    updateDecisionFrame({ state, stimulus, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
+    this.refreshDecisionFrame(state, stimulus, view);
     this.feedback.observe({
       state, text, toolArgs: args,
       step: state.step, outcome: isError ? "tool_error" : "tool_ok"
@@ -911,7 +919,7 @@ export class MemoryReflexApp {
             confidence: 0.5
           };
           const view = this.view(state, this.mode);
-          updateDecisionFrame({ state, stimulus, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
+          this.refreshDecisionFrame(state, stimulus, view);
           for (const need of this.detector.detectAndAdmit(stimulus, {
             ...state, needs: view.needs, facts: view.facts, injections: state.injections,
             step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state)

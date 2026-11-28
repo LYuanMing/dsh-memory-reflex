@@ -360,3 +360,32 @@
   - `docs/evidence/recall-core-20261129.md` `703b9a8ec5a9444c0153bcaa0347efa1da24961b16c06962bbb1e2c00ef3af93`
 - 测试：标准 240 tests / 236 pass / 4 skipped；live 240/240。证据 `tests-full-20261129c.txt`、`tests-full-20261129d.txt`。
 - 决定：D-054..D-058。
+
+
+## 36. 同 24 会话机制消融（2026-11-29）
+
+- 固定样本：从 `eval/results/workload-replay-v9.json` 取 24 个 session id 写入 `eval/session-ids-v9.txt`；所有臂都读同一文件，共 3,511 个事件。
+- 运行：
+  ```powershell
+  $env:EVAL_SESSION_IDS_FILE='eval/session-ids-v9.txt'
+  $env:EVAL_ARM='A'  # A/B/C/D/F/F-NO-FRAME/F-NO-RANK/F-NO-PROVISIONAL
+  $env:EVAL_RESULT_NAME='workload-replay-v9armA'
+  node eval/replay-workload.mjs
+  ```
+  汇总：`node eval/compare-replay-arms.mjs` → `eval/results/replay-arms.json/.md`。
+- 结果：
+
+| 臂 | admitted | inject | tokens | R13 |
+|---|---:|---:|---:|---:|
+| A 无 frame/无排序 | 29 | 0 | 0 | 5 |
+| B 仅排序 | 29 | 1 | 52 | 5 |
+| C 仅 frame | 28 | 0 | 0 | 1 |
+| D frame+provisional | 28 | 0 | 0 | 1 |
+| F 全部 | 28 | 1 | 52 | 1 |
+| F−Frame | 29 | 1 | 52 | 5 |
+| F−Rank | 28 | 0 | 0 | 1 |
+| F−Provisional | 28 | 1 | 52 | 1 |
+
+- 解释：排序是唯一把 F064 带回 top64 的机制；frame 把 R13 5→1 但没改变本次注入数；Provisional 在本样本 0 命中；Tier2 未运行。A 不是 db8703a 的逐字节复现（旧 v9 无 64 截断，曾有 1 次注入）。
+- 开关：`decision.enabled`、`retrieval.factRanking`；后者默认 true，仅诊断用。
+- 测试：241（237 pass + 4 skipped），证据 `tests-full-20261129f.txt`；D-059。

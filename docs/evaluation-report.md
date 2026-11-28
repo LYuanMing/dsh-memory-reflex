@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照 + 1 个 m11422 修复前后的同条件 24 会话回放 + 1 个 Recall 核心复核（F064/R13/五层召回）。Task Success 与 human_review 轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数；回放是 current-memory counterfactual。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照 + 1 个 m11422 修复前后的同条件 24 会话回放 + 1 个 Recall 核心复核（F064/R13/五层召回）+ 1 组同 24 会话机制消融。Task Success 与 human_review 轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数；回放是 current-memory counterfactual。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -386,6 +386,30 @@ v2 100 任务，真实 find top5，41 正例/59 负例。
 - 5 个 R13 的旧 candidates 与当前重建不同（385/234/119/96/96 → 246/191/80/146/92），因为检索排序与 need 已变；不能把候选数当同一快照。
 - 生产 Active 仍 blocked。
 
+## 2.13 同 24 会话机制消融（A/B/C/D/F 与 F−X）
+
+目的：m12456 要求在同一批真实会话上分别测量 DecisionFrame、事实级排序、Provisional Recall 与 Tier2 的增量，而不是继续以“注入次数增加”为成功标准。这里只做机制级反事实回放：同一 24 个 session、同一 3,511 个事件、同一次真实 OpenViking find；不调用模型、不注入、不记账。Tier2 在全部臂中关闭，因为回放没有模型端点。
+
+| 臂 | 定义 | admitted | inject | tokens | R13 | R5 |
+|---|---|---:|---:|---:|---:|---:|
+| A | 无 DecisionFrame，到达顺序 64 截断 | 29 | 0 | 0 | 5 | 18 |
+| B | A + 事实级排序 | 29 | 1 | 52 | 5 | 18 |
+| C | A + DecisionFrame（到达顺序 64） | 28 | 0 | 0 | 1 | 20 |
+| D | C + Provisional Recall | 28 | 0 | 0 | 1 | 20 |
+| F | DecisionFrame + 排序 + Provisional | 28 | 1 | 52 | 1 | 20 |
+| F−Frame | F 去掉 DecisionFrame | 29 | 1 | 52 | 5 | 18 |
+| F−Rank | F 去掉事实级排序 | 28 | 0 | 0 | 1 | 20 |
+| F−Provisional | F 去掉 Provisional | 28 | 1 | 52 | 1 | 20 |
+
+解释：
+
+- **排序是这次唯一把 F064 带回 top64 的机制**：A/C/D 都是 0 注入，B/F 都是 1 注入（F064，52 tokens）。F−Rank 回到 0，说明在当前 64 截断下，去掉排序就丢掉这条事实。
+- **DecisionFrame 改变的是 Need 构成，不是这次的注入数**：R13 从 5 条降到 1 条（focus 从技能名/cwd/文件名改为任务实体），但 C 没有排序，仍注入不了 F064；F−Frame 仍有 1 次注入，只是多出 4 条错误 R13。不能把“注入数不变”说成 DecisionFrame 无效。
+- **Provisional 在本样本没有命中**：D 与 C 相同，F 与 F−Provisional 相同；回放的缓存探测没有产生 P1 need，因此这组数据既不能支持也不能否定 Provisional Recall。
+- **不能把 1 次注入当成 Recall 改善**：它只说明 F064 在 top64 内可被排序召回；必要性、Task Success、决策收益仍未标注。A 也不是 db8703a 的逐字节复现：旧 v9 回放没有应用 64 截断，曾有 1 次注入；A 是“当前 64 截断 + 无排序”的基线。
+
+证据：`eval/results/replay-arms.json` / `.md`；每个臂的完整结果 `eval/results/workload-replay-v9arm*.json`。测试 241（237 pass + 4 skipped）。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。
@@ -558,5 +582,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - m11422 修复前后同条件回放（§2.11）只支持机制变化：24 个真实会话里 need 56→29、注入 0→1（52 tokens）、重复 rule+question 35→8；delegated 抑制与 R5/R13 改变了刺激构成，不能把 need 数下降当成漏检减少。必要性、漏召回、重复检索率、OTR 与决策收益仍未测。
 - Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap，且两个 false negative 是标签问题；`tier2.enabled=false` 不变。
 - Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
+- 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 回到 0）；DecisionFrame 把 R13 从 5 条降到 1 条但不改变本次注入数；Provisional 在本样本 0 命中，Tier2 未运行。不能以 1 次注入证明 Recall 改善。
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

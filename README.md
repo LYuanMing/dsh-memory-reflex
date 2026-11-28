@@ -89,8 +89,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 236 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 240 tests（含 live 4）
+node --test test/                 # 237 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 241 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -114,6 +114,8 @@ node eval/diagnose-retrieval.mjs    # 诊断 retrieval_miss 是 topic 排序还�
 node eval/diagnose-retrieval-equivalence.mjs  # 检查返回 topic 是否有等价事实 / nativeId 冲突
 node eval/audit-cases.mjs            # F064 / 5 个 R13 的真实会话复核
 node eval/diagnose-recall-layers.mjs # Topic/Fact@64/Selection/E2E/依赖 五层
+EVAL_SESSION_IDS_FILE=eval/session-ids-v9.txt EVAL_ARM=A node eval/replay-workload.mjs
+node eval/compare-replay-arms.mjs    # A/B/C/D/F 与 F−X 同 24 会话
 
 # strict 覆盖诊断（默认 inferred；strict 会大量弃权，仅用于暴露标签问题）
 EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
@@ -194,6 +196,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
 - 同一真实 top5 候选池上的 A–F/G/H 对照（§2.4）：E 只注入 17/100 个任务、18 条事实，task 级注入精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；H 与 E 相同（单 need、预算不紧）。这些是离线选择对照，不是 Task Success。
 - Recall 核心复核（§2.12）：F064 可重建（top64 第 3、52 tokens）但必要性未标注；5 个历史 R13 都是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断。五层召回 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00；排序 top64 把到达顺序的 4 次注入提升到 20 次，但不证明语义质量。
+- 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 0）；DecisionFrame 把 R13 5→1 但不改变本次注入数；Provisional 0 命中；Tier2 未运行。1 次注入不是 Recall 改善，也不是 Task Success。
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条人工复核、覆盖三模式对照与 2 周 Shadow 观察仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 

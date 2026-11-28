@@ -130,3 +130,4 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 5 个 R13 案例 | 5/5 是错误 Need（focus 为技能名/cwd/源文件名，gap 被“反例”模板固定），不是 topic/64/grounding/版本排除；修复后同会话只重建 1 条 R13 并因 entity_mismatch 弃权 | `docs/evidence/recall-core-20261129.md`；D-056 |
 | 五层召回 | Topic 0.4390、Fact@64 0.4390、Selection 0.2927、End-to-end 0.2927、Dependency 1.00（20/20）；全候选/排序 top64/到达 top64 注入 20/20/4，ranked64 false 0 | `eval/diagnose-recall-layers.mjs`、`eval/results/recall-layers.json`（1a2e0f35…）；D-058 |
 | 真实案例回归 | S03/S08 接受 F051；CASE-C 拒绝版本事实 F021；CASE-B 拒绝旧语义 F143 | `test/unit/real-cases.test.mjs` 4/4 |
+| 同 24 会话机制消融 | 同一 3,511 事件：A 29/0、B 29/1（52 tokens）、C 28/0、D 28/0、F 28/1；F−Frame 29/1、F−Rank 28/0、F−Provisional 28/1。排序是唯一把 F064 带回 top64 的机制；frame 把 R13 5→1；Provisional 0 命中；Tier2 未运行 | `eval/results/replay-arms.json`、`eval/results/workload-replay-v9arm*.json`；D-059 |

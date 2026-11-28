@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "2d40d17a12cc1f98a5b26f845fb23d86b8e31955d96c5644fa72617e0ebfd07f",
-      "bytes": 90461
+      "sha256": "11cc15d4b6fa3f4e823f7f9bf3e033e3af86f8fa95cc19653d5585b63ec3f8ff",
+      "bytes": 92747
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "2fafed0dc460eedfa5c58374c5b48684bdd2c66c267554d4786e19ba2667f963",
-      "bytes": 29216
+      "sha256": "75e2334fc6f6cae05bfb574a063ad831393d8aa1743faaffdac4fd464055990a",
+      "bytes": 29583
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "6f57ccd89568c626333fc46dd6a2f9a523d6ce1a2111cc5c3203040682e2732c",
-      "bytes": 16087
+      "sha256": "792ed3ee79db955db9c1988f640e0b091d402405183f8c92e5d4850989b2df01",
+      "bytes": 16773
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "65703f2a5de70360f2dd48ff8dc950a10d66b048f0d5d96a2f8362569a5baa1f",
-      "bytes": 56001
+      "sha256": "441e637d08d5de3b9903a6d84ee3842b7e31f28ae99be3f985f2052f9a2bcd6b",
+      "bytes": 58675
     }
   },
   "acceptance": {
@@ -119,19 +119,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129d.txt",
-        "live": "docs/evidence/tests-full-20261129d.txt",
-        "standard": "docs/evidence/tests-full-20261129c.txt",
+        "full": "docs/evidence/tests-full-20261129g.txt",
+        "live": "docs/evidence/tests-full-20261129g.txt",
+        "standard": "docs/evidence/tests-full-20261129f.txt",
         "count": {
-          "tests": 240,
-          "pass": 240,
+          "tests": 241,
+          "pass": 241,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 240,
-            "pass": 236,
+            "tests": 241,
+            "pass": 237,
             "skipped": 4
           }
         }
@@ -588,6 +588,74 @@
           },
           "falseInjectionsRankedTop64": 0,
           "note": "live find top5, no expected-fact seeding; losses are topic recall first, then selection; no DecisionFrame is active in this eval, so D-054 does not affect it"
+        },
+        "replayArms": {
+          "status": "measured",
+          "script": "eval/compare-replay-arms.mjs",
+          "sessions": 24,
+          "events": 3511,
+          "sessionIds": "eval/session-ids-v9.txt",
+          "result": "eval/results/replay-arms.json",
+          "resultSha256": "a6ab3347c4b548e0084ff30e080a593a258eb3ec8029d2b1dd1f8931b07d0213",
+          "rows": [
+            {
+              "arm": "A",
+              "admitted": 29,
+              "inject": 0,
+              "tokens": 0,
+              "r13": 5
+            },
+            {
+              "arm": "B",
+              "admitted": 29,
+              "inject": 1,
+              "tokens": 52,
+              "r13": 5
+            },
+            {
+              "arm": "C",
+              "admitted": 28,
+              "inject": 0,
+              "tokens": 0,
+              "r13": 1
+            },
+            {
+              "arm": "D",
+              "admitted": 28,
+              "inject": 0,
+              "tokens": 0,
+              "r13": 1
+            },
+            {
+              "arm": "F",
+              "admitted": 28,
+              "inject": 1,
+              "tokens": 52,
+              "r13": 1
+            },
+            {
+              "arm": "F-NO-FRAME",
+              "admitted": 29,
+              "inject": 1,
+              "tokens": 52,
+              "r13": 5
+            },
+            {
+              "arm": "F-NO-RANK",
+              "admitted": 28,
+              "inject": 0,
+              "tokens": 0,
+              "r13": 1
+            },
+            {
+              "arm": "F-NO-PROVISIONAL",
+              "admitted": 28,
+              "inject": 1,
+              "tokens": 52,
+              "r13": 1
+            }
+          ],
+          "note": "same 24 historical sessions; one-shot need->find; no model, no injection, no labels; ranking is the only mechanism that recovers F064 under the 64 cap; DecisionFrame changes R13 composition; provisional has 0 hits; Tier2 is not exercised"
         }
       },
       "providerUsage": {
@@ -1313,6 +1381,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T02:30:00+08:00",
+  "updatedAt": "2026-11-29T02:45:00+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

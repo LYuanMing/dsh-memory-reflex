@@ -105,6 +105,7 @@ export function mergeRanked(target, facts, { max = 64, need, decisionFrame = nul
     seen.add(f.id);
     pool.push(f);
   }
+  if (config?.retrieval?.factRanking === false) return pool.slice(0, max);
   const ranked = rankFacts({ facts: pool, need, decisionFrame, config });
   return ranked.slice(0, max).map((r) => r.fact);
 }
@@ -115,6 +116,10 @@ export function factsFromDocuments(documents, { need, decisionFrame = null, conf
   const perTopic = config?.retrieval?.maxFactsPerTopic ?? 60;
   for (const doc of documents ?? []) {
     const facts = doc?.parsed?.facts ?? [];
+    if (config?.retrieval?.factRanking === false) {
+      for (const fact of facts.slice(0, perTopic)) out.push(fact);
+      continue;
+    }
     const ranked = rankFacts({ facts, need, decisionFrame, config });
     for (const r of ranked.slice(0, perTopic)) out.push(r.fact);
   }
