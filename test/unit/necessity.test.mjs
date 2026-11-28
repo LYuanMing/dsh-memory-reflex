@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { necessityGate } from "../../core/select/necessity.mjs";
+import { assessGapCoverage, necessityGate } from "../../core/select/necessity.mjs";
 import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
 
 const config = makeConfig();
@@ -89,4 +89,26 @@ test("abstention audit records candidate ids for replay", () => {
   necessityGate({ need, facts: [fact], config, logger: (kind, data) => events.push({ kind, data }) });
   assert.equal(events[0].kind, "abstain_no_gap_coverage");
   assert.deepEqual(events[0].data.candidateIds, ["Ftest-candidate"]);
+});
+
+test("a tool-result error carries task entities and passes the gate without lexical overlap", () => {
+  const fact = {
+    id: "Fx1", nativeId: "F006", statement: "COM15 打开失败的常见原因是串口被另一个进程占用。",
+    answersGap: ["failure_cause"], entities: ["COM15"], tags: ["结论"], evidenceLevels: ["verified"],
+    evidenceStatus: "verified", conditions: [], exceptions: [], relations: [], requires: [],
+    sourceUri: "viking://user/admin/memories/topics/openviking/x.md", scopeUri: "viking://user/admin/memories/topics/test-project/",
+    docRevision: "d1", negation: false, hedge: false
+  };
+  const need = makeNeed({
+    question: "[stderr] Exception: cannot open COM15: access denied",
+    entities: ["COM15"], gap: { type: "failure_cause" },
+    source: { type: "tool-result", tool: "pwsh" }, blocking: true
+  });
+  const gate = assessGapCoverage({ need, facts: [fact], config: makeConfig({ select: { grounding: true } }) });
+  assert.equal(gate.ok, true);
+  assert.equal(gate.covered[0].fact.id, "Fx1");
+
+  const userNeed = makeNeed({ question: "[stderr] Exception: cannot open COM15: access denied", entities: ["COM15"], gap: { type: "failure_cause" } });
+  const strictGate = assessGapCoverage({ need: userNeed, facts: [fact], config: makeConfig({ select: { grounding: true } }) });
+  assert.equal(strictGate.ok, false, "a user question still needs lexical relevance");
 });

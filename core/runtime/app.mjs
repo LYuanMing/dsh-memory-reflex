@@ -23,6 +23,17 @@ import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
 import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
 import { recoverSurfaceInjections } from "../state/recover.mjs";
+
+// English words that appear in almost every tool failure and name no subject.
+const GENERIC_ERROR_WORDS = new Set(["stderr", "stdout", "exception", "error", "errors", "failed", "failure", "cannot", "could", "open", "access", "denied", "timeout", "exit", "code", "command", "probe", "traceback", "warning"]);
+function isIdentifierLike(entity) {
+  const s = String(entity ?? "");
+  if (s.length < 2) return false;
+  if (GENERIC_ERROR_WORDS.has(s.toLowerCase())) return false;
+  // Identifiers, paths, ports, versions and CJK nouns are usable subjects; a bare
+  // English verb or adjective is not.
+  return /[0-9]/.test(s) || /[\/._-]/.test(s) || /[A-Z].*[A-Z]/.test(s) || /[\u4e00-\u9fff]/.test(s);
+}
 import { cognitiveContext, noteToolResult, noteToolStart, noteUserText, rememberTopicUris, summarizeContext } from "../need/context.mjs";
 
 export function isRealUserMessage(message) {
@@ -575,10 +586,19 @@ export class MemoryReflexApp {
     if (!state || state.disabled || this.mode === "off") return;
     const text = Array.isArray(result?.content) ? result.content.map((c) => c?.text ?? "").join("\n") : String(result?.value ?? "");
     noteToolResult(state, result, text);
+    // D-035: a tool result rarely names the task's subject by itself, so an empty
+    // entity list made every recovery need fail grounding with no_focus_entity.
+    // The error text's own identifiers plus the task entities already observed in
+    // this session are the honest context of "this tool failed while doing X".
+    const errorEntities = extractEntities(text.slice(0, 800)).filter((e) => isIdentifierLike(e));
     const stimulus = {
       type: "tool-result", text: text.slice(0, 800), tool: exec.name,
       isError: Boolean(result?.isError) || /error|failed|exception|denied|timeout|ENOENT|EACCES/i.test(text),
-      empty: !text.trim(), entities: [], confidence: 0.75
+      empty: !text.trim(),
+      // Task entities lead: "COM15 打不开" + "cannot open COM15" must ground on
+      // COM15, not on the first English word the naive extractor saw ("stderr").
+      entities: [...new Set([...(state.entities ?? []), ...errorEntities])].slice(0, 8),
+      confidence: 0.75
     };
     const view = this.view(state, this.mode);
     this.feedback.observe({

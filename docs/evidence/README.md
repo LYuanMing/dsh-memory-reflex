@@ -267,3 +267,12 @@
 - 证据：`G04-sigkill-recovery.txt`；单测 `test/unit/recover.test.mjs` 3 条；集成 `test/integration/app.test.mjs`（快照丢失恢复用例）。
 - 边界：删快照是窗口建模而非真 SIGKILL；恢复依赖 `agent.session.log` 保留旧消息；块只含 F 编号，nativeId 仅与 scope 校验后的候选池联合使用；need 状态不恢复。
 - 测试基线：标准 `tests-full-20261128as.txt` **178 tests / 174 pass / 4 skipped**；含 live `tests-full-20261128at.txt` **178 / 178 / 0 skipped**。
+
+## 28. 工具结果触发的执行期回忆（2026-11-28）
+
+- 会话 `session-5a0de4aa-2fcf-46ce-9163-6f584650f5d5`，单条用户消息「COM15 打不开怎么办？」，`probe/reflex-tool-recall.patch.yml`。
+- 时序：step1 无候选弃权 → pwsh 报 `cannot open COM15: access denied` → 准入 recovery/failure_cause（stimulus=tool-result, blocking）→ **step2 无新用户消息** 注入 F006（seq=25，157 估算 token）→ step3 `already_injected` 弃权。
+- 修复（D-035）：工具结果刺激继承会话任务实体并过滤通用英文词；词面下限不适用于 tool-result need，grounding 仍是硬门。
+- 证据：`G02-tool-triggered-recall.txt`、`G02-tool-triggered-recall.jsonl`；集成测试 `test/integration/app.test.mjs`（工具错误单步触发注入）、单测 `test/unit/necessity.test.mjs`（工具 need 无词面重叠仍过门）。
+- 边界：stub 固定小话题、事实为该错误定制；LLM 与工具失败脚本化；只验证机制，不代表真实语料召回质量。
+- 测试基线：标准 `tests-full-20261128au.txt` **180 tests / 176 pass / 4 skipped**；含 live `tests-full-20261128av.txt` **180 / 180 / 0 skipped**。

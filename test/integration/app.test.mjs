@@ -503,3 +503,31 @@ test("recovers an injection whose snapshot was lost between publish and save", a
   assert.ok(reasons.length > 0);
   assert.ok(reasons.every((reason) => reason === "already_injected"), JSON.stringify(reasons));
 });
+
+test("a tool error injects the failure-cause fact at the next step with no new user message", async () => {
+  const causeFact = makeFact({
+    id: "Fc631569c41", nativeId: "F006",
+    statement: "COM15 打开失败的常见原因是串口被另一个进程占用。",
+    answersGap: ["failure_cause"], entities: ["COM15"]
+  });
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig({ select: { grounding: true } }), {
+    router: { recall: async () => ({ route: "B", items: [], documents: [{ parsed: { facts: [causeFact] } }], errors: [], degraded: false }) }
+  });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("COM15 打不开怎么办？");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  await app.onToolResult(
+    { agent, name: "pwsh", callId: "call-com15", arguments: "{}" },
+    { isError: true, content: [{ type: "text", text: "[stderr]\nException: cannot open COM15: access denied" }] }
+  );
+  const state = app.store.get("session-test");
+  const need = [...state.needs.values()].find((n) => n.source?.type === "tool-result");
+  assert.ok(need, "the tool error must admit a recovery need");
+  assert.deepEqual(need.entities.slice(0, 1), ["COM15"], "task entities lead the tool-result entities");
+
+  const d2 = await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [user] });
+  assert.equal(d2.messages.length, 2, "the tool result alone must trigger the injection");
+  const block = d2.messages[1].content.map((p) => p.text).join("");
+  assert.ok(block.includes("COM15"));
+  assert.ok(block.includes("F006") || block.includes("Fc631569c41"));
+});

@@ -443,3 +443,15 @@
 **验证**：修复后同一会话 `state_recovered_from_surface {injections:2, facts:2, tokens:328, seqs:[25,165]}`；turn 14 step 2 `abstain already_injected`，该回合 `txn_prepared` 为 0。单测 `test/unit/recover.test.mjs` 3 条；集成 `test/integration/app.test.mjs`「recovers an injection whose snapshot was lost between publish and save」。
 
 **边界（必须随结论一起引用）**：删除快照是窗口建模，不是真 SIGKILL；恢复依赖 `agent.session.log` 保留旧消息，日志被折叠/截断后仍会重复；块只含 F 编号，nativeId 仅与经过 scope 校验的候选池联合使用，不能当全局键；need 状态不恢复，恢复回合靠 `already_injected` 弃权而非续用旧 need。证据 `docs/evidence/G04-sigkill-recovery.txt`。
+
+## D-035 工具结果触发的回忆：实体继承与词面下限（2026-11-28）
+
+**问题**：`onToolResult` 构造刺激时写死 `entities: []`，而 grounding 的硬门要求焦点实体；因此每一次工具错误产生的 recovery need 都被判 `no_focus_entity`，工具触发的回忆在 active 模式下永远无法注入。m09221 明确要求把“工具结果触发的回忆”当作重点，不是只看用户输入。
+
+**决定**：
+1. 工具结果刺激的实体 = 本会话已观测的任务实体（`state.entities`，来自用户问句与工具参数）在前，错误文本中识别出的标识符在后；丢弃 `stderr/exception/error/cannot/open/access/denied/timeout/exit/code/command` 等通用词，只保留含数字、路径符号、连续大写或中文的 token，最多 8 个。
+2. 词面相关下限（`select.minRelevance`）不对 `need.source.type === "tool-result"` 生效：这类 need 的 question 是机器输出，词重叠不是相关信号。grounding（焦点实体 + 同子句缺口）对包括工具 need 在内的所有 need 仍是硬门。
+
+**验证**：真机会话 `session-5a0de4aa-2fcf-46ce-9163-6f584650f5d5`，单条用户消息「COM15 打不开怎么办？」；step1 工具报错 `cannot open COM15: access denied` → 准入 recovery/failure_cause；step2 无新用户消息即注入 F006（seq=25，157 估算 token；事实组 59 token）；step3 该 need `already_injected` 弃权。注入块见 `docs/evidence/G02-tool-triggered-recall.txt`；审计 `G02-tool-triggered-recall.jsonl`。
+
+**边界**：stub 只有固定小话题且该事实专为这个错误而写，证明的是机制而非真实语料上的召回质量；LLM 与工具失败都是脚本化的，宿主/会话/pre-step/持久化是真的。连续同类失败会按步重复准入新的 recovery need，属于检测器去重问题，本轮未处理。

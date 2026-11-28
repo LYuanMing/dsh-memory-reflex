@@ -20,7 +20,9 @@ const abstract = [
   "- F002 [结论；已验证] 同一条 user/message 不能被两个记忆插件重复摄取。",
   "- F003 [结论；已验证] 官方插件在 source.kind 为 plugin:dsh-memory-reflex 时跳过该消息，不写入摄取队列。",
   "- F004 [观察；静态代码核对] 该跳过规则同时适用于 autoCapture 与 profile 注入，条件是 source.kind 不是 user 或 tool。",
-  "- F005 [结论；已验证] 合成消息指的是 source.kind 为 plugin 前缀的 user-role 消息，官方插件必须跳过，不写入摄取队列。"
+  "- F005 [结论；已验证] 合成消息指的是 source.kind 为 plugin 前缀的 user-role 消息，官方插件必须跳过，不写入摄取队列。",
+  "- F006 [结论；已验证] COM15 打开失败的常见原因是串口被另一个进程占用，先释放占用再重试。",
+  "- F007 [观察；静态代码核对] 该串口占用判断只适用于 Windows 上的 COM 端口，不适用于网络端口。"
 ].join("\n");
 
 function body(req) {

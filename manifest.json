@@ -54,17 +54,17 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "4c13744c06a7f1092fc293100516e7b8bf7a99f0792572aed24f0a5f406c2bf8",
-      "bytes": 55777
+      "sha256": "a7242c04854146f802c4c26fc0c7c0e90429a03cf6c6a59fb79c70cd4cd8848c",
+      "bytes": 57660
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "ec23b23f4283439da3af89d1cc281c56a429223a453555f833dc7bb9f1b1fff5",
+      "sha256": "01c7d959e80e0d9288d661746b3aab941bb5d1d69a7712b120541ec29c9f80e4",
       "bytes": 21305
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "3a2e5def2816114bc155583dd9a70921b22def31b9b4a34c83cfc7a26d67cbab",
+      "sha256": "7997368c59843ab6eecd2e5304044309894101e9efed18de4272a3637a2ad6fd",
       "bytes": 12313
     },
     "evaluation": {
@@ -119,19 +119,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128at.txt",
-        "live": "docs/evidence/tests-full-20261128at.txt",
-        "standard": "docs/evidence/tests-full-20261128as.txt",
+        "full": "docs/evidence/tests-full-20261128av.txt",
+        "live": "docs/evidence/tests-full-20261128av.txt",
+        "standard": "docs/evidence/tests-full-20261128au.txt",
         "count": {
-          "tests": 178,
-          "pass": 178,
+          "tests": 180,
+          "pass": 180,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 178,
-            "pass": 174,
+            "tests": 180,
+            "pass": 176,
             "skipped": 4
           }
         }
@@ -902,6 +902,26 @@
         ],
         "evidence": "docs/evidence/G04-sigkill-recovery.txt",
         "limits": "snapshot deletion models the window, not a real SIGKILL; depends on session.log retention"
+      },
+      "toolTriggeredRecall": {
+        "status": "pass-mechanism",
+        "decision": "D-035",
+        "session": "session-5a0de4aa-2fcf-46ce-9163-6f584650f5d5",
+        "stimulus": "tool-result (pwsh failure: cannot open COM15: access denied)",
+        "injectedSeq": 25,
+        "injectedFact": "F006",
+        "estimatedTokens": 157,
+        "newUserMessagesAtInjection": 0,
+        "nextStepAbstain": "already_injected",
+        "tests": [
+          "test/integration/app.test.mjs",
+          "test/unit/necessity.test.mjs"
+        ],
+        "evidence": [
+          "docs/evidence/G02-tool-triggered-recall.txt",
+          "docs/evidence/G02-tool-triggered-recall.jsonl"
+        ],
+        "limits": "stub corpus and scripted failure; demonstrates the mechanism, not retrieval quality"
       }
     },
     "capabilities": [
@@ -1045,6 +1065,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T13:47:27.782Z",
+  "updatedAt": "2026-11-28T13:57:44.329Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

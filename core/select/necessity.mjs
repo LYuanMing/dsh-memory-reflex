@@ -90,7 +90,12 @@ export function assessGapCoverage({ need, facts, config }) {
       continue;
     }
     const relevance = lexicalRelevance(need, fact);
-    if (relevance < config.select.minRelevance) {
+    // D-035: a tool-result need's "question" is machine output (stderr, exit text),
+    // so word overlap with a knowledge statement is not a meaningful relevance
+    // signal. Grounding (focus entity + gap in the same clause) stays the hard
+    // gate; a user-question need keeps the lexical floor.
+    const machineQuestion = need.source?.type === "tool-result";
+    if (!machineQuestion && relevance < config.select.minRelevance) {
       rejected.push({ fact, confidence: 0, method: "low_relevance", reason: "low_relevance", relevance });
       continue;
     }

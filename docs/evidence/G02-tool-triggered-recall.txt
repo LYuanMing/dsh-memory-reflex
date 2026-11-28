@@ -1,0 +1,52 @@
+# G02 / D-035 — execution-phase recall triggered by a tool result
+
+Date: 2026-11-28
+Mode: active, mock LLM, local OpenViking stub (production memory baseline untouched)
+Session: session-5a0de4aa-2fcf-46ce-9163-6f584650f5d5
+Patch: probe/reflex-tool-recall.patch.yml (stub on 127.0.0.1:18088, mock on 18091 with
+MOCK_TOOL_COMMAND='"throw ""cannot open COM15: access denied"""')
+Prompt: COM15 打不开怎么办？
+
+## What was asked
+
+m09221 requires proof that recall can happen during execution — not only when a new
+user message arrives. The whole turn used one user message at step 1.
+
+## Sequence (audit decisions.jsonl)
+
+    step 1  need knowledge/definition (user-message) -> abstain no_candidates
+            pwsh fails: "[stderr] Exception: cannot open COM15: access denied"
+            need recovery/failure_cause (tool-result, blocking=true) admitted
+    step 2  no new user message; injection prepared/submitted/persisted
+            messageId reflex-f4f48fe8-f50a-4dbd-8dea-f82664876721, seq=25, 157 estimated tokens
+            group: fact Fc631569c41 (native F006), 59 estimated group tokens
+    step 3  need already_injected -> abstain; knowledge need still gap_not_covered
+
+Injected block (extracted from the session surface):
+
+    <memory-reflex epoch="0">
+    <need id="need-f4fd45a4-612d-4231-af8f-ca1e82cdd666" kind="recovery" gap="failure_cause">
+    - [F006｜结论] COM15 打开失败的常见原因是串口被另一个进程占用，先释放占用再重试。
+      来源：viking://user/admin/memories/topics/openviking/stub-topic.md
+    </need>
+    </memory-reflex>
+
+## Fix that made it possible (D-035)
+
+- A tool-result stimulus used to carry entities: [], so every recovery need failed
+  grounding with no_focus_entity. It now uses the task entities already observed in
+  the session (COM15 from the user's question) plus identifier-like tokens from the
+  error text; generic English words (stderr, exception, cannot, open, access, denied)
+  are dropped.
+- The lexical relevance floor (minRelevance) no longer applies to tool-result needs:
+  their "question" is machine output, so word overlap is not a relevance signal.
+  Grounding (focus entity + gap in one clause) remains the hard gate for every need.
+
+## Honest limits
+
+- The stub returns a small fixed topic; the fact was written to answer this exact
+  failure. This proves the mechanism, not retrieval quality on a real corpus.
+- LLM is a mock; the tool call and its failure are scripted. The host, session,
+  pre-step decision path and persistence are real.
+- One turn, one failure. Repeated failures admitted a new recovery need per step
+  (visible in the full audit), which is a detector dedup question, not tested here.
