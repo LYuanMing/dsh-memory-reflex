@@ -453,6 +453,8 @@ test("a blocking need admitted by a tool error gets the one bounded sync recall"
   assert.equal(admitted.length, 1);
   assert.equal(admitted[0].fields.stimulus, "tool-result");
   assert.equal(admitted[0].fields.blocking, true);
+  assert.equal(admitted[0].fields.longMessage, null, "tool results are not user messages");
+  assert.ok(admitted[0].fields.questionChars > 0);
 
   const d2 = await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [] });
   assert.equal(syncCalls, 1, "the pending blocking need must be answered synchronously");

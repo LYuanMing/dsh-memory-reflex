@@ -318,3 +318,10 @@
 - 3 次注入：`captureToolMaxChars` 真实问题 109 token；Phase 5.9.3 长 brief 同时触发 R2/R1，need 级各 288 token，生产块内按 fact 去重后应为 288。
 - 诚实边界：need 级不是 step 级仿真（不模拟跨步重试、并发 need 合并），delegated 分类是文本启发式，检测器状态每会话重置；无标签，不能把任何决策称为正确。长 brief 的 `question` 截断到 160 字是观察到的风险，未改行为。
 - 产物：`eval/results/workload-replay.json`（SHA256 `a8d1c71fd497a6c3f1a0c288963e5bbe1ee010ce23da7bf1ba6f3adaedf21ee5`）、`.md`；单测 `test/unit/session-log.test.mjs` 3/3；D-041。
+
+## 33. 长消息观测字段（D-042）
+
+- `need_admitted` 新增 `questionChars`、`stimulusChars`、`longMessage`（`user-message` 且长度 >800；其它为 null），纯观测，不参与准入/选择。
+- `computeShadowMetrics` 输出 `needs.longMessage`（admitted/userMessages/share/questionChars p50/p95）；旧日志缺字段时记 0 并在 Markdown 标明，不反推。
+- 原因：D-041 回放显示 45 条用户消息中 19 条 delegated、5 条长 human，3 次注入中 2 次来自 160 字截断的长 brief；没有标签，先观测不改行为。
+- 桌面仍在跑旧代码，重启前不会写这些字段。

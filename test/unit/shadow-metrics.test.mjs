@@ -27,6 +27,8 @@ test("shadow metrics separate stimuli, on-time recall and availability", () => {
   assert.equal(m.needs.admitted, 2);
   assert.equal(m.needs.byStimulus["tool-result"].admitted, 1);
   assert.equal(m.needs.byStimulus["user-message"].admitted, 1);
+  assert.equal(m.needs.longMessage.userMessages, 1);
+  assert.equal(m.needs.longMessage.admitted, 0, "older rows without longMessage are not counted as long");
   assert.equal(m.needs.toolTriggered.admitted, 1);
   assert.equal(m.needs.toolTriggered.injected, 0);
   assert.equal(m.needs.toolTriggered.neverAvailable, 0, "n1 had candidates at step 2");
@@ -44,6 +46,21 @@ test("shadow metrics separate stimuli, on-time recall and availability", () => {
   assert.equal(m.rent.estimatedRentUnits, 0.24);
   assert.equal(m.phases.first_turn.decisions, 1);
   assert.equal(m.phases.later_turn.decisions, 1);
+});
+
+test("shadow metrics count long-message admissions and question lengths", () => {
+  const m = computeShadowMetrics({
+    decisions: [
+      { kind: "need_admitted", id: "n1", needKind: "constraint", gap: "condition", stimulus: "user-message", questionChars: 160, longMessage: true, step: 1, ts: "2026-11-28T10:00:01.000Z" },
+      { kind: "need_admitted", id: "n2", needKind: "knowledge", gap: "definition", stimulus: "user-message", questionChars: 42, longMessage: false, step: 2, ts: "2026-11-28T10:00:02.000Z" }
+    ]
+  });
+  assert.equal(m.needs.longMessage.admitted, 1);
+  assert.equal(m.needs.longMessage.userMessages, 2);
+  assert.equal(m.needs.longMessage.share, 0.5);
+  assert.equal(m.needs.longMessage.questionChars.p50, 101, "linear interpolation between 42 and 160");
+  assert.equal(m.needs.longMessage.questionChars.p95, 154.1);
+  assert.match(renderShadowMetricsMarkdown(m), /long user messages \(>800 chars\) among admissions: 1\/2/);
 });
 
 test("shadow metrics mark needs whose candidates never reached a decision", () => {

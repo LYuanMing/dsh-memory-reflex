@@ -548,3 +548,16 @@
 **证据**：`eval/results/workload-replay.json`（SHA256 a8d1c71f…1ee5）、`.md`；`test/unit/session-log.test.mjs` 3/3；docs/evidence/README.md §32。
 
 **限制**：无模型、无注入、无任务结果；检测器状态每会话重置；不模拟跨步重试；没有 human_review 标签。
+
+## D-042 记录长消息与问题长度，量化 160 字截断风险（2026-11-28）
+
+**背景**：D-041 的真实工作负载回放显示 45 条用户消息中 19 条是 delegated/subagent 任务 brief、5 条是长 human brief；`need.question` 对长消息只取前 160 字，而回放的 3 次注入有 2 次来自这种长 brief。没有标签判断其必要性，因此**不改检测行为**，但 14 天 shadow 需要能直接统计这一风险。
+
+**决定**：
+1. `need_admitted` 增 `questionChars`、`stimulusChars`、`longMessage`（仅 `user-message`，长度 >800；tool-result 为 null）。纯观测字段，不参与准入或选择。
+2. `computeShadowMetrics` 增 `needs.longMessage = {admitted,userMessages,share,questionChars:{p50,p95,n}}`；旧日志没有这些字段时计入 `admitted=0` 并在 Markdown 标明，不反推。
+3. 不在本决策中修改 160 字截断；是否改用问句抽取或长度门，等 human_review 标签或 shadow 数据显示注入质量受损后再裁决。
+
+**验证**：`test/unit/shadow-metrics.test.mjs` 新增长消息用例（1/2、p50 101、p95 154.1，线性插值）；`test/integration/app.test.mjs` 断言工具结果 `longMessage=null`、`questionChars>0`。标准套件 195 tests / 191 pass / 4 skipped；live 195/195。
+
+**边界**：桌面正在运行的应用加载的是修复前代码，重启前不会写这三个字段；旧窗口的 `longMessage=0` 是“未记录”不是“没有长消息”。

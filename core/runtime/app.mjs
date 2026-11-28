@@ -588,6 +588,9 @@ export class MemoryReflexApp {
     this.loggers.decisions.write("need_admitted", {
       id: need.id, needKind: need.kind, gap: need.gap?.type ?? null, blocking: Boolean(need.blocking),
       ruleId: need.ruleId ?? null, stimulus: stimulus.type, tool: stimulus.tool ?? null,
+      questionChars: String(need.question ?? "").length,
+      stimulusChars: typeof stimulus.text === "string" ? stimulus.text.length : null,
+      longMessage: stimulus.type === "user-message" ? String(stimulus.text ?? "").length > 800 : null,
       step: state.step, turn: state.turn
     });
   }

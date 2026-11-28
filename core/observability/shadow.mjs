@@ -126,6 +126,9 @@ export function computeShadowMetrics({
     }
   }
 
+  const userAdmissions = admissions.filter((a) => a.stimulus === "user-message");
+  const longMessageAdmissions = userAdmissions.filter((a) => a.longMessage === true).length;
+  const questionChars = userAdmissions.map((a) => Number(a.questionChars)).filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
   const toolAdmitted = byStimulus["tool-result"].admitted + byStimulus["tool-start"].admitted;
   const toolInjected = byStimulus["tool-result"].injected + byStimulus["tool-start"].injected;
 
@@ -137,7 +140,13 @@ export function computeShadowMetrics({
       byStimulus,
       byKind: needsByKind,
       byGap: needsByGap,
-      toolTriggered: { admitted: toolAdmitted, injected: toolInjected, recallRate: pct(toolInjected, toolAdmitted), neverAvailable: candidateInstrumented ? admissions.filter((a) => ["tool-result", "tool-start"].includes(a.stimulus) && availableAt.get(a.id) === undefined).length : null }
+      toolTriggered: { admitted: toolAdmitted, injected: toolInjected, recallRate: pct(toolInjected, toolAdmitted), neverAvailable: candidateInstrumented ? admissions.filter((a) => ["tool-result", "tool-start"].includes(a.stimulus) && availableAt.get(a.id) === undefined).length : null },
+      longMessage: {
+        admitted: longMessageAdmissions,
+        userMessages: userAdmissions.length,
+        share: pct(longMessageAdmissions, userAdmissions.length),
+        questionChars: { p50: quantile(questionChars, 0.5), p95: quantile(questionChars, 0.95), n: questionChars.length }
+      }
     },
     decisions: {
       preSteps: preSteps.length,
@@ -211,6 +220,7 @@ export function renderShadowMetricsMarkdown(m, { generatedAt = null } = {}) {
     ...rows,
     "",
     "- tool-triggered recall rate: " + (m.needs.toolTriggered.recallRate ?? "n/a") + " (" + m.needs.toolTriggered.injected + "/" + m.needs.toolTriggered.admitted + "), never-available " + (m.needs.toolTriggered.neverAvailable ?? "unknown"),
+    "- long user messages (>800 chars) among admissions: " + (m.needs.longMessage?.admitted ?? "n/a") + "/" + (m.needs.longMessage?.userMessages ?? "n/a") + " (share " + (m.needs.longMessage?.share ?? "n/a") + "; question chars p50/p95 " + (m.needs.longMessage?.questionChars?.p50 ?? "n/a") + "/" + (m.needs.longMessage?.questionChars?.p95 ?? "n/a") + ")",
     "- OTR (window " + m.onTime.windowSteps + " steps): " + (m.onTime.rate ?? "n/a") + " (injected " + m.onTime.injected + " of " + m.onTime.admitted + " admitted; never-available " + (m.onTime.neverAvailable ?? "unknown") + ")",
     "- candidate OTR (recall layer only): " + (m.onTime.candidateRate ?? "n/a") + (m.onTime.candidateAvailable === null ? " (candidates were not logged in this window)" : " (" + m.onTime.candidateAvailable + " of " + m.onTime.admitted + " admitted saw candidates within the window)"),
     "- answered by a decision (inject or coverage-backed abstain): " + (m.onTime.answeredRate ?? "n/a") + " (" + m.onTime.answered + "/" + m.onTime.admitted + ")",
