@@ -47,8 +47,13 @@ export function extractEntities(statement) {
   const out = new Set();
   const s = String(statement ?? "");
   for (const m of s.matchAll(/[A-Za-z][A-Za-z0-9_.-]{2,}/g)) out.add(m[0]);
-  for (const m of s.matchAll(/(?:[\u4e00-\u9fff]{2,8})(?=[：:，,。；;\s]|$)/g)) {
-    const t = m[0];
+  // Full-width questions marks are common in Chinese prompts; without them
+  // "什么是合成消息？" yields no entity and every candidate fails the focus gate.
+  for (const m of s.matchAll(/(?:[\u4e00-\u9fff]{2,8})(?=[：:，,。；;、？！?!\s]|$)/g)) {
+    // A greedy CJK run swallows the interrogative prefix ("什么是合成消息");
+    // strip it so the focus entity is the object the question is about.
+    const t = m[0].replace(/^(请|说明|请问|什么是|什么叫|什么|如何|怎么|怎样|为什么|哪些|哪个|哪种|多少|是否)+/, "");
+    if (t.length < 2) continue;
     if (!/^(这是|如果|因此|所以|但是|并且|以及|可以|需要|进行|通过|对于|其中|同时)$/.test(t)) out.add(t);
   }
   return [...out].slice(0, 20);

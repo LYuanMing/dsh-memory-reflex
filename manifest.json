@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "034b216c8b1e91604f807ab71f9d7d71397de90e5dbc991443a98c0efd03adaa",
-      "bytes": 51399
+      "sha256": "574e635df73f96472848e074255d5c9d77fcdb70be851fc25b8db572dc658fe0",
+      "bytes": 53778
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "2cdd7031e05837c5e778416f381aec0dbeb99abc233fa196ab69f08f6529cd08",
-      "bytes": 20858
+      "sha256": "6535ba0d8323751e46bc1d6981b509e7b240de3eb8af9caca766f99442f8373f",
+      "bytes": 21120
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "92138d137312611ab0db90ad2eb0d29d0bc0000d8b1b3783f0633dbfe0ed4337",
-      "bytes": 11863
+      "sha256": "de5e7b0cd6539a8f434b6b6509ac427b046b0fd1ff32c04b45b558279f7d6014",
+      "bytes": 12313
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -122,15 +122,15 @@
         "full": "docs/evidence/tests-full-20261128ar.txt",
         "live": "docs/evidence/tests-full-20261128ar.txt",
         "count": {
-          "tests": 173,
-          "pass": 173,
+          "tests": 174,
+          "pass": 174,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 173,
-            "pass": 169,
+            "tests": 174,
+            "pass": 170,
             "skipped": 4
           }
         },
@@ -569,7 +569,20 @@
         "status": "pass",
         "tests": "test/contract/official-compat.test.mjs",
         "pluginVersion": "0.5.42",
-        "level": "contract"
+        "level": "contract+live-coexistence",
+        "coexistence": {
+          "patch": "probe/coexist.patch.yml",
+          "stub": "probe/ov-stub.mjs",
+          "server": "local stub (production memory baseline untouched)",
+          "session": "session-94c2590f-8ec5-40c6-8b16-3ca5e2dd50a0",
+          "officialCapturePosts": 5,
+          "reflexInjectionSeq": 28,
+          "reflexInjectionTokens": 164,
+          "officialInjectionSeq": 13,
+          "capturedSyntheticMessages": 0,
+          "evidence": "docs/evidence/G03-coexistence.txt"
+        },
+        "note": "D-033: both plugins ran in one headless session; official capture posted 5 messages with neither its own seq13 block nor Reflex's seq28 block. Server was a stub, so ranking/capture quality is not measured"
       },
       "compactionRecovery": {
         "status": "pass",
@@ -858,6 +871,13 @@
         ],
         "log": "sync_budget_exhausted",
         "note": "D-030: the §4.4 cap is now enforced in code; a blocking need admitted by a tool error gets one bounded sync recall"
+      },
+      "entityExtraction": {
+        "status": "fixed",
+        "module": "core/facts/parser.mjs extractEntities",
+        "tests": "test/unit/parser.test.mjs",
+        "decision": "D-032",
+        "note": "full-width question marks and interrogative prefixes no longer produce missing or polluted focus entities"
       }
     },
     "capabilities": [
@@ -1001,6 +1021,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T13:16:06.086Z",
+  "updatedAt": "2026-11-28T13:30:13.700Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

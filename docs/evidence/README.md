@@ -245,4 +245,16 @@
 
 - 发现 `syncBackendCalls: 1` 只写在文档与 `limits.mjs`，代码从未强制；补 `BudgetController.reserveSync` 与 `sync_budget_exhausted` 日志（D-030）。
 - 新增 fallback：pre-step 若没有新 blocking need，但存在“工具错误 admitted、blocking、无候选、尚未同步试过”的 open need，则走一次有界同步召回，避免异步预取赶不上本次决策。
-- 测试基线：标准 `node --test test/` → `tests-full-20261128aq.txt` **173 tests / 169 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128ar.txt` **173 / 173 / 0 skipped**；live 单跑 `tests-live-20261128g.txt` 4/4。
+- 测试基线：标准 `node --test test/` → `tests-full-20261128aq.txt` **174 tests / 170 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128ar.txt` **174 / 174 / 0 skipped**；live 单跑 `tests-live-20261128g.txt` 4/4。
+
+## 26. 2026-11-28 增量：官方插件与 Reflex 真机共跑（G03）
+
+- 依据：m09221 要求“官方插件与 Reflex 真机共存测试，不能长期只靠 import 官方函数的契约测试”。
+- 做法：`probe/ov-stub.mjs` 起一个本地 OpenViking stub（记录每个请求与 body），`probe/coexist.patch.yml` 同时插入官方 `@openviking/dsh-memory-plugin@0.5.42`（endpoint 指向 stub、autoRecall/autoCapture=true）与 Reflex（active、同 stub、scope openviking、maxTopics=5）。两边都只打 stub，**生产记忆基线未被写入**。
+- 会话：`session-94c2590f-8ec5-40c6-8b16-3ca5e2dd50a0`，headless + mock LLM，prompt「什么是合成消息？」。
+- 官方侧请求：`/health`、`POST /api/v1/sessions`、`/api/v1/system/status`、`viking://user` 与 profile/preferences/entities/peers 的 `fs/ls`、两次 `content/read`、`/api/v1/skills`、**5 次 `/sessions/.../messages`**、`GET /sessions/...`、`commit`。
+- Reflex 侧：step1 `no_candidates` → step2 注入 1 条事实（F005，164 tokens，seq=28，`reflex-f26ba837-7e89-4dd7-a074-43a553494d1e`）→ step3 need 已满足弃权；账本 `injection_committed`。
+- surface：seq13 `plugin:openviking-memory`（官方 auto-recall 块）、seq28 `plugin:dsh-memory-reflex`（Reflex 块）、seq15 runtime-context、seq25/33 tool/result。
+- **关键观测**：官方 5 次 capture 的 body 只有真实 prompt、两次 assistant tool call、两条 tool result；既没有它自己的 seq13，也没有 Reflex 的 seq28；在 stub 日志里搜 `合成消息指的是` 与 `<memory-reflex` 均为 false。这就是 0.5.42 `isSyntheticUserMessage` 的运行时形态。
+- 期间修掉一个真实 bug（D-032）：`extractEntities` 不识别全角问号，且把“什么是”当作实体前缀，导致中文定义问句没有 focus entity、候选全被 `no_focus_entity` 拒；修复后 `什么是合成消息？` → `["合成消息"]`，同问句在 offline gate 上准入 F005。`test/unit/parser.test.mjs` 增 1 例。
+- 限制：stub 服务端不等于真实 OpenViking；一个会话、一个 prompt、mock LLM；未测真实排序/摄取去重/commit 语义。

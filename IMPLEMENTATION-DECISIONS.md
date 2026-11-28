@@ -411,3 +411,23 @@
 理由：0 分歧是合法结果，但“没人看过”不是证据；不能因为对照没找到分歧就自动放行。
 
 **当前状态**：`eval/review/coverage-comparison.json` = `pending-review`，coverage-quality 仍 block。0 分歧 ≠ 等价 ≠ 正确。
+
+## D-032 中文问句的实体抽取：全角问号与疑问前缀（2026-11-28）
+
+**问题**：`extractEntities` 的中文分支只在 `[：:，,。；;\s]` 或行尾前截取 2–8 个汉字。因此 `什么是合成消息？` 既不在 `？` 前命中，也会在命中时把“什么是”一起吞进实体。后果是中文定义类问句没有 focus entity，grounding 把每个候选都判成 `no_focus_entity`，正确弃权和“根本没找对实体”无法区分。
+
+**决定**：把全角问号/感叹号/顿号加入 lookahead，并在命中后剥离 `请/说明/请问/什么是/什么叫/什么/如何/怎么/怎样/为什么/哪些/哪个/哪种/多少/是否` 前缀；剥离后长度 <2 丢弃。
+
+**验证**：`extractEntities("什么是合成消息？")` → `["合成消息"]`；offline gate 在 5 条 stub 事实上准入 F005（此前全部 `no_focus_entity`）；真机 coexist 会话因此能注入。测试 `test/unit/parser.test.mjs` 新增 1 例。
+
+**边界**：这仍是词面/模式抽取，不是 NER；英文缩写与中文混合的长实体可能只截到前 8 字。它改善“中文问句有焦点实体”，不承诺实体识别准确率。
+
+## D-033 官方插件与 Reflex 真机共跑：stub 隔离（2026-11-28）
+
+**要求**（m09221）：不能长期只靠 import 官方函数的契约测试。
+
+**做法**：`probe/ov-stub.mjs` 提供本地 OpenViking 兼容端点并记录每个请求；`probe/coexist.patch.yml` 同时加载官方 0.5.42（`endpoint` 指向 stub、`autoRecall/autoCapture=true`）与 Reflex（active、同 stub）。两边都只打 stub，**生产记忆基线零写入**；这是刻意选择：真机共跑若指向生产，官方 `autoCapture` 会把探针文本写进 `plugin.dsh` 配置层允许的摄取队列，无法在不改生产的前提下撤回。
+
+**结果**：同一 headless 会话内官方完成 session 创建、5 次 capture、commit；Reflex step2 注入 seq=28；官方 capture 的 5 条消息不含自己的 seq13，也不含 Reflex 的 seq28（日志中搜 `<memory-reflex`/事实正文均 false）。契约测试与运行时观测一致。
+
+**边界**：服务端是 stub，因此本证据只证明“两个插件能同时运行且官方摄取会跳过合成消息”，不证明官方在真实 OpenViking 上的排序、去重、commit 语义；一个会话、一个 prompt、mock LLM。

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseTopicsDocument, inferGapKinds } from "../../core/facts/parser.mjs";
+import { parseTopicsDocument, inferGapKinds, extractEntities } from "../../core/facts/parser.mjs";
 
 const uri = "viking://user/admin/memories/topics/test-project/";
 const text = "# 测试话题\n\n- F001 [观察；用户报告，未独立核验] 尚未证实 urgent 能够改变排期优先级。\n  第二行补充。\n- F002 [已验证；配置] 固件 v1.4 需要串口 COM15。\n";
@@ -32,4 +32,10 @@ test("revision is stable for the same document and statement", () => {
 test("gap inference covers version/parameter/condition", () => {
   assert.ok(inferGapKinds("固件 v1.4 需要串口 COM15", []).includes("version"));
   assert.ok(inferGapKinds("仅当温度低于 10 度时适用", []).includes("condition"));
+});
+
+test("entities survive full-width question marks and drop interrogative prefixes", () => {
+  assert.deepEqual(extractEntities("什么是合成消息？"), ["合成消息"]);
+  assert.ok(extractEntities("如何配置 maxTopics？").includes("maxTopics"));
+  assert.ok(!extractEntities("为什么失败？").some((e) => e.startsWith("为什么")));
 });

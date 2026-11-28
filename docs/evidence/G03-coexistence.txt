@@ -1,0 +1,68 @@
+G03 real coexistence: official 0.5.42 + Reflex in one headless session
+=====================================================================
+
+Date          : 2026-11-28 (Asia/Shanghai 21:26)
+Session       : session-94c2590f-8ec5-40c6-8b16-3ca5e2dd50a0
+Screen        : headless profile, mock LLM (127.0.0.1:18086), prompt "什么是合成消息？"
+Patch         : probe/coexist.patch.yml
+Reflex config : mode=active, scope project=openviking, route=find, maxTopics=5
+Official      : file:///D:/OpenVikingData/_work/g03/node_modules/@openviking/dsh-memory-plugin/index.mjs
+                endpoint=http://127.0.0.1:18087 (stub), apiKey=stub-key,
+                autoRecall=true, autoCapture=true, recallLimit=5
+Isolation     : a local stub served BOTH plugins, so this run cannot write to the
+                production OpenViking instance. The stub logs every request and
+                returns one topic with five F-lines. This is a runtime coexistence
+                probe, not a production-memory quality measurement.
+
+Both plugins loaded and ran in the same agent session
+-----------------------------------------------------
+official requests observed (stub log):
+  GET  /health
+  POST /api/v1/sessions                              -> stub-session
+  GET  /api/v1/system/status
+  GET  /api/v1/fs/ls?uri=viking://user
+  GET  /api/v1/content/read?uri=.../profile.md
+  GET  /api/v1/fs/ls?uri=.../preferences (recursive)
+  GET  /api/v1/fs/ls?uri=.../entities    (recursive)
+  GET  /api/v1/fs/ls?uri=.../peers/.../preferences
+  GET  /api/v1/fs/ls?uri=.../peers/.../entities
+  GET  /api/v1/skills?node_limit=200
+  POST /api/v1/sessions/dsh-session-94c2590f.../messages   x5
+  GET  /api/v1/sessions/dsh-session-94c2590f...
+  POST /api/v1/sessions/dsh-session-94c2590f.../commit
+
+reflex decisions (audit _work/reflex-coexist3/decisions.jsonl):
+  step 1  abstain  no_candidates
+  step 2  inject   1 group, 1 fact (F005 native), 164 tokens, seq=28
+  step 3  abstain  gap_not_covered (need already satisfied)
+  injection-ledger.jsonl: injection_committed txn-6d184bb9-4480-4aa6-8ee1-0e0f21c36818
+  messageId reflex-f26ba837-7e89-4dd7-a074-43a553494d1e
+
+Session surface (decompressed zstd frames)
+------------------------------------------
+  seq 13  user/message  source.kind=plugin:openviking-memory   540 chars
+          <openviking-context ...> (official auto-recall of the stub topic)
+  seq 15  user/message  source.kind=runtime-context
+  seq 25  tool/result
+  seq 28  user/message  source.kind=plugin:dsh-memory-reflex   346 chars
+          <memory-reflex epoch="0"> ... F005 ... </memory-reflex>
+  seq 33  tool/result
+
+Official capture did NOT ingest either synthetic message
+--------------------------------------------------------
+The five capture POSTs carry exactly: the real user prompt, the assistant tool
+call, the tool result, a second assistant tool call, and a second tool result.
+Neither seq 13 (official's own block) nor seq 28 (Reflex's block) appears in any
+capture body; searching the stub log for "合成消息指的是" / "<memory-reflex"
+returns false. This is the runtime form of the 0.5.42 isSyntheticUserMessage rule
+already covered by test/contract/official-compat.test.mjs, now observed with both
+plugins live in one session.
+
+Honest limits
+-------------
+- The server is a stub; official plugin behavior against the real OpenViking
+  (ranking quality, capture dedup, commit semantics) is not measured here.
+- One session, one prompt, mock LLM. No claim about recall quality.
+- The stub was necessary to avoid writing probe content into the production
+  memory baseline; the production instance was never contacted by the official
+  plugin in this run.

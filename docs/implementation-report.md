@@ -28,6 +28,7 @@
 | 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/observability/shadow.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
 | Shadow 质量指标 | **已实现（真机首次）** | `core/observability/shadow.mjs`、`tools/shadow-metrics.mjs`、日志补 `need_admitted.stimulus/tool`、`tool_result_observed`、`async_recall_ready` | 按刺激源分组、注入 OTR 与 candidate OTR、延迟 p50/p95、租金估计、阶段分布；真机工具触发会话 candidate OTR 1/1、answered 1/1；`test/unit/shadow-metrics.test.mjs` 3；D-029 |
 | 覆盖三模式对照 | **已实现（待人工复核）** | `eval/compare-coverage.mjs` | 100 条真实 top5 候选池：inferred/strict 各 18 注入、0 分歧、0 检索错误；tier2 unavailable；输出 `eval/results/coverage-comparison-raw.json` 与门禁输入 `eval/review/coverage-comparison.json`（pending-review）；D-031 |
+| 官方插件共存 | **已实现（真机共跑，stub 服务端）** | `probe/coexist.patch.yml`、`probe/ov-stub.mjs`、`test/contract/official-compat.test.mjs` | 官方 0.5.42 与 Reflex 同一 headless 会话同时运行：官方 `/api/v1/sessions` + 5 次 capture + commit，Reflex 注入 seq=28；官方 capture 未包含任一方合成消息（`seq 13`、`seq 28`）。stub 隔离生产记忆；`docs/evidence/G03-coexistence.txt`；D-033 |
 | 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
 
 ## 核心链路
@@ -49,12 +50,12 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 173 tests, 173 pass, 0 skipped (live 4 included)
+$env:OPENVIKING_LIVE="1"; node --test test/     # 174 tests, 174 pass, 0 skipped (live 4 included)
 node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs
 ```
 
-证据：`docs/evidence/tests-full-20261128ar.txt`（含 live 173/173）、`docs/evidence/tests-full-20261128aq.txt`（标准 169 pass + 4 skipped）；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`。
+证据：`docs/evidence/tests-full-20261128ar.txt`（含 live 174/174）、`docs/evidence/tests-full-20261128aq.txt`（标准 170 pass + 4 skipped）；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`。
 
 ## 真机运行结果
 
