@@ -20,9 +20,9 @@ const good = {
   manifest: manifest(),
   documentHashes: { d: { sha256: "abc", bytes: 3 } },
   testSummary: { tests: 10, pass: 10, fail: 0, skipped: 0 },
-  humanReview: { reviewer: "evan", reviewed: 20, missing: [], invalid: [] },
+  humanReview: { labelSource: "human_review", reviewer: "evan", reviewed: 20, missing: [], malformed: [] },
   shadow: { observationDays: 14, decisions: 12 },
-  activeConfig: { coverageMode: "strict", tier2: false }
+  coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 40, disagreementsReviewed: 12 }
 };
 
 test("release passes only when every gate has evidence", () => {
@@ -31,16 +31,31 @@ test("release passes only when every gate has evidence", () => {
   assert.deepEqual(r.checks.filter((c) => !c.ok), []);
 });
 
-test("assistant self-review, short shadow window and inferred coverage block release", () => {
+test("external model review, short shadow window and unverified coverage quality block release", () => {
   const r = evaluateRelease({
     ...good,
-    humanReview: { reviewer: "assistant-self-review", reviewed: 20, missing: [], invalid: [] },
+    humanReview: { labelSource: "external_llm_review", reviewer: "external-llm-reviewer", reviewed: 20, missing: [], malformed: [] },
     shadow: { observationDays: 3, decisions: 4 },
-    activeConfig: { coverageMode: "inferred", tier2: false }
+    coverageComparison: null
   });
   assert.equal(r.ok, false);
   const blocked = r.checks.filter((c) => !c.ok).map((c) => c.id);
-  assert.deepEqual(blocked, ["shadow-window", "human-review", "coverage-mode"]);
+  assert.deepEqual(blocked, ["shadow-window", "human-review", "coverage-quality"]);
+});
+
+test("coverage quality needs reviewed human assessment of mode disagreements", () => {
+  const thin = evaluateRelease({
+    ...good,
+    coverageComparison: { status: "pending", labelSource: "human_review", reviewer: "evan", samples: 40, disagreementsReviewed: 2 }
+  });
+  assert.equal(thin.ok, false);
+  assert.ok(thin.checks.find((c) => c.id === "coverage-quality").detail.includes("disagreementsReviewed=2"));
+
+  const modelReviewed = evaluateRelease({
+    ...good,
+    coverageComparison: { ...good.coverageComparison, labelSource: "external_llm_review" }
+  });
+  assert.equal(modelReviewed.ok, false);
 });
 
 test("failed or skipped tests and incomplete capabilities block release", () => {
@@ -54,11 +69,13 @@ test("failed or skipped tests and incomplete capabilities block release", () => 
   assert.ok(r.checks.find((c) => c.id === "capabilities").detail.includes("1:partial"));
 });
 
-test("human review summary is read from the score output", () => {
+test("human review reader ignores external model scores", () => {
   const root = mkdtempSync(join(tmpdir(), "reflex-release-"));
   try {
     mkdirSync(join(root, "eval/results"), { recursive: true });
-    writeFileSync(join(root, "eval/results/review-answers.human.json"), JSON.stringify({ reviewer: "evan", reviewed: 20, missing: [], invalid: [] }));
+    writeFileSync(join(root, "eval/results/review-answers.external-llm.json"), JSON.stringify({ labelSource: "external_llm_review", reviewer: "external-llm-reviewer", reviewed: 20 }));
+    assert.equal(readHumanReview(root), null, "external model review must not satisfy the human gate");
+    writeFileSync(join(root, "eval/results/review-answers.review.json"), JSON.stringify({ labelSource: "human_review", reviewer: "evan", reviewed: 20 }));
     assert.equal(readHumanReview(root)?.reviewer, "evan");
   } finally {
     rmSync(root, { recursive: true, force: true });

@@ -69,7 +69,7 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 
 ```bash
 node --test test/                 # 160 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 164 tests（含 live 4）
+OPENVIKING_LIVE=1 node --test test/   # 166 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -96,9 +96,10 @@ node eval/diagnose-retrieval-equivalence.mjs  # 检查返回 topic 是否有等�
 EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
   EVAL_RESULT_NAME=selection-real-snapshot-strict node eval/run-selection.mjs
 
-# 20 条抽样复核：浏览器打开 eval/review/form.html，逐条判定并下载
-# 把下载文件放到 eval/review/answers.human.json；样本变化时才重跑 review-sample
-node eval/review-sample.mjs
+# 100 条复核包（8 维度；允许 uncertain / invalid_sample；不暴露机器期望标签）
+node eval/build-review-package.mjs
+# 浏览器打开 eval/review/form-v2.html（全量）或 form-v2-remaining.html（剩余待填）
+# 把下载文件放到 eval/review/answers.human.json，再评分
 node eval/score-review.mjs eval/review/answers.human.json
 ```
 
@@ -109,7 +110,7 @@ node tools/release-check.mjs
 node tools/shadow-window.mjs   # 从 shadow_decision 日志生成 eval/review/shadow-window.json
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`coverage-mode`（inferred，tier2=false）。`human-review` 已由 `eval/review/answers.human.json` 放行。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（没有任何 `human_review` 标签数据）、`coverage-quality`（覆盖判定质量未复核）。20 条 `external_llm_review` 不计入 human-review。
 
 Windows PowerShell：
 
@@ -156,11 +157,11 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 子 Agent 默认禁用（G08 真机已验证）；显式 `multiAgent.childMode=inherit` 时才继承，继承后的越权边界仍需按具体部署审核。
 - 20 条人工复核：注入样本仅 1/10 明确必要、7/10 不必要、2/10 不确定；弃权 10/10 合理；必要精确率 10%。这直接否定了旧机器标签的可信度，见 eval/review/answers.human.json。
 - 旧真实快照 100 任务（0.91/0.84）标签为机器生成，问题与事实语义不匹配；加入 grounding 后同一旧集降到 0.27/0.26，说明不能用旧标签调阈值。
-- 新 verified-anchored-v2：20 条人审 + 40 条 assistant 场景正例 + 40 条硬负例/控制，100/100 结构审计通过，选择 1.00/1.00；人审子集 20/20（1 注入）。40 条正例均有独立 scenario/nextDecision，正例通用模板 0 条；评估结果按 correct_injection / correct_abstention / selection_miss / retrieval_miss / false_injection / partial_selection 分类。但它们不是人审，`realTraceTasks=0`，1.00 不是语义金标准，也不是 Task Success。更关键的是，这个 1.00 是 **oracle 候选池**上的选择分数：真实 5-topic `find` 只把 41 个正例中的 17 个期望事实召回（retrieval recall 0.4146），端到端 expected-fact 0.70；14-topic 诊断上界 0.9024/0.88。grounding 修复后四个档位 precision 均为 1.00，主要损失在检索层（24/24 top5 miss 都是期望 topic 未进入前五）；5 现在是成本折中，不再是精度优先。另补了 5 条真实 runtime trace pilot（2 条 active 注入、1 条真实 pwsh 工具轨迹、2 条真实 active 弃权；其中 2 条带完整候选 id 可重放），当前选择器仅 TRACE-001 漂移，TRACE-005 在同一 57 候选池上注入同一事实；这是行为漂移记录，不是准确率。
-- strict 覆盖模式与 inferred 在 v2 同值；旧集上 strict 更低。默认 inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线但默认关闭且未做生产模型验证；active 放行前需补 100 条人审与真实轨迹。
+- 新 verified-anchored-v2：20 条 external_llm_review + 40 条 assistant 场景正例 + 40 条硬负例/控制，100/100 结构审计通过，选择 1.00/1.00；该 20 条子集 20/20（1 注入），但标签来自外部模型、非人审。40 条正例均有独立 scenario/nextDecision，正例通用模板 0 条；评估结果按 correct_injection / correct_abstention / selection_miss / retrieval_miss / false_injection / partial_selection 分类。但它们不是人审，`realTraceTasks=0`，1.00 不是语义金标准，也不是 Task Success。更关键的是，这个 1.00 是 **oracle 候选池**上的选择分数：真实 5-topic `find` 只把 41 个正例中的 17 个期望事实召回（retrieval recall 0.4146），端到端 expected-fact 0.70；14-topic 诊断上界 0.9024/0.88。grounding 修复后四个档位 precision 均为 1.00，主要损失在检索层（24/24 top5 miss 都是期望 topic 未进入前五）；5 现在是成本折中，不再是精度优先。另补了 5 条真实 runtime trace pilot（2 条 active 注入、1 条真实 pwsh 工具轨迹、2 条真实 active 弃权；其中 2 条带完整候选 id 可重放），当前选择器仅 TRACE-001 漂移，TRACE-005 在同一 57 候选池上注入同一事实；这是行为漂移记录，不是准确率。
+- strict 覆盖模式与 inferred 在 v2 同值；旧集上 strict 更低。默认 inferred 是兼容路径，不能据此宣称语义必要性。Tier2 已真实接线但默认关闭且未做生产模型验证；active 放行前需补 `human_review` 标签、覆盖判定质量复核与真实轨迹。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
 - 同一真实 top5 候选池上的 A–F/G/H 对照（§2.4）：E 只注入 17/100 个任务、18 条事实，task 级注入精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；H 与 E 相同（单 need、预算不紧）。这些是离线选择对照，不是 Task Success。
-- 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条全量人审与 2 周 Shadow 观察仍未完成。
+- 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条人工复核、覆盖三模式对照与 2 周 Shadow 观察仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 
 ## 安全

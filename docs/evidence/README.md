@@ -103,7 +103,7 @@
 ## 13. 2026-11-28 增量：质量自审与 strict 覆盖诊断
 
 - 全量：`tests-full-20261128n.txt`，**124 tests / 124 pass / 0 skipped / 0 fail**（含 live 2；该文件现被 `tests-full-20261128o.txt` 的 126 取代，保留为历史）。
-- 发布检查：`release-check.json` / `release-check.md`。该段为历史：当时 **BLOCKED**：shadow-window（0.18/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）；capabilities 19/19 已通过。工具 `tools/release-check.mjs`，单测 `test/unit/release.test.mjs` 4/4。human-review 已于 2026-11-28 放行，当前只剩 shadow-window / coverage-mode，见 §18。
+- 发布检查：`release-check.json` / `release-check.md`。该段为历史：当时 **BLOCKED**：shadow-window（0.18/14 天）、human-review（缺 `eval/review/answers.human.json`）、coverage-mode（inferred，tier2=false）；capabilities 19/19 已通过。工具 `tools/release-check.mjs`，单测 `test/unit/release.test.mjs` 4/4。该段的“human-review 放行”已被 D-027 撤销：那 20 条是外部模型复核，不是人审；当前 block 为 shadow-window / human-review / coverage-quality，见 §22。
 - 抽样复核：`eval/review/sample.json`（20 条：10 注入 / 10 弃权）、`eval/review/answers.self-review.json`（复核人 `assistant-self-review (not human)`）、`eval/results/review-answers.self-review.json` / `.md`。指标：注入事实必要率 20%（2/10）、不应注入率 80%、依赖完整率 n/a、弃权正确率 100%、与系统一致率 60%。工具：`eval/review-sample.mjs`、`eval/score-review.mjs`；单测 `test/unit/review.test.mjs` 4/4。
 - strict 覆盖诊断：`eval/results/selection-real-snapshot-strict.json` / `.md`。100 任务、20 干扰：decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、5,305 tokens、32 次注入（22 命中机器期望事实、10 选同 gap 其他事实）；对照默认 inferred 0.91/0.84/1.00/1.00/11,446。结论是机器标签高估语义必要性，不是 strict 回归；默认仍 `inferred`（见 D-019）。
 
@@ -139,9 +139,9 @@
 - 测试：`test/integration/app.test.mjs` 2 例（Tier2 准入规则门拒绝的事实；Tier2 否定阻断规则门接受的事实）。全量 `tests-full-20261128u.txt`：**136 tests / 136 pass / 0 skipped / 0 fail**（新增 1 个 review 结果路径单测、2 个 Tier2 预算单测、1 个复核表单转义单测）。
 - 状态：默认 `tier2.enabled=false`、`activeCandidate.tier2=false`；真实模型质量/延迟/成本未做生产验证，coverage-mode 仍 block。
 
-## 18. 2026-11-28 增量：20 条人审、Grounding 硬门与 v2 数据集
+## 18. 2026-11-28 增量：20 条复核（现记为 external_llm_review）、Grounding 硬门与 v2 数据集
 
-- 人审：`eval/review/answers.human.json`（reviewer=human-reviewer，20 条全按用户表格）；`node eval/score-review.mjs eval/review/answers.human.json` 输出 reviewed=20、missing=0、agreement=0.55、injected necessaryRate=0.125（1/8，unsure 不入分母）、wrongInjectionRate=0.9、abstainCorrectRate=1.0。结果 `eval/results/review-answers.human.json` / `.md`。发布检查 human-review 已放行。
+- 复核：当时记为“人审”的 20 条已按 D-027 改记为 `eval/review/answers.external-llm.json`（labelSource=external_llm_review，reviewer=external-llm-reviewer，保留原 `unsure` 用词与 `migratedFrom`）。这 20 条只回答过 v1 的 3 个维度，v2 的另外 5 个维度为 null，**无法用 v2 评分器重算**；原评分输出保留为 `eval/results/review-answers.external-llm.schema-v1.json` / `.md`（agreement 0.55、necessaryRate 0.125、wrongInjectionRate 0.9、abstainCorrectRate 1.0）。发布检查**不接受**该标签，human-review 仍为 block。
 - Grounding：`core/select/grounding.mjs` 在实体、scope、同子句属性/缺口上做硬门；Tier2 不能绕过 entity/scope；`answersGap` 不再是第二道硬门。`test/unit/grounding.test.mjs` 21、`test/unit/necessity.test.mjs` 8、`test/unit/detector.test.mjs` 6。
 - v2 数据集：`eval/snapshot-v2/`，100 任务 = 20 人审 + 40 curated 场景正例 + 20 硬负例 + 20 未知控制（41 正/59 负）；factsSha256 `ca11b2cde5b499dd75437522f7e4dc1abac8a75779e6f39ba02c05adefb2da2f`，tasksSha256 `3ab4805366516efbd354666ab4369ae7e7915c4953982595f5982187cdcd84ef`。每个 curated 正例有独立 scenario/nextDecision，正例通用模板 0 条，`realTraceTasks=0`；10 条 wrong-entity 硬负例使用 10 个不同实体。v2 结果按 correct_injection/correct_abstention/selection_miss/retrieval_miss/false_injection/partial_selection 分类。`tools/audit-dataset.mjs` 输出 `eval/results/dataset-audit-v2.json` / `.md`：0 failures，但只证明结构与锚定，不是语义金标准。
 - v2 选择：inferred 与 strict 均为 decision 1.00 / expected-fact 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens；human 子集 20/20（1 注入、19 弃权）。`eval/results/selection-v2-inferred.*`、`selection-v2-strict.*`。旧机器标签集加 grounding 为 decision 0.27 / expected-fact 0.26（`selection-v1-grounding.*`），证明旧关键词模板不能作为 Gold Standard。
@@ -203,3 +203,14 @@
 - 文件与 SHA256：`eval/results/arms-retrieval-top5.json` `641ce274b0dc5dd84abb1a24dda03d6b355caf05c6bbb181e9a18e31dfd2df88`；`.md` 同源。
 - 限制：tokens 是事实 statement 的估算之和，不含注入块框架，不能与 §20 的 group tokens 相加；B/C 是字面近似，不是官方 0.5.42 插件真机；100 条标签为 v2 机器/assistant 标签，不是人审或 Task Success；G/H 只改一个配置项，不是完整消融。
 - 复现：`$env:OPENVIKING_API_KEY=(Get-Content $HOME/.openviking/ovcli.conf | ConvertFrom-Json).api_key; $env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-arms.mjs`。
+
+## 22. 2026-11-28 增量：复核标签分级、100 条复核包与门禁改造
+
+- 依据：用户 m09221 要求（a）此前 20 条复核不得冒充人工标注，（b）复核必须允许 `uncertain` / `invalid_sample`、隐藏机器期望标签，（c）发布门禁检查覆盖判定质量，而不是检查模式名是否为 strict。
+- 标签分级（D-027）：新增 `eval/review-labels.mjs`，只承认四个值 —— `human_review` / `external_llm_review` / `assistant_curated` / `synthetic_control`。原 `answers.human.json` 迁移为 `answers.external-llm.json`（reviewer=external-llm-reviewer）；数据集标签映射为 20 external_llm_review + 60 assistant_curated + 20 synthetic_control，**human_review = 0**。发布检查只认 `labelSource==="human_review"` 且 reviewer 不含 assistant/self/external-llm/model。
+- 复核包 v2：`node eval/build-review-package.mjs` 生成 `eval/review/package-v2.json`（100 行 R-001..R-100）、`sample-v2.json`（给评分器的行）、`audit-v2.json`（含 expectedDecision/expectedFacts/datasetLabelSource/prior，**不进浏览器**）、`answers.template-v2.json`、`form-v2.html`（100 行）、`form-v2-remaining.html`（剩余 80 行）。八个维度：问题有效性、事实正确性、事实必要性、上下文新颖性、依赖完整性、决策效用、弃权正确性、标签可信度；每维可选 `uncertain` / `not_applicable`，另有整条 `invalid_sample`。
+- 评分 v2：`eval/review-score.mjs` 输出 schemaVersion 2，分离 injected / abstain 指标，统计 missing / malformed / invalidSamples 与 lowConfidenceShare；缺失与非法不进入分母，弃权行跳过 injectOnly 维度。
+- 门禁改造（D-028）：`tools/release-check.mjs` 的 `coverage-mode` 检查替换为 `coverage-quality` —— 读 `eval/review/coverage-comparison.json`，要求 `status="reviewed"`、`labelSource="human_review"`、reviewer 非模型、samples ≥ 30、disagreementsReviewed ≥ 10。当前占位文件为 `status="pending"`，故 block。coverageMode 仍是 `inferred`、tier2 仍是 `false`，没有为过门禁改配置。
+- 当前门禁：`{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`；shadow 0.18/14 天，human-review 无 human_review 数据，coverage-quality 未复核。
+- 测试：`tests-full-20261128ao.txt` **166 tests / 162 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128ap.txt` **166 / 166 / 0 skipped**。
+- 限制：复核包由 assistant 构造并使用机器标签；`form-v2.html` 只是采集工具，填完并评分前不产生任何新证据。三模式对照脚本尚未实现，`coverage-comparison.json` 只是占位。

@@ -9,7 +9,7 @@
     {
       "id": "tests",
       "ok": true,
-      "detail": "{\"tests\":164,\"pass\":164,\"fail\":0,\"skipped\":0}"
+      "detail": "{\"tests\":166,\"pass\":166,\"fail\":0,\"skipped\":0}"
     },
     {
       "id": "gates",
@@ -28,14 +28,14 @@
     },
     {
       "id": "human-review",
-      "ok": true,
-      "detail": "reviewer=human-reviewer reviewed=20"
+      "ok": false,
+      "detail": "no labelSource=human_review score found (external_llm_review does not count)"
     },
     {
-      "id": "coverage-mode",
+      "id": "coverage-quality",
       "ok": false,
-      "detail": "coverageMode=inferred tier2=false"
+      "detail": "status=pending labelSource=unknown samples=0 disagreementsReviewed=0 (requires reviewed human assessment of >=10 mode disagreements)"
     }
   ],
-  "generatedAt": "2026-11-28T08:43:34.136Z"
+  "generatedAt": "2026-11-28T12:44:38.250Z"
 }

@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "09de34ad52b4a7c164757c236a9558943f701603601cc0dfec462e8ac527144a",
-      "bytes": 43283
+      "sha256": "7661f853c4edc21b5d3d97ea1cb3838a17ae1921cddcbf0a4c65f721e48f9919",
+      "bytes": 46631
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "c45af7f6e8be8ad922a7f15d62247e1b7cd8a385f58b79fdfefab24daedeb772",
-      "bytes": 18187
+      "sha256": "0fe0feb7e595c9f234a55cccc17074906e4a1a2aa6e3148493c1827c33f8c212",
+      "bytes": 18956
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "d7beeeabdb12b57fa43de9c13dd05ec3e272257d23d5135b7a89bc85d68b75a4",
-      "bytes": 10641
+      "sha256": "28a4d5f88ee8e2dba68ee6136b8224e30d7895144110084ed2e719f6ae1f0b37",
+      "bytes": 10959
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "409b4dae3410ee6382d09d3d8aeba838beaa1c967c6802c90703e6ae40cd1829",
-      "bytes": 33578
+      "sha256": "97f71d91c3b1019ffebbfab58e83ea6fe847be8d6868a235141c2363a2215eec",
+      "bytes": 34527
     }
   },
   "acceptance": {
@@ -119,22 +119,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128an.txt",
-        "live": "docs/evidence/tests-full-20261128an.txt",
+        "full": "docs/evidence/tests-full-20261128ap.txt",
+        "live": "docs/evidence/tests-full-20261128ap.txt",
         "count": {
-          "tests": 164,
-          "pass": 164,
+          "tests": 166,
+          "pass": 166,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 164,
-            "pass": 160,
+            "tests": 166,
+            "pass": 162,
             "skipped": 4
           }
         },
-        "standard": "docs/evidence/tests-full-20261128am.txt"
+        "standard": "docs/evidence/tests-full-20261128ao.txt"
       },
       "childIsolation": {
         "status": "pass",
@@ -643,11 +643,20 @@
         ]
       },
       "humanReviewTooling": {
-        "form": "eval/review/form.html",
-        "generator": "eval/review-form.mjs",
+        "form": "eval/review/form-v2.html",
+        "formRemaining": "eval/review/form-v2-remaining.html",
+        "package": "eval/review/package-v2.json",
+        "audit": "eval/review/audit-v2.json",
+        "generator": "eval/build-review-package.mjs",
+        "scorer": "eval/review-score.mjs",
         "test": "test/unit/review-form.test.mjs",
-        "rows": 20,
-        "note": "form and scoring path verified; human answers now present in eval/review/answers.human.json"
+        "rows": 100,
+        "remaining": 80,
+        "dimensions": 8,
+        "allowsUncertain": true,
+        "allowsInvalidSample": true,
+        "hidesExpectedLabels": true,
+        "note": "100-row v2 review package; no human answers collected yet"
       },
       "selfReview": {
         "status": "assistant-only",
@@ -730,17 +739,19 @@
         "tests": "test/unit/release.test.mjs",
         "blocked": [
           "shadow-window",
-          "coverage-mode"
+          "human-review",
+          "coverage-quality"
         ],
-        "note": "human-review cleared 2026-11-28; expected block remains shadow-window and coverage-mode"
+        "note": "expected block: shadow window <14 days, no human_review labels, coverage quality unreviewed; coverageMode stays inferred by decision"
       },
       "humanReview": {
-        "status": "pass",
-        "reviewer": "human-reviewer",
+        "status": "blocked",
+        "labelSource": "external_llm_review",
+        "reviewer": "external-llm-reviewer",
         "reviewedAt": "2026-11-28T05:55:00.000Z",
-        "answers": "eval/review/answers.human.json",
-        "result": "eval/results/review-answers.human.json",
-        "resultMd": "eval/results/review-answers.human.md",
+        "answers": "eval/review/answers.external-llm.json",
+        "result": "eval/results/review-answers.external-llm.schema-v1.json",
+        "resultMd": "eval/results/review-answers.external-llm.schema-v1.md",
         "reviewed": 20,
         "agreement": 0.55,
         "necessaryRate": 0.125,
@@ -748,8 +759,23 @@
         "abstainCorrectRate": 1,
         "necessaryYes": 1,
         "necessaryNo": 7,
-        "necessaryUnsure": 2,
-        "note": "user 2026-11-28 review; 1/10 necessary, 7/10 unnecessary, 2/10 unsure; 10/10 abstain reasonable on visible material"
+        "necessaryUncertain": 2,
+        "humanReviewCount": 0,
+        "note": "D-027: the 20 rows were judged by an external model, not by a human; they answered only the v1 three dimensions and cannot be rescored under schema v2. Release gate requires labelSource=human_review."
+      },
+      "coverageQuality": {
+        "status": "blocked",
+        "file": "eval/review/coverage-comparison.json",
+        "status_": "pending",
+        "labelSource": null,
+        "samples": 0,
+        "disagreementsReviewed": 0,
+        "modes": [
+          "inferred",
+          "strict",
+          "tier2"
+        ],
+        "note": "D-028: gate checks verified coverage quality, not the mode name; placeholder is pending and must not be treated as reviewed"
       }
     },
     "capabilities": [
@@ -860,7 +886,7 @@
     "activeCandidate": {
       "coverageMode": "inferred",
       "tier2": false,
-      "note": "default; release check requires strict or tier2 before production active"
+      "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     }
   },
   "implementationConstraints": [
@@ -893,6 +919,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T08:43:32.703Z",
+  "updatedAt": "2026-11-28T12:44:30.603Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

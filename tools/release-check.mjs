@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 
@@ -14,11 +14,31 @@ export function parseTestSummary(text) {
   return { tests: get("tests"), pass: get("pass"), fail: get("fail"), skipped: get("skipped") };
 }
 
-export function readHumanReview(root) {
-  for (const rel of ["eval/results/review-answers.human.json", "eval/review/answers.human.json"]) {
-    try { return JSON.parse(readFileSync(resolve(root, rel), "utf8")); } catch { /* try next */ }
+const NON_HUMAN_REVIEWER = /assistant|self|external[-_ ]?llm|model/i;
+
+/** Read every scored review file. Only labelSource=human_review counts as human. */
+export function readReviewScores(root) {
+  const dir = resolve(root, "eval/results");
+  let names = [];
+  try { names = readdirSync(dir); } catch { return []; }
+  const out = [];
+  for (const name of names) {
+    if (!/^review-.*\.json$/.test(name)) continue;
+    try { out.push({ ...JSON.parse(readFileSync(resolve(dir, name), "utf8")), file: "eval/results/" + name }); } catch { /* skip broken */ }
   }
-  return null;
+  return out;
+}
+
+export function pickHumanReview(scores) {
+  return (scores ?? []).find((s) => s.labelSource === "human_review") ?? null;
+}
+
+export function readHumanReview(root) {
+  return pickHumanReview(readReviewScores(root));
+}
+
+export function readCoverageComparison(root) {
+  try { return JSON.parse(readFileSync(resolve(root, "eval/review/coverage-comparison.json"), "utf8")); } catch { return null; }
 }
 
 export function evaluateRelease({
@@ -27,7 +47,7 @@ export function evaluateRelease({
   testSummary = null,
   humanReview = null,
   shadow = null,
-  activeConfig = null
+  coverageComparison = null
 } = {}) {
   const checks = [];
   const add = (id, ok, detail) => checks.push({ id, ok: Boolean(ok), detail });
@@ -59,11 +79,20 @@ export function evaluateRelease({
 
   const reviewer = String(humanReview?.reviewer ?? "");
   const humanRows = Number(humanReview?.reviewed ?? 0);
-  const humanBad = !humanReview || /assistant|self/i.test(reviewer) || humanRows < 20 || (humanReview.missing?.length ?? 0) > 0 || (humanReview.invalid?.length ?? 0) > 0;
-  add("human-review", !humanBad, humanReview ? "reviewer=" + reviewer + " reviewed=" + humanRows : "missing eval/review/answers.human.json");
+  const notHuman = !humanReview || humanReview.labelSource !== "human_review" || NON_HUMAN_REVIEWER.test(reviewer);
+  const humanBad = notHuman || humanRows < 20 || (humanReview.missing?.length ?? 0) > 0 || (humanReview.malformed?.length ?? 0) > 0;
+  const humanDetail = !humanReview
+    ? "no labelSource=human_review score found (external_llm_review does not count)"
+    : "labelSource=" + String(humanReview.labelSource ?? "unknown") + " reviewer=" + reviewer + " reviewed=" + humanRows + " missing=" + (humanReview.missing?.length ?? 0) + " malformed=" + (humanReview.malformed?.length ?? 0);
+  add("human-review", !humanBad, humanDetail);
 
-  const coverage = activeConfig?.coverageMode === "strict" || activeConfig?.tier2 === true;
-  add("coverage-mode", coverage, "coverageMode=" + (activeConfig?.coverageMode ?? "unknown") + " tier2=" + Boolean(activeConfig?.tier2));
+  const cov = coverageComparison;
+  const covReviewer = String(cov?.reviewer ?? "");
+  const covOk = Boolean(cov) && cov.status === "reviewed" && cov.labelSource === "human_review" &&
+    !NON_HUMAN_REVIEWER.test(covReviewer) && Number(cov.samples ?? 0) >= 30 && Number(cov.disagreementsReviewed ?? 0) >= 10;
+  add("coverage-quality", covOk, cov
+    ? "status=" + String(cov.status) + " labelSource=" + String(cov.labelSource ?? "unknown") + " samples=" + Number(cov.samples ?? 0) + " disagreementsReviewed=" + Number(cov.disagreementsReviewed ?? 0) + " (requires reviewed human assessment of >=10 mode disagreements)"
+    : "missing eval/review/coverage-comparison.json");
 
   return { ok: checks.every((c) => c.ok), checks, generatedAt: new Date().toISOString() };
 }
@@ -93,10 +122,10 @@ export function main() {
   const testFile = resolve(root, manifest.acceptance?.evidence?.tests?.full ?? "docs/evidence/tests-full-20261128n.txt");
   const testSummary = parseTestSummary(readFileSync(testFile, "utf8"));
   const humanReview = readHumanReview(root);
+  const coverageComparison = readCoverageComparison(root);
   let shadow = null;
   try { shadow = JSON.parse(readFileSync(resolve(root, "eval/review/shadow-window.json"), "utf8")); } catch { shadow = manifest.acceptance?.evidence?.shadow ?? null; }
-  const activeConfig = manifest.acceptance?.activeCandidate ?? { coverageMode: "inferred", tier2: false };
-  const result = evaluateRelease({ manifest, documentHashes, testSummary, humanReview, shadow, activeConfig });
+  const result = evaluateRelease({ manifest, documentHashes, testSummary, humanReview, shadow, coverageComparison });
   writeFileSync(resolve(root, "docs/evidence/release-check.json"), JSON.stringify(result, null, 2) + "\n");
   writeFileSync(resolve(root, "docs/evidence/release-check.md"), renderReleaseMarkdown(result));
   console.log(JSON.stringify({ ok: result.ok, blocked: result.checks.filter((c) => !c.ok).map((c) => c.id) }));

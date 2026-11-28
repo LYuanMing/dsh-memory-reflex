@@ -220,7 +220,7 @@
 - 严格模式诊断：同一真实快照、20 干扰候选，`EVAL_COVERAGE_MODE=strict` 得 decision 0.52、expected-fact 0.42、precision 1.00、abstain 1.00、32 次注入（22 次命中机器期望事实、10 次选了同 gap 的其他事实）、5,305 tokens。说明机器标签把“同 gap 的事实”当正确答案，不能作为语义必要性金标准；严格模式不是“更好的分数”，而是暴露标签问题。例：R001 问“Agent 的操作步骤是什么？”，机器期望事实 `F4692b33dac` 正文是“用户指出缺口：现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒相关知识的机制”，不含操作步骤；strict 弃权比机器标签更合理。
 - 默认仍为 `inferred`，因为真机 topics 没有显式 `answersGap`，切到 strict 会使绝大多数会话弃权，需先有带覆盖标注的摄取格式或 Tier2 语义判定；这是发布前必须由用户裁决的产品选择，不由实现方擅自切换。
 - 单测：`test/unit/necessity.test.mjs` 新增 3 个 strict 用例；`test/unit/review.test.mjs` 4 个；全量 124 tests。
-- **状态**：strict mode implemented；默认模式与生产启用仍 blocked。2026-11-28 用户完成 20 条人审并否定旧覆盖口径；后续由 D-022 的 grounding 硬门与 verified-anchored-v2 取代“同 gap 即覆盖”的默认路径，coverage 裁决仍未完成。
+- **状态**：strict mode implemented；默认模式与生产启用仍 blocked。2026-11-28 由外部模型按用户原则完成 20 条复核（D-027，非人工）并否定旧覆盖口径；后续由 D-022 的 grounding 硬门与 verified-anchored-v2 取代“同 gap 即覆盖”的默认路径，coverage 裁决仍未完成。
 
 
 ## D-020 冻结轨迹回放：同输入比较 shadow 与 active 选择（2026-11-28）
@@ -231,7 +231,7 @@
 - 轨迹与命令：`test/fixtures/turns/basic.json`（3 步）；`node test/contract/replay.mjs test/fixtures/turns/basic.json`（支持目录/通配符）；结果写入 `docs/evidence/replay-basic.txt`。
 - 测试：`test/contract/replay.test.mjs` 2/2（shadow/active 每步一致 + 两次回放确定性）；全量 126 tests / 126 pass。
 - 限制：轨迹只含用户文本与检索事实，不含真实工具执行、压缩、多 Agent 与预算耗尽事件；这是选择级确定性，不是 Task Success，也不能替代 2 周 Shadow 观察与人审。
-- **状态**：implemented；发布门禁保留 `shadow-window` 与 `coverage-mode` 两项独立 block；`human-review` 已由 2026-11-28 人审放行。
+- **状态**：implemented；发布门禁保留 `shadow-window`、`human-review` 与 `coverage-quality` 三项独立 block（D-028）；不存在 `human_review` 标签数据。
 ## D-021 Tier2 语义判定的接线方式（2026-11-28）
 
 - 背景：`core/select/semantic.mjs` 早有 `SemanticAssessor` 契约测试，但选择流水线从未调用它；只把 `activeCandidate.tier2` 设为 true 就能过 coverage-mode，是假门禁。本轮把它接成真实前置评估。
@@ -248,18 +248,18 @@
 
 ## D-022 事实级 Grounding 硬门与 verified-anchored-v2 数据集（2026-11-28）
 
-- 触发：用户 2026-11-28 对 20 条真实快照样本的人审结论是 1/10 必要、7/10 不必要、2/10 不确定；典型错误是问 DSHarness 版本却注入 OpenViking DSH 插件 0.5.42。旧实现的 `answersGap` + 词面 gap 覆盖不足以判断“这条事实是否回答这个问题”。
+- 触发：2026-11-28 对 20 条真实快照样本的复核结论是 1/10 必要、7/10 不必要、2/10 不确定（由外部模型按用户给出的原则逐条判定，D-027；不是人工复核）；典型错误是问 DSHarness 版本却注入 OpenViking DSH 插件 0.5.42。旧实现的 `answersGap` + 词面 gap 覆盖不足以判断“这条事实是否回答这个问题”。
 - 裁决：
   1. `core/select/grounding.mjs` 成为比阈值更早的硬门：focus entity、scope、fact 中的 entity、同子句属性/缺口四项同时成立；parameter 必须有显式键绑定或属性词 + 数值/范围，version 必须有同子句版本字面量，step/failure/counterexample/definition 必须有对应结构，不能只看关键词。
   2. 前提纠正（如“不再按 MVP 版本限制功能范围”）是唯一显式例外，`method=premise_correction`；它用于纠正问题中的过时前提，不适用于普通属性错配。
   3. Tier2 只能覆盖属性/缺口规则，不能绕过 entity/scope；`answersGap` 是可选解析标注，不再是第二道硬门，grounding 成功即可以 0.8 进入价值排序。
   4. 即使 `answersGap` 精确命中，grounding 失败也必须拒绝；不能用一个标签绕过实体/属性硬门。
-- 数据集：`eval/build-verified-dataset.mjs` 生成 `eval/snapshot-v2`，100 任务 = 20 条人审（仅 REV-005 正例）+ 40 条 assistant 场景正例 + 10 条 wrong-entity + 10 条 wrong-attribute + 20 条 ZZZ 未知控制；41 正/59 负。`eval/curated-v2.json` 冻结每条 curated 的 `factId` 与 `sourceUri`；不能用 nativeId 建索引，因为不同 topic 的 F001/F010 会冲突（实际构建时 F010 topK 被另一条同名事实覆盖）。30 条 parameter 问句已从“配置项 X 的取值或限制是什么？”改为带 scenario/nextDecision 的决策问句；10 条非 parameter 正例也补了独立场景。tasksSha256 3ab4805366516efbd354666ab4369ae7e7915c4953982595f5982187cdcd84ef。
+- 数据集：`eval/build-verified-dataset.mjs` 生成 `eval/snapshot-v2`，100 任务 = 20 条 external_llm_review（仅 REV-005 正例）+ 40 条 assistant_curated 场景正例 + 10 条 wrong-entity + 10 条 wrong-attribute + 20 条 ZZZ 未知控制；41 正/59 负。`eval/curated-v2.json` 冻结每条 curated 的 `factId` 与 `sourceUri`；不能用 nativeId 建索引，因为不同 topic 的 F001/F010 会冲突（实际构建时 F010 topK 被另一条同名事实覆盖）。30 条 parameter 问句已从“配置项 X 的取值或限制是什么？”改为带 scenario/nextDecision 的决策问句；10 条非 parameter 正例也补了独立场景。tasksSha256 3ab4805366516efbd354666ab4369ae7e7915c4953982595f5982187cdcd84ef。
 - 审计：`tools/audit-dataset.mjs` 检查 question 含 entity、positive 的 fact 含 entity/answer span、所有 fact 引用存在、negative 有 abstain reason、near-miss 的 entity/attribute 与标签一致，并统计 scenarioBound/genericTemplateQuestions/realTraceTasks。100/100 通过：scenarioBound=40、正例通用模板=0、realTraceTasks=0；10 条 wrong-entity 使用 10 个不同实体，避免重复问句，但明确声明“机器可检结构/锚定，不是语义金标准”。
 - 结果：v2 inferred 与 strict 均 decision 1.00 / expected-fact 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens；outcome 41 correct_injection + 59 correct_abstention；human 子集 20/20（1 注入），curated 60/60，unknown 20/20。run-selection 现在区分 selection_miss/retrieval_miss/false_injection/partial_selection；旧机器标签集在 grounding 后降到 0.27/0.26，作为“旧标签不可用于调阈值”的负结果保留。
 - 限制：40 条 curated 是 assistant 构造，虽已场景化且正例通用模板为 0，但仍非人审；20 条硬负例与 20 条控制非人审；context 只有 taskSummary/nextDecision/knownFactIds，realTraceTasks=0，没有真实多轮工具执行轨迹。生产 Active 仍被 shadow-window 与 coverage-mode 阻塞。
 - 场景化回归修复：attributeTokens 不再在无显式属性短语时回退为 gap 类型；parameter 只接受实体/键绑定或属性词+数值；新增模态后缀清理（应设/应该/需要/必须/设为/取/设）。场景化后 v2 先降到 0.70（30 selection_miss），修复后回到 1.00；这是拆模板偏置，不是调阈值。
-- **状态**：implemented；grounding 默认开启；v2 已冻结；100 条全量人审、真实轨迹与 coverage 裁决仍 open。
+- **状态**：implemented；grounding 默认开启；v2 已冻结；100 条 `human_review` 复核、真实轨迹与 coverage 裁决仍 open。
 
 
 ## D-023 弃权审计记录候选 fact id（2026-11-28）
@@ -343,3 +343,27 @@
 - 证据：`eval/results/arms-retrieval-top5.json`（SHA256 `641ce274b0dc5dd84abb1a24dda03d6b355caf05c6bbb181e9a18e31dfd2df88`）、`.md`；`docs/evaluation-report.md` §2.4；`docs/evidence/README.md` §21；后续新增 arms metrics 回归 1 条；当前基线 164 tests / 160 pass / 4 skipped；含 live 164/164（`tests-full-20261128am.txt` / `an.txt`）。
 - 限制：B/C 是字面近似，不是官方 0.5.42 插件真机；100 条标签仍为 v2 机器/assistant 标签；tokens 是事实 statement 估算，不含注入块框架；G/H 只改一个配置项，不是完整消融；检索排序有轻微非确定性。
 - **状态**：implemented（诊断）；默认 `seedCap=1`、`lambdaToken=0.0002` 不变；生产 active 仍被 shadow-window 与 coverage-mode 阻塞。
+
+## D-027 复核标签分级：external_llm_review 不得冒充 human_review（2026-11-28）
+
+- 触发：用户 m09221 指出，此前称为"人审"的 20 条实际由模型执行，要求严格区分 human_review / external_llm_review / assistant_curated / synthetic_control；除非本人确认，不得写成人工标注。
+- 裁决：
+  1. 只承认四个标签值，定义在 `eval/review-labels.mjs`；`assertLabelSource` 拒绝其它值。
+  2. 原 `eval/review/answers.human.json` 迁移为 `eval/review/answers.external-llm.json`，reviewer 改为 `external-llm-reviewer`，保留 `migratedFrom` 与 `migrationNote`；原 v1 评分输出保留为 `eval/results/review-answers.external-llm.schema-v1.{json,md}`，明确标注"v1 三维度，v2 不可重算"。
+  3. 数据集标签映射：`human-review-2026-11-28` → external_llm_review（20），`assistant-curated-anchored-2026-11-28` → assistant_curated（60），`negative-control-2026-11-28` → synthetic_control（20）。当前 `human_review = 0`。
+  4. 发布检查只接受 `labelSource === "human_review"` 且 reviewer 不匹配 `/assistant|self|external[-_ ]?llm|model/i` 的评分结果；`external_llm_review` 仍可记录、可对比，但不能过门禁。
+- 证据：`eval/review-labels.mjs`、`eval/review/audit-v2.json`（labelSources 计数 0/20/60/20）、`test/unit/review-score.test.mjs`、`test/unit/release.test.mjs`。
+- 限制：标签分级只解决"谁做的复核"，不解决"复核是否覆盖全部 100 条"；20 条 external_llm_review 只回答了 v1 的 3 个维度，其余 5 个维度为 null，不能当 8 维数据使用。
+- **状态**：implemented；human_review 数据仍为 0 条。
+
+## D-028 发布门禁检查覆盖判定质量，而不是模式名（2026-11-28）
+
+- 触发：用户 m09221 明确"发布门禁应检查覆盖判定质量是否经过验证，而不是检查模式名是否为 strict"；旧门禁只读 `activeConfig.coverageMode === "strict" || tier2`，等于强迫改配置而不是证明质量。
+- 裁决：
+  1. 删除 `coverage-mode` 检查，替换为 `coverage-quality`；数据源 `eval/review/coverage-comparison.json`。
+  2. 通过条件：`status === "reviewed"`、`labelSource === "human_review"`、reviewer 非模型、`samples >= 30`、`disagreementsReviewed >= 10`。三模式（inferred/strict/tier2）中"决策不一致的样本"必须是被复核的那批。
+  3. `coverageMode` 保持 `inferred`、`tier2.enabled=false`；不为过门禁改配置。strict 与 tier2 作为并行实验组，由独立评估决定最终模式；inferred 若最好也可以成为正式生产模式。
+  4. 占位文件 `eval/review/coverage-comparison.json` 当前 `status="pending"`，因此门禁 block；它不假装已复核。
+- 证据：`tools/release-check.mjs`、`test/unit/release.test.mjs`、`docs/evidence/release-check.md`（`{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`）。
+- 限制：对照脚本尚未实现，占位文件没有样本；三模式对照需在 Shadow 中真实运行并人工复核不一致样本后才可能变绿。
+- **状态**：implemented；覆盖质量证据仍缺。

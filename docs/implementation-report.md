@@ -1,7 +1,7 @@
 # Implementation Report
 
 > 基线：`dsh-memory-reflex-dev-doc-v3.1.md`（SHA256 `c49dbee7…ca2e`）。状态以代码、测试与真机日志为准。
-> 本报告记录 2026-11-28 检查点：核心链路可运行；19 项能力机制全部实现；20 条人审已落地，grounding 硬门与 verified-anchored-v2 数据集已补；发布检查仍单独 block shadow-window 与 coverage-mode。
+> 本报告记录 2026-11-28 检查点：核心链路可运行；19 项能力机制全部实现；grounding 硬门与 verified-anchored-v2 数据集已补；20 条复核为 external_llm_review（非人审，D-027），100 条复核包待人工填写；发布检查仍单独 block shadow-window、human-review 与 coverage-quality（D-028）。
 
 ## 模块状态
 
@@ -14,7 +14,7 @@
 | 事实解析/抽取/验证 | **已实现** | `core/facts/{identity,parser,verify,extract}.mjs` | parser 4、verify 6、extract 2；真实 104 事实解析 |
 | 关联图 | **已实现（受控扩展）** | `core/graph/index.mjs`、`core/runtime/app.mjs` `expandGraphCandidates` | 解析依赖/版本/例外/矛盾、跨文档 nativeIndex；每需求 1 跳、最多 4 条新事实、只走允许边型；app 集成用例 |
 | 选择流水线（必要性硬门） | **已实现（默认 inferred；strict/Tier2 可选）** | `core/select/{necessity,grounding,dependency,applicability,conflict,value,pack,pipeline,semantic}.mjs`、`core/runtime/app.mjs#assessSemantics` | necessity 8、grounding 21、dependency 4、app 集成；K=0 → Abstain；entity+scope+同子句属性/缺口硬门，否定句与显式命名属性不能绕过，Tier2 不能绕过 entity/scope；strict 用同子句答案形状；诊断见 D-019/D-021/D-022/D-025 |
-| 数据集与审计 | **已实现（v2 锚定集）** | `eval/build-verified-dataset.mjs`、`eval/curated-v2.json`、`tools/audit-dataset.mjs` | 100 任务 = 20 人审 + 40 curated + 20 硬负例 + 20 控制；审计 0 failures；结果见 `eval/results/dataset-audit-v2.*`、`selection-v2-*` |
+| 数据集与审计 | **已实现（v2 锚定集）** | `eval/build-verified-dataset.mjs`、`eval/curated-v2.json`、`tools/audit-dataset.mjs` | 100 任务 = 20 external_llm_review + 40 curated + 20 硬负例 + 20 控制；审计 0 failures；结果见 `eval/results/dataset-audit-v2.*`、`selection-v2-*` |
 | 端到端检索评测 | **已实现（真实只读）** | `eval/run-retrieval-eval.mjs` | 100 条 v2 问题逐条真实 `find` + `read_content`；候选池不回填 expected fact；top3/5/8/14 对照见 `eval/results/selection-v2-retrieval-top*`；5-topic retrieval recall 0.4146、expected-fact 0.70、precision 1.00 |
 | 真实检索 A–F/G/H 消融 | **已实现（诊断）** | `eval/run-retrieval-arms.mjs` | 同一真实 top5 候选池；E 17 任务/18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59、15,551/43,083/3,254,571 token；F 去 K=0 门退化到 0.413/54；G seed4 expected 0.75、fact 精确率 0.5517、2,225 token；结果 `eval/results/arms-retrieval-top5.*` |
 | 预算与租金 | **已实现（基础）** | `core/budget/controller.mjs`、`core/config/limits.mjs` | budget 5、contract 1；硬上限与 §4.4 对齐 |
@@ -26,7 +26,7 @@
 | 多 Agent | **已实现** | `core/runtime/app.mjs` `childSessionInfo`、`multiAgent.childMode` | 子 Session 按 `origin:subagent`/`delegationDepth` 识别，默认 disabled；显式 inherit 才继承；真机 subagent 已验证（`G08-child-isolation.txt`） |
 | Shadow | **已实现（含冻结轨迹回放）** | app shadow 分支、`shadowInjections`、`core/runtime/replay.mjs`、`tools/shadow-window.mjs` | app 集成 + 真机 shadow：只写决策，无真实账本/注入；同一冻结轨迹分别回放 shadow 与 active，比较每步 `pre_step_decision`，3/3 一致；观察窗统计 4 次决策 / 0.18 天；`test/contract/replay.test.mjs` 2、`test/unit/shadow-window.test.mjs` 2 |
 | 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
-| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、人审文件、coverageMode；当前 2 项 block（shadow-window / coverage-mode），不代替人工裁决 |
+| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
 
 ## 核心链路
 
@@ -62,17 +62,17 @@ node tools/shadow-window.mjs
 
 ## 已知偏差与未完成项
 
-1. **人审只覆盖 20 条**：用户 2026-11-28 复核的 20 条已写入并按 1/10 必要、7/10 不必要、2/10 不确定评分；40 条 curated、20 条硬负例与 20 条未知控制仍非人审。机制算完整，但不能声称 100 条人审或生产验证。
+1. **没有 human_review 数据**：此前称为“人审”的 20 条实为外部模型复核（labelSource=external_llm_review，D-027），按 1/10 必要、7/10 不必要、2/10 不确定记录；40 条 curated、20 条硬负例与 20 条未知控制分别为 assistant 构造/合成控制。100 条复核包（8 维度）已生成待人工填写。机制算完整，但不能声称 100 条人审或生产验证。
 2. **持久化不覆盖 SIGKILL 时点重放**：persisted 后原子快照、同 session 新进程恢复已真机；崩溃时未提交事务的重放未做（U8 partial）。
 3. **A–F 的 B/C 是字面近似**：不是官方 0.5.42 插件整套 native baseline；D 臂无真实预算隔离；所有臂都不执行宿主任务，不是 Task Success。
 3a. **真实检索候选池上的 A–F 仍是离线选择对照**：B/C 是字面 top1/top3，不是官方 0.5.42 插件真机；E/F/G/H 不执行宿主任务；100 条标签仍为机器/assistant 标签，不是人审或 Task Success。结果只用于臂间相对比较，不能据此放行 Active。
 3b. **v2 的 1.00 是 oracle 候选池分数**：真实 `find` 在 5-topic 下只把 41 个正例中的 17 个期望事实带回候选池（retrieval recall 0.4146，端到端 expected-fact 0.70）；grounding 修复后四个档位 precision 均为 1.00，top14 的 expected-fact 0.88 但候选 824、tokens 4,453，传输成本高，不能直接作为默认。
-4. **Shadow 仍不满足发布门槛**：有隔离 shadow 会话与冻结轨迹回放，但无抽样人审、无 ≥2 周观察；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window 与 coverage-mode 判为 block；human-review 已于 2026-11-28 放行。
+4. **Shadow 仍不满足发布门槛**：有隔离 shadow 会话与冻结轨迹回放，但无 ≥2 周观察、无工具触发回忆的统计；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window、human-review 与 coverage-quality 判为 block。
 5. **U2 已闭合为负结果，U6/U8 仍 partial**：pre-step 只接受 UserMessage[]，developer 通道不可用；会话多 frame zstd 可解但完整重放未做；崩溃时点事务重放未做。
-6. **覆盖标签的语义质量仍不足**：用户人审仅 1/10 注入事实明确必要、7/10 不必要、2/10 不确定；grounding 修复后 human 子集 20/20 正确，但 40 条 curated 是 assistant 构造、不是人审，v2 的 1.00 不能当语义金标准；active 放行前必须补 100 条人审覆盖标签或 Tier2 质量证据。
+6. **覆盖标签的语义质量仍不足**：外部模型复核仅 1/10 注入事实明确必要、7/10 不必要、2/10 不确定；grounding 修复后该子集 20/20 与机器期望一致，但 40 条 curated 是 assistant 构造，v2 的 1.00 不能当语义金标准；active 放行前必须补 human_review 覆盖标签或 Tier2 质量证据。
 7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
 8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
-9. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）与 coverage-mode（inferred，tier2=false）两项；human-review 已放行；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
+9. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（未复核）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
 
 ## 构建与运行
 

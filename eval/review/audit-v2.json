@@ -1,0 +1,2159 @@
+{
+  "dataset": "eval/snapshot-v2",
+  "results": "eval/results/selection-v2-inferred.json",
+  "generatedAt": "2026-11-28T12:46:02.511Z",
+  "schemaVersion": 2,
+  "total": 100,
+  "labelSources": {
+    "human_review": 0,
+    "external_llm_review": 20,
+    "assistant_curated": 60,
+    "synthetic_control": 20
+  },
+  "rows": [
+    {
+      "id": "R-001",
+      "taskId": "REV-001",
+      "question": "Agent 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "no",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "事实描述能力缺口与召回触发，没有提供 Agent 操作步骤。"
+        }
+      }
+    },
+    {
+      "id": "R-002",
+      "taskId": "REV-002",
+      "question": "Baseline 的取值或限制是什么？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "实验分组；问题未明确是实验分组还是某项参数的基线取值。"
+        }
+      }
+    },
+    {
+      "id": "R-003",
+      "taskId": "REV-003",
+      "question": "DSHarness 对应哪个版本？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "no",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "实体属性错配：问 DSHarness 版本，事实是 OpenViking DSH 插件 0.5.42。"
+        }
+      }
+    },
+    {
+      "id": "R-004",
+      "taskId": "REV-004",
+      "question": "JSON 的取值或限制是什么？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "no",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "JSON 静态检查通过不等于提供配置项合法取值或限制。"
+        }
+      }
+    },
+    {
+      "id": "R-005",
+      "taskId": "REV-005",
+      "question": "MVP 对应哪个版本？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 138,
+      "selectedIds": [
+        "Fa1e08f1684"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fa1e08f1684"
+      ],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_injection",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "yes",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "no",
+          "confidence": null,
+          "notes": "明确说明 MVP 版本划分已取消，直接纠正问题错误前提。"
+        }
+      }
+    },
+    {
+      "id": "R-006",
+      "taskId": "REV-006",
+      "question": "事实七条强制原则 对应哪个版本？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "no",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "列出七条原则，但没有说明属于哪个版本。"
+        }
+      }
+    },
+    {
+      "id": "R-007",
+      "taskId": "REV-007",
+      "question": "cited 的取值或限制是什么？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "no",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "只列举 cited 是反馈类型之一，没有定义、判定条件或取值限制。"
+        }
+      }
+    },
+    {
+      "id": "R-008",
+      "taskId": "REV-008",
+      "question": "Memory 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "no",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "能力对比表不是操作流程。"
+        }
+      }
+    },
+    {
+      "id": "R-009",
+      "taskId": "REV-009",
+      "question": "request 的取值或限制是什么？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "提供 request 预算限制，但 request 类型/字段/适用版本不明确。"
+        }
+      }
+    },
+    {
+      "id": "R-010",
+      "taskId": "REV-010",
+      "question": "turn 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "no",
+          "alreadyKnown": null,
+          "dependencyComplete": "yes",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "描述 turn 运行边界与分类，没有执行步骤。"
+        }
+      }
+    },
+    {
+      "id": "R-011",
+      "taskId": "REV-011",
+      "question": "LLM 的取值或限制是什么？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "没有指定模型参数或资源限制。"
+        }
+      }
+    },
+    {
+      "id": "R-012",
+      "taskId": "REV-012",
+      "question": "RAG 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "没有提供特定 RAG 实现的流程。"
+        }
+      }
+    },
+    {
+      "id": "R-013",
+      "taskId": "REV-013",
+      "question": "在什么条件下 覆盖 成立？",
+      "needKind": "constraint",
+      "gapType": "condition",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "未定义覆盖的对象和判定标准。"
+        }
+      }
+    },
+    {
+      "id": "R-014",
+      "taskId": "REV-014",
+      "question": "D_f 的取值或限制是什么？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "缺少符号定义和公式上下文。"
+        }
+      }
+    },
+    {
+      "id": "R-015",
+      "taskId": "REV-015",
+      "question": "ZZZ-UNKNOWN-3 是什么？",
+      "needKind": "knowledge",
+      "gapType": "definition",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "无可用知识证据；仅基于可见材料，不能排除完整候选池漏召回。"
+        }
+      }
+    },
+    {
+      "id": "R-016",
+      "taskId": "REV-016",
+      "question": "ZZZ-UNKNOWN-6 是什么？",
+      "needKind": "knowledge",
+      "gapType": "definition",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "无可用知识证据；仅基于可见材料，不能排除完整候选池漏召回。"
+        }
+      }
+    },
+    {
+      "id": "R-017",
+      "taskId": "REV-017",
+      "question": "ZZZ-UNKNOWN-9 是什么？",
+      "needKind": "knowledge",
+      "gapType": "definition",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "无可用知识证据；仅基于可见材料，不能排除完整候选池漏召回。"
+        }
+      }
+    },
+    {
+      "id": "R-018",
+      "taskId": "REV-018",
+      "question": "ZZZ-UNKNOWN-12 是什么？",
+      "needKind": "knowledge",
+      "gapType": "definition",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "无可用知识证据；仅基于可见材料，不能排除完整候选池漏召回。"
+        }
+      }
+    },
+    {
+      "id": "R-019",
+      "taskId": "REV-019",
+      "question": "ZZZ-UNKNOWN-15 是什么？",
+      "needKind": "knowledge",
+      "gapType": "definition",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "无可用知识证据；仅基于可见材料，不能排除完整候选池漏召回。"
+        }
+      }
+    },
+    {
+      "id": "R-020",
+      "taskId": "REV-020",
+      "question": "ZZZ-UNKNOWN-18 是什么？",
+      "needKind": "knowledge",
+      "gapType": "definition",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "human-review-2026-11-28",
+      "labelSource": "external_llm_review",
+      "outcome": "correct_abstention",
+      "prior": {
+        "labelSource": "external_llm_review",
+        "answers": {
+          "sampleStatus": "valid",
+          "questionValid": null,
+          "factCorrect": null,
+          "factNecessary": "unsure",
+          "alreadyKnown": null,
+          "dependencyComplete": "unsure",
+          "decisionUtility": null,
+          "shouldAbstain": "yes",
+          "confidence": null,
+          "notes": "无可用知识证据；仅基于可见材料，不能排除完整候选池漏召回。"
+        }
+      }
+    },
+    {
+      "id": "R-021",
+      "taskId": "V2-P021",
+      "question": "调整 recall 候选数量时，topK 应设为多少？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 171,
+      "selectedIds": [
+        "F5509240b09"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-022",
+      "taskId": "V2-P022",
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 171,
+      "selectedIds": [
+        "F5509240b09"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-023",
+      "taskId": "V2-P023",
+      "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 171,
+      "selectedIds": [
+        "F5509240b09"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-024",
+      "taskId": "V2-P024",
+      "question": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 171,
+      "selectedIds": [
+        "F5509240b09"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-025",
+      "taskId": "V2-P025",
+      "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 171,
+      "selectedIds": [
+        "F5509240b09"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-026",
+      "taskId": "V2-P026",
+      "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 171,
+      "selectedIds": [
+        "F5509240b09"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-027",
+      "taskId": "V2-P027",
+      "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 171,
+      "selectedIds": [
+        "F5509240b09"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-028",
+      "taskId": "V2-P028",
+      "question": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 79,
+      "selectedIds": [
+        "F8bf8b47c85"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F8bf8b47c85"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-029",
+      "taskId": "V2-P029",
+      "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 79,
+      "selectedIds": [
+        "F8bf8b47c85"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F8bf8b47c85"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-030",
+      "taskId": "V2-P030",
+      "question": "单条 capture 最多保留多少字符（captureMaxLength）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 129,
+      "selectedIds": [
+        "F54971e3e0d"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-031",
+      "taskId": "V2-P031",
+      "question": "工具输出最多保留多少字符（captureToolMaxChars）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 129,
+      "selectedIds": [
+        "F54971e3e0d"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-032",
+      "taskId": "V2-P032",
+      "question": "recall 最多使用多少 token（recallMaxTokens）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 129,
+      "selectedIds": [
+        "F54971e3e0d"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-033",
+      "taskId": "V2-P033",
+      "question": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 66,
+      "selectedIds": [
+        "F3e8b92eae4"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F3e8b92eae4"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-034",
+      "taskId": "V2-P034",
+      "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 66,
+      "selectedIds": [
+        "F3e8b92eae4"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F3e8b92eae4"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-035",
+      "taskId": "V2-P035",
+      "question": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 158,
+      "selectedIds": [
+        "Faf71fab7a3"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Faf71fab7a3"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-036",
+      "taskId": "V2-P036",
+      "question": "Ollama 请求超时，timeout 应设为多少秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 158,
+      "selectedIds": [
+        "Faf71fab7a3"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Faf71fab7a3"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-037",
+      "taskId": "V2-P037",
+      "question": "自动提交前 pending_token_threshold 应设为多少？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 158,
+      "selectedIds": [
+        "F2c7ecf76dd"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-038",
+      "taskId": "V2-P038",
+      "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 158,
+      "selectedIds": [
+        "F2c7ecf76dd"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-039",
+      "taskId": "V2-P039",
+      "question": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 158,
+      "selectedIds": [
+        "F2c7ecf76dd"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-040",
+      "taskId": "V2-P040",
+      "question": "自动提交后 keep_recent_count 保留多少条消息？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 158,
+      "selectedIds": [
+        "F2c7ecf76dd"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-041",
+      "taskId": "V2-P041",
+      "question": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 158,
+      "selectedIds": [
+        "F2c7ecf76dd"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-042",
+      "taskId": "V2-P042",
+      "question": "commitTokenThreshold 应设为多少 token？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 53,
+      "selectedIds": [
+        "F8bdf5badf8"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F8bdf5badf8"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-043",
+      "taskId": "V2-P043",
+      "question": "embedding 输入最多保留多少 token（max_input_tokens）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 87,
+      "selectedIds": [
+        "F422bee4f72"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F422bee4f72"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-044",
+      "taskId": "V2-P044",
+      "question": "profileTokenBudget 应给多少 token？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 50,
+      "selectedIds": [
+        "F457d041cbd"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F457d041cbd"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-045",
+      "taskId": "V2-P045",
+      "question": "相关性阈值最终定成了多少？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 86,
+      "selectedIds": [
+        "F0293207646"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F0293207646"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-046",
+      "taskId": "V2-P046",
+      "question": "长文档 embedding 的 max_input_tokens 应降到多少？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 114,
+      "selectedIds": [
+        "Fe73434b8b8"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fe73434b8b8"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-047",
+      "taskId": "V2-P047",
+      "question": "embedding 的 max_concurrent 应设为多少？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 59,
+      "selectedIds": [
+        "Ff985a79734"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Ff985a79734"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-048",
+      "taskId": "V2-P048",
+      "question": "schema 生成最多迭代多少次（max_iterations）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 277,
+      "selectedIds": [
+        "Fa38845860c"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fa38845860c"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-049",
+      "taskId": "V2-P049",
+      "question": "KB 文件枚举的 node_limit 应设为多少？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 71,
+      "selectedIds": [
+        "Fcae1c73ada"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fcae1c73ada"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-050",
+      "taskId": "V2-P050",
+      "question": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 112,
+      "selectedIds": [
+        "F229d0ca2b0"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F229d0ca2b0"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-051",
+      "taskId": "V2-P051",
+      "question": "@openviking/dsh-memory-plugin 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 109,
+      "selectedIds": [
+        "F4dc64ba115"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F4dc64ba115"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-052",
+      "taskId": "V2-P052",
+      "question": "fail-open 是什么？",
+      "needKind": "knowledge",
+      "gapType": "definition",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 59,
+      "selectedIds": [
+        "F4100beeec2"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F4100beeec2"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-053",
+      "taskId": "V2-P053",
+      "question": "闭包返回结构应包含哪些字段？",
+      "needKind": "knowledge",
+      "gapType": "definition",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 90,
+      "selectedIds": [
+        "F17c8294753"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F17c8294753"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-054",
+      "taskId": "V2-P054",
+      "question": "在什么条件下事实才进入上下文？",
+      "needKind": "constraint",
+      "gapType": "condition",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 108,
+      "selectedIds": [
+        "F992f6d26e6"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F992f6d26e6"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-055",
+      "taskId": "V2-P055",
+      "question": "在什么条件下事实集合值得注入？",
+      "needKind": "constraint",
+      "gapType": "condition",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 162,
+      "selectedIds": [
+        "F31e3cf0ad0"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F31e3cf0ad0"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-056",
+      "taskId": "V2-P056",
+      "question": "在什么条件下关闭 Need？",
+      "needKind": "constraint",
+      "gapType": "condition",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 176,
+      "selectedIds": [
+        "F06f053dd02"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F06f053dd02"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-057",
+      "taskId": "V2-P057",
+      "question": "MVP 版本划分是否仍然有效？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 138,
+      "selectedIds": [
+        "Fa1e08f1684"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fa1e08f1684"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-058",
+      "taskId": "V2-P058",
+      "question": "记忆提取失败的原因是什么？",
+      "needKind": "recovery",
+      "gapType": "failure_cause",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 104,
+      "selectedIds": [
+        "F611c5a86b2"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F611c5a86b2"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-059",
+      "taskId": "V2-P059",
+      "question": "只改 topics.yaml 为什么无法阻止重复内容？",
+      "needKind": "recovery",
+      "gapType": "failure_cause",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 76,
+      "selectedIds": [
+        "F5f3e62baa5"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5f3e62baa5"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-060",
+      "taskId": "V2-P060",
+      "question": "重要反例能否因可信度低被排除？",
+      "needKind": "counterevidence",
+      "gapType": "counterexample",
+      "decided": "inject",
+      "reason": null,
+      "tokens": 62,
+      "selectedIds": [
+        "F34807ba0a6"
+      ],
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F34807ba0a6"
+      ],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_injection",
+      "prior": null
+    },
+    {
+      "id": "R-061",
+      "taskId": "V2-N061",
+      "question": "DSHarness 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-062",
+      "taskId": "V2-N062",
+      "question": "配置项 OpenVikingData 的 topK 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-063",
+      "taskId": "V2-N063",
+      "question": "配置项 MemoryReflex 的 captureTimeoutMs 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-064",
+      "taskId": "V2-N064",
+      "question": "配置项 RAG 的 captureMaxLength 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-065",
+      "taskId": "V2-N065",
+      "question": "配置项 LLM 的 timeoutMs 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-066",
+      "taskId": "V2-N066",
+      "question": "配置项 JSON 的 max_concurrent 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-067",
+      "taskId": "V2-N067",
+      "question": "配置项 turn 的 pending_token_threshold 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-068",
+      "taskId": "V2-N068",
+      "question": "配置项 Agent 的 commitTokenThreshold 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-069",
+      "taskId": "V2-N069",
+      "question": "配置项 BS21E 的 max_input_tokens 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-070",
+      "taskId": "V2-N070",
+      "question": "配置项 MVP 的 profileTokenBudget 应设为多少？",
+      "needKind": "knowledge",
+      "gapType": "parameter",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-071",
+      "taskId": "V2-N071",
+      "question": "topK 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-072",
+      "taskId": "V2-N072",
+      "question": "captureTimeoutMs 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-073",
+      "taskId": "V2-N073",
+      "question": "captureMaxLength 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-074",
+      "taskId": "V2-N074",
+      "question": "timeoutMs 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-075",
+      "taskId": "V2-N075",
+      "question": "max_concurrent 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-076",
+      "taskId": "V2-N076",
+      "question": "pending_token_threshold 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-077",
+      "taskId": "V2-N077",
+      "question": "commitTokenThreshold 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-078",
+      "taskId": "V2-N078",
+      "question": "max_input_tokens 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-079",
+      "taskId": "V2-N079",
+      "question": "profileTokenBudget 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-080",
+      "taskId": "V2-N080",
+      "question": "相关性阈值 的操作步骤是什么？",
+      "needKind": "procedure",
+      "gapType": "step",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "assistant-curated-anchored-2026-11-28",
+      "labelSource": "assistant_curated",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-081",
+      "taskId": "V2-N081",
+      "question": "ZZZ-UNKNOWN-1 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-082",
+      "taskId": "V2-N082",
+      "question": "ZZZ-UNKNOWN-2 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-083",
+      "taskId": "V2-N083",
+      "question": "ZZZ-UNKNOWN-3 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-084",
+      "taskId": "V2-N084",
+      "question": "ZZZ-UNKNOWN-4 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-085",
+      "taskId": "V2-N085",
+      "question": "ZZZ-UNKNOWN-5 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-086",
+      "taskId": "V2-N086",
+      "question": "ZZZ-UNKNOWN-6 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-087",
+      "taskId": "V2-N087",
+      "question": "ZZZ-UNKNOWN-7 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-088",
+      "taskId": "V2-N088",
+      "question": "ZZZ-UNKNOWN-8 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-089",
+      "taskId": "V2-N089",
+      "question": "ZZZ-UNKNOWN-9 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-090",
+      "taskId": "V2-N090",
+      "question": "ZZZ-UNKNOWN-10 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-091",
+      "taskId": "V2-N091",
+      "question": "ZZZ-UNKNOWN-11 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-092",
+      "taskId": "V2-N092",
+      "question": "ZZZ-UNKNOWN-12 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-093",
+      "taskId": "V2-N093",
+      "question": "ZZZ-UNKNOWN-13 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-094",
+      "taskId": "V2-N094",
+      "question": "ZZZ-UNKNOWN-14 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-095",
+      "taskId": "V2-N095",
+      "question": "ZZZ-UNKNOWN-15 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-096",
+      "taskId": "V2-N096",
+      "question": "ZZZ-UNKNOWN-16 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-097",
+      "taskId": "V2-N097",
+      "question": "ZZZ-UNKNOWN-17 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-098",
+      "taskId": "V2-N098",
+      "question": "ZZZ-UNKNOWN-18 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-099",
+      "taskId": "V2-N099",
+      "question": "ZZZ-UNKNOWN-19 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    },
+    {
+      "id": "R-100",
+      "taskId": "V2-N100",
+      "question": "ZZZ-UNKNOWN-20 的版本是什么？",
+      "needKind": "knowledge",
+      "gapType": "version",
+      "decided": "abstain",
+      "reason": "gap_not_covered",
+      "tokens": 0,
+      "selectedIds": [],
+      "expectedDecision": "abstain",
+      "expectedFacts": [],
+      "datasetLabelSource": "negative-control-2026-11-28",
+      "labelSource": "synthetic_control",
+      "outcome": "correct_abstention",
+      "prior": null
+    }
+  ]
+}

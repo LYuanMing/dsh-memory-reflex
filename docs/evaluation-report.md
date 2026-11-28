@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条人审集 + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照。Task Success 与人审轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -210,9 +210,9 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 ## 6. 人审、数据集修复与严格覆盖诊断
 
-### 6.1 20 条人工复核（用户 2026-11-28）
+### 6.1 20 条外部模型复核（2026-11-28，labelSource=external_llm_review）
 
-用户按 Memory Reflex 原则逐条复核了 20 条真实快照样本：只注入能直接填补当前知识缺口、支撑下一步推理的事实；命中关键词或属于相关话题不算必要。
+20 条真实快照样本按 Memory Reflex 原则逐条判定：只注入能直接填补当前知识缺口、支撑下一步推理的事实；命中关键词或属于相关话题不算必要。判定原则来自用户，执行者是外部模型，**不是本人逐条人工复核**（用户 m09221 要求按此口径记账，D-027）。
 
 | 指标 | 值 |
 |---|---|
@@ -227,9 +227,9 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 | wrongInjectionRate | 0.9 |
 | abstainCorrectRate | 1.0 |
 
-文件：eval/review/answers.human.json、eval/results/review-answers.human.json / .md。release-check 的 human-review 项已放行；剩余 block 为 shadow-window 与 coverage-mode。
+文件：eval/review/answers.external-llm.json（仅 v1 三维度，其余为 null）、eval/results/review-answers.external-llm.schema-v1.json / .md（v1 评分器输出，v2 下不可重算）。release-check 的 human-review 项**不接受**该结果，仍为 block；100 条复核包（8 维度、允许 uncertain/invalid_sample、隐藏机器期望标签）已生成在 eval/review/form-v2*.html，人工填写尚未发生。
 
-人审指出两个核心问题：REV-003 问 DSHarness 版本，却注入 OpenViking DSH 插件 0.5.42，说明选择器仍停留在实体相关性匹配；机器问句由“关键词 + 通用模板”生成，问句与期望事实语义不匹配，不能作为 Gold Standard，也不能用来调阈值。
+这批复核指出两个核心问题：REV-003 问 DSHarness 版本，却注入 OpenViking DSH 插件 0.5.42，说明选择器仍停留在实体相关性匹配；机器问句由“关键词 + 通用模板”生成，问句与期望事实语义不匹配，不能作为 Gold Standard，也不能用来调阈值。
 
 ### 6.2 Grounding 硬门（实现修复）
 
@@ -279,9 +279,9 @@ Tier-2 只能覆盖属性/缺口规则，不能绕过 entity/scope。answersGap 
 | 平均候选数 | 5.74 | 5.74 |
 | failures | 0 | 0 |
 
-按来源：human-review 20/20（1 注入、19 弃权）；curated 60/60（40 注入）；unknown controls 20/20。人审子集从旧实现的 9 次错误注入变为 9 次正确弃权，REV-005 保留注入，这是本轮最直接的回归证据。
+按来源：external_llm_review 20/20（1 注入、19 弃权）；curated 60/60（40 注入）；unknown controls 20/20。该子集从旧实现的 9 次错误注入变为 9 次正确弃权，REV-005 保留注入，这是本轮最直接的回归证据——但它衡量的是与**外部模型标签**的一致率，不是语义金标准。
 
-失败分类：run-selection 现在为每条任务输出 outcome，而不是只给一个失败总数：correct_injection（41）、correct_abstention（59）、selection_miss（候选池有期望事实但未选中）、retrieval_miss（期望事实不在候选池）、false_injection（负例被注入）、partial_selection（注入了部分但不满足期望集）。v2 没有失败，因此 outcome 只有前两类；旧机器标签集加 grounding 后的失败全部是 selection_miss。自动分类不能识别“标签本身错误”，那只能靠人审；20 条人审已直接暴露旧机器标签的问题。
+失败分类：run-selection 现在为每条任务输出 outcome，而不是只给一个失败总数：correct_injection（41）、correct_abstention（59）、selection_miss（候选池有期望事实但未选中）、retrieval_miss（期望事实不在候选池）、false_injection（负例被注入）、partial_selection（注入了部分但不满足期望集）。v2 没有失败，因此 outcome 只有前两类；旧机器标签集加 grounding 后的失败全部是 selection_miss。自动分类不能识别“标签本身错误”，那只能靠独立复核；20 条外部模型复核已暴露旧机器标签的问题，但同一批复核本身也未经人工确认。
 
 **限制（必须与数字同读）**：40 条 curated 正例由 assistant 构造，问句虽已场景化且每条有独立 nextDecision，但仍不是独立人审；20 条硬负例与 20 条未知控制也没有人审；context 只有 taskSummary/nextDecision/knownFactIds，**v2 的 realTraceTasks=0**；另见 §2.2 的 5 条真实 runtime trace pilot（1 条真实 pwsh 工具轨迹、1 条真实 active 弃权），但仍没有多轮、人审轨迹。因此 1.00 只说明在该锚定集上“实体+属性+缺口”硬门与标签一致，不是语义必要性金标准，不是 Task Success，不能据此放行生产 Active。更关键的是，这 100 条的候选池仍是 oracle 候选池；§2.3 的真实检索端到端结果（5-topic 下 retrieval recall 0.4146、expected-fact 0.70）说明本节的 1.00 不能替代端到端数字。
 
@@ -295,18 +295,18 @@ strict 要求在子句内同时出现 need 实体与答案形状。v2 上 strict
 
 ### 6.6 assistant 自审（不是人审）
 
-旧 20 条抽样自审：注入必要率 20%（2/10）、不应注入率 80%、弃权正确率 100%、与系统一致率 60%。文件 eval/review/answers.self-review.json 与 eval/results/review-answers.self-review.json。自审随后被用户人审推翻/细化：用户判定 1/10 必要，说明 assistant 自审仍偏宽，不能替代人审。
+旧 20 条抽样自审：注入必要率 20%（2/10）、不应注入率 80%、弃权正确率 100%、与系统一致率 60%。文件 eval/review/answers.self-review.json 与 eval/results/review-answers.self-review.json。自审随后被外部模型复核推翻/细化：外部模型判定 1/10 必要，说明 assistant 自审仍偏宽；外部模型复核同样不能替代人审。
 
 ## 7. 未完成
 
 | 项 | 状态 | 原因 |
 |---|---|---|
-| 100 条全量人审 | partial | 20 条已人审；40 条 curated、20 硬负例、20 控制仍为 assistant 构造 |
+| 100 条全量人工复核 | block | 0 条 human_review；20 条为 external_llm_review，40 条 curated、20 硬负例、20 控制为 assistant 构造/合成控制；复核包 v2 已生成待填 |
 | 真实 Agent 执行轨迹 / 已知知识 / 下一步决策标注 | pending | 当前 context 只有 taskSummary、nextDecision、knownFactIds；没有带工具结果与真实 turn 的轨迹 |
 | Task Success / Steps / Wrong-path | pending | 离线选择器不执行宿主任务 |
 | A–F 真机对照 | partial | 已有真实检索候选池上的 A–F/G/H 对照（§2.4），但 B/C 仍是字面近似；G03 已有官方 0.5.42 契约测试，未跑官方插件整套 native baseline |
 | 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本 |
-| Shadow 质量评估 | partial | 有真机 shadow 轨迹与离线回放，但无人审抽样、无 ≥2 周观察 |
+| Shadow 质量评估 | partial | 有真机 shadow 轨迹与离线回放，但无 ≥2 周观察、无工具触发回忆的指标统计 |
 | 受控 Active | probe-only | G01–G10 均有通过证据；真机 active 仅在隔离 scope + mock LLM 下运行，生产 active 仍需发布检查 |
 
 
@@ -319,7 +319,7 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 ## 9. 判定
 
 - 0.99 只证明合成集上的选择行为；0.91/0.84 是旧机器标签集上的结果，0.27/0.26 是加入 grounding 后对同一旧集的结果，说明旧标签不可作为 Gold Standard。
-- v2 的 1.00 是 20 条人审 + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人审，也不是 Task Success；human-review 子集 20/20 是当前最可信的回归证据。§2.2 另有 5 条真实 runtime trace pilot，也不能替代人审。grounding 修复后，真实 5-topic 端到端 precision 从 0.9474 升到 1.00，但 recall 仍只有 0.4146，损失在检索层。
+- v2 的 1.00 是 20 条 external_llm_review + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人工复核，也不是 Task Success；该 20 条子集 20/20 是当前最可信的**回归**证据，但不是人审结论。§2.2 另有 5 条真实 runtime trace pilot，也不能替代人审。grounding 修复后，真实 5-topic 端到端 precision 从 0.9474 升到 1.00，但 recall 仍只有 0.4146，损失在检索层。
 - 真实检索候选池上的对照把“注入克制”变成可比较数字：E 注入 17/100 个任务、18 条事实，task 级精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；默认 seedCap=1 的取舍有数据支持，但不是全局最优证明。
-- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）与 coverage-mode（inferred）阻塞；不得把 v2 的 1.00 写进上线放行结论。
-- 下一步：把 40 条 curated 与 20 条硬负例交人审，补真实执行轨迹与 known/next-decision 标注，再决定 strict/Tier2；之后才是官方插件整套 native baseline 与 Shadow 人审。
+- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（未复核）阻塞；不得把 v2 的 1.00 写进上线放行结论。
+- 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。
