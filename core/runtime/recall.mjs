@@ -54,7 +54,7 @@ export class RecallScheduler {
         });
         const result = await Promise.race([
           this.router.recall({
-            query: buildQuery(need),
+            query: buildQuery(need, { decisionFrame: state.decisionFrame }),
             sessionId: state.sessionId,
             needId: need.id,
             sync: false,

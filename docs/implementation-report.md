@@ -7,13 +7,15 @@
 
 | 模块组 | 状态 | 实现位置 | 测试/证据 |
 |---|---|---|---|
-| 运行时装配与事件 | **已实现** | `index.mjs`、`core/runtime/app.mjs` | 8 事件探针 `G01-G02-events.jsonl`；app 集成 36 用例 |
+| 运行时装配与事件 | **已实现** | `index.mjs`、`core/runtime/app.mjs` | 8 事件探针 `G01-G02-events.jsonl`；app 集成 37 用例 |
 | 感知与刺激检测 | **已实现** | `core/need/detector.mjs`、`core/need/model.mjs`、`core/need/task-frame.mjs`、`core/need/signals.mjs` | `detector.test.mjs`、`task-frame.test.mjs` 4、`signals.test.mjs` 3；R5/R4/R11/R13/R9 事件→Need 集成用例 |
 | 认知状态与 Need | **已实现** | `core/need/context.mjs`、`core/need/detector.mjs`、`core/need/model.mjs`、`core/need/query.mjs` | 12 字段 CognitiveContext 投影、每步审计、快照恢复；五类 Need、去抖、maxOpen、R1–R12；`context.test.mjs` 4 |
 | 检索适配器 A/B/C/D | **已实现（C 需显式授权）** | `core/retrieval/client.mjs`、`router.mjs` | live 4/4；项目限定 find+read；`retrieval.route='global'` + `allowGlobalOverfetch=true` 才走 C，且与 `isolation.strict` 冲突时 ConfigError；默认 D 弃权 |
 | 事实解析/抽取/验证 | **已实现** | `core/facts/{identity,parser,verify,extract}.mjs` | parser 4、verify 6、extract 2；真实 104 事实解析 |
 | 关联图 | **已实现（受控扩展）** | `core/graph/index.mjs`、`core/runtime/app.mjs` `expandGraphCandidates` | 解析依赖/版本/例外/矛盾、跨文档 nativeIndex；每需求 1 跳、最多 4 条新事实、只走允许边型；app 集成用例 |
 | 选择流水线（必要性硬门） | **已实现（默认 inferred；strict/Tier2 可选）** | `core/select/{necessity,grounding,dependency,applicability,conflict,value,pack,pipeline,semantic}.mjs`、`core/runtime/app.mjs#assessSemantics` | necessity 8、grounding 21、dependency 4、app 集成；K=0 → Abstain；entity+scope+同子句属性/缺口硬门，否定句与显式命名属性不能绕过，Tier2 不能绕过 entity/scope；strict 用同子句答案形状；诊断见 D-019/D-021/D-022/D-025 |
+| DecisionFrame | **已实现（参与算法）** | `core/need/decision-frame.mjs`、`core/need/detector.mjs`、`core/select/value.mjs`、`core/select/pipeline.mjs` | 目标/观察/pendingDecision/已知/缺失/实体/状态；参与 Need 的 decisionId、查询、排序 decision 分量、knownKnowledge、价值 15%；无 frame 时退化为旧行为；`decision-frame.test.mjs` 3、`value.test.mjs` 2、app 集成用例 |
+| 事实级排序 | **已实现（规则分）** | `core/retrieval/rank.mjs`、`core/runtime/app.mjs` | 实体/属性/gap/词面/决策/证据/版本/条件 + related-gap + grounded；每 topic 先排序再取 60，全局排序后截 64；依赖闭包越种子补全；`rank.test.mjs` 5；D-055 |
 | 数据集与审计 | **已实现（v2 锚定集）** | `eval/build-verified-dataset.mjs`、`eval/curated-v2.json`、`tools/audit-dataset.mjs` | 100 任务 = 20 external_llm_review + 40 curated + 20 硬负例 + 20 控制；审计 0 failures；结果见 `eval/results/dataset-audit-v2.*`、`selection-v2-*` |
 | 端到端检索评测 | **已实现（真实只读）** | `eval/run-retrieval-eval.mjs` | 100 条 v2 问题逐条真实 `find` + `read_content`；候选池不回填 expected fact；top3/5/8/14 对照见 `eval/results/selection-v2-retrieval-top*`；5-topic retrieval recall 0.4146、expected-fact 0.70、precision 1.00 |
 | 真实检索 A–F/G/H 消融 | **已实现（诊断）** | `eval/run-retrieval-arms.mjs` | 同一真实 top5 候选池；E 17 任务/18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59、15,551/43,083/3,254,571 token；F 去 K=0 门退化到 0.413/54；G seed4 expected 0.75、fact 精确率 0.5517、2,225 token；结果 `eval/results/arms-retrieval-top5.*` |
@@ -83,7 +85,8 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
 9. **m11422 修复后的质量仍未标注**：修复前后同条件回放只证明 need 数从 56 降到 29、注入从 0 到 1、重复 rule+question 从 35 降到 8；必要性、漏召回、重复检索率、OTR、Task Success 仍需 59 行人工标注与 shadow 调度日志。Tier2 的 0.90 coverage 是 20 条隔离实验，不是 gold；本地模型 p95 6.1s 超生产 1.5s cap，不能直接启用。
 10. **回放不是时间正确的历史验证**：它用当前记忆库回答历史问题，只能标为 current-memory counterfactual；topic mtime 晚于会话结束不能证明每条事实都产生于会话之后。
-11. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（未复核）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
+11. **Recall 核心复核不是质量金标准**：F064 可重建但必要性未标注；5 个 R13 是错误 Need；五层召回 topic 0.439、Selection 0.293，主损失在 topic 召回，排序只把到达 top64 的 4 次注入提升到 20 次，不证明语义质量（§2.12/D-058）。
+12. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（未复核）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
 
 ## 构建与运行
 

@@ -57,6 +57,14 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     const incomplete = closure.complete === false;
     const risk = app.risk.reduce((n, r) => n + (r.penalty ?? 0.05), 0) + (incomplete ? 0.1 : 0);
     const unique = merged.facts.some((f) => !isKnown(runtimeFacts, f)) ? 1 : 0;
+    const frame = runtimeFacts.decisionFrame ?? null;
+    let decisionUtility = null;
+    if (frame) {
+      const sameDecision = need.decision?.id && need.decision.id === frame.decisionKey;
+      const slot = (frame.missingKnowledge ?? []).find((m) => m.needId === need.id || (m.entity && m.entity === need.structure?.focus));
+      decisionUtility = sameDecision ? 1 : slot ? 0.8 : 0.4;
+      if (frame.status === "blocked" && need.source?.type === "tool-result") decisionUtility = 1;
+    }
     const score = scoreGroup({
       need,
       facts: merged.facts,
@@ -64,7 +72,8 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
       risk,
       uniqueness: unique,
       config,
-      extraTokens: merged.contradictions.length * 16
+      extraTokens: merged.contradictions.length * 16,
+      decisionUtility
     });
     for (const f of merged.facts) claimed.add(factKey(f));
     groups.push({

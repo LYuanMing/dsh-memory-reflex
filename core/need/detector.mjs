@@ -1,4 +1,4 @@
-import { createNeed, needKey } from "./model.mjs";
+import { createNeed, mergeNeed, needKey } from "./model.mjs";
 import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
 
 const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|仅|必须用|不要)/;
@@ -94,7 +94,23 @@ export class NeedDetector {
       if (rule.kind === "knowledge" && !this.isNovel(st, text)) continue;
       const entities = stimulus.entities ?? [];
       const question = stimulus.question ?? text.slice(0, 600);
-      const gapType = rule.kind === "knowledge" ? inferQuestionGap(question) : rule.gap;
+      const frame = st.decisionFrame ?? null;
+      // A successful observation is not a question: its text is machine output
+      // (source listings, skill bodies) and often contains words like "失败" or
+      // "反例" that would fabricate a counterexample gap. Attribute the gap to
+      // the task objective instead, and keep the observation identifier as a
+      // fallback only when no task subject exists.
+      const gapSource = rule.id === "R13" && frame?.objective ? frame.objective : question;
+      const gapType = rule.kind === "knowledge" ? inferQuestionGap(gapSource) : rule.gap;
+      const focus = (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
+      const structure = {
+        focus,
+        requiredAttribute: gapType,
+        conditions: frame?.constraints ?? [],
+        evidenceRequired: rule.kind === "counterevidence" ? "counterexample" : rule.kind === "recovery" ? "failure_evidence" : "answer",
+        goal: frame?.objective ?? null,
+        decisionId: frame?.decisionKey ?? null
+      };
       const need = createNeed({
         id: st.nextId("need"),
         kind: rule.kind,
@@ -107,6 +123,8 @@ export class NeedDetector {
         epoch: st.epoch,
         step: st.step,
         scopeUri: this.config.scope.scopeUri,
+        decision: frame,
+        structure,
         source: {
           type: stimulus.type,
           tool: stimulus.tool ?? null,
@@ -121,6 +139,23 @@ export class NeedDetector {
   admit(st, need) {
     const duplicate = this.isDuplicateFailure(st, need);
     if (duplicate) return { admitted: false, reason: "duplicate_failure", existing: duplicate.id };
+    // The same decision/entity/attribute is one knowledge gap even if two
+    // stimuli phrase it differently (for example a user constraint and a tool
+    // error that both ask for the same condition). Merge instead of creating
+    // a second need that would cause a duplicate retrieval.
+    if (need.structure?.decisionId && need.structure?.focus) {
+      for (const existing of st.needs.values()) {
+        if (existing.status !== "open") continue;
+        if (existing.kind !== need.kind) continue;
+        const sameDecision = existing.structure?.decisionId === need.structure.decisionId;
+        const sameGoal = Boolean(existing.structure?.goal) && existing.structure.goal === need.structure.goal;
+        if (!sameDecision && !sameGoal) continue;
+        if (normalizeSpace(existing.structure?.focus) !== normalizeSpace(need.structure.focus)) continue;
+        if ((existing.structure?.requiredAttribute ?? existing.gap.type) !== (need.structure.requiredAttribute ?? need.gap.type)) continue;
+        mergeNeed(existing, need, st.step);
+        return { admitted: false, reason: "merged", existing: existing.id };
+      }
+    }
     const key = needKey(need);
     for (const existing of st.needs.values()) {
       if (existing.status !== "open") continue;

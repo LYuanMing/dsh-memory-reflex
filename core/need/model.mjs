@@ -4,7 +4,7 @@ import { normalizeStatement } from "../util/hash.mjs";
 export const NEED_KINDS = Object.freeze(["constraint", "knowledge", "counterevidence", "procedure", "recovery"]);
 export const GAP_TYPES = Object.freeze(["parameter", "condition", "version", "step", "counterexample", "failure_cause", "definition"]);
 
-export function createNeed({ id, kind, question, entities = [], gap, blocking = false, confidence = 0.7, ruleId = "manual", epoch = 0, step = 0, scopeUri = "", source = null }) {
+export function createNeed({ id, kind, question, entities = [], gap, blocking = false, confidence = 0.7, ruleId = "manual", epoch = 0, step = 0, scopeUri = "", source = null, decision = null, structure = null }) {
   if (!NEED_KINDS.includes(kind)) throw new Error(`invalid need kind: ${kind}`);
   if (!gap || !GAP_TYPES.includes(gap.type)) throw new Error(`invalid gap type: ${gap?.type}`);
   return {
@@ -21,12 +21,41 @@ export function createNeed({ id, kind, question, entities = [], gap, blocking = 
     createdAtStep: step,
     scopeUri,
     source,
-    answerCount: 0
+    decision: decision ? { id: decision.decisionKey ?? decision.id ?? null, pendingDecision: decision.pendingDecision ?? null, objective: decision.objective ?? null, status: decision.status ?? null } : null,
+    structure: structure ? {
+      focus: structure.focus ?? null,
+      requiredAttribute: structure.requiredAttribute ?? gap.type,
+      conditions: [...new Set(structure.conditions ?? [])].slice(0, 8),
+      evidenceRequired: structure.evidenceRequired ?? null,
+      goal: structure.goal ?? null,
+      decisionId: structure.decisionId ?? decision?.decisionKey ?? null
+    } : null,
+    answerCount: 0,
+    updatedAtStep: step,
+    mergedFrom: []
   };
 }
 
 export function needKey(need) {
-  return [need.kind, need.gap.type, normalizeStatement(need.question), [...need.entities].sort().join(",")].join("|");
+  const s = need.structure ?? {};
+  return [
+    need.kind, need.gap.type, normalizeStatement(need.question), [...need.entities].sort().join(","),
+    s.focus ? normalizeStatement(s.focus) : "", s.requiredAttribute ?? "", s.goal ? normalizeStatement(s.goal) : "", s.decisionId ?? ""
+  ].join("|");
+}
+
+export function mergeNeed(target, incoming, step = 0) {
+  target.entities = [...new Set([...(target.entities ?? []), ...(incoming.entities ?? [])])].slice(0, 20);
+  target.confidence = Math.max(target.confidence ?? 0, incoming.confidence ?? 0);
+  target.updatedAtStep = step;
+  target.mergedFrom = [...new Set([...(target.mergedFrom ?? []), incoming.id])].slice(-8);
+  target.answerCount = target.answerCount ?? 0;
+  if (!target.structure && incoming.structure) target.structure = { ...incoming.structure };
+  else if (target.structure && incoming.structure) {
+    target.structure.conditions = [...new Set([...(target.structure.conditions ?? []), ...(incoming.structure.conditions ?? [])])].slice(0, 8);
+    target.structure.evidenceRequired = target.structure.evidenceRequired ?? incoming.structure.evidenceRequired;
+  }
+  return target;
 }
 
 export function closeNeed(need, status = "satisfied") {

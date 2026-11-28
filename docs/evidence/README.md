@@ -345,3 +345,18 @@
   - `eval/annotation/real-workload-20261129.json` `e513940d3dbe730e0cb0802e1caa21da04f634d18b0f5e2fbbf942121d5a01ae`
 - 决定：D-044..D-052。
 - 汇总报告：`docs/m11422-repair-report.md`（21 条指令状态、四个深层问题、未测项）。
+
+
+## 35. Recall 核心复核：F064、R13 与五层召回（2026-11-29）
+
+- 脚本：`node eval/audit-cases.mjs`、`node eval/diagnose-recall-layers.mjs`；都是当前代码的反事实重放，不注入、不记账、不改生产 OpenViking。
+- F064：会话 `21e6abe9-8e49-401c-aaf5-4cc69762e10d` step1，R5；find top5 解析 234 条、191 条进选择；排序 top64 内 F064 第 3，全池与 top64 都注入，52 estimated tokens；当时上下文没有 F064。相关性有来源，必要性无人审。
+- 5 个历史 R13：5/5 是错误 Need。旧 `toolQuestion(success)` 固定追加“反例”，使 gap 恒为 counterexample；focus 又取观察文本里的技能名/cwd/源文件名。不是正确事实被 topic/64/grounding/版本排除。修复后同两会话只重建 1 条 R13（779f8969 step1，gap=definition，focus=OpenVikingData，entity_mismatch 弃权）。
+- 五层：Topic Recall 0.4390（18/41）、Fact Recall@64 0.4390、Selection 0.2927（12/41）、End-to-end 0.2927、Dependency 1.00（20/20）；注入任务 全候选 20 / 排序 top64 20 / 到达顺序 top64 4；ranked64 false injection 0。
+- 解释：23/41 的期望事实未进 top5，主损失在 topic 召回；进入 topic 的事实都能进排序 top64；top64→选择再丢 6 个。排序把到达顺序的 4 次注入提升到 20 次，但不证明语义质量。该评测无 DecisionFrame，因此不测 15% 价值项。
+- 产物：
+  - `eval/results/case-audit.json` `4053822ed21f3501104ebfbcee3ca7980ca46b93992e3c204cfc78392168fca7`
+  - `eval/results/recall-layers.json` `1a2e0f356ba8d28d18e9f4885a5f9f53b7ee06a2a47f0f6aaec352281cc95a46`
+  - `docs/evidence/recall-core-20261129.md` `703b9a8ec5a9444c0153bcaa0347efa1da24961b16c06962bbb1e2c00ef3af93`
+- 测试：标准 240 tests / 236 pass / 4 skipped；live 240/240。证据 `tests-full-20261129c.txt`、`tests-full-20261129d.txt`。
+- 决定：D-054..D-058。

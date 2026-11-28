@@ -1,0 +1,280 @@
+{
+  "generatedAt": "2026-11-28T18:21:27.405Z",
+  "scope": "current-code reconstruction; counterfactual, not live injection",
+  "sourceSessions": [
+    {
+      "id": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "label": "F064"
+    },
+    {
+      "id": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "label": "R13"
+    }
+  ],
+  "targets": [
+    {
+      "kind": "F064",
+      "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+      "step": 1,
+      "rule": "R5",
+      "gap": "parameter",
+      "focus": "OpenViking",
+      "question": "任务：为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；；返回源码入口、调用签名和推荐测试最小构造。；即将执行工具 run_code：Read operational guidance for safe OpenViking inspection；需要哪些历史条件或限制？",
+      "toolIntent": "Read operational guidance for safe OpenViking inspection",
+      "knownAtDecision": {
+        "entities": [
+          "Schema",
+          "topics",
+          "ExtractLoop",
+          "MemoryUpdater",
+          "为本机",
+          "隔离内存",
+          "临时目录调用实际",
+          "返回源码入口",
+          "调用签名",
+          "推荐测试最小构造",
+          "OpenViking"
+        ],
+        "injections": 0,
+        "factsInWorkingSet": 0,
+        "needs": [
+          {
+            "id": "need-a1",
+            "gap": "definition",
+            "focus": "Schema"
+          },
+          {
+            "id": "need-a2",
+            "gap": "parameter",
+            "focus": "OpenViking"
+          }
+        ],
+        "task": "为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；；返回源码入口、调用签名和推荐测试最小构造。"
+      },
+      "frameAtDecision": {
+        "decisionKey": "df-883eeed73f8a",
+        "objective": "为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；",
+        "pendingDecision": "决定是否执行 run_code",
+        "decisionConfidence": 0.55,
+        "status": "uncertain",
+        "known": 0,
+        "required": 1,
+        "missing": 1,
+        "entities": 10,
+        "observations": 2,
+        "updatedAtStep": 1
+      },
+      "query": "任务：为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案：如何在隔离内存或临时目录调用实际 Schema/ExtractLoop/MemoryUpdater；；返回源码入口、调用签名和推荐测试最小构造。；即将执行工具 run_code：Read operational guidance for safe OpenViking inspection；需要哪些历史条件或限制？ OpenViking parameter 决定是否执行 run_code 参数 配置 值",
+      "topics": 5,
+      "parsedFacts": 234,
+      "candidates": 191,
+      "gate": "ok",
+      "gateReasons": [
+        "entity_mismatch",
+        "low_relevance",
+        "attribute_gap_mismatch"
+      ],
+      "decision": "inject",
+      "decisionAt64": "inject",
+      "selectedAt64": [
+        "F064"
+      ],
+      "selected": [
+        {
+          "nativeId": "F064",
+          "statement": "本机是 OpenViking 0.5.3，支持原生自定义话题 Schema 和精确补丁；Schema 不控制工具输出是否进入提取上下文。",
+          "tokens": 52
+        }
+      ],
+      "targetNativeF064": {
+        "present": true,
+        "selected": true,
+        "rank": 73,
+        "rankAt64": 3
+      },
+      "counterexampleFacts": 6,
+      "topRanked": [
+        {
+          "nativeId": "F005",
+          "gap": [
+            "parameter",
+            "procedure"
+          ],
+          "statement": "运行环境：`D:/Python/python.exe -S`，手动 `sys.path.insert(0,'D:/OpenVikingData/venv/Lib/site-packages')`；为免 openai 首次并发 import 锁，串行预载 `openai.resou"
+        },
+        {
+          "nativeId": "F004",
+          "gap": [
+            "parameter"
+          ],
+          "statement": "脚本路径 `D:/OpenVikingData/scripts/test_topic_memory.py`（已交付并冻结），结果目录 `D:/OpenVikingData/_work/topic-memory-tests/`，交付说明 `FINAL-RESULT.md` 记录证据"
+        },
+        {
+          "nativeId": "F006",
+          "gap": [
+            "parameter"
+          ],
+          "statement": "真实 LLM 断言允许中文自然语言变体；敏感日志不打印；结果写明模拟 FS 覆盖，没有实际生产 Session Commit / semantic queue。"
+        },
+        {
+          "nativeId": "F008",
+          "gap": [
+            "condition",
+            "failure_cause"
+          ],
+          "statement": "离线替身 VLM 只能验证 Schema 模型、JSON 解析、page_id/URI 解析、原生 Patch、MemoryUpdater、序列化与 NOOP 存储行为，不能证明模型遵守原子事实/别名归一/条件共存/不记假设等语义要求。"
+        },
+        {
+          "nativeId": "F011",
+          "gap": [
+            "version",
+            "condition"
+          ],
+          "statement": "最终结果：离线 9/9 场景、72/72 断言；真实 VLM（deepseek-v4.1-flash，JSON）同 Schema 连跑两次，各 9/9、72/72；覆盖多项目动态建题、重复 NOOP、别名复用、纠错保留、不同条件共存、assistant 假设不升格、示例不落事实、"
+        },
+        {
+          "nativeId": "F007",
+          "gap": [],
+          "statement": "只读 prompt 核查：原生 provider 指令、JSON 协议、合并策略均未要求“用户报告=已验证”；JSON 协议直接注入生成 Schema，旧自定义 Schema 列出的 Verified Facts 更可能产生诱导，但仅为推断，未保存当次完整拼接 prompt。"
+        },
+        {
+          "nativeId": "F001",
+          "gap": [],
+          "statement": "离线结果 `offline-r3/summary.md`：9/9 用例、63/63 断言、16 个 oracle 检查、3 个原生 PatchOp 检查全部通过。"
+        },
+        {
+          "nativeId": "F012",
+          "gap": [
+            "failure_cause"
+          ],
+          "statement": "稳定通过的修法：移除新文档的 Verified Facts 分节选项、加入中文证据范式（用户“实测/验证通过”仍记为“用户报告，未独立核验”）；历史失败与修正记录保留在 `_work/topic-memory-tests/`，未覆盖。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "kind": "R13",
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "step": 1,
+      "rule": "R13",
+      "gap": "definition",
+      "focus": "OpenVikingData",
+      "question": "任务：只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。；返回带源码路径行号的具体推荐。；新观察：{ name: 'openviking-memory', provider: 'openviking', resourceBase: { kind: 'directory', path: 'C:\\\\Users\\\\LYM\\\\.dsh\\\\profiles\\\\desktop\\\\node_modules\\\\@openviking\\\\dsh-memory-plugin\\\\skil；下一步决策需要哪些已知条件或事实依据？",
+      "toolIntent": "{\n  name: 'openviking-memory',\n  provider: 'openviking',\n  resourceBase: {\n    kind: 'directory',\n    path: 'C:\\\\Users\\\\LYM\\\\.dsh\\\\profiles\\\\desktop\\\\node_modules\\\\@openviking\\\\dsh-memory-plugin\\\\skills\\\\openviking-memor",
+      "knownAtDecision": {
+        "entities": [
+          "OpenVikingData",
+          "Lib",
+          "site-packages",
+          "openviking",
+          "Schema",
+          "只读核对",
+          "原生记忆",
+          "返回带源码路径行号",
+          "具体推荐",
+          "openviking-memory"
+        ],
+        "injections": 0,
+        "factsInWorkingSet": 0,
+        "needs": [
+          {
+            "id": "need-a1",
+            "gap": "definition",
+            "focus": "OpenVikingData"
+          }
+        ],
+        "task": "只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。；返回带源码路径行号的具体推荐。"
+      },
+      "frameAtDecision": {
+        "decisionKey": "df-1628ecceb6de",
+        "objective": "只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。",
+        "pendingDecision": "解释 run_code 的新观察并选择下一步",
+        "decisionConfidence": 0.5,
+        "status": "unknown",
+        "known": 0,
+        "required": 0,
+        "missing": 0,
+        "entities": 9,
+        "observations": 3,
+        "updatedAtStep": 1
+      },
+      "query": "任务：只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。；返回带源码路径行号的具体推荐。；新观察：{ name: 'openviking-memory', provider: 'openviking', resourceBase: { kind: 'directory', path: 'C:\\\\Users\\\\LYM\\\\.dsh\\\\profiles\\\\desktop\\\\node_modules\\\\@openviking\\\\dsh-memory-plugin\\\\skil；下一步决策需要哪些已知条件或事实依据？ openviking-memory namespace_policy.py memory_policy.py a7d6342-93b2-42fa-a272-f036173ee30c d0784b1-e4fe-489a-a33a-f746afa3e8ca custom-memory topics.yaml Deployment-owned LYM UNCOMPRESSED m00037 cf",
+      "topics": 4,
+      "parsedFacts": 84,
+      "candidates": 80,
+      "gate": "gap_not_covered",
+      "gateReasons": [
+        "entity_mismatch"
+      ],
+      "decision": "abstain",
+      "decisionAt64": "abstain",
+      "selectedAt64": [],
+      "selected": [],
+      "targetNativeF064": {
+        "present": false
+      },
+      "counterexampleFacts": 4,
+      "topRanked": [
+        {
+          "nativeId": "F008",
+          "gap": [
+            "parameter",
+            "procedure"
+          ],
+          "statement": "只读运维命令：`D:/Python/python.exe -m memory_ops.monitor --all`（增量监控）、`D:/Python/python.exe -m memory_ops.audit`（生产只读审计）；报告在 `D:/OpenVikingData/me"
+        },
+        {
+          "nativeId": "F009",
+          "gap": [
+            "version",
+            "parameter"
+          ],
+          "statement": "不要直接改 `D:/OpenVikingData/viking/.../memories/topics/*.md` 文件；要改走 OpenViking 的 `ov write` 或后续 proposal 流程，否则会绕过版本/审计机制。"
+        },
+        {
+          "nativeId": "F005",
+          "gap": [
+            "parameter"
+          ],
+          "statement": "日常使用方式：在 DSH Desktop 正常提问、讨论即可，不需要说“请记住”；Session Commit 时插件自动把对话交给 OpenViking，下次新会话自动召回相关 Topic。"
+        },
+        {
+          "nativeId": "F007",
+          "gap": [
+            "parameter",
+            "procedure"
+          ],
+          "statement": "查看/检索命令：`& $ov health`、`& $ov status`、`& $ov ls viking://user/admin/memories/topics`、`& $ov find \"<主题>\" -u viking://user/admin/memories/topi"
+        },
+        {
+          "nativeId": "F015",
+          "gap": [
+            "procedure"
+          ],
+          "statement": "完整能力与限制见 `D:/OpenVikingData/memory_ops/PHASE5_7_PRODUCTION_READINESS.md`，命令清单见 `D:/OpenVikingData/memory_ops/README.md`。"
+        },
+        {
+          "nativeId": "F002",
+          "gap": [
+            "procedure"
+          ],
+          "statement": "`ov` 不在 PATH，需先设变量 `$ov = \"D:/OpenVikingData/venv/Lib/site-packages/openviking/bin/ov.exe\"` 再调用。"
+        },
+        {
+          "nativeId": "F013",
+          "gap": [
+            "parameter",
+            "condition"
+          ],
+          "statement": "提高记忆质量的写法：把对象、数值和单位、实验条件、来源以及“实测/假设/用户报告”说清楚；修正旧结论时明确说“修正/已取代：原来 X，现在 Y，依据 Z”，比只给新值更容易生成可追溯的更新。"
+        },
+        {
+          "nativeId": "F003",
+          "gap": [],
+          "statement": "当前 topics 下有 8 个项目目录：6tisch-battery-free、6tisch-parallel-join、a-share、openviking、software-projects、sparklink-dev、sparklink-eval、tooling。"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照 + 1 个 m11422 修复前后的同条件 24 会话回放。Task Success 与 human_review 轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数；回放是 current-memory counterfactual。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照 + 1 个 m11422 修复前后的同条件 24 会话回放 + 1 个 Recall 核心复核（F064/R13/五层召回）。Task Success 与 human_review 轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数；回放是 current-memory counterfactual。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -319,6 +319,73 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 | eval/results/workload-replay-v9.json | 37ded4fdbdaf15eb82376dea163f405cbff1b574f90e833271e3d19b4f4a2c55 |
 | eval/annotation/real-workload-20261129.json | e513940d3dbe730e0cb0802e1caa21da04f634d18b0f5e2fbbf942121d5a01ae |
 
+## 2.12 Recall 核心复核：F064、5 个 R13 与五层召回（2026-11-29）
+
+目的：m12456 要求把 DecisionFrame 与事实级检索变成真正的算法输入，并先复核 db8703a 的唯一注入与 5 个 R13 弃权。以下都是**当前代码对真实会话/真实 OpenViking top5 的反事实重放**，不注入、不记账、无人工标签。
+
+### 2.12.1 F064 可重建，必要性未证明
+
+会话 `21e6abe9-8e49-401c-aaf5-4cc69762e10d`，step 1，R5 预测预取，工具意图是读 OpenViking 安全巡检指引。
+
+| 项 | 值 |
+|---|---|
+| need | gap=parameter，focus=OpenViking，blocking=false |
+| 决策帧 | objective=“为本机 Schema 层 topics 按话题原子事实提取设计可执行验证方案…”，pendingDecision=“决定是否执行 run_code”，status=uncertain，confidence=0.55 |
+| 当时已知 | 注入 0；working set 0；初始 `<openviking-context>` 中 `0.5.3`/`自定义话题`/`Schema` 均为 false |
+| 检索 | find top5，5 topic，234 条事实，191 条进选择；排序 top64 内 F064 第 3 |
+| 事实 | F064：“本机是 OpenViking 0.5.3，支持原生自定义话题 Schema 和精确补丁；Schema 不控制工具输出是否进入提取上下文。” |
+| 选择 | 全池与 top64 都注入 F064，1 条，52 estimated tokens |
+
+判定：事实与任务相关且当时不在上下文，但“是否必要、是否改善决策”没有人工标签或 Task Success。只能算候选正例。
+
+### 2.12.2 5 个 R13 都是错误 Need
+
+旧 v9 的 5 次 R13 全部 gate=gap_not_covered；旧日志没有 focus，下表 focus 是当前代码对同一刺激的重建，不是旧字段。
+
+| 会话 / need | 旧 candidates | 旧 gap | 当前重建 focus | 分类 |
+|---|---|---|---|---|
+| 21e6abe9 need-r3 | 385 | counterexample | ov-experience-memory | focus 是技能名 |
+| 21e6abe9 need-r4 | 234 | counterexample | OpenVikingData | focus 是 cwd |
+| 779f8969 need-r1 | 119 | counterexample | openviking-memory | focus 是技能名 |
+| 779f8969 need-r3 | 96 | counterexample | namespace_policy.py | focus 是源文件名 |
+| 779f8969 need-r4 | 96 | counterexample | memory_policy.py | focus 是源文件名 |
+
+根因：成功观察的机器问句固定追加“下一步决策需要哪些历史条件或反例？”，`inferQuestionGap` 见“反例”即产出 counterexample；focus 又取观察文本里的新标识符。不是正确事实被 Topic/64/Grounding/版本排除。
+
+修复后同两条会话只重建 1 条 R13（779f8969 step1，gap=definition，focus=OpenVikingData，仍 entity_mismatch 弃权）。其余 4 条不再准入，但 R13 定义已变，不能称为“漏检减少”。
+
+### 2.12.3 五层召回：主损失在 topic 召回
+
+v2 100 任务，真实 find top5，41 正例/59 负例。
+
+| 层 | 定义 | 值 |
+|---|---|---|
+| Topic Recall | 期望事实所在 topic 是否进入 top5 | 0.4390（18/41） |
+| Fact Recall@64 | 期望事实是否进入排序 top64 | 0.4390（18/41） |
+| Selection Recall | 期望事实是否被全候选池选中 | 0.2927（12/41） |
+| End-to-end Recall | 期望事实是否被 top64 选择器选中 | 0.2927（12/41） |
+| Dependency Coverage | 注入组依赖是否完整 | 1.00（20/20） |
+
+| 选择器输入 | 注入任务数 |
+|---|---|
+| 全部解析事实 | 20 |
+| 排序 top64 | 20 |
+| 到达顺序 top64 | 4 |
+| ranked64 中的负例误注入 | 0 |
+
+解释：23/41 的期望事实根本没进 top5，是 topic 召回失败；进入 topic 的期望事实都能进排序 top64；top64→最终选择再丢 6 个，属于选择/gap 判定。排序把到达顺序 top64 的 4 次注入提升到 20 次，说明“先排序再截断”必要，但不证明语义质量。该评测没有 DecisionFrame，因此不测 D-054 的 15% 价值项。
+
+### 2.12.4 证据与限制
+
+| 文件 | SHA256 |
+|---|---|
+| eval/results/case-audit.json | 4053822ed21f3501104ebfbcee3ca7980ca46b93992e3c204cfc78392168fca7 |
+| eval/results/recall-layers.json | 1a2e0f356ba8d28d18e9f4885a5f9f53b7ee06a2a47f0f6aaec352281cc95a46 |
+
+- 100 条标签仍是 20 条 external_llm_review + 40 条 assistant 场景 + 40 条硬负例/控制，不是 human_review，也不是 Task Success。
+- 5 个 R13 的旧 candidates 与当前重建不同（385/234/119/96/96 → 246/191/80/146/92），因为检索排序与 need 已变；不能把候选数当同一快照。
+- 生产 Active 仍 blocked。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。
@@ -490,5 +557,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - Shadow 指标（§2.6）第一次量到工具结果触发的回忆：报错触发 recovery need，异步召回 111ms 在下一步决策前就绪（candidate OTR 1/1），最终因 K=0 正确弃权（injection OTR 0/1、answered 1/1）。样本 1 个会话，只能证明链路通，不能证明质量。
 - m11422 修复前后同条件回放（§2.11）只支持机制变化：24 个真实会话里 need 56→29、注入 0→1（52 tokens）、重复 rule+question 35→8；delegated 抑制与 R5/R13 改变了刺激构成，不能把 need 数下降当成漏检减少。必要性、漏召回、重复检索率、OTR 与决策收益仍未测。
 - Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap，且两个 false negative 是标签问题；`tier2.enabled=false` 不变。
+- Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

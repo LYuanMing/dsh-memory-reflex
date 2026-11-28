@@ -11,7 +11,10 @@ import { NeedDetector } from "../need/detector.mjs";
 import { InjectionTransactions } from "../inject/transaction.mjs";
 import { InjectionLedger } from "../inject/ledger.mjs";
 import { InjectionController } from "../inject/controller.mjs";
-import { RecallScheduler, mergeFacts } from "./recall.mjs";
+import { RecallScheduler } from "./recall.mjs";
+import { factsFromDocuments, mergeRanked, rankFacts } from "../retrieval/rank.mjs";
+import { summarizeDecisionFrame, updateDecisionFrame } from "../need/decision-frame.mjs";
+import { probeProvisional } from "../need/provisional.mjs";
 import { select } from "../select/pipeline.mjs";
 import { compareCoverageModes } from "../select/compare-coverage.mjs";
 import { SemanticAssessor } from "../select/semantic.mjs";
@@ -316,7 +319,7 @@ export class MemoryReflexApp {
   async recallFor({ state, view, need, mode, reason, sync = false }) {
     const startedAt = Date.now();
     const result = await this.router.recall({
-      query: (await import("../need/query.mjs")).buildQuery(need),
+      query: (await import("../need/query.mjs")).buildQuery(need, { decisionFrame: state.decisionFrame }),
       sessionId: state.sessionId,
       needId: need.id,
       sync,
@@ -328,14 +331,14 @@ export class MemoryReflexApp {
       durationMs: Date.now() - startedAt
     });
     rememberTopicUris(state, result.items);
-    const facts = [];
-    for (const doc of result.documents) facts.push(...doc.parsed.facts);
+    const facts = factsFromDocuments(result.documents, { need, decisionFrame: state.decisionFrame, config: this.config });
     this.indexFacts(view, facts);
     const existing = view.candidates.get(need.id)?.facts ?? [];
-    mergeFacts(existing, facts, { max: this.config.limits.maxCandidates });
+    const merged = mergeRanked(existing, facts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
+    this.logFactRanking(need, facts, state);
     view.candidates.set(need.id, {
       needId: need.id,
-      facts: existing,
+      facts: merged,
       readyAt: Date.now(),
       createdAtStep: state.step,
       expiresAtStep: state.step + this.config.injection.pendingTtlSteps + 2,
@@ -343,7 +346,13 @@ export class MemoryReflexApp {
       degraded: result.degraded,
       errors: result.errors
     });
-    return { facts: existing, result };
+    return { facts: merged, result };
+  }
+  logFactRanking(need, facts, state) {
+    if (!facts.length) return;
+    const top = rankFacts({ facts, need, decisionFrame: state.decisionFrame, config: this.config }).slice(0, 5)
+      .map((r) => ({ id: r.fact.id, score: r.score, components: r.components }));
+    this.loggers.decisions.write("fact_ranking", { sessionId: state.sessionId, need: need.id, decisionKey: state.decisionFrame?.decisionKey ?? null, candidates: facts.length, top });
   }
   scheduleRecall({ state, need, mode, reason }) {
     const view = this.view(state, mode);
@@ -389,11 +398,13 @@ export class MemoryReflexApp {
           });
         }
         rememberTopicUris(state, result?.items);
-        this.indexFacts(view, facts);
+        const rankedFacts = factsFromDocuments(result?.documents ?? [], { need, decisionFrame: state.decisionFrame, config: this.config });
+        this.indexFacts(view, rankedFacts);
         const existing = view.candidates.get(need.id)?.facts ?? [];
-        mergeFacts(existing, facts, { max: this.config.limits.maxCandidates });
+        const merged = mergeRanked(existing, rankedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
+        this.logFactRanking(need, rankedFacts, state);
         view.candidates.set(need.id, {
-          needId: need.id, facts: existing, readyAt: Date.now(), createdAtStep: state.step,
+          needId: need.id, facts: merged, readyAt: Date.now(), createdAtStep: state.step,
           expiresAtStep: state.step + this.config.injection.pendingTtlSteps + 2, route: "async"
         });
       }
@@ -493,6 +504,7 @@ export class MemoryReflexApp {
       state.tier2CallsThisTurn = 0;
       state.extractionsThisTurn = 0;
       state.syncTurnExhausted = false;
+      state.provisionalThisTurn = 0;
     }
     state.step = payload.step;
     this.budget.startTurn(state.sessionId, payload.turn);
@@ -525,6 +537,8 @@ export class MemoryReflexApp {
         question: frame.question, taskFrame: frame, confidence: 0.7
       });
     }
+    updateDecisionFrame({ state, stimulus: stimuli.at(-1) ?? null, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
+    this.loggers.decisions.write("decision_frame", summarizeDecisionFrame(state.decisionFrame));
     const syncNeeds = [];
     for (const s of stimuli) for (const n of this.detector.detectAndAdmit(s, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       state.turnNewNeeds++;
@@ -535,6 +549,21 @@ export class MemoryReflexApp {
       if (n.blocking) syncNeeds.push(n);
       else this.scheduleRecall({ state, need: n, mode, reason: "stimulus" });
     }
+    if (this.config.provisional.enabled) {
+      try {
+        const provisional = probeProvisional({ state, frame: state.decisionFrame, view, config: this.config, detector: this.detector });
+        if (provisional?.need) {
+          state.turnNewNeeds++;
+          this.logAdmission(provisional.need, { type: "provisional", tool: null, text: provisional.need.question }, state);
+          this.loggers.decisions.write("provisional_probe", { sessionId: state.sessionId, need: provisional.need.id, key: provisional.key, hits: provisional.facts.length, scores: provisional.ranked.map((r) => r.score) });
+        } else if (provisional) {
+          this.loggers.decisions.write("provisional_probe", { sessionId: state.sessionId, skipped: provisional.skipped, key: provisional.key ?? null, scanned: provisional.scanned ?? null });
+        }
+      } catch (error) {
+        this.loggers.failures.write("provisional_probe_failed", { error: String(error?.message ?? error) });
+      }
+    }
+    updateDecisionFrame({ state, stimulus: stimuli.at(-1) ?? null, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
     trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
     const open = [...view.needs.values()].filter((n) => n.status === "open");
     this.loggers.decisions.write("cognitive_context", summarizeContext(cognitiveContext(state, {
@@ -595,7 +624,8 @@ export class MemoryReflexApp {
       scopeUri: this.config.scope.scopeUri,
       knownFactIds: injectedFactIds,
       knownNativeIds: injectedNativeIds,
-      knownFactRevisions
+      knownFactRevisions,
+      decisionFrame: state.decisionFrame ?? null
     };
     const selection = select({
       needs: open,
@@ -636,9 +666,10 @@ export class MemoryReflexApp {
     const attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
     this.loggers.decisions.write("pre_step_decision", {
       sessionId: state.sessionId, turn: payload.turn, step: payload.step, mode,
-      needs: open.map((n) => ({ id: n.id, kind: n.kind, gap: n.gap.type, question: n.question, blocking: n.blocking })),
+      decisionFrame: summarizeDecisionFrame(state.decisionFrame),
+      needs: open.map((n) => ({ id: n.id, kind: n.kind, gap: n.gap.type, question: n.question, blocking: n.blocking, decisionId: n.decision?.id ?? null, focus: n.structure?.focus ?? null, requiredAttribute: n.structure?.requiredAttribute ?? null })),
       candidates: open.map((n) => ({ need: n.id, candidateIds: this.candidatesFor(view, n.id, state.step).map((f) => f.id) })),
-      decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, tokens: g.score.tokens })),
+      decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, tokens: g.score.tokens, decisionUtility: g.score.components?.decisionUtility ?? null })),
       abstained: selection.abstained, rejected: selection.rejected, attempt: attempt.reason
     });
     if (attempt.shadow) {
@@ -671,6 +702,7 @@ export class MemoryReflexApp {
       id: need.id, needKind: need.kind, gap: need.gap?.type ?? null, blocking: Boolean(need.blocking),
       ruleId: need.ruleId ?? null, stimulus: stimulus.type, tool: stimulus.tool ?? null,
       questionChars: String(need.question ?? "").length,
+      decisionId: need.decision?.id ?? null, focus: need.structure?.focus ?? null, requiredAttribute: need.structure?.requiredAttribute ?? null,
       stimulusChars: typeof stimulus.text === "string" ? stimulus.text.length : null,
       longMessage: stimulus.type === "user-message" ? String(stimulus.text ?? "").length > 800 : null,
       step: state.step, turn: state.turn
@@ -705,6 +737,7 @@ export class MemoryReflexApp {
       entities: newEntities, newEntities, repeated, question, confidence: 0.55
     };
     const view = this.view(state, this.mode);
+    updateDecisionFrame({ state, stimulus, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
     this.feedback.observe({ state, text: "", toolArgs: args, step: state.step, outcome: "tool_start" });
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       this.logAdmission(need, stimulus, state);
@@ -760,6 +793,7 @@ export class MemoryReflexApp {
       confidence: isError ? 0.75 : 0.45
     };
     const view = this.view(state, this.mode);
+    updateDecisionFrame({ state, stimulus, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
     this.feedback.observe({
       state, text, toolArgs: args,
       step: state.step, outcome: isError ? "tool_error" : "tool_ok"
@@ -877,6 +911,7 @@ export class MemoryReflexApp {
             confidence: 0.5
           };
           const view = this.view(state, this.mode);
+          updateDecisionFrame({ state, stimulus, openNeeds: view.needs.values(), knownFacts: [], epoch: state.epoch });
           for (const need of this.detector.detectAndAdmit(stimulus, {
             ...state, needs: view.needs, facts: view.facts, injections: state.injections,
             step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state)

@@ -20,6 +20,11 @@ export class AgentState {
     this.recallMeta = new Map();
     this.evidenceVersion = 0;
     this.taskFrame = null;
+    this.decisionFrame = null;
+    this.observations = [];
+    this.lastObservation = null;
+    this.provisionalMeta = new Map();
+    this.provisionalThisTurn = 0;
     this.taskSummary = "";
     this.taskSummaryTurn = 0;
     this.recentTools = [];

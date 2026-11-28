@@ -712,3 +712,55 @@
 **验证**：`test/unit/grounding.test.mjs` 23/23（新增 2 条限制回归）；`test/unit/necessity.test.mjs` 11/11。未用真实 CASE-C 会话重跑，因为该会话的候选池没有人工标注；规则级回归与 S03/S08 的“职责边界”问句同族。
 
 **边界**：限制标记是词面规则，仍可能把“支持 X”误判为无限制；真正的语义判断需 Tier2。该修复只保证“版本号本身不能满足限制类问题”，不保证所有限制类问题都能被找到。
+
+
+## D-054 DecisionFrame 进入价值函数的 15% 区间（2026-11-29）
+
+**问题**：DecisionFrame 已参与 Need 生成/查询/排序，但 `select.value` 原来只把 `decisionUtility` 当 3% tie-breaker（`0.97+0.03×utility`）；即使决策帧判断某需求与当前待决策无关，也几乎不影响最终取舍。
+
+**决定**：`decisionFactor = 0.85 + 0.15×clamp(decisionUtility)`，只乘在价值项 `B` 上。K=0 / grounding / 依赖闭包 / 预算仍在价值之前，框架不能靠“决策相关”绕过知识缺口覆盖。没有 `decisionFrame` 时 `decisionFactor=1`，保持旧行为。
+
+**边界**：这只是把决策关联从装饰性权重变成可观测的 15% 区间，不是“决策驱动”的证明；其增量必须用 A/F 消融测，不能用单测代替。
+
+**证据**：`test/unit/value.test.mjs` 2 条；`core/select/value.mjs`。
+
+## D-055 事实级排序：先排序再截断，related/grounded 防止 64 截断丢掉可覆盖事实（2026-11-29）
+
+**问题**：`factsFromDocuments` 原来按 topic 返回顺序取前 60，再 `mergeFacts` 按到达顺序截 64；排序不存在时，top64 的构成由 topic 顺序决定，而不是由事实与当前缺口的匹配度决定。
+
+**决定**：
+1. `core/retrieval/rank.mjs` 的 `rankFact` 增两个分量：`relatedGap`（+0.06，事实 answersGap 与 need gap 属同一关联族）与 `grounded`（+0.12，事实能通过 `assessGrounding` 的硬门，包括 RELATED 重试）。
+2. `mergeRanked` 先对所有候选全局排序，再 `slice(maxCandidates)`；`factsFromDocuments` 每 topic 先排序再取 `maxFactsPerTopic`（默认 60），不再用 `slice(0,60)` 当事实截断。
+3. 依赖闭包仍可越过种子集补全 required 事实；补全后仍受同一预算与 scope 校验。
+4. 排序是确定性规则分，不是学习排序；不声称它等于语义相关性。Embedding/重排仍是可选后续项。
+
+**验证**：`test/unit/rank.test.mjs` 5/5（含 F064 型事实 relatedGap=1、grounded=1）；五层指标见 D-058。
+
+## D-056 R13 必须以任务目标为锚，不得用观察文本里的文件名/技能名当 focus（2026-11-29）
+
+**问题**：db8703a 的 5 次 R13 全部是成功工具观察；旧 `toolQuestion` 固定追加“下一步决策需要哪些历史条件或反例？”，使 gap 恒为 counterexample，focus 又是观察文本里的技能名/cwd/源文件名。Need 问错了对象，后续检索再准也无法覆盖。
+
+**决定**：
+1. R13 的 gap 来源改为 `decisionFrame.objective`（存在时），否则 question；不再让机器问句里的“反例”决定 gap。
+2. R13 的 focus 优先 `decisionFrame.entities[0]`，再退到观察实体；技能名、cwd、文件名不能自动成为任务实体。
+3. 成功观察的机器问句改为“下一步决策需要哪些已知条件或事实依据？”，不再硬编码“反例”。
+
+**验证**：5 个历史 R13 中 5/5 被归为错误 Need（见 docs/evidence/recall-core-20261129.md）；修复后同两会话只重建 1 条 R13（focus=OpenVikingData，gap=definition，仍 entity_mismatch 弃权）。不得把这说成“漏检减少”，因为 R13 定义已变。
+
+## D-057 F064 可重建，但必要性未证明（2026-11-29）
+
+**复核**：会话 `21e6abe9-8e49-401c-aaf5-4cc69762e10d` step1，R5；工具意图是读 OpenViking 安全巡检指引；当时上下文没有 F064，检索 top5 解析 234 条、191 条进选择，排序 top64 内 F064 第 3，全池与 top64 都注入 F064（52 estimated tokens）。
+
+**结论**：这条历史注入可以用当前代码重建，事实与“为本机 Schema 层设计验证方案”相关，且当时不在上下文；但没有人工标签证明它必要，也没有 Task Success 证明它改善决策。它只能作为候选正例，不能写成“自主回忆成功”。
+
+**证据**：`eval/audit-cases.mjs`、`eval/results/case-audit.json`（SHA256 4053822e…）、docs/evidence/recall-core-20261129.md。
+
+## D-058 五层召回：当前首要损失是 topic 召回，不是 64 截断（2026-11-29）
+
+**实验**：v2 100 任务，真实 OpenViking find top5，41 正例/59 负例；分别统计 Topic Recall、Fact Recall@64、Selection Recall、End-to-end Recall、Dependency Coverage，并对照“全候选/排序 top64/到达顺序 top64”的注入数。
+
+**结果**：Topic 0.4390（18/41）、Fact@64 0.4390、Selection 0.2927（12/41）、End-to-end 0.2927、Dependency 1.00（20/20 组）；决策注入全候选 20、排序 top64 20、到达顺序 top64 4、ranked64 false injection 0。
+
+**决定**：不通过调 `minRelevance`/`scoreThreshold` 或扩大 `maxTopics` 来粉饰召回；topic 召回是当前主瓶颈，后续应优先做事实级索引/别名/更好查询，而不是继续压选择器。排序把到达顺序的 4 次注入提升到 20 次，证明“先排序再截断”是必要修复，但不证明语义质量。
+
+**证据**：`eval/diagnose-recall-layers.mjs`、`eval/results/recall-layers.json`（SHA256 1a2e0f35…）、docs/evidence/recall-core-20261129.md。

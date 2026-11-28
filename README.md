@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Tier2 已在隔离环境接真实本地模型，但默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）已完成；Tier2 已在隔离环境接真实本地模型，但默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 
@@ -89,8 +89,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 216 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 220 tests（含 live 4）
+node --test test/                 # 236 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 240 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -112,6 +112,8 @@ EVAL_MAX_TOPICS=5 node eval/run-retrieval-eval.mjs
 EVAL_MAX_TOPICS=5 node eval/run-retrieval-arms.mjs  # 同一真实候选池 A–F/G/H
 node eval/diagnose-retrieval.mjs    # 诊断 retrieval_miss 是 topic 排序还是解析
 node eval/diagnose-retrieval-equivalence.mjs  # 检查返回 topic 是否有等价事实 / nativeId 冲突
+node eval/audit-cases.mjs            # F064 / 5 个 R13 的真实会话复核
+node eval/diagnose-recall-layers.mjs # Topic/Fact@64/Selection/E2E/依赖 五层
 
 # strict 覆盖诊断（默认 inferred；strict 会大量弃权，仅用于暴露标签问题）
 EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
@@ -191,6 +193,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - m11422 修复前后同条件回放（24 会话）：need 56→29、注入 0→1（52 tokens）、R5 18/R13 5、重复 rule+question 35→8；这是机制对照，不是必要性/漏召回/Task Success。59 行真实工作负载标注模板仍为 `unannotated`。
 - A–F 中的 B/C 是字面 top-k 近似，不是官方插件真机行为；D 没有真实预算隔离。
 - 同一真实 top5 候选池上的 A–F/G/H 对照（§2.4）：E 只注入 17/100 个任务、18 条事实，task 级注入精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；H 与 E 相同（单 need、预算不紧）。这些是离线选择对照，不是 Task Success。
+- Recall 核心复核（§2.12）：F064 可重建（top64 第 3、52 tokens）但必要性未标注；5 个历史 R13 都是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断。五层召回 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00；排序 top64 把到达顺序的 4 次注入提升到 20 次，但不证明语义质量。
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条人工复核、覆盖三模式对照与 2 周 Shadow 观察仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 

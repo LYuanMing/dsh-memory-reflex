@@ -32,6 +32,9 @@ export class SessionPersistence {
       savedAt: new Date(now).toISOString(),
       epoch: state.epoch,
       taskSummary: state.taskSummary ?? "",
+      taskFrame: state.taskFrame ?? null,
+      decisionFrame: state.decisionFrame ?? null,
+      observations: (state.observations ?? []).slice(-3),
       recentTools: (state.recentTools ?? []).slice(-3),
       lastError: state.lastError ?? null,
       entities: [...(state.entities ?? [])],
@@ -66,6 +69,10 @@ export class SessionPersistence {
     if (!snapshot) return false;
     state.epoch = Number(snapshot.epoch ?? 0);
     state.taskSummary = snapshot.taskSummary ?? "";
+    state.taskFrame = snapshot.taskFrame ?? null;
+    state.decisionFrame = snapshot.decisionFrame ?? null;
+    state.observations = Array.isArray(snapshot.observations) ? snapshot.observations.slice(-3) : [];
+    state.lastObservation = state.observations.at(-1) ?? null;
     state.recentTools = Array.isArray(snapshot.recentTools) ? snapshot.recentTools.slice(-3) : [];
     state.lastError = snapshot.lastError ?? null;
     state.entities = new Set(Array.isArray(snapshot.entities) ? snapshot.entities : []);

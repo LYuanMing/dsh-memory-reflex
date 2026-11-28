@@ -66,7 +66,7 @@ export function toolQuestion({ taskSummary = "", tool = "", args = "", detail = 
   if (outcome === "success" && detail) {
     const task = normalizeSpace(taskSummary).slice(0, 160);
     const observed = normalizeSpace(detail).slice(0, 200);
-    return normalizeSpace(`任务：${task || "当前任务"}；新观察：${observed}；下一步决策需要哪些历史条件或反例？`).slice(0, 500);
+    return normalizeSpace(`任务：${task || "当前任务"}；新观察：${observed}；下一步决策需要哪些已知条件或事实依据？`).slice(0, 500);
   }
   const task = normalizeSpace(taskSummary).slice(0, 160);
   const action = normalizeSpace(args).slice(0, 120);

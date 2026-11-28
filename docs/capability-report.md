@@ -1,7 +1,7 @@
 # Capability Report（运行时能力门禁）
 
 > 对应 v3.1 §17.2。优先记录**真机证据**；契约测试标注为 contract-level，静态源码核对标注 `[S]`，都不得伪装成完整插件真机运行。
-> 本报告是 2026-11-29 的实现检查点。G01–G10 均有通过证据；grounding 硬门与 verified-anchored-v2 数据集已补；m11422 的运行时接线/调度去重/实体与任务框架修复已落地，并完成修复前后同条件回放；生产 active 仍需按 §17.4 的发布检查单独放行。
+> 本报告是 2026-11-29 的实现检查点。G01–G10 均有通过证据；grounding 硬门与 verified-anchored-v2 数据集已补；m11422 的运行时接线/调度去重/实体与任务框架修复已落地，并完成修复前后同条件回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）已完成；生产 active 仍需按 §17.4 的发布检查单独放行。
 > 标签口径（D-027）：此前称为“人审”的 20 条由外部模型按用户提供的原则逐条判定，现统一记为 `external_llm_review`；**本仓库目前没有任何 `human_review` 标签数据**。100 条复核包（8 维度、允许 uncertain/invalid_sample、隐藏机器期望）已生成，人工填写尚未发生。
 
 ## 环境
@@ -98,7 +98,7 @@
 | 项 | 结果 | 证据 |
 |---|---|---|
 | 四条规则真实接线 | R5 只读工具意图；R4 结果路径也写 execHistory；R11 从可见注入取冲突；R9 从 surface replace 建条件 need；每条都有事件→Need 集成测试 | `test/integration/app.test.mjs` 36；D-046 |
-| 成功工具观察 | R13 只在调查型、非 delegated、非重复且有新标识符实体时触发；回放 v9 准入 5 条、全部弃权 | `core/need/signals.mjs`；D-045 |
+| 成功工具观察 | R13 只在调查型、非 delegated、非重复且有新标识符实体时触发；回放 v9 准入 5 条、全部弃权；复盘为错误 focus（技能名/cwd/文件名），不是正确事实被排除 | `core/need/signals.mjs`；D-045/D-056 |
 | 任务框架 | `extractTaskFrame` 取代 160 字唯一依据；delegated/checkpoint 抑制用户 need；18/24 条真实用户消息被抑制 | `core/need/task-frame.mjs`；`test/unit/task-frame.test.mjs` 4；D-044 |
 | 实体质量 | Phase 5.9.3 整体保留；动作词/疑问词/参数名过滤；`COM15 打不开怎么办` → [COM15] | `core/facts/parser.mjs`；`test/unit/parser.test.mjs` 6 |
 | 补充召回去重 | 证据版本未变时 `no_new_evidence`；同步预算耗尽后每回合只记一次 `sync_turn_suppressed` | app 集成用例；D-047 |
@@ -119,3 +119,14 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 ## 运行时修正
 
 事件 payload、session/event 形状、pre-step 消息语义等实测修正见 `IMPLEMENTATION-DECISIONS.md` **D-009**；实现以 D-009 为准。
+## 2026-11-29 Recall 核心增量
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| DecisionFrame 进入价值函数 | `decisionUtility` 从 3% tie-breaker 提升为 `0.85+0.15×utility`，只乘价值 B；K=0/grounding/依赖/预算仍在前；无 frame 时行为不变 | `core/select/value.mjs`；`test/unit/value.test.mjs` 2；D-054 |
+| 事实级排序 | 先全局排序再截 64；每 topic 先排序再取 60；related-gap +0.06、hard-gate grounded +0.12；依赖闭包仍可越种子补全 | `core/retrieval/rank.mjs`；`test/unit/rank.test.mjs` 5；D-055 |
+| R13 锚定任务目标 | gap 从 decision frame objective 推断，focus 优先 frame 实体；成功观察问句不再硬编码“反例” | `core/need/detector.mjs`、`core/need/task-frame.mjs`；D-056 |
+| F064 复核 | 会话 `21e6abe9…` step1：5 topic/234 事实/191 候选；F064 排序 top64 第 3，全池与 top64 都注入，52 tokens；当时不在上下文，但必要性未证明 | `eval/audit-cases.mjs`、`eval/results/case-audit.json`（4053822e…）；D-057 |
+| 5 个 R13 案例 | 5/5 是错误 Need（focus 为技能名/cwd/源文件名，gap 被“反例”模板固定），不是 topic/64/grounding/版本排除；修复后同会话只重建 1 条 R13 并因 entity_mismatch 弃权 | `docs/evidence/recall-core-20261129.md`；D-056 |
+| 五层召回 | Topic 0.4390、Fact@64 0.4390、Selection 0.2927、End-to-end 0.2927、Dependency 1.00（20/20）；全候选/排序 top64/到达 top64 注入 20/20/4，ranked64 false 0 | `eval/diagnose-recall-layers.mjs`、`eval/results/recall-layers.json`（1a2e0f35…）；D-058 |
+| 真实案例回归 | S03/S08 接受 F051；CASE-C 拒绝版本事实 F021；CASE-B 拒绝旧语义 F143 | `test/unit/real-cases.test.mjs` 4/4 |

@@ -68,6 +68,17 @@ export const DEFAULT_CONFIG = Object.freeze({
     model: "",
     apiKeyEnv: "OPENVIKING_TIER2_API_KEY"
   },
+  decision: {
+    enabled: true,
+    maxObservations: 3,
+    maxKnownFacts: 8
+  },
+  provisional: {
+    enabled: false,
+    maxProbesPerTurn: 2,
+    minScore: 0.35,
+    useCachedOnly: true
+  },
   need: {
     debounceSteps: 3,
     maxOpen: 4,
@@ -249,6 +260,18 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isInteger(cfg.need.supplementBackoffSteps) || cfg.need.supplementBackoffSteps < 0 || cfg.need.supplementBackoffSteps > 20) {
     throw new ConfigError("need.supplementBackoffSteps must be an integer within [0, 20]", { value: cfg.need.supplementBackoffSteps });
+  }
+  if (!Number.isInteger(cfg.decision.maxObservations) || cfg.decision.maxObservations < 1 || cfg.decision.maxObservations > 8) {
+    throw new ConfigError("decision.maxObservations must be an integer within [1, 8]", { value: cfg.decision.maxObservations });
+  }
+  if (!Number.isInteger(cfg.decision.maxKnownFacts) || cfg.decision.maxKnownFacts < 1 || cfg.decision.maxKnownFacts > 32) {
+    throw new ConfigError("decision.maxKnownFacts must be an integer within [1, 32]", { value: cfg.decision.maxKnownFacts });
+  }
+  if (!Number.isInteger(cfg.provisional.maxProbesPerTurn) || cfg.provisional.maxProbesPerTurn < 0 || cfg.provisional.maxProbesPerTurn > 8) {
+    throw new ConfigError("provisional.maxProbesPerTurn must be an integer within [0, 8]", { value: cfg.provisional.maxProbesPerTurn });
+  }
+  if (!Number.isFinite(cfg.provisional.minScore) || cfg.provisional.minScore < 0 || cfg.provisional.minScore > 1) {
+    throw new ConfigError("provisional.minScore must be within [0, 1]", { value: cfg.provisional.minScore });
   }
   if (cfg.coverageComparison.enabled && cfg.mode !== "shadow") {
     throw new ConfigError("coverageComparison.enabled is shadow-only", { mode: cfg.mode });

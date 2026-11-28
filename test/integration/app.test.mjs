@@ -695,3 +695,25 @@ test("an exhausted sync budget is not retried for every blocking need", async ()
   assert.ok(captured.some((e) => e.kind === "sync_turn_suppressed" && e.fields.why === "budget_exhausted"));
   assert.equal(scheduled, 0);
 });
+
+
+test("decision frame and fact ranking are actual pre-step inputs, not audit-only", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 2);
+  const frames = captured.filter((entry) => entry.kind === "decision_frame");
+  const frame = frames.at(-1);
+  assert.ok(frame, "decision_frame must be logged");
+  assert.match(frame.fields.pendingDecision ?? "", /回答或推进/);
+  const pre = captured.find((entry) => entry.kind === "pre_step_decision");
+  assert.ok(pre.fields.decisionFrame, "pre-step audit must carry the frame summary");
+  assert.ok(pre.fields.decisionFrame.required >= 1, "the admitted need must be reflected before selection");
+  assert.ok(pre.fields.needs.every((n) => n.decisionId));
+  const rank = captured.find((entry) => entry.kind === "fact_ranking");
+  assert.ok(rank, "fact ranking must run before selection");
+  assert.ok(rank.fields.top.length >= 1);
+  assert.equal(typeof rank.fields.top[0].score, "number");
+});

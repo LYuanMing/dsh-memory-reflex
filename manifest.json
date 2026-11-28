@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "30d359b07aa5d795a8053375a3ae77312056f81fbbfd8014ce5d394770df9e7e",
-      "bytes": 85384
+      "sha256": "2d40d17a12cc1f98a5b26f845fb23d86b8e31955d96c5644fa72617e0ebfd07f",
+      "bytes": 90461
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "8c717752bba1a5887b9bf686a03a4183b2c58cfb4f103e49d200cefe0013fd55",
-      "bytes": 27272
+      "sha256": "2fafed0dc460eedfa5c58374c5b48684bdd2c66c267554d4786e19ba2667f963",
+      "bytes": 29216
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "3c030688137b7d5160cc61d1b801e104dd87dc3d55a02c435458956d2a0dc894",
-      "bytes": 15075
+      "sha256": "6f57ccd89568c626333fc46dd6a2f9a523d6ce1a2111cc5c3203040682e2732c",
+      "bytes": 16087
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "885c213eac6205815ab3bc819d83b84c5b988bd20befb5a282a74d1e83b77934",
-      "bytes": 51099
+      "sha256": "65703f2a5de70360f2dd48ff8dc950a10d66b048f0d5d96a2f8362569a5baa1f",
+      "bytes": 56001
     }
   },
   "acceptance": {
@@ -119,19 +119,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129a.txt",
-        "live": "docs/evidence/tests-full-20261129a.txt",
-        "standard": "docs/evidence/tests-full-20261129b.txt",
+        "full": "docs/evidence/tests-full-20261129d.txt",
+        "live": "docs/evidence/tests-full-20261129d.txt",
+        "standard": "docs/evidence/tests-full-20261129c.txt",
         "count": {
-          "tests": 220,
-          "pass": 220,
+          "tests": 240,
+          "pass": 240,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 220,
-            "pass": 216,
+            "tests": 240,
+            "pass": 236,
             "skipped": 4
           }
         }
@@ -541,6 +541,53 @@
             "candidateGrowth": 2.46,
             "note": "stride 2; entities re-extracted from stored questions; no labels"
           }
+        },
+        "caseAudit": {
+          "tool": "eval/audit-cases.mjs",
+          "result": "eval/results/case-audit.json",
+          "resultSha256": "4053822ed21f3501104ebfbcee3ca7980ca46b93992e3c204cfc78392168fca7",
+          "targets": 2,
+          "f064": {
+            "session": "21e6abe9-8e49-401c-aaf5-4cc69762e10d",
+            "step": 1,
+            "rule": "R5",
+            "topics": 5,
+            "parsedFacts": 234,
+            "candidates": 191,
+            "rankAt64": 3,
+            "selected": true,
+            "estimatedTokens": 52,
+            "knownBefore": 0,
+            "inInitialContext": false
+          },
+          "r13": {
+            "historical": 5,
+            "classifiedWrongNeed": 5,
+            "rebuiltAfterFix": 1,
+            "rebuiltDecision": "abstain",
+            "reason": "entity_mismatch"
+          },
+          "note": "counterfactual replay; F064 relevance is supported by code and context absence, necessity is not human-labelled; R13 focus is reconstructed by current code, not an old log field"
+        },
+        "recallLayers": {
+          "tool": "eval/diagnose-recall-layers.mjs",
+          "result": "eval/results/recall-layers.json",
+          "resultSha256": "1a2e0f356ba8d28d18e9f4885a5f9f53b7ee06a2a47f0f6aaec352281cc95a46",
+          "tasks": 100,
+          "positives": 41,
+          "negatives": 59,
+          "topicRecall": 0.439,
+          "factRecallAt64": 0.439,
+          "selectionRecall": 0.2927,
+          "endToEndRecall": 0.2927,
+          "dependencyCoverage": 1,
+          "injectedTasks": {
+            "allCandidates": 20,
+            "rankedTop64": 20,
+            "arrivalTop64": 4
+          },
+          "falseInjectionsRankedTop64": 0,
+          "note": "live find top5, no expected-fact seeding; losses are topic recall first, then selection; no DecisionFrame is active in this eval, so D-054 does not affect it"
         }
       },
       "providerUsage": {
@@ -1266,6 +1313,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T01:40:00+08:00",
+  "updatedAt": "2026-11-29T02:30:00+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

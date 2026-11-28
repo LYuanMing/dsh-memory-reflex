@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { factsFromDocuments, mergeRanked, rankFacts } from "../../core/retrieval/rank.mjs";
+import { makeConfig, makeFact } from "../helpers.mjs";
+
+const config = makeConfig({ retrieval: { maxFactsPerTopic: 2 } });
+const need = {
+  id: "need-1", question: "COM15 的波特率上限是多少？", entities: ["COM15"],
+  gap: { type: "parameter" }, structure: { focus: "COM15", requiredAttribute: "parameter" }, scopeUri: "viking://user/admin/memories/topics/test-project/"
+};
+
+test("fact ranking puts the entity attribute answer above a nearby distractor", () => {
+  const target = makeFact({ id: "F001", statement: "COM15 的波特率上限是 115200。", answersGap: ["parameter"], entities: ["COM15"] });
+  const distractor = makeFact({ id: "F002", statement: "COM15 已释放，可以重新烧录。", answersGap: ["condition"], entities: ["COM15"] });
+  const ranked = rankFacts({ facts: [distractor, target], need, decisionFrame: null, config });
+  assert.equal(ranked[0].fact.id, "F001");
+  assert.ok(ranked[0].score > ranked[1].score);
+  assert.equal(ranked[0].components.entity, 1);
+  assert.equal(ranked[0].components.attribute, 1);
+});
+
+test("scope mismatch is filtered before truncation", () => {
+  const inScope = makeFact({ id: "F001", statement: "COM15 的波特率上限是 115200。" });
+  const outScope = makeFact({ id: "F002", statement: "COM15 的波特率上限是 9600。", scopeUri: "viking://user/admin/memories/topics/other-project/" });
+  const ranked = rankFacts({ facts: [outScope, inScope], need, decisionFrame: null, config });
+  assert.equal(ranked.length, 1);
+  assert.equal(ranked[0].fact.id, "F001");
+});
+
+test("per-topic cap is applied after ranking, not by arrival order", () => {
+  const docs = [{ parsed: { facts: [
+    makeFact({ id: "F001", statement: "COM15 已释放。" }),
+    makeFact({ id: "F002", statement: "COM15 的波特率上限是 115200。" }),
+    makeFact({ id: "F003", statement: "COM15 的波特率下限是 9600。" })
+  ] } }];
+  const facts = factsFromDocuments(docs, { need, decisionFrame: null, config });
+  assert.equal(facts.length, 2);
+  assert.ok(facts.some((f) => f.id === "F002"));
+});
+
+test("mergeRanked returns a bounded ranked union without duplicate ids", () => {
+  const a = makeFact({ id: "F001", statement: "COM15 已释放。" });
+  const b = makeFact({ id: "F002", statement: "COM15 的波特率上限是 115200。" });
+  const merged = mergeRanked([a], [b, a], { max: 1, need, decisionFrame: null, config });
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].id, "F002");
+});
+
+test("ranking credits a related-gap fact that the hard gate would accept", () => {
+  const f064 = makeFact({
+    id: "F064", statement: "本机是 OpenViking 0.5.3，支持原生自定义话题 Schema 和精确补丁。",
+    answersGap: ["version"], entities: ["OpenViking"], evidenceLevel: "conclusion"
+  });
+  const localNeed = {
+    id: "need-f064", question: "任务：设计 Schema 验证方案；即将执行工具 run_code：Read operational guidance for safe OpenViking inspection；需要哪些历史条件或限制？",
+    entities: ["OpenViking"], gap: { type: "parameter" },
+    structure: { focus: "OpenViking", requiredAttribute: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/test-project/"
+  };
+  const ranked = rankFacts({ facts: [f064], need: localNeed, decisionFrame: null, config });
+  assert.equal(ranked[0].components.relatedGap, 1);
+  assert.equal(ranked[0].components.grounded, 1);
+});

@@ -10,15 +10,19 @@ export function groupTokens(facts, config) {
  * V_inject = B - rent - risk. Rent is charged once per group, never inside the
  * per-fact relevance score. V(empty)=0 is the baseline.
  */
-export function scoreGroup({ need, facts, gapCoverage, risk = 0, uniqueness = 1, config, extraTokens = 0 }) {
+export function scoreGroup({ need, facts, gapCoverage, risk = 0, uniqueness = 1, config, extraTokens = 0, decisionUtility = null }) {
   const tokens = groupTokens(facts, config) + extraTokens;
   const evidence = facts.reduce((n, f) => n + evidenceScore(f.evidenceLevel), 0) / Math.max(1, facts.length);
-  const b =
+  const base =
     config.select.blockingWeight * (need.blocking ? 1 : 0) +
     config.select.evidenceWeight * evidence +
     config.select.uniquenessWeight * uniqueness +
     config.select.gapWeight * gapCoverage;
+  // Decision utility is a bounded tie-breaker, not a replacement for K=0.
+  // No frame -> no factor, preserving legacy arithmetic.
+  const decisionFactor = Number.isFinite(decisionUtility) ? 0.85 + 0.15 * Math.max(0, Math.min(1, decisionUtility)) : 1;
+  const b = base * decisionFactor;
   const rent = tokens * config.select.remainingRequests * 0.25 * config.select.lambdaToken;
   const v = b - rent - risk;
-  return { v, b, rent, risk, tokens, components: { evidence, gapCoverage, uniqueness, blocking: need.blocking ? 1 : 0 } };
+  return { v, b, rent, risk, tokens, components: { evidence, gapCoverage, uniqueness, blocking: need.blocking ? 1 : 0, decisionUtility, decisionFactor } };
 }
