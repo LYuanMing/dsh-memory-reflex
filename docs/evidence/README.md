@@ -178,7 +178,7 @@
 - 等价检查：`node eval/diagnose-retrieval-equivalence.mjs` → `eval/results/retrieval-equivalence-top5.json`（SHA256 `e33c5b714c38fac9f0f9841b3d02b71a5c3ac613984eae7a52b8f4211f2b4c2b`）：0/24 在返回 topic 中找到等价陈述；21/24 出现同 nativeId 不同内容，说明 native F 号不能当全局身份。
 - 结论：v2 的 1.00 是 **oracle-candidate selection score**，不是端到端；5-topic 真实检索只把 41 个正例中的 17 个期望事实带回候选池，主要损失在检索层（选择器 precision 1.00）。默认 `retrieval.maxTopics` 仍为 5；8/14 只作诊断。5 现在是成本折中，不再是精度优先；是否上调未裁决。
 - 限制：真实只读 find + 机器/assistant 标签，不是 Task Success；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定；检索排序有轻微非确定性（top5 recall 曾在两次运行间从 0.4390 变到 0.4146）。
-- 测试：标准 `tests-full-20261128ak.txt` **163 tests / 159 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128al.txt` **163 tests / 163 pass / 0 skipped / 0 fail**。
+- 测试：标准 `tests-full-20261128am.txt` **164 tests / 160 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128an.txt` **164 tests / 164 pass / 0 skipped / 0 fail**。
 
 ## 21. 2026-11-28 增量：真实检索候选池 A–F/G/H
 

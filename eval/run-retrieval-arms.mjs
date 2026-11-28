@@ -12,6 +12,7 @@ import { isWithinScope } from "../core/security/scope.mjs";
 import { sha1 } from "../core/util/hash.mjs";
 import { bigramContainment } from "../core/util/text.mjs";
 import { estimateText } from "../core/tokens/estimate.mjs";
+import { retrievalRecall, summarizeArm } from "./arms-metrics.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const dataset = resolve(root, process.env.EVAL_DATASET_DIR ?? join("eval", "snapshot-v2"));
@@ -183,31 +184,12 @@ const summary = {
   tasks: tasks.length,
   positives: tasks.filter((t) => t.expectedDecision === "inject").length,
   negatives: tasks.filter((t) => t.expectedDecision === "abstain").length,
-  retrievalRecall: +(tasks.filter((t) => t.expectedDecision === "inject").filter((t) => {
-    const row = results.find((r) => r.arm === "E_reflex" && r.id === t.id);
-    return row?.expectedInCandidates;
-  }).length / tasks.filter((t) => t.expectedDecision === "inject").length).toFixed(4),
+  retrievalRecall: retrievalRecall(tasks, results),
   arms: {}
 };
 for (const arm of arms) {
   const rows = results.filter((r) => r.arm === arm);
-  const positives = rows.filter((r) => r.expectedDecision === "inject");
-  const negatives = rows.filter((r) => r.expectedDecision === "abstain");
-  const injected = rows.filter((r) => r.decided === "inject");
-  const selectedFacts = rows.reduce((n, r) => n + r.selected.length, 0);
-  const hitFacts = rows.reduce((n, r) => n + r.hit, 0);
-  summary.arms[arm] = {
-    decisionAccuracy: +(rows.filter((r) => r.decisionOk).length / rows.length).toFixed(4),
-    expectedFactAccuracy: +(rows.filter((r) => r.factOk).length / rows.length).toFixed(4),
-    factPrecision: selectedFacts ? +(hitFacts / selectedFacts).toFixed(4) : null,
-    factRecall: +(hitFacts / positives.reduce((n, r) => n + r.expected.length, 0)).toFixed(4),
-    injectionRate: +(injected.length / rows.length).toFixed(4),
-    injectionPrecision: injected.length ? +(injected.filter((r) => r.expectedDecision === "inject").length / injected.length).toFixed(4) : null,
-    falseInjections: negatives.filter((r) => r.decided === "inject").length,
-    abstainAccuracy: negatives.length ? +(negatives.filter((r) => r.decided === "abstain").length / negatives.length).toFixed(4) : null,
-    injectedFacts: selectedFacts,
-    injectedTokens: rows.reduce((n, r) => n + r.tokens, 0)
-  };
+  summary.arms[arm] = summarizeArm(rows);
 }
 mkdirSync(join(root, "eval", "results"), { recursive: true });
 writeFileSync(join(root, "eval", "results", resultName + ".json"), JSON.stringify({ summary, results }, null, 2) + "\n");

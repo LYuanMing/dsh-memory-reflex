@@ -311,7 +311,7 @@
   1. 不放宽 `minRelevance` / `scoreThreshold` 追 recall；修复的是 grounding 语义，不是阈值。
   2. 四个档位 precision 均为 1.00 后，默认 5 不再是"精度优先"，而是传输成本/候选规模折中；8/14 更准但成本更高，是否上调默认未裁决，本决策不改 `retrieval.maxTopics=5`。
   3. 仍不把端到端分数当 Task Success；top5 recall 0.4146 的损失在 topic 召回/排序层（24/24 miss 的期望 topic 未进入前五），不是选择器误注入。
-- 证据：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`；top3 SHA256 `e51d91e68b1a0bb6f393f132b5e453cc47f063557bb1ccfef0f86d517b87ab48`，top5 `f98f59e98abda1dff7536c39e6fa67a98d86cac00d2d0fac82b5f7078401a311`，top8 `15e17eebe8fcf08903df04eac614dc26dad1c8beac496f5824c89255c9783112`，top14 `f63c703bdfca5c3440406edf3919d992883087d6e0435f211c27383b4ead3069`；诊断 `eval/results/retrieval-miss-diagnosis-top5.json`（24/24 topic miss）、`eval/results/retrieval-equivalence-top5.json`（0/24 等价、21/24 nativeId 冲突）；测试 `docs/evidence/tests-full-20261128ak.txt`（标准 163 tests / 159 pass / 4 skipped）、`tests-full-20261128al.txt`（含 live 163/163）。
+- 证据：`eval/results/selection-v2-retrieval-top{3,5,8,14}.json/.md`；top3 SHA256 `e51d91e68b1a0bb6f393f132b5e453cc47f063557bb1ccfef0f86d517b87ab48`，top5 `f98f59e98abda1dff7536c39e6fa67a98d86cac00d2d0fac82b5f7078401a311`，top8 `15e17eebe8fcf08903df04eac614dc26dad1c8beac496f5824c89255c9783112`，top14 `f63c703bdfca5c3440406edf3919d992883087d6e0435f211c27383b4ead3069`；诊断 `eval/results/retrieval-miss-diagnosis-top5.json`（24/24 topic miss）、`eval/results/retrieval-equivalence-top5.json`（0/24 等价、21/24 nativeId 冲突）；测试 `docs/evidence/tests-full-20261128am.txt`（标准 164 tests / 160 pass / 4 skipped）、`tests-full-20261128an.txt`（含 live 164/164）。
 - 限制：检索排序有轻微非确定性（top5 recall 曾在两次运行间 0.4390→0.4146），报告同时保留两次数字；40 条 curated 仍非人审，`realTraceTasks=0`；本决策不改变 activeCandidate。
 - **状态**：implemented；默认 5；生产 active 仍被 shadow-window 与 coverage-mode 阻塞。
 
@@ -340,6 +340,6 @@
   3. G_seed4 把 expected-fact 从 0.70 提到 0.75、fact recall 0.2683→0.3902，但 facts 18→29、tokens 1,539→2,225、fact 精确率 0.6111→0.5517；保持 `select.seedCap=1` 默认，不因单一快照改配置。
   4. H 与 E 相同：本快照每任务只有一个 need、预算不紧，租金项没有竞争可扣；不能据此说租金无效，也不能据此证明有效。
   5. 本对照是离线选择评测，不执行宿主任务，不是 Task Success；不改变 activeCandidate，不放行生产 active。
-- 证据：`eval/results/arms-retrieval-top5.json`（SHA256 `641ce274b0dc5dd84abb1a24dda03d6b355caf05c6bbb181e9a18e31dfd2df88`）、`.md`；`docs/evaluation-report.md` §2.4；`docs/evidence/README.md` §21；测试基线未变（163 tests / 159 pass / 4 skipped；含 live 163/163）。
+- 证据：`eval/results/arms-retrieval-top5.json`（SHA256 `641ce274b0dc5dd84abb1a24dda03d6b355caf05c6bbb181e9a18e31dfd2df88`）、`.md`；`docs/evaluation-report.md` §2.4；`docs/evidence/README.md` §21；后续新增 arms metrics 回归 1 条；当前基线 164 tests / 160 pass / 4 skipped；含 live 164/164（`tests-full-20261128am.txt` / `an.txt`）。
 - 限制：B/C 是字面近似，不是官方 0.5.42 插件真机；100 条标签仍为 v2 机器/assistant 标签；tokens 是事实 statement 估算，不含注入块框架；G/H 只改一个配置项，不是完整消融；检索排序有轻微非确定性。
 - **状态**：implemented（诊断）；默认 `seedCap=1`、`lambdaToken=0.0002` 不变；生产 active 仍被 shadow-window 与 coverage-mode 阻塞。

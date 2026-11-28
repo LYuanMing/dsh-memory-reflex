@@ -151,6 +151,8 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 - H 与 E 完全相同：本快照每个任务只有一个 need、预算不紧，租金项没有竞争可扣；不能据此说租金无效。
 - 与 §3/§4 的 oracle 候选池数字不可直接比较：那里每个任务固定 20 条真实干扰，E 的 decision 0.91 / expected 0.84；这里候选池来自真实检索，平均 387.61 条、recall 0.4146，E 为 0.76/0.70。两组数字回答不同问题。
 
+指标计算已抽到 `eval/arms-metrics.mjs`，并由 `test/unit/arms-metrics.test.mjs` 覆盖：负例不得进入 retrievalRecall 分子，task 级注入精确率与 fact 精确率分开统计。
+
 限制：100 条标签仍是 v2 机器/assistant 标签，不是人审或 Task Success；模板都是场景化决策问句，`realTraceTasks=0`；tokens 是事实 statement 的估算之和，不含注入块框架，不能与 §2.3 的 group tokens 相加；B/C 是字面近似，不是官方 0.5.42 插件真机；G/H 只改一个配置项，不是完整消融。结果 `eval/results/arms-retrieval-top5.json`，SHA256 `641ce274…df88`。
 
 ---
