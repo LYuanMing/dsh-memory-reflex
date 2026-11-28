@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 // Turn the shadow audit log into the evidence the release gate consumes.
@@ -51,16 +51,28 @@ export function loadShadowWindow(paths) {
   return summarizeShadowWindow(lines);
 }
 
+export function expandLogPaths(paths) {
+  const out = [];
+  for (const path of paths) {
+    const p = resolve(path);
+    if (!existsSync(p)) continue;
+    // Accept an audit directory (the desktop deployment) as well as a file.
+    out.push(statSync(p).isDirectory() ? join(p, "decisions.jsonl") : p);
+  }
+  return out;
+}
+
 function main() {
   const args = process.argv.slice(2);
   const logs = [];
   let out = "eval/review/shadow-window.json";
   for (let index = 0; index < args.length; index += 1) {
-    if (args[index] === "--log") logs.push(resolve(args[++index]));
+    if (args[index] === "--log") logs.push(args[++index]);
     else if (args[index] === "--out") out = resolve(args[++index]);
+    else if (!args[index].startsWith("--")) logs.push(args[index]);
   }
-  if (!logs.length) logs.push(resolve("../_work/reflex-live-shadow/decisions.jsonl"));
-  const summary = loadShadowWindow(logs);
+  if (!logs.length) logs.push("../_work/reflex-live-shadow/decisions.jsonl");
+  const summary = loadShadowWindow(expandLogPaths(logs));
   writeFileSync(out, JSON.stringify(summary, null, 2) + "\n");
   console.log(JSON.stringify(summary));
 }

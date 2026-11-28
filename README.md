@@ -89,8 +89,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 183 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 187 tests（含 live 4）
+node --test test/                 # 184 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 188 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -131,7 +131,8 @@ node eval/score-review.mjs eval/review/answers.human.json
 
 ```bash
 node tools/release-check.mjs
-node tools/shadow-window.mjs   # 从 shadow_decision 日志生成 eval/review/shadow-window.json
+node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit \
+  --out eval/review/shadow-window.json   # 从部署审计目录的 shadow_decision 计算跨度
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 

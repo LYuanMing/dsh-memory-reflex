@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { summarizeShadowWindow } from "../../tools/shadow-window.mjs";
+import { summarizeShadowWindow, expandLogPaths } from "../../tools/shadow-window.mjs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const rows = [
   { ts: "2026-11-27T00:00:00.000Z", kind: "agent_created", sessionId: "s1" },
@@ -23,4 +26,12 @@ test("shadow window ignores malformed rows and empty logs", () => {
   assert.equal(summary.decisions, 0);
   assert.equal(summary.observationDays, 0);
   assert.equal(summary.firstAt, null);
+});
+
+test("an audit directory resolves to its decisions.jsonl", () => {
+  const dir = mkdtempSync(join(tmpdir(), "shadow-window-"));
+  writeFileSync(join(dir, "decisions.jsonl"), rows.map((row) => JSON.stringify(row)).join("\n") + "\n");
+  const paths = expandLogPaths([dir, join(dir, "decisions.jsonl"), join(dir, "missing")]);
+  assert.equal(paths.length, 2);
+  assert.ok(paths.every((p) => p.endsWith("decisions.jsonl")));
 });

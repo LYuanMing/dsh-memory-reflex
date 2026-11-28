@@ -54,7 +54,7 @@ agent/disposed       取消任务、释放预留
 cd D:/OpenVikingData/dsh-memory-reflex
 $env:OPENVIKING_LIVE="1"; node --test test/     # 181 tests, 181 pass, 0 skipped (live 4 included)
 node test/contract/replay.mjs test/fixtures/turns/basic.json
-node tools/shadow-window.mjs
+node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit --out eval/review/shadow-window.json
 ```
 
 证据：`docs/evidence/tests-full-20261128av.txt`（含 live 180/180）、`docs/evidence/tests-full-20261128au.txt`（标准 176 pass + 4 skipped）；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`。

@@ -283,8 +283,9 @@
 - 聚合：`node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-coverage-shadow eval/review/coverage-shadow.json` → `{comparisons:3, disagreements:0}`。
 - 0 分歧与 D-031 的 100 任务对照一致，说明 grounding 后 strict 不改决策；不是等价证明。tier2 未接端点。
 - 桌面 profile 同步打开该开关（`coverageComparison.enabled: true`），仍为 shadow。
+- 观察窗命令现在接受审计目录：`node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit --out eval/review/shadow-window.json`；桌面应用重启前该目录没有 `shadow_decision`，输出 0 天/0 决策是诚实结果。单测 3/3（新增目录展开用例）。
 
-- 测试基线：标准 `tests-full-20261128ba.txt` **187 tests / 183 pass / 4 skipped**；含 live `tests-full-20261128bb.txt` **187 / 187 / 0 skipped**。
+- 测试基线：标准 `tests-full-20261128bc.txt` **188 tests / 184 pass / 4 skipped**；含 live `tests-full-20261128bd.txt` **188 / 188 / 0 skipped**。
 
 ## 29. 桌面 profile 的 shadow 部署（2026-11-28，用户批准）
 
