@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度、允许 uncertain/invalid_sample）待人工填写，当前 human_review = 0 条。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window / human-review / coverage-quality）。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度、允许 uncertain/invalid_sample）待人工填写，当前 human_review = 0 条。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 0.02/14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 
