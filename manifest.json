@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "85e6e8467ca5ffc8848e4c52646e0249535b5eac32fa9266231dcbb74dbb737b",
-      "bytes": 35009
+      "sha256": "4e0dc903c8d73992ed48019f6852ab6c277a6d289d898eca503d57f1d6d9eafc",
+      "bytes": 35357
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "ec674b8026405f266feaaa449c9b5b7885a939581559e74f0bf14e8635efd561",
-      "bytes": 27576
+      "sha256": "56bef33ad38f0feffb65ff69d3b1a66ebbf70376acacc09b0e816c688adec012",
+      "bytes": 28115
     }
   },
   "acceptance": {
@@ -387,6 +387,15 @@
             "noTopic": 0,
             "parseZero": 0,
             "conclusion": "all 23 top5 retrieval misses are topic-ranking misses; the expected source topic was not returned; none are read/parse failures"
+          },
+          "equivalence": {
+            "tool": "eval/diagnose-retrieval-equivalence.mjs",
+            "result": "eval/results/retrieval-equivalence-top5.json",
+            "resultSha256": "52f1445c570171dd50d88352283fa0bcb6dbc5c5b8763512e2c0c06d87f5d7d9",
+            "tasks": 23,
+            "withEquivalent": 0,
+            "withNativeCollision": 20,
+            "conclusion": "no returned topic contained an equivalent statement; all 23 misses are true retrieval misses. 20/23 returned a different fact with the same native F number, proving nativeId is not globally unique."
           }
         }
       },
@@ -769,6 +778,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T07:57:19.385Z",
+  "updatedAt": "2026-11-28T08:00:59.976Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

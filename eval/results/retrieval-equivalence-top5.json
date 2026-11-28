@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "kind": "retrieval-equivalence-diagnosis-v1",
+  "diagnosis": "eval\\results\\retrieval-miss-diagnosis-top5.json",
+  "tasks": 23,
+  "withEquivalent": 0,
+  "withNativeCollision": 20,
+  "equivalenceRule": "normalized statement equality, containment, or bigram Jaccard >= 0.8",
+  "conclusion": "no returned topic contained an equivalent statement for any expected fact; the 23 misses are true retrieval misses, not duplicate-topic labels",
+  "rows": [
+    {
+      "id": "REV-005",
+      "question": "MVP 对应哪个版本？",
+      "checks": [
+        {
+          "expected": {
+            "id": "Fa1e08f1684",
+            "nativeId": "F078",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F9641dcd9a8",
+            "nativeId": "F078",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "statement": "用户不同意将人工复核全部 458 条 findings 作为进入下一阶段的前置条件，要求建立自动处理新增问题的能力，而不是永远追赶存量问题。",
+            "sim": 0.017
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P021",
+      "question": "调整 recall 候选数量时，topK 应设为多少？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F5509240b09",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs="
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F1ed94c3e42",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+            "statement": "典型漏召回：q1 的 `topic-memory-schema`、`memory-type-ownership`；q2 的 `r3184a-burn-bringup`；q6 的 `hi2821-experiment-evidence`、`hi2821-registers-and-state` 均在候选中但未注入。",
+            "sim": 0.122
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P022",
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F5509240b09",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs="
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Fd60627eb38",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+            "statement": "`bsk_inspect snapshot` 拿到整页可访问性树 + `@eN` 引用（Google 结果页 @e1…@e23）；`bsk_inspect screenshot` 输出 1557×1230 PNG，92 KB。",
+            "sim": 0.075
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P023",
+      "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F5509240b09",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs="
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F649f942f29",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "statement": "Phase 5.2 Consistency Auditor 检查项与优先级：STALE_FACT、UNRESOLVED_CONFLICT、FACT_LOSS、STALE_ABSTRACT 为 P0；DUPLICATE_FACT、TOPIC_BOUNDARY、MISSING_PROVENANCE 为 P1；DANGLING_LINK 为 P2；先用确定性规则，仅语义判断时调用 LLM。",
+            "sim": 0.159
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P025",
+      "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F5509240b09",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs="
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F617122af7f",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "statement": "`scoreThreshold=0.35`：doctor 显示 threshold 0.35，命中分 0.76–0.86。",
+            "sim": 0.078
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P026",
+      "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F5509240b09",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs="
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F1ed94c3e42",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+            "statement": "典型漏召回：q1 的 `topic-memory-schema`、`memory-type-ownership`；q2 的 `r3184a-burn-bringup`；q6 的 `hi2821-experiment-evidence`、`hi2821-registers-and-state` 均在候选中但未注入。",
+            "sim": 0.122
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P027",
+      "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F5509240b09",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs="
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Fd164e1014a",
+            "nativeId": "F010",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "statement": "生成速度：单请求 14.9 tok/s；两槽并发约 5–7 tok/s/槽。",
+            "sim": 0.013
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P029",
+      "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F8bf8b47c85",
+            "nativeId": "F012",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+            "statement": "配置解析链路实测（`shared/plugin-config.mjs` 的 `buildPluginConfig`）：24 键回读全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F41480ab6a6",
+            "nativeId": "F012",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "statement": "用户判断 Phase 4.2 已观察到 Type B 迹象，但独立 find 候选与 Context Search 内部候选不一定一致，需核对实际排序链路；Validation A 暴露 Type C 或新旧知识选择错误。",
+            "sim": 0.061
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P032",
+      "question": "recall 最多使用多少 token（recallMaxTokens）？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F54971e3e0d",
+            "nativeId": "F020",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "statement": "代码路径确认生效的键：`captureMaxLength=50000`（`shared/capture-utils.mjs` 截断，默认 24000）、`captureToolMaxChars=100000`（默认 1000000）、`recallMaxTokens=6000`（`shared/recall-core.mjs`，默认 1600）、`recallQueryExpansion=auto"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F5aa2970c7b",
+            "nativeId": "F020",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+            "statement": "原 verified-anchored-v2 的 `1.00/1.00` 是 oracle 候选池上的选择分数，不是端到端能力。",
+            "sim": 0.058
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P034",
+      "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F3e8b92eae4",
+            "nativeId": "F016",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "statement": "`timeoutMs=30000`：doctor 显示 timeouts 30000ms request（原 10000）；`recallTimeoutMs=120000` 由 doctor 与 plugin-config 派生确认。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F2e62fe80f7",
+            "nativeId": "F016",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "statement": "Phase 5.1 执行要求：基于 session_commit、archive 和 memory_diff.json 实现增量监控；统计 Topic 新建/更新/删除/空 diff/异常类型写入/提取失败；支持按时间范围、Session、项目及 Topic 查询；实现 checkpoint 与幂等；输出 JSON 与可读报告；优先确定性程序不调用 LLM。",
+            "sim": 0.047
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P037",
+      "question": "自动提交前 pending_token_threshold 应设为多少？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F2c7ecf76dd",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Fda6de3dd8a",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "statement": "嵌入延迟：冷启 4s → 热 1.0s；4k 字符 1.06s。",
+            "sim": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P038",
+      "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F2c7ecf76dd",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Fda6de3dd8a",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "statement": "嵌入延迟：冷启 4s → 热 1.0s；4k 字符 1.06s。",
+            "sim": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P039",
+      "question": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F2c7ecf76dd",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Fa204c2ea54",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+            "statement": "备选方案均不如 headless 干净：给 headless profile 打补丁复用桌面 `deepseek-account-platform` 认证（属 DSH 内部集成，工作量大）；或只读目标会话 `.zstd`/缓存把历史交给子代理回答（能读到上下文但不写回原会话，不满足保存要求）。",
+            "sim": 0.069
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P040",
+      "question": "自动提交后 keep_recent_count 保留多少条消息？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F2c7ecf76dd",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Fda6de3dd8a",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "statement": "嵌入延迟：冷启 4s → 热 1.0s；4k 字符 1.06s。",
+            "sim": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P041",
+      "question": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F2c7ecf76dd",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Fd71f7ed3c7",
+            "nativeId": "F009",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+            "statement": "`bsk_page navigate` 到 example.com 返回 `reached: load`，Google SERP 也正常；`bsk_session sync` 返回 `context_id` + `observation_id`，`control_policy: target`。",
+            "sim": 0.219
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P042",
+      "question": "commitTokenThreshold 应设为多少 token？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F8bdf5badf8",
+            "nativeId": "F008",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "statement": "`commitTokenThreshold=8000`：本会话 `pending_tokens=49573`，已产生 11 条排队提交。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Ff7f716165a",
+            "nativeId": "F008",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "statement": "常驻模型：`qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB，两个都在，不再互相踢。",
+            "sim": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P045",
+      "question": "相关性阈值最终定成了多少？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F0293207646",
+            "nativeId": "F206",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "助手报告本轮修复：相关性阈值定为 0.25 且只用 `need.question` 计算；blocking need 走同步召回、非 blocking 才异步，避免同一需求耗尽 HTTP 预算。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": null
+        }
+      ]
+    },
+    {
+      "id": "V2-P052",
+      "question": "fail-open 是什么？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F4100beeec2",
+            "nativeId": "F165",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户强调 fail-open 的含义是保持宿主原有行为，而不是强制 Agent 继续执行。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": null
+        }
+      ]
+    },
+    {
+      "id": "V2-P054",
+      "question": "在什么条件下事实才进入上下文？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F992f6d26e6",
+            "nativeId": "F088",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户明确原则：记忆被激活不代表一定需要注入；激活只扩大候选发现范围，必要性判断拥有最终注入决定权；只有最终满足认知需求的事实才进入上下文。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F9bff4862c9",
+            "nativeId": "F088",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "statement": "隔离脚本 `D:/OpenVikingData/scripts/test_topic_recall.py` 执行真实 gather/pipeline，fake search/FS，无 embedding/LLM/生产数据调用。",
+            "sim": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P056",
+      "question": "在什么条件下关闭 Need？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F06f053dd02",
+            "nativeId": "F177",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "P1-3.1：v3 状态机 `open→candidate_ready→injected→satisfied` 与 §3.5「`need.status!=='open'` 则丢弃候选」冲突，已进入 `candidate_ready` 的需求可能无法被消费；应将 Need 状态机（Open/Partially Satisfied/Satisfied/Expired/Cancelled）与 Recal"
+          },
+          "equivalent": null,
+          "nativeIdCollision": null
+        }
+      ]
+    },
+    {
+      "id": "V2-P057",
+      "question": "MVP 版本划分是否仍然有效？",
+      "checks": [
+        {
+          "expected": {
+            "id": "Fa1e08f1684",
+            "nativeId": "F078",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F9641dcd9a8",
+            "nativeId": "F078",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "statement": "用户不同意将人工复核全部 458 条 findings 作为进入下一阶段的前置条件，要求建立自动处理新增问题的能力，而不是永远追赶存量问题。",
+            "sim": 0.017
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P058",
+      "question": "记忆提取失败的原因是什么？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F611c5a86b2",
+            "nativeId": "F076",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "statement": "记忆提取报 `datetime is not JSON serializable`：`openviking/session/memory/tools.py:111` 把带 `created_at` datetime 的工具结果直接 `json.dumps`，导致每个会话长期记忆提取失败；已加 `default=str`（备份 `tools.py.bak-20261127`）。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "F06527f1616",
+            "nativeId": "F076",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "statement": "用户接受 Phase 5.3–5.6 条件性验收结果，批准进入 Phase 5.7 Production Readiness（生产自动化准备阶段）；暂不开放生产自动修正，但不再继续扩展审计器功能范围。",
+            "sim": 0.054
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2-P060",
+      "question": "重要反例能否因可信度低被排除？",
+      "checks": [
+        {
+          "expected": {
+            "id": "F34807ba0a6",
+            "nativeId": "F065",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+            "statement": "用户强调重要反例、失败记录及尚未确认的假设不能仅因可信度低就被排除。"
+          },
+          "equivalent": null,
+          "nativeIdCollision": {
+            "id": "Fe1f73b5d4c",
+            "nativeId": "F065",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "statement": "Shadow Mode：215 raw → 201 valid；167 confirmed、274 rejected、34 newly found；coverage 0.402。",
+            "sim": 0
+          }
+        }
+      ]
+    }
+  ]
+}

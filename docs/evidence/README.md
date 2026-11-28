@@ -174,6 +174,7 @@
   - top14（诊断上界）：recall 0.9024、decision 0.93、expected-fact 0.85、precision 0.9250、abstain 0.9492、avg candidates 829.63、tokens 4,896。
 - 文件与 SHA256：`selection-v2-retrieval-top3.json` `7a504bdcb5ba614bc7d85b39448a5f53a4fc6120c0e3d012e7ffb88312dc0d33`；top5 `292a729f6c94aaf4f568797ec6a4bef2ee14833d20d38990f16170e0a7f18965`；top8 `29e5be8195760d006211f3ead3468ef2609197eb4e116d9bd06454e4361e27e4`；top14 `e493e61f1739af90b27c9ca823816c6d3c9d86e169fae22fa80c9d2ef3c5c96d`。
 - 诊断：`node eval/diagnose-retrieval.mjs` → `eval/results/retrieval-miss-diagnosis-top5.json`：top5 的 23 个 `retrieval_miss` 中，23 个都是期望事实所在 topic 未进入 top5；0 个 topic 已返回但解析失败，0 个空检索。损失在 topic 召回/排序层。
+- 等价检查：`node eval/diagnose-retrieval-equivalence.mjs` → `eval/results/retrieval-equivalence-top5.json`：0/23 在返回 topic 中找到等价陈述；20/23 出现同 nativeId 不同内容，说明 native F 号不能当全局身份。
 - 结论：v2 的 1.00 是 **oracle-candidate selection score**，不是端到端；5-topic 真实检索只把 41 个正例中的 18 个期望事实带回候选池，主要损失在检索层（选择器 precision 仍 0.9474）。默认 `retrieval.maxTopics` 从 3 改为 5，8/14 只作诊断；不通过调低阈值来追 recall。
 - 限制：真实只读 find + 机器/assistant 标签，不是 Task Success；未测 `route=auto/list` 或 context 模式；topic 排序由服务端决定。
 - 测试：全量 `tests-full-20261128ai.txt` **156 tests / 152 pass / 4 skipped / 0 fail**；含 live `tests-full-20261128aj.txt` **156 tests / 156 pass / 0 skipped / 0 fail**。

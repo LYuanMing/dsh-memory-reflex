@@ -114,6 +114,8 @@ $env:EVAL_MAX_TOPICS=5; node eval/run-retrieval-eval.mjs
 
 对 23 个 top5 `retrieval_miss` 的诊断（`eval/diagnose-retrieval.mjs` → `eval/results/retrieval-miss-diagnosis-top5.json`）：**23/23 是期望事实所在的 topic 没有进入 top5**，0 个是“topic 已返回但正文解析失败”，0 个是空检索。也就是说，损失发生在 topic 召回/排序层，不是 `read_content` 或事实解析器；继续调低选择阈值不会找回这些事实。
 
+再做等价事实检查（`eval/diagnose-retrieval-equivalence.mjs` → `eval/results/retrieval-equivalence-top5.json`）：返回 topic 中 **0/23** 能找到与期望事实等价的陈述（规范化相等、包含或 bigram Jaccard≥0.8），因此这 23 条是真 miss，不是“同义事实换了个 topic”。同一检查还发现 **20/23** 的返回候选里有 nativeId 相同但内容不同的事实（如不同 topic 都叫 F010），直接证明 F 号不能当全局事实身份，必须用 `F+sha1(scope|uri|nativeId)`。
+
 解释：
 
 - **v2 的 1.00 是 oracle-candidate 选择分数，不是端到端分数。** 真实 5-topic `find` 只把 41 个正例中的 18 个期望事实带进候选池（recall 0.439），因此端到端 expected-fact 降至 0.70；选择器本身仍保持 0.9474 注入精确率，说明主要损失在检索层，不是"多注入"。
