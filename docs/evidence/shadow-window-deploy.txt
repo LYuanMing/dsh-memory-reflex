@@ -64,3 +64,13 @@ selection with real retrieval, writes decisions and shadow records, and performs
 no injection and no ledger write. Does not prove: GUI start-up with the plugin
 (this session is the running app; a restart is required), long-run stability over
 14 days, or quality of the decisions on real work (labels are not human yet).
+
+## Update 2026-11-28: coverage comparison enabled
+
+    coverageComparison: { enabled: true }   # shadow-only, D-037
+    profile sha256 after update  45c4b5bdb9aadd8102f26598cd1a24dfa9ba309f7f8ab61750e1df95107f8264
+    YAML re-validated: 18 entries, mode=shadow, coverageComparison={"enabled": true}
+
+The comparison runs inferred and strict on the same needs/candidates; tier2 is
+logged as unavailable (tier2.enabled=false). It records coverage_comparison rows
+and cannot inject. Aggregation: node tools/coverage-shadow.mjs <auditDir>.

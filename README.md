@@ -73,7 +73,7 @@ $env:OPENVIKING_API_KEY = $conf.api_key
 |---|---|
 | profile | `C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml`（追加单条 insert，原有条目未改） |
 | 备份 | `cordis.patch.yml.bak-reflex-20261128` |
-| 模式 | `shadow`、`coverageMode: inferred`、`tier2: false` |
+| 模式 | `shadow`、`coverageMode: inferred`、`tier2: false`、`coverageComparison.enabled: true`（三模式对照只记录、不注入） |
 | 审计 / 快照 | `D:/OpenVikingData/_work/reflex-shadow-window/` |
 | 独立 shadow 记录 | `D:/OpenVikingData/_work/reflex-shadow-window/shadow.jsonl` |
 | 凭据 | 请求时读 `~/.openviking/ovcli.conf`，不写入 YAML/日志 |
@@ -89,8 +89,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 177 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 181 tests（含 live 4）
+node --test test/                 # 183 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 187 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 

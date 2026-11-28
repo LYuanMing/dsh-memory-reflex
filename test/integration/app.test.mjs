@@ -535,3 +535,23 @@ test("a tool error injects the failure-cause fact at the next step with no new u
   assert.ok(block.includes("COM15"));
   assert.ok(block.includes("F006") || block.includes("Fc631569c41"));
 });
+
+test("shadow coverage comparison records all modes without injecting", async () => {
+  const captured = [];
+  const app = makeApp({ mode: "shadow", coverageComparison: { enabled: true } }, {
+    decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) }
+  });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 1, "shadow comparison must not inject");
+  assert.equal(app.ledger.records.length, 0);
+  const row = captured.find((entry) => entry.kind === "coverage_comparison");
+  assert.ok(row, "comparison must be logged");
+  const modes = Object.fromEntries(row.fields.results.map((r) => [r.mode, r]));
+  assert.equal(modes.inferred.status, "ok");
+  assert.equal(modes.strict.status, "ok");
+  assert.equal(modes.tier2.status, "unavailable");
+  assert.equal(typeof row.fields.disagree, "boolean");
+  assert.ok(row.fields.results.every((r) => r.status !== "ok" || Array.isArray(r.groups)));
+});

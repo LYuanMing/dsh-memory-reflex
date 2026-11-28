@@ -130,6 +130,12 @@ export const DEFAULT_CONFIG = Object.freeze({
     logPath: "state/shadow.jsonl",
     simulateBudget: true
   },
+  // Shadow-only (m09221): run inferred/strict/tier2 on the same needs and
+  // candidates, log all three, inject none. Never allowed in active mode.
+  coverageComparison: {
+    enabled: false,
+    modes: ["inferred", "strict", "tier2"]
+  },
   audit: {
     dir: "state/audit",
     ledger: "injection-ledger.jsonl",
@@ -223,6 +229,17 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isInteger(cfg.select.seedCap) || cfg.select.seedCap < 1 || cfg.select.seedCap > 8) {
     throw new ConfigError("select.seedCap must be an integer within [1, 8]", { value: cfg.select.seedCap });
+  }
+  if (cfg.coverageComparison.enabled && cfg.mode !== "shadow") {
+    throw new ConfigError("coverageComparison.enabled is shadow-only", { mode: cfg.mode });
+  }
+  if (!Array.isArray(cfg.coverageComparison.modes) || cfg.coverageComparison.modes.length === 0) {
+    throw new ConfigError("coverageComparison.modes must be a non-empty array", { value: cfg.coverageComparison.modes });
+  }
+  for (const m of cfg.coverageComparison.modes) {
+    if (!["inferred", "strict", "tier2"].includes(m)) {
+      throw new ConfigError("coverageComparison.modes may only contain inferred|strict|tier2", { value: m });
+    }
   }
   if (cfg.retrieval.allowGlobalOverfetch && cfg.isolation?.strict) {
     throw new ConfigError("retrieval.allowGlobalOverfetch=true contradicts isolation.strict=true; choose one", {});

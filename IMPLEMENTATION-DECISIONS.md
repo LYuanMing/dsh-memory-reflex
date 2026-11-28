@@ -479,3 +479,19 @@
 
 **证据**：`docs/evidence/shadow-window-deploy.txt`；`manifest.json` 的 `acceptance.evidence.shadowDeployment`。
 
+
+## D-037 Shadow 内的 Coverage 三模式对照（2026-11-28）
+
+**要求**（m09221）：在 Shadow 里做 Coverage Comparative Evaluation——同一真实认知需求、同上下文、同候选池、同预算，inferred/strict/tier2 各自独立选择，记录三种结果但不注入、不改 Agent 决策；三模式不一致的样本是重点复核对象。
+
+**实现**：
+1. 新增 `coverageComparison: { enabled: false, modes: [inferred, strict, tier2] }`；`enabled` 只在 `mode=shadow` 允许，其它模式在 `normalizeConfig` 直接 `ConfigError`，避免 Active 里出现“跑了对照却没用”的假功能。
+2. `core/select/compare-coverage.mjs` 对同一 `needs / candidatesFor / graph / runtimeFacts` 调三次 `select()`，只替换 `select.coverageMode`；tier2 不是 coverageMode，而是 inferred 规则 + 已有语义标注，`tier2.enabled=false` 时记 `unavailable`，不伪造。
+3. `onPreStep` 在 shadow 且开关打开时写一行 `coverage_comparison`（sessionId/turn/step、`disagree`、三模式 decision/facts/tokens），在任何注入、need 状态迁移、账本写入之前；异常写 `coverage_comparison_failed`，不影响宿主回合。
+4. `tools/coverage-shadow.mjs` 从审计目录聚合：会话数、比较次数、分歧数与分歧率、各模式 inject/abstain/事实/token，保留最多 50 条分歧样本。
+
+**真机**：`probe/reflex-coverage-shadow.patch.yml`（shadow、真实 OpenViking、mock LLM、top5），prompt「必须按 topics 记忆类型职责边界处理，具体是什么？」→ 3 次 pre-step 比较，inferred 与 strict **全部弃权**、tier2 `unavailable`、分歧 **0**；无 shadow 注入、无 `txn_*`。聚合 `eval/review/coverage-shadow.json`。
+
+**解读**：这与 D-031 的 100 任务对照一致——grounding 硬门生效后，strict 在该语料上不再改变决策；0 分歧**不是等价证明**，只说明这批 need 没有触发答案形状差异。分歧样本需要真实会话里出现“事实提及实体但答案形状不符”的情况，不能靠调阈值制造。
+
+**边界**：tier2 仍无模型端点，三模式对照实际只有两模式；shadow 对照的候选池与真实选择相同，但它的“正确性”仍需人审；`coverage-quality` 门禁仍要求人工复核，不因本对照自动放行。

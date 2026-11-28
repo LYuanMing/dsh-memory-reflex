@@ -275,7 +275,16 @@
 - 修复（D-035）：工具结果刺激继承会话任务实体并过滤通用英文词；词面下限不适用于 tool-result need，grounding 仍是硬门。
 - 证据：`G02-tool-triggered-recall.txt`、`G02-tool-triggered-recall.jsonl`；集成测试 `test/integration/app.test.mjs`（工具错误单步触发注入）、单测 `test/unit/necessity.test.mjs`（工具 need 无词面重叠仍过门）。
 - 边界：stub 固定小话题、事实为该错误定制；LLM 与工具失败脚本化；只验证机制，不代表真实语料召回质量。
-- 测试基线：标准 `tests-full-20261128ay.txt` **181 tests / 177 pass / 4 skipped**；含 live `tests-full-20261128az.txt` **181 / 181 / 0 skipped**。
+
+## 30. Shadow 内 Coverage 三模式对照（2026-11-28）
+
+- `probe/reflex-coverage-shadow.patch.yml`：shadow、真实 OpenViking 0.5.3、mock LLM、`maxTopics: 5`、`coverageComparison.enabled: true`。
+- 3 次 pre-step 比较：inferred 3 次弃权、strict 3 次弃权、tier2 `unavailable`；分歧 0；无 shadow 注入/无 `txn_*`。
+- 聚合：`node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-coverage-shadow eval/review/coverage-shadow.json` → `{comparisons:3, disagreements:0}`。
+- 0 分歧与 D-031 的 100 任务对照一致，说明 grounding 后 strict 不改决策；不是等价证明。tier2 未接端点。
+- 桌面 profile 同步打开该开关（`coverageComparison.enabled: true`），仍为 shadow。
+
+- 测试基线：标准 `tests-full-20261128ba.txt` **187 tests / 183 pass / 4 skipped**；含 live `tests-full-20261128bb.txt` **187 / 187 / 0 skipped**。
 
 ## 29. 桌面 profile 的 shadow 部署（2026-11-28，用户批准）
 

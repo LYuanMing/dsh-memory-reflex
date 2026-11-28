@@ -13,6 +13,7 @@ import { InjectionLedger } from "../inject/ledger.mjs";
 import { InjectionController } from "../inject/controller.mjs";
 import { RecallScheduler, mergeFacts } from "./recall.mjs";
 import { select } from "../select/pipeline.mjs";
+import { compareCoverageModes } from "../select/compare-coverage.mjs";
 import { SemanticAssessor } from "../select/semantic.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
 import { bigramContainment, detectHedge } from "../util/text.mjs";
@@ -527,6 +528,28 @@ export class MemoryReflexApp {
       if (need.status !== "open" || !alreadyInjectedNeeds.has(need.id)) continue;
       transitionNeed(need, "satisfied", { closedAtStep: payload.step, closedBy: "existing_context" });
       this.loggers.decisions.write("need_satisfied_by_existing_context", { need: need.id });
+    }
+    if (mode === "shadow" && this.config.coverageComparison.enabled) {
+      // m09221: compare coverage rules on the same needs/candidates/budget.
+      // The comparison is a record, not a decision: it cannot inject, close a
+      // need or spend injection budget.
+      try {
+        const comparison = compareCoverageModes({
+          modes: this.config.coverageComparison.modes,
+          needs: open,
+          candidatesFor: (needId) => this.candidatesFor(view, needId, state.step),
+          graph: view.graph,
+          runtimeFacts,
+          config: this.config
+        });
+        this.loggers.decisions.write("coverage_comparison", {
+          sessionId: state.sessionId, turn: payload.turn, step: payload.step,
+          disagree: comparison.disagree, decisions: comparison.decisions, results: comparison.results
+        });
+      } catch (error) {
+        // Diagnostics must never break the host turn.
+        this.loggers.failures.write("coverage_comparison_failed", { error: String(error?.message ?? error) });
+      }
     }
     const attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
     this.loggers.decisions.write("pre_step_decision", {

@@ -211,6 +211,23 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 必须说明：本会话就是正在运行的桌面应用，插件在 GUI 重启后才会装配；部署当天的窗口仍为 0 天，累积时间不能由代码加速。旧窗口的 0.18 天/4 次决策保留在 `eval/review/shadow-window.json`，两者不可相加为 14 天。
 
+
+### 2.8 Shadow 内 Coverage 三模式对照（2026-11-28，真机）
+
+`coverageComparison.enabled=true` 时，shadow 在每步把同一 needs/候选池/预算分别交给 inferred 与 strict（tier2 未接端点，记 `unavailable`），写 `coverage_comparison` 行，不注入、不迁移 need、不写账本。
+
+| 项 | 值 |
+|---|---|
+| 会话 | `probe/reflex-coverage-shadow.patch.yml`，真实 OpenViking 0.5.3，top5，mock LLM |
+| 比较次数 | 3（step 1–3，同一 prompt） |
+| inferred | 3 次弃权（`gap_not_covered`），0 注入 |
+| strict | 3 次弃权，0 注入 |
+| tier2 | `unavailable`（`tier2.enabled=false`，不伪造） |
+| 分歧 | **0**；聚合 `eval/review/coverage-shadow.json`（disagreeRate 0） |
+| 副作用 | 无 shadow 注入、无 `txn_*`、无 `injection-ledger.jsonl` |
+
+与 §2.6 的 100 任务对照一致：grounding 硬门之后 strict 不再改变决策。0 分歧只说明这批 need 没有触发答案形状差异，**不是两模式等价**；真正的分歧样本需要“事实提到实体但回答的不是所问属性”的真实问句，不能靠调阈值制造。tier2 的三模式对照仍未完成。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

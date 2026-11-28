@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "947b37d9aa9a9739fa450495c8faa06c07231d546749aea52ad2ee6c2e097342",
-      "bytes": 60279
+      "sha256": "e0fbb7847e7d8fec1c30f3309cfea12e0e94ccf73a61065e59550bef79eb3534",
+      "bytes": 62608
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "390f7f6317707116297804798cad4c948ccf1b26b5835086a9d8db56579f6fd5",
-      "bytes": 22196
+      "sha256": "2454fe3dd3097f0a65f72a68a997c9f232bbf9d1116dbef8253d983b4ea5d988",
+      "bytes": 22895
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "139ecf99ebfd8293b31cd9be5e206646e3a69d778f4ae0250c64ab8ee7731f83",
-      "bytes": 12778
+      "sha256": "17d609b2942ebdd10101030ec1d4a73443476d308a93780d92acbb879d7cd3bf",
+      "bytes": 13151
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "35ac90ef9c55255b49363cc413032941ae01de1e5dff0cc2cffb3f256032bb39",
-      "bytes": 40160
+      "sha256": "bff7f25232f8a1e2cb0b727eaab414b419180eb3850791633ab509983041c678",
+      "bytes": 41323
     }
   },
   "acceptance": {
@@ -119,12 +119,12 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261128az.txt",
-        "live": "docs/evidence/tests-full-20261128az.txt",
-        "standard": "docs/evidence/tests-full-20261128ay.txt",
+        "full": "docs/evidence/tests-full-20261128bb.txt",
+        "live": "docs/evidence/tests-full-20261128bb.txt",
+        "standard": "docs/evidence/tests-full-20261128ba.txt",
         "count": {
-          "tests": 181,
-          "pass": 181,
+          "tests": 187,
+          "pass": 187,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
@@ -859,7 +859,19 @@
         "strictInject": 18,
         "disagreements": 0,
         "tier2": "unavailable: no model endpoint, not fabricated",
-        "note": "D-031: grounding makes strict agree with inferred on this set; 0 disagreements is not equivalence and the gate still requires human samples (samplesReviewed>=30 when disagreements=0)"
+        "note": "D-031: grounding makes strict agree with inferred on this set; 0 disagreements is not equivalence and the gate still requires human samples (samplesReviewed>=30 when disagreements=0)",
+        "shadow": {
+          "module": "core/select/compare-coverage.mjs",
+          "tool": "tools/coverage-shadow.mjs",
+          "config": "coverageComparison.enabled (shadow-only)",
+          "log": "coverage_comparison",
+          "probe": "probe/reflex-coverage-shadow.patch.yml",
+          "live": { "comparisons": 3, "inferred": "abstain x3", "strict": "abstain x3", "tier2": "unavailable", "disagreements": 0 },
+          "output": "eval/review/coverage-shadow.json",
+          "outputSha256": "846f50fa600d1b6c63699aad16a5dd1308623700ecd7561dd442d5c693e5768c",
+          "decision": "D-037",
+          "limits": "tier2 has no endpoint; 0 disagreements is not equivalence; samples still need human review"
+        }
       },
       "syncBudget": {
         "status": "pass",
@@ -1086,6 +1098,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-28T14:15:00.000Z",
+  "updatedAt": "2026-11-28T14:50:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
