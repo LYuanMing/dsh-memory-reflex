@@ -1246,6 +1246,6 @@
 
 **隔离真机**：Fact API 127.0.0.1:1953（`--registry-root _work/registry-sync-e2e/publication --watch-current`，`--freshness-ttl 0`）；sync 发布 gen1 2 facts → 新增 F003 后 gen2 3 facts → 仅保留 F001 后 gen3 1 fact/retired 2 → 无变化运行 unchanged 且指针不移动。同一 Fact API PID 2724 / started_at 2026-11-29T13:46:10.835898Z；切换期间 11 次 health 0 错误（p50 23.6ms/p95 43.9ms），新 generation 在下一请求可见。
 
-**证据**：`docs/evidence/REGISTRY-SYNC-20261129.txt`（SHA256 5B0012B3…）、`.json`（SHA256 37CC6A38…）；探针脚本 `_work/probe-registry-sync-e2e.py`（SHA256 130E2AA1…）；测试证据 `docs/evidence/tests-memoryops-20261129sync.txt`（SHA256 6A756074…）；memory_ops 快照 `_backup/memory_ops-20261129T2152.zip`（SHA256 32E31F29…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.4、`FACT_API_INTEGRATION_REPORT.md` §5.7、`JOINT_EVALUATION_REPORT.md` §3。
+**证据**：`docs/evidence/REGISTRY-SYNC-20261129.txt`（SHA256 4A71EC14…）、`.json`（SHA256 37CC6A38…）；探针脚本 `_work/probe-registry-sync-e2e.py`（SHA256 130E2AA1…）；测试证据 `docs/evidence/tests-memoryops-20261129sync.txt`（SHA256 6A756074…）；memory_ops 快照 `_backup/memory_ops-20261129T2152.zip`（SHA256 32E31F29…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.4、`FACT_API_INTEGRATION_REPORT.md` §5.7、`JOINT_EVALUATION_REPORT.md` §3。
 
 **限制**：合成单 topic corpus；未覆盖重命名/移动/跨 topic 合并/大批增量/并发 writer（除锁测试）；`--watch` 轮询未做长运行；未接生产 publication root、生产 Fact API 或 1939；不改变生产 Active blocked。

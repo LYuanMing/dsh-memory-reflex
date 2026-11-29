@@ -650,5 +650,5 @@
 - `memory_ops/registry_sync.py`：单 publisher 锁（600s 过期回收）+ 增量 `FactRegistryV2.build` + `index_digest` 对比 `CURRENT.json`；只有变化才 publish，返回 unchanged/dry-run/published。
 - 隔离真机 127.0.0.1:1953：gen1 2 facts → 新增 F003 后 gen2 3 facts → 仅保留 F001 后 gen3 1 fact/retired 2 → 无变化 unchanged；同一 Fact API PID 2724、started_at `2026-11-29T13:46:10.835898Z`，切换期间 11 次 health 0 错误（p50 23.6ms/p95 43.9ms）。
 - 测试 `test_registry_sync.py` 4/4；全量 memory_ops 213 tests OK。
-- 证据 `REGISTRY-SYNC-20261129.txt`（SHA256 5B0012B3…）、`.json`（SHA256 37CC6A38…）；`tests-memoryops-20261129sync.txt`（SHA256 6A756074…）；探针 `_work/probe-registry-sync-e2e.py`；D-089。
+- 证据 `REGISTRY-SYNC-20261129.txt`（SHA256 4A71EC14…）、`.json`（SHA256 37CC6A38…）；`tests-memoryops-20261129sync.txt`（SHA256 6A756074…）；探针 `_work/probe-registry-sync-e2e.py`；D-089。
 - 限制：合成单 topic corpus；未验证重命名/移动/大批增量/并发 writer；`--watch` 未长跑；未接生产 publication/Fact API/1939。
