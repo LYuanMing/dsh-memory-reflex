@@ -1,0 +1,65 @@
+# Fact API --watch-current 在线 Generation 切换（隔离）
+
+日期：2026-11-29（Asia/Shanghai 21:17 左右）
+范围：隔离 Fact API 127.0.0.1:1951；独立临时 corpus 与 publication root；未接触生产 1934/1939/Fact API 1940/1941/1942。
+状态：Implemented / Tested / Isolated-Validated；生产未部署，生产 Active 仍 blocked。
+
+## 目的
+
+D-083/D-084 的 Fact API 在启动时解析 CURRENT.json，指针切换后需要重启进程才能加载新 Generation。
+本轮给 Fact API 增加 --watch-current：每个请求前检查 CURRENT.json 的 SHA256；变化时先解析并构建/校验证书化 generation，
+成功后才原子替换 server.service，失败则继续服务旧 generation 并进入 30s 冷却。
+
+## 探针
+
+- 脚本：D:/OpenVikingData/_work/probe-watch-current.py（SHA256 76B414151E9D893D87DD0D00C17B677E55F6D23BB6CB6F738BD4EC8EBE6C4200）
+- 临时语料：corpus/topics/topic-a.md，F001–F005；切换前为每个 generation 恢复对应正文，避免 freshness 把旧 generation 的源判 stale。
+- publication root：generations gen1 -> gen2 -> gen3，CURRENT.json 原子切换。
+- 服务：venv/Scripts/python.exe -m memory_ops.fact_api --registry-root <root> --watch-current --memories-root <corpus> --api-key-file <local key> --host 127.0.0.1 --port 1951 --quiet
+- 每个采样点同时请求 GET /v1/health 与 GET /v1/facts?limit=10，全部带同一 loopback key。
+
+## Generation
+
+| 阶段 | generation | facts 行数 | health counts.facts | /v1/facts total |
+|---|---|---:|---:|---:|
+| gen1 | gen-20261129T1317252-670bb429 | 5 | 5 | 5 |
+| gen2 | gen-20261129T1317253-3869dae8 | 6 | 6 | 6 |
+| gen3 | gen-20261129T1317254-54f8df63 | 7 | 7 | 7 |
+
+## 结果
+
+- 同一 Fact API 进程：service.pid=14640，service.started_at=2026-11-29T13:17:25.745261Z，Uptime 从 0.341s 连续增长到 1.108s；未重启服务。
+- 30 次 health + 30 次 facts 请求：全部 HTTP 200；health 的 registry.pointer_generation 与 data 的 registry.pointer_generation 均与期望 Generation 一致（30/30、30/30）。
+- 每次 publish 后的第一次请求即返回新 Generation；之后稳定为新 Generation；facts.total 随 generation 从 5→6→7。
+- 延迟：health 稳态 p50 15.14ms / p95 15.77ms（首请求含启动 523.41ms 未计入）；facts p50 15.47ms / p95 16.25ms。
+- 服务 stderr 只有两次 reload 记录：
+  - gen1 -> gen2 counts={'facts': 6, 'topics': 1, 'retired': 0}
+  - gen2 -> gen3 counts={'facts': 7, 'topics': 1, 'retired': 0}
+
+原始结果：docs/evidence/FACT-API-WATCH-CURRENT-20261129.json
+SHA256 821CB8D47C03B272C0F7F0FF2FE9ECCF939052EA01A6F899A865384AE62341F5
+
+## 自动化测试
+
+命令：venv/Scripts/python.exe -m unittest memory_ops.tests.test_fact_api memory_ops.tests.test_registry_publish
+
+- 46 tests OK。
+- FactApiWatchCurrentTest 3/3：
+  - test_hot_swap_to_new_pointer（直接调用 maybe_reload，pointer/counts +1，第二次 false）
+  - test_http_request_serves_the_new_generation（HTTP health 与 /v1/facts 都切到新 generation，total +1）
+  - test_invalid_pointer_keeps_the_last_good_generation（坏 CURRENT.json 时保留旧 generation）
+- ConfigValidationTests 覆盖 --watch-current 缺少 --registry-root 时失败。
+- 只读边界 AST 测试仍通过：fact_api.py 未被引入写路径。
+
+源码哈希：
+- memory_ops/fact_api.py SHA256 50CE37E69051BDD3646080874D272419742299CDF61AF29986BE9FDBBA5AAA7D
+- memory_ops/tests/test_fact_api.py SHA256 B011C9BE7929AFC95B4DEFD85F4A98FB2C06037D561ECDD5CF734A1BC0F803B3
+
+## 限制
+
+- 只验证同一发布根内的 pointer 切换；未验证跨磁盘/跨主机 publication。
+- 只请求 /v1/health 与 /v1/facts，未验证 resolve、topics、大分页、并发写请求。
+- 未在真实 1939 recall_proxy 或生产 Fact API 上启用 --watch-current；生产仍无 Fact API 部署。
+- 每个请求都会读取并哈希 CURRENT.json，开销很小但仍是 per-request I/O；是否在生产开启需按 QPS 评估。
+- 服务端切换只影响新请求；切换前已在进行中的请求继续使用旧 service 对象，这是预期语义，不证明请求内原子切换。
+- 探针为保持 freshness 会按 generation 恢复语料正文；真实场景应让发布与源文件版本一致，不能用该探针证明 freshness 语义。

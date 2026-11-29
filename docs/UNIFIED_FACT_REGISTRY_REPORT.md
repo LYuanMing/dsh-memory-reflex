@@ -79,6 +79,13 @@ Fact API 新增 `--registry-root`：启动时解析 `CURRENT.json`、校验 gene
 
 证据见 `docs/evidence/REGISTRY-PUBLICATION-20261129.txt`。
 
+### 3.2 Fact API 在线热加载（2026-11-29）
+
+- `fact_api.py --watch-current` 要求 `--registry-root`；每个请求前哈希 `CURRENT.json`，指针变化时解析并校验证书化 generation，成功后才原子替换 `server.service`；失败保留旧 generation 并进入 30s 冷却。
+- 隔离 HTTP 真机：同一 Fact API 进程 PID 14640/started_at 不变，gen1 5 facts → gen2 6 facts → gen3 7 facts；30 次 health + 30 次 facts 全部 200，pointer 与 total 30/30 一致；health 稳态 p95 15.77ms。
+- 测试 `memory_ops.tests.test_fact_api` + `test_registry_publish` 46 tests OK；`FactApiWatchCurrentTest` 3/3；坏 CURRENT.json 保留旧 generation。
+- 证据 `docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt/.json`；生产 Fact API/1939 未启用。
+
 ## 4. 与 live 的关系
 
 | 对象 | topics | facts | generated_at | 状态 |
@@ -101,7 +108,7 @@ Fact API 新增 `--registry-root`：启动时解析 `CURRENT.json`、校验 gene
 2. Generation 协商已到 Fact API 启动层（`pointer_generation`、`--registry-root`），但 Reflex 仍不自动感知发布事件；Reflex 当前用 `expectedGeneration` pin，不匹配时 fail-open 回退 Topic。
 3. 没有历史身份映射表；Topic 移动/重命名/合并/拆分尚未演练。
 4. duplicate local ID 由 Registry 保留首次出现并标记 `duplicate_local_ids`；没有自动合并，也没有改 Topic 正文。
-5. 指针切换需要重启 Fact API；没有热重载，切换前已进行中的请求仍读旧 Generation。
+5. `--watch-current` 已实现隔离 HTTP 热加载，但未在生产 Fact API/1939 启用；进行中的请求仍读旧 Generation，per-request 哈希 `CURRENT.json` 是额外 I/O。
 6. 10,144 facts 是当前快照，不是“生产完整知识”的永久证明；语料在持续增长。
 
 ## 7. 下一步

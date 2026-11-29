@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "bc19fdb526aeef136713ebd165d0de666e7281a46f1e093667a9fa0ed11742b5",
-      "bytes": 137887
+      "sha256": "375ed9ae8471057c47509a03d93c27547f658240c6d1398b30d3d4efe757e2e1",
+      "bytes": 140334
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -79,13 +79,13 @@
     },
     "factApiIntegration": {
       "path": "docs/FACT_API_INTEGRATION_REPORT.md",
-      "sha256": "b7e4eac7fdd7529023536ae4f9a5dba33e32fd57eb92779e199db4a5fdd19d08",
-      "bytes": 12067
+      "sha256": "5f4a04e106f79fe073c7f63cc1fe0149f6d0853a83739a006ed163b07cf2ac6c",
+      "bytes": 13831
     },
     "unifiedRegistry": {
       "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
-      "sha256": "7f8054671d0f979b5aea080ce9a8924845090218aec6e245a1fb9a31d051ec87",
-      "bytes": 8035
+      "sha256": "4fa83b9d9c80ad375b8287f008b2aa664b63d01ed3b2485bf9fbf30cb37adb84",
+      "bytes": 8893
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "39372f03df10c84e15096cb69f37e8dfbcffe1b58b776f39590dd2a86e029b0f",
-      "bytes": 11552
+      "sha256": "1db321bf5527f850689ac4c6493a354b2116f504599eefe2c7793c7cc5509374",
+      "bytes": 11856
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "5f6b38c8c5513a76a007371e9b62eda33f3968cda6b3471e54a249ac235809da",
-      "bytes": 6965
+      "sha256": "dc0d13341f89a2a2c0b9a7d755ff73e0a5043dd6f1e19dcdf8e7751309ff6289",
+      "bytes": 7555
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -2380,6 +2380,47 @@
           "worker staleness threshold is heuristic",
           "does not replace release-check or human review"
         ]
+      },
+      "factApiWatchCurrent": {
+        "status": "isolated-validated",
+        "evidence": "docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt",
+        "result": "docs/evidence/FACT-API-WATCH-CURRENT-20261129.json",
+        "resultSha256": "821cb8d47c03b272c0f7f0ff2fe9eccf939052ea01a6f899a865384ae62341f5",
+        "servicePid": 14640,
+        "serviceStartedAt": "2026-11-29T13:17:25.745261Z",
+        "generations": [
+          "gen-20261129T1317252-670bb429",
+          "gen-20261129T1317253-3869dae8",
+          "gen-20261129T1317254-54f8df63"
+        ],
+        "facts": [
+          5,
+          6,
+          7
+        ],
+        "requests": {
+          "health": 30,
+          "facts": 30,
+          "failed": 0,
+          "pointerMatch": 30,
+          "dataMatch": 30
+        },
+        "healthLatencyMs": {
+          "p50": 15.14,
+          "p95": 15.77,
+          "firstHealthy": 523.41
+        },
+        "tests": {
+          "command": "venv/Scripts/python.exe -m unittest memory_ops.tests.test_fact_api memory_ops.tests.test_registry_publish",
+          "tests": 46,
+          "watchCurrent": 3
+        },
+        "limits": [
+          "health and facts endpoints only",
+          "not enabled in production 1939/Fact API",
+          "in-flight requests keep the old service object"
+        ],
+        "testEvidence": "docs/evidence/tests-memoryops-20261129watch.txt"
       }
     },
     "capabilities": [
@@ -2492,7 +2533,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-29T12:59:24.058Z"
+    "updatedAt": "2026-11-29T13:29:11.357Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -2524,6 +2565,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T12:50:00Z",
+  "updatedAt": "2026-11-29T13:29:11.357Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

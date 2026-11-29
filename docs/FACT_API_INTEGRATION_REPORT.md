@@ -94,6 +94,15 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 证据：`docs/evidence/FACT-API-GENERATION-ASYNC-SWITCH-20261129.txt`（decisions SHA256 `6e4763cd…`）；`probe/reflex-fact-api-switch-async.patch.yml`；探针脚本在仓库外 `_work/`。
 - 限制：隔离 Registry + 本地代理，不是生产 recall_proxy/生产 pointer 切换；单 shadow 会话；不证明新 generation 内容正确。
 
+## 5.5 Fact API --watch-current 在线热加载（2026-11-29）
+
+- 补 D-083/D-084 的“指针切换需重启 Fact API”限制：`fact_api.py` 新增 `--watch-current`，必须与 `--registry-root` 同用；每个请求前读取并哈希 `CURRENT.json`，标记变化时解析 `CURRENT.json`、加载并校验新 generation，成功后才原子替换 `server.service`。
+- 失败保护：坏指针/加载/校验失败时保留旧 generation，写 stderr 并进入 30s 重试冷却；成功切换保留进程 `started_at`/`started_at_epoch`，因此 uptime 连续，不伪装成重启。
+- 隔离真机（127.0.0.1:1951，独立 corpus + publication）：gen1 5 facts → gen2 6 facts → gen3 7 facts，同一 service PID/started_at；30 次 `/v1/health` + 30 次 `/v1/facts` 全部 200，pointer 与 data total 30/30 与期望 generation 一致；health 稳态 p50 15.14ms/p95 15.77ms。
+- 测试：`memory_ops.tests.test_fact_api` + `test_registry_publish` 46 tests OK；`FactApiWatchCurrentTest` 3/3（直接热切换、HTTP health+facts 切换、坏指针保留旧 generation）；只读边界 AST 测试仍通过。
+- 证据：`docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt`、`.json`（SHA256 `821CB8D4…`）；源码哈希：`fact_api.py` `50CE37E6…`、测试 `B011C9BE…`。
+- 限制：未在生产 1939/Fact API 启用；只验证 health/facts，不验证 resolve/topics/并发；per-request 读取 `CURRENT.json` 是小开销但非零；切换只影响新请求，进行中的请求继续使用旧 service 对象。
+
 ## 6. 限制
 
 - Fact API 是隔离 registry（构建于 07:52，运行时出现 653+ stale，默认排除）；不是生产 Fact API，也没有切换到 1939 live registry。
@@ -101,10 +110,11 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 只验证一个正例的候选补回；没有证明 Fact API 在 100 任务上的整体收益，也没有 Task Success、延迟分布或索引成本结论。
 - Fact API 仍是可选增强；Topic-only 路径保留完整能力，Fact API 超时/401/403/解析失败都必须 fallback。
 - Generation 失效探针用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 可能返回同一 fact id，所以只证明候选替换，不证明答案变化。
+- `--watch-current` 已实现并通过隔离 HTTP 验证，但未在生产 Fact API/1939 启用；生产仍无 Fact API 部署，不能把该热加载当成生产发布证据。
 - 生产 Active 未放行；本报告不改变该状态。
 
 ## 7. 下一步
 
 1. 用冻结 100 任务比较 Topic-only / Dense / BM25 / Hybrid / Topic+Fact API 的 fact recall、answerCorrect、注入精度与延迟。
 2. 把 Fact API 接入真实桌面 Shadow（`enabled=false` 默认），观察 14 天窗口中的补回率、误注入与 scope 拒斥。
-3. Generation 门禁与同步/异步失效已实现（§5.2 / §5.3 / §5.4）；下一步是在真实桌面 Shadow 中由生产 Fact API 进程在线感知一次 Registry 发布（当前 1940/1941 需重启，生产 1939 尚未切换），并统计补回率、延迟与旧候选失效行为。
+3. Generation 门禁、同步/异步失效与 Fact API `--watch-current` 热加载已实现（§5.2 / §5.3 / §5.4 / §5.5）；下一步是在授权窗口把隔离 Fact API 以 `--watch-current` 接入真实桌面 Shadow，观察一次 Registry 发布后的 pointer 切换、补回率、延迟与旧候选失效；生产 1939 仍未切换。

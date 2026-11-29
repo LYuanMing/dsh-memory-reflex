@@ -630,3 +630,10 @@
 - `session-32016c23-5ebe-418a-9964-bd33dd333443`（shadow）：旧 query 两次 → `async_recall_ready` → removedFacts=40 → dropped=40；step2 仅新 generation 候选；headless exit 0。
 - 证据：`FACT-API-GENERATION-ASYNC-SWITCH-20261129.txt`（decisions SHA256 6e4763cd9222464b74e2b3dd4aba3400c0a388f98ab2e998fceb466b19e4cd4f）；`probe/reflex-fact-api-switch-async.patch.yml`；D-086。
 - 限制：隔离 Registry + 本地代理，不是生产 recall_proxy/生产 pointer 切换；单 shadow 会话、mock LLM；不证明新 generation 内容正确。
+## 60. Fact API --watch-current 在线热加载（2026-11-29）
+
+- `memory_ops/fact_api.py` 新增 `--watch-current`（必须配 `--registry-root`）：每个请求前哈希 `CURRENT.json`；指针变化时解析、构建并校验新 generation，成功后才原子替换 `server.service`；失败保留旧 generation 并进入 30s 冷却。成功切换保留进程 `started_at`，uptime 连续。
+- 隔离真机（127.0.0.1:1951，独立 corpus + publication）：同一 service PID 14640 / started_at `2026-11-29T13:17:25.745261Z`；gen1 5 facts → gen2 6 facts → gen3 7 facts；30 次 `/v1/health` + 30 次 `/v1/facts` 全部 200，health pointer 与 data pointer/total 30/30 符合期望；health 稳态 p50 15.14ms/p95 15.77ms（首请求 523.41ms 含启动）。
+- 测试：`memory_ops.tests.test_fact_api` + `test_registry_publish` 46 tests OK；`FactApiWatchCurrentTest` 3/3（直接热切换、HTTP health+facts、坏指针保留旧 generation）；只读 AST 测试通过。
+- 证据：`FACT-API-WATCH-CURRENT-20261129.txt`、`.json`（SHA256 821CB8D47C03B272C0F7F0FF2FE9ECCF939052EA01A6F899A865384AE62341F5）；`tests-memoryops-20261129watch.txt`（46 tests OK）；探针脚本 `_work/probe-watch-current.py`（SHA256 76B41415…）；memory_ops 快照 `_backup/memory_ops-20261129T2118.zip`（SHA256 3A1382B2…）；D-087。
+- 限制：只验证 health/facts，不验证 resolve/topics/并发；per-request 读取+哈希 CURRENT.json 是额外 I/O；切换只影响新请求；未在生产 1939/Fact API 启用，生产仍无 Fact API 部署。

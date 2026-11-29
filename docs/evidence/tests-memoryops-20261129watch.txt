@@ -1,0 +1,54 @@
+test_anonymous_loopback_serves_without_key (memory_ops.tests.test_fact_api.AnonymousLoopbackHttpTests.test_anonymous_loopback_serves_without_key) ... ok
+test_full_key_reads_all_topics (memory_ops.tests.test_fact_api.AuthTests.test_full_key_reads_all_topics) ... ok
+test_missing_and_invalid_api_key_are_401 (memory_ops.tests.test_fact_api.AuthTests.test_missing_and_invalid_api_key_are_401) ... ok
+test_scoped_key_is_limited_to_its_topic_prefix (memory_ops.tests.test_fact_api.AuthTests.test_scoped_key_is_limited_to_its_topic_prefix) ... ok
+test_check_command_bad_registry_and_key_file_fail (memory_ops.tests.test_fact_api.CliTests.test_check_command_bad_registry_and_key_file_fail) ... ok
+test_check_command_reports_registry_without_binding (memory_ops.tests.test_fact_api.CliTests.test_check_command_reports_registry_without_binding) ... ok
+test_check_command_without_auth_fails_closed (memory_ops.tests.test_fact_api.CliTests.test_check_command_without_auth_fails_closed) ... ok
+test_version_flag (memory_ops.tests.test_fact_api.CliTests.test_version_flag) ... ok
+test_anonymous_loopback_requires_loopback (memory_ops.tests.test_fact_api.ConfigValidationTests.test_anonymous_loopback_requires_loopback) ... ok
+test_api_key_file_schema (memory_ops.tests.test_fact_api.ConfigValidationTests.test_api_key_file_schema) ... ok
+test_authentication_is_fail_closed (memory_ops.tests.test_fact_api.ConfigValidationTests.test_authentication_is_fail_closed) ... ok
+test_invalid_config_values_raise (memory_ops.tests.test_fact_api.ConfigValidationTests.test_invalid_config_values_raise) ... ok
+test_service_scope_intersects_token_scope (memory_ops.tests.test_fact_api.ConfigValidationTests.test_service_scope_intersects_token_scope) ... ok
+test_token_without_scope_and_out_of_service_scope_are_refused (memory_ops.tests.test_fact_api.ConfigValidationTests.test_token_without_scope_and_out_of_service_scope_are_refused) ... ok
+test_hot_swap_to_new_pointer (memory_ops.tests.test_fact_api.FactApiWatchCurrentTest.test_hot_swap_to_new_pointer) ... [fact-api] generation reloaded 'gen-20261129T1328516-041eb44a' -> 'gen-20261129T1328517-90ccf9ce' counts={'facts': 6, 'topics': 1, 'retired': 0}
+ok
+test_http_request_serves_the_new_generation (memory_ops.tests.test_fact_api.FactApiWatchCurrentTest.test_http_request_serves_the_new_generation) ... [fact-api] generation reloaded 'gen-20261129T1328518-041eb44a' -> 'gen-20261129T1328519-90ccf9ce' counts={'facts': 6, 'topics': 1, 'retired': 0}
+ok
+test_invalid_pointer_keeps_the_last_good_generation (memory_ops.tests.test_fact_api.FactApiWatchCurrentTest.test_invalid_pointer_keeps_the_last_good_generation) ... [fact-api] generation reload failed; keeping current: PublicationError: cannot read JSON D:\OpenVikingData\p512-watch-current-m3ygtba9\publication\CURRENT.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ok
+test_get_fact_contract_fields (memory_ops.tests.test_fact_api.FactReadTests.test_get_fact_contract_fields) ... ok
+test_historical_facts_are_returned_with_explicit_status (memory_ops.tests.test_fact_api.FactReadTests.test_historical_facts_are_returned_with_explicit_status) ... ok
+test_resolve_echoes_query_and_unknown_is_404 (memory_ops.tests.test_fact_api.FactReadTests.test_resolve_echoes_query_and_unknown_is_404) ... ok
+test_supersede_links_project_to_local_ids (memory_ops.tests.test_fact_api.FactReadTests.test_supersede_links_project_to_local_ids) ... ok
+test_health_ignores_api_key_and_query_string (memory_ops.tests.test_fact_api.HealthTests.test_health_ignores_api_key_and_query_string) ... ok
+test_health_is_public_and_reports_registry (memory_ops.tests.test_fact_api.HealthTests.test_health_is_public_and_reports_registry) ... ok
+test_bm25_free_text_query (memory_ops.tests.test_fact_api.ListQueryTests.test_bm25_free_text_query) ... ok
+test_default_list_is_current_only_and_deterministic (memory_ops.tests.test_fact_api.ListQueryTests.test_default_list_is_current_only_and_deterministic) ... ok
+test_invalid_query_parameters_are_400 (memory_ops.tests.test_fact_api.ListQueryTests.test_invalid_query_parameters_are_400) ... ok
+test_pagination_and_truncation_flag (memory_ops.tests.test_fact_api.ListQueryTests.test_pagination_and_truncation_flag) ... ok
+test_status_filter (memory_ops.tests.test_fact_api.ListQueryTests.test_status_filter) ... ok
+test_topic_exact_and_prefix_filters (memory_ops.tests.test_fact_api.ListQueryTests.test_topic_exact_and_prefix_filters) ... ok
+test_non_get_methods_are_405_with_allow_header (memory_ops.tests.test_fact_api.MethodAndRoutingTests.test_non_get_methods_are_405_with_allow_header) ... ok
+test_unknown_endpoints_are_404 (memory_ops.tests.test_fact_api.MethodAndRoutingTests.test_unknown_endpoints_are_404) ... ok
+test_concurrent_reads_are_consistent (memory_ops.tests.test_fact_api.ProductionReadinessTests.test_concurrent_reads_are_consistent) ... ok
+test_malformed_percent_encoding_is_400 (memory_ops.tests.test_fact_api.ProductionReadinessTests.test_malformed_percent_encoding_is_400) ... ok
+test_restart_on_same_port_preserves_contract (memory_ops.tests.test_fact_api.ProductionReadinessTests.test_restart_on_same_port_preserves_contract) ... ok
+test_queries_do_not_modify_registry_corpus_or_keys (memory_ops.tests.test_fact_api.ReadOnlyBoundaryTests.test_queries_do_not_modify_registry_corpus_or_keys) ... ok
+test_source_contains_no_write_path_or_write_import (memory_ops.tests.test_fact_api.ReadOnlyBoundaryTests.test_source_contains_no_write_path_or_write_import) ... ok
+test_missing_tracked_topic_is_stale_not_served_as_current (memory_ops.tests.test_fact_api.StaleSourceTests.test_missing_tracked_topic_is_stale_not_served_as_current) ... ok
+test_stale_source_status_and_default_exclusion (memory_ops.tests.test_fact_api.StaleSourceTests.test_stale_source_status_and_default_exclusion) ... ok
+test_topics_list_fields_and_filters (memory_ops.tests.test_fact_api.TopicListTests.test_topics_list_fields_and_filters) ... ok
+test_unknown_source_status_without_memories_root (memory_ops.tests.test_fact_api.UnknownSourceTests.test_unknown_source_status_without_memories_root) ... ok
+test_fact_api_resolves_registry_root_generation (memory_ops.tests.test_registry_publish.RegistryPublishTest.test_fact_api_resolves_registry_root_generation) ... ok
+test_prune_never_removes_current (memory_ops.tests.test_registry_publish.RegistryPublishTest.test_prune_never_removes_current) ... ok
+test_publish_is_verified_and_idempotent (memory_ops.tests.test_registry_publish.RegistryPublishTest.test_publish_is_verified_and_idempotent) ... ok
+test_rejects_manifest_count_mismatch (memory_ops.tests.test_registry_publish.RegistryPublishTest.test_rejects_manifest_count_mismatch) ... ok
+test_rejects_path_traversal_in_current (memory_ops.tests.test_registry_publish.RegistryPublishTest.test_rejects_path_traversal_in_current) ... ok
+test_second_generation_and_rollback (memory_ops.tests.test_registry_publish.RegistryPublishTest.test_second_generation_and_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 4.642s
+
+OK

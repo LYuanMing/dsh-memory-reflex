@@ -1199,3 +1199,21 @@
 **证据**：docs/evidence/FACT-API-GENERATION-ASYNC-SWITCH-20261129.txt（decisions SHA256 6e4763cd…4cd4f）；probe/reflex-fact-api-switch-async.patch.yml；探针脚本 D:/OpenVikingData/_work/run-generation-switch-async.ps1 与 switch-proxy.mjs（工作区外，隔离）。
 
 **限制**：隔离 Registry + 本地代理，不是生产 recall_proxy/生产 pointer 的真实切换；单个 shadow 会话、合成工具调用；未证明新 generation 内容正确；不改变生产 Active 仍 blocked。
+
+## D-087：Fact API 在线 Generation 热加载（2026-11-29）
+
+**问题**：D-083/D-084 的 Fact API 只在启动时解析 CURRENT.json；指针切换后必须重启进程才能加载新 generation，长运行 Shadow 无法无中断跟随发布，且“切换前已进行中的请求仍读旧 generation”只能靠重启规避。
+
+**实现**（memory_ops/fact_api.py，非 git 目录）：
+1. ServiceConfig 新增 watch_current；validate_config 要求 --watch-current 必须与 --registry-root 同用；新增 CLI 参数。
+2. FactApiServer 增加 _current_marker（CURRENT.json SHA256）、_reload_lock、30s 失败冷却；maybe_reload() 在 marker 变化时 resolve_current、构建并校验新 ServiceConfig/Service，成功后原子替换 self.service 并保留 started_at/uptime；任何加载或校验失败保留旧 generation。
+3. 每个请求的 _route 开头在 watch_current 时调用 maybe_reload；handler 必须通过 self.server.maybe_reload() 访问 server 方法（FactApiHandler.__getattr__ 只代理 do_*）。
+4. 只读边界测试禁止 .replace() 等写属性，因此构造新 ServiceConfig 用显式字段而不是 dataclasses.replace。
+
+**测试**（memory_ops/tests/test_fact_api.py）：FactApiWatchCurrentTest 3/3（直接切换、HTTP health+/v1/facts 切换、坏 CURRENT.json 保留旧 generation）；ConfigValidationTests 增加 --watch-current 缺 --registry-root 的失败用例；test_fact_api + test_registry_publish 共 46 tests OK，只读 AST 测试仍通过。
+
+**隔离真机**：127.0.0.1:1951，独立 corpus + publication；gen1 5 facts → gen2 6 facts → gen3 7 facts；同一 service PID 14640/started_at 2026-11-29T13:17:25.745261Z，uptime 连续；30 次 /v1/health + 30 次 /v1/facts 全部 200，pointer 与 data total 30/30 符合期望；health 稳态 p50 15.14ms/p95 15.77ms（首请求 523ms 含启动）。
+
+**证据**：docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt/.json（SHA256 821CB8D4…）；探针脚本 _work/probe-watch-current.py（SHA256 76B41415…）；memory_ops 快照 _backup/memory_ops-20261129T2118.zip（SHA256 3A1382B2…）。
+
+**限制**：仅 health/facts，无 resolve/topics/并发写请求；每个请求读取+哈希 CURRENT.json 有额外 I/O；切换只影响新请求，进行中的请求继续使用旧 service 对象；未在生产 1939/Fact API 启用，生产仍无 Fact API 部署；不改变生产 Active 仍 blocked。

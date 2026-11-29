@@ -1,6 +1,6 @@
 # Deployment Manifest（m14964）
 
-**生成时间**：2026-11-29T12:08Z
+**生成时间**：2026-11-29T13:25Z
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -8,10 +8,10 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `d466c91` + 本提交（重启后 Shadow/Coverage、异步 Generation 切换证据与 334 测试） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `a29820a` + 本提交（异步 Generation 切换、Fact API 热加载证据与 334 测试） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
-| memory_ops | 非 git 目录 | 当前文件树 | **无远程备份**；快照见 `_backup/joint-20261129T154215/memory_ops.zip` |
+| memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2118.zip`（SHA256 `3A1382B2…`） |
 | service_manager | 非 git 目录 | 当前文件树 | 无远程备份；PID 复用防护为 2026-11-29 本轮修改 |
 
 工作树：除本轮交付提交外应 clean；`18087` 垃圾文件已移除。
@@ -31,12 +31,13 @@
 | Fact API（旧） | 隔离实例 127.0.0.1:1940（registry 9,566/338）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止 |
 | Fact API（新） | 隔离实例 127.0.0.1:1941（registry 10,144/367，generated_at `2026-11-29T08:49:16.648694Z`）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止；只读，key 仅本地 |
 | Fact API（发布演练） | 隔离实例 127.0.0.1:1942（`--registry-root _work/registry-publication-2`）；D-083 发布/回滚/前滚演练后停止，端口无监听 |
+| Fact API（热加载探针） | 127.0.0.1:1951，`--registry-root _work/watch-current-probe/publication --watch-current`；3 个 generation 实时切换后停止，端口无监听；D-087 |
 
 ## 3. 隔离实验资产
 
 | 资产 | 路径 | 状态 |
 |---|---|---|
-| 统一 Registry（新） | `D:/OpenVikingData/_work/joint-registry-2` | 已校验，未发布 |
+| 统一 Registry（新） | `D:/OpenVikingData/_work/joint-registry-2` | 已校验；已发布到 `_work/registry-publication-2`，current 10,144/367；生产未切换 |
 | 统一 Registry（旧） | `D:/OpenVikingData/_work/joint-registry` | Fact API 1940 使用 |
 | Fact API key | `D:/OpenVikingData/_work/fact-api/keys.json` | 仅 loopback，隔离 key |
 | Fact API 日志 | `D:/OpenVikingData/_work/fact-api/{out,err}.log` | 本地 |
@@ -44,7 +45,7 @@
 | 多项目探针结果 | `eval/results/multi-project-matrix.json` | 8 个真实项目 / 单项目 11–243 facts / 越界 0 |
 | 双路 Shadow 证据 | `docs/evidence/G11-*.jsonl` | Topic-only 弃权 vs Fact API 注入 |
 | Registry 发布根 | `D:/OpenVikingData/_work/registry-publication-2` | 2 个 generation；current=10,144/367；仅隔离演练 |
-| memory_ops 源码快照 | `D:/OpenVikingData/_backup/memory_ops-20261129T1210.zip` | 含 registry_publish.py 与测试；SHA256 38ef72d7…；非 git 目录的本地留档 |
+| memory_ops 源码快照 | `D:/OpenVikingData/_backup/memory_ops-20261129T2118.zip` | 含 registry_publish.py、`--watch-current` 与测试；SHA256 `3A1382B2…`；非 git 目录的本地留档 |
 
 ## 4. 生产边界
 
@@ -82,7 +83,9 @@
 - `docs/evidence/FEEDBACK-HANDOFF-20261129.txt`、`G15-feedback-*.jsonl/json`（Reflex→Memory Ops 只读反馈；D-081）
 - `docs/evidence/MCP-READONLY-20261129.txt`（官方 MCP 经 1939 的只读 health/find；D-082）
 - `docs/evidence/REGISTRY-PUBLICATION-20261129.txt`（Registry 原子发布/回滚/前滚，Fact API `--registry-root`；D-083）
+- `docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt/.json`（Fact API `--watch-current` 在线热加载；同一进程 30/30 health+facts 切换；D-087）
 - `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）
+- memory_ops：`test_fact_api` + `test_registry_publish` 46 tests OK（含 `FactApiWatchCurrentTest` 3/3）
 
 ## 7. 变更纪律
 
