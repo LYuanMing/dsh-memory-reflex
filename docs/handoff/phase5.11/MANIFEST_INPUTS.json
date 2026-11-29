@@ -1,0 +1,490 @@
+{
+  "schema": "phase5.11-reflex-lifecycle-inputs/1",
+  "generated_at": "2026-11-29T03:03:00+08:00",
+  "generated_by": "p5105-service (read-only audit; reference handoff)",
+  "status": "REFERENCE_ONLY_NOT_ACTIVATED",
+  "phase": "5.11.6",
+  "ownership": {
+    "intended_owner": "DSH plugin / reflex startup flow",
+    "decision": "Lead decision 2026-11-29: restart capability integrated into DSH plugin/reflex; no Task Scheduler or Windows Service activation",
+    "activated": false,
+    "note": "No service, scheduled task, boot/logon entry or live restart was created or executed for this handoff."
+  },
+  "root": "D:/OpenVikingData",
+  "services": [
+    {
+      "id": "openviking",
+      "display": "OpenViking server",
+      "role": "core persistent service; vector DB + capture/commit API + MCP",
+      "kind": "python",
+      "enabled": true,
+      "managed": true,
+      "cwd": "D:/OpenVikingData",
+      "command": [
+        "D:/Python/python.exe",
+        "-S",
+        "D:/OpenVikingData/run_ov_server.py"
+      ],
+      "env": [
+        {
+          "name": "no_proxy",
+          "value": ""
+        },
+        {
+          "name": "NO_PROXY",
+          "value": "127.0.0.1,localhost"
+        },
+        {
+          "name": "PYTHONPATH",
+          "value": "D:\\OpenVikingData\\pyfix"
+        },
+        {
+          "name": "OPENVIKING_MEMORY_WRITE_MODE",
+          "value": "observe"
+        },
+        {
+          "name": "OPENVIKING_MEMORY_GUARD_AUDIT",
+          "value": "D:\\OpenVikingData\\_work\\p59-cas\\prod-observe\\memory_guard_audit.jsonl"
+        }
+      ],
+      "env_note": "Set no_proxy empty first, then NO_PROXY, because Windows env names are case-insensitive and a stale parenthesized duplicate would break httpx.",
+      "port": 1934,
+      "bind": "127.0.0.1",
+      "pid_file": "service_manager/state/openviking.pid",
+      "log_stdout": "service_manager/logs/openviking.out.log",
+      "log_stderr": "service_manager/logs/openviking.err.log",
+      "startup_timeout_seconds": 180,
+      "stop_timeout_seconds": 20,
+      "stop_mode": "terminate",
+      "health": {
+        "type": "http-json",
+        "url": "http://127.0.0.1:1934/ready",
+        "expect": {
+          "status": "ready",
+          "checks.agfs.status": "ok"
+        },
+        "timeout_seconds": 5,
+        "additional": "http://127.0.0.1:1934/health returns status=ok(healthy=true, version=0.5.3, auth_mode=api_key)"
+      },
+      "match": {
+        "names": [
+          "python.exe"
+        ],
+        "all": [
+          "run_ov_server.py"
+        ],
+        "none": [
+          "run_isolated_server.py"
+        ]
+      },
+      "restart": "always",
+      "required": true,
+      "depends_on": []
+    },
+    {
+      "id": "recall_proxy",
+      "display": "Recall compatibility proxy",
+      "role": "transitional compatibility shim; still carries DSH capture/commit/MCP on 1939 and search projection",
+      "kind": "python",
+      "enabled": true,
+      "managed": true,
+      "cwd": "D:/OpenVikingData",
+      "command": [
+        "D:/OpenVikingData/venv/Scripts/python.exe",
+        "-m",
+        "recall_proxy.proxy",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "1939",
+        "--upstream",
+        "http://127.0.0.1:1934",
+        "--registry",
+        "D:/OpenVikingData/_work/p59-registry/registry",
+        "--max-projection-seconds",
+        "2"
+      ],
+      "env": [],
+      "env_note": "No service-specific env required. Do not propagate broken proxy variables that exclude loopback.",
+      "port": 1939,
+      "bind": "127.0.0.1",
+      "upstream": "http://127.0.0.1:1934",
+      "pid_file": "recall_proxy/logs/proxy.pid",
+      "log_stdout": "recall_proxy/logs/proxy.out.log",
+      "log_stderr": "recall_proxy/logs/proxy.err.log",
+      "request_log": "recall_proxy/logs/requests.jsonl",
+      "startup_timeout_seconds": 60,
+      "stop_timeout_seconds": 10,
+      "stop_mode": "terminate",
+      "stop_note": "5.9.1 has no graceful shutdown endpoint and no SIGTERM handler. Kill the whole process tree (taskkill /T /F). stop_proxy.ps1 kills only the redirector PID and may leave the listener orphaned; do not use it as-is.",
+      "health": {
+        "type": "http-json",
+        "url": "http://127.0.0.1:1939/healthz",
+        "expect": {
+          "healthy": true,
+          "upstream.reachable": true
+        },
+        "timeout_seconds": 5,
+        "also": "GET /health is a transparent passthrough to 1934 /health"
+      },
+      "match": {
+        "names": [
+          "python.exe"
+        ],
+        "all": [
+          "recall_proxy.proxy",
+          "--port",
+          "1939"
+        ]
+      },
+      "process_model": "two PIDs, identical command line: venv redirector (pid file) -> real interpreter (listener); launcher parent may already be gone",
+      "restart": "always",
+      "required": true,
+      "depends_on": [
+        "openviking"
+      ],
+      "runtime_observed_20261129": {
+        "listener_pid": 6432,
+        "redirector_pid": 24668,
+        "started_at": "2026-11-29T02:59:10+08:00",
+        "version": "5.9.1",
+        "phase": "5.9.1",
+        "read_only": true,
+        "in_memory_registry": {
+          "facts": 9361,
+          "generated_at": "2026-11-28T18:43:23.828867Z",
+          "registry_version": 3
+        },
+        "note": "Restarted by another actor at 02:59:10; now serves the new on-disk registry. Prior audit snapshot (pre-restart): listener 5184, redirector 23300, in-memory facts 9199."
+      }
+    },
+    {
+      "id": "memory_worker",
+      "display": "Memory Evolution shadow worker",
+      "role": "core persistent service under 24h read-only observation",
+      "kind": "python",
+      "enabled": true,
+      "managed": true,
+      "cwd": "D:/OpenVikingData",
+      "command": [
+        "D:/OpenVikingData/venv/Scripts/python.exe",
+        "D:/OpenVikingData/memory_ops/production_shadow_worker.py",
+        "--daemon",
+        "--poll-interval",
+        "10",
+        "--state-dir",
+        "D:/OpenVikingData/_work/p59-shadow"
+      ],
+      "port": 0,
+      "pid_file": "service_manager/state/memory_worker.pid",
+      "state_dir": "_work/p59-shadow",
+      "log_stdout": "service_manager/logs/memory_worker.out.log",
+      "log_stderr": "service_manager/logs/memory_worker.err.log",
+      "startup_timeout_seconds": 120,
+      "stop_timeout_seconds": 120,
+      "stop_mode": "stop_file",
+      "stop_file": "D:/OpenVikingData/_work/p59-shadow/STOP_REQUEST",
+      "block_if_exists": [
+        "D:/OpenVikingData/_work/p59-shadow/EMERGENCY_STOP",
+        "D:/OpenVikingData/memory_ops/state/EMERGENCY_STOP"
+      ],
+      "health": {
+        "type": "file-json",
+        "path": "_work/p59-shadow/status.json",
+        "expect": {
+          "state": "running"
+        },
+        "pid_field": "pid",
+        "fresh_field": "updated_at",
+        "max_stale_seconds": 180
+      },
+      "match": {
+        "names": [
+          "python.exe"
+        ],
+        "all": [
+          "production_shadow_worker.py"
+        ]
+      },
+      "restart": "always",
+      "required": true,
+      "depends_on": [
+        "openviking"
+      ],
+      "caution": "24h read-only observation started 2026-11-29T01:29:44+08:00; do not stop without owner approval."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "ollama",
+      "display": "Ollama embedding dependency for OpenViking extraction",
+      "managed": false,
+      "health": {
+        "type": "http-status",
+        "url": "http://127.0.0.1:11434/api/version",
+        "timeout_seconds": 3
+      },
+      "note": "Probe only; not started or stopped by the lifecycle manager."
+    }
+  ],
+  "ordering": {
+    "start": [
+      "openviking",
+      "recall_proxy",
+      "memory_worker"
+    ],
+    "stop": [
+      "memory_worker",
+      "recall_proxy",
+      "openviking"
+    ],
+    "dependency_rule": "If upstream is unhealthy, do not restart the dependent service; mark dependency-blocked and resume after recovery."
+  },
+  "supervisor": {
+    "poll_seconds": 15,
+    "health_fail_threshold": 3,
+    "restart_backoff_seconds": [
+      5,
+      10,
+      30,
+      60,
+      120
+    ],
+    "max_restarts_per_hour": 12,
+    "stable_reset_seconds": 300,
+    "startup_grace": "per-service (openviking 180s, recall_proxy 60s, memory_worker 120s)",
+    "manual_stop_marker": "state/<service>.manual_stop",
+    "maintenance_marker": "state/MAINTENANCE",
+    "supervisor_stop_marker": "state/SUPERVISOR_STOP",
+    "crash_loop_policy": "after max restarts/hour write <service>.suspended + CRITICAL event; stop restarting"
+  },
+  "persistence": {
+    "windows_service": {
+      "feasible": false,
+      "reason": "current user is non-admin (medium integrity); nssm/winsw not installed",
+      "implemented": false
+    },
+    "task_scheduler": {
+      "implemented_in_reference": true,
+      "activated": false,
+      "trigger": "AtLogOn (current user)",
+      "task_path": "\\OpenViking\\",
+      "task_names": [
+        "OpenViking Services Supervisor",
+        "OpenViking Services Watchdog"
+      ],
+      "watchdog_interval_minutes": 5,
+      "pre_login_autostart": false,
+      "pre_login_verified": false,
+      "caveat": "AtLogOn is NOT boot persistence; no boot-level autostart exists and pre-login behavior is unverified."
+    },
+    "chosen_direction": "DSH plugin / reflex startup integration (no OS autostart)."
+  },
+  "registry": {
+    "path": "D:/OpenVikingData/_work/p59-registry/registry",
+    "schema_version": "p58-fact-registry-v2",
+    "load_semantics": "loaded once at proxy startup; no watcher/reload endpoint; registry switch requires proxy restart",
+    "on_disk_current": {
+      "facts": 9361,
+      "topics": 332,
+      "registry_version": 3,
+      "generated_at": "2026-11-28T18:43:23.828867Z",
+      "manifest_sha256": "303aa36212858a00c8304bc2195e9674dcdec984c3eb4c1eb7cd78d8a147768e",
+      "switched_at": "2026-11-28T18:48:35.888357Z",
+      "switch_record": "_work/p511-registry/evidence/switch_record.json"
+    },
+    "in_memory_current": {
+      "facts": 9361,
+      "topics": 332,
+      "registry_version": 3,
+      "generated_at": "2026-11-28T18:43:23.828867Z",
+      "manifest_sha256": "303aa36212858a00c8304bc2195e9674dcdec984c3eb4c1eb7cd78d8a147768e",
+      "served_by_pid": 6432,
+      "note": "After the 02:59:10 external restart, in-memory == on-disk. Pre-restart (audit window) it served 9199/14:20:06Z."
+    },
+    "rollback_path": "D:/OpenVikingData/_work/p59-registry/registry.pre-p511.20261129T024813",
+    "freshness_20261129T0305": {
+      "in_memory": {
+        "fresh": 332,
+        "stale": 0,
+        "missing": 0,
+        "note": "post-restart read-only /healthz shows 9361 facts; freshness recomputation not rerun after restart"
+      },
+      "on_disk": {
+        "fresh": 332,
+        "stale": 0,
+        "missing": 0
+      }
+    },
+    "activation": "requires authorized proxy restart; post-restart /healthz must report facts=9361 / generated_at=2026-11-28T18:43:23.828867Z",
+    "rollback": "start proxy with --registry pointing at rollback_path, or reverse the directory rename; no data migration."
+  },
+  "dsh": {
+    "ovcli_conf": "C:/Users/LYM/.openviking/ovcli.conf",
+    "ovcli_url": "http://127.0.0.1:1939",
+    "builtin_plugin": "C:/Users/LYM/.dsh/profiles/desktop/node_modules/@openviking/dsh-memory-plugin (v0.5.42)",
+    "pending_queue_dir": "C:/Users/LYM/.openviking/pending",
+    "pending_queue_count_at_audit": 0,
+    "pending_drain_interval_ms": 60000,
+    "pending_policy": {
+      "max_retries": 3,
+      "ttl_days": 7,
+      "session_start_replay_limit": 50,
+      "retryable": "no status | 408 | 429 | >=500 | 409+retryable"
+    },
+    "auto_capture": true,
+    "auto_recall": false,
+    "capture_timeout_ms": 30000,
+    "recall_timeout_ms": 120000,
+    "plugin_uses_1939_for": [
+      "capture messages",
+      "commit",
+      "MCP memory tools"
+    ],
+    "reflex_plugin_channel": {
+      "file": "C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml",
+      "base_url": "http://127.0.0.1:1934",
+      "mode": "shadow",
+      "timeout_ms": 4000
+    },
+    "note": "Built-in plugin and reflex plugin use different channels (1939 vs 1934); do not conflate."
+  },
+  "reference_implementation": {
+    "root": "D:/OpenVikingData/service_manager",
+    "entrypoint": "service_manager/ov-services.ps1",
+    "actions": [
+      "start",
+      "stop",
+      "restart",
+      "status",
+      "health-check",
+      "start-all",
+      "stop-all",
+      "install",
+      "uninstall",
+      "supervisor-start",
+      "supervisor-stop",
+      "supervisor-status",
+      "dsh-status",
+      "dsh-fallback-plan",
+      "plan",
+      "help"
+    ],
+    "exit_codes": {
+      "0": "ok",
+      "2": "usage",
+      "3": "refused",
+      "4": "port conflict",
+      "5": "start failure",
+      "6": "stop failure",
+      "7": "dependency health",
+      "8": "not installed",
+      "9": "permission"
+    },
+    "config_prod": "service_manager/config/ov-services.prod.json",
+    "config_prod_sha256": "387EDDF302A34B8C3167A404ABEEAC2A7C86BD80C0D45C971966CDBADBD1BB40",
+    "supervisor": "service_manager/ov-supervisor.ps1",
+    "core_lib": [
+      "service_manager/lib/ov-core.ps1",
+      "service_manager/lib/ov-actions.ps1"
+    ],
+    "status": "reference only; never activated in production; Windows Service mode unimplemented; AtLogOn tasks not activated",
+    "audit_report": "_work/p511-proxy/REPORT.md"
+  },
+  "restart_plan_summary": {
+    "authorized_window_required": true,
+    "expected_downtime_seconds": "2-5 (estimate: facts.json json load 0.393s + interpreter/imports; not measured end-to-end)",
+    "stop": "taskkill /PID <redirector> /T /F, verify port 1939 closed, verify no matching process",
+    "start": "exact command above, cwd D:/OpenVikingData, logs redirected, poll /healthz healthy+upstream reachable (60s)",
+    "post_checks": [
+      "/healthz registry facts/generated_at equals intended pin",
+      "GET /health 200 via 1939",
+      "read-only find parity with 1934",
+      "capture traffic resumes",
+      "DSH pending does not grow"
+    ],
+    "rollback": [
+      "proxy code: disk already baseline 5.9.1 (proxy.py F5535E6E...3D78)",
+      "registry: point --registry at rollback_path",
+      "DSH config unchanged"
+    ],
+    "combined_with": "p5101 code finalization + registry activation in one window"
+  },
+  "constraints": [
+    "No live stop/restart without lead/user authorization.",
+    "Do not stop memory_worker during the 24h read-only observation.",
+    "Do not activate Admin Strict/Executor automatically.",
+    "Do not modify ovcli.conf without user authorization.",
+    "Do not claim pre-login or boot autostart; none exists or was tested.",
+    "Do not install Windows Service without elevation; not feasible for current user.",
+    "Never start a second instance; refuse on port/process conflict.",
+    "Never stop only the venv redirector PID; kill the process tree."
+  ],
+  "known_limitations": [
+    "live in-memory code bytes cannot be proven equal to on-disk baseline by read-only means",
+    "Commit path not exercised after the restart (no business commit occurred; write-side probe intentionally avoided)",
+    "MCP tool calls not executed after restart (initialize/tools-list only)",
+    "restart downtime not measured end to end (root-reported 02:59:10-16; estimate 2-4s)",
+    "real reboot, pre-login autostart, Task Scheduler activation unverified and not executed",
+    "recall_proxy 5.9.1 has no graceful shutdown endpoint",
+    "registry is a snapshot; new facts/topics need rebuild + switch + restart"
+  ],
+  "evidence": {
+    "report": "D:/OpenVikingData/_work/p511-proxy/REPORT.md",
+    "healthz": "_work/p511-proxy/evidence/healthz-1939.json",
+    "requests_audit": "_work/p511-proxy/evidence/requests-audit.json",
+    "freshness_audit": "_work/p511-proxy/evidence/registry-freshness-audit.json",
+    "runtime_snapshot": "_work/p511-proxy/evidence/runtime-snapshot.json",
+    "registry_switch_record": "_work/p511-registry/evidence/switch_record.json",
+    "proxy_restore_verify": "_work/p510-recall/PROXY_RESTORE_VERIFY.json",
+    "deployment_manifest": "_work/p510-deploy/DEPLOYMENT_MANIFEST_FINAL.json",
+    "lead_restart_verify": "_work/p511-root/proxy_restart_verify.json",
+    "current_runtime_audit": "_work/p511-proxy/evidence/current-runtime-audit.json"
+  },
+  "external_restart_observed": {
+    "when": "2026-11-29T02:59:10+08:00",
+    "actor": "root/lead (confirmed by lead message; root performed the restart)",
+    "effect": "live 1939 restarted; in-memory registry now equals the new on-disk build (facts=9361)",
+    "new_pids": {
+      "redirector": 24668,
+      "listener": 6432
+    },
+    "old_pids": {
+      "redirector": 23300,
+      "listener": 5184
+    },
+    "pid_file_stale": "recall_proxy/logs/proxy.pid still contains 23300 (mtime 2026-11-28 22:20:51); restart did not update it",
+    "restart_logs": [
+      "recall_proxy/logs/proxy-p511-restart.stdout.log",
+      "recall_proxy/logs/proxy-p511-restart.stderr.log"
+    ],
+    "post_checks": {
+      "healthz_healthy": true,
+      "registry_facts": 9361,
+      "registry_generated_at": "2026-11-28T18:43:23.828867Z",
+      "upstream_reachable": true,
+      "dsh_pending_count": 0,
+      "capture_resumed_within_seconds": 30
+    },
+    "evidence": "_work/p511-proxy/evidence/live-restart-observation.json",
+    "note": "Incidental observation; not an authorized controlled rehearsal and not timed end to end.",
+    "lead_evidence": "_work/p511-root/proxy_restart_verify.json",
+    "startup_log_proof": "recall_proxy/logs/proxy-p511-restart.stderr.log: registry ready: 332 topics / 9361 facts; v5.9.1 listening",
+    "post_restart_verification": {
+      "healthz": {
+        "healthy": true,
+        "version": "5.9.1",
+        "read_only": true,
+        "upstream_reachable": true,
+        "facts": 9361,
+        "generated_at": "2026-11-28T18:43:23.828867Z"
+      },
+      "registry_matches_disk_manifest": true,
+      "capture": "62 x POST /api/v1/sessions/*/messages all HTTP 200 after restart; DSH pending 0",
+      "find_passthrough": "200 via 1939 and 200 direct 1934, identical 230-byte body",
+      "mcp": "initialize 200 (openviking 1.30.0, 2024-11-05); tools/list 200 with 24 tools; no tool executed",
+      "commit": "no commit business traffic observed after restart; pure passthrough path unchanged; not exercised",
+      "running_code_sha": "not provable by read-only means; disk proxy.py = baseline F5535E6E...3D78"
+    }
+  }
+}

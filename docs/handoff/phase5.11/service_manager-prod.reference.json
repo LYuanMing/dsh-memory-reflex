@@ -1,0 +1,223 @@
+{
+  "schema": "openviking-service-manager/1",
+  "environment": "prod",
+  "root": "D:/OpenVikingData",
+  "state_dir": "service_manager/state",
+  "log_dir": "service_manager/logs",
+  "supervisor": {
+    "poll_seconds": 15,
+    "health_fail_threshold": 3,
+    "restart_backoff_seconds": [
+      5,
+      10,
+      30,
+      60,
+      120
+    ],
+    "max_restarts_per_hour": 12,
+    "stable_reset_seconds": 300,
+    "task": {
+      "path": "\\OpenViking\\",
+      "name": "OpenViking Services Supervisor",
+      "watchdog_name": "OpenViking Services Watchdog",
+      "watchdog_interval_minutes": 5
+    }
+  },
+  "dependencies": {
+    "ollama": {
+      "display": "Ollama (embedding dependency of OpenViking; not started by this manager)",
+      "managed": false,
+      "health": {
+        "type": "http-status",
+        "url": "http://127.0.0.1:11434/api/version",
+        "timeout_seconds": 3
+      }
+    }
+  },
+  "dsh": {
+    "ovcli_conf": "C:/Users/LYM/.openviking/ovcli.conf",
+    "cordis_patch": "C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml",
+    "proxy_request_log": "recall_proxy/logs/requests.jsonl"
+  },
+  "services": {
+    "openviking": {
+      "display": "OpenViking server",
+      "label": "core persistent service",
+      "kind": "python",
+      "enabled": true,
+      "managed": true,
+      "cwd": "D:/OpenVikingData",
+      "command": [
+        "D:/Python/python.exe",
+        "-S",
+        "D:/OpenVikingData/run_ov_server.py"
+      ],
+      "env": [
+        {
+          "name": "no_proxy",
+          "value": ""
+        },
+        {
+          "name": "NO_PROXY",
+          "value": "127.0.0.1,localhost"
+        },
+        {
+          "name": "PYTHONPATH",
+          "value": "D:\\OpenVikingData\\pyfix"
+        },
+        {
+          "name": "OPENVIKING_MEMORY_WRITE_MODE",
+          "value": "observe"
+        },
+        {
+          "name": "OPENVIKING_MEMORY_GUARD_AUDIT",
+          "value": "D:\\OpenVikingData\\_work\\p59-cas\\prod-observe\\memory_guard_audit.jsonl"
+        }
+      ],
+      "port": 1934,
+      "pid_file": "service_manager/state/openviking.pid",
+      "log_stdout": "service_manager/logs/openviking.out.log",
+      "log_stderr": "service_manager/logs/openviking.err.log",
+      "startup_timeout_seconds": 180,
+      "stop_timeout_seconds": 20,
+      "stop": {
+        "mode": "terminate"
+      },
+      "health": {
+        "type": "http-json",
+        "url": "http://127.0.0.1:1934/ready",
+        "expect": {
+          "status": "ready",
+          "checks.agfs.status": "ok"
+        },
+        "timeout_seconds": 5
+      },
+      "match": {
+        "names": [
+          "python.exe"
+        ],
+        "all": [
+          "run_ov_server.py"
+        ],
+        "none": [
+          "run_isolated_server.py"
+        ]
+      },
+      "restart": "always",
+      "required": true,
+      "depends_on": []
+    },
+    "recall_proxy": {
+      "display": "Recall compatibility proxy",
+      "label": "compatibility shim (carries DSH capture/commit/MCP; do not stop unverified)",
+      "kind": "python",
+      "enabled": true,
+      "managed": true,
+      "cwd": "D:/OpenVikingData",
+      "command": [
+        "D:/OpenVikingData/venv/Scripts/python.exe",
+        "-m",
+        "recall_proxy.proxy",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "1939",
+        "--upstream",
+        "http://127.0.0.1:1934",
+        "--registry",
+        "D:/OpenVikingData/_work/p59-registry/registry",
+        "--max-projection-seconds",
+        "2"
+      ],
+      "port": 1939,
+      "pid_file": "service_manager/state/recall_proxy.pid",
+      "log_stdout": "service_manager/logs/recall_proxy.out.log",
+      "log_stderr": "service_manager/logs/recall_proxy.err.log",
+      "startup_timeout_seconds": 60,
+      "stop_timeout_seconds": 10,
+      "stop": {
+        "mode": "terminate"
+      },
+      "health": {
+        "type": "http-json",
+        "url": "http://127.0.0.1:1939/healthz",
+        "expect": {
+          "healthy": true
+        },
+        "require_upstream": true,
+        "timeout_seconds": 5
+      },
+      "match": {
+        "names": [
+          "python.exe"
+        ],
+        "all": [
+          "recall_proxy.proxy",
+          "--port",
+          "1939"
+        ]
+      },
+      "restart": "always",
+      "required": true,
+      "depends_on": [
+        "openviking"
+      ]
+    },
+    "memory_worker": {
+      "display": "Memory Evolution shadow worker",
+      "label": "core persistent service (24h read-only observation)",
+      "kind": "python",
+      "enabled": true,
+      "managed": true,
+      "cwd": "D:/OpenVikingData",
+      "command": [
+        "D:/OpenVikingData/venv/Scripts/python.exe",
+        "D:/OpenVikingData/memory_ops/production_shadow_worker.py",
+        "--daemon",
+        "--poll-interval",
+        "10",
+        "--state-dir",
+        "D:/OpenVikingData/_work/p59-shadow"
+      ],
+      "port": 0,
+      "pid_file": "service_manager/state/memory_worker.pid",
+      "log_stdout": "service_manager/logs/memory_worker.out.log",
+      "log_stderr": "service_manager/logs/memory_worker.err.log",
+      "startup_timeout_seconds": 120,
+      "stop_timeout_seconds": 120,
+      "stop": {
+        "mode": "stop_file",
+        "path": "D:/OpenVikingData/_work/p59-shadow/STOP_REQUEST"
+      },
+      "block_if_exists": [
+        "D:/OpenVikingData/_work/p59-shadow/EMERGENCY_STOP",
+        "D:/OpenVikingData/memory_ops/state/EMERGENCY_STOP"
+      ],
+      "health": {
+        "type": "file-json",
+        "path": "_work/p59-shadow/status.json",
+        "expect": {
+          "state": "running"
+        },
+        "pid_field": "pid",
+        "fresh_field": "updated_at",
+        "max_stale_seconds": 180,
+        "stop_request_path": "_work/p59-shadow/STOP_REQUEST",
+        "emergency_stop_path": "_work/p59-shadow/EMERGENCY_STOP"
+      },
+      "match": {
+        "names": [
+          "python.exe"
+        ],
+        "all": [
+          "production_shadow_worker.py"
+        ]
+      },
+      "restart": "always",
+      "required": true,
+      "depends_on": [
+        "openviking"
+      ]
+    }
+  }
+}
