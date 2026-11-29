@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "32aef80458ce890d2969b6552ee7854f4df1036c4dce9f287694f79f6c0fec43",
-      "bytes": 113934
+      "sha256": "e9f1b3dd433ffffa32b3a1b24ea317c2e69b1684e93833dc2b96027ec6259fa0",
+      "bytes": 114948
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -104,18 +104,33 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "97d14885c48737a95e03079b83c02b1be0f8e856242d004673e6e8b512693334",
-      "bytes": 7486
+      "sha256": "799dbf607041ff21d30f29a1fcc7fb8fc661aa11be70f72b74c55f26c90f529b",
+      "bytes": 7567
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "c4ec8351bea5ec209af06ef91281493bf298daca05dbce488135283c88a71d84",
+      "sha256": "8fb79442b4e146d1857f64daf8eaacc33be3b10203692dd91fafa7cd72abe4af",
       "bytes": 4311
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
       "sha256": "3e02e9758ae61c5b79977a3a16dfd08afc01b2a177fc34d7da3ce0048e09c525",
       "bytes": 3890
+    },
+    "recallAlgorithm": {
+      "path": "docs/RECALL_ALGORITHM_REPORT.md",
+      "sha256": "8a2423971576ca531f91d423dda6e8c8ff7792436ed69fbd865322302df05222",
+      "bytes": 5979
+    },
+    "contextAwareness": {
+      "path": "docs/CONTEXT_AWARENESS_REPORT.md",
+      "sha256": "818356586a0ce74b7897c5ac6397e18f07a5a2cbddbded24a0b7a1e1432ffff2",
+      "bytes": 4802
+    },
+    "memoryGain": {
+      "path": "docs/MEMORY_GAIN_EVALUATION.md",
+      "sha256": "94913ed663a0a03f843f77b50dd78059d4a52b4bf25f47d8f6aaf58c3206ef0a",
+      "bytes": 3769
     }
   },
   "acceptance": {
@@ -164,19 +179,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129w.txt",
-        "live": "docs/evidence/tests-full-20261129w.txt",
-        "standard": "docs/evidence/tests-full-20261129x.txt",
+        "full": "docs/evidence/tests-full-20261129z.txt",
+        "live": "docs/evidence/tests-full-20261129z.txt",
+        "standard": "docs/evidence/tests-full-20261129y.txt",
         "count": {
-          "tests": 308,
-          "pass": 308,
+          "tests": 309,
+          "pass": 309,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 308,
-          "livePass": 308,
+          "liveTests": 309,
+          "livePass": 309,
           "standard": {
-            "tests": 308,
-            "pass": 299,
+            "tests": 309,
+            "pass": 300,
             "skipped": 9
           }
         }
@@ -1741,6 +1756,17 @@
           "MCP initialize+tools/list only",
           "no production write test"
         ]
+      },
+      "contextAwareness": {
+        "status": "synthetic-validated-8-of-8",
+        "module": "core/context/awareness.mjs",
+        "eval": "eval/context-states.mjs",
+        "result": "eval/results/context-states-v1.json",
+        "resultSha256": "1915d5c428f34ba0462acd9bc931fd256898763fd1c2447aedb91ec849db01b9",
+        "states": 8,
+        "passed": 8,
+        "guard": "same version + shared entity + lexical >= 0.55",
+        "limitations": "synthetic cases only; not general semantic entailment or cross-language; production config default off"
       }
     },
     "capabilities": [
@@ -1884,6 +1910,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T09:26:28.054Z",
+  "updatedAt": "2026-11-29T09:34:02.341Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

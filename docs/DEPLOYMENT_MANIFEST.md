@@ -1,6 +1,6 @@
 # Deployment Manifest（m14964）
 
-**生成时间**：2026-11-29T08:55Z
+**生成时间**：2026-11-29T09:35Z
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `c87b17d0249b2fb397ef0f5fb29624df10bde406` | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `7cd8b27058fb68e409cad4ba285e1c7fb0f17c40` | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树 | **无远程备份**；快照见 `_backup/joint-20261129T154215/memory_ops.zip` |
@@ -70,8 +70,8 @@
 - `docs/UNIFIED_FACT_REGISTRY_REPORT.md`、`docs/FACT_API_INTEGRATION_REPORT.md`
 - `docs/SERVICE_LIFECYCLE_REPORT.md`、`docs/MULTI_PROJECT_SCOPE_REPORT.md`、`docs/MEMORY_EVOLUTION_REPORT.md`
 - `manifest.json`（哈希、测试计数、acceptance.evidence）
-- `docs/evidence/tests-full-20261129u.txt`（标准 308 / 299 pass + 9 skipped）
-- `docs/evidence/tests-full-20261129v.txt`（live 308/308）
+- `docs/evidence/tests-full-20261129y.txt`（标准 309 / 300 pass + 9 skipped）
+- `docs/evidence/tests-full-20261129z.txt`（live 309/309）
 
 ## 7. 变更纪律
 

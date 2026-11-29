@@ -78,3 +78,15 @@ test("a fact with no visible candidate is unknown", () => {
   const out = ctx.classify(makeFact({ statement: "烧录需要串口 COM15。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
   assert.equal(out.state, "unknown");
 });
+
+
+test("same-version paraphrase with a shared entity is fully known only under the conservative guard", async () => {
+  const ctx = new ContextKnowledge({ units: units("v1.4 固件通过 COM15 串口烧录。") });
+  const out = ctx.classify({
+    id: "F-state", nativeId: "F001", scopeUri: "viking://user/admin/memories/topics/test-project/",
+    sourceUri: "viking://user/admin/memories/topics/test-project/state.md", docRevision: "r1",
+    statement: "固件 v1.4 需要串口 COM15。", evidenceLevel: "verified", entities: ["COM15"]
+  });
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});

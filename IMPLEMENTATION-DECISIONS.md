@@ -997,3 +997,14 @@
 **验证**：`test/unit/shadow-window.test.mjs` 新增“目录包含 live + rotated”用例；桌面真实目录聚合后 1,103 决策 / 6 session / 0.13 天，切点前 2,374 条排除。
 
 **限制**：轮转文件名不代表代码版本；版本切点仍由 `--since` 手工给出。
+
+
+## D-074：上下文语义等价的窄守卫（2026-11-29）
+
+**问题**：八态实验 S3 的改写「v1.4 固件通过 COM15 串口烧录」与事实「固件 v1.4 需要串口 COM15」共享版本与实体，但 `extractNumbers` 的字母边界把 `1.4` 排除，导致只判为 partially_known。
+
+**决策**：在 `ContextKnowledge.classify` 中增加窄守卫：仅当 **事实与上下文同版本（versionOf + compareVersion===0）、候选共享实体（entityHit）、词面分数 ≥0.55** 时，把该上下文视为同一断言（fully_known）。不引入 embedding 或模型判定；不改变其他状态优先级（冲突、旧版本、条件缺失、证据不足仍先判）。
+
+**验证**：`eval/context-states.mjs` 8/8 合成场景通过，结果 SHA256 `1915D5C4...DB01B9`；`test/unit/awareness.test.mjs` 11/11。
+
+**限制**：这不是通用语义蕴含；跨语言、无版本/无共享实体、复杂否定仍不保证。不能据此宣称“已知知识抑制率”的生产收益。

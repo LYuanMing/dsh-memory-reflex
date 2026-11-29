@@ -13,7 +13,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 ### m14558 事实级检索与上下文感知（实验）
 
 - **事实级混合检索**（`retrieval.factIndex.enabled=false` 默认关闭）：BM25 + BGE-M3 dense + RRF；`eval/build-fact-index.mjs` 在冻结 v2 上构建 782 fact 实验索引，`eval/run-fact-retrieval-eval.mjs` 对比 Topic-only / Dense / BM25 / Hybrid。Dense@5 把 fact recall 从 0.439 提到 0.7805、answerCorrect 0.45→0.80；BM25/Hybrid 的 1.00 是关键词泄漏，不能当生产能力。FactIndex 只是可丢弃派生缓存，OpenViking 仍是权威。
-- **上下文知识感知**（`context.awareness.enabled=false` 默认关闭）：从目标模型可见的 user/assistant/tool/官方 recall/Reflex 注入/compaction summary/replace 覆盖重建知识单元，输出 unknown / fully_known / partially_known / condition_missing / evidence_insufficient / conflicted / outdated / visibility_unknown。8 个合成控制 7/8；语义等价 S3 仍失败并保留。
+- **上下文知识感知**（`context.awareness.enabled=false` 默认关闭）：从目标模型可见的 user/assistant/tool/官方 recall/Reflex 注入/compaction summary/replace 覆盖重建知识单元，输出 unknown / fully_known / partially_known / condition_missing / evidence_insufficient / conflicted / outdated / visibility_unknown。8 个合成控制 8/8；S3 由“同版本+共享实体+词面≥0.55”的窄守卫通过，通用语义等价/跨语言仍未解决。
 - **Memory Gain 多组选择**：有界 seed 组枚举 + 依赖闭包 + 已知知识过滤；默认 `knowledgeWeight=0`，不改变既有 V。已知依赖不再重复注入，packing 按 rank 而不是 V。
 - 报告：[RECALL_ALGORITHM_REPORT](docs/RECALL_ALGORITHM_REPORT.md)、[CONTEXT_AWARENESS_REPORT](docs/CONTEXT_AWARENESS_REPORT.md)、[MEMORY_GAIN_EVALUATION](docs/MEMORY_GAIN_EVALUATION.md)。
 

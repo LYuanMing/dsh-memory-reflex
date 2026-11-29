@@ -19,7 +19,7 @@
 | A–F/G/H 臂 | E reflex：17/100 任务、18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59 | `arms-retrieval-top5.json` |
 | 真实工作负载回放 | 24 会话：29 need / 1 注入 / 52 tokens；重复 rule+question 35→8 | `workload-replay-v9.json` |
 | Fact API 双路召回 | Topic-only 3 次弃权；Topic+Fact API Shadow 注入 `F54971e3e0d`（234 tokens） | `G11-*.jsonl` |
-| Context Awareness | 8 合成场景 7/8；S3 语义等价仍判 partially_known | `context-states-v1.json` |
+| Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 1915D5C4…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
 | Shadow | 版本切分后窗口 0/14 天；最新代码真实桌面会话继续记录 | `shadow-window.json` |
 

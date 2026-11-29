@@ -204,6 +204,7 @@ export class ContextKnowledge {
       const sharedNumbers = [...fnumbers].filter((n) => unitNumbers.has(n));
       const conflict = sharedKeys.some((k) => [...fpairs.get(k)].join("|") !== [...upairs.get(k)].join("|")) || (sharedKeys.length > 0 && fnumbers.size > 0 && unitNumbers.size > 0 && sharedNumbers.length === 0);
       const uversion = versionOf(u.text);
+      const sameVersion = Boolean(fversion && uversion && compareVersion(fversion, uversion) === 0);
       const versionOlder = fversion && uversion ? compareVersion(uversion, fversion) < 0 : false;
       const versionNewer = fversion && uversion ? compareVersion(uversion, fversion) > 0 : false;
       if (conflict) {
@@ -223,7 +224,7 @@ export class ContextKnowledge {
         if (!best || c.score > best.score) best = { state: "outdated", reason: "context_has_older_version", unit: u, score: c.score, unitVersion: uversion, factVersion: fversion };
         continue;
       }
-      const assertion = sharedNumbers.length > 0 || (sharedKeys.length > 0 && [...fpairs.keys()].some((k) => upairs.get(k)?.size));
+      const assertion = sharedNumbers.length > 0 || (sharedKeys.length > 0 && [...fpairs.keys()].some((k) => upairs.get(k)?.size)) || (sameVersion && c.entityHit && c.score >= 0.55);
       if (!assertion && c.score < 0.55) {
         if (!best || c.score > best.score) best = { state: "evidence_insufficient", reason: "mention_without_value", unit: u, score: c.score };
         continue;

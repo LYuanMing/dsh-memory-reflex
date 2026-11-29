@@ -1,6 +1,6 @@
 # CONTEXT_AWARENESS_REPORT — 上下文知识感知八态
 
-状态：Implemented / Tested / Synthetic-Validated。默认关闭；未用于生产注入裁决。
+状态：Implemented / Tested / Synthetic-Validated（8/8）。默认关闭；未用于生产注入裁决。
 生成时间：2026-11-29T15:52+08:00
 代码：core/context/awareness.mjs；接入：core/runtime/app.mjs（context.awareness.enabled，默认 false）
 
@@ -36,20 +36,20 @@ eval/context-states.mjs 构造 8 个独立场景（合成控制，不是人审�
 |---|---|---|---|
 | S1 无知识 | unknown | unknown | 通过 |
 | S2 完全已知 | fully_known | fully_known | 通过 |
-| S3 语义等价改写 | fully_known | partially_known | **未通过** |
+| S3 语义等价改写 | fully_known | fully_known | 通过（窄守卫） |
 | S4 部分已知 | partially_known | partially_known | 通过 |
 | S5 同键冲突 | conflicted | conflicted | 通过 |
 | S6 旧版本 | outdated | outdated | 通过 |
 | S7 仅压缩摘要 | visibility_unknown | visibility_unknown | 通过 |
 | S8 官方召回已提供 | fully_known | fully_known | 通过 |
 
-计数：8 个场景 7 个符合预期；S3 的改写 “v1.4 固件通过 COM15 串口烧录” 被判为 partially_known，而不是 fully_known。原因：当前实现没有语义等价判定，只有数字/键/词面 + 可选 embedding 发现；embedding 不能单独决定等值。这个失败是已知边界，不通过放宽阈值掩盖。
+计数：8 个场景 8 个符合预期。S3 的改写 “v1.4 固件通过 COM15 串口烧录” 与事实 “固件 v1.4 需要串口 COM15” 共享版本与实体，但版本号被 extractNumbers 的字母边界排除，原实现只把它判为 partially_known。修复采用窄守卫：只有 **同版本 + 共享实体 + 词面分数 ≥0.55** 才把语义等价视为 same assertion；它不是通用语义蕴含，也不使用 embedding 或模型判定。跨语言、无版本/无共享实体的改写仍不做保证。
 
-结果：eval/results/context-states-v1.json，SHA256 FBD04DD5938F0AA2280E0373286C47BA9183AEC5F3063D08906BF84CAA015691。
+结果：eval/results/context-states-v1.json，SHA256 1915D5C428F34BA0462ACD9BC931FD256898763FD1C2447AEDB91EC849DB01B9。
 
 ## 3. 单元测试覆盖
 
-test/unit/awareness.test.mjs 共 10 条：完全已知、冲突、版本过时、条件缺失、replace 可见性未知、压缩摘要可见性未知、embedding-only 不得宣告已知、弱提及部分已知、引述问句证据不足、无候选未知。
+test/unit/awareness.test.mjs 共 11 条：完全已知、冲突、版本过时、条件缺失、replace 可见性未知、压缩摘要可见性未知、embedding-only 不得宣告已知、弱提及部分已知、引述问句证据不足、无候选未知、同版本+共享实体的改写（窄守卫）。
 其中 replace/compaction 的可见性使用 surfaceOp 与 sourceKind 判定，不假设历史消息仍然可见。
 
 ## 4. 运行时接入
@@ -65,7 +65,7 @@ app 集成测试 “a fact already asserted in the visible context is not inject
 
 ## 5. 限制
 
-- 不是语义蕴含系统：同义改写、跨语言、否定/条件/例外仍依赖规则与数值/键检查；S3 已暴露。
+- 不是语义蕴含系统：同义改写、跨语言、否定/条件/例外仍依赖规则与数值/键检查；S3 只覆盖“同版本+共享实体+词面接近”的窄情况。
 - embedding 只用于候选发现，相似度高不会自动判 known；这是设计约束。
 - 官方 Auto Recall 仅在 source.kind 层面识别；真实插件与 Reflex 同上下文的重叠还需联合 Shadow 验证。
 - 只做了合成八态控制；没有真实任务的人审标签，不能报告“已知知识抑制率”的生产值。
@@ -73,4 +73,4 @@ app 集成测试 “a fact already asserted in the visible context is not inject
 
 ## 6. 结论
 
-八态框架可运行，7/8 合成场景符合预期；它已经能区分“可见/压缩不可见/冲突/旧版本/官方已提供”，但语义等价与跨语言仍是未解决项。因此标记 Implemented / Tested / Synthetic-Validated，不标记 Validated 或 Released。
+八态框架可运行，8/8 合成场景符合预期；它已经能区分“可见/压缩不可见/冲突/旧版本/官方已提供”，并在窄守卫下识别同版本+共享实体的改写；通用语义等价与跨语言仍未解决。因此标记 Implemented / Tested / Synthetic-Validated，不标记 Validated 或 Released。

@@ -495,7 +495,7 @@
 
 ## 45. 部署清单与回滚
 
-- `docs/DEPLOYMENT_MANIFEST.md`：分支 HEAD（joint `c87b17d`、main `0243878`、research `ed916a6`）、运行时版本、隔离资产、生产边界、发布门禁。
+- `docs/DEPLOYMENT_MANIFEST.md`：分支 HEAD（joint `7cd8b27`、main `0243878`、research `ed916a6`）、运行时版本、隔离资产、生产边界、发布门禁。
 - `docs/ROLLBACK.md`：Reflex off、Fact API 1940 停止、Registry 归档不删除、Memory Ops/Service Manager 快照恢复、桌面 Shadow 回退、验证命令与禁止事项。
 - 注意：生产 Topic 正文未改，无需数据回滚；不得 force-push main/research。
 
@@ -507,5 +507,14 @@
 - 负例 `session-33e77987-62c0-4169-83e1-a21f16296ed1`：pin 错误 generation；`fact_api_failed` code `fact_api_generation_mismatch`、fallback=topic、extraFacts=0、无 shadow_decision。
 - 冷启动限制：第一次同配置运行在 mock 3 步内异步未完成即取消（`session-e48c6cbd...`），预热重跑 285ms；不当作成功样本。
 - 证据：`FACT-API-1941.txt`、`G12-fact-api-1941-shadow-decisions.jsonl`（F4A45FE5…）、`G12-bad-generation-decisions.jsonl`（EB735F14…）、`G12-bad-generation-failures.jsonl`（491631E2…）。
-- 测试：标准 308 / 299 pass / 9 skipped（`tests-full-20261129u.txt`）；live 308/308（`tests-full-20261129v.txt`）。
+- 测试：标准 309 / 300 pass / 9 skipped（`tests-full-20261129y.txt`）；live 309/309（`tests-full-20261129z.txt`）。
 - 限制：mock LLM、单例正负对照、隔离 Registry；`generated_at` 不是内容 digest，也不是多 Generation 热切换。
+
+
+## 47. 上下文八态窄守卫（2026-11-29）
+
+- 问题：S3「v1.4 固件通过 COM15 串口烧录」与事实「固件 v1.4 需要串口 COM15」共享版本和实体，但版本号被 `extractNumbers` 的字母边界排除，原实现只判 partially_known。
+- 修复：`ContextKnowledge.classify` 增加窄守卫——同版本 + 共享实体 + 词面分数 ≥0.55 才视为同一断言；不使用 embedding 或模型判定。
+- 结果：`eval/context-states.mjs` 8/8 合成场景通过；`eval/results/context-states-v1.json` SHA256 `1915D5C428F34BA0462ACD9BC931FD256898763FD1C2447AEDB91EC849DB01B9`。
+- 测试：`test/unit/awareness.test.mjs` 11/11；全量标准 309 / 300 pass / 9 skipped（`tests-full-20261129y.txt`），live 309/309（`tests-full-20261129z.txt`）。
+- 限制：只覆盖“同版本+共享实体+词面接近”的窄改写，不是通用语义蕴含；跨语言、复杂否定、无版本实体仍不保证。合成控制不是人审。

@@ -37,7 +37,7 @@ const report = {
   scopeUri, embeddingUsed: false, counts, rows,
   limitations: [
     "Fixtures are synthetic control cases, not a human review set.",
-    "Semantic-equivalence recognition is lexical/number based without embeddings; embeddings are discovery-only and cannot decide equality.",
+    "Semantic-equivalence recognition uses a narrow guard: same version + shared entity + lexical score >= 0.55, with no embedding or model judgement; it does not generalise to arbitrary paraphrases or cross-language.",
     "Official recall is represented by its source.kind, not by a second live plugin call."
   ]
 };
