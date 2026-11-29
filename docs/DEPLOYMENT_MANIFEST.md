@@ -1,0 +1,80 @@
+# Deployment Manifest（m14964）
+
+**生成时间**：2026-11-29T08:55Z
+**状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
+**回滚**：见 `docs/ROLLBACK.md`。
+
+## 1. 代码版本
+
+| 仓库 | 分支 | HEAD | 远端 |
+|---|---|---|---|
+| dsh-memory-reflex | `joint/m14964-integration` | `c87b17d0249b2fb397ef0f5fb29624df10bde406` | origin 同分支 |
+| dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
+| dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
+| memory_ops | 非 git 目录 | 当前文件树 | **无远程备份**；快照见 `_backup/joint-20261129T154215/memory_ops.zip` |
+| service_manager | 非 git 目录 | 当前文件树 | 无远程备份；PID 复用防护为 2026-11-29 本轮修改 |
+
+工作树：除本轮交付提交外应 clean；`18087` 垃圾文件已移除。
+
+## 2. 运行时
+
+| 组件 | 版本/路径 |
+|---|---|
+| DSH | 0.2.2-rc.3（`D:/DSHarness/resources/app.asar`） |
+| Cordis | 4.1.0 |
+| Node | v26.13.0 |
+| OpenViking server | 0.5.3，127.0.0.1:1934，PID 10800 |
+| Recall proxy | 5.9.1，127.0.0.1:1939，listener PID 12704，read_only=true |
+| Memory worker | `production_shadow_worker.py`，daemon PID 6492，state `_work/p59-shadow` |
+| 官方插件 | `@openviking/dsh-memory-plugin@0.5.42`（未被修改） |
+| Reflex 插件 | 本仓库 `index.mjs`；生产桌面仅 `mode: shadow` |
+| Fact API | 隔离实例 127.0.0.1:1940（旧 registry 9,566/338）；新 registry 10,144/367 未发布 |
+
+## 3. 隔离实验资产
+
+| 资产 | 路径 | 状态 |
+|---|---|---|
+| 统一 Registry（新） | `D:/OpenVikingData/_work/joint-registry-2` | 已校验，未发布 |
+| 统一 Registry（旧） | `D:/OpenVikingData/_work/joint-registry` | Fact API 1940 使用 |
+| Fact API key | `D:/OpenVikingData/_work/fact-api/keys.json` | 仅 loopback，隔离 key |
+| Fact API 日志 | `D:/OpenVikingData/_work/fact-api/{out,err}.log` | 本地 |
+| 联合现场快照 | `D:/OpenVikingData/_backup/joint-20261129T154215` | memory_ops.zip、service_manager.zip、Reflex diff |
+| 多项目探针结果 | `eval/results/multi-project-scope.json` | 2 scope / 176+62 facts / 越界 0 |
+| 双路 Shadow 证据 | `docs/evidence/G11-*.jsonl` | Topic-only 弃权 vs Fact API 注入 |
+
+## 4. 生产边界
+
+- OpenViking 生产 Schema、Memory Policy、Embedding、原生索引、quota、scoreThreshold 未修改。
+- 官方插件 0.5.42 未被修改；官方 capture/commit 仍经 1939。
+- Topic Markdown 正文零修改；Registry 只读派生。
+- Memory Ops 生产 CAS = observe；Admin Strict / Executor / Canary 未启用。
+- Reflex 生产桌面 = shadow；无真实注入账本，不自动转 Active。
+- 无 Windows Service、无计划任务、无 supervisor 运行。
+- 未创建生产 API key；未把 Fact API 接入生产。
+
+## 5. 发布门禁
+
+`node tools/release-check.mjs` 当前：
+
+```json
+{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}
+```
+
+文档哈希/测试/G01–G10/19 能力通过；三项外部证据未满足。**不得以本 manifest 作为生产发布批准**。
+
+## 6. 证据索引
+
+- `docs/JOINT_EVALUATION_REPORT.md`
+- `docs/RECALL_ALGORITHM_REPORT.md`、`docs/CONTEXT_AWARENESS_REPORT.md`、`docs/MEMORY_GAIN_EVALUATION.md`
+- `docs/UNIFIED_FACT_REGISTRY_REPORT.md`、`docs/FACT_API_INTEGRATION_REPORT.md`
+- `docs/SERVICE_LIFECYCLE_REPORT.md`、`docs/MULTI_PROJECT_SCOPE_REPORT.md`、`docs/MEMORY_EVOLUTION_REPORT.md`
+- `manifest.json`（哈希、测试计数、acceptance.evidence）
+- `docs/evidence/tests-full-20261129s.txt`（标准 303 / 295 pass + 8 skipped）
+- `docs/evidence/tests-full-20261129t.txt`（live 303/303）
+
+## 7. 变更纪律
+
+1. 不覆盖已有文档 v2/v3/v3.1，不删除研究分支。
+2. 新实验必须使用隔离 Registry / 隔离 scope / 隔离端口，不写生产 Topic。
+3. 不得把 1939 兼容层描述为永久架构；不得在未授权时安装服务或任务。
+4. 任何生产 Active 变更必须重新跑 release-check 并由用户裁决。
