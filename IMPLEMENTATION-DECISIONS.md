@@ -880,3 +880,45 @@
 **判定**：14 天窗口从 `2026-11-29T14:08:45+08:00` 重新计时；0 天不是质量结论。当前 6 次决策仍是本 agent 自己的工具调用负载，不能当日常用户负载。
 
 **证据**：`docs/evidence/shadow-window-cutover-9572a2f-20261129.json`、`eval/review/shadow-window.json`；测试 246。
+
+
+## D-066 m14558：事实级混合检索只作派生实验索引，事实身份与答案级指标先于“更好召回”（2026-11-29）
+
+**背景**：topic-only 在冻结 v2 上 41 个正例只召回 18 个（0.439）；m14558 要求 Dense/BM25/RRF 事实级检索，但不得把 Reflex 实验 Registry/FactIndex 升为生产权威，也不得改 OpenViking Schema/Embedding/索引。
+
+**实现**：
+- `core/facts/registry.mjs`：实验 Registry，scope 校验、revision-only 更新、删除、过期；`core/retrieval/fact-index.mjs`：BM25 + dense + RRF、增量 upsert/sync、原始文档回读校验、save/load；`core/retrieval/embedding.mjs`：Ollama BGE-M3（`/api/embed`，回退 `/api/embeddings`）。
+- `config.retrieval.factIndex.enabled=false` 默认关闭；开启时只作为 Reflex 候选发现缓存，最终仍过 scope/版本/证据/必要性/选择，不取代 OpenViking。
+- 评估只冻结 `eval/snapshot-v2` 的 782 fact + 100 任务；结果写入 `eval/results/fact-retrieval-v1.json`（SHA256 A74910D6…）。
+
+**结果（100 任务，答案级指标为新增口径）**：
+| 分支 | topic/fact recall | decision | expected-fact | answerCorrect | 说明 |
+|---|---:|---:|---:|---:|---|
+| Topic-only | 0.439 | 0.78 | 0.72 | 0.45 | 生产 topic 检索基线 |
+| Dense@5 | 0.7805 | 0.93 | 0.87 | 0.80 | BGE-M3 |
+| Dense@64 | 0.9756 | 0.99 | 0.90 | 0.925 | 候选池变大 |
+| BM25@5 | 1.00 | 1.00 | 0.91 | 0.95 | 关键词泄漏，不是生产能力 |
+| Hybrid@64 | 1.00 | 1.00 | 0.91 | 0.95 | 同上 |
+| Topic+Hybrid@64 | 1.00 | 1.00 | — | — | 544 候选/101ms，成本高 |
+
+**判定**：BM25/Hybrid 的 1.00 不能当生产能力——v2 问句与事实共享大量技术词，属于关键词泄漏；Dense 改善是真实的，但仍是冻结快照上的开发诊断，不是 Task Success。FactIndex 仍是实验缓存，不进入生产权威链；是否接入 Fact API/双路召回由 m14964 单独验收。
+
+**证据**：`docs/RECALL_ALGORITHM_REPORT.md`；`eval/index/manifest.json`（BGE-M3 782 facts，构建 51.5s）；`docs/evidence/tests-full-20261129n.txt`。
+
+## D-067 m14558：上下文知识感知按“目标模型可见面”判八态，语义等价仍不可靠（2026-11-29）
+
+**原则**：不能把 factId/revision/注入账本/Embedding 相似度/关键词重叠当作完整知识感知。实现从 session surface 事件重建可见单元（user/assistant/tool、官方 recall、Reflex 注入、compaction summary、replace 覆盖），只把 `visible` 单元当知识；summary-only 标记 `visibility_unknown`，不当作已知。`core/context/awareness.mjs` 输出 fully_known / partially_known / condition_missing / evidence_insufficient / conflicted / outdated / visibility_unknown / unknown，并给出 increment（0/0.35/0.5/0.7/1）。
+
+**结果**：`eval/context-states.mjs` 8 个合成控制 7/8 符合；S3“语义等价改写”（`v1.4 固件通过 COM15 烧录` vs `固件 v1.4 需要串口 COM15`）被判 `partially_known` 而非 `fully_known`。该失败保留，不通过调阈值掩盖；它说明当前等价判定仍是词面/数值/版本证据，不是语义等价。结果 `eval/results/context-states-v1.json`（SHA256 FBD04DD5…）。
+
+**判定**：Context Awareness 已实现/测试，但只在合成控制上验证；生产 `context.awareness.enabled=false`，接入 Shadow 前需真实会话可见面样本与官方 recall 重叠测试。
+
+## D-068 m14558：Memory Gain 从单 seed 扩成有界组枚举；排序与已知依赖必须一致（2026-11-29）
+
+**实现**：`select.groupGeneration` 默认开启，每 need 最多 4 seeds、2-fact seed 组合、8 组；组经依赖闭包→适用性→冲突→上下文知识增量→V/rank。`select.knowledgeWeight=0` 默认不改变 V；只有显式配置才把边际知识增益并入 rank。`eval/memory-gain-scenarios.mjs` 7 个场景：MG1 双 need 去重、MG2 紧预算整组拒绝、MG3 已知事实移除、MG4 依赖闭包、MG5 3 组枚举、MG6 legacy/group 无差异、MG7 空集弃权；结果 SHA256 47B38680…。
+
+**修复的两个真实缺陷（本轮）**：
+1. `packGroups` 仍按 `score.v` 排序，若 rank 含 knowledgeGain，可能丢掉高增益低 V 的组。改为按 `score.rank` 排序；新增单测“packing honours rank”。
+2. 依赖闭包中的已知事实会被重新塞回注入组；改为 `knownDependencies` 只保留审计、不进入 `facts`，并过滤 `isKnown` 的闭包事实；新增单测“a known dependency is not injected again but stays in the closure record”。
+
+**边界**：组枚举只在候选池内，不解决 topic 召回；V/rent 仍是启发式，不是 Task Success。seedCap=1 保留为 legacy 诊断路径，不是生产选择路径。

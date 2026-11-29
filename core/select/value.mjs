@@ -10,7 +10,7 @@ export function groupTokens(facts, config) {
  * V_inject = B - rent - risk. Rent is charged once per group, never inside the
  * per-fact relevance score. V(empty)=0 is the baseline.
  */
-export function scoreGroup({ need, facts, gapCoverage, risk = 0, uniqueness = 1, config, extraTokens = 0, decisionUtility = null }) {
+export function scoreGroup({ need, facts, gapCoverage, risk = 0, uniqueness = 1, config, extraTokens = 0, decisionUtility = null, knowledgeGain = 1 }) {
   const tokens = groupTokens(facts, config) + extraTokens;
   const evidence = facts.reduce((n, f) => n + evidenceScore(f.evidenceLevel), 0) / Math.max(1, facts.length);
   const base =
@@ -24,5 +24,5 @@ export function scoreGroup({ need, facts, gapCoverage, risk = 0, uniqueness = 1,
   const b = base * decisionFactor;
   const rent = tokens * config.select.remainingRequests * 0.25 * config.select.lambdaToken;
   const v = b - rent - risk;
-  return { v, b, rent, risk, tokens, components: { evidence, gapCoverage, uniqueness, blocking: need.blocking ? 1 : 0, decisionUtility, decisionFactor } };
+  return { v, b, rent, risk, tokens, knowledgeGain, components: { evidence, gapCoverage, uniqueness, blocking: need.blocking ? 1 : 0, decisionUtility, decisionFactor, knowledgeGain } };
 }

@@ -5,7 +5,13 @@ import { scoreGroup } from "./value.mjs";
  * truncation, no "best single fact" fallback.
  */
 export function packGroups({ groups, config }) {
-  const sorted = [...groups].sort((a, b) => (b.score.v / Math.max(1, b.score.tokens)) - (a.score.v / Math.max(1, a.score.tokens)));
+  // rank is the value used to choose among feasible groups (it may include
+  // marginal knowledge gain). Packing must use the same ranking, otherwise a
+  // low-V/high-gain group can be dropped for a high-V/low-gain one.
+  const sorted = [...groups].sort((a, b) => {
+    const ra = a.score.rank ?? a.score.v, rb = b.score.rank ?? b.score.v;
+    return (rb / Math.max(1, b.score.tokens)) - (ra / Math.max(1, a.score.tokens));
+  });
   const chosen = [];
   let used = 0;
   const rejected = [];

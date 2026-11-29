@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "memory-gain-scenarios-v1",
+  "generatedAt": "2026-11-29T08:01:37.332Z",
+  "scopeUri": "viking://user/admin/memories/topics/memory-gain/",
+  "config": {
+    "groupGeneration": {
+      "enabled": true,
+      "maxSeeds": 4,
+      "maxSeedFacts": 2,
+      "maxGroups": 8
+    },
+    "knowledgeWeight": 0.2
+  },
+  "rows": [
+    {
+      "id": "MG1-multi-need",
+      "description": "two needs compete for the same fact; it must be claimed once",
+      "decision": "inject",
+      "selected": [
+        "F-topk"
+      ],
+      "abstained": [
+        {
+          "need": "n2",
+          "reason": "already_selected"
+        }
+      ],
+      "groups": 1,
+      "tokens": 34
+    },
+    {
+      "id": "MG2-tight-budget",
+      "description": "a group over the injection budget is rejected instead of truncated",
+      "decision": "abstain",
+      "selected": [],
+      "abstained": [],
+      "groups": 0,
+      "tokens": 0
+    },
+    {
+      "id": "MG3-known-overlap",
+      "description": "in a candidate group, a fully known fact is removed while a novel sibling remains",
+      "groups": 2,
+      "selected": [
+        "F-topk-max"
+      ],
+      "knownFacts": [
+        "F-topk"
+      ],
+      "rejected": [
+        "fully_known_context"
+      ]
+    },
+    {
+      "id": "MG4-dependency-closure",
+      "description": "a required dependency is closed into the group before scoring",
+      "groups": 1,
+      "selected": [
+        "F-dep",
+        "F-base"
+      ],
+      "closureFacts": [
+        "F-dep",
+        "F-base"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "MG5-group-enumeration",
+      "description": "selector enumerates groups beyond the single first seed",
+      "decision": "enumerated",
+      "groups": 3,
+      "groupSizes": [
+        1,
+        1,
+        2
+      ],
+      "seedCount": 3,
+      "topScore": {
+        "v": 0.983,
+        "b": 1,
+        "rent": 0.017,
+        "risk": 0,
+        "tokens": 34,
+        "knowledgeGain": 1,
+        "components": {
+          "evidence": 1,
+          "gapCoverage": 1,
+          "uniqueness": 1,
+          "blocking": 1,
+          "decisionUtility": null,
+          "decisionFactor": 1,
+          "knowledgeGain": 1
+        },
+        "rank": 1.183
+      }
+    },
+    {
+      "id": "MG6-seed-cap",
+      "description": "group generation changes the candidate comparison path",
+      "legacySelected": [
+        "F-topk"
+      ],
+      "groupedSelected": [
+        "F-topk"
+      ]
+    },
+    {
+      "id": "MG7-empty-set",
+      "description": "an empty candidate set abstains rather than inventing facts",
+      "decision": "abstain",
+      "reason": "no_candidates",
+      "selected": []
+    }
+  ],
+  "limitations": [
+    "Synthetic control scenarios, not a human-labelled benchmark.",
+    "The selector is deterministic; scenario results show mechanism behaviour, not task success."
+  ]
+}

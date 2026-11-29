@@ -1,8 +1,5 @@
 import { necessityGate } from "./necessity.mjs";
-import { closeDependencies } from "./dependency.mjs";
-import { checkApplicability } from "./applicability.mjs";
-import { resolveConflict } from "./conflict.mjs";
-import { scoreGroup } from "./value.mjs";
+import { generateGroupCandidates } from "./groups.mjs";
 import { packGroups } from "./pack.mjs";
 
 /**
@@ -38,48 +35,21 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     if (!freshCovered.length) { abstained.push({ need: need.id, reason: "already_injected" }); continue; }
     const unclaimed = freshCovered.filter((c) => !claimed.has(factKey(c.fact)));
     if (!unclaimed.length) { abstained.push({ need: need.id, reason: "already_selected" }); continue; }
-    // Covered facts are ranked before closure: a need asks for the few facts
-    // that answer it, not for every semantically related statement in a topic.
-    const seedCap = config.select.seedCap ?? 1;
-    const seeds = [...unclaimed]
-      .sort((a, b) => (b.confidence - a.confidence) || (a.fact.statement.length - b.fact.statement.length))
-      .slice(0, seedCap)
-      .map((c) => c.fact);
-    const closure = closeDependencies({ seeds, graph, maxFacts: config.injection.maxFactsPerBlock });
-    if (!closure.ok) { abstained.push({ need: need.id, reason: closure.reason, missing: closure.missingRequired }); continue; }
-    const unclaimedFacts = closure.facts.filter((f) => !claimed.has(factKey(f)));
-    if (!unclaimedFacts.length) { abstained.push({ need: need.id, reason: "already_selected" }); continue; }
-    const app = checkApplicability({ facts: unclaimedFacts, runtimeFacts, config });
-    if (!app.ok) { abstained.push({ need: need.id, reason: "not_applicable" }); continue; }
-    const merged = resolveConflict({ facts: app.facts, config });
-    // §10.4 rule 2: missing supporting/optional evidence does not reject the
-    // group, but it raises C_risk by one grade and is marked in the block.
-    const incomplete = closure.complete === false;
-    const risk = app.risk.reduce((n, r) => n + (r.penalty ?? 0.05), 0) + (incomplete ? 0.1 : 0);
-    const unique = merged.facts.some((f) => !isKnown(runtimeFacts, f)) ? 1 : 0;
-    const frame = runtimeFacts.decisionFrame ?? null;
-    let decisionUtility = null;
-    if (frame) {
-      const sameDecision = need.decision?.id && need.decision.id === frame.decisionKey;
-      const slot = (frame.missingKnowledge ?? []).find((m) => m.needId === need.id || (m.entity && m.entity === need.structure?.focus));
-      decisionUtility = sameDecision ? 1 : slot ? 0.8 : 0.4;
-      if (frame.status === "blocked" && need.source?.type === "tool-result") decisionUtility = 1;
+    const generated = generateGroupCandidates({
+      need, covered: unclaimed, graph, runtimeFacts, config, claimed,
+      gapCoverage: gate.maxConfidence, isKnown
+    });
+    if (!generated.groups.length) {
+      const first = generated.rejected[0] ?? { reason: "no_feasible_group" };
+      const reason = first.reason === "already_selected" ? "already_selected"
+        : first.reason === "fully_known_context" ? "fully_known_context"
+        : first.reason;
+      abstained.push({ need: need.id, reason, missing: first.missing, rejected: generated.rejected.slice(0, 8) });
+      continue;
     }
-    const score = scoreGroup({
-      need,
-      facts: merged.facts,
-      gapCoverage: gate.maxConfidence,
-      risk,
-      uniqueness: unique,
-      config,
-      extraTokens: merged.contradictions.length * 16,
-      decisionUtility
-    });
-    for (const f of merged.facts) claimed.add(factKey(f));
-    groups.push({
-      need, facts: merged.facts, score, contradictions: merged.contradictions, dropped: merged.dropped,
-      recovery: Boolean(need.recoveryOf), incomplete, missingOptional: closure.missingOptional
-    });
+    const best = generated.groups[0];
+    for (const f of best.facts) claimed.add(factKey(f));
+    groups.push(best);
   }
   const packed = packGroups({ groups, config });
   return {
@@ -88,6 +58,6 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     rejected: packed.rejected,
     abstained,
     used: packed.used,
-    considerAll: groups
+    considerAll: groups.flatMap((g) => g.closureFacts ?? g.facts).filter((f, i, a) => a.findIndex((x) => x.id === f.id && x.revision === f.revision) === i)
   };
 }

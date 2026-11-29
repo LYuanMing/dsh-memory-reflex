@@ -1,0 +1,80 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages } from "../../core/context/awareness.mjs";
+import { makeFact } from "../helpers.mjs";
+
+function units(text) {
+  return contextUnitsFromMessages([{ id: "m1", role: "user", source: { kind: "user" }, content: [{ text }] }]);
+}
+
+test("an identical visible assertion is fully known with zero increment", async () => {
+  const ctx = new ContextKnowledge({ units: units("max_concurrent 默认是 4。") });
+  const out = ctx.classify(makeFact({ statement: "max_concurrent 默认是 4。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});
+
+test("a different value for the same key is a conflict, not knowledge", async () => {
+  const ctx = new ContextKnowledge({ units: units("max_concurrent 默认是 4。") });
+  const out = ctx.classify(makeFact({ statement: "max_concurrent 默认是 8。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "conflicted");
+  assert.equal(out.increment, 1);
+});
+
+test("an older version is outdated against a newer visible version", async () => {
+  const ctx = new ContextKnowledge({ units: units("v4.1 的 timeout 默认是 900。") });
+  const out = ctx.classify(makeFact({ statement: "v4.0 的 timeout 默认是 600。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "outdated");
+  assert.equal(out.increment, 0);
+});
+
+test("a missing condition is partially known, not fully known", async () => {
+  const ctx = new ContextKnowledge({ units: units("max_concurrent 默认是 4。") });
+  const out = ctx.classify(makeFact({ statement: "如果使用 v1.4，max_concurrent 默认是 4。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "condition_missing");
+  assert.equal(out.increment, 0.5);
+});
+
+test("a replaced unit is visibility-unknown, not absent", () => {
+  const log = [{ type: "user/message", seq: 3, surfaceOp: { op: "replace", startSeq: 3, endSeq: 3 }, data: { id: "m3", role: "user", source: { kind: "user" }, content: [{ text: "max_concurrent 默认是 4。" }] } }];
+  const ctx = new ContextKnowledge({ units: contextUnitsFromLog(log) });
+  const out = ctx.classify(makeFact({ statement: "max_concurrent 默认是 4。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "visibility_unknown");
+});
+
+test("knowledge only in a compaction summary is visibility-unknown", () => {
+  const ctx = new ContextKnowledge({ units: units("固件 v1.4 使用串口 COM15") });
+  ctx.units[0].visibility = "summary";
+  const out = ctx.classify(makeFact({ statement: "固件 v1.4 使用串口 COM15。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "visibility_unknown");
+  assert.equal(out.reason, "knowledge_only_in_compaction_summary");
+});
+
+test("embedding similarity alone cannot declare knowledge", async () => {
+  const embedder = { async embed(texts) { return texts.map(() => [1, 0]); } };
+  const ctx = new ContextKnowledge({ units: units("完全无关的一句话。"), embedder });
+  await ctx.prepare();
+  await ctx.prepareFacts([makeFact({ statement: "max_concurrent 默认是 4。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" })]);
+  const out = ctx.classify(makeFact({ statement: "max_concurrent 默认是 4。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.notEqual(out.state, "fully_known");
+});
+
+test("a weak mention is partially known, not fully known", () => {
+  const ctx = new ContextKnowledge({ units: units("timeout 默认值") });
+  const out = ctx.classify(makeFact({ statement: "timeout 默认值是 900。", entities: ["timeout"], sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "partially_known");
+  assert.equal(out.increment, 0.35);
+});
+
+test("a quoted question in context is evidence-insufficient", () => {
+  const ctx = new ContextKnowledge({ units: units("为什么 timeout 默认是 900？") });
+  const out = ctx.classify(makeFact({ statement: "timeout 默认值是 900。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "evidence_insufficient");
+  assert.equal(out.increment, 0.7);
+});
+
+test("a fact with no visible candidate is unknown", () => {
+  const ctx = new ContextKnowledge({ units: units("编译使用 scons。") });
+  const out = ctx.classify(makeFact({ statement: "烧录需要串口 COM15。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "unknown");
+});

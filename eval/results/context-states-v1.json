@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "context-states-v1",
+  "generatedAt": "2026-11-29T08:01:38.165Z",
+  "scopeUri": "viking://user/admin/memories/topics/context-states/",
+  "embeddingUsed": false,
+  "counts": {
+    "total": 8,
+    "correct": 7,
+    "byState": {
+      "unknown": 1,
+      "fully_known": 2,
+      "partially_known": 2,
+      "conflicted": 1,
+      "outdated": 1,
+      "visibility_unknown": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "S1-unknown",
+      "description": "no visible knowledge",
+      "expected": "unknown",
+      "state": "unknown",
+      "increment": 1,
+      "reason": "not_in_visible_context",
+      "correct": true
+    },
+    {
+      "id": "S2-fully-known",
+      "description": "identical visible assertion",
+      "expected": "fully_known",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "correct": true
+    },
+    {
+      "id": "S3-semantic-equivalent",
+      "description": "paraphrased same value",
+      "expected": "fully_known",
+      "state": "partially_known",
+      "increment": 0.35,
+      "reason": "partial_assertion_visible",
+      "correct": false
+    },
+    {
+      "id": "S4-partial",
+      "description": "key mentioned without value",
+      "expected": "partially_known",
+      "state": "partially_known",
+      "increment": 0.35,
+      "reason": "partial_assertion_visible",
+      "correct": true
+    },
+    {
+      "id": "S5-conflict",
+      "description": "same key, different value",
+      "expected": "conflicted",
+      "state": "conflicted",
+      "increment": 1,
+      "reason": "value_conflict",
+      "correct": true
+    },
+    {
+      "id": "S6-outdated",
+      "description": "visible context has a newer version",
+      "expected": "outdated",
+      "state": "outdated",
+      "increment": 0,
+      "reason": "fact_is_older_than_context",
+      "correct": true
+    },
+    {
+      "id": "S7-compacted",
+      "description": "only a compaction summary mentions it",
+      "expected": "visibility_unknown",
+      "state": "visibility_unknown",
+      "increment": 1,
+      "reason": "knowledge_only_in_compaction_summary",
+      "correct": true
+    },
+    {
+      "id": "S8-official-recall",
+      "description": "official auto recall already provided it",
+      "expected": "fully_known",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "correct": true
+    }
+  ],
+  "limitations": [
+    "Fixtures are synthetic control cases, not a human review set.",
+    "Semantic-equivalence recognition is lexical/number based without embeddings; embeddings are discovery-only and cannot decide equality.",
+    "Official recall is represented by its source.kind, not by a second live plugin call."
+  ]
+}

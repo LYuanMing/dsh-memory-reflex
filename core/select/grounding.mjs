@@ -1,4 +1,5 @@
 import { normalizeSpace } from "../util/text.mjs";
+import { assertionUsable } from "../facts/assertion.mjs";
 
 const STOP = new Set(["用户", "助手", "我们", "这里", "因此", "所以", "但是", "并且", "以及", "可以", "需要", "进行", "通过", "对于", "其中", "同时", "这个", "那个", "一个", "没有", "不是", "第一版", "第二版", "第三版"]);
 
@@ -208,6 +209,7 @@ export function assessGrounding({ need, fact, allowPremiseCorrection = true }) {
   const entity = primaryEntity(need);
   if (!entity) return { ok: false, reason: "no_focus_entity", entity: null };
   if (!scopeCompatible(need, fact)) return { ok: false, reason: "scope_mismatch", entity };
+  if (!assertionUsable(fact.assertionType ?? "assertion", need)) return { ok: false, reason: "non_assertion_fact", entity, assertionType: fact.assertionType ?? null };
   const text = normalizeSpace(fact.statement ?? "");
   if (!entityIn(text, entity)) return { ok: false, reason: "entity_mismatch", entity };
   const premiseQuestion = /(MVP|V0\.1|V1\.0|版本划分|划分)/i.test(need.question ?? "");

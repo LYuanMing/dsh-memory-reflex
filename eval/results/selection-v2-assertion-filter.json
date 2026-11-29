@@ -1,0 +1,1812 @@
+{
+  "summary": {
+    "schemaVersion": 1,
+    "dataset": "eval\\snapshot-v2\\tasks.jsonl",
+    "datasetKind": "verified-anchored-v2",
+    "disclaimer": "20 rows are the user's 2026-11-28 human review. 40 positives are assistant-curated from anchored source facts (entity, attribute, answer span checked). 20 hard negatives and 20 unknown controls have no human label. This is an offline necessity benchmark, not Task Success and not a real Agent execution-trace dataset.",
+    "tasks": 100,
+    "positives": 41,
+    "negatives": 59,
+    "decisionAccuracy": 1,
+    "expectedFactAccuracy": 1,
+    "injectionPrecision": 1,
+    "abstainAccuracy": 1,
+    "injectedTokens": 5111,
+    "avgCandidates": 5.74,
+    "bySource": {
+      "human-review-2026-11-28": {
+        "tasks": 20,
+        "positives": 1,
+        "negatives": 19,
+        "correct": 20,
+        "injected": 1
+      },
+      "assistant-curated-anchored-2026-11-28": {
+        "tasks": 60,
+        "positives": 40,
+        "negatives": 20,
+        "correct": 60,
+        "injected": 40
+      },
+      "negative-control-2026-11-28": {
+        "tasks": 20,
+        "positives": 0,
+        "negatives": 20,
+        "correct": 20,
+        "injected": 0
+      }
+    },
+    "failureKinds": {},
+    "outcomes": {
+      "correct_abstention": 59,
+      "correct_injection": 41
+    },
+    "failures": []
+  },
+  "results": [
+    {
+      "id": "REV-001",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-002",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-003",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-004",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-005",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fa1e08f1684"
+      ],
+      "selected": [
+        "Fa1e08f1684"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 138,
+      "reason": null
+    },
+    {
+      "id": "REV-006",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-007",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-008",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-009",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-010",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-011",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-012",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-013",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-014",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-015",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-016",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-017",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-018",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-019",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "REV-020",
+      "labelSource": "human-review-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-P021",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "selected": [
+        "F5509240b09"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 171,
+      "reason": null
+    },
+    {
+      "id": "V2-P022",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "selected": [
+        "F5509240b09"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 171,
+      "reason": null
+    },
+    {
+      "id": "V2-P023",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "selected": [
+        "F5509240b09"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 171,
+      "reason": null
+    },
+    {
+      "id": "V2-P024",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "selected": [
+        "F5509240b09"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 171,
+      "reason": null
+    },
+    {
+      "id": "V2-P025",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "selected": [
+        "F5509240b09"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 171,
+      "reason": null
+    },
+    {
+      "id": "V2-P026",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "selected": [
+        "F5509240b09"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 171,
+      "reason": null
+    },
+    {
+      "id": "V2-P027",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "selected": [
+        "F5509240b09"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 171,
+      "reason": null
+    },
+    {
+      "id": "V2-P028",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F8bf8b47c85"
+      ],
+      "selected": [
+        "F8bf8b47c85"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 79,
+      "reason": null
+    },
+    {
+      "id": "V2-P029",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F8bf8b47c85"
+      ],
+      "selected": [
+        "F8bf8b47c85"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 79,
+      "reason": null
+    },
+    {
+      "id": "V2-P030",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "selected": [
+        "F54971e3e0d"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 129,
+      "reason": null
+    },
+    {
+      "id": "V2-P031",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "selected": [
+        "F54971e3e0d"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 129,
+      "reason": null
+    },
+    {
+      "id": "V2-P032",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F54971e3e0d"
+      ],
+      "selected": [
+        "F54971e3e0d"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 129,
+      "reason": null
+    },
+    {
+      "id": "V2-P033",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F3e8b92eae4"
+      ],
+      "selected": [
+        "F3e8b92eae4"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 66,
+      "reason": null
+    },
+    {
+      "id": "V2-P034",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F3e8b92eae4"
+      ],
+      "selected": [
+        "F3e8b92eae4"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 66,
+      "reason": null
+    },
+    {
+      "id": "V2-P035",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Faf71fab7a3"
+      ],
+      "selected": [
+        "Faf71fab7a3"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 158,
+      "reason": null
+    },
+    {
+      "id": "V2-P036",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Faf71fab7a3"
+      ],
+      "selected": [
+        "Faf71fab7a3"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 158,
+      "reason": null
+    },
+    {
+      "id": "V2-P037",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "selected": [
+        "F2c7ecf76dd"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 158,
+      "reason": null
+    },
+    {
+      "id": "V2-P038",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "selected": [
+        "F2c7ecf76dd"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 158,
+      "reason": null
+    },
+    {
+      "id": "V2-P039",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "selected": [
+        "F2c7ecf76dd"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 158,
+      "reason": null
+    },
+    {
+      "id": "V2-P040",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "selected": [
+        "F2c7ecf76dd"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 158,
+      "reason": null
+    },
+    {
+      "id": "V2-P041",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "selected": [
+        "F2c7ecf76dd"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 158,
+      "reason": null
+    },
+    {
+      "id": "V2-P042",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F8bdf5badf8"
+      ],
+      "selected": [
+        "F8bdf5badf8"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 53,
+      "reason": null
+    },
+    {
+      "id": "V2-P043",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F422bee4f72"
+      ],
+      "selected": [
+        "F422bee4f72"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 87,
+      "reason": null
+    },
+    {
+      "id": "V2-P044",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F457d041cbd"
+      ],
+      "selected": [
+        "F457d041cbd"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 50,
+      "reason": null
+    },
+    {
+      "id": "V2-P045",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F0293207646"
+      ],
+      "selected": [
+        "F0293207646"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 86,
+      "reason": null
+    },
+    {
+      "id": "V2-P046",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fe73434b8b8"
+      ],
+      "selected": [
+        "Fe73434b8b8"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 114,
+      "reason": null
+    },
+    {
+      "id": "V2-P047",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Ff985a79734"
+      ],
+      "selected": [
+        "Ff985a79734"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 59,
+      "reason": null
+    },
+    {
+      "id": "V2-P048",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fa38845860c"
+      ],
+      "selected": [
+        "Fa38845860c"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 277,
+      "reason": null
+    },
+    {
+      "id": "V2-P049",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fcae1c73ada"
+      ],
+      "selected": [
+        "Fcae1c73ada"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 71,
+      "reason": null
+    },
+    {
+      "id": "V2-P050",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F229d0ca2b0"
+      ],
+      "selected": [
+        "F229d0ca2b0"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 112,
+      "reason": null
+    },
+    {
+      "id": "V2-P051",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F4dc64ba115"
+      ],
+      "selected": [
+        "F4dc64ba115"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 109,
+      "reason": null
+    },
+    {
+      "id": "V2-P052",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F4100beeec2"
+      ],
+      "selected": [
+        "F4100beeec2"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 59,
+      "reason": null
+    },
+    {
+      "id": "V2-P053",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F17c8294753"
+      ],
+      "selected": [
+        "F17c8294753"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 90,
+      "reason": null
+    },
+    {
+      "id": "V2-P054",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F992f6d26e6"
+      ],
+      "selected": [
+        "F992f6d26e6"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 108,
+      "reason": null
+    },
+    {
+      "id": "V2-P055",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F31e3cf0ad0"
+      ],
+      "selected": [
+        "F31e3cf0ad0"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 162,
+      "reason": null
+    },
+    {
+      "id": "V2-P056",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F06f053dd02"
+      ],
+      "selected": [
+        "F06f053dd02"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 176,
+      "reason": null
+    },
+    {
+      "id": "V2-P057",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "Fa1e08f1684"
+      ],
+      "selected": [
+        "Fa1e08f1684"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 138,
+      "reason": null
+    },
+    {
+      "id": "V2-P058",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F611c5a86b2"
+      ],
+      "selected": [
+        "F611c5a86b2"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 104,
+      "reason": null
+    },
+    {
+      "id": "V2-P059",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F5f3e62baa5"
+      ],
+      "selected": [
+        "F5f3e62baa5"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 76,
+      "reason": null
+    },
+    {
+      "id": "V2-P060",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "inject",
+      "decided": "inject",
+      "expectedFacts": [
+        "F34807ba0a6"
+      ],
+      "selected": [
+        "F34807ba0a6"
+      ],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_injection",
+      "candidates": 6,
+      "tokens": 62,
+      "reason": null
+    },
+    {
+      "id": "V2-N061",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N062",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N063",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N064",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N065",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N066",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N067",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N068",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N069",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N070",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N071",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N072",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N073",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N074",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N075",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N076",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N077",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N078",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N079",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N080",
+      "labelSource": "assistant-curated-anchored-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 6,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N081",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N082",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N083",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N084",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N085",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N086",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N087",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N088",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N089",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N090",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N091",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N092",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N093",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N094",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N095",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N096",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N097",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N098",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N099",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    },
+    {
+      "id": "V2-N100",
+      "labelSource": "negative-control-2026-11-28",
+      "expectedDecision": "abstain",
+      "decided": "abstain",
+      "expectedFacts": [],
+      "selected": [],
+      "decisionOk": true,
+      "factOk": true,
+      "expectedInCandidates": true,
+      "failureKind": null,
+      "outcome": "correct_abstention",
+      "candidates": 5,
+      "tokens": 0,
+      "reason": "gap_not_covered"
+    }
+  ]
+}

@@ -37,6 +37,20 @@ test("active mode injects only via pre-step and commits only after persisted eve
   assert.equal(d2.messages.length, 1, "a satisfied need must not inject the same fact twice");
 });
 
+test("a fact already asserted in the visible context is not injected again", async () => {
+  const app = makeApp({ context: { awareness: { enabled: true } }, select: { groupGeneration: { enabled: true } } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("固件 v1.4 需要什么串口？");
+  const seen = { id: "m-seen", role: "user", source: { kind: "user" }, content: [{ type: "text", text: "固件 v1.4 需要串口 COM15。" }] };
+  agent.session = { log: [{ type: "user/message", seq: 1, data: seen }] };
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 1, "no injection when the fact is already visible");
+  const decisions = app.loggers.decisions.records ?? [];
+  const pre = decisions.find((r) => r.kind === "pre_step_decision");
+  if (pre) assert.ok(["abstain", "already_injected", "fully_known_context"].some((x) => JSON.stringify(pre).includes(x)));
+  delete agent.session;
+});
+
 test("missing persisted event releases budget on expiry", async () => {
   const app = makeApp();
   await app.onAgentCreated(agent, "startup");
