@@ -1,0 +1,46 @@
+# G13 官方 Auto Recall 与 Reflex 不重复注入（2026-11-29）
+
+{
+  "session": "session-9bc90258-1825-4668-a6bd-440591d7b7b4",
+  "prompt": "合成消息指的是什么？",
+  "officialRecall": "seq=13 plugin:openviking-memory",
+  "reflexInjection": false,
+  "preStep": [
+    {
+      "step": 1,
+      "decision": "abstain",
+      "reason": "no_candidates",
+      "rejected": null
+    },
+    {
+      "step": 2,
+      "decision": "abstain",
+      "reason": "fully_known_context",
+      "rejected": [
+        {
+          "seedIds": [
+            "F343274549d"
+          ],
+          "reason": "fully_known_context",
+          "contextStates": [
+            "fully_known"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "decision": "abstain",
+      "reason": null,
+      "rejected": null
+    }
+  ],
+  "officialCapturePosts": 5,
+  "capturedSynthetic": false,
+  "stubRequests": 7
+}
+
+说明：官方 recall 已将 F005 写入 seq=13；Reflex context awareness 在 step2 把候选 F343274549d 标为 fully_known，拒绝注入（fully_known_context），ledger 无本会话提交。
+官方 5 次 capture 只含真实 prompt、assistant tool call 与 tool result；不含 seq=13 的 openviking-context，也不含 memory-reflex 块。
+
+证据目录：D:/OpenVikingData/_work/reflex-coexist-awareness（本地临时），stub 请求 D:/OpenVikingData/_work/ov-stub-awareness/requests.jsonl。

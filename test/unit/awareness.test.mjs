@@ -90,3 +90,24 @@ test("same-version paraphrase with a shared entity is fully known only under the
   assert.equal(out.state, "fully_known");
   assert.equal(out.increment, 0);
 });
+
+
+test("a multi-fact official recall block does not conflict with the fact it contains", async () => {
+  const block = [
+    "<openviking-context>",
+    "- F001 [观察] source.kind 为 plugin:dsh-memory-reflex 的注入必须跳过。",
+    "- F005 [结论；已验证] 合成消息指的是 source.kind 为 plugin 前缀的 user-role 消息，官方插件必须跳过。",
+    "- F006 [结论；已验证] source.kind 不是 user 或 tool 时也跳过。",
+    "</openviking-context>"
+  ].join("\n");
+  const log = [{ type: "user/message", seq: 13, data: { id: "m13", role: "user", source: { kind: "plugin:openviking-memory" }, content: [{ type: "text", text: block }] } }];
+  const ctx = new ContextKnowledge({ units: contextUnitsFromLog(log) });
+  const out = ctx.classify({
+    id: "F005q", nativeId: "F005", scopeUri: "viking://user/admin/memories/topics/test-project/",
+    sourceUri: "viking://user/admin/memories/topics/test-project/state.md", docRevision: "r1",
+    statement: "合成消息指的是 source.kind 为 plugin 前缀的 user-role 消息，官方插件必须跳过。",
+    evidenceLevel: "conclusion", entities: ["合成消息"]
+  });
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});

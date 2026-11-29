@@ -1015,3 +1015,16 @@
 `test/integration/fact-api-live.test.mjs` 读取 `FACT_API_BASE_URL`（默认 1940），让同一组只读契约测试既能验证旧 registry，也能验证 1941 新 registry。1941 跑 5/5：health 鉴权只读、fresh/scope/identity、generation pin 与错误 generation 拒绝、无 key 401、sibling project 排除。
 
 这仍只是契约测试，不是 100 任务收益或生产接入；1941 仍为隔离服务，生产 `retrieval.factApi.enabled=false`。
+
+
+## D-076：多事实上下文的冲突判定与官方 recall 去重（2026-11-29）
+
+**问题**：官方 Auto Recall 把多个事实写在同一 user/message（seq=13）。`ContextKnowledge.classify` 的冲突判定原来比较同键值集合的字符串是否完全相等；只要上下文里同一键还出现别的值，即使包含候选事实的同一值，也会误判 `conflicted`。真机测试中候选 F005 与官方块中的 F005 文本相同，却被判 `conflicted`，Reflex 仍然注入，造成重复。
+
+**决策**：冲突只在「同键值集合不相交」时成立：`!fv.some(v => uv.includes(v))`。数值冲突分支保持不变。这样多事实块包含同值时不再冲突；同键不同值（timeout 900 vs 600）仍是 `conflicted`。
+
+**验证**：
+- `test/unit/awareness.test.mjs` 12/12，新增“多事实官方 recall 块不与其包含的事实冲突”。
+- 真机 stub 共存：session `session-9bc90258-1825-4668-a6bd-440591d7b7b4`，官方 recall seq=13，Reflex step2 将 F343274549d 判 `fully_known` 并 `fully_known_context` 拒绝，无 Reflex 注入；官方 5 次 capture 不含 seq=13 或 Reflex 块。证据 `docs/evidence/G13-official-reflex-awareness.txt`。
+
+**限制**：stub 服务端、单会话、mock LLM；只证明“官方已提供同一事实时不重复注入”这一条路径，不证明所有官方 recall 形态或生产 OpenViking 下无重复。生产 `context.awareness.enabled=false`，该行为需显式开启。

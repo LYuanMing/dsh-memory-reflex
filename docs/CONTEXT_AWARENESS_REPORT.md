@@ -45,11 +45,24 @@ eval/context-states.mjs 构造 8 个独立场景（合成控制，不是人审�
 
 计数：8 个场景 8 个符合预期。S3 的改写 “v1.4 固件通过 COM15 串口烧录” 与事实 “固件 v1.4 需要串口 COM15” 共享版本与实体，但版本号被 extractNumbers 的字母边界排除，原实现只把它判为 partially_known。修复采用窄守卫：只有 **同版本 + 共享实体 + 词面分数 ≥0.55** 才把语义等价视为 same assertion；它不是通用语义蕴含，也不使用 embedding 或模型判定。跨语言、无版本/无共享实体的改写仍不做保证。
 
-结果：eval/results/context-states-v1.json，SHA256 1915D5C428F34BA0462ACD9BC931FD256898763FD1C2447AEDB91EC849DB01B9。
+结果：eval/results/context-states-v1.json，SHA256 85854C9D5A56B3B371FCB6667F484847211F82B0CD32B9A552B034426B9E4E2E。
+
+## 2.1 官方 Auto Recall 去重（真机 stub 共存，2026-11-29）
+
+目的：验证「官方已提供的知识不重复注入」。本地 `probe/ov-stub.mjs` 同时服务官方 0.5.42（autoRecall=true）与 Reflex（active + context awareness=true），两者读同一 topic 事实。
+
+- 会话 `session-9bc90258-1825-4668-a6bd-440591d7b7b4`，prompt「合成消息指的是什么？」。
+- 官方 recall 在 seq=13 写入 `plugin:openviking-memory` 块，其中包含 F005「合成消息指的是 source.kind 为 plugin 前缀的 user-role 消息…」。
+- Reflex step1 `no_candidates`；step2 召回 F343274549d（native F005，内容相同），ContextKnowledge 判 `fully_known`，选择器以 `fully_known_context` 拒绝，**无 Reflex 注入**；step3 无 need。
+- 官方 5 次 capture 只提交真实 prompt、两次 assistant tool call、两次 tool result；不含 seq=13 的官方 recall 块，也不含任何 `<memory-reflex>` 块（`capturedSynthetic=false`）。
+
+这个真机案例暴露并修复了一个冲突判定 bug：多事实官方块中同一键出现多个值时，旧逻辑把「值集合不完全相等」当成冲突；现在只有值集合不相交才判 `conflicted`（D-076）。
+
+证据：`docs/evidence/G13-official-reflex-awareness.txt`；stub 请求记录 `D:/OpenVikingData/_work/ov-stub-awareness/requests.jsonl`（本地临时）。
 
 ## 3. 单元测试覆盖
 
-test/unit/awareness.test.mjs 共 11 条：完全已知、冲突、版本过时、条件缺失、replace 可见性未知、压缩摘要可见性未知、embedding-only 不得宣告已知、弱提及部分已知、引述问句证据不足、无候选未知、同版本+共享实体的改写（窄守卫）。
+test/unit/awareness.test.mjs 共 12 条：完全已知、冲突、版本过时、条件缺失、replace 可见性未知、压缩摘要可见性未知、embedding-only 不得宣告已知、弱提及部分已知、引述问句证据不足、无候选未知、同版本+共享实体的改写（窄守卫）、多事实官方 recall 块不与其包含的事实冲突。
 其中 replace/compaction 的可见性使用 surfaceOp 与 sourceKind 判定，不假设历史消息仍然可见。
 
 ## 4. 运行时接入
@@ -67,7 +80,7 @@ app 集成测试 “a fact already asserted in the visible context is not inject
 
 - 不是语义蕴含系统：同义改写、跨语言、否定/条件/例外仍依赖规则与数值/键检查；S3 只覆盖“同版本+共享实体+词面接近”的窄情况。
 - embedding 只用于候选发现，相似度高不会自动判 known；这是设计约束。
-- 官方 Auto Recall 仅在 source.kind 层面识别；真实插件与 Reflex 同上下文的重叠还需联合 Shadow 验证。
+- 官方 Auto Recall 的联合验证目前只覆盖 stub + 单会话 + “候选事实与官方块同值”这一条路径；生产 OpenViking 的多种 recall 形态、不同格式与跨语言仍未知。
 - 只做了合成八态控制；没有真实任务的人审标签，不能报告“已知知识抑制率”的生产值。
 - 未实现多轮上下文增量（每步重建），成本随 session.log 增长；尚未做长会话性能测试。
 

@@ -202,7 +202,7 @@ export class ContextKnowledge {
       const sharedKeys = [...fpairs.keys()].filter((k) => upairs.has(k));
       const unitNumbers = new Set(extractNumbers(u.text));
       const sharedNumbers = [...fnumbers].filter((n) => unitNumbers.has(n));
-      const conflict = sharedKeys.some((k) => [...fpairs.get(k)].join("|") !== [...upairs.get(k)].join("|")) || (sharedKeys.length > 0 && fnumbers.size > 0 && unitNumbers.size > 0 && sharedNumbers.length === 0);
+      const conflict = sharedKeys.some((k) => { const fv = [...fpairs.get(k)]; const uv = [...upairs.get(k)]; return !fv.some((v) => uv.includes(v)); }) || (sharedKeys.length > 0 && fnumbers.size > 0 && unitNumbers.size > 0 && sharedNumbers.length === 0);
       const uversion = versionOf(u.text);
       const sameVersion = Boolean(fversion && uversion && compareVersion(fversion, uversion) === 0);
       const versionOlder = fversion && uversion ? compareVersion(uversion, fversion) < 0 : false;

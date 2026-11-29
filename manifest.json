@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e51975b536c2f8a99fb172cc40b594bea8bd9b0959935e3bce51198d5167f3e9",
-      "bytes": 115475
+      "sha256": "c0bb4a4d2637bc74551363294789d03488ba717c8b338063bf27ca42329d84c2",
+      "bytes": 116960
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "799dbf607041ff21d30f29a1fcc7fb8fc661aa11be70f72b74c55f26c90f529b",
-      "bytes": 7567
+      "sha256": "0ab1e757ac4a5f3db0bfbe6bbc977a31661e859db0ca5ebd1d6c0201fc57cc79",
+      "bytes": 8622
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
@@ -124,8 +124,8 @@
     },
     "contextAwareness": {
       "path": "docs/CONTEXT_AWARENESS_REPORT.md",
-      "sha256": "818356586a0ce74b7897c5ac6397e18f07a5a2cbddbded24a0b7a1e1432ffff2",
-      "bytes": 4802
+      "sha256": "68fbe525b758034a37010b5343ee38574c00d4b3431e769daffa8ea47cca6c34",
+      "bytes": 6317
     },
     "memoryGain": {
       "path": "docs/MEMORY_GAIN_EVALUATION.md",
@@ -179,19 +179,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129aa.txt",
-        "live": "docs/evidence/tests-full-20261129aa.txt",
-        "standard": "docs/evidence/tests-full-20261129ab.txt",
+        "full": "docs/evidence/tests-full-20261129ad.txt",
+        "live": "docs/evidence/tests-full-20261129ad.txt",
+        "standard": "docs/evidence/tests-full-20261129ac.txt",
         "count": {
-          "tests": 309,
-          "pass": 309,
+          "tests": 310,
+          "pass": 310,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 309,
-          "livePass": 309,
+          "liveTests": 310,
+          "livePass": 310,
           "standard": {
-            "tests": 309,
-            "pass": 300,
+            "tests": 310,
+            "pass": 301,
             "skipped": 9
           }
         }
@@ -1769,11 +1769,24 @@
         "module": "core/context/awareness.mjs",
         "eval": "eval/context-states.mjs",
         "result": "eval/results/context-states-v1.json",
-        "resultSha256": "1915d5c428f34ba0462acd9bc931fd256898763fd1c2447aedb91ec849db01b9",
+        "resultSha256": "85854c9d5a56b3b371fcb6667f484847211f82b0cd32b9a552b034426b9e4e2e",
         "states": 8,
         "passed": 8,
         "guard": "same version + shared entity + lexical >= 0.55",
         "limitations": "synthetic cases only; not general semantic entailment or cross-language; production config default off"
+      },
+      "officialRecallDedup": {
+        "status": "live-stub-single-path",
+        "session": "session-9bc90258-1825-4668-a6bd-440591d7b7b4",
+        "officialRecallSeq": 13,
+        "reflexInjection": false,
+        "reflexDecision": "fully_known_context",
+        "officialCapturePosts": 5,
+        "capturedSynthetic": false,
+        "evidence": "docs/evidence/G13-official-reflex-awareness.txt",
+        "evidenceSha256": "9e5a2ee6f0c5e0d2f80c3b93b70b3a6e9bcd82993fc46cd2d8f454851913dfd0",
+        "fix": "D-076 conflict only when value sets are disjoint",
+        "limitations": "stub server, single session, mock LLM; production awareness default off"
       }
     },
     "capabilities": [
@@ -1917,6 +1930,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T09:42:37.941Z",
+  "updatedAt": "2026-11-29T09:52:44.344Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

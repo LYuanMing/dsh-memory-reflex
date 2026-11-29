@@ -19,7 +19,7 @@
 | A–F/G/H 臂 | E reflex：17/100 任务、18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59 | `arms-retrieval-top5.json` |
 | 真实工作负载回放 | 24 会话：29 need / 1 注入 / 52 tokens；重复 rule+question 35→8 | `workload-replay-v9.json` |
 | Fact API 双路召回 | Topic-only 3 次弃权；Topic+Fact API Shadow 注入 `F54971e3e0d`（234 tokens） | `G11-*.jsonl` |
-| Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 1915D5C4…） |
+| Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 85854C9D…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
 | Shadow | 版本切分后窗口 0/14 天；最新代码真实桌面会话继续记录 | `shadow-window.json` |
 
@@ -48,10 +48,21 @@
 | 依赖顺序 | openviking → recall_proxy / memory_worker；停止反向 | 同上 |
 | 进程存活 | 3 个服务的父链已断开仍健康，说明独立于 DSH | 同上 |
 | PID 复用防护 | stop 路径新增名称+命令行匹配；未匹配写 `stop.pid_reuse_ignored` | 本轮修改 |
+| 单实例锁 | start/stop/restart/start-all/stop-all 用 state 排他锁；并发 A/B 区间不重叠，死 PID 锁可回收 | `SERVICE-LOCK-20261129.txt` |
 | 持久化 | 未安装任务、supervisor 未运行；Windows Service 不可行 | 同上 |
 | 多项目 Scope | 6/6 单测；真机解析 2 scope、176/62 facts、越界 0 | `multi-project-scope.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
 
-**未证明**：DSH Job Object、并发 single-instance、开机自启、跨项目授权语义。
+**未证明**：DSH Job Object、开机自启、跨项目授权语义；单实例锁只覆盖同一 StateDir，不是内核 mutex。
+
+### 4.2 官方 Auto Recall 与 Reflex 去重（stub 真机）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 同事实不重复 | 官方 recall seq=13 已含 F005；Reflex step2 判 `fully_known` 并以 `fully_known_context` 拒绝，无 Reflex 注入 | `G13-official-reflex-awareness.txt` |
+| 官方捕获 | 5 次 capture 只含真实 prompt/tool call/tool result，不含 recall 块或 Reflex 块 | 同上 |
+| 冲突判定修复 | 多事实块中同键多值不再误判 `conflicted`，只有值集合不相交才冲突 | D-076；awareness 12/12 |
+
+**边界**：stub 服务端、单会话、mock LLM；只覆盖“官方已提供同一 F005”这一条路径，不证明所有 recall 形态。生产 `context.awareness.enabled=false`，需显式开启。
 
 ### 4.1 官方链路恢复（capture / commit / MCP）
 
@@ -70,7 +81,7 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 308 tests：标准 299 pass + 9 skipped；含 live 308/308 | `tests-full-20261129u/v.txt` |
+| 单元/集成/live | 309 tests：标准 300 pass + 9 skipped；含 live 309/309 | `tests-full-20261129ab/aa.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 版本切分后 0 天；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
@@ -88,13 +99,14 @@
 | Fact API 双路召回 | 是 | 是 | 隔离 Shadow | 否 |
 | 统一 Registry/Fact API | 是（memory_ops） | 是 | 隔离 | 否（live 未切） |
 | Memory Evolution | 是 | 是 | Shadow | 否 |
-| 服务生命周期 | 是 | 部分 | 真机状态 | 否 |
+| 服务生命周期 | 是 | 是（锁并发测试） | 真机状态 | 否 |
+| 上下文八态/官方去重 | 是 | 是 | 合成 8/8 + stub 真机单路径 | 否 |
 | 多项目 Scope | 是 | 是 | 单探针 | 否 |
 | 生产 Active | — | — | — | 否 |
 
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“308 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+2. 不得用“309 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。

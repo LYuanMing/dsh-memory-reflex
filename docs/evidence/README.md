@@ -515,7 +515,7 @@
 
 - 问题：S3「v1.4 固件通过 COM15 串口烧录」与事实「固件 v1.4 需要串口 COM15」共享版本和实体，但版本号被 `extractNumbers` 的字母边界排除，原实现只判 partially_known。
 - 修复：`ContextKnowledge.classify` 增加窄守卫——同版本 + 共享实体 + 词面分数 ≥0.55 才视为同一断言；不使用 embedding 或模型判定。
-- 结果：`eval/context-states.mjs` 8/8 合成场景通过；`eval/results/context-states-v1.json` SHA256 `1915D5C428F34BA0462ACD9BC931FD256898763FD1C2447AEDB91EC849DB01B9`。
+- 结果：`eval/context-states.mjs` 8/8 合成场景通过；`eval/results/context-states-v1.json` SHA256 `85854C9D5A56B3B371FCB6667F484847211F82B0CD32B9A552B034426B9E4E2E`。
 - 测试：`test/unit/awareness.test.mjs` 11/11；全量标准 309 / 300 pass / 9 skipped（`tests-full-20261129y.txt`），live 309/309（`tests-full-20261129z.txt`）。
 - 限制：只覆盖“同版本+共享实体+词面接近”的窄改写，不是通用语义蕴含；跨语言、复杂否定、无版本实体仍不保证。合成控制不是人审。
 
@@ -535,3 +535,13 @@
 - 结果 5/5：health 鉴权只读、search fresh/scope/identity、generation pin 与错误 generation 拒绝、无 key 401、sibling project 排除。
 - 证据：`FACT-API-1941-LIVE.txt`。
 - 限制：契约测试，不是收益评测；1941 仍隔离，生产 Fact API 关闭。
+
+
+## 50. 官方 recall 与 Reflex 去重（2026-11-29）
+
+- 本地 stub 同时服务官方 0.5.42（autoRecall=true）与 Reflex（active + context awareness=true）。
+- 会话 `session-9bc90258-1825-4668-a6bd-440591d7b7b4`：官方 recall seq=13 含 F005；Reflex step2 将同内容候选判 `fully_known`，以 `fully_known_context` 拒绝，无 Reflex 注入。
+- 官方 5 次 capture 不含 recall 块或 Reflex 块；stub `capturedSynthetic=false`。
+- 同时修复多事实块冲突误判：只有同键值集合不相交才 `conflicted`（D-076，awareness 12/12）。
+- 证据：`G13-official-reflex-awareness.txt`。
+- 限制：stub、单会话、mock LLM；只覆盖“官方已提供同一事实”一条路径；生产 awareness 默认关闭。
