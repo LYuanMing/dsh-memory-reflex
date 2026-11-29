@@ -60,16 +60,46 @@
 
 结果文件 `eval/results/multi-project-scope.json`（SHA256 见 manifest）。探针只做检索与事实解析，不调用选择器、不注入、不写账本。
 
+### 5.1 8 项目矩阵（2026-11-29）
+
+8 个项目目录都是生产 topics 下真实存在的项目；每个项目以 single 模式各跑一次真实 `find`（top5、只读），再跑一次跨项目问题。
+
+| 项目 | topics | facts | outOfScope | errors |
+|---|---:|---:|---:|---:|
+| 6tisch-battery-free | 4 | 125 | 0 | 0 |
+| 6tisch-parallel-join | 5 | 55 | 0 | 0 |
+| a-share | 4 | 94 | 0 | 0 |
+| openviking | 5 | 243 | 0 | 0 |
+| software-projects | 2 | 11 | 0 | 0 |
+| sparklink-dev | 2 | 15 | 0 | 0 |
+| sparklink-eval | 5 | 34 | 0 | 0 |
+| tooling | 4 | 67 | 0 | 0 |
+
+跨项目问题「对比 6tisch-parallel-join 与 6tisch-battery-free 的项目记忆架构和历史」解析为 session 6tisch-battery-free + task-basis 6tisch-parallel-join 两个 scope，分别 125 / 62 条事实，越界 0，errors 0。
+
+负例（同一探针）：
+
+| 用例 | 结果 |
+|---|---|
+| 问题写 openviking-2，白名单只有 openviking | 只解析 session scope，未把前缀当同项目 |
+| 问题写 openviking2 | 同样不匹配 |
+| 显式 scopeProject=not-allowlisted | 仅 session scope，denied not_allowlisted |
+| 白名单条目指向另一个 space | 配置校验拒绝 |
+| 项目名 .. | 配置校验拒绝 |
+
+结果文件 `eval/results/multi-project-matrix.json`，SHA256 `626858f03691bc3f466acf44cd6e5fc55871a250222df1811e430817b81f674b`。这只证明 scope 解析与只读检索边界，不证明用户授权语义；生产默认仍是 single。
+
 ## 6. 测试
 
 - `test/unit/scope-policy.test.mjs` 6/6：单项目默认；multi-project 必须授权；无依据词拒绝；未白名单不扩展；显式 scope 只认白名单；URI 形状。
 - `test/integration/app.test.mjs` 新增 1 条：两个 scope 各检索一次、Effective 列表正确、beta 事实进入候选、审计含 `effective_scopes`。
-- 全量标准：308 tests / 299 pass / 9 skipped / 0 fail（2026-11-29T09:12Z 更新）。
+- `test/unit/scope-policy.test.mjs` 8/8（新增 ASCII 边界与 8 条白名单上限）。
+- 全量标准：316 tests / 307 pass / 9 skipped / 0 fail（2026-11-29 更新）。
 
 ## 7. 限制
 
 1. 任务依据是**规则启发式**，不是语义授权；它只能证明“任务文本提出了跨项目问题”，不能证明用户有权访问另一个项目。服务端 ACL 仍是最终边界。
-2. 探针是一个问题、两个项目；没有测试未知项目、命名冲突、项目重名、跨 space、中文项目名、压缩后 scope 丢失等边界。
+2. 8 项目矩阵覆盖了真实项目、sibling 前缀、未知项目、跨 space 与路径穿越；仍未测试中文项目名、项目重名、压缩后 scope 丢失，也未在 Shadow 中统计跨项目问题发生率与延迟。
 3. 多 scope 每个 need 可能触发多次 Topic 检索；目前只受 `maxCrossProjectScopes` 与 HTTP 预算约束，没有单独的多项目延迟预算。
 4. Fact API 多 scope 只是逐 scope 调用；没有做跨 scope 去重（不同项目的同义事实仍是两条）。
 5. 生产默认仍 `single`，Active 未放行。

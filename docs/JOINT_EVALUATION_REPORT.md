@@ -51,7 +51,7 @@
 | PID 复用防护 | stop 路径新增名称+命令行匹配；未匹配写 `stop.pid_reuse_ignored` | 本轮修改 |
 | 单实例锁 | start/stop/restart/start-all/stop-all 用 state 排他锁；并发 A/B 区间不重叠，死 PID 锁可回收 | `SERVICE-LOCK-20261129.txt` |
 | 持久化 | 未安装任务、supervisor 未运行；Windows Service 不可行 | 同上 |
-| 多项目 Scope | 6/6 单测；真机解析 2 scope、176/62 facts、越界 0 | `multi-project-scope.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
+| 多项目 Scope | 8/8 单测；8 个真实项目各一次只读 find（11–243 facts/项目，越界 0）；跨项目问题解析 2 scope、125/62 facts；sibling/未知/跨 space/穿越均拒绝 | `multi-project-matrix.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
 
 **未证明**：DSH Job Object、开机自启、跨项目授权语义；单实例锁只覆盖同一 StateDir，不是内核 mutex。
 
@@ -82,7 +82,7 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 314 tests：标准 305 pass + 9 skipped；含 live 314/314 | `tests-full-20261129ae/af.txt` |
+| 单元/集成/live | 316 tests：标准 307 pass + 9 skipped；含 live 316/316 | `tests-full-20261129ag/ah.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 版本切分后 0.14 天；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
@@ -108,6 +108,6 @@
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“314 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+2. 不得用“316 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。

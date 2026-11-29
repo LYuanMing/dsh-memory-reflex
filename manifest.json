@@ -59,8 +59,8 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "fe00cce159cee3bb4f294b21dc457821a3c6a8954ca10f83c281f30ccd56c7ef",
-      "bytes": 34536
+      "sha256": "651a01e44fae9eafe649783f47fe536dee6f90f0a845eb0ce513f779f78918de",
+      "bytes": 34929
     },
     "implementation": {
       "path": "docs/implementation-report.md",
@@ -94,8 +94,8 @@
     },
     "multiProjectScope": {
       "path": "docs/MULTI_PROJECT_SCOPE_REPORT.md",
-      "sha256": "1c2166bd7e2dc69978751d3aee592c93cbcb28e6cdc77d3e9469e755cb2c197f",
-      "bytes": 5193
+      "sha256": "f0c7923f78e0a07b76312c1bfffceb10efdca9cb5328defd6bd984f63411639f",
+      "bytes": 6803
     },
     "memoryEvolution": {
       "path": "docs/MEMORY_EVOLUTION_REPORT.md",
@@ -104,13 +104,13 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "e4007e88ccc2c6997bab7c4117da626f18015849b162447cb084c342bb542a52",
-      "bytes": 8958
+      "sha256": "b3d8c2d3d72e9f77bffb432fc95c3f2e1a0d24a12390aa4f8840868ef63ee15a",
+      "bytes": 9078
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "3b4e39721ce457d8851d69230ff1601da0bea022010a858746730d71b0975e3c",
-      "bytes": 4452
+      "sha256": "97dab59792171122761a6122f62d57e4255088735b13f521fd6465f09d195098",
+      "bytes": 4545
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -179,19 +179,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129af.txt",
-        "live": "docs/evidence/tests-full-20261129af.txt",
-        "standard": "docs/evidence/tests-full-20261129ae.txt",
+        "full": "docs/evidence/tests-full-20261129ah.txt",
+        "live": "docs/evidence/tests-full-20261129ah.txt",
+        "standard": "docs/evidence/tests-full-20261129ag.txt",
         "count": {
-          "tests": 314,
-          "pass": 314,
+          "tests": 316,
+          "pass": 316,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 314,
-          "livePass": 314,
+          "liveTests": 316,
+          "livePass": 316,
           "standard": {
-            "tests": 314,
-            "pass": 305,
+            "tests": 316,
+            "pass": 307,
             "skipped": 9
           }
         }
@@ -1668,7 +1668,40 @@
         },
         "outOfScope": 0,
         "realInjection": false,
-        "report": "docs/MULTI_PROJECT_SCOPE_REPORT.md"
+        "report": "docs/MULTI_PROJECT_SCOPE_REPORT.md",
+        "matrix": {
+          "probe": "eval/run-multi-project-matrix.mjs",
+          "result": "eval/results/multi-project-matrix.json",
+          "resultSha256": "626858f03691bc3f466acf44cd6e5fc55871a250222df1811e430817b81f674b",
+          "projects": 8,
+          "singleFacts": {
+            "6tisch-battery-free": 125,
+            "6tisch-parallel-join": 55,
+            "a-share": 94,
+            "openviking": 243,
+            "software-projects": 11,
+            "sparklink-dev": 15,
+            "sparklink-eval": 34,
+            "tooling": 67
+          },
+          "multiQuestionScopes": [
+            {
+              "project": "6tisch-battery-free",
+              "facts": 125
+            },
+            {
+              "project": "6tisch-parallel-join",
+              "facts": 62
+            }
+          ],
+          "negatives": [
+            "sibling-prefix",
+            "longer-name",
+            "unknown-explicit",
+            "cross-space",
+            "traversal"
+          ]
+        }
       },
       "unifiedRegistry": {
         "status": "rebuilt-isolated-validated-not-published",
@@ -1959,6 +1992,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T10:14:11.066Z",
+  "updatedAt": "2026-11-29T10:20:29.004Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

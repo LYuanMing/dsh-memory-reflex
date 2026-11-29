@@ -53,3 +53,22 @@ test("scopeParts only accepts a project topic directory", () => {
   assert.equal(scopeParts("viking://user/admin/memories/topics/alpha"), null);
   assert.equal(scopeParts("viking://user/admin/memories/topics/alpha/file.md"), null);
 });
+
+test("project names match on ASCII boundaries, not prefixes", () => {
+  const config = base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: ["beta"] } });
+  for (const question of ["beta2 项目的历史是什么？", "beta-2 项目的历史是什么？", "betamax 项目的历史是什么？"]) {
+    const plan = resolveEffectiveScopes({ config, need: { question } });
+    assert.deepEqual(plan.scopes.map((s) => s.project), ["alpha"], question);
+    assert.equal(plan.denied.length, 0, question);
+  }
+});
+
+test("the allowlist accepts eight entries and rejects nine", () => {
+  const eight = Array.from({ length: 8 }, (_, i) => "p" + (i + 1));
+  const ok = base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: eight } });
+  assert.equal(configuredScopes(ok).length, 9, "base project plus eight allowlisted entries");
+  assert.throws(
+    () => base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: [...eight, "p9"] } }),
+    /at most 8/
+  );
+});

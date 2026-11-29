@@ -70,8 +70,9 @@
 - `docs/UNIFIED_FACT_REGISTRY_REPORT.md`、`docs/FACT_API_INTEGRATION_REPORT.md`
 - `docs/SERVICE_LIFECYCLE_REPORT.md`、`docs/MULTI_PROJECT_SCOPE_REPORT.md`、`docs/MEMORY_EVOLUTION_REPORT.md`
 - `manifest.json`（哈希、测试计数、acceptance.evidence）
-- `docs/evidence/tests-full-20261129ae.txt`（标准 314 / 305 pass + 9 skipped）
-- `docs/evidence/tests-full-20261129af.txt`（live 314/314）
+- `docs/evidence/tests-full-20261129ag.txt`（标准 316 / 307 pass + 9 skipped）
+- `docs/evidence/tests-full-20261129ah.txt`（live 316/316）
+- `eval/results/multi-project-matrix.json`（8 个真实项目只读矩阵；D-070 边界）
 - `docs/evidence/G14-tool-triggered-positive.txt`（工具失败 focus 修复：Write-Error → COM15，隔离真机注入 F006；D-077）
 
 ## 7. 变更纪律

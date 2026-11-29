@@ -1,0 +1,254 @@
+{
+  "generatedAt": "2026-11-29T10:17:37.050Z",
+  "projects": [
+    "6tisch-battery-free",
+    "6tisch-parallel-join",
+    "a-share",
+    "openviking",
+    "software-projects",
+    "sparklink-dev",
+    "sparklink-eval",
+    "tooling"
+  ],
+  "single": [
+    {
+      "project": "6tisch-battery-free",
+      "scopeUri": "viking://user/admin/memories/topics/6tisch-battery-free/",
+      "route": "B",
+      "topics": 4,
+      "documents": 4,
+      "facts": 125,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "nativeId": "F027",
+          "statement": "目标方向校正（用户 m08392，2026-10-14）：BS21E 项目的目标不是走 SLE 协议栈（连接/Notification/低时延拉取）发数据，而是像操作 nrf52840 寄存器那样直接控制射频核——自由控制收发时间点、自定义"
+        },
+        {
+          "nativeId": "F006",
+          "statement": "链路修复后实测：fwd_route_fail +0、fwd_route_ok +13/15s、root 串口 25s 收 12 个 uinject 帧、[parse] exit=0 过闸。"
+        }
+      ]
+    },
+    {
+      "project": "6tisch-parallel-join",
+      "scopeUri": "viking://user/admin/memories/topics/6tisch-parallel-join/",
+      "route": "B",
+      "topics": 5,
+      "documents": 5,
+      "facts": 55,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "nativeId": "F047",
+          "statement": "全连通重画产物：新图目录 `research_plan/figures/section_III_fm/`（PNG/PDF/EPS，180×144 mm、PDF 仅 DejaVuSans 子集，含 `fig02_values.csv`、`fi"
+        },
+        {
+          "nativeId": "F048",
+          "statement": "两稿改动范围：C/D 全文、表 III、表 IV、图注、§III.E 首段、[B2]/[B3]/[B4]/[N1]/[N2]/[F2]/[F3] 证据锚点、[D5] 人口值表，以及附录过时值 98.8/294.6/414.9/450.2 →"
+        }
+      ]
+    },
+    {
+      "project": "a-share",
+      "scopeUri": "viking://user/admin/memories/topics/a-share/",
+      "route": "B",
+      "topics": 4,
+      "documents": 4,
+      "facts": 94,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "nativeId": "F002",
+          "statement": "最强实证是「排除优于选股」：9 条「0 成/不参与」命中 9/9，正向推荐仅 2/3 兑现。"
+        },
+        {
+          "nativeId": "F001",
+          "statement": "9/22–9/30 窗口 39 条预测、可验证准确率 83.3%，但 26 条集中在 9/28–9/29 两天，不可外推。"
+        }
+      ]
+    },
+    {
+      "project": "openviking",
+      "scopeUri": "viking://user/admin/memories/topics/openviking/",
+      "route": "B",
+      "topics": 5,
+      "documents": 5,
+      "facts": 243,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "nativeId": "F036",
+          "statement": "用户规定剩余两项生产验证：验证 A 在 Windows DSH Desktop 新建会话询问已有长期记忆的真实技术问题（例：目前 OpenViking 自定义话题记忆架构有哪些已知限制？），检查 `recallExcludeUris` 已重"
+        },
+        {
+          "nativeId": "F067",
+          "statement": "卸载 dsh-mnemon：`cordis.patch.yml` 删除 25–204 行整个 mnemon 块（yaml 校验 0 条残留）；`package.json` 移除 `dsh-mnemon`，`pnpm install --of"
+        }
+      ]
+    },
+    {
+      "project": "software-projects",
+      "scopeUri": "viking://user/admin/memories/topics/software-projects/",
+      "route": "B",
+      "topics": 2,
+      "documents": 2,
+      "facts": 11,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "nativeId": "F054",
+          "statement": "用户 2026-11-12 提供海思官方文档线索，要求据此实现 PHY 上限吞吐量测试并从中发现未记录的射频操作：`https://docs.hisilicon.com/projects/fbb_ws63/master/samples/co"
+        },
+        {
+          "nativeId": "F055",
+          "statement": "2026-11-09 用户要求把「关键文档/文件/脚本的目录登记」与「每次开始执行前必须通过 `/chatgpt-web-consult` 咨询 `https://chatgpt.com/c/6af13cda-66d4-83e9-8951-"
+        }
+      ]
+    },
+    {
+      "project": "sparklink-dev",
+      "scopeUri": "viking://user/admin/memories/topics/sparklink-dev/",
+      "route": "B",
+      "topics": 2,
+      "documents": 2,
+      "facts": 15,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "nativeId": "F014",
+          "statement": "记忆库镜像写入 `viking://resources/projects/SparkLink-Dev/`，28 篇语义处理中（剩 5 篇，预计 5–7 分钟）。"
+        },
+        {
+          "nativeId": "F013",
+          "statement": "手册 26 篇章节划分：01 总览与边界（PDU 契约、上下文图）；02 硬件与地址（RAM 时间线、ROM/GLE）；03 A–B 发射路径（契约/输入 + 审计/实验）；04 接收路径（描述符、rearm、见证序列）；05 窗口与调度；"
+        }
+      ]
+    },
+    {
+      "project": "sparklink-eval",
+      "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+      "route": "B",
+      "topics": 5,
+      "documents": 5,
+      "facts": 34,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "nativeId": "F001",
+          "statement": "用户要求用 decompress 回看前面 session 记录，判断前面做的实验和离线逆向是否有值得写进参考文档的内容。"
+        },
+        {
+          "nativeId": "F010",
+          "statement": "四道门禁全绿（check_docs PASS、610 地址 CHECK PASS、gate_value PASS）。"
+        }
+      ]
+    },
+    {
+      "project": "tooling",
+      "scopeUri": "viking://user/admin/memories/topics/tooling/",
+      "route": "B",
+      "topics": 4,
+      "documents": 4,
+      "facts": 67,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "nativeId": "F013",
+          "statement": "需目视确认时让用户贴图，或用 `get_content` 读 DOM 文本做等价验证。"
+        },
+        {
+          "nativeId": "F011",
+          "statement": "用脚本文件跑外部命令要注意执行策略，必要时 `-ExecutionPolicy Bypass`。"
+        }
+      ]
+    }
+  ],
+  "multi": {
+    "question": "对比 6tisch-parallel-join 与 6tisch-battery-free 的项目记忆架构和历史",
+    "resolved": {
+      "scopes": [
+        {
+          "project": "6tisch-battery-free",
+          "scopeUri": "viking://user/admin/memories/topics/6tisch-battery-free/",
+          "source": "session",
+          "basis": "default"
+        },
+        {
+          "project": "6tisch-parallel-join",
+          "scopeUri": "viking://user/admin/memories/topics/6tisch-parallel-join/",
+          "source": "cross-project",
+          "basis": "task-basis"
+        }
+      ],
+      "denied": [],
+      "multiProject": true
+    },
+    "scopes": [
+      {
+        "project": "6tisch-battery-free",
+        "basis": "default",
+        "topics": 4,
+        "facts": 125,
+        "outOfScope": 0,
+        "errors": []
+      },
+      {
+        "project": "6tisch-parallel-join",
+        "basis": "task-basis",
+        "topics": 4,
+        "facts": 62,
+        "outOfScope": 0,
+        "errors": []
+      }
+    ]
+  },
+  "negatives": {
+    "sibling-prefix-not-expanded": {
+      "scopes": [
+        {
+          "project": "openviking",
+          "basis": "default"
+        }
+      ],
+      "denied": []
+    },
+    "longer-name-not-prefix-match": {
+      "scopes": [
+        {
+          "project": "openviking",
+          "basis": "default"
+        }
+      ],
+      "denied": []
+    },
+    "unknown-explicit-project-denied": {
+      "scopes": [
+        {
+          "project": "openviking",
+          "basis": "default"
+        }
+      ],
+      "denied": [
+        {
+          "project": "not-allowlisted",
+          "reason": "not_allowlisted"
+        }
+      ]
+    },
+    "cross-space-allowlist-rejected": {
+      "error": "scope.projects entry must stay in the session space and match its project"
+    },
+    "traversal-project-rejected": {
+      "error": "scope.projects entries must be project names or {project, scopeUri}"
+    }
+  }
+}
