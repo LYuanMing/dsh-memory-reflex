@@ -149,6 +149,17 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 
 **仍未证明**：这只是隔离环境单例候选补回；Fact API 不是生产服务、未切换 1939 live registry，也没有 100 任务收益、延迟分布或 Task Success。Generation 门禁只证明不混用，不证明多 Generation 热切换。Topic-only 路径完整保留，生产 Active 仍 blocked。
 
+## 2026-11-29 m14964 Reflex→Memory Ops 只读反馈（隔离验证）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 反馈事件 | reflex-feedback-v1：cited/applied/verified/corrected/contradicted/ignored/unknown；含事实身份/版本/条件、任务/决策/Need、注入 seq/租金；policy 只读 | core/feedback/handoff.mjs、core/config/schema.mjs、test/unit/feedback-handoff.test.mjs 5/5；D-081 |
+| 运行时接线 | 只在真实注入落盘后写 unknown；assistant/tool 输出写 cited/applied；超龄写 ignored；冲突写 contradicted；handoff 默认关闭 | core/runtime/app.mjs、test/integration/app.test.mjs |
+| 只读审计 | memory_ops/feedback_audit.py 校验 schema/identity/policy/session；输出 by_signal/by_session/by_fact/review_queue；固定 registry_mutation=false、deletion_recommendations=[]、citation_count_is_not_correctness=true | memory_ops/feedback_audit.py、memory_ops/tests/test_feedback_audit.py 5/5 |
+| 真机机制 | session session-c2ef5643-...：注入 seq=14 / 295 tokens / native F024；反馈 unknown→cited；审计 events=2、invalid=0、review_queue=0 | docs/evidence/FEEDBACK-HANDOFF-20261129.txt、G15 文件 |
+
+**仍未证明**：mock LLM、单 prompt、单会话；不是 Task Success。自动信号只有 unknown/cited/applied/ignored/contradicted，verified/corrected 无可靠自动来源；handoff 默认关闭，生产 Active 仍 blocked。
+
 ## 2026-11-29 m14964 多项目 Scope 与统一 Registry（隔离验证）
 
 | 项 | 结果 | 证据 |

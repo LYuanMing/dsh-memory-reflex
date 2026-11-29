@@ -29,6 +29,8 @@ import { conflictsWithInjected, isInvestigativeTask, novelEntities, resultSignat
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
+import { FeedbackHandoff } from "../feedback/handoff.mjs";
+import { sha256 } from "../util/hash.mjs";
 import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
 import { recoverSurfaceInjections } from "../state/recover.mjs";
 import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, mergeContextUnits } from "../context/awareness.mjs";
@@ -130,6 +132,14 @@ export class MemoryReflexApp {
     });
     this.recall = deps.recall ?? new RecallScheduler({ config: this.config, router: this.router, logger: (k, f) => this.loggers.decisions.write(k, f) });
     this.feedback = deps.feedbackRecorder ?? new FeedbackRecorder({ logger: (k, f) => this.loggers.feedback.write(k, f), maxAgeSteps: this.config.feedback.maxAgeSteps });
+    // Memory Ops receives append-only observations, never write authority.
+    this.handoff = deps.feedbackHandoff ?? (this.config.feedback.handoff?.enabled
+      ? new FeedbackHandoff({
+        dir: this.config.feedback.handoff.dir,
+        mode: this.mode,
+        codeVersion: process.env.REFLEX_CODE_VERSION ?? null
+      })
+      : null);
     this.persistence = deps.persistence ?? (this.config.persistence.enabled ? new SessionPersistence({ dir: this.config.persistence.dir, ttlSec: this.config.persistence.ttlSec, maxFacts: this.config.limits.maxFactsTracked }) : null);
     // Context awareness is computed from the visible session surface, never from
     // the injected ledger alone. Embeddings are optional and only guide
@@ -152,6 +162,19 @@ export class MemoryReflexApp {
     this.shadowGraphs = new Map();
     this.disposed = new Set();
     this.contextWindowSeen = false;
+  }
+  handoffObservation(text, { kind = "unknown", tool = null, outcome = null, step = null } = {}) {
+    const body = String(text ?? "");
+    return {
+      kind, tool, outcome, step,
+      observedChars: body.length,
+      observedTextSha256: sha256(body),
+      observedExcerpt: this.config.feedback.handoff?.includeObservedText ? body.slice(0, 160) : null
+    };
+  }
+  emitFeedbackRows(state, rows, observation) {
+    if (!this.handoff || !rows?.length) return 0;
+    try { return this.handoff.recordVerdicts({ state, rows, observation }); } catch (error) { this.recordFailure(error); return 0; }
   }
   recordFailure(error) {
     this.loggers.failures.write("failure", { error: String(error?.stack ?? error?.message ?? error) });
@@ -933,7 +956,8 @@ export class MemoryReflexApp {
     };
     const view = this.view(state, this.mode);
     this.refreshDecisionFrame(state, stimulus, view);
-    this.feedback.observe({ state, text: "", toolArgs: args, step: state.step, outcome: "tool_start" });
+    const toolStartRows = this.feedback.observe({ state, text: "", toolArgs: args, step: state.step, outcome: "tool_start" });
+    this.emitFeedbackRows(state, toolStartRows, this.handoffObservation(args, { kind: "tool_start", tool: exec.name, outcome: "tool_start", step: state.step }));
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       this.logAdmission(need, stimulus, state);
       this.scheduleRecall({ state, need, mode: this.mode, reason: "predictive_prefetch" });
@@ -989,10 +1013,19 @@ export class MemoryReflexApp {
     };
     const view = this.view(state, this.mode);
     this.refreshDecisionFrame(state, stimulus, view);
-    this.feedback.observe({
+    const toolResultRows = this.feedback.observe({
       state, text, toolArgs: args,
       step: state.step, outcome: isError ? "tool_error" : "tool_ok"
     });
+    this.emitFeedbackRows(state, toolResultRows, this.handoffObservation(text, { kind: "tool_result", tool: exec.name, outcome: isError ? "tool_error" : "tool_ok", step: state.step }));
+    if (this.handoff && conflicts.length) {
+      try {
+        this.handoff.recordContradictions({
+          state, conflicts,
+          observation: this.handoffObservation(text, { kind: "tool_result", tool: exec.name, outcome: "contradicted", step: state.step })
+        });
+      } catch (error) { this.recordFailure(error); }
+    }
     this.loggers.decisions.write("tool_result_observed", {
       sessionId: state.sessionId, tool: exec.name ?? null, isError, empty: stimulus.empty,
       repeated, newEntities, conflicts: conflicts.map((c) => ({ factId: c.factId, reason: c.reason })),
@@ -1029,6 +1062,9 @@ export class MemoryReflexApp {
     const state = this.store.get(agent?.id ?? "unknown");
     if (!state || state.disabled) return;
     const finalized = this.feedback.finalizeStale({ state, step: state.step });
+    if (this.handoff && finalized.length) {
+      try { this.handoff.recordIgnored({ state, rows: finalized }); } catch (error) { this.recordFailure(error); }
+    }
     for (const need of state.needs.values()) {
       if (need.status !== "partially_satisfied") continue;
       const recs = [...state.injections.values()].filter((r) => r.needId === need.id);
@@ -1066,6 +1102,9 @@ export class MemoryReflexApp {
             committed.seq = event.seq;
             committed.memoryId = injectionMemoryId(message.id, committed.facts);
             state.injections.set(committed.memoryId, committed);
+            if (this.handoff) {
+              try { this.handoff.recordInjection({ state, record: committed, need: state.needs.get(committed.needId) ?? null }); } catch (error) { this.recordFailure(error); }
+            }
           }
           state.injectedSeqs.set(message.id, event.seq);
           trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
@@ -1078,11 +1117,13 @@ export class MemoryReflexApp {
     if (event?.type === "assistant/message") {
       const inner = event.data?.message ?? event.data ?? {};
       this.recordProviderUsage(state, event);
-      this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "assistant" });
+      const assistantRows = this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "assistant" });
+      this.emitFeedbackRows(state, assistantRows, this.handoffObservation(contentText(inner), { kind: "assistant_message", outcome: "assistant", step: event.data?.step ?? state.step }));
     }
     if (event?.type === "tool/message") {
       const inner = event.data?.message ?? event.data ?? {};
-      this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "tool" });
+      const toolMessageRows = this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "tool" });
+      this.emitFeedbackRows(state, toolMessageRows, this.handoffObservation(contentText(inner), { kind: "tool_message", outcome: "tool", step: event.data?.step ?? state.step }));
     }
     if (event?.surfaceOp && typeof event.surfaceOp === "object" && event.surfaceOp.op === "replace") {
       const { startSeq, endSeq } = event.surfaceOp;

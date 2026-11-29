@@ -204,7 +204,15 @@ export const DEFAULT_CONFIG = Object.freeze({
   },
   feedback: {
     enabled: true,
-    maxAgeSteps: 2
+    maxAgeSteps: 2,
+    // Read-only audit handoff to Memory Ops. The plugin only appends its own
+    // observations; Memory Ops may read them for audit/proposals but must not
+    // treat them as write authority or as proof that a fact is correct.
+    handoff: {
+      enabled: false,
+      dir: "state/feedback",
+      includeObservedText: false
+    }
   },
   isolation: {
     strict: true,
@@ -332,6 +340,15 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isFinite(cfg.feedback.maxAgeSteps) || cfg.feedback.maxAgeSteps < 1 || cfg.feedback.maxAgeSteps > 10) {
     throw new ConfigError("feedback.maxAgeSteps must be within [1, 10]", { value: cfg.feedback.maxAgeSteps });
+  }
+  if (typeof cfg.feedback.handoff.enabled !== "boolean") {
+    throw new ConfigError("feedback.handoff.enabled must be boolean", {});
+  }
+  if (cfg.feedback.handoff.enabled && (typeof cfg.feedback.handoff.dir !== "string" || !cfg.feedback.handoff.dir.trim())) {
+    throw new ConfigError("feedback.handoff.dir is required when enabled", {});
+  }
+  if (typeof cfg.feedback.handoff.includeObservedText !== "boolean") {
+    throw new ConfigError("feedback.handoff.includeObservedText must be boolean", {});
   }
   if (!["inferred", "strict"].includes(cfg.select.coverageMode)) {
     throw new ConfigError("select.coverageMode must be inferred or strict", { value: cfg.select.coverageMode });

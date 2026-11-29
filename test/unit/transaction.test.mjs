@@ -12,6 +12,25 @@ test("prepared -> submitted -> persisted", () => {
   assert.equal(p.seq, 7);
 });
 
+test("prepared transactions keep the fact identity consumers need", () => {
+  const t = new InjectionTransactions({ pendingTtlSteps: 2 });
+  const txn = t.prepare({
+    sessionId: "s", need: { id: "n1" }, tokens: 10, step: 1, turn: 1, text: "x", messageId: "m1",
+    facts: [{
+      id: "Fabc123", nativeId: "F001", factUid: "uid-1", statement: "必须释放 COM15。",
+      evidenceLevel: "verified", evidenceStatus: "verified", assertionType: "assertion",
+      sourceUri: "viking://user/admin/memories/topics/test-project/a.md",
+      scopeUri: "viking://user/admin/memories/topics/test-project/", revision: "rev-1",
+      docRevision: "doc-1", apiGeneration: "g1", entities: ["COM15"], conditions: ["v1.4"], exceptions: []
+    }]
+  });
+  assert.equal(txn.facts[0].nativeId, "F001");
+  assert.equal(txn.facts[0].revision, "rev-1");
+  assert.equal(txn.facts[0].factUid, "uid-1");
+  assert.deepEqual(txn.facts[0].entities, ["COM15"]);
+  assert.deepEqual(txn.facts[0].conditions, ["v1.4"]);
+});
+
 test("expire returns only unpersisted transactions past ttl", () => {
   const t = new InjectionTransactions({ pendingTtlSteps: 2 });
   t.prepare({ sessionId: "s", need: { id: "n1" }, facts: [], tokens: 10, step: 1, turn: 1, text: "a", messageId: "m1" });

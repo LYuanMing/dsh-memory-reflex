@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { MemoryReflexApp } from "../../core/runtime/app.mjs";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
@@ -781,4 +781,40 @@ test("multi-project recall reads the session scope and an allowlisted task-basis
   const rows = readFileSync(join(app.config.audit.dir, "decisions.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
   const scopes = rows.find((r) => r.kind === "effective_scopes");
   assert.ok(scopes && scopes.scopes.length === 2);
+});
+
+test("feedback handoff records a persisted injection and a citation without write authority", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "reflex-handoff-"));
+  const app = makeApp({ feedback: { handoff: { enabled: true, dir } } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 2);
+  const injection = d.messages[1];
+  assert.equal(app.ledger.records.length, 0, "handoff must not be recorded before persistence");
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "user/message", seq: 9, surfaceOp: "append",
+    data: { id: injection.id, role: "user", source: injection.source }
+  });
+  const file = join(dir, "reflex-feedback.jsonl");
+  let events = readFileSync(file, "utf8").trim().split("\n").map((line) => JSON.parse(line));
+  assert.equal(events.length, 1);
+  assert.equal(events[0].signal, "unknown");
+  assert.equal(events[0].basis, "injected_persisted");
+  assert.equal(events[0].observation.injection_seq, 9);
+  assert.ok(events[0].observation.rent_tokens > 0);
+  assert.equal(events[0].policy.read_only, true);
+  assert.equal(events[0].policy.may_delete_facts, false);
+  assert.equal(events[0].policy.may_promote_to_authority, false);
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "assistant/message", data: {
+      step: 2,
+      message: { id: "a-1", role: "assistant", content: [{ type: "text", text: "根据 F001，烧录要使用 COM15。" }] }
+    }
+  });
+  events = readFileSync(file, "utf8").trim().split("\n").map((line) => JSON.parse(line));
+  const cited = events.find((event) => event.signal === "cited");
+  assert.ok(cited, "a direct fact identity in the assistant text is a citation");
+  assert.equal(cited.basis, "output_mentions_fact_identity");
+  assert.equal(cited.fact.local_fact_id, "F001");
 });

@@ -81,7 +81,7 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 
 - 实测两个隔离 Registry 的 generation：1940 = `2026-11-29T07:52:49.206412Z`，1941 = `2026-11-29T08:49:16.648694Z`；均 validated/read-only。
 - 探针从 1940 取 1 条事实放入候选，再将 generation 切到 1941：`applyFactApiGeneration` 清空旧 facts/candidates/graph（removed=1, remaining=0），写入 `fact_api_generation_changed`；同 generation 第二次调用 `changed=false`，新事实保留。
-- 证据：`docs/evidence/FACT-API-GENERATION-20261129.json`（SHA256 `6ff7edd5…`）。测试：`test/unit/fact-api.test.mjs`、`test/integration/fact-api-app.test.mjs`、`test/unit/graph.test.mjs`、`test/unit/persistence.test.mjs`；全量 318 tests，标准 309 pass + 9 skipped，含 live 318/318。
+- 证据：`docs/evidence/FACT-API-GENERATION-20261129.json`（SHA256 `6ff7edd5…`）。测试：`test/unit/fact-api.test.mjs`、`test/integration/fact-api-app.test.mjs`、`test/unit/graph.test.mjs`、`test/unit/persistence.test.mjs`；D-079 当时全量 318 tests；D-081 后全量 326 tests，标准 317 pass + 9 skipped，含 OpenViking live 321 pass + 5 skipped。
 - 边界：用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 返回同一 fact id；已持久化注入不可撤回。
 
 ## 6. 限制

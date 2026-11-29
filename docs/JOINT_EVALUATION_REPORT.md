@@ -24,6 +24,7 @@
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
 | Shadow | 2026-11-29 重启后第三窗口 0.00/14 天（18 次 shadow pre-step，1 个 session，code 4ecc01b）；11:08:53–11:12:08 服务未就绪热身期排除。旧窗口 0.14 天（9572a2f）与 0.21 天（含重启前延伸）只作历史，不计入 | `shadow-window.json`、`REBOOT-RECOVERY-20261129.txt` |
 | 工具触发正向召回 | 修复 focus 后 active 注入 F006（seq=25、157 estimated tokens、ledger 1）；修复前 `Write-Error` 误当主体而弃权 | `G14-tool-triggered-positive.txt`；D-077 |
+| Reflex→Memory Ops 只读反馈 | 注入 seq=14 / 295 tokens 后先写 unknown，模型提到 native F024 后写 cited；审计 2 事件 / 0 无效 / review_queue 0，registry_mutation=false | `FEEDBACK-HANDOFF-20261129.txt`、G15 文件；D-081 |
 
 **未证明**：注入必要性、Task Success、真实用户收益、跨模型泛化。0.4146 和 1.00 都是“与机器/assistant 标签一致”或“精确率”，不是语义正确率。
 
@@ -39,6 +40,7 @@
 | 重复 local ID | 7 Topic / 40 ID / 80 次；全部 execution-protected，0 proposal-ready | Phase 5.11 报告 |
 | CAS 隔离 | 16 场景 / 608 checks / 0 failed；22 故障注入 20 PASS / 2 INFO / 0 FAIL | Phase 5.11 报告 |
 | 生产写 | 0（Topic 正文未改，Executor 0，Canary 未执行） | Phase 5.11 报告 |
+| Reflex 只读反馈 | 2 事件（unknown/cited）、invalid 0、review_queue 0；handoff 默认关闭 | `FEEDBACK-HANDOFF-20261129.txt`；D-081 |
 
 **未证明**：24h 窗口（进行中）、提案正确率、纠正误改率、Canary 回滚、Generation 一致性。
 
@@ -85,7 +87,7 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 318 tests：标准 309 pass + 9 skipped；含 live 318/318 | `tests-full-20261129as/at.txt` |
+| 单元/集成/live | 326 tests：标准 317 pass + 9 skipped；含 live 321 pass + 5 skipped / 0 fail | `tests-full-20261129au/av.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 重启后新窗口 0.00 天；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
@@ -102,7 +104,7 @@
 | 注入事务/持久化/压缩恢复 | 是 | 是 | 真机 | 否 |
 | Fact API 双路召回 | 是 | 是 | 隔离 Shadow | 否 |
 | 统一 Registry/Fact API | 是（memory_ops） | 是 | 隔离；Generation 失效已探针 | 否（live 未切） |
-| Memory Evolution | 是 | 是 | Shadow；Reflex 消费 Fact API generation | 否 |
+| Memory Evolution | 是 | 是 | Shadow；Reflex 消费 Fact API generation + 只读反馈 | 否 |
 | 服务生命周期 | 是 | 是（锁并发测试） | 真机状态 + 整机重启手动冷启动 | 否 |
 | 上下文八态/官方去重 | 是 | 是 | 合成 8/8 + stub 真机单路径 | 否 |
 | 多项目 Scope | 是 | 是 | 单探针 | 否 |
@@ -111,6 +113,6 @@
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“318 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+2. 不得用“326 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。

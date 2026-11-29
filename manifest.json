@@ -54,13 +54,13 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "cd69f0fa814fd0d8554af97527ae14d96f110e1f8da2953f196cb9c326cf419a",
-      "bytes": 125192
+      "sha256": "390bed735c04b48c8fde68d7cb55f8887a57b0c6ebf1564f71acf3b11762a0a7",
+      "bytes": 129026
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "651a01e44fae9eafe649783f47fe536dee6f90f0a845eb0ce513f779f78918de",
-      "bytes": 34929
+      "sha256": "cb14d2bb8aad8f7f503772eb4f5b8818998be2fbbeb04919e50bfa8afb69609c",
+      "bytes": 36339
     },
     "implementation": {
       "path": "docs/implementation-report.md",
@@ -79,8 +79,8 @@
     },
     "factApiIntegration": {
       "path": "docs/FACT_API_INTEGRATION_REPORT.md",
-      "sha256": "719d39afeda68fcf36d8a5e7751c708484b52a691d25ac80bc7af26c21fbca43",
-      "bytes": 10484
+      "sha256": "cebb042ae3ced11c071abd2b2af76ab8f30dfa5cb4e30a2542422e603ae1552f",
+      "bytes": 10548
     },
     "unifiedRegistry": {
       "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
@@ -99,18 +99,18 @@
     },
     "memoryEvolution": {
       "path": "docs/MEMORY_EVOLUTION_REPORT.md",
-      "sha256": "b301458eee15f5b58b377582bdef68aee6c02d93c0718d1ac3bda4fc3af264a1",
-      "bytes": 5845
+      "sha256": "6cfb1a9baf5566e0547f2e50cf2dfc6d833b1665b0bee5040261f897da66baeb",
+      "bytes": 7248
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "65a9166b3b03d03ceb12cd44f632bd781e3bdedbddb80640d25e0b569afd367f",
-      "bytes": 10433
+      "sha256": "2885c49cc1b05427be084dc550207bd905980036618e6339aa1c48233d45ea0e",
+      "bytes": 10869
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "29abe29f468abd71c7d12c4c084550fe85be3c7100bfa85c15508d7c5c7c0341",
-      "bytes": 5374
+      "sha256": "7332843d1dda1614a382d6fd2842f6dc90b5eed8cd6541ca5ad7301c7c3b0bc4",
+      "bytes": 6023
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -131,6 +131,11 @@
       "path": "docs/MEMORY_GAIN_EVALUATION.md",
       "sha256": "94913ed663a0a03f843f77b50dd78059d4a52b4bf25f47d8f6aaf58c3206ef0a",
       "bytes": 3769
+    },
+    "feedbackHandoff": {
+      "path": "docs/evidence/FEEDBACK-HANDOFF-20261129.txt",
+      "sha256": "6cc9a618b9eb2ecf658e7260b716e2ca8db6648bd61f30361955b0eb7f2afeca",
+      "bytes": 3630
     }
   },
   "acceptance": {
@@ -179,19 +184,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129at.txt",
-        "live": "docs/evidence/tests-full-20261129at.txt",
-        "standard": "docs/evidence/tests-full-20261129as.txt",
+        "full": "docs/evidence/tests-full-20261129av.txt",
+        "live": "docs/evidence/tests-full-20261129av.txt",
+        "standard": "docs/evidence/tests-full-20261129au.txt",
         "count": {
-          "tests": 318,
-          "pass": 318,
+          "tests": 326,
+          "pass": 326,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 318,
-          "livePass": 318,
+          "liveTests": 326,
+          "livePass": 326,
           "standard": {
-            "tests": 318,
-            "pass": 309,
+            "tests": 326,
+            "pass": 317,
             "skipped": 9
           }
         }
@@ -2014,6 +2019,45 @@
         "evidenceSha256": "52bd5ce6e64083efb6c989e4e2f0a0c55bab9630b4c4d673a89177da74336670",
         "evidenceBytes": 4476,
         "limits": "manual cold start only; no scheduled task/Windows Service/supervisor autostart; one reboot; no forced DSH kill/logoff variants"
+      },
+      "feedbackHandoff": {
+        "status": "live-mechanism",
+        "schema": "reflex-feedback-v1",
+        "session": "session-c2ef5643-43ad-46b2-81fb-0509fc9f78eb",
+        "injection": {
+          "seq": 14,
+          "estimatedTokens": 295,
+          "localFactId": "F671a0b1af3",
+          "nativeFactId": "F024"
+        },
+        "events": {
+          "total": 2,
+          "signals": {
+            "unknown": 1,
+            "cited": 1
+          },
+          "invalid": 0,
+          "reviewQueue": 0
+        },
+        "audit": {
+          "command": "venv/Scripts/python.exe -m memory_ops.feedback_audit --inbox D:/OpenVikingData/_work/reflex-feedback-live --out ... --check",
+          "registryMutation": false,
+          "deletionRecommendations": [],
+          "citationCountIsNotCorrectness": true,
+          "ignoredIsNotProofOfUnused": true
+        },
+        "evidence": {
+          "report": "docs/evidence/FEEDBACK-HANDOFF-20261129.txt",
+          "handoff": "docs/evidence/G15-feedback-handoff.jsonl",
+          "audit": "docs/evidence/G15-feedback-audit.json",
+          "ledger": "docs/evidence/G15-feedback-ledger.jsonl",
+          "decisions": "docs/evidence/G15-feedback-decisions.jsonl"
+        },
+        "limitations": [
+          "mock LLM, one prompt, one session; not Task Success",
+          "verified/corrected have no reliable automatic source",
+          "handoff disabled by default; production Active remains blocked"
+        ]
       }
     },
     "capabilities": [
@@ -2157,6 +2201,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T11:17:37.155Z",
+  "updatedAt": "2026-11-29T11:45:14.394Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

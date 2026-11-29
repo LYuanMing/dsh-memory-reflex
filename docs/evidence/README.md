@@ -582,3 +582,13 @@
 - 官方 capture 传输恢复：recall_proxy 请求日志 19:12 起多次 `POST /api/v1/sessions/dsh-session-3a934d98-.../messages` 200，read_only=true；未强制 commit。
 - 证据：`REBOOT-RECOVERY-20261129.txt`（SHA256 52bd5ce6e64083efb6c989e4e2f0a0c55bab9630b4c4d673a89177da74336670）；D-080。
 - 限制：手动冷启动，不是开机自启；只重启一次；未测强制杀 DSH、注销/关机；Worker 新窗口仅秒级数据；Shadow 18 次决策均为 agent 自身负载。
+
+## 55. Reflex→Memory Ops 只读反馈 handoff（2026-11-29）
+
+- 插件写 reflex-feedback-v1 JSONL：注入落盘后 unknown/injected_persisted；模型输出提到事实身份后 cited/output_mentions_fact_identity；工具参数提到实体→applied；超龄无观察→ignored；观察冲突→contradicted。policy 固定 read_only=true、may_delete_facts=false、may_promote_to_authority=false。
+- 真机（mock LLM + 真实 OpenViking 0.5.3）：session session-c2ef5643-43ad-46b2-81fb-0509fc9f78eb，注入 seq=14 / 295 tokens / 本地 F671a0b1af3 / native F024；反馈文件 2 条：unknown/injected_persisted、cited/output_mentions_fact_identity（confidence 0.9）。
+- memory_ops.feedback_audit：ok=true、events=2、invalid=0、cited=1/unknown=1、review_queue=0；报告固定 registry_mutation=false、deletion_recommendations=[]、citation_count_is_not_correctness=true、ignored_is_not_proof_of_unused=true。
+- 修复两个真实缺陷：注入事务丢 nativeId，导致 F024 无法对上本地 id（只产生 unknown）；feedback mock 未实现 SSE 导致 DSH 只记录 llm/retry、没有 assistant/message。
+- 证据：FEEDBACK-HANDOFF-20261129.txt、G15-feedback-handoff.jsonl（SHA256 8B30B6B3…）、G15-feedback-audit.json（A853FFCE…）、G15-feedback-ledger.jsonl（3E687D5A…）、G15-feedback-decisions.jsonl（1E2A07EE…）；D-081。
+- 限制：自动信号只有 unknown/cited/applied/ignored/contradicted；verified/corrected 无可靠自动来源；mock LLM、单 prompt、单会话；不是 Task Success；handoff 默认关闭，生产 Active 仍 blocked。
+- 测试：326 tests（标准 317 pass + 9 skipped；OpenViking live 321 pass + 5 skipped，0 fail）；`tests-full-20261129au.txt`、`av.txt`。

@@ -23,13 +23,13 @@
 | DSH | 0.2.2-rc.3（`D:/DSHarness/resources/app.asar`） |
 | Cordis | 4.1.0 |
 | Node | v26.13.0 |
-| OpenViking server | 0.5.3，127.0.0.1:1934，PID 10800 |
-| Recall proxy | 5.9.1，127.0.0.1:1939，listener PID 12704，read_only=true |
-| Memory worker | `production_shadow_worker.py`，daemon PID 6492，state `_work/p59-shadow` |
+| OpenViking server | 0.5.3，127.0.0.1:1934，PID 11800（重启后手动 start-all） |
+| Recall proxy | 5.9.1，127.0.0.1:1939，PID 22304，read_only=true |
+| Memory worker | `production_shadow_worker.py`，daemon PID 17824（父 6840），state `_work/p59-shadow` |
 | 官方插件 | `@openviking/dsh-memory-plugin@0.5.42`（未被修改） |
 | Reflex 插件 | 本仓库 `index.mjs`；生产桌面仅 `mode: shadow` |
-| Fact API（旧） | 隔离实例 127.0.0.1:1940（registry 9,566/338）；PID 12392；供 live 契约测试 |
-| Fact API（新） | 隔离实例 127.0.0.1:1941（registry 10,144/367，generated_at `2026-11-29T08:49:16.648694Z`）；服务 PID 19160；只读，key 仅本地 |
+| Fact API（旧） | 隔离实例 127.0.0.1:1940（registry 9,566/338）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止 |
+| Fact API（新） | 隔离实例 127.0.0.1:1941（registry 10,144/367，generated_at `2026-11-29T08:49:16.648694Z`）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止；只读，key 仅本地 |
 
 ## 3. 隔离实验资产
 
@@ -50,6 +50,7 @@
 - Topic Markdown 正文零修改；Registry 只读派生。
 - Memory Ops 生产 CAS = observe；Admin Strict / Executor / Canary 未启用。
 - Reflex 生产桌面 = shadow；无真实注入账本，不自动转 Active。
+- Reflex→Memory Ops 反馈 handoff 默认关闭（`feedback.handoff.enabled=false`）；本轮只在隔离 headless 探针开启，写本地 JSONL，不调用 Memory Ops 写 API。
 - 无 Windows Service、无计划任务；生产 supervisor 未运行。隔离探针中的 supervisor 已停止。
 - 未创建生产 API key；未把 Fact API 接入生产。
 
@@ -75,6 +76,8 @@
 - `eval/results/multi-project-matrix.json`（8 个真实项目只读矩阵；D-070 边界）
 - `docs/evidence/G14-tool-triggered-positive.txt`（工具失败 focus 修复：Write-Error → COM15，隔离真机注入 F006；D-077）
 - `docs/evidence/JOB-OBJECT-20261129.txt`（ov-services.ps1 的 Start-Process 路径在 graceful headless DSH 退出后存活；D-078）
+- `docs/evidence/FEEDBACK-HANDOFF-20261129.txt`、`G15-feedback-*.jsonl/json`（Reflex→Memory Ops 只读反馈；D-081）
+- `docs/evidence/tests-full-20261129au.txt`（标准 326 tests / 317 pass + 9 skipped）与 `tests-full-20261129av.txt`（含 OpenViking 与临时 Fact API live：326/326）
 
 ## 7. 变更纪律
 

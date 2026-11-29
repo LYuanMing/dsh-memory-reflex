@@ -1,6 +1,6 @@
 # Memory Evolution 报告（m14964 / M 工作流）
 
-**状态**：Implemented in memory_ops / Shadow-only / 24h observation in progress / Production writes disabled / Reflex consumes Fact API generation invalidation
+**状态**：Implemented in memory_ops / Shadow-only / 24h observation in progress / Production writes disabled / Reflex consumes Fact API generation invalidation / Reflex readonly feedback handoff live
 **日期**：2026-11-29
 **范围**：Session Commit → memory_diff → Registry → 变化检测 → 提案 → 审计。Reflex 不持有生产写凭据，只读反馈。
 
@@ -57,6 +57,12 @@ Validator / CAS observe / Canary (全部未启用或仅隔离)
 
 这次 diff 是 0 变更，因此只证明**递送与处理闭环**，不证明提案质量；只追踪 1 个 commit，没有故障注入。
 
+### 3.2 Reflex→Memory Ops 只读反馈（2026-11-29）
+
+Reflex 在真实注入落盘后写 `reflex-feedback-v1` 事件，信号为 cited/applied/verified/corrected/contradicted/ignored/unknown；事件含事实身份、版本、条件、任务/决策/Need、注入 seq 与估算租金，policy 固定只读（不得删除、不得升权威、不得改检索策略）。`memory_ops/feedback_audit.py` 只读消费 inbox，输出审计摘要与复核队列，明确 `citation_count_is_not_correctness=true`、`ignored_is_not_proof_of_unused=true`、`deletion_recommendations=[]`。
+
+真机（mock LLM + 真实 OpenViking 0.5.3）：session `session-c2ef5643-43ad-46b2-81fb-0509fc9f78eb`，注入 seq=14 / 295 tokens / native F024，反馈先 unknown/injected_persisted，再 cited/output_mentions_fact_identity；审计 ok=true、events=2、invalid=0。证据 `docs/evidence/FEEDBACK-HANDOFF-20261129.txt` 与 G15 文件。限制：mock LLM、单 prompt，不是 Task Success；verified/corrected 无自动来源；handoff 默认关闭。
+
 ## 4. 能力分级
 
 | 能力 | 状态 | 证据 |
@@ -67,6 +73,7 @@ Validator / CAS observe / Canary (全部未启用或仅隔离)
 | 变化检测与 Proposal | Implemented / shadow | raw 3,533 / valid 3,447 / valid_rate 0.9757 |
 | 提案审计与证据校验 | Implemented / tested | Phase 5.11 报告、CAS 608 checks |
 | Reflex 消费新 Registry Generation | Implemented / tested（隔离双 Registry） | `FACT-API-GENERATION-20261129.json`；D-079 |
+| Reflex→Memory Ops 只读反馈 | Implemented / live-mechanism | `FEEDBACK-HANDOFF-20261129.txt`、G15 文件；D-081 |
 | 自动整合 / 自动纠正写回 | Designed / not authorized | 生产写 0，Admin Strict 关闭 |
 | Canary / 回滚执行 | Prepared only | ready_to_execute=false，未执行 |
 | 24h 连续观察 | In progress | 2026-11-29T07:43Z 起，窗口未结束 |
@@ -79,11 +86,11 @@ Validator / CAS observe / Canary (全部未启用或仅隔离)
 4. 提案质量只统计 valid/stale，没有人工判断“整合是否正确”“纠正是否误改”。
 5. 没有执行生产 Canary、回滚、Admin Strict；没有修改生产 Topic 正文。
 6. 计数与快照高度依赖时间点；live 与新 Registry 已不同步，必须按 Generation 消费。
-7. Reflex 已消费 Fact API Registry Generation：generation 变化时清空旧 Fact API 候选并写审计；但尚未在真实桌面 Shadow 中触发在线 generation 切换。Fact API 只读反馈的完整双向事件仍未接线。
+7. Reflex 已消费 Fact API Registry Generation：generation 变化时清空旧 Fact API 候选并写审计；但尚未在真实桌面 Shadow 中触发在线 generation 切换。Reflex→Memory Ops 只读反馈已接线并在真机产生 cited 事件，但自动路径只有 unknown/cited/applied/ignored/contradicted；verified/corrected 无可靠自动来源，且 handoff 默认关闭。
 
 ## 6. 下一步
 
 1. 等 24h 窗口结束后重跑审计，冻结新的 Worker 报告与 manifest。
 2. 用隔离环境对 20–30 条真实提案做人审，统计误整合/误纠正率。
-3. 已接通 Fact API Registry Generation 失效（D-079）；剩余：让真实桌面 Shadow 在线观察一次 Memory Ops 发布新 Registry，并补 fact superseded / 只读反馈事件。
+3. 已接通 Fact API Registry Generation 失效（D-079）与只读反馈 handoff（D-081）；剩余：让真实桌面 Shadow 在线观察一次 Memory Ops 发布新 Registry，并在授权后把反馈审计接入人工演进提案。
 4. 经用户授权后再评估 Canary；不得跳过 Proposal Validator 与证据校验。

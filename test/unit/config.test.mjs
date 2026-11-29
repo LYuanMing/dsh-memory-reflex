@@ -47,3 +47,10 @@ test("multiAgent.childMode is validated", () => {
 test("scope parts disagreeing with uri fail", () => {
   assert.throws(() => normalizeConfig({ scope: { scopeUri: "viking://user/admin/memories/topics/a/", project: "b" } }), /disagrees/);
 });
+
+test("feedback handoff is opt-in and requires a directory when enabled", () => {
+  assert.equal(normalizeConfig({ scope: { project: "x" } }).feedback.handoff.enabled, false);
+  assert.doesNotThrow(() => normalizeConfig({ scope: { project: "x" }, feedback: { handoff: { enabled: true, dir: "state/feedback" } } }));
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, feedback: { handoff: { enabled: true, dir: "" } } }), /handoff.dir/);
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, feedback: { handoff: { includeObservedText: "yes" } } }), /includeObservedText/);
+});

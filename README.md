@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖与三任务 pilot，三任务准确率仅 0.40，默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：2026-11-29 第二次重启后的窗口从 `9572a2f` 的 `2026-11-29T06:08:45Z` 重新计时，当前 0 天；旧的混合版本窗口仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。m13860 检索归因诊断（41 条正例：topic 18/41，23 条 topic miss，6 条精确选择 miss）确认主损失在 topic 级而非 Embedding/权重，见 [检索归因报告](docs/retrieval-attribution-report.md)。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖与三任务 pilot，三任务准确率仅 0.40，默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：整机重启后的第三窗口从服务健康时刻 `2026-11-29T11:12:08Z` 重新计时（codeVersion `4ecc01b`），当前 0 天；旧窗口（9572a2f 0.14 天、更早混合版本 0.18/0.21 天）仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。m13860 检索归因诊断（41 条正例：topic 18/41，23 条 topic miss，6 条精确选择 miss）确认主损失在 topic 级而非 Embedding/权重，见 [检索归因报告](docs/retrieval-attribution-report.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
 ### m14964 Fact API 双路召回（实验，生产默认关闭）
 
@@ -10,6 +10,13 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 - 隔离 Fact API（127.0.0.1:1940，9566 facts / 338 topics，只读）契约测试 4/4。同一问题「recallMaxTokens 最多可以设多少？」：Topic-only 三次弃权且期望事实不在 64 候选；Topic+Fact API 把 `F54971e3e0d` 带回并在 Shadow step2 决定注入（234 tokens，无真实注入/账本）。
 - Generation 失效（D-079）：每个 API 事实带 `apiGeneration`；served generation 变化时清空旧 Fact API 候选（facts/candidates/graph）再合并新 generation，写 `fact_api_generation_changed`；同 generation 幂等，state snapshot 持久化。1940→1941 隔离探针清空 1 条旧事实、保留 1 条新事实，证据 `docs/evidence/FACT-API-GENERATION-20261129.json`。
 - 报告：[FACT_API_INTEGRATION_REPORT](docs/FACT_API_INTEGRATION_REPORT.md)。这是隔离环境验证，不是生产 Fact API，也不证明 100 任务收益或 Task Success。
+
+### Reflex→Memory Ops 只读反馈（实验，生产默认关闭）
+
+- 真实注入落盘后写 `reflex-feedback-v1` JSONL；信号 cited/applied/verified/corrected/contradicted/ignored/unknown，含事实身份/版本/条件、任务/决策/Need、注入 seq 与估算租金。
+- policy 固定 `read_only=true`、`may_delete_facts=false`、`may_promote_to_authority=false`、`may_change_retrieval_policy=false`；`memory_ops/feedback_audit.py` 只读消费，报告 `citation_count_is_not_correctness=true`、`ignored_is_not_proof_of_unused=true`、`deletion_recommendations=[]`。
+- 真机（mock LLM + 真实 OpenViking）：注入 native F024 / seq=14 / 295 tokens，反馈先 unknown/injected_persisted、后 cited/output_mentions_fact_identity；审计 events=2、invalid=0、review_queue=0。证据 [FEEDBACK-HANDOFF-20261129](docs/evidence/FEEDBACK-HANDOFF-20261129.txt)；D-081。
+- 限制：自动信号只有 unknown/cited/applied/ignored/contradicted；verified/corrected 无可靠自动来源；mock LLM、单 prompt；不是 Task Success；handoff 默认关闭。
 
 ### m14558 事实级检索与上下文感知（实验）
 
@@ -114,7 +121,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 
 ```bash
 node --test test/                 # 309 pass + 9 live-only skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 node --test test/   # 318 tests（含 live）
+OPENVIKING_LIVE=1 node --test test/   # 326 tests；Fact API 未启动时 321 pass + 5 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys.json node --test test/   # 326/326（需临时启动隔离 1940）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 

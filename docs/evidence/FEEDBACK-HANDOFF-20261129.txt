@@ -1,0 +1,81 @@
+# Reflex -> Memory Ops feedback handoff (2026-11-29)
+
+## Scope
+
+Read-only feedback handoff from dsh-memory-reflex to memory_ops. The plugin emits
+facts it injected, and the signals later observed. It never writes OpenViking
+topics, never asks Memory Ops to delete or promote a fact, and never treats a
+citation count as correctness.
+
+This run exercised the real DSH event path (agent/pre-step, session/event
+user/message persistence, assistant/message) against the real local OpenViking
+0.5.3 service on 127.0.0.1:1934, with a mock LLM. It is a mechanism test, not a
+task-success evaluation.
+
+## Live run
+
+- Session: session-c2ef5643-43ad-46b2-81fb-0509fc9f78eb
+- Prompt: "必须按 topics 记忆类型职责边界处理，具体是什么？"
+- Mode: active, project openviking, route find, maxTopics 5
+- Injection: seq 14, 295 estimated tokens, messageId
+  reflex-485ce60e-1281-416a-97e3-10ab11764a9e
+- Fact: local F671a0b1af3, native F024, source
+  viking://user/admin/memories/topics/openviking/memory-type-ownership.md
+- Mock output: "按 F024 处理。"
+
+## Handoff events
+
+Two events were written to reflex-feedback.jsonl:
+
+1. signal unknown, basis injected_persisted, confidence 0,
+   observation.injection_seq 14, observation.rent_tokens 295.
+   Written only after the real user/message append was observed.
+2. signal cited, basis output_mentions_fact_identity, confidence 0.9,
+   observation.kind assistant_message, same fact identity and seq.
+
+The first pre-fix live run produced only event 1: the injection transaction
+stored id/statement/evidenceLevel/sourceUri but dropped nativeId, so the
+recorder could not match the model output "F024" to F671a0b1af3. The fix keeps
+nativeId/factUid/revision/docRevision/apiGeneration/entities/conditions/
+exceptions in the transaction fact. The regression test
+"a prepared transaction keeps the native id a direct verdict needs" covers it.
+
+A separate mock-server defect was also fixed: feedback-mock.mjs returned a
+non-streaming JSON body while the provider requested stream=true, so DSH logged
+llm/retry and never produced assistant/message. It now emits SSE chunks and
+[DONE], matching the working mock-llm.mjs.
+
+## Memory Ops audit
+
+Command:
+
+    venv/Scripts/python.exe -m memory_ops.feedback_audit \
+      --inbox D:/OpenVikingData/_work/reflex-feedback-live \
+      --out D:/OpenVikingData/_work/reflex-feedback-live/audit-summary.json \
+      --check
+
+Result: ok=true, events=2, invalid=0, signals cited=1/unknown=1,
+review_queue=0. policy in the summary: registry_mutation=false,
+deletion_recommendations=[], citation_count_is_not_correctness=true,
+ignored_is_not_proof_of_unused=true.
+
+## Evidence files and SHA256
+
+- docs/evidence/G15-feedback-handoff.jsonl
+  8B30B6B3B69AE47C879C78D5E1EA0AD28678CE4F514320545F4EEEE7DA48EA4D
+- docs/evidence/G15-feedback-audit.json
+  A853FFCE93CEF5993BBD7825C4EEDCF98D8E6499263D0F7C4F343F4D8C59FA8C
+- docs/evidence/G15-feedback-decisions.jsonl
+  1E2A07EEC1CDCBE09F03ABA46F0760E1A55BEFDE9AC8022EE60E38BF4501A6F6
+- docs/evidence/G15-feedback-ledger.jsonl
+  3E687D5A62FBCBD9CC3673D164DC52507BF0E720D9BAD70879730E2BC5F8C025
+
+## Limits
+
+- verified and corrected are in the event schema and accepted by the audit
+  consumer, but this runtime has no reliable automatic source for them; only
+  unknown/cited/applied/ignored/contradicted were produced by the live path.
+- The run used a mock LLM and a single prompt. It proves the handoff mechanism,
+  not that a real model benefits from the injected fact.
+- Shadow mode never produces real injection events; handoff is disabled by
+  default and active mode is still not released to production.

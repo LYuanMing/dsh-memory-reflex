@@ -1097,3 +1097,31 @@
 **决策**：把这次重启记录为“手动冷启动恢复”证据，不声称开机自启；Worker 旧窗口标为 interrupted、新窗口从 11:12:08Z 重新计时；Shadow 新版本窗口从服务健康时刻起算，旧窗口只作历史。
 
 **限制**：只重启一次；没有计划任务/Windows Service/supervisor 自动拉起；未测强制杀 DSH、注销、关机变体；Worker 新窗口在记录时只有秒级数据；Shadow 新窗口 11 次决策全是 agent 自身负载，不能作为质量样本。证据 `docs/evidence/REBOOT-RECOVERY-20261129.txt`。
+
+## D-081：Reflex→Memory Ops 只读反馈 handoff（2026-11-29）
+
+**目标**：m14964 要求双向反馈，但 Reflex 不得持生产写凭证。把“事实被注入后发生了什么”以只读事件交给 Memory Ops，用于审计、语义裁决和演进提案；禁止按 ignored 删除、按引用次数认定正确、未经事务验证直接写长期记忆。
+
+**实现**：
+- core/feedback/handoff.mjs：reflex-feedback-v1 事件，signal 集合 cited/applied/verified/corrected/contradicted/ignored/unknown；事件含 session/turn/step、task/decision/need、事实身份（fact_uid/local_fact_id/native_fact_id/topic_uri/revision/source_document_revision/api_generation/statement/evidence_status/assertion_type/conditions/exceptions）、basis/confidence、observation（sha256/字符数/excerpt/注入 messageId/seq/rent_tokens/visibility）和固定只读 policy。
+- FeedbackHandoff 写 reflex-feedback.jsonl（8 MB 轮转、event_id 去重）；recordInjection 在真实 user/message append 后才写 unknown；recordVerdicts 把 direct→cited、phrase→cited、entity+tool_start→applied、entity→cited、indirect→unknown；recordIgnored 只写 ignored，不删除事实；recordContradictions 写 contradicted。
+- core/config/schema.mjs：feedback.handoff={enabled:false,dir,includeObservedText:false}；默认关闭，enabled 时才创建 writer。
+- core/runtime/app.mjs：接入 tool-start/tool-result/assistant/message/tool/message/turn-stopping/persisted injection/conflicts；handoff 只写文件，不调用 Memory Ops API，不改检索策略。
+- memory_ops/feedback_audit.py：只读消费 inbox，校验 schema/signal/identity/source/policy/session；输出 by_signal/by_session/by_fact/review_queue/ignored_observations；报告固定 registry_mutation=false、deletion_recommendations=[]、citation_count_is_not_correctness=true、ignored_is_not_proof_of_unused=true；--check 有无效事件 exit 2。
+
+**两个真实缺陷**：
+1. 注入事务只保存 {id,statement,evidenceLevel,sourceUri}，丢掉 nativeId；模型输出“按 F024 处理”时无法把 native F024 对回本地 F671a0b1af3，只产生 unknown。修复为事务保留 nativeId/factUid/revision/docRevision/apiGeneration/entities/conditions/exceptions；新增回归测试。
+2. probe/feedback-mock.mjs 未实现 SSE，而 provider 请求 stream=true，DSH 记录 llm/retry，从未产生 assistant/message。修复为 SSE chunk + [DONE] 后，真机出现 cited 事件。
+
+**真机验证**（mock LLM + 真实 OpenViking 0.5.3，session session-c2ef5643-43ad-46b2-81fb-0509fc9f78eb）：
+- 注入 seq=14、295 estimated tokens、本地 F671a0b1af3/native F024。
+- 反馈文件两条：unknown/injected_persisted；cited/output_mentions_fact_identity（confidence 0.9，assistant_message）。
+- memory_ops.feedback_audit：ok=true、events=2、invalid=0、cited=1/unknown=1、review_queue=0。
+- 证据 docs/evidence/FEEDBACK-HANDOFF-20261129.txt、G15-feedback-handoff.jsonl（SHA256 8B30B6B3…）、G15-feedback-audit.json（A853FFCE…）、G15-feedback-ledger.jsonl（3E687D5A…）、G15-feedback-decisions.jsonl（1E2A07EE…）。
+
+**限制**：
+- 自动路径只产生 unknown/cited/applied/ignored/contradicted；verified/corrected 只有 schema 与 consumer 支持，运行时无可靠自动来源。
+- mock LLM、单 prompt、单会话；不是 Task Success，不证明真实模型受益。
+- handoff 默认关闭；生产 Active 仍 blocked；Shadow 不产生真实注入事件。
+- 只读反馈不等于 Memory Ops 演进决策；提案仍需人工复核、证据校验与未授权的写回流程。
+
