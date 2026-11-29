@@ -650,5 +650,13 @@
 - `memory_ops/registry_sync.py`：单 publisher 锁（600s 过期回收）+ 增量 `FactRegistryV2.build` + `index_digest` 对比 `CURRENT.json`；只有变化才 publish，返回 unchanged/dry-run/published。
 - 隔离真机 127.0.0.1:1953：gen1 2 facts → 新增 F003 后 gen2 3 facts → 仅保留 F001 后 gen3 1 fact/retired 2 → 无变化 unchanged；同一 Fact API PID 2724、started_at `2026-11-29T13:46:10.835898Z`，切换期间 11 次 health 0 错误（p50 23.6ms/p95 43.9ms）。
 - 测试 `test_registry_sync.py` 4/4；全量 memory_ops 213 tests OK。
-- 证据 `REGISTRY-SYNC-20261129.txt`（SHA256 4A71EC14…）、`.json`（SHA256 37CC6A38…）；`tests-memoryops-20261129sync.txt`（SHA256 6A756074…）；探针 `_work/probe-registry-sync-e2e.py`；D-089。
+- 证据 `REGISTRY-SYNC-20261129.txt`（SHA256 4A71EC14…）、`.json`（SHA256 6B81FAA2…）；`tests-memoryops-20261129sync.txt`（SHA256 76EA420F…）；探针 `_work/probe-registry-sync-e2e.py`；D-089。
 - 限制：合成单 topic corpus；未验证重命名/移动/大批增量/并发 writer；`--watch` 未长跑；未接生产 publication/Fact API/1939。
+
+## 63. Registry 增量同步的拓扑与并发边界（2026-11-29）
+
+- 发现并修复真实缺陷：增量 build 不删除已消失 rel_path 的旧 part；rename/move/delete topic 后 publish 前 validate 报 `part fact not flat`。修复为 save 前删除当前 parts 之外的 part 文件，新增 rename/move 回归测试。
+- 隔离真机 127.0.0.1:1954（Fact API `--watch-current`）：跨项目重命名 facts 4/retired 2；移动到嵌套目录 facts 4/retired 4；新增 20 topic×10 facts 后 204 facts（609.1 ms）；220 次并发写入 + 5 次 sync 0 错误，最终 204 facts；同一 PID 12588/started_at。
+- 测试 `test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**。
+- 证据 `REGISTRY-SYNC-EDGES-20261129.txt`（SHA256 15C3906E…）、`.json`（SHA256 B38323AF…）、`tests-memoryops-20261129edges.txt`（SHA256 F4233B25…）；探针 `_work/probe-registry-sync-edges.py`；D-090。
+- 限制：合成 topic、单 writer 线程；未做真实 SIGKILL、跨卷移动、并发多发布者、生产语料规模；`--watch` 未长跑；未接生产 publication/Fact API/1939。

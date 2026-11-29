@@ -113,8 +113,15 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 
 - `memory_ops/registry_sync.py` 提供增量发布命令：单 publisher 锁 → 增量重建 → `index_digest` 与 `CURRENT.json` 比较 → unchanged / dry-run / published；不把“文件数相等”当完整性。
 - 隔离真机（Fact API 127.0.0.1:1953，`--registry-root` + `--watch-current`）：gen1 2 facts → gen2 3 facts（新增 F003）→ gen3 1 fact（删除 F002/F003，retired=2）→ 无变化 unchanged；同一服务 PID 2724 / started_at 不变，切换期间 11 次 health 0 错误、p50 23.6ms/p95 43.9ms，新 generation 在下一请求可见。
-- 测试 `memory_ops/tests/test_registry_sync.py` 4/4；全量 memory_ops 213 tests OK；证据 `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（JSON SHA256 `37CC6A38…`）；D-089。
-- 限制：合成单 topic corpus；未验证重命名/移动/大批增量/并发 writer；未接生产 publication 或生产 Fact API。
+- 测试 `memory_ops/tests/test_registry_sync.py` 4/4；全量 memory_ops 213 tests OK；证据 `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（JSON SHA256 `6B81FAA2…`）；D-089。
+- 限制：合成单 topic corpus；未接生产 publication 或生产 Fact API。
+
+### 5.8 拓扑变化与并发写入（2026-11-29）
+
+- 真实缺陷：增量构建不删除已消失 rel_path 的旧 part 文件；rename/move/delete topic 后 publish 前 validate 报 `part fact not flat`，无法发布新 generation。修复为 save 前删除当前 parts 集合之外的 part 文件，并加回归测试。
+- 隔离真机（Fact API 1954，`--watch-current`）：跨项目重命名后 facts 4 / retired 2；移动到嵌套目录后 facts 4 / retired 4；新增 20 topic × 10 facts 后 204 facts，sync 609.1 ms；writer 重写 220 次 + 5 次 sync 全部成功，最终 204 facts。
+- 同一 Fact API PID 12588、started_at 2026-11-29T14:11:06.634827Z 贯穿所有切换，最终 pointer 与 generation 一致；1954 已停止监听。
+- 测试 `test_registry_sync.py` 5/5，全量 memory_ops 214 tests OK；证据 `docs/evidence/REGISTRY-SYNC-EDGES-20261129.json/.txt`（JSON SHA256 `B38323AF…`）；D-090。
 
 ## 6. 限制
 
@@ -124,7 +131,7 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - Fact API 仍是可选增强；Topic-only 路径保留完整能力，Fact API 超时/401/403/解析失败都必须 fallback。
 - Generation 失效探针用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 可能返回同一 fact id，所以只证明候选替换，不证明答案变化。
 - `--watch-current` 已实现并通过隔离 HTTP 验证，但未在生产 Fact API/1939 启用；生产仍无 Fact API 部署，不能把该热加载当成生产发布证据。
-- `registry_sync.py` 只在隔离 corpus 上验证；没有生产调度、真实 commit 驱动的增量或与 1939 的协同切换证据。
+- `registry_sync.py` 只在隔离 corpus 上验证（含重命名/移动/大批增量/单 writer 并发）；没有生产调度、真实 commit 驱动的增量、跨卷移动、真实 SIGKILL 或与 1939 的协同切换证据。
 - 生产 Active 未放行；本报告不改变该状态。
 
 ## 7. 下一步

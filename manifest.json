@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "459870b82c06f0e7b1351aa69f4b73b46300feb2d66568bdf256fc553cb71c15",
-      "bytes": 143207
+      "sha256": "b0ae5ae26f6d40441122394256b6a72a30859110221f03d07bacd7451a88b857",
+      "bytes": 145950
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -79,13 +79,13 @@
     },
     "factApiIntegration": {
       "path": "docs/FACT_API_INTEGRATION_REPORT.md",
-      "sha256": "f2cbeaaa7491717a44e885fbf366d55046fb996f11e4001c12e2eded58ccf34e",
-      "bytes": 15683
+      "sha256": "d029922f6e602b8fe89c6f1c7a8677f26fa012238348f754456a5ef00cfccc95",
+      "bytes": 16650
     },
     "unifiedRegistry": {
       "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
-      "sha256": "6daae434670e8afa003bea5b400986d69250ec62093859a7ce722afb7dc81fac",
-      "bytes": 11030
+      "sha256": "9b949de448dc614cc9431abcc0ff438152bd34ec0d79529b0ee3bd2056f6442e",
+      "bytes": 12044
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "64767ff6227a5272ae1bdcf5dedcefb9dbd1f85d83bdd1bd188d5df8ed79f5b9",
-      "bytes": 12601
+      "sha256": "c556160edeb71974fe4069a53e4154095c29cdf753f8ca3027f8f46852945a3d",
+      "bytes": 12912
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "fa198bcf1f3cb92a681fcf8d7871c4cff0474293637a93a9508caec3628180a7",
-      "bytes": 8347
+      "sha256": "1523e079a563a4c0e3915d49e1eb78f3e235c34f1b2c1f4c4083d141cd3266f4",
+      "bytes": 8716
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -149,7 +149,7 @@
     },
     "registrySync": {
       "path": "docs/evidence/REGISTRY-SYNC-20261129.txt",
-      "sha256": "4a71ec144edbfeee2526280e35fc75de2da473433a47a5bef2526d461a10f360",
+      "sha256": "3e75b44e8f8a2e85db0f0e704ab885e9d57fca9e63d18b40fea64dbdb47597cb",
       "bytes": 3452
     },
     "registrySyncJson": {
@@ -158,9 +158,19 @@
       "bytes": 1425
     },
     "memoryOpsTests": {
-      "path": "docs/evidence/tests-memoryops-20261129sync.txt",
-      "sha256": "76ea420fcdd26c6bf23521772559356f39d34de885ab069c6c13893ea782eb48",
-      "bytes": 1546
+      "path": "docs/evidence/tests-memoryops-20261129edges.txt",
+      "sha256": "f4233b251ac57a1c2745181ce5cb251fe1ff0eca5d5f0508af4f80f4a18746c3",
+      "bytes": 1561
+    },
+    "registrySyncEdges": {
+      "path": "docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt",
+      "sha256": "15c3906ec56f2810554995226e7864b2ae419ca8d7b6be372924e13eff589f29",
+      "bytes": 2516
+    },
+    "registrySyncEdgesJson": {
+      "path": "docs/evidence/REGISTRY-SYNC-EDGES-20261129.json",
+      "sha256": "b38323afb6ead7e64e108d9f80e9107510efc9b412ef898525b4f9d33f1a9df8",
+      "bytes": 1939
     }
   },
   "acceptance": {
@@ -2486,12 +2496,48 @@
           "samePid": 2724,
           "startedAt": "2026-11-29T13:46:10.835898Z"
         },
-        "decision": "D-089"
+        "decision": "D-089",
+        "jsonSha256": "6b81faa2a92311a5e337d3a9d3ae7b65d71cb4f2f580f0eb6353079c42e84137"
       },
       "memoryOpsTests": {
-        "full": "docs/evidence/tests-memoryops-20261129sync.txt",
-        "count": 213,
+        "full": "docs/evidence/tests-memoryops-20261129edges.txt",
+        "count": 214,
         "fail": 0
+      },
+      "registrySyncEdges": {
+        "report": [
+          "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
+          "docs/FACT_API_INTEGRATION_REPORT.md"
+        ],
+        "evidence": {
+          "text": "docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt",
+          "json": "docs/evidence/REGISTRY-SYNC-EDGES-20261129.json",
+          "jsonSha256": "b38323afb6ead7e64e108d9f80e9107510efc9b412ef898525b4f9d33f1a9df8"
+        },
+        "tests": "docs/evidence/tests-memoryops-20261129edges.txt",
+        "memoryOpsTests": 214,
+        "probe": {
+          "path": "_work/probe-registry-sync-edges.py",
+          "sha256": "0ad45be6b33ef845742fe5f79415c3ed5dea845ff68dc6d6e87e878beb16b956"
+        },
+        "snapshot": {
+          "path": "_backup/memory_ops-20261129T2215.zip",
+          "sha256": "2603f03adfff9c92deaa123a52f94c7226774df1c317a2ea6d826ed25a5f52cd"
+        },
+        "isolation": {
+          "port": 1954,
+          "productionTouched": false,
+          "generations": [
+            "gen-20261129T1411064-fd1568f8",
+            "gen-20261129T1411069-d935d352",
+            "gen-20261129T1411071-1ccc2359",
+            "gen-20261129T1411074-958885fb",
+            "gen-20261129T1411110-7d5694da"
+          ],
+          "samePid": 12588,
+          "startedAt": "2026-11-29T14:11:06.634827Z"
+        },
+        "decision": "D-090"
       }
     },
     "capabilities": [
@@ -2636,6 +2682,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T14:02:27.912Z",
+  "updatedAt": "2026-11-29T14:18:01.898Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

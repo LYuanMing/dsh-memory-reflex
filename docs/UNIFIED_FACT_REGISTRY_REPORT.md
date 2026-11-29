@@ -98,7 +98,14 @@ Fact API 新增 `--registry-root`：启动时解析 `CURRENT.json`、校验 gene
 - 隔离真机（127.0.0.1:1953，独立 corpus/index/publication，`--watch-current`）：同步发布 gen1（2 facts）→ 新增 F003 后发布 gen2（3 facts）→ 只保留 F001 后发布 gen3（1 fact / retired 2）→ 无变化运行返回 unchanged 且指针不动。
 - 同一 Fact API 进程 PID 2724、`started_at=2026-11-29T13:46:10.835898Z` 贯穿三次切换；切换期间 11 次 health 请求 0 错误，p50 23.6ms/p95 43.9ms，每次新 generation 在下一请求可见。
 - 测试 `memory_ops/tests/test_registry_sync.py` 4/4（初次发布+unchanged、增删发布、dry-run、锁互斥）；全量 memory_ops 213 tests OK。
-- 证据 `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（JSON SHA256 `37CC6A38…`）；D-089。仍是隔离演练，未接生产 publication root 或生产 Fact API。
+- 证据 `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（JSON SHA256 `6B81FAA2…`）；D-089。仍是隔离演练，未接生产 publication root 或生产 Fact API。
+
+### 3.5 增量同步的拓扑变化缺陷（2026-11-29）
+
+- 真实缺陷：incremental build 只重建当前 corpus 的 parts，不删除已消失 rel_path 的 part 文件；renamed/moved/deleted topic 后，publish 前从磁盘加载 index 会看到旧 part 中已退休的 fact_uid，报 `part fact not flat`，拒绝发布。
+- 修复：`FactRegistryV2.build()` save 前以当前 parts 的 `_part_name` 为保留集合，删除 `parts/` 中不在集合的 JSON；新增 rename/move 回归测试。
+- 隔离真机（Fact API 1954，`--watch-current`）：跨项目重命名后 facts 仍 4、retired 2；移动后 facts 4、retired 4；新增 20×10 facts 后 204 facts（sync 609.1 ms）；writer 重写 220 次 + 5 次 sync 全部成功；同一 PID 12588 / started_at 贯穿，1954 最终 generation 一致。
+- 测试 `test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**；证据 `docs/evidence/REGISTRY-SYNC-EDGES-20261129.json`（SHA256 `B38323AF…`）、`.txt`（`15C3906E…`）；D-090。
 
 ## 4. 与 live 的关系
 

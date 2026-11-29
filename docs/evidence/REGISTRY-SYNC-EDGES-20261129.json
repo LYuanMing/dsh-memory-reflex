@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "port": 1954,
+  "steps": [
+    {
+      "step": "initial",
+      "generation": "gen-20261129T1411064-fd1568f8",
+      "total": 4,
+      "topic_uris": [
+        "viking://user/admin/memories/topics/proj-a/alpha.md",
+        "viking://user/admin/memories/topics/proj-b/beta.md"
+      ]
+    },
+    {
+      "step": "rename",
+      "generation": "gen-20261129T1411069-d935d352",
+      "total": 4,
+      "retired": 2,
+      "topic_uris": [
+        "viking://user/admin/memories/topics/proj-b/beta-renamed.md",
+        "viking://user/admin/memories/topics/proj-b/beta.md"
+      ]
+    },
+    {
+      "step": "move",
+      "generation": "gen-20261129T1411071-1ccc2359",
+      "total": 4,
+      "retired": 4,
+      "topic_uris": [
+        "viking://user/admin/memories/topics/proj-b/beta.md",
+        "viking://user/admin/memories/topics/proj-c/nested/gamma.md"
+      ]
+    },
+    {
+      "step": "bulk",
+      "generation": "gen-20261129T1411074-958885fb",
+      "total": 204,
+      "facts": 204,
+      "sync_ms": 609.1
+    },
+    {
+      "step": "concurrent_final",
+      "generation": "gen-20261129T1411110-7d5694da",
+      "total": 204
+    }
+  ],
+  "errors": [],
+  "concurrency": {
+    "writer_errors": [],
+    "writes": 220,
+    "sync_errors": [],
+    "generations": [
+      "gen-20261129T1411086-fca11844",
+      "gen-20261129T1411090-0b945869",
+      "gen-20261129T1411095-56f6940b",
+      "gen-20261129T1411100-8403ae1f",
+      "gen-20261129T1411105-a59a847c"
+    ],
+    "final_total": 204,
+    "final_generation": "gen-20261129T1411110-7d5694da"
+  },
+  "service": {
+    "first_pid": 12588,
+    "last_pid": 12588,
+    "same_process": true,
+    "first_started_at": "2026-11-29T14:11:06.634827Z",
+    "last_started_at": "2026-11-29T14:11:06.634827Z",
+    "same_started_at": true,
+    "generation": "gen-20261129T1411110-7d5694da",
+    "total": 204
+  }
+}

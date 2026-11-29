@@ -1246,6 +1246,26 @@
 
 **隔离真机**：Fact API 127.0.0.1:1953（`--registry-root _work/registry-sync-e2e/publication --watch-current`，`--freshness-ttl 0`）；sync 发布 gen1 2 facts → 新增 F003 后 gen2 3 facts → 仅保留 F001 后 gen3 1 fact/retired 2 → 无变化运行 unchanged 且指针不移动。同一 Fact API PID 2724 / started_at 2026-11-29T13:46:10.835898Z；切换期间 11 次 health 0 错误（p50 23.6ms/p95 43.9ms），新 generation 在下一请求可见。
 
-**证据**：`docs/evidence/REGISTRY-SYNC-20261129.txt`（SHA256 4A71EC14…）、`.json`（SHA256 37CC6A38…）；探针脚本 `_work/probe-registry-sync-e2e.py`（SHA256 130E2AA1…）；测试证据 `docs/evidence/tests-memoryops-20261129sync.txt`（SHA256 6A756074…）；memory_ops 快照 `_backup/memory_ops-20261129T2152.zip`（SHA256 32E31F29…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.4、`FACT_API_INTEGRATION_REPORT.md` §5.7、`JOINT_EVALUATION_REPORT.md` §3。
+**证据**：`docs/evidence/REGISTRY-SYNC-20261129.txt`（SHA256 4A71EC14…）、`.json`（SHA256 6B81FAA2…）；探针脚本 `_work/probe-registry-sync-e2e.py`（SHA256 130E2AA1…）；测试证据 `docs/evidence/tests-memoryops-20261129sync.txt`（SHA256 76EA420F…）；memory_ops 快照 `_backup/memory_ops-20261129T2152.zip`（SHA256 32E31F29…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.4、`FACT_API_INTEGRATION_REPORT.md` §5.7、`JOINT_EVALUATION_REPORT.md` §3。
 
 **限制**：合成单 topic corpus；未覆盖重命名/移动/跨 topic 合并/大批增量/并发 writer（除锁测试）；`--watch` 轮询未做长运行；未接生产 publication root、生产 Fact API 或 1939；不改变生产 Active blocked。
+
+## D-090：增量同步的 Topic 重命名/移动/删除缺陷（2026-11-29）
+
+**问题**：D-089 的端到端只覆盖单 topic 增删事实。对真实拓扑变化（文件重命名、跨项目移动、删除 topic）做增量同步时，旧实现的 `FactRegistryV2.build()` 只重建当前 corpus 的 parts，不删除已消失 rel_path 的 part 文件；`registry_publish.publish()` 发布前会从磁盘重新加载 index 并 validate，看到旧 part 中的 fact_uid 已不在 facts.json，报 `part fact not flat`，拒绝发布。即：删除/重命名/移动 topic 后增量同步无法产出新 generation。旧的全量重建在同一 index 上复用目录时也有同类残留。
+
+**修复**（`memory_ops/fact_registry_v2.py`，save 前）：以当前 `parts` 的 `_part_name(rel)` 为保留集合，删除 `parts/` 下不在集合中的 JSON 文件；manifest 因此不会声明一个事实已退休的 part。回归测试 `memory_ops/tests/test_registry_sync.py::test_topic_rename_and_move_keep_registry_valid` 同时验证 rename 与 move 后 `FactRegistryV2.load(index).validate()`。
+
+**隔离真机**（`_work/probe-registry-sync-edges.py`，Fact API 127.0.0.1:1954，`--watch-current`、`--freshness-ttl 0`）：
+- 初始 2 topic / 4 facts（gen-20261129T1411064-fd1568f8）。
+- 跨项目重命名 `proj-a/alpha.md` → `proj-b/beta-renamed.md`：published，facts 4，retired 2，旧 URI 不再返回。
+- 移动 `proj-b/beta-renamed.md` → `proj-c/nested/gamma.md`：published，facts 4，retired 4。
+- 大批增量：新增 20 topic × 10 facts，published 后 204 facts，单次 sync 609.1 ms。
+- 并发 writer 重写目标 topic 220 次，同时 5 次 sync：writer_errors=0、sync_errors=0、5 个 generation，最终 204 facts。
+- Fact API 同一进程 PID 12588、started_at 2026-11-29T14:11:06.634827Z；所有步骤后 health pointer 与最终 generation 一致；进程终止后 1954 无监听。
+
+**测试**：`memory_ops/tests/test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**（`docs/evidence/tests-memoryops-20261129edges.txt`，SHA256 F4233B25…）。
+
+**证据**：`docs/evidence/REGISTRY-SYNC-EDGES-20261129.json`（SHA256 B38323AF…）、`.txt`（SHA256 15C3906E…）；探针脚本 `_work/probe-registry-sync-edges.py`；memory_ops 快照 `_backup/memory_ops-20261129T2215.zip`（111 files / 5,833,608 B，SHA256 2603F03A…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.5、`FACT_API_INTEGRATION_REPORT.md` §5.8。
+
+**限制**：仍为合成 topic；单 writer 线程；未做真实 SIGKILL、跨卷移动、并发多发布者（锁单测覆盖）和生产语料规模；`--watch` 长运行未验证；未接生产 publication/Fact API/1939；生产 Active 仍 blocked。
