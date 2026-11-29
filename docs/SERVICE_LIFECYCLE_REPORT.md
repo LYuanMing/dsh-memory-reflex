@@ -151,7 +151,8 @@ headless DSH exit 0 后，在另一个 shell 读取 PID 并检查 `Get-Process`�
 - `taskkill` 服务 PID 后 status ok=false（`fact_api_unreachable`、`fact_api_port_closed`）；`ensure-running` 恢复，新 PID 8616、generation 不变、total 3。
 - stop ok=true、portOpen=false；端口冲突时 start 拒绝且 listener 保持绑定。
 - start/status 为不同 OS 进程，服务跨控制器 CLI 退出存活；手工在同一 DSH 会话中 start 后，下一次工具调用 status 仍 ok=true（见 D-091）。
+- 统一只读检查（D-092）：`tools/stack-status.mjs` 新增 `--memory-stack-root/--memory-stack-python/--memory-stack-cwd`，调用 `memory_stack status --json` 并把 sync 身份、Fact API health/PID、pointer generation、端口与 issues 合并进同一个 stack report；不启动、不停止、不修改服务。真机正例 exit=0、publisher/fact-api/memory-stack/generation-match/generation-counts 全 ok；stop 后同一命令 exit=1，定位到 `request_failed:fetch failed` 与 `sync_not_running`/`fact_api_unreachable`，publisher 仍 ok。
 
-测试：`test_memory_stack.py` 3/3；全量 memory_ops 217 tests OK（`docs/evidence/tests-memoryops-20261129stack.txt`，SHA256 `7E2E1C7A…`）。证据 `docs/evidence/MEMORY-STACK-20261129.json`（`0B019DE4…`）、`.txt`（`01759088…`）；快照 `_backup/memory_ops-20261129T2245.zip`（`1BE1DD19…`）。
+测试：`test_memory_stack.py` 3/3、`test/unit/stack-status.test.mjs` 8/8；全量标准 336 tests / 327 pass / 9 skipped、live 336/336（`tests-full-20261129bd.txt`、`be.txt`）；memory_ops 217 tests OK（`docs/evidence/tests-memoryops-20261129stack.txt`，SHA256 `7E2E1C7A…`）。证据 `docs/evidence/MEMORY-STACK-20261129.json`（`0B019DE4…`）、`.txt`（`01759088…`）、`MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`；快照 `_backup/memory_ops-20261129T2245.zip`（`1BE1DD19…`）。
 
 限制：Windows-only detach 与身份回退；未接入 DSH 插件启动或 `service_manager`；无开机自启/Windows Service；未做真实 SIGKILL 控制器 supervisor、多控制器并发、跨卷/生产规模；生产 Active 仍 blocked。

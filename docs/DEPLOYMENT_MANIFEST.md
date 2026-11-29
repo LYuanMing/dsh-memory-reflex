@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `5da977f` + 本提交（D-091 受控隔离 Memory Stack；memory_ops 217 tests；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `e89defc` + 本提交（D-092 统一只读 stack 检查；D-091 受控隔离 Memory Stack；memory_ops 217 tests；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
@@ -29,12 +29,12 @@
 | 官方插件 | `@openviking/dsh-memory-plugin@0.5.42`（未被修改） |
 | Reflex 插件 | 本仓库 `index.mjs`；生产桌面仅 `mode: shadow` |
 | Fact API（旧） | 隔离实例 127.0.0.1:1940（registry 9,566/338）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止 |
-| Fact API（新） | 隔离实例 127.0.0.1:1941（registry 10,144/367，generated_at `2026-11-29T08:49:16.648694Z`）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止；只读，key 仅本地 |
+| Fact API（新） | 隔离实例 127.0.0.1:1941（registry 10,144/367，generated_at `2026-11-29T08:49:16.648694Z`）；整机重启后未启动（down）；D-081 与本轮 live 测试时临时启动，测试后已停止；只读，key 仅本地 |
 | Fact API（发布演练） | 隔离实例 127.0.0.1:1942（`--registry-root _work/registry-publication-2`）；D-083 发布/回滚/前滚演练后停止，端口无监听 |
 | Fact API（热加载探针） | 127.0.0.1:1951，`--registry-root _work/watch-current-probe/publication --watch-current`；3 个 generation 实时切换后停止，端口无监听；D-087 |
 | Fact API（同步闭环探针） | 127.0.0.1:1953，`--registry-root _work/registry-sync-e2e/publication --watch-current`；gen1→gen2→gen3 由 `registry_sync.py` 发布后停止，端口无监听；D-089 |
 | Fact API（拓扑边界探针） | 127.0.0.1:1954，`--registry-root _work/registry-sync-edges/publication --watch-current`；重命名/移动/大批增量/并发写入后停止，端口无监听；D-090 |
-| Memory Stack（受控隔离） | 127.0.0.1:1956，`_work/stack-lifecycle`，`memory_stack.py` 管理 `registry_sync --watch` + `fact_api --watch-current`；start/status/热切换/崩溃恢复/端口冲突后 stop，端口无监听；D-091 |
+| Memory Stack（受控隔离） | 127.0.0.1:1956，`_work/stack-lifecycle`，`memory_stack.py` 管理 `registry_sync --watch` + `fact_api --watch-current`；start/status/热切换/崩溃恢复/端口冲突后 stop，端口无监听；D-091。统一检查接入 `tools/stack-status.mjs`，正例全 ok、stop 后 exit=1 定位 `sync_not_running`/`fact_api_unreachable`；D-092 |
 
 ## 3. 隔离实验资产
 
@@ -93,7 +93,8 @@
 - `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（增量同步→发布→Fact API 热加载闭环；同一进程 gen1→gen2→gen3；D-089）
 - `docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt/.json`（重命名/移动、20×10 大批增量、220 次并发写入；修复孤儿 part 缺陷；D-090）
 - `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
-- `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）
+- `docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（统一只读 stack 检查：正例全 ok、stop 后 exit=1；D-092）
+- `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（历史：OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）、`tests-full-20261129bd.txt`（标准 336 tests / 327 pass + 9 skipped）、`tests-full-20261129be.txt`（OpenViking + 隔离 Fact API live：336/336 pass / 0 skipped）
 - memory_ops：217 tests OK（含 `test_registry_publish` 6、`FactApiWatchCurrentTest` 3、`test_registry_sync` 5、`test_memory_stack` 3）；`docs/evidence/tests-memoryops-20261129stack.txt`（SHA256 `7E2E1C7A…`）
 
 ## 7. 变更纪律

@@ -1295,3 +1295,23 @@
 **证据**：`docs/evidence/MEMORY-STACK-20261129.json`（SHA256 0B019DE4…，1298 B）、`.txt`（SHA256 01759088…，2746 B）；探针 `_work/probe-memory-stack.py`；快照 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 1BE1DD19…）。报告 `SERVICE_LIFECYCLE_REPORT.md` §13、`JOINT_EVALUATION_REPORT.md` §4。
 
 **限制**：Windows-only detach/identity fallback；未接 DSH 插件启动或 `service_manager`；无开机自启/Windows Service；未做真实 SIGKILL 控制器 supervisor、多控制器并发启动、跨卷/生产规模 corpus；`taskkill /T` 只对已核验身份的子进程使用；生产 Active 仍 blocked。
+
+
+## D-092：统一 Memory Stack 只读状态检查（2026-11-29）
+
+**目标**：让 `tools/stack-status.mjs` 能一次检查 publication → Fact API → 隔离 Memory Stack 的身份与 generation，而不需要人工分别运行两个 CLI；只读，不 start/stop/改配置。
+
+**实现**：
+- 新增 `--memory-stack-root` / `--memory-stack-python` / `--memory-stack-cwd`；调用 `<python> -m memory_ops.memory_stack status --root <root> --json`，默认 10s 超时。
+- `parseMemoryStackReport` 把非零退出、非法 JSON、`issues` 转为 problems；`checkMemoryStack` 把 timeout/spawn failure 也当失败；`checkStack` 将其作为一个 `memory-stack` check，并纳入整体 `ok`。
+- 输出只包含 sync/Fact API 的 PID、identity、generation、port、issues；不把 `state` 中的时间戳或路径当作健康证据。
+
+**隔离真机**（1956，`_work/stack-lifecycle`）：
+- stack running：exit=0，publisher/fact-api/memory-stack/generation-match/generation-counts 全 ok，generation `gen-20261129T1440067-a91102c1`。
+- `memory_stack stop` 后：exit=1，fact-api `request_failed:fetch failed`，memory-stack `sync_not_running`/`fact_api_unreachable`/`exit:1`，publisher 仍 ok，说明定位到服务而不是 publication。
+
+**测试**：`test/unit/stack-status.test.mjs` 8/8（新增报告解析与 CLI 调用/超时/失败 2 条）；全量标准 **336 tests / 327 pass / 9 skipped**（`tests-full-20261129bd.txt`），live **336/336**（`tests-full-20261129be.txt`，OPENVIKING_LIVE=1 + FACT_API_LIVE=1 指向隔离 1941）。
+
+**证据**：`docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt`（SHA256 ec0494de…）、`.json`（a0fe5045…）、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（9c17454a…）；`MEMORY-STACK-20261129.txt/.json`；隔离 1941/1956 采集后均已停止。
+
+**限制**：只读观测，不是 supervisor；未接 `service_manager`/DSH 插件；不覆盖开机自启、Windows Service、SIGKILL supervisor、多控制器并发；报告 ok 不是 SLA；生产 Active 仍 blocked。

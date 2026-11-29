@@ -12,7 +12,10 @@ import {
   checkProxy,
   checkOpenViking,
   checkWorker,
-  checkStack
+  checkStack,
+  checkMemoryStack,
+  memoryStackArgs,
+  parseMemoryStackReport
 } from "../../tools/stack-status.mjs";
 
 const sha = (value) => createHash("sha256").update(value).digest("hex");
@@ -191,6 +194,56 @@ test("stack generation mismatch is a warning unless required", async () => {
       assert.equal(strict.ok, false);
       assert.ok(strict.checks.some((check) => check.id === "generation-match" && !check.ok));
     });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+
+test("memory-stack status parser keeps generation, port and issues", () => {
+  const text = JSON.stringify({
+    ok: true,
+    root: "D:/tmp/stack",
+    generation: "gen-1",
+    port: { host: "127.0.0.1", port: 1956, listening: true },
+    services: { sync: { alive: true }, factApi: { alive: true } },
+    issues: []
+  });
+  const good = parseMemoryStackReport(text, 0);
+  assert.equal(good.ok, true, good.problems.join(","));
+  assert.equal(good.generation, "gen-1");
+  assert.equal(good.port.port, 1956);
+
+  const bad = parseMemoryStackReport(JSON.stringify({ ok: false, generation: "gen-2", issues: ["fact_api_unreachable"] }), 1);
+  assert.equal(bad.ok, false);
+  assert.ok(bad.problems.includes("fact_api_unreachable"));
+  assert.ok(bad.problems.includes("exit:1"));
+  assert.equal(parseMemoryStackReport("not json", 0).problems[0], "invalid_json");
+});
+
+test("memory-stack check invokes the read-only status CLI and reports failures", async () => {
+  const root = mkdtempSync(join(tmpdir(), "stack-memory-"));
+  const calls = [];
+  const runner = async (command, args, options) => {
+    calls.push({ command, args, options });
+    return { code: 0, stdout: JSON.stringify({ ok: true, root, generation: "gen-9", port: { port: 1956, listening: true }, issues: [] }), stderr: "" };
+  };
+  try {
+    const status = await checkMemoryStack(root, { python: "python-test", cwd: root, runner });
+    assert.equal(status.ok, true, status.problems.join(","));
+    assert.equal(status.generation, "gen-9");
+    assert.deepEqual(calls[0].args, memoryStackArgs(root));
+    assert.ok(calls[0].args.includes("status"));
+    assert.ok(calls[0].args.includes("--json"));
+    assert.equal(calls[0].command, "python-test");
+
+    const stack = await checkStack({ memoryStackRoot: root, memoryStackRunner: runner, timeoutMs: 1000 });
+    assert.equal(stack.ok, true, JSON.stringify(stack.checks));
+    assert.ok(stack.checks.some((check) => check.id === "memory-stack" && check.ok));
+
+    const timeout = await checkMemoryStack(root, { runner: async () => ({ timedOut: true, code: null, stdout: "" }) });
+    assert.equal(timeout.ok, false);
+    assert.ok(timeout.problems.includes("timeout"));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

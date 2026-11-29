@@ -669,3 +669,10 @@
 - 测试 `test_memory_stack.py` 3/3；全量 memory_ops **217 tests OK**。
 - 证据 `MEMORY-STACK-20261129.txt`（SHA256 01759088…）、`.json`（SHA256 0B019DE4…）、`tests-memoryops-20261129stack.txt`（SHA256 7E2E1C7A…）；探针 `_work/probe-memory-stack.py`；快照 `_backup/memory_ops-20261129T2245.zip`（SHA256 1BE1DD19…）；D-091。
 - 限制：Windows-only detach/身份回退；未接 DSH 插件启动或 `service_manager`；无开机自启/Windows Service；未做真实 SIGKILL 控制器 supervisor、多控制器并发、跨卷/生产规模；生产 Active 仍 blocked。
+
+## 65. 统一 Memory Stack 只读状态检查（2026-11-29）
+
+- `tools/stack-status.mjs` 新增 `--memory-stack-root` / `--memory-stack-python` / `--memory-stack-cwd`：调用 `memory_ops.memory_stack status --root <root> --json`，把 sync 身份、Fact API health/PID、pointer generation、端口与 issues 合并进统一 stack report；只读，不 start/stop。
+- 正例（隔离 1956，stack running）：exit=0，publisher/fact-api/memory-stack/generation-match/generation-counts 全 ok，generation `gen-20261129T1440067-a91102c1`。
+- 负例（`memory_stack stop` 后）：exit=1，fact-api `request_failed:fetch failed`，memory-stack `sync_not_running`/`fact_api_unreachable`/`exit:1`，publisher 仍 ok。
+- 证据 `MEMORY-STACK-UNIFIED-20261129.txt`、`.json`（positive）、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`；测试 `test/unit/stack-status.test.mjs` 8/8，全量标准 336 tests / 327 pass / 9 skipped、live 336/336；D-092。

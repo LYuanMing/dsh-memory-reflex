@@ -32,7 +32,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 - **Fact API 在线热加载（隔离）**：`fact_api.py --watch-current` 每请求哈希 `CURRENT.json`，指针变化时先构建/校验新 generation 再原子替换服务；失败保留旧 generation 并 30s 冷却。真机同一进程 gen1 5 facts → gen2 6 → gen3 7，30/30 health 与 30/30 facts 请求切到新 generation，health 稳态 p95 15.77ms；memory_ops 全量 214 tests OK。生产 1939/Fact API 未启用。证据 [FACT-API-WATCH-CURRENT-20261129](docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt)；D-087。
 - **Registry 增量同步（隔离）**：`memory_ops.registry_sync` 单 publisher 锁 + 增量构建 + `index_digest` 对比 `CURRENT.json`，内容不变返回 unchanged、dry-run 不发布、变化才 publish。隔离真机用 gen1 2 facts → gen2 3 facts（新增）→ gen3 1 fact（删除，retired=2）→ unchanged，同一 Fact API PID 与 started_at 贯穿，切换期间 11 次 health 0 错误；`test_registry_sync.py` 5/5。修复重命名/移动/删除 topic 时旧 part 文件残留导致 publish 校验失败的真实缺陷；隔离真机补跨项目重命名、嵌套移动、20×10 大批增量（204 facts/609 ms）与 220 次并发写入 + 5 次 sync（0 错误），同一 Fact API PID 12588。未接生产 publication 或生产 Fact API。证据 [REGISTRY-SYNC-20261129](docs/evidence/REGISTRY-SYNC-20261129.txt)、[REGISTRY-SYNC-EDGES-20261129](docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt)；D-089、D-090。
 - **多项目 Scope（默认 single）**：`scope.mode="multi-project"` 需要显式白名单与任务依据词，跨项目检索逐 scope 校验并审计 `effective_scopes`；未知项目不会扩全库。真机探针解析 openviking + 6tisch-parallel-join 两个 scope，越界事实 0。
-- **受控隔离 Memory Stack**：`memory_ops/memory_stack.py` 把 `registry_sync --watch` → publication → `fact_api --watch-current` 串成 status/start/stop/restart/ensure-running 生命周期；校验进程身份、health、pointer generation、端口；未知端口占用拒绝启动、未知 PID 不杀。真机：watch 热切换不重启 Fact API（PID 不变、2→3 facts）、杀服务后 status 检出并 ensure-running 恢复、端口冲突拒绝；`test_memory_stack.py` 3/3，memory_ops 全量 217 tests OK。证据 [MEMORY-STACK-20261129](docs/evidence/MEMORY-STACK-20261129.txt)；D-091。
+- **受控隔离 Memory Stack**：`memory_ops/memory_stack.py` 把 `registry_sync --watch` → publication → `fact_api --watch-current` 串成 status/start/stop/restart/ensure-running 生命周期；校验进程身份、health、pointer generation、端口；未知端口占用拒绝启动、未知 PID 不杀。真机：watch 热切换不重启 Fact API（PID 不变、2→3 facts）、杀服务后 status 检出并 ensure-running 恢复、端口冲突拒绝；`test_memory_stack.py` 3/3，memory_ops 全量 217 tests OK。`tools/stack-status.mjs` 可把它的只读 status 合并进统一 stack report（正例全 ok，stop 后 exit=1 并定位故障），测试 8/8。证据 [MEMORY-STACK-20261129](docs/evidence/MEMORY-STACK-20261129.txt)、[统一检查](docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt)；D-091、D-092。
 - **服务生命周期**：现有 ov-services.ps1 管理 1934/1939/Worker；status/健康/依赖顺序已实测，stop 路径新增 PID 复用防护；隔离探针已验证 `Start-Process` 路径的 supervisor/service 在 graceful headless DSH 退出后存活（D-078），生产持久化任务未安装、supervisor 未运行，Windows Service 当前不可行。
 - **Memory Evolution**：影子 Worker 只读运行，提案 3,447 valid / 97.57%，生产写 0；24h 窗口进行中，Canary/Admin Strict/Executor 未启用。一次真实 commit（`session-13c2bd63`）在 08:51:12Z 生成 `archive_037/memory_diff.json`，worker 11.2s 后发现并处理（`done_no_actions`），递送闭环成立；diff 为 0 变更，不证明提案质量。
 - **官方链路**：MCP `/mcp` initialize 经 1934 与 1939 均 200（server openviking 1.30.0），1939 `tools/list` 返回 24 个工具；capture/commit 200；一次 commit 的 memory_diff 被 worker 发现并处理。证据 [OFFICIAL-CHAIN-20261129](docs/evidence/OFFICIAL-CHAIN-20261129.txt)。
@@ -124,9 +124,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 325 pass + 9 live-only skipped（334 tests）
-OPENVIKING_LIVE=1 node --test test/   # 334 tests；Fact API 未启动时 329 pass + 5 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys.json node --test test/   # 334/334（需临时启动隔离 1940）
+node --test test/                 # 327 pass + 9 live-only skipped（336 tests）
+OPENVIKING_LIVE=1 node --test test/   # 336 tests；Fact API 未启动时 331 pass + 5 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1941 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys-1941.json node --test test/   # 336/336（需临时启动隔离 1941）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```

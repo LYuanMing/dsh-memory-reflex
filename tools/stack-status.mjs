@@ -15,9 +15,11 @@
  *     --proxy http://127.0.0.1:1939 \
  *     --openviking http://127.0.0.1:1934 \
  *     --worker-status D:/OpenVikingData/_work/p59-shadow/status.json \
+ *     --memory-stack-root D:/OpenVikingData/_work/stack-lifecycle \
  *     --json
  */
 import { createHash } from "node:crypto";
+import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -39,7 +41,8 @@ function parseArgs(argv) {
   };
   const takes = new Set([
     "--publisher-root", "--fact-api", "--fact-api-key-file", "--fact-api-key-env",
-    "--proxy", "--openviking", "--worker-status", "--timeout-ms", "--max-worker-stale-seconds"
+    "--proxy", "--openviking", "--worker-status", "--timeout-ms", "--max-worker-stale-seconds",
+    "--memory-stack-root", "--memory-stack-python", "--memory-stack-cwd"
   ]);
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -55,11 +58,14 @@ function parseArgs(argv) {
     else if (arg === "--proxy") out.proxyUrl = value;
     else if (arg === "--openviking") out.openvikingUrl = value;
     else if (arg === "--worker-status") out.workerStatus = value;
+    else if (arg === "--memory-stack-root") out.memoryStackRoot = value;
+    else if (arg === "--memory-stack-python") out.memoryStackPython = value;
+    else if (arg === "--memory-stack-cwd") out.memoryStackCwd = value;
     else if (arg === "--timeout-ms") out.timeoutMs = Number(value);
     else if (arg === "--max-worker-stale-seconds") out.maxWorkerStaleSeconds = Number(value);
   }
-  if (!out.publisherRoot && !out.factApiUrl && !out.proxyUrl && !out.openvikingUrl && !out.workerStatus) {
-    throw new Error("nothing to check: pass at least one of --publisher-root, --fact-api, --proxy, --openviking, --worker-status");
+  if (!out.publisherRoot && !out.factApiUrl && !out.proxyUrl && !out.openvikingUrl && !out.workerStatus && !out.memoryStackRoot) {
+    throw new Error("nothing to check: pass at least one of --publisher-root, --fact-api, --proxy, --openviking, --worker-status, --memory-stack-root");
   }
   return out;
 }
@@ -197,6 +203,71 @@ export function checkWorker(statusPath, { maxStaleSeconds = 300, now = Date.now(
   return result;
 }
 
+function runCommand(command, args, { cwd, env, timeoutMs = 5000 } = {}) {
+  return new Promise((resolvePromise) => {
+    const child = spawn(command, args, { cwd, env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+    let stdout = "";
+    let stderr = "";
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolvePromise(value);
+    };
+    const timer = setTimeout(() => {
+      child.kill();
+      finish({ code: null, stdout, stderr, timedOut: true });
+    }, timeoutMs);
+    child.stdout.on("data", (chunk) => { stdout += chunk.toString("utf8"); });
+    child.stderr.on("data", (chunk) => { stderr += chunk.toString("utf8"); });
+    child.on("error", (error) => finish({ code: null, stdout, stderr, error }));
+    child.on("close", (code) => finish({ code, stdout, stderr }));
+  });
+}
+
+export function memoryStackArgs(root) {
+  return ["-m", "memory_ops.memory_stack", "status", "--root", resolve(root), "--json"];
+}
+
+export function parseMemoryStackReport(text, code) {
+  const result = { id: "memory-stack", ok: false, problems: [] };
+  let parsed = null;
+  try { parsed = JSON.parse(String(text ?? "")); } catch { result.problems.push("invalid_json"); return result; }
+  if (!parsed || typeof parsed !== "object") { result.problems.push("invalid_report"); return result; }
+  result.root = parsed.root ?? null;
+  result.generation = parsed.generation ?? null;
+  result.port = parsed.port ?? null;
+  result.services = parsed.services ?? null;
+  const issues = Array.isArray(parsed.issues) ? parsed.issues.map((issue) => String(issue)) : [];
+  result.problems.push(...issues);
+  if (code !== 0) result.problems.push("exit:" + code);
+  if (parsed.ok !== true && result.problems.length === 0) result.problems.push("status_not_ok");
+  result.ok = parsed.ok === true && code === 0 && issues.length === 0;
+  return result;
+}
+
+export async function checkMemoryStack(root, options = {}) {
+  const {
+    python = process.env.MEMORY_STACK_PYTHON || "python",
+    cwd = process.env.MEMORY_STACK_CWD || process.cwd(),
+    timeoutMs = options.timeoutMs ?? 10000,
+    env = process.env,
+    runner = runCommand
+  } = options;
+  const result = { id: "memory-stack", root: resolve(root), ok: false, problems: [] };
+  try {
+    const run = await runner(python, memoryStackArgs(root), { cwd, env, timeoutMs });
+    if (run?.timedOut) { result.problems.push("timeout"); return result; }
+    if (run?.error) { result.problems.push("spawn_failed:" + String(run.error.message ?? run.error)); return result; }
+    const parsed = parseMemoryStackReport(run.stdout, run.code);
+    return { ...parsed, stderr: String(run.stderr ?? "").trim().slice(0, 400) || undefined };
+  } catch (error) {
+    result.problems.push(String(error.message ?? error));
+    return result;
+  }
+}
+
 export async function checkStack(options) {
   const checks = [];
   const warnings = [];
@@ -215,6 +286,14 @@ export async function checkStack(options) {
   if (options.proxyUrl) { proxy = await checkProxy(options.proxyUrl, options.timeoutMs); checks.push(proxy); }
   if (options.openvikingUrl) checks.push(await checkOpenViking(options.openvikingUrl, options.timeoutMs));
   if (options.workerStatus) checks.push(checkWorker(options.workerStatus, { maxStaleSeconds: options.maxWorkerStaleSeconds }));
+  if (options.memoryStackRoot) {
+    checks.push(await checkMemoryStack(options.memoryStackRoot, {
+      python: options.memoryStackPython,
+      cwd: options.memoryStackCwd,
+      timeoutMs: options.timeoutMs,
+      runner: options.memoryStackRunner
+    }));
+  }
 
   if (publisher?.ok && factApi?.ok) {
     if (publisher.generation && factApi.pointerGeneration && publisher.generation !== factApi.pointerGeneration) {
@@ -253,6 +332,7 @@ function renderText(report) {
     if (check.id === "recall-proxy") lines.push("    version=" + check.version + " registry=" + JSON.stringify(check.registry));
     if (check.id === "openviking") lines.push("    version=" + check.version);
     if (check.id === "worker") lines.push("    state=" + check.state + " backlog=" + check.backlog + " stale=" + check.staleSeconds + "s");
+    if (check.id === "memory-stack") lines.push("    generation=" + check.generation + " port=" + JSON.stringify(check.port));
   }
   for (const warning of report.warnings) lines.push("warning: " + warning);
   return lines.join("\n") + "\n";

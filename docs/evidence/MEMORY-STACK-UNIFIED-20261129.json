@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "id": "publisher",
+      "ok": true,
+      "root": "D:\\OpenVikingData\\_work\\stack-lifecycle\\publication",
+      "problems": [],
+      "generation": "gen-20261129T1440067-a91102c1",
+      "publishedAt": "2026-11-29T14:40:06.833126Z",
+      "previous": "gen-20261129T1440024-8237e4a4",
+      "publicationGeneration": "gen-20261129T1440067-a91102c1",
+      "counts": {
+        "facts": 3,
+        "topics": 1,
+        "retired": 0
+      }
+    },
+    {
+      "id": "fact-api",
+      "url": "http://127.0.0.1:1956",
+      "ok": true,
+      "problems": [],
+      "status": 200,
+      "pointerGeneration": "gen-20261129T1440067-a91102c1",
+      "indexDir": "D:\\OpenVikingData\\_work\\stack-lifecycle\\publication\\generations\\gen-20261129T1440067-a91102c1",
+      "counts": {
+        "facts": 3,
+        "topics": 1,
+        "retired": 0
+      },
+      "validated": true,
+      "readOnly": true,
+      "generation": "2026-11-29T14:40:06.752528Z"
+    },
+    {
+      "id": "memory-stack",
+      "ok": true,
+      "problems": [],
+      "root": "D:\\OpenVikingData\\_work\\stack-lifecycle",
+      "generation": "gen-20261129T1440067-a91102c1",
+      "port": {
+        "host": "127.0.0.1",
+        "port": 1956,
+        "listening": true
+      },
+      "services": {
+        "sync": {
+          "pid": 19772,
+          "alive": true,
+          "identity": true,
+          "launcherPid": null
+        },
+        "factApi": {
+          "pid": 10180,
+          "launcherPid": 5752,
+          "alive": true,
+          "identity": true,
+          "generation": "gen-20261129T1440067-a91102c1",
+          "health": true
+        }
+      }
+    },
+    {
+      "id": "generation-match",
+      "ok": true,
+      "generation": "gen-20261129T1440067-a91102c1"
+    },
+    {
+      "id": "generation-counts",
+      "ok": true
+    }
+  ],
+  "warnings": [],
+  "publisher": {
+    "id": "publisher",
+    "ok": true,
+    "root": "D:\\OpenVikingData\\_work\\stack-lifecycle\\publication",
+    "problems": [],
+    "generation": "gen-20261129T1440067-a91102c1",
+    "publishedAt": "2026-11-29T14:40:06.833126Z",
+    "previous": "gen-20261129T1440024-8237e4a4",
+    "publicationGeneration": "gen-20261129T1440067-a91102c1",
+    "counts": {
+      "facts": 3,
+      "topics": 1,
+      "retired": 0
+    }
+  },
+  "factApi": {
+    "id": "fact-api",
+    "url": "http://127.0.0.1:1956",
+    "ok": true,
+    "problems": [],
+    "status": 200,
+    "pointerGeneration": "gen-20261129T1440067-a91102c1",
+    "indexDir": "D:\\OpenVikingData\\_work\\stack-lifecycle\\publication\\generations\\gen-20261129T1440067-a91102c1",
+    "counts": {
+      "facts": 3,
+      "topics": 1,
+      "retired": 0
+    },
+    "validated": true,
+    "readOnly": true,
+    "generation": "2026-11-29T14:40:06.752528Z"
+  },
+  "proxy": null
+}

@@ -1,0 +1,49 @@
+# 统一 Memory Stack 只读状态检查（2026-11-29）
+
+范围：隔离 stack root `D:/OpenVikingData/_work/stack-lifecycle`，Fact API `127.0.0.1:1956`；未接触生产 1934/1939/Worker，未改生产 publication 或 OpenViking 生产 Schema/Embedding/索引。
+
+## 工具改动
+
+`tools/stack-status.mjs` 新增只读检查：
+
+```text
+--memory-stack-root <root> --memory-stack-python <python> [--memory-stack-cwd <dir>]
+```
+
+它调用 `python -m memory_ops.memory_stack status --root <root> --json`，把 sync 身份、Fact API health/PID、pointer generation、端口与 issues 合并进统一 stack report；不启动、不停止、不修改任何服务。进程超时/非零退出/非法 JSON 都按失败处理。
+
+## 正例（stack running）
+
+命令（节选）：
+
+```text
+node tools/stack-status.mjs --publisher-root .../stack-lifecycle/publication \
+  --fact-api http://127.0.0.1:1956 --fact-api-key-file .../stack-lifecycle/keys.json \
+  --memory-stack-root .../stack-lifecycle --memory-stack-python .../venv/Scripts/python.exe \
+  --memory-stack-cwd D:/OpenVikingData --json
+```
+
+结果：exit=0，ok=true；publisher / fact-api / memory-stack / generation-match / generation-counts 全部 ok=true；generation `gen-20261129T1440067-a91102c1`。完整输出见 `MEMORY-STACK-UNIFIED-20261129.json`（SHA256 a0fe50452d69a004f155bc84c6258c8a70b996347b3975459f6a47de9f199956）。
+
+## 负例（stack stopped）
+
+执行 `memory_stack stop --root .../stack-lifecycle --json`（ok=true, portOpen=false）后，同一命令：
+
+- exit=1，ok=false；
+- fact-api: `request_failed:fetch failed`；
+- memory-stack: `sync_not_running`、`fact_api_unreachable`、`exit:1`；
+- publisher 仍 ok，说明失败定位到服务生命周期而不是 publication。
+完整输出见 `MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（SHA256 9c17454ad0b39c7d26174c9f51a2488cee89a6e967df532298141abc6b824474）。
+
+## 测试
+
+- `test/unit/stack-status.test.mjs` 8/8（新增 2 条：报告解析、CLI 调用/超时/失败）。
+- 全量标准 `node --test test/`：336 tests / 327 pass / 9 skipped / 0 fail，`docs/evidence/tests-full-20261129bd.txt`。
+- 全量 live（OPENVIKING_LIVE=1，FACT_API_LIVE=1 指向隔离 1941）：336/336 pass / 0 skipped，`docs/evidence/tests-full-20261129be.txt`。
+- 隔离 1941 与 1956 在证据采集后均已停止；生产服务未改动。
+
+## 边界
+
+- 只覆盖本机 Windows、单控制器、只读 status；未接 `service_manager`/DSH 插件入口，未做开机自启、Windows Service、SIGKILL supervisor、多控制器并发。
+- 统一 report 的 `ok` 只表示当前观测点；不是可用性 SLA，也不证明生产 registry 已切换。
+- 生产 Active 仍 blocked。

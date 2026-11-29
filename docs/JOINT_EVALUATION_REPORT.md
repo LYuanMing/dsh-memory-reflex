@@ -59,7 +59,7 @@
 | PID 复用防护 | stop 路径新增名称+命令行匹配；未匹配写 `stop.pid_reuse_ignored` | 本轮修改 |
 | 单实例锁 | start/stop/restart/start-all/stop-all 用 state 排他锁；并发 A/B 区间不重叠，死 PID 锁可回收 | `SERVICE-LOCK-20261129.txt` |
 | 持久化 | 生产未安装任务、supervisor 未运行；隔离探针已验证 supervisor/service 可跨 graceful DSH 退出存活；Windows Service 不可行 | 同上 / `JOB-OBJECT-20261129.txt` |
-| 隔离 Memory Stack 控制器 | `memory_stack.py`：start/status/stop/restart/ensure-running；watch sync 热切换不重启 Fact API（PID 不变、2→3 facts）；杀服务后 status 检测并 ensure-running 恢复；端口冲突拒绝且不杀 listener；3/3 单测；全量 memory_ops 217 tests | `MEMORY-STACK-20261129.txt/.json`；D-091 |
+| 隔离 Memory Stack 控制器 | `memory_stack.py`：start/status/stop/restart/ensure-running；watch sync 热切换不重启 Fact API（PID 不变、2→3 facts）；杀服务后 status 检测并 ensure-running 恢复；端口冲突拒绝且不杀 listener；3/3 单测；全量 memory_ops 217 tests。统一只读检查接入 `tools/stack-status.mjs`，正例全 ok、stop 后 exit=1 并定位到 `sync_not_running`/`fact_api_unreachable` | `MEMORY-STACK-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`；D-091、D-092 |
 | Job Object / DSH 退出 | 隔离 headless DSH 中由 `ov-services.ps1` 启动 supervisor/service；DSH exit 0 后均存活；`stop`/`supervisor-stop` 可清理 | `JOB-OBJECT-20261129.txt` |
 | 冷启动（整机重启） | 用户重启后 3 服务全部停止、端口空闲；手动 `start-all` 全部恢复，1934/1939 健康 200，worker backlog 0；**不证明开机自启** | `REBOOT-RECOVERY-20261129.txt`；D-080 |
 | 多项目 Scope | 8/8 单测；8 个真实项目各一次只读 find（11–243 facts/项目，越界 0）；跨项目问题解析 2 scope、125/62 facts；sibling/未知/跨 space/穿越均拒绝 | `multi-project-matrix.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
@@ -93,7 +93,7 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 334 tests：标准 325 pass + 9 skipped；含 OpenViking 与临时 Fact API live 334/334 pass / 0 skipped / 0 fail | `tests-full-20261129ba/bb/bc.txt` |
+| 单元/集成/live | 336 tests：标准 327 pass + 9 skipped；含 OpenViking 与隔离 Fact API live 336/336 pass / 0 skipped / 0 fail | `tests-full-20261129bd/be.txt` |
 | memory_ops 测试 | 214 tests OK（含 registry_publish 6、watch-current 3、registry_sync 5） | `tests-memoryops-20261129edges.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 重启后新窗口 0.05 天（since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
@@ -120,6 +120,6 @@
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“334 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+2. 不得用“336 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。
