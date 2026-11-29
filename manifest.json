@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e89724f60e7d93b507cf11af9a7715175307af5503e6ffe877ba37dd39b1f581",
-      "bytes": 151580
+      "sha256": "4d8ab3d875620d41b5839749facab32da761b4689cfb6be18cfe2e45b9d907ea",
+      "bytes": 155126
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "0a565e494c18dc9fb503bf548326e085705419a307fbb6d3a04a78e8a6b51c64",
-      "bytes": 37389
+      "sha256": "9a44ee2f322c8066036e1f923bd1bc5d8550ee41d50f864490088df3476e28b4",
+      "bytes": 37568
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "0e974009c15c54b7f62e4be6fd357a8715010a854ae4498fb6ad44c9ec8eb865",
-      "bytes": 19889
+      "sha256": "47e418b4e7bc4e2475663d517136ca137a39e822c89946165b8e2289e8aa96c7",
+      "bytes": 20086
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "568a92432eb7ba5830c53cccca06ccc506b13e2e04f651fd9a1ad1865719b75f",
-      "bytes": 77142
+      "sha256": "96165685692e79bc1842c2a12845f155828c6dc4793dce62dca7cad469a85b72",
+      "bytes": 78045
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -89,7 +89,7 @@
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
-      "sha256": "a756a39538b75ce1336fed0b513633463ee9c3b17e11edbd7f741d3d21f821f4",
+      "sha256": "43bda86091518c0a59e5839befba7363e9c5a2aca9c7183d7041be716d9f243a",
       "bytes": 17218
     },
     "multiProjectScope": {
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "8187f63c7a52b6ab0107b3810f8a0ac73d5657f3f350303117095e82410cfc70",
-      "bytes": 13657
+      "sha256": "cc798e254207daedc2d977911166edae94772e1295dd4e1385213b8f6a5bda17",
+      "bytes": 13744
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,12 +119,12 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "746a6da5ba4720f9e168dcaaabff4253a2b85467d1d6df603a49f38486ae9d0b",
-      "bytes": 9952
+      "sha256": "91162078094a42d304c7e3c6817ded8647be773aa8902f567e14bb64dc3aede9",
+      "bytes": 10354
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
-      "sha256": "164bad96b09a67adb3ed1fbd25b48c1ab07e3ef00f6bd72ec9ba08ccbb9304af",
+      "sha256": "9b13d4054186b1720dc8caa75b2018c97ebf981e0ae3fff609265e9fb8a354e2",
       "bytes": 5193
     },
     "recallAlgorithm": {
@@ -203,14 +203,14 @@
       "bytes": 2030
     },
     "testsFullStandard": {
-      "path": "docs/evidence/tests-full-20261129bd.txt",
-      "sha256": "0fd35cbc016c37e19cfd8b90596e6a82a21398e6857f3447bf232f9760ee0f30",
-      "bytes": 24423
+      "path": "docs/evidence/tests-full-20261129bf.txt",
+      "sha256": "440fa94b388c937332a9b7bb170c1962fc579f86cce2df9b6f000df4f498ba2b",
+      "bytes": 24795
     },
     "testsFullLive": {
-      "path": "docs/evidence/tests-full-20261129be.txt",
-      "sha256": "3e24bd48e655547c3e40f20ecf96d7260da586c13d76e2b806c88d4c181f643c",
-      "bytes": 24383
+      "path": "docs/evidence/tests-full-20261129bg.txt",
+      "sha256": "83ab631e99a3b30247164414be33500f599d4b4d51c236643378939b85332f37",
+      "bytes": 24751
     }
   },
   "acceptance": {
@@ -259,19 +259,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129be.txt",
-        "live": "docs/evidence/tests-full-20261129be.txt",
-        "standard": "docs/evidence/tests-full-20261129bd.txt",
+        "full": "docs/evidence/tests-full-20261129bg.txt",
+        "live": "docs/evidence/tests-full-20261129bg.txt",
+        "standard": "docs/evidence/tests-full-20261129bf.txt",
         "count": {
-          "tests": 336,
-          "pass": 336,
+          "tests": 340,
+          "pass": 340,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 336,
-          "livePass": 336,
+          "liveTests": 340,
+          "livePass": 340,
           "standard": {
-            "tests": 336,
-            "pass": 327,
+            "tests": 340,
+            "pass": 331,
             "skipped": 9
           }
         }
@@ -1134,14 +1134,14 @@
         "file": "eval/review/coverage-comparison.json",
         "status_": "pending-review",
         "labelSource": null,
-        "samples": 0,
+        "samples": 100,
         "disagreementsReviewed": 0,
         "modes": [
           "inferred",
           "strict",
           "tier2"
         ],
-        "note": "D-028/D-031: the gate checks verified coverage quality; with 0 disagreements it needs samplesReviewed>=30; the file is still pending-review",
+        "note": "D-028/D-031/D-093: the gate checks verified coverage quality; with 0 disagreements it needs samplesReviewed>=30; tooling and 40-sample form are ready, but the file is still pending-review (0 human reviews).",
         "disagreements": 0,
         "samplesReviewed": 0
       },
@@ -1331,11 +1331,11 @@
           "strict",
           "tier2"
         ],
-        "inferredInject": 18,
-        "strictInject": 18,
+        "inferredInject": 15,
+        "strictInject": 15,
         "disagreements": 0,
         "tier2": "unavailable: no model endpoint, not fabricated",
-        "note": "D-031: grounding makes strict agree with inferred on this set; 0 disagreements is not equivalence and the gate still requires human samples (samplesReviewed>=30 when disagreements=0)",
+        "note": "D-031/D-093: grounding makes strict agree with inferred on this set; 2026-11-29 snapshot has 15 injections per mode (earlier run 18 due retrieval nondeterminism). 0 disagreements is not equivalence and the gate still requires human samples (samplesReviewed>=30 when disagreements=0).",
         "shadow": {
           "module": "core/select/compare-coverage.mjs",
           "tool": "tools/coverage-shadow.mjs",
@@ -1380,6 +1380,15 @@
             "since": "2026-11-29T11:12:08Z",
             "note": "all comparisons abstained in both modes; 0 disagreement is not equivalence and does not cover injection samples"
           }
+        },
+        "review": {
+          "build": "eval/build-coverage-review.mjs",
+          "form": "eval/coverage-review-form.mjs",
+          "score": "eval/score-coverage-review.mjs",
+          "sample": "eval/review/coverage-sample.json",
+          "template": "eval/review/coverage-answers.template.json",
+          "formFile": "eval/review/coverage-form.html",
+          "status": "pending-review"
         }
       },
       "syncBudget": {
@@ -2625,6 +2634,45 @@
           "live": 336,
           "unitStackStatus": 8
         }
+      },
+      "reviewCoverage": {
+        "status": "pending-review",
+        "decision": "D-093",
+        "script": "eval/build-coverage-review.mjs",
+        "form": "eval/coverage-review-form.mjs",
+        "score": "eval/score-coverage-review.mjs",
+        "formFile": "eval/review/coverage-form.html",
+        "sample": "eval/review/coverage-sample.json",
+        "template": "eval/review/coverage-answers.template.json",
+        "gateInput": "eval/review/coverage-comparison.json",
+        "gateStatus": "pending-review",
+        "raw": "eval/results/coverage-comparison-raw.json",
+        "scoreOutput": "eval/results/coverage-review-score.json",
+        "samples": 40,
+        "inject": 15,
+        "abstain": 25,
+        "disagreements": 0,
+        "tests": "test/unit/coverage-review.test.mjs",
+        "verified": {
+          "human30": "reviewed",
+          "external30": "pending-review",
+          "assistantReviewer": "pending-review",
+          "disagreement10of12": "reviewed",
+          "template": "pending-review"
+        },
+        "hashes": {
+          "raw": "0d4dc693b3abd006ed841b3bc502f98ed62638d75200ed2fc2b029f2affc01fb",
+          "sample": "958bd0be659197db3959ec208e14590163814a430eb223522041fa48453ac210",
+          "template": "63fea35b529a63eecc746ad149baf99952f42c36564940f8e79c303363a11f30",
+          "form": "37d918d677c467ef72e73f673aef35e35d4e13f0e5775d7d982b129deb27a01c",
+          "gate": "c1abdd9c666cbda8cbb91cd91c32621e6c8a59d95dd2b0e933bed8ca2b79ede1",
+          "score": "9a8ff131e64aa6a88318e861cbdf070d5ddae96eee023e2cfc0e7da3d8859c9f"
+        },
+        "testsEvidence": {
+          "standard": "docs/evidence/tests-full-20261129bf.txt",
+          "live": "docs/evidence/tests-full-20261129bg.txt"
+        },
+        "note": "Form hides machine expectations; only human_review with a non-model reviewer can pass. This is not Task Success and not a production active release."
       }
     },
     "capabilities": [
@@ -2769,6 +2817,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T15:13:14.186Z",
+  "updatedAt": "2026-11-29T15:33:19.038Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

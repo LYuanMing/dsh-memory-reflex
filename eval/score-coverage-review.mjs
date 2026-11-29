@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+/**
+ * Score a human review of the coverage comparison and write the gate input.
+ *
+ * Only labelSource=human_review can flip status to "reviewed". With zero mode
+ * disagreements the gate requires at least 30 reviewed samples; with
+ * disagreements it requires at least 10 reviewed disagreements.
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { normalizeLabelSource } from "./review-labels.mjs";
+
+const MODEL_REVIEWER = /assistant|self|external[-_ ]?llm|model/i;
+const DECISIONS = new Set(["yes", "no", "uncertain"]);
+const CONFIDENCE = new Set(["high", "medium", "low"]);
+
+function answerComplete(row, answer) {
+  if (!answer || typeof answer !== "object") return false;
+  if (answer.sampleStatus === "invalid_sample") return false;
+  if (!DECISIONS.has(answer.decisionAppropriate)) return false;
+  if (!CONFIDENCE.has(answer.confidence)) return false;
+  if (row.inferred?.decision === "inject") {
+    if (!["yes", "no", "uncertain", "not_applicable"].includes(answer.factsNecessary)) return false;
+    if (!["yes", "no", "uncertain", "not_applicable"].includes(answer.factsSufficient)) return false;
+  }
+  if (row.disagree && !["same", "inferred", "strict", "uncertain"].includes(answer.modeChoice)) return false;
+  return true;
+}
+
+export function scoreCoverageReview({ raw, sample, answers, reviewer = null, labelSource = null, reviewedAt = null } = {}) {
+  const rows = Array.isArray(sample?.rows) ? sample.rows : (raw?.rows ?? []);
+  const answered = answers?.answers && typeof answers.answers === "object" ? answers.answers : {};
+  const sourceLabel = normalizeLabelSource(labelSource ?? answers?.labelSource);
+  const sourceReviewer = String(reviewer ?? answers?.reviewer ?? "").trim();
+  let samplesReviewed = 0;
+  let invalidSamples = 0;
+  let disagreementsReviewed = 0;
+  let yes = 0;
+  let no = 0;
+  for (const row of rows) {
+    const answer = answered[row.id];
+    if (answer?.sampleStatus === "invalid_sample") { invalidSamples += 1; continue; }
+    if (!answerComplete(row, answer)) continue;
+    samplesReviewed += 1;
+    if (row.disagree) disagreementsReviewed += 1;
+    if (answer.decisionAppropriate === "yes") yes += 1;
+    else if (answer.decisionAppropriate === "no") no += 1;
+  }
+  const disagreements = Number(raw?.disagreements ?? 0);
+  const samples = Number(raw?.samples ?? raw?.rows?.length ?? 0);
+  const human = sourceLabel === "human_review" && sourceReviewer.length > 0 && !MODEL_REVIEWER.test(sourceReviewer);
+  const coverage = disagreements > 0 ? disagreementsReviewed >= 10 : samplesReviewed >= 30;
+  const reviewed = human && samples >= 30 && coverage;
+  const gate = {
+    schemaVersion: 1,
+    status: reviewed ? "reviewed" : "pending-review",
+    labelSource: sourceLabel,
+    reviewer: sourceReviewer || null,
+    reviewedAt: reviewed ? (reviewedAt ?? new Date().toISOString()) : null,
+    samples,
+    samplesReviewed,
+    invalidSamples,
+    disagreements,
+    disagreementsReviewed,
+    modes: raw?.modes ?? ["inferred", "strict", "tier2"],
+    counts: raw?.counts ?? null,
+    notes: reviewed
+      ? "Human-reviewed coverage comparison; " + samplesReviewed + " samples reviewed (" + disagreementsReviewed + " disagreements)."
+      : "Coverage comparison not yet certified: " + samplesReviewed + " valid samples reviewed, " + invalidSamples + " invalid; requires human_review with " + (disagreements > 0 ? ">=10 reviewed disagreements" : ">=30 reviewed samples") + "."
+  };
+  return {
+    gate,
+    summary: {
+      rows: rows.length,
+      samplesReviewed,
+      invalidSamples,
+      disagreementsReviewed,
+      decisionYes: yes,
+      decisionNo: no,
+      human,
+      coverage,
+      criteriaMet: reviewed
+    }
+  };
+}
+
+function main() {
+  const root = resolve(import.meta.dirname, "..");
+  const rawPath = resolve(root, process.env.COVERAGE_RAW ?? "eval/results/coverage-comparison-raw.json");
+  const samplePath = resolve(root, process.env.COVERAGE_SAMPLE ?? "eval/review/coverage-sample.json");
+  const answersPath = resolve(root, process.env.COVERAGE_ANSWERS ?? (process.argv[2] ?? "eval/review/answers.coverage.json"));
+  const outPath = resolve(root, process.env.COVERAGE_OUT ?? "eval/review/coverage-comparison.json");
+  if (!existsSync(answersPath)) {
+    console.error("answers file not found: " + answersPath);
+    process.exit(2);
+  }
+  const raw = JSON.parse(readFileSync(rawPath, "utf8"));
+  const sample = existsSync(samplePath) ? JSON.parse(readFileSync(samplePath, "utf8")) : { rows: raw.rows ?? [] };
+  const answers = JSON.parse(readFileSync(answersPath, "utf8"));
+  const { gate, summary } = scoreCoverageReview({ raw, sample, answers });
+  mkdirSync(resolve(root, "eval/review"), { recursive: true });
+  mkdirSync(resolve(root, "eval/results"), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(gate, null, 2) + "\n");
+  writeFileSync(resolve(root, "eval/results/coverage-review-score.json"), JSON.stringify({ generatedAt: new Date().toISOString(), answers: answersPath.replaceAll("\\", "/").split("/eval/").pop(), gate, summary }, null, 2) + "\n");
+  console.log(JSON.stringify({ status: gate.status, samplesReviewed: gate.samplesReviewed, disagreementsReviewed: gate.disagreementsReviewed, labelSource: gate.labelSource, reviewer: gate.reviewer }));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main();

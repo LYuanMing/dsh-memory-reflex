@@ -676,3 +676,18 @@
 - 正例（隔离 1956，stack running）：exit=0，publisher/fact-api/memory-stack/generation-match/generation-counts 全 ok，generation `gen-20261129T1440067-a91102c1`。
 - 负例（`memory_stack stop` 后）：exit=1，fact-api `request_failed:fetch failed`，memory-stack `sync_not_running`/`fact_api_unreachable`/`exit:1`，publisher 仍 ok。
 - 证据 `MEMORY-STACK-UNIFIED-20261129.txt`、`.json`（positive）、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`；测试 `test/unit/stack-status.test.mjs` 8/8，全量标准 336 tests / 327 pass / 9 skipped、live 336/336；D-092。
+
+## 66. Coverage 对照人审包与质量计分（2026-11-29）
+
+- 新增 `eval/build-coverage-review.mjs`、`eval/coverage-review-form.mjs`、`eval/score-coverage-review.mjs`：从 100 条真实检索对照生成 40 条确定性样本（15 inject + 25 abstain；全部分歧优先），表单隐藏机器期望，支持 `invalid_sample`，计分只接受 `human_review` 且 reviewer 非模型。
+- 2026-11-29 快照：inferred 与 strict 各注入 15/100、0 分歧、0 检索错误、tier2 unavailable；此前 18 来自 OpenViking 返回顺序的轻微非确定性，本快照不再引用 18。
+- 产物哈希（SHA256）：
+  - `eval/results/coverage-comparison-raw.json`：0d4dc693b3abd006ed841b3bc502f98ed62638d75200ed2fc2b029f2affc01fb（355,016 B）
+  - `eval/review/coverage-sample.json`：958bd0be659197db3959ec208e14590163814a430eb223522041fa48453ac210（145,487 B）
+  - `eval/review/coverage-answers.template.json`：63fea35b529a63eecc746ad149baf99952f42c36564940f8e79c303363a11f30（9,723 B）
+  - `eval/review/coverage-form.html`：37d918d677c467ef72e73f673aef35e35d4e13f0e5775d7d982b129deb27a01c（121,555 B）
+  - `eval/review/coverage-comparison.json`：c1abdd9c666cbda8cbb91cd91c32621e6c8a59d95dd2b0e933bed8ca2b79ede1（571 B，`pending-review`，samples=100、samplesReviewed=0、invalid=0、disagreements=0）
+  - `eval/results/coverage-review-score.json`：9a8ff131e64aa6a88318e861cbdf070d5ddae96eee023e2cfc0e7da3d8859c9f（953 B）
+- 计分验证：30 条完整 human_review → reviewed；同批 external_llm_review 或 reviewer=assistant-self → pending；12 个分歧中复核 10 个 → reviewed；只复核 30 个无分歧样本 → pending；模板答案 → pending。
+- 测试：`test/unit/coverage-review.test.mjs` 4/4；全量标准 340 tests / 331 pass / 9 skipped（`tests-full-20261129bf.txt`，SHA256 440fa94b388c937332a9b7bb170c1962fc579f86cce2df9b6f000df4f498ba2b），live 340/340（`tests-full-20261129bg.txt`，SHA256 83ab631e99a3b30247164414be33500f599d4b4d51c236643378939b85332f37）。
+- 边界：40 条是抽样，不是全量；机器标签不是 Task Success；不允许伪造 human_review；coverage-quality 仍 block，生产 Active 仍 blocked。D-093。

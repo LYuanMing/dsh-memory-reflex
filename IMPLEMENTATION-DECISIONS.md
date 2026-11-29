@@ -1315,3 +1315,29 @@
 **证据**：`docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt`（SHA256 ec0494de…）、`.json`（a0fe5045…）、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（9c17454a…）；`MEMORY-STACK-20261129.txt/.json`；隔离 1941/1956 采集后均已停止。
 
 **限制**：只读观测，不是 supervisor；未接 `service_manager`/DSH 插件；不覆盖开机自启、Windows Service、SIGKILL supervisor、多控制器并发；报告 ok 不是 SLA；生产 Active 仍 blocked。
+
+
+## D-093：Coverage 对照的人审包与质量门禁计分（2026-11-29）
+
+**目标**：coverage-quality 不接受“模式名”，只接受人审过的覆盖判定质量（D-028/D-031）。本轮补齐从 raw 对照到人审计分的工具链，不修改 inferred/strict 的生产配置，也不把机器复核冒充人审。
+
+**实现**：
+- `eval/build-coverage-review.mjs`：读 `eval/results/coverage-comparison-raw.json` 与 `eval/snapshot-v2/tasks.jsonl`，生成 `eval/review/coverage-sample.json`、`coverage-answers.template.json`、`coverage-form.html`。选择顺序为全部分歧 → 全部 inject → 按步长补 abstain 到 40 条；表单不写 `expectedDecision`/`expectedFacts`，只给问题、need/gap、最多 8 条真实候选事实样本与 inferred/strict/tier2 结果。
+- `eval/coverage-review-form.mjs`：5 个维度——`decisionAppropriate`、`factsNecessary`、`factsSufficient`、`modeChoice`（仅分歧行）、`confidence`；支持 `invalid_sample` 与 `not_applicable`；下载 `answers.coverage.json`。
+- `eval/score-coverage-review.mjs`：只有 `labelSource=human_review`、reviewer 非空且不匹配 `assistant|self|external-llm|model`、`samples>=30`、0 分歧时 `samplesReviewed>=30`（有分歧时 `disagreementsReviewed>=10`）才写 `status=reviewed`；`external_llm_review`、缺失 reviewer 或未达阈值一律 `pending-review`。CLI 写 `eval/review/coverage-comparison.json` 与 `eval/results/coverage-review-score.json`。
+- `eval/compare-coverage.mjs`：row 增 `candidateSample`（前 8 条事实）；gate 的 `samples` 改为 `summary.samples`，并显式写 `samplesReviewed=0`，修复此前用分歧数当样本数（0 条）导致人审无法达标的问题。
+
+**2026-11-29 真实快照**：100 条 v2 任务、真实 OpenViking 0.5.3 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`）。inferred 与 strict 各注入 15 条、0 分歧、0 检索错误、tier2 `unavailable`。此前一次运行为 18 条注入，差异来自 OpenViking 返回顺序的轻微非确定性；本决定以 15/100 作为当前快照，旧 18 不再单独引用。抽样包：total 100、samples 40（15 inject + 25 abstain）、0 分歧，form 121,555 B。
+
+**计分验证**：
+- 30 条完整 `human_review` 答案 → `status=reviewed`、`samplesReviewed=30`、`samples=100`。
+- 同一批答案标为 `external_llm_review` → `pending-review`。
+- reviewer 写成 `assistant-self` → `pending-review`。
+- 12 个分歧样本中复核 10 个 → `reviewed`；只复核 30 个无分歧样本 → `pending-review`。
+- 模板/0 复核答案 → `pending-review`、`samplesReviewed=0`、`invalidSamples=0`，正式 gate 输入即此状态。
+
+**测试**：`test/unit/coverage-review.test.mjs` 4/4；全量标准 **340 tests / 331 pass / 9 skipped**（`docs/evidence/tests-full-20261129bf.txt`），live **340/340**（`docs/evidence/tests-full-20261129bg.txt`，OPENVIKING_LIVE=1 + FACT_API_LIVE=1 指向隔离 1941）。
+
+**证据/产物**：`eval/results/coverage-comparison-raw.json`、`eval/review/coverage-sample.json`、`coverage-answers.template.json`、`coverage-form.html`、`eval/review/coverage-comparison.json`（pending-review）、`eval/results/coverage-review-score.json`。
+
+**限制**：40 条只是 100 条的确定性抽样，不是全量；机器标签仍是开发诊断，不是 Task Success；必须由人填写，`external_llm_review` 与模板答案不能过门禁；coverage-quality 仍 block，生产 Active 仍 blocked。

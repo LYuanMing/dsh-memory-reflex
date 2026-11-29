@@ -94,7 +94,8 @@
 - `docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt/.json`（重命名/移动、20×10 大批增量、220 次并发写入；修复孤儿 part 缺陷；D-090）
 - `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
 - `docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（统一只读 stack 检查：正例全 ok、stop 后 exit=1；D-092）
-- `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（历史：OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）、`tests-full-20261129bd.txt`（标准 336 tests / 327 pass + 9 skipped）、`tests-full-20261129be.txt`（OpenViking + 隔离 Fact API live：336/336 pass / 0 skipped）
+- `eval/review/coverage-form.html`、`coverage-sample.json`、`coverage-answers.template.json`、`eval/results/coverage-comparison-raw.json`（Coverage 三模式人审包；15/100 注入快照、0 分歧、40 条样本；score `eval/score-coverage-review.mjs`；D-093）
+- `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（历史：OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）、`tests-full-20261129bd.txt`（历史：标准 336 tests / 327 pass + 9 skipped）、`tests-full-20261129be.txt`（历史 live）、`tests-full-20261129bf.txt`（标准 340 tests / 331 pass + 9 skipped）、`tests-full-20261129bg.txt`（OpenViking + 隔离 Fact API live：340/340 pass / 0 skipped）
 - memory_ops：217 tests OK（含 `test_registry_publish` 6、`FactApiWatchCurrentTest` 3、`test_registry_sync` 5、`test_memory_stack` 3）；`docs/evidence/tests-memoryops-20261129stack.txt`（SHA256 `7E2E1C7A…`）
 
 ## 7. 变更纪律

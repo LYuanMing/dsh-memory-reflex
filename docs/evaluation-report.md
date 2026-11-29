@@ -157,23 +157,24 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 ---
 
-### 2.5 Coverage 三模式对照（2026-11-28，真实检索）
+### 2.5 Coverage 三模式对照（2026-11-29，真实检索）
 
-脚本 `eval/compare-coverage.mjs`：100 条 v2 任务各发一次真实 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`），候选池不回填期望事实；同一个 need、同一份候选池、同一预算分别跑 `inferred` 与 `strict`，**不注入、不改 Agent 决策**。tier2 未接模型端点，如实记为 `unavailable`，不伪造结果。
+脚本 `eval/compare-coverage.mjs`：100 条 v2 任务各发一次真实 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`），候选池不回填期望事实；同一个 need、同一份候选池、同一预算分别跑 `inferred` 与 `strict`，**不注入、不改 Agent 决策**。tier2 未接模型端点，如实记为 `unavailable`，不伪造结果。2026-11-29 重跑时为 15 次注入（此前一次为 18 次）；OpenViking 返回顺序有轻微非确定性，文档以 15 为当前快照，旧 18 不再单独引用。
 
 | 模式 | 注入决策 | 说明 |
 |---|---|---|
-| inferred | 18 / 100 | 生产默认 |
-| strict | 18 / 100 | 同子句答案形状 |
+| inferred | 15 / 100 | 生产默认 |
+| strict | 15 / 100 | 同子句答案形状 |
 | tier2 | unavailable | 本轮无模型端点，未评估 |
-| 决策不一致 | **0** | 18 条注入逐条相同（事实集也相同） |
+| 决策不一致 | **0** | 15 条注入逐条相同（事实集也相同） |
 | 检索错误 | 0 | 100 次真实请求 |
 
 结论与限制：
 
 - grounding 硬门生效后，strict 在这 100 条上不再改变任何决策。此前“strict 0.52”来自旧机器标签集且无 grounding，不能与本次结果并列引用。
 - 0 分歧 **不等于** 两种模式等价：只说明在这 100 条、这套候选池上二者同判；两者也可能一起错。因此门禁不接受“模式名”，只接受人审过的覆盖判定质量（D-028 / D-031）。
-- 由于本轮没有分歧样本，门禁的“≥10 条分歧复核”不适用；改为“0 分歧时须复核 ≥30 条样本”。`eval/review/coverage-comparison.json` 当前为 `pending-review`，coverage-quality 仍 block。
+- 供人审的机器可读包已生成：`eval/build-coverage-review.mjs` 从 raw 中先取全部分歧、再取全部 15 条 inject、再按步长补 25 条 abstain，共 40 条；输出 `eval/review/coverage-sample.json`、`coverage-answers.template.json`、自包含 `coverage-form.html`（121,555 B）。表单隐藏机器期望，只展示问题、need/gap、候选事实样本与 inferred/strict/tier2 结果。
+- 计分脚本 `eval/score-coverage-review.mjs`：`human_review` 且 reviewer 非模型、`samples>=30`、0 分歧时 `samplesReviewed>=30`（有分歧时 `disagreementsReviewed>=10`）才写 `status=reviewed`；`external_llm_review` 一律 `pending-review`。当前正式 gate 输入 `eval/review/coverage-comparison.json` 为 `pending-review`（samples=100、samplesReviewed=0、invalid=0、disagreements=0）。
 
 ### 2.6 Shadow 指标与工具结果触发的回忆（2026-11-28，真机）
 
@@ -755,12 +756,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 0.99 只证明合成集上的选择行为；0.91/0.84 是旧机器标签集上的结果，0.27/0.26 是加入 grounding 后对同一旧集的结果，说明旧标签不可作为 Gold Standard。
 - v2 的 1.00 是 20 条 external_llm_review + 40 条 assistant-anchored 场景问句 + 40 条硬负例/控制上的结构一致性；正例通用模板 0 条，但 v2 的 realTraceTasks=0，仍不是 100 条人工复核，也不是 Task Success；该 20 条子集 20/20 是当前最可信的**回归**证据，但不是人审结论。§2.2 另有 5 条真实 runtime trace pilot，也不能替代人审。grounding 修复后，真实 5-topic 端到端 precision 从 0.9474 升到 1.00，但 recall 仍只有 0.4146，损失在检索层。
 - 真实检索候选池上的对照把“注入克制”变成可比较数字：E 注入 17/100 个任务、18 条事实，task 级精确率 1.00、false injection 0，fact token 1,539；B/C/D 注入 92/92/100 个任务，false 54/54/59，token 15,551/43,083/3,254,571。去掉 K=0 门的 F 退化到 B 级（false 54、精确率 0.413），证明该门是载荷路径。G_seed4 用 29 条事实/2,225 token 换 expected-fact 0.75，仍无 false injection，但 fact 精确率降到 0.5517；默认 seedCap=1 的取舍有数据支持，但不是全局最优证明。
-- Coverage 对照（§2.5）在 100 条真实检索候选池上给出 inferred 与 strict **0 分歧**（各 18 次注入）：grounding 之后 strict 在这套数据上不再改变决策。这只是“同判”，不是“等价”，更不是“正确”；门禁仍要求人审样本，不接受模式名。
+- Coverage 对照（§2.5）在 100 条真实检索候选池上给出 inferred 与 strict **0 分歧**（各 15 次注入，2026-11-29 快照）：grounding 之后 strict 在这套数据上不再改变决策。这只是“同判”，不是“等价”，更不是“正确”；门禁仍要求人审样本，不接受模式名。复核工具已就绪，`coverage-comparison.json` 仍为 `pending-review`。
 - Shadow 指标（§2.6）第一次量到工具结果触发的回忆：报错触发 recovery need，异步召回 111ms 在下一步决策前就绪（candidate OTR 1/1），最终因 K=0 正确弃权（injection OTR 0/1、answered 1/1）。样本 1 个会话，只能证明链路通，不能证明质量。
 - m11422 修复前后同条件回放（§2.11）只支持机制变化：24 个真实会话里 need 56→29、注入 0→1（52 tokens）、重复 rule+question 35→8；delegated 抑制与 R5/R13 改变了刺激构成，不能把 need 数下降当成漏检减少。必要性、漏召回、重复检索率、OTR 与决策收益仍未测。
 - Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap，且两个 false negative 是标签问题；`tier2.enabled=false` 不变。
 - Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
 - 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 回到 0）；DecisionFrame 把 R13 从 5 条降到 1 条但不改变本次注入数；Provisional 在本样本 0 命中，Tier2 未运行。不能以 1 次注入证明 Recall 改善。
-- 生产 active 仍被 release-check 的 shadow-window（0.17/14 天，截至 15:12Z）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
+- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天，截至 15:28Z）、human-review（无 human_review 标签）与 coverage-quality（pending-review，samples=100/samplesReviewed=0）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 工具触发正向召回（§2.21）：修复前因 focus 停在 `Write-Error`，知识库中的 COM15 失败原因被判 `gap_not_covered`；修复后 active 注入 F006，seq=25、157 estimated tokens、ledger 1，重复失败未二次注入。这证明 Recall→Selection→Injection 在工具结果刺激下可以走通，但知识来自 stub、LLM 是 mock、只有一条正例，不能当质量或生产能力证据。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

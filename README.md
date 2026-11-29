@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖与三任务 pilot，三任务准确率仅 0.40，默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：整机重启后的第三窗口从服务健康时刻 `2026-11-29T11:12:08Z` 重新计时（codeVersion `4ecc01b`），当前 0 天；旧窗口（9572a2f 0.14 天、更早混合版本 0.18/0.21 天）仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。m13860 检索归因诊断（41 条正例：topic 18/41，23 条 topic miss，6 条精确选择 miss）确认主损失在 topic 级而非 Embedding/权重，见 [检索归因报告](docs/retrieval-attribution-report.md)。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖与三任务 pilot，三任务准确率仅 0.40，默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：整机重启后的第三窗口从服务健康时刻 `2026-11-29T11:12:08Z` 重新计时（codeVersion `4ecc01b`），当前 0.18/14 天（1,082 次决策、2 个会话，截至 15:28Z）；旧窗口（9572a2f 0.14 天、更早混合版本 0.18/0.21 天）仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。Coverage 40 条人审包与计分脚本已就绪（`eval/build-coverage-review.mjs` / `eval/score-coverage-review.mjs`，D-093），仍待真人填写。填表步骤见 [人工复核交接](docs/review-handoff.md)。m13860 检索归因诊断（41 条正例：topic 18/41，23 条 topic miss，6 条精确选择 miss）确认主损失在 topic 级而非 Embedding/权重，见 [检索归因报告](docs/retrieval-attribution-report.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
 ### m14964 Fact API 双路召回（实验，生产默认关闭）
 
@@ -124,9 +124,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 327 pass + 9 live-only skipped（336 tests）
-OPENVIKING_LIVE=1 node --test test/   # 336 tests；Fact API 未启动时 331 pass + 5 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1941 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys-1941.json node --test test/   # 336/336（需临时启动隔离 1941）
+node --test test/                 # 331 pass + 9 live-only skipped（340 tests）
+OPENVIKING_LIVE=1 node --test test/   # 340 tests；Fact API 未启动时 331 pass + 5 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1941 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys-1941.json node --test test/   # 340/340（需临时启动隔离 1941）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
@@ -165,6 +165,9 @@ EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
 
 # Coverage 三模式对照（同一真实候选池；只记录、不注入）
 node eval/compare-coverage.mjs        # inferred vs strict；tier2 未接端点记为 unavailable
+node eval/build-coverage-review.mjs   # 40 条人审包：coverage-sample.json / coverage-form.html / answers.template.json
+# 浏览器打开 eval/review/coverage-form.html，下载后保存到 eval/review/answers.coverage.json
+node eval/score-coverage-review.mjs eval/review/answers.coverage.json  # 只接受 human_review；写 coverage-comparison.json
 
 # 100 条复核包（8 维度；允许 uncertain / invalid_sample；不暴露机器期望标签）
 node eval/build-review-package.mjs
@@ -185,7 +188,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（未满 14 天）、`human-review`（没有任何 `human_review` 标签数据）、`coverage-quality`（`coverage-comparison.json` 仍是 `pending-review`）。20 条 `external_llm_review` 不计入 human-review。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（没有任何 `human_review` 标签数据）、`coverage-quality`（`coverage-comparison.json` 仍是 `pending-review`，samples=100 / samplesReviewed=0）。20 条 `external_llm_review` 不计入 human-review。
 
 Windows PowerShell：
 

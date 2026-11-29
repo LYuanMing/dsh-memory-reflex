@@ -11,7 +11,7 @@
 | 待复核 | 80 条 |
 | 复核维度 | questionValid / factCorrect / factNecessary / alreadyKnown / dependencyComplete / decisionUtility / shouldAbstain / confidence（可选 uncertain、invalid_sample） |
 | 隐藏内容 | 表单不显示机器期望的 `expectedDecision`/`expectedFacts`，避免锚定 |
-| 观察窗 | 真实桌面 shadow 从 2026-11-28T14:04:31Z 开始，14 天最早到 2026-12-12T14:04Z |
+| 观察窗 | 官方门禁窗口从 2026-11-29T11:12:08Z（codeVersion 4ecc01b）重新累计；更早窗口属于不同代码版本，不计入 14 天 |
 
 ## 2. 填表
 
@@ -41,7 +41,7 @@ node tools/release-check.mjs
 
 ## 4. Coverage 复核
 
-`eval/review/coverage-comparison.json` 目前是 `pending-review`，来源是 `eval/compare-coverage.mjs` 的 100 条真实检索对照（inferred 与 strict 各注入 18 次、0 分歧）。门禁要求：
+`eval/review/coverage-comparison.json` 目前是 `pending-review`，来源是 `eval/compare-coverage.mjs` 的 100 条真实检索对照（2026-11-29 快照：inferred 与 strict 各注入 15 次、0 分歧）。复核包已由 `node eval/build-coverage-review.mjs` 生成：40 条样本（15 inject + 25 abstain，覆盖全部分歧）。门禁要求：
 
 - `status: "reviewed"`；
 - `labelSource: "human_review"`；
@@ -49,7 +49,20 @@ node tools/release-check.mjs
 - `samples >= 30`；
 - 有分歧时 `disagreementsReviewed >= 10`，无分歧时 `samplesReviewed >= 30`。
 
-真实桌面 shadow 的分歧样本用 `node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit eval/review/coverage-shadow.json` 聚合。当前窗口内为 0 分歧（tier2 仍未接端点）。
+操作步骤：
+
+1. 浏览器打开 `eval/review/coverage-form.html`（40 条，隐藏机器期望）。
+2. 每条填 `decisionAppropriate`、`confidence`；inject 样本再填 `factsNecessary`、`factsSufficient`；分歧样本填 `modeChoice`；样本本身无效时勾 `invalid_sample`（仍计入 invalidSamples，不计入 reviewed）。
+3. 底部下载 `answers.coverage.json`，保存到 `eval/review/answers.coverage.json`，把 `reviewer` 改成真实姓名/`human:<alias>`，`labelSource` 保持 `human_review`。
+4. 计分：
+
+```powershell
+node eval/score-coverage-review.mjs eval/review/answers.coverage.json
+```
+
+输出 `eval/review/coverage-comparison.json`（gate 输入）与 `eval/results/coverage-review-score.json`。
+
+真实桌面 shadow 的分歧样本仍可用 `node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit eval/review/coverage-shadow.json` 聚合；当前窗口内为 0 分歧（tier2 仍未接端点），所以本题用 100 条真实检索对照的 40 条样本。
 
 ## 5. 不要做的事
 
