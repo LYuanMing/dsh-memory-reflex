@@ -22,7 +22,7 @@
 | Fact API Generation 失效 | 1940→1941 generation 变化时旧候选全部清空、新候选保留；同 generation 幂等 | `FACT-API-GENERATION-20261129.json`；D-079 |
 | Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 85854C9D…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
-| Shadow | 2026-11-29 重启后第三窗口 0.00/14 天（18 次 shadow pre-step，1 个 session，code 4ecc01b）；11:08:53–11:12:08 服务未就绪热身期排除。旧窗口 0.14 天（9572a2f）与 0.21 天（含重启前延伸）只作历史，不计入 | `shadow-window.json`、`REBOOT-RECOVERY-20261129.txt` |
+| Shadow | 2026-11-29 重启后第三窗口 0.05/14 天（345 次 shadow pre-step，2 个 session，code 4ecc01b）；4 条 tool-result need、0 注入、候选 OTR 4/4；Coverage 对照 341 次、inferred/strict 均弃权、0 分歧。11:08:53–11:12:08 热身期排除；旧窗口 0.14 天（9572a2f）与 0.21 天只作历史 | `shadow-window.json`、`shadow-metrics.desktop-20261129-postreboot.json`、`coverage-shadow-postreboot.json` |
 | 工具触发正向召回 | 修复 focus 后 active 注入 F006（seq=25、157 estimated tokens、ledger 1）；修复前 `Write-Error` 误当主体而弃权 | `G14-tool-triggered-positive.txt`；D-077 |
 | Reflex→Memory Ops 只读反馈 | 注入 seq=14 / 295 tokens 后先写 unknown，模型提到 native F024 后写 cited；审计 2 事件 / 0 无效 / review_queue 0，registry_mutation=false | `FEEDBACK-HANDOFF-20261129.txt`、G15 文件；D-081 |
 
@@ -88,7 +88,7 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 332 tests：标准 323 pass + 9 skipped；含 live 332 pass / 0 skipped / 0 fail | `tests-full-20261129aw/ax.txt` |
+| 单元/集成/live | 333 tests：标准 324 pass + 9 skipped；含 live 333 pass / 0 skipped / 0 fail | `tests-full-20261129ay/az.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 重启后新窗口 0.00 天；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
@@ -114,6 +114,6 @@
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“332 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+2. 不得用“333 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。

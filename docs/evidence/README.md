@@ -613,3 +613,12 @@
 - 测试：`test/unit/stack-status.test.mjs` 6/6（临时 publisher、HTTP stub、worker 状态；哈希篡改、路径穿越、401、upstream 不可达、generation mismatch warning/fail）。
 - 限制：只读探测，不证明内容正确或可写；fact-api 需另传 key；仅校验 pointer/counts，不逐条校验 fact；worker stale 阈值是启发式；不替代 release-check。D-084。
 
+
+## 58. 重启后 Shadow 观测与 Coverage 轮转修复（2026-11-29）
+
+- `tools/coverage-shadow.mjs` 原目录模式只读活动 `decisions.jsonl`，不读 `decisions.jsonl.*`；现读取全部轮转段并支持 `--since`，新增 `test/unit/coverage-shadow.test.mjs` 轮转/截止时间用例。
+- 重启后第三窗口 since `2026-11-29T11:12:08Z`（codeVersion `4ecc01b`）：0.05 天、345 次 shadow pre-step、2 个 session；4 条准入 need 全为 tool-result/recovery/failure_cause，0 注入；候选 OTR 1.00（4/4）、answered 1.00（4/4）、注入 OTR 0；异步延迟 12 样本 p50 217ms/p95 1,769.5ms；弃权 no_candidates 1,116、gap_not_covered 49；租金 0。
+- Coverage 对照 341 次：inferred 与 strict 各 341 次弃权、0 注入、0 分歧；tier2 未启用记 unavailable。
+- 证据：`eval/review/shadow-window.json`、`eval/review/shadow-metrics.desktop-20261129-postreboot.json/.md`、`eval/review/coverage-shadow-postreboot.json`；D-085；报告 §2.22。
+- 限制：4 条 need 是本 agent 自己的工具失败，无人工标签；341 次对照全部弃权，0 分歧不能外推为模式等价；窗口仅 0.05/14 天。
+

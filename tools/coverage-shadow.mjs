@@ -47,22 +47,38 @@ function readDecisions(file) {
   }).filter(Boolean);
 }
 
-export function loadDecisions(path) {
+// A long-running desktop rotates decisions.jsonl at 8 MB. Read every segment so
+// a coverage window does not silently shrink at each rotation.
+export function loadDecisions(path, { since = null } = {}) {
   if (!existsSync(path)) return [];
-  if (statSync(path).isFile()) return readDecisions(path);
-  const rows = [];
-  for (const name of readdirSync(path)) {
-    if (name !== "decisions.jsonl") continue;
-    rows.push(...readDecisions(join(path, name)));
+  let rows;
+  if (statSync(path).isFile()) {
+    rows = readDecisions(path);
+  } else {
+    const files = readdirSync(path)
+      .filter((name) => name === "decisions.jsonl" || name.startsWith("decisions.jsonl."))
+      .sort()
+      .map((name) => join(path, name));
+    rows = files.flatMap(readDecisions);
   }
-  return rows;
+  if (since == null) return rows;
+  const cutoff = Date.parse(since);
+  if (Number.isNaN(cutoff)) throw new Error("invalid --since timestamp: " + since);
+  return rows.filter((row) => row?.ts && Date.parse(row.ts) >= cutoff);
 }
 
 if (process.argv[1]?.endsWith("coverage-shadow.mjs")) {
-  const dir = process.argv[2] ?? "state/audit";
-  const out = process.argv[3] ?? "eval/review/coverage-shadow.json";
-  const summary = summarizeCoverageComparisons(loadDecisions(dir));
+  const args = process.argv.slice(2);
+  let since = null;
+  const positional = [];
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === "--since") since = args[++i];
+    else if (!args[i].startsWith("--")) positional.push(args[i]);
+  }
+  const dir = positional[0] ?? "state/audit";
+  const out = positional[1] ?? "eval/review/coverage-shadow.json";
+  const summary = summarizeCoverageComparisons(loadDecisions(dir, { since }));
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, JSON.stringify({ generatedAt: new Date().toISOString(), source: dir, ...summary }, null, 2) + "\n", "utf8");
+  writeFileSync(out, JSON.stringify({ generatedAt: new Date().toISOString(), source: dir, since, ...summary }, null, 2) + "\n", "utf8");
   console.log(JSON.stringify({ comparisons: summary.comparisons, disagreements: summary.disagreements, out }));
 }

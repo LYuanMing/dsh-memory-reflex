@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "32259ce0a21f7bd9a2be7a4aa6803088b4f81a023c7bb5aadf281febe3ff1b6b",
-      "bytes": 134404
+      "sha256": "b95bf0733f3865e217f837cd4267b5feb3ef0ded2f6c62f5bdfdb1b1c1f6ede4",
+      "bytes": 135613
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -64,13 +64,13 @@
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "957daebb0deec66decc67d96fa7326fd718d2aadb3288927975a53307f7a759b",
+      "sha256": "575509fe18a5b21c0515d14290910656850d8fa6516f309e3cc84d7a2f6a9da8",
       "bytes": 19889
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "1764694e10298c1bddec8f36b0542f72ebedd9d38b4716f1b629d05e44a8555b",
-      "bytes": 75124
+      "sha256": "7a63132a676a7832ade087d03d929d90a04ef68e9540ab042f68891c2344ac6f",
+      "bytes": 77126
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "dce17ad38527155d327fd284352d9f6f9e08a833b3fe47675c0faae6ae27b36e",
-      "bytes": 11338
+      "sha256": "159323c5380e43bde211c6cc0412fc3935b29aa502558f1444451a58bf75cc7e",
+      "bytes": 11461
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,7 +119,7 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "12dc29f9ca52c90d377e928d702761ce348171c81d0433f0ea6d7d07743cc2ab",
+      "sha256": "4a7932924827c8707a57eafd92407a971548c9c87c8f53aac85d6c1ab17d73bb",
       "bytes": 6717
     },
     "rollback": {
@@ -194,19 +194,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129ax.txt",
-        "live": "docs/evidence/tests-full-20261129ax.txt",
-        "standard": "docs/evidence/tests-full-20261129aw.txt",
+        "full": "docs/evidence/tests-full-20261129az.txt",
+        "live": "docs/evidence/tests-full-20261129az.txt",
+        "standard": "docs/evidence/tests-full-20261129ay.txt",
         "count": {
-          "tests": 332,
-          "pass": 332,
+          "tests": 333,
+          "pass": 333,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 332,
-          "livePass": 332,
+          "liveTests": 333,
+          "livePass": 333,
           "standard": {
-            "tests": 332,
-            "pass": 323,
+            "tests": 333,
+            "pass": 324,
             "skipped": 9
           }
         }
@@ -993,16 +993,16 @@
         "module": "tools/shadow-window.mjs",
         "output": "eval/review/shadow-window.json",
         "tests": "test/unit/shadow-window.test.mjs",
-        "observationDays": 0,
-        "decisions": 18,
-        "sessions": 1,
+        "observationDays": 0.05,
+        "decisions": 345,
+        "sessions": 2,
         "firstAt": "2026-11-29T11:12:31.146Z",
-        "lastAt": "2026-11-29T11:15:56.301Z",
-        "note": "elapsed time from shadow_decision plus shadow-mode pre_step_decision rows; 0 of 14 days; third window after machine reboot, all decisions are agent workload",
-        "generatedAt": "2026-11-29T11:16:07.644Z",
+        "lastAt": "2026-11-29T12:31:28.122Z",
+        "note": "elapsed time from shadow_decision plus shadow-mode pre_step_decision rows; 0.05 of 14 days; third window after machine reboot, all decisions are agent workload",
+        "generatedAt": "2026-11-29T12:31:40.031Z",
         "excludedBefore": 3955,
         "source": "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage",
-        "codeVersion": "4ecc01b2ead4183e8cafb3fcf13023758a00d63a"
+        "codeVersion": "4ecc01b"
       },
       "tier2": {
         "status": "wired-disabled",
@@ -1215,6 +1215,42 @@
             "gap_not_covered": 366
           },
           "note": "aggregates live+rotated segments; 0.14/14 days; includes the agent's own diagnostic tool failures, not pure user workload"
+        },
+        "desktopPostReboot": {
+          "window": {
+            "firstAt": "2026-11-29T11:12:31.032Z",
+            "lastAt": "2026-11-29T12:30:52.164Z",
+            "days": 0.05,
+            "decisions": 341,
+            "sessions": 2
+          },
+          "admitted": 4,
+          "injected": 0,
+          "candidateOtr": 1,
+          "answered": 1,
+          "latency": {
+            "samples": 12,
+            "p50": 217,
+            "p95": 1769.5,
+            "max": 3122,
+            "sync": {
+              "samples": 0,
+              "p50": null,
+              "p95": null
+            },
+            "async": {
+              "samples": 12,
+              "p50": 217,
+              "p95": 1769.5
+            }
+          },
+          "abstainReasons": {
+            "no_candidates": 1116,
+            "gap_not_covered": 49
+          },
+          "rentTokens": 0,
+          "evidence": "eval/review/shadow-metrics.desktop-20261129-postreboot.json",
+          "note": "post-reboot window; all needs tool-result recovery/failure_cause; 0 injection"
         }
       },
       "coverageComparison": {
@@ -1251,7 +1287,34 @@
           "output": "eval/review/coverage-shadow.json",
           "outputSha256": "846f50fa600d1b6c63699aad16a5dd1308623700ecd7561dd442d5c693e5768c",
           "decision": "D-037",
-          "limits": "tier2 has no endpoint; 0 disagreements is not equivalence; samples still need human review"
+          "limits": "tier2 has no endpoint; 0 disagreements is not equivalence; samples still need human review",
+          "postReboot": {
+            "comparisons": 341,
+            "disagreements": 0,
+            "byMode": [
+              {
+                "mode": "inferred",
+                "decisions": {
+                  "inject": 0,
+                  "abstain": 341
+                },
+                "facts": 0,
+                "tokens": 0
+              },
+              {
+                "mode": "strict",
+                "decisions": {
+                  "inject": 0,
+                  "abstain": 341
+                },
+                "facts": 0,
+                "tokens": 0
+              }
+            ],
+            "output": "eval/review/coverage-shadow-postreboot.json",
+            "since": "2026-11-29T11:12:08Z",
+            "note": "all comparisons abstained in both modes; 0 disagreement is not equivalence and does not cover injection samples"
+          }
         }
       },
       "syncBudget": {
@@ -1407,13 +1470,14 @@
           "codeVersion": "4ecc01b2ead4183e8cafb3fcf13023758a00d63a",
           "processStartedAt": "2026-11-29T19:08:19+08:00",
           "evidence": "eval/review/shadow-window.json",
-          "observationDays": 0,
-          "decisions": 18,
-          "sessions": 1,
+          "observationDays": 0.05,
+          "decisions": 345,
+          "sessions": 2,
           "firstAt": "2026-11-29T11:12:31.146Z",
-          "lastAt": "2026-11-29T11:15:56.301Z",
+          "lastAt": "2026-11-29T12:31:28.122Z",
           "excludedBefore": 3955,
-          "note": "third cutover: machine reboot; window starts when 1934+1939 are healthy after manual start-all; 11:08:53-11:12:08 warmup with services down is excluded; decisions are this agent's own post-reboot work"
+          "note": "third cutover: machine reboot; window starts when 1934+1939 are healthy after manual start-all; all decisions are this agent own post-reboot workload; 0.05 of 14 days",
+          "generatedAt": "2026-11-29T12:31:40.031Z"
         },
         "previousWindows": [
           {
@@ -1439,7 +1503,155 @@
             "note": "window restarts at the first post-restart shadow decision; earlier 0.18 days mixed code versions and is historical only; the first 10 decisions are this agent's own tool calls, not user workload",
             "supersededBy": "9572a2f6e9bd546b90d0a790db13c40f09a58064"
           }
-        ]
+        ],
+        "postRebootObservation": {
+          "status": "observed-shadow-only",
+          "window": {
+            "firstAt": "2026-11-29T11:12:31.032Z",
+            "lastAt": "2026-11-29T12:30:52.164Z",
+            "days": 0.05,
+            "decisions": 341,
+            "sessions": 2
+          },
+          "needs": {
+            "admitted": 4,
+            "byStimulus": {
+              "user-message": {
+                "admitted": 0,
+                "injected": 0,
+                "onTime": 0
+              },
+              "tool-result": {
+                "admitted": 4,
+                "injected": 0,
+                "onTime": 0
+              },
+              "tool-start": {
+                "admitted": 0,
+                "injected": 0,
+                "onTime": 0
+              },
+              "unknown": {
+                "admitted": 0,
+                "injected": 0,
+                "onTime": 0
+              }
+            },
+            "byKind": {
+              "recovery": 4
+            },
+            "byGap": {
+              "failure_cause": 4
+            },
+            "toolTriggered": {
+              "admitted": 4,
+              "injected": 0,
+              "recallRate": 0,
+              "neverAvailable": 0
+            }
+          },
+          "decisions": {
+            "preSteps": 341,
+            "injected": 0,
+            "abstained": 341,
+            "abstainReasons": {
+              "no_candidates": 1116,
+              "gap_not_covered": 49
+            }
+          },
+          "onTime": {
+            "windowSteps": 2,
+            "admitted": 4,
+            "injected": 0,
+            "candidateAvailable": 4,
+            "candidateRate": 1,
+            "neverAvailable": 0,
+            "rate": 0,
+            "answered": 4,
+            "answeredRate": 1,
+            "byStimulus": {
+              "user-message": {
+                "rate": null,
+                "injected": 0
+              },
+              "tool-result": {
+                "rate": null,
+                "injected": 0
+              },
+              "tool-start": {
+                "rate": null,
+                "injected": 0
+              },
+              "unknown": {
+                "rate": null,
+                "injected": 0
+              }
+            }
+          },
+          "latency": {
+            "samples": 12,
+            "p50": 217,
+            "p95": 1769.5,
+            "max": 3122,
+            "sync": {
+              "samples": 0,
+              "p50": null,
+              "p95": null
+            },
+            "async": {
+              "samples": 12,
+              "p50": 217,
+              "p95": 1769.5
+            }
+          },
+          "rent": {
+            "committedInjections": 0,
+            "committedTokens": 0,
+            "uniqueFacts": 0,
+            "lambdaToken": 0.0002,
+            "horizonRequests": 10,
+            "estimatedRentUnits": 0,
+            "note": "estimate only: tokens x lambda x remaining requests; not a measured task cost"
+          },
+          "coverageComparison": {
+            "comparisons": 341,
+            "disagreements": 0,
+            "byMode": [
+              {
+                "mode": "inferred",
+                "decisions": {
+                  "inject": 0,
+                  "abstain": 341
+                },
+                "facts": 0,
+                "tokens": 0
+              },
+              {
+                "mode": "strict",
+                "decisions": {
+                  "inject": 0,
+                  "abstain": 341
+                },
+                "facts": 0,
+                "tokens": 0
+              }
+            ],
+            "since": "2026-11-29T11:12:08Z"
+          },
+          "evidence": {
+            "window": "eval/review/shadow-window.json",
+            "metrics": "eval/review/shadow-metrics.desktop-20261129-postreboot.json",
+            "metricsMarkdown": "eval/review/shadow-metrics.desktop-20261129-postreboot.md",
+            "coverage": "eval/review/coverage-shadow-postreboot.json"
+          },
+          "limits": [
+            "4 admitted needs are this agent own tool failures, not user workload",
+            "no human labels, so 0 injection cannot be judged correct abstention or miss",
+            "coverage comparison had 0 disagreements but every comparison abstained",
+            "window is 0.05 of 14 days",
+            "async p95 1.77s is observation; no sync samples"
+          ]
+        }
       },
       "m11422Repair": {
         "status": "mechanism-compared",
@@ -2284,6 +2496,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T12:35:00Z",
+  "updatedAt": "2026-11-29T12:46:00Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

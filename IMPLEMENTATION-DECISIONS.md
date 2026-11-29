@@ -1172,3 +1172,13 @@
 
 **限制**：只读探测，不证明内容正确或可写；fact-api 需另传 key；generation 契约仅覆盖 pointer 与 counts，不校验每个 fact；worker stale 阈值是启发式；不替代 release-check 与人工裁决。
 
+
+## D-085：Coverage 对照轮转日志与重启后 Shadow 观测（2026-11-29）
+
+**问题**：`tools/coverage-shadow.mjs` 的目录模式只读活动 `decisions.jsonl`，不读 `decisions.jsonl.*` 轮转段；长时间桌面 Shadow 的 coverage 比较会被静默截断。
+
+**修复**：`loadDecisions(path, {since})` 读取活动文件与全部轮转段，`--since` 按行 `ts` 过滤；CLI 位置参数保持 `[auditDir] [out]`。新增轮转/截止时间单测。
+
+**重启后观测**（since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）：0.05 天、345 次 shadow pre-step、2 个 session；4 条准入 need 全为 tool-result/recovery/failure_cause，0 注入；候选 OTR 1.00（4/4）、answered 1.00（4/4）、注入 OTR 0；异步延迟 12 样本 p50 217ms/p95 1,769.5ms；弃权 no_candidates 1,116、gap_not_covered 49；租金 0。Coverage 对照 341 次，inferred/strict 各 341 弃权、0 分歧，tier2 unavailable。
+
+**限制**：样本是本 agent 自己的工具失败，不是用户业务负载；4 条 need 无人工标签，0 注入不能判定为正确弃权；341 次对照全部弃权，0 分歧不能外推为模式等价；窗口仅 0.05 天，不满足 14 天发布门禁。
