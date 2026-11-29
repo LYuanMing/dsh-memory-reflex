@@ -62,6 +62,7 @@ test("question shape sets the knowledge gap", () => {
   const [need] = det.detectAndAdmit({ type: "user-message", text: "DSHarness 对应哪个版本？" }, st);
   assert.equal(need.gap.type, "version");
   assert.equal(inferQuestionGap("在什么条件下覆盖成立？"), "condition");
+  assert.equal(inferQuestionGap("需要哪些历史条件或限制？"), "condition");
   assert.equal(inferQuestionGap("Agent 的操作步骤是什么？"), "step");
   assert.equal(inferQuestionGap("JSON 的取值或限制是什么？"), "parameter");
   assert.equal(inferQuestionGap("只改 topics.yaml 为什么无法阻止重复内容？"), "failure_cause");

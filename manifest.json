@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "48c94c4c8dfc6b0f7715f5c341299ff303d9b91971ebf96dbaac36305f7184ad",
-      "bytes": 97666
+      "sha256": "2570ef1a8edad67f848bb8d7746f412aa46409ac83cecc0cdbc8510d95b2a59c",
+      "bytes": 100901
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "7c2d34611af7df05c9aa6673a761cc1c9ba6c33eecafbc7e69fb1206481ddb77",
-      "bytes": 65453
+      "sha256": "6d0522d1d9f484331135199bbb48c01d55a32752b866e98d228411736c1527f5",
+      "bytes": 67677
     }
   },
   "acceptance": {
@@ -119,19 +119,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129k.txt",
-        "live": "docs/evidence/tests-full-20261129k.txt",
-        "standard": "docs/evidence/tests-full-20261129m.txt",
+        "full": "docs/evidence/tests-full-20261129p.txt",
+        "live": "docs/evidence/tests-full-20261129p.txt",
+        "standard": "docs/evidence/tests-full-20261129o.txt",
         "count": {
-          "tests": 243,
-          "pass": 243,
+          "tests": 246,
+          "pass": 246,
           "fail": 0,
           "skipped": 0,
           "liveTests": 4,
           "livePass": 4,
           "standard": {
-            "tests": 243,
-            "pass": 239,
+            "tests": 246,
+            "pass": 242,
             "skipped": 4
           }
         }
@@ -1135,12 +1135,25 @@
             "no_candidates": 173
           },
           "rentTokens": 0,
-          "note": "window includes this agent's own diagnostic tool calls; 0 injections reflect K=0, not a conservative selector"
+          "note": "PRE-CUTOVER historical observation (2026-11-28, mixed versions); not counted toward the 14-day window after 2026-11-29"
         },
         "fixesFromLiveData": [
           "D-038 anchored tool-failure detection",
-          "D-039 shadow window counts shadow-mode pre-step rows"
-        ]
+          "D-039 shadow window counts shadow-mode pre-step rows",
+          "D-064 R5 tool-start over-trigger and condition gap"
+        ],
+        "versionWindow": {
+          "startedAt": "2026-11-29T05:56:17.000Z",
+          "startedAtLocal": "2026-11-29T13:56:17+08:00",
+          "codeVersion": "5d442e3c49b0ce2949c3d630e2431028ad01ca3e",
+          "processStartedAt": "2026-11-29T13:53:53+08:00",
+          "evidence": "eval/review/shadow-window.json",
+          "observationDays": 0,
+          "decisions": 10,
+          "sessions": 1,
+          "excludedBefore": 95,
+          "note": "window restarts at the first post-restart shadow decision; earlier 0.18 days mixed code versions and is historical only; the first 10 decisions are this agent's own tool calls, not user workload"
+        }
       },
       "m11422Repair": {
         "status": "mechanism-compared",
@@ -1444,6 +1457,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T03:10:00+08:00",
+  "updatedAt": "2026-11-29T06:04:21.763Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -16,10 +16,10 @@ export function inferQuestionGap(text) {
   if (/(已知限制|有哪些限制|功能边界|职责边界|能力边界|未解决问题|运行限制|使用限制|已知问题|局限|边界是什么|限制是什么)/.test(s)) return "condition";
   if (/(版本|哪个版本|version|v\d+\.\d+)/i.test(s)) return "version";
   if (/(操作步骤|步骤|流程|怎么操作|如何操作)/.test(s)) return "step";
-  if (/(在什么条件下|什么条件|前提|条件是什么|何时)/.test(s)) return "condition";
+  if (/(在什么条件下|什么条件|哪些.*条件|条件.*哪些|前置条件|前提条件|前提|条件是什么|何时)/.test(s)) return "condition";
   if (/(失败的原因|失败原因|根因|为什么.*失败|为什么.*(?:无法|不能)|为何.*(?:无法|不能)|报错原因)/.test(s)) return "failure_cause";
   if (/(反例|失败记录|失败情形|未验证)/.test(s)) return "counterexample";
-  if (/(取值|限制|上限|下限|阈值|参数|默认值|默认|配置|多少)/.test(s)) return "parameter";
+  if (/(取值|上限|下限|阈值|参数|默认值|默认|配置|多少)/.test(s)) return "parameter";
   return "definition";
 }
 

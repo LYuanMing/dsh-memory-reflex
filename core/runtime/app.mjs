@@ -729,7 +729,13 @@ export class MemoryReflexApp {
     // R5 must not fire on every path or code identifier. Read the tool's own
     // natural-language intent (description/query/reason), not the raw payload.
     const intent = toolIntentText(args);
-    const newEntities = intent
+    // A tool call is not a knowledge gap. R5 may only fire when the tool's own
+    // intent names a question or a constraint; otherwise every action summary
+    // ("Read X", "Compress Y") becomes a knowledge need that can never be
+    // covered, fills the open-need cap and starves real needs.
+    const intentNeedsKnowledge = /[?？]/.test(intent)
+      || /(怎么|如何|什么|哪些|哪个|多少|是否|为什么|需要|必须|限制|权限|条件|默认值|上限|下限|阈值|参数|配置|版本|步骤)/.test(intent);
+    const newEntities = intent && intentNeedsKnowledge
       ? novelEntities({ text: intent, known, max: 3 })
         .filter((e) => isIdentifierLike(e))
         .filter((e) => !/\.(mjs|js|cjs|ts|py|json|jsonl|md|txt|ya?ml|ps1|sh|log|csv|html)$/i.test(e))

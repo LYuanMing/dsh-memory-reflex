@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖与三任务 pilot，三任务准确率仅 0.40，默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。详见 [能力门禁报告](docs/capability-report.md)。
+> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖与三任务 pilot，三任务准确率仅 0.40，默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：2026-11-29 重启后的窗口从 `5d442e3` 的 `2026-11-29T05:56:17Z` 重新计时，当前 0 天；旧 0.18 天为混合版本，仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
 ## 核心链路
 

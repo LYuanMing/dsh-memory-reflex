@@ -469,6 +469,30 @@ m12456 要求新实现进入真实 Shadow，并重点看工具结果触发、而
 
 限制：单条合成失败、单会话前后各一次，不是严格 A/B；没有真实工具失败的知识库事实可验证“找对”；focus 仍是 'Write-Error'，未改为工具名/任务实体。证据 'docs/evidence/shadow-tool-key-pre-fix.jsonl'、'shadow-tool-key-post-fix.jsonl'；D-062。
 
+## 2.17 重启后的版本切分与首批 Shadow 观测（2026-11-29，0 天）
+
+**切分**：用户重启桌面 DSH 后，运行进程（13:53:53 启动）加载了提交 `5d442e3c49b0ce2949c3d630e2431028ad01ca3e`。此前审计目录混有 2026-11-27 起的多个版本；本报告不再把旧 0.18 天计入 14 天窗口。当前窗口从 `2026-11-29T05:56:17.000Z`（本地 13:56:17）开始，`eval/review/shadow-window.json` 记录：
+
+| 字段 | 值 |
+|---|---:|
+| observationDays | 0 |
+| decisions | 10 |
+| sessions | 1 |
+| codeVersion | `5d442e3` |
+| excludedBefore | 95 |
+
+这 10 次决策全部是 `session-3a934d98-76a9-4cd1-b74b-d274c2085a94` 的 turn 35（本 agent 在重启后执行工具）。它们不是用户日常负载，也不是质量证据。前 10 次全部弃权；`coverage_comparison` 中 inferred/strict 均弃权，tier2 unavailable。
+
+**发现的缺陷（D-064）**：step 2–10 连续准入 3 条 R5 knowledge/parameter need，来源是 `run_code` 的动作摘要 `Read shadow-window tool`、`Compress decision-centric recall and restart work`、`Check DSH process start and repo HEAD`。三条全部 `gap_not_covered`，但保持 open，占用 `need.maxOpen=4` 的名额。机制是：
+
+1. `onToolStart` 把 `description` 当 tool intent，`novelEntities` 把 `shadow-window`、`decision-centric`、`HEAD` 当成新技术实体，R5 触发；
+2. `toolQuestion` 合成的问题以“需要哪些历史条件或限制？”结尾，`inferQuestionGap` 的 parameter 分支包含裸“限制”，gap 被标成 parameter；
+3. 这些 need 不对应任何待决决策缺口，也没有候选能覆盖。
+
+**修复（已提交，未在运行进程生效）**：R5 只在 tool intent 含问句/约束词时触发；`inferQuestionGap` 先把“哪些…条件”判为 condition，parameter 分支移除裸“限制”。新增测试覆盖“纯动作摘要不触发”。运行中的桌面仍是 `5d442e3`，下次重启才加载修复；因此 0 天窗口不能当作修复后的质量。
+
+**判定**：版本切分完成，但窗口刚开始，14 天仍需真实时间；本段唯一可用的质量结论是“R5 会在动作摘要上过触发”，不是注入精确率或任务成功率。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

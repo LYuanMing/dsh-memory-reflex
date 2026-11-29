@@ -6,7 +6,9 @@ import { pathToFileURL } from "node:url";
 // Turn the shadow audit log into the evidence the release gate consumes.
 // The gate must not treat "we ran shadow once" as "we observed for 14 days":
 // days are elapsed wall-clock time between the first and last shadow decision.
-export function summarizeShadowWindow(lines) {
+export function summarizeShadowWindow(lines, { since = null, version = null } = {}) {
+  const cutoff = since == null ? null : Date.parse(since);
+  if (cutoff != null && Number.isNaN(cutoff)) throw new Error("invalid since timestamp: " + since);
   const decisions = [];
   for (const line of lines) {
     const text = String(line).trim();
@@ -30,8 +32,10 @@ export function summarizeShadowWindow(lines) {
       needIds: entry.needIds ?? []
     });
   }
-  const observed = decisions.filter((entry) => entry.at && !Number.isNaN(Date.parse(entry.at)));
-  observed.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const observedAll = decisions.filter((entry) => entry.at && !Number.isNaN(Date.parse(entry.at)));
+  observedAll.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const observed = cutoff == null ? observedAll : observedAll.filter((entry) => Date.parse(entry.at) >= cutoff);
+  const excludedBefore = observedAll.length - observed.length;
   const firstAt = observed[0]?.at ?? null;
   const lastAt = observed.at(-1)?.at ?? null;
   const spanMs = firstAt && lastAt ? Math.max(0, Date.parse(lastAt) - Date.parse(firstAt)) : 0;
@@ -42,18 +46,21 @@ export function summarizeShadowWindow(lines) {
     sessions: sessions.size,
     firstAt,
     lastAt,
+    since: cutoff == null ? null : new Date(cutoff).toISOString(),
+    codeVersion: version ?? null,
+    excludedBefore,
     generatedAt: new Date().toISOString(),
     source: "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage"
   };
 }
 
-export function loadShadowWindow(paths) {
+export function loadShadowWindow(paths, options = {}) {
   const lines = [];
   for (const path of paths) {
     if (!existsSync(path)) continue;
     lines.push(...readFileSync(path, "utf8").split(/\r?\n/));
   }
-  return summarizeShadowWindow(lines);
+  return summarizeShadowWindow(lines, options);
 }
 
 export function expandLogPaths(paths) {
@@ -71,13 +78,17 @@ function main() {
   const args = process.argv.slice(2);
   const logs = [];
   let out = "eval/review/shadow-window.json";
+  let since = null;
+  let version = null;
   for (let index = 0; index < args.length; index += 1) {
     if (args[index] === "--log") logs.push(args[++index]);
     else if (args[index] === "--out") out = resolve(args[++index]);
+    else if (args[index] === "--since") since = args[++index];
+    else if (args[index] === "--version") version = args[++index];
     else if (!args[index].startsWith("--")) logs.push(args[index]);
   }
   if (!logs.length) logs.push("../_work/reflex-live-shadow/decisions.jsonl");
-  const summary = loadShadowWindow(expandLogPaths(logs));
+  const summary = loadShadowWindow(expandLogPaths(logs), { since, version });
   writeFileSync(out, JSON.stringify(summary, null, 2) + "\n");
   console.log(JSON.stringify(summary));
 }

@@ -1,0 +1,269 @@
+{
+  "generatedAt": "2026-11-29T06:03:14.159Z",
+  "codeVersion": "5d442e3c49b0ce2949c3d630e2431028ad01ca3e",
+  "since": "2026-11-29T05:56:17.000Z",
+  "processStartedAt": "2026-11-29T13:53:53+08:00",
+  "window": {
+    "observationDays": 0,
+    "decisions": 10,
+    "sessions": 1,
+    "firstAt": "2026-11-29T05:56:17.125Z",
+    "lastAt": "2026-11-29T05:59:01.561Z",
+    "since": "2026-11-29T05:56:17.000Z",
+    "codeVersion": "5d442e3c49b0ce2949c3d630e2431028ad01ca3e",
+    "excludedBefore": 95,
+    "generatedAt": "2026-11-29T05:59:14.784Z",
+    "source": "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage"
+  },
+  "firstDecisions": [
+    {
+      "ts": "2026-11-29T05:56:17.125Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 1,
+      "decision": "abstain",
+      "needs": []
+    },
+    {
+      "ts": "2026-11-29T05:56:47.575Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 2,
+      "decision": "abstain",
+      "needs": []
+    },
+    {
+      "ts": "2026-11-29T05:57:11.094Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 3,
+      "decision": "abstain",
+      "needs": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Read shadow-window tool；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c7a6a51a74fa",
+          "focus": "shadow-window"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-29T05:57:43.936Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 4,
+      "decision": "abstain",
+      "needs": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Read shadow-window tool；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c7a6a51a74fa",
+          "focus": "shadow-window"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Compress decision-centric recall and restart work；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c3f098ee33c8",
+          "focus": "decision-centric"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-29T05:57:53.808Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 5,
+      "decision": "abstain",
+      "needs": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Read shadow-window tool；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c7a6a51a74fa",
+          "focus": "shadow-window"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Compress decision-centric recall and restart work；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c3f098ee33c8",
+          "focus": "decision-centric"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-29T05:58:09.107Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 6,
+      "decision": "abstain",
+      "needs": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Read shadow-window tool；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c7a6a51a74fa",
+          "focus": "shadow-window"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Compress decision-centric recall and restart work；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c3f098ee33c8",
+          "focus": "decision-centric"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Check process start and HEAD；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-01025ecca3c3",
+          "focus": "HEAD"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-29T05:58:19.871Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 7,
+      "decision": "abstain",
+      "needs": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Read shadow-window tool；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c7a6a51a74fa",
+          "focus": "shadow-window"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Compress decision-centric recall and restart work；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c3f098ee33c8",
+          "focus": "decision-centric"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Check process start and HEAD；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-01025ecca3c3",
+          "focus": "HEAD"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-29T05:58:29.704Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 8,
+      "decision": "abstain",
+      "needs": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Read shadow-window tool；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c7a6a51a74fa",
+          "focus": "shadow-window"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Compress decision-centric recall and restart work；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c3f098ee33c8",
+          "focus": "decision-centric"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Check process start and HEAD；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-01025ecca3c3",
+          "focus": "HEAD"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-29T05:58:47.092Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 9,
+      "decision": "abstain",
+      "needs": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Read shadow-window tool；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c7a6a51a74fa",
+          "focus": "shadow-window"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Compress decision-centric recall and restart work；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c3f098ee33c8",
+          "focus": "decision-centric"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Check process start and HEAD；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-01025ecca3c3",
+          "focus": "HEAD"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-29T05:59:01.561Z",
+      "sessionId": "session-3a934d98-76a9-4cd1-b74b-d274c2085a94",
+      "turn": 35,
+      "step": 10,
+      "decision": "abstain",
+      "needs": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Read shadow-window tool；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c7a6a51a74fa",
+          "focus": "shadow-window"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Compress decision-centric recall and restart work；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-c3f098ee33c8",
+          "focus": "decision-centric"
+        },
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "question": "任务：重启了；即将执行工具 run_code：Check process start and HEAD；需要哪些历史条件或限制？",
+          "blocking": false,
+          "decisionId": "df-01025ecca3c3",
+          "focus": "HEAD"
+        }
+      ]
+    }
+  ],
+  "note": "window restarted at the first post-restart shadow decision; earlier audit rows are excluded because they mix code versions; this 0-day window contains the agent's own tool calls, not user workload"
+}

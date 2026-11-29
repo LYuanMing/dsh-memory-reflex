@@ -562,11 +562,20 @@ test("R5 passes only genuinely new technical entities from tool start", async ()
   const captured = [];
   const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
   await app.onAgentCreated(agent, "startup");
-  await app.onToolStart({ agent, name: "read", callId: "c1", arguments: JSON.stringify({ description: "inspect brandNewWidgetAPI" }) });
+  await app.onToolStart({ agent, name: "read", callId: "c1", arguments: JSON.stringify({ description: "brandNewWidgetAPI 的默认值和限制是什么？" }) });
   const admitted = captured.filter((e) => e.kind === "need_admitted");
   assert.equal(admitted.length, 1);
   assert.equal(admitted[0].fields.ruleId, "R5");
   assert.equal(admitted[0].fields.stimulus, "tool-start");
+  assert.equal(admitted[0].fields.gap, "parameter");
+});
+
+test("R5 ignores a bare action summary", async () => {
+  const captured = [];
+  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  await app.onToolStart({ agent, name: "run_code", callId: "c2", arguments: JSON.stringify({ description: "Read shadow-window tool" }) });
+  assert.equal(captured.filter((e) => e.kind === "need_admitted").length, 0);
 });
 
 test("R4 observes repeated tool failures, not repeated success", async () => {

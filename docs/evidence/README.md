@@ -422,3 +422,21 @@
 - 修复：`decisionKey` 只哈希 taskId/contextEpoch/objective/pendingDecision；required/missing 不再改变键。修复后 `need.decisionId=df-f73b95e5712c` 与 frame 一致。
 - 文件：`docs/evidence/shadow-tool-key-pre-fix.jsonl`（SHA256 `1e4db042…`）、`shadow-tool-key-post-fix.jsonl`（`c8fd83bc…`）；D-062。
 - 限制：单条合成失败；弃权只证明 K=0 门能拒绝无覆盖候选，不证明真实失败能找到正确事实。
+
+
+## 40. 重启后的 Shadow 版本切分（2026-11-29，0 天）
+
+- 触发：用户重启桌面 DSH；主进程启动于 13:53:53，加载提交 `5d442e3c49b0ce2949c3d630e2431028ad01ca3e`（提交时间 03:09）。
+- 切点：`2026-11-29T05:56:17.000Z`（本地 13:56:17）。旧审计混有 2026-11-27 起的多个代码版本，不再计入 14 天。
+- 命令：
+  ```powershell
+  node tools/shadow-window.mjs --log D:/OpenVikingData/_work/reflex-shadow-window/audit `
+    --since 2026-11-29T05:56:17.000Z `
+    --version 5d442e3c49b0ce2949c3d630e2431028ad01ca3e `
+    --out eval/review/shadow-window.json
+  ```
+- 结果：0 天、10 次决策、1 个 session、排除 95 条切点前 shadow 决策；首个决策是 `session-3a934d98-76a9-4cd1-b74b-d274c2085a94` turn 35 step 1。
+- 同轮发现的缺陷：R5 对 `run_code` 动作摘要 `Read shadow-window tool`、`Compress…`、`Check…HEAD` 连续创建 3 条 knowledge/parameter need，全部 `gap_not_covered` 且保持 open；根因是动作摘要被当知识缺口，以及 `toolQuestion` 的“条件或限制”被判成 parameter。
+- 修复（D-064）：R5 只在 tool intent 含问句/约束词时触发；`inferQuestionGap` 把“哪些…条件”判为 condition，parameter 分支移除裸“限制”。运行中的进程仍是 `5d442e3`，修复下次重启生效。
+- 证据：`docs/evidence/shadow-window-cutover-20261129.json`；D-063、D-064。
+- 限制：0 天不是质量结论；首批 10 次决策来自本 agent 自己的工具调用，不是用户日常负载。

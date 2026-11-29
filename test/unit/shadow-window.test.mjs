@@ -31,6 +31,28 @@ test("shadow window ignores malformed rows and empty logs", () => {
   assert.equal(summary.firstAt, null);
 });
 
+test("since excludes decisions from earlier code versions", () => {
+  const summary = summarizeShadowWindow(
+    rows.map((row) => JSON.stringify(row)),
+    { since: "2026-11-29T00:00:00.000Z", version: "5d442e3" }
+  );
+  // Both 2026-11-29 decisions remain; the 2026-11-27 one is excluded.
+  assert.equal(summary.decisions, 2);
+  assert.equal(summary.sessions, 2);
+  assert.equal(summary.observationDays, 0.5);
+  assert.equal(summary.firstAt, "2026-11-29T00:00:00.000Z");
+  assert.equal(summary.since, "2026-11-29T00:00:00.000Z");
+  assert.equal(summary.excludedBefore, 1);
+  assert.equal(summary.codeVersion, "5d442e3");
+});
+
+test("an invalid since timestamp is rejected", () => {
+  assert.throws(
+    () => summarizeShadowWindow([], { since: "not-a-date" }),
+    /invalid since timestamp/
+  );
+});
+
 test("an audit directory resolves to its decisions.jsonl", () => {
   const dir = mkdtempSync(join(tmpdir(), "shadow-window-"));
   writeFileSync(join(dir, "decisions.jsonl"), rows.map((row) => JSON.stringify(row)).join("\n") + "\n");

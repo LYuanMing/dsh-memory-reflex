@@ -837,3 +837,33 @@
 **修复**：'decisionKey' 只用 '[taskId, contextEpoch, objective, pendingDecision]' 计算；required/missing 只改变 frame 内容，不改变决策身份。修复后同一失败会话的 Need.decisionId 与当前 frame.decisionKey 同为 'df-f73b95e5712c'。新增单测“decision key stays stable when needs change but the pending decision does not”，app 集成断言 Need.decisionId 等于当前 frame key。
 
 **判定**：工具触发路径可用；弃权合理，因为该合成错误没有知识库事实可覆盖。没有真实失败案例可证明“找对事实”，也没有把 focus 从 'Write-Error' 改为工具名/任务实体。证据 'docs/evidence/shadow-tool-key-pre-fix.jsonl'、'shadow-tool-key-post-fix.jsonl'；测试 243。
+
+
+## D-063 Shadow 观察窗按代码版本切分：当前窗口从 2026-11-29T05:56:17Z 重新计时（2026-11-29）
+
+**触发**：用户重启桌面 DSH 后，真实 Shadow 进程加载了 `5d442e3c49b0ce2949c3d630e2431028ad01ca3e`。旧审计目录从 2026-11-27 起混有多个代码版本（0.18 天 / 1,001 行），把不同版本的决策混算会违反 m12456 的“按代码版本区分观察证据”。
+
+**做法**：`tools/shadow-window.mjs` 新增 `--since <ISO>` 与 `--version <sha>`；窗口只统计 `ts >= since` 的 shadow 决策，并在输出中记录 `since`、`codeVersion`、`excludedBefore`。当前窗口：
+
+- since：`2026-11-29T05:56:17.000Z`（本地 13:56:17）
+- codeVersion：`5d442e3c49b0ce2949c3d630e2431028ad01ca3e`
+- 首个决策：`2026-11-29T05:56:17.125Z`，session `session-3a934d98-76a9-4cd1-b74b-d274c2085a94`，turn 35 step 1
+- 首轮 10 次决策 / 1 个 session / 0 天；排除 95 条早于切点的 shadow 决策
+
+**判定**：旧窗口只作历史，不计入 14 天。当前 0 天是真实时间，不是质量结论；新窗口也在包含本 agent 自身工具调用的负载上启动，不能当作日常用户负载的代表。重启前进程启动于 13:53:53，代码提交于 03:09，故切点后的日志来自该版本。
+
+## D-064 真实 Shadow 暴露 R5 工具启动过触发：动作摘要不是知识缺口（2026-11-29）
+
+**发现**：重启后的真实 Shadow 在同一会话的 step 2–10 连续准入 3 条 R5 knowledge/parameter need，分别来自 `run_code` 的动作摘要 `Read shadow-window tool`、`Compress decision-centric recall and restart work`、`Check DSH process start and repo HEAD`。三条全部 `gap_not_covered`，但一直保持 open，占用 `need.maxOpen=4` 的名额。
+
+**机制**：
+1. `onToolStart` 把 `description` 当 tool intent，`novelEntities` 把 `shadow-window`、`decision-centric`、`HEAD` 识别为新技术实体，R5 因此触发。
+2. `toolQuestion` 合成的问题固定以“需要哪些历史条件或限制？”结尾；`inferQuestionGap` 的 parameter 分支包含裸“限制”，于是 gap 被错误标成 parameter。
+3. 这三条 need 不是任何待决决策的缺口；它们由动作描述臆造，且没有候选能覆盖。问题不是阈值，而是 R5 的触发条件。
+
+**修复**：
+- `core/runtime/app.mjs`：R5 只有在 tool intent 本身含问句/约束词（`?`、怎么/如何/什么/哪些/需要/必须/限制/权限/条件/默认值/上限/…）时才构造 newEntities；纯动作摘要不再触发。
+- `core/need/detector.mjs`：`inferQuestionGap` 在 parameter 之前识别“哪些…条件/条件…哪些/前置条件/前提条件”为 condition；parameter 分支移除裸“限制”，避免“条件或限制”被误判为参数。
+- 测试：R5 正向用例改为真实问题式 intent；新增“R5 ignores a bare action summary”；`inferQuestionGap("需要哪些历史条件或限制？")` 断言 condition。
+
+**状态**：代码与测试已改，但运行中的桌面进程仍是 `5d442e3`；本修复需下次重启才生效。因此当前 0 天窗口记录的是“已发现该缺陷的版本”，不能当作修复后质量。测试 47/47（detector + app 相关）。
