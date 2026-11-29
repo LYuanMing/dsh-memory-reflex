@@ -44,6 +44,7 @@
 | Fact API 双路召回 | **已实现（隔离环境验证，生产关闭）** | `core/retrieval/fact-api.mjs`、`core/runtime/app.mjs`、`core/runtime/recall.mjs` | 只读 Fact API 可选增强；scope/freshness/identity 复核后与 Topic 候选一起 `mergeRanked`；失败只降级；401/403 不绕过；真机 Shadow 补回 `F54971e3e0d`；D-069 |
 | 服务生命周期 | **已核验（部分持久化）** | `D:/OpenVikingData/service_manager/ov-services.ps1` | 3 服务健康/依赖顺序/端口身份/事件；stop 路径新增 PID 复用防护；任务未安装、supervisor 未运行；见 `SERVICE_LIFECYCLE_REPORT.md` |
 | 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
+| 联合栈状态检查 | **已实现（只读，真机通过）** | `tools/stack-status.mjs` | 校验 publisher 的 CURRENT/PUBLICATION 与逐文件 SHA256、Fact API pointer/counts/validated/read_only、proxy health/upstream、OpenViking health、worker state/backlog/staleness；generation mismatch 默认 warning，`--require-generation-match` 才失败；`test/unit/stack-status.test.mjs` 6/6；真机 publisher 10,144/367、proxy 仍 9,409/332 的“未切换”warning；D-084 |
 
 ## 核心链路
 
@@ -64,7 +65,7 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 246 tests, 243 pass, 0 skipped (live 4 included)
+$env:OPENVIKING_LIVE="1"; node --test test/     # 332 tests, 332 pass, 0 skipped (live included)
 node eval/replay-workload.mjs                  # current-memory counterfactual, v9
 node eval/annotation/build-annotation-set.mjs  # 59 行未标注模板
 node test/contract/replay.mjs test/fixtures/turns/basic.json

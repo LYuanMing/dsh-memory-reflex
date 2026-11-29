@@ -82,7 +82,7 @@
 - `docs/evidence/FEEDBACK-HANDOFF-20261129.txt`、`G15-feedback-*.jsonl/json`（Reflex→Memory Ops 只读反馈；D-081）
 - `docs/evidence/MCP-READONLY-20261129.txt`（官方 MCP 经 1939 的只读 health/find；D-082）
 - `docs/evidence/REGISTRY-PUBLICATION-20261129.txt`（Registry 原子发布/回滚/前滚，Fact API `--registry-root`；D-083）
-- `docs/evidence/tests-full-20261129au.txt`（标准 326 tests / 317 pass + 9 skipped）与 `tests-full-20261129av.txt`（含 OpenViking 与临时 Fact API live：326/326）
+- `docs/evidence/tests-full-20261129aw.txt`（标准 332 tests / 323 pass + 9 skipped）与 `tests-full-20261129ax.txt`（含 OpenViking 与临时 Fact API live：332/332）
 
 ## 7. 变更纪律
 

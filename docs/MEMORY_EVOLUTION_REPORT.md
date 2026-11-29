@@ -7,13 +7,13 @@
 ## 1. 结论
 
 1. Memory Evolution 的代码与影子 Worker 已存在，不在本次从零实现；本报告只核对当前状态、证据和边界。
-2. Worker 以 `production_read_only_shadow` 运行，当前 PID 6492（父 8492），开始于 2026-11-29T07:43:15Z；截至 08:59Z 已 369 cycles，队列 366 事件，backlog 0、dead letters 0。
-3. 提案指标：raw 3,533、valid 3,447、valid_rate 0.9757、stale 0、stale_ratio 0；生产写 0、Executor 0、Canary 未执行。
-4. 队列状态：done 80、done_no_actions 32、empty_diff_observed 254；没有未处理事件。
-5. 真实 commit 发现延迟：344 个有效样本，min 0.0s、mean 6.029s、p50 6.125s、p95 11.831s、max 17.485s。
+2. Worker 以 `production_read_only_shadow` 运行，当前 PID 17824（父 6840），run_id `run-20261129T111209Z`，开始于 2026-11-29T11:12:08Z；截至 12:13Z 已 304 cycles，队列 371 事件，backlog 0、dead letters 0。旧 07:43Z 窗口被整机重启中断，不并入当前统计。
+3. 提案指标：raw 3,535、valid 3,449、valid_rate 0.9757、stale 0、stale_ratio 0；生产写 0、Executor 0、Canary 未执行。
+4. 队列状态：done 82、done_no_actions 34、empty_diff_observed 255；没有未处理事件。
+5. 真实 commit 发现延迟：348 个有效样本（排除 23 个 bootstrap），min 0.0s、mean 6.026s、p50 6.125s、p95 11.8s、max 17.485s。
 6. 7 个 Topic / 40 个 local Fact ID / 80 次出现被识别为编号碰撞；Registry V2 保留首次出现并标记 `duplicate_local_ids`，全部 execution-protected，0 proposal-ready，Topic 正文未改。
 7. 生产 CAS 仍为 observe；Admin Strict、生产 Executor、Canary 写、Baseline V4、定时任务均未启用。
-8. 当前 24h 窗口从 2026-11-29T07:43Z 重新计时，旧窗口因服务中断作废，不能混算。
+8. 当前 24h 窗口从 2026-11-29T11:12:08Z 重新计时，旧窗口因整机重启中断，不能混算。报告中的 cycles/events 只是窗口内快照，不是 24h 结论。
 
 ## 2. 数据流
 
@@ -38,7 +38,7 @@ Validator / CAS observe / Canary (全部未启用或仅隔离)
 
 ## 3. 本机证据
 
-- Worker 状态文件：`D:/OpenVikingData/_work/p59-shadow/status.json`（2026-11-29T08:50:36Z）。
+- Worker 状态文件：`D:/OpenVikingData/_work/p59-shadow/status.json`（2026-11-29T12:13:39Z，PID 17824，run_id `run-20261129T111209Z`）。
 - Phase 5.11 报告：`D:/OpenVikingData/memory_ops/PHASE5_11_REPORT.md`，状态 `IN_PROGRESS_PENDING_WORKER_24H`。
 - Registry 切换与回滚：live 曾从 9,199 → 9,361 → 9,382 → 9,409 facts（332 topics，2026-11-28T20:25:21Z），使用同卷 rename 与旧目录备份；新 Registry 重建见 `docs/UNIFIED_FACT_REGISTRY_REPORT.md`。
 - CAS 隔离验证：13 原场景 + t14/t15/t16 共 16 场景 / 608 checks / 0 failed；22 个故障注入 20 PASS / 2 INFO / 0 FAIL；生产写 0。
@@ -76,11 +76,11 @@ Reflex 在真实注入落盘后写 `reflex-feedback-v1` 事件，信号为 cited
 | Reflex→Memory Ops 只读反馈 | Implemented / live-mechanism | `FEEDBACK-HANDOFF-20261129.txt`、G15 文件；D-081 |
 | 自动整合 / 自动纠正写回 | Designed / not authorized | 生产写 0，Admin Strict 关闭 |
 | Canary / 回滚执行 | Prepared only | ready_to_execute=false，未执行 |
-| 24h 连续观察 | In progress | 2026-11-29T07:43Z 起，窗口未结束 |
+| 24h 连续观察 | In progress | 2026-11-29T11:12:08Z 起，窗口未结束；旧窗口被重启中断 |
 
 ## 5. 限制
 
-1. 24h 窗口尚未结束；当前 328 cycles / 365 events 不能替代 24h 结论。
+1. 24h 窗口尚未结束；当前 304 cycles / 371 events 不能替代 24h 结论。
 2. 22 个故障注入中 2 个是 INFO，不是全部 PASS。
 3. 生产 CAS 是 observe，不是强制写保护；不得把 observe 结果描述为“生产写已被阻止”。
 4. 提案质量只统计 valid/stale，没有人工判断“整合是否正确”“纠正是否误改”。

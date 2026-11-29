@@ -603,3 +603,13 @@
 - 证据：`REGISTRY-PUBLICATION-20261129.txt`（SHA256 f4230ca2aecb4080254b14a4505698af9f17ce42beb6191330fda47f7295ec91）；D-083；`UNIFIED_FACT_REGISTRY_REPORT.md`。
 - 限制：离线全量发布，不是事件驱动增量；Reflex 尚未自动感知发布事件；无历史身份映射；指针切换需重启 Fact API；生产 live 1939 未切换、未授权。
 
+
+
+## 57. 只读联合栈状态检查工具（2026-11-29）
+
+- 新增 `tools/stack-status.mjs`：校验 publisher `CURRENT.json`/`PUBLICATION.json` 与逐文件 SHA256、Fact API health 的 `pointer_generation`/counts/`validated`/`read_only`、recall_proxy `/healthz` 的 health/upstream/registry、OpenViking `/health`、worker `status.json` 的 state/backlog/updated_at。
+- publisher 与 Fact API generation 不一致默认 warning；`--require-generation-match` 升级为失败。proxy registry 与 publisher 不一致只 warning（生产未切换）。
+- 真机：publisher `gen-20261129T0849166-3027cede` 10,144/367、Fact API 未启动、proxy 5.9.1 仍 9,409/332（warning）、OpenViking 0.5.3、worker running/backlog 0/stale 12s。
+- 测试：`test/unit/stack-status.test.mjs` 6/6（临时 publisher、HTTP stub、worker 状态；哈希篡改、路径穿越、401、upstream 不可达、generation mismatch warning/fail）。
+- 限制：只读探测，不证明内容正确或可写；fact-api 需另传 key；仅校验 pointer/counts，不逐条校验 fact；worker stale 阈值是启发式；不替代 release-check。D-084。
+

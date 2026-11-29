@@ -127,3 +127,13 @@ headless DSH exit 0 后，在另一个 shell 读取 PID 并检查 `Get-Process`�
 证据：`docs/evidence/REBOOT-RECOVERY-20261129.txt`；D-080。
 
 限制：这是**手动**冷启动恢复，证明服务能起来、依赖顺序与健康检查有效，**不证明开机自启**；只做了一次重启，没有重复冷启动、强制杀 DSH、注销/关机变体；Worker 新 24h 窗口在记录时只有秒级数据；Shadow 新窗口的 11 次决策全部是 agent 自身负载，不能当质量样本。
+
+
+## 12. 只读栈状态检查（2026-11-29）
+
+- 新增 `tools/stack-status.mjs`：只读检查 publisher CURRENT/PUBLICATION 与逐文件 SHA256、Fact API `/v1/health` 的 pointer_generation/counts/validated/read_only、recall_proxy `/healthz` 的 health/upstream/registry、OpenViking `/health`、worker `status.json` 的 state/backlog/updated_at。
+- publisher 与 Fact API 的 generation 不一致默认 warning，`--require-generation-match` 才失败；proxy 与 publisher 的 registry counts 不一致只 warning（生产未切换是预期状态）。
+- 真机运行：publisher `gen-20261129T0849166-3027cede` 10,144/367；proxy 仍 9,409/332（warning）；OpenViking 0.5.3；worker running/backlog 0/stale 12s。
+- 测试：`test/unit/stack-status.test.mjs` 6/6；D-084。
+- 限制：只读探测，不证明内容正确或可写；generation 契约只覆盖 pointer 与 counts；worker stale 阈值是启发式；不替代 release-check。
+

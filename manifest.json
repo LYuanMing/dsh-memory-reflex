@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "0d1f89c3d92a4369785dcaa135e3969f27966f58a657c72c55e3745cffc13ccc",
-      "bytes": 132550
+      "sha256": "32259ce0a21f7bd9a2be7a4aa6803088b4f81a023c7bb5aadf281febe3ff1b6b",
+      "bytes": 134404
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -64,8 +64,8 @@
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "ac04cd64f35d11cbcb8f887313fc554710a961b7e9778ef4ad08c7e44f159c57",
-      "bytes": 19405
+      "sha256": "957daebb0deec66decc67d96fa7326fd718d2aadb3288927975a53307f7a759b",
+      "bytes": 19889
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -89,8 +89,8 @@
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
-      "sha256": "c2732395f910df26df586a9a493dada07428616d84af2dc5507f43d078db8c27",
-      "bytes": 12927
+      "sha256": "6aee1a8d1854ecb7ed61a19cc8d269d920bd8c79a25a29bf51f1ed182598b4e8",
+      "bytes": 13882
     },
     "multiProjectScope": {
       "path": "docs/MULTI_PROJECT_SCOPE_REPORT.md",
@@ -99,12 +99,12 @@
     },
     "memoryEvolution": {
       "path": "docs/MEMORY_EVOLUTION_REPORT.md",
-      "sha256": "6cfb1a9baf5566e0547f2e50cf2dfc6d833b1665b0bee5040261f897da66baeb",
-      "bytes": 7248
+      "sha256": "caa8e79ac83bd7b2c7dfb5c39afa8e5f5161477598b85815efbbb4a3fe8620a8",
+      "bytes": 7521
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "44a94d20164f0b249c937ad703833aa724760e5f2ca7ed1155740623f550cd87",
+      "sha256": "dce17ad38527155d327fd284352d9f6f9e08a833b3fe47675c0faae6ae27b36e",
       "bytes": 11338
     },
     "mcpReadonly": {
@@ -119,7 +119,7 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "5834cbe67f8ca5cad9f13f20ac8f989f83b2f235ea412710766fb769d5f69295",
+      "sha256": "3b6886c50be1729aab3234730ceb93c6a05037e7c2526b4fe16b0520bcfc43d8",
       "bytes": 6734
     },
     "rollback": {
@@ -194,19 +194,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129av.txt",
-        "live": "docs/evidence/tests-full-20261129av.txt",
-        "standard": "docs/evidence/tests-full-20261129au.txt",
+        "full": "docs/evidence/tests-full-20261129ax.txt",
+        "live": "docs/evidence/tests-full-20261129ax.txt",
+        "standard": "docs/evidence/tests-full-20261129aw.txt",
         "count": {
-          "tests": 326,
-          "pass": 326,
+          "tests": 332,
+          "pass": 332,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 326,
-          "livePass": 326,
+          "liveTests": 332,
+          "livePass": 332,
           "standard": {
-            "tests": 326,
-            "pass": 317,
+            "tests": 332,
+            "pass": 323,
             "skipped": 9
           }
         }
@@ -2108,6 +2108,39 @@
           "pointer switch requires Fact API restart",
           "production 1939 remains on old registry; no switch authorized"
         ]
+      },
+      "stackStatus": {
+        "status": "pass",
+        "tool": "tools/stack-status.mjs",
+        "toolSha256": "f55a6756d55b48df84673d3b3bf7ac86bd76fed290c7fe78277585da9ade3093",
+        "tests": "test/unit/stack-status.test.mjs",
+        "testCount": 6,
+        "decision": "D-084",
+        "live": {
+          "publisherGeneration": "gen-20261129T0849166-3027cede",
+          "publisherCounts": {
+            "facts": 10144,
+            "topics": 367
+          },
+          "proxyVersion": "5.9.1",
+          "proxyCounts": {
+            "facts": 9409,
+            "topics": 332
+          },
+          "openvikingVersion": "0.5.3",
+          "worker": {
+            "state": "running",
+            "backlog": 0,
+            "staleSeconds": 12
+          },
+          "warning": "proxy registry differs from publisher because production has not been switched"
+        },
+        "limits": [
+          "read-only probe, not a write or content-correctness check",
+          "generation contract covers pointer and counts, not every fact",
+          "worker staleness threshold is heuristic",
+          "does not replace release-check or human review"
+        ]
       }
     },
     "capabilities": [
@@ -2251,6 +2284,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T11:45:59.519Z",
+  "updatedAt": "2026-11-29T12:30:00Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

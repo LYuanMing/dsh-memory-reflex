@@ -1154,3 +1154,21 @@
 
 **限制**：发布仍是离线全量，不是事件驱动增量追赶；Reflex 尚未自动感知发布事件（仍用 expectedGeneration pin）；无历史身份映射；指针切换需重启 Fact API；生产 1939 未切换、未授权。
 
+
+## D-084：只读联合栈版本/Generation 检查工具（2026-11-29）
+
+**目标**：m14964 要求 Registry/Factory/Proxy/Worker 的版本协调可验证；此前只能手工分别请求 health 与查看 status.json，容易把“当前 pointer 是新 generation”和“生产 proxy 仍加载旧 registry”混为一谈。
+
+**实现**：新增 tools/stack-status.mjs，只读、不启动/停止/改配置。
+- publisher：解析 CURRENT.json，限制 path 在 generations/ 内，读取 PUBLICATION.json，核对 generation 一致并逐文件复算 SHA256。
+- fact-api：GET /v1/health（可选 x-api-key），要求 validated 与 read_only，读取 pointer_generation/counts。
+- recall-proxy：GET /healthz，要求 healthy、upstream reachable，读取其 registry counts。
+- openviking：GET /health。worker：读 status.json，要求 running、backlog 0、updated_at 不超过 maxStaleSeconds。
+- publisher 与 fact-api 的 generation/counts 不一致默认 warning，--require-generation-match 时升级为失败；proxy 与 publisher 不一致只 warning（生产未切换的预期状态）。
+
+**测试**：test/unit/stack-status.test.mjs 6/6（临时 publisher 目录、HTTP stub、worker 状态；覆盖哈希篡改、路径穿越、401、upstream 不可达、generation mismatch 的 warning/fail 两种口径）。
+
+**真机**：对 publisher _work/registry-publication-2、1939 proxy、1934 OpenViking、worker status 运行，输出 OK，publisher gen-20261129T0849166-3027cede 10,144/367；proxy 仍 9,409/332，按预期输出“生产未切换”warning；worker running/backlog 0/stale 12s。
+
+**限制**：只读探测，不证明内容正确或可写；fact-api 需另传 key；generation 契约仅覆盖 pointer 与 counts，不校验每个 fact；worker stale 阈值是启发式；不替代 release-check 与人工裁决。
+
