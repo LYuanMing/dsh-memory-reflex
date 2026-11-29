@@ -440,3 +440,20 @@
 - 修复（D-064）：R5 只在 tool intent 含问句/约束词时触发；`inferQuestionGap` 把“哪些…条件”判为 condition，parameter 分支移除裸“限制”。运行中的进程仍是 `5d442e3`，修复下次重启生效。
 - 证据：`docs/evidence/shadow-window-cutover-20261129.json`；D-063、D-064。
 - 限制：0 天不是质量结论；首批 10 次决策来自本 agent 自己的工具调用，不是用户日常负载。
+
+
+## 41. 第二次版本切分：`9572a2f` 与 R5 真机验证（2026-11-29）
+
+- 触发：用户第二次重启；进程启动 14:06:47 / 14:09:11，均晚于提交 `9572a2f`（14:04:47）。
+- 切点：`2026-11-29T06:08:45.000Z`（本地 14:08:45）；排除切点前 143 条 shadow 决策。
+- 命令：
+  ```powershell
+  node tools/shadow-window.mjs --log D:/OpenVikingData/_work/reflex-shadow-window/audit `
+    --since 2026-11-29T06:08:45.000Z `
+    --version 9572a2f6e9bd546b90d0a790db13c40f09a58064 `
+    --out eval/review/shadow-window.json
+  ```
+- 结果：0 天、6 次决策、2 个 session；切点后 `need_admitted` = 0。
+- R5 真机验证：同会话 `session-3a934d98-76a9-4cd1-b74b-d274c2085a94` turn 36 step 1–3 有 `run_code` 工具启动和结果，未再产生 R5 的 knowledge/parameter need；对比 `5d442e3` turn 35 step 2–10 的 3 条 R5 need（D-064）。
+- 证据：`docs/evidence/shadow-window-cutover-9572a2f-20261129.json`；D-065。
+- 限制：不同 turn、不同工具内容的观察，不是严格 A/B；0 天不是质量结论，6 次决策仍为本 agent 自己的工具负载。
