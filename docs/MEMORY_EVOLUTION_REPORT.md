@@ -7,10 +7,10 @@
 ## 1. 结论
 
 1. Memory Evolution 的代码与影子 Worker 已存在，不在本次从零实现；本报告只核对当前状态、证据和边界。
-2. Worker 以 `production_read_only_shadow` 运行，当前 PID 6492（父 8492），开始于 2026-11-29T07:43:15Z；截至 08:50Z 已 328 cycles，队列 365 事件，backlog 0、dead letters 0。
+2. Worker 以 `production_read_only_shadow` 运行，当前 PID 6492（父 8492），开始于 2026-11-29T07:43:15Z；截至 08:59Z 已 369 cycles，队列 366 事件，backlog 0、dead letters 0。
 3. 提案指标：raw 3,533、valid 3,447、valid_rate 0.9757、stale 0、stale_ratio 0；生产写 0、Executor 0、Canary 未执行。
-4. 队列状态：done 80、done_no_actions 31、empty_diff_observed 254；没有未处理事件。
-5. 真实 commit 发现延迟：343 个有效样本，min 0.0s、mean 6.013s、p50 6.075s、p95 11.838s、max 17.485s。
+4. 队列状态：done 80、done_no_actions 32、empty_diff_observed 254；没有未处理事件。
+5. 真实 commit 发现延迟：344 个有效样本，min 0.0s、mean 6.029s、p50 6.125s、p95 11.831s、max 17.485s。
 6. 7 个 Topic / 40 个 local Fact ID / 80 次出现被识别为编号碰撞；Registry V2 保留首次出现并标记 `duplicate_local_ids`，全部 execution-protected，0 proposal-ready，Topic 正文未改。
 7. 生产 CAS 仍为 observe；Admin Strict、生产 Executor、Canary 写、Baseline V4、定时任务均未启用。
 8. 当前 24h 窗口从 2026-11-29T07:43Z 重新计时，旧窗口因服务中断作废，不能混算。
@@ -45,11 +45,23 @@ Validator / CAS observe / Canary (全部未启用或仅隔离)
 - 官方链路：1939 proxy 近期 479 次 `POST /api/v1/sessions/.../messages` 全部 200，说明 capture 路径在使用中。
 - Registry 与 Worker 在 2026-11-28T20:25 快照上按 fact_uid 逐条比对：9,409/9,409，only_live=0、only_worker=0、statement/status/evidence 差异 0。
 
+### 3.1 一次真实 commit 的完整闭环
+
+| 阶段 | 观测 | 证据 |
+|---|---|---|
+| Capture | 2026-11-29T16:56–16:57+0800 连续 `POST /sessions/.../messages` 200 | `recall_proxy/logs/requests.jsonl` |
+| Commit | 16:50:53+0800 `POST /sessions/dsh-session-13c2bd63-.../commit` 200，87.9 ms | 同上 |
+| Diff | 08:51:12.590Z 生成 `archive_037/memory_diff.json` | `_work/p59-shadow/queue.db` |
+| Worker 发现 | 08:51:25.146Z，延迟 11.198s | `shadow_event_meta` |
+| Worker 处理 | 08:51:29.625Z，`done_no_actions`，raw/valid 提案 0 | 同上、`status.json` |
+
+这次 diff 是 0 变更，因此只证明**递送与处理闭环**，不证明提案质量；只追踪 1 个 commit，没有故障注入。
+
 ## 4. 能力分级
 
 | 能力 | 状态 | 证据 |
 |---|---|---|
-| 事件驱动 Session Commit 捕获 | Implemented / live | 1939 请求日志、Worker queue 365 |
+| 事件驱动 Session Commit 捕获 | Implemented / live | 1939 请求日志、Worker queue 366 |
 | Registry 增量与全量重建 | Implemented / tested | Phase 5.11 Registry 报告、本次 367/10,144 重建 |
 | 重复 local ID 检测与保护 | Implemented / tested | 7 topics / 40 IDs / 80 occurrences，0 proposal-ready |
 | 变化检测与 Proposal | Implemented / shadow | raw 3,533 / valid 3,447 / valid_rate 0.9757 |

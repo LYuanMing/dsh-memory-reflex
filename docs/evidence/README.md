@@ -482,3 +482,19 @@
 - 证据文件：`docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74D78B61379C909F4D169306B34309653A9824C6DBA9B1EE3C23739540）、`G11-fact-api-shadow-failures.jsonl`（3695D413F0B3F8ECF1A244288D203706A110158F24F8A6FB12963E44A24B7FB5）、`G11-topic-only-shadow-decisions.jsonl`（0F36B3DE5784754DBBD8AD420196B49650B36D763CDD969CDBA5BAAB9AECC754）。
 - 测试：标准 296 tests / 288 pass / 8 skipped（`tests-full-20261129q.txt`）；含 live 296/296（`tests-full-20261129r.txt`）。
 - 限制：单例对照、mock LLM、隔离 registry；不能据此声称 100 任务收益、Task Success 或生产能力。生产 `retrieval.factApi.enabled=false`，Active 仍 blocked。
+
+
+## 44. 官方插件链路恢复（2026-11-29）
+
+- MCP：`POST /mcp` initialize 在 1934 与 1939 均 200，serverInfo `openviking 1.30.0`，protocolVersion 2025-06-18；经 1939 `tools/list` 返回 24 个工具（find/search/read/list/tree/remember/write/edit/forget/health 等）。
+- Capture：官方插件经 1939 连续 `POST /api/v1/sessions/dsh-session-3a934d98-.../messages` 全部 200（16:56–16:57+0800）。
+- Commit：`POST /api/v1/sessions/dsh-session-13c2bd63-.../commit` 200，87.9 ms。
+- Commit → memory_diff → Worker：08:51:12.590Z 生成 `archive_037/memory_diff.json`；worker 08:51:25.146Z 发现（11.198s）、08:51:29.625Z 处理，`done_no_actions`，0 提案；worker status 369 cycles / 366 events / backlog 0 / dead 0。
+- 证据文件：`docs/evidence/OFFICIAL-CHAIN-20261129.txt`。
+- 限制：diff 为 0 变更，只证明递送/处理闭环；只追踪一个 commit；MCP 只做 initialize + tools/list，未调用写工具；未为验证写生产记忆。
+
+## 45. 部署清单与回滚
+
+- `docs/DEPLOYMENT_MANIFEST.md`：分支 HEAD（joint `c87b17d`、main `0243878`、research `ed916a6`）、运行时版本、隔离资产、生产边界、发布门禁。
+- `docs/ROLLBACK.md`：Reflex off、Fact API 1940 停止、Registry 归档不删除、Memory Ops/Service Manager 快照恢复、桌面 Shadow 回退、验证命令与禁止事项。
+- 注意：生产 Topic 正文未改，无需数据回滚；不得 force-push main/research。

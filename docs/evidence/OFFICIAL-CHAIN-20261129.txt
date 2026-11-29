@@ -1,0 +1,67 @@
+Official OpenViking chain after m14964 recovery (2026-11-29)
+================================================================
+
+Scope: capture + commit + MCP through recall_proxy 1939 and OpenViking 1934.
+This is a read-only observation; no production memory was written by this probe.
+
+1. MCP initialize
+-----------------
+POST http://127.0.0.1:1934/mcp -> 200, len=295
+POST http://127.0.0.1:1939/mcp -> 200, len=295
+serverInfo: {"name":"openviking","version":"1.30.0"}
+protocolVersion: 2025-06-18
+
+2. MCP tools/list through 1939
+------------------------------
+POST http://127.0.0.1:1939/mcp tools/list -> 200, len=33199
+tools (24):
+list_users,list_groups,get_acl,set_acl,privacy_tree,privacy_resolve,privacy_upsert,
+find,search,read,download,list,tree,remember,write,edit,add_resource,add_skill,
+list_watches,cancel_watch,grep,glob,forget,health
+
+Note: this proves the MCP boundary is reachable through the official plugin endpoint.
+It does not prove the DSH UI registered the MCP server, nor that memory writes work.
+
+3. Capture
+----------
+recall_proxy/logs/requests.jsonl, recent example:
+2026-11-29T16:56:06+0800 POST /api/v1/sessions/dsh-session-3a934d98-.../messages
+  -> 200, upstream 200, read_only=true
+Multiple consecutive messages 200 through 16:57:20+0800.
+
+4. Commit
+---------
+recall_proxy/logs/requests.jsonl:
+2026-11-29T16:50:53+0800 POST /api/v1/sessions/dsh-session-13c2bd63-.../commit
+  -> 200, upstream 200, elapsed 87.9 ms
+
+5. Commit -> memory_diff -> worker closed loop
+---------------------------------------------
+Worker queue.db commit_events (newest row):
+  event_id       a9230356-2c49-446e-91c5-459b58d22304:62623ea136e7818f...
+  session_id     dsh-session-13c2bd63-c9f6-4237-bc9c-d5a531243227
+  archive_uri    viking://user/admin/sessions/dsh-session-13c2bd63-.../history/archive_037
+  diff_uri       .../archive_037/memory_diff.json
+  created_at     2026-11-29T08:51:12.590825Z
+  status         done_no_actions
+worker shadow_event_meta:
+  discovered_at  2026-11-29T08:51:25.146100Z
+  discovery_delay_seconds 11.197979
+  processed_at   2026-11-29T08:51:29.625066Z
+  proposals_raw  0
+  proposals_valid 0
+  read_source    local:D:\OpenVikingData\viking\default\user\admin\sessions\dsh-session-13c2bd63-...\history\archive_037\memory_diff.json
+worker status.json (2026-11-29T08:57Z):
+  cycles 360, queue total_events 366, backlog 0, dead 0,
+  by_status done 80 / done_no_actions 32 / empty_diff_observed 254,
+  last_error null
+
+Conclusion: the commit at 16:50:53+0800 produced archive_037/memory_diff.json,
+the worker discovered it 11.2 s later and processed it. This closes the
+Capture -> Commit -> memory_diff -> Worker path for one real session.
+
+Limits:
+- The diff had 0 changes, so this proves delivery/processing, not proposal quality.
+- Only one commit is traced; no bulk or failure-injection test.
+- Worker is production_read_only_shadow; executor_enabled=false; 0 writes.
+- MCP was exercised by initialize + tools/list only, not by a write tool.

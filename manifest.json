@@ -99,13 +99,13 @@
     },
     "memoryEvolution": {
       "path": "docs/MEMORY_EVOLUTION_REPORT.md",
-      "sha256": "49791e1059351c1e01818470f9eabd64dc869a7f4ef8ebc6c02b582730a76512",
-      "bytes": 4708
+      "sha256": "67e583cf03f9a4f1e06845486e87b4c41453444c2d3bd6eef9cf438d47b7319a",
+      "bytes": 5426
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "548c07d05d96ee3ba72085280b728c459473b6800306ec72a034db3d9e003304",
-      "bytes": 6419
+      "sha256": "7f3b4f2ddb5bcce7b4c1a4b9e8bb4441393ec9b6e253c02e6f62710f62dcb70f",
+      "bytes": 7486
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
@@ -1573,6 +1573,35 @@
         },
         "productionActive": false,
         "note": "rollback preserves production topics; isolated registry archived not deleted"
+      },
+      "officialChain": {
+        "status": "capture-commit-mcp-verified-limits",
+        "mcp": {
+          "initialize1934": 200,
+          "initialize1939": 200,
+          "server": "openviking 1.30.0",
+          "toolsViaProxy": 24
+        },
+        "capture": "POST /sessions/.../messages 200 via 1939",
+        "commit": {
+          "session": "dsh-session-13c2bd63-c9f6-4237-bc9c-d5a531243227",
+          "httpStatus": 200,
+          "createdAt": "2026-11-29T08:51:12.590825Z"
+        },
+        "worker": {
+          "eventId": "a9230356-2c49-446e-91c5-459b58d22304:62623ea136e7818f07aece818dfb2a59e75921d58aaf5d734e9034dd1da1e8ca",
+          "discoveredAt": "2026-11-29T08:51:25.146100Z",
+          "discoveryDelaySeconds": 11.198,
+          "status": "done_no_actions",
+          "proposalsRaw": 0
+        },
+        "evidence": "docs/evidence/OFFICIAL-CHAIN-20261129.txt",
+        "limits": [
+          "diff had 0 changes",
+          "single commit",
+          "MCP initialize+tools/list only",
+          "no production write test"
+        ]
       }
     },
     "capabilities": [
@@ -1716,6 +1745,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T08:56:42.987Z",
+  "updatedAt": "2026-11-29T09:02:25.028Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

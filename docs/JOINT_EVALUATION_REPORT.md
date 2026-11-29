@@ -32,7 +32,7 @@
 | 统一 Registry 重建 | 367 topics / 10,144 facts，corpus_digest `9815c67a…`，validated=true | `UNIFIED_FACT_REGISTRY_REPORT.md` |
 | live 1939 | 332 topics / 9,409 facts（旧快照，未切新） | `service_manager status` |
 | Fact API 只读 | health 200、401、scope 隔离、fresh/stale/identity；4/4 live | `fact-api-live.test.mjs` |
-| Worker | 328 cycles / 365 events / backlog 0 / dead 0；p50 发现延迟 6.075s | `_work/p59-shadow/status.json` |
+| Worker | 369 cycles / 366 events / backlog 0 / dead 0；p50 发现延迟 6.125s（08:59Z） | `_work/p59-shadow/status.json` |
 | Proposal | raw 3,533 / valid 3,447 / valid_rate 0.9757 / stale 0 | 同上 |
 | 重复 local ID | 7 Topic / 40 ID / 80 次；全部 execution-protected，0 proposal-ready | Phase 5.11 报告 |
 | CAS 隔离 | 16 场景 / 608 checks / 0 failed；22 故障注入 20 PASS / 2 INFO / 0 FAIL | Phase 5.11 报告 |
@@ -52,6 +52,17 @@
 | 多项目 Scope | 6/6 单测；真机解析 2 scope、176/62 facts、越界 0 | `multi-project-scope.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
 
 **未证明**：DSH Job Object、并发 single-instance、开机自启、跨项目授权语义。
+
+### 4.1 官方链路恢复（capture / commit / MCP）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| MCP 边界 | `POST /mcp` initialize 在 1934 与 1939 均 200，server openviking 1.30.0；经 1939 `tools/list` 返回 24 个工具（find/search/read/list/tree/remember/write/edit/forget/health 等） | `docs/evidence/OFFICIAL-CHAIN-20261129.txt` |
+| Capture | 官方插件经 1939 连续 `POST /sessions/.../messages` 全部 200（16:56–16:57+0800） | `recall_proxy/logs/requests.jsonl` |
+| Commit | `POST /sessions/dsh-session-13c2bd63-.../commit` 200，87.9 ms | 同上 |
+| Commit → memory_diff → Worker | commit 08:51:12Z → `archive_037/memory_diff.json` → worker 08:51:25Z 发现（11.2s）→ 08:51:29Z 处理，`done_no_actions`，0 提案 | `_work/p59-shadow/queue.db`、`status.json` |
+
+**边界**：这次 diff 为 0 变更，只证明递送与处理闭环，不证明提案质量；只追踪了一个 commit，没有故障注入；MCP 只做了 initialize + tools/list，没有调用写工具。没有为验证而写生产记忆。
 
 ## 5. E：评估与发布门禁
 

@@ -22,7 +22,9 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 - **Fact API 双路召回**：只读 Fact API 作为可选召回源，先做 scope/freshness/identity 复核，再与 Topic 候选统一排序；失败只降级。隔离 Registry（367 topics / 10,144 facts）已重建并通过校验，但 live 1939 仍为旧快照，生产未切换。
 - **多项目 Scope（默认 single）**：`scope.mode="multi-project"` 需要显式白名单与任务依据词，跨项目检索逐 scope 校验并审计 `effective_scopes`；未知项目不会扩全库。真机探针解析 openviking + 6tisch-parallel-join 两个 scope，越界事实 0。
 - **服务生命周期**：现有 ov-services.ps1 管理 1934/1939/Worker；status/健康/依赖顺序已实测，stop 路径新增 PID 复用防护；持久化任务未安装、supervisor 未运行，Windows Service 当前不可行。
-- **Memory Evolution**：影子 Worker 只读运行，提案 3,447 valid / 97.57%，生产写 0；24h 窗口进行中，Canary/Admin Strict/Executor 未启用。
+- **Memory Evolution**：影子 Worker 只读运行，提案 3,447 valid / 97.57%，生产写 0；24h 窗口进行中，Canary/Admin Strict/Executor 未启用。一次真实 commit（`session-13c2bd63`）在 08:51:12Z 生成 `archive_037/memory_diff.json`，worker 11.2s 后发现并处理（`done_no_actions`），递送闭环成立；diff 为 0 变更，不证明提案质量。
+- **官方链路**：MCP `/mcp` initialize 经 1934 与 1939 均 200（server openviking 1.30.0），1939 `tools/list` 返回 24 个工具；capture/commit 200；一次 commit 的 memory_diff 被 worker 发现并处理。证据 [OFFICIAL-CHAIN-20261129](docs/evidence/OFFICIAL-CHAIN-20261129.txt)。
+- 部署与回滚：[DEPLOYMENT_MANIFEST](docs/DEPLOYMENT_MANIFEST.md)、[ROLLBACK](docs/ROLLBACK.md)。
 - 联合报告：[JOINT_EVALUATION_REPORT](docs/JOINT_EVALUATION_REPORT.md)、[UNIFIED_FACT_REGISTRY_REPORT](docs/UNIFIED_FACT_REGISTRY_REPORT.md)、[FACT_API_INTEGRATION_REPORT](docs/FACT_API_INTEGRATION_REPORT.md)、[SERVICE_LIFECYCLE_REPORT](docs/SERVICE_LIFECYCLE_REPORT.md)、[MULTI_PROJECT_SCOPE_REPORT](docs/MULTI_PROJECT_SCOPE_REPORT.md)、[MEMORY_EVOLUTION_REPORT](docs/MEMORY_EVOLUTION_REPORT.md)。
 
 ## 核心链路
