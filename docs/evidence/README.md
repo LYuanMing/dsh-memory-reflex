@@ -518,3 +518,12 @@
 - 结果：`eval/context-states.mjs` 8/8 合成场景通过；`eval/results/context-states-v1.json` SHA256 `1915D5C428F34BA0462ACD9BC931FD256898763FD1C2447AEDB91EC849DB01B9`。
 - 测试：`test/unit/awareness.test.mjs` 11/11；全量标准 309 / 300 pass / 9 skipped（`tests-full-20261129y.txt`），live 309/309（`tests-full-20261129z.txt`）。
 - 限制：只覆盖“同版本+共享实体+词面接近”的窄改写，不是通用语义蕴含；跨语言、复杂否定、无版本实体仍不保证。合成控制不是人审。
+
+
+## 48. 生命周期单实例锁（2026-11-29）
+
+- `service_manager/lib/ov-lock.ps1`：state 目录排他锁（CreateNew + FileShare.None），覆盖 start/stop/restart/start-all/stop-all。
+- 并发测试：A 09:38:47.973–09:38:49.538，B 09:38:49.609–09:38:51.168，区间不重叠；死 PID 锁文件被回收。
+- 通过锁执行 `start -Service openviking -Idempotent` 返回 already_running，未重启服务。
+- 证据：`SERVICE-LOCK-20261129.txt`（SHA256 0EAA7EB485B22136D1D06975F7BA3DA2729C69325B3314F4B4D8BC5B748E4479）。
+- 限制：仅同一 StateDir；不是内核 mutex；不阻止绕过管理器直接启动；PID 身份仍是名称+命令行。

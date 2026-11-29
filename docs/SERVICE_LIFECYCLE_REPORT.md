@@ -1,6 +1,6 @@
 # 服务生命周期报告（m14964 / I 工作流）
 
-**状态**：Existing manager verified / Partially hardened / Not installed as persistent service / Rollback documented
+**状态**：Existing manager verified / Hardened (PID reuse guard + single-instance lock) / Not installed as persistent service / Rollback documented
 **日期**：2026-11-29
 **范围**：OpenViking 1934、Recall Proxy 1939、Memory Worker 的进程宿主、依赖顺序、健康与恢复；Reflex 不直接启动全局服务，也不在 agent/disposed 时停止它们。
 
@@ -12,7 +12,7 @@
 4. 进程宿主独立于 DSH：当前 3 个服务的父进程链已断开（父 PID 不存在/为独立 cmd），说明 DSH 退出后服务仍在；但这不是 Windows Job Object 的受控验证。
 5. **未安装**计划任务，**未运行** supervisor；Windows Service 模式不可行（当前 medium integrity，非管理员）。所以“开机自启 + 崩溃自动重启”只有配置和脚本，没有落地。
 6. 本次加固：stop 路径增加 **PID 复用防护**。旧实现只凭 pid 文件里仍存活的 PID 就把它加入停止列表；现在必须同时匹配服务名与命令行 matcher，否则写 `stop.pid_reuse_ignored` 并删除陈旧 pid 文件。
-7. 仍缺少跨进程 single-instance 锁：两个并发 `ov-services.ps1 -Action start/stop` 仍可能竞争。脚本本身用“matched process + port owner + healthy”拒绝重复启动，但不是原子锁。
+7. ~~仍缺少跨进程 single-instance 锁~~：2026-11-29 已加 `lib/ov-lock.ps1`，对 start/stop/restart/start-all/stop-all 加排他锁；并发持有与死 PID 回收已在本机验证（见 §8）。
 
 ## 2. 服务依赖与动作
 
@@ -64,7 +64,24 @@
 7. 1939 是兼容 shim，不是永久架构；当前 capture/commit 仍经 1939（只读代理）。
 8. 没有修改 1934/1939 的监听地址、端口、生产配置；本报告不作为生产发布依据。
 
-## 7. 下一步（需用户授权）
+## 8. 单实例锁（2026-11-29 加固）
+
+新增 `service_manager/lib/ov-lock.ps1`：
+
+- `Ov-EnterManagerLock` 在 `state/manager.lock` 上用 `FileMode.CreateNew` + `FileShare.None` 创建排他锁，写入 pid、action、acquired_at、process_start；`Ov-ExitManagerLock` 只删除自己 pid 仍持有的锁。
+- 只对 mutating actions（start/stop/restart/start-all/stop-all）加锁；status/health-check/dsh-status 不阻塞。
+- 锁冲突时每 200ms 重试；持有者 pid 已死则收回；持有者存活但超过 `StaleSeconds=600` 则拒绝强拆，抛错给调用方，避免误杀长耗时 stop。
+- 默认等待 30s，超时抛 `TimeoutException`，由现有 catch 转成 action.timeout。
+
+验证（`service_manager/tools/test-manager-lock.ps1`，证据 `docs/evidence/SERVICE-LOCK-20261129.txt`，SHA256 `0EAA7EB4...E4479`）：
+
+- 两个并发子进程 A/B 各自请求锁并持有 1.5s；A 09:38:47.973–09:38:49.538，B 09:38:49.609–09:38:51.168，区间不重叠，`overlap=false`。
+- 写入 pid=999999 的死锁文件，下一次进入成功回收并取得锁（`staleReclaimed=true`）。
+- 通过锁路径执行 `-Action start -Service openviking -Idempotent` 返回 `already_running`，未重启服务。
+
+限制：锁只覆盖同一 `StateDir`；不阻止绕过 ov-services 直接启动进程的用户；锁文件不是内核级 mutex（进程崩溃后依赖死 PID 回收）；PID 复用防护仍是名称+命令行，不是二进制哈希。
+
+## 9. 下一步（需用户授权）
 
 1. 授权后安装 supervisor/计划任务，跑一次重启机器与 DSH 退出测试，验证 Job Object 行为。
 2. 增加 state 目录级原子锁（create-exclusive + stale PID 检查），覆盖 start/stop/restart。

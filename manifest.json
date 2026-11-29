@@ -89,8 +89,8 @@
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
-      "sha256": "4f1892932da0ba8cf19f56c80992ec79c289cec07d38d7bd1d2495f32eb3759a",
-      "bytes": 6626
+      "sha256": "52ee34db590f7a6bd8c651c0e65373a1554c63f933251b6235fe65d1304ae5df",
+      "bytes": 8126
     },
     "multiProjectScope": {
       "path": "docs/MULTI_PROJECT_SCOPE_REPORT.md",
@@ -1669,7 +1669,7 @@
         "report": "docs/UNIFIED_FACT_REGISTRY_REPORT.md"
       },
       "serviceLifecycle": {
-        "status": "verified-partial-persistence",
+        "status": "verified-hardened-no-persistence",
         "manager": "D:/OpenVikingData/service_manager/ov-services.ps1",
         "services": {
           "openviking": {
@@ -1697,7 +1697,23 @@
         "scheduledTasksInstalled": false,
         "windowsServiceFeasible": false,
         "pidReuseGuard": "stop.pid_reuse_ignored",
-        "report": "docs/SERVICE_LIFECYCLE_REPORT.md"
+        "report": "docs/SERVICE_LIFECYCLE_REPORT.md",
+        "singleInstanceLock": {
+          "module": "D:/OpenVikingData/service_manager/lib/ov-lock.ps1",
+          "test": "D:/OpenVikingData/service_manager/tools/test-manager-lock.ps1",
+          "evidence": "docs/evidence/SERVICE-LOCK-20261129.txt",
+          "evidenceSha256": "0eaa7eb485b22136d1d06975f7ba3da2729c69325b3314f4b4d8bc5b748e4479",
+          "concurrentOverlap": false,
+          "staleReclaimed": true,
+          "scopedActions": [
+            "start",
+            "stop",
+            "restart",
+            "start-all",
+            "stop-all"
+          ],
+          "limitations": "same StateDir only; dead-pid reclamation; PID identity is name+command line, not binary hash"
+        }
       },
       "deploymentManifest": {
         "status": "documented-not-released",
@@ -1910,6 +1926,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T09:34:02.341Z",
+  "updatedAt": "2026-11-29T09:39:25.986Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

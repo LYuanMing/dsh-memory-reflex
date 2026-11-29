@@ -1,0 +1,31 @@
+service_manager single-instance lock test 2026-11-29T09:38:45.0207415Z
+{
+    "ok":  true,
+    "concurrent":  [
+                       {
+                           "released":  "2026-11-29T09:38:49.5380300Z",
+                           "name":  "A",
+                           "acquired":  "2026-11-29T09:38:47.9730884Z"
+                       },
+                       {
+                           "released":  "2026-11-29T09:38:51.1684474Z",
+                           "name":  "B",
+                           "acquired":  "2026-11-29T09:38:49.6094197Z"
+                       }
+                   ],
+    "overlap":  false,
+    "staleReclaimed":  true,
+    "stateDir":  "C:\\Users\\LYM\\AppData\\Local\\Temp\\ov-lock-test-245c2855b79d417991e7482ce240d6ee"
+}
+
+idempotent start through lock:
+[2026-11-29 17:38:53] [openviking] already running and healthy (pid 10800); nothing to do
+{
+    "ok":  true,
+    "service":  "openviking",
+    "started":  false,
+    "reason":  "already_running",
+    "pids":  [
+                 10800
+             ]
+}
