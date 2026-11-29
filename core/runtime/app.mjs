@@ -34,6 +34,7 @@ import { recoverSurfaceInjections } from "../state/recover.mjs";
 import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, mergeContextUnits } from "../context/awareness.mjs";
 import { BgeEmbeddingClient } from "../retrieval/embedding.mjs";
 import { makeFactIndexFromConfig } from "../retrieval/fact-index.mjs";
+import { FactApiClient } from "../retrieval/fact-api.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
 const GENERIC_ERROR_WORDS = new Set(["stderr", "stdout", "exception", "error", "errors", "failed", "failure", "cannot", "could", "open", "access", "denied", "timeout", "exit", "code", "command", "probe", "traceback", "warning"]);
@@ -136,6 +137,13 @@ export class MemoryReflexApp {
     this.factIndex = deps.factIndex ?? (this.config.retrieval.factIndex.enabled
       ? makeFactIndexFromConfig(this.config, { embedder: deps.factIndexEmbedder ?? null }) : null);
     this.factIndexPath = this.factIndex ? resolvePath(this.config.retrieval.factIndex.statePath) : null;
+    const factApiConfig = this.config.retrieval.factApi;
+    this.factApi = deps.factApi ?? (factApiConfig?.enabled
+      ? new FactApiClient({
+        baseUrl: factApiConfig.baseUrl, apiKey: factApiConfig.apiKey, apiKeyEnv: factApiConfig.apiKeyEnv,
+        timeoutMs: factApiConfig.timeoutMs, maxFacts: factApiConfig.maxFacts, allowStale: factApiConfig.allowStale,
+        requireFresh: factApiConfig.requireFresh, scopeUri: this.config.scope.scopeUri
+      }) : null);
     this.graphs = new Map();
     this.shadowGraphs = new Map();
     this.disposed = new Set();
@@ -355,6 +363,24 @@ export class MemoryReflexApp {
     }
     return added;
   }
+  async fetchFactApiCandidates({ state, need, query, signal = null, timeoutMs = null, sync = false }) {
+    if (!this.factApi) return [];
+    const cfg = this.config.retrieval.factApi;
+    const effectiveTimeout = Math.min(cfg.timeoutMs, timeoutMs ?? cfg.timeoutMs, sync ? this.config.budgets.syncBudgetMs : cfg.timeoutMs);
+    try {
+      const apiResult = await this.factApi.searchFacts({ query, limit: cfg.maxFacts, timeoutMs: effectiveTimeout, signal });
+      this.loggers.decisions.write("fact_api_query", {
+        sessionId: state.sessionId, need: need.id, returned: apiResult.facts.length,
+        refused: (apiResult.refused ?? []).slice(0, 8), total: apiResult.total, truncated: apiResult.truncated
+      });
+      return apiResult.facts;
+    } catch (error) {
+      this.loggers.failures.write("fact_api_failed", {
+        sessionId: state.sessionId, need: need.id, error: String(error?.message ?? error), fallback: "topic"
+      });
+      return [];
+    }
+  }
   async recallFor({ state, view, need, mode, reason, sync = false }) {
     const startedAt = Date.now();
     const { buildQuery } = await import("../need/query.mjs");
@@ -390,6 +416,10 @@ export class MemoryReflexApp {
       } catch (error) {
         this.loggers.failures.write("fact_index_failed", { need: need.id, error: String(error?.message ?? error) });
       }
+    }
+    const apiFacts = await this.fetchFactApiCandidates({ state, need, query, sync });
+    if (apiFacts.length) {
+      facts = mergeRanked(facts, apiFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
     }
     this.indexFacts(view, facts);
     const existing = view.candidates.get(need.id)?.facts ?? [];
@@ -453,7 +483,8 @@ export class MemoryReflexApp {
     state.recallMeta.set(need.id, meta);
     const scheduled = this.recall.schedule({
       state, need, mode, reason,
-      onReady: ({ facts, result, durationMs }) => {
+      extraSources: [({ query, signal, timeoutMs }) => this.fetchFactApiCandidates({ state, need, query, signal, timeoutMs })],
+      onReady: ({ facts, extraFacts = [], result, durationMs }) => {
         this.loggers.decisions.write("async_recall_ready", {
           sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
           facts: facts.length, durationMs: durationMs ?? null, route: result?.route ?? null
@@ -466,7 +497,7 @@ export class MemoryReflexApp {
           });
         }
         rememberTopicUris(state, result?.items);
-        const rankedFacts = factsFromDocuments(result?.documents ?? [], { need, decisionFrame: state.decisionFrame, config: this.config });
+        const rankedFacts = [...factsFromDocuments(result?.documents ?? [], { need, decisionFrame: state.decisionFrame, config: this.config }), ...(extraFacts ?? [])];
         this.indexFacts(view, rankedFacts);
         const existing = view.candidates.get(need.id)?.facts ?? [];
         const merged = mergeRanked(existing, rankedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });

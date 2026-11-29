@@ -134,3 +134,14 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | Tier2 三任务隔离 pilot | qwen3.5:4b，5 任务：decisionUnderstanding 产出 4/5、needRefinement gap/focus 各 1/5、factSet accuracy 0.40（tp0/tn2/fp0/fn3）、选中期望事实 0.20；p50 4,707ms/p95 8,366ms。不能承担选择裁决，生产 `tier2.enabled=false` 不变；3 个 FN 不得归因为标签错误 | `eval/tier2-three-tasks.mjs`、`eval/results/tier2-three-tasks-20261129.json`（a349412c…）；D-060 |
 | 当前代码真实 Shadow：引述问句假阳性 | 修复前 session `session-a699e980…` step2 决定注入 228 tokens 的 F001（只引述问题）；修复 `stripQuotedSpans` 后 session `session-37c699ae…` step2/3 `gap_not_covered` 弃权，同一事实 grounded 1→0 | `docs/evidence/shadow-quote-echo-pre-fix.jsonl`、`shadow-quote-echo-post-fix.jsonl`、`core/select/grounding.mjs`、`test/unit/grounding.test.mjs` 25；D-061 |
 | 工具触发恢复与决策键 | 真机失败工具触发 R3 recovery/failure_cause blocking need，23 候选全部 grounded=0 后弃权；修复 `decisionKey` 只哈希 task/epoch/objective/pending，Need.decisionId 与当前 frame 一致 | `docs/evidence/shadow-tool-key-pre-fix.jsonl`、`shadow-tool-key-post-fix.jsonl`、`core/need/decision-frame.mjs`、`test/unit/decision-frame.test.mjs` 4、`test/integration/app.test.mjs`；D-062 |
+
+## 2026-11-29 m14964 Fact API 双路召回（隔离验证）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| Fact API 只读客户端 | scope/freshness/identity 复核；401/403/超时/非 JSON 不伪造成功；默认 `retrieval.factApi.enabled=false`；baseUrl 非 loopback 需显式 `allowRemote` | `core/retrieval/fact-api.mjs`、`test/unit/fact-api.test.mjs` 8/8；D-069 |
+| 双路候选融合 | 同步路径 Topic 后合并；异步路径 `extraSources` 与 Topic 并行，`onReady` 合并后统一 `mergeRanked`；Fact API 失败只降级 | `core/runtime/app.mjs`、`core/runtime/recall.mjs`、`test/integration/fact-api-app.test.mjs` 3/3 |
+| 隔离 Fact API 契约 | 127.0.0.1:1940，9566 facts/338 topics，只读；health、带 key、401、topic_prefix scope 隔离 4/4 | `test/integration/fact-api-live.test.mjs`（FACT_API_LIVE=1） |
+| 真机双路 Shadow 对照 | 同问题「recallMaxTokens 最多可以设多少？」：Topic-only 三步弃权且期望事实不在 64 候选；Topic+Fact API 在 step2 Shadow 决定注入 `F54971e3e0d`（234 tokens），无真实注入/账本 | `docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74…）、`G11-topic-only-shadow-decisions.jsonl`（0F36B3DE…） |
+
+**仍未证明**：这只是隔离环境单例候选补回；Fact API 不是生产服务、未切换 1939 live registry，也没有 100 任务收益、延迟分布或 Task Success。Topic-only 路径完整保留，生产 Active 仍 blocked。

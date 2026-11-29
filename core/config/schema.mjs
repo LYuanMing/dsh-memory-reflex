@@ -50,6 +50,20 @@ export const DEFAULT_CONFIG = Object.freeze({
         timeoutMs: 4000,
         batchSize: 16
       }
+    },
+    // Optional read-only Fact API. It can find atomic facts that did not enter
+    // the topic Top-K, but its records are re-checked for scope/freshness. The
+    // default is off; a failed call degrades to native topic recall.
+    factApi: {
+      enabled: false,
+      baseUrl: "http://127.0.0.1:1940",
+      apiKeyEnv: "FACT_API_KEY",
+      apiKey: "",
+      timeoutMs: 1200,
+      maxFacts: 40,
+      allowStale: false,
+      requireFresh: true,
+      allowRemote: false
     }
   },
   context: {
@@ -301,6 +315,24 @@ export function normalizeConfig(user = {}) {
   }
   if (!["dense", "bm25", "hybrid"].includes(cfg.retrieval.factIndex.mode)) {
     throw new ConfigError("retrieval.factIndex.mode must be dense|bm25|hybrid", { value: cfg.retrieval.factIndex.mode });
+  }
+  const factApi = cfg.retrieval.factApi;
+  if (typeof factApi.enabled !== "boolean") throw new ConfigError("retrieval.factApi.enabled must be boolean", {});
+  if (!Number.isInteger(factApi.timeoutMs) || factApi.timeoutMs < 100 || factApi.timeoutMs > 60000) {
+    throw new ConfigError("retrieval.factApi.timeoutMs must be an integer within [100, 60000]", { value: factApi.timeoutMs });
+  }
+  if (!Number.isInteger(factApi.maxFacts) || factApi.maxFacts < 1 || factApi.maxFacts > 200) {
+    throw new ConfigError("retrieval.factApi.maxFacts must be an integer within [1, 200]", { value: factApi.maxFacts });
+  }
+  if (typeof factApi.allowStale !== "boolean" || typeof factApi.requireFresh !== "boolean" || typeof factApi.allowRemote !== "boolean") {
+    throw new ConfigError("retrieval.factApi flags must be boolean", {});
+  }
+  if (factApi.baseUrl) {
+    let host = "";
+    try { host = new URL(factApi.baseUrl).hostname; } catch { throw new ConfigError("retrieval.factApi.baseUrl must be a URL", { value: factApi.baseUrl }); }
+    if (!factApi.allowRemote && !["127.0.0.1", "localhost", "::1"].includes(host)) {
+      throw new ConfigError("retrieval.factApi.baseUrl must be loopback unless allowRemote=true", { value: host });
+    }
   }
   if (!["ollama", "openai"].includes(cfg.retrieval.factIndex.embedding.provider)) {
     throw new ConfigError("retrieval.factIndex.embedding.provider must be ollama|openai", {});

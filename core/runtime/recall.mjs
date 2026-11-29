@@ -33,7 +33,7 @@ export class RecallScheduler {
     }
     return this.perSession.get(sessionId);
   }
-  schedule({ state, need, mode, reason = "async", onReady = null }) {
+  schedule({ state, need, mode, reason = "async", onReady = null, extraSources = [] }) {
     const taskId = state.nextId("task");
     const sessionSem = this.semaphore(state.sessionId);
     const controller = new AbortController();
@@ -52,15 +52,23 @@ export class RecallScheduler {
             reject(new Error("recall timeout"));
           }, this.config.openviking.timeoutMs);
         });
-        const result = await Promise.race([
-          this.router.recall({
-            query: buildQuery(need, { decisionFrame: state.decisionFrame }),
-            sessionId: state.sessionId,
-            needId: need.id,
-            sync: false,
-            timeoutMs: this.config.openviking.timeoutMs,
-            signal: controller.signal
-          }),
+        const query = buildQuery(need, { decisionFrame: state.decisionFrame });
+        const extraPromise = Promise.all(extraSources.map(async (source) => {
+          try { return await source({ query, signal: controller.signal, timeoutMs: this.config.openviking.timeoutMs }); }
+          catch (error) { this.logger?.("recall_extra_source_failed", { task: taskId, need: need.id, error: String(error?.message ?? error) }); return []; }
+        }));
+        const [result, extraResults] = await Promise.race([
+          Promise.all([
+            this.router.recall({
+              query,
+              sessionId: state.sessionId,
+              needId: need.id,
+              sync: false,
+              timeoutMs: this.config.openviking.timeoutMs,
+              signal: controller.signal
+            }),
+            extraPromise
+          ]),
           timeout
         ]);
         if (controller.signal.aborted) {
@@ -69,9 +77,11 @@ export class RecallScheduler {
         }
         const facts = [];
         for (const doc of result.documents) facts.push(...doc.parsed.facts);
+        const extraFacts = (extraResults ?? []).flatMap((entry) => Array.isArray(entry) ? entry : (entry?.facts ?? []));
+        const allFacts = mergeFacts([...facts], extraFacts);
         const durationMs = Date.now() - startedAt;
-        if (onReady) onReady({ need, facts, result, mode, reason, durationMs });
-        this.logger?.("recall_ready", { task: taskId, need: need.id, route: result.route, facts: facts.length, errors: result.errors.length, mode, durationMs });
+        if (onReady) onReady({ need, facts: allFacts, extraFacts, result, mode, reason, durationMs });
+        this.logger?.("recall_ready", { task: taskId, need: need.id, route: result.route, facts: allFacts.length, extraFacts: extraFacts.length, errors: result.errors.length, mode, durationMs });
         return { ok: true, facts, result };
       } catch (error) {
         if (timedOut) {

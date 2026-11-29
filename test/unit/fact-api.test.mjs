@@ -1,0 +1,94 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { FactApiClient, factFromApiRecord, evidenceLevelFromApi } from "../../core/retrieval/fact-api.mjs";
+import { factIdentity } from "../../core/facts/identity.mjs";
+import { normalizeConfig } from "../../core/config/schema.mjs";
+
+const scope = "viking://user/admin/memories/topics/test-project/";
+const uri = scope + "state.md";
+const record = {
+  fact_uid: "fact-abc",
+  topic_uri: uri,
+  local_fact_id: "F003",
+  statement: "max_concurrent 默认值是 4。",
+  conditions: { platform: ["windows"] },
+  evidence_level: "config:verified",
+  lifecycle_status: "current",
+  status: "current",
+  source_revision: { uri, sha256: "doc-sha-1", version: "3" },
+  source_status: "fresh"
+};
+
+function clientWith(handler, overrides = {}) {
+  return new FactApiClient({
+    scopeUri: scope, apiKey: "k-test", requireFresh: true,
+    fetchImpl: async (url, init) => { handler(url, init); return new Response(JSON.stringify({ items: [record], total: 1 }), { status: 200, headers: { "content-type": "application/json" } }); },
+    ...overrides
+  });
+}
+
+test("a fresh Fact API record keeps the same identity as a parsed topic fact", () => {
+  const out = factFromApiRecord(record, { scopeUri: scope });
+  assert.equal(out.ok, true);
+  const expected = factIdentity({ nativeId: "F003", scopeUri: scope, uri, docRevision: "doc-sha-1", statement: record.statement });
+  assert.equal(out.fact.id, expected.id);
+  assert.equal(out.fact.revision, expected.revision);
+  assert.equal(out.fact.sourceStatus, "fresh");
+  assert.deepEqual(out.fact.conditions, ["platform=windows"]);
+  assert.equal(out.fact.evidenceLevel, "config");
+  assert.equal(out.fact.assertionType, "assertion");
+});
+
+test("stale, unknown-freshness and out-of-scope records are refused, never repaired", () => {
+  assert.equal(factFromApiRecord({ ...record, source_status: "stale" }, { scopeUri: scope }).reason, "stale_source");
+  assert.equal(factFromApiRecord({ ...record, source_status: "unknown" }, { scopeUri: scope }).reason, "freshness_unknown");
+  assert.equal(factFromApiRecord({ ...record, topic_uri: "viking://user/admin/memories/topics/other/x.md" }, { scopeUri: scope }).reason, "scope_mismatch");
+  const staleAllowed = factFromApiRecord({ ...record, source_status: "stale" }, { scopeUri: scope, allowStale: true, requireFresh: false });
+  assert.equal(staleAllowed.ok, true);
+});
+
+test("search sends the api key and parses facts", async () => {
+  let seen = null;
+  const client = clientWith((url, init) => { seen = { url: String(url), headers: init.headers }; });
+  const result = await client.searchFacts({ query: "max_concurrent", limit: 5 });
+  assert.equal(result.facts.length, 1);
+  assert.equal(result.facts[0].nativeId, "F003");
+  assert.equal(seen.headers["x-api-key"], "k-test");
+  assert.match(seen.url, /q=max_concurrent/);
+  assert.match(seen.url, /include_stale=false/);
+  assert.match(seen.url, /topic_prefix=viking%3A%2F%2Fuser%2Fadmin%2Fmemories%2Ftopics%2Ftest-project%2F/);
+});
+
+test("401 is a typed refusal and never becomes an empty success", async () => {
+  const client = new FactApiClient({ scopeUri: scope, apiKey: "wrong", fetchImpl: async () => new Response('{"error":{"code":"invalid_api_key"}}', { status: 401 }) });
+  await assert.rejects(() => client.searchFacts({ query: "x" }), (error) => error.name === "RetrievalError" && error.details?.status === 401);
+});
+
+test("malformed JSON is a typed refusal", async () => {
+  const client = new FactApiClient({ scopeUri: scope, apiKey: "k", fetchImpl: async () => new Response("not-json", { status: 200 }) });
+  await assert.rejects(() => client.searchFacts({ query: "x" }), /non-JSON/);
+});
+
+test("empty query never calls the backend", async () => {
+  let calls = 0;
+  const client = new FactApiClient({ scopeUri: scope, apiKey: "k", fetchImpl: async () => { calls++; return new Response("{}", { status: 200 }); } });
+  const result = await client.searchFacts({ query: "   " });
+  assert.equal(calls, 0);
+  assert.deepEqual(result.facts, []);
+});
+
+test("fact api configuration defaults off and enforces loopback", () => {
+  const cfg = normalizeConfig({ mode: "shadow", scope: { project: "test-project" } });
+  assert.equal(cfg.retrieval.factApi.enabled, false);
+  assert.throws(() => normalizeConfig({ mode: "shadow", scope: { project: "test-project" }, retrieval: { factApi: { enabled: true, baseUrl: "http://10.0.0.5:1940" } } }), /loopback/);
+  const ok = normalizeConfig({ mode: "shadow", scope: { project: "test-project" }, retrieval: { factApi: { enabled: true, apiKeyEnv: "FACT_API_KEY" } } });
+  assert.equal(ok.retrieval.factApi.enabled, true);
+});
+
+test("evidence levels are mapped from the API base tag", () => {
+  assert.equal(evidenceLevelFromApi("observation:unspecified"), "observation");
+  assert.equal(evidenceLevelFromApi("verified"), "verified");
+  assert.equal(evidenceLevelFromApi("bogus:x"), "observation");
+  assert.equal(evidenceLevelFromApi("configuration:reported"), "config");
+  assert.equal(evidenceLevelFromApi("hypothesis:unverified"), "assumption");
+});

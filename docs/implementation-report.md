@@ -39,6 +39,7 @@
 | Shadow 内覆盖对照 | **已实现（真机 0 分歧）** | `core/select/compare-coverage.mjs`、`tools/coverage-shadow.mjs`、`core/runtime/app.mjs` | 仅 shadow；同一候选池跑 inferred/strict，tier2 未接端点记 unavailable；日志 `coverage_comparison`（disagree/decision/facts/tokens），不注入不写账本；真机 3 次比较、0 分歧；D-037 |
 | 桌面 profile 部署（shadow） | **已部署（仅 shadow）** | `C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml`、`core/runtime/app.mjs` | 用户批准；追加单条 insert，原有 17 条未改，官方插件与 OpenViking 未触碰；`mode: shadow`、`coverageMode: inferred`、`tier2: false`、凭据读 `~/.openviking/ovcli.conf`；等价 headless 验证无注入/无账本、真实检索无 401；修复 `shadow.logPath` 从不写入（D-036） |
 | 真实工作负载回放 | **已实现（描述性）** | `eval/replay-workload.mjs`、`eval/lib/session-log.mjs` | 32 个历史真实会话、45 条用户消息、467 条工具结果：75 条 need、3 次注入（4.0%）、72 次弃权，检索 p50/p95 103/141ms；无标签、无注入、need 级口径；长 brief 的 160 字问题截断列为观察风险（D-041） |
+| Fact API 双路召回 | **已实现（隔离环境验证，生产关闭）** | `core/retrieval/fact-api.mjs`、`core/runtime/app.mjs`、`core/runtime/recall.mjs` | 只读 Fact API 作为可选增强：scope/freshness/identity 复核后与 Topic 候选一起 `mergeRanked`；失败只降级；401/403 不绕过；`factApi.enabled=false` 默认。隔离 Fact API 4/4 契约测试；真机 Shadow 中 `F54971e3e0d` 由 Fact API 补回并决定注入，Topic-only 同问题无该候选；D-069 |
 | 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
 
 ## 核心链路
@@ -67,7 +68,7 @@ node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit --out eval/review/shadow-window.json
 ```
 
-证据：`docs/evidence/tests-full-20261129k.txt`（含 live 243/243）、`docs/evidence/tests-full-20261129m.txt`（标准 239 pass + 4 skipped）；Tier2 三任务见 `eval/results/tier2-three-tasks-20261129.json`；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`；修复前后回放见 `eval/results/workload-replay-{pre-repair-6be7933,v9}.json`；Tier2 见 `eval/results/tier2-real-20261129.json`。
+证据：`docs/evidence/tests-full-20261129r.txt`（含 live 296/296）、`docs/evidence/tests-full-20261129q.txt`（标准 288 pass + 8 skipped）；Tier2 三任务见 `eval/results/tier2-three-tasks-20261129.json`；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`；修复前后回放见 `eval/results/workload-replay-{pre-repair-6be7933,v9}.json`；Tier2 见 `eval/results/tier2-real-20261129.json`。
 
 ## 真机运行结果
 

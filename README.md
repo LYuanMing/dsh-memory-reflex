@@ -4,6 +4,12 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 > 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖与三任务 pilot，三任务准确率仅 0.40，默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：2026-11-29 第二次重启后的窗口从 `9572a2f` 的 `2026-11-29T06:08:45Z` 重新计时，当前 0 天；旧的混合版本窗口仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。m13860 检索归因诊断（41 条正例：topic 18/41，23 条 topic miss，6 条精确选择 miss）确认主损失在 topic 级而非 Embedding/权重，见 [检索归因报告](docs/retrieval-attribution-report.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
+### m14964 Fact API 双路召回（实验，生产默认关闭）
+
+- `retrieval.factApi.enabled=false` 默认关闭。Reflex 可在 Topic 召回之外独立调用只读 Fact API（`GET /v1/facts`，`x-api-key`，强制 `topic_prefix`），候选先做 scope/freshness/identity 复核，再与 Topic 候选一起 `mergeRanked`，仍要过 grounding、必要性、依赖与预算；Fact API 失败只降级到 Topic，401/403 不绕过。
+- 隔离 Fact API（127.0.0.1:1940，9566 facts / 338 topics，只读）契约测试 4/4。同一问题「recallMaxTokens 最多可以设多少？」：Topic-only 三次弃权且期望事实不在 64 候选；Topic+Fact API 把 `F54971e3e0d` 带回并在 Shadow step2 决定注入（234 tokens，无真实注入/账本）。
+- 报告：[FACT_API_INTEGRATION_REPORT](docs/FACT_API_INTEGRATION_REPORT.md)。这是隔离环境验证，不是生产 Fact API，也不证明 100 任务收益或 Task Success。
+
 ### m14558 事实级检索与上下文感知（实验）
 
 - **事实级混合检索**（`retrieval.factIndex.enabled=false` 默认关闭）：BM25 + BGE-M3 dense + RRF；`eval/build-fact-index.mjs` 在冻结 v2 上构建 782 fact 实验索引，`eval/run-fact-retrieval-eval.mjs` 对比 Topic-only / Dense / BM25 / Hybrid。Dense@5 把 fact recall 从 0.439 提到 0.7805、answerCorrect 0.45→0.80；BM25/Hybrid 的 1.00 是关键词泄漏，不能当生产能力。FactIndex 只是可丢弃派生缓存，OpenViking 仍是权威。

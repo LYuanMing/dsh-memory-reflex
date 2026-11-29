@@ -470,3 +470,15 @@
 - 消融：去 grounding false 0 到 12、expected-fact 0.70 到 0.55；去 relevance 只增加 2 条事实；seedCap=4 精确 11/41 到 16/41、事实 19 到 30、token 1,706 到 2,392；权重/租金/去重不变，因单 need 先按 confidence/句长取 seed。
 - 报告：docs/retrieval-attribution-report.md；证据：eval/results/query-variants.json、retrieval-attribution.json、index-granularity.json、selection-miss-trace.json、embedding-model-comparison.json、embedding-topic-current.json、expected-fact-map.json、arms-selection-ablation-live.json。
 - 限制：v2 标签不是 Gold；6 条核对是 assistant 阅读，不是 human_review；fact/BM25/hybrid 是离线反事实，不是生产能力。
+
+## 43. Fact API 双路召回（2026-11-29，隔离）
+
+- 目的：验证 Reflex 可以在 Topic Top-K 之外，通过只读 Fact API 独立召回事实，并在同一候选池中完成 scope/freshness 复核、grounding、选择；不切换生产 registry，不启用生产 Active。
+- 隔离服务：`memory_ops.fact_api`，127.0.0.1:1940，registry `_work/joint-registry`，9,566 facts / 338 topics，read_only=true，health 时间 2026-11-29T08:03:53Z。
+- 契约：`test/integration/fact-api-live.test.mjs` 4/4（health 鉴权只读、检索 identity 可回读、无 key 401、`topic_prefix` 阻止 sibling project）。
+- 真机 Shadow 对照（同 prompt `recallMaxTokens 最多可以设多少？`）：
+  - Topic-only `session-58b2946a-05c0-4616-b2c3-e6ddec0f0f88`：step1 no_candidates；step2/3 `gap_not_covered`，64 候选，期望事实 `F54971e3e0d` 不在其中。
+  - Topic+Fact API `session-3a77a046-c9ab-48d2-baaf-de6b7e1fa889`：step1 `fact_api_query` returned 40/total 61；step2 `shadow_decision` 注入 `F54971e3e0d`（234 tokens）；step3 已满足弃权。无真实注入、无 ledger。
+- 证据文件：`docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74D78B61379C909F4D169306B34309653A9824C6DBA9B1EE3C23739540）、`G11-fact-api-shadow-failures.jsonl`（3695D413F0B3F8ECF1A244288D203706A110158F24F8A6FB12963E44A24B7FB5）、`G11-topic-only-shadow-decisions.jsonl`（0F36B3DE5784754DBBD8AD420196B49650B36D763CDD969CDBA5BAAB9AECC754）。
+- 测试：标准 296 tests / 288 pass / 8 skipped（`tests-full-20261129q.txt`）；含 live 296/296（`tests-full-20261129r.txt`）。
+- 限制：单例对照、mock LLM、隔离 registry；不能据此声称 100 任务收益、Task Success 或生产能力。生产 `retrieval.factApi.enabled=false`，Active 仍 blocked。

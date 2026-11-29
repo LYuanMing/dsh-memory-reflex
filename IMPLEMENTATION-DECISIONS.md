@@ -922,3 +922,21 @@
 2. 依赖闭包中的已知事实会被重新塞回注入组；改为 `knownDependencies` 只保留审计、不进入 `facts`，并过滤 `isKnown` 的闭包事实；新增单测“a known dependency is not injected again but stays in the closure record”。
 
 **边界**：组枚举只在候选池内，不解决 topic 召回；V/rent 仍是启发式，不是 Task Success。seedCap=1 保留为 legacy 诊断路径，不是生产选择路径。
+
+
+## D-069 m14964：Fact API 作为可选双路召回源，先复核再合并，失败只降级（2026-11-29）
+
+**背景**：m14558 已实现实验 FactIndex，但 m14964 要求 Reflex 双路召回（Topic + Fact API 独立检索 → 候选融合），且 Fact API 是可选增强，不得取代 OpenViking 权威。
+
+**实现**：
+- `core/retrieval/fact-api.mjs` 只读客户端：Fact API record 必须过 scope、freshness、identity 校验；401/403/超时/非 JSON 原样报错，不伪造空成功。
+- Topic 与 Fact API 独立召回：同步路径在 Topic 后合并；异步路径通过 `RecallScheduler.extraSources` 与 Topic 并行，`onReady` 的 `extraFacts` 与 Topic 候选一起排序。
+- `mergeRanked` 统一排名；Fact API fact 仍要过 grounding、必要性、依赖、预算，检索分数不直接决定注入。
+- `topic_prefix` 始终带入请求，并在客户端再次 `isWithinScope`；scope 不可由模型或查询改写。
+- 默认 `retrieval.factApi.enabled=false`，失败写 `fact_api_failed` fallback=topic。
+
+**真机证据**：隔离 Fact API（1940，9566 facts/338 topics，只读）4/4 契约测试；同一问题 `recallMaxTokens 最多可以设多少？` 的 Shadow 对照，Topic-only 3 次弃权且期望事实不在 64 候选，Topic+Fact API 在 step2 Shadow 注入 `F54971e3e0d`（234 tokens），无真实注入/账本。
+
+**判定**：Fact API 双路召回在隔离环境成立；不证明 100 任务收益、不证明生产 Task Success。生产 Active 仍 blocked，生产 Fact API 未切换。
+
+**证据**：`docs/FACT_API_INTEGRATION_REPORT.md`、`docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74…）、`docs/evidence/G11-topic-only-shadow-decisions.jsonl`（0F36B3DE…）、`docs/evidence/tests-full-20261129r.txt`（296/296）。

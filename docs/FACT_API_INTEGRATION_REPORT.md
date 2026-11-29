@@ -1,0 +1,76 @@
+# Fact API 集成报告（m14964 / R 工作流）
+
+**状态**：Implemented / Tested / Live-validated in isolation / Production disabled
+**日期**：2026-11-29
+**范围**：Reflex 侧只读 Fact API 客户端、同步与异步双路召回、scope 与 freshness 复核；不改 OpenViking 生产 Schema/Embedding/索引，不改官方 0.5.42 插件，不把 Fact API 当写入口。
+
+## 1. 结论
+
+1. Reflex 已具备独立于 Topic Top-K 的事实级召回路径：Topic 召回与 Fact API 检索并行或顺序执行，候选经同一 `mergeRanked`、scope/freshness 复核、grounding 与 Memory Gain 后进入选择；Fact API 失败只降级，不阻塞回合。
+2. 隔离 Fact API（127.0.0.1:1940，fact-api-v1，只读）真实契约通过：health、带 key 检索、401、topic_prefix 隔离均验证。
+3. 真机 Shadow 对照中，同一问题 `recallMaxTokens 最多可以设多少？`：
+   - Topic-only：3 个 pre-step 全部弃权；step2/3 有 64 个候选但期望事实 `F54971e3e0d` 不在其中，reason=gap_not_covered。
+   - Topic+Fact API：step1 `fact_api_query` 返回 40 条；step2 Shadow 决定注入 `F54971e3e0d`（234 tokens），无真实注入、无 ledger。
+   这证明 Fact API 能补回 Topic Top-K 未带入的事实；不证明生产 Task Success。
+4. 生产默认仍 `retrieval.factApi.enabled=false`；生产 Active、Tier2、Admin Strict、Executor、Canary 均未授权。
+
+## 2. 实现
+
+- `core/retrieval/fact-api.mjs`
+  - `factFromApiRecord(record,{scopeUri,allowStale,requireFresh})`：拒绝 not_object / scope_mismatch / malformed_record / stale_source / freshness_unknown；用 `factIdentity` 生成与 Topic parser 相同 identity/revision。
+  - `FactApiClient`：`GET /v1/health`、`GET /v1/facts?q=&topic_prefix=&status=current`、`GET /v1/facts/resolve`、`GET /v1/facts/{uid}`；使用 `x-api-key`，401/403 原样抛 `RetrievalError`，不退化成空成功；空 query 不发请求；loopback 默认强制。
+- `core/config/schema.mjs`：`retrieval.factApi` 默认关闭；timeoutMs 100..60000、maxFacts 1..200；`allowRemote=false` 时 baseUrl 必须 loopback。
+- `core/runtime/app.mjs`
+  - `fetchFactApiCandidates(...)`：统一日志 `fact_api_query` / `fact_api_failed`，失败 fallback=topic。
+  - 同步 `recallFor`：Topic facts 后合并 Fact API facts，再 `mergeRanked`。
+  - 异步 `scheduleRecall`：通过 `extraSources` 与 Topic 检索并行；`onReady` 合并 `extraFacts`，同一候选池进入排名。
+- `core/runtime/recall.mjs`：`schedule({extraSources})`，额外源失败只写 `recall_extra_source_failed`，不影响 Topic 结果。
+
+## 3. 隔离 Fact API 实测
+
+启动命令（隔离 registry，非生产切换）：
+
+```text
+D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:/OpenVikingData/_work/joint-registry   --memories-root D:/OpenVikingData/viking/default/user/admin/memories   --api-key-file D:/OpenVikingData/_work/fact-api/keys.json --port 1940
+```
+
+2026-11-29T08:03:53Z health 快照：pid 12392，facts 9566，topics 338，registry generated_at 2026-11-29T07:52:49Z，read_only=true，sources loaded=true。
+
+契约测试（`test/integration/fact-api-live.test.mjs`，4/4）：health 鉴权与只读；检索返回 in-scope fresh facts 且 identity 可回读；无 key 401；`topic_prefix` 阻止 sibling project 混入。
+
+## 4. 双路召回真机对照
+
+| 项 | Topic-only | Topic + Fact API |
+|---|---|---|
+| Session | `session-58b2946a-05c0-4616-b2c3-e6ddec0f0f88` | `session-3a77a046-c9ab-48d2-baaf-de6b7e1fa889` |
+| Prompt | `recallMaxTokens 最多可以设多少？` | 同左 |
+| Need | knowledge / parameter / focus=recallMaxTokens | 同左 |
+| step1 | abstain no_candidates | abstain no_candidates（异步未落地） |
+| step2 | abstain gap_not_covered，64 候选，期望事实不在候选 | `fact_api_query` 40 条；Shadow inject `F54971e3e0d` / 234 tokens |
+| step3 | abstain gap_not_covered | need 已满足，abstain |
+| 真实注入/账本 | 无 | 无（Shadow） |
+
+期望事实 `F54971e3e0d`（local F020）来源：`viking://user/admin/memories/topics/openviking/dsh-plugin-config.md`，正文含 `recallMaxTokens=6000`。Topic-only 的 64 个候选中没有该 fact；Fact API 的 BM25 结果把它带回候选，并最终被选择器选中。
+
+## 5. 证据与测试
+
+- `docs/evidence/G11-fact-api-shadow-decisions.jsonl`（SHA256 EDF1FD74D78B61379C909F4D169306B34309653A9824C6DBA9B1EE3C23739540）
+- `docs/evidence/G11-fact-api-shadow-failures.jsonl`（3695D413F0B3F8ECF1A244288D203706A110158F24F8A6FB12963E44A24B7FB5）
+- `docs/evidence/G11-topic-only-shadow-decisions.jsonl`（0F36B3DE5784754DBBD8AD420196B49650B36D763CDD969CDBA5BAAB9AECC754）
+- `docs/evidence/tests-full-20261129q.txt`：标准 296 tests / 288 pass / 8 skipped / 0 fail
+- `docs/evidence/tests-full-20261129r.txt`：含 live 296 tests / 296 pass / 0 skipped / 0 fail
+- Probe：`probe/reflex-fact-api-shadow.patch.yml`、`probe/reflex-topic-only-shadow.patch.yml`
+
+## 6. 限制
+
+- Fact API 是隔离 registry（构建于 07:52，运行时出现 653+ stale，默认排除）；不是生产 Fact API，也没有切换到 1939 live registry。
+- 对照是同一问题的两次 headless Shadow，不是随机化 A/B；mock LLM 只负责驱动多步，不评估答案质量。
+- 只验证一个正例的候选补回；没有证明 Fact API 在 100 任务上的整体收益，也没有 Task Success、延迟分布或索引成本结论。
+- Fact API 仍是可选增强；Topic-only 路径保留完整能力，Fact API 超时/401/403/解析失败都必须 fallback。
+- 生产 Active 未放行；本报告不改变该状态。
+
+## 7. 下一步
+
+1. 用冻结 100 任务比较 Topic-only / Dense / BM25 / Hybrid / Topic+Fact API 的 fact recall、answerCorrect、注入精度与延迟。
+2. 把 Fact API 接入真实桌面 Shadow（`enabled=false` 默认），观察 14 天窗口中的补回率、误注入与 scope 拒斥。
+3. Fact API 稳定后补 Registry Generation 检查与 stale 比例告警；仍不写入 authority。

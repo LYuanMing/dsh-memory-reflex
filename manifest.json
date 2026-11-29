@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "7b5d6e6c1a3cdccd6950a233aeb09edce8db54cba11b3b39385a483c591cc6f7",
-      "bytes": 102264
+      "sha256": "d3020d267b1a4e5c563c28a16adc9726d05f4df20e1bab5fc4330710ac1e15e3",
+      "bytes": 109738
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "94a8ab03fd477ad369aba65804ceda50d146987604f044fb4a5232570c83f108",
-      "bytes": 30899
+      "sha256": "a824ba45ce0f6054214f047a1f368c8f486e3f6547082d4e9cf404ce3d38fd97",
+      "bytes": 32364
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "09a261374d91f6e75725517b438c25d10dd61311152d4c1cf67db6cc671d7749",
-      "bytes": 17710
+      "sha256": "0807126d9987986d69acd0eafc218c4312769e40a4fa94bb835686a5fdecd5c1",
+      "bytes": 18204
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -76,6 +76,11 @@
       "path": "docs/retrieval-attribution-report.md",
       "sha256": "5681de54e18c53c81451cde9c320383e47952fafb980d07cac13c5bf65eed09e",
       "bytes": 29850
+    },
+    "factApiIntegration": {
+      "path": "docs/FACT_API_INTEGRATION_REPORT.md",
+      "sha256": "e71eebeee124f7c1a7117f1dd0cb2ebdaf92a58ad264b2673acc14b6d765fa52",
+      "bytes": 6051
     }
   },
   "acceptance": {
@@ -124,20 +129,20 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129p.txt",
-        "live": "docs/evidence/tests-full-20261129p.txt",
-        "standard": "docs/evidence/tests-full-20261129o.txt",
+        "full": "docs/evidence/tests-full-20261129r.txt",
+        "live": "docs/evidence/tests-full-20261129r.txt",
+        "standard": "docs/evidence/tests-full-20261129q.txt",
         "count": {
-          "tests": 246,
-          "pass": 246,
+          "tests": 296,
+          "pass": 296,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 4,
-          "livePass": 4,
+          "liveTests": 8,
+          "livePass": 8,
           "standard": {
-            "tests": 246,
-            "pass": 242,
-            "skipped": 4
+            "tests": 296,
+            "pass": 288,
+            "skipped": 8
           }
         }
       },
@@ -1400,6 +1405,49 @@
         "silent": 30,
         "labelSource": "unannotated",
         "note": "detector decision/candidates/gate/facts hidden; only human-edited rows with labelSource=human_review count"
+      },
+      "factApiDualPath": {
+        "status": "implemented-tested-live-isolated",
+        "productionEnabled": false,
+        "client": "core/retrieval/fact-api.mjs",
+        "isolation": {
+          "baseUrl": "http://127.0.0.1:1940",
+          "registry": "D:/OpenVikingData/_work/joint-registry",
+          "facts": 9566,
+          "topics": 338,
+          "readOnly": true,
+          "generatedAt": "2026-11-29T07:52:49Z"
+        },
+        "tests": {
+          "unit": "test/unit/fact-api.test.mjs",
+          "integration": "test/integration/fact-api-app.test.mjs",
+          "live": "test/integration/fact-api-live.test.mjs",
+          "liveResult": "4/4"
+        },
+        "topicOnly": {
+          "session": "session-58b2946a-05c0-4616-b2c3-e6ddec0f0f88",
+          "decision": "abstain",
+          "candidates": 64,
+          "expectedFactPresent": false
+        },
+        "dualPath": {
+          "session": "session-3a77a046-c9ab-48d2-baaf-de6b7e1fa889",
+          "factApiReturned": 40,
+          "shadowDecision": "inject",
+          "fact": "F54971e3e0d",
+          "tokens": 234,
+          "realInjection": false
+        },
+        "evidence": {
+          "decisions": "docs/evidence/G11-fact-api-shadow-decisions.jsonl",
+          "decisionsSha256": "edf1fd74d78b61379c909f4d169306b34309653a9824c6dba9b1ee3c23739540",
+          "failures": "docs/evidence/G11-fact-api-shadow-failures.jsonl",
+          "failuresSha256": "3695d413f0b3f8ecf1a244288d203706a110158f24f8a6fb12963e44a24b7fb5",
+          "topicOnlyDecisions": "docs/evidence/G11-topic-only-shadow-decisions.jsonl",
+          "topicOnlySha256": "0f36b3de5784754dbbd8ad420196b49650b36d763cdd969cdba5baab9aecc754"
+        },
+        "report": "docs/FACT_API_INTEGRATION_REPORT.md",
+        "decision": "D-069"
       }
     },
     "capabilities": [
@@ -1543,6 +1591,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T06:59:13.903Z",
+  "updatedAt": "2026-11-29T08:33:01.355Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
