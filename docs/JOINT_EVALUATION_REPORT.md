@@ -21,7 +21,8 @@
 | Fact API 双路召回 | Topic-only 3 次弃权；Topic+Fact API Shadow 注入 `F54971e3e0d`（234 tokens） | `G11-*.jsonl` |
 | Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 85854C9D…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
-| Shadow | 版本切分后窗口 0/14 天；最新代码真实桌面会话继续记录 | `shadow-window.json` |
+| Shadow | 版本切分后窗口 0.14/14 天（1,133 次 shadow pre-step，6 个 session）；最新代码真实桌面会话继续记录 | `shadow-window.json` |
+| 工具触发正向召回 | 修复 focus 后 active 注入 F006（seq=25、157 estimated tokens、ledger 1）；修复前 `Write-Error` 误当主体而弃权 | `G14-tool-triggered-positive.txt`；D-077 |
 
 **未证明**：注入必要性、Task Success、真实用户收益、跨模型泛化。0.4146 和 1.00 都是“与机器/assistant 标签一致”或“精确率”，不是语义正确率。
 
@@ -81,9 +82,9 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 309 tests：标准 300 pass + 9 skipped；含 live 309/309 | `tests-full-20261129ab/aa.txt` |
+| 单元/集成/live | 314 tests：标准 305 pass + 9 skipped；含 live 314/314 | `tests-full-20261129ae/af.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
-| Shadow ≥14 天 | **blocked** | 版本切分后 0 天；需真实时间 |
+| Shadow ≥14 天 | **blocked** | 版本切分后 0.14 天；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
 | coverage-quality | **blocked** | 三模式对照待人工复核 |
 | Task Success | 未采集 | 无真实模型凭据；mock 只验证机制 |
@@ -107,6 +108,6 @@
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“309 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
-3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。
+2. 不得用“314 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。
