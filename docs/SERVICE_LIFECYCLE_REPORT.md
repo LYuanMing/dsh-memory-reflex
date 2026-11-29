@@ -1,8 +1,8 @@
 # 服务生命周期报告（m14964 / I 工作流）
 
-**状态**：Existing manager verified / Hardened (PID reuse guard + single-instance lock) / Graceful DSH-exit survival probed / Cold reboot recovered manually / Not installed as persistent service / Rollback documented
+**状态**：Existing manager verified / Hardened (PID reuse guard + single-instance lock) / Graceful DSH-exit survival probed / Cold reboot recovered manually / Isolated Memory Stack controller implemented / Not installed as persistent service / Rollback documented
 **日期**：2026-11-29
-**范围**：OpenViking 1934、Recall Proxy 1939、Memory Worker 的进程宿主、依赖顺序、健康与恢复；Reflex 不直接启动全局服务，也不在 agent/disposed 时停止它们。
+**范围**：OpenViking 1934、Recall Proxy 1939、Memory Worker 的进程宿主、依赖顺序、健康与恢复；隔离 Memory Stack（registry sync + Fact API `--watch-current`）的受控生命周期。Reflex 不直接启动全局服务，也不在 agent/disposed 时停止它们。
 
 ## 1. 结论
 
@@ -64,6 +64,7 @@
 6. **Worker stop_file 语义**：停止依赖 Worker 自己处理 STOP_REQUEST；未测强制终止后的队列恢复。
 7. 1939 是兼容 shim，不是永久架构；当前 capture/commit 仍经 1939（只读代理）。
 8. 没有修改 1934/1939 的监听地址、端口、生产配置；本报告不作为生产发布依据。
+9. 隔离 Memory Stack 控制器（§13）是独立 Python 进程，未接入 `service_manager`、未安装为持久服务；它不管理生产 1934/1939/worker。
 
 ## 8. 单实例锁（2026-11-29 加固）
 
@@ -137,3 +138,20 @@ headless DSH exit 0 后，在另一个 shell 读取 PID 并检查 `Get-Process`�
 - 测试：`test/unit/stack-status.test.mjs` 6/6；D-084。
 - 限制：只读探测，不证明内容正确或可写；generation 契约只覆盖 pointer 与 counts；worker stale 阈值是启发式；不替代 release-check。
 
+## 13. 隔离 Memory Stack 控制器（2026-11-29）
+
+目的：把 `registry_sync --watch` → 不可变 publication → `fact_api --watch-current` 串成受控服务，验证 start/status/stop/restart/ensure-running、进程身份、端口、健康与 generation 校验；不接触生产服务、端口或 publication。
+
+实现：`memory_ops/memory_stack.py`（D-091）。首次 start 写 `stack.json`，运行时状态写 `stack-state.json`，日志在 `logs/`；start 先执行一次同步确保 CURRENT.json，再启动 sync watch 与 Fact API watch-current；status 校验 sync 身份、health 可达、health PID、pointer generation、端口与 launcher；stop 只对核验过 command line 或 creation time 的 PID 使用 `taskkill`，未知端口占用时拒绝启动而不杀监听者；Windows 端口探测用 bind 探针，避免 backlog 满时 connect 误判。
+
+真机（Fact API 127.0.0.1:1956，stack root `_work/stack-lifecycle`，`_work/probe-memory-stack.py`）：
+
+- start ok=true，generation `gen-20261129T1440024-8237e4a4`，Fact API PID 18384；独立 CLI status ok=true 且 generation 一致。
+- 修改 topic 后 watch sync 发布 `gen-20261129T1440067-a91102c1`；Fact API 不重启、PID 不变、total 2→3。
+- `taskkill` 服务 PID 后 status ok=false（`fact_api_unreachable`、`fact_api_port_closed`）；`ensure-running` 恢复，新 PID 8616、generation 不变、total 3。
+- stop ok=true、portOpen=false；端口冲突时 start 拒绝且 listener 保持绑定。
+- start/status 为不同 OS 进程，服务跨控制器 CLI 退出存活；手工在同一 DSH 会话中 start 后，下一次工具调用 status 仍 ok=true（见 D-091）。
+
+测试：`test_memory_stack.py` 3/3；全量 memory_ops 217 tests OK（`docs/evidence/tests-memoryops-20261129stack.txt`，SHA256 `7E2E1C7A…`）。证据 `docs/evidence/MEMORY-STACK-20261129.json`（`0B019DE4…`）、`.txt`（`01759088…`）；快照 `_backup/memory_ops-20261129T2245.zip`（`1BE1DD19…`）。
+
+限制：Windows-only detach 与身份回退；未接入 DSH 插件启动或 `service_manager`；无开机自启/Windows Service；未做真实 SIGKILL 控制器 supervisor、多控制器并发、跨卷/生产规模；生产 Active 仍 blocked。

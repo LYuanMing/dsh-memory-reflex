@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "port": 1956,
+  "steps": [
+    {
+      "step": "start",
+      "code": 0,
+      "ok": true,
+      "generation": "gen-20261129T1440024-8237e4a4",
+      "facadePid": 18384,
+      "port": {
+        "host": "127.0.0.1",
+        "port": 1956,
+        "listening": true
+      }
+    },
+    {
+      "step": "status_before",
+      "code": 0,
+      "ok": true,
+      "generation": "gen-20261129T1440024-8237e4a4"
+    },
+    {
+      "step": "watch_switch",
+      "generation": "gen-20261129T1440067-a91102c1",
+      "samePid": true,
+      "total": 3
+    },
+    {
+      "step": "crash_detected",
+      "code": 1,
+      "ok": false,
+      "issues": [
+        "fact_api_unreachable",
+        "fact_api_port_closed"
+      ]
+    },
+    {
+      "step": "ensure_running",
+      "code": 0,
+      "ok": true,
+      "generation": "gen-20261129T1440067-a91102c1",
+      "facadePid": 8616
+    },
+    {
+      "step": "recovered_health",
+      "pid": 8616,
+      "generation": "gen-20261129T1440067-a91102c1",
+      "total": 3
+    },
+    {
+      "step": "stop",
+      "code": 0,
+      "ok": true,
+      "portOpen": false
+    },
+    {
+      "step": "port_conflict",
+      "code": 1,
+      "ok": false,
+      "error": "port is already in use; refusing to kill an unknown process"
+    }
+  ],
+  "errors": []
+}

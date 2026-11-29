@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "f56c8f78e18705e395610b8b4123c9a54dc0fc9ea2c1340151298658f17fe27b",
-      "bytes": 145950
+      "sha256": "4181e71775c66913508b467a34ad9211d19ba0202e5fddcc0a4b55f4e2793173",
+      "bytes": 149534
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -89,8 +89,8 @@
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
-      "sha256": "3aab1e37ddae65b8081f0eaf0620e7c93c23f9a95e0d9bca48df12879ad77c7d",
-      "bytes": 13881
+      "sha256": "9467b6fbac39cd8fee63a4d16d5c52806346b911d6967ca6cda18db2922861b2",
+      "bytes": 16427
     },
     "multiProjectScope": {
       "path": "docs/MULTI_PROJECT_SCOPE_REPORT.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "b5da6d42dd8bf36918779e61694fa472da2d767e77dbcc37a32e82e3e6d7b465",
-      "bytes": 12912
+      "sha256": "fee98208ca9a234425262a00ec94d5245b7238ff407f8ae22ac1eac7654327d0",
+      "bytes": 13374
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "1523e079a563a4c0e3915d49e1eb78f3e235c34f1b2c1f4c4083d141cd3266f4",
-      "bytes": 8716
+      "sha256": "2fcc639b72862ba1fac90bb03a4ecb1513d7d2800a108bc11babf1adbc0c17bc",
+      "bytes": 9415
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -171,6 +171,21 @@
       "path": "docs/evidence/REGISTRY-SYNC-EDGES-20261129.json",
       "sha256": "30ea2c86b760a2ca524e706fdab346de7006155566baf54685057db2be6936c8",
       "bytes": 1867
+    },
+    "memoryStack": {
+      "path": "docs/evidence/MEMORY-STACK-20261129.txt",
+      "sha256": "01759088c231a3c0dfb3609d1358807f0baf08f905fa12a57f98c83f37c756b3",
+      "bytes": 2746
+    },
+    "memoryStackJson": {
+      "path": "docs/evidence/MEMORY-STACK-20261129.json",
+      "sha256": "0b019de42edce2e84914e69c085592426318f2a4fae72294bad780fadb4bb3c3",
+      "bytes": 1298
+    },
+    "memoryStackTests": {
+      "path": "docs/evidence/tests-memoryops-20261129stack.txt",
+      "sha256": "7e2e1c7a1d072571d093859924cbc0d4251d1d2cfa2ec1a81b82070215e7e26a",
+      "bytes": 1550
     }
   },
   "acceptance": {
@@ -2538,6 +2553,39 @@
           "startedAt": "2026-11-29T14:11:06.634827Z"
         },
         "decision": "D-090"
+      },
+      "memoryStack": {
+        "report": [
+          "docs/SERVICE_LIFECYCLE_REPORT.md",
+          "docs/JOINT_EVALUATION_REPORT.md"
+        ],
+        "evidence": {
+          "text": "docs/evidence/MEMORY-STACK-20261129.txt",
+          "json": "docs/evidence/MEMORY-STACK-20261129.json",
+          "jsonSha256": "0b019de42edce2e84914e69c085592426318f2a4fae72294bad780fadb4bb3c3"
+        },
+        "tests": "docs/evidence/tests-memoryops-20261129stack.txt",
+        "memoryOpsTests": 217,
+        "probe": {
+          "path": "_work/probe-memory-stack.py",
+          "sha256": "2fb6f2b4f5b287b3bffa3cd2abc2b870fe30a774d2ba009eb685fea171b3da96"
+        },
+        "snapshot": {
+          "path": "_backup/memory_ops-20261129T2245.zip",
+          "sha256": "1be1dd1921e816cbe0a8feae2449485b3f7545a21fb3c96730150e08db88a984"
+        },
+        "isolation": {
+          "port": 1956,
+          "productionTouched": false,
+          "generations": [
+            "gen-20261129T1440024-8237e4a4",
+            "gen-20261129T1440067-a91102c1"
+          ],
+          "samePid": true,
+          "crashRecoveryPid": 8616,
+          "portConflictRefused": true
+        },
+        "decision": "D-091"
       }
     },
     "capabilities": [
@@ -2682,6 +2730,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T14:20:46.073Z",
+  "updatedAt": "2026-11-29T14:49:56.949Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

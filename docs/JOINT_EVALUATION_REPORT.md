@@ -59,11 +59,12 @@
 | PID 复用防护 | stop 路径新增名称+命令行匹配；未匹配写 `stop.pid_reuse_ignored` | 本轮修改 |
 | 单实例锁 | start/stop/restart/start-all/stop-all 用 state 排他锁；并发 A/B 区间不重叠，死 PID 锁可回收 | `SERVICE-LOCK-20261129.txt` |
 | 持久化 | 生产未安装任务、supervisor 未运行；隔离探针已验证 supervisor/service 可跨 graceful DSH 退出存活；Windows Service 不可行 | 同上 / `JOB-OBJECT-20261129.txt` |
+| 隔离 Memory Stack 控制器 | `memory_stack.py`：start/status/stop/restart/ensure-running；watch sync 热切换不重启 Fact API（PID 不变、2→3 facts）；杀服务后 status 检测并 ensure-running 恢复；端口冲突拒绝且不杀 listener；3/3 单测；全量 memory_ops 217 tests | `MEMORY-STACK-20261129.txt/.json`；D-091 |
 | Job Object / DSH 退出 | 隔离 headless DSH 中由 `ov-services.ps1` 启动 supervisor/service；DSH exit 0 后均存活；`stop`/`supervisor-stop` 可清理 | `JOB-OBJECT-20261129.txt` |
 | 冷启动（整机重启） | 用户重启后 3 服务全部停止、端口空闲；手动 `start-all` 全部恢复，1934/1939 健康 200，worker backlog 0；**不证明开机自启** | `REBOOT-RECOVERY-20261129.txt`；D-080 |
 | 多项目 Scope | 8/8 单测；8 个真实项目各一次只读 find（11–243 facts/项目，越界 0）；跨项目问题解析 2 scope、125/62 facts；sibling/未知/跨 space/穿越均拒绝 | `multi-project-matrix.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
 
-**未证明**：开机自启（无计划任务/Windows Service/supervisor）、强制杀 DSH、注销/关机变体、跨项目授权语义；整机重启后的手动冷启动已实测，graceful DSH 退出已由探针覆盖。单实例锁只覆盖同一 StateDir，不是内核 mutex。
+**未证明**：开机自启（无计划任务/Windows Service/supervisor）、强制杀 DSH、注销/关机变体、跨项目授权语义；整机重启后的手动冷启动已实测，graceful DSH 退出已由探针覆盖。单实例锁只覆盖同一 StateDir，不是内核 mutex。隔离 Memory Stack 只验证单控制器、Windows detach 路径，未接入生产服务管理器或 DSH 插件。
 
 ### 4.2 官方 Auto Recall 与 Reflex 去重（stub 真机）
 

@@ -660,3 +660,12 @@
 - 测试 `test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**。
 - 证据 `REGISTRY-SYNC-EDGES-20261129.txt`（SHA256 E5EEE6D7…）、`.json`（SHA256 30EA2C86…）、`tests-memoryops-20261129edges.txt`（SHA256 22F67C14…）；探针 `_work/probe-registry-sync-edges.py`；D-090。
 - 限制：合成 topic、单 writer 线程；未做真实 SIGKILL、跨卷移动、并发多发布者、生产语料规模；`--watch` 未长跑；未接生产 publication/Fact API/1939。
+
+## 64. 受控隔离 Memory Stack 生命周期（2026-11-29）
+
+- `memory_ops/memory_stack.py`：status/start/stop/restart/ensure-running；首次 start 写 `stack.json`，运行时状态 `stack-state.json`、日志 `logs/`；start 先同步一次保证 CURRENT.json，再启 `registry_sync --watch` 与 `fact_api --watch-current`；status 校验 sync 身份、Fact API health/PID、pointer generation、端口与 launcher；stop 只对已核验 command line 或 creation time 的 PID 用 taskkill，未知端口占用拒绝 start。
+- 隔离真机 127.0.0.1:1956（`_work/stack-lifecycle`）：start ok=true（gen-20261129T1440024-8237e4a4，PID 18384）→ 独立 CLI status ok=true；改 topic 后 watch sync 热切换 gen-20261129T1440067-a91102c1，Fact API PID 不变、total 2→3；taskkill 服务 PID 后 status 检出 `fact_api_unreachable`/`fact_api_port_closed`，`ensure-running` 恢复为新 PID 8616、generation 不变、total 3；stop ok=true、portOpen=false；外部 listener 占用 1956 时 start 拒绝且 listener 保持绑定。
+- 服务跨控制器 CLI 退出存活；同一 DSH 会话内 start 后下一次工具调用 status 仍 ok=true。
+- 测试 `test_memory_stack.py` 3/3；全量 memory_ops **217 tests OK**。
+- 证据 `MEMORY-STACK-20261129.txt`（SHA256 01759088…）、`.json`（SHA256 0B019DE4…）、`tests-memoryops-20261129stack.txt`（SHA256 7E2E1C7A…）；探针 `_work/probe-memory-stack.py`；快照 `_backup/memory_ops-20261129T2245.zip`（SHA256 1BE1DD19…）；D-091。
+- 限制：Windows-only detach/身份回退；未接 DSH 插件启动或 `service_manager`；无开机自启/Windows Service；未做真实 SIGKILL 控制器 supervisor、多控制器并发、跨卷/生产规模；生产 Active 仍 blocked。

@@ -1269,3 +1269,29 @@
 **证据**：`docs/evidence/REGISTRY-SYNC-EDGES-20261129.json`（SHA256 30EA2C86…）、`.txt`（SHA256 E5EEE6D7…）；探针脚本 `_work/probe-registry-sync-edges.py`；memory_ops 快照 `_backup/memory_ops-20261129T2215.zip`（111 files / 5,833,608 B，SHA256 2603F03A…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.5、`FACT_API_INTEGRATION_REPORT.md` §5.8。
 
 **限制**：仍为合成 topic；单 writer 线程；未做真实 SIGKILL、跨卷移动、并发多发布者（锁单测覆盖）和生产语料规模；`--watch` 长运行未验证；未接生产 publication/Fact API/1939；生产 Active 仍 blocked。
+
+## D-091：受控隔离 Memory Stack 生命周期（2026-11-29）
+
+**目标**：把 D-089/D-090 的 `registry_sync` 与 Fact API `--watch-current` 串成一个受控、可观测、可恢复的隔离服务，而不是手工依次启动两个进程；不接触生产 1934/1939、生产 publication 或官方插件。
+
+**实现**（`memory_ops/memory_stack.py`，只读接入）：
+- actions：`status` / `start` / `stop` / `restart` / `ensure-running`；config 首次 `start` 写入 `<root>/stack.json`，状态写入 `stack-state.json`，日志在 `<root>/logs/`。
+- 启动顺序：先内联执行一次 `registry_sync.sync_once` 确保 CURRENT.json 可用 → 启动 `registry_sync --watch` → 启动 `fact_api --watch-current` → 等待 health 并核对 pointer generation。
+- 单一控制器锁 `<root>/.stack.lock`；start/stop/restart/ensure-running 持锁，status 不持锁。
+- 子进程用 `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB` 启动（受限 job 下回退不带 breakaway，并由 status 暴露生命周期限制），使服务跨控制器 CLI / DSH 工具调用存活。
+- 停止前校验 command line 含 `memory_ops.fact_api` / `memory_ops.registry_sync`，或核对记录的 creation time；未知 PID 拒绝 `taskkill`。端口探测在 Windows 用 bind 探针，避免 backlog 填满时 connect 误判空闲；端口被未知进程占用时 start 直接拒绝，不杀监听者。
+- status 同时校验：sync 进程身份、Fact API health 可达、health PID 与 state 一致、health pointer generation 与 CURRENT.json 一致、端口与 launcher 存活；任一不满足返回 ok=false + issues。
+
+**隔离真机**（`_work/probe-memory-stack.py`，Fact API 127.0.0.1:1956，stack root `_work/stack-lifecycle`）：
+- start ok=true，generation `gen-20261129T1440024-8237e4a4`，Fact API PID 18384，端口 listening；独立 CLI status ok=true 且 generation 一致。
+- 修改 topic 后 watch sync 发布 `gen-20261129T1440067-a91102c1`；Fact API 未重启、PID 不变、`/v1/facts` total 2→3。
+- `taskkill` Fact API server PID 后，status ok=false，issues 含 `fact_api_unreachable`、`fact_api_port_closed`；`ensure-running` 恢复，新 PID 8616、generation 不变、total 3。
+- stop ok=true、portOpen=false；随后 status 不健康且端口关闭。
+- 端口冲突：外部无关 listener 绑定 1956 时 start 返回 `port is already in use; refusing to kill an unknown process`，listener 保持绑定。
+- 该次 start/status 是不同 OS 进程；服务在控制器 CLI 退出后仍存活。此前手工在同一 DSH 会话中 start 后，下一次工具调用 status 仍 ok=true。
+
+**测试**：`memory_ops/tests/test_memory_stack.py` 3/3（start/status/stop、watch 热切换不重启、端口冲突拒绝）；全量 memory_ops **217 tests OK**（`docs/evidence/tests-memoryops-20261129stack.txt`，SHA256 7E2E1C7A…）。
+
+**证据**：`docs/evidence/MEMORY-STACK-20261129.json`（SHA256 0B019DE4…，1298 B）、`.txt`（SHA256 01759088…，2746 B）；探针 `_work/probe-memory-stack.py`；快照 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 1BE1DD19…）。报告 `SERVICE_LIFECYCLE_REPORT.md` §13、`JOINT_EVALUATION_REPORT.md` §4。
+
+**限制**：Windows-only detach/identity fallback；未接 DSH 插件启动或 `service_manager`；无开机自启/Windows Service；未做真实 SIGKILL 控制器 supervisor、多控制器并发启动、跨卷/生产规模 corpus；`taskkill /T` 只对已核验身份的子进程使用；生产 Active 仍 blocked。

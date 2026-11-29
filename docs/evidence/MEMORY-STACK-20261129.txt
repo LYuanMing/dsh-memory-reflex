@@ -1,0 +1,32 @@
+# Isolated Memory Stack lifecycle (2026-11-29)
+
+## Scope
+- Controlled stack: registry_sync --watch -> immutable publication -> Fact API --watch-current.
+- Isolated ports/roots only; no production OpenViking service, port 1934/1939, official plugin, or production publication was touched.
+- Controller: memory_ops/memory_stack.py, action status|start|stop|restart|ensure-running.
+- Probe: _work/probe-memory-stack.py, stack root D:/OpenVikingData/_work/stack-lifecycle, Fact API 127.0.0.1:1956.
+
+## Lifecycle evidence (JSON: docs/evidence/MEMORY-STACK-20261129.json, SHA256 0b019de42edce2e84914e69c085592426318f2a4fae72294bad780fadb4bb3c3)
+- start returned ok=true, generation gen-20261129T1440024-8237e4a4, Fact API PID 18384, port listening.
+- status (separate CLI process) ok=true and generation matched.
+- Watch sync hot switch: generation -> gen-20261129T1440067-a91102c1 without restarting Fact API; same PID; /v1/facts total 2 -> 3.
+- Crash detection: after taskkill of the server PID, status returned ok=false with fact_api_unreachable and fact_api_port_closed.
+- ensure-running restarted the stack: new Fact API PID 8616, generation unchanged, /v1/facts total 3.
+- stop returned ok=true, portOpen=false; status afterwards is unhealthy and the port is closed.
+- Port conflict: with an unrelated listener bound on 1956, start was refused with "port is already in use; refusing to kill an unknown process"; the listener stayed bound.
+
+## Process survival and identity
+- start/status were separate OS processes; the detached children survived the controller CLI exit and were still healthy in the next invocation.
+- The same pattern was observed across DSH tool calls: start in one call, status in a later call returned ok=true.
+- Children are spawned with DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB (fallback without breakaway); stop verifies command line or recorded creation time before taskkill, and refuses unknown PIDs.
+- Single controller lock: <root>/.stack.lock; status does not take the lock.
+
+## Tests
+- memory_ops/tests/test_memory_stack.py 3/3: start/status/stop, watch hot switch without restart, port conflict refusal.
+- Full memory_ops suite: 217 tests OK (docs/evidence/tests-memoryops-20261129stack.txt, SHA256 7e2e1c7a1d072571d093859924cbc0d4251d1d2cfa2ec1a81b82070215e7e26a).
+
+## Limits
+- Windows-only detach flags; POSIX path uses SIGTERM without the Windows identity fallback.
+- Not wired into DSH plugin startup or service_manager; no boot autostart/Windows Service.
+- No real SIGKILL of the controller supervisor, no multi-controller concurrent start, no cross-volume or production-scale corpus.
+- taskkill /T is used only after identity verification; an unknown listener is never killed.

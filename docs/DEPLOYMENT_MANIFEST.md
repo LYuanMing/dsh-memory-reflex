@@ -8,10 +8,10 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `1475c61` + 本提交（D-090 增量同步拓扑边界；334 测试；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `5da977f` + 本提交（D-091 受控隔离 Memory Stack；memory_ops 217 tests；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
-| memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2215.zip`（SHA256 `2603F03A…`） |
+| memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
 | service_manager | 非 git 目录 | 当前文件树 | 无远程备份；PID 复用防护为 2026-11-29 本轮修改 |
 
 工作树：除本轮交付提交外应 clean；`18087` 垃圾文件已移除。
@@ -34,6 +34,7 @@
 | Fact API（热加载探针） | 127.0.0.1:1951，`--registry-root _work/watch-current-probe/publication --watch-current`；3 个 generation 实时切换后停止，端口无监听；D-087 |
 | Fact API（同步闭环探针） | 127.0.0.1:1953，`--registry-root _work/registry-sync-e2e/publication --watch-current`；gen1→gen2→gen3 由 `registry_sync.py` 发布后停止，端口无监听；D-089 |
 | Fact API（拓扑边界探针） | 127.0.0.1:1954，`--registry-root _work/registry-sync-edges/publication --watch-current`；重命名/移动/大批增量/并发写入后停止，端口无监听；D-090 |
+| Memory Stack（受控隔离） | 127.0.0.1:1956，`_work/stack-lifecycle`，`memory_stack.py` 管理 `registry_sync --watch` + `fact_api --watch-current`；start/status/热切换/崩溃恢复/端口冲突后 stop，端口无监听；D-091 |
 
 ## 3. 隔离实验资产
 
@@ -49,6 +50,7 @@
 | Registry 发布根 | `D:/OpenVikingData/_work/registry-publication-2` | 2 个 generation；current=10,144/367；仅隔离演练 |
 | memory_ops 源码快照 | `D:/OpenVikingData/_backup/memory_ops-20261129T2152.zip` | 含 registry_publish.py、registry_sync.py、`--watch-current` 与测试；SHA256 `32E31F29…`；非 git 目录的本地留档 |
 | 增量同步闭环探针 | `D:/OpenVikingData/_work/registry-sync-e2e` | 合成 corpus/index/publication；仅隔离，生产未用 |
+| 受控 Memory Stack 探针 | `D:/OpenVikingData/_work/stack-lifecycle` | 合成 corpus/index/publication；start/status/热切换/崩溃恢复/端口冲突；仅隔离，生产未用 |
 
 ## 4. 生产边界
 
@@ -90,8 +92,9 @@
 - `docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`（指针回滚但 Topic 已前进时 served total=0/stale_excluded=5；恢复 corpus 后恢复；D-088）
 - `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（增量同步→发布→Fact API 热加载闭环；同一进程 gen1→gen2→gen3；D-089）
 - `docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt/.json`（重命名/移动、20×10 大批增量、220 次并发写入；修复孤儿 part 缺陷；D-090）
+- `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
 - `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）
-- memory_ops：213 tests OK（含 `test_registry_publish` 6、`FactApiWatchCurrentTest` 3、`test_registry_sync` 4）；`docs/evidence/tests-memoryops-20261129sync.txt`
+- memory_ops：217 tests OK（含 `test_registry_publish` 6、`FactApiWatchCurrentTest` 3、`test_registry_sync` 5、`test_memory_stack` 3）；`docs/evidence/tests-memoryops-20261129stack.txt`（SHA256 `7E2E1C7A…`）
 
 ## 7. 变更纪律
 
