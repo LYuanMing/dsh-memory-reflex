@@ -524,6 +524,29 @@ m12456 要求新实现进入真实 Shadow，并重点看工具结果触发、而
 - 消融：去 grounding false 0->12、expected-fact 0.70->0.55；去 relevance 只增加 2 条事实；seedCap=4 精确 11/41->16/41 但 19->30 条事实、1,706->2,392 token；权重/租金/去重全部不变，原因是单 need 先按 confidence/句长取 seed，V 未参与选 seed。
 - 结论：当前瓶颈是 topic 级表示/4k 截断/长文档竞争，其次是索引与当前正文不一致；不是 Embedding 模型、Query 或 Memory Gain 权重。不得据此调生产阈值或换模型。
 
+## 2.20 桌面 Shadow 跨日志轮转聚合（2026-11-29，0.13 天）
+
+桌面 Shadow 的 `decisions.jsonl` 在 8 MB 时轮转（`decisions.jsonl.<timestamp>`）。此前 `tools/shadow-window.mjs` 的目录模式只读活动文件，导致轮转后窗口被静默缩短——这是一个口径 bug，不是数据丢失。现改为目录内聚合 `decisions.jsonl` 与全部 `decisions.jsonl.*`，并支持 `--since` / `--version`；`tools/shadow-metrics.mjs` 同样聚合轮转段。
+
+当前桌面窗口（since `2026-11-29T06:08:45.000Z`，codeVersion `9572a2f`）：
+
+| 指标 | 值 |
+|---|---|
+| 窗口 | 0.14 天（1,133 次 shadow pre-step，6 个 session；切点前 2,374 条排除） |
+| 准入 need | 21（user-message 9、tool-result 12；recovery 10、knowledge 7、counterevidence 3、constraint 1） |
+| 注入 | 0 |
+| 候选 OTR（2 步窗） | 20/21 在窗口内看到候选（0.9524）；answered 21/21 |
+| 工具触发 need | 12 条，注入 0，候选 0.9524 |
+| 异步召回延迟 | 54 个样本，p50 207.5ms / p95 494.1ms |
+| 弃权原因（need×step） | no_candidates 3,716、gap_not_covered 366 |
+| 注入租金 | 0 token |
+
+工具触发 need 的实例：`total_memories`、`created_at`（SQLite/内存 API 失败）、`f7e85`（提交号）、`fmm1`、`subprocess-local`。这些是本 agent 自己诊断命令的环境错误，不是用户业务知识，0 注入既可能是正确弃权，也可能是漏召回；**没有标签不能判定**。该窗口仍混有本 agent 的探针负载，不是纯用户工作负载。
+
+与 §2.9（0.02 天、0.7 候选 OTR）相比，候选覆盖提高到 0.95，但注入仍为 0；说明召回层在到达，瓶颈在选择/必要性门（或语料确实没有覆盖）。14 天窗口仍远未满足。
+
+证据：`eval/review/shadow-window.json`、`eval/review/shadow-metrics.desktop-latest.json/.md`、`test/unit/shadow-window.test.mjs`；D-073。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

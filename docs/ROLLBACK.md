@@ -6,7 +6,7 @@
 ## 0. 立即降级（不丢数据）
 
 1. DSH 桌面 Reflex 配置改为 `mode: "off"` 或移除 Reflex 插件条目，重启 DSH。
-2. 隔离 Fact API 1940：只停止本轮启动的 PID（启动记录在 `_work/fact-api/` 日志；先核对命令行包含 `memory_ops.fact_api` 且 registry 指向 `_work/joint-registry`）。
+2. 隔离 Fact API 1940 与 1941：只停止本轮启动的 PID（启动记录在 `_work/fact-api/` 日志；先核对命令行包含 `memory_ops.fact_api` 且 registry 分别指向 `_work/joint-registry` / `_work/joint-registry-2`）。
 3. Reflex 的 `retrieval.factApi.enabled=false`（默认），异步任务自然失效。
 4. 不停止 1934/1939/worker，除非官方 capture/commit 也需要回退；官方链路停机会中断记忆写入。
 

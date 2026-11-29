@@ -1,0 +1,137 @@
+{
+  "generatedAt": "2026-11-29T09:25:49.102Z",
+  "auditDir": "D:/OpenVikingData/_work/reflex-shadow-window/audit",
+  "schemaVersion": 1,
+  "window": {
+    "firstAt": "2026-11-29T06:08:45.796Z",
+    "lastAt": "2026-11-29T09:25:46.011Z",
+    "days": 0.14,
+    "decisions": 1133,
+    "sessions": 6
+  },
+  "needs": {
+    "admitted": 21,
+    "byStimulus": {
+      "user-message": {
+        "admitted": 9,
+        "injected": 0,
+        "onTime": 0
+      },
+      "tool-result": {
+        "admitted": 12,
+        "injected": 0,
+        "onTime": 0
+      },
+      "tool-start": {
+        "admitted": 0,
+        "injected": 0,
+        "onTime": 0
+      },
+      "unknown": {
+        "admitted": 0,
+        "injected": 0,
+        "onTime": 0
+      }
+    },
+    "byKind": {
+      "recovery": 10,
+      "constraint": 1,
+      "counterevidence": 3,
+      "knowledge": 7
+    },
+    "byGap": {
+      "failure_cause": 11,
+      "condition": 1,
+      "counterexample": 2,
+      "parameter": 3,
+      "definition": 3,
+      "step": 1
+    },
+    "toolTriggered": {
+      "admitted": 12,
+      "injected": 0,
+      "recallRate": 0,
+      "neverAvailable": 0
+    },
+    "longMessage": {
+      "admitted": 3,
+      "userMessages": 9,
+      "share": 0.3333,
+      "questionChars": {
+        "p50": 62,
+        "p95": 78,
+        "n": 9
+      }
+    }
+  },
+  "decisions": {
+    "preSteps": 1133,
+    "injected": 0,
+    "abstained": 1133,
+    "abstainReasons": {
+      "no_candidates": 3716,
+      "gap_not_covered": 366
+    }
+  },
+  "onTime": {
+    "windowSteps": 2,
+    "admitted": 21,
+    "injected": 0,
+    "candidateAvailable": 20,
+    "candidateRate": 0.9524,
+    "neverAvailable": 12,
+    "rate": 0,
+    "answered": 21,
+    "answeredRate": 1,
+    "byStimulus": {
+      "user-message": {
+        "rate": null,
+        "injected": 0
+      },
+      "tool-result": {
+        "rate": null,
+        "injected": 0
+      },
+      "tool-start": {
+        "rate": null,
+        "injected": 0
+      },
+      "unknown": {
+        "rate": null,
+        "injected": 0
+      }
+    }
+  },
+  "latency": {
+    "samples": 54,
+    "p50": 207.5,
+    "p95": 494.1,
+    "max": 714,
+    "sync": {
+      "samples": 0,
+      "p50": null,
+      "p95": null
+    },
+    "async": {
+      "samples": 54,
+      "p50": 207.5,
+      "p95": 494.1
+    }
+  },
+  "rent": {
+    "committedInjections": 0,
+    "committedTokens": 0,
+    "uniqueFacts": 0,
+    "lambdaToken": 0.0002,
+    "horizonRequests": 10,
+    "estimatedRentUnits": 0,
+    "note": "estimate only: tokens x lambda x remaining requests; not a measured task cost"
+  },
+  "phases": {
+    "later_turn": {
+      "decisions": 1133,
+      "injected": 0,
+      "tokens": 0
+    }
+  }
+}

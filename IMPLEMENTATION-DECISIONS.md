@@ -982,3 +982,18 @@
 **验证**：12 单测（mismatch/unvalidated/writable/TTL/0 TTL/配置）；live 6/6（真实 generated_at pin、mismatch 拒绝）；真机 1941 正例与错误 generation 负例见 `docs/evidence/FACT-API-1941.txt`。
 
 **限制**：`generated_at` 只代表生成时刻，不证明内容完整；不校验 corpus/facts digest；不是多 Generation 并发协商。
+
+
+## D-073：Shadow 窗口与指标必须聚合轮转日志（2026-11-29）
+
+**背景**：桌面 `decisions.jsonl` 在 8 MB 时轮转；`tools/shadow-window.mjs` 目录模式只读活动文件，轮转后窗口从 0.18 天缩到 0.03 天，若据此判断 14 天会严重低估。
+
+**决策**：
+- 目录输入展开为 `decisions.jsonl` 与全部 `decisions.jsonl.*`，去重后按名称顺序读取。
+- `tools/shadow-window.mjs` 支持 `--since ISO` 与 `--version <sha>`，版本切点之后才计入窗口。
+- `tools/shadow-metrics.mjs` 同样聚合轮转段，并支持 `--since`。
+- 不修改历史日志、不补造时间戳；窗口仍按真实首末决策时间计算。
+
+**验证**：`test/unit/shadow-window.test.mjs` 新增“目录包含 live + rotated”用例；桌面真实目录聚合后 1,103 决策 / 6 session / 0.13 天，切点前 2,374 条排除。
+
+**限制**：轮转文件名不代表代码版本；版本切点仍由 `--since` 手工给出。

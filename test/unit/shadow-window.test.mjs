@@ -53,10 +53,13 @@ test("an invalid since timestamp is rejected", () => {
   );
 });
 
-test("an audit directory resolves to its decisions.jsonl", () => {
+test("an audit directory resolves to the live and rotated decision logs", () => {
   const dir = mkdtempSync(join(tmpdir(), "shadow-window-"));
   writeFileSync(join(dir, "decisions.jsonl"), rows.map((row) => JSON.stringify(row)).join("\n") + "\n");
+  writeFileSync(join(dir, "decisions.jsonl.2026-11-28T00-00-00-000Z"), JSON.stringify(rows[1]) + "\n");
+  writeFileSync(join(dir, "failures.jsonl"), "{}\n");
   const paths = expandLogPaths([dir, join(dir, "decisions.jsonl"), join(dir, "missing")]);
   assert.equal(paths.length, 2);
-  assert.ok(paths.every((p) => p.endsWith("decisions.jsonl")));
+  assert.ok(paths.some((p) => p.endsWith("decisions.jsonl")));
+  assert.ok(paths.some((p) => p.endsWith("decisions.jsonl.2026-11-28T00-00-00-000Z")));
 });

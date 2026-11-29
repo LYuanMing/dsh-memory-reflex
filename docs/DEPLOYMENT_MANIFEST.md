@@ -28,7 +28,8 @@
 | Memory worker | `production_shadow_worker.py`，daemon PID 6492，state `_work/p59-shadow` |
 | 官方插件 | `@openviking/dsh-memory-plugin@0.5.42`（未被修改） |
 | Reflex 插件 | 本仓库 `index.mjs`；生产桌面仅 `mode: shadow` |
-| Fact API | 隔离实例 127.0.0.1:1940（旧 registry 9,566/338）；新 registry 10,144/367 未发布 |
+| Fact API（旧） | 隔离实例 127.0.0.1:1940（registry 9,566/338）；PID 12392；供 live 契约测试 |
+| Fact API（新） | 隔离实例 127.0.0.1:1941（registry 10,144/367，generated_at `2026-11-29T08:49:16.648694Z`）；服务 PID 19160；只读，key 仅本地 |
 
 ## 3. 隔离实验资产
 

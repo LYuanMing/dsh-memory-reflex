@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -69,9 +69,18 @@ export function expandLogPaths(paths) {
     const p = resolve(path);
     if (!existsSync(p)) continue;
     // Accept an audit directory (the desktop deployment) as well as a file.
-    out.push(statSync(p).isDirectory() ? join(p, "decisions.jsonl") : p);
+    // A long-running desktop rotates decisions.jsonl at 8 MB, so a directory
+    // must include rotated segments; reading only the live file would silently
+    // shrink the observation window after every rotation.
+    if (statSync(p).isDirectory()) {
+      for (const name of readdirSync(p).filter((n) => n === "decisions.jsonl" || n.startsWith("decisions.jsonl.")).sort()) {
+        out.push(join(p, name));
+      }
+    } else {
+      out.push(p);
+    }
   }
-  return out;
+  return [...new Set(out)];
 }
 
 function main() {
