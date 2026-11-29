@@ -761,6 +761,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap，且两个 false negative 是标签问题；`tier2.enabled=false` 不变。
 - Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
 - 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 回到 0）；DecisionFrame 把 R13 从 5 条降到 1 条但不改变本次注入数；Provisional 在本样本 0 命中，Tier2 未运行。不能以 1 次注入证明 Recall 改善。
-- 生产 active 仍被 release-check 的 shadow-window（0.05/14 天）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
+- 生产 active 仍被 release-check 的 shadow-window（0.17/14 天，截至 15:12Z）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
 - 工具触发正向召回（§2.21）：修复前因 focus 停在 `Write-Error`，知识库中的 COM15 失败原因被判 `gap_not_covered`；修复后 active 注入 F006，seq=25、157 estimated tokens、ledger 1，重复失败未二次注入。这证明 Recall→Selection→Injection 在工具结果刺激下可以走通，但知识来自 stub、LLM 是 mock、只有一条正例，不能当质量或生产能力证据。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

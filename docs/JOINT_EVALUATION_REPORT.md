@@ -22,7 +22,7 @@
 | Fact API Generation 失效 | 1940→1941 generation 变化时旧候选全部清空、新候选保留；同 generation 幂等 | `FACT-API-GENERATION-20261129.json`；D-079 |
 | Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 85854C9D…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
-| Shadow | 2026-11-29 重启后第三窗口 0.05/14 天（345 次 shadow pre-step，2 个 session，code 4ecc01b）；4 条 tool-result need、0 注入、候选 OTR 4/4；Coverage 对照 341 次、inferred/strict 均弃权、0 分歧。11:08:53–11:12:08 热身期排除；旧窗口 0.14 天（9572a2f）与 0.21 天只作历史 | `shadow-window.json`、`shadow-metrics.desktop-20261129-postreboot.json`、`coverage-shadow-postreboot.json` |
+| Shadow | 2026-11-29 重启后第三窗口 0.17/14 天（截至 15:12Z，1,015 次 shadow pre-step，2 个 session，code 4ecc01b）；较早统计 4 条 tool-result need、0 注入、候选 OTR 4/4；Coverage 对照 341 次、inferred/strict 均弃权、0 分歧。11:08:53–11:12:08 热身期排除；旧窗口 0.14 天（9572a2f）与 0.21 天只作历史 | `shadow-window.json`、`shadow-metrics.desktop-20261129-postreboot.json`、`coverage-shadow-postreboot.json` |
 | 工具触发正向召回 | 修复 focus 后 active 注入 F006（seq=25、157 estimated tokens、ledger 1）；修复前 `Write-Error` 误当主体而弃权 | `G14-tool-triggered-positive.txt`；D-077 |
 | Reflex→Memory Ops 只读反馈 | 注入 seq=14 / 295 tokens 后先写 unknown，模型提到 native F024 后写 cited；审计 2 事件 / 0 无效 / review_queue 0，registry_mutation=false | `FEEDBACK-HANDOFF-20261129.txt`、G15 文件；D-081 |
 
@@ -96,7 +96,7 @@
 | 单元/集成/live | 336 tests：标准 327 pass + 9 skipped；含 OpenViking 与隔离 Fact API live 336/336 pass / 0 skipped / 0 fail | `tests-full-20261129bd/be.txt` |
 | memory_ops 测试 | 214 tests OK（含 registry_publish 6、watch-current 3、registry_sync 5） | `tests-memoryops-20261129edges.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
-| Shadow ≥14 天 | **blocked** | 重启后新窗口 0.05 天（since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
+| Shadow ≥14 天 | **blocked** | 重启后新窗口 0.17 天（截至 15:12Z，since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
 | coverage-quality | **blocked** | 三模式对照待人工复核 |
 | Task Success | 未采集 | 无真实模型凭据；mock 只验证机制 |
