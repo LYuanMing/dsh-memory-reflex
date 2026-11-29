@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e9f1b3dd433ffffa32b3a1b24ea317c2e69b1684e93833dc2b96027ec6259fa0",
-      "bytes": 114948
+      "sha256": "e51975b536c2f8a99fb172cc40b594bea8bd9b0959935e3bce51198d5167f3e9",
+      "bytes": 115475
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -79,8 +79,8 @@
     },
     "factApiIntegration": {
       "path": "docs/FACT_API_INTEGRATION_REPORT.md",
-      "sha256": "e25d94916061437d8b8cb47a2466c86a58ac848c1415303b276820e6495adeb2",
-      "bytes": 8624
+      "sha256": "69f97991eaa9d8d2d796dbc81832a5ac23276177750ae8aeb61697d9d794aaac",
+      "bytes": 8919
     },
     "unifiedRegistry": {
       "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
@@ -179,9 +179,9 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129z.txt",
-        "live": "docs/evidence/tests-full-20261129z.txt",
-        "standard": "docs/evidence/tests-full-20261129y.txt",
+        "full": "docs/evidence/tests-full-20261129aa.txt",
+        "live": "docs/evidence/tests-full-20261129aa.txt",
+        "standard": "docs/evidence/tests-full-20261129ab.txt",
         "count": {
           "tests": 309,
           "pass": 309,
@@ -1603,24 +1603,15 @@
           "fallback": "topic-only"
         },
         "registry1941": {
-          "port": 1941,
+          "baseUrl": "http://127.0.0.1:1941",
           "registry": "_work/joint-registry-2",
-          "topics": 367,
           "facts": 10144,
+          "topics": 367,
           "generatedAt": "2026-11-29T08:49:16.648694Z",
-          "validated": true,
-          "readOnly": true,
-          "session": "session-3fb2b319-6ce1-45d9-98d6-f6961d0c8c84",
-          "factApiReturned": 40,
-          "factApiTotal": 65,
-          "asyncFacts": 435,
-          "asyncDurationMs": 285,
-          "shadowFact": "F54971e3e0d",
-          "shadowTokens": 234,
-          "badGenerationSession": "session-33e77987-62c0-4169-83e1-a21f16296ed1",
-          "badGenerationFallback": "topic",
-          "badGenerationExtraFacts": 0,
-          "evidence": "docs/evidence/FACT-API-1941.txt"
+          "liveContract": "docs/evidence/FACT-API-1941-LIVE.txt",
+          "liveContractResult": "5/5",
+          "test": "test/integration/fact-api-live.test.mjs",
+          "baseUrlEnv": "FACT_API_BASE_URL"
         }
       },
       "multiProjectScope": {
@@ -1926,6 +1917,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T09:39:25.986Z",
+  "updatedAt": "2026-11-29T09:42:37.941Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

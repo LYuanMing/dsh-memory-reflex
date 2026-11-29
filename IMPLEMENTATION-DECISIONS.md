@@ -1008,3 +1008,10 @@
 **验证**：`eval/context-states.mjs` 8/8 合成场景通过，结果 SHA256 `1915D5C4...DB01B9`；`test/unit/awareness.test.mjs` 11/11。
 
 **限制**：这不是通用语义蕴含；跨语言、无版本/无共享实体、复杂否定仍不保证。不能据此宣称“已知知识抑制率”的生产收益。
+
+
+## D-075：Fact API live 契约可指向 1941（2026-11-29）
+
+`test/integration/fact-api-live.test.mjs` 读取 `FACT_API_BASE_URL`（默认 1940），让同一组只读契约测试既能验证旧 registry，也能验证 1941 新 registry。1941 跑 5/5：health 鉴权只读、fresh/scope/identity、generation pin 与错误 generation 拒绝、无 key 401、sibling project 排除。
+
+这仍只是契约测试，不是 100 任务收益或生产接入；1941 仍为隔离服务，生产 `retrieval.factApi.enabled=false`。

@@ -527,3 +527,11 @@
 - 通过锁执行 `start -Service openviking -Idempotent` 返回 already_running，未重启服务。
 - 证据：`SERVICE-LOCK-20261129.txt`（SHA256 0EAA7EB485B22136D1D06975F7BA3DA2729C69325B3314F4B4D8BC5B748E4479）。
 - 限制：仅同一 StateDir；不是内核 mutex；不阻止绕过管理器直接启动；PID 身份仍是名称+命令行。
+
+
+## 49. Fact API 1941 live 契约（2026-11-29）
+
+- 同一组 `test/integration/fact-api-live.test.mjs` 通过 `FACT_API_BASE_URL` 指向 1941（10,144 facts / 367 topics，generated_at `2026-11-29T08:49:16.648694Z`）。
+- 结果 5/5：health 鉴权只读、search fresh/scope/identity、generation pin 与错误 generation 拒绝、无 key 401、sibling project 排除。
+- 证据：`FACT-API-1941-LIVE.txt`。
+- 限制：契约测试，不是收益评测；1941 仍隔离，生产 Fact API 关闭。

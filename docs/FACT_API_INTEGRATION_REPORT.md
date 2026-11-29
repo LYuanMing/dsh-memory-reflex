@@ -73,7 +73,8 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 负例：`session-33e77987-62c0-4169-83e1-a21f16296ed1` 故意 pin 错误 generation；`fact_api_failed` code=`fact_api_generation_mismatch`、fallback=topic、extraFacts=0，无 shadow_decision。证明不会静默混用 generation。
 - 冷启动限制：第一次同配置运行在 mock 3 步内未完成异步召回即被取消（`session-e48c6cbd...`），预热后重跑 285 ms 完成；这是一次真实时序限制，不当作成功样本。
 - 证据：`docs/evidence/FACT-API-1941.txt`、`G12-fact-api-1941-shadow-decisions.jsonl`（F4A45FE5…）、`G12-bad-generation-decisions.jsonl`（EB735F14…）、`G12-bad-generation-failures.jsonl`（491631E2…）。
-- 测试：全量 308 / 299 pass + 9 skipped；含 live 308/308（`tests-full-20261129u/v.txt`）。
+- 1941 live 契约：`FACT_API_BASE_URL=http://127.0.0.1:1941` + 1941 key，`test/integration/fact-api-live.test.mjs` 5/5（鉴权只读、fresh/scope/identity、generation pin/错误 generation 拒绝、无 key 401、sibling project 排除）；证据 `docs/evidence/FACT-API-1941-LIVE.txt`。
+- 测试：全量 309 / 300 pass + 9 skipped；含 live 309/309（`tests-full-20261129y/z.txt`）。
 
 ## 6. 限制
 
