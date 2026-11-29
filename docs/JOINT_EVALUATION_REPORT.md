@@ -35,6 +35,7 @@
 | 统一 Registry 重建 | 367 topics / 10,144 facts，corpus_digest `9815c67a…`，validated=true | `UNIFIED_FACT_REGISTRY_REPORT.md` |
 | 原子发布/回滚 | 旧 9,566/338 与新 10,144/367 两个 generation 均 verified；CURRENT 指针发布→回滚→前滚；Fact API 1942 每次重启解析到对应 generation 并 validated=true；演练后停止 | `REGISTRY-PUBLICATION-20261129.txt`；D-083 |
 | Fact API 在线热加载 | `--watch-current` 同一 Fact API 进程 gen1 5 → gen2 6 → gen3 7 facts；30/30 health + 30/30 facts 请求 pointer/total 与期望一致；PID/started_at 不变；health p95 15.77ms；46 tests OK | `FACT-API-WATCH-CURRENT-20261129.txt/.json`；D-087 |
+| 回滚新鲜度边界 | 指针回滚到 gen1、corpus 仍 gen2 时 health counts=5 但 served total=0/stale_excluded=5；恢复 corpus 后 total=5。指针回滚不等于数据回滚 | `FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`；D-088 |
 | live 1939 | 332 topics / 9,409 facts（旧快照，未切新） | `service_manager status` |
 | Fact API 只读 | health 200、401、scope 隔离、fresh/stale/identity；4/4 live | `fact-api-live.test.mjs` |
 | Worker | 重启后新窗口 run_id `run-20261129T111209Z`，started_at 11:12:08Z；371 events / backlog 0 / last_error null；旧 24h 窗口在重启时中断，不并入 | `_work/p59-shadow/status.json`、`REBOOT-RECOVERY-20261129.txt` |

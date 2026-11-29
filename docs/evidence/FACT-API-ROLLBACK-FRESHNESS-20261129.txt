@@ -1,0 +1,39 @@
+# Fact API 回滚与源新鲜度：指针回滚到旧 Generation 但 Topic 已前进（隔离）
+
+日期：2026-11-29（Asia/Shanghai 21:31 左右）
+范围：隔离 Fact API 127.0.0.1:1952；临时 corpus + publication；未接触生产 1934/1939/1940/1941。
+
+## 目的
+
+验证一个发布/回滚边界：当 CURRENT.json 回滚到旧 generation，而生产 Topic 正文已前进到新版本时，Fact API 的 source freshness 会如何表现。
+这是 m14964 “原子发布/回滚 + 消费者版本协调”要求下的真实运维风险，不是功能成功证据。
+
+## 探针
+
+- 脚本：D:/OpenVikingData/_work/probe-rollback-freshness.py（SHA256 039D810AFD3CD55C60B88F340B9292E78107A9AB0C42D36B298F3E28E6959103）
+- corpus：topic-a.md 先为 gen1 内容（F001–F005），构建 index-1 并发布；再追加 F006 构建 index-2 并发布；然后 rollback 到 gen1。
+- 关键状态：CURRENT.json 已是 gen1，但 corpus/topic-a.md 仍是 gen2 内容（模拟 Topic 已写入、Registry 已发布、但指针回滚）。
+- Fact API：--registry-root <pub> --memories-root <corpus> --freshness-ttl 0 --api-key-file <local key> --port 1952 --quiet。
+
+## 结果
+
+gen1 = gen-20261129T1331302-89318468；gen2 = gen-20261129T1331303-26600843；rollback 成功，current=gen1，rolled_back_from=gen2。
+
+| 查询 | pointer | health counts.facts | /v1/facts total | stale_excluded | 备注 |
+|---|---|---:|---:|---:|---|
+| rollback 后、corpus 仍为 gen2 | gen1 | 5 | **0** | **5** | include_stale=true 时 total=5 |
+| 把 corpus 恢复为 gen1 内容后 | gen1 | 5 | 5 | 0 | 数据恢复可服务 |
+
+- 同一 Fact API 进程 servicePid=164，started_at=2026-11-29T13:31:30.624513Z。
+- 结论：health 的 counts 是 Registry 资产计数，不等于 /v1/facts 实际可服务计数；指针回滚不会回滚 Topic 正文。
+  回滚后若语料已前进，默认查询会把全部事实标 stale 并排除，表现为“health 有 5 facts，但 served total=0”。
+- 恢复路径：让 corpus/派生源与回滚目标 generation 一致（回退 Topic 或重新构建并发布匹配 generation），或仅在诊断时用 include_stale=true；不得把 include_stale 当生产读取模式。
+
+原始结果：docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.json
+SHA256 B89C8351774883A0D59A0923E10345E381D0C1E0D05334843794FB5471983763
+
+## 限制
+
+- 合成 corpus，不是生产 Topic；只验证 topic 文件变化导致的 stale，不验证多文件、删除、重命名、增量追赶。
+- 只请求 /v1/facts 与 /v1/health，不涉及 Reflex、1939 recall_proxy 或官方 capture/commit。
+- 该探针证明回滚风险与恢复路径，不证明回滚流程本身可安全用于生产；生产回滚仍需授权窗口与消费者顺序演练。

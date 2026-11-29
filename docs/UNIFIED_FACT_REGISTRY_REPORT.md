@@ -86,6 +86,12 @@ Fact API 新增 `--registry-root`：启动时解析 `CURRENT.json`、校验 gene
 - 测试 `memory_ops.tests.test_fact_api` + `test_registry_publish` 46 tests OK；`FactApiWatchCurrentTest` 3/3；坏 CURRENT.json 保留旧 generation。
 - 证据 `docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt/.json`；生产 Fact API/1939 未启用。
 
+### 3.3 回滚与源新鲜度边界（2026-11-29）
+
+- 指针回滚不会回滚 Topic 正文：`rollback` 到 gen1、而 corpus 仍是 gen2 内容时，Fact API health `counts.facts=5`，但默认 `/v1/facts` 返回 `total=0`、`stale_excluded=5`；`include_stale=true` 才返回 5。
+- 恢复 corpus 到 gen1 内容后，同一进程（pid 164，started_at 不变）`/v1/facts` 恢复 `total=5`、`stale_excluded=0`。
+- 恢复顺序：先让 corpus/派生源与目标 generation 一致，再查 served total；`include_stale` 只用于诊断，不能作为生产读取模式。证据 `docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt`（D-088）。
+
 ## 4. 与 live 的关系
 
 | 对象 | topics | facts | generated_at | 状态 |

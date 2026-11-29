@@ -6,7 +6,7 @@
 ## 0. 立即降级（不丢数据）
 
 1. DSH 桌面 Reflex 配置改为 `mode: "off"` 或移除 Reflex 插件条目，重启 DSH。
-2. 隔离 Fact API 1940 与 1941：只停止本轮启动的 PID（启动记录在 `_work/fact-api/` 日志；先核对命令行包含 `memory_ops.fact_api` 且 registry 分别指向 `_work/joint-registry` / `_work/joint-registry-2`）。
+2. 隔离 Fact API 1940/1941/1942/1951：只停止本轮启动的 PID（启动记录在 `_work/fact-api/` 日志或临时探针目录；先核对命令行包含 `memory_ops.fact_api`，且 registry/publication 指向已知隔离路径）。
 3. Reflex 的 `retrieval.factApi.enabled=false`（默认），异步任务自然失效。
 4. 不停止 1934/1939/worker，除非官方 capture/commit 也需要回退；官方链路停机会中断记忆写入。
 
@@ -22,16 +22,21 @@
 
 ## 2. 隔离 Registry / Fact API 回滚
 
-1. 停止 Fact API 1940（见 §0）。
-2. 把 `_work/joint-registry-2` 改名归档为 `_work/joint-registry-2.rollback-<UTC>`，**不要删除**；旧 `_work/joint-registry` 保持供 1940 使用。
-3. 删除 `_work/fact-api/keys.json` 中的临时 key（若已泄露），或整体轮换。
-4. 恢复 Reflex 配置 `retrieval.factApi.enabled=false`。
+1. 停止 Fact API 1940/1941/1942/1951（见 §0；只按命令行与 PID 停止，不按进程名批量杀）。
+2. 若使用发布根（当前演练：`_work/registry-publication-2`），用发布工具回滚指针，不删除 generation：
+   `venv/Scripts/python.exe -m memory_ops.registry_publish rollback --root _work/registry-publication-2 --to <generation>`；
+   然后 `... status --root _work/registry-publication-2` 确认 current 与逐文件 SHA256。
+3. **指针回滚不会回滚 Topic 正文**：若 Topic/派生语料已前进到回滚目标之后，Fact API 的 source freshness 会把旧 generation 的全部事实标 stale 并从默认 `/v1/facts` 排除；表现为 health 的 `counts.facts` 正常、但 `/v1/facts` 的 `total=0`、`stale_excluded` 等于全部事实。
+4. 恢复顺序：先让 corpus/派生源与回滚目标 generation 一致（回退 Topic 或重新构建并发布匹配 generation），再查 `/v1/facts` 确认 `total>0`；不要把 `include_stale=true` 当作生产读取模式，它只用于诊断。证据 `docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt`（D-088）。
+5. 1940/1941 的旧 registry 目录改名归档为 `...rollback-<UTC>`，**不要删除**；旧 `_work/joint-registry` 保留。
+6. 删除 `_work/fact-api/keys.json` 中的临时 key（若已泄露），或整体轮换。
+7. 恢复 Reflex 配置 `retrieval.factApi.enabled=false`。
 
-生产 Topic Markdown、OpenViking 索引、Embedding、Schema 均未修改，无需恢复。
+生产 Topic Markdown、OpenViking 索引、Embedding、Schema 均未修改，无需恢复。注意：本段描述的“回滚”是隔离 Fact API/发布指针，不是生产 OpenViking 数据回滚。
 
 ## 3. Memory Ops / Service Manager 回滚
 
-- Memory Ops：从 `D:/OpenVikingData/_backup/joint-20261129T154215/memory_ops.zip` 解压覆盖到 `D:/OpenVikingData/memory_ops`（先备份当前目录）。
+- Memory Ops：若回退 `--watch-current` 之后的修改，用 `D:/OpenVikingData/_backup/memory_ops-20261129T2118.zip`（含 watch-current）或更早的 `joint-20261129T154215/memory_ops.zip`（不含 watch-current）解压覆盖到 `D:/OpenVikingData/memory_ops`（先备份当前目录）。
 - Service Manager：同一快照的 `service_manager.zip` 包含 PID 复用防护修改前的版本；如需回退，解压覆盖 `D:/OpenVikingData/service_manager`。回退后运行 `ov-services.ps1 -Action status -Json` 确认 exit 0。
 - Worker：本轮只重启/复用既有 worker，未改其源码；若需停 24h 观察，使用 `ov-services.ps1 -Action stop -Service memory_worker`，不杀未知 PID。
 
@@ -49,7 +54,7 @@
 ```powershell
 cd D:/OpenVikingData/dsh-memory-reflex
 node tools/release-check.mjs          # 预期仍 BLOCKED（外部证据），不回退为 pass
-node --test test/                     # 预期 308 tests / 299 pass / 9 skipped
+node --test test/                     # 预期 334 tests / 325 pass / 9 skipped
 ```
 
 服务侧：

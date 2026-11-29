@@ -1217,3 +1217,17 @@
 **证据**：docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt/.json（SHA256 821CB8D4…）；探针脚本 _work/probe-watch-current.py（SHA256 76B41415…）；memory_ops 快照 _backup/memory_ops-20261129T2118.zip（SHA256 3A1382B2…）。
 
 **限制**：仅 health/facts，无 resolve/topics/并发写请求；每个请求读取+哈希 CURRENT.json 有额外 I/O；切换只影响新请求，进行中的请求继续使用旧 service 对象；未在生产 1939/Fact API 启用，生产仍无 Fact API 部署；不改变生产 Active 仍 blocked。
+## D-088：指针回滚与 Topic 新鲜度的边界（2026-11-29）
+
+**问题**：发布工具支持把 CURRENT.json 回滚到旧 generation，但生产 Topic 正文/派生语料不会随指针回滚。Fact API 的 source freshness 以当前 corpus 为准，因此回滚后旧 generation 的事实可能全部被判 stale；health 的 counts 仍显示 Registry 资产数，容易被误读为“可服务事实数”。
+
+**隔离探针**：gen1（F001–F005）→ gen2（F001–F006）→ rollback 到 gen1，但 corpus 保持 gen2 内容；Fact API 1952 启动于 gen1、`--freshness-ttl 0`。
+
+**结果**：
+- health pointer=gen1、counts.facts=5；默认 `/v1/facts` total=0、stale_excluded=5；`include_stale=true` total=5。
+- 把 corpus 恢复为 gen1 内容后，同一进程（pid 164、started_at 2026-11-29T13:31:30.624513Z）`/v1/facts` total=5、stale_excluded=0。
+- 结论：指针回滚不等于数据回滚；回滚后必须先让 corpus/派生源与目标 generation 一致，再验证 served total，不能以 health counts 代替。
+
+**文档/证据**：`docs/ROLLBACK.md` §2 写明恢复顺序与 include_stale 仅诊断；`docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`（JSON SHA256 B89C8351…）；报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.3、`FACT_API_INTEGRATION_REPORT.md` §5.6、`JOINT_EVALUATION_REPORT.md` §3。
+
+**限制**：合成 corpus、单 topic；未验证多文件删除/重命名、增量追赶、Reflex/1939 消费端；不改变生产 Active blocked。

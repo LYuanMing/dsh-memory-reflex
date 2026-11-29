@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "375ed9ae8471057c47509a03d93c27547f658240c6d1398b30d3d4efe757e2e1",
-      "bytes": 140334
+      "sha256": "3859120e13e82f1a2234f4291ccd46b3ee178dc4436ad88dbc001863eb106735",
+      "bytes": 141865
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -79,13 +79,13 @@
     },
     "factApiIntegration": {
       "path": "docs/FACT_API_INTEGRATION_REPORT.md",
-      "sha256": "5f4a04e106f79fe073c7f63cc1fe0149f6d0853a83739a006ed163b07cf2ac6c",
-      "bytes": 13831
+      "sha256": "a7910c6c9c60a12f08a753cb6d3e34d64b2d8bce196f4d7ad9b4b0a4fe2693f6",
+      "bytes": 14548
     },
     "unifiedRegistry": {
       "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
-      "sha256": "4fa83b9d9c80ad375b8287f008b2aa664b63d01ed3b2485bf9fbf30cb37adb84",
-      "bytes": 8893
+      "sha256": "199f8da6e30f738130744c750b863f3e21b135d5847919afa2c3ac4cd2976402",
+      "bytes": 9551
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "1db321bf5527f850689ac4c6493a354b2116f504599eefe2c7793c7cc5509374",
-      "bytes": 11856
+      "sha256": "b6fb1d2a6c85312da9b714e2d9bd8d4fa703ceb5569f6f5f264aa59a4934d0e2",
+      "bytes": 12102
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,13 +119,13 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "dc0d13341f89a2a2c0b9a7d755ff73e0a5043dd6f1e19dcdf8e7751309ff6289",
-      "bytes": 7555
+      "sha256": "0a79be9ea507711d428e1d6a96c54292dda9a3f06e9e24e5d90a8770afd3e201",
+      "bytes": 7726
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
-      "sha256": "3e02e9758ae61c5b79977a3a16dfd08afc01b2a177fc34d7da3ce0048e09c525",
-      "bytes": 3890
+      "sha256": "5fc45c4130e93c43aed75f16bdec4ed5cd8f1a5de363811679fd5bfa54529b44",
+      "bytes": 5193
     },
     "recallAlgorithm": {
       "path": "docs/RECALL_ALGORITHM_REPORT.md",
@@ -2421,6 +2421,26 @@
           "in-flight requests keep the old service object"
         ],
         "testEvidence": "docs/evidence/tests-memoryops-20261129watch.txt"
+      },
+      "factApiRollbackFreshness": {
+        "status": "isolated-validated",
+        "evidence": "docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt",
+        "result": "docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.json",
+        "resultSha256": "b89c8351774883a0d59a0923e10345e381d0c1e0d05334843794fb5471983763",
+        "scenario": "rollback CURRENT to gen1 while corpus stays at gen2",
+        "healthCountsFacts": 5,
+        "servedTotal": 0,
+        "staleExcluded": 5,
+        "includeStaleTotal": 5,
+        "afterCorpusRestore": {
+          "servedTotal": 5,
+          "staleExcluded": 0
+        },
+        "limits": [
+          "synthetic corpus",
+          "single topic",
+          "not production rollback"
+        ]
       }
     },
     "capabilities": [
@@ -2533,7 +2553,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-29T13:29:11.357Z"
+    "updatedAt": "2026-11-29T13:34:18.703Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -2565,6 +2585,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T13:29:11.357Z",
+  "updatedAt": "2026-11-29T13:34:18.703Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -637,3 +637,10 @@
 - 测试：`memory_ops.tests.test_fact_api` + `test_registry_publish` 46 tests OK；`FactApiWatchCurrentTest` 3/3（直接热切换、HTTP health+facts、坏指针保留旧 generation）；只读 AST 测试通过。
 - 证据：`FACT-API-WATCH-CURRENT-20261129.txt`、`.json`（SHA256 821CB8D47C03B272C0F7F0FF2FE9ECCF939052EA01A6F899A865384AE62341F5）；`tests-memoryops-20261129watch.txt`（46 tests OK）；探针脚本 `_work/probe-watch-current.py`（SHA256 76B41415…）；memory_ops 快照 `_backup/memory_ops-20261129T2118.zip`（SHA256 3A1382B2…）；D-087。
 - 限制：只验证 health/facts，不验证 resolve/topics/并发；per-request 读取+哈希 CURRENT.json 是额外 I/O；切换只影响新请求；未在生产 1939/Fact API 启用，生产仍无 Fact API 部署。
+## 61. 指针回滚与 Topic 新鲜度的边界（2026-11-29）
+
+- 探针：gen1（F001–F005）→ gen2（F001–F006）→ rollback 到 gen1，但 corpus 保持 gen2 内容；Fact API 1952 启动于 gen1、`--freshness-ttl 0`。
+- 结果：health pointer=gen1/counts.facts=5，但默认 `/v1/facts` total=0、stale_excluded=5；`include_stale=true` 才 total=5。把 corpus 恢复为 gen1 内容后，同一进程 `total=5`、`stale_excluded=0`。
+- 结论：指针回滚不等于数据回滚；回滚后必须先让 corpus/派生源与目标 generation 一致，再检查 served total；不能以 health counts 当作可服务事实数，`include_stale` 只作诊断。
+- 证据：`FACT-API-ROLLBACK-FRESHNESS-20261129.txt`、`.json`（SHA256 B89C8351774883A0D59A0923E10345E381D0C1E0D05334843794FB5471983763）；`docs/ROLLBACK.md` §2；D-088。
+- 限制：合成 corpus、单 topic；未验证多文件删除/重命名、增量追赶、Reflex/1939 消费端。

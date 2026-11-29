@@ -1,6 +1,6 @@
 # Deployment Manifest（m14964）
 
-**生成时间**：2026-11-29T13:25Z
+**生成时间**：2026-11-29T13:35Z
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -84,6 +84,7 @@
 - `docs/evidence/MCP-READONLY-20261129.txt`（官方 MCP 经 1939 的只读 health/find；D-082）
 - `docs/evidence/REGISTRY-PUBLICATION-20261129.txt`（Registry 原子发布/回滚/前滚，Fact API `--registry-root`；D-083）
 - `docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt/.json`（Fact API `--watch-current` 在线热加载；同一进程 30/30 health+facts 切换；D-087）
+- `docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`（指针回滚但 Topic 已前进时 served total=0/stale_excluded=5；恢复 corpus 后恢复；D-088）
 - `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）
 - memory_ops：`test_fact_api` + `test_registry_publish` 46 tests OK（含 `FactApiWatchCurrentTest` 3/3）
 

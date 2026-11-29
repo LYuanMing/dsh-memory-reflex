@@ -103,6 +103,12 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 证据：`docs/evidence/FACT-API-WATCH-CURRENT-20261129.txt`、`.json`（SHA256 `821CB8D4…`）；源码哈希：`fact_api.py` `50CE37E6…`、测试 `B011C9BE…`。
 - 限制：未在生产 1939/Fact API 启用；只验证 health/facts，不验证 resolve/topics/并发；per-request 读取 `CURRENT.json` 是小开销但非零；切换只影响新请求，进行中的请求继续使用旧 service 对象。
 
+### 5.6 回滚与源新鲜度边界（2026-11-29）
+
+- 探针把 CURRENT 从 gen2 回滚到 gen1，但 corpus 保持 gen2 内容：Fact API health 仍显示 `counts.facts=5`，默认 `/v1/facts` 返回 `total=0`、`stale_excluded=5`，`include_stale=true` 才返回 5；恢复 corpus 到 gen1 内容后同一进程恢复 `total=5`。
+- 结论：指针回滚 ≠ 数据回滚。回滚后必须先让 corpus/派生源与目标 generation 一致，再检查 served total；不能把 health counts 当作可服务事实数，也不能用 `include_stale` 当生产读取模式。
+- 证据：`docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`（JSON SHA256 `B89C8351…`）；`docs/ROLLBACK.md` §2；D-088。
+
 ## 6. 限制
 
 - Fact API 是隔离 registry（构建于 07:52，运行时出现 653+ stale，默认排除）；不是生产 Fact API，也没有切换到 1939 live registry。
