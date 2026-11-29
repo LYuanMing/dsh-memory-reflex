@@ -64,13 +64,18 @@
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "f9f79fad9063c7217eb3092f60916f8f5474eb91d8a093760104c82c611a5fbf",
+      "sha256": "09a261374d91f6e75725517b438c25d10dd61311152d4c1cf67db6cc671d7749",
       "bytes": 17710
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "c85840125f7c22001bcc8c53dbc3003ce0b6ce485e348e9221aa2a1cadf257ad",
-      "bytes": 68692
+      "sha256": "aefab2c95b672959ccd472e986a153ddad40b6438800c101766b4c4727fbb9b1",
+      "bytes": 70576
+    },
+    "retrievalAttribution": {
+      "path": "docs/retrieval-attribution-report.md",
+      "sha256": "5681de54e18c53c81451cde9c320383e47952fafb980d07cac13c5bf65eed09e",
+      "bytes": 29850
     }
   },
   "acceptance": {
@@ -656,6 +661,71 @@
             }
           ],
           "note": "same 24 historical sessions; one-shot need->find; no model, no injection, no labels; ranking is the only mechanism that recovers F064 under the 64 cap; DecisionFrame changes R13 composition; provisional has 0 hits; Tier2 is not exercised"
+        },
+        "retrievalAttribution": {
+          "status": "diagnosed",
+          "report": "docs/retrieval-attribution-report.md",
+          "reportSha256": "5681de54e18c53c81451cde9c320383e47952fafb980d07cac13c5bf65eed09e",
+          "dataset": "eval/snapshot-v2",
+          "positives": 41,
+          "topicRecallAt5": 0.439,
+          "topicMisses": 23,
+          "finalExactMisses": 6,
+          "finalMisses": 29,
+          "topicShareOfFinalMisses": 0.7931,
+          "ranking": {
+            "missesRank6to10": 18,
+            "missesRankOver10": 5,
+            "meanMissRank": 9.83,
+            "meanMissScore": 0.7448,
+            "meanMarginToTop5": -0.0105
+          },
+          "query": {
+            "topicRaw": 0.3659,
+            "topicBuild": 0.439,
+            "topicStructured": 0.3659,
+            "topicEntity": 0.439,
+            "factRaw": 0.6829,
+            "factBuild": 0.7805,
+            "factStructured": 0.561,
+            "factEntity": 0.561
+          },
+          "granularity": {
+            "bgeTopic": 0.439,
+            "bgeFactAt5": 0.7805,
+            "bgeFactAt64": 0.9756,
+            "qwenTopicAt5": 0.5854,
+            "qwenFactAt5": 0.6585,
+            "bm25FactAt5": 0.878,
+            "hybridFactAt5": 0.9512,
+            "hybridFactAt64": 1
+          },
+          "selection": {
+            "exactMisses": 6,
+            "sameNumericAnswer": 6,
+            "weakEvidence": 1,
+            "metaFactFalseInjection": "V2-P021"
+          },
+          "ablation": {
+            "baselineExpectedFactAccuracy": 0.7,
+            "noGroundingExpectedFactAccuracy": 0.55,
+            "noGroundingFalseInjections": 12,
+            "seedCap4ExpectedFactAccuracy": 0.75,
+            "seedCap4Facts": 30,
+            "seedCap4Tokens": 2392,
+            "weightsNoChange": true
+          },
+          "files": {
+            "eval/results/query-variants.json": "06f4f95b51ac1e85ce0d9c7c640fef7f5f57402a3b98783efcd9fba651396c44",
+            "eval/results/retrieval-attribution.json": "8f1e9d3a9f05eb40cfbc1270860fb6d222ad20b9ccfb84b1e0a78898d11b28e9",
+            "eval/results/index-granularity.json": "1b2af22cb2de6638209e97891f831bb979ded4c5ec74858720662eeb79198971",
+            "eval/results/selection-miss-trace.json": "2725e61d2cc41fd575543e33e4bdf2a440db8fabf270606fd527b94335e2dfb3",
+            "eval/results/embedding-model-comparison.json": "d69276db28202f88ed3aad936d98cc2b66f5a802c96d0a2837e6aa177407eb53",
+            "eval/results/embedding-topic-current.json": "7aa2b2e246db24c9cb87cf6a80e04a7ce300409936b4ad7eda9ec60cecc69ea5",
+            "eval/results/expected-fact-map.json": "e846fedc186c3830518b700d190973d58c8bab5e8cb048abe7b85758446d6989",
+            "eval/results/arms-selection-ablation-live.json": "c45d7b5d98657ff07ec4cf4a686f5af666acebe966ea3093dbfff51869869a55"
+          },
+          "note": "Diagnosis only; no production threshold, embedding, index or Active change. 6 exact-fact misses have identical numeric answers; P021 is a meta-fact false injection caused by a topic miss."
         }
       },
       "providerUsage": {
@@ -1473,6 +1543,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T06:10:40.919Z",
+  "updatedAt": "2026-11-29T06:59:13.903Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

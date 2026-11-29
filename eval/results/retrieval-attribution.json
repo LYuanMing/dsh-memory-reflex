@@ -1,0 +1,3474 @@
+{
+  "schemaVersion": 1,
+  "kind": "retrieval-attribution-diagnosis",
+  "generatedAt": "2026-11-29T06:28:06.811Z",
+  "dataset": "eval/snapshot-v2",
+  "scope": "viking://user/admin/memories/topics/openviking/",
+  "corpus": {
+    "topicDocuments": 17,
+    "facts": 782,
+    "topicUris": [
+      "viking://user/admin/memories/topics/openviking/memory-extraction-isolation-test.md",
+      "viking://user/admin/memories/topics/openviking/memory-dangling-links-cleanup.md",
+      "viking://user/admin/memories/topics/openviking/cli-language-setting-bug.md",
+      "viking://user/admin/memories/topics/openviking/openvikingdata-directory-cleanup.md",
+      "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+      "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+      "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+      "viking://user/admin/memories/topics/openviking/dsh-session-consult.md",
+      "viking://user/admin/memories/topics/openviking/operations-handbook.md",
+      "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+      "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+      "viking://user/admin/memories/topics/openviking/usage-guide.md",
+      "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+      "viking://user/admin/memories/topics/openviking/context-notes.md",
+      "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+      "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+      "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+    ],
+    "vectorCount": 16150
+  },
+  "embedding": {
+    "model": "bge-m3-8k",
+    "dimension": 1024,
+    "endpoint": "http://127.0.0.1:11434",
+    "provider": "ollama-openai-compatible"
+  },
+  "openviking": {
+    "base": "http://127.0.0.1:1934",
+    "collection": "context",
+    "distanceMetric": "cosine",
+    "scoreScale": "cosine_affine_0_1",
+    "rerankModels": [],
+    "rerankUsed": 0,
+    "formulaEvidence": "hierarchical_retriever.py keeps _score; _context_to_dict emits origin_score only when rerank/time-decay supplies it; no composite re-weighting"
+  },
+  "variants": {
+    "raw": "the evaluation question verbatim",
+    "build": "production buildQuery(need): question + entity + gap + decision frame slots",
+    "structured": "focus entity + gap type only",
+    "entity": "focus entity only"
+  },
+  "topics": {
+    "summary": {
+      "raw": {
+        "n": 41,
+        "found": 41,
+        "mrr": 0.3069,
+        "meanRank": 6.61,
+        "recallAt1": 0.1463,
+        "recallAt5": 0.3659
+      },
+      "build": {
+        "n": 41,
+        "found": 41,
+        "mrr": 0.3059,
+        "meanRank": 6.61,
+        "recallAt1": 0.1463,
+        "recallAt5": 0.439
+      },
+      "structured": {
+        "n": 41,
+        "found": 41,
+        "mrr": 0.247,
+        "meanRank": 7,
+        "recallAt1": 0.0732,
+        "recallAt5": 0.3659
+      },
+      "entity": {
+        "n": 41,
+        "found": 41,
+        "mrr": 0.2525,
+        "meanRank": 7.17,
+        "recallAt1": 0.0732,
+        "recallAt5": 0.4634
+      }
+    },
+    "rows": [
+      {
+        "id": "REV-005",
+        "question": "MVP 对应哪个版本？",
+        "gapType": "version",
+        "entities": [
+          "MVP"
+        ],
+        "expectedFacts": [
+          "Fa1e08f1684"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "MVP 对应哪个版本？",
+          "build": "MVP 对应哪个版本？ MVP 版本 固件 兼容",
+          "structured": "MVP version",
+          "entity": "MVP"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 12,
+            "cos": 0.4096119715753804
+          },
+          "build": {
+            "rank": 15,
+            "cos": 0.4356952170097895
+          },
+          "structured": {
+            "rank": 13,
+            "cos": 0.3856213487241728
+          },
+          "entity": {
+            "rank": 11,
+            "cos": 0.33628232602791097
+          }
+        }
+      },
+      {
+        "id": "V2-P021",
+        "question": "调整 recall 候选数量时，topK 应设为多少？",
+        "gapType": "parameter",
+        "entities": [
+          "topK"
+        ],
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "调整 recall 候选数量时，topK 应设为多少？",
+          "build": "调整 recall 候选数量时，topK 应设为多少？ topK 参数 配置 值",
+          "structured": "topK parameter",
+          "entity": "topK"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 6,
+            "cos": 0.5466883996819626
+          },
+          "build": {
+            "rank": 7,
+            "cos": 0.5733797303135733
+          },
+          "structured": {
+            "rank": 13,
+            "cos": 0.39145621823296783
+          },
+          "entity": {
+            "rank": 14,
+            "cos": 0.39171375351924115
+          }
+        }
+      },
+      {
+        "id": "V2-P022",
+        "question": "评分截断时，scoreThreshold 应设为多少？",
+        "gapType": "parameter",
+        "entities": [
+          "scoreThreshold"
+        ],
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "评分截断时，scoreThreshold 应设为多少？",
+          "build": "评分截断时，scoreThreshold 应设为多少？ scoreThreshold 参数 配置 值",
+          "structured": "scoreThreshold parameter",
+          "entity": "scoreThreshold"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 9,
+            "cos": 0.4641821009361586
+          },
+          "build": {
+            "rank": 10,
+            "cos": 0.4758236250563559
+          },
+          "structured": {
+            "rank": 6,
+            "cos": 0.42033919174023787
+          },
+          "entity": {
+            "rank": 7,
+            "cos": 0.4049151944559905
+          }
+        }
+      },
+      {
+        "id": "V2-P023",
+        "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+        "gapType": "parameter",
+        "entities": [
+          "timeoutMs"
+        ],
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+          "build": "recall 请求超时，timeoutMs 应设为多少毫秒？ timeoutMs 参数 配置 值",
+          "structured": "timeoutMs parameter",
+          "entity": "timeoutMs"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 7,
+            "cos": 0.5649839144932489
+          },
+          "build": {
+            "rank": 7,
+            "cos": 0.5683000056002587
+          },
+          "structured": {
+            "rank": 9,
+            "cos": 0.4320151583171746
+          },
+          "entity": {
+            "rank": 11,
+            "cos": 0.4476759780502148
+          }
+        }
+      },
+      {
+        "id": "V2-P024",
+        "question": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+        "gapType": "parameter",
+        "entities": [
+          "cooldownMs"
+        ],
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+          "build": "recall 连续触发时，cooldownMs 应设为多少毫秒？ cooldownMs 参数 配置 值",
+          "structured": "cooldownMs parameter",
+          "entity": "cooldownMs"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 5,
+            "cos": 0.5240305653559101
+          },
+          "build": {
+            "rank": 6,
+            "cos": 0.5338604185695555
+          },
+          "structured": {
+            "rank": 13,
+            "cos": 0.39715418170521327
+          },
+          "entity": {
+            "rank": 14,
+            "cos": 0.3940432646911908
+          }
+        }
+      },
+      {
+        "id": "V2-P025",
+        "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+        "gapType": "parameter",
+        "entities": [
+          "maxRecallsPerTurn"
+        ],
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+          "build": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？ maxRecallsPerTurn 参数 配置 值",
+          "structured": "maxRecallsPerTurn parameter",
+          "entity": "maxRecallsPerTurn"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 9,
+            "cos": 0.4620840329253692
+          },
+          "build": {
+            "rank": 9,
+            "cos": 0.4832590043427378
+          },
+          "structured": {
+            "rank": 3,
+            "cos": 0.4929792992171923
+          },
+          "entity": {
+            "rank": 2,
+            "cos": 0.5040784380429857
+          }
+        }
+      },
+      {
+        "id": "V2-P026",
+        "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+        "gapType": "parameter",
+        "entities": [
+          "maxTokensPerRecall"
+        ],
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+          "build": "单次 recall 最多分配多少 token（maxTokensPerRecall）？ maxTokensPerRecall 参数 配置 值",
+          "structured": "maxTokensPerRecall parameter",
+          "entity": "maxTokensPerRecall"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 7,
+            "cos": 0.5110422167098931
+          },
+          "build": {
+            "rank": 7,
+            "cos": 0.5336970720883452
+          },
+          "structured": {
+            "rank": 7,
+            "cos": 0.4866735092920704
+          },
+          "entity": {
+            "rank": 7,
+            "cos": 0.4750209943911639
+          }
+        }
+      },
+      {
+        "id": "V2-P027",
+        "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+        "gapType": "parameter",
+        "entities": [
+          "maxTokensPerTurn"
+        ],
+        "expectedFacts": [
+          "F5509240b09"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+          "build": "单个 turn 最多分配多少 token（maxTokensPerTurn）？ maxTokensPerTurn 参数 配置 值",
+          "structured": "maxTokensPerTurn parameter",
+          "entity": "maxTokensPerTurn"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 14,
+            "cos": 0.3896915157804364
+          },
+          "build": {
+            "rank": 14,
+            "cos": 0.4180370648515714
+          },
+          "structured": {
+            "rank": 12,
+            "cos": 0.38749755118018386
+          },
+          "entity": {
+            "rank": 13,
+            "cos": 0.39405718761270503
+          }
+        }
+      },
+      {
+        "id": "V2-P028",
+        "question": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+        "gapType": "parameter",
+        "entities": [
+          "captureTimeoutMs"
+        ],
+        "expectedFacts": [
+          "F8bf8b47c85"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "variants": {
+          "raw": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+          "build": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？ captureTimeoutMs 参数 配置 值",
+          "structured": "captureTimeoutMs parameter",
+          "entity": "captureTimeoutMs"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 8,
+            "cos": 0.5014109388801373
+          },
+          "build": {
+            "rank": 5,
+            "cos": 0.5100717293314503
+          },
+          "structured": {
+            "rank": 8,
+            "cos": 0.41476910432591657
+          },
+          "entity": {
+            "rank": 5,
+            "cos": 0.42918573364808765
+          }
+        }
+      },
+      {
+        "id": "V2-P029",
+        "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+        "gapType": "parameter",
+        "entities": [
+          "recallCompressTimeoutMs"
+        ],
+        "expectedFacts": [
+          "F8bf8b47c85"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "variants": {
+          "raw": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+          "build": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？ recallCompressTimeoutMs 参数 配置 值",
+          "structured": "recallCompressTimeoutMs parameter",
+          "entity": "recallCompressTimeoutMs"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 9,
+            "cos": 0.5448550962040214
+          },
+          "build": {
+            "rank": 9,
+            "cos": 0.5539546969361028
+          },
+          "structured": {
+            "rank": 8,
+            "cos": 0.45814331506439887
+          },
+          "entity": {
+            "rank": 7,
+            "cos": 0.4831641781470553
+          }
+        }
+      },
+      {
+        "id": "V2-P030",
+        "question": "单条 capture 最多保留多少字符（captureMaxLength）？",
+        "gapType": "parameter",
+        "entities": [
+          "captureMaxLength"
+        ],
+        "expectedFacts": [
+          "F54971e3e0d"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "variants": {
+          "raw": "单条 capture 最多保留多少字符（captureMaxLength）？",
+          "build": "单条 capture 最多保留多少字符（captureMaxLength）？ captureMaxLength 参数 配置 值",
+          "structured": "captureMaxLength parameter",
+          "entity": "captureMaxLength"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 8,
+            "cos": 0.45754932914263374
+          },
+          "build": {
+            "rank": 3,
+            "cos": 0.4852211246888343
+          },
+          "structured": {
+            "rank": 4,
+            "cos": 0.4248691722880965
+          },
+          "entity": {
+            "rank": 5,
+            "cos": 0.40304094892980347
+          }
+        }
+      },
+      {
+        "id": "V2-P031",
+        "question": "工具输出最多保留多少字符（captureToolMaxChars）？",
+        "gapType": "parameter",
+        "entities": [
+          "captureToolMaxChars"
+        ],
+        "expectedFacts": [
+          "F54971e3e0d"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "variants": {
+          "raw": "工具输出最多保留多少字符（captureToolMaxChars）？",
+          "build": "工具输出最多保留多少字符（captureToolMaxChars）？ captureToolMaxChars 参数 配置 值",
+          "structured": "captureToolMaxChars parameter",
+          "entity": "captureToolMaxChars"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 8,
+            "cos": 0.44817770617829045
+          },
+          "build": {
+            "rank": 4,
+            "cos": 0.46253396828848364
+          },
+          "structured": {
+            "rank": 4,
+            "cos": 0.4011375120847782
+          },
+          "entity": {
+            "rank": 6,
+            "cos": 0.39187718183107184
+          }
+        }
+      },
+      {
+        "id": "V2-P032",
+        "question": "recall 最多使用多少 token（recallMaxTokens）？",
+        "gapType": "parameter",
+        "entities": [
+          "recallMaxTokens"
+        ],
+        "expectedFacts": [
+          "F54971e3e0d"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "variants": {
+          "raw": "recall 最多使用多少 token（recallMaxTokens）？",
+          "build": "recall 最多使用多少 token（recallMaxTokens）？ recallMaxTokens 参数 配置 值",
+          "structured": "recallMaxTokens parameter",
+          "entity": "recallMaxTokens"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 8,
+            "cos": 0.5167764138387113
+          },
+          "build": {
+            "rank": 6,
+            "cos": 0.5535891491029598
+          },
+          "structured": {
+            "rank": 9,
+            "cos": 0.46957214934511193
+          },
+          "entity": {
+            "rank": 11,
+            "cos": 0.4587120312948805
+          }
+        }
+      },
+      {
+        "id": "V2-P033",
+        "question": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+        "gapType": "parameter",
+        "entities": [
+          "timeoutMs"
+        ],
+        "expectedFacts": [
+          "F3e8b92eae4"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "variants": {
+          "raw": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+          "build": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？ timeoutMs 参数 配置 值",
+          "structured": "timeoutMs parameter",
+          "entity": "timeoutMs"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 2,
+            "cos": 0.6058901212366236
+          },
+          "build": {
+            "rank": 2,
+            "cos": 0.6063928797457362
+          },
+          "structured": {
+            "rank": 11,
+            "cos": 0.4190000764751299
+          },
+          "entity": {
+            "rank": 13,
+            "cos": 0.4365189234061331
+          }
+        }
+      },
+      {
+        "id": "V2-P034",
+        "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+        "gapType": "parameter",
+        "entities": [
+          "recallTimeoutMs"
+        ],
+        "expectedFacts": [
+          "F3e8b92eae4"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "variants": {
+          "raw": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+          "build": "recall 超时，recallTimeoutMs 应设为多少毫秒？ recallTimeoutMs 参数 配置 值",
+          "structured": "recallTimeoutMs parameter",
+          "entity": "recallTimeoutMs"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 9,
+            "cos": 0.5517170538485484
+          },
+          "build": {
+            "rank": 5,
+            "cos": 0.572120051616843
+          },
+          "structured": {
+            "rank": 9,
+            "cos": 0.47287988422989635
+          },
+          "entity": {
+            "rank": 11,
+            "cos": 0.48651949711000075
+          }
+        }
+      },
+      {
+        "id": "V2-P035",
+        "question": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+        "gapType": "parameter",
+        "entities": [
+          "max_concurrent"
+        ],
+        "expectedFacts": [
+          "Faf71fab7a3"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "variants": {
+          "raw": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+          "build": "Ollama 最多同时处理多少个请求（max_concurrent）？ max_concurrent 参数 配置 值",
+          "structured": "max_concurrent parameter",
+          "entity": "max_concurrent"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 1,
+            "cos": 0.5842061697186548
+          },
+          "build": {
+            "rank": 1,
+            "cos": 0.5923950776464112
+          },
+          "structured": {
+            "rank": 7,
+            "cos": 0.428863451368099
+          },
+          "entity": {
+            "rank": 3,
+            "cos": 0.46955494636729866
+          }
+        }
+      },
+      {
+        "id": "V2-P036",
+        "question": "Ollama 请求超时，timeout 应设为多少秒？",
+        "gapType": "parameter",
+        "entities": [
+          "timeout"
+        ],
+        "expectedFacts": [
+          "Faf71fab7a3"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "variants": {
+          "raw": "Ollama 请求超时，timeout 应设为多少秒？",
+          "build": "Ollama 请求超时，timeout 应设为多少秒？ timeout 参数 配置 值",
+          "structured": "timeout parameter",
+          "entity": "timeout"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 1,
+            "cos": 0.6138971132606721
+          },
+          "build": {
+            "rank": 1,
+            "cos": 0.6279449821047577
+          },
+          "structured": {
+            "rank": 5,
+            "cos": 0.4725540288478593
+          },
+          "entity": {
+            "rank": 1,
+            "cos": 0.5388884175009339
+          }
+        }
+      },
+      {
+        "id": "V2-P037",
+        "question": "自动提交前 pending_token_threshold 应设为多少？",
+        "gapType": "parameter",
+        "entities": [
+          "pending_token_threshold"
+        ],
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "variants": {
+          "raw": "自动提交前 pending_token_threshold 应设为多少？",
+          "build": "自动提交前 pending_token_threshold 应设为多少？ pending_token_threshold 参数 配置 值",
+          "structured": "pending_token_threshold parameter",
+          "entity": "pending_token_threshold"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 8,
+            "cos": 0.5255864343457755
+          },
+          "build": {
+            "rank": 10,
+            "cos": 0.5210698966651971
+          },
+          "structured": {
+            "rank": 7,
+            "cos": 0.4902862955640514
+          },
+          "entity": {
+            "rank": 9,
+            "cos": 0.49171971152450283
+          }
+        }
+      },
+      {
+        "id": "V2-P038",
+        "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+        "gapType": "parameter",
+        "entities": [
+          "message_count_threshold"
+        ],
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "variants": {
+          "raw": "自动提交前 message_count_threshold 应设为多少条消息？",
+          "build": "自动提交前 message_count_threshold 应设为多少条消息？ message_count_threshold 参数 配置 值",
+          "structured": "message_count_threshold parameter",
+          "entity": "message_count_threshold"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 10,
+            "cos": 0.49110755231028086
+          },
+          "build": {
+            "rank": 11,
+            "cos": 0.48082931594510364
+          },
+          "structured": {
+            "rank": 6,
+            "cos": 0.4570886968470948
+          },
+          "entity": {
+            "rank": 11,
+            "cos": 0.4543952155312049
+          }
+        }
+      },
+      {
+        "id": "V2-P039",
+        "question": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+        "gapType": "parameter",
+        "entities": [
+          "idle_timeout_seconds"
+        ],
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "variants": {
+          "raw": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+          "build": "会话空闲多久后触发自动提交（idle_timeout_seconds）？ idle_timeout_seconds 参数 配置 值",
+          "structured": "idle_timeout_seconds parameter",
+          "entity": "idle_timeout_seconds"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 8,
+            "cos": 0.5242774630077583
+          },
+          "build": {
+            "rank": 8,
+            "cos": 0.5388231875498793
+          },
+          "structured": {
+            "rank": 1,
+            "cos": 0.4866158915815934
+          },
+          "entity": {
+            "rank": 5,
+            "cos": 0.48892304451120794
+          }
+        }
+      },
+      {
+        "id": "V2-P040",
+        "question": "自动提交后 keep_recent_count 保留多少条消息？",
+        "gapType": "parameter",
+        "entities": [
+          "keep_recent_count"
+        ],
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "variants": {
+          "raw": "自动提交后 keep_recent_count 保留多少条消息？",
+          "build": "自动提交后 keep_recent_count 保留多少条消息？ keep_recent_count 参数 配置 值",
+          "structured": "keep_recent_count parameter",
+          "entity": "keep_recent_count"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 9,
+            "cos": 0.49838162409703685
+          },
+          "build": {
+            "rank": 8,
+            "cos": 0.5195429233279983
+          },
+          "structured": {
+            "rank": 2,
+            "cos": 0.4751796370744442
+          },
+          "entity": {
+            "rank": 5,
+            "cos": 0.47261153867361066
+          }
+        }
+      },
+      {
+        "id": "V2-P041",
+        "question": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+        "gapType": "parameter",
+        "entities": [
+          "min_commit_interval_seconds"
+        ],
+        "expectedFacts": [
+          "F2c7ecf76dd"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "variants": {
+          "raw": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+          "build": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？ min_commit_interval_seconds 参数 配置 值",
+          "structured": "min_commit_interval_seconds parameter",
+          "entity": "min_commit_interval_seconds"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 8,
+            "cos": 0.48491191048372007
+          },
+          "build": {
+            "rank": 8,
+            "cos": 0.48314711375444497
+          },
+          "structured": {
+            "rank": 2,
+            "cos": 0.4540729457415604
+          },
+          "entity": {
+            "rank": 7,
+            "cos": 0.46155324375768214
+          }
+        }
+      },
+      {
+        "id": "V2-P042",
+        "question": "commitTokenThreshold 应设为多少 token？",
+        "gapType": "parameter",
+        "entities": [
+          "commitTokenThreshold"
+        ],
+        "expectedFacts": [
+          "F8bdf5badf8"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "variants": {
+          "raw": "commitTokenThreshold 应设为多少 token？",
+          "build": "commitTokenThreshold 应设为多少 token？ commitTokenThreshold 参数 配置 值",
+          "structured": "commitTokenThreshold parameter",
+          "entity": "commitTokenThreshold"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 11,
+            "cos": 0.4507244148312548
+          },
+          "build": {
+            "rank": 9,
+            "cos": 0.4928642471226745
+          },
+          "structured": {
+            "rank": 14,
+            "cos": 0.3889319399247685
+          },
+          "entity": {
+            "rank": 14,
+            "cos": 0.3856610079060472
+          }
+        }
+      },
+      {
+        "id": "V2-P043",
+        "question": "embedding 输入最多保留多少 token（max_input_tokens）？",
+        "gapType": "parameter",
+        "entities": [
+          "max_input_tokens"
+        ],
+        "expectedFacts": [
+          "F422bee4f72"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+        ],
+        "variants": {
+          "raw": "embedding 输入最多保留多少 token（max_input_tokens）？",
+          "build": "embedding 输入最多保留多少 token（max_input_tokens）？ max_input_tokens 参数 配置 值",
+          "structured": "max_input_tokens parameter",
+          "entity": "max_input_tokens"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 3,
+            "cos": 0.5293049895169558
+          },
+          "build": {
+            "rank": 2,
+            "cos": 0.5297065663598047
+          },
+          "structured": {
+            "rank": 3,
+            "cos": 0.47282212621800257
+          },
+          "entity": {
+            "rank": 3,
+            "cos": 0.5184314673579409
+          }
+        }
+      },
+      {
+        "id": "V2-P044",
+        "question": "profileTokenBudget 应给多少 token？",
+        "gapType": "parameter",
+        "entities": [
+          "profileTokenBudget"
+        ],
+        "expectedFacts": [
+          "F457d041cbd"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        ],
+        "variants": {
+          "raw": "profileTokenBudget 应给多少 token？",
+          "build": "profileTokenBudget 应给多少 token？ profileTokenBudget 参数 配置 值",
+          "structured": "profileTokenBudget parameter",
+          "entity": "profileTokenBudget"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 6,
+            "cos": 0.4752406945021906
+          },
+          "build": {
+            "rank": 3,
+            "cos": 0.5033186631107168
+          },
+          "structured": {
+            "rank": 9,
+            "cos": 0.4387536874296611
+          },
+          "entity": {
+            "rank": 13,
+            "cos": 0.4395455430034051
+          }
+        }
+      },
+      {
+        "id": "V2-P045",
+        "question": "相关性阈值最终定成了多少？",
+        "gapType": "parameter",
+        "entities": [
+          "相关性阈值"
+        ],
+        "expectedFacts": [
+          "F0293207646"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "相关性阈值最终定成了多少？",
+          "build": "相关性阈值最终定成了多少？ 相关性阈值 参数 配置 值",
+          "structured": "相关性阈值 parameter",
+          "entity": "相关性阈值"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 6,
+            "cos": 0.46085214627428805
+          },
+          "build": {
+            "rank": 7,
+            "cos": 0.48828834546167615
+          },
+          "structured": {
+            "rank": 6,
+            "cos": 0.4609255837711165
+          },
+          "entity": {
+            "rank": 5,
+            "cos": 0.4847502290112409
+          }
+        }
+      },
+      {
+        "id": "V2-P046",
+        "question": "长文档 embedding 的 max_input_tokens 应降到多少？",
+        "gapType": "parameter",
+        "entities": [
+          "max_input_tokens"
+        ],
+        "expectedFacts": [
+          "Fe73434b8b8"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md"
+        ],
+        "variants": {
+          "raw": "长文档 embedding 的 max_input_tokens 应降到多少？",
+          "build": "长文档 embedding 的 max_input_tokens 应降到多少？ max_input_tokens 参数 配置 值",
+          "structured": "max_input_tokens parameter",
+          "entity": "max_input_tokens"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 1,
+            "cos": 0.5218151292932078
+          },
+          "build": {
+            "rank": 1,
+            "cos": 0.5512808030392901
+          },
+          "structured": {
+            "rank": 2,
+            "cos": 0.48371700528268585
+          },
+          "entity": {
+            "rank": 2,
+            "cos": 0.5227997133721476
+          }
+        }
+      },
+      {
+        "id": "V2-P047",
+        "question": "embedding 的 max_concurrent 应设为多少？",
+        "gapType": "parameter",
+        "entities": [
+          "max_concurrent"
+        ],
+        "expectedFacts": [
+          "Ff985a79734"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md"
+        ],
+        "variants": {
+          "raw": "embedding 的 max_concurrent 应设为多少？",
+          "build": "embedding 的 max_concurrent 应设为多少？ max_concurrent 参数 配置 值",
+          "structured": "max_concurrent parameter",
+          "entity": "max_concurrent"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 2,
+            "cos": 0.5226054244562123
+          },
+          "build": {
+            "rank": 2,
+            "cos": 0.5438622992409726
+          },
+          "structured": {
+            "rank": 4,
+            "cos": 0.4380156316510823
+          },
+          "entity": {
+            "rank": 5,
+            "cos": 0.4677362098139022
+          }
+        }
+      },
+      {
+        "id": "V2-P048",
+        "question": "schema 生成最多迭代多少次（max_iterations）？",
+        "gapType": "parameter",
+        "entities": [
+          "max_iterations"
+        ],
+        "expectedFacts": [
+          "Fa38845860c"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md"
+        ],
+        "variants": {
+          "raw": "schema 生成最多迭代多少次（max_iterations）？",
+          "build": "schema 生成最多迭代多少次（max_iterations）？ max_iterations 参数 配置 值",
+          "structured": "max_iterations parameter",
+          "entity": "max_iterations"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 2,
+            "cos": 0.5305336805832197
+          },
+          "build": {
+            "rank": 1,
+            "cos": 0.5448963695871154
+          },
+          "structured": {
+            "rank": 4,
+            "cos": 0.4586362106793631
+          },
+          "entity": {
+            "rank": 2,
+            "cos": 0.4802339757171613
+          }
+        }
+      },
+      {
+        "id": "V2-P049",
+        "question": "KB 文件枚举的 node_limit 应设为多少？",
+        "gapType": "parameter",
+        "entities": [
+          "node_limit"
+        ],
+        "expectedFacts": [
+          "Fcae1c73ada"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+        ],
+        "variants": {
+          "raw": "KB 文件枚举的 node_limit 应设为多少？",
+          "build": "KB 文件枚举的 node_limit 应设为多少？ node_limit 参数 配置 值",
+          "structured": "node_limit parameter",
+          "entity": "node_limit"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 1,
+            "cos": 0.5222353356848601
+          },
+          "build": {
+            "rank": 1,
+            "cos": 0.5483868920991132
+          },
+          "structured": {
+            "rank": 6,
+            "cos": 0.4461562053738147
+          },
+          "entity": {
+            "rank": 3,
+            "cos": 0.49015937196519643
+          }
+        }
+      },
+      {
+        "id": "V2-P050",
+        "question": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+        "gapType": "parameter",
+        "entities": [
+          "timeout_secs"
+        ],
+        "expectedFacts": [
+          "F229d0ca2b0"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+        ],
+        "variants": {
+          "raw": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+          "build": "pathlock 获取租约时 timeout_secs 默认取多少秒？ timeout_secs 参数 配置 值",
+          "structured": "timeout_secs parameter",
+          "entity": "timeout_secs"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 2,
+            "cos": 0.4931132109078291
+          },
+          "build": {
+            "rank": 5,
+            "cos": 0.49102075510171567
+          },
+          "structured": {
+            "rank": 7,
+            "cos": 0.4290131382914091
+          },
+          "entity": {
+            "rank": 3,
+            "cos": 0.4882578389159164
+          }
+        }
+      },
+      {
+        "id": "V2-P051",
+        "question": "@openviking/dsh-memory-plugin 的版本是什么？",
+        "gapType": "version",
+        "entities": [
+          "@openviking/dsh-memory-plugin"
+        ],
+        "expectedFacts": [
+          "F4dc64ba115"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "@openviking/dsh-memory-plugin 的版本是什么？",
+          "build": "@openviking/dsh-memory-plugin 的版本是什么？ @openviking/dsh-memory-plugin 版本 固件 兼容",
+          "structured": "@openviking/dsh-memory-plugin version",
+          "entity": "@openviking/dsh-memory-plugin"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 3,
+            "cos": 0.6287415517011461
+          },
+          "build": {
+            "rank": 4,
+            "cos": 0.584950344270681
+          },
+          "structured": {
+            "rank": 2,
+            "cos": 0.6087793323452545
+          },
+          "entity": {
+            "rank": 2,
+            "cos": 0.6138350617577538
+          }
+        }
+      },
+      {
+        "id": "V2-P052",
+        "question": "fail-open 是什么？",
+        "gapType": "definition",
+        "entities": [
+          "fail-open"
+        ],
+        "expectedFacts": [
+          "F4100beeec2"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "fail-open 是什么？",
+          "build": "fail-open 是什么？ fail-open 定义 含义 是什么",
+          "structured": "fail-open definition",
+          "entity": "fail-open"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 16,
+            "cos": 0.40594741960286834
+          },
+          "build": {
+            "rank": 16,
+            "cos": 0.3517887351361913
+          },
+          "structured": {
+            "rank": 16,
+            "cos": 0.3282437352596553
+          },
+          "entity": {
+            "rank": 17,
+            "cos": 0.4046668577915902
+          }
+        }
+      },
+      {
+        "id": "V2-P053",
+        "question": "闭包返回结构应包含哪些字段？",
+        "gapType": "definition",
+        "entities": [
+          "返回结构"
+        ],
+        "expectedFacts": [
+          "F17c8294753"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "闭包返回结构应包含哪些字段？",
+          "build": "闭包返回结构应包含哪些字段？ 返回结构 定义 含义 是什么",
+          "structured": "返回结构 definition",
+          "entity": "返回结构"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 12,
+            "cos": 0.45090898706480415
+          },
+          "build": {
+            "rank": 3,
+            "cos": 0.4438355767480896
+          },
+          "structured": {
+            "rank": 1,
+            "cos": 0.4294659841723516
+          },
+          "entity": {
+            "rank": 4,
+            "cos": 0.4680161298259826
+          }
+        }
+      },
+      {
+        "id": "V2-P054",
+        "question": "在什么条件下事实才进入上下文？",
+        "gapType": "condition",
+        "entities": [
+          "事实"
+        ],
+        "expectedFacts": [
+          "F992f6d26e6"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "在什么条件下事实才进入上下文？",
+          "build": "在什么条件下事实才进入上下文？ 事实 条件 前提 仅当",
+          "structured": "事实 condition",
+          "entity": "事实"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 2,
+            "cos": 0.465090258052417
+          },
+          "build": {
+            "rank": 6,
+            "cos": 0.4176133198102868
+          },
+          "structured": {
+            "rank": 7,
+            "cos": 0.4188645383480153
+          },
+          "entity": {
+            "rank": 3,
+            "cos": 0.4320495770120764
+          }
+        }
+      },
+      {
+        "id": "V2-P055",
+        "question": "在什么条件下事实集合值得注入？",
+        "gapType": "condition",
+        "entities": [
+          "事实集合"
+        ],
+        "expectedFacts": [
+          "F31e3cf0ad0"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "在什么条件下事实集合值得注入？",
+          "build": "在什么条件下事实集合值得注入？ 事实集合 条件 前提 仅当",
+          "structured": "事实集合 condition",
+          "entity": "事实集合"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 1,
+            "cos": 0.5313943454974204
+          },
+          "build": {
+            "rank": 3,
+            "cos": 0.4649717936475533
+          },
+          "structured": {
+            "rank": 8,
+            "cos": 0.3733217307372686
+          },
+          "entity": {
+            "rank": 9,
+            "cos": 0.39278348566218674
+          }
+        }
+      },
+      {
+        "id": "V2-P056",
+        "question": "在什么条件下关闭 Need？",
+        "gapType": "condition",
+        "entities": [
+          "Need"
+        ],
+        "expectedFacts": [
+          "F06f053dd02"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "在什么条件下关闭 Need？",
+          "build": "在什么条件下关闭 Need？ Need 条件 前提 仅当",
+          "structured": "Need condition",
+          "entity": "Need"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 5,
+            "cos": 0.48585267577711705
+          },
+          "build": {
+            "rank": 13,
+            "cos": 0.44425847823515996
+          },
+          "structured": {
+            "rank": 4,
+            "cos": 0.45205021520408817
+          },
+          "entity": {
+            "rank": 1,
+            "cos": 0.48060800200075754
+          }
+        }
+      },
+      {
+        "id": "V2-P057",
+        "question": "MVP 版本划分是否仍然有效？",
+        "gapType": "version",
+        "entities": [
+          "MVP"
+        ],
+        "expectedFacts": [
+          "Fa1e08f1684"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "MVP 版本划分是否仍然有效？",
+          "build": "MVP 版本划分是否仍然有效？ MVP 版本 固件 兼容",
+          "structured": "MVP version",
+          "entity": "MVP"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 14,
+            "cos": 0.3682333593404928
+          },
+          "build": {
+            "rank": 17,
+            "cos": 0.41586685304995236
+          },
+          "structured": {
+            "rank": 13,
+            "cos": 0.3856213487241728
+          },
+          "entity": {
+            "rank": 11,
+            "cos": 0.33628232602791097
+          }
+        }
+      },
+      {
+        "id": "V2-P058",
+        "question": "记忆提取失败的原因是什么？",
+        "gapType": "failure_cause",
+        "entities": [
+          "记忆提取"
+        ],
+        "expectedFacts": [
+          "F611c5a86b2"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md"
+        ],
+        "variants": {
+          "raw": "记忆提取失败的原因是什么？",
+          "build": "记忆提取失败的原因是什么？ 记忆提取 失败 原因 报错",
+          "structured": "记忆提取 failure_cause",
+          "entity": "记忆提取"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 8,
+            "cos": 0.5048556084060337
+          },
+          "build": {
+            "rank": 8,
+            "cos": 0.5046327751674455
+          },
+          "structured": {
+            "rank": 9,
+            "cos": 0.5085796919311708
+          },
+          "entity": {
+            "rank": 10,
+            "cos": 0.49099647787878264
+          }
+        }
+      },
+      {
+        "id": "V2-P059",
+        "question": "只改 topics.yaml 为什么无法阻止重复内容？",
+        "gapType": "failure_cause",
+        "entities": [
+          "topics.yaml"
+        ],
+        "expectedFacts": [
+          "F5f3e62baa5"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+        ],
+        "variants": {
+          "raw": "只改 topics.yaml 为什么无法阻止重复内容？",
+          "build": "只改 topics.yaml 为什么无法阻止重复内容？ topics.yaml 失败 原因 报错",
+          "structured": "topics.yaml failure_cause",
+          "entity": "topics.yaml"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 1,
+            "cos": 0.5621527146442252
+          },
+          "build": {
+            "rank": 1,
+            "cos": 0.5477518441532597
+          },
+          "structured": {
+            "rank": 1,
+            "cos": 0.5117839693214755
+          },
+          "entity": {
+            "rank": 1,
+            "cos": 0.5571739927474221
+          }
+        }
+      },
+      {
+        "id": "V2-P060",
+        "question": "重要反例能否因可信度低被排除？",
+        "gapType": "counterexample",
+        "entities": [
+          "反例"
+        ],
+        "expectedFacts": [
+          "F34807ba0a6"
+        ],
+        "targetUris": [
+          "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+        ],
+        "variants": {
+          "raw": "重要反例能否因可信度低被排除？",
+          "build": "重要反例能否因可信度低被排除？ 反例 反例 未验证 失败",
+          "structured": "反例 counterexample",
+          "entity": "反例"
+        },
+        "ranks": {
+          "raw": {
+            "rank": 9,
+            "cos": 0.4187722832494868
+          },
+          "build": {
+            "rank": 13,
+            "cos": 0.4327688655119643
+          },
+          "structured": {
+            "rank": 12,
+            "cos": 0.40259794781381014
+          },
+          "entity": {
+            "rank": 8,
+            "cos": 0.3907046361002072
+          }
+        }
+      }
+    ]
+  },
+  "facts": {
+    "summary": {
+      "raw": {
+        "n": 41,
+        "found": 41,
+        "mrr": 0.5746,
+        "meanRank": 7.32,
+        "recallAt5": 0.6829,
+        "recallAt64": 1
+      },
+      "build": {
+        "n": 41,
+        "found": 41,
+        "mrr": 0.5677,
+        "meanRank": 5.2,
+        "recallAt5": 0.7805,
+        "recallAt64": 0.9756
+      },
+      "structured": {
+        "n": 41,
+        "found": 41,
+        "mrr": 0.4405,
+        "meanRank": 31.24,
+        "recallAt5": 0.561,
+        "recallAt64": 0.9024
+      },
+      "entity": {
+        "n": 41,
+        "found": 41,
+        "mrr": 0.4183,
+        "meanRank": 28.73,
+        "recallAt5": 0.561,
+        "recallAt64": 0.9024
+      }
+    },
+    "bm25": {
+      "n": 41,
+      "found": 41,
+      "mrr": 0.6527,
+      "meanRank": 4.95,
+      "recallAt5": 0.878,
+      "recallAt64": 0.9756
+    },
+    "hybridRRF": {
+      "n": 41,
+      "found": 41,
+      "mrr": 0.7983,
+      "meanRank": 2.24,
+      "recallAt5": 0.9512,
+      "recallAt64": 1
+    },
+    "rows": [
+      {
+        "id": "REV-005",
+        "expected": "Fa1e08f1684",
+        "expectedIndex": 47,
+        "question": "MVP 对应哪个版本？",
+        "gapType": "version",
+        "variants": {
+          "raw": "MVP 对应哪个版本？",
+          "build": "MVP 对应哪个版本？ MVP 版本 固件 兼容",
+          "structured": "MVP version",
+          "entity": "MVP"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 2,
+          "build": 4,
+          "structured": 4
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P021",
+        "expected": "F5509240b09",
+        "expectedIndex": 9,
+        "question": "调整 recall 候选数量时，topK 应设为多少？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "调整 recall 候选数量时，topK 应设为多少？",
+          "build": "调整 recall 候选数量时，topK 应设为多少？ topK 参数 配置 值",
+          "structured": "topK parameter",
+          "entity": "topK"
+        },
+        "ranks": {
+          "raw": 6,
+          "build": 3,
+          "structured": 2,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P022",
+        "expected": "F5509240b09",
+        "expectedIndex": 9,
+        "question": "评分截断时，scoreThreshold 应设为多少？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "评分截断时，scoreThreshold 应设为多少？",
+          "build": "评分截断时，scoreThreshold 应设为多少？ scoreThreshold 参数 配置 值",
+          "structured": "scoreThreshold parameter",
+          "entity": "scoreThreshold"
+        },
+        "ranks": {
+          "raw": 24,
+          "build": 17,
+          "structured": 30,
+          "entity": 24
+        },
+        "bm25": {
+          "raw": 5,
+          "build": 2,
+          "structured": 2
+        },
+        "hybrid": {
+          "build": 5
+        }
+      },
+      {
+        "id": "V2-P023",
+        "expected": "F5509240b09",
+        "expectedIndex": 9,
+        "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+          "build": "recall 请求超时，timeoutMs 应设为多少毫秒？ timeoutMs 参数 配置 值",
+          "structured": "timeoutMs parameter",
+          "entity": "timeoutMs"
+        },
+        "ranks": {
+          "raw": 8,
+          "build": 4,
+          "structured": 12,
+          "entity": 10
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 2
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P024",
+        "expected": "F5509240b09",
+        "expectedIndex": 9,
+        "question": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+          "build": "recall 连续触发时，cooldownMs 应设为多少毫秒？ cooldownMs 参数 配置 值",
+          "structured": "cooldownMs parameter",
+          "entity": "cooldownMs"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P025",
+        "expected": "F5509240b09",
+        "expectedIndex": 9,
+        "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+          "build": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？ maxRecallsPerTurn 参数 配置 值",
+          "structured": "maxRecallsPerTurn parameter",
+          "entity": "maxRecallsPerTurn"
+        },
+        "ranks": {
+          "raw": 10,
+          "build": 5,
+          "structured": 8,
+          "entity": 7
+        },
+        "bm25": {
+          "raw": 3,
+          "build": 2,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 2
+        }
+      },
+      {
+        "id": "V2-P026",
+        "expected": "F5509240b09",
+        "expectedIndex": 9,
+        "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+          "build": "单次 recall 最多分配多少 token（maxTokensPerRecall）？ maxTokensPerRecall 参数 配置 值",
+          "structured": "maxTokensPerRecall parameter",
+          "entity": "maxTokensPerRecall"
+        },
+        "ranks": {
+          "raw": 10,
+          "build": 5,
+          "structured": 7,
+          "entity": 5
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P027",
+        "expected": "F5509240b09",
+        "expectedIndex": 9,
+        "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+          "build": "单个 turn 最多分配多少 token（maxTokensPerTurn）？ maxTokensPerTurn 参数 配置 值",
+          "structured": "maxTokensPerTurn parameter",
+          "entity": "maxTokensPerTurn"
+        },
+        "ranks": {
+          "raw": 17,
+          "build": 10,
+          "structured": 8,
+          "entity": 8
+        },
+        "bm25": {
+          "raw": 7,
+          "build": 4,
+          "structured": 2
+        },
+        "hybrid": {
+          "build": 2
+        }
+      },
+      {
+        "id": "V2-P028",
+        "expected": "F8bf8b47c85",
+        "expectedIndex": 266,
+        "question": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+          "build": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？ captureTimeoutMs 参数 配置 值",
+          "structured": "captureTimeoutMs parameter",
+          "entity": "captureTimeoutMs"
+        },
+        "ranks": {
+          "raw": 20,
+          "build": 6,
+          "structured": 3,
+          "entity": 6
+        },
+        "bm25": {
+          "raw": 2,
+          "build": 2,
+          "structured": 2
+        },
+        "hybrid": {
+          "build": 3
+        }
+      },
+      {
+        "id": "V2-P029",
+        "expected": "F8bf8b47c85",
+        "expectedIndex": 266,
+        "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+          "build": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？ recallCompressTimeoutMs 参数 配置 值",
+          "structured": "recallCompressTimeoutMs parameter",
+          "entity": "recallCompressTimeoutMs"
+        },
+        "ranks": {
+          "raw": 28,
+          "build": 11,
+          "structured": 10,
+          "entity": 22
+        },
+        "bm25": {
+          "raw": 3,
+          "build": 3,
+          "structured": 2
+        },
+        "hybrid": {
+          "build": 3
+        }
+      },
+      {
+        "id": "V2-P030",
+        "expected": "F54971e3e0d",
+        "expectedIndex": 632,
+        "question": "单条 capture 最多保留多少字符（captureMaxLength）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "单条 capture 最多保留多少字符（captureMaxLength）？",
+          "build": "单条 capture 最多保留多少字符（captureMaxLength）？ captureMaxLength 参数 配置 值",
+          "structured": "captureMaxLength parameter",
+          "entity": "captureMaxLength"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 3,
+          "build": 4,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P031",
+        "expected": "F54971e3e0d",
+        "expectedIndex": 632,
+        "question": "工具输出最多保留多少字符（captureToolMaxChars）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "工具输出最多保留多少字符（captureToolMaxChars）？",
+          "build": "工具输出最多保留多少字符（captureToolMaxChars）？ captureToolMaxChars 参数 配置 值",
+          "structured": "captureToolMaxChars parameter",
+          "entity": "captureToolMaxChars"
+        },
+        "ranks": {
+          "raw": 2,
+          "build": 2,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 8,
+          "build": 9,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 2
+        }
+      },
+      {
+        "id": "V2-P032",
+        "expected": "F54971e3e0d",
+        "expectedIndex": 632,
+        "question": "recall 最多使用多少 token（recallMaxTokens）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "recall 最多使用多少 token（recallMaxTokens）？",
+          "build": "recall 最多使用多少 token（recallMaxTokens）？ recallMaxTokens 参数 配置 值",
+          "structured": "recallMaxTokens parameter",
+          "entity": "recallMaxTokens"
+        },
+        "ranks": {
+          "raw": 5,
+          "build": 8,
+          "structured": 5,
+          "entity": 8
+        },
+        "bm25": {
+          "raw": 3,
+          "build": 3,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P033",
+        "expected": "F3e8b92eae4",
+        "expectedIndex": 628,
+        "question": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+          "build": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？ timeoutMs 参数 配置 值",
+          "structured": "timeoutMs parameter",
+          "entity": "timeoutMs"
+        },
+        "ranks": {
+          "raw": 3,
+          "build": 2,
+          "structured": 2,
+          "entity": 2
+        },
+        "bm25": {
+          "raw": 5,
+          "build": 17,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 4
+        }
+      },
+      {
+        "id": "V2-P034",
+        "expected": "F3e8b92eae4",
+        "expectedIndex": 628,
+        "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+          "build": "recall 超时，recallTimeoutMs 应设为多少毫秒？ recallTimeoutMs 参数 配置 值",
+          "structured": "recallTimeoutMs parameter",
+          "entity": "recallTimeoutMs"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 2,
+          "structured": 6,
+          "entity": 2
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P035",
+        "expected": "Faf71fab7a3",
+        "expectedIndex": 278,
+        "question": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+          "build": "Ollama 最多同时处理多少个请求（max_concurrent）？ max_concurrent 参数 配置 值",
+          "structured": "max_concurrent parameter",
+          "entity": "max_concurrent"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 2,
+          "structured": 343,
+          "entity": 376
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 5
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P036",
+        "expected": "Faf71fab7a3",
+        "expectedIndex": 278,
+        "question": "Ollama 请求超时，timeout 应设为多少秒？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "Ollama 请求超时，timeout 应设为多少秒？",
+          "build": "Ollama 请求超时，timeout 应设为多少秒？ timeout 参数 配置 值",
+          "structured": "timeout parameter",
+          "entity": "timeout"
+        },
+        "ranks": {
+          "raw": 11,
+          "build": 6,
+          "structured": 480,
+          "entity": 306
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 6
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P037",
+        "expected": "F2c7ecf76dd",
+        "expectedIndex": 434,
+        "question": "自动提交前 pending_token_threshold 应设为多少？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "自动提交前 pending_token_threshold 应设为多少？",
+          "build": "自动提交前 pending_token_threshold 应设为多少？ pending_token_threshold 参数 配置 值",
+          "structured": "pending_token_threshold parameter",
+          "entity": "pending_token_threshold"
+        },
+        "ranks": {
+          "raw": 3,
+          "build": 3,
+          "structured": 3,
+          "entity": 4
+        },
+        "bm25": {
+          "raw": 5,
+          "build": 2,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P038",
+        "expected": "F2c7ecf76dd",
+        "expectedIndex": 434,
+        "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "自动提交前 message_count_threshold 应设为多少条消息？",
+          "build": "自动提交前 message_count_threshold 应设为多少条消息？ message_count_threshold 参数 配置 值",
+          "structured": "message_count_threshold parameter",
+          "entity": "message_count_threshold"
+        },
+        "ranks": {
+          "raw": 5,
+          "build": 3,
+          "structured": 6,
+          "entity": 7
+        },
+        "bm25": {
+          "raw": 7,
+          "build": 2,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P039",
+        "expected": "F2c7ecf76dd",
+        "expectedIndex": 434,
+        "question": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+          "build": "会话空闲多久后触发自动提交（idle_timeout_seconds）？ idle_timeout_seconds 参数 配置 值",
+          "structured": "idle_timeout_seconds parameter",
+          "entity": "idle_timeout_seconds"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 2,
+          "entity": 2
+        },
+        "bm25": {
+          "raw": 17,
+          "build": 2,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P040",
+        "expected": "F2c7ecf76dd",
+        "expectedIndex": 434,
+        "question": "自动提交后 keep_recent_count 保留多少条消息？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "自动提交后 keep_recent_count 保留多少条消息？",
+          "build": "自动提交后 keep_recent_count 保留多少条消息？ keep_recent_count 参数 配置 值",
+          "structured": "keep_recent_count parameter",
+          "entity": "keep_recent_count"
+        },
+        "ranks": {
+          "raw": 37,
+          "build": 4,
+          "structured": 43,
+          "entity": 83
+        },
+        "bm25": {
+          "raw": 10,
+          "build": 2,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P041",
+        "expected": "F2c7ecf76dd",
+        "expectedIndex": 434,
+        "question": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+          "build": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？ min_commit_interval_seconds 参数 配置 值",
+          "structured": "min_commit_interval_seconds parameter",
+          "entity": "min_commit_interval_seconds"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 2,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 8,
+          "build": 2,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 2
+        }
+      },
+      {
+        "id": "V2-P042",
+        "expected": "F8bdf5badf8",
+        "expectedIndex": 620,
+        "question": "commitTokenThreshold 应设为多少 token？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "commitTokenThreshold 应设为多少 token？",
+          "build": "commitTokenThreshold 应设为多少 token？ commitTokenThreshold 参数 配置 值",
+          "structured": "commitTokenThreshold parameter",
+          "entity": "commitTokenThreshold"
+        },
+        "ranks": {
+          "raw": 2,
+          "build": 2,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P043",
+        "expected": "F422bee4f72",
+        "expectedIndex": 279,
+        "question": "embedding 输入最多保留多少 token（max_input_tokens）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "embedding 输入最多保留多少 token（max_input_tokens）？",
+          "build": "embedding 输入最多保留多少 token（max_input_tokens）？ max_input_tokens 参数 配置 值",
+          "structured": "max_input_tokens parameter",
+          "entity": "max_input_tokens"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 2,
+          "structured": 7,
+          "entity": 5
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P044",
+        "expected": "F457d041cbd",
+        "expectedIndex": 625,
+        "question": "profileTokenBudget 应给多少 token？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "profileTokenBudget 应给多少 token？",
+          "build": "profileTokenBudget 应给多少 token？ profileTokenBudget 参数 配置 值",
+          "structured": "profileTokenBudget parameter",
+          "entity": "profileTokenBudget"
+        },
+        "ranks": {
+          "raw": 2,
+          "build": 2,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P045",
+        "expected": "F0293207646",
+        "expectedIndex": 179,
+        "question": "相关性阈值最终定成了多少？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "相关性阈值最终定成了多少？",
+          "build": "相关性阈值最终定成了多少？ 相关性阈值 参数 配置 值",
+          "structured": "相关性阈值 parameter",
+          "entity": "相关性阈值"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 2,
+          "build": 2,
+          "structured": 2
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P046",
+        "expected": "Fe73434b8b8",
+        "expectedIndex": 552,
+        "question": "长文档 embedding 的 max_input_tokens 应降到多少？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "长文档 embedding 的 max_input_tokens 应降到多少？",
+          "build": "长文档 embedding 的 max_input_tokens 应降到多少？ max_input_tokens 参数 配置 值",
+          "structured": "max_input_tokens parameter",
+          "entity": "max_input_tokens"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 12,
+          "entity": 9
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 2
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P047",
+        "expected": "Ff985a79734",
+        "expectedIndex": 534,
+        "question": "embedding 的 max_concurrent 应设为多少？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "embedding 的 max_concurrent 应设为多少？",
+          "build": "embedding 的 max_concurrent 应设为多少？ max_concurrent 参数 配置 值",
+          "structured": "max_concurrent parameter",
+          "entity": "max_concurrent"
+        },
+        "ranks": {
+          "raw": 2,
+          "build": 2,
+          "structured": 2,
+          "entity": 2
+        },
+        "bm25": {
+          "raw": 2,
+          "build": 2,
+          "structured": 3
+        },
+        "hybrid": {
+          "build": 2
+        }
+      },
+      {
+        "id": "V2-P048",
+        "expected": "Fa38845860c",
+        "expectedIndex": 594,
+        "question": "schema 生成最多迭代多少次（max_iterations）？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "schema 生成最多迭代多少次（max_iterations）？",
+          "build": "schema 生成最多迭代多少次（max_iterations）？ max_iterations 参数 配置 值",
+          "structured": "max_iterations parameter",
+          "entity": "max_iterations"
+        },
+        "ranks": {
+          "raw": 57,
+          "build": 67,
+          "structured": 131,
+          "entity": 130
+        },
+        "bm25": {
+          "raw": 11,
+          "build": 20,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 16
+        }
+      },
+      {
+        "id": "V2-P049",
+        "expected": "Fcae1c73ada",
+        "expectedIndex": 714,
+        "question": "KB 文件枚举的 node_limit 应设为多少？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "KB 文件枚举的 node_limit 应设为多少？",
+          "build": "KB 文件枚举的 node_limit 应设为多少？ node_limit 参数 配置 值",
+          "structured": "node_limit parameter",
+          "entity": "node_limit"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 3,
+          "entity": 3
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P050",
+        "expected": "F229d0ca2b0",
+        "expectedIndex": 721,
+        "question": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+        "gapType": "parameter",
+        "variants": {
+          "raw": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+          "build": "pathlock 获取租约时 timeout_secs 默认取多少秒？ timeout_secs 参数 配置 值",
+          "structured": "timeout_secs parameter",
+          "entity": "timeout_secs"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 23,
+          "entity": 54
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P051",
+        "expected": "F4dc64ba115",
+        "expectedIndex": 25,
+        "question": "@openviking/dsh-memory-plugin 的版本是什么？",
+        "gapType": "version",
+        "variants": {
+          "raw": "@openviking/dsh-memory-plugin 的版本是什么？",
+          "build": "@openviking/dsh-memory-plugin 的版本是什么？ @openviking/dsh-memory-plugin 版本 固件 兼容",
+          "structured": "@openviking/dsh-memory-plugin version",
+          "entity": "@openviking/dsh-memory-plugin"
+        },
+        "ranks": {
+          "raw": 19,
+          "build": 16,
+          "structured": 21,
+          "entity": 22
+        },
+        "bm25": {
+          "raw": 70,
+          "build": 87,
+          "structured": 34
+        },
+        "hybrid": {
+          "build": 19
+        }
+      },
+      {
+        "id": "V2-P052",
+        "expected": "F4100beeec2",
+        "expectedIndex": 133,
+        "question": "fail-open 是什么？",
+        "gapType": "definition",
+        "variants": {
+          "raw": "fail-open 是什么？",
+          "build": "fail-open 是什么？ fail-open 定义 含义 是什么",
+          "structured": "fail-open definition",
+          "entity": "fail-open"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 2,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P053",
+        "expected": "F17c8294753",
+        "expectedIndex": 141,
+        "question": "闭包返回结构应包含哪些字段？",
+        "gapType": "definition",
+        "variants": {
+          "raw": "闭包返回结构应包含哪些字段？",
+          "build": "闭包返回结构应包含哪些字段？ 返回结构 定义 含义 是什么",
+          "structured": "返回结构 definition",
+          "entity": "返回结构"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P054",
+        "expected": "F992f6d26e6",
+        "expectedIndex": 57,
+        "question": "在什么条件下事实才进入上下文？",
+        "gapType": "condition",
+        "variants": {
+          "raw": "在什么条件下事实才进入上下文？",
+          "build": "在什么条件下事实才进入上下文？ 事实 条件 前提 仅当",
+          "structured": "事实 condition",
+          "entity": "事实"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 75,
+          "entity": 35
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 65
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P055",
+        "expected": "F31e3cf0ad0",
+        "expectedIndex": 107,
+        "question": "在什么条件下事实集合值得注入？",
+        "gapType": "condition",
+        "variants": {
+          "raw": "在什么条件下事实集合值得注入？",
+          "build": "在什么条件下事实集合值得注入？ 事实集合 条件 前提 仅当",
+          "structured": "事实集合 condition",
+          "entity": "事实集合"
+        },
+        "ranks": {
+          "raw": 8,
+          "build": 11,
+          "structured": 19,
+          "entity": 14
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 3
+        },
+        "hybrid": {
+          "build": 2
+        }
+      },
+      {
+        "id": "V2-P056",
+        "expected": "F06f053dd02",
+        "expectedIndex": 145,
+        "question": "在什么条件下关闭 Need？",
+        "gapType": "condition",
+        "variants": {
+          "raw": "在什么条件下关闭 Need？",
+          "build": "在什么条件下关闭 Need？ Need 条件 前提 仅当",
+          "structured": "Need condition",
+          "entity": "Need"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 2,
+          "entity": 9
+        },
+        "bm25": {
+          "raw": 2,
+          "build": 2,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P057",
+        "expected": "Fa1e08f1684",
+        "expectedIndex": 47,
+        "question": "MVP 版本划分是否仍然有效？",
+        "gapType": "version",
+        "variants": {
+          "raw": "MVP 版本划分是否仍然有效？",
+          "build": "MVP 版本划分是否仍然有效？ MVP 版本 固件 兼容",
+          "structured": "MVP version",
+          "entity": "MVP"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1,
+          "entity": 1
+        },
+        "bm25": {
+          "raw": 6,
+          "build": 9,
+          "structured": 4
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P058",
+        "expected": "F611c5a86b2",
+        "expectedIndex": 563,
+        "question": "记忆提取失败的原因是什么？",
+        "gapType": "failure_cause",
+        "variants": {
+          "raw": "记忆提取失败的原因是什么？",
+          "build": "记忆提取失败的原因是什么？ 记忆提取 失败 原因 报错",
+          "structured": "记忆提取 failure_cause",
+          "entity": "记忆提取"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1,
+          "entity": 3
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 1
+        }
+      },
+      {
+        "id": "V2-P059",
+        "expected": "F5f3e62baa5",
+        "expectedIndex": 469,
+        "question": "只改 topics.yaml 为什么无法阻止重复内容？",
+        "gapType": "failure_cause",
+        "variants": {
+          "raw": "只改 topics.yaml 为什么无法阻止重复内容？",
+          "build": "只改 topics.yaml 为什么无法阻止重复内容？ topics.yaml 失败 原因 报错",
+          "structured": "topics.yaml failure_cause",
+          "entity": "topics.yaml"
+        },
+        "ranks": {
+          "raw": 2,
+          "build": 1,
+          "structured": 2,
+          "entity": 5
+        },
+        "bm25": {
+          "raw": 2,
+          "build": 2,
+          "structured": 1
+        },
+        "hybrid": {
+          "build": 2
+        }
+      },
+      {
+        "id": "V2-P060",
+        "expected": "F34807ba0a6",
+        "expectedIndex": 19,
+        "question": "重要反例能否因可信度低被排除？",
+        "gapType": "counterexample",
+        "variants": {
+          "raw": "重要反例能否因可信度低被排除？",
+          "build": "重要反例能否因可信度低被排除？ 反例 反例 未验证 失败",
+          "structured": "反例 counterexample",
+          "entity": "反例"
+        },
+        "ranks": {
+          "raw": 1,
+          "build": 1,
+          "structured": 2,
+          "entity": 3
+        },
+        "bm25": {
+          "raw": 1,
+          "build": 1,
+          "structured": 3
+        },
+        "hybrid": {
+          "build": 1
+        }
+      }
+    ]
+  },
+  "validation": {
+    "findVsDenseRanking": [
+      {
+        "id": "REV-005",
+        "buildTopicRank": 15,
+        "findTargetRank": 15,
+        "findTargetScore": 0.7174643278121948,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P021",
+        "buildTopicRank": 7,
+        "findTargetRank": 7,
+        "findTargetScore": 0.7861890196800232,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P022",
+        "buildTopicRank": 10,
+        "findTargetRank": 10,
+        "findTargetScore": 0.7380964756011963,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P023",
+        "buildTopicRank": 7,
+        "findTargetRank": 7,
+        "findTargetScore": 0.7842939496040344,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P024",
+        "buildTopicRank": 6,
+        "findTargetRank": 4,
+        "findTargetScore": 0.7665579319000244,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P025",
+        "buildTopicRank": 9,
+        "findTargetRank": 9,
+        "findTargetScore": 0.7414228320121765,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P026",
+        "buildTopicRank": 7,
+        "findTargetRank": 7,
+        "findTargetScore": 0.7674404382705688,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P027",
+        "buildTopicRank": 14,
+        "findTargetRank": 14,
+        "findTargetScore": 0.7091571688652039,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P028",
+        "buildTopicRank": 5,
+        "findTargetRank": 5,
+        "findTargetScore": 0.7546442747116089,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P029",
+        "buildTopicRank": 9,
+        "findTargetRank": 9,
+        "findTargetScore": 0.7772884964942932,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P030",
+        "buildTopicRank": 3,
+        "findTargetRank": 3,
+        "findTargetScore": 0.7421302795410156,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P031",
+        "buildTopicRank": 4,
+        "findTargetRank": 3,
+        "findTargetScore": 0.7309714555740356,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P032",
+        "buildTopicRank": 6,
+        "findTargetRank": 6,
+        "findTargetScore": 0.7767853736877441,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P033",
+        "buildTopicRank": 2,
+        "findTargetRank": 2,
+        "findTargetScore": 0.8027404546737671,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P034",
+        "buildTopicRank": 5,
+        "findTargetRank": 7,
+        "findTargetScore": 0.785930871963501,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P035",
+        "buildTopicRank": 1,
+        "findTargetRank": 1,
+        "findTargetScore": 0.7960614562034607,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P036",
+        "buildTopicRank": 1,
+        "findTargetRank": 1,
+        "findTargetScore": 0.8137021064758301,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P037",
+        "buildTopicRank": 10,
+        "findTargetRank": 9,
+        "findTargetScore": 0.7612597346305847,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P038",
+        "buildTopicRank": 11,
+        "findTargetRank": 11,
+        "findTargetScore": 0.7410865426063538,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P039",
+        "buildTopicRank": 8,
+        "findTargetRank": 8,
+        "findTargetScore": 0.7692725658416748,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P040",
+        "buildTopicRank": 8,
+        "findTargetRank": 8,
+        "findTargetScore": 0.7601973414421082,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P041",
+        "buildTopicRank": 8,
+        "findTargetRank": 8,
+        "findTargetScore": 0.7414690256118774,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P042",
+        "buildTopicRank": 9,
+        "findTargetRank": 10,
+        "findTargetScore": 0.7459760904312134,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P043",
+        "buildTopicRank": 2,
+        "findTargetRank": 2,
+        "findTargetScore": 0.764624297618866,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P044",
+        "buildTopicRank": 3,
+        "findTargetRank": 3,
+        "findTargetScore": 0.7515931129455566,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P045",
+        "buildTopicRank": 7,
+        "findTargetRank": 8,
+        "findTargetScore": 0.7437040209770203,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P046",
+        "buildTopicRank": 1,
+        "findTargetRank": 1,
+        "findTargetScore": 0.7761169672012329,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P047",
+        "buildTopicRank": 2,
+        "findTargetRank": 2,
+        "findTargetScore": 0.7717928886413574,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P048",
+        "buildTopicRank": 1,
+        "findTargetRank": 1,
+        "findTargetScore": 0.7722309827804565,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P049",
+        "buildTopicRank": 1,
+        "findTargetRank": 1,
+        "findTargetScore": 0.7739081382751465,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P050",
+        "buildTopicRank": 5,
+        "findTargetRank": 5,
+        "findTargetScore": 0.7451592683792114,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P051",
+        "buildTopicRank": 4,
+        "findTargetRank": 4,
+        "findTargetScore": 0.7917938828468323,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P052",
+        "buildTopicRank": 16,
+        "findTargetRank": 16,
+        "findTargetScore": 0.6759837865829468,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P053",
+        "buildTopicRank": 3,
+        "findTargetRank": 4,
+        "findTargetScore": 0.7218595743179321,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P054",
+        "buildTopicRank": 6,
+        "findTargetRank": 6,
+        "findTargetScore": 0.7087278962135315,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P055",
+        "buildTopicRank": 3,
+        "findTargetRank": 3,
+        "findTargetScore": 0.7325643301010132,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P056",
+        "buildTopicRank": 13,
+        "findTargetRank": 13,
+        "findTargetScore": 0.7223538756370544,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P057",
+        "buildTopicRank": 17,
+        "findTargetRank": 17,
+        "findTargetScore": 0.7072505950927734,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P058",
+        "buildTopicRank": 8,
+        "findTargetRank": 8,
+        "findTargetScore": 0.7520871162414551,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P059",
+        "buildTopicRank": 1,
+        "findTargetRank": 1,
+        "findTargetScore": 0.7746274471282959,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      },
+      {
+        "id": "V2-P060",
+        "buildTopicRank": 13,
+        "findTargetRank": 13,
+        "findTargetScore": 0.7161442041397095,
+        "findOriginScore": null,
+        "rerankFieldsPresent": false
+      }
+    ],
+    "allRanksAgree": false
+  },
+  "selectionMissIds": [
+    "V2-P028",
+    "V2-P033",
+    "V2-P035",
+    "V2-P036",
+    "V2-P046",
+    "V2-P047"
+  ],
+  "topicMisses": [
+    {
+      "id": "REV-005",
+      "gapType": "version",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 15,
+      "rankByVariant": {
+        "raw": 12,
+        "build": 15,
+        "structured": 13,
+        "entity": 11
+      }
+    },
+    {
+      "id": "V2-P021",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 7,
+      "rankByVariant": {
+        "raw": 6,
+        "build": 7,
+        "structured": 13,
+        "entity": 14
+      }
+    },
+    {
+      "id": "V2-P022",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 10,
+      "rankByVariant": {
+        "raw": 9,
+        "build": 10,
+        "structured": 6,
+        "entity": 7
+      }
+    },
+    {
+      "id": "V2-P023",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 7,
+      "rankByVariant": {
+        "raw": 7,
+        "build": 7,
+        "structured": 9,
+        "entity": 11
+      }
+    },
+    {
+      "id": "V2-P024",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 6,
+      "rankByVariant": {
+        "raw": 5,
+        "build": 6,
+        "structured": 13,
+        "entity": 14
+      }
+    },
+    {
+      "id": "V2-P025",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 9,
+      "rankByVariant": {
+        "raw": 9,
+        "build": 9,
+        "structured": 3,
+        "entity": 2
+      }
+    },
+    {
+      "id": "V2-P026",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 7,
+      "rankByVariant": {
+        "raw": 7,
+        "build": 7,
+        "structured": 7,
+        "entity": 7
+      }
+    },
+    {
+      "id": "V2-P027",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 14,
+      "rankByVariant": {
+        "raw": 14,
+        "build": 14,
+        "structured": 12,
+        "entity": 13
+      }
+    },
+    {
+      "id": "V2-P029",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "targetRank": 9,
+      "rankByVariant": {
+        "raw": 9,
+        "build": 9,
+        "structured": 8,
+        "entity": 7
+      }
+    },
+    {
+      "id": "V2-P032",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "targetRank": 6,
+      "rankByVariant": {
+        "raw": 8,
+        "build": 6,
+        "structured": 9,
+        "entity": 11
+      }
+    },
+    {
+      "id": "V2-P037",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "targetRank": 10,
+      "rankByVariant": {
+        "raw": 8,
+        "build": 10,
+        "structured": 7,
+        "entity": 9
+      }
+    },
+    {
+      "id": "V2-P038",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "targetRank": 11,
+      "rankByVariant": {
+        "raw": 10,
+        "build": 11,
+        "structured": 6,
+        "entity": 11
+      }
+    },
+    {
+      "id": "V2-P039",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "targetRank": 8,
+      "rankByVariant": {
+        "raw": 8,
+        "build": 8,
+        "structured": 1,
+        "entity": 5
+      }
+    },
+    {
+      "id": "V2-P040",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "targetRank": 8,
+      "rankByVariant": {
+        "raw": 9,
+        "build": 8,
+        "structured": 2,
+        "entity": 5
+      }
+    },
+    {
+      "id": "V2-P041",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "targetRank": 8,
+      "rankByVariant": {
+        "raw": 8,
+        "build": 8,
+        "structured": 2,
+        "entity": 7
+      }
+    },
+    {
+      "id": "V2-P042",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "targetRank": 9,
+      "rankByVariant": {
+        "raw": 11,
+        "build": 9,
+        "structured": 14,
+        "entity": 14
+      }
+    },
+    {
+      "id": "V2-P045",
+      "gapType": "parameter",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 7,
+      "rankByVariant": {
+        "raw": 6,
+        "build": 7,
+        "structured": 6,
+        "entity": 5
+      }
+    },
+    {
+      "id": "V2-P052",
+      "gapType": "definition",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 16,
+      "rankByVariant": {
+        "raw": 16,
+        "build": 16,
+        "structured": 16,
+        "entity": 17
+      }
+    },
+    {
+      "id": "V2-P054",
+      "gapType": "condition",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 6,
+      "rankByVariant": {
+        "raw": 2,
+        "build": 6,
+        "structured": 7,
+        "entity": 3
+      }
+    },
+    {
+      "id": "V2-P056",
+      "gapType": "condition",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 13,
+      "rankByVariant": {
+        "raw": 5,
+        "build": 13,
+        "structured": 4,
+        "entity": 1
+      }
+    },
+    {
+      "id": "V2-P057",
+      "gapType": "version",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 17,
+      "rankByVariant": {
+        "raw": 14,
+        "build": 17,
+        "structured": 13,
+        "entity": 11
+      }
+    },
+    {
+      "id": "V2-P058",
+      "gapType": "failure_cause",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "targetRank": 8,
+      "rankByVariant": {
+        "raw": 8,
+        "build": 8,
+        "structured": 9,
+        "entity": 10
+      }
+    },
+    {
+      "id": "V2-P060",
+      "gapType": "counterexample",
+      "target": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "targetRank": 13,
+      "rankByVariant": {
+        "raw": 9,
+        "build": 13,
+        "structured": 12,
+        "entity": 8
+      }
+    }
+  ]
+}

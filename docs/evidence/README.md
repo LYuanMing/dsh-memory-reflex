@@ -457,3 +457,16 @@
 - R5 真机验证：同会话 `session-3a934d98-76a9-4cd1-b74b-d274c2085a94` turn 36 step 1–3 有 `run_code` 工具启动和结果，未再产生 R5 的 knowledge/parameter need；对比 `5d442e3` turn 35 step 2–10 的 3 条 R5 need（D-064）。
 - 证据：`docs/evidence/shadow-window-cutover-9572a2f-20261129.json`；D-065。
 - 限制：不同 turn、不同工具内容的观察，不是严格 A/B；0 天不是质量结论，6 次决策仍为本 agent 自己的工具负载。
+
+
+## 42. m13860 检索归因诊断（2026-11-29）
+
+- 目的：暂停新增 Recall 功能，拆分 topic 检索、fact ranking、selection 三层的损失，核对 OpenViking 实际 Embedding/索引文本/评分链，并做粒度、Query、模型、硬门与权重消融。
+- 固定条件：eval/snapshot-v2，41 条正例；OpenViking 0.5.3，17 个 L2 topic，782 条事实；不改生产阈值、Embedding、索引、Active。
+- 核心结果：topic top5 18/41；23 条 topic miss；6 条最终精确 miss；29 条最终遗漏中 23 条（79.3%）在 topic 层。
+- 粒度对照（同模型同查询）：BGE topic recall@5 0.4390 -> fact 0.7805，fact@64 0.9756；qwen3-embedding:0.6b topic 0.5854 但 fact 0.6585；BM25 fact 0.8780；BGE+BM25 RRF 0.9512、@64 1.0。
+- 选择 6 条：逐条核对后 6 条数值全部一致（5 条等价/更直接，1 条证据较弱）；P036 的 900 是期望与被选共同引用的旧值（F059 记录 900 到 300）。精确 fact 指标低估。
+- 额外 false injection V2-P021：目标 topic rank 7，选中 memory-consistency-observability.md 中“S05 的 F010（topK=5）...”元事实；是 topic miss + grounding 元讨论边界。
+- 消融：去 grounding false 0 到 12、expected-fact 0.70 到 0.55；去 relevance 只增加 2 条事实；seedCap=4 精确 11/41 到 16/41、事实 19 到 30、token 1,706 到 2,392；权重/租金/去重不变，因单 need 先按 confidence/句长取 seed。
+- 报告：docs/retrieval-attribution-report.md；证据：eval/results/query-variants.json、retrieval-attribution.json、index-granularity.json、selection-miss-trace.json、embedding-model-comparison.json、embedding-topic-current.json、expected-fact-map.json、arms-selection-ablation-live.json。
+- 限制：v2 标签不是 Gold；6 条核对是 assistant 阅读，不是 human_review；fact/BM25/hybrid 是离线反事实，不是生产能力。

@@ -8,13 +8,14 @@ import { isWithinScope } from "../../core/security/scope.mjs";
 
 const live = process.env.OPENVIKING_LIVE === "1";
 const conf = live ? JSON.parse(fs.readFileSync(process.env.USERPROFILE + "/.openviking/ovcli.conf", "utf8")) : null;
+const baseUrl = live ? (process.env.OPENVIKING_BASE ?? conf.url) : null;
 
 function makeRouter() {
   const config = normalizeConfig({
     mode: "shadow",
     scope: { project: "openviking" },
     retrieval: { route: "find", maxTopics: 2 },
-    openviking: { baseUrl: conf.url, apiKey: conf.api_key, timeoutMs: 8000 }
+    openviking: { baseUrl, apiKey: conf.api_key, timeoutMs: 8000 }
   });
   const client = new OpenVikingClient(config);
   return { config, router: new RetrievalRouter({ config, client }) };

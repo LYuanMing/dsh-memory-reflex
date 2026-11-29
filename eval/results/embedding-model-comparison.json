@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 1,
+  "kind": "embedding-model-vs-granularity",
+  "generatedAt": "2026-11-29T06:38:50.675Z",
+  "topicPrefixChars": 4120,
+  "models": {
+    "bge": "bge-m3-8k",
+    "qwen": "qwen3-embedding:0.6b"
+  },
+  "topic": {
+    "bge": {
+      "n": 41,
+      "mrr": 0.3061,
+      "meanRank": 6.63,
+      "recallAt5": 0.439
+    },
+    "qwen": {
+      "n": 41,
+      "mrr": 0.2899,
+      "meanRank": 5.51,
+      "recallAt5": 0.5854
+    }
+  },
+  "fact": {
+    "bge": {
+      "n": 41,
+      "mrr": 0.5677,
+      "meanRank": 5.2,
+      "recallAt5": 0.7805,
+      "recallAt64": 0.9756
+    },
+    "qwen": {
+      "n": 41,
+      "mrr": 0.535,
+      "meanRank": 17.17,
+      "recallAt5": 0.6585,
+      "recallAt64": 0.9512
+    }
+  },
+  "rows": [
+    {
+      "id": "REV-005",
+      "question": "MVP 对应哪个版本？",
+      "gapType": "version",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 11,
+        "bge": 15
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P021",
+      "question": "调整 recall 候选数量时，topK 应设为多少？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 7,
+        "bge": 7
+      },
+      "factRanks": {
+        "bge": 3,
+        "qwen": 56
+      }
+    },
+    {
+      "id": "V2-P022",
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 7,
+        "bge": 10
+      },
+      "factRanks": {
+        "bge": 17,
+        "qwen": 12
+      }
+    },
+    {
+      "id": "V2-P023",
+      "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 5,
+        "bge": 7
+      },
+      "factRanks": {
+        "bge": 4,
+        "qwen": 159
+      }
+    },
+    {
+      "id": "V2-P024",
+      "question": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 4
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 2
+      }
+    },
+    {
+      "id": "V2-P025",
+      "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 9
+      },
+      "factRanks": {
+        "bge": 5,
+        "qwen": 11
+      }
+    },
+    {
+      "id": "V2-P026",
+      "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 7
+      },
+      "factRanks": {
+        "bge": 5,
+        "qwen": 39
+      }
+    },
+    {
+      "id": "V2-P027",
+      "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 10,
+        "bge": 14
+      },
+      "factRanks": {
+        "bge": 10,
+        "qwen": 38
+      }
+    },
+    {
+      "id": "V2-P028",
+      "question": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 7,
+        "bge": 5
+      },
+      "factRanks": {
+        "bge": 6,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P029",
+      "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 9,
+        "bge": 9
+      },
+      "factRanks": {
+        "bge": 11,
+        "qwen": 2
+      }
+    },
+    {
+      "id": "V2-P030",
+      "question": "单条 capture 最多保留多少字符（captureMaxLength）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 3
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P031",
+      "question": "工具输出最多保留多少字符（captureToolMaxChars）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 3
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P032",
+      "question": "recall 最多使用多少 token（recallMaxTokens）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 10,
+        "bge": 6
+      },
+      "factRanks": {
+        "bge": 8,
+        "qwen": 4
+      }
+    },
+    {
+      "id": "V2-P033",
+      "question": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 2,
+        "bge": 2
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P034",
+      "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 10,
+        "bge": 7
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P035",
+      "question": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 1
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 4
+      }
+    },
+    {
+      "id": "V2-P036",
+      "question": "Ollama 请求超时，timeout 应设为多少秒？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 1
+      },
+      "factRanks": {
+        "bge": 6,
+        "qwen": 2
+      }
+    },
+    {
+      "id": "V2-P037",
+      "question": "自动提交前 pending_token_threshold 应设为多少？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 5,
+        "bge": 9
+      },
+      "factRanks": {
+        "bge": 3,
+        "qwen": 40
+      }
+    },
+    {
+      "id": "V2-P038",
+      "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 4,
+        "bge": 11
+      },
+      "factRanks": {
+        "bge": 3,
+        "qwen": 49
+      }
+    },
+    {
+      "id": "V2-P039",
+      "question": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 5,
+        "bge": 8
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 9
+      }
+    },
+    {
+      "id": "V2-P040",
+      "question": "自动提交后 keep_recent_count 保留多少条消息？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 8
+      },
+      "factRanks": {
+        "bge": 4,
+        "qwen": 41
+      }
+    },
+    {
+      "id": "V2-P041",
+      "question": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 9,
+        "bge": 8
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 18
+      }
+    },
+    {
+      "id": "V2-P042",
+      "question": "commitTokenThreshold 应设为多少 token？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 5,
+        "bge": 10
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P043",
+      "question": "embedding 输入最多保留多少 token（max_input_tokens）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 4,
+        "bge": 2
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P044",
+      "question": "profileTokenBudget 应给多少 token？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 6,
+        "bge": 3
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P045",
+      "question": "相关性阈值最终定成了多少？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 9,
+        "bge": 8
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P046",
+      "question": "长文档 embedding 的 max_input_tokens 应降到多少？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 2,
+        "bge": 1
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 2
+      }
+    },
+    {
+      "id": "V2-P047",
+      "question": "embedding 的 max_concurrent 应设为多少？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 1,
+        "bge": 2
+      },
+      "factRanks": {
+        "bge": 2,
+        "qwen": 2
+      }
+    },
+    {
+      "id": "V2-P048",
+      "question": "schema 生成最多迭代多少次（max_iterations）？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 1,
+        "bge": 1
+      },
+      "factRanks": {
+        "bge": 67,
+        "qwen": 174
+      }
+    },
+    {
+      "id": "V2-P049",
+      "question": "KB 文件枚举的 node_limit 应设为多少？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 1
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P050",
+      "question": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+      "gapType": "parameter",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 1,
+        "bge": 5
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P051",
+      "question": "@openviking/dsh-memory-plugin 的版本是什么？",
+      "gapType": "version",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 4,
+        "bge": 4
+      },
+      "factRanks": {
+        "bge": 16,
+        "qwen": 9
+      }
+    },
+    {
+      "id": "V2-P052",
+      "question": "fail-open 是什么？",
+      "gapType": "definition",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 14,
+        "bge": 16
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P053",
+      "question": "闭包返回结构应包含哪些字段？",
+      "gapType": "definition",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 3,
+        "bge": 4
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P054",
+      "question": "在什么条件下事实才进入上下文？",
+      "gapType": "condition",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 6,
+        "bge": 6
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 6
+      }
+    },
+    {
+      "id": "V2-P055",
+      "question": "在什么条件下事实集合值得注入？",
+      "gapType": "condition",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 2,
+        "bge": 3
+      },
+      "factRanks": {
+        "bge": 11,
+        "qwen": 3
+      }
+    },
+    {
+      "id": "V2-P056",
+      "question": "在什么条件下关闭 Need？",
+      "gapType": "condition",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 7,
+        "bge": 13
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P057",
+      "question": "MVP 版本划分是否仍然有效？",
+      "gapType": "version",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 13,
+        "bge": 17
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    },
+    {
+      "id": "V2-P058",
+      "question": "记忆提取失败的原因是什么？",
+      "gapType": "failure_cause",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 8,
+        "bge": 8
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 3
+      }
+    },
+    {
+      "id": "V2-P059",
+      "question": "只改 topics.yaml 为什么无法阻止重复内容？",
+      "gapType": "failure_cause",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 2,
+        "bge": 1
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 2
+      }
+    },
+    {
+      "id": "V2-P060",
+      "question": "重要反例能否因可信度低被排除？",
+      "gapType": "counterexample",
+      "targetUris": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+      ],
+      "topicRanks": {
+        "bgeStored": null,
+        "qwen": 10,
+        "bge": 13
+      },
+      "factRanks": {
+        "bge": 1,
+        "qwen": 1
+      }
+    }
+  ]
+}

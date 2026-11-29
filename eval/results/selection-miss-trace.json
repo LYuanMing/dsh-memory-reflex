@@ -1,0 +1,1299 @@
+{
+  "schemaVersion": 1,
+  "kind": "selection-miss-trace",
+  "generatedAt": "2026-11-29T06:28:01.557Z",
+  "ids": [
+    "V2-P028",
+    "V2-P033",
+    "V2-P035",
+    "V2-P036",
+    "V2-P046",
+    "V2-P047"
+  ],
+  "rows": [
+    {
+      "id": "V2-P028",
+      "question": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+      "gapType": "parameter",
+      "entities": [
+        "captureTimeoutMs"
+      ],
+      "expectedFacts": [
+        "F8bf8b47c85"
+      ],
+      "selected": [
+        "F41849f5df6"
+      ],
+      "decision": "inject",
+      "topics": [
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md"
+      ],
+      "candidates": 665,
+      "ranked64": 64,
+      "covered": 2,
+      "rejected": 663,
+      "gateOk": true,
+      "selectionAbstained": [],
+      "groups": [
+        {
+          "need": "n-V2-P028",
+          "facts": [
+            "F41849f5df6"
+          ],
+          "score": {
+            "v": 0.893,
+            "b": 0.93,
+            "rent": 0.037000000000000005,
+            "risk": 0,
+            "tokens": 74,
+            "components": {
+              "evidence": 0.8,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          }
+        }
+      ],
+      "expectedRejectedReason": null,
+      "seedCap": 1,
+      "topCovered": [
+        {
+          "rank": 1,
+          "id": "F41849f5df6",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": true,
+          "statement": "配置解析链路 `shared/plugin-config.mjs` 的 `buildPluginConfig` 回读 24 键全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。"
+        },
+        {
+          "rank": 2,
+          "id": "F8bf8b47c85",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "配置解析链路实测（`shared/plugin-config.mjs` 的 `buildPluginConfig`）：24 键回读全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。"
+        }
+      ],
+      "traces": [
+        {
+          "id": "F8bf8b47c85",
+          "nativeId": "F012",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "配置解析链路实测（`shared/plugin-config.mjs` 的 `buildPluginConfig`）：24 键回读全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "conclusion",
+          "rank": 0.945357,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.536,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.5357,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "captureTimeoutMs"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 79,
+          "value": {
+            "v": 0.8654999999999999,
+            "b": 0.9049999999999999,
+            "rent": 0.0395,
+            "risk": 0,
+            "tokens": 79,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": false,
+          "role": "expected",
+          "seedRank": 2
+        },
+        {
+          "id": "F41849f5df6",
+          "nativeId": "F004",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "配置解析链路 `shared/plugin-config.mjs` 的 `buildPluginConfig` 回读 24 键全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+          "tags": [
+            "配置",
+            "用户报告"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "config",
+          "rank": 0.950357,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.536,
+            "decision": 0,
+            "evidence": 0.8,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.5357,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "captureTimeoutMs"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 74,
+          "value": {
+            "v": 0.893,
+            "b": 0.93,
+            "rent": 0.037000000000000005,
+            "risk": 0,
+            "tokens": 74,
+            "components": {
+              "evidence": 0.8,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": true,
+          "role": "selected",
+          "seedRank": 1
+        }
+      ]
+    },
+    {
+      "id": "V2-P033",
+      "question": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+      "gapType": "parameter",
+      "entities": [
+        "timeoutMs"
+      ],
+      "expectedFacts": [
+        "F3e8b92eae4"
+      ],
+      "selected": [
+        "F33e407bf0b",
+        "F6f9b52af48"
+      ],
+      "decision": "inject",
+      "topics": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md",
+        "viking://user/admin/memories/topics/openviking/.overview.md",
+        "viking://user/admin/memories/topics/openviking/dsh-session-consult.md"
+      ],
+      "candidates": 136,
+      "ranked64": 64,
+      "covered": 3,
+      "rejected": 133,
+      "gateOk": true,
+      "selectionAbstained": [],
+      "groups": [
+        {
+          "need": "n-V2-P033",
+          "facts": [
+            "F33e407bf0b",
+            "F6f9b52af48"
+          ],
+          "score": {
+            "v": 0.7949999999999999,
+            "b": 0.9049999999999999,
+            "rent": 0.11,
+            "risk": 0,
+            "tokens": 220,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          }
+        }
+      ],
+      "expectedRejectedReason": null,
+      "seedCap": 1,
+      "topCovered": [
+        {
+          "rank": 1,
+          "id": "F33e407bf0b",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": true,
+          "statement": "重启 DSH 后需再跑 doctor 与捕获/提交观测，确认 8000 阈值与 30000 ms 超时真正落到进程。（部分进展：重启后 timeoutMs=30000 与 skipSubagentSessions 已由间接现象确认；commitTokenThreshold 8000 与 20000 仍无法区分，见 F034）"
+        },
+        {
+          "rank": 2,
+          "id": "F3e8b92eae4",
+          "confidence": 0.8,
+          "method": "grounded:parameter",
+          "selected": false,
+          "statement": "`timeoutMs=30000`：doctor 显示 timeouts 30000ms request（原 10000）；`recallTimeoutMs=120000` 由 doctor 与 plugin-config 派生确认。"
+        },
+        {
+          "rank": 3,
+          "id": "F819bcfdb0d",
+          "confidence": 0.8,
+          "method": "grounded:parameter",
+          "selected": false,
+          "statement": "2026-11-27 18:31:58 DSH 主进程重启（PID 50032）；18:32:11 插件 MCP 代理重启（PID 66344，`DeepSeek Harness.exe …mcp-proxy.mjs`），拿到新 `timeoutMs=30000` 等环境变量；18:32:14 其余插件进程（billion-context、cn-funds、a-share、REA）全部重启。"
+        }
+      ],
+      "traces": [
+        {
+          "id": "F3e8b92eae4",
+          "nativeId": "F016",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "`timeoutMs=30000`：doctor 显示 timeouts 30000ms request（原 10000）；`recallTimeoutMs=120000` 由 doctor 与 plugin-config 派生确认。",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "evidenceLevel": "observation",
+          "rank": 0.555,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 0,
+            "relatedGap": 0,
+            "grounded": 1,
+            "lexical": 0.333,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.3333,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "timeoutMs"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.8,
+            "method": "grounded:parameter"
+          },
+          "tokens": 66,
+          "value": {
+            "v": 0.8519999999999999,
+            "b": 0.8849999999999999,
+            "rent": 0.033,
+            "risk": 0,
+            "tokens": 66,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.8,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": false,
+          "role": "expected",
+          "seedRank": 2
+        },
+        {
+          "id": "F33e407bf0b",
+          "nativeId": "F027",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "重启 DSH 后需再跑 doctor 与捕获/提交观测，确认 8000 阈值与 30000 ms 超时真正落到进程。（部分进展：重启后 timeoutMs=30000 与 skipSubagentSessions 已由间接现象确认；commitTokenThreshold 8000 与 20000 仍无法区分，见 F034）",
+          "tags": [
+            "待解问题"
+          ],
+          "answersGap": [
+            "parameter",
+            "failure_cause"
+          ],
+          "evidenceLevel": "observation",
+          "rank": 0.93375,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.458,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.4583,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "timeoutMs"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 113,
+          "value": {
+            "v": 0.8484999999999999,
+            "b": 0.9049999999999999,
+            "rent": 0.0565,
+            "risk": 0,
+            "tokens": 113,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": true,
+          "role": "selected",
+          "seedRank": 1
+        },
+        {
+          "id": "F6f9b52af48",
+          "nativeId": "F034",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "捕获状态：提交后实时 `messages.jsonl` 清理并重新累积到 26 条，最后一条 18:37:13；`pending_tokens=6406`（< 8000，尚未触发下一次提交；旧默认 20000 也是同样表现，需等下一次检查才能区分阈值是 8000 还是 20000）。",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "observation",
+          "rank": 0.37125,
+          "rankComponents": {
+            "entity": 0,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.042,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true
+          },
+          "relevance": 0.0417,
+          "grounding": {
+            "ok": false,
+            "reason": "entity_mismatch",
+            "entity": "timeoutMs"
+          },
+          "coverage": {
+            "ok": false,
+            "reason": "low_relevance",
+            "method": "low_relevance"
+          },
+          "tokens": 115,
+          "value": {
+            "v": 0.6674999999999999,
+            "b": 0.7249999999999999,
+            "rent": 0.0575,
+            "risk": 0,
+            "tokens": 115,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": true,
+          "role": "selected",
+          "seedRank": null
+        }
+      ]
+    },
+    {
+      "id": "V2-P035",
+      "question": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+      "gapType": "parameter",
+      "entities": [
+        "max_concurrent"
+      ],
+      "expectedFacts": [
+        "Faf71fab7a3"
+      ],
+      "selected": [
+        "Fcf1685def1"
+      ],
+      "decision": "inject",
+      "topics": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md"
+      ],
+      "candidates": 426,
+      "ranked64": 64,
+      "covered": 6,
+      "rejected": 420,
+      "gateOk": true,
+      "selectionAbstained": [],
+      "groups": [
+        {
+          "need": "n-V2-P035",
+          "facts": [
+            "Fcf1685def1"
+          ],
+          "score": {
+            "v": 0.8795,
+            "b": 0.9049999999999999,
+            "rent": 0.025500000000000002,
+            "risk": 0,
+            "tokens": 51,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          }
+        }
+      ],
+      "expectedRejectedReason": null,
+      "seedCap": 1,
+      "topCovered": [
+        {
+          "rank": 1,
+          "id": "Fcf1685def1",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": true,
+          "statement": "max_concurrent：2（用户指定）；max_tokens：16384；timeout/重试：300 / 2。"
+        },
+        {
+          "rank": 2,
+          "id": "Fa25c513d9e",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。"
+        },
+        {
+          "rank": 3,
+          "id": "Ff985a79734",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "semantic 四上限恢复上游默认 30000/60000/50/4000；embedding 仍本地 `bge-m3-8k`（max_concurrent=2）。"
+        },
+        {
+          "rank": 4,
+          "id": "Faf71fab7a3",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。"
+        },
+        {
+          "rank": 5,
+          "id": "Ffda9e48209",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort=none、x-opencode-session=openviking-semantic 全部命中；服务重启旧进程 PID 15884 停掉、新进程 9872（20:48:30），`/ready` 200 五项 ok；端到端 VLM 在 `topics/_keycheck-20261128/` 写探针页触发目录聚合，模型生成真实目录摘要（非回退正文），耗时 12.8 s，`failed_records=0`、`Semantic.error_count=0`；探针目录已删除（`estimated_deleted_count=3`），topics 下恢复 8 个业务目录，tasks running/pending 均为 0。"
+        },
+        {
+          "rank": 6,
+          "id": "F3feeeb9ea8",
+          "confidence": 0.8,
+          "method": "grounded:parameter",
+          "selected": false,
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。"
+        }
+      ],
+      "traces": [
+        {
+          "id": "Faf71fab7a3",
+          "nativeId": "F024",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter",
+            "failure_cause"
+          ],
+          "evidenceLevel": "observation",
+          "rank": 0.956071,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.607,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.6071,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "max_concurrent"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 158,
+          "value": {
+            "v": 0.826,
+            "b": 0.9049999999999999,
+            "rent": 0.079,
+            "risk": 0,
+            "tokens": 158,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": false,
+          "role": "expected",
+          "seedRank": 4
+        },
+        {
+          "id": "Fcf1685def1",
+          "nativeId": "F046",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "max_concurrent：2（用户指定）；max_tokens：16384；timeout/重试：300 / 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "conclusion",
+          "rank": 0.749286,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.429,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.4286,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "max_concurrent"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 51,
+          "value": {
+            "v": 0.8795,
+            "b": 0.9049999999999999,
+            "rent": 0.025500000000000002,
+            "risk": 0,
+            "tokens": 51,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": true,
+          "role": "selected",
+          "seedRank": 1
+        }
+      ]
+    },
+    {
+      "id": "V2-P036",
+      "question": "Ollama 请求超时，timeout 应设为多少秒？",
+      "gapType": "parameter",
+      "entities": [
+        "timeout"
+      ],
+      "expectedFacts": [
+        "Faf71fab7a3"
+      ],
+      "selected": [
+        "Fa25c513d9e"
+      ],
+      "decision": "inject",
+      "topics": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+      ],
+      "candidates": 404,
+      "ranked64": 64,
+      "covered": 2,
+      "rejected": 402,
+      "gateOk": true,
+      "selectionAbstained": [],
+      "groups": [
+        {
+          "need": "n-V2-P036",
+          "facts": [
+            "Fa25c513d9e"
+          ],
+          "score": {
+            "v": 0.8739999999999999,
+            "b": 0.9049999999999999,
+            "rent": 0.031,
+            "risk": 0,
+            "tokens": 62,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          }
+        }
+      ],
+      "expectedRejectedReason": null,
+      "seedCap": 1,
+      "topCovered": [
+        {
+          "rank": 1,
+          "id": "Fa25c513d9e",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": true,
+          "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。"
+        },
+        {
+          "rank": 2,
+          "id": "Faf71fab7a3",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。"
+        }
+      ],
+      "traces": [
+        {
+          "id": "Faf71fab7a3",
+          "nativeId": "F024",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter",
+            "failure_cause"
+          ],
+          "evidenceLevel": "observation",
+          "rank": 0.953636,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.591,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.5909,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "timeout"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 158,
+          "value": {
+            "v": 0.826,
+            "b": 0.9049999999999999,
+            "rent": 0.079,
+            "risk": 0,
+            "tokens": 158,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": false,
+          "role": "expected",
+          "seedRank": 2
+        },
+        {
+          "id": "Fa25c513d9e",
+          "nativeId": "F012",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "observation",
+          "rank": 0.912727,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.318,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.3182,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "timeout"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 62,
+          "value": {
+            "v": 0.8739999999999999,
+            "b": 0.9049999999999999,
+            "rent": 0.031,
+            "risk": 0,
+            "tokens": 62,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": true,
+          "role": "selected",
+          "seedRank": 1
+        }
+      ]
+    },
+    {
+      "id": "V2-P046",
+      "question": "长文档 embedding 的 max_input_tokens 应降到多少？",
+      "gapType": "parameter",
+      "entities": [
+        "max_input_tokens"
+      ],
+      "expectedFacts": [
+        "Fe73434b8b8"
+      ],
+      "selected": [
+        "F422bee4f72"
+      ],
+      "decision": "inject",
+      "topics": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/operations-handbook.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+      ],
+      "candidates": 373,
+      "ranked64": 64,
+      "covered": 2,
+      "rejected": 371,
+      "gateOk": true,
+      "selectionAbstained": [],
+      "groups": [
+        {
+          "need": "n-V2-P046",
+          "facts": [
+            "F422bee4f72"
+          ],
+          "score": {
+            "v": 0.8614999999999999,
+            "b": 0.9049999999999999,
+            "rent": 0.043500000000000004,
+            "risk": 0,
+            "tokens": 87,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          }
+        }
+      ],
+      "expectedRejectedReason": null,
+      "seedCap": 1,
+      "topCovered": [
+        {
+          "rank": 1,
+          "id": "F422bee4f72",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": true,
+          "statement": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报了 413（发生在改配置之前）；现在 `max_input_tokens=4096` 的截断生效。"
+        },
+        {
+          "rank": 2,
+          "id": "Fe73434b8b8",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报 413（发生在改配置之前）。现 `max_input_tokens=4096` 截断已生效，同类长文档不会再撞；若再出现可降到 2048。"
+        }
+      ],
+      "traces": [
+        {
+          "id": "Fe73434b8b8",
+          "nativeId": "F065",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报 413（发生在改配置之前）。现 `max_input_tokens=4096` 截断已生效，同类长文档不会再撞；若再出现可降到 2048。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "conclusion",
+          "rank": 0.95,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.767,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true
+          },
+          "relevance": 0.7667,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "max_input_tokens"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 114,
+          "value": {
+            "v": 0.8479999999999999,
+            "b": 0.9049999999999999,
+            "rent": 0.057,
+            "risk": 0,
+            "tokens": 114,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": false,
+          "role": "expected",
+          "seedRank": 2
+        },
+        {
+          "id": "F422bee4f72",
+          "nativeId": "F025",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报了 413（发生在改配置之前）；现在 `max_input_tokens=4096` 的截断生效。",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "observation",
+          "rank": 0.965,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.667,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.6667,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "max_input_tokens"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 87,
+          "value": {
+            "v": 0.8614999999999999,
+            "b": 0.9049999999999999,
+            "rent": 0.043500000000000004,
+            "risk": 0,
+            "tokens": 87,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": true,
+          "role": "selected",
+          "seedRank": 1
+        }
+      ]
+    },
+    {
+      "id": "V2-P047",
+      "question": "embedding 的 max_concurrent 应设为多少？",
+      "gapType": "parameter",
+      "entities": [
+        "max_concurrent"
+      ],
+      "expectedFacts": [
+        "Ff985a79734"
+      ],
+      "selected": [
+        "Fcf1685def1"
+      ],
+      "decision": "inject",
+      "topics": [
+        "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+        "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+        "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md"
+      ],
+      "candidates": 665,
+      "ranked64": 64,
+      "covered": 6,
+      "rejected": 659,
+      "gateOk": true,
+      "selectionAbstained": [],
+      "groups": [
+        {
+          "need": "n-V2-P047",
+          "facts": [
+            "Fcf1685def1"
+          ],
+          "score": {
+            "v": 0.8795,
+            "b": 0.9049999999999999,
+            "rent": 0.025500000000000002,
+            "risk": 0,
+            "tokens": 51,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          }
+        }
+      ],
+      "expectedRejectedReason": null,
+      "seedCap": 1,
+      "topCovered": [
+        {
+          "rank": 1,
+          "id": "Fcf1685def1",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": true,
+          "statement": "max_concurrent：2（用户指定）；max_tokens：16384；timeout/重试：300 / 2。"
+        },
+        {
+          "rank": 2,
+          "id": "Fa25c513d9e",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。"
+        },
+        {
+          "rank": 3,
+          "id": "Ff985a79734",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "semantic 四上限恢复上游默认 30000/60000/50/4000；embedding 仍本地 `bge-m3-8k`（max_concurrent=2）。"
+        },
+        {
+          "rank": 4,
+          "id": "Faf71fab7a3",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。"
+        },
+        {
+          "rank": 5,
+          "id": "Ffda9e48209",
+          "confidence": 0.9,
+          "method": "declared",
+          "selected": false,
+          "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort=none、x-opencode-session=openviking-semantic 全部命中；服务重启旧进程 PID 15884 停掉、新进程 9872（20:48:30），`/ready` 200 五项 ok；端到端 VLM 在 `topics/_keycheck-20261128/` 写探针页触发目录聚合，模型生成真实目录摘要（非回退正文），耗时 12.8 s，`failed_records=0`、`Semantic.error_count=0`；探针目录已删除（`estimated_deleted_count=3`），topics 下恢复 8 个业务目录，tasks running/pending 均为 0。"
+        },
+        {
+          "rank": 6,
+          "id": "F3feeeb9ea8",
+          "confidence": 0.8,
+          "method": "grounded:parameter",
+          "selected": false,
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。"
+        }
+      ],
+      "traces": [
+        {
+          "id": "Ff985a79734",
+          "nativeId": "F047",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "semantic 四上限恢复上游默认 30000/60000/50/4000；embedding 仍本地 `bge-m3-8k`（max_concurrent=2）。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "conclusion",
+          "rank": 0.976111,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.741,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.7407,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "max_concurrent"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 59,
+          "value": {
+            "v": 0.8755,
+            "b": 0.9049999999999999,
+            "rent": 0.029500000000000002,
+            "risk": 0,
+            "tokens": 59,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": false,
+          "role": "expected",
+          "seedRank": 3
+        },
+        {
+          "id": "Fcf1685def1",
+          "nativeId": "F046",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "max_concurrent：2（用户指定）；max_tokens：16384；timeout/重试：300 / 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter"
+          ],
+          "evidenceLevel": "conclusion",
+          "rank": 0.751667,
+          "rankComponents": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.444,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false
+          },
+          "relevance": 0.4444,
+          "grounding": {
+            "ok": true,
+            "reason": null,
+            "method": "grounded:parameter",
+            "entity": "max_concurrent"
+          },
+          "coverage": {
+            "ok": true,
+            "confidence": 0.9,
+            "method": "declared"
+          },
+          "tokens": 51,
+          "value": {
+            "v": 0.8795,
+            "b": 0.9049999999999999,
+            "rent": 0.025500000000000002,
+            "risk": 0,
+            "tokens": 51,
+            "components": {
+              "evidence": 0.7,
+              "gapCoverage": 0.9,
+              "uniqueness": 1,
+              "blocking": 1,
+              "decisionUtility": null,
+              "decisionFactor": 1
+            }
+          },
+          "selected": true,
+          "role": "selected",
+          "seedRank": 1
+        }
+      ]
+    }
+  ]
+}

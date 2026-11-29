@@ -510,6 +510,20 @@ m12456 要求新实现进入真实 Shadow，并重点看工具结果触发、而
 
 **判定**：14 天从本切点重新计时；当前 0 天、6 次决策、2 个 session，仍包含本 agent 自己的工具调用，不是日常用户负载，也不是注入质量证据。详细记录见 D-065。
 
+## 2.19 m13860 检索归因诊断（2026-11-29）
+
+完整报告：docs/retrieval-attribution-report.md。
+
+- 固定 v2 41 条正例，真实 OpenViking 0.5.3，17 个 topic，782 条事实；不改生产阈值、Embedding、Active。
+- 五层仍是 topic 18/41 -> Fact@64 18/41 -> 最终精确 12/41；29 条最终遗漏中 23 条（79.3%）在 topic 层，6 条在选择层。
+- 23 条 topic miss 中 18 条 rank 6–10，平均 rank 9.83、平均 score 0.7448，距 top5 平均 -0.0105；只有 5 条 rank>10。
+- 同模型同查询，topic -> fact：BGE recall@5 0.4390 -> 0.7805，@64 0.9756；qwen3-embedding:0.6b topic 0.5854 但 fact 0.6585；BM25 fact 0.8780；BGE+BM25 RRF 0.9512、@64 1.0。粒度收益大于换模型。
+- Query：topic raw 0.3659 / build 0.4390 / structured 0.3659 / entity 0.4390；fact raw 0.6829 / build 0.7805 / structured 0.5610 / entity 0.5610。build 在 topic 级等于 entity，附加词无效。
+- 6 条精确选择遗漏逐条核对后数值全部一致：5 条是等价/更直接版本，1 条（P033）证据较弱；P036 的 900 是两者共同引用的旧值（F059 记录后续 900->300）。数值错误 0 条，精确 fact 指标低估。
+- 额外 false injection V2-P021：目标 topic rank 7，选中 memory-consistency 中“S05 的 F010（topK=5）...”元事实；是 topic miss + grounding 元讨论边界，不是 V 公式。
+- 消融：去 grounding false 0->12、expected-fact 0.70->0.55；去 relevance 只增加 2 条事实；seedCap=4 精确 11/41->16/41 但 19->30 条事实、1,706->2,392 token；权重/租金/去重全部不变，原因是单 need 先按 confidence/句长取 seed，V 未参与选 seed。
+- 结论：当前瓶颈是 topic 级表示/4k 截断/长文档竞争，其次是索引与当前正文不一致；不是 Embedding 模型、Query 或 Memory Gain 权重。不得据此调生产阈值或换模型。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。

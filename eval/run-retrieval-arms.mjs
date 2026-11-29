@@ -108,10 +108,29 @@ function armRun(task, arm, candidates) {
     cfg.select.lambdaToken = 0;
     return runSelect(task, clone(candidates), cfg);
   }
+  const overrides = {
+    E_no_grounding: { grounding: false },
+    E_no_relevance: { minRelevance: 0 },
+    E_no_gap_conf: { minGapConfidence: 0 },
+    E_no_dedupe: { redundancyThreshold: 2 },
+    E_seed4_no_dedupe: { seedCap: 4, redundancyThreshold: 2 },
+    E_blocking0: { blockingWeight: 0 },
+    E_evidence0: { evidenceWeight: 0 },
+    E_uniqueness0: { uniquenessWeight: 0 },
+    E_gap0: { gapWeight: 0 },
+    E_weights_half: { blockingWeight: 0.175, evidenceWeight: 0.125, uniquenessWeight: 0.1, gapWeight: 0.1 }
+  };
+  if (overrides[arm]) {
+    const cfg = structuredClone(baseConfig);
+    Object.assign(cfg.select, overrides[arm]);
+    return runSelect(task, clone(candidates), cfg);
+  }
   throw new Error("unknown arm " + arm);
 }
 
-const arms = ["A_none", "B_native_top1", "C_native_top3", "D_indiscriminate", "E_reflex", "F_reflex_no_gap", "G_seed4", "H_no_rent"];
+const baseArms = ["A_none", "B_native_top1", "C_native_top3", "D_indiscriminate", "E_reflex", "F_reflex_no_gap", "G_seed4", "H_no_rent"];
+const ablationArms = ["E_no_grounding", "E_no_relevance", "E_no_gap_conf", "E_no_dedupe", "E_seed4_no_dedupe", "E_blocking0", "E_evidence0", "E_uniqueness0", "E_gap0", "E_weights_half"];
+const arms = process.env.EVAL_ABLATION === "1" ? [...baseArms, ...ablationArms] : baseArms;
 const results = [];
 let retrievalErrors = 0;
 let retrievalTopics = 0;
