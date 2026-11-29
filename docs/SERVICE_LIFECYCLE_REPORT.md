@@ -56,7 +56,7 @@
 ## 6. 限制
 
 1. **没有安装持久化**：没有计划任务、没有 supervisor、没有 Windows Service；重启机器后需要手动启动或由用户授权安装任务。
-2. **没有 single-instance 锁**：并发 CLI 操作可能竞争；只有进程/端口级重复检查。
+2. ~~没有 single-instance 锁~~：2026-11-29 已加 `lib/ov-lock.ps1` 并验证并发互斥与死 PID 回收（§8）；锁只覆盖同一 StateDir，不是内核 mutex。
 3. **Job Object 未验证**：服务现在不是由 DSH 启动的；如果未来从 DSH 子进程启动，Windows Job Object 可能在 DSH 退出时杀掉它们，需实测。
 4. **PID 复用防护不完整**：只匹配名称+命令行，不包含 start_time token；极端情况下同名同参数的新进程仍可能被误认。
 5. **supervisor 未真机运行**：退避、max_restarts、maintenance 只是配置与代码，未验证。
