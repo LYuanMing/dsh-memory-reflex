@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "bbc96a136f42ae12913cf2c9cfdffbde54676936352af430afd36283fb6e2d5b",
-      "bytes": 120748
+      "sha256": "05c654e44ee90650a8ffda7ff4775afa305c29c7333832f496f192d263348f55",
+      "bytes": 123105
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -79,8 +79,8 @@
     },
     "factApiIntegration": {
       "path": "docs/FACT_API_INTEGRATION_REPORT.md",
-      "sha256": "69f97991eaa9d8d2d796dbc81832a5ac23276177750ae8aeb61697d9d794aaac",
-      "bytes": 8919
+      "sha256": "719d39afeda68fcf36d8a5e7751c708484b52a691d25ac80bc7af26c21fbca43",
+      "bytes": 10484
     },
     "unifiedRegistry": {
       "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
@@ -99,13 +99,13 @@
     },
     "memoryEvolution": {
       "path": "docs/MEMORY_EVOLUTION_REPORT.md",
-      "sha256": "67e583cf03f9a4f1e06845486e87b4c41453444c2d3bd6eef9cf438d47b7319a",
-      "bytes": 5426
+      "sha256": "b301458eee15f5b58b377582bdef68aee6c02d93c0718d1ac3bda4fc3af264a1",
+      "bytes": 5845
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "83e20ca48d94379ee100037216fdae5c9d71df9ad7fabe65cd58317ceee5b0f9",
-      "bytes": 9443
+      "sha256": "a3d6eb4779cd7ae01ee13d4eebe97e1068f19f75560c03d967b63c99f70d9c79",
+      "bytes": 9683
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
@@ -179,19 +179,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129ah.txt",
-        "live": "docs/evidence/tests-full-20261129ah.txt",
-        "standard": "docs/evidence/tests-full-20261129ag.txt",
+        "full": "docs/evidence/tests-full-20261129at.txt",
+        "live": "docs/evidence/tests-full-20261129at.txt",
+        "standard": "docs/evidence/tests-full-20261129as.txt",
         "count": {
-          "tests": 316,
-          "pass": 316,
+          "tests": 318,
+          "pass": 318,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 316,
-          "livePass": 316,
+          "liveTests": 318,
+          "livePass": 318,
           "standard": {
-            "tests": 316,
-            "pass": 307,
+            "tests": 318,
+            "pass": 309,
             "skipped": 9
           }
         }
@@ -1880,6 +1880,36 @@
         "limits": "graceful exit 0 only; no forced DSH kill, logoff/reboot, outer-job close, auto-start, or production service restart",
         "evidenceSha256": "85778bd61ef8158639d7ffe1fa34dcaf7bf8b893ebcb4590a40cb9a25d4b552f",
         "evidenceBytes": 4379
+      },
+      "factApiGenerationInvalidation": {
+        "status": "implemented-tested-live-isolated",
+        "client": "core/retrieval/fact-api.mjs",
+        "semantics": "each Fact API fact carries apiGeneration = served registry.generated_at; a changed generation purges prior fact-api facts, candidates and graph nodes before merging the new generation; same generation is idempotent; state snapshot persists the generation",
+        "generations": {
+          "port1940": "2026-11-29T07:52:49.206412Z",
+          "port1941": "2026-11-29T08:49:16.648694Z"
+        },
+        "probe": {
+          "script": "eval/fact-api-generation-probe.mjs",
+          "changed": true,
+          "previousGeneration": "2026-11-29T07:52:49.206412Z",
+          "removedFacts": 1,
+          "remainingAfterChange": 0,
+          "idempotent": true,
+          "finalFacts": 1,
+          "fact": "F54971e3e0d"
+        },
+        "tests": {
+          "standard": "test/unit/fact-api.test.mjs, test/unit/graph.test.mjs, test/unit/persistence.test.mjs, test/integration/fact-api-app.test.mjs",
+          "result": "standard 318 / 309 pass + 9 skipped; live 318/318"
+        },
+        "evidence": {
+          "path": "docs/evidence/FACT-API-GENERATION-20261129.json",
+          "sha256": "6ff7edd5968e9641b8f23ee322a2b8b2fe91fba5beaedd68f145b1f6923bb4e7",
+          "bytes": 1094
+        },
+        "limits": "two isolated services simulate two releases, not an in-place live restart; both registries return the same fact id; already persisted injections cannot be retracted",
+        "decision": "D-079"
       }
     },
     "capabilities": [
@@ -2023,6 +2053,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T10:44:20.061Z",
+  "updatedAt": "2026-11-29T11:03:51.201Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -8,6 +8,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 - `retrieval.factApi.enabled=false` 默认关闭。Reflex 可在 Topic 召回之外独立调用只读 Fact API（`GET /v1/facts`，`x-api-key`，强制 `topic_prefix`），候选先做 scope/freshness/identity 复核，再与 Topic 候选一起 `mergeRanked`，仍要过 grounding、必要性、依赖与预算；Fact API 失败只降级到 Topic，401/403 不绕过。
 - 隔离 Fact API（127.0.0.1:1940，9566 facts / 338 topics，只读）契约测试 4/4。同一问题「recallMaxTokens 最多可以设多少？」：Topic-only 三次弃权且期望事实不在 64 候选；Topic+Fact API 把 `F54971e3e0d` 带回并在 Shadow step2 决定注入（234 tokens，无真实注入/账本）。
+- Generation 失效（D-079）：每个 API 事实带 `apiGeneration`；served generation 变化时清空旧 Fact API 候选（facts/candidates/graph）再合并新 generation，写 `fact_api_generation_changed`；同 generation 幂等，state snapshot 持久化。1940→1941 隔离探针清空 1 条旧事实、保留 1 条新事实，证据 `docs/evidence/FACT-API-GENERATION-20261129.json`。
 - 报告：[FACT_API_INTEGRATION_REPORT](docs/FACT_API_INTEGRATION_REPORT.md)。这是隔离环境验证，不是生产 Fact API，也不证明 100 任务收益或 Task Success。
 
 ### m14558 事实级检索与上下文感知（实验）
@@ -112,8 +113,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 277 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 281 tests（含 live 4）
+node --test test/                 # 309 pass + 9 live-only skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 node --test test/   # 318 tests（含 live）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 

@@ -53,7 +53,7 @@ export function conditionsFromApi(value) {
  * deliberate: malformed records, wildcard scope and stale sources are refused
  * instead of being repaired into something injectable.
  */
-export function factFromApiRecord(record, { scopeUri, allowStale = false, requireFresh = true } = {}) {
+export function factFromApiRecord(record, { scopeUri, allowStale = false, requireFresh = true, generation = null } = {}) {
   if (!record || typeof record !== "object") return { ok: false, reason: "not_object" };
   const uri = normalizeUri(record.topic_uri ?? "");
   if (!uri || !isWithinScope(uri, scopeUri)) return { ok: false, reason: "scope_mismatch", uri: record.topic_uri ?? null };
@@ -97,7 +97,8 @@ export function factFromApiRecord(record, { scopeUri, allowStale = false, requir
     negation: detectNegation(statement),
     hedge: detectHedge(statement),
     fetchedAt: Date.now(),
-    origin: "fact-api"
+    origin: "fact-api",
+    apiGeneration: generation ? String(generation) : null
   };
   return { ok: true, fact };
 }
@@ -213,6 +214,7 @@ export class FactApiClient {
     if (!q) return { facts: [], refused: [], total: 0, query: null };
     if (!scopeUri) throw new RetrievalError("fact api scope is not configured");
     await this.ensureReady({ timeoutMs, signal });
+    const generation = this.lastHealth?.generation ?? null;
     const payload = await this.request("/v1/facts", {
       query: {
         q, limit, include_stale: includeStale ? "true" : "false", status: "current",
@@ -220,7 +222,7 @@ export class FactApiClient {
       },
       timeoutMs, signal
     });
-    return this.toFacts(payload, { scopeUri });
+    return this.toFacts(payload, { scopeUri, generation });
   }
   async resolve(topicUri, localFactId, { timeoutMs, signal } = {}) {
     const payload = await this.request("/v1/facts/resolve", { query: { topic_uri: topicUri, local_fact_id: localFactId }, timeoutMs, signal });
@@ -230,12 +232,12 @@ export class FactApiClient {
     const payload = await this.request("/v1/facts/" + encodeURIComponent(uid), { timeoutMs, signal });
     return this.toFacts(payload);
   }
-  toFacts(payload, { scopeUri = this.scopeUri } = {}) {
+  toFacts(payload, { scopeUri = this.scopeUri, generation = this.lastHealth?.generation ?? null } = {}) {
     const items = Array.isArray(payload?.items) ? payload.items : payload?.fact ? [payload.fact] : [];
     const facts = [];
     const refused = [];
     for (const item of items) {
-      const converted = factFromApiRecord(item, { scopeUri, allowStale: this.allowStale, requireFresh: this.requireFresh });
+      const converted = factFromApiRecord(item, { scopeUri, allowStale: this.allowStale, requireFresh: this.requireFresh, generation });
       if (converted.ok) facts.push(converted.fact);
       else refused.push({ reason: converted.reason, uri: converted.uri ?? item?.topic_uri ?? null, nativeId: converted.nativeId ?? item?.local_fact_id ?? null, sourceStatus: converted.sourceStatus ?? item?.source_status ?? null });
     }

@@ -41,6 +41,7 @@ export class SessionPersistence {
       knownTopicUris: [...(state.knownTopicUris ?? [])],
       pressureTokens: state.pressureTokens ?? null,
       pressureRatio: state.pressureRatio ?? null,
+      factApiGeneration: state.factApiGeneration ?? null,
       facts,
       injections,
       injectedSeqs: [...state.injectedSeqs.entries()],
@@ -79,6 +80,7 @@ export class SessionPersistence {
     state.knownTopicUris = new Set(Array.isArray(snapshot.knownTopicUris) ? snapshot.knownTopicUris : []);
     state.pressureTokens = snapshot.pressureTokens ?? null;
     state.pressureRatio = snapshot.pressureRatio ?? null;
+    state.factApiGeneration = snapshot.factApiGeneration ?? null;
     for (const f of snapshot.facts ?? []) if (f?.id) state.facts.set(f.id, f);
     for (const r of snapshot.injections ?? []) if (r?.id) state.injections.set(r.id, r);
     for (const [id, seq] of snapshot.injectedSeqs ?? []) state.injectedSeqs.set(id, seq);

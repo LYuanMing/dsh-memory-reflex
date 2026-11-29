@@ -1,6 +1,6 @@
 # Memory Evolution 报告（m14964 / M 工作流）
 
-**状态**：Implemented in memory_ops / Shadow-only / 24h observation in progress / Production writes disabled
+**状态**：Implemented in memory_ops / Shadow-only / 24h observation in progress / Production writes disabled / Reflex consumes Fact API generation invalidation
 **日期**：2026-11-29
 **范围**：Session Commit → memory_diff → Registry → 变化检测 → 提案 → 审计。Reflex 不持有生产写凭据，只读反馈。
 
@@ -66,6 +66,7 @@ Validator / CAS observe / Canary (全部未启用或仅隔离)
 | 重复 local ID 检测与保护 | Implemented / tested | 7 topics / 40 IDs / 80 occurrences，0 proposal-ready |
 | 变化检测与 Proposal | Implemented / shadow | raw 3,533 / valid 3,447 / valid_rate 0.9757 |
 | 提案审计与证据校验 | Implemented / tested | Phase 5.11 报告、CAS 608 checks |
+| Reflex 消费新 Registry Generation | Implemented / tested（隔离双 Registry） | `FACT-API-GENERATION-20261129.json`；D-079 |
 | 自动整合 / 自动纠正写回 | Designed / not authorized | 生产写 0，Admin Strict 关闭 |
 | Canary / 回滚执行 | Prepared only | ready_to_execute=false，未执行 |
 | 24h 连续观察 | In progress | 2026-11-29T07:43Z 起，窗口未结束 |
@@ -78,11 +79,11 @@ Validator / CAS observe / Canary (全部未启用或仅隔离)
 4. 提案质量只统计 valid/stale，没有人工判断“整合是否正确”“纠正是否误改”。
 5. 没有执行生产 Canary、回滚、Admin Strict；没有修改生产 Topic 正文。
 6. 计数与快照高度依赖时间点；live 与新 Registry 已不同步，必须按 Generation 消费。
-7. Reflex 当前没有消费 Evolution 的版本失效信号；Fact API 只读反馈也未接线。
+7. Reflex 已消费 Fact API Registry Generation：generation 变化时清空旧 Fact API 候选并写审计；但尚未在真实桌面 Shadow 中触发在线 generation 切换。Fact API 只读反馈的完整双向事件仍未接线。
 
 ## 6. 下一步
 
 1. 等 24h 窗口结束后重跑审计，冻结新的 Worker 报告与 manifest。
 2. 用隔离环境对 20–30 条真实提案做人审，统计误整合/误纠正率。
-3. 只读接通 Reflex：新 Registry Generation / fact superseded 事件使旧候选失效。
+3. 已接通 Fact API Registry Generation 失效（D-079）；剩余：让真实桌面 Shadow 在线观察一次 Memory Ops 发布新 Registry，并补 fact superseded / 只读反馈事件。
 4. 经用户授权后再评估 Canary；不得跳过 Proposal Validator 与证据校验。

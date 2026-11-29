@@ -57,3 +57,25 @@ test("async knowledge recall also queries the fact api", async () => {
   assert.equal(second.messages.length, 2, JSON.stringify(second.messages));
   assert.ok(app.testLogs.decisions.records.some((r) => r.kind === "fact_api_query"));
 });
+
+test("a Fact API generation change purges old-registry facts and candidates", async () => {
+  const app = makeApp({ async searchFacts() { return { facts: [], refused: [], total: 0, truncated: false }; } });
+  const state = app.store.ensure("session-generation");
+  const oldFact = makeFact({ id: "F-OLD", nativeId: "F003", origin: "fact-api", apiGeneration: "g1", statement: "旧版事实。" });
+  const newFact = makeFact({ id: "F-NEW", nativeId: "F004", origin: "fact-api", apiGeneration: "g2", statement: "新版事实。" });
+  state.facts.set(oldFact.id, oldFact);
+  state.candidates.set("need-x", { needId: "need-x", facts: [oldFact], route: "find" });
+  app.graphFor(state, "active").addFact(oldFact);
+  state.factApiGeneration = "g1";
+  const changed = app.applyFactApiGeneration(state, state, "g2");
+  assert.equal(changed.changed, true);
+  assert.equal(changed.previous, "g1");
+  assert.equal(state.facts.has("F-OLD"), false);
+  assert.equal(state.candidates.has("need-x"), false);
+  assert.equal(app.graphFor(state, "active").get("F-OLD"), null);
+  assert.ok(app.testLogs.decisions.records.some((r) => r.kind === "fact_api_generation_changed" && r.removedFacts === 1));
+  const stable = app.applyFactApiGeneration(state, state, "g2");
+  assert.equal(stable.changed, false);
+  assert.equal(state.factApiGeneration, "g2");
+  assert.ok(newFact);
+});

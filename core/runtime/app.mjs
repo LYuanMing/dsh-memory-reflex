@@ -254,6 +254,44 @@ export class MemoryReflexApp {
     if (!g) { g = new FactGraph(); map.set(state.agentId, g); }
     return g;
   }
+  /**
+   * A Fact API registry generation is the version boundary for every fact that
+   * came from that API. When the served generation changes, old candidates are
+   * not merely less fresh: they belong to a different registry. Drop them before
+   * merging the new generation so one selection never mixes two registries.
+   */
+  applyFactApiGeneration(state, view, generation) {
+    const next = String(generation ?? "").trim() || null;
+    if (!next) return { changed: false, previous: null, generation: null, removed: 0 };
+    const prior = state.factApiGeneration ?? null;
+    state.factApiGeneration = next;
+    if (!prior || prior === next) {
+      if (!prior) this.loggers.decisions.write("fact_api_generation_observed", { sessionId: state.sessionId, generation: next });
+      return { changed: false, previous: prior, generation: next, removed: 0 };
+    }
+    const views = [...new Set([view, state, state.shadowView].filter(Boolean))];
+    const removed = [];
+    for (const v of views) {
+      for (const [id, fact] of [...(v.facts ?? new Map())]) {
+        if (fact?.origin !== "fact-api") continue;
+        v.facts.delete(id);
+        removed.push(id);
+      }
+      for (const [needId, rec] of [...(v.candidates ?? new Map())]) {
+        const kept = (rec.facts ?? []).filter((f) => f?.origin !== "fact-api");
+        if (kept.length === (rec.facts ?? []).length) continue;
+        if (!kept.length) v.candidates.delete(needId);
+        else rec.facts = kept;
+      }
+    }
+    const unique = [...new Set(removed)];
+    for (const id of unique) this.graphFor(state, this.mode).removeFact(id);
+    if (state.shadowView) for (const id of unique) this.graphFor(state, "shadow").removeFact(id);
+    this.loggers.decisions.write("fact_api_generation_changed", {
+      sessionId: state.sessionId, previous: prior, generation: next, removedFacts: unique.length
+    });
+    return { changed: true, previous: prior, generation: next, removed: unique.length };
+  }
   async buildContextKnowledge(payload, open, view, state) {
     const cfg = this.config.context.awareness;
     const units = mergeContextUnits(
@@ -451,6 +489,8 @@ export class MemoryReflexApp {
         apiFacts.push(...await this.fetchFactApiCandidates({ state, need, query, sync, scopeUri: scope.scopeUri }));
       }
     }
+    const factApiGeneration = this.factApi?.lastHealth?.generation ?? null;
+    if (factApiGeneration) this.applyFactApiGeneration(state, view, factApiGeneration);
     if (apiFacts.length) {
       facts = mergeRanked(facts, apiFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
     }

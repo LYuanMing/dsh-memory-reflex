@@ -26,6 +26,7 @@
   - 同步 `recallFor`：Topic facts 后合并 Fact API facts，再 `mergeRanked`。
   - 异步 `scheduleRecall`：通过 `extraSources` 与 Topic 检索并行；`onReady` 合并 `extraFacts`，同一候选池进入排名。
 - `core/runtime/recall.mjs`：`schedule({extraSources})`，额外源失败只写 `recall_extra_source_failed`，不影响 Topic 结果。
+- **Generation 失效（D-079）**：`factFromApiRecord` 给事实附 `apiGeneration`；`MemoryReflexApp.applyFactApiGeneration()` 在 `lastHealth.generation` 变化时清空 `origin="fact-api"` 的 facts/candidates/FactGraph 节点，再合并新 generation；同一 generation 幂等，首次观察只记 `fact_api_generation_observed`。`state.factApiGeneration` 随 snapshot 持久化。
 
 ## 3. 隔离 Fact API 实测
 
@@ -76,16 +77,24 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 1941 live 契约：`FACT_API_BASE_URL=http://127.0.0.1:1941` + 1941 key，`test/integration/fact-api-live.test.mjs` 5/5（鉴权只读、fresh/scope/identity、generation pin/错误 generation 拒绝、无 key 401、sibling project 排除）；证据 `docs/evidence/FACT-API-1941-LIVE.txt`。
 - 测试：全量 309 / 300 pass + 9 skipped；含 live 309/309（`tests-full-20261129y/z.txt`）。
 
+## 5.3 Generation 变更使旧候选失效（2026-11-29）
+
+- 实测两个隔离 Registry 的 generation：1940 = `2026-11-29T07:52:49.206412Z`，1941 = `2026-11-29T08:49:16.648694Z`；均 validated/read-only。
+- 探针从 1940 取 1 条事实放入候选，再将 generation 切到 1941：`applyFactApiGeneration` 清空旧 facts/candidates/graph（removed=1, remaining=0），写入 `fact_api_generation_changed`；同 generation 第二次调用 `changed=false`，新事实保留。
+- 证据：`docs/evidence/FACT-API-GENERATION-20261129.json`（SHA256 `6ff7edd5…`）。测试：`test/unit/fact-api.test.mjs`、`test/integration/fact-api-app.test.mjs`、`test/unit/graph.test.mjs`、`test/unit/persistence.test.mjs`；全量 318 tests，标准 309 pass + 9 skipped，含 live 318/318。
+- 边界：用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 返回同一 fact id；已持久化注入不可撤回。
+
 ## 6. 限制
 
 - Fact API 是隔离 registry（构建于 07:52，运行时出现 653+ stale，默认排除）；不是生产 Fact API，也没有切换到 1939 live registry。
 - 对照是同一问题的两次 headless Shadow，不是随机化 A/B；mock LLM 只负责驱动多步，不评估答案质量。
 - 只验证一个正例的候选补回；没有证明 Fact API 在 100 任务上的整体收益，也没有 Task Success、延迟分布或索引成本结论。
 - Fact API 仍是可选增强；Topic-only 路径保留完整能力，Fact API 超时/401/403/解析失败都必须 fallback。
+- Generation 失效探针用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 可能返回同一 fact id，所以只证明候选替换，不证明答案变化。
 - 生产 Active 未放行；本报告不改变该状态。
 
 ## 7. 下一步
 
 1. 用冻结 100 任务比较 Topic-only / Dense / BM25 / Hybrid / Topic+Fact API 的 fact recall、answerCorrect、注入精度与延迟。
 2. 把 Fact API 接入真实桌面 Shadow（`enabled=false` 默认），观察 14 天窗口中的补回率、误注入与 scope 拒斥。
-3. Fact API 的 Generation 检查已实现（§5.2）；下一步是把 1941 / 新 Registry 作为隔离候选接入真实桌面 Shadow，并统计补回率与延迟。
+3. Generation 门禁与失效已实现（§5.2 / §5.3）；下一步是在真实桌面 Shadow 中在线触发一次 Registry 发布，并统计补回率、延迟与旧候选失效行为。

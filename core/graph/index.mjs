@@ -78,6 +78,17 @@ export class FactGraph {
     if (list.length >= this.maxEdges) return;
     if (!list.some((e) => e.to === to && e.type === type)) list.push({ from, to, type });
   }
+  removeFact(id) {
+    if (!id || !this.facts.delete(id)) return false;
+    this.edges.delete(id);
+    for (const [from, list] of [...this.edges]) {
+      const kept = list.filter((e) => e.to !== id);
+      if (kept.length) this.edges.set(from, kept);
+      else this.edges.delete(from);
+    }
+    for (const [key, value] of [...this.nativeIndex]) if (value === id) this.nativeIndex.delete(key);
+    return true;
+  }
   get(id) {
     return this.facts.get(id) ?? null;
   }

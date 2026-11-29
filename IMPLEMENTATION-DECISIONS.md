@@ -1063,3 +1063,21 @@
 **结论**：在本机，经 `ov-services.ps1` 的 `Start-Process` 路径启动的 supervisor/service 能跨 graceful headless DSH 退出存活；原限制对该路径不成立。
 
 **限制**：只测 graceful exit 0；未测强制杀 DSH、注销/重启、外层 job 关闭；未证明 job 身份；隔离单服务配置，生产 supervisor 未安装/未运行；未验证开机自启。证据 `docs/evidence/JOB-OBJECT-20261129.txt`。
+
+
+## D-079：Fact API Registry Generation 变更必须使旧候选失效（2026-11-29）
+
+**问题**：Fact API 返回的事实只带 source_revision，不带其所属 Registry Generation；Reflex 把 fact 缓存在 state.facts / candidates / FactGraph 后，若 Memory Ops 发布新 Registry，旧事实可能继续参与选择。此前只能在配置里 pin expectedGeneration；未 pin 时只做 health 检查，不会清掉已缓存的旧 Registry 事实。
+
+**决策**：
+- `factFromApiRecord(..., {generation})` 给每个 API 事实加 `apiGeneration`；值只能来自已通过 validated/read-only/generation 门禁的 `lastHealth.generation`。
+- `MemoryReflexApp.applyFactApiGeneration(state, view, generation)` 记录 `state.factApiGeneration`；generation 变化时，从当前 view/state/shadowView 的 facts、candidates 中移除所有 `origin === "fact-api"` 的事实，并调用 `FactGraph.removeFact()` 清节点/边/nativeIndex，再合并新 generation 的候选；写 `fact_api_generation_changed` 审计。
+- 同一 generation 幂等；第一次观察到 generation 只写 `fact_api_generation_observed`，不清空。generation 持久化到 state snapshot，重启后仍能识别变化。
+- 这只影响未来候选；已经持久化的注入消息无法撤回，仍按永久租金记账（D-001/§4）。
+
+**验证**：
+- 单测/集成：318 tests，标准 309 pass + 9 skipped，0 fail；含 live 318/318；`docs/evidence/tests-full-20261129as.txt`、`at.txt`。
+- 隔离双 Registry 探针：1940 generation `2026-11-29T07:52:49.206412Z`，1941 generation `2026-11-29T08:49:16.648694Z`；旧事实 1 条被清空，新事实 1 条保留，同 generation 第二次调用 `changed=false`。证据 `docs/evidence/FACT-API-GENERATION-20261129.json`（SHA256 `6ff7edd5…`）。
+- `test/unit/fact-api.test.mjs` 断言 API fact 的 `apiGeneration` 等于健康检查的 generation；`test/integration/fact-api-app.test.mjs` 断言 generation 变化清空 facts/candidates/graph 并写审计。
+
+**限制**：探针用两个隔离 Fact API 服务模拟两个 generation，不是同一个服务在线重启；两个 Registry 返回同一 fact id（identity 基于内容/revision，不含 generation），所以只能证明候选被替换，不能证明端到端答案变化。未在真实桌面 Shadow 中触发在线 generation 切换。

@@ -45,8 +45,9 @@ function clientWith(handler, overrides = {}) {
 }
 
 test("a fresh Fact API record keeps the same identity as a parsed topic fact", () => {
-  const out = factFromApiRecord(record, { scopeUri: scope });
+  const out = factFromApiRecord(record, { scopeUri: scope, generation: "gen-1" });
   assert.equal(out.ok, true);
+  assert.equal(out.fact.apiGeneration, "gen-1");
   const expected = factIdentity({ nativeId: "F003", scopeUri: scope, uri, docRevision: "doc-sha-1", statement: record.statement });
   assert.equal(out.fact.id, expected.id);
   assert.equal(out.fact.revision, expected.revision);
@@ -70,6 +71,7 @@ test("search sends the api key and parses facts", async () => {
   const result = await client.searchFacts({ query: "max_concurrent", limit: 5 });
   assert.equal(result.facts.length, 1);
   assert.equal(result.facts[0].nativeId, "F003");
+  assert.equal(result.facts[0].apiGeneration, generation);
   assert.equal(seen.headers["x-api-key"], "k-test");
   assert.match(seen.url, /q=max_concurrent/);
   assert.match(seen.url, /include_stale=false/);

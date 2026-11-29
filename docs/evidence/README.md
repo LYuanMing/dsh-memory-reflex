@@ -562,3 +562,12 @@
 - 负结果：tool 进程内 `CREATE_BREAKAWAY_FROM_JOB` 失败 `ERROR_ACCESS_DENIED` (5)；`IsProcessInJob(NULL)=true` 不能判断 job 归属。
 - 证据：`JOB-OBJECT-20261129.txt`；D-078。
 - 限制：只测 graceful headless DSH 退出；未测强制杀 DSH、注销/重启、外层 job 关闭；隔离单服务配置，生产 supervisor 未安装/未运行。
+
+
+## 53. Fact API Registry Generation 失效（2026-11-29）
+
+- 两个隔离 Registry：1940 generation `2026-11-29T07:52:49.206412Z`；1941 generation `2026-11-29T08:49:16.648694Z`，均 validated/read-only。
+- 探针从 1940 取 1 条事实放入 `state.facts`，切到 1941 后 `applyFactApiGeneration` 清空旧 facts/candidates/graph（removed=1、remaining=0），写 `fact_api_generation_changed`；同 generation 第二次调用 `changed=false`，新事实保留。
+- 证据：`FACT-API-GENERATION-20261129.json`（SHA256 6FF7EDD5968E9641B8F23EE322A2B8B2FE91FBA5BEAEDD68F145B1F6923BB4E7）；D-079。
+- 测试：`test/unit/fact-api.test.mjs`（apiGeneration 断言）、`test/integration/fact-api-app.test.mjs`（失效清空）、`test/unit/graph.test.mjs`（removeFact）、`test/unit/persistence.test.mjs`（generation 持久化）；全量 318 tests，标准 309 pass + 9 skipped（`tests-full-20261129as.txt`），含 live 318/318（`tests-full-20261129at.txt`）。
+- 限制：用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 返回同一 fact id；已持久化注入不可撤回。

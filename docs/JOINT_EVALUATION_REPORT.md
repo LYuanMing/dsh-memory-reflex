@@ -19,6 +19,7 @@
 | A–F/G/H 臂 | E reflex：17/100 任务、18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59 | `arms-retrieval-top5.json` |
 | 真实工作负载回放 | 24 会话：29 need / 1 注入 / 52 tokens；重复 rule+question 35→8 | `workload-replay-v9.json` |
 | Fact API 双路召回 | Topic-only 3 次弃权；Topic+Fact API Shadow 注入 `F54971e3e0d`（234 tokens） | `G11-*.jsonl` |
+| Fact API Generation 失效 | 1940→1941 generation 变化时旧候选全部清空、新候选保留；同 generation 幂等 | `FACT-API-GENERATION-20261129.json`；D-079 |
 | Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 85854C9D…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
 | Shadow | 版本切分后窗口 0.14/14 天（1,133 次 shadow pre-step，6 个 session）；最新代码真实桌面会话继续记录 | `shadow-window.json` |
@@ -83,7 +84,7 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 316 tests：标准 307 pass + 9 skipped；含 live 316/316 | `tests-full-20261129ag/ah.txt` |
+| 单元/集成/live | 318 tests：标准 309 pass + 9 skipped；含 live 318/318 | `tests-full-20261129as/at.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 版本切分后 0.14 天；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
@@ -99,8 +100,8 @@
 | Need/DecisionFrame/选择 | 是 | 是 | 隔离+真实检索 | 否 |
 | 注入事务/持久化/压缩恢复 | 是 | 是 | 真机 | 否 |
 | Fact API 双路召回 | 是 | 是 | 隔离 Shadow | 否 |
-| 统一 Registry/Fact API | 是（memory_ops） | 是 | 隔离 | 否（live 未切） |
-| Memory Evolution | 是 | 是 | Shadow | 否 |
+| 统一 Registry/Fact API | 是（memory_ops） | 是 | 隔离；Generation 失效已探针 | 否（live 未切） |
+| Memory Evolution | 是 | 是 | Shadow；Reflex 消费 Fact API generation | 否 |
 | 服务生命周期 | 是 | 是（锁并发测试） | 真机状态 | 否 |
 | 上下文八态/官方去重 | 是 | 是 | 合成 8/8 + stub 真机单路径 | 否 |
 | 多项目 Scope | 是 | 是 | 单探针 | 否 |

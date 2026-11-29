@@ -13,6 +13,7 @@ test("snapshot round-trips ledger, seqs and facts; ledger hydrate is idempotent"
   const state = new AgentState("s1", config);
   state.sessionId = "s1";
   state.facts.set("F001", makeFact({ id: "F001" }));
+  state.factApiGeneration = "gen-persisted";
   state.injections.set("i1", { id: "i1", needId: "n1", messageId: "m1", seq: 4, tokens: 10, facts: [{ id: "F001" }] });
   state.injectedSeqs.set("m1", 4);
   const ledger = new InjectionLedger();
@@ -24,6 +25,7 @@ test("snapshot round-trips ledger, seqs and facts; ledger hydrate is idempotent"
   const ledger2 = new InjectionLedger();
   assert.equal(p.restore(restored, p.load("s1"), ledger2), true);
   assert.equal(restored.facts.has("F001"), true);
+  assert.equal(restored.factApiGeneration, "gen-persisted");
   assert.equal(restored.injectedSeqs.get("m1"), 4);
   assert.equal(ledger2.records.length, 1);
   ledger2.hydrate(ledger2.records);

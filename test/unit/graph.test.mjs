@@ -19,3 +19,17 @@ test("expand respects depth and node caps", () => {
   assert.ok(r.facts.length <= 5);
   assert.ok(!r.facts.some((f) => f.id === "F003"));
 });
+
+
+test("removeFact drops the node, its edges and its native index entry", () => {
+  const g = new FactGraph();
+  const a = { id: "FA", nativeId: "F001", statement: "依赖 F002", sourceUri: "u" };
+  const b = { id: "FB", nativeId: "F002", statement: "F002 内容", sourceUri: "u" };
+  g.addFact(a); g.addFact(b);
+  assert.equal(g.requirements("FA").some((r) => r.id === "FB"), true);
+  assert.equal(g.resolveRef(a, "F002"), "FB");
+  assert.equal(g.removeFact("FB"), true);
+  assert.equal(g.resolveRef(a, "F002"), "F002");
+  assert.equal(g.get("FB"), null);
+  assert.equal(g.removeFact("FB"), false);
+});
