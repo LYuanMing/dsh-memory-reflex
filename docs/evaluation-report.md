@@ -173,8 +173,10 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 - grounding 硬门生效后，strict 在这 100 条上不再改变任何决策。此前“strict 0.52”来自旧机器标签集且无 grounding，不能与本次结果并列引用。
 - 0 分歧 **不等于** 两种模式等价：只说明在这 100 条、这套候选池上二者同判；两者也可能一起错。因此门禁不接受“模式名”，只接受人审过的覆盖判定质量（D-028 / D-031）。
-- 供人审的机器可读包已生成：`eval/build-coverage-review.mjs` 从 raw 中先取全部分歧、再取全部 15 条 inject、再按步长补 25 条 abstain，共 40 条；输出 `eval/review/coverage-sample.json`、`coverage-answers.template.json`、自包含 `coverage-form.html`（121,555 B）。表单隐藏机器期望，只展示问题、need/gap、候选事实样本与 inferred/strict/tier2 结果。
-- 计分脚本 `eval/score-coverage-review.mjs`：`human_review` 且 reviewer 非模型、`samples>=30`、0 分歧时 `samplesReviewed>=30`（有分歧时 `disagreementsReviewed>=10`）才写 `status=reviewed`；`external_llm_review` 一律 `pending-review`。当前正式 gate 输入 `eval/review/coverage-comparison.json` 为 `pending-review`（samples=100、samplesReviewed=0、invalid=0、disagreements=0）。
+- 供人审的机器可读包已生成：`eval/build-coverage-review.mjs` 按 raw 记录的 `review.ids` 固定 40 条（15 inject + 25 abstain，含全部分歧；优先 8 条弃权 V2-P022/P025/P029/P037/P040/P045/P052/P057 与专项 P030/P031/P035/P047/P036），输出 `eval/review/coverage-sample.json`、`coverage-answers.template.json`、自包含 `coverage-form.html`（11,419,515 B）。每条样本展示：原始任务/实体/need/gap、认知上下文与已知知识、inferred 与 strict 的决策/原因/gate/组、**实际选中事实的完整正文与来源/证据/条件/例外/revision/docRevision/lifecycle**、**完整候选池（可展开/过滤）**、检索 query/route/maxTopics/topic、Tier2“未参与对照”；机器期望与数据集标签不进入表单。
+- 表单维度：问题有效性、上下文充分性、决策适当性、事实正确性、事实必要性、事实充分性、**检索遗漏**、**选择遗漏**（两个独立判断）、时效性（仅 P036）、模式比较（仅分歧）、置信度；允许 `uncertain`，无效样本必须填 `invalid_sample` 原因。外部模型复核默认 `external_llm_review`，不冒充人审。
+- 计分脚本 `eval/score-coverage-review.mjs`：`human_review` 且 reviewer 非模型、`samples>=30`、0 分歧时 `samplesReviewed>=30`（有分歧时 `disagreementsReviewed>=10`）才写 `status=reviewed`；`external_llm_review`、缺新维度或无效样本原因一律 `pending-review`。当前正式 gate 输入 `eval/review/coverage-comparison.json` 为 `pending-review`（samples=100、samplesReviewed=0、invalid=0、disagreements=0）。
+- 修复记录（m20994）：旧表单只展示 `candidateSample` 前 8 条，15 条 inject 的实际选中事实可能不在其中，且没有完整候选池/选中正文/独立遗漏入口，复核材料不成立。现 raw（`a2184bb6…b332`，17,862,124 B）为每个 review 样本保留决策时完整候选池；sample `0eaea6e0…12b2`（15,151,595 B）、form `579042c5…9860`。抽样 40 条的 inferred/strict 仍各 15 注入、25 弃权、0 分歧；Tier2 明确 `participated=false`，不是“unavailable 所以同判”。测试 `test/unit/coverage-review.test.mjs` 6/6。
 
 ### 2.6 Shadow 指标与工具结果触发的回忆（2026-11-28，真机）
 

@@ -41,28 +41,42 @@ node tools/release-check.mjs
 
 ## 4. Coverage 复核
 
-`eval/review/coverage-comparison.json` 目前是 `pending-review`，来源是 `eval/compare-coverage.mjs` 的 100 条真实检索对照（2026-11-29 快照：inferred 与 strict 各注入 15 次、0 分歧）。复核包已由 `node eval/build-coverage-review.mjs` 生成：40 条样本（15 inject + 25 abstain，覆盖全部分歧）。门禁要求：
+`eval/review/coverage-comparison.json` 目前是 `pending-review`，来源是 `eval/compare-coverage.mjs` 的 100 条真实检索对照（2026-11-29 快照：inferred 与 strict 各注入 15 次、0 分歧）。复核包由 `node eval/build-coverage-review.mjs` 生成：固定 40 条（15 inject + 25 abstain），优先包含 8 条重点弃权 V2-P022/P025/P029/P037/P040/P045/P052/P057，以及专项 P030/P031/P035/P047/P036。
+
+每条样本必须按页面展示的证据独立判断：
+
+- 原始任务、实体、need/gap、认知上下文、已知知识；
+- inferred 与 strict 的决策、原因、gate 覆盖/拒绝统计与组；
+- 实际选中事实的完整正文、来源、证据等级、条件/例外、revision/docRevision、生命周期（未记录时明确 unknown）；
+- 完整候选池（可展开、可过滤，不是前 8 条样本）；
+- 注入/弃权原因与 Tier2「未参与对照」标记。
+
+表单维度：问题有效性、上下文充分性、决策适当性、事实正确性（inject）、事实必要性（inject）、事实充分性（inject）、**检索遗漏**、**选择遗漏**（两个独立入口）、时效性（仅 P036）、模式比较（仅分歧）、置信度。允许 `uncertain`；样本无效必须勾 `invalid_sample` 并写原因。外部模型复核默认 `external_llm_review`，不得改成 `human_review`。
+
+门禁要求：
 
 - `status: "reviewed"`；
 - `labelSource: "human_review"`；
 - `reviewer` 不是模型；
 - `samples >= 30`；
-- 有分歧时 `disagreementsReviewed >= 10`，无分歧时 `samplesReviewed >= 30`。
+- 有分歧时 `disagreementsReviewed >= 10`，无分歧时 `samplesReviewed >= 30`；
+- 缺任一必填维度、invalid 样本无原因、或外部模型复核 → 仍 `pending-review`。
 
 操作步骤：
 
-1. 浏览器打开 `eval/review/coverage-form.html`（40 条，隐藏机器期望）。
-2. 每条填 `decisionAppropriate`、`confidence`；inject 样本再填 `factsNecessary`、`factsSufficient`；分歧样本填 `modeChoice`；样本本身无效时勾 `invalid_sample`（仍计入 invalidSamples，不计入 reviewed）。
-3. 底部下载 `answers.coverage.json`，保存到 `eval/review/answers.coverage.json`，把 `reviewer` 改成真实姓名/`human:<alias>`，`labelSource` 保持 `human_review`。
+1. 浏览器打开 `eval/review/coverage-form.html`（40 条，隐藏机器期望；11.4 MB，先等页面渲染完）。
+2. 逐条填写上述维度；需要核对候选时展开「完整候选池」，可搜索。
+3. 底部下载 `answers.coverage.json`，保存到 `eval/review/answers.coverage.json`；把 `reviewer` 改成真实姓名/`human:<alias>`，人工复核才选 `human_review`。
 4. 计分：
 
 ```powershell
+cd D:/OpenVikingData/dsh-memory-reflex
 node eval/score-coverage-review.mjs eval/review/answers.coverage.json
 ```
 
 输出 `eval/review/coverage-comparison.json`（gate 输入）与 `eval/results/coverage-review-score.json`。
 
-真实桌面 shadow 的分歧样本仍可用 `node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit eval/review/coverage-shadow.json` 聚合；当前窗口内为 0 分歧（tier2 仍未接端点），所以本题用 100 条真实检索对照的 40 条样本。
+真实桌面 shadow 的分歧样本仍可用 `node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit eval/review/coverage-shadow.json` 聚合；当前窗口内为 0 分歧（tier2 仍未接端点）。
 
 ## 5. 不要做的事
 

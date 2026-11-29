@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "4d8ab3d875620d41b5839749facab32da761b4689cfb6be18cfe2e45b9d907ea",
-      "bytes": 155126
+      "sha256": "023f9570407a442948f5711fe051b7015b0cb4bf8e7bacdadbb0d93665ce2510",
+      "bytes": 158816
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "9a44ee2f322c8066036e1f923bd1bc5d8550ee41d50f864490088df3476e28b4",
-      "bytes": 37568
+      "sha256": "92664b794de40dc94f29b8917e407bbef08a801d8af409efedb096b56482a116",
+      "bytes": 37769
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "47e418b4e7bc4e2475663d517136ca137a39e822c89946165b8e2289e8aa96c7",
-      "bytes": 20086
+      "sha256": "17b063cdf158101e9ae581152a5ef501286f5e8957eb23cfd4ffaa7b3ad0eed5",
+      "bytes": 20151
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "96165685692e79bc1842c2a12845f155828c6dc4793dce62dca7cad469a85b72",
-      "bytes": 78045
+      "sha256": "3687c7ae8053103ae5b653c7f9cb462e3bdbb2ad688e349fe50ce9d6cf4fbfd1",
+      "bytes": 79435
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "cc798e254207daedc2d977911166edae94772e1295dd4e1385213b8f6a5bda17",
-      "bytes": 13744
+      "sha256": "b06e55e379e9764be9ce678196eb2d2b7a4329ab77da6ff9c666b4219773c61d",
+      "bytes": 13798
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -211,6 +211,16 @@
       "path": "docs/evidence/tests-full-20261129bg.txt",
       "sha256": "83ab631e99a3b30247164414be33500f599d4b4d51c236643378939b85332f37",
       "bytes": 24751
+    },
+    "reviewHandoff": {
+      "path": "docs/review-handoff.md",
+      "sha256": "6d8b8ce7ff10753cd265c286e69f736546b10aaff0b77f4c86a388fe04c48ccc",
+      "bytes": 4890
+    },
+    "evidenceReadme": {
+      "path": "docs/evidence/README.md",
+      "sha256": "5a9b0818552aec68f3396b163e962f825b91d7b094c555effbd8457218986c2a",
+      "bytes": 93251
     }
   },
   "acceptance": {
@@ -259,19 +269,20 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129bg.txt",
-        "live": "docs/evidence/tests-full-20261129bg.txt",
-        "standard": "docs/evidence/tests-full-20261129bf.txt",
+        "full": "docs/evidence/tests-full-20261130ac.txt",
+        "live": "docs/evidence/tests-full-20261130ac.txt",
+        "standard": "docs/evidence/tests-full-20261130aa.txt",
         "count": {
-          "tests": 340,
-          "pass": 340,
+          "tests": 342,
+          "pass": 342,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 340,
-          "livePass": 340,
+          "liveTests": 342,
+          "livePass": 342,
+          "liveSkipped": 0,
           "standard": {
-            "tests": 340,
-            "pass": 331,
+            "tests": 342,
+            "pass": 333,
             "skipped": 9
           }
         }
@@ -1334,8 +1345,8 @@
         "inferredInject": 15,
         "strictInject": 15,
         "disagreements": 0,
-        "tier2": "unavailable: no model endpoint, not fabricated",
-        "note": "D-031/D-093: grounding makes strict agree with inferred on this set; 2026-11-29 snapshot has 15 injections per mode (earlier run 18 due retrieval nondeterminism). 0 disagreements is not equivalence and the gate still requires human samples (samplesReviewed>=30 when disagreements=0).",
+        "tier2": "unavailable: not participating; no model endpoint, not fabricated",
+        "note": "2026-11-30 snapshot after m20994/D-094: each review sample keeps the decision-time full candidate pool and the selected facts' full bodies. 0 disagreements still is not equivalence; the gate requires human review (>=30 samples when disagreements=0).",
         "shadow": {
           "module": "core/select/compare-coverage.mjs",
           "tool": "tools/coverage-shadow.mjs",
@@ -1389,6 +1400,16 @@
           "template": "eval/review/coverage-answers.template.json",
           "formFile": "eval/review/coverage-form.html",
           "status": "pending-review"
+        },
+        "decision": "D-031/D-093/D-094",
+        "rawSha256": "a2184bb6fd4b409f61e5fc47d78d514db82d55cc7c3c69ecc691f761de07b332",
+        "reviewPackage": {
+          "sample": "eval/review/coverage-sample.json",
+          "sampleSha256": "0eaea6e0633b8ba10a58182179c3a5e6500af53eb26a6b19cf400962413812b2",
+          "form": "eval/review/coverage-form.html",
+          "formSha256": "579042c542ef420930dbd92f6737f202c444f7bfff3c61e89afdc96527e29860",
+          "fullPoolCaptured": 40,
+          "selectedInFullPool": 15
         }
       },
       "syncBudget": {
@@ -2636,44 +2657,104 @@
         }
       },
       "reviewCoverage": {
+        "schemaVersion": 2,
         "status": "pending-review",
-        "decision": "D-093",
+        "decision": "D-094",
         "script": "eval/build-coverage-review.mjs",
-        "form": "eval/coverage-review-form.mjs",
+        "formModule": "eval/coverage-review-form.mjs",
         "score": "eval/score-coverage-review.mjs",
         "formFile": "eval/review/coverage-form.html",
         "sample": "eval/review/coverage-sample.json",
         "template": "eval/review/coverage-answers.template.json",
         "gateInput": "eval/review/coverage-comparison.json",
-        "gateStatus": "pending-review",
         "raw": "eval/results/coverage-comparison-raw.json",
         "scoreOutput": "eval/results/coverage-review-score.json",
         "samples": 40,
         "inject": 15,
         "abstain": 25,
         "disagreements": 0,
+        "tier2": {
+          "status": "unavailable",
+          "participated": false,
+          "note": "Tier2 has no endpoint and is explicitly marked as not participating, not treated as a third agreeing mode."
+        },
+        "evidenceShown": [
+          "original task/entities/need/gap",
+          "cognitive context and known knowledge",
+          "inferred and strict decision/reason/gate/groups",
+          "full selected-fact body with source/evidence/conditions/exceptions/revision/docRevision/lifecycle",
+          "full candidate pool (expandable and filterable)",
+          "retrieval query/route/maxTopics/topics",
+          "injection/abstention reason",
+          "independent retrieval-miss and selection-miss questions",
+          "Tier2 not participating"
+        ],
+        "dimensions": [
+          "questionValid",
+          "contextSufficient",
+          "decisionAppropriate",
+          "factCorrect",
+          "factsNecessary",
+          "factsSufficient",
+          "retrievalMiss",
+          "selectionMiss",
+          "temporalValidity",
+          "modeChoice",
+          "confidence"
+        ],
+        "checks": {
+          "priorityAbstention": [
+            "V2-P022",
+            "V2-P025",
+            "V2-P029",
+            "V2-P037",
+            "V2-P040",
+            "V2-P045",
+            "V2-P052",
+            "V2-P057"
+          ],
+          "entityAttributeSeparation": [
+            "V2-P030",
+            "V2-P031",
+            "V2-P035",
+            "V2-P047"
+          ],
+          "temporalValidity": [
+            "V2-P036"
+          ]
+        },
+        "bytes": {
+          "raw": 17862124,
+          "sample": 15151595,
+          "form": 11419515,
+          "template": 18263,
+          "gate": 587
+        },
+        "hashes": {
+          "raw": "a2184bb6fd4b409f61e5fc47d78d514db82d55cc7c3c69ecc691f761de07b332",
+          "sample": "0eaea6e0633b8ba10a58182179c3a5e6500af53eb26a6b19cf400962413812b2",
+          "form": "579042c542ef420930dbd92f6737f202c444f7bfff3c61e89afdc96527e29860",
+          "template": "eaf4df19c3cfe5bfb9e4d3b46a86156190c8fc8d236e4083c3dedac9380248bd",
+          "gate": "b1bc1caa03fa5e978915c9bf0961b2a197825e73edc712048d905955f18a3bed"
+        },
         "tests": "test/unit/coverage-review.test.mjs",
+        "testsCount": "6/6",
+        "testsEvidence": {
+          "standard": "docs/evidence/tests-full-20261130aa.txt",
+          "fullLive": "docs/evidence/tests-full-20261130ac.txt"
+        },
         "verified": {
+          "selectedInFullPool": 15,
+          "fullPoolCaptured": 40,
           "human30": "reviewed",
           "external30": "pending-review",
           "assistantReviewer": "pending-review",
           "disagreement10of12": "reviewed",
-          "template": "pending-review"
+          "template": "pending-review",
+          "invalidNeedsReason": true,
+          "uncertainAllowed": true
         },
-        "hashes": {
-          "raw": "0d4dc693b3abd006ed841b3bc502f98ed62638d75200ed2fc2b029f2affc01fb",
-          "sample": "958bd0be659197db3959ec208e14590163814a430eb223522041fa48453ac210",
-          "template": "63fea35b529a63eecc746ad149baf99952f42c36564940f8e79c303363a11f30",
-          "form": "37d918d677c467ef72e73f673aef35e35d4e13f0e5775d7d982b129deb27a01c",
-          "gate": "c1abdd9c666cbda8cbb91cd91c32621e6c8a59d95dd2b0e933bed8ca2b79ede1",
-          "score": "5d2a328e0b3f6c1f448da96e7b523d07f91e2731b1c3665714acee1c7ebc6eff"
-        },
-        "testsEvidence": {
-          "standard": "docs/evidence/tests-full-20261129bf.txt",
-          "live": "docs/evidence/tests-full-20261129bg.txt"
-        },
-        "note": "Form hides machine expectations; only human_review with a non-model reviewer can pass. This is not Task Success and not a production active release.",
-        "templateAnswers": "eval/review/coverage-answers.template.json"
+        "note": "Form repair from m20994. Machine expectations are not embedded; only human_review with a non-model reviewer can pass. This is not Task Success and not a production active release."
       }
     },
     "capabilities": [
@@ -2786,7 +2867,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-29T13:34:18.703Z"
+    "updatedAt": "2026-11-30T00:16:00+08:00"
   },
   "implementationConstraints": [
     "D-001",
@@ -2818,6 +2899,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T15:39:40.769Z",
+  "updatedAt": "2026-11-30T00:16:00+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

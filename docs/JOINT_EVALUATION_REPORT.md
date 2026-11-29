@@ -98,7 +98,7 @@
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 重启后新窗口 0.18 天（截至 15:28Z，since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
-| coverage-quality | **blocked** | 三模式对照待人工复核；40 条人审包与计分脚本已就绪（D-093），samples=100 / samplesReviewed=0 |
+| coverage-quality | **blocked** | 三模式对照待人工复核；40 条人审包已按 m20994/D-094 重做（完整候选池、选中事实正文、独立遗漏维度），samples=100 / samplesReviewed=0 |
 | Task Success | 未采集 | 无真实模型凭据；mock 只验证机制 |
 | 100 条全量人审 | 未完成 | 80 条待填 |
 | 真实多步轨迹 | pilot 5 条 | 2 注入/3 弃权，非生产样本 |

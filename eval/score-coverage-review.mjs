@@ -14,13 +14,22 @@ import { normalizeLabelSource } from "./review-labels.mjs";
 const MODEL_REVIEWER = /assistant|self|external[-_ ]?llm|model/i;
 const DECISIONS = new Set(["yes", "no", "uncertain"]);
 const CONFIDENCE = new Set(["high", "medium", "low"]);
+const TEMPORAL = new Set(["current", "outdated", "uncertain", "not_applicable"]);
+function modeOf(row) { return row?.modes?.inferred ?? row?.inferred ?? {}; }
+function hasTemporalCheck(row) { return (row?.checks ?? []).some((check) => check.code === "temporal_validity"); }
 
 function answerComplete(row, answer) {
   if (!answer || typeof answer !== "object") return false;
   if (answer.sampleStatus === "invalid_sample") return false;
+  if (!DECISIONS.has(answer.questionValid)) return false;
+  if (!DECISIONS.has(answer.contextSufficient)) return false;
   if (!DECISIONS.has(answer.decisionAppropriate)) return false;
+  if (!DECISIONS.has(answer.retrievalMiss)) return false;
+  if (!DECISIONS.has(answer.selectionMiss)) return false;
   if (!CONFIDENCE.has(answer.confidence)) return false;
-  if (row.inferred?.decision === "inject") {
+  if (hasTemporalCheck(row) && !TEMPORAL.has(answer.temporalValidity)) return false;
+  if (modeOf(row).decision === "inject") {
+    if (!DECISIONS.has(answer.factCorrect)) return false;
     if (!["yes", "no", "uncertain", "not_applicable"].includes(answer.factsNecessary)) return false;
     if (!["yes", "no", "uncertain", "not_applicable"].includes(answer.factsSufficient)) return false;
   }
@@ -38,6 +47,8 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
   let disagreementsReviewed = 0;
   let yes = 0;
   let no = 0;
+  let retrievalMissYes = 0;
+  let selectionMissYes = 0;
   for (const row of rows) {
     const answer = answered[row.id];
     if (answer?.sampleStatus === "invalid_sample") { invalidSamples += 1; continue; }
@@ -46,6 +57,8 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
     if (row.disagree) disagreementsReviewed += 1;
     if (answer.decisionAppropriate === "yes") yes += 1;
     else if (answer.decisionAppropriate === "no") no += 1;
+    if (answer.retrievalMiss === "yes") retrievalMissYes += 1;
+    if (answer.selectionMiss === "yes") selectionMissYes += 1;
   }
   const disagreements = Number(raw?.disagreements ?? 0);
   const samples = Number(raw?.samples ?? raw?.rows?.length ?? 0);
@@ -53,7 +66,7 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
   const coverage = disagreements > 0 ? disagreementsReviewed >= 10 : samplesReviewed >= 30;
   const reviewed = human && samples >= 30 && coverage;
   const gate = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     status: reviewed ? "reviewed" : "pending-review",
     labelSource: sourceLabel,
     reviewer: sourceReviewer || null,
@@ -78,6 +91,9 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
       disagreementsReviewed,
       decisionYes: yes,
       decisionNo: no,
+      retrievalMissYes,
+      selectionMissYes,
+      invalidSamples,
       human,
       coverage,
       criteriaMet: reviewed

@@ -691,3 +691,19 @@
 - 计分验证：30 条完整 human_review → reviewed；同批 external_llm_review 或 reviewer=assistant-self → pending；12 个分歧中复核 10 个 → reviewed；只复核 30 个无分歧样本 → pending；模板答案 → pending。
 - 测试：`test/unit/coverage-review.test.mjs` 4/4；全量标准 340 tests / 331 pass / 9 skipped（`tests-full-20261129bf.txt`，SHA256 440fa94b388c937332a9b7bb170c1962fc579f86cce2df9b6f000df4f498ba2b），live 340/340（`tests-full-20261129bg.txt`，SHA256 83ab631e99a3b30247164414be33500f599d4b4d51c236643378939b85332f37）。
 - 边界：40 条是抽样，不是全量；机器标签不是 Task Success；不允许伪造 human_review；coverage-quality 仍 block，生产 Active 仍 blocked。D-093。
+
+## 67. Coverage 复核表修复：完整证据与独立遗漏判断（2026-11-30）
+
+- 用户 m20994 判定旧表不通过：40 条中 inferred/strict 各 15 注入、25 弃权、0 分歧；Tier2 全 unavailable；15 条 inject 的实际选中事实不在展示的 8 条候选正文中。只修复复核表与证据采集，不改 Recall 算法/阈值。
+- `eval/compare-coverage.mjs` 现在保留每个 review 样本**决策时**的完整候选池（第一轮检索结果，不事后重查），并记录 selectedFacts、reason、gate（covered/rejected 摘要）、groups、abstained、rejectedGroups、retrieval、task.context、knownFacts。40 条固定为 8 条重点弃权 + 5 条专项 + 全部 15 条 inject + 按步长补 25 条 abstain。
+- `eval/coverage-review-form.mjs` 每卡展示：任务/上下文/已知知识、inferred 与 strict 决策/原因/gate、选中事实完整正文与来源/证据/条件/例外/revision/docRevision/lifecycle、完整可展开候选池（搜索）、Tier2“未参与对照”；维度含问题有效性、上下文充分性、事实正确性、检索遗漏、选择遗漏（独立）、时效性（仅 P036）。`invalid_sample` 必须写原因，`uncertain` 保留；默认 `external_llm_review`。
+- `eval/score-coverage-review.mjs` 只接受 `human_review` + 非模型 reviewer；缺必填维度、invalid 无原因、external 均 `pending-review`；输出带 `retrievalMissYes`/`selectionMissYes`/`invalidSamples`。
+- 2026-11-30 真实快照（OpenViking 0.5.3，top5，read_content，scope `viking://user/admin/memories/topics/openviking/`）：100 任务、0 检索错误、inferred/strict 各 15 注入、0 分歧；Tier2 unavailable 且 `participated=false`。15 条 inject 的 selected 均在各自完整池内，选中正文已渲染。
+- 产物（SHA256）：
+  - `eval/results/coverage-comparison-raw.json`：a2184bb6fd4b409f61e5fc47d78d514db82d55cc7c3c69ecc691f761de07b332（17,862,124 B）
+  - `eval/review/coverage-sample.json`：0eaea6e0633b8ba10a58182179c3a5e6500af53eb26a6b19cf400962413812b2（15,151,595 B）
+  - `eval/review/coverage-form.html`：579042c542ef420930dbd92f6737f202c444f7bfff3c61e89afdc96527e29860（11,419,515 B）
+  - `eval/review/coverage-answers.template.json`：eaf4df19c3cfe5bfb9e4d3b46a86156190c8fc8d236e4083c3dedac9380248bd（18,263 B）
+  - `eval/review/coverage-comparison.json`：b1bc1caa03fa5e978915c9bf0961b2a197825e73edc712048d905955f18a3bed（587 B，pending-review）
+- 测试：`test/unit/coverage-review.test.mjs` 6/6；全量标准 **342 tests / 333 pass / 9 skipped**（`tests-full-20261130aa.txt`，SHA256 5dfe5a89…424be）；full live（OpenViking + 隔离 Fact API 1941）**342 tests / 342 pass / 0 skipped**（`tests-full-20261130ac.txt`，SHA256 be68d878…0bdce3）。D-094。
+- 边界：40 条是抽样；Tier2 未参与；仍需真人填写；`external_llm_review` 不计 human；coverage-quality 与生产 Active 继续 blocked。

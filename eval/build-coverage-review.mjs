@@ -26,23 +26,23 @@ const tasks = existsSync(tasksPath) ? lines(tasksPath) : [];
 const built = buildCoverageReviewRows(raw, tasks, { target });
 const generatedAt = new Date().toISOString();
 const sample = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   kind: "coverage-review-sample",
   generatedAt,
   source: "eval/results/coverage-comparison-raw.json",
   total: built.total,
   samples: built.rows.length,
-  dimensions: COVERAGE_REVIEW_DIMENSIONS.map(({ key, label, help, options, required, injectOnly, disagreeOnly }) => ({ key, label, help, options, required, injectOnly: Boolean(injectOnly), disagreeOnly: Boolean(disagreeOnly) })),
+  dimensions: COVERAGE_REVIEW_DIMENSIONS.map(({ key, label, help, options, required, injectOnly, disagreeOnly, checkOnly }) => ({ key, label, help, options, required, injectOnly: Boolean(injectOnly), disagreeOnly: Boolean(disagreeOnly), checkOnly: Boolean(checkOnly) })),
   rows: built.rows
 };
 const answers = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   kind: "coverage-review-answers",
   labelSource: null,
   reviewer: null,
   reviewedAt: null,
   source: "eval/results/coverage-comparison-raw.json",
-  answers: Object.fromEntries(built.rows.map((row) => [row.id, { sampleStatus: "valid", decisionAppropriate: null, factsNecessary: row.inferred.decision === "inject" ? null : "not_applicable", factsSufficient: row.inferred.decision === "inject" ? null : "not_applicable", modeChoice: row.disagree ? null : "same", confidence: null, notes: "" }]))
+  answers: Object.fromEntries(built.rows.map((row) => [row.id, { sampleStatus: "valid", invalidReason: "", questionValid: null, contextSufficient: null, decisionAppropriate: null, factCorrect: row.modes.inferred.decision === "inject" ? null : "not_applicable", factsNecessary: row.modes.inferred.decision === "inject" ? null : "not_applicable", factsSufficient: row.modes.inferred.decision === "inject" ? null : "not_applicable", retrievalMiss: null, selectionMiss: null, temporalValidity: null, modeChoice: row.disagree ? null : "same", confidence: null, notes: "" }]))
 };
 const form = renderCoverageReviewForm(built.rows, { generatedAt, total: built.total, rawPath: "eval/results/coverage-comparison-raw.json" });
 
@@ -50,4 +50,4 @@ mkdirSync(resolve(root, "eval/review"), { recursive: true });
 writeFileSync(resolve(root, "eval/review/coverage-sample.json"), JSON.stringify(sample, null, 2) + "\n");
 writeFileSync(resolve(root, "eval/review/coverage-answers.template.json"), JSON.stringify(answers, null, 2) + "\n");
 writeFileSync(resolve(root, "eval/review/coverage-form.html"), form);
-console.log(JSON.stringify({ total: built.total, samples: built.rows.length, inject: built.rows.filter((r) => r.inferred.decision === "inject").length, disagreements: built.rows.filter((r) => r.disagree).length, form: "eval/review/coverage-form.html" }));
+console.log(JSON.stringify({ total: built.total, samples: built.rows.length, inject: built.rows.filter((r) => r.modes.inferred.decision === "inject").length, disagreements: built.rows.filter((r) => r.disagree).length, form: "eval/review/coverage-form.html" }));

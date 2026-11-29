@@ -1341,3 +1341,28 @@
 **证据/产物**：`eval/results/coverage-comparison-raw.json`、`eval/review/coverage-sample.json`、`coverage-answers.template.json`、`coverage-form.html`、`eval/review/coverage-comparison.json`（pending-review）、`eval/results/coverage-review-score.json`。
 
 **限制**：40 条只是 100 条的确定性抽样，不是全量；机器标签仍是开发诊断，不是 Task Success；必须由人填写，`external_llm_review` 与模板答案不能过门禁；coverage-quality 仍 block，生产 Active 仍 blocked。
+
+## D-094：Coverage 复核表必须展示决策时的完整证据（2026-11-30）
+
+**背景（用户 m20994 裁定）**：D-093 生成的 `coverage-form.html` 不通过。实际 40 条样本中 inferred/strict 均 15 注入、25 弃权、0 分歧，Tier2 全 unavailable；但 15 条注入样本的实际选中事实均不在各自展示的 8 条候选正文中，也没有完整候选池、选中事实来源/证据/条件/版本/生命周期、注入/弃权原因和独立的检索遗漏/选择遗漏入口。复核人无法判断。
+
+**裁决**：只修复复核表生成器与证据采集，不修改 Recall 算法、选择阈值、`coverageMode` 或生产配置。复核材料必须逐条提供：
+1. 原始任务与当前决策；
+2. Agent 当前有效上下文与已知知识；
+3. 实际选中事实的完整正文（不是 Fact ID）；
+4. 事实来源、证据、条件、版本、生命周期；
+5. 决策时完整候选池的可展开/可过滤视图；
+6. 注入或弃权的具体原因与 gate 诊断；
+7. 检索遗漏与选择遗漏两个独立判断入口。
+
+**实现**：
+- `eval/compare-coverage.mjs` 为每个 review 样本保留决策时的完整候选池（第一轮检索的 `_pool`，非事后重查），并对 100 条逐条记录 `selectedFacts`、`reason`、`gate`（covered/rejected 摘要）、`groups`、`abstained`、`rejectedGroups`、`retrieval`、`task.context`、`knownFacts`；候选池用 `poolFact` 紧凑字段，避免 full factView 的体积。
+- 固定 40 条：8 条重点弃权 `V2-P022/P025/P029/P037/P040/P045/P052/P057`、5 条专项 `V2-P030/P031/P035/P047/P036`、全部 15 条 inject，再按步长补 abstain；`review.ids` 写入 raw，builder 按该顺序，不再自行改变样本。
+- `eval/coverage-review-form.mjs` 重写：展示任务/上下文/已知知识、inferred 与 strict 决策/原因/gate、选中事实完整正文及 provenance、完整候选池（lazy render + 搜索）、Tier2「未参与对照」；维度增加问题有效性、上下文充分性、事实正确性、检索遗漏、选择遗漏、时效性（仅 P036）；`invalid_sample` 必须写原因，`uncertain` 保留；默认 `external_llm_review`。
+- `eval/score-coverage-review.mjs`：只有 `human_review` 且 reviewer 非模型、`samples>=30`、0 分歧时 `samplesReviewed>=30`（有分歧时 `disagreementsReviewed>=10`）才 `reviewed`；缺必填维度、invalid 无原因、`external_llm_review` 一律 `pending-review`，并统计 `retrievalMissYes`/`selectionMissYes`/`invalidSamples`。
+
+**2026-11-30 真实快照（OpenViking 0.5.3，top5、read_content、scope `viking://user/admin/memories/topics/openviking/`）**：100 任务、0 检索错误；inferred 与 strict 各 15 注入、25 弃权（抽样）、0 分歧；Tier2 `unavailable` 且 `participated=false`。raw `a2184bb6…b332`（17,862,124 B）、sample `0eaea6e0…12b2`（15,151,595 B）、form `579042c5…9860`（11,419,515 B）；15 条 inject 的 selected 均在各自完整池内，选中事实正文已渲染进表单。
+
+**测试**：`test/unit/coverage-review.test.mjs` 6/6（选择顺序、builder 保留完整池/选中正文/原因/Tier2、表单隐藏期望、30 条 human 才 reviewed、uncertain/invalid、10 分歧门槛）；全量标准 **342 tests / 333 pass / 9 skipped**（`docs/evidence/tests-full-20261130aa.txt`），full live（OpenViking + 隔离 Fact API 1941）**342 tests / 342 pass / 0 skipped**（`docs/evidence/tests-full-20261130ac.txt`）。
+
+**限制**：40 条仍是确定性抽样；Tier2 未参与；所有覆盖判断仍需真人独立复核，`external_llm_review` 不计 human；生产 Active 与 coverage-quality 继续 blocked。
