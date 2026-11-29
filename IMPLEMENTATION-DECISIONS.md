@@ -1046,3 +1046,20 @@
 - 证据 `docs/evidence/G14-tool-triggered-positive.txt` 与两份 jsonl；全量 314 tests / 314 pass（含 live）。
 
 **限制**：知识来自 `probe/ov-stub.mjs` 而非生产语料；mock LLM；失败文本是合成的；单条正例不能证明所有真实错误的主体抽取正确，也不是质量指标。生产 Active 仍 blocked。
+
+
+## D-078：服务宿主跨 DSH 退出的受控探针（2026-11-29）
+
+**问题**：服务管理器用 PowerShell `Start-Process`（hidden + redirected stdio）启动 supervisor/service；DSH 的 subprocess runner 在 Windows 上为每条工具命令创建 kill-on-close Job。此前报告把“Job Object 可能在 DSH 退出时杀掉服务”列为未验证限制，只是从 asar 字符串和父子链推断。
+
+**决策**：不改代码，先做行为探针：独立 headless DSH 加载 mock provider，单个 tool call 内分别执行 (a) 与 `Ov-StartService` 相同的 `Start-Process`；(b) `ov-services.ps1 start` 隔离单服务配置；(c) `ov-services.ps1 supervisor-start` 隔离 supervisor。headless DSH exit 0 后检查 PID。另测 `CREATE_BREAKAWAY_FROM_JOB` 与 `IsProcessInJob(NULL)`，避免把 job 存在误当 job 归属。
+
+**结果**：
+- (a) sentinel PID 8184 存活。
+- (b) service PID 15824 在 DSH 退出后存活；`stop` 返回 ok 且进程消失。
+- (c) supervisor PID 22020 与 managed service PID 11588 均存活；supervisor cycle=4、heartbeat `2026-11-29T10:38:54.492Z`；`supervisor-stop` 后 service 仍存活（预期分离），再手动清理。
+- 负结果：tool 进程内 `CreateProcessW` + `CREATE_BREAKAWAY_FROM_JOB` 失败 `ERROR_ACCESS_DENIED` (5)；`Start-Process`/WMI 子进程 `IsProcessInJob(NULL)=true`。
+
+**结论**：在本机，经 `ov-services.ps1` 的 `Start-Process` 路径启动的 supervisor/service 能跨 graceful headless DSH 退出存活；原限制对该路径不成立。
+
+**限制**：只测 graceful exit 0；未测强制杀 DSH、注销/重启、外层 job 关闭；未证明 job 身份；隔离单服务配置，生产 supervisor 未安装/未运行；未验证开机自启。证据 `docs/evidence/JOB-OBJECT-20261129.txt`。

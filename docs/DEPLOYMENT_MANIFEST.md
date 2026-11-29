@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `f49e095cd206dac3cba915e85fb2674b5bdb6568` | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `567ccbb02cf0ecdb72719a51fb9b8651cc905d4f` | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树 | **无远程备份**；快照见 `_backup/joint-20261129T154215/memory_ops.zip` |
@@ -40,7 +40,7 @@
 | Fact API key | `D:/OpenVikingData/_work/fact-api/keys.json` | 仅 loopback，隔离 key |
 | Fact API 日志 | `D:/OpenVikingData/_work/fact-api/{out,err}.log` | 本地 |
 | 联合现场快照 | `D:/OpenVikingData/_backup/joint-20261129T154215` | memory_ops.zip、service_manager.zip、Reflex diff |
-| 多项目探针结果 | `eval/results/multi-project-scope.json` | 2 scope / 176+62 facts / 越界 0 |
+| 多项目探针结果 | `eval/results/multi-project-matrix.json` | 8 个真实项目 / 单项目 11–243 facts / 越界 0 |
 | 双路 Shadow 证据 | `docs/evidence/G11-*.jsonl` | Topic-only 弃权 vs Fact API 注入 |
 
 ## 4. 生产边界
@@ -50,7 +50,7 @@
 - Topic Markdown 正文零修改；Registry 只读派生。
 - Memory Ops 生产 CAS = observe；Admin Strict / Executor / Canary 未启用。
 - Reflex 生产桌面 = shadow；无真实注入账本，不自动转 Active。
-- 无 Windows Service、无计划任务、无 supervisor 运行。
+- 无 Windows Service、无计划任务；生产 supervisor 未运行。隔离探针中的 supervisor 已停止。
 - 未创建生产 API key；未把 Fact API 接入生产。
 
 ## 5. 发布门禁
@@ -74,6 +74,7 @@
 - `docs/evidence/tests-full-20261129ah.txt`（live 316/316）
 - `eval/results/multi-project-matrix.json`（8 个真实项目只读矩阵；D-070 边界）
 - `docs/evidence/G14-tool-triggered-positive.txt`（工具失败 focus 修复：Write-Error → COM15，隔离真机注入 F006；D-077）
+- `docs/evidence/JOB-OBJECT-20261129.txt`（ov-services.ps1 的 Start-Process 路径在 graceful headless DSH 退出后存活；D-078）
 
 ## 7. 变更纪律
 

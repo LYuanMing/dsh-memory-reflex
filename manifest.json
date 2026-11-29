@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "123130dbaa202679e08de7cc4b2e69bc0cc01e1f5f9727aa97a93ac8946053be",
-      "bytes": 118947
+      "sha256": "bbc96a136f42ae12913cf2c9cfdffbde54676936352af430afd36283fb6e2d5b",
+      "bytes": 120748
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -89,8 +89,8 @@
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
-      "sha256": "f38ce17c3fb3970a503e7e11688b40b400a54559ea74ac5fc7de18376ac98b77",
-      "bytes": 8194
+      "sha256": "6d9660b1d9514051cff186f66eaa331fb3b725de8f089d85725f1d56a391cfca",
+      "bytes": 10669
     },
     "multiProjectScope": {
       "path": "docs/MULTI_PROJECT_SCOPE_REPORT.md",
@@ -104,13 +104,13 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "b3d8c2d3d72e9f77bffb432fc95c3f2e1a0d24a12390aa4f8840868ef63ee15a",
-      "bytes": 9078
+      "sha256": "83e20ca48d94379ee100037216fdae5c9d71df9ad7fabe65cd58317ceee5b0f9",
+      "bytes": 9443
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "97dab59792171122761a6122f62d57e4255088735b13f521fd6465f09d195098",
-      "bytes": 4545
+      "sha256": "ced9bb92f179e074b6c013be442d35a50cebc023e2375297456afb044880408a",
+      "bytes": 4753
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -1775,7 +1775,7 @@
           "docs/ROLLBACK.md"
         ],
         "branches": {
-          "joint": "f49e095cd206dac3cba915e85fb2674b5bdb6568",
+          "joint": "567ccbb02cf0ecdb72719a51fb9b8651cc905d4f",
           "main": "02438783a13018f79b2ea25f4295b60b746ea780",
           "research": "ed916a6feaa26016bf020dba00320072dfeba8f4"
         },
@@ -1849,6 +1849,37 @@
         "evidenceSha256": "9e5a2ee6f0c5e0d2f80c3b93b70b3a6e9bcd82993fc46cd2d8f454851913dfd0",
         "fix": "D-076 conflict only when value sets are disjoint",
         "limitations": "stub server, single session, mock LLM; production awareness default off"
+      },
+      "jobObjectProbe": {
+        "status": "pass-graceful-dsh-exit",
+        "host": "Windows 11 build 26300",
+        "method": "independent headless DSH + mock provider; Start-Process / ov-services.ps1 start / supervisor-start",
+        "results": {
+          "redirectSentinel": {
+            "pid": 8184,
+            "aliveAfterDshExit": true
+          },
+          "service": {
+            "pid": 15824,
+            "startedAt": "2026-11-29T10:35:52Z",
+            "aliveAfterDshExit": true,
+            "stopOk": true
+          },
+          "supervisor": {
+            "pid": 22020,
+            "servicePid": 11588,
+            "aliveAfterDshExit": true,
+            "heartbeat": "2026-11-29T10:38:54.492Z"
+          }
+        },
+        "negative": {
+          "breakaway": "ERROR_ACCESS_DENIED(5)",
+          "isProcessInJob": "ambiguous, not used as proof"
+        },
+        "evidence": "docs/evidence/JOB-OBJECT-20261129.txt",
+        "limits": "graceful exit 0 only; no forced DSH kill, logoff/reboot, outer-job close, auto-start, or production service restart",
+        "evidenceSha256": "85778bd61ef8158639d7ffe1fa34dcaf7bf8b893ebcb4590a40cb9a25d4b552f",
+        "evidenceBytes": 4379
       }
     },
     "capabilities": [
@@ -1992,6 +2023,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T10:22:21.293Z",
+  "updatedAt": "2026-11-29T10:44:20.061Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

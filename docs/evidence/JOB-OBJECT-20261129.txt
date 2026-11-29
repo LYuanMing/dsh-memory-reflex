@@ -1,0 +1,53 @@
+# Windows Job Object / service-host survival probe (2026-11-29)
+
+Scope: isolated lifecycle probe only. No production service was started, stopped, or restarted; no OpenViking Topic/config/embedding/official-plugin change.
+
+Host: Windows 11 build 26300; Node v26.13.0; DSH 0.2.2-rc.3 (headless); mock LLM 127.0.0.1:18081.
+
+## Question
+
+service_manager starts services with PowerShell Start-Process (hidden window + redirected stdout/stderr). Earlier text assumed a Windows Job Object might kill those children when the DSH session exits. This probe tests the actual behavior instead of inferring it from Job strings in the DSH asar.
+
+## Method
+
+1. A separate headless DSH process loads D:/OpenVikingData/_work/job-probe/job-probe.patch.yml: DeepSeek providers disabled, one OpenAI-compatible mock provider (127.0.0.1:18081).
+2. probe/mock-llm.mjs is run with MOCK_MAX_TOOLS=1 and a single pwsh tool call.
+3. The tool command differs per probe (below). It starts a long-lived process and records its PID.
+4. The headless DSH exits 0; then a separate shell reads the PID file and checks Get-Process -Id.
+5. All probe processes are stopped after the check. Production services 1934/1939/worker are not touched.
+
+## Results
+
+| Probe | Launcher | Observed after headless DSH exit 0 | Cleanup |
+|---|---|---|---|
+| 1. exact Ov-StartService primitive | Start-Process -FilePath powershell.exe -ArgumentList '-NoProfile','-Command','Start-Sleep -Seconds 180' -PassThru -WindowStyle Hidden -RedirectStandardOutput ... -RedirectStandardError ... | sentinel PID 8184 alive | killed |
+| 2. ov-services.ps1 -Action start -Service jobprobe -Wait | isolated config _work/job-probe/ov-jobprobe.json, one no-port service, same redirects as production | service PID 15824 started 18:35:52 local, healthy 18:35:53; alive after exit; stop returned ok and process gone | stopped via manager |
+| 3. ov-services.ps1 -Action supervisor-start | same isolated config; supervisor then started the managed service | supervisor PID 22020 and service PID 11588 alive; supervisor state cycle 4, heartbeat 2026-11-29T10:38:54.492Z, service running | supervisor-stop stopped supervisor; service remained alive (expected separation), then killed manually |
+
+Probe 3 proves both layers: the supervisor itself survives the DSH exit and its Start-Process-managed service does too.
+
+## Negative probe: breakaway and IsProcessInJob
+
+- CreateProcessW with CREATE_BREAKAWAY_FROM_JOB (0x01000000) from the tool process failed with ERROR_ACCESS_DENIED (5). Breakaway is not available to this child.
+- Plain Start-Process children and Win32_Process.Create children both report IsProcessInJob(..., NULL) === true.
+- Therefore in_job alone does not identify the DSH job, and the probe does not claim which job the survivor belongs to. The behavioral result is the evidence: the process is still alive after the DSH process that launched it exited.
+
+## Conclusion
+
+For the actual Ov-StartService / Ov-StartSupervisor path (PowerShell Start-Process with hidden window and redirected stdio), a graceful exit of the DSH session that launched the manager does not kill the supervisor or its managed service on this host. This removes the previous Job Object may kill services limitation for this path.
+
+## Honest limits
+
+- Only graceful headless DSH exit (exit code 0) was tested. Forced/abrupt termination of a desktop DSH process, Windows logoff/reboot, and an outer job close were not tested.
+- The probe did not prove the survivor Job identity or that its parent/outer job is safe; it only shows survival after the launching DSH session exited.
+- Headless DSH itself was launched by the current agent tool. The probe isolates the headless session subprocess job; an outer user/session job remains outside the claim.
+- The supervisor in the probe used an isolated one-service config, not the production three-service config; production supervisor is still not installed or running.
+- Auto-start at logon and watchdog task remain uninstalled and untested.
+
+## Reproduction assets
+
+- Patch: D:/OpenVikingData/_work/job-probe/job-probe.patch.yml
+- Mock: D:/OpenVikingData/dsh-memory-reflex/probe/mock-llm.mjs with MOCK_MAX_TOOLS=1, MOCK_TOOL_COMMAND=...
+- Isolated config: D:/OpenVikingData/_work/job-probe/ov-jobprobe.json
+- Wrappers: run-start.ps1, run-supervisor.ps1
+- Logs and pid files under D:/OpenVikingData/_work/job-probe/

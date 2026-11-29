@@ -553,3 +553,12 @@
 - 修复后会话 `session-69612397-ef16-430a-ae30-8fb3e4526e91`：focus `COM15`，step2 active 注入 F006（`Fc631569c41`），seq=25、157 estimated tokens、ledger 1；step3 重复失败转 `already_injected`，无二次注入。
 - 证据：`G14-tool-triggered-positive.txt`、`G14-tool-triggered-positive-decisions.jsonl`、`G14-tool-triggered-positive-ledger.jsonl`；D-077。
 - 限制：知识来自 `probe/ov-stub.mjs`，mock LLM，失败文本合成；单条正例，不是质量指标。
+
+
+## 52. Windows Job Object / DSH 退出探针（2026-11-29）
+
+- 独立 headless DSH + mock provider；单个 tool call 内用与 `Ov-StartService` 相同的 `Start-Process` 参数（hidden + redirect）启动 sentinel，或调用 `ov-services.ps1` 启动隔离 service / supervisor。
+- 结果：sentinel PID 8184 存活；service PID 15824 存活且 `stop` 清理成功；supervisor PID 22020 与 managed service PID 11588 均存活，supervisor cycle=4、heartbeat `2026-11-29T10:38:54.492Z`。
+- 负结果：tool 进程内 `CREATE_BREAKAWAY_FROM_JOB` 失败 `ERROR_ACCESS_DENIED` (5)；`IsProcessInJob(NULL)=true` 不能判断 job 归属。
+- 证据：`JOB-OBJECT-20261129.txt`；D-078。
+- 限制：只测 graceful headless DSH 退出；未测强制杀 DSH、注销/重启、外层 job 关闭；隔离单服务配置，生产 supervisor 未安装/未运行。

@@ -50,10 +50,11 @@
 | 进程存活 | 3 个服务的父链已断开仍健康，说明独立于 DSH | 同上 |
 | PID 复用防护 | stop 路径新增名称+命令行匹配；未匹配写 `stop.pid_reuse_ignored` | 本轮修改 |
 | 单实例锁 | start/stop/restart/start-all/stop-all 用 state 排他锁；并发 A/B 区间不重叠，死 PID 锁可回收 | `SERVICE-LOCK-20261129.txt` |
-| 持久化 | 未安装任务、supervisor 未运行；Windows Service 不可行 | 同上 |
+| 持久化 | 生产未安装任务、supervisor 未运行；隔离探针已验证 supervisor/service 可跨 graceful DSH 退出存活；Windows Service 不可行 | 同上 / `JOB-OBJECT-20261129.txt` |
+| Job Object / DSH 退出 | 隔离 headless DSH 中由 `ov-services.ps1` 启动 supervisor/service；DSH exit 0 后均存活；`stop`/`supervisor-stop` 可清理 | `JOB-OBJECT-20261129.txt` |
 | 多项目 Scope | 8/8 单测；8 个真实项目各一次只读 find（11–243 facts/项目，越界 0）；跨项目问题解析 2 scope、125/62 facts；sibling/未知/跨 space/穿越均拒绝 | `multi-project-matrix.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
 
-**未证明**：DSH Job Object、开机自启、跨项目授权语义；单实例锁只覆盖同一 StateDir，不是内核 mutex。
+**未证明**：强制终止/重启机器后的存活、开机自启、跨项目授权语义；graceful DSH 退出已由探针覆盖。单实例锁只覆盖同一 StateDir，不是内核 mutex。
 
 ### 4.2 官方 Auto Recall 与 Reflex 去重（stub 真机）
 
