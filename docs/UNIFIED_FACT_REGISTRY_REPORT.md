@@ -105,7 +105,7 @@ Fact API 新增 `--registry-root`：启动时解析 `CURRENT.json`、校验 gene
 - 真实缺陷：incremental build 只重建当前 corpus 的 parts，不删除已消失 rel_path 的 part 文件；renamed/moved/deleted topic 后，publish 前从磁盘加载 index 会看到旧 part 中已退休的 fact_uid，报 `part fact not flat`，拒绝发布。
 - 修复：`FactRegistryV2.build()` save 前以当前 parts 的 `_part_name` 为保留集合，删除 `parts/` 中不在集合的 JSON；新增 rename/move 回归测试。
 - 隔离真机（Fact API 1954，`--watch-current`）：跨项目重命名后 facts 仍 4、retired 2；移动后 facts 4、retired 4；新增 20×10 facts 后 204 facts（sync 609.1 ms）；writer 重写 220 次 + 5 次 sync 全部成功；同一 PID 12588 / started_at 贯穿，1954 最终 generation 一致。
-- 测试 `test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**；证据 `docs/evidence/REGISTRY-SYNC-EDGES-20261129.json`（SHA256 `B38323AF…`）、`.txt`（`15C3906E…`）；D-090。
+- 测试 `test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**；证据 `docs/evidence/REGISTRY-SYNC-EDGES-20261129.json`（SHA256 `30EA2C86…`）、`.txt`（`E5EEE6D7…`）；D-090。
 
 ## 4. 与 live 的关系
 

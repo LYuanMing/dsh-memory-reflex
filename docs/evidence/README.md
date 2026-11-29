@@ -658,5 +658,5 @@
 - 发现并修复真实缺陷：增量 build 不删除已消失 rel_path 的旧 part；rename/move/delete topic 后 publish 前 validate 报 `part fact not flat`。修复为 save 前删除当前 parts 之外的 part 文件，新增 rename/move 回归测试。
 - 隔离真机 127.0.0.1:1954（Fact API `--watch-current`）：跨项目重命名 facts 4/retired 2；移动到嵌套目录 facts 4/retired 4；新增 20 topic×10 facts 后 204 facts（609.1 ms）；220 次并发写入 + 5 次 sync 0 错误，最终 204 facts；同一 PID 12588/started_at。
 - 测试 `test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**。
-- 证据 `REGISTRY-SYNC-EDGES-20261129.txt`（SHA256 15C3906E…）、`.json`（SHA256 B38323AF…）、`tests-memoryops-20261129edges.txt`（SHA256 F4233B25…）；探针 `_work/probe-registry-sync-edges.py`；D-090。
+- 证据 `REGISTRY-SYNC-EDGES-20261129.txt`（SHA256 E5EEE6D7…）、`.json`（SHA256 30EA2C86…）、`tests-memoryops-20261129edges.txt`（SHA256 22F67C14…）；探针 `_work/probe-registry-sync-edges.py`；D-090。
 - 限制：合成 topic、单 writer 线程；未做真实 SIGKILL、跨卷移动、并发多发布者、生产语料规模；`--watch` 未长跑；未接生产 publication/Fact API/1939。

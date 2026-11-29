@@ -121,7 +121,7 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 真实缺陷：增量构建不删除已消失 rel_path 的旧 part 文件；rename/move/delete topic 后 publish 前 validate 报 `part fact not flat`，无法发布新 generation。修复为 save 前删除当前 parts 集合之外的 part 文件，并加回归测试。
 - 隔离真机（Fact API 1954，`--watch-current`）：跨项目重命名后 facts 4 / retired 2；移动到嵌套目录后 facts 4 / retired 4；新增 20 topic × 10 facts 后 204 facts，sync 609.1 ms；writer 重写 220 次 + 5 次 sync 全部成功，最终 204 facts。
 - 同一 Fact API PID 12588、started_at 2026-11-29T14:11:06.634827Z 贯穿所有切换，最终 pointer 与 generation 一致；1954 已停止监听。
-- 测试 `test_registry_sync.py` 5/5，全量 memory_ops 214 tests OK；证据 `docs/evidence/REGISTRY-SYNC-EDGES-20261129.json/.txt`（JSON SHA256 `B38323AF…`）；D-090。
+- 测试 `test_registry_sync.py` 5/5，全量 memory_ops 214 tests OK；证据 `docs/evidence/REGISTRY-SYNC-EDGES-20261129.json/.txt`（JSON SHA256 `30EA2C86…`）；D-090。
 
 ## 6. 限制
 

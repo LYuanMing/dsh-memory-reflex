@@ -1264,8 +1264,8 @@
 - 并发 writer 重写目标 topic 220 次，同时 5 次 sync：writer_errors=0、sync_errors=0、5 个 generation，最终 204 facts。
 - Fact API 同一进程 PID 12588、started_at 2026-11-29T14:11:06.634827Z；所有步骤后 health pointer 与最终 generation 一致；进程终止后 1954 无监听。
 
-**测试**：`memory_ops/tests/test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**（`docs/evidence/tests-memoryops-20261129edges.txt`，SHA256 F4233B25…）。
+**测试**：`memory_ops/tests/test_registry_sync.py` 5/5；全量 memory_ops **214 tests OK**（`docs/evidence/tests-memoryops-20261129edges.txt`，SHA256 22F67C14…）。
 
-**证据**：`docs/evidence/REGISTRY-SYNC-EDGES-20261129.json`（SHA256 B38323AF…）、`.txt`（SHA256 15C3906E…）；探针脚本 `_work/probe-registry-sync-edges.py`；memory_ops 快照 `_backup/memory_ops-20261129T2215.zip`（111 files / 5,833,608 B，SHA256 2603F03A…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.5、`FACT_API_INTEGRATION_REPORT.md` §5.8。
+**证据**：`docs/evidence/REGISTRY-SYNC-EDGES-20261129.json`（SHA256 30EA2C86…）、`.txt`（SHA256 E5EEE6D7…）；探针脚本 `_work/probe-registry-sync-edges.py`；memory_ops 快照 `_backup/memory_ops-20261129T2215.zip`（111 files / 5,833,608 B，SHA256 2603F03A…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.5、`FACT_API_INTEGRATION_REPORT.md` §5.8。
 
 **限制**：仍为合成 topic；单 writer 线程；未做真实 SIGKILL、跨卷移动、并发多发布者（锁单测覆盖）和生产语料规模；`--watch` 长运行未验证；未接生产 publication/Fact API/1939；生产 Active 仍 blocked。

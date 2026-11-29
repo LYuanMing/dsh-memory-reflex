@@ -37,7 +37,7 @@
 | Fact API 在线热加载 | `--watch-current` 同一 Fact API 进程 gen1 5 → gen2 6 → gen3 7 facts；30/30 health + 30/30 facts 请求 pointer/total 与期望一致；PID/started_at 不变；health p95 15.77ms；46 tests OK | `FACT-API-WATCH-CURRENT-20261129.txt/.json`；D-087 |
 | 回滚新鲜度边界 | 指针回滚到 gen1、corpus 仍 gen2 时 health counts=5 但 served total=0/stale_excluded=5；恢复 corpus 后 total=5。指针回滚不等于数据回滚 | `FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`；D-088 |
 | 增量同步→发布→热加载 | `registry_sync.py`：gen1 2 → gen2 3（新增）→ gen3 1（删除，retired=2）→ unchanged；同一 Fact API PID/started_at，切换期间 11 次 health 0 错误；4/4 单测 | `REGISTRY-SYNC-20261129.txt/.json`（JSON SHA256 `6B81FAA2…`）；D-089 |
-| 增量同步拓扑边界 | 重命名/移动后 facts 4、retired 2/4；大批增量 204 facts（609 ms）；220 次并发写入 + 5 次 sync 0 错误；同一 Fact API PID 12588；修复孤儿 part 文件缺陷；5/5 单测 | `REGISTRY-SYNC-EDGES-20261129.txt/.json`（JSON SHA256 `B38323AF…`）；D-090 |
+| 增量同步拓扑边界 | 重命名/移动后 facts 4、retired 2/4；大批增量 204 facts（609 ms）；220 次并发写入 + 5 次 sync 0 错误；同一 Fact API PID 12588；修复孤儿 part 文件缺陷；5/5 单测 | `REGISTRY-SYNC-EDGES-20261129.txt/.json`（JSON SHA256 `30EA2C86…`）；D-090 |
 | live 1939 | 332 topics / 9,409 facts（旧快照，未切新） | `service_manager status` |
 | Fact API 只读 | health 200、401、scope 隔离、fresh/stale/identity；4/4 live | `fact-api-live.test.mjs` |
 | Worker | 重启后新窗口 run_id `run-20261129T111209Z`，started_at 11:12:08Z；371 events / backlog 0 / last_error null；旧 24h 窗口在重启时中断，不并入 | `_work/p59-shadow/status.json`、`REBOOT-RECOVERY-20261129.txt` |

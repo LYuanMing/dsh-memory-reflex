@@ -2,7 +2,7 @@
 
 日期：2026-11-29
 探针：D:/OpenVikingData/_work/probe-registry-sync-edges.py
-结果 JSON：docs/evidence/REGISTRY-SYNC-EDGES-20261129.json（SHA256 b38323afb6ead7e64e108d9f80e9107510efc9b412ef898525b4f9d33f1a9df8）
+结果 JSON：docs/evidence/REGISTRY-SYNC-EDGES-20261129.json（SHA256 30ea2c86b760a2ca524e706fdab346de7006155566baf54685057db2be6936c8）
 
 ## 目的
 验证 Topic 唯一权威 -> registry_sync 增量构建 -> publication -> Fact API --watch-current
@@ -36,4 +36,4 @@ memory_ops/tests/test_registry_sync.py::test_topic_rename_and_move_keep_registry
 - 合成 topic/事实；单 writer 线程；未做真实 SIGKILL、跨卷移动、并发多发布者（锁单测已覆盖）、
   生产语料规模；未接生产 publication / Fact API / 1939。
 - 修复后 memory_ops 全量 214 tests OK：docs/evidence/tests-memoryops-20261129edges.txt
-  （SHA256 f4233b251ac57a1c2745181ce5cb251fe1ff0eca5d5f0508af4f80f4a18746c3）。
+  （SHA256 22f67c14a3677bb8e8dec33483f2fb1fe96095c8bc8d17b9e3ee703231b51489）。
