@@ -966,3 +966,19 @@
 **决策**：adopt pid 文件 PID 前必须同时通过 `match.names`、`match.all`、`match.none`；不匹配时写 `stop.pid_reuse_ignored` 并删除陈旧 pid 文件。仍不校验启动时间/二进制哈希。
 
 **证据**：`docs/SERVICE_LIFECYCLE_REPORT.md`；改后 `ov-services.ps1 -Action status -Json` exit 0。
+
+
+## D-072 m14964：Fact API 以 registry.generated_at 作为 Generation 门禁（2026-11-29）
+
+**背景**：Fact API 可能服务旧 Registry（1940：9,566 facts / 338 topics）而生产 Topic 已增长到 367 topics；Reflex 若把两个 Generation 的事实混进同一候选池，会静默使用过期事实。m14964 要求 Registry 完整性/Generation 协商。
+
+**决策**：
+- 配置新增 `retrieval.factApi.expectedGeneration`（默认空）、`requireValidated`、`requireReadOnly`、`healthTtlMs`。
+- `FactApiClient.ensureReady()` 在每次检索前（按 TTL 缓存）校验：`registry.validated===true`、只读、且 `expectedGeneration === registry.generated_at`。
+- 失败分别抛 `fact_api_not_ready` / `fact_api_generation_mismatch`；app 记 `fact_api_failed` 并只降级到 Topic，不混合候选。
+- 使用 `generated_at` 而不是 digest：当前 Fact API health 的 `digests` 为空对象；不伪造不存在的 digest。
+- 不自动热切换 Registry；切换必须由部署方显式改配置并重启。
+
+**验证**：12 单测（mismatch/unvalidated/writable/TTL/0 TTL/配置）；live 6/6（真实 generated_at pin、mismatch 拒绝）；真机 1941 正例与错误 generation 负例见 `docs/evidence/FACT-API-1941.txt`。
+
+**限制**：`generated_at` 只代表生成时刻，不证明内容完整；不校验 corpus/facts digest；不是多 Generation 并发协商。

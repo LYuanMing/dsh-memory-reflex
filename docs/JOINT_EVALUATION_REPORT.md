@@ -70,7 +70,7 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 303 tests：标准 295 pass + 8 skipped；含 live 303/303 | `tests-full-20261129s/t.txt` |
+| 单元/集成/live | 308 tests：标准 299 pass + 9 skipped；含 live 308/308 | `tests-full-20261129u/v.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 版本切分后 0 天；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
@@ -95,6 +95,6 @@
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“303 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+2. 不得用“308 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。

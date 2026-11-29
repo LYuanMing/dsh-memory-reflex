@@ -70,7 +70,14 @@ export const DEFAULT_CONFIG = Object.freeze({
       maxFacts: 40,
       allowStale: false,
       requireFresh: true,
-      allowRemote: false
+      allowRemote: false,
+      // Pin the Fact API to one registry generation (registry.generated_at).
+      // Empty accepts the served generation but still requires validated/read-only.
+      // A mismatch degrades to native recall, never mixes generations.
+      expectedGeneration: "",
+      requireValidated: true,
+      requireReadOnly: true,
+      healthTtlMs: 60000
     }
   },
   context: {
@@ -354,8 +361,15 @@ export function normalizeConfig(user = {}) {
   if (!Number.isInteger(factApi.maxFacts) || factApi.maxFacts < 1 || factApi.maxFacts > 200) {
     throw new ConfigError("retrieval.factApi.maxFacts must be an integer within [1, 200]", { value: factApi.maxFacts });
   }
-  if (typeof factApi.allowStale !== "boolean" || typeof factApi.requireFresh !== "boolean" || typeof factApi.allowRemote !== "boolean") {
+  if (typeof factApi.allowStale !== "boolean" || typeof factApi.requireFresh !== "boolean" || typeof factApi.allowRemote !== "boolean"
+    || typeof factApi.requireValidated !== "boolean" || typeof factApi.requireReadOnly !== "boolean") {
     throw new ConfigError("retrieval.factApi flags must be boolean", {});
+  }
+  if (factApi.expectedGeneration !== null && factApi.expectedGeneration !== undefined && typeof factApi.expectedGeneration !== "string") {
+    throw new ConfigError("retrieval.factApi.expectedGeneration must be a string", { value: factApi.expectedGeneration });
+  }
+  if (!Number.isInteger(factApi.healthTtlMs) || factApi.healthTtlMs < 0 || factApi.healthTtlMs > 600000) {
+    throw new ConfigError("retrieval.factApi.healthTtlMs must be an integer in [0, 600000]", { value: factApi.healthTtlMs });
   }
   if (factApi.baseUrl) {
     let host = "";

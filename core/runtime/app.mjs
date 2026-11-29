@@ -143,7 +143,9 @@ export class MemoryReflexApp {
       ? new FactApiClient({
         baseUrl: factApiConfig.baseUrl, apiKey: factApiConfig.apiKey, apiKeyEnv: factApiConfig.apiKeyEnv,
         timeoutMs: factApiConfig.timeoutMs, maxFacts: factApiConfig.maxFacts, allowStale: factApiConfig.allowStale,
-        requireFresh: factApiConfig.requireFresh, scopeUri: this.config.scope.scopeUri
+        requireFresh: factApiConfig.requireFresh, scopeUri: this.config.scope.scopeUri,
+        expectedGeneration: factApiConfig.expectedGeneration, requireValidated: factApiConfig.requireValidated,
+        requireReadOnly: factApiConfig.requireReadOnly, healthTtlMs: factApiConfig.healthTtlMs
       }) : null);
     this.graphs = new Map();
     this.shadowGraphs = new Map();
@@ -372,12 +374,14 @@ export class MemoryReflexApp {
       const apiResult = await this.factApi.searchFacts({ query, limit: cfg.maxFacts, timeoutMs: effectiveTimeout, signal, ...(scopeUri ? { scopeUri } : {}) });
       this.loggers.decisions.write("fact_api_query", {
         sessionId: state.sessionId, need: need.id, scopeUri: scopeUri ?? this.config.scope.scopeUri, returned: apiResult.facts.length,
-        refused: (apiResult.refused ?? []).slice(0, 8), total: apiResult.total, truncated: apiResult.truncated
+        refused: (apiResult.refused ?? []).slice(0, 8), total: apiResult.total, truncated: apiResult.truncated,
+        generation: this.factApi.lastHealth?.generation ?? null
       });
       return apiResult.facts;
     } catch (error) {
       this.loggers.failures.write("fact_api_failed", {
-        sessionId: state.sessionId, need: need.id, error: String(error?.message ?? error), fallback: "topic"
+        sessionId: state.sessionId, need: need.id, error: String(error?.message ?? error),
+        code: error?.details?.code ?? null, generation: this.factApi.lastHealth?.generation ?? null, fallback: "topic"
       });
       return [];
     }

@@ -49,7 +49,7 @@
 ```powershell
 cd D:/OpenVikingData/dsh-memory-reflex
 node tools/release-check.mjs          # 预期仍 BLOCKED（外部证据），不回退为 pass
-node --test test/                     # 预期 303 tests / 295 pass / 8 skipped
+node --test test/                     # 预期 308 tests / 299 pass / 9 skipped
 ```
 
 服务侧：

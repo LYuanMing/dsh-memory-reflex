@@ -1,0 +1,64 @@
+Fact API on new registry 1941 + Reflex generation gate (2026-11-29)
+=====================================================================
+
+Isolated service
+----------------
+- host 127.0.0.1:1941, read-only, registry D:/OpenVikingData/_work/joint-registry-2
+- registry 10,144 facts / 367 topics, generated_at 2026-11-29T08:49:16.648694Z,
+  validated=true, sources enabled, 367 files, scan_error=null
+- key file D:/OpenVikingData/_work/fact-api/keys-1941.json (gitignored, loopback only)
+- health: {"status": 200, "api_version": "fact-api-v1", "read_only": true}
+
+Successful run (pinned generation)
+----------------------------------
+session-3fb2b319-6ce1-45d9-98d6-f6961d0c8c84
+prompt: recallMaxTokens 最多可以设多少？
+- selected expectedGeneration = 2026-11-29T08:49:16.648694Z
+- fact_api_query: returned 40, total 65, refused [], generation pinned
+- async_recall_ready: facts 435, durationMs 285, stepAtReady 1
+- shadow_decision step 2: tokens 234, factIds [F54971e3e0d]
+- injected block: <memory-reflex epoch="0"> ... F020 ...
+- no real injection / no ledger (shadow)
+
+Transient first run
+-------------------
+session-e48c6cbd-e67f-45a8-a399-6d55eec8eb5c (same config)
+- fact_api_query returned 40 at 09:08:20.675Z, but async recall did not finish
+  before the 3-step mock turn ended; recall_cancelled at 09:08:22.807Z.
+- rerun on a warm service completed in 285 ms. This is recorded as a cold-start
+  timing limitation, not counted as a successful retrieval.
+
+Bad-generation control (no silent mix)
+--------------------------------------
+session-33e77987-62c0-4169-83e1-a21f16296ed1
+- expectedGeneration deliberately set to 1999-01-01T00:00:00.000000Z
+- fact_api_failed: code fact_api_generation_mismatch, fallback=topic
+- async_recall_ready: facts 434, extraFacts 0
+- no shadow_decision; topic-only candidates could not satisfy the gap
+- proves a mismatch degrades to native recall instead of mixing generations
+
+Evidence files + SHA256 (uppercase)
+-----------------------------------
+docs/evidence/G12-fact-api-1941-shadow-decisions.jsonl
+  F4A45FE5E7E895F8DC5E741410E0128EB457D455AF002B608FCD29C684266495
+docs/evidence/G12-bad-generation-decisions.jsonl
+  EB735F14D56EE2E4FB1F14CC4F4764FAFA21610061A10CAD9E9F7E2AB5EB387B
+docs/evidence/G12-bad-generation-failures.jsonl
+  491631E23DB8759173DC561AD5E063FCE05AA30CEA799C2BCA15C077CFDF510D
+
+Tests
+-----
+standard: 308 tests / 299 pass / 9 skipped / 0 fail (tests-full-20261129u.txt)
+live:     308 tests / 308 pass / 0 skipped / 0 fail (tests-full-20261129v.txt)
+new unit coverage: generation mismatch, unvalidated, writable, TTL cache,
+healthTtlMs=0 revalidation, config validation.
+new live coverage: pin real generated_at, mismatch refused, healthy pin works.
+
+Limits
+------
+- The successful run uses a mock LLM (3 fixed steps); no real model task success.
+- The Fact API token permits all topics under the user topics root; scope is
+  still enforced by fact-api.mjs and by the service's topic_prefix filter.
+- 14 facts in the served page were stale and excluded; this is expected.
+- The 1941 service is isolated and is NOT production; production Reflex keeps
+  retrieval.factApi.enabled=false.

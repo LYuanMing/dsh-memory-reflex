@@ -103,7 +103,13 @@ export function factFromApiRecord(record, { scopeUri, allowStale = false, requir
 }
 
 export class FactApiClient {
-  constructor({ baseUrl = "http://127.0.0.1:1940", apiKey = "", apiKeyEnv = "FACT_API_KEY", timeoutMs = 1200, scopeUri, allowStale = false, requireFresh = true, fetchImpl = globalThis.fetch, maxFacts = 40 } = {}) {
+  constructor({
+    baseUrl = "http://127.0.0.1:1940", apiKey = "", apiKeyEnv = "FACT_API_KEY",
+    timeoutMs = 1200, scopeUri, allowStale = false, requireFresh = true,
+    fetchImpl = globalThis.fetch, maxFacts = 40,
+    expectedGeneration = null, requireValidated = true, requireReadOnly = true,
+    healthTtlMs = 60_000
+  } = {}) {
     this.baseUrl = baseUrl;
     this.configKey = apiKey;
     this.apiKeyEnv = apiKeyEnv;
@@ -113,8 +119,14 @@ export class FactApiClient {
     this.requireFresh = requireFresh;
     this.fetchImpl = fetchImpl;
     this.maxFacts = maxFacts;
+    this.expectedGeneration = String(expectedGeneration ?? "").trim() || null;
+    this.requireValidated = Boolean(requireValidated);
+    this.requireReadOnly = Boolean(requireReadOnly);
+    this.healthTtlMs = Number.isFinite(healthTtlMs) ? Math.max(0, healthTtlMs) : 60_000;
     this.failures = 0;
     this.lastError = null;
+    this.lastHealth = null;
+    this.healthCheckedAt = 0;
   }
   get enabled() { return Boolean(this.baseUrl && this.scopeUri); }
   credentials() {
@@ -157,10 +169,50 @@ export class FactApiClient {
     }
   }
   async health() { return this.request("/v1/health"); }
+  /**
+   * A Fact API is only usable when its registry is validated, read-only, and
+   * (when configured) the generation the caller expects. This is a readiness
+   * gate, not a search heuristic: a generation mismatch must degrade to native
+   * recall instead of silently mixing records from two registry generations.
+   */
+  async ensureReady({ timeoutMs, signal, force = false } = {}) {
+    const now = Date.now();
+    if (!force && this.lastHealth && now - this.healthCheckedAt < this.healthTtlMs) return this.lastHealth;
+    const payload = await this.health({ timeoutMs, signal });
+    const registry = payload?.registry ?? {};
+    const generation = String(registry.generated_at ?? "").trim() || null;
+    const validated = registry.validated === true;
+    const readOnly = registry.read_only === true || payload?.read_only === true;
+    if (this.requireValidated && !validated) {
+      throw new RetrievalError("fact api registry is not validated", { code: "fact_api_not_ready", reason: "not_validated", generation });
+    }
+    if (this.requireReadOnly && !readOnly) {
+      throw new RetrievalError("fact api is not read-only", { code: "fact_api_not_ready", reason: "not_read_only", generation });
+    }
+    if (this.expectedGeneration && generation !== this.expectedGeneration) {
+      throw new RetrievalError("fact api registry generation mismatch", {
+        code: "fact_api_generation_mismatch",
+        expected: this.expectedGeneration,
+        actual: generation
+      });
+    }
+    this.lastHealth = {
+      apiVersion: payload?.api_version ?? null,
+      generation,
+      validated,
+      readOnly,
+      facts: Number(registry?.counts?.facts ?? payload?.counts?.facts ?? 0),
+      topics: Number(registry?.counts?.topics ?? payload?.counts?.topics ?? 0),
+      checkedAt: new Date(now).toISOString()
+    };
+    this.healthCheckedAt = now;
+    return this.lastHealth;
+  }
   async searchFacts({ query, limit = this.maxFacts, includeStale = this.allowStale, timeoutMs, signal, scopeUri = this.scopeUri } = {}) {
     const q = String(query ?? "").trim();
     if (!q) return { facts: [], refused: [], total: 0, query: null };
     if (!scopeUri) throw new RetrievalError("fact api scope is not configured");
+    await this.ensureReady({ timeoutMs, signal });
     const payload = await this.request("/v1/facts", {
       query: {
         q, limit, include_stale: includeStale ? "true" : "false", status: "current",

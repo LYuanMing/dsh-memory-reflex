@@ -64,7 +64,7 @@
 
 - `test/unit/scope-policy.test.mjs` 6/6：单项目默认；multi-project 必须授权；无依据词拒绝；未白名单不扩展；显式 scope 只认白名单；URI 形状。
 - `test/integration/app.test.mjs` 新增 1 条：两个 scope 各检索一次、Effective 列表正确、beta 事实进入候选、审计含 `effective_scopes`。
-- 全量标准：303 tests / 295 pass / 8 skipped / 0 fail。
+- 全量标准：308 tests / 299 pass / 9 skipped / 0 fail（2026-11-29T09:12Z 更新）。
 
 ## 7. 限制
 

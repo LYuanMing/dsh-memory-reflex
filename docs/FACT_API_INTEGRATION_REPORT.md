@@ -19,7 +19,8 @@
 - `core/retrieval/fact-api.mjs`
   - `factFromApiRecord(record,{scopeUri,allowStale,requireFresh})`：拒绝 not_object / scope_mismatch / malformed_record / stale_source / freshness_unknown；用 `factIdentity` 生成与 Topic parser 相同 identity/revision。
   - `FactApiClient`：`GET /v1/health`、`GET /v1/facts?q=&topic_prefix=&status=current`、`GET /v1/facts/resolve`、`GET /v1/facts/{uid}`；使用 `x-api-key`，401/403 原样抛 `RetrievalError`，不退化成空成功；空 query 不发请求；loopback 默认强制。
-- `core/config/schema.mjs`：`retrieval.factApi` 默认关闭；timeoutMs 100..60000、maxFacts 1..200；`allowRemote=false` 时 baseUrl 必须 loopback。
+- `core/config/schema.mjs`：`retrieval.factApi` 默认关闭；timeoutMs 100..60000、maxFacts 1..200；`allowRemote=false` 时 baseUrl 必须 loopback。新增 `expectedGeneration`（空=接受服务端 generation 但仍要求 validated/read-only）、`requireValidated`、`requireReadOnly`、`healthTtlMs`（0..600000）。
+- `core/retrieval/fact-api.mjs`：`ensureReady()` 在检索前校验 `registry.validated`、`registry.read_only` 与 `expectedGeneration == registry.generated_at`；不匹配抛 `fact_api_not_ready` / `fact_api_generation_mismatch`，由 app 降级到 Topic，绝不混用两个 Registry Generation；health 结果按 TTL 缓存。
 - `core/runtime/app.mjs`
   - `fetchFactApiCandidates(...)`：统一日志 `fact_api_query` / `fact_api_failed`，失败 fallback=topic。
   - 同步 `recallFor`：Topic facts 后合并 Fact API facts，再 `mergeRanked`。
@@ -36,7 +37,7 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 
 2026-11-29T08:03:53Z health 快照：pid 12392，facts 9566，topics 338，registry generated_at 2026-11-29T07:52:49Z，read_only=true，sources loaded=true。
 
-契约测试（`test/integration/fact-api-live.test.mjs`，4/4）：health 鉴权与只读；检索返回 in-scope fresh facts 且 identity 可回读；无 key 401；`topic_prefix` 阻止 sibling project 混入。
+契约测试（`test/integration/fact-api-live.test.mjs`，6/6）：health 鉴权与只读；检索返回 in-scope fresh facts 且 identity 可回读；无 key 401；`topic_prefix` 阻止 sibling project 混入；真实 generation 可 pin 且错误 generation 被拒。
 
 ## 4. 双路召回真机对照
 
@@ -63,7 +64,16 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 
 ## 5.1 Registry 更新（2026-11-29T08:49Z）
 
-生产 topics 全量重建到 `_work/joint-registry-2`：**367 topics / 10,144 facts**，corpus_digest `9815c67a…`、facts_digest `3027cede…`、index_digest `a338cb23…`；`fact_api --check` 返回 `validated=true`、sources files=367、scan_error=null。内容 `.md` 367/367 全覆盖，16 个点文件按设计排除。该 Registry 尚未切换为 1940/1939 的 live，本报告的双路 Shadow 证据仍来自旧隔离 Registry（9,566 facts / 338 topics）；不能把 10,144 的数字套到旧会话上。
+生产 topics 全量重建到 `_work/joint-registry-2`：**367 topics / 10,144 facts**，corpus_digest `9815c67a…`、facts_digest `3027cede…`、index_digest `a338cb23…`；`fact_api --check` 返回 `validated=true`、sources files=367、scan_error=null。内容 `.md` 367/367 全覆盖，16 个点文件按设计排除。该 Registry 尚未切换为 1940/1939 的 live；§4 的双路 Shadow 证据仍来自旧隔离 Registry（9,566 facts / 338 topics），不能把 10,144 的数字套到旧会话上。新 Registry 已另起隔离服务 1941 验证（§5.2）。
+
+## 5.2 新 Registry 1941 与 Generation 门禁（2026-11-29T09:10Z）
+
+- 隔离服务：127.0.0.1:1941，registry `_work/joint-registry-2`（10,144 facts / 367 topics，generated_at `2026-11-29T08:49:16.648694Z`，validated=true，read_only=true）；key 只在本机 `_work/fact-api/keys-1941.json`。
+- 正例：`session-3fb2b319-6ce1-45d9-98d6-f6961d0c8c84`，同一问题；pin 该 generation 后 `fact_api_query` 返回 40/65，`async_recall_ready` 435 facts / 285 ms，step2 Shadow 选中 `F54971e3e0d`（234 tokens），无真实注入/账本。
+- 负例：`session-33e77987-62c0-4169-83e1-a21f16296ed1` 故意 pin 错误 generation；`fact_api_failed` code=`fact_api_generation_mismatch`、fallback=topic、extraFacts=0，无 shadow_decision。证明不会静默混用 generation。
+- 冷启动限制：第一次同配置运行在 mock 3 步内未完成异步召回即被取消（`session-e48c6cbd...`），预热后重跑 285 ms 完成；这是一次真实时序限制，不当作成功样本。
+- 证据：`docs/evidence/FACT-API-1941.txt`、`G12-fact-api-1941-shadow-decisions.jsonl`（F4A45FE5…）、`G12-bad-generation-decisions.jsonl`（EB735F14…）、`G12-bad-generation-failures.jsonl`（491631E2…）。
+- 测试：全量 308 / 299 pass + 9 skipped；含 live 308/308（`tests-full-20261129u/v.txt`）。
 
 ## 6. 限制
 
@@ -77,4 +87,4 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 
 1. 用冻结 100 任务比较 Topic-only / Dense / BM25 / Hybrid / Topic+Fact API 的 fact recall、answerCorrect、注入精度与延迟。
 2. 把 Fact API 接入真实桌面 Shadow（`enabled=false` 默认），观察 14 天窗口中的补回率、误注入与 scope 拒斥。
-3. Fact API 稳定后补 Registry Generation 检查与 stale 比例告警；仍不写入 authority。
+3. Fact API 的 Generation 检查已实现（§5.2）；下一步是把 1941 / 新 Registry 作为隔离候选接入真实桌面 Shadow，并统计补回率与延迟。

@@ -498,3 +498,14 @@
 - `docs/DEPLOYMENT_MANIFEST.md`：分支 HEAD（joint `c87b17d`、main `0243878`、research `ed916a6`）、运行时版本、隔离资产、生产边界、发布门禁。
 - `docs/ROLLBACK.md`：Reflex off、Fact API 1940 停止、Registry 归档不删除、Memory Ops/Service Manager 快照恢复、桌面 Shadow 回退、验证命令与禁止事项。
 - 注意：生产 Topic 正文未改，无需数据回滚；不得 force-push main/research。
+
+
+## 46. Fact API 新 Registry 1941 与 Generation 门禁（2026-11-29）
+
+- 隔离服务 127.0.0.1:1941 服务 `_work/joint-registry-2`：10,144 facts / 367 topics，generated_at `2026-11-29T08:49:16.648694Z`，validated=true、read_only=true。
+- 正例 `session-3fb2b319-6ce1-45d9-98d6-f6961d0c8c84`：pin 该 generation；`fact_api_query` returned 40 / total 65；`async_recall_ready` 435 facts / 285ms；step2 Shadow 选中 `F54971e3e0d`（234 tokens）；无真实注入/账本。
+- 负例 `session-33e77987-62c0-4169-83e1-a21f16296ed1`：pin 错误 generation；`fact_api_failed` code `fact_api_generation_mismatch`、fallback=topic、extraFacts=0、无 shadow_decision。
+- 冷启动限制：第一次同配置运行在 mock 3 步内异步未完成即取消（`session-e48c6cbd...`），预热重跑 285ms；不当作成功样本。
+- 证据：`FACT-API-1941.txt`、`G12-fact-api-1941-shadow-decisions.jsonl`（F4A45FE5…）、`G12-bad-generation-decisions.jsonl`（EB735F14…）、`G12-bad-generation-failures.jsonl`（491631E2…）。
+- 测试：标准 308 / 299 pass / 9 skipped（`tests-full-20261129u.txt`）；live 308/308（`tests-full-20261129v.txt`）。
+- 限制：mock LLM、单例正负对照、隔离 Registry；`generated_at` 不是内容 digest，也不是多 Generation 热切换。

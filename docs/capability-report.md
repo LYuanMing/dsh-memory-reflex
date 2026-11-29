@@ -139,12 +139,14 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 
 | 项 | 结果 | 证据 |
 |---|---|---|
-| Fact API 只读客户端 | scope/freshness/identity 复核；401/403/超时/非 JSON 不伪造成功；默认 `retrieval.factApi.enabled=false`；baseUrl 非 loopback 需显式 `allowRemote` | `core/retrieval/fact-api.mjs`、`test/unit/fact-api.test.mjs` 8/8；D-069 |
+| Fact API 只读客户端 | scope/freshness/identity 复核；401/403/超时/非 JSON 不伪造成功；默认 `retrieval.factApi.enabled=false`；baseUrl 非 loopback 需显式 `allowRemote` | `core/retrieval/fact-api.mjs`、`test/unit/fact-api.test.mjs` 12/12；D-069 |
 | 双路候选融合 | 同步路径 Topic 后合并；异步路径 `extraSources` 与 Topic 并行，`onReady` 合并后统一 `mergeRanked`；Fact API 失败只降级 | `core/runtime/app.mjs`、`core/runtime/recall.mjs`、`test/integration/fact-api-app.test.mjs` 3/3 |
-| 隔离 Fact API 契约 | 127.0.0.1:1940，9566 facts/338 topics，只读；health、带 key、401、topic_prefix scope 隔离 4/4 | `test/integration/fact-api-live.test.mjs`（FACT_API_LIVE=1） |
+| 隔离 Fact API 契约 | 127.0.0.1:1940，9566 facts/338 topics，只读；health、带 key、401、topic_prefix scope 隔离、真实 generation pin 6/6 | `test/integration/fact-api-live.test.mjs`（FACT_API_LIVE=1） |
 | 真机双路 Shadow 对照 | 同问题「recallMaxTokens 最多可以设多少？」：Topic-only 三步弃权且期望事实不在 64 候选；Topic+Fact API 在 step2 Shadow 决定注入 `F54971e3e0d`（234 tokens），无真实注入/账本 | `docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74…）、`G11-topic-only-shadow-decisions.jsonl`（0F36B3DE…） |
+| Generation 门禁 | `expectedGeneration` pin `registry.generated_at`；未 validated/非只读/不匹配都拒绝并降级 Topic；health 按 TTL 缓存 | `core/retrieval/fact-api.mjs`、`test/unit/fact-api.test.mjs` 12/12、`test/integration/fact-api-live.test.mjs` 6/6 |
+| 新 Registry 1941 | 10,144 facts/367 topics；pin 后 `fact_api_query` 40/65，异步 435 facts/285ms，step2 Shadow 选中 `F54971e3e0d`；错误 generation 降级且 extraFacts=0 | `docs/evidence/FACT-API-1941.txt`、`G12-*.jsonl`、`probe/reflex-fact-api-1941-shadow.patch.yml`；D-072 |
 
-**仍未证明**：这只是隔离环境单例候选补回；Fact API 不是生产服务、未切换 1939 live registry，也没有 100 任务收益、延迟分布或 Task Success。Topic-only 路径完整保留，生产 Active 仍 blocked。
+**仍未证明**：这只是隔离环境单例候选补回；Fact API 不是生产服务、未切换 1939 live registry，也没有 100 任务收益、延迟分布或 Task Success。Generation 门禁只证明不混用，不证明多 Generation 热切换。Topic-only 路径完整保留，生产 Active 仍 blocked。
 
 ## 2026-11-29 m14964 多项目 Scope 与统一 Registry（隔离验证）
 

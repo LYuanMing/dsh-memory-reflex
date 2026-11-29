@@ -39,6 +39,20 @@ test("live fact api search returns in-scope fresh facts with matching identity",
   assert.ok(resolved.facts.some((f) => f.factUid === first.factUid));
 });
 
+test("live fact api generation is pinned and mismatches are refused", { skip: !LIVE }, async () => {
+  const probe = new FactApiClient({ scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 5000 });
+  const health = await probe.health();
+  const generation = health.registry?.generated_at;
+  assert.ok(generation, "the live registry must expose generated_at");
+  const pinned = new FactApiClient({ scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 5000, expectedGeneration: generation });
+  const ok = await pinned.searchFacts({ query: "OpenViking", limit: 3 });
+  assert.ok(ok.facts.length > 0);
+  assert.equal(pinned.lastHealth?.generation, generation);
+  const wrong = new FactApiClient({ scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 5000, expectedGeneration: "not-the-generation" });
+  await assert.rejects(() => wrong.searchFacts({ query: "OpenViking", limit: 3 }), (error) =>
+    error.name === "RetrievalError" && error.details?.code === "fact_api_generation_mismatch");
+});
+
 test("live fact api rejects a request without a key", { skip: !LIVE }, async () => {
   const client = new FactApiClient({ scopeUri: scope, apiKey: "", apiKeyEnv: "NO_SUCH_FACT_API_KEY", timeoutMs: 5000 });
   await assert.rejects(() => client.searchFacts({ query: "OpenViking" }), (error) => error.name === "RetrievalError" && error.details?.status === 401);

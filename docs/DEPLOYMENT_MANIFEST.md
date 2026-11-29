@@ -69,8 +69,8 @@
 - `docs/UNIFIED_FACT_REGISTRY_REPORT.md`、`docs/FACT_API_INTEGRATION_REPORT.md`
 - `docs/SERVICE_LIFECYCLE_REPORT.md`、`docs/MULTI_PROJECT_SCOPE_REPORT.md`、`docs/MEMORY_EVOLUTION_REPORT.md`
 - `manifest.json`（哈希、测试计数、acceptance.evidence）
-- `docs/evidence/tests-full-20261129s.txt`（标准 303 / 295 pass + 8 skipped）
-- `docs/evidence/tests-full-20261129t.txt`（live 303/303）
+- `docs/evidence/tests-full-20261129u.txt`（标准 308 / 299 pass + 9 skipped）
+- `docs/evidence/tests-full-20261129v.txt`（live 308/308）
 
 ## 7. 变更纪律
 
