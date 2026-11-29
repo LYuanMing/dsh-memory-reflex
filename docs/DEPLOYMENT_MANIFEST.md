@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `da44c08` + 本提交（Fact API 热加载、回滚新鲜度、Registry 增量同步与 334 测试） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `5715f4f`（Fact API 热加载、回滚新鲜度、Registry 增量同步、334 测试；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2152.zip`（SHA256 `32E31F29…`） |
