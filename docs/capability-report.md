@@ -145,9 +145,10 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 真机双路 Shadow 对照 | 同问题「recallMaxTokens 最多可以设多少？」：Topic-only 三步弃权且期望事实不在 64 候选；Topic+Fact API 在 step2 Shadow 决定注入 `F54971e3e0d`（234 tokens），无真实注入/账本 | `docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74…）、`G11-topic-only-shadow-decisions.jsonl`（0F36B3DE…） |
 | Generation 门禁 | `expectedGeneration` pin `registry.generated_at`；未 validated/非只读/不匹配都拒绝并降级 Topic；health 按 TTL 缓存 | `core/retrieval/fact-api.mjs`、`test/unit/fact-api.test.mjs` 12/12、`test/integration/fact-api-live.test.mjs` 6/6 |
 | 新 Registry 1941 | 10,144 facts/367 topics；pin 后 `fact_api_query` 40/65，异步 435 facts/285ms，step2 Shadow 选中 `F54971e3e0d`；错误 generation 降级且 extraFacts=0 | `docs/evidence/FACT-API-1941.txt`、`G12-*.jsonl`、`probe/reflex-fact-api-1941-shadow.patch.yml`；D-072 |
+| 异步召回 Generation 在线切换 | 修复前异步 `onReady` 不检查 generation；修复后合并前清旧 fact-api facts/候选并丢弃不匹配 extraFacts。隔离切换 9,566/338 旧 → 10,144/367 新：removedFacts=40、dropped=40，step2 只用新 generation 候选，headless exit 0 | `core/runtime/app.mjs`、`test/integration/fact-api-app.test.mjs` 5/5（含异步失效用例）、`docs/evidence/FACT-API-GENERATION-ASYNC-SWITCH-20261129.txt`、`probe/reflex-fact-api-switch-async.patch.yml`；D-086 |
 | 工具触发正向召回 | 修复工具失败 focus：`Write-Error` 错误类名改为设备 `COM15`；修复前 abstain/gap_not_covered；修复后 active 注入 F006，seq=25、157 tokens、ledger 1；step3 重复失败 `already_injected` | `docs/evidence/G14-tool-triggered-positive.txt`、`G14-*.jsonl`；D-077 |
 
-**仍未证明**：这只是隔离环境单例候选补回；Fact API 不是生产服务、未切换 1939 live registry，也没有 100 任务收益、延迟分布或 Task Success。Generation 门禁只证明不混用，不证明多 Generation 热切换。Topic-only 路径完整保留，生产 Active 仍 blocked。
+**仍未证明**：这只是隔离环境单例候选补回；Fact API 不是生产服务、未切换 1939 live registry，也没有 100 任务收益、延迟分布或 Task Success。Generation 门禁与异步失效已在隔离 Registry + 本地 switch proxy 上验证；不是生产 recall_proxy/生产 pointer 的真实热切换，也未证明切换后的内容正确。Topic-only 路径完整保留，生产 Active 仍 blocked。
 
 ## 2026-11-29 m14964 Reflex→Memory Ops 只读反馈（隔离验证）
 

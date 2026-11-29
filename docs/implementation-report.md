@@ -65,7 +65,7 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 333 tests, 333 pass, 0 skipped (live included)
+$env:OPENVIKING_LIVE="1"; node --test test/     # 334 tests, 334 pass, 0 skipped (live included)
 node eval/replay-workload.mjs                  # current-memory counterfactual, v9
 node eval/annotation/build-annotation-set.mjs  # 59 行未标注模板
 node test/contract/replay.mjs test/fixtures/turns/basic.json

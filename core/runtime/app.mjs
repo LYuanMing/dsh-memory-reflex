@@ -593,7 +593,21 @@ export class MemoryReflexApp {
           });
         }
         rememberTopicUris(state, result?.items);
-        const rankedFacts = [...factsFromDocuments(result?.documents ?? [], { need, decisionFrame: state.decisionFrame, config: this.config }), ...(extraFacts ?? [])];
+        // A generation switch can land while an async recall is in flight. The
+        // synchronous path already invalidates at recallFor; without the same
+        // check here, an async-only session would merge a new registry into
+        // candidates that still hold facts from the old one.
+        const factApiGeneration = this.factApi?.lastHealth?.generation ?? null;
+        if (factApiGeneration) this.applyFactApiGeneration(state, view, factApiGeneration);
+        const freshExtra = (extraFacts ?? []).filter((f) => f?.origin !== "fact-api"
+          || !factApiGeneration || !f.apiGeneration || String(f.apiGeneration) === String(factApiGeneration));
+        if (freshExtra.length !== (extraFacts ?? []).length) {
+          this.loggers.decisions.write("fact_api_stale_candidates_dropped", {
+            sessionId: state.sessionId, needId: need.id,
+            dropped: (extraFacts ?? []).length - freshExtra.length, generation: factApiGeneration
+          });
+        }
+        const rankedFacts = [...factsFromDocuments(result?.documents ?? [], { need, decisionFrame: state.decisionFrame, config: this.config }), ...freshExtra];
         this.indexFacts(view, rankedFacts);
         const existing = view.candidates.get(need.id)?.facts ?? [];
         const merged = mergeRanked(existing, rankedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });

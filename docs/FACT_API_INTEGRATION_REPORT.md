@@ -84,6 +84,16 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 证据：`docs/evidence/FACT-API-GENERATION-20261129.json`（SHA256 `6ff7edd5…`）。测试：`test/unit/fact-api.test.mjs`、`test/integration/fact-api-app.test.mjs`、`test/unit/graph.test.mjs`、`test/unit/persistence.test.mjs`；D-079 当时全量 318 tests；D-081 后全量 326 tests，标准 317 pass + 9 skipped，含 OpenViking live 321 pass + 5 skipped。
 - 边界：用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 返回同一 fact id；已持久化注入不可撤回。
 
+## 5.4 异步召回中的在线 Generation 切换（2026-11-29）
+
+- 补丁前只有同步 `recallFor()` 检查 generation；异步 `onReady` 会直接把 `extraFacts` 合并，切换期间可能保留旧 Registry 候选（D-086）。
+- 修复：异步 `onReady` 在合并前调用 `applyFactApiGeneration`，并丢弃 `apiGeneration` 与当前 generation 不一致的 fact-api `extraFacts`，写 `fact_api_stale_candidates_dropped`。
+- 隔离真机：旧 generation `2026-11-29T07:52:49.206412Z`（9,566/338，端口 1943）→ 新 generation `2026-11-29T08:49:16.648694Z`（10,144/367，端口 1945）；本地 switch proxy 1944 在观测到第一条旧 generation `fact_api_query` 后切换。
+- `session-32016c23-5ebe-418a-9964-bd33dd333443`（shadow）：旧 query 两次 → `async_recall_ready` → `fact_api_generation_changed` removedFacts=40 → `fact_api_stale_candidates_dropped` dropped=40；step2 仅新 generation 候选；headless exit 0。
+- 测试：`test/integration/fact-api-app.test.mjs` 5/5，新增异步 generation 失效回归用例。
+- 证据：`docs/evidence/FACT-API-GENERATION-ASYNC-SWITCH-20261129.txt`（decisions SHA256 `6e4763cd…`）；`probe/reflex-fact-api-switch-async.patch.yml`；探针脚本在仓库外 `_work/`。
+- 限制：隔离 Registry + 本地代理，不是生产 recall_proxy/生产 pointer 切换；单 shadow 会话；不证明新 generation 内容正确。
+
 ## 6. 限制
 
 - Fact API 是隔离 registry（构建于 07:52，运行时出现 653+ stale，默认排除）；不是生产 Fact API，也没有切换到 1939 live registry。
@@ -97,4 +107,4 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 
 1. 用冻结 100 任务比较 Topic-only / Dense / BM25 / Hybrid / Topic+Fact API 的 fact recall、answerCorrect、注入精度与延迟。
 2. 把 Fact API 接入真实桌面 Shadow（`enabled=false` 默认），观察 14 天窗口中的补回率、误注入与 scope 拒斥。
-3. Generation 门禁与失效已实现（§5.2 / §5.3）；下一步是在真实桌面 Shadow 中在线触发一次 Registry 发布，并统计补回率、延迟与旧候选失效行为。
+3. Generation 门禁与同步/异步失效已实现（§5.2 / §5.3 / §5.4）；下一步是在真实桌面 Shadow 中由生产 Fact API 进程在线感知一次 Registry 发布（当前 1940/1941 需重启，生产 1939 尚未切换），并统计补回率、延迟与旧候选失效行为。

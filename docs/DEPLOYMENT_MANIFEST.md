@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `18affd8`（重启后 Shadow/Coverage 证据与 333 测试；生成时 HEAD） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `d466c91` + 本提交（重启后 Shadow/Coverage、异步 Generation 切换证据与 334 测试） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树 | **无远程备份**；快照见 `_backup/joint-20261129T154215/memory_ops.zip` |
@@ -82,7 +82,7 @@
 - `docs/evidence/FEEDBACK-HANDOFF-20261129.txt`、`G15-feedback-*.jsonl/json`（Reflex→Memory Ops 只读反馈；D-081）
 - `docs/evidence/MCP-READONLY-20261129.txt`（官方 MCP 经 1939 的只读 health/find；D-082）
 - `docs/evidence/REGISTRY-PUBLICATION-20261129.txt`（Registry 原子发布/回滚/前滚，Fact API `--registry-root`；D-083）
-- `docs/evidence/tests-full-20261129ay.txt`（标准 333 tests / 324 pass + 9 skipped）与 `tests-full-20261129az.txt`（含 OpenViking 与临时 Fact API live：333/333）
+- `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）
 
 ## 7. 变更纪律
 

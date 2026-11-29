@@ -79,3 +79,30 @@ test("a Fact API generation change purges old-registry facts and candidates", as
   assert.equal(state.factApiGeneration, "g2");
   assert.ok(newFact);
 });
+
+test("async recall invalidates the old Fact API generation before merging", async () => {
+  const oldFact = makeFact({ id: "F-ASYNC-OLD", nativeId: "F011", origin: "fact-api", apiGeneration: "g1", statement: "旧版注册表事实。" });
+  const newFact = makeFact({ id: "F-ASYNC-NEW", nativeId: "F012", origin: "fact-api", apiGeneration: "g2", statement: "新版注册表事实。" });
+  const factApi = {
+    lastHealth: { generation: "g1" },
+    async searchFacts() {
+      this.lastHealth = { generation: "g2" };
+      return { facts: [newFact], refused: [], total: 1, truncated: false };
+    }
+  };
+  const app = makeApp(factApi);
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  state.factApiGeneration = "g1";
+  state.facts.set(oldFact.id, oldFact);
+  state.candidates.set("need-used-to-hold-old-registry", { needId: "need-used-to-hold-old-registry", facts: [oldFact], route: "find" });
+  app.graphFor(state, "active").addFact(oldFact);
+  const user = msg("COM15 烧录需要什么配置？");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  await app.recall.drain();
+  assert.equal(state.factApiGeneration, "g2");
+  assert.equal(state.facts.has(oldFact.id), false, "old generation fact must be removed after async ready");
+  assert.equal(state.candidates.has("need-used-to-hold-old-registry"), false, "old generation-only candidate must be removed");
+  assert.ok(app.testLogs.decisions.records.some((r) => r.kind === "fact_api_generation_changed"
+    && r.previous === "g1" && r.generation === "g2" && r.removedFacts === 1));
+});

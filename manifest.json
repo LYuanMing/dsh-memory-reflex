@@ -54,17 +54,17 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "b95bf0733f3865e217f837cd4267b5feb3ef0ded2f6c62f5bdfdb1b1c1f6ede4",
-      "bytes": 135613
+      "sha256": "bc19fdb526aeef136713ebd165d0de666e7281a46f1e093667a9fa0ed11742b5",
+      "bytes": 137887
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "058459fad2a6c645449cd67d9b9ab1b57179e2ae6b7047859bcf943399dcf577",
-      "bytes": 36753
+      "sha256": "0a565e494c18dc9fb503bf548326e085705419a307fbb6d3a04a78e8a6b51c64",
+      "bytes": 37389
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "575509fe18a5b21c0515d14290910656850d8fa6516f309e3cc84d7a2f6a9da8",
+      "sha256": "4eaf425b52ace64b6d8b54ae27fb9195f72545ed851b1cf1785a0630b5552c0a",
       "bytes": 19889
     },
     "evaluation": {
@@ -79,8 +79,8 @@
     },
     "factApiIntegration": {
       "path": "docs/FACT_API_INTEGRATION_REPORT.md",
-      "sha256": "cebb042ae3ced11c071abd2b2af76ab8f30dfa5cb4e30a2542422e603ae1552f",
-      "bytes": 10548
+      "sha256": "b7e4eac7fdd7529023536ae4f9a5dba33e32fd57eb92779e199db4a5fdd19d08",
+      "bytes": 12067
     },
     "unifiedRegistry": {
       "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "159323c5380e43bde211c6cc0412fc3935b29aa502558f1444451a58bf75cc7e",
-      "bytes": 11461
+      "sha256": "39372f03df10c84e15096cb69f37e8dfbcffe1b58b776f39590dd2a86e029b0f",
+      "bytes": 11552
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "f3bf04e72031fab161a909ebcf673ec86609e08edcda16865c703fbaedf0c5e7",
-      "bytes": 6716
+      "sha256": "5f6b38c8c5513a76a007371e9b62eda33f3968cda6b3471e54a249ac235809da",
+      "bytes": 6965
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -194,19 +194,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129az.txt",
-        "live": "docs/evidence/tests-full-20261129az.txt",
-        "standard": "docs/evidence/tests-full-20261129ay.txt",
+        "full": "docs/evidence/tests-full-20261129bc.txt",
+        "live": "docs/evidence/tests-full-20261129bc.txt",
+        "standard": "docs/evidence/tests-full-20261129ba.txt",
         "count": {
-          "tests": 333,
-          "pass": 333,
+          "tests": 334,
+          "pass": 334,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 333,
-          "livePass": 333,
+          "liveTests": 334,
+          "livePass": 334,
           "standard": {
-            "tests": 333,
-            "pass": 324,
+            "tests": 334,
+            "pass": 325,
             "skipped": 9
           }
         }
@@ -1829,7 +1829,8 @@
           "unit": "test/unit/fact-api.test.mjs",
           "integration": "test/integration/fact-api-app.test.mjs",
           "live": "test/integration/fact-api-live.test.mjs",
-          "liveResult": "4/4"
+          "liveResult": "4/4",
+          "integrationResult": "5/5"
         },
         "topicOnly": {
           "session": "session-58b2946a-05c0-4616-b2c3-e6ddec0f0f88",
@@ -2182,7 +2183,7 @@
         },
         "tests": {
           "standard": "test/unit/fact-api.test.mjs, test/unit/graph.test.mjs, test/unit/persistence.test.mjs, test/integration/fact-api-app.test.mjs",
-          "result": "standard 318 / 309 pass + 9 skipped; live 318/318"
+          "result": "standard 334 / 325 pass + 9 skipped; live (OpenViking + isolated Fact API) 334/334"
         },
         "evidence": {
           "path": "docs/evidence/FACT-API-GENERATION-20261129.json",
@@ -2190,7 +2191,33 @@
           "bytes": 1094
         },
         "limits": "two isolated services simulate two releases, not an in-place live restart; both registries return the same fact id; already persisted injections cannot be retracted",
-        "decision": "D-079"
+        "decision": "D-079",
+        "asyncOnReady": {
+          "fix": "async onReady calls applyFactApiGeneration before merging and drops fact-api extraFacts whose apiGeneration differs from the served generation",
+          "session": "session-32016c23-5ebe-418a-9964-bd33dd333443",
+          "oldGeneration": "2026-11-29T07:52:49.206412Z",
+          "newGeneration": "2026-11-29T08:49:16.648694Z",
+          "oldRegistry": {
+            "facts": 9566,
+            "topics": 338,
+            "port": 1943
+          },
+          "newRegistry": {
+            "facts": 10144,
+            "topics": 367,
+            "port": 1945
+          },
+          "switchProxyPort": 1944,
+          "removedFacts": 40,
+          "staleCandidatesDropped": 40,
+          "headlessExit": 0,
+          "evidence": "docs/evidence/FACT-API-GENERATION-ASYNC-SWITCH-20261129.txt",
+          "evidenceSha256": "7e8af0c0e99effc43b1d90edc92d1631b68f56dac3b51b2057845a141c31deb6",
+          "probe": "probe/reflex-fact-api-switch-async.patch.yml",
+          "test": "test/integration/fact-api-app.test.mjs",
+          "decision": "D-086",
+          "limits": "isolated registries behind a local switch proxy, not the production recall_proxy or production registry pointer; one shadow session with synthetic tool call"
+        }
       },
       "worker24hWindow": {
         "status": "interrupted-then-restarted",
@@ -2464,7 +2491,8 @@
       "coverageMode": "inferred",
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
-    }
+    },
+    "updatedAt": "2026-11-29T12:59:24.058Z"
   },
   "implementationConstraints": [
     "D-001",

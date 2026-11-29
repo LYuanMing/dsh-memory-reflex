@@ -1,0 +1,105 @@
+Fact API generation switch during an async recall (2026-11-29)
+================================================================
+
+Purpose
+-------
+Prove that a Reflex shadow session invalidates facts and candidates from the old
+Fact API registry generation when the generation changes while an async recall
+is still in flight. This is the async counterpart of D-079, which only covered
+the synchronous recall path with two static registries.
+
+Probe setup (isolated, read-only)
+---------------------------------
+- Old generation: 2026-11-29T07:52:49.206412Z, registry _work/joint-registry
+  (9,566 facts / 338 topics), served by Fact API 127.0.0.1:1943 through
+  _work/registry-publication-2 with the old publication pointer.
+- New generation: 2026-11-29T08:49:16.648694Z, registry _work/joint-registry-2
+  (10,144 facts / 367 topics), served by Fact API 127.0.0.1:1945.
+- A local switch proxy (127.0.0.1:1944, _work/switch-proxy.mjs) forwards each
+  request to the port named in _work/reflex-generation-switch-async/target-port.txt.
+  Reflex is configured with factApi.baseUrl = http://127.0.0.1:1944 and
+  healthTtlMs = 1000.
+- The proxy target starts at 1943. The probe waits until decisions.jsonl
+  contains a fact_api_query carrying the old generation, then rewrites the
+  target to 1945. No production service, production registry, OpenViking
+  index, or official plugin is modified.
+- Patch: probe/reflex-fact-api-switch-async.patch.yml (mode shadow, scope
+  openviking, retrieval route find, maxTopics 5, Fact API enabled).
+- Mock provider: probe/mock-llm.mjs on 127.0.0.1:18088 with one pwsh tool call;
+  tool description "如何检查 COM15 串口配置？"; tool command sleeps 8 s and
+  succeeds. Real topic retrieval uses the production OpenViking 0.5.3
+  service at 127.0.0.1:1934 with the read-only API key.
+
+Observed session
+----------------
+session-32016c23-5ebe-418a-9964-bd33dd333443
+
+Ordered events from _work/reflex-generation-switch-async/decisions.jsonl
+-----------------------------------------------------------------------
+12:49:42.124Z fact_api_query need=need-29b74b5e... returned=40 total=301
+             generation=2026-11-29T07:52:49.206412Z (old)
+12:49:42.901Z fact_api_query need=need-cd85ecd6... returned=40 total=344
+             generation=2026-11-29T07:52:49.206412Z (old)
+12:49:42.902Z fact_api_generation_observed generation=old
+12:49:42.935Z pre_step_decision step=1 mode=shadow
+             decision=inject (shadow only) group facts=[Fc1c1b5487d]
+12:49:43.259Z fact_api_query need=need-4e958ba8... returned=40 total=471
+             generation=2026-11-29T08:49:16.648694Z (new)
+12:49:43.561Z async_recall_ready need=need-29b74b5e... facts=434
+             durationMs=1575 route=B
+12:49:43.563Z fact_api_generation_changed previous=old generation=new
+             removedFacts=40
+12:49:43.564Z fact_api_stale_candidates_dropped need=need-29b74b5e...
+             dropped=40 generation=new
+12:49:43.736Z async_recall_ready need=need-4e958ba8... facts=387
+             durationMs=609 route=B
+12:49:52.155Z pre_step_decision step=2 mode=shadow
+             need-29b74b5e candidates=63 (new registry only)
+             need-cd85ecd6 removed (no candidate)
+             need-4e958ba8 candidates=64 (new registry only)
+12:49:52.xxxZ turn_stopping, headless exit 0, output "done"
+
+What the fix does
+-----------------
+Before this change, only recallFor() (the bounded synchronous path) called
+applyFactApiGeneration(). The async onReady() callback merged extraFacts into
+candidates without checking the served generation, so an async-only session
+could keep old-registry candidates after a publication switch.
+
+core/runtime/app.mjs now, in the async onReady callback:
+1. reads this.factApi.lastHealth.generation;
+2. calls applyFactApiGeneration(state, view, generation) before merging;
+3. filters returned fact-api extraFacts whose apiGeneration differs from the
+   current generation, logging fact_api_stale_candidates_dropped.
+
+The generation change removed 40 old-registry fact-api facts from the session
+fact map and candidate entries; 40 stale extra records were dropped before the
+merge. No old-registry fact appears in step 2 candidate ids except ids that
+also exist in the new registry (same native ids can collide across documents;
+identity is internal id = F + sha1(scope|uri|nativeId)). The probe does not
+claim the new registry's content is correct.
+
+Evidence files and hashes (SHA256)
+----------------------------------
+decisions.jsonl       6e4763cd9222464b74e2b3dd4aba3400c0a388f98ab2e998fceb466b19e4cd4f
+proxy-requests.jsonl  9c167b17779c08feeaf2515e508309ba43fbf7f710db79b62b27a6b2c98d8106
+mock-requests.jsonl   c5f01f6b0b49b705f3cd80f7d2e1748ffe63ffe509e0b1fe5d9cd89dbe6e1811
+summary.json          9bd990bc4650e6fe28de66c9d5c1e078ee73747399da9d6509f96df5f1e79e9a
+headless.out          d117fa006ba9208500b2930ce69cbde436c647afa917cb7396a9bc9111a46dd2 (5 bytes: "done\n")
+headless.err          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (empty)
+
+Reproduce
+---------
+pwsh -NoProfile -ExecutionPolicy Bypass -File D:/OpenVikingData/_work/run-generation-switch-async.ps1
+(after starting OpenViking 1934 and stopping any previous 1943/1944/1945/18088).
+
+Limits
+------
+- Isolated Fact API registries and a local switch proxy, not the production
+  recall_proxy or production registry pointer; this validates the client
+  invalidation contract, not production deployment.
+- One shadow session with a synthetic tool call; no real user workload.
+- The proxy switch is deterministic but is not the same as an atomic registry
+  publication consumed by a long-running Fact API process.
+- Shadow only: no injection, no ledger, no Task Success claim.
+- Mock LLM; the tool result and assistant turns are synthetic.

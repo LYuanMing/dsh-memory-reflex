@@ -1182,3 +1182,20 @@
 **重启后观测**（since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）：0.05 天、345 次 shadow pre-step、2 个 session；4 条准入 need 全为 tool-result/recovery/failure_cause，0 注入；候选 OTR 1.00（4/4）、answered 1.00（4/4）、注入 OTR 0；异步延迟 12 样本 p50 217ms/p95 1,769.5ms；弃权 no_candidates 1,116、gap_not_covered 49；租金 0。Coverage 对照 341 次，inferred/strict 各 341 弃权、0 分歧，tier2 unavailable。
 
 **限制**：样本是本 agent 自己的工具失败，不是用户业务负载；4 条 need 无人工标签，0 注入不能判定为正确弃权；341 次对照全部弃权，0 分歧不能外推为模式等价；窗口仅 0.05 天，不满足 14 天发布门禁。
+
+## D-086：异步召回遇到 Fact API Generation 切换的旧候选失效（2026-11-29）
+
+**问题**：D-079 的 generation 失效只在同步 `recallFor()` 路径执行（`core/runtime/app.mjs` 读取 `factApi.lastHealth.generation` 后调用 `applyFactApiGeneration`）。异步 `onReady` 只把 `extraFacts` 合并进候选，没有 generation 检查；当 Registry 在异步召回飞行中切换时，旧 generation 的 fact-api facts 与候选不会被清掉。
+
+**修复**（`core/runtime/app.mjs` 异步 onReady）：
+1. 合并前读取 `this.factApi.lastHealth.generation`，调用 `applyFactApiGeneration(state, view, generation)`；
+2. 过滤 `extraFacts` 中 `origin==="fact-api"` 且 `apiGeneration` 与当前 generation 不一致的记录，写 `fact_api_stale_candidates_dropped`；
+3. 之后再 `factsFromDocuments + freshExtra`、`indexFacts`、`mergeRanked`。
+
+**测试**：test/integration/fact-api-app.test.mjs 新增 “async recall invalidates the old Fact API generation before merging”（5/5）；旧事实与仅含旧事实的 candidate 被移除，日志 previous/generation/removedFacts 正确。
+
+**隔离真机探针**：Fact API 1943 旧 generation 2026-11-29T07:52:49.206412Z（9,566/338）；Fact API 1945 新 generation 2026-11-29T08:49:16.648694Z（10,144/367）；本地 switch proxy 1944 在观测到第一条旧 generation `fact_api_query` 后把目标切到 1945。shadow session `session-32016c23-5ebe-418a-9964-bd33dd333443`：12:49:42.124/42.901 两次旧 query；12:49:43.561 async_recall_ready；12:49:43.563 `fact_api_generation_changed` removedFacts=40；12:49:43.564 `fact_api_stale_candidates_dropped` dropped=40；step2 只用新 generation 候选；headless exit 0。
+
+**证据**：docs/evidence/FACT-API-GENERATION-ASYNC-SWITCH-20261129.txt（decisions SHA256 6e4763cd…4cd4f）；probe/reflex-fact-api-switch-async.patch.yml；探针脚本 D:/OpenVikingData/_work/run-generation-switch-async.ps1 与 switch-proxy.mjs（工作区外，隔离）。
+
+**限制**：隔离 Registry + 本地代理，不是生产 recall_proxy/生产 pointer 的真实切换；单个 shadow 会话、合成工具调用；未证明新 generation 内容正确；不改变生产 Active 仍 blocked。

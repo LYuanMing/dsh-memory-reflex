@@ -622,3 +622,11 @@
 - 证据：`eval/review/shadow-window.json`、`eval/review/shadow-metrics.desktop-20261129-postreboot.json/.md`、`eval/review/coverage-shadow-postreboot.json`；D-085；报告 §2.22。
 - 限制：4 条 need 是本 agent 自己的工具失败，无人工标签；341 次对照全部弃权，0 分歧不能外推为模式等价；窗口仅 0.05/14 天。
 
+
+## 59. 异步召回中的 Fact API Generation 在线切换（2026-11-29）
+
+- 修复：异步 `onReady` 合并前调用 `applyFactApiGeneration`，并丢弃 `apiGeneration` 与当前 generation 不一致的 fact-api `extraFacts`；日志 `fact_api_generation_changed` / `fact_api_stale_candidates_dropped`。
+- 隔离真机：旧 generation `2026-11-29T07:52:49.206412Z`（9,566/338，端口 1943）→ 新 generation `2026-11-29T08:49:16.648694Z`（10,144/367，端口 1945）；本地 switch proxy 1944 在观测到第一条旧 generation query 后切换。
+- `session-32016c23-5ebe-418a-9964-bd33dd333443`（shadow）：旧 query 两次 → `async_recall_ready` → removedFacts=40 → dropped=40；step2 仅新 generation 候选；headless exit 0。
+- 证据：`FACT-API-GENERATION-ASYNC-SWITCH-20261129.txt`（decisions SHA256 6e4763cd9222464b74e2b3dd4aba3400c0a388f98ab2e998fceb466b19e4cd4f）；`probe/reflex-fact-api-switch-async.patch.yml`；D-086。
+- 限制：隔离 Registry + 本地代理，不是生产 recall_proxy/生产 pointer 切换；单 shadow 会话、mock LLM；不证明新 generation 内容正确。
