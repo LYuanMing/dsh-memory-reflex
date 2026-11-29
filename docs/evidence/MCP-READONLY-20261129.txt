@@ -1,0 +1,41 @@
+# Official MCP read-only tools (2026-11-29)
+
+Endpoint: http://127.0.0.1:1939/mcp (official recall_proxy -> OpenViking 1934)
+Auth: x-api-key + Bearer from ~/.openviking/ovcli.conf (not printed here)
+Probe: D:/OpenVikingData/_work/mcp-probe.mjs; raw output SHA256
+5D7492D8D2A2B67E6429D01747A51EC5D1533397848C8A6B32A643DA4F88FECF
+
+## Sequence
+
+1. initialize -> 200, serverInfo {"name":"openviking","version":"1.30.0"},
+   protocolVersion 2025-06-18.
+2. notifications/initialized -> 202.
+3. tools/list -> 200, 24 tools:
+   list_users, list_groups, get_acl, set_acl, privacy_tree, privacy_resolve,
+   privacy_upsert, find, search, read, download, list, tree, remember, write,
+   edit, add_resource, add_skill, list_watches, cancel_watch, grep, glob,
+   forget, health.
+4. tools/call health -> 200:
+   result.content[0].text = "OpenViking is healthy (service initialized, storage: VikingFS)"
+   isError=false.
+5. tools/call find with query "OpenViking 记忆架构", target_uri
+   viking://user/admin/memories/topics/openviking/, limit 3 -> 200.
+   Result: "Found 3 item(s)", first item
+   viking://user/admin/memories/topics/openviking/memory-type-ownership.md
+   at 83% (memory type), with its Markdown body.
+   Response length 91,903 bytes; the probe log stores the first 2,500 chars only.
+
+## What this proves
+
+The official MCP boundary is reachable through 1939 and can execute at least one
+read-only tool (health) and one read-only data tool (find, scoped to the
+requested topic URI). This extends the earlier initialize + tools/list check.
+
+## Limits
+
+- Only health and find were called. No write/edit/remember/forget tool was
+  called, so memory writes through MCP are still unverified.
+- The probe does not show that the DSH desktop UI registered the MCP server.
+- find's response was large (91,903 bytes for 3 items); this is an observation
+  about payload size, not a latency or token-cost measurement.
+- A single read-only call is not an availability or quality guarantee.

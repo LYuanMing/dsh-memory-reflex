@@ -1,6 +1,6 @@
 # Deployment Manifest（m14964）
 
-**生成时间**：2026-11-29T09:35Z
+**生成时间**：2026-11-29T11:55Z
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `08d380c01f4ddf7cf36c5c971042a64b776dbd74`（Reflex→Memory Ops 只读反馈；D-081） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `ca60e0fcffc7d359fd0beacc9413d83b033bd84f`（D-081 文档与 manifest 收尾；生成时 HEAD） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树 | **无远程备份**；快照见 `_backup/joint-20261129T154215/memory_ops.zip` |
@@ -77,6 +77,7 @@
 - `docs/evidence/G14-tool-triggered-positive.txt`（工具失败 focus 修复：Write-Error → COM15，隔离真机注入 F006；D-077）
 - `docs/evidence/JOB-OBJECT-20261129.txt`（ov-services.ps1 的 Start-Process 路径在 graceful headless DSH 退出后存活；D-078）
 - `docs/evidence/FEEDBACK-HANDOFF-20261129.txt`、`G15-feedback-*.jsonl/json`（Reflex→Memory Ops 只读反馈；D-081）
+- `docs/evidence/MCP-READONLY-20261129.txt`（官方 MCP 经 1939 的只读 health/find；D-082）
 - `docs/evidence/tests-full-20261129au.txt`（标准 326 tests / 317 pass + 9 skipped）与 `tests-full-20261129av.txt`（含 OpenViking 与临时 Fact API live：326/326）
 
 ## 7. 变更纪律

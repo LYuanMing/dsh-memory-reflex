@@ -19,6 +19,8 @@ list_users,list_groups,get_acl,set_acl,privacy_tree,privacy_resolve,privacy_upse
 find,search,read,download,list,tree,remember,write,edit,add_resource,add_skill,
 list_watches,cancel_watch,grep,glob,forget,health
 
+Extension (2026-11-29 19:48): with the same API key, tools/call health and find (query + target_uri, limit 3) both returned 200. health = healthy; find = "Found 3 item(s)", first topic memory-type-ownership.md at 83%. This proves the read-only MCP data path through 1939, not just initialize/list. No write tool was called. Evidence: docs/evidence/MCP-READONLY-20261129.txt.
+
 Note: this proves the MCP boundary is reachable through the official plugin endpoint.
 It does not prove the DSH UI registered the MCP server, nor that memory writes work.
 
@@ -64,4 +66,4 @@ Limits:
 - The diff had 0 changes, so this proves delivery/processing, not proposal quality.
 - Only one commit is traced; no bulk or failure-injection test.
 - Worker is production_read_only_shadow; executor_enabled=false; 0 writes.
-- MCP was exercised by initialize + tools/list only, not by a write tool.
+- MCP was exercised by initialize + tools/list + read-only health/find; no write tool was called.

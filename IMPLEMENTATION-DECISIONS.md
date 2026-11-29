@@ -1125,3 +1125,15 @@
 - handoff 默认关闭；生产 Active 仍 blocked；Shadow 不产生真实注入事件。
 - 只读反馈不等于 Memory Ops 演进决策；提案仍需人工复核、证据校验与未授权的写回流程。
 
+## D-082：官方 MCP 只读工具真机验证（2026-11-29）
+
+**目标**：m14964 要求恢复官方 MCP。此前只验证了 initialize 与 tools/list；本次验证经 1939 recall_proxy 的 tools/call 能真正执行只读工具，不写生产记忆。
+
+**认证发现**：不带认证 POST http://127.0.0.1:1939/mcp 的 initialize/tools/list/tools/call 全部 401，JSON-RPC error -32001 "Missing API Key when resolving identity."。必须使用 ovcli.conf 的 api_key，同时发送 x-api-key 与 Authorization: Bearer。
+
+**结果**：initialize 200（server "openviking" 1.30.0，protocol 2025-06-18）；notifications/initialized 202；tools/list 200 返回 24 个工具；tools/call health 200（isError=false，"OpenViking is healthy (service initialized, storage: VikingFS)"）；tools/call find（query="OpenViking 记忆架构"，target_uri=viking://user/admin/memories/topics/openviking/，limit=3）200，返回 "Found 3 item(s)"，首条 memory-type-ownership.md 83%，响应 91,903 bytes。
+
+**证据**：docs/evidence/MCP-READONLY-20261129.txt；原始探针 D:/OpenVikingData/_work/mcp-probe.mjs，输出 SHA256 5D7492D8D2A2B67E6429D01747A51EC5D1533397848C8A6B32A643DA4F88FECF。
+
+**限制**：只调用 health/find，未调用 write/edit/remember/forget，MCP 写路径仍未验证；未验证 DSH UI 是否注册 MCP；单次 find 响应 91,903 bytes 是载荷观察，不是延迟或 token 成本测量；单次调用不等于可用性保证。
+

@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "390bed735c04b48c8fde68d7cb55f8887a57b0c6ebf1564f71acf3b11762a0a7",
-      "bytes": 129026
+      "sha256": "9b4d56d10a7c5478938c13220138c5e238d395f089144e3bbf53e9ad9903676b",
+      "bytes": 130507
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -104,13 +104,18 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "2885c49cc1b05427be084dc550207bd905980036618e6339aa1c48233d45ea0e",
-      "bytes": 10869
+      "sha256": "9422087e3364dd219e2ac568ba04a1a1e2aeb5ea087663f57a5ad62fd7f65166",
+      "bytes": 11016
+    },
+    "mcpReadonly": {
+      "path": "docs/evidence/MCP-READONLY-20261129.txt",
+      "sha256": "8bf40fb5b0ad121acb4f41668716c2d4caf285592df6db23b2c00cd6c36efcfa",
+      "bytes": 1979
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "5a43e697ed2688050d00cb215c6c28fdc237b3eba0a1575aff5f4ca75d888a0a",
-      "bytes": 6014
+      "sha256": "ce85577052232c572da77fe356026e0e35ec9c45ed88bd9c92aa74d6b6b9ac3a",
+      "bytes": 6121
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -1853,7 +1858,15 @@
           "initialize1934": 200,
           "initialize1939": 200,
           "server": "openviking 1.30.0",
-          "toolsViaProxy": 24
+          "protocolVersion": "2025-06-18",
+          "toolsViaProxy": 24,
+          "readOnlyCalls": {
+            "health": "isError=false; OpenViking is healthy (service initialized, storage: VikingFS)",
+            "find": "Found 3 item(s); first memory-type-ownership.md at 83%; response 91903 bytes; query=OpenViking 记忆架构; target_uri=viking://user/admin/memories/topics/openviking/; limit=3"
+          },
+          "auth": "api_key from ovcli.conf; x-api-key + Authorization: Bearer; missing auth returns 401 -32001",
+          "evidence": "docs/evidence/MCP-READONLY-20261129.txt",
+          "probeOutputSha256": "5d7492d8d2a2b67e6429d01747a51ec5d1533397848c8a6b32a643da4f88fecf"
         },
         "capture": "POST /sessions/.../messages 200 via 1939",
         "commit": {
@@ -1872,7 +1885,8 @@
         "limits": [
           "diff had 0 changes",
           "single commit",
-          "MCP initialize+tools/list only",
+          "MCP read-only health/find only; no write tool",
+          "DSH UI MCP registration not verified",
           "no production write test"
         ]
       },

@@ -74,12 +74,12 @@
 
 | 项 | 结果 | 证据 |
 |---|---|---|
-| MCP 边界 | `POST /mcp` initialize 在 1934 与 1939 均 200，server openviking 1.30.0；经 1939 `tools/list` 返回 24 个工具（find/search/read/list/tree/remember/write/edit/forget/health 等） | `docs/evidence/OFFICIAL-CHAIN-20261129.txt` |
+| MCP 边界 | `POST /mcp` initialize 在 1934 与 1939 均 200，server openviking 1.30.0；`tools/list` 24 个工具；`tools/call health` 返回 healthy，`tools/call find` 返回 3 条 openviking topic（首条 memory-type-ownership.md 83%）；未调用写工具 | `docs/evidence/OFFICIAL-CHAIN-20261129.txt`、`MCP-READONLY-20261129.txt` |
 | Capture | 官方插件经 1939 连续 `POST /sessions/.../messages` 全部 200（16:56–16:57+0800） | `recall_proxy/logs/requests.jsonl` |
 | Commit | `POST /sessions/dsh-session-13c2bd63-.../commit` 200，87.9 ms | 同上 |
 | Commit → memory_diff → Worker | commit 08:51:12Z → `archive_037/memory_diff.json` → worker 08:51:25Z 发现（11.2s）→ 08:51:29Z 处理，`done_no_actions`，0 提案 | `_work/p59-shadow/queue.db`、`status.json` |
 
-**边界**：这次 diff 为 0 变更，只证明递送与处理闭环，不证明提案质量；只追踪了一个 commit，没有故障注入；MCP 只做了 initialize + tools/list，没有调用写工具。没有为验证而写生产记忆。
+**边界**：这次 diff 为 0 变更，只证明递送与处理闭环，不证明提案质量；只追踪了一个 commit，没有故障注入；MCP 已做 initialize + tools/list + 只读 health/find，未调用写工具，也未验证 DSH UI 是否注册 MCP。没有为验证而写生产记忆。
 
 ## 5. E：评估与发布门禁
 

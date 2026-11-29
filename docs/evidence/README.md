@@ -486,12 +486,12 @@
 
 ## 44. 官方插件链路恢复（2026-11-29）
 
-- MCP：`POST /mcp` initialize 在 1934 与 1939 均 200，serverInfo `openviking 1.30.0`，protocolVersion 2025-06-18；经 1939 `tools/list` 返回 24 个工具（find/search/read/list/tree/remember/write/edit/forget/health 等）。
+- MCP：`POST /mcp` initialize 在 1934 与 1939 均 200，serverInfo `openviking 1.30.0`，protocolVersion 2025-06-18；经 1939 `tools/list` 返回 24 个工具（find/search/read/list/tree/remember/write/edit/forget/health 等）；带 `ovcli.conf` API key 的 `tools/call health` 返回 healthy，`tools/call find` 返回 3 条 openviking topic（首条 memory-type-ownership.md 83%，响应 91,903 bytes），见 `docs/evidence/MCP-READONLY-20261129.txt`。
 - Capture：官方插件经 1939 连续 `POST /api/v1/sessions/dsh-session-3a934d98-.../messages` 全部 200（16:56–16:57+0800）。
 - Commit：`POST /api/v1/sessions/dsh-session-13c2bd63-.../commit` 200，87.9 ms。
 - Commit → memory_diff → Worker：08:51:12.590Z 生成 `archive_037/memory_diff.json`；worker 08:51:25.146Z 发现（11.198s）、08:51:29.625Z 处理，`done_no_actions`，0 提案；worker status 369 cycles / 366 events / backlog 0 / dead 0。
 - 证据文件：`docs/evidence/OFFICIAL-CHAIN-20261129.txt`。
-- 限制：diff 为 0 变更，只证明递送/处理闭环；只追踪一个 commit；MCP 只做 initialize + tools/list，未调用写工具；未为验证写生产记忆。
+- 限制：diff 为 0 变更，只证明递送/处理闭环；只追踪一个 commit；MCP 只做 initialize + tools/list + 只读 health/find，未调用写工具，未验证 DSH UI 注册 MCP；未为验证写生产记忆。
 
 ## 45. 部署清单与回滚
 
