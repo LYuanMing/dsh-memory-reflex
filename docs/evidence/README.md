@@ -571,3 +571,14 @@
 - 证据：`FACT-API-GENERATION-20261129.json`（SHA256 6FF7EDD5968E9641B8F23EE322A2B8B2FE91FBA5BEAEDD68F145B1F6923BB4E7）；D-079。
 - 测试：`test/unit/fact-api.test.mjs`（apiGeneration 断言）、`test/integration/fact-api-app.test.mjs`（失效清空）、`test/unit/graph.test.mjs`（removeFact）、`test/unit/persistence.test.mjs`（generation 持久化）；全量 318 tests，标准 309 pass + 9 skipped（`tests-full-20261129as.txt`），含 live 318/318（`tests-full-20261129at.txt`）。
 - 限制：用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 返回同一 fact id；已持久化注入不可撤回。
+
+## 54. 用户重启机器后的冷启动恢复（2026-11-29）
+
+- 用户 19:06 左右重启 Windows。19:11:19 本地 status：openviking / recall_proxy / memory_worker 全部停止，1934/1939 端口空闲，pid 文件仍是旧 PID；1934/1939/1940/1941 均 connection refused。
+- 手动 `ov-services.ps1 -Action start-all -Wait -Json`：openviking pid 11800（24s healthy）、recall_proxy pid 22304（3s healthy）、memory_worker pid 6840（18s healthy）；1934 `/health` 200（0.5.3）、1939 `/healthz` 200（5.9.1，upstream reachable），worker backlog 0。
+- 旧 Worker 24h 窗口（started 2026-11-29T07:43:15Z）被重启中断；新窗口 run_id `run-20261129T111209Z`、started_at 2026-11-29T11:12:08Z。
+- 桌面 DSH 19:08:19 启动；Reflex 11:08:53.655Z `state_restored`（facts=0/injections=0/ledger=0）、`agent_created source=resume`；代码 HEAD `4ecc01b2ead4183e8cafb3fcf13023758a00d63a`。
+- Shadow 第三窗口 since 11:12:08Z（1934+1939 均 healthy），11:08:53–11:12:08 热身期排除；快照 18 次决策 / 1 session / 0 天；旧 0.14 天（9572a2f）与 0.21 天（重启前延伸）只作历史。
+- 官方 capture 传输恢复：recall_proxy 请求日志 19:12 起多次 `POST /api/v1/sessions/dsh-session-3a934d98-.../messages` 200，read_only=true；未强制 commit。
+- 证据：`REBOOT-RECOVERY-20261129.txt`（SHA256 52bd5ce6e64083efb6c989e4e2f0a0c55bab9630b4c4d673a89177da74336670）；D-080。
+- 限制：手动冷启动，不是开机自启；只重启一次；未测强制杀 DSH、注销/关机；Worker 新窗口仅秒级数据；Shadow 18 次决策均为 agent 自身负载。

@@ -1,0 +1,80 @@
+REBOOT RECOVERY / COLD START — 2026-11-29 (local +08:00)
+Host: Windows 11 build 26300; user-initiated reboot around 19:06 local (11:06Z).
+
+== 1. State before restart (service manager status at 19:11:19 local / 11:11:19Z) ==
+openviking: running=false, pids=[], port 1934 free, pid_file_pid=0
+recall_proxy: running=false, pids=[], port 1939 free, pid_file_pid=2920 (stale)
+memory_worker: running=false, pids=[], pid_file_pid=8492 (stale)
+supervisor: running=false
+health: 1934/1939/1940/1941 all connection refused
+Interpretation: the three managed services do not auto-start after reboot. This is expected:
+no Windows Service, no scheduled task, production supervisor not running.
+
+Old worker window: started 2026-11-29T07:43:15Z (status from previous run), last previous log write
+19:06:03 local; the reboot interrupted the 24h observation window at approximately 11:06Z.
+It is marked INTERRUPTED and is not added to the new 24h window.
+
+== 2. Recovery command and output ==
+Command:
+  cd D:/OpenVikingData/service_manager
+  .\ov-services.ps1 -Action start-all -Wait -Json
+Output:
+  [2026-11-29 19:11:40] [openviking] launched pid=11800 port=1934
+  [2026-11-29 19:12:04] [openviking] healthy pid=11800
+  [2026-11-29 19:12:05] [recall_proxy] launched pid=22304 port=1939
+  [2026-11-29 19:12:08] [recall_proxy] healthy pid=22304
+  [2026-11-29 19:12:08] [memory_worker] launched pid=6840 port=-
+  [2026-11-29 19:12:26] [memory_worker] healthy pid=6840
+  [
+    {"service":"openviking","action":"started","pid":11800},
+    {"service":"recall_proxy","action":"started","pid":22304},
+    {"service":"memory_worker","action":"started","pid":6840}
+  ]
+  start-all: OK
+
+== 3. Health after recovery (19:12+ local) ==
+GET http://127.0.0.1:1934/health -> 200
+  {"status":"ok","healthy":true,"version":"0.5.3","auth_mode":"api_key"}
+GET http://127.0.0.1:1939/healthz -> 200
+  {"status":"ok","healthy":true,"proxy":"recall-proxy","version":"5.9.1","read_only":true,
+   "upstream":{"url":"http://127.0.0.1:1934","reachable":true}}
+GET http://127.0.0.1:1939/health -> 200 (compat endpoints proxied to 1934)
+Worker status (2026-11-29T11:12:41Z):
+  state=running, pid=17824 (daemon; manager reported wrapper pid 6840),
+  run_id=run-20261129T111209Z, started_at=2026-11-29T11:12:08.955860Z,
+  cycles=2, queue total_events=371, backlog=0, last_error=null.
+  New 24h window starts at 2026-11-29T11:12:08Z; the previous window was interrupted by reboot.
+
+== 4. Desktop DSH and Reflex Shadow ==
+DeepSeek Harness processes started 2026-11-29 19:08:19-19:08:20 local.
+Reflex audit records:
+  2026-11-29T11:08:53.655Z state_restored session-3a934d98-76a9-4cd1-b74b-d274c2085a94
+    epoch=0 facts=0 injections=0 ledger=0
+  2026-11-29T11:08:53.659Z agent_created source=resume mode=shadow
+  2026-11-29T11:08:53.658Z token_pressure contextWindow=1000000
+The loaded Reflex code is the working tree at HEAD 4ecc01b2ead4183e8cafb3fcf13023758a00d63a
+(app.mjs mtime 2026-11-29 18:56:56 local; HEAD commit 19:04:12 local; DSH started 19:08:19).
+Shadow window cut:
+  since=2026-11-29T11:12:08.000Z (first moment 1934+1939 healthy after reboot)
+  codeVersion=4ecc01b2ead4183e8cafb3fcf13023758a00d63a
+  eval/review/shadow-window.json: decisions=11, sessions=1, observationDays=0,
+  firstAt=2026-11-29T11:12:31.146Z, lastAt=2026-11-29T11:14:22.457Z, excludedBefore=3955.
+The 11 decisions are this agent's own post-reboot tool work, not user workload; they count
+only toward elapsed observation time, not quality.
+
+== 5. Official Capture after recovery ==
+ovcli.conf url=http://127.0.0.1:1939, autoCapture=true, autoRecall=false, commitTokenThreshold=8000.
+recall_proxy request log after 19:12 shows repeated
+POST /api/v1/sessions/dsh-session-3a934d98-.../messages -> 200 (read_only=true, upstream 200).
+No commit was forced in this probe; this is capture transport only, not a memory_diff close.
+
+== 6. Isolated services still down ==
+Fact API 1940/1941 were not started by the manager and remained down after reboot.
+They are isolated evaluation assets, not production services; their restart is separate.
+
+== 7. Limits ==
+- Manual start was required; this proves cold-start recovery, NOT auto-start/boot persistence.
+- Only one reboot; no repeated cold starts, no forced DSH kill, no logoff/shutdown variants.
+- Worker new window is 24h but has only seconds of data at capture time.
+- Shadow window has 11 decisions, all from this agent, 0 days elapsed.
+- No production Active/Tier2/Executor/Canary was enabled.

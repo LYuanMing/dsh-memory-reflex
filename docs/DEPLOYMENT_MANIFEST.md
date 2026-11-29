@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `567ccbb02cf0ecdb72719a51fb9b8651cc905d4f` | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `4ecc01b2ead4183e8cafb3fcf13023758a00d63a`（Fact API generation；其上文档提交见远端） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树 | **无远程备份**；快照见 `_backup/joint-20261129T154215/memory_ops.zip` |
@@ -82,3 +82,9 @@
 2. 新实验必须使用隔离 Registry / 隔离 scope / 隔离端口，不写生产 Topic。
 3. 不得把 1939 兼容层描述为永久架构；不得在未授权时安装服务或任务。
 4. 任何生产 Active 变更必须重新跑 release-check 并由用户裁决。
+
+## 冷启动与重启证据
+
+- 2026-11-29 用户重启机器；3 个托管服务全部停止，手动 `ov-services.ps1 -Action start-all -Wait -Json` 恢复（1934 pid 11800、1939 pid 22304、worker pid 6840），详见 `docs/evidence/REBOOT-RECOVERY-20261129.txt`。
+- 旧 Worker 24h 窗口在重启时中断，新窗口从 2026-11-29T11:12:08Z 重新计时；Shadow 第三窗口以 11:12:08Z 为切点、codeVersion `4ecc01b`。
+- 该证据只证明手动冷启动恢复，不证明开机自启；生产 Active/Tier2/Admin Strict/Executor/Canary 仍未启用。

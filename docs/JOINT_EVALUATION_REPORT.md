@@ -22,7 +22,7 @@
 | Fact API Generation 失效 | 1940→1941 generation 变化时旧候选全部清空、新候选保留；同 generation 幂等 | `FACT-API-GENERATION-20261129.json`；D-079 |
 | Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 85854C9D…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
-| Shadow | 版本切分后窗口 0.14/14 天（1,133 次 shadow pre-step，6 个 session）；最新代码真实桌面会话继续记录 | `shadow-window.json` |
+| Shadow | 2026-11-29 重启后第三窗口 0.00/14 天（18 次 shadow pre-step，1 个 session，code 4ecc01b）；11:08:53–11:12:08 服务未就绪热身期排除。旧窗口 0.14 天（9572a2f）与 0.21 天（含重启前延伸）只作历史，不计入 | `shadow-window.json`、`REBOOT-RECOVERY-20261129.txt` |
 | 工具触发正向召回 | 修复 focus 后 active 注入 F006（seq=25、157 estimated tokens、ledger 1）；修复前 `Write-Error` 误当主体而弃权 | `G14-tool-triggered-positive.txt`；D-077 |
 
 **未证明**：注入必要性、Task Success、真实用户收益、跨模型泛化。0.4146 和 1.00 都是“与机器/assistant 标签一致”或“精确率”，不是语义正确率。
@@ -34,7 +34,7 @@
 | 统一 Registry 重建 | 367 topics / 10,144 facts，corpus_digest `9815c67a…`，validated=true | `UNIFIED_FACT_REGISTRY_REPORT.md` |
 | live 1939 | 332 topics / 9,409 facts（旧快照，未切新） | `service_manager status` |
 | Fact API 只读 | health 200、401、scope 隔离、fresh/stale/identity；4/4 live | `fact-api-live.test.mjs` |
-| Worker | 369 cycles / 366 events / backlog 0 / dead 0；p50 发现延迟 6.125s（08:59Z） | `_work/p59-shadow/status.json` |
+| Worker | 重启后新窗口 run_id `run-20261129T111209Z`，started_at 11:12:08Z；371 events / backlog 0 / last_error null；旧 24h 窗口在重启时中断，不并入 | `_work/p59-shadow/status.json`、`REBOOT-RECOVERY-20261129.txt` |
 | Proposal | raw 3,533 / valid 3,447 / valid_rate 0.9757 / stale 0 | 同上 |
 | 重复 local ID | 7 Topic / 40 ID / 80 次；全部 execution-protected，0 proposal-ready | Phase 5.11 报告 |
 | CAS 隔离 | 16 场景 / 608 checks / 0 failed；22 故障注入 20 PASS / 2 INFO / 0 FAIL | Phase 5.11 报告 |
@@ -46,16 +46,17 @@
 
 | 指标 | 结果 | 证据 |
 |---|---|---|
-| 3 服务健康 | openviking 1934 / recall_proxy 1939 / memory_worker 均 healthy | `SERVICE_LIFECYCLE_REPORT.md` |
-| 依赖顺序 | openviking → recall_proxy / memory_worker；停止反向 | 同上 |
+| 3 服务健康 | 重启后手动 start-all：openviking 1934 pid 11800 / recall_proxy 1939 pid 22304 / memory_worker pid 6840，均 healthy | `SERVICE_LIFECYCLE_REPORT.md`、`REBOOT-RECOVERY-20261129.txt` |
+| 依赖顺序 | openviking → recall_proxy / memory_worker；重启后按序 24s / 3s / 18s 达到 healthy | 同上 |
 | 进程存活 | 3 个服务的父链已断开仍健康，说明独立于 DSH | 同上 |
 | PID 复用防护 | stop 路径新增名称+命令行匹配；未匹配写 `stop.pid_reuse_ignored` | 本轮修改 |
 | 单实例锁 | start/stop/restart/start-all/stop-all 用 state 排他锁；并发 A/B 区间不重叠，死 PID 锁可回收 | `SERVICE-LOCK-20261129.txt` |
 | 持久化 | 生产未安装任务、supervisor 未运行；隔离探针已验证 supervisor/service 可跨 graceful DSH 退出存活；Windows Service 不可行 | 同上 / `JOB-OBJECT-20261129.txt` |
 | Job Object / DSH 退出 | 隔离 headless DSH 中由 `ov-services.ps1` 启动 supervisor/service；DSH exit 0 后均存活；`stop`/`supervisor-stop` 可清理 | `JOB-OBJECT-20261129.txt` |
+| 冷启动（整机重启） | 用户重启后 3 服务全部停止、端口空闲；手动 `start-all` 全部恢复，1934/1939 健康 200，worker backlog 0；**不证明开机自启** | `REBOOT-RECOVERY-20261129.txt`；D-080 |
 | 多项目 Scope | 8/8 单测；8 个真实项目各一次只读 find（11–243 facts/项目，越界 0）；跨项目问题解析 2 scope、125/62 facts；sibling/未知/跨 space/穿越均拒绝 | `multi-project-matrix.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
 
-**未证明**：强制终止/重启机器后的存活、开机自启、跨项目授权语义；graceful DSH 退出已由探针覆盖。单实例锁只覆盖同一 StateDir，不是内核 mutex。
+**未证明**：开机自启（无计划任务/Windows Service/supervisor）、强制杀 DSH、注销/关机变体、跨项目授权语义；整机重启后的手动冷启动已实测，graceful DSH 退出已由探针覆盖。单实例锁只覆盖同一 StateDir，不是内核 mutex。
 
 ### 4.2 官方 Auto Recall 与 Reflex 去重（stub 真机）
 
@@ -86,7 +87,7 @@
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
 | 单元/集成/live | 318 tests：标准 309 pass + 9 skipped；含 live 318/318 | `tests-full-20261129as/at.txt` |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
-| Shadow ≥14 天 | **blocked** | 版本切分后 0.14 天；需真实时间 |
+| Shadow ≥14 天 | **blocked** | 重启后新窗口 0.00 天；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
 | coverage-quality | **blocked** | 三模式对照待人工复核 |
 | Task Success | 未采集 | 无真实模型凭据；mock 只验证机制 |
@@ -102,7 +103,7 @@
 | Fact API 双路召回 | 是 | 是 | 隔离 Shadow | 否 |
 | 统一 Registry/Fact API | 是（memory_ops） | 是 | 隔离；Generation 失效已探针 | 否（live 未切） |
 | Memory Evolution | 是 | 是 | Shadow；Reflex 消费 Fact API generation | 否 |
-| 服务生命周期 | 是 | 是（锁并发测试） | 真机状态 | 否 |
+| 服务生命周期 | 是 | 是（锁并发测试） | 真机状态 + 整机重启手动冷启动 | 否 |
 | 上下文八态/官方去重 | 是 | 是 | 合成 8/8 + stub 真机单路径 | 否 |
 | 多项目 Scope | 是 | 是 | 单探针 | 否 |
 | 生产 Active | — | — | — | 否 |
@@ -110,6 +111,6 @@
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“316 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+2. 不得用“318 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。

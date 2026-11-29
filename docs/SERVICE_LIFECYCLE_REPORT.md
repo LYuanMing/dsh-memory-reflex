@@ -1,6 +1,6 @@
 # 服务生命周期报告（m14964 / I 工作流）
 
-**状态**：Existing manager verified / Hardened (PID reuse guard + single-instance lock) / Graceful DSH-exit survival probed / Not installed as persistent service / Rollback documented
+**状态**：Existing manager verified / Hardened (PID reuse guard + single-instance lock) / Graceful DSH-exit survival probed / Cold reboot recovered manually / Not installed as persistent service / Rollback documented
 **日期**：2026-11-29
 **范围**：OpenViking 1934、Recall Proxy 1939、Memory Worker 的进程宿主、依赖顺序、健康与恢复；Reflex 不直接启动全局服务，也不在 agent/disposed 时停止它们。
 
@@ -58,7 +58,7 @@
 
 1. **没有安装持久化**：没有计划任务、没有 supervisor、没有 Windows Service；重启机器后需要手动启动或由用户授权安装任务。
 2. ~~没有 single-instance 锁~~：2026-11-29 已加 `lib/ov-lock.ps1` 并验证并发互斥与死 PID 回收（§8）；锁只覆盖同一 StateDir，不是内核 mutex。
-3. **Job Object 只验证了 graceful DSH 退出**：受控探针中 `Start-Process` 路径的 supervisor/service 在 DSH exit 0 后存活；未测强制杀 DSH、注销/重启、外层 job 关闭。
+3. **Job Object 只验证了 graceful DSH 退出**：受控探针中 `Start-Process` 路径的 supervisor/service 在 DSH exit 0 后存活；2026-11-29 用户重启机器后 3 个服务全部停止、手动 `start-all` 恢复（§11）；未测强制杀 DSH、注销/重启后的自动拉起、外层 job 关闭。
 4. **PID 复用防护不完整**：只匹配名称+命令行，不包含 start_time token；极端情况下同名同参数的新进程仍可能被误认。
 5. **生产 supervisor 未真机运行**：隔离探针已启动/停止过 supervisor，但退避、max_restarts、maintenance 仍只是配置与代码，未验证。
 6. **Worker stop_file 语义**：停止依赖 Worker 自己处理 STOP_REQUEST；未测强制终止后的队列恢复。
@@ -111,3 +111,19 @@ headless DSH exit 0 后，在另一个 shell 读取 PID 并检查 `Get-Process`�
 结论：在本机，经 `ov-services.ps1` 的 `Start-Process` 路径启动的 supervisor/service 能跨 graceful headless DSH 退出存活；原先“Job Object 可能杀服务”的限制对该路径不成立。
 
 限制：只测 graceful exit 0；未测强制杀 DSH、注销/重启、外层 job 关闭；未证明 job 身份；隔离单服务配置，生产 supervisor 未安装/未运行；未验证开机自启。证据 `docs/evidence/JOB-OBJECT-20261129.txt`。
+## 11. 冷启动恢复：用户重启机器（2026-11-29）
+
+用户于 19:06 左右重启 Windows。重启后：
+
+- 19:11:19 本地 status：openviking / recall_proxy / memory_worker 全部 `running=false`，端口 1934/1939 空闲，pid 文件仍是旧 PID（2920、8492）；1934/1939/1940/1941 全部 connection refused。
+- 19:11:40–19:12:26 执行 `ov-services.ps1 -Action start-all -Wait -Json`：openviking pid 11800（1934，24s 后 healthy）、recall_proxy pid 22304（1939，3s 后 healthy）、memory_worker pid 6840（18s 后 healthy）；依赖顺序由管理器执行。
+- 恢复后 1934 `/health` 200（0.5.3）、1939 `/healthz` 200（5.9.1，upstream reachable，read_only=true），worker status state=running、queue backlog=0、last_error=null。
+- 旧 24h Worker 窗口在重启时中断（原 started_at 2026-11-29T07:43:15Z）；新窗口 run_id=run-20261129T111209Z、started_at 2026-11-29T11:12:08Z，旧窗口不计入新 24h。
+- 桌面 DSH 进程 19:08:19 启动；Reflex 审计 11:08:53.655Z 记录 `state_restored`（facts=0/injections=0/ledger=0）与 `agent_created source=resume`；加载代码为 HEAD 4ecc01b2ead4183e8cafb3fcf13023758a00d63a。
+- Shadow 窗口以 11:12:08Z（1934+1939 均 healthy）重新切分，codeVersion=4ecc01b；11 次决策、1 session、0 天，均为本 agent 自己的重启后工具负载。
+- 官方 capture 传输恢复：recall_proxy 请求日志自 19:12 起多次 `POST /api/v1/sessions/dsh-session-3a934d98-.../messages` 200，read_only=true、upstream 200；本轮未强制 commit。
+- 隔离 Fact API 1940/1941 不由管理器托管，重启后仍停止；属于隔离评估资产，未计入生产恢复。
+
+证据：`docs/evidence/REBOOT-RECOVERY-20261129.txt`；D-080。
+
+限制：这是**手动**冷启动恢复，证明服务能起来、依赖顺序与健康检查有效，**不证明开机自启**；只做了一次重启，没有重复冷启动、强制杀 DSH、注销/关机变体；Worker 新 24h 窗口在记录时只有秒级数据；Shadow 新窗口的 11 次决策全部是 agent 自身负载，不能当质量样本。

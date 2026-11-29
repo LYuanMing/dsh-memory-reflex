@@ -1081,3 +1081,19 @@
 - `test/unit/fact-api.test.mjs` 断言 API fact 的 `apiGeneration` 等于健康检查的 generation；`test/integration/fact-api-app.test.mjs` 断言 generation 变化清空 facts/candidates/graph 并写审计。
 
 **限制**：探针用两个隔离 Fact API 服务模拟两个 generation，不是同一个服务在线重启；两个 Registry 返回同一 fact id（identity 基于内容/revision，不含 generation），所以只能证明候选被替换，不能证明端到端答案变化。未在真实桌面 Shadow 中触发在线 generation 切换。
+
+## D-080：用户重启机器后的冷启动恢复与窗口切分（2026-11-29）
+
+**问题**：此前服务生命周期只验证了 graceful DSH 退出（D-078），未验证整机重启；Shadow 窗口与 24h Worker 窗口也可能把重启前后的代码/进程混算。
+
+**观测**：
+- 用户于 19:06 左右重启 Windows。19:11:19 本地 status：3 个托管服务全部 `running=false`，1934/1939 端口空闲，pid 文件仍是旧 PID；1934/1939/1940/1941 全部 connection refused。
+- `ov-services.ps1 -Action start-all -Wait -Json` 于 19:11:40–19:12:26 按依赖顺序拉起：openviking pid 11800（24s healthy）、recall_proxy pid 22304（3s healthy）、memory_worker pid 6840（18s healthy）；健康检查 200，worker backlog 0、last_error null。
+- 桌面 DSH 19:08:19 启动；Reflex `state_restored` 于 11:08:53.655Z（facts=0/injections=0/ledger=0），`agent_created source=resume`；加载代码 HEAD `4ecc01b2ead4183e8cafb3fcf13023758a00d63a`。
+- 旧 Worker 24h 窗口（started_at 2026-11-29T07:43:15Z）被重启中断；新窗口 run_id `run-20261129T111209Z`、started_at `2026-11-29T11:12:08Z`。
+- Shadow 窗口在 11:12:08Z（1934+1939 均 healthy）重新切分，codeVersion=4ecc01b，11 次决策、1 session、0 天；11:08:53–11:12:08 的服务不可用热身期不计入质量窗口。
+- 官方 capture 传输在恢复后继续 200（recall_proxy 请求日志），但本轮未强制 commit；Fact API 1940/1941 不属于托管服务，重启后仍停止。
+
+**决策**：把这次重启记录为“手动冷启动恢复”证据，不声称开机自启；Worker 旧窗口标为 interrupted、新窗口从 11:12:08Z 重新计时；Shadow 新版本窗口从服务健康时刻起算，旧窗口只作历史。
+
+**限制**：只重启一次；没有计划任务/Windows Service/supervisor 自动拉起；未测强制杀 DSH、注销、关机变体；Worker 新窗口在记录时只有秒级数据；Shadow 新窗口 11 次决策全是 agent 自身负载，不能作为质量样本。证据 `docs/evidence/REBOOT-RECOVERY-20261129.txt`。

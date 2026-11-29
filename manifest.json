@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "05c654e44ee90650a8ffda7ff4775afa305c29c7333832f496f192d263348f55",
-      "bytes": 123105
+      "sha256": "cd69f0fa814fd0d8554af97527ae14d96f110e1f8da2953f196cb9c326cf419a",
+      "bytes": 125192
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -89,8 +89,8 @@
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
-      "sha256": "6d9660b1d9514051cff186f66eaa331fb3b725de8f089d85725f1d56a391cfca",
-      "bytes": 10669
+      "sha256": "c2732395f910df26df586a9a493dada07428616d84af2dc5507f43d078db8c27",
+      "bytes": 12927
     },
     "multiProjectScope": {
       "path": "docs/MULTI_PROJECT_SCOPE_REPORT.md",
@@ -104,13 +104,13 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "a3d6eb4779cd7ae01ee13d4eebe97e1068f19f75560c03d967b63c99f70d9c79",
-      "bytes": 9683
+      "sha256": "65a9166b3b03d03ceb12cd44f632bd781e3bdedbddb80640d25e0b569afd367f",
+      "bytes": 10433
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "ced9bb92f179e074b6c013be442d35a50cebc023e2375297456afb044880408a",
-      "bytes": 4753
+      "sha256": "29abe29f468abd71c7d12c4c084550fe85be3c7100bfa85c15508d7c5c7c0341",
+      "bytes": 5374
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -978,16 +978,16 @@
         "module": "tools/shadow-window.mjs",
         "output": "eval/review/shadow-window.json",
         "tests": "test/unit/shadow-window.test.mjs",
-        "observationDays": 0.14,
-        "decisions": 1133,
-        "sessions": 6,
-        "firstAt": "2026-11-29T06:08:45.798Z",
-        "lastAt": "2026-11-29T09:25:37.755Z",
-        "note": "elapsed time from shadow_decision plus shadow-mode pre_step_decision rows; 0.14 of 14 days; aggregates live+rotated segments; window includes the agent's own diagnostic workload",
-        "generatedAt": "2026-11-29T09:25:48.820Z",
-        "excludedBefore": 2374,
+        "observationDays": 0,
+        "decisions": 18,
+        "sessions": 1,
+        "firstAt": "2026-11-29T11:12:31.146Z",
+        "lastAt": "2026-11-29T11:15:56.301Z",
+        "note": "elapsed time from shadow_decision plus shadow-mode pre_step_decision rows; 0 of 14 days; third window after machine reboot, all decisions are agent workload",
+        "generatedAt": "2026-11-29T11:16:07.644Z",
+        "excludedBefore": 3955,
         "source": "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage",
-        "codeVersion": "9572a2f"
+        "codeVersion": "4ecc01b2ead4183e8cafb3fcf13023758a00d63a"
       },
       "tier2": {
         "status": "wired-disabled",
@@ -1387,28 +1387,39 @@
           "D-064 R5 tool-start over-trigger and condition gap"
         ],
         "versionWindow": {
-          "startedAt": "2026-11-29T06:08:45.000Z",
-          "startedAtLocal": "2026-11-29T14:08:45+08:00",
-          "codeVersion": "9572a2f6e9bd546b90d0a790db13c40f09a58064",
-          "processStartedAt": "2026-11-29T14:06:47+08:00 (and 14:09:11)",
+          "startedAt": "2026-11-29T11:12:08.000Z",
+          "startedAtLocal": "2026-11-29T19:12:08+08:00",
+          "codeVersion": "4ecc01b2ead4183e8cafb3fcf13023758a00d63a",
+          "processStartedAt": "2026-11-29T19:08:19+08:00",
           "evidence": "eval/review/shadow-window.json",
           "observationDays": 0,
-          "decisions": 6,
-          "sessions": 2,
-          "excludedBefore": 143,
-          "needsAdmitted": 0,
-          "note": "second cutover; running code includes D-064 R5 gating; the first 6 decisions are this agent's own tool calls, not user workload"
+          "decisions": 18,
+          "sessions": 1,
+          "firstAt": "2026-11-29T11:12:31.146Z",
+          "lastAt": "2026-11-29T11:15:56.301Z",
+          "excludedBefore": 3955,
+          "note": "third cutover: machine reboot; window starts when 1934+1939 are healthy after manual start-all; 11:08:53-11:12:08 warmup with services down is excluded; decisions are this agent's own post-reboot work"
         },
         "previousWindows": [
+          {
+            "startedAt": "2026-11-29T06:08:45.798Z",
+            "codeVersion": "9572a2f6e9bd546b90d0a790db13c40f09a58064",
+            "processStartedAt": "2026-11-29T14:06:47+08:00",
+            "observationDays": 0.21,
+            "decisions": 1578,
+            "sessions": 6,
+            "excludedBefore": 2374,
+            "note": "superseded by machine reboot at ~11:06Z; not counted toward the new window; includes agent diagnostic workload"
+          },
           {
             "startedAt": "2026-11-29T05:56:17.000Z",
             "startedAtLocal": "2026-11-29T13:56:17+08:00",
             "codeVersion": "5d442e3c49b0ce2949c3d630e2431028ad01ca3e",
             "processStartedAt": "2026-11-29T13:53:53+08:00",
             "evidence": "eval/review/shadow-window.json",
-            "observationDays": 0,
-            "decisions": 10,
-            "sessions": 1,
+            "observationDays": 0.01,
+            "decisions": 48,
+            "sessions": 2,
             "excludedBefore": 95,
             "note": "window restarts at the first post-restart shadow decision; earlier 0.18 days mixed code versions and is historical only; the first 10 decisions are this agent's own tool calls, not user workload",
             "supersededBy": "9572a2f6e9bd546b90d0a790db13c40f09a58064"
@@ -1727,22 +1738,17 @@
         "services": {
           "openviking": {
             "port": 1934,
-            "pid": 10800,
+            "pid": 11800,
             "healthy": true
           },
           "recall_proxy": {
             "port": 1939,
-            "pids": [
-              2920,
-              12704
-            ],
+            "pid": 22304,
             "healthy": true
           },
           "memory_worker": {
-            "pids": [
-              8492,
-              6492
-            ],
+            "pid": 6840,
+            "daemonPid": 17824,
             "healthy": true
           }
         },
@@ -1766,6 +1772,45 @@
             "stop-all"
           ],
           "limitations": "same StateDir only; dead-pid reclamation; PID identity is name+command line, not binary hash"
+        },
+        "coldStart": {
+          "at": "2026-11-29T11:11:19Z",
+          "trigger": "user rebooted the machine ~19:06 local",
+          "before": {
+            "openviking": false,
+            "recall_proxy": false,
+            "memory_worker": false,
+            "portsFree": true,
+            "stalePidFiles": [
+              2920,
+              8492
+            ]
+          },
+          "recoveryCommand": "ov-services.ps1 -Action start-all -Wait -Json",
+          "recovered": {
+            "openviking": {
+              "pid": 11800,
+              "healthyAfterSeconds": 24
+            },
+            "recall_proxy": {
+              "pid": 22304,
+              "healthyAfterSeconds": 3
+            },
+            "memory_worker": {
+              "pid": 6840,
+              "healthyAfterSeconds": 18
+            }
+          },
+          "health": {
+            "openviking": "200 0.5.3",
+            "recallProxyHealthz": "200 5.9.1 upstream reachable",
+            "worker": "running backlog=0 last_error=null"
+          },
+          "autoStart": false,
+          "evidence": "docs/evidence/REBOOT-RECOVERY-20261129.txt",
+          "evidenceSha256": "52bd5ce6e64083efb6c989e4e2f0a0c55bab9630b4c4d673a89177da74336670",
+          "evidenceBytes": 4476,
+          "limits": "manual cold start only; no scheduled task/Windows Service/supervisor autostart; one reboot; no forced DSH kill/logoff variants"
         }
       },
       "deploymentManifest": {
@@ -1910,6 +1955,65 @@
         },
         "limits": "two isolated services simulate two releases, not an in-place live restart; both registries return the same fact id; already persisted injections cannot be retracted",
         "decision": "D-079"
+      },
+      "worker24hWindow": {
+        "status": "interrupted-then-restarted",
+        "oldWindow": {
+          "startedAt": "2026-11-29T07:43:15Z",
+          "endedAt": "2026-11-29T11:06Z",
+          "interruptedBy": "machine reboot",
+          "note": "not counted toward the new 24h window"
+        },
+        "newWindow": {
+          "runId": "run-20261129T111209Z",
+          "startedAt": "2026-11-29T11:12:08Z",
+          "pid": 6840,
+          "daemonPid": 17824,
+          "queueTotal": 371,
+          "backlog": 0,
+          "lastError": null
+        },
+        "evidence": "docs/evidence/REBOOT-RECOVERY-20261129.txt"
+      },
+      "rebootRecovery": {
+        "status": "passed-manual-cold-start",
+        "at": "2026-11-29T11:11:19Z",
+        "trigger": "user rebooted the machine ~19:06 local",
+        "before": {
+          "openviking": false,
+          "recall_proxy": false,
+          "memory_worker": false,
+          "portsFree": true,
+          "stalePidFiles": [
+            2920,
+            8492
+          ]
+        },
+        "recoveryCommand": "ov-services.ps1 -Action start-all -Wait -Json",
+        "recovered": {
+          "openviking": {
+            "pid": 11800,
+            "healthyAfterSeconds": 24
+          },
+          "recall_proxy": {
+            "pid": 22304,
+            "healthyAfterSeconds": 3
+          },
+          "memory_worker": {
+            "pid": 6840,
+            "healthyAfterSeconds": 18
+          }
+        },
+        "health": {
+          "openviking": "200 0.5.3",
+          "recallProxyHealthz": "200 5.9.1 upstream reachable",
+          "worker": "running backlog=0 last_error=null"
+        },
+        "autoStart": false,
+        "evidence": "docs/evidence/REBOOT-RECOVERY-20261129.txt",
+        "evidenceSha256": "52bd5ce6e64083efb6c989e4e2f0a0c55bab9630b4c4d673a89177da74336670",
+        "evidenceBytes": 4476,
+        "limits": "manual cold start only; no scheduled task/Windows Service/supervisor autostart; one reboot; no forced DSH kill/logoff variants"
       }
     },
     "capabilities": [
@@ -2053,6 +2157,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T11:03:51.201Z",
+  "updatedAt": "2026-11-29T11:17:37.155Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
