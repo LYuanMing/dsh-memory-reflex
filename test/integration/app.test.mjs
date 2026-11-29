@@ -741,3 +741,29 @@ test("decision frame and fact ranking are actual pre-step inputs, not audit-only
   assert.ok(rank.fields.top.length >= 1);
   assert.equal(typeof rank.fields.top[0].score, "number");
 });
+
+test("multi-project recall reads the session scope and an allowlisted task-basis scope", async () => {
+  const calls = [];
+  const scopedFact = (scopeUri, statement) => makeFact({ id: "F-" + scopeUri.split("/").at(-2), statement, scopeUri, sourceUri: scopeUri });
+  const router = {
+    recall: async ({ needId }) => { calls.push({ scope: "test-project", needId }); return { route: "B", items: [{ uri: "viking://user/admin/memories/topics/test-project/a.md" }], documents: [{ parsed: { facts: [scopedFact("viking://user/admin/memories/topics/test-project/", "alpha 项目的流程是 A。")] } }], errors: [], degraded: false }; },
+    withScope(scopeUri) {
+      return { recall: async ({ needId }) => { calls.push({ scope: scopeUri, needId }); return { route: "B", items: [{ uri: scopeUri + "b.md" }], documents: [{ parsed: { facts: [scopedFact(scopeUri, "beta 项目的历史是 B。")] } }], errors: [], degraded: false }; } };
+    }
+  };
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig({ scope: { project: "test-project", mode: "multi-project", allowCrossProject: true, projects: ["beta"] } }), { router });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  const view = app.view(state, "active");
+  const need = makeNeed({ id: "need-multi", question: "beta 项目的历史和 alpha 的流程是什么？", effectiveScopeUris: [] });
+  const out = await app.recallFor({ state, view, need, mode: "active", reason: "test", sync: false });
+  assert.equal(calls.length, 2);
+  assert.deepEqual(need.effectiveScopeUris, ["viking://user/admin/memories/topics/test-project/", "viking://user/admin/memories/topics/beta/"]);
+  assert.equal(out.facts.length, 2);
+  assert.ok(out.facts.some((f) => f.scopeUri.includes("/beta/")));
+  const { readFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const rows = readFileSync(join(app.config.audit.dir, "decisions.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
+  const scopes = rows.find((r) => r.kind === "effective_scopes");
+  assert.ok(scopes && scopes.scopes.length === 2);
+});

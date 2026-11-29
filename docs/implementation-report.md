@@ -40,6 +40,9 @@
 | 桌面 profile 部署（shadow） | **已部署（仅 shadow）** | `C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml`、`core/runtime/app.mjs` | 用户批准；追加单条 insert，原有 17 条未改，官方插件与 OpenViking 未触碰；`mode: shadow`、`coverageMode: inferred`、`tier2: false`、凭据读 `~/.openviking/ovcli.conf`；等价 headless 验证无注入/无账本、真实检索无 401；修复 `shadow.logPath` 从不写入（D-036） |
 | 真实工作负载回放 | **已实现（描述性）** | `eval/replay-workload.mjs`、`eval/lib/session-log.mjs` | 32 个历史真实会话、45 条用户消息、467 条工具结果：75 条 need、3 次注入（4.0%）、72 次弃权，检索 p50/p95 103/141ms；无标签、无注入、need 级口径；长 brief 的 160 字问题截断列为观察风险（D-041） |
 | Fact API 双路召回 | **已实现（隔离环境验证，生产关闭）** | `core/retrieval/fact-api.mjs`、`core/runtime/app.mjs`、`core/runtime/recall.mjs` | 只读 Fact API 作为可选增强：scope/freshness/identity 复核后与 Topic 候选一起 `mergeRanked`；失败只降级；401/403 不绕过；`factApi.enabled=false` 默认。隔离 Fact API 4/4 契约测试；真机 Shadow 中 `F54971e3e0d` 由 Fact API 补回并决定注入，Topic-only 同问题无该候选；D-069 |
+| 多项目 Scope | **已实现（可选，默认 single）** | `core/security/scope-policy.mjs`、`core/retrieval/router.mjs`、`core/runtime/app.mjs`、`core/select/grounding.mjs` | 白名单 + 任务依据词 + 每 need cap；逐 scope 检索与 `effective_scopes` 审计；未知项目不扩全库；6 单测 + 1 集成 + 真机 2 scope 探针（176/62 facts，越界 0） |
+| Fact API 双路召回 | **已实现（隔离环境验证，生产关闭）** | `core/retrieval/fact-api.mjs`、`core/runtime/app.mjs`、`core/runtime/recall.mjs` | 只读 Fact API 可选增强；scope/freshness/identity 复核后与 Topic 候选一起 `mergeRanked`；失败只降级；401/403 不绕过；真机 Shadow 补回 `F54971e3e0d`；D-069 |
+| 服务生命周期 | **已核验（部分持久化）** | `D:/OpenVikingData/service_manager/ov-services.ps1` | 3 服务健康/依赖顺序/端口身份/事件；stop 路径新增 PID 复用防护；任务未安装、supervisor 未运行；见 `SERVICE_LIFECYCLE_REPORT.md` |
 | 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
 
 ## 核心链路

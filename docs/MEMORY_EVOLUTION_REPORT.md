@@ -1,0 +1,76 @@
+# Memory Evolution 报告（m14964 / M 工作流）
+
+**状态**：Implemented in memory_ops / Shadow-only / 24h observation in progress / Production writes disabled
+**日期**：2026-11-29
+**范围**：Session Commit → memory_diff → Registry → 变化检测 → 提案 → 审计。Reflex 不持有生产写凭据，只读反馈。
+
+## 1. 结论
+
+1. Memory Evolution 的代码与影子 Worker 已存在，不在本次从零实现；本报告只核对当前状态、证据和边界。
+2. Worker 以 `production_read_only_shadow` 运行，当前 PID 6492（父 8492），开始于 2026-11-29T07:43:15Z；截至 08:50Z 已 328 cycles，队列 365 事件，backlog 0、dead letters 0。
+3. 提案指标：raw 3,533、valid 3,447、valid_rate 0.9757、stale 0、stale_ratio 0；生产写 0、Executor 0、Canary 未执行。
+4. 队列状态：done 80、done_no_actions 31、empty_diff_observed 254；没有未处理事件。
+5. 真实 commit 发现延迟：343 个有效样本，min 0.0s、mean 6.013s、p50 6.075s、p95 11.838s、max 17.485s。
+6. 7 个 Topic / 40 个 local Fact ID / 80 次出现被识别为编号碰撞；Registry V2 保留首次出现并标记 `duplicate_local_ids`，全部 execution-protected，0 proposal-ready，Topic 正文未改。
+7. 生产 CAS 仍为 observe；Admin Strict、生产 Executor、Canary 写、Baseline V4、定时任务均未启用。
+8. 当前 24h 窗口从 2026-11-29T07:43Z 重新计时，旧窗口因服务中断作废，不能混算。
+
+## 2. 数据流
+
+```text
+官方 capture/commit (1939 -> 1934)
+        │
+        ▼
+memory_diff / event queue
+        │
+        ▼
+Registry V2 (Topic 正文为权威, 派生索引)
+        │
+        ▼
+变化检测 / 重复与冲突分析
+        │
+        ▼
+Proposal (审计、证据、条件、版本)
+        │
+        ▼
+Validator / CAS observe / Canary (全部未启用或仅隔离)
+```
+
+## 3. 本机证据
+
+- Worker 状态文件：`D:/OpenVikingData/_work/p59-shadow/status.json`（2026-11-29T08:50:36Z）。
+- Phase 5.11 报告：`D:/OpenVikingData/memory_ops/PHASE5_11_REPORT.md`，状态 `IN_PROGRESS_PENDING_WORKER_24H`。
+- Registry 切换与回滚：live 曾从 9,199 → 9,361 → 9,382 → 9,409 facts（332 topics，2026-11-28T20:25:21Z），使用同卷 rename 与旧目录备份；新 Registry 重建见 `docs/UNIFIED_FACT_REGISTRY_REPORT.md`。
+- CAS 隔离验证：13 原场景 + t14/t15/t16 共 16 场景 / 608 checks / 0 failed；22 个故障注入 20 PASS / 2 INFO / 0 FAIL；生产写 0。
+- 官方链路：1939 proxy 近期 479 次 `POST /api/v1/sessions/.../messages` 全部 200，说明 capture 路径在使用中。
+- Registry 与 Worker 在 2026-11-28T20:25 快照上按 fact_uid 逐条比对：9,409/9,409，only_live=0、only_worker=0、statement/status/evidence 差异 0。
+
+## 4. 能力分级
+
+| 能力 | 状态 | 证据 |
+|---|---|---|
+| 事件驱动 Session Commit 捕获 | Implemented / live | 1939 请求日志、Worker queue 365 |
+| Registry 增量与全量重建 | Implemented / tested | Phase 5.11 Registry 报告、本次 367/10,144 重建 |
+| 重复 local ID 检测与保护 | Implemented / tested | 7 topics / 40 IDs / 80 occurrences，0 proposal-ready |
+| 变化检测与 Proposal | Implemented / shadow | raw 3,533 / valid 3,447 / valid_rate 0.9757 |
+| 提案审计与证据校验 | Implemented / tested | Phase 5.11 报告、CAS 608 checks |
+| 自动整合 / 自动纠正写回 | Designed / not authorized | 生产写 0，Admin Strict 关闭 |
+| Canary / 回滚执行 | Prepared only | ready_to_execute=false，未执行 |
+| 24h 连续观察 | In progress | 2026-11-29T07:43Z 起，窗口未结束 |
+
+## 5. 限制
+
+1. 24h 窗口尚未结束；当前 328 cycles / 365 events 不能替代 24h 结论。
+2. 22 个故障注入中 2 个是 INFO，不是全部 PASS。
+3. 生产 CAS 是 observe，不是强制写保护；不得把 observe 结果描述为“生产写已被阻止”。
+4. 提案质量只统计 valid/stale，没有人工判断“整合是否正确”“纠正是否误改”。
+5. 没有执行生产 Canary、回滚、Admin Strict；没有修改生产 Topic 正文。
+6. 计数与快照高度依赖时间点；live 与新 Registry 已不同步，必须按 Generation 消费。
+7. Reflex 当前没有消费 Evolution 的版本失效信号；Fact API 只读反馈也未接线。
+
+## 6. 下一步
+
+1. 等 24h 窗口结束后重跑审计，冻结新的 Worker 报告与 manifest。
+2. 用隔离环境对 20–30 条真实提案做人审，统计误整合/误纠正率。
+3. 只读接通 Reflex：新 Registry Generation / fact superseded 事件使旧候选失效。
+4. 经用户授权后再评估 Canary；不得跳过 Proposal Validator 与证据校验。

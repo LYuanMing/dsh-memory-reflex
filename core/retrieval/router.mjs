@@ -1,5 +1,6 @@
 import { RetrievalError } from "../errors.mjs";
 import { isWithinScope } from "../security/scope.mjs";
+import { scopeParts } from "../security/scope-policy.mjs";
 import { parseTopicList, parseTopicsDocument } from "../facts/parser.mjs";
 import { OpenVikingClient } from "./client.mjs";
 import { sha1 } from "../util/hash.mjs";
@@ -16,6 +17,16 @@ export class RetrievalRouter {
   }
   get scopeUri() {
     return this.config.scope.scopeUri;
+  }
+  withScope(scopeUri) {
+    const parts = scopeParts(scopeUri);
+    if (!parts) throw new RetrievalError("invalid scope uri");
+    return new RetrievalRouter({
+      config: { ...this.config, scope: { ...this.config.scope, scopeUri, project: parts.project } },
+      client: this.client,
+      logger: this.logger,
+      budget: this.budget
+    });
   }
   validate(uri) {
     if (!uri || !isWithinScope(uri, this.scopeUri)) {

@@ -35,6 +35,7 @@ import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, mergeC
 import { BgeEmbeddingClient } from "../retrieval/embedding.mjs";
 import { makeFactIndexFromConfig } from "../retrieval/fact-index.mjs";
 import { FactApiClient } from "../retrieval/fact-api.mjs";
+import { resolveEffectiveScopes } from "../security/scope-policy.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
 const GENERIC_ERROR_WORDS = new Set(["stderr", "stdout", "exception", "error", "errors", "failed", "failure", "cannot", "could", "open", "access", "denied", "timeout", "exit", "code", "command", "probe", "traceback", "warning"]);
@@ -363,14 +364,14 @@ export class MemoryReflexApp {
     }
     return added;
   }
-  async fetchFactApiCandidates({ state, need, query, signal = null, timeoutMs = null, sync = false }) {
+  async fetchFactApiCandidates({ state, need, query, signal = null, timeoutMs = null, sync = false, scopeUri = null }) {
     if (!this.factApi) return [];
     const cfg = this.config.retrieval.factApi;
     const effectiveTimeout = Math.min(cfg.timeoutMs, timeoutMs ?? cfg.timeoutMs, sync ? this.config.budgets.syncBudgetMs : cfg.timeoutMs);
     try {
-      const apiResult = await this.factApi.searchFacts({ query, limit: cfg.maxFacts, timeoutMs: effectiveTimeout, signal });
+      const apiResult = await this.factApi.searchFacts({ query, limit: cfg.maxFacts, timeoutMs: effectiveTimeout, signal, ...(scopeUri ? { scopeUri } : {}) });
       this.loggers.decisions.write("fact_api_query", {
-        sessionId: state.sessionId, need: need.id, returned: apiResult.facts.length,
+        sessionId: state.sessionId, need: need.id, scopeUri: scopeUri ?? this.config.scope.scopeUri, returned: apiResult.facts.length,
         refused: (apiResult.refused ?? []).slice(0, 8), total: apiResult.total, truncated: apiResult.truncated
       });
       return apiResult.facts;
@@ -385,17 +386,37 @@ export class MemoryReflexApp {
     const startedAt = Date.now();
     const { buildQuery } = await import("../need/query.mjs");
     const query = buildQuery(need, { decisionFrame: state.decisionFrame });
-    const result = await this.router.recall({
-      query,
-      sessionId: state.sessionId,
-      needId: need.id,
-      sync,
-      timeoutMs: sync ? this.config.budgets.syncBudgetMs : this.config.openviking.timeoutMs
-    });
+    const scopePlan = resolveEffectiveScopes({ config: this.config, need, frame: state.decisionFrame });
+    need.effectiveScopeUris = scopePlan.scopes.map((s) => s.scopeUri);
+    if (scopePlan.multiProject) {
+      this.loggers.decisions.write("effective_scopes", {
+        sessionId: state.sessionId, need: need.id,
+        scopes: scopePlan.scopes.map((s) => ({ project: s.project, scopeUri: s.scopeUri, basis: s.basis })),
+        denied: scopePlan.denied
+      });
+    }
+    const timeoutMs = sync ? this.config.budgets.syncBudgetMs : this.config.openviking.timeoutMs;
+    let result;
+    if (scopePlan.scopes.length === 1) {
+      result = await this.router.recall({ query, sessionId: state.sessionId, needId: need.id, sync, timeoutMs });
+    } else {
+      const items = [];
+      const documents = [];
+      const errors = [];
+      const routes = [];
+      for (const scope of scopePlan.scopes) {
+        const part = await this.router.withScope(scope.scopeUri).recall({ query, sessionId: state.sessionId, needId: need.id, sync, timeoutMs });
+        routes.push(part.route);
+        items.push(...part.items);
+        documents.push(...part.documents);
+        errors.push(...part.errors);
+      }
+      result = { route: routes.join("+"), items, documents, errors, degraded: documents.length === 0 };
+    }
     this.loggers.failures.write("recall_result", {
       needId: need.id, sync, route: result.route, items: result.items.length,
       documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors,
-      durationMs: Date.now() - startedAt
+      scopes: need.effectiveScopeUris, durationMs: Date.now() - startedAt
     });
     rememberTopicUris(state, result.items);
     let facts = factsFromDocuments(result.documents, { need, decisionFrame: state.decisionFrame, config: this.config });
@@ -417,7 +438,14 @@ export class MemoryReflexApp {
         this.loggers.failures.write("fact_index_failed", { need: need.id, error: String(error?.message ?? error) });
       }
     }
-    const apiFacts = await this.fetchFactApiCandidates({ state, need, query, sync });
+    let apiFacts = [];
+    if (scopePlan.scopes.length === 1) {
+      apiFacts = await this.fetchFactApiCandidates({ state, need, query, sync });
+    } else {
+      for (const scope of scopePlan.scopes) {
+        apiFacts.push(...await this.fetchFactApiCandidates({ state, need, query, sync, scopeUri: scope.scopeUri }));
+      }
+    }
     if (apiFacts.length) {
       facts = mergeRanked(facts, apiFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
     }

@@ -1,0 +1,72 @@
+# 服务生命周期报告（m14964 / I 工作流）
+
+**状态**：Existing manager verified / Partially hardened / Not installed as persistent service / Rollback documented
+**日期**：2026-11-29
+**范围**：OpenViking 1934、Recall Proxy 1939、Memory Worker 的进程宿主、依赖顺序、健康与恢复；Reflex 不直接启动全局服务，也不在 agent/disposed 时停止它们。
+
+## 1. 结论
+
+1. 机器上已有统一生命周期管理器 `D:/OpenVikingData/service_manager/ov-services.ps1`（16.6 KB）与 supervisor（12.3 KB），不是本次新建；它管理 3 个服务并提供 start/stop/restart/status/health-check/install/uninstall/plan/dsh-status。
+2. 2026-11-29T08:35Z 真机 status：`openviking` 1934 healthy（PID 10800，/ready ready）；`recall_proxy` 1939 healthy（PID 2920 wrapper + PID 12704 listener，upstream reachable，registry v3 332 topics/9409 facts）；`memory_worker` running（wrapper 8492，daemon 6492，queue backlog 0）。
+3. 依赖 DAG 已配置：recall_proxy → openviking；memory_worker → openviking；ollama 是外部依赖（不由此管理器启动）。
+4. 进程宿主独立于 DSH：当前 3 个服务的父进程链已断开（父 PID 不存在/为独立 cmd），说明 DSH 退出后服务仍在；但这不是 Windows Job Object 的受控验证。
+5. **未安装**计划任务，**未运行** supervisor；Windows Service 模式不可行（当前 medium integrity，非管理员）。所以“开机自启 + 崩溃自动重启”只有配置和脚本，没有落地。
+6. 本次加固：stop 路径增加 **PID 复用防护**。旧实现只凭 pid 文件里仍存活的 PID 就把它加入停止列表；现在必须同时匹配服务名与命令行 matcher，否则写 `stop.pid_reuse_ignored` 并删除陈旧 pid 文件。
+7. 仍缺少跨进程 single-instance 锁：两个并发 `ov-services.ps1 -Action start/stop` 仍可能竞争。脚本本身用“matched process + port owner + healthy”拒绝重复启动，但不是原子锁。
+
+## 2. 服务依赖与动作
+
+| 服务 | 端口 | 依赖 | 健康 | 停止模式 |
+|---|---:|---|---|---|
+| openviking | 1934 | — | `GET /ready`，expect status=ready、agfs=ok | terminate |
+| recall_proxy | 1939 | openviking | `GET /healthz`，healthy=true，require upstream | terminate |
+| memory_worker | 0 | openviking | `status.json` state=running，updated_at ≤180s | stop_file + EMERGENCY_STOP |
+
+启动顺序：openviking → recall_proxy → memory_worker；停止顺序反向。配置里有 `block_if_exists` 紧急停止标记，存在时拒绝启动 Worker。
+
+## 3. 已实现的控制
+
+- `status -Json`：返回每个服务的 pids、pid_file_pid、port_state（owned/CONFLICT）、port_owner（PID/Name/CommandLine）、health data、deps_ok、degraded_reason、manual_stop、suspended、depends_on。
+- `start`：已运行且健康时返回 already_running；进程存在但 unhealthy 时拒绝；端口被其他进程占用时拒绝；启动后等待健康，超时报 start.unhealthy。
+- `stop`：先按 matcher 找进程，再按 pid 文件补全；支持 graceful（memory_worker STOP_REQUEST）与 terminate；超时后 force tree kill；停止后检查端口释放。
+- `restart`：stop → start，并写入事件。
+- supervisor 配置：poll 15s、health_fail_threshold 3、重启退避 5/10/30/60/120s、每小时最多 12 次、稳定 300s 后重置；scheduled task 名称与 watchdog 间隔已配置。
+- DSH 诊断：`dsh-status` 读取 ovcli.conf / cordis patch / proxy 请求日志，最近 500 行按路由聚合；`dsh-fallback-plan` 只打印回滚计划，不自动修改 DSH。
+- 事件：`service_manager/state/events.jsonl` 记录 start/stop/refused/port_conflict/force_kill/action.*。
+
+## 4. 真机证据
+
+- status JSON（2026-11-29T08:35:16Z）：
+  - openviking: `port_state=owned`，`port_owner.pid=10800`，health `status=ready`，latency 56ms。
+  - recall_proxy: `pid_file_ok=true`，health `healthy=true`，upstream reachable，registry `topics=332 facts=9409`，`read_only=true`。
+  - memory_worker: `pids=[8492,6492]`，health state=running，queue backlog=0。
+- 进程父子：12704 → 2920 → 父 9144（已不存在）；6492 → 8492 → 父 4356（已不存在）；10800 → cmd 14980 → pwsh 21724。父链断开而服务仍健康，说明不是挂在当前 DSH 会话的进程树上。
+- `plan` 输出：start order 与依赖；`service mode feasible=False`，理由是 medium integrity，sc.exe 创建服务需要管理员。
+- 计划任务查询：`Get-ScheduledTask -TaskPath '\OpenViking\'` 无结果；`supervisor.json` 不存在。
+- 本轮修改后 `ov-services.ps1 -Action status -Json` 解析并执行成功（exit 0）。
+
+## 5. 修改记录
+
+`service_manager/lib/ov-actions.ps1` `Ov-StopService`：
+
+- 旧：pid 文件 PID 仍存活就加入停止列表，不校验命令行。
+- 新：校验 `match.names`、`match.all`、`match.none`；不匹配则写 `stop.pid_reuse_ignored`，删除 pid 文件，不杀该进程。
+- 这降低“PID 被系统复用后误杀无关进程”的风险，但不等于完整进程身份证明（没有校验启动时间/二进制哈希）。
+
+## 6. 限制
+
+1. **没有安装持久化**：没有计划任务、没有 supervisor、没有 Windows Service；重启机器后需要手动启动或由用户授权安装任务。
+2. **没有 single-instance 锁**：并发 CLI 操作可能竞争；只有进程/端口级重复检查。
+3. **Job Object 未验证**：服务现在不是由 DSH 启动的；如果未来从 DSH 子进程启动，Windows Job Object 可能在 DSH 退出时杀掉它们，需实测。
+4. **PID 复用防护不完整**：只匹配名称+命令行，不包含 start_time token；极端情况下同名同参数的新进程仍可能被误认。
+5. **supervisor 未真机运行**：退避、max_restarts、maintenance 只是配置与代码，未验证。
+6. **Worker stop_file 语义**：停止依赖 Worker 自己处理 STOP_REQUEST；未测强制终止后的队列恢复。
+7. 1939 是兼容 shim，不是永久架构；当前 capture/commit 仍经 1939（只读代理）。
+8. 没有修改 1934/1939 的监听地址、端口、生产配置；本报告不作为生产发布依据。
+
+## 7. 下一步（需用户授权）
+
+1. 授权后安装 supervisor/计划任务，跑一次重启机器与 DSH 退出测试，验证 Job Object 行为。
+2. 增加 state 目录级原子锁（create-exclusive + stale PID 检查），覆盖 start/stop/restart。
+3. 为 Worker 增加队列恢复与强制终止演练。
+4. 在固定维护窗口验证 backoff 与 circuit breaker，不触发生产写。

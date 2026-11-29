@@ -17,6 +17,14 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 - **Memory Gain 多组选择**：有界 seed 组枚举 + 依赖闭包 + 已知知识过滤；默认 `knowledgeWeight=0`，不改变既有 V。已知依赖不再重复注入，packing 按 rank 而不是 V。
 - 报告：[RECALL_ALGORITHM_REPORT](docs/RECALL_ALGORITHM_REPORT.md)、[CONTEXT_AWARENESS_REPORT](docs/CONTEXT_AWARENESS_REPORT.md)、[MEMORY_GAIN_EVALUATION](docs/MEMORY_GAIN_EVALUATION.md)。
 
+### m14964 联合记忆系统（实验，生产默认关闭）
+
+- **Fact API 双路召回**：只读 Fact API 作为可选召回源，先做 scope/freshness/identity 复核，再与 Topic 候选统一排序；失败只降级。隔离 Registry（367 topics / 10,144 facts）已重建并通过校验，但 live 1939 仍为旧快照，生产未切换。
+- **多项目 Scope（默认 single）**：`scope.mode="multi-project"` 需要显式白名单与任务依据词，跨项目检索逐 scope 校验并审计 `effective_scopes`；未知项目不会扩全库。真机探针解析 openviking + 6tisch-parallel-join 两个 scope，越界事实 0。
+- **服务生命周期**：现有 ov-services.ps1 管理 1934/1939/Worker；status/健康/依赖顺序已实测，stop 路径新增 PID 复用防护；持久化任务未安装、supervisor 未运行，Windows Service 当前不可行。
+- **Memory Evolution**：影子 Worker 只读运行，提案 3,447 valid / 97.57%，生产写 0；24h 窗口进行中，Canary/Admin Strict/Executor 未启用。
+- 联合报告：[JOINT_EVALUATION_REPORT](docs/JOINT_EVALUATION_REPORT.md)、[UNIFIED_FACT_REGISTRY_REPORT](docs/UNIFIED_FACT_REGISTRY_REPORT.md)、[FACT_API_INTEGRATION_REPORT](docs/FACT_API_INTEGRATION_REPORT.md)、[SERVICE_LIFECYCLE_REPORT](docs/SERVICE_LIFECYCLE_REPORT.md)、[MULTI_PROJECT_SCOPE_REPORT](docs/MULTI_PROJECT_SCOPE_REPORT.md)、[MEMORY_EVOLUTION_REPORT](docs/MEMORY_EVOLUTION_REPORT.md)。
+
 ## 核心链路
 
 ```text

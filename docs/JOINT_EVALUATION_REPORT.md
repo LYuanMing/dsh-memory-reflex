@@ -1,0 +1,89 @@
+# 联合评估报告（m14964 / R+M+I+E）
+
+**日期**：2026-11-29
+**状态**：Architecture Complete / Implementation Complete / Runtime Verification Passed with limitations / Quality Evaluation In Progress / Production Release Blocked
+**范围**：Reflex Recall（R）、Memory Ops（M）、生命周期与 Scope（I）、评估与证据（E）四条工作流的联合状态。生产 Active、Tier2、Admin Strict、生产 Executor、Canary 均未启用。
+
+## 1. 一句话结论
+
+系统已经具备“形成—索引—检索—选择—注入—演进”的完整可运行链路，并在真实 OpenViking、真实会话、真实工具失败、真实 Shadow 中验证了关键机制；但**质量评估没有完成**：人审 0 条、Task Success 无模型凭据、14 天 Shadow 未满、Coverage 质量未复核。因此当前只能发布为研究/隔离版本，不能宣称通用生产收益。
+
+## 2. R：Recall 与注入
+
+| 指标 | 结果 | 证据 |
+|---|---|---|
+| 100 任务 v2（oracle 候选池） | decision 1.00 / expected-fact 1.00 / precision 1.00 | `eval/results/selection-v2-*` |
+| 真实 Topic top5 端到端 | retrieval recall 0.4146、decision 0.76、expected-fact 0.70、precision 1.00、1,899 tokens | `selection-v2-retrieval-top5.json` |
+| top14 上界 | recall 0.9024、decision 0.96、expected 0.88、precision 1.00、4,453 tokens | 同上 |
+| 真实检索 miss 归因 | 24/24 是期望 Topic 未进前 5；0 条等价事实；21/24 同 nativeId 不同内容 | `retrieval-miss-diagnosis-top5.json`、`retrieval-equivalence-top5.json` |
+| A–F/G/H 臂 | E reflex：17/100 任务、18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59 | `arms-retrieval-top5.json` |
+| 真实工作负载回放 | 24 会话：29 need / 1 注入 / 52 tokens；重复 rule+question 35→8 | `workload-replay-v9.json` |
+| Fact API 双路召回 | Topic-only 3 次弃权；Topic+Fact API Shadow 注入 `F54971e3e0d`（234 tokens） | `G11-*.jsonl` |
+| Context Awareness | 8 合成场景 7/8；S3 语义等价仍判 partially_known | `context-states-v1.json` |
+| Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
+| Shadow | 版本切分后窗口 0/14 天；最新代码真实桌面会话继续记录 | `shadow-window.json` |
+
+**未证明**：注入必要性、Task Success、真实用户收益、跨模型泛化。0.4146 和 1.00 都是“与机器/assistant 标签一致”或“精确率”，不是语义正确率。
+
+## 3. M：事实、Registry 与演进
+
+| 指标 | 结果 | 证据 |
+|---|---|---|
+| 统一 Registry 重建 | 367 topics / 10,144 facts，corpus_digest `9815c67a…`，validated=true | `UNIFIED_FACT_REGISTRY_REPORT.md` |
+| live 1939 | 332 topics / 9,409 facts（旧快照，未切新） | `service_manager status` |
+| Fact API 只读 | health 200、401、scope 隔离、fresh/stale/identity；4/4 live | `fact-api-live.test.mjs` |
+| Worker | 328 cycles / 365 events / backlog 0 / dead 0；p50 发现延迟 6.075s | `_work/p59-shadow/status.json` |
+| Proposal | raw 3,533 / valid 3,447 / valid_rate 0.9757 / stale 0 | 同上 |
+| 重复 local ID | 7 Topic / 40 ID / 80 次；全部 execution-protected，0 proposal-ready | Phase 5.11 报告 |
+| CAS 隔离 | 16 场景 / 608 checks / 0 failed；22 故障注入 20 PASS / 2 INFO / 0 FAIL | Phase 5.11 报告 |
+| 生产写 | 0（Topic 正文未改，Executor 0，Canary 未执行） | Phase 5.11 报告 |
+
+**未证明**：24h 窗口（进行中）、提案正确率、纠正误改率、Canary 回滚、Generation 一致性。
+
+## 4. I：生命周期与多项目 Scope
+
+| 指标 | 结果 | 证据 |
+|---|---|---|
+| 3 服务健康 | openviking 1934 / recall_proxy 1939 / memory_worker 均 healthy | `SERVICE_LIFECYCLE_REPORT.md` |
+| 依赖顺序 | openviking → recall_proxy / memory_worker；停止反向 | 同上 |
+| 进程存活 | 3 个服务的父链已断开仍健康，说明独立于 DSH | 同上 |
+| PID 复用防护 | stop 路径新增名称+命令行匹配；未匹配写 `stop.pid_reuse_ignored` | 本轮修改 |
+| 持久化 | 未安装任务、supervisor 未运行；Windows Service 不可行 | 同上 |
+| 多项目 Scope | 6/6 单测；真机解析 2 scope、176/62 facts、越界 0 | `multi-project-scope.json`、`MULTI_PROJECT_SCOPE_REPORT.md` |
+
+**未证明**：DSH Job Object、并发 single-instance、开机自启、跨项目授权语义。
+
+## 5. E：评估与发布门禁
+
+| 门禁 | 状态 | 说明 |
+|---|---|---|
+| G01–G10 | pass | 均有代码/真机/测试证据 |
+| 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
+| 单元/集成/live | 303 tests：标准 295 pass + 8 skipped；含 live 303/303 | `tests-full-20261129s/t.txt` |
+| 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
+| Shadow ≥14 天 | **blocked** | 版本切分后 0 天；需真实时间 |
+| human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |
+| coverage-quality | **blocked** | 三模式对照待人工复核 |
+| Task Success | 未采集 | 无真实模型凭据；mock 只验证机制 |
+| 100 条全量人审 | 未完成 | 80 条待填 |
+| 真实多步轨迹 | pilot 5 条 | 2 注入/3 弃权，非生产样本 |
+
+## 6. 能力分级
+
+| 层 | 已实现 | 已测试 | 已验证 | 已发布 |
+|---|---|---|---|---|
+| Need/DecisionFrame/选择 | 是 | 是 | 隔离+真实检索 | 否 |
+| 注入事务/持久化/压缩恢复 | 是 | 是 | 真机 | 否 |
+| Fact API 双路召回 | 是 | 是 | 隔离 Shadow | 否 |
+| 统一 Registry/Fact API | 是（memory_ops） | 是 | 隔离 | 否（live 未切） |
+| Memory Evolution | 是 | 是 | Shadow | 否 |
+| 服务生命周期 | 是 | 部分 | 真机状态 | 否 |
+| 多项目 Scope | 是 | 是 | 单探针 | 否 |
+| 生产 Active | — | — | — | 否 |
+
+## 7. 结论与下一阶段
+
+1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
+2. 不得用“303 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+3. 发布前必须消除三项 block：14 天 Shadow、human_review、coverage-quality；Task Success 另行取得模型凭据。
+4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。

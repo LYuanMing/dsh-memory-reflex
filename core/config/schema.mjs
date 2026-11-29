@@ -7,7 +7,14 @@ export const DEFAULT_CONFIG = Object.freeze({
     scopeUri: "",
     space: "admin",
     project: "",
-    allowCrossProject: false
+    allowCrossProject: false,
+    // "single" keeps one project. "multi-project" allows the session project
+    // plus explicitly configured projects, only when the task text names them
+    // near a task-basis word (or the host sets need.scopeProject).
+    mode: "single",
+    projects: [],
+    maxCrossProjectScopes: 2,
+    crossProjectBasisRequired: true
   },
   openviking: {
     baseUrl: "http://127.0.0.1:1934",
@@ -266,6 +273,29 @@ export function normalizeConfig(user = {}) {
   }
   if (!cfg.scope.scopeUri && cfg.scope.project) {
     cfg.scope.scopeUri = `viking://user/${cfg.scope.space}/memories/topics/${cfg.scope.project}/`;
+  }
+  if (!["single", "multi-project"].includes(cfg.scope.mode)) {
+    throw new ConfigError("scope.mode must be single|multi-project", { mode: cfg.scope.mode });
+  }
+  if (!Array.isArray(cfg.scope.projects)) throw new ConfigError("scope.projects must be an array", {});
+  if (cfg.scope.projects.length > 8) throw new ConfigError("scope.projects allows at most 8 entries", { count: cfg.scope.projects.length });
+  if (!Number.isInteger(cfg.scope.maxCrossProjectScopes) || cfg.scope.maxCrossProjectScopes < 1 || cfg.scope.maxCrossProjectScopes > 3) {
+    throw new ConfigError("scope.maxCrossProjectScopes must be within [1, 3]", { value: cfg.scope.maxCrossProjectScopes });
+  }
+  cfg.scope.projects = cfg.scope.projects.map((entry) => {
+    const project = typeof entry === "string" ? entry : entry?.project;
+    if (!project || typeof project !== "string" || /[\\/]|^\.\.?$/.test(project)) {
+      throw new ConfigError("scope.projects entries must be project names or {project, scopeUri}", { entry });
+    }
+    const scopeUri = (typeof entry === "object" && entry?.scopeUri) || `viking://user/${cfg.scope.space}/memories/topics/${project}/`;
+    const m2 = String(scopeUri).match(/^viking:\/\/user\/([^/]+)\/memories\/topics\/([^/]+)\/$/);
+    if (!m2 || m2[1] !== cfg.scope.space || m2[2] !== project) {
+      throw new ConfigError("scope.projects entry must stay in the session space and match its project", { project, scopeUri });
+    }
+    return { project, scopeUri };
+  });
+  if (cfg.scope.mode === "multi-project" && !cfg.scope.allowCrossProject) {
+    throw new ConfigError("scope.mode=multi-project requires scope.allowCrossProject=true", {});
   }
   for (const [key, value] of Object.entries(cfg.budgets)) {
     if (key in POLICY_RANGES) assertWithinPolicy(key, value);

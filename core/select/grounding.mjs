@@ -191,12 +191,16 @@ function gapSupport(need, fact, entity) {
 }
 
 export function scopeCompatible(need, fact) {
-  const wanted = need?.scopeUri;
+  const wanted = (need?.effectiveScopeUris?.length ? need.effectiveScopeUris : [need?.scopeUri]).filter(Boolean);
   const actual = fact?.scopeUri;
-  if (!wanted || !actual) return true;
-  const a = String(wanted).endsWith("/") ? String(wanted) : String(wanted) + "/";
+  if (!wanted.length || !actual) return true;
   const b = String(actual);
-  return b === wanted || b.startsWith(a) || (b.endsWith("/") ? b : b + "/").startsWith(a);
+  const nb = b.endsWith("/") ? b : b + "/";
+  return wanted.some((scope) => {
+    if (!scope) return false;
+    const a = String(scope).endsWith("/") ? String(scope) : String(scope) + "/";
+    return b === scope || nb.startsWith(a);
+  });
 }
 
 /**

@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-11-29T08:45:56.926Z",
+  "question": "对比 6tisch-parallel-join 项目的网络形成历史与当前项目的记忆架构",
+  "resolved": {
+    "scopes": [
+      {
+        "project": "openviking",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "source": "session",
+        "basis": "default"
+      },
+      {
+        "project": "6tisch-parallel-join",
+        "scopeUri": "viking://user/admin/memories/topics/6tisch-parallel-join/",
+        "source": "cross-project",
+        "basis": "task-basis"
+      }
+    ],
+    "denied": [],
+    "multiProject": true
+  },
+  "scopes": [
+    {
+      "project": "openviking",
+      "scopeUri": "viking://user/admin/memories/topics/openviking/",
+      "basis": "default",
+      "route": "B",
+      "topics": 5,
+      "documents": 5,
+      "facts": 176,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "id": "F8c14a62fe8",
+          "nativeId": "F001",
+          "statement": "合并 trajectories 后，38 个记忆文件里 72 条 `links[].to_uri` 指向已删文件；修复后现存 0 条，备份在 `D:\\OpenVikingData\\_backup\\dangling-links-2026-11-27T09-58-04-967Z`。"
+        },
+        {
+          "id": "Fb6e23da64b",
+          "nativeId": "F003",
+          "statement": "需对该记忆目录 reindex 才能清掉 F002 的索引残留。"
+        },
+        {
+          "id": "F9c7cdefb68",
+          "nativeId": "F002",
+          "statement": "DB 侧仍有残留：`agent_experience_context_provider` 报 `Failed to read source trajectory ... _20261109_f0bd68fdc770bbc9.md`（最后一次 17:56:45），来自 2026-1"
+        }
+      ]
+    },
+    {
+      "project": "6tisch-parallel-join",
+      "scopeUri": "viking://user/admin/memories/topics/6tisch-parallel-join/",
+      "basis": "task-basis",
+      "route": "B",
+      "topics": 4,
+      "documents": 4,
+      "facts": 62,
+      "errors": [],
+      "outOfScope": 0,
+      "sample": [
+        {
+          "id": "F5539a6313c",
+          "nativeId": "F003",
+          "statement": "中英文稿 §III 数据表数值单元格完全一致（24 行逐行比对）；UTF-8 严格解码通过。"
+        },
+        {
+          "id": "Ff7ea0545ee",
+          "nativeId": "F023",
+          "statement": "2026-11-25 产物与后台状态：主图在 `research_plan/figures/<组>/`，拼版预览 `research_plan/figures/_contact_sheet.png`，G03 值表另含 `median_J_s_1h`/`window_sf_1h` "
+        },
+        {
+          "id": "F3ab72af693",
+          "nativeId": "F012",
+          "statement": "perf3 的 runs.csv 中 f_mean 不是均值：perf3/parse.py:454 取 status[len(status)//2][\"f\"]，即分析窗口正中间那一个 P3 状态采样，恒为整数。"
+        }
+      ]
+    }
+  ]
+}

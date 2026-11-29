@@ -54,18 +54,18 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "d3020d267b1a4e5c563c28a16adc9726d05f4df20e1bab5fc4330710ac1e15e3",
-      "bytes": 109738
+      "sha256": "5b3da4256ed2848929c7a39f6657e17e756b8c54eb517874a93f6c5e6a60ea96",
+      "bytes": 111553
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "a824ba45ce0f6054214f047a1f368c8f486e3f6547082d4e9cf404ce3d38fd97",
-      "bytes": 32364
+      "sha256": "9e73b22255995c8ae8dfb0029d46addd53915c3bfabec08b0c02fe1546416406",
+      "bytes": 33549
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "0807126d9987986d69acd0eafc218c4312769e40a4fa94bb835686a5fdecd5c1",
-      "bytes": 18204
+      "sha256": "7563e3627ed57cfada6d4a57c30b9630c9b526aa1eba8847ffe42567d624fb05",
+      "bytes": 19214
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
@@ -79,8 +79,33 @@
     },
     "factApiIntegration": {
       "path": "docs/FACT_API_INTEGRATION_REPORT.md",
-      "sha256": "e71eebeee124f7c1a7117f1dd0cb2ebdaf92a58ad264b2673acc14b6d765fa52",
-      "bytes": 6051
+      "sha256": "a955989aa0abcdd3a3fd77019dfa8e5c032c9e0ed05b7c0b535e815bba838adc",
+      "bytes": 6615
+    },
+    "unifiedRegistry": {
+      "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
+      "sha256": "58aba05b7d23beb0a4e6456c077d7c3339b389bf1735a2a33ab8e25588eb4b26",
+      "bytes": 5224
+    },
+    "serviceLifecycle": {
+      "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
+      "sha256": "4f1892932da0ba8cf19f56c80992ec79c289cec07d38d7bd1d2495f32eb3759a",
+      "bytes": 6626
+    },
+    "multiProjectScope": {
+      "path": "docs/MULTI_PROJECT_SCOPE_REPORT.md",
+      "sha256": "d4aee4f7ba4ddc28d3b49da69f15ede9320c9420d7e1f14d9f93f5d0959fa947",
+      "bytes": 5163
+    },
+    "memoryEvolution": {
+      "path": "docs/MEMORY_EVOLUTION_REPORT.md",
+      "sha256": "49791e1059351c1e01818470f9eabd64dc869a7f4ef8ebc6c02b582730a76512",
+      "bytes": 4708
+    },
+    "jointEvaluation": {
+      "path": "docs/JOINT_EVALUATION_REPORT.md",
+      "sha256": "548c07d05d96ee3ba72085280b728c459473b6800306ec72a034db3d9e003304",
+      "bytes": 6419
     }
   },
   "acceptance": {
@@ -129,19 +154,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129r.txt",
-        "live": "docs/evidence/tests-full-20261129r.txt",
-        "standard": "docs/evidence/tests-full-20261129q.txt",
+        "full": "docs/evidence/tests-full-20261129t.txt",
+        "live": "docs/evidence/tests-full-20261129t.txt",
+        "standard": "docs/evidence/tests-full-20261129s.txt",
         "count": {
-          "tests": 296,
-          "pass": 296,
+          "tests": 303,
+          "pass": 303,
           "fail": 0,
           "skipped": 0,
           "liveTests": 8,
           "livePass": 8,
           "standard": {
-            "tests": 296,
-            "pass": 288,
+            "tests": 303,
+            "pass": 295,
             "skipped": 8
           }
         }
@@ -1448,6 +1473,82 @@
         },
         "report": "docs/FACT_API_INTEGRATION_REPORT.md",
         "decision": "D-069"
+      },
+      "multiProjectScope": {
+        "status": "implemented-tested-live-isolated",
+        "defaultMode": "single",
+        "probe": "eval/run-multi-project-probe.mjs",
+        "result": "eval/results/multi-project-scope.json",
+        "resultSha256": "db839c450088eb36c01839fc1d3aa78d2dd6b73deb7c66457c631fd5633146a4",
+        "config": {
+          "project": "openviking",
+          "projects": [
+            "6tisch-parallel-join"
+          ],
+          "mode": "multi-project",
+          "allowCrossProject": true,
+          "maxCrossProjectScopes": 2
+        },
+        "resolved": [
+          "openviking",
+          "6tisch-parallel-join"
+        ],
+        "factsPerScope": {
+          "openviking": 176,
+          "6tisch-parallel-join": 62
+        },
+        "outOfScope": 0,
+        "realInjection": false,
+        "report": "docs/MULTI_PROJECT_SCOPE_REPORT.md"
+      },
+      "unifiedRegistry": {
+        "status": "rebuilt-isolated-validated-not-published",
+        "topics": 367,
+        "facts": 10144,
+        "corpusDigest": "9815c67a3a572dd8131f6dc2453474e42b407df46d5f9e76f2c43a9e43115ff9",
+        "factsDigest": "3027cedeadbe9c889a64d0a1da2e10a85f3df46967249b92db5dc19273927c04",
+        "indexDigest": "a338cb23f537323094aa969a4a79f4799bf526e19e10ac973763b757ed5f90cd",
+        "generatedAt": "2026-11-29T08:49:16.648694Z",
+        "validated": true,
+        "contentTopics": 367,
+        "dotFilesExcluded": 16,
+        "liveSnapshot": {
+          "topics": 332,
+          "facts": 9409,
+          "generatedAt": "2026-11-28T20:25:21Z"
+        },
+        "report": "docs/UNIFIED_FACT_REGISTRY_REPORT.md"
+      },
+      "serviceLifecycle": {
+        "status": "verified-partial-persistence",
+        "manager": "D:/OpenVikingData/service_manager/ov-services.ps1",
+        "services": {
+          "openviking": {
+            "port": 1934,
+            "pid": 10800,
+            "healthy": true
+          },
+          "recall_proxy": {
+            "port": 1939,
+            "pids": [
+              2920,
+              12704
+            ],
+            "healthy": true
+          },
+          "memory_worker": {
+            "pids": [
+              8492,
+              6492
+            ],
+            "healthy": true
+          }
+        },
+        "supervisorRunning": false,
+        "scheduledTasksInstalled": false,
+        "windowsServiceFeasible": false,
+        "pidReuseGuard": "stop.pid_reuse_ignored",
+        "report": "docs/SERVICE_LIFECYCLE_REPORT.md"
       }
     },
     "capabilities": [
@@ -1591,6 +1692,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T08:33:01.355Z",
+  "updatedAt": "2026-11-29T08:53:21.051Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

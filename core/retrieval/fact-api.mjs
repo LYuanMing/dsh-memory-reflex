@@ -157,17 +157,18 @@ export class FactApiClient {
     }
   }
   async health() { return this.request("/v1/health"); }
-  async searchFacts({ query, limit = this.maxFacts, includeStale = this.allowStale, timeoutMs, signal } = {}) {
+  async searchFacts({ query, limit = this.maxFacts, includeStale = this.allowStale, timeoutMs, signal, scopeUri = this.scopeUri } = {}) {
     const q = String(query ?? "").trim();
     if (!q) return { facts: [], refused: [], total: 0, query: null };
+    if (!scopeUri) throw new RetrievalError("fact api scope is not configured");
     const payload = await this.request("/v1/facts", {
       query: {
         q, limit, include_stale: includeStale ? "true" : "false", status: "current",
-        topic_prefix: this.scopeUri
+        topic_prefix: scopeUri
       },
       timeoutMs, signal
     });
-    return this.toFacts(payload);
+    return this.toFacts(payload, { scopeUri });
   }
   async resolve(topicUri, localFactId, { timeoutMs, signal } = {}) {
     const payload = await this.request("/v1/facts/resolve", { query: { topic_uri: topicUri, local_fact_id: localFactId }, timeoutMs, signal });
@@ -177,12 +178,12 @@ export class FactApiClient {
     const payload = await this.request("/v1/facts/" + encodeURIComponent(uid), { timeoutMs, signal });
     return this.toFacts(payload);
   }
-  toFacts(payload) {
+  toFacts(payload, { scopeUri = this.scopeUri } = {}) {
     const items = Array.isArray(payload?.items) ? payload.items : payload?.fact ? [payload.fact] : [];
     const facts = [];
     const refused = [];
     for (const item of items) {
-      const converted = factFromApiRecord(item, { scopeUri: this.scopeUri, allowStale: this.allowStale, requireFresh: this.requireFresh });
+      const converted = factFromApiRecord(item, { scopeUri, allowStale: this.allowStale, requireFresh: this.requireFresh });
       if (converted.ok) facts.push(converted.fact);
       else refused.push({ reason: converted.reason, uri: converted.uri ?? item?.topic_uri ?? null, nativeId: converted.nativeId ?? item?.local_fact_id ?? null, sourceStatus: converted.sourceStatus ?? item?.source_status ?? null });
     }

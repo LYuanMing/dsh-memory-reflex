@@ -61,6 +61,10 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - `docs/evidence/tests-full-20261129r.txt`：含 live 296 tests / 296 pass / 0 skipped / 0 fail
 - Probe：`probe/reflex-fact-api-shadow.patch.yml`、`probe/reflex-topic-only-shadow.patch.yml`
 
+## 5.1 Registry 更新（2026-11-29T08:49Z）
+
+生产 topics 全量重建到 `_work/joint-registry-2`：**367 topics / 10,144 facts**，corpus_digest `9815c67a…`、facts_digest `3027cede…`、index_digest `a338cb23…`；`fact_api --check` 返回 `validated=true`、sources files=367、scan_error=null。内容 `.md` 367/367 全覆盖，16 个点文件按设计排除。该 Registry 尚未切换为 1940/1939 的 live，本报告的双路 Shadow 证据仍来自旧隔离 Registry（9,566 facts / 338 topics）；不能把 10,144 的数字套到旧会话上。
+
 ## 6. 限制
 
 - Fact API 是隔离 registry（构建于 07:52，运行时出现 653+ stale，默认排除）；不是生产 Fact API，也没有切换到 1939 live registry。

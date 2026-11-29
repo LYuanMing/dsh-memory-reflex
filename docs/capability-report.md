@@ -145,3 +145,14 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 真机双路 Shadow 对照 | 同问题「recallMaxTokens 最多可以设多少？」：Topic-only 三步弃权且期望事实不在 64 候选；Topic+Fact API 在 step2 Shadow 决定注入 `F54971e3e0d`（234 tokens），无真实注入/账本 | `docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74…）、`G11-topic-only-shadow-decisions.jsonl`（0F36B3DE…） |
 
 **仍未证明**：这只是隔离环境单例候选补回；Fact API 不是生产服务、未切换 1939 live registry，也没有 100 任务收益、延迟分布或 Task Success。Topic-only 路径完整保留，生产 Active 仍 blocked。
+
+## 2026-11-29 m14964 多项目 Scope 与统一 Registry（隔离验证）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 多项目 Scope | 默认 single；multi-project 需 `allowCrossProject` + 白名单 + 任务依据词；每 need 最多 1–3 个额外 scope；未知项目不扩全库 | `core/security/scope-policy.mjs`、`test/unit/scope-policy.test.mjs` 6/6、`test/integration/app.test.mjs` 1 条；D-070 |
+| 真机双 scope 检索 | 问题同时解析 openviking + 6tisch-parallel-join；分别召回 176 / 62 facts，outOfScope 0，errors 0；不注入、不记账 | `eval/run-multi-project-probe.mjs`、`eval/results/multi-project-scope.json` |
+| 统一 Registry | 生产 topics 全量重建 367 topics / 10,144 facts；内容 md 367/367；`fact_api --check validated=true`；live 1939 未切换 | `docs/UNIFIED_FACT_REGISTRY_REPORT.md` |
+| 服务生命周期 | 3 服务 healthy、依赖顺序、端口 owner 已实测；stop 增加 PID 复用防护；未安装任务/supervisor，Windows Service 不可行 | `docs/SERVICE_LIFECYCLE_REPORT.md` |
+
+**仍未证明**：跨项目授权语义、多 scope 延迟预算、Registry Generation 协商、服务持久化与 Job Object。

@@ -940,3 +940,29 @@
 **判定**：Fact API 双路召回在隔离环境成立；不证明 100 任务收益、不证明生产 Task Success。生产 Active 仍 blocked，生产 Fact API 未切换。
 
 **证据**：`docs/FACT_API_INTEGRATION_REPORT.md`、`docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74…）、`docs/evidence/G11-topic-only-shadow-decisions.jsonl`（0F36B3DE…）、`docs/evidence/tests-full-20261129r.txt`（296/296）。
+
+
+## D-070 m14964：多项目 Scope 采用白名单 + 任务依据，默认 single（2026-11-29）
+
+**背景**：m14964 要求 Allowed/Session/Need/Effective 四层 scope，默认当前项目，跨项目需任务依据和授权，未知项目不扩全库。
+
+**决策**：
+- `scope.mode="single"` 默认只读当前项目；`multi-project` 必须显式 `allowCrossProject=true`。
+- 只有 `scope.projects` 白名单项目可扩展；每 need 最多 `maxCrossProjectScopes`（1–3）。
+- 跨项目必须有依据：任务文本在项目名附近含“项目/仓库/历史/对比/上次/之前/跨项目…”等依据词，或宿主设置 `need.scopeProject`；否则 `task_basis_required`。
+- 每个 Effective scope 单独检索、单独校验；`need.effectiveScopeUris` 供 grounding 使用；审计 `effective_scopes`。
+- 未知项目、越界 URI、跨 space 一律不扩展；服务端 ACL 仍是最终边界。
+
+**验证**：6 单测 + app 集成；真机探针 openviking + 6tisch-parallel-join 两 scope、176/62 facts、outOfScope 0。
+
+**限制**：任务依据是启发式，不等于授权；未做 8 项目矩阵与跨 scope 去重。
+
+**证据**：`docs/MULTI_PROJECT_SCOPE_REPORT.md`、`eval/results/multi-project-scope.json`。
+
+## D-071 m14964：服务 stop 路径增加 PID 复用防护（2026-11-29）
+
+**背景**：`Ov-StopService` 原逻辑在 pid 文件 PID 仍存活且不在 matcher 结果时直接把它加入停止列表；PID 复用可能误杀无关进程。
+
+**决策**：adopt pid 文件 PID 前必须同时通过 `match.names`、`match.all`、`match.none`；不匹配时写 `stop.pid_reuse_ignored` 并删除陈旧 pid 文件。仍不校验启动时间/二进制哈希。
+
+**证据**：`docs/SERVICE_LIFECYCLE_REPORT.md`；改后 `ov-services.ps1 -Action status -Json` exit 0。
