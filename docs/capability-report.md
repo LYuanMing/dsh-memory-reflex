@@ -168,6 +168,7 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 8 项目真实矩阵 | 生产 topics 下 8 个项目各一次只读 find：11–243 facts/项目，outOfScope 0，errors 0；跨项目问题解析 2 scope（125/62 facts）；sibling 前缀、未知项目、跨 space、路径穿越均未扩全库 | `eval/run-multi-project-matrix.mjs`、`eval/results/multi-project-matrix.json`（SHA256 626858f0…） |
 | 真机双 scope 检索 | 问题同时解析 openviking + 6tisch-parallel-join；分别召回 176 / 62 facts，outOfScope 0，errors 0；不注入、不记账 | `eval/run-multi-project-probe.mjs`、`eval/results/multi-project-scope.json` |
 | 统一 Registry | 生产 topics 全量重建 367 topics / 10,144 facts；内容 md 367/367；`fact_api --check validated=true`；live 1939 未切换 | `docs/UNIFIED_FACT_REGISTRY_REPORT.md` |
+| 原子发布/回滚 | 不可变 generation + `CURRENT.json` 原子指针 + HISTORY；旧/新两个真实 Registry 发布、回滚、前滚；Fact API `--registry-root` 每次解析到对应 generation；隔离 1942 演练后停止 | `memory_ops/registry_publish.py`、`test_registry_publish.py` 6/6、`docs/evidence/REGISTRY-PUBLICATION-20261129.txt`；D-083 |
 | 服务生命周期 | 3 服务 healthy、依赖顺序、端口 owner 已实测；stop 增加 PID 复用防护；未安装任务/supervisor，Windows Service 不可行 | `docs/SERVICE_LIFECYCLE_REPORT.md` |
 
-**仍未证明**：跨项目授权语义、多 scope 延迟预算、Registry Generation 协商、服务持久化与 Job Object。
+**仍未证明**：跨项目授权语义、多 scope 延迟预算、Reflex 自动感知发布事件、历史身份映射、服务持久化（开机自启）与生产切换授权。

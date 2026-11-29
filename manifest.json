@@ -54,13 +54,13 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "9b4d56d10a7c5478938c13220138c5e238d395f089144e3bbf53e9ad9903676b",
-      "bytes": 130507
+      "sha256": "0d1f89c3d92a4369785dcaa135e3969f27966f58a657c72c55e3745cffc13ccc",
+      "bytes": 132550
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "cb14d2bb8aad8f7f503772eb4f5b8818998be2fbbeb04919e50bfa8afb69609c",
-      "bytes": 36339
+      "sha256": "058459fad2a6c645449cd67d9b9ab1b57179e2ae6b7047859bcf943399dcf577",
+      "bytes": 36753
     },
     "implementation": {
       "path": "docs/implementation-report.md",
@@ -84,8 +84,8 @@
     },
     "unifiedRegistry": {
       "path": "docs/UNIFIED_FACT_REGISTRY_REPORT.md",
-      "sha256": "58aba05b7d23beb0a4e6456c077d7c3339b389bf1735a2a33ab8e25588eb4b26",
-      "bytes": 5224
+      "sha256": "7f8054671d0f979b5aea080ce9a8924845090218aec6e245a1fb9a31d051ec87",
+      "bytes": 8035
     },
     "serviceLifecycle": {
       "path": "docs/SERVICE_LIFECYCLE_REPORT.md",
@@ -104,18 +104,23 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "9422087e3364dd219e2ac568ba04a1a1e2aeb5ea087663f57a5ad62fd7f65166",
-      "bytes": 11016
+      "sha256": "44a94d20164f0b249c937ad703833aa724760e5f2ca7ed1155740623f550cd87",
+      "bytes": 11338
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
       "sha256": "8bf40fb5b0ad121acb4f41668716c2d4caf285592df6db23b2c00cd6c36efcfa",
       "bytes": 1979
     },
+    "registryPublication": {
+      "path": "docs/evidence/REGISTRY-PUBLICATION-20261129.txt",
+      "sha256": "f4230ca2aecb4080254b14a4505698af9f17ce42beb6191330fda47f7295ec91",
+      "bytes": 3537
+    },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "ce85577052232c572da77fe356026e0e35ec9c45ed88bd9c92aa74d6b6b9ac3a",
-      "bytes": 6121
+      "sha256": "5834cbe67f8ca5cad9f13f20ac8f989f83b2f235ea412710766fb769d5f69295",
+      "bytes": 6734
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -2071,6 +2076,37 @@
           "mock LLM, one prompt, one session; not Task Success",
           "verified/corrected have no reliable automatic source",
           "handoff disabled by default; production Active remains blocked"
+        ]
+      },
+      "registryPublication": {
+        "status": "isolated-publish-rollback-exercised",
+        "root": "_work/registry-publication-2",
+        "generations": {
+          "old": {
+            "id": "gen-20261129T0752492-74e26177",
+            "facts": 9566,
+            "topics": 338
+          },
+          "new": {
+            "id": "gen-20261129T0849166-3027cede",
+            "facts": 10144,
+            "topics": 367
+          }
+        },
+        "exercise": "publish old -> publish new -> Fact API 1942 health new -> rollback -> health old -> roll forward -> health new -> stop",
+        "factApiMode": "--registry-root resolves CURRENT.json, verifies generation, health reports pointer_generation",
+        "tests": {
+          "command": "python -m unittest memory_ops.tests.test_fact_api memory_ops.tests.test_registry_publish",
+          "count": 43,
+          "result": "OK"
+        },
+        "evidence": "docs/evidence/REGISTRY-PUBLICATION-20261129.txt",
+        "evidenceSha256": "f4230ca2aecb4080254b14a4505698af9f17ce42beb6191330fda47f7295ec91",
+        "limits": [
+          "offline full rebuild publication, not event-driven incremental catch-up",
+          "Reflex does not yet auto-detect publication events",
+          "pointer switch requires Fact API restart",
+          "production 1939 remains on old registry; no switch authorized"
         ]
       }
     },

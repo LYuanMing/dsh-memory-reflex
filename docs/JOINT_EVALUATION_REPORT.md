@@ -33,6 +33,7 @@
 | 指标 | 结果 | 证据 |
 |---|---|---|
 | 统一 Registry 重建 | 367 topics / 10,144 facts，corpus_digest `9815c67a…`，validated=true | `UNIFIED_FACT_REGISTRY_REPORT.md` |
+| 原子发布/回滚 | 旧 9,566/338 与新 10,144/367 两个 generation 均 verified；CURRENT 指针发布→回滚→前滚；Fact API 1942 每次重启解析到对应 generation 并 validated=true；演练后停止 | `REGISTRY-PUBLICATION-20261129.txt`；D-083 |
 | live 1939 | 332 topics / 9,409 facts（旧快照，未切新） | `service_manager status` |
 | Fact API 只读 | health 200、401、scope 隔离、fresh/stale/identity；4/4 live | `fact-api-live.test.mjs` |
 | Worker | 重启后新窗口 run_id `run-20261129T111209Z`，started_at 11:12:08Z；371 events / backlog 0 / last_error null；旧 24h 窗口在重启时中断，不并入 | `_work/p59-shadow/status.json`、`REBOOT-RECOVERY-20261129.txt` |
@@ -42,7 +43,7 @@
 | 生产写 | 0（Topic 正文未改，Executor 0，Canary 未执行） | Phase 5.11 报告 |
 | Reflex 只读反馈 | 2 事件（unknown/cited）、invalid 0、review_queue 0；handoff 默认关闭 | `FEEDBACK-HANDOFF-20261129.txt`；D-081 |
 
-**未证明**：24h 窗口（进行中）、提案正确率、纠正误改率、Canary 回滚、Generation 一致性。
+**未证明**：24h 窗口（进行中）、提案正确率、纠正误改率、Canary 回滚、Reflex 自动感知发布事件与历史身份映射。
 
 ## 4. I：生命周期与多项目 Scope
 
@@ -103,7 +104,7 @@
 | Need/DecisionFrame/选择 | 是 | 是 | 隔离+真实检索 | 否 |
 | 注入事务/持久化/压缩恢复 | 是 | 是 | 真机 | 否 |
 | Fact API 双路召回 | 是 | 是 | 隔离 Shadow | 否 |
-| 统一 Registry/Fact API | 是（memory_ops） | 是 | 隔离；Generation 失效已探针 | 否（live 未切） |
+| 统一 Registry/Fact API | 是（memory_ops） | 是 | 隔离；Generation 失效 + 原子发布/回滚已演练 | 否（live 未切） |
 | Memory Evolution | 是 | 是 | Shadow；Reflex 消费 Fact API generation + 只读反馈 | 否 |
 | 服务生命周期 | 是 | 是（锁并发测试） | 真机状态 + 整机重启手动冷启动 | 否 |
 | 上下文八态/官方去重 | 是 | 是 | 合成 8/8 + stub 真机单路径 | 否 |

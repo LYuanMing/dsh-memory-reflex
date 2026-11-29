@@ -1,6 +1,6 @@
 # Deployment Manifest（m14964）
 
-**生成时间**：2026-11-29T11:55Z
+**生成时间**：2026-11-29T12:08Z
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -30,6 +30,7 @@
 | Reflex 插件 | 本仓库 `index.mjs`；生产桌面仅 `mode: shadow` |
 | Fact API（旧） | 隔离实例 127.0.0.1:1940（registry 9,566/338）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止 |
 | Fact API（新） | 隔离实例 127.0.0.1:1941（registry 10,144/367，generated_at `2026-11-29T08:49:16.648694Z`）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止；只读，key 仅本地 |
+| Fact API（发布演练） | 隔离实例 127.0.0.1:1942（`--registry-root _work/registry-publication-2`）；D-083 发布/回滚/前滚演练后停止，端口无监听 |
 
 ## 3. 隔离实验资产
 
@@ -42,6 +43,8 @@
 | 联合现场快照 | `D:/OpenVikingData/_backup/joint-20261129T154215` | memory_ops.zip、service_manager.zip、Reflex diff |
 | 多项目探针结果 | `eval/results/multi-project-matrix.json` | 8 个真实项目 / 单项目 11–243 facts / 越界 0 |
 | 双路 Shadow 证据 | `docs/evidence/G11-*.jsonl` | Topic-only 弃权 vs Fact API 注入 |
+| Registry 发布根 | `D:/OpenVikingData/_work/registry-publication-2` | 2 个 generation；current=10,144/367；仅隔离演练 |
+| memory_ops 源码快照 | `D:/OpenVikingData/_backup/memory_ops-20261129T1210.zip` | 含 registry_publish.py 与测试；SHA256 38ef72d7…；非 git 目录的本地留档 |
 
 ## 4. 生产边界
 
@@ -78,6 +81,7 @@
 - `docs/evidence/JOB-OBJECT-20261129.txt`（ov-services.ps1 的 Start-Process 路径在 graceful headless DSH 退出后存活；D-078）
 - `docs/evidence/FEEDBACK-HANDOFF-20261129.txt`、`G15-feedback-*.jsonl/json`（Reflex→Memory Ops 只读反馈；D-081）
 - `docs/evidence/MCP-READONLY-20261129.txt`（官方 MCP 经 1939 的只读 health/find；D-082）
+- `docs/evidence/REGISTRY-PUBLICATION-20261129.txt`（Registry 原子发布/回滚/前滚，Fact API `--registry-root`；D-083）
 - `docs/evidence/tests-full-20261129au.txt`（标准 326 tests / 317 pass + 9 skipped）与 `tests-full-20261129av.txt`（含 OpenViking 与临时 Fact API live：326/326）
 
 ## 7. 变更纪律

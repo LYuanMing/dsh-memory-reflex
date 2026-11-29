@@ -592,3 +592,14 @@
 - 证据：FEEDBACK-HANDOFF-20261129.txt、G15-feedback-handoff.jsonl（SHA256 8B30B6B3…）、G15-feedback-audit.json（A853FFCE…）、G15-feedback-ledger.jsonl（3E687D5A…）、G15-feedback-decisions.jsonl（1E2A07EE…）；D-081。
 - 限制：自动信号只有 unknown/cited/applied/ignored/contradicted；verified/corrected 无可靠自动来源；mock LLM、单 prompt、单会话；不是 Task Success；handoff 默认关闭，生产 Active 仍 blocked。
 - 测试：326 tests（标准 317 pass + 9 skipped；OpenViking live 321 pass + 5 skipped，0 fail）；`tests-full-20261129au.txt`、`av.txt`。
+
+
+## 56. Registry V2 原子发布、回滚与前滚（2026-11-29）
+
+- 新增 `memory_ops/registry_publish.py`：不可变 `generations/<id>/`（复制 facts/topics/manifest/parts，PUBLICATION.json 记录逐文件 SHA256）、`CURRENT.json` 临时文件 + `os.replace` 原子指针、`HISTORY.jsonl` 审计；发布前重新加载并 validate、核对 counts；rollback 默认回退 previous；`prune` 永不删 current/previous；CURRENT.path 只允许 `generations/` 内相对路径。
+- Fact API 新增 `--registry-root`：启动时解析并校验 CURRENT，health 返回 `registry.pointer_generation` 与 `registry.index_dir`；`--registry` 保持原行为。
+- 隔离演练 `_work/registry-publication-2`：先发布旧 Registry 9,566/338（`gen-20261129T0752492-74e26177`），再发布新 10,144/367（`gen-20261129T0849166-3027cede`）；Fact API 1942 用 `--registry-root` 启动，health pointer=新、validated=true；rollback 后重启 pointer=旧、counts 9,566/338；前滚后重启 pointer=新、counts 10,144/367。演练后按命令行与 PID 校验停止 1942，端口无监听。
+- 测试：`memory_ops.tests.test_registry_publish` 6/6；与 `test_fact_api` 合计 43 tests OK。
+- 证据：`REGISTRY-PUBLICATION-20261129.txt`（SHA256 f4230ca2aecb4080254b14a4505698af9f17ce42beb6191330fda47f7295ec91）；D-083；`UNIFIED_FACT_REGISTRY_REPORT.md`。
+- 限制：离线全量发布，不是事件驱动增量；Reflex 尚未自动感知发布事件；无历史身份映射；指针切换需重启 Fact API；生产 live 1939 未切换、未授权。
+

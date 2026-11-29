@@ -1,11 +1,11 @@
 # Release check
 
 - result: **BLOCKED**
-- generatedAt: 2026-11-29T11:55:37.145Z
+- generatedAt: 2026-11-29T12:12:38.881Z
 
 | check | result | detail |
 |---|---|---|
-| documents | pass | 21 verified |
+| documents | pass | 22 verified |
 | tests | pass | {"tests":326,"pass":326,"fail":0,"skipped":0} |
 | gates | pass | G01-G10 pass |
 | capabilities | pass | 19/19 full |

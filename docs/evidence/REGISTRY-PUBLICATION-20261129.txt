@@ -1,0 +1,71 @@
+# Registry V2 publication and rollback (2026-11-29)
+
+## What was built
+
+memory_ops/registry_publish.py publishes an already built+validated Fact
+Registry V2 without rebuilding or editing Topic Markdown:
+
+  <root>/generations/<generation>/   immutable registry copy
+  <root>/CURRENT.json                temp-file + os.replace pointer
+  <root>/HISTORY.jsonl               append-only publish/rollback audit
+
+Each generation copies facts.json, topics.json, manifest.json, optional
+retired.json/build_journal.json and parts/, records per-file SHA256 in
+PUBLICATION.json, and is verified again before any pointer switch. The pointer
+path is resolved inside <root>/generations only; unsafe paths are rejected.
+publish is idempotent, rollback switches to the verified previous generation,
+"publish" of an already existing generation rolls forward without rewriting it,
+and prune never removes the current or previous generation.
+
+Fact API now accepts --registry-root: it resolves CURRENT.json at startup,
+verifies the generation, and reports pointer_generation plus the resolved
+index_dir in /v1/health. --registry still works unchanged.
+
+## Isolated live exercise
+
+Root: D:/OpenVikingData/_work/registry-publication-2
+Sources: _work/joint-registry (old) and _work/joint-registry-2 (new)
+
+1. publish old: gen-20261129T0752492-74e26177, 9566 facts / 338 topics,
+   published_at 2026-11-29T12:03:23.581860Z.
+2. publish new: gen-20261129T0849166-3027cede, 10144 facts / 367 topics,
+   published_at 2026-11-29T12:03:28.905349Z; previous = old generation.
+   status: current_verified.ok=true, both generations verified, history=2.
+3. Fact API 1942 started with --registry-root (isolated port, read-only,
+   local key). /v1/health reported index_dir
+   .../generations/gen-20261129T0849166-3027cede,
+   pointer_generation=gen-20261129T0849166-3027cede, counts 10144/367,
+   validated=true.
+4. rollback switched CURRENT to gen-20261129T0752492-74e26177; restarting
+   Fact API 1942 reported pointer_generation=old, counts 9566/338,
+   validated=true.
+5. roll forward by publishing the already-published new generation
+   ("existing_generation_switched", published_at
+   2026-11-29T12:05:20.310298Z); restarting Fact API 1942 reported
+   pointer_generation=new, counts 10144/367. Service was then stopped after
+   verifying its command line and PID; port 1942 has no listener.
+
+The Fact API 1942 process was stopped after the exercise. The publication root
+is isolated under _work; live recall_proxy 1939 and production OpenViking were
+not restarted or switched.
+
+## Tests
+
+  venv/Scripts/python.exe -m unittest memory_ops.tests.test_fact_api       memory_ops.tests.test_registry_publish
+  -> Ran 43 tests, OK (37 fact-api + 6 publication)
+
+Publication tests cover: verified publish + idempotency, second generation +
+rollback + roll-forward, manifest count mismatch refusal, CURRENT path traversal
+refusal, prune keeping the current generation, and Fact API --registry-root
+resolution.
+
+## Limits
+
+- This is an offline full rebuild publication, not event-driven incremental
+  catch-up; no commit->memory_diff->Registry closure was exercised here.
+- The generation id is derived from generated_at + facts_digest; generation
+  history identity mapping for moved/renamed topics is still not implemented.
+- Live 1939 still uses its old registry (332/9409); no production switch was
+  authorized or attempted.
+- A pointer switch requires restarting the Fact API process (no hot reload);
+  requests in flight before restart keep serving the old generation.

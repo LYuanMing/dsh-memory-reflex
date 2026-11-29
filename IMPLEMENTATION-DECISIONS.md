@@ -1137,3 +1137,20 @@
 
 **限制**：只调用 health/find，未调用 write/edit/remember/forget，MCP 写路径仍未验证；未验证 DSH UI 是否注册 MCP；单次 find 响应 91,903 bytes 是载荷观察，不是延迟或 token 成本测量；单次调用不等于可用性保证。
 
+## D-083：Registry V2 原子发布、回滚与 Fact API Generation 解析（2026-11-29）
+
+**目标**：m14964 要求统一 Fact 基础设施具备 Generation、原子发布、旧版保留/回收、消费者版本协调；此前 Registry 只有离线重建目录，没有发布协议。
+
+**实现**：
+- memory_ops/registry_publish.py：不可变 `generations/<id>/`（复制 facts/topics/manifest/parts 并记录逐文件 SHA256 到 PUBLICATION.json）、`CURRENT.json` 临时文件 + os.replace 原子指针、`HISTORY.jsonl` 只追加审计；publish 前重新加载并 validate、核对 manifest counts；已存在 generation 可幂等 selected 或前滚，rollback 默认回退 previous，prune 永不删 current/previous；CURRENT.path 仅允许 generations/ 内相对路径。
+- fact_api：新增 `--registry-root`，启动时经 `registry_publish.resolve_current()` 解析并校验 CURRENT，`--registry` 保留；health 的 registry 增加 `pointer_generation` 与 `registry_root`。
+- tests：memory_ops/tests/test_registry_publish.py 6 条；fact_api 原有 37 条继续通过（合计 43）。
+
+**隔离真机演练**（`_work/registry-publication-2`，未接触生产 live）：
+- 发布旧 Registry 9,566/338（gen-20261129T0752492-74e26177），再发布新 10,144/367（gen-20261129T0849166-3027cede），status 两个 generation 均 verified。
+- Fact API 1942 用 `--registry-root` 启动，health pointer=新、counts 10,144/367、validated=true。
+- rollback 后重启 1942，pointer=旧、counts 9,566/338；再前滚（已发布 generation）后重启，pointer=新、counts 10,144/367；随后按命令行与 PID 校验停止 1942，端口无监听。
+- 证据 docs/evidence/REGISTRY-PUBLICATION-20261129.txt；报告 docs/UNIFIED_FACT_REGISTRY_REPORT.md。
+
+**限制**：发布仍是离线全量，不是事件驱动增量追赶；Reflex 尚未自动感知发布事件（仍用 expectedGeneration pin）；无历史身份映射；指针切换需重启 Fact API；生产 1939 未切换、未授权。
+
