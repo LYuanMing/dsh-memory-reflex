@@ -495,7 +495,7 @@
 
 ## 45. 部署清单与回滚
 
-- `docs/DEPLOYMENT_MANIFEST.md`：分支 HEAD（joint `7cd8b27`、main `0243878`、research `ed916a6`）、运行时版本、隔离资产、生产边界、发布门禁。
+- `docs/DEPLOYMENT_MANIFEST.md`：分支 HEAD（joint `0fff7d8`、main `0243878`、research `ed916a6`）、运行时版本、隔离资产、生产边界、发布门禁。
 - `docs/ROLLBACK.md`：Reflex off、Fact API 1940 停止、Registry 归档不删除、Memory Ops/Service Manager 快照恢复、桌面 Shadow 回退、验证命令与禁止事项。
 - 注意：生产 Topic 正文未改，无需数据回滚；不得 force-push main/research。
 
