@@ -36,6 +36,7 @@ import { BgeEmbeddingClient } from "../retrieval/embedding.mjs";
 import { makeFactIndexFromConfig } from "../retrieval/fact-index.mjs";
 import { FactApiClient } from "../retrieval/fact-api.mjs";
 import { resolveEffectiveScopes } from "../security/scope-policy.mjs";
+import { pickErrorFocusEntities } from "../need/subject.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
 const GENERIC_ERROR_WORDS = new Set(["stderr", "stdout", "exception", "error", "errors", "failed", "failure", "cannot", "could", "open", "access", "denied", "timeout", "exit", "code", "command", "probe", "traceback", "warning"]);
@@ -912,7 +913,7 @@ export class MemoryReflexApp {
     noteToolResult(state, result, text);
     // D-035: a tool result rarely names the task's subject by itself, so an empty
     // entity list made every recovery need fail grounding with no_focus_entity.
-    const errorEntities = extractEntities(text.slice(0, 800)).filter((e) => isIdentifierLike(e));
+    const errorEntities = pickErrorFocusEntities(text.slice(0, 800)).filter((e) => isIdentifierLike(e));
     const isError = Boolean(result?.isError) || looksLikeFailure(text);
     const visible = this.mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     const conflicts = conflictsWithInjected({

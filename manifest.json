@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "c0bb4a4d2637bc74551363294789d03488ba717c8b338063bf27ca42329d84c2",
-      "bytes": 116960
+      "sha256": "123130dbaa202679e08de7cc4b2e69bc0cc01e1f5f9727aa97a93ac8946053be",
+      "bytes": 118947
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "6cceda6d466494e189536d05d7c178db34a72247ade61397a1b5436f6c02cea5",
-      "bytes": 34217
+      "sha256": "fe00cce159cee3bb4f294b21dc457821a3c6a8954ca10f83c281f30ccd56c7ef",
+      "bytes": 34536
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "7563e3627ed57cfada6d4a57c30b9630c9b526aa1eba8847ffe42567d624fb05",
-      "bytes": 19214
+      "sha256": "ac04cd64f35d11cbcb8f887313fc554710a961b7e9778ef4ad08c7e44f159c57",
+      "bytes": 19405
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "eba324757b8d7fb6f21c2dc9b1db9b1d6fe2d7b7da019954b37075966b147747",
-      "bytes": 72492
+      "sha256": "1764694e10298c1bddec8f36b0542f72ebedd9d38b4716f1b629d05e44a8555b",
+      "bytes": 75124
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -109,8 +109,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "76d611040314702554bae91a4dc6a04b7e4c51d828988b398046fe668cead797",
-      "bytes": 4313
+      "sha256": "dc5d5d9aaa9645ae7d754235e07d547240a77bd6d7bf5022963b1cda816fa4e8",
+      "bytes": 4452
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -179,19 +179,19 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261129ad.txt",
-        "live": "docs/evidence/tests-full-20261129ad.txt",
-        "standard": "docs/evidence/tests-full-20261129ac.txt",
+        "full": "docs/evidence/tests-full-20261129af.txt",
+        "live": "docs/evidence/tests-full-20261129af.txt",
+        "standard": "docs/evidence/tests-full-20261129ae.txt",
         "count": {
-          "tests": 310,
-          "pass": 310,
+          "tests": 314,
+          "pass": 314,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 310,
-          "livePass": 310,
+          "liveTests": 314,
+          "livePass": 314,
           "standard": {
-            "tests": 310,
-            "pass": 301,
+            "tests": 314,
+            "pass": 305,
             "skipped": 9
           }
         }
@@ -1293,13 +1293,42 @@
         "nextStepAbstain": "already_injected",
         "tests": [
           "test/integration/app.test.mjs",
-          "test/unit/necessity.test.mjs"
+          "test/unit/necessity.test.mjs",
+          "test/unit/tool-focus.test.mjs"
         ],
         "evidence": [
           "docs/evidence/G02-tool-triggered-recall.txt",
           "docs/evidence/G02-tool-triggered-recall.jsonl"
         ],
-        "limits": "stub corpus and scripted failure; demonstrates the mechanism, not retrieval quality"
+        "limits": "stub corpus and scripted failure; demonstrates the mechanism, not retrieval quality",
+        "subjectFocusRegression": {
+          "decision": "D-077",
+          "preFix": {
+            "session": "session-733d2938-d069-4400-8924-e5fa6720e94e",
+            "focus": "Write-Error",
+            "decision": "abstain",
+            "reason": "gap_not_covered",
+            "ledger": 0
+          },
+          "postFix": {
+            "session": "session-69612397-ef16-430a-ae30-8fb3e4526e91",
+            "focus": "COM15",
+            "injectedFact": "F006",
+            "injectedSeq": 25,
+            "estimatedTokens": 157,
+            "ledger": 1
+          },
+          "tests": [
+            "test/unit/tool-focus.test.mjs",
+            "test/integration/app.test.mjs"
+          ],
+          "evidence": [
+            "docs/evidence/G14-tool-triggered-positive.txt",
+            "docs/evidence/G14-tool-triggered-positive-decisions.jsonl",
+            "docs/evidence/G14-tool-triggered-positive-ledger.jsonl"
+          ],
+          "limits": "stub corpus, mock LLM, synthetic failure, single positive example"
+        }
       },
       "shadowDeployment": {
         "status": "deployed-shadow-only",
@@ -1930,6 +1959,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-29T09:53:25.822Z",
+  "updatedAt": "2026-11-29T10:11:26.599Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

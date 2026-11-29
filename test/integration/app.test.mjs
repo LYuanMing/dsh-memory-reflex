@@ -51,6 +51,21 @@ test("a fact already asserted in the visible context is not injected again", asy
   delete agent.session;
 });
 
+test("tool failure focuses on the device rather than the error class", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("执行一个打开串口的命令，失败时说明原因。");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  await app.onToolResult(
+    { agent, name: "pwsh", callId: "c1", arguments: "{}" },
+    { isError: true, content: [{ type: "text", text: "[stderr]\nWrite-Error: cannot open COM15: access denied\r\n[exit code: 1]" }] }
+  );
+  const need = [...app.store.get("session-test").needs.values()].find((n) => n.ruleId === "R3");
+  assert.ok(need, "tool failure must admit a recovery need");
+  assert.equal(need.structure.focus, "COM15");
+  assert.equal(need.structure.requiredAttribute, "failure_cause");
+});
+
 test("missing persisted event releases budget on expiry", async () => {
   const app = makeApp();
   await app.onAgentCreated(agent, "startup");

@@ -1005,7 +1005,7 @@
 
 **决策**：在 `ContextKnowledge.classify` 中增加窄守卫：仅当 **事实与上下文同版本（versionOf + compareVersion===0）、候选共享实体（entityHit）、词面分数 ≥0.55** 时，把该上下文视为同一断言（fully_known）。不引入 embedding 或模型判定；不改变其他状态优先级（冲突、旧版本、条件缺失、证据不足仍先判）。
 
-**验证**：`eval/context-states.mjs` 8/8 合成场景通过，结果 SHA256 `1915D5C4...DB01B9`；`test/unit/awareness.test.mjs` 11/11。
+**验证**：`eval/context-states.mjs` 8/8 合成场景通过；修复当时结果 SHA256 `1915D5C4...DB01B9`，后续复核重跑为 `85854C9D5A56B3B371FCB6667F484847211F82B0CD32B9A552B034426B9E4E2E`（manifest `contextAwareness` 采用后者）；`test/unit/awareness.test.mjs` 11/11。
 
 **限制**：这不是通用语义蕴含；跨语言、无版本/无共享实体、复杂否定仍不保证。不能据此宣称“已知知识抑制率”的生产收益。
 
@@ -1028,3 +1028,21 @@
 - 真机 stub 共存：session `session-9bc90258-1825-4668-a6bd-440591d7b7b4`，官方 recall seq=13，Reflex step2 将 F343274549d 判 `fully_known` 并 `fully_known_context` 拒绝，无 Reflex 注入；官方 5 次 capture 不含 seq=13 或 Reflex 块。证据 `docs/evidence/G13-official-reflex-awareness.txt`。
 
 **限制**：stub 服务端、单会话、mock LLM；只证明“官方已提供同一事实时不重复注入”这一条路径，不证明所有官方 recall 形态或生产 OpenViking 下无重复。生产 `context.awareness.enabled=false`，该行为需显式开启。
+
+
+## D-077：工具失败的主体抽取不能停在错误类名（2026-11-29）
+
+**问题**：真实 pwsh 失败文本 `[stderr] Write-Error: cannot open COM15: access denied [exit code: 1]` 被 `extractEntities` 抽成 `["Write-Error","COM15"]`。工具结果路径把 `entities[0]` 当 focus，于是 R3 recovery need 的 focus 是错误类名 `Write-Error` 而不是设备 `COM15`。stub 知识库确有一条 COM15 失败原因，但 grounding 比较的是 Write-Error，7 个候选全部 `gap_not_covered`，正向案例被误判为“知识不存在”。
+
+**决策**：新增 `core/need/subject.mjs`：
+- `isErrorMarkerEntity()` 识别 `Write-Error`、`System.Exception` 等错误类名；
+- `pickErrorFocusEntities()` 先去掉错误类名，保留具体主体；若文本只含错误类名，回退到原列表，避免退化成 `no_focus_entity`。
+`core/runtime/app.mjs` 的工具结果路径改用该函数；其余 user-message / tool-start 实体路径不变。
+
+**验证**：
+- `test/unit/tool-focus.test.mjs` 3/3；`test/integration/app.test.mjs` 新增“focus 是 COM15 而不是 Write-Error”。
+- 修复前真机：session `session-733d2938-d069-4400-8924-e5fa6720e94e`，focus `Write-Error`，abstain `gap_not_covered`，ledger 0。
+- 修复后真机：session `session-69612397-ef16-430a-ae30-8fb3e4526e91`，focus `COM15`，注入 F006（`Fc631569c41`），seq=25，157 estimated tokens，ledger 1；step3 重复失败转为 `already_injected`，无第二次注入。
+- 证据 `docs/evidence/G14-tool-triggered-positive.txt` 与两份 jsonl；全量 314 tests / 314 pass（含 live）。
+
+**限制**：知识来自 `probe/ov-stub.mjs` 而非生产语料；mock LLM；失败文本是合成的；单条正例不能证明所有真实错误的主体抽取正确，也不是质量指标。生产 Active 仍 blocked。

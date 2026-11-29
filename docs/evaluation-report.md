@@ -547,6 +547,25 @@ m12456 要求新实现进入真实 Shadow，并重点看工具结果触发、而
 
 证据：`eval/review/shadow-window.json`、`eval/review/shadow-metrics.desktop-latest.json/.md`、`test/unit/shadow-window.test.mjs`；D-073。
 
+## 2.21 工具结果触发的正向召回：错误类名不是主体（2026-11-29，隔离真机）
+
+此前工具结果触发的真机案例只有“知识不存在时正确弃权”（§2.6）和“同步超时 fail-open”，缺一个“工具失败触发、知识库确有答案、最终注入”的正向案例。本次用本地 OpenViking 兼容 stub 与 mock LLM 做隔离探针，不写生产语料。
+
+问题在正向案例里暴露：pwsh 真实失败 `[stderr] Write-Error: cannot open COM15: access denied [exit code: 1]` 被抽成实体 `["Write-Error","COM15"]`；工具结果路径用 `entities[0]` 作 focus，于是 R3 recovery need 的 focus 是错误类名 `Write-Error`。stub 里确有 COM15 的失败原因，但 7 个候选全部因实体不匹配被判 `gap_not_covered`，看起来像“知识不存在”。
+
+修复（D-077）：新增 `core/need/subject.mjs`，在工具失败路径去掉 `Write-Error`/`System.Exception` 这类错误类名，优先保留 `COM15` 这样的具体主体；若文本只有错误类名则回退原列表。
+
+| 阶段 | session | need focus | 候选 | 决策 | ledger |
+|---|---|---|---|---|---|
+| 修复前 | `session-733d2938-d069-4400-8924-e5fa6720e94e` | `Write-Error` | 7 | abstain / gap_not_covered | 0 |
+| 修复后 | `session-69612397-ef16-430a-ae30-8fb3e4526e91` | `COM15` | 7 | inject F006（`Fc631569c41`），seq=25，157 estimated tokens | 1 |
+
+修复后 step 3 的重复失败又触发 R4，但两个 need 分别以 `already_injected` / `gap_not_covered` 弃权，没有第二次注入；`turn_stopping.injectedTokens=157`。注入块解码自会话文件，内容为 COM15 打开失败原因与来源 URI。
+
+**限制**：知识来自 `probe/ov-stub.mjs`，不是生产 OpenViking 语料；LLM 是 mock；失败文本是合成的；只有一条正例，不能证明所有真实错误的主体抽取正确，也不能当质量指标。生产 Active 仍 blocked。
+
+证据：`docs/evidence/G14-tool-triggered-positive.txt`、`docs/evidence/G14-tool-trigger-positive-decisions.jsonl`、`docs/evidence/G14-tool-trigger-positive-ledger.jsonl`；D-077；`test/unit/tool-focus.test.mjs` 3/3、`test/integration/app.test.mjs` focus 用例。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。
@@ -720,5 +739,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap，且两个 false negative 是标签问题；`tier2.enabled=false` 不变。
 - Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
 - 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 回到 0）；DecisionFrame 把 R13 从 5 条降到 1 条但不改变本次注入数；Provisional 在本样本 0 命中，Tier2 未运行。不能以 1 次注入证明 Recall 改善。
-- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
+- 生产 active 仍被 release-check 的 shadow-window（0.14/14 天）、human-review（无 human_review 标签）与 coverage-quality（pending-review）阻塞；不得把 v2 的 1.00 写进上线放行结论。
+- 工具触发正向召回（§2.21）：修复前因 focus 停在 `Write-Error`，知识库中的 COM15 失败原因被判 `gap_not_covered`；修复后 active 注入 F006，seq=25、157 estimated tokens、ledger 1，重复失败未二次注入。这证明 Recall→Selection→Injection 在工具结果刺激下可以走通，但知识来自 stub、LLM 是 mock、只有一条正例，不能当质量或生产能力证据。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

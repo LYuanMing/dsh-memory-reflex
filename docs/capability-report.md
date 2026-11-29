@@ -145,6 +145,7 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 真机双路 Shadow 对照 | 同问题「recallMaxTokens 最多可以设多少？」：Topic-only 三步弃权且期望事实不在 64 候选；Topic+Fact API 在 step2 Shadow 决定注入 `F54971e3e0d`（234 tokens），无真实注入/账本 | `docs/evidence/G11-fact-api-shadow-decisions.jsonl`（EDF1FD74…）、`G11-topic-only-shadow-decisions.jsonl`（0F36B3DE…） |
 | Generation 门禁 | `expectedGeneration` pin `registry.generated_at`；未 validated/非只读/不匹配都拒绝并降级 Topic；health 按 TTL 缓存 | `core/retrieval/fact-api.mjs`、`test/unit/fact-api.test.mjs` 12/12、`test/integration/fact-api-live.test.mjs` 6/6 |
 | 新 Registry 1941 | 10,144 facts/367 topics；pin 后 `fact_api_query` 40/65，异步 435 facts/285ms，step2 Shadow 选中 `F54971e3e0d`；错误 generation 降级且 extraFacts=0 | `docs/evidence/FACT-API-1941.txt`、`G12-*.jsonl`、`probe/reflex-fact-api-1941-shadow.patch.yml`；D-072 |
+| 工具触发正向召回 | 修复工具失败 focus：`Write-Error` 错误类名改为设备 `COM15`；修复前 abstain/gap_not_covered；修复后 active 注入 F006，seq=25、157 tokens、ledger 1；step3 重复失败 `already_injected` | `docs/evidence/G14-tool-triggered-positive.txt`、`G14-*.jsonl`；D-077 |
 
 **仍未证明**：这只是隔离环境单例候选补回；Fact API 不是生产服务、未切换 1939 live registry，也没有 100 任务收益、延迟分布或 Task Success。Generation 门禁只证明不混用，不证明多 Generation 热切换。Topic-only 路径完整保留，生产 Active 仍 blocked。
 

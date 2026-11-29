@@ -1,0 +1,66 @@
+G14 — Tool-result triggered recall with a positive knowledge hit
+Date: 2026-11-29
+Mode: active (isolated probe; mock LLM + local OpenViking-compatible stub)
+Production boundary: no production OpenViking write; production Active remains blocked.
+
+## What was wrong (pre-fix)
+Session session-733d2938-d069-4400-8924-e5fa6720e94e
+Prompt: 执行一个打开串口的命令，失败时说明原因。
+Real pwsh result: [stderr] Write-Error: cannot open COM15: access denied [exit code: 1]
+R3 need admitted: kind=recovery gap=failure_cause blocking=true
+Need focus: "Write-Error"  (wrong subject)
+Candidates: 7 facts from the stub topic, including F006
+Decision: abstain / gap_not_covered
+Injection ledger: 0 entries
+
+Root cause: extractEntities() returns ["Write-Error", "COM15"] for this error text.
+The tool-result path used entities[0] as focus, so grounding compared the error class
+"Write-Error" against a fact about COM15 and correctly refused coverage.
+
+## Fix
+New core/need/subject.mjs:
+- isErrorMarkerEntity(): matches error class tokens such as Write-Error, System.Exception;
+- pickErrorFocusEntities(): drops those markers, keeps concrete subjects (COM15),
+  falls back to the original list when nothing else is named.
+core/runtime/app.mjs tool-result path now calls pickErrorFocusEntities().
+
+## Post-fix live probe
+Session session-69612397-ef16-430a-ae30-8fb3e4526e91
+Same prompt and same real pwsh failure.
+R3 need id need-630c1f87-e206-4a19-93fd-00fff792628b
+focus: "COM15"; requiredAttribute: failure_cause
+Decision at step 2: inject 1 group / 1 fact Fc631569c41, 59 fact-estimated tokens, decisionUtility 1, knowledgeGain 1
+Injection transaction: txn-77bc7c7a-8b6c-498d-ad19-4cc7370939f5
+Persisted message: reflex-b258e4c9-a689-4f95-888b-8e01cab20143, seq=25, surfaceOp=append, 157 estimated tokens
+Injection ledger: 1 committed entry
+Injected fact: COM15 打开失败的常见原因是串口被另一个进程占用，先释放占用再重试。
+Source: viking://user/admin/memories/topics/openviking/stub-topic.md
+
+Injected block (decoded from session.v4.jsonl.zstd):
+<memory-reflex epoch="0">
+[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。
+<need id="need-630c1f87-e206-4a19-93fd-00fff792628b" kind="recovery" gap="failure_cause">
+- [F006｜结论] COM15 打开失败的常见原因是串口被另一个进程占用，先释放占用再重试。
+  来源：viking://user/admin/memories/topics/openviking/stub-topic.md
+</need>
+</memory-reflex>
+
+At step 3 the repeated error created R4 counterevidence / failure_cause and a second
+counterexample need; both abstained with already_injected / gap_not_covered and no
+second injection. turn_stopping injectedTokens=157.
+
+## Evidence files
+- G14-tool-trigger-positive-decisions.jsonl
+  SHA256 2722ccf45a26280c1ff923c0fb8ef7b850b7cf70d28e627610de85b6f7ac0282
+- G14-tool-trigger-positive-ledger.jsonl
+  SHA256 9d5e32c6dce7a7f1bfaa0db9d42fde3a63ab36f4548ed41afb7893154ab958b2
+- Session file (not committed):
+  C:/Users/LYM/.dsh/sessions/--D-OpenVikingData--/session-69612397-ef16-430a-ae30-8fb3e4526e91/session.v4.jsonl.zstd
+  SHA256 0051a064c7330a7dbccacc489d9e3cf80c499b91602770bd38b320ffdc8d8c37
+
+## Honest limits
+- The knowledge source is probe/ov-stub.mjs, not the production OpenViking corpus.
+- The LLM is a mock; this proves Recall -> Selection -> Injection mechanics, not model benefit.
+- The failure text is synthetic. It does not prove the same subject extraction works for every
+  real tool error, and the stub returns one topic regardless of query.
+- Only one positive example; not a quality metric.

@@ -545,3 +545,11 @@
 - 同时修复多事实块冲突误判：只有同键值集合不相交才 `conflicted`（D-076，awareness 12/12）。
 - 证据：`G13-official-reflex-awareness.txt`。
 - 限制：stub、单会话、mock LLM；只覆盖“官方已提供同一事实”一条路径；生产 awareness 默认关闭。
+
+## 51. 工具触发正向召回：错误类名不是主体（2026-11-29）
+
+- 修复前会话 `session-733d2938-d069-4400-8924-e5fa6720e94e`：真实 pwsh 失败 `Write-Error: cannot open COM15: access denied` 触发 R3 recovery need，但 focus 被取成 `Write-Error`，7 个候选全部 `gap_not_covered`，ledger 0。
+- 修复 `core/need/subject.mjs`：去掉 `Write-Error`/`System.Exception` 等错误类名，优先具体主体；只有错误类名时回退。
+- 修复后会话 `session-69612397-ef16-430a-ae30-8fb3e4526e91`：focus `COM15`，step2 active 注入 F006（`Fc631569c41`），seq=25、157 estimated tokens、ledger 1；step3 重复失败转 `already_injected`，无二次注入。
+- 证据：`G14-tool-triggered-positive.txt`、`G14-tool-triggered-positive-decisions.jsonl`、`G14-tool-triggered-positive-ledger.jsonl`；D-077。
+- 限制：知识来自 `probe/ov-stub.mjs`，mock LLM，失败文本合成；单条正例，不是质量指标。
