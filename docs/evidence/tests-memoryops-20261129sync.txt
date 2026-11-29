@@ -1,0 +1,14 @@
+....................................................................[fact-api] generation reloaded 'gen-20261129T1346434-041eb44a' -> 'gen-20261129T1346435-90ccf9ce' counts={'facts': 6, 'topics': 1, 'retired': 0}
+.[fact-api] generation reloaded 'gen-20261129T1346436-041eb44a' -> 'gen-20261129T1346438-90ccf9ce' counts={'facts': 6, 'topics': 1, 'retired': 0}
+.[fact-api] generation reload failed; keeping current: PublicationError: cannot read JSON D:\OpenVikingData\p512-watch-current-0b34wh68\publication\CURRENT.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+.................................................................................................................2026-11-29 21:46:48,882 ERROR shadow emergency stop: emergency stop file present: D:\OpenVikingData\_work\p59-shadow\test-tmp\cli-4o9ufgh2\shadow\EMERGENCY_STOP
+2026-11-29 21:46:48,990 INFO shadow shadow worker stopped: reason=emergency_stop exit_code=3
+.....one of --once, --daemon or --status is required
+.........................
+----------------------------------------------------------------------
+Ran 213 tests in 17.087s
+
+OK
+{"ok": false, "events": 0, "invalid": 1, "signals": {"cited": 0, "applied": 0, "verified": 0, "corrected": 0, "contradicted": 0, "ignored": 0, "unknown": 0}, "review_queue": 0, "out": "D:\\OpenVikingData\\tmptgyi7s0b\\summary.json"}
+shadow worker once: cycles=0 events_processed=0 stop_reason=emergency_stop exit_code=3
+production_shadow_worker.py phase=5.9.3 version=1 mode=production_read_only_shadow

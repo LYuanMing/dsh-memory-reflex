@@ -109,6 +109,13 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 结论：指针回滚 ≠ 数据回滚。回滚后必须先让 corpus/派生源与目标 generation 一致，再检查 served total；不能把 health counts 当作可服务事实数，也不能用 `include_stale` 当生产读取模式。
 - 证据：`docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`（JSON SHA256 `B89C8351…`）；`docs/ROLLBACK.md` §2；D-088。
 
+### 5.7 增量同步到热加载的端到端闭环（2026-11-29）
+
+- `memory_ops/registry_sync.py` 提供增量发布命令：单 publisher 锁 → 增量重建 → `index_digest` 与 `CURRENT.json` 比较 → unchanged / dry-run / published；不把“文件数相等”当完整性。
+- 隔离真机（Fact API 127.0.0.1:1953，`--registry-root` + `--watch-current`）：gen1 2 facts → gen2 3 facts（新增 F003）→ gen3 1 fact（删除 F002/F003，retired=2）→ 无变化 unchanged；同一服务 PID 2724 / started_at 不变，切换期间 11 次 health 0 错误、p50 23.6ms/p95 43.9ms，新 generation 在下一请求可见。
+- 测试 `memory_ops/tests/test_registry_sync.py` 4/4；全量 memory_ops 213 tests OK；证据 `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（JSON SHA256 `37CC6A38…`）；D-089。
+- 限制：合成单 topic corpus；未验证重命名/移动/大批增量/并发 writer；未接生产 publication 或生产 Fact API。
+
 ## 6. 限制
 
 - Fact API 是隔离 registry（构建于 07:52，运行时出现 653+ stale，默认排除）；不是生产 Fact API，也没有切换到 1939 live registry。
@@ -117,10 +124,11 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - Fact API 仍是可选增强；Topic-only 路径保留完整能力，Fact API 超时/401/403/解析失败都必须 fallback。
 - Generation 失效探针用两个隔离服务模拟两次发布，不是同一服务在线重启；两个 Registry 可能返回同一 fact id，所以只证明候选替换，不证明答案变化。
 - `--watch-current` 已实现并通过隔离 HTTP 验证，但未在生产 Fact API/1939 启用；生产仍无 Fact API 部署，不能把该热加载当成生产发布证据。
+- `registry_sync.py` 只在隔离 corpus 上验证；没有生产调度、真实 commit 驱动的增量或与 1939 的协同切换证据。
 - 生产 Active 未放行；本报告不改变该状态。
 
 ## 7. 下一步
 
 1. 用冻结 100 任务比较 Topic-only / Dense / BM25 / Hybrid / Topic+Fact API 的 fact recall、answerCorrect、注入精度与延迟。
 2. 把 Fact API 接入真实桌面 Shadow（`enabled=false` 默认），观察 14 天窗口中的补回率、误注入与 scope 拒斥。
-3. Generation 门禁、同步/异步失效与 Fact API `--watch-current` 热加载已实现（§5.2 / §5.3 / §5.4 / §5.5）；下一步是在授权窗口把隔离 Fact API 以 `--watch-current` 接入真实桌面 Shadow，观察一次 Registry 发布后的 pointer 切换、补回率、延迟与旧候选失效；生产 1939 仍未切换。
+3. Generation 门禁、同步/异步失效、Fact API `--watch-current` 与 `registry_sync.py` 增量发布已实现（§5.2–§5.7）；下一步是在授权窗口把隔离 Fact API 以 `--watch-current` 接入真实桌面 Shadow，并由 `registry_sync.py` 触发一次发布，观察 pointer 切换、补回率、延迟与旧候选失效；生产 1939 仍未切换。

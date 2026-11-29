@@ -1,0 +1,72 @@
+REGISTRY SYNC -> PUBLICATION -> FACT API HOT RELOAD (2026-11-29)
+
+Purpose
+-------
+Close the manual loop between authoritative Topic Markdown, the derived Registry,
+publication and the read-only Fact API.  The probe checks that an incremental
+sync publishes only when the index digest changes, and that a long-running
+Fact API with --watch-current serves the new generation without restart.
+
+Scope and isolation
+-------------------
+- Host: this Windows machine.  No production service was stopped, restarted or
+  reconfigured; the probe used its own corpus, index and publication root.
+- Work dir: D:/OpenVikingData/_work/registry-sync-e2e
+- Fact API: 127.0.0.1:1953, registry-root = WORK/publication, corpus = WORK/corpus,
+  --watch-current, --freshness-ttl 0, API key from a probe-only key file.
+- Producer: memory_ops.registry_sync.sync_once in the probe process.
+
+Observed sequence
+-----------------
+1. initial corpus: sync published gen-20261129T1346105-98474da6
+   health counts {facts: 2, topics: 1, retired: 0}; /v1/facts total=2,
+   stale_excluded=0.
+2. add F003 to the same topic: sync published
+   gen-20261129T1346114-65533ddb; health counts {facts: 3, topics: 1,
+   retired: 0}; /v1/facts total=3 with local ids F001, F002, F003.
+3. rewrite the topic to F001 only: sync published
+   gen-20261129T1346115-7f15894b; health counts {facts: 1, topics: 1,
+   retired: 2}; /v1/facts total=1 with local id F001 only.
+4. no source change: sync returned unchanged and the pointer stayed at
+   gen-20261129T1346115-7f15894b.
+
+Hot reload
+----------
+- Health-reported server pid stayed 2724 before and after all three switches;
+  service.started_at stayed 2026-11-29T13:46:10.835898Z, so the process was not
+  restarted.
+- A background thread issued 11 /v1/health requests during the add-fact switch:
+  0 errors, p50 23.634 ms, p95 43.899 ms, every response served by pid 2724.
+- Each new generation became visible on the next health request; the probe
+  waited for the pointer, then read /v1/facts and saw the new total.
+
+Result
+------
+ok = true.  Files written by the probe:
+- docs/evidence/REGISTRY-SYNC-20261129.json (machine-readable observations;
+  SHA256 37CC6A386C2591173F9D46A8C646345F89C7E2F175621E99FBB8055D65DA1E44)
+- this text.
+
+Code and tests
+--------------
+- memory_ops/registry_sync.py: single-publisher lock, incremental
+  FactRegistryV2 build, index_digest comparison against CURRENT.json,
+  unchanged / dry-run / published actions, CLI one-shot and --watch.
+- memory_ops/tests/test_registry_sync.py: 4 tests
+  (initial+unchanged, add+remove, dry-run, lock).
+- Full memory_ops suite: 213 tests OK
+  (docs/evidence/tests-memoryops-20261129sync.txt,
+  SHA256 6A756074C88FD93AE905CAD5A16BDF021CD5D5F26E77EDD07C0B875018EC7BB8).
+- Probe script: D:/OpenVikingData/_work/probe-registry-sync-e2e.py
+  SHA256 130E2AA174E2F711C6AD2C418D28EC2D6237DF06911592B9C9DAD5C056AD2071.
+
+Honest limits
+-------------
+- Synthetic one-topic corpus; no renames, cross-topic moves, large incremental
+  backlogs or concurrent writers beyond the lock test.
+- No production publication root, no production Fact API, no Reflex consumer
+  in this probe; production 1934/1939/worker were untouched.
+- --watch-current reloads on request, not in the background; the first request
+  after a pointer change pays the reload cost.
+- The no-change case only proves digest equality for this corpus; a source file
+  touched without content change is not separately exercised.

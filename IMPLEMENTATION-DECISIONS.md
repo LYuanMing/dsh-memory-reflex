@@ -1231,3 +1231,21 @@
 **文档/证据**：`docs/ROLLBACK.md` §2 写明恢复顺序与 include_stale 仅诊断；`docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`（JSON SHA256 B89C8351…）；报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.3、`FACT_API_INTEGRATION_REPORT.md` §5.6、`JOINT_EVALUATION_REPORT.md` §3。
 
 **限制**：合成 corpus、单 topic；未验证多文件删除/重命名、增量追赶、Reflex/1939 消费端；不改变生产 Active blocked。
+
+## D-089：Registry 增量同步与发布决策（2026-11-29）
+
+**问题**：Registry 仍只有“离线全量重建 + 手工 publish”，Topic 变更后要么全量重跑，要么直接发布未校验的索引；没有单 publisher 约束，也没有“内容没变就不发布”的判据。Fact API 的 `--watch-current` 需要 publication 指针真正变化，否则无法验证从 Topic 修改到消费端热加载的完整闭环。
+
+**实现**（`memory_ops/registry_sync.py`，非 git 目录）：
+1. 单 publisher 锁 `.registry-sync.lock`（O_CREAT|O_EXCL，写 pid/created_at；600s 过期锁回收一次），进程崩溃不会永久阻塞。
+2. `sync_once()` 调 `FactRegistryV2.build(rebuild="incremental")`；用 `build["index_digest"]` 与 `CURRENT.json.registry.index_digest` 比较，返回 `unchanged` / `dry-run` / `published`，只有摘要变化才调 `registry_publish.publish()`。
+3. CLI `--source --index --root [--dry-run] [--watch] [--interval] [--json]`；一次运行或轮询，失败返回非零并输出 JSON 错误。
+4. 不修改 Topic 正文，不接触生产 publication，不创建生产者 Key。
+
+**测试**：`memory_ops/tests/test_registry_sync.py` 4/4（初次发布后 unchanged 且不新增 generation、增删事实触发新 generation、dry-run 不移动指针、锁互斥）；全量 memory_ops 213 tests OK。
+
+**隔离真机**：Fact API 127.0.0.1:1953（`--registry-root _work/registry-sync-e2e/publication --watch-current`，`--freshness-ttl 0`）；sync 发布 gen1 2 facts → 新增 F003 后 gen2 3 facts → 仅保留 F001 后 gen3 1 fact/retired 2 → 无变化运行 unchanged 且指针不移动。同一 Fact API PID 2724 / started_at 2026-11-29T13:46:10.835898Z；切换期间 11 次 health 0 错误（p50 23.6ms/p95 43.9ms），新 generation 在下一请求可见。
+
+**证据**：`docs/evidence/REGISTRY-SYNC-20261129.txt`（SHA256 4A71EC14…）、`.json`（SHA256 37CC6A38…）；探针脚本 `_work/probe-registry-sync-e2e.py`（SHA256 130E2AA1…）；测试证据 `docs/evidence/tests-memoryops-20261129sync.txt`（SHA256 6A756074…）；memory_ops 快照 `_backup/memory_ops-20261129T2152.zip`（SHA256 32E31F29…）。报告 `UNIFIED_FACT_REGISTRY_REPORT.md` §3.4、`FACT_API_INTEGRATION_REPORT.md` §5.7、`JOINT_EVALUATION_REPORT.md` §3。
+
+**限制**：合成单 topic corpus；未覆盖重命名/移动/跨 topic 合并/大批增量/并发 writer（除锁测试）；`--watch` 轮询未做长运行；未接生产 publication root、生产 Fact API 或 1939；不改变生产 Active blocked。

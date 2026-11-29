@@ -92,6 +92,14 @@ Fact API 新增 `--registry-root`：启动时解析 `CURRENT.json`、校验 gene
 - 恢复 corpus 到 gen1 内容后，同一进程（pid 164，started_at 不变）`/v1/facts` 恢复 `total=5`、`stale_excluded=0`。
 - 恢复顺序：先让 corpus/派生源与目标 generation 一致，再查 served total；`include_stale` 只用于诊断，不能作为生产读取模式。证据 `docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt`（D-088）。
 
+### 3.4 增量同步、发布与消费闭环（2026-11-29）
+
+- `memory_ops/registry_sync.py` 把“Topic 唯一权威 → 增量构建 → 有变化才发布 → Fact API 热加载”串成一个可重复命令：单个 publisher 锁（`.registry-sync.lock`，含 pid/created，600s 过期回收）→ `FactRegistryV2.build(rebuild="incremental")` → 比较 `index_digest` 与 `CURRENT.json` → unchanged / dry-run / published 三种动作。
+- 隔离真机（127.0.0.1:1953，独立 corpus/index/publication，`--watch-current`）：同步发布 gen1（2 facts）→ 新增 F003 后发布 gen2（3 facts）→ 只保留 F001 后发布 gen3（1 fact / retired 2）→ 无变化运行返回 unchanged 且指针不动。
+- 同一 Fact API 进程 PID 2724、`started_at=2026-11-29T13:46:10.835898Z` 贯穿三次切换；切换期间 11 次 health 请求 0 错误，p50 23.6ms/p95 43.9ms，每次新 generation 在下一请求可见。
+- 测试 `memory_ops/tests/test_registry_sync.py` 4/4（初次发布+unchanged、增删发布、dry-run、锁互斥）；全量 memory_ops 213 tests OK。
+- 证据 `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（JSON SHA256 `37CC6A38…`）；D-089。仍是隔离演练，未接生产 publication root 或生产 Fact API。
+
 ## 4. 与 live 的关系
 
 | 对象 | topics | facts | generated_at | 状态 |
@@ -110,7 +118,7 @@ Fact API 新增 `--registry-root`：启动时解析 `CURRENT.json`、校验 gene
 
 ## 6. 限制
 
-1. 新 Registry 是**离线全量重建 + 离线发布**，不是事件驱动增量；没有验证 commit→memory_diff→Registry 的实时闭环。
+1. Registry 已有**增量同步命令**（`registry_sync.py`，按 `index_digest` 决定是否发布），但仍不是事件驱动：没有验证 commit→memory_diff→Registry 的实时闭环，也没有生产 publication root 的自动调度。
 2. Generation 协商已到 Fact API 启动层（`pointer_generation`、`--registry-root`），但 Reflex 仍不自动感知发布事件；Reflex 当前用 `expectedGeneration` pin，不匹配时 fail-open 回退 Topic。
 3. 没有历史身份映射表；Topic 移动/重命名/合并/拆分尚未演练。
 4. duplicate local ID 由 Registry 保留首次出现并标记 `duplicate_local_ids`；没有自动合并，也没有改 Topic 正文。
@@ -121,4 +129,4 @@ Fact API 新增 `--registry-root`：启动时解析 `CURRENT.json`、校验 gene
 
 1. 在授权窗口中做 3 个消费者同 Generation 冒烟（Fact API / Reflex shadow / 1939），失败即回滚指针。
 2. 把 `corpus_digest` 与 Registry Generation 作为事件/检查点暴露给 Reflex，触发候选失效与重建。
-3. 用真实 commit 演练增量追赶、重复 local ID、Topic 重命名与回滚。
+3. 用真实 commit 演练增量追赶、重复 local ID、Topic 重命名与回滚；把 `registry_sync.py` 的 publish 事件与 Fact API `--watch-current` 串成受控服务，但仍不默认启用。
