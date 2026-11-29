@@ -1,0 +1,293 @@
+import { bigramContainment, normalizeSpace, detectHedge } from "../util/text.mjs";
+import { classifyAssertion, extractNumbers, versionOf, compareVersion } from "../facts/assertion.mjs";
+
+export const CONTEXT_STATES = [
+  "fully_known", "partially_known", "condition_missing", "evidence_insufficient",
+  "conflicted", "outdated", "visibility_unknown", "unknown"
+];
+
+const CONFIG_KEY = /([A-Za-z][A-Za-z0-9_.-]{2,})\s*(?:(?:默认值?|取值|上限|下限|阈值|值)\s*(?:为|是|=|:|：)|(?:=|:|：|为|是|设为|设置为|默认(?![价值])))\s*([^\s，,；;。]+)/g;
+const CN_KEY = /([\u4e00-\u9fff]{2,12})\s*(?:为|是|设为|设置为|默认)\s*([^\s，,；;。]+)/g;
+const COND = /(如果|若|当|仅当|前提|只有[^。；]{0,60}才|unless|if|when)/i;
+const EVIDENCE = /(已验证|实测|静态代码核对|配置|观察|结论|证据[:：]|来源[:：])/;
+
+export function contextUnitsFromMessages(messages, { sourceKind = "user", seqBase = 0, visibility = "visible" } = {}) {
+  const units = [];
+  for (let i = 0; i < (messages ?? []).length; i++) {
+    const m = messages[i];
+    const text = Array.isArray(m?.content) ? m.content.map((p) => p?.text ?? "").join("\n") : String(m?.content ?? m?.text ?? "");
+    if (!text.trim()) continue;
+    const kind = m?.source?.kind ?? sourceKind;
+    units.push({
+      id: "ctx-" + (m?.id ?? seqBase + i), seq: Number.isFinite(m?.seq) ? m.seq : seqBase + i,
+      role: m?.role ?? null, sourceKind: kind, kind: kind === "user" ? "user" : "context",
+      text: normalizeSpace(text), visibility, assertionType: classifyAssertion(text, { sourceKind: kind }), messageId: m?.id ?? null
+    });
+  }
+  return units;
+}
+
+function sourceKindOf(event) {
+  if (event?.type === "user/message") return event?.data?.source?.kind ?? "user";
+  if (event?.type === "assistant/message") return event?.data?.message?.source?.kind ?? "assistant";
+  if (event?.type === "tool/message") return event?.data?.message?.source?.kind ?? "tool";
+  return event?.data?.source?.kind ?? event?.source?.kind ?? event?.type ?? "unknown";
+}
+
+function messageOf(event) {
+  if (event?.type === "user/message") return event.data ?? null;
+  if (event?.type === "assistant/message") return event.data?.message ?? event.data ?? null;
+  if (event?.type === "tool/message") return event.data?.message ?? event.data ?? null;
+  return event.data?.message ?? event.data ?? null;
+}
+
+function textOf(message) {
+  if (!message) return "";
+  if (Array.isArray(message.content)) return message.content.map((p) => p?.text ?? "").join("\n");
+  if (Array.isArray(message.summary)) return message.summary.map((p) => p?.text ?? "").join("\n");
+  return String(message.text ?? message.summary ?? "");
+}
+
+export function contextUnitsFromLog(log, { injectionSourceKind = "plugin:dsh-memory-reflex", includeUnknown = true } = {}) {
+  const events = Array.isArray(log) ? log : [];
+  const removed = new Set();
+  for (const e of events) {
+    const op = e?.surfaceOp;
+    if (op && typeof op === "object" && op.op === "replace") {
+      for (let s = op.startSeq; s <= op.endSeq; s++) removed.add(s);
+    }
+  }
+  const units = [];
+  for (let i = 0; i < events.length; i++) {
+    const e = events[i];
+    const msg = messageOf(e);
+    const text = normalizeSpace(textOf(msg));
+    if (!text) continue;
+    const inRemoved = removed.has(e?.seq);
+    const isCompaction = sourceKindOf(e) === "compaction" || /(compaction|summary)/i.test(String(e?.type ?? ""));
+    const sourceKind = sourceKindOf(e);
+    const visibility = isCompaction ? "summary" : inRemoved ? "unknown" : "visible";
+    if (!includeUnknown && visibility === "unknown") continue;
+    units.push({
+      id: "ctx-" + (e?.seq ?? i) + "-" + (msg?.id ?? i), seq: e?.seq ?? i,
+      role: msg?.role ?? e?.role ?? null, sourceKind, kind: sourceKind === "user" ? "user" : "context",
+      text, visibility, assertionType: classifyAssertion(text, { sourceKind }),
+      messageId: msg?.id ?? null, reflexInjection: sourceKind === injectionSourceKind
+    });
+  }
+  return units;
+}
+
+export function mergeContextUnits(...lists) {
+  const map = new Map();
+  for (const list of lists) for (const u of list ?? []) if (!map.has(u.id)) map.set(u.id, u);
+  return [...map.values()].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
+}
+
+function pairs(text) {
+  const out = new Map();
+  for (const re of [CONFIG_KEY, CN_KEY]) {
+    for (const m of String(text ?? "").matchAll(re)) {
+      const key = m[1].toLowerCase();
+      const value = m[2].replace(/["'\)\]）】]+$/g, "");
+      if (key.length < 2 || !value) continue;
+      if (!out.has(key)) out.set(key, new Set());
+      out.get(key).add(value.toLowerCase());
+    }
+  }
+  return out;
+}
+
+function conditionText(fact) {
+  const m = String(fact?.statement ?? "").match(/((?:如果|若|当|仅当|前提是|条件是|只有)[^。；;]{2,120})/);
+  return m ? m[1] : "";
+}
+
+function textHasCondition(text, cond) {
+  if (!cond) return true;
+  const c = normalizeSpace(cond);
+  if (text.includes(c)) return true;
+  const grams = c.replace(/[\s，。；;、]/g, "").slice(0, 12);
+  return grams.length >= 4 && text.replace(/[\s，。；;、]/g, "").includes(grams);
+}
+
+function unitScore(fact, unit, embeddings) {
+  const lexical = bigramContainment(fact.statement, unit.text);
+  const entityHit = (fact.entities ?? []).some((e) => e && unit.text.toLowerCase().includes(String(e).toLowerCase()));
+  let cosine = 0;
+  if (embeddings?.units?.has(unit.id) && embeddings?.fact) {
+    const a = embeddings.fact, b = embeddings.units.get(unit.id);
+    if (Array.isArray(a) && Array.isArray(b) && a.length === b.length) {
+      let dot = 0, na = 0, nb = 0;
+      for (let i = 0; i < a.length; i++) { dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+      cosine = na && nb ? dot / Math.sqrt(na * nb) : 0;
+    }
+  }
+  const score = entityHit ? Math.max(lexical, cosine) : Math.min(0.34, Math.max(lexical, cosine));
+  return { score, lexical, entityHit, cosine };
+}
+
+export class ContextKnowledge {
+  constructor({ units = [], embedder = null, maxUnits = 200, candidateLimit = 12 } = {}) {
+    this.units = units.slice(-maxUnits);
+    this.embedder = embedder;
+    this.candidateLimit = candidateLimit;
+    this.unitVectors = new Map();
+    this.factVectors = new Map();
+    this.embeddingAvailable = false;
+    this.embeddingError = null;
+    this.prepared = false;
+  }
+
+  async prepare() {
+    if (this.prepared) return this;
+    this.prepared = true;
+    if (!this.embedder || !this.units.length) return this;
+    try {
+      const vectors = await this.embedder.embed(this.units.map((u) => u.text));
+      for (let i = 0; i < this.units.length; i++) this.unitVectors.set(this.units[i].id, vectors[i]);
+      this.embeddingAvailable = true;
+    } catch (error) {
+      this.embeddingError = String(error?.message ?? error);
+      this.embeddingAvailable = false;
+    }
+    return this;
+  }
+
+  async prepareFacts(facts) {
+    if (!this.embedder || !Array.isArray(facts) || !facts.length) return this;
+    const pending = facts.filter((f) => f?.statement && !this.factVectors.has(f.id));
+    if (!pending.length) return this;
+    try {
+      const vectors = await this.embedder.embed(pending.map((f) => f.statement));
+      for (let i = 0; i < pending.length; i++) this.factVectors.set(pending[i].id, vectors[i]);
+    } catch (error) {
+      this.embeddingError = String(error?.message ?? error);
+    }
+    return this;
+  }
+
+  candidates(fact) {
+    const scored = [];
+    for (const u of this.units) {
+      const s = unitScore(fact, u, { units: this.unitVectors, fact: this.factVectors.get(fact.id) ?? null });
+      if (s.score >= 0.2 || s.entityHit) scored.push({ unit: u, ...s });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, this.candidateLimit);
+  }
+
+  classify(fact, { need = null } = {}) {
+    const fpairs = pairs(fact.statement);
+    const fnumbers = new Set(extractNumbers(fact.statement));
+    const fversion = versionOf(fact.statement);
+    const cond = conditionText(fact);
+    const evidenceWeak = ["unverified", "assumption", "inference", "reported"].includes(fact.evidenceLevel);
+    const candidates = this.candidates(fact);
+    let best = null;
+    let sawVisible = false;
+    let sawUnknownVisibility = false;
+    let sawSummary = false;
+    for (const c of candidates) {
+      const u = c.unit;
+      if (u.visibility === "unknown") { sawUnknownVisibility = true; continue; }
+      if (u.visibility === "summary") { sawSummary = true; continue; }
+      sawVisible = true;
+      const unitType = u.assertionType ?? classifyAssertion(u.text, { sourceKind: u.sourceKind });
+      if (unitType !== "assertion") {
+        if (!best || c.score > best.score) best = { state: "evidence_insufficient", reason: "non_assertion_context:" + unitType, unit: u, score: c.score };
+        continue;
+      }
+      const upairs = pairs(u.text);
+      const sharedKeys = [...fpairs.keys()].filter((k) => upairs.has(k));
+      const unitNumbers = new Set(extractNumbers(u.text));
+      const sharedNumbers = [...fnumbers].filter((n) => unitNumbers.has(n));
+      const conflict = sharedKeys.some((k) => [...fpairs.get(k)].join("|") !== [...upairs.get(k)].join("|")) || (sharedKeys.length > 0 && fnumbers.size > 0 && unitNumbers.size > 0 && sharedNumbers.length === 0);
+      const uversion = versionOf(u.text);
+      const versionOlder = fversion && uversion ? compareVersion(uversion, fversion) < 0 : false;
+      const versionNewer = fversion && uversion ? compareVersion(uversion, fversion) > 0 : false;
+      if (conflict) {
+        if (versionNewer) {
+          if (!best || c.score > best.score) best = { state: "outdated", reason: "fact_is_older_than_context", unit: u, score: c.score, unitVersion: uversion, factVersion: fversion, factOlder: true };
+        } else {
+          const state = versionOlder ? "outdated" : "conflicted";
+          if (!best || c.score > best.score) best = { state, reason: state === "outdated" ? "context_has_older_value" : "value_conflict", unit: u, score: c.score, unitVersion: uversion, factVersion: fversion };
+        }
+        continue;
+      }
+      if (versionNewer) {
+        if (!best || c.score > best.score) best = { state: "outdated", reason: "fact_is_older_than_context", unit: u, score: c.score, factOlder: true };
+        continue;
+      }
+      if (versionOlder && !sharedNumbers.length) {
+        if (!best || c.score > best.score) best = { state: "outdated", reason: "context_has_older_version", unit: u, score: c.score, unitVersion: uversion, factVersion: fversion };
+        continue;
+      }
+      const assertion = sharedNumbers.length > 0 || (sharedKeys.length > 0 && [...fpairs.keys()].some((k) => upairs.get(k)?.size));
+      if (!assertion && c.score < 0.55) {
+        if (!best || c.score > best.score) best = { state: "evidence_insufficient", reason: "mention_without_value", unit: u, score: c.score };
+        continue;
+      }
+      if (cond && !textHasCondition(u.text, cond)) {
+        if (!best || c.score > best.score) best = { state: "condition_missing", reason: "condition_not_visible", unit: u, score: c.score, missing: [cond] };
+        continue;
+      }
+      if (evidenceWeak && !EVIDENCE.test(u.text)) {
+        if (!best || c.score > best.score) best = { state: "evidence_insufficient", reason: "fact_evidence_weak", unit: u, score: c.score };
+        continue;
+      }
+      if (detectHedge(u.text) && fact.evidenceLevel === "verified") {
+        if (!best || c.score > best.score) best = { state: "evidence_insufficient", reason: "context_hedged", unit: u, score: c.score };
+        continue;
+      }
+      const state = assertion ? "fully_known" : "partially_known";
+      if (!best || c.score > best.score) best = { state, reason: assertion ? "same_assertion_visible" : "partial_assertion_visible", unit: u, score: c.score, knownNumbers: sharedNumbers, knownKeys: sharedKeys };
+    }
+    if (!best) {
+      if (sawUnknownVisibility) return { state: "visibility_unknown", increment: 1, reason: "context_visibility_unknown", factId: fact.id, candidates: candidates.length };
+      if (sawSummary) return { state: "visibility_unknown", increment: 1, reason: "knowledge_only_in_compaction_summary", factId: fact.id, candidates: candidates.length };
+      if (candidates.length > 0) return { state: "partially_known", increment: 0.5, reason: "weak_mention_only", factId: fact.id, candidates: candidates.length };
+      return { state: "unknown", increment: 1, reason: "not_in_visible_context", factId: fact.id, candidates: 0 };
+    }
+    const increment = best.state === "fully_known" ? 0
+      : best.state === "partially_known" ? 0.35
+      : best.state === "condition_missing" ? 0.5
+      : best.state === "evidence_insufficient" ? 0.7
+      : best.state === "outdated" ? (best.factOlder ? 0 : 1)
+      : best.state === "conflicted" ? 1
+      : best.state === "visibility_unknown" ? 1 : 1;
+    return {
+      state: best.state, increment, reason: best.reason, factId: fact.id,
+      unitId: best.unit?.id ?? null, unitSeq: best.unit?.seq ?? null,
+      similarity: best.score ?? null, missing: best.missing ?? [],
+      knownNumbers: best.knownNumbers ?? [], knownKeys: best.knownKeys ?? [],
+      assertionType: best.unit?.assertionType ?? null, candidates: candidates.length,
+      visibleCandidates: sawVisible
+    };
+  }
+
+  annotate(fact, { need = null } = {}) {
+    const verdict = this.classify(fact, { need });
+    fact.contextStateByNeed = { ...(fact.contextStateByNeed ?? {}), [need?.id ?? "__global__"]: verdict };
+    return verdict;
+  }
+
+  summary() {
+    return {
+      units: this.units.length,
+      visible: this.units.filter((u) => u.visibility === "visible").length,
+      summaries: this.units.filter((u) => u.visibility === "summary").length,
+      unknown: this.units.filter((u) => u.visibility === "unknown").length,
+      embeddingAvailable: this.embeddingAvailable,
+      embeddingError: this.embeddingError
+    };
+  }
+}
+
+export async function analyzeContext({ messages = [], log = null, injectionSourceKind = "plugin:dsh-memory-reflex", embedder = null } = {}) {
+  const fromLog = log ? contextUnitsFromLog(log, { injectionSourceKind }) : [];
+  const fromMessages = contextUnitsFromMessages(messages, { sourceKind: "user" });
+  const ctx = new ContextKnowledge({ units: mergeContextUnits(fromLog, fromMessages), embedder });
+  await ctx.prepare();
+  return ctx;
+}

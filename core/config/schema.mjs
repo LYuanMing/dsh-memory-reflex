@@ -32,7 +32,34 @@ export const DEFAULT_CONFIG = Object.freeze({
     maxFactsPerTopic: 60,
     // Diagnostic ablation: false preserves arrival-order truncation (the
     // pre-D-055 behavior). Production keeps this true.
-    factRanking: true
+    factRanking: true,
+    // Fact-level index is opt-in. OpenViking remains the authority; the local
+    // registry/index is a derived cache that can be rebuilt from source URIs.
+    factIndex: {
+      enabled: false,
+      mode: "hybrid", // dense | bm25 | hybrid
+      statePath: "state/fact-index.json",
+      maxFacts: 4000,
+      pruneExpired: true,
+      verifyReadback: false,
+      embedding: {
+        provider: "ollama", // ollama | openai
+        baseUrl: "http://127.0.0.1:11434",
+        model: "bge-m3",
+        dimension: 1024,
+        timeoutMs: 4000,
+        batchSize: 16
+      }
+    }
+  },
+  context: {
+    awareness: {
+      enabled: false,
+      maxUnits: 64,
+      maxCandidates: 8,
+      useEmbeddings: false,
+      minSimilarity: 0.55
+    }
   },
   budgets: {
     maxTokensPerInjection: 600,
@@ -103,9 +130,18 @@ export const DEFAULT_CONFIG = Object.freeze({
     // Hard entity/scope/attribute grounding before any relevance or Tier-2 path.
     // Disable only for diagnostics; production must keep this on.
     grounding: true,
-    // Diagnostic only: the eight-step selector uses one seed per need. Raising
-    // it is an ablation knob for measuring minimality, not a production tuning.
+    // Legacy cap used only when group generation is disabled. The selector now
+    // enumerates bounded seed groups; seedCap=1 is kept for old configs and
+    // diagnostics, not as the production selection path.
     seedCap: 1,
+    groupGeneration: {
+      enabled: true,
+      maxSeeds: 4,
+      maxSeedFacts: 2,
+      maxGroups: 8
+    },
+    // Marginal knowledge gain is compared with V only when this is non-zero.
+    knowledgeWeight: 0,
     lambdaToken: 0.0002,
     remainingRequests: 10,
     valueEpsilon: 0,
@@ -251,6 +287,40 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isInteger(cfg.select.seedCap) || cfg.select.seedCap < 1 || cfg.select.seedCap > 8) {
     throw new ConfigError("select.seedCap must be an integer within [1, 8]", { value: cfg.select.seedCap });
+  }
+  if (typeof cfg.select.groupGeneration.enabled !== "boolean") {
+    throw new ConfigError("select.groupGeneration.enabled must be boolean", {});
+  }
+  for (const key of ["maxSeeds", "maxSeedFacts", "maxGroups"]) {
+    if (!Number.isInteger(cfg.select.groupGeneration[key]) || cfg.select.groupGeneration[key] < 1 || cfg.select.groupGeneration[key] > 32) {
+      throw new ConfigError(`select.groupGeneration.${key} must be an integer within [1, 32]`, { value: cfg.select.groupGeneration[key] });
+    }
+  }
+  if (!Number.isFinite(cfg.select.knowledgeWeight) || cfg.select.knowledgeWeight < 0 || cfg.select.knowledgeWeight > 1) {
+    throw new ConfigError("select.knowledgeWeight must be within [0, 1]", { value: cfg.select.knowledgeWeight });
+  }
+  if (!["dense", "bm25", "hybrid"].includes(cfg.retrieval.factIndex.mode)) {
+    throw new ConfigError("retrieval.factIndex.mode must be dense|bm25|hybrid", { value: cfg.retrieval.factIndex.mode });
+  }
+  if (!["ollama", "openai"].includes(cfg.retrieval.factIndex.embedding.provider)) {
+    throw new ConfigError("retrieval.factIndex.embedding.provider must be ollama|openai", {});
+  }
+  for (const [key, min, max] of [["dimension", 8, 4096], ["timeoutMs", 100, 60000], ["batchSize", 1, 128], ["maxFacts", 1, 20000]]) {
+    const value = key === "dimension" ? cfg.retrieval.factIndex.embedding.dimension
+      : key === "timeoutMs" ? cfg.retrieval.factIndex.embedding.timeoutMs
+      : key === "batchSize" ? cfg.retrieval.factIndex.embedding.batchSize
+      : cfg.retrieval.factIndex.maxFacts;
+    if (!Number.isInteger(value) || value < min || value > max) {
+      throw new ConfigError(`retrieval.factIndex.${key} must be an integer within [${min}, ${max}]`, { value });
+    }
+  }
+  if (typeof cfg.context.awareness.enabled !== "boolean") {
+    throw new ConfigError("context.awareness.enabled must be boolean", {});
+  }
+  for (const key of ["maxUnits", "maxCandidates"]) {
+    if (!Number.isInteger(cfg.context.awareness[key]) || cfg.context.awareness[key] < 1 || cfg.context.awareness[key] > 512) {
+      throw new ConfigError(`context.awareness.${key} must be an integer within [1, 512]`, { value: cfg.context.awareness[key] });
+    }
   }
   if (!Number.isInteger(cfg.need.failureDedupeSteps) || cfg.need.failureDedupeSteps < 0 || cfg.need.failureDedupeSteps > 100) {
     throw new ConfigError("need.failureDedupeSteps must be an integer within [0, 100]", { value: cfg.need.failureDedupeSteps });

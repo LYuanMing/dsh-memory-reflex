@@ -1,5 +1,6 @@
 import { splitTags, detectCondition, detectException, detectHedge, detectNegation, normalizeSpace } from "../util/text.mjs";
 import { factIdentity } from "./identity.mjs";
+import { classifyAssertion } from "./assertion.mjs";
 
 const FACT_LINE = /^\s*[-*]\s+(F\d{3,}|X[0-9a-f]{12})\s*[\[【]([^\]】]*)[\]】]\s*(.*)$/;
 
@@ -136,7 +137,7 @@ export function parseTopicsDocument(text, { uri, docRevision, scopeUri, extracti
     uri,
     title,
     degraded: facts.length === 0 && source.trim().length > 0,
-    facts: facts.map((f) => finalizeFact(f, { uri, docRevision, scopeUri, extractionVersion }))
+    facts: facts.map((f, index) => finalizeFact(f, { uri, docRevision, scopeUri, extractionVersion, sourceOrder: index }))
   };
 }
 
@@ -164,6 +165,8 @@ function finalizeFact(f, meta) {
     evidenceLevel: f.evidenceLevel,
     evidenceLevels: f.evidenceLevels,
     evidenceStatus: f.evidenceLevel,
+    assertionType: classifyAssertion(statement, { tags: f.tags }),
+    sourceOrder: meta.sourceOrder ?? null,
     conditions,
     exceptions,
     answersGap: inferGapKinds(statement, f.tags),

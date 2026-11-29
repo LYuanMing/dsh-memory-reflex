@@ -1,5 +1,6 @@
 import { bigramContainment } from "../util/text.mjs";
 import { assessGrounding, attributeTokens, containsEntity, isLimitationQuestion, primaryEntity, scopeCompatible } from "./grounding.mjs";
+import { assertionUsable } from "../facts/assertion.mjs";
 
 const RELATED = {
   condition: { types: ["parameter", "condition", "version"], confidence: 0.65 },
@@ -53,6 +54,7 @@ function semanticHardGate(need, fact) {
   const entity = primaryEntity(need);
   if (!entity) return { ok: false, reason: "no_focus_entity" };
   if (!scopeCompatible(need, fact)) return { ok: false, reason: "scope_mismatch" };
+  if (!assertionUsable(fact.assertionType ?? "assertion", need)) return { ok: false, reason: "non_assertion_fact" };
   if (!containsEntity(fact.statement ?? "", entity)) return { ok: false, reason: "entity_mismatch" };
   return { ok: true };
 }

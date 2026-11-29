@@ -4,6 +4,13 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 > 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖与三任务 pilot，三任务准确率仅 0.40，默认仍关闭。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：2026-11-29 第二次重启后的窗口从 `9572a2f` 的 `2026-11-29T06:08:45Z` 重新计时，当前 0 天；旧的混合版本窗口仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、human-review 0 条人工、coverage-quality 待复核）。填表步骤见 [人工复核交接](docs/review-handoff.md)。m13860 检索归因诊断（41 条正例：topic 18/41，23 条 topic miss，6 条精确选择 miss）确认主损失在 topic 级而非 Embedding/权重，见 [检索归因报告](docs/retrieval-attribution-report.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
+### m14558 事实级检索与上下文感知（实验）
+
+- **事实级混合检索**（`retrieval.factIndex.enabled=false` 默认关闭）：BM25 + BGE-M3 dense + RRF；`eval/build-fact-index.mjs` 在冻结 v2 上构建 782 fact 实验索引，`eval/run-fact-retrieval-eval.mjs` 对比 Topic-only / Dense / BM25 / Hybrid。Dense@5 把 fact recall 从 0.439 提到 0.7805、answerCorrect 0.45→0.80；BM25/Hybrid 的 1.00 是关键词泄漏，不能当生产能力。FactIndex 只是可丢弃派生缓存，OpenViking 仍是权威。
+- **上下文知识感知**（`context.awareness.enabled=false` 默认关闭）：从目标模型可见的 user/assistant/tool/官方 recall/Reflex 注入/compaction summary/replace 覆盖重建知识单元，输出 unknown / fully_known / partially_known / condition_missing / evidence_insufficient / conflicted / outdated / visibility_unknown。8 个合成控制 7/8；语义等价 S3 仍失败并保留。
+- **Memory Gain 多组选择**：有界 seed 组枚举 + 依赖闭包 + 已知知识过滤；默认 `knowledgeWeight=0`，不改变既有 V。已知依赖不再重复注入，packing 按 rank 而不是 V。
+- 报告：[RECALL_ALGORITHM_REPORT](docs/RECALL_ALGORITHM_REPORT.md)、[CONTEXT_AWARENESS_REPORT](docs/CONTEXT_AWARENESS_REPORT.md)、[MEMORY_GAIN_EVALUATION](docs/MEMORY_GAIN_EVALUATION.md)。
+
 ## 核心链路
 
 ```text
@@ -89,8 +96,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 242 pass + 4 live-only skipped
-OPENVIKING_LIVE=1 node --test test/   # 246 tests（含 live 4）
+node --test test/                 # 277 pass + 4 live-only skipped
+OPENVIKING_LIVE=1 node --test test/   # 281 tests（含 live 4）
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
 
@@ -106,6 +113,10 @@ EVAL_DATASET_DIR=eval/snapshot-v2 EVAL_RESULT_NAME=selection-v2-inferred \
 node eval/compare-arms.mjs            # A–F + 消融（oracle 候选池）
 node eval/build-trace-dataset.mjs     # 5 条真实 runtime trace pilot
 node eval/run-traces.mjs              # 与运行时观察比较（漂移，不是 accuracy）
+node eval/build-fact-index.mjs       # 构建隔离事实索引（BGE-M3，需 Ollama）
+node eval/run-fact-retrieval-eval.mjs # Topic/Dense/BM25/Hybrid 事实级对照
+node eval/context-states.mjs         # 上下文知识八态合成控制
+node eval/memory-gain-scenarios.mjs  # Memory Gain 多组场景
 
 # 真实检索端到端（需本机 OpenViking 0.5.3；候选池不回填 expected fact）
 EVAL_MAX_TOPICS=5 node eval/run-retrieval-eval.mjs

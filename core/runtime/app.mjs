@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
+import { resolve as resolvePath } from "node:path";
 import { normalizeConfig } from "../config/schema.mjs";
 import { BudgetController } from "../budget/controller.mjs";
 import { Redactor } from "../log/redact.mjs";
@@ -29,6 +31,9 @@ import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
 import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
 import { recoverSurfaceInjections } from "../state/recover.mjs";
+import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, mergeContextUnits } from "../context/awareness.mjs";
+import { BgeEmbeddingClient } from "../retrieval/embedding.mjs";
+import { makeFactIndexFromConfig } from "../retrieval/fact-index.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
 const GENERIC_ERROR_WORDS = new Set(["stderr", "stdout", "exception", "error", "errors", "failed", "failure", "cannot", "could", "open", "access", "denied", "timeout", "exit", "code", "command", "probe", "traceback", "warning"]);
@@ -123,6 +128,14 @@ export class MemoryReflexApp {
     this.recall = deps.recall ?? new RecallScheduler({ config: this.config, router: this.router, logger: (k, f) => this.loggers.decisions.write(k, f) });
     this.feedback = deps.feedbackRecorder ?? new FeedbackRecorder({ logger: (k, f) => this.loggers.feedback.write(k, f), maxAgeSteps: this.config.feedback.maxAgeSteps });
     this.persistence = deps.persistence ?? (this.config.persistence.enabled ? new SessionPersistence({ dir: this.config.persistence.dir, ttlSec: this.config.persistence.ttlSec, maxFacts: this.config.limits.maxFactsTracked }) : null);
+    // Context awareness is computed from the visible session surface, never from
+    // the injected ledger alone. Embeddings are optional and only guide
+    // candidate discovery; equality is still decided by lexical/value checks.
+    this.contextEmbedder = deps.contextEmbedder ?? (this.config.context.awareness.useEmbeddings
+      ? new BgeEmbeddingClient(this.config.retrieval.factIndex.embedding) : null);
+    this.factIndex = deps.factIndex ?? (this.config.retrieval.factIndex.enabled
+      ? makeFactIndexFromConfig(this.config, { embedder: deps.factIndexEmbedder ?? null }) : null);
+    this.factIndexPath = this.factIndex ? resolvePath(this.config.retrieval.factIndex.statePath) : null;
     this.graphs = new Map();
     this.shadowGraphs = new Map();
     this.disposed = new Set();
@@ -218,11 +231,37 @@ export class MemoryReflexApp {
       return null;
     }
   }
+  saveFactIndex() {
+    if (!this.factIndex || !this.factIndexPath) return null;
+    try { return this.factIndex.save(this.factIndexPath); }
+    catch (error) { this.loggers.failures.write("fact_index_save_failed", { path: this.factIndexPath, error: String(error?.message ?? error) }); return null; }
+  }
   graphFor(state, mode) {
     const map = mode === "shadow" ? this.shadowGraphs : this.graphs;
     let g = map.get(state.agentId);
     if (!g) { g = new FactGraph(); map.set(state.agentId, g); }
     return g;
+  }
+  async buildContextKnowledge(payload, open, view, state) {
+    const cfg = this.config.context.awareness;
+    const units = mergeContextUnits(
+      contextUnitsFromLog(payload.agent?.session?.log ?? []),
+      contextUnitsFromMessages(payload.messages ?? [])
+    );
+    const ctx = new ContextKnowledge({
+      units, embedder: cfg.useEmbeddings ? this.contextEmbedder : null,
+      maxUnits: cfg.maxUnits, candidateLimit: cfg.maxCandidates
+    });
+    if (ctx.embedder) {
+      await ctx.prepare();
+      const facts = [];
+      for (const need of open) facts.push(...this.candidatesFor(view, need.id, state.step));
+      await ctx.prepareFacts(facts);
+    }
+    this.loggers.decisions.write("context_awareness", {
+      sessionId: state.sessionId, ...ctx.summary()
+    });
+    return ctx;
   }
   view(state, mode) {
     if (mode !== "shadow") return {
@@ -318,8 +357,10 @@ export class MemoryReflexApp {
   }
   async recallFor({ state, view, need, mode, reason, sync = false }) {
     const startedAt = Date.now();
+    const { buildQuery } = await import("../need/query.mjs");
+    const query = buildQuery(need, { decisionFrame: state.decisionFrame });
     const result = await this.router.recall({
-      query: (await import("../need/query.mjs")).buildQuery(need, { decisionFrame: state.decisionFrame }),
+      query,
       sessionId: state.sessionId,
       needId: need.id,
       sync,
@@ -331,7 +372,25 @@ export class MemoryReflexApp {
       durationMs: Date.now() - startedAt
     });
     rememberTopicUris(state, result.items);
-    const facts = factsFromDocuments(result.documents, { need, decisionFrame: state.decisionFrame, config: this.config });
+    let facts = factsFromDocuments(result.documents, { need, decisionFrame: state.decisionFrame, config: this.config });
+    if (this.factIndex) {
+      try {
+        const changed = this.factIndex.upsert(facts);
+        const fi = this.config.retrieval.factIndex;
+        const wantVectors = fi.mode === "dense" || fi.mode === "hybrid";
+        if (wantVectors && this.factIndex.embedder) await this.factIndex.ensureVectors();
+        const indexed = await this.factIndex.search({ query, mode: fi.mode, limit: this.config.limits.maxCandidates });
+        this.loggers.decisions.write("fact_index_query", {
+          sessionId: state.sessionId, need: need.id, mode: fi.mode,
+          indexed: this.factIndex.size, changed: changed.changedIds?.length ?? 0,
+          returned: indexed.facts.length, counts: indexed.counts,
+          denseUnavailable: indexed.denseUnavailable, durationMs: indexed.durationMs
+        });
+        if (indexed.facts.length) facts = mergeRanked(facts, indexed.facts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
+      } catch (error) {
+        this.loggers.failures.write("fact_index_failed", { need: need.id, error: String(error?.message ?? error) });
+      }
+    }
     this.indexFacts(view, facts);
     const existing = view.candidates.get(need.id)?.facts ?? [];
     const merged = mergeRanked(existing, facts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
@@ -477,6 +536,14 @@ export class MemoryReflexApp {
           tokens: recovered.reduce((n, r) => n + r.tokens, 0),
           seqs: recovered.map((r) => r.seq)
         });
+      }
+    }
+    if (this.factIndex && this.factIndexPath && existsSync(this.factIndexPath)) {
+      try {
+        const loaded = this.factIndex.load(this.factIndexPath);
+        this.loggers.decisions.write("fact_index_loaded", { path: this.factIndexPath, ...loaded, stats: this.factIndex.stats() });
+      } catch (error) {
+        this.loggers.failures.write("fact_index_load_failed", { path: this.factIndexPath, error: String(error?.message ?? error) });
       }
     }
     this.probeContextWindow(agent);
@@ -627,13 +694,22 @@ export class MemoryReflexApp {
         if (f?.nativeId) injectedNativeIds.add(f.nativeId);
       }
     }
+    let contextKnowledge = null;
+    if (this.config.context.awareness.enabled) {
+      try {
+        contextKnowledge = await this.buildContextKnowledge(payload, open, view, state);
+      } catch (error) {
+        this.loggers.failures.write("context_awareness_failed", { error: String(error?.message ?? error) });
+      }
+    }
     const runtimeFacts = {
       platform: process.platform,
       scopeUri: this.config.scope.scopeUri,
       knownFactIds: injectedFactIds,
       knownNativeIds: injectedNativeIds,
       knownFactRevisions,
-      decisionFrame: state.decisionFrame ?? null
+      decisionFrame: state.decisionFrame ?? null,
+      contextKnowledge
     };
     const selection = select({
       needs: open,
@@ -643,7 +719,7 @@ export class MemoryReflexApp {
       config: this.config,
       logger: (k, f) => this.loggers.decisions.write(k, f)
     });
-    const alreadyInjectedNeeds = new Set(selection.abstained.filter((a) => a.reason === "already_injected").map((a) => a.need));
+    const alreadyInjectedNeeds = new Set(selection.abstained.filter((a) => a.reason === "already_injected" || a.reason === "fully_known_context").map((a) => a.need));
     for (const need of open) {
       if (need.status !== "open" || !alreadyInjectedNeeds.has(need.id)) continue;
       transitionNeed(need, "satisfied", { closedAtStep: payload.step, closedBy: "existing_context" });
@@ -677,7 +753,8 @@ export class MemoryReflexApp {
       decisionFrame: summarizeDecisionFrame(state.decisionFrame),
       needs: open.map((n) => ({ id: n.id, kind: n.kind, gap: n.gap.type, question: n.question, blocking: n.blocking, decisionId: n.decision?.id ?? null, focus: n.structure?.focus ?? null, requiredAttribute: n.structure?.requiredAttribute ?? null })),
       candidates: open.map((n) => ({ need: n.id, candidateIds: this.candidatesFor(view, n.id, state.step).map((f) => f.id) })),
-      decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, tokens: g.score.tokens, decisionUtility: g.score.components?.decisionUtility ?? null })),
+      decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, rank: g.score.rank ?? g.score.v, tokens: g.score.tokens, decisionUtility: g.score.components?.decisionUtility ?? null, knowledgeGain: g.score.knowledgeGain ?? null, contextStates: g.contextStates ?? [] })),
+      context: contextKnowledge ? contextKnowledge.summary() : null,
       abstained: selection.abstained, rejected: selection.rejected, attempt: attempt.reason
     });
     if (attempt.shadow) {
@@ -1002,6 +1079,7 @@ export class MemoryReflexApp {
     this.recall.cancelSession(id);
     const state = this.store.get(id);
     if (this.persistence && state) this.persistState(state, "before_dispose");
+    this.saveFactIndex();
     for (const txn of this.transactions.pending()) this.controller.onExpired(txn, this.store.get(id) ?? { sessionId: txn.sessionId });
     this.store.dispose(id);
     this.graphs.delete(id);
