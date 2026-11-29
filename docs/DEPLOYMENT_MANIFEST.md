@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `4ecc01b2ead4183e8cafb3fcf13023758a00d63a`（Fact API generation；其上文档提交见远端） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `08d380c01f4ddf7cf36c5c971042a64b776dbd74`（Reflex→Memory Ops 只读反馈；D-081） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树 | **无远程备份**；快照见 `_backup/joint-20261129T154215/memory_ops.zip` |
