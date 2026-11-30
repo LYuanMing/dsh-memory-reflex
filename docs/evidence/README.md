@@ -936,3 +936,11 @@
 - 臂结果：E_reflex 注入 14/100 任务、14 事实、task 级注入精确率 1.00、false 0、1,251 token；B/C/D false 53/53/59、token 16,104/46,206/3,328,805；F 去 gap 门后退化到 B 级。G_seed4 与 E 相同（groupGeneration 取代 legacy seedCap），H 与 E 相同（租金未绑定）。
 - 限制：v2 标签为机器/assistant 生成，不是人审或 Task Success；生产语料与检索顺序漂移，跨日期不可直接比较；fact token 是 statement 估算，不含注入块框架。
 - 证据：`eval/results/selection-v2-retrieval-top5-20261201.json`（136,860 B，SHA256 `DA7C9AE907D73AFF0D64160E8E04A30AC3A64E0C7BBA63015CE25F110C936735`）、`eval/results/arms-retrieval-top5-20261201.json`（1,106,315 B，SHA256 `699D758DB7C567128BEAC0C7B4E123C3550C4BE70AA4B6DB76CF654C9BD914C4`）；JOINT_EVALUATION_REPORT §7.7；evaluation-report §2.33。
+
+## 85. Shadow 窗口随真实时间推进（2026-12-01）
+
+- 同一代码版本窗口（since `2026-11-29T11:12:08Z`，codeVersion `4ecc01b`）截至 `2026-11-30T21:28:03Z`：**1.43/14 天**，6,652 次 shadow pre-step，27 个 session；排除切点前 3,955 条。
+- 40 条 admitted need：tool-result 18、user-message 22；recovery 17、knowledge 18、constraint 3、counterevidence 2；failure_cause 17、definition 15、parameter 3、condition 3、counterexample 2。
+- 6,652 次 pre-step 全部弃权、0 注入；候选可用 35/40=0.875、answered 0.875；异步召回 102 样本 p50/p95 181/753.2ms、max 3,122ms；租金 0。
+- 边界：0 注入不等于正确弃权；27 个 session 包含本 agent 自己的诊断会话；候选 OTR 高而注入 OTR 0，损失在必要性/知识缺口判定层。窗口仍远低于 14 天，不能解除门禁。
+- 证据：`eval/review/shadow-window.json`（1.43 天/6,652 决策/27 session）、`eval/review/shadow-metrics.desktop-latest.json` / `.md`；D-073/D-085。

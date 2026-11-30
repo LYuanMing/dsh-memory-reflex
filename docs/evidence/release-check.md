@@ -1,7 +1,7 @@
 # Release check
 
 - result: **BLOCKED**
-- generatedAt: 2026-11-30T21:26:19.788Z
+- generatedAt: 2026-11-30T21:30:34.275Z
 
 | check | result | detail |
 |---|---|---|
@@ -9,7 +9,7 @@
 | tests | pass | {"tests":441,"pass":441,"fail":0,"skipped":0} |
 | gates | pass | G01-G10 pass |
 | capabilities | pass | 19/19 full |
-| shadow-window | **block** | days=0.18 decisions=1082 (requires >=14 days) |
+| shadow-window | **block** | days=1.43 decisions=6652 (requires >=14 days) |
 | human-review | **block** | no labelSource=human_review score found (external_llm_review does not count) |
 | coverage-quality | **block** | status=pending-review labelSource=unknown samples=100 disagreements=0 disagreementsReviewed=0 samplesReviewed=0 rawSha256=missing (requires a human-reviewed coverage comparison that matches the current raw) |
 

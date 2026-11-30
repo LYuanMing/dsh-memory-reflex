@@ -822,7 +822,7 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap；50 任务实评 44 条降到 coverage 0.6364、gap 0.9773、p95 8,613ms，且 FN/FP 含“应设值 vs 观测/示例值”的标签歧义；`tier2.enabled=false` 不变，不能进同步路径。
 - Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
 - 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 回到 0）；DecisionFrame 把 R13 从 5 条降到 1 条但不改变本次注入数；Provisional 在本样本 0 命中，Tier2 未运行。不能以 1 次注入证明 Recall 改善。
-- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、独立 100 条 human-review（无 human_review 标签）与 coverage-quality（D-099 重建 raw 后 4 条变更样本待 delta 复核）阻塞；旧 LYM 39/40 复核只对应旧 raw，且 12 条 uncertain 不是质量证明；不得把 v2 的 1.00 写进上线放行结论。
+- 生产 active 仍被 release-check 的 shadow-window（1.43/14 天）、独立 100 条 human-review（无 human_review 标签）与 coverage-quality（D-099 重建 raw 后 4 条变更样本待 delta 复核）阻塞；旧 LYM 39/40 复核只对应旧 raw，且 12 条 uncertain 不是质量证明；不得把 v2 的 1.00 写进上线放行结论。
 - 工具触发正向召回（§2.21）：修复前因 focus 停在 `Write-Error`，知识库中的 COM15 失败原因被判 `gap_not_covered`；修复后 active 注入 F006，seq=25、157 estimated tokens、ledger 1，重复失败未二次注入。这证明 Recall→Selection→Injection 在工具结果刺激下可以走通，但知识来自 stub、LLM 是 mock、只有一条正例，不能当质量或生产能力证据。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。
 
@@ -927,3 +927,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - G_seed4 与 E 相同：`select.groupGeneration.enabled=true` 后 group 路径取代 legacy `seedCap`，旧 11-30 的 G 结果（29 facts / 2,225 token）只作历史。H_no_rent 与 E 相同，因为该数据集每任务一个 need、预算不紧，租金未绑定。
 - 限制：100 条为 v2 机器/assistant 标签，不是人审或 Task Success；OpenViking 生产语料与检索顺序会漂移，跨日期数字不可直接比较；fact token 是 statement 估算，不含注入块框架。
 - 证据：`eval/results/selection-v2-retrieval-top5-20261201.json`、`eval/results/arms-retrieval-top5-20261201.json`；JOINT_EVALUATION_REPORT §7.7。
+
+## 2.34 Shadow 窗口随真实时间推进（2026-12-01）
+
+- 同一代码版本窗口（since `2026-11-29T11:12:08Z`，codeVersion `4ecc01b`）截至 `2026-11-30T21:28:03Z`：**1.43/14 天**，6,652 次 shadow pre-step，27 个 session；排除切点前 3,955 条。窗口按实际首末事件计算，不是日历覆盖。
+- 40 条 admitted need：tool-result 18、user-message 22；按 kind recovery 17、knowledge 18、constraint 3、counterevidence 2；按 gap failure_cause 17、definition 15、parameter 3、condition 3、counterexample 2；长用户消息（>800 字）6/22。
+- 决策：6,652 次 pre-step 全部弃权，0 注入；弃权原因 no_candidates 18,901、gap_not_covered 6,895（按 need 累计）。候选可用 35/40=0.875、answered 35/40=0.875、never available 37（按窗口步骤口径）；异步召回 102 个样本 p50/p95 181/753.2 ms、max 3,122 ms；租金 0。
+- 解释边界：0 注入不等于“正确弃权”；它说明当前真实桌面负载下 K=0 门没有放行任何事实，也说明尚未观测到真实注入收益。27 个 session 包含本 agent 自己的诊断会话，不是纯用户工作负载；候选 OTR 高而注入 OTR 0，损失在必要性/知识缺口判定层，而不是召回层。
+- 与 2026-11-29 的 0.18 天/1,082 次相比，时间推进来自真实运行，不是补造日志；仍远低于 14 天，不能解除 shadow-window 门禁。
+- 证据：`eval/review/shadow-window.json`、`eval/review/shadow-metrics.desktop-latest.json` / `.md`；D-073/D-085。

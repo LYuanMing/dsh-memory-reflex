@@ -25,7 +25,7 @@
 | Fact API v2（KSC 1.0）真实接线 | 1943 快照 11,148 assertions / 367 topics，`corpus_completeness=partial`；客户端默认 v2，8 个 v2 路由真实 HTTP 全 200；真机 Shadow `session-302255ea…` 由 v2 断言 `asrt-3be237853d0e0d3e1808` 补回 Topic Top-1 之外的 `context-notes.md` 事实，173 tokens，conditional；**仍非 Task Success** | `KSC-V2-CLIENT-HTTP-1943-20261130.json`、`KSC-V2-REAL-DSH-20261130.json`；D-102/D-103/D-104 |
 | Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 85854C9D…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
-| Shadow | 2026-11-29 重启后第三窗口 0.18/14 天（截至 15:28Z，1,082 次 shadow pre-step，2 个 session，code 4ecc01b）；较早统计 4 条 tool-result need、0 注入、候选 OTR 4/4；Coverage 对照 341 次、inferred/strict 均弃权、0 分歧。11:08:53–11:12:08 热身期排除；旧窗口 0.14 天（9572a2f）与 0.21 天只作历史 | `shadow-window.json`、`shadow-metrics.desktop-20261129-postreboot.json`、`coverage-shadow-postreboot.json` |
+| Shadow | 2026-11-29 重启后第三窗口 1.43/14 天（截至 2026-11-30T21:28Z，6,652 次 shadow pre-step，27 个 session，code 4ecc01b）；40 条 admitted need（tool-result 18、user-message 22）、0 注入、候选 OTR 35/40=0.875、answered 0.875、异步召回 p50/p95 181/753ms、租金 0；Coverage 对照 341 次、inferred/strict 均弃权、0 分歧。11:08:53–11:12:08 热身期排除；旧窗口 0.14 天（9572a2f）与 0.21 天只作历史 | `shadow-window.json`、`shadow-metrics.desktop-latest.json`、`coverage-shadow-postreboot.json` |
 | 工具触发正向召回 | 修复 focus 后 active 注入 F006（seq=25、157 estimated tokens、ledger 1）；修复前 `Write-Error` 误当主体而弃权 | `G14-tool-triggered-positive.txt`；D-077 |
 | Reflex→Memory Ops 只读反馈 | 注入 seq=14 / 295 tokens 后先写 unknown，模型提到 native F024 后写 cited；审计 2 事件 / 0 无效 / review_queue 0，registry_mutation=false | `FEEDBACK-HANDOFF-20261129.txt`、G15 文件；D-081 |
 

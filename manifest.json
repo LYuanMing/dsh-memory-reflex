@@ -59,8 +59,8 @@
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "212f72da31b6ca5193b3ac9d5c99d35389c95e2bb4ba1fb0d725731b0c8c7dbf",
-      "bytes": 42245
+      "sha256": "1d293bc50570463e5e1c6d398b96a97d0664b638571893ab3e03dfd3c7fc8070",
+      "bytes": 42273
     },
     "implementation": {
       "path": "docs/implementation-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "de26c37bf98de73d8cf06f2590012695d487854041a49453daf0ac216bda3772",
-      "bytes": 105842
+      "sha256": "9801f7cb58d8d331effde7fa3af60a3ad2024417b4f605f1302dcc62b3c4e7a4",
+      "bytes": 107374
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "3f220696f16fd185af268eac36021976fa1ba326a0afcec2c47157bb212be6e8",
-      "bytes": 22476
+      "sha256": "626b9cf4fec035159430e30ecae4345c9189d27cd585e1540cc005f3f8eb2454",
+      "bytes": 22567
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "ec347bffad3c319678041c8c718495ce1051e6d1bf80eb79be0c2d811db28555",
-      "bytes": 130628
+      "sha256": "ca647e9dfcd21d7da0252fa08e13a25d46475166c27bdec06258fb4e89558e49",
+      "bytes": 131647
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1440,13 +1440,13 @@
         "module": "tools/shadow-window.mjs",
         "output": "eval/review/shadow-window.json",
         "tests": "test/unit/shadow-window.test.mjs",
-        "observationDays": 0.17,
-        "decisions": 1015,
-        "sessions": 2,
+        "observationDays": 1.43,
+        "decisions": 6652,
+        "sessions": 27,
         "firstAt": "2026-11-29T11:12:31.146Z",
-        "lastAt": "2026-11-29T15:11:55.643Z",
-        "note": "elapsed time from shadow_decision plus shadow-mode pre_step_decision rows; 0.17 of 14 days; third window after machine reboot, all decisions are agent workload",
-        "generatedAt": "2026-11-29T15:12:09.172Z",
+        "lastAt": "2026-11-30T21:27:56.108Z",
+        "note": "elapsed time from shadow_decision plus shadow-mode pre_step_decision rows; 1.43 of 14 days; third window after machine reboot; 40 admitted needs, 0 injections, candidate OTR 35/40, async latency p50/p95 181/753ms; includes the agent's own diagnostic sessions",
+        "generatedAt": "2026-11-30T21:28:06.721Z",
         "excludedBefore": 3955,
         "source": "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage",
         "codeVersion": "4ecc01b"
@@ -3956,6 +3956,26 @@
           "T3": "session-78fb048c-4ed1-4883-8cb6-31908d38cd76"
         },
         "note": "Post-fix single runs: T2 injected the current fact F66425e094a and answered 300; T3 abstained instead of injecting the DSH-owned fact F008. T3 remains an invalid question, not a correct answer. Not Task Success rate, not human review."
+      },
+      "shadowMetricsLatest": {
+        "status": "measured",
+        "json": "eval/review/shadow-metrics.desktop-latest.json",
+        "md": "eval/review/shadow-metrics.desktop-latest.md",
+        "observationDays": 1.43,
+        "decisions": 6652,
+        "sessions": 27,
+        "admitted": 40,
+        "toolTriggered": 18,
+        "injected": 0,
+        "candidateOTR": 0.875,
+        "answeredRate": 0.875,
+        "latencyMs": {
+          "samples": 102,
+          "p50": 181,
+          "p95": 753.2,
+          "max": 3122
+        },
+        "rent": 0
       }
     },
     "capabilities": [

@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-11-29T09:25:49.102Z",
+  "generatedAt": "2026-11-30T21:28:07.308Z",
   "auditDir": "D:/OpenVikingData/_work/reflex-shadow-window/audit",
   "schemaVersion": 1,
   "window": {
-    "firstAt": "2026-11-29T06:08:45.796Z",
-    "lastAt": "2026-11-29T09:25:46.011Z",
-    "days": 0.14,
-    "decisions": 1133,
-    "sessions": 6
+    "firstAt": "2026-11-29T11:12:31.032Z",
+    "lastAt": "2026-11-30T21:28:03.407Z",
+    "days": 1.43,
+    "decisions": 6652,
+    "sessions": 27
   },
   "needs": {
-    "admitted": 21,
+    "admitted": 40,
     "byStimulus": {
       "user-message": {
-        "admitted": 9,
+        "admitted": 22,
         "injected": 0,
         "onTime": 0
       },
       "tool-result": {
-        "admitted": 12,
+        "admitted": 18,
         "injected": 0,
         "onTime": 0
       },
@@ -34,55 +34,54 @@
       }
     },
     "byKind": {
-      "recovery": 10,
-      "constraint": 1,
-      "counterevidence": 3,
-      "knowledge": 7
+      "recovery": 17,
+      "knowledge": 18,
+      "constraint": 3,
+      "counterevidence": 2
     },
     "byGap": {
-      "failure_cause": 11,
-      "condition": 1,
-      "counterexample": 2,
+      "failure_cause": 17,
+      "definition": 15,
       "parameter": 3,
-      "definition": 3,
-      "step": 1
+      "condition": 3,
+      "counterexample": 2
     },
     "toolTriggered": {
-      "admitted": 12,
+      "admitted": 18,
       "injected": 0,
       "recallRate": 0,
-      "neverAvailable": 0
+      "neverAvailable": 1
     },
     "longMessage": {
-      "admitted": 3,
-      "userMessages": 9,
-      "share": 0.3333,
+      "admitted": 6,
+      "userMessages": 22,
+      "share": 0.2727,
       "questionChars": {
-        "p50": 62,
-        "p95": 78,
-        "n": 9
+        "p50": 39,
+        "p95": 81,
+        "n": 22
       }
     }
   },
   "decisions": {
-    "preSteps": 1133,
+    "preSteps": 6652,
     "injected": 0,
-    "abstained": 1133,
+    "abstained": 6652,
     "abstainReasons": {
-      "no_candidates": 3716,
-      "gap_not_covered": 366
+      "no_candidates": 18901,
+      "gap_not_covered": 6895
     }
   },
   "onTime": {
     "windowSteps": 2,
-    "admitted": 21,
+    "admitted": 40,
     "injected": 0,
-    "candidateAvailable": 20,
-    "candidateRate": 0.9524,
-    "neverAvailable": 12,
+    "candidateAvailable": 35,
+    "candidateRate": 0.875,
+    "neverAvailable": 37,
     "rate": 0,
-    "answered": 21,
-    "answeredRate": 1,
+    "answered": 35,
+    "answeredRate": 0.875,
     "byStimulus": {
       "user-message": {
         "rate": null,
@@ -103,19 +102,19 @@
     }
   },
   "latency": {
-    "samples": 54,
-    "p50": 207.5,
-    "p95": 494.1,
-    "max": 714,
+    "samples": 102,
+    "p50": 181,
+    "p95": 753.2,
+    "max": 3122,
     "sync": {
       "samples": 0,
       "p50": null,
       "p95": null
     },
     "async": {
-      "samples": 54,
-      "p50": 207.5,
-      "p95": 494.1
+      "samples": 102,
+      "p50": 181,
+      "p95": 753.2
     }
   },
   "rent": {
@@ -129,7 +128,12 @@
   },
   "phases": {
     "later_turn": {
-      "decisions": 1133,
+      "decisions": 6640,
+      "injected": 0,
+      "tokens": 0
+    },
+    "first_turn": {
+      "decisions": 12,
       "injected": 0,
       "tokens": 0
     }
