@@ -1002,7 +1002,7 @@ export class MemoryReflexApp {
       if (!selection.groups.length) selection.decision = "abstain";
       this.loggers.decisions.write("knowledge_revalidated", {
         sessionId: state.sessionId, turn: payload.turn, step: payload.step,
-        dropped: revalidated.dropped, remainingGroups: revalidated.groups.length
+        dropped: revalidated.dropped, annotated: revalidated.annotated, remainingGroups: revalidated.groups.length
       });
     }
     const alreadyInjectedNeeds = new Set(selection.abstained.filter((a) => a.reason === "already_injected" || a.reason === "fully_known_context").map((a) => a.need));

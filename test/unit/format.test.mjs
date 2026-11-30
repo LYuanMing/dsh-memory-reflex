@@ -44,3 +44,18 @@ test("recovery format does not point at an omitted statement", () => {
   assert.match(out.text, /需回读来源/);
   assert.doesNotMatch(out.text, /见 statement 与证据/);
 });
+
+test("a context conflict is annotated, not silently dropped", () => {
+  const config = makeConfig();
+  const out = formatInjection({
+    groups: [{
+      need: makeNeed(), facts: [makeFact()], contradictions: [],
+      contextConflicts: [{ factId: "F001", state: "conflicted", reason: "value_conflict", knownNumbers: ["4"], knownKeys: ["max_concurrent"] }]
+    }],
+    config,
+    messageId: "reflex-c"
+  });
+  assert.equal(out.ok, true);
+  assert.match(out.text, /当前上下文含同一属性的不同取值/);
+  assert.match(out.text, /F001:4:max_concurrent/);
+});

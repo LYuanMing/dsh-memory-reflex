@@ -157,10 +157,12 @@ export function validityGate({ facts = [], need, config, now = Date.now(), runti
 export function revalidateGroups({ groups = [], needsById = new Map(), config, now = Date.now(), runtimeFacts = null } = {}) {
   const kept = [];
   const dropped = [];
+  let annotated = 0;
   for (const group of groups) {
     const need = needsById.get(group.need?.id) ?? group.need;
     const facts = [];
     const validity = [];
+    const conflicts = [];
     for (const fact of group.facts ?? []) {
       const allowedScopes = Array.isArray(runtimeFacts?.allowedScopes) ? runtimeFacts.allowedScopes : null;
       if (allowedScopes && fact.scopeUri && !allowedScopes.includes(fact.scopeUri)) {
@@ -173,7 +175,21 @@ export function revalidateGroups({ groups = [], needsById = new Map(), config, n
         continue;
       }
       const context = runtimeFacts?.contextKnowledge?.classify?.(fact, { need }) ?? null;
-      if (context && ["fully_known", "conflicted", "outdated"].includes(context.state)) {
+      const conflictPolicy = config?.context?.awareness?.conflictPolicy ?? "annotate";
+      let contextConflict = null;
+      if (context && context.state === "conflicted") {
+        if (conflictPolicy === "drop") {
+          dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: "context_conflicted", contextReason: context.reason ?? null });
+          continue;
+        }
+        // v3.1 §10.6: a conflict is not an automatic veto. Keep the fact, mark
+        // the conflict and let the injection block tell the agent to verify.
+        contextConflict = {
+          factId: fact.id, state: context.state, reason: context.reason ?? null,
+          unitSeq: context.unitSeq ?? null, knownNumbers: context.knownNumbers ?? [], knownKeys: context.knownKeys ?? []
+        };
+      }
+      if (context && ["fully_known", "outdated"].includes(context.state)) {
         dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: "context_" + context.state, contextReason: context.reason ?? null });
         continue;
       }
@@ -184,9 +200,14 @@ export function revalidateGroups({ groups = [], needsById = new Map(), config, n
       }
       facts.push(fact);
       validity.push({ id: fact.id, ...assessment });
+      if (contextConflict) {
+        conflicts.push(contextConflict);
+        annotated += 1;
+        validity[validity.length - 1].marker = "上下文存在同一属性的不同取值，需核对后再采用";
+      }
     }
     if (!facts.length) continue;
-    kept.push({ ...group, facts, factsValidity: validity });
+    kept.push({ ...group, facts, factsValidity: validity, contextConflicts: conflicts });
   }
-  return { groups: kept, dropped, changed: dropped.length > 0 };
+  return { groups: kept, dropped, annotated, changed: dropped.length > 0 || annotated > 0 };
 }

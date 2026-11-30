@@ -847,3 +847,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 结论：v2 作为断言身份/版本/lifecycle/eligibility/risk/relations 与有效性门禁来源，不作为候选召回主路径；候选召回仍由 Topic 与 FactIndex hybrid 承担，v2 空结果 fail-open 到 Topic。
 - 证据：`eval/results/ksc-v2-retrieval-20261130.json`（59,044 B，`6faf9b48…`）、`eval/results/ksc-v2-query-variants-20261130.json`（52,526 B，`0b181faf…`）；脚本 `eval/run-ksc-retrieval-eval.mjs`、`eval/diagnose-ksc-query-variants.mjs`。
 - 限制：机器/assistant 标签；4/41 正例无可 resolve 断言；只代表该快照与这批查询。
+
+
+## 2.27 真实上下文冲突与标注注入（2026-11-30）
+
+- 隔离 active、mock LLM、官方 0.5.42 与 Reflex 同会话；两个 stub OpenViking 端口分别提供同一 topic 的旧值/新值，强制冲突：官方上下文 seq 13 为 `max_concurrent：4`，Reflex 候选为 `max_concurrent：2`。
+- 分类器正确返回 `conflicted/value_conflict`（unit seq 13，similarity 0.923）。第一版实现直接丢弃冲突组并弃权（`session-7e773715…`），Agent 保留旧值且得不到更正；这暴露了“冲突即否决”与 v3.1 §10.6 的偏差。
+- 当前默认 `context.awareness.conflictPolicy="annotate"`：`knowledge_revalidated {dropped:0,annotated:1}`，决策 inject，seq 28，213 tokens，ledger `txn-4096307c…`；注入块带“当前上下文含同一属性的不同取值…请核对来源与时间后再采用”。
+- 这是真实 DSH session surface（官方上下文 + Reflex 注入），但冲突由双 stub 强制、单案例、mock LLM；不证明冲突处理准确率，也不判断 2 与 4 谁更新。生产 Active/Tier2 未启用。
+- 证据：`docs/evidence/CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json`（2,324 B，`dbdadcff…`）；D-111；`docs/CONTEXT_AWARENESS_EVALUATION.md` §4.2。

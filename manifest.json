@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "1b6d86b8383dd786f98f7249214b3680e7216a53e938579e22e7a4a9d197f2cf",
-      "bytes": 189417
+      "sha256": "ee079d88b10f2d695da4168282c321909d04fd5370535444064c8fa98e4da6e0",
+      "bytes": 191464
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "aa726f068ca4a34f500b726edae73495980018980761a86846dc4e4d419a36a9",
-      "bytes": 91835
+      "sha256": "745ea81424f2eac37507ea27a5c932d59134c0b2aa1cd8da60ca7cf8f880b618",
+      "bytes": 93077
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -203,14 +203,14 @@
       "bytes": 2030
     },
     "testsFullStandard": {
-      "path": "docs/evidence/tests-full-20261130bs.txt",
-      "sha256": "9850b5a579f472fb663d4ce379db043f917e3a098258272191294384e3d221b3",
-      "bytes": 29670
+      "path": "docs/evidence/tests-full-20261130bw.txt",
+      "sha256": "95938fcc4f747bd024cc48ea59871fef9d240b4a69a89f4d99448fffee5eb91a",
+      "bytes": 31288
     },
     "testsFullLive": {
-      "path": "docs/evidence/tests-full-20261130bt.txt",
-      "sha256": "e2800c6278b868fd7fb044819c4805d26ea093bd3288e173bda4b848bf68ac2f",
-      "bytes": 29602
+      "path": "docs/evidence/tests-full-20261130bx.txt",
+      "sha256": "424ed0de7bd8de2531eb025ff76fe54256c64dd65d4a359350b1149806f304b1",
+      "bytes": 31201
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "800d9625384efa5fd7c8b52ffa2f90dc5b36847eb0367373ce0b3ef10b86a980",
-      "bytes": 115163
+      "sha256": "3a7d1cfd2efbf265f0cf5cdd7248924cbb5c27ed2efaec59f0e6188c1a352779",
+      "bytes": 116887
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -354,8 +354,8 @@
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
-      "sha256": "b1b3212b89f34a804756bfe00d3d4853ce1722b61e28a4718b9e07e6cccf0c2a",
-      "bytes": 5473
+      "sha256": "a338b7c6d1b3f96672b9d2b63f29e298ddc7e283562d99241e00158dbf9075b4",
+      "bytes": 6781
     },
     "realRuntimeRecallEvaluation": {
       "path": "docs/REAL_RUNTIME_RECALL_EVALUATION.md",
@@ -3541,6 +3541,47 @@
           "only fully_known path",
           "not an eight-state real-context evaluation"
         ]
+      },
+      "contextConflictRealActive": {
+        "status": "real-active-conflict-annotated",
+        "mode": "active-isolated",
+        "mockLlm": true,
+        "production": false,
+        "decision": "D-111",
+        "evidence": "docs/evidence/CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json",
+        "evidenceBytes": 2324,
+        "evidenceSha256": "dbdadcff359ca1e3af93e6bf6608f37f76a00bae60317b8b8b571745ac4bb1cb",
+        "session": "session-bbfb6725-58c7-422d-a373-d79d7e9da9c9",
+        "officialContext": {
+          "sourceKind": "plugin:openviking-memory",
+          "seq": 13,
+          "statement": "OpenViking 的 max_concurrent：4（默认值）"
+        },
+        "reflexCandidate": {
+          "id": "Facbd7afae7",
+          "statement": "OpenViking 的 max_concurrent：2（默认值）"
+        },
+        "classifier": {
+          "state": "conflicted",
+          "reason": "value_conflict"
+        },
+        "policy": "annotate",
+        "revalidated": {
+          "dropped": 0,
+          "annotated": 1
+        },
+        "injection": {
+          "seq": 28,
+          "tokens": 213,
+          "txnId": "txn-4096307c-7bb0-4f93-b7c6-e870684b2438"
+        },
+        "limitations": [
+          "two stub endpoints force the conflict",
+          "mock LLM",
+          "single case",
+          "not a production concurrency observation",
+          "does not establish conflict-handling accuracy"
+        ]
       }
     },
     "capabilities": [
@@ -3653,7 +3694,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-30T14:48:23.940Z"
+    "updatedAt": "2026-11-30T15:33:31.136Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -3685,6 +3726,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T14:48:23.940Z",
+  "updatedAt": "2026-11-30T15:33:31.136Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

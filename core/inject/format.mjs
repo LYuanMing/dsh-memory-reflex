@@ -45,6 +45,10 @@ export function formatInjection({ groups, config, messageId }) {
     if (g.contradictions?.length) {
       lines.push(`  注：组内存在相互矛盾的事实（${g.contradictions.map((c) => c.a + "↔" + c.b).join(", ")}），已并列保留。`);
     }
+    if (g.contextConflicts?.length) {
+      const detail = g.contextConflicts.map((c) => [c.factId, ...(c.knownNumbers ?? []), ...(c.knownKeys ?? [])].filter(Boolean).join(":")).join(", ");
+      lines.push(`  注：当前上下文含同一属性的不同取值（${detail}）；该事实与上下文冲突，请核对来源与时间后再采用。`);
+    }
     if (g.incomplete) {
       lines.push(`  注：证据不完整（缺少 ${(g.missingOptional ?? []).join(", ") || "supporting/optional"}）；结论可用但需自行复核。`);
     }

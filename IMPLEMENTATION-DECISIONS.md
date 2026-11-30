@@ -1657,3 +1657,25 @@
 **证据**：`docs/evidence/CONTEXT-AWARENESS-REAL-ACTIVE-20261130.json`（2,800 B）；脚本 `eval/context-awareness-real.mjs`；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.1。
 
 **限制**：单会话、单 prompt、mock LLM；只覆盖 fully_known 路径，未覆盖 semantic/partial/conflict/outdated/visibility_unknown。
+
+
+## D-111 真实上下文冲突：不自动否决，改为标注注入
+
+**依据**：m24791 要求 context awareness 处理冲突；v3.1 §10.6 “冲突不自动否决”。
+
+**问题**：隔离 active 会话 `session-7e773715-3f51-4111-bc45-86224930a31e` 中，官方插件把旧值 `max_concurrent：4` 放进上下文（seq 13），Reflex 候选为当前主题的新值 `max_concurrent：2`。分类器正确判为 `conflicted/value_conflict`，但 `revalidateGroups` 直接丢弃该组并弃权，导致 Agent 保留旧值且得不到更正。
+
+**修改**：
+
+1. `core/select/validity.mjs`：新增 `context.awareness.conflictPolicy`，默认 `annotate`。`conflicted` 默认保留事实，写 `contextConflicts` 与条件化 marker；`drop` 保留旧行为。`fully_known`/`outdated` 仍丢弃。
+2. `core/select/validity.mjs`：`revalidateGroups` 返回 `annotated`，`changed` 在仅标注时也为 true，确保 app 用重验后的组。
+3. `core/inject/format.mjs`：注入块输出“当前上下文含同一属性的不同取值…请核对来源与时间后再采用”。
+4. `core/runtime/app.mjs`：`knowledge_revalidated` 记录 `annotated`。
+
+**真机验证**（隔离 active、mock LLM、双 stub 端口强制冲突）：会话 `session-bbfb6725-58c7-422d-a373-d79d7e9da9c9`，官方上下文 seq 13 为旧值 4，Reflex 候选 `Facbd7afae7` 为新值 2；step2 `knowledge_revalidated {dropped:0,annotated:1}`，决策 inject，seq 28，213 tokens，ledger `txn-4096307c…`；注入块含冲突标注。
+
+**决定**：默认 annotate 而不是 drop；冲突不是失效，不能靠丢弃让上下文停留在旧值。没有版本/时间证据时不判断哪边正确，只标注并要求核对。
+
+**证据**：`docs/evidence/CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json`（2,324 B）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.2。
+
+**限制**：双 stub 强制冲突、mock LLM、单案例；官方插件与 Reflex 使用不同 stub 端口，不是生产 1934/1939 的真实并发；不证明冲突处理准确率。

@@ -188,3 +188,23 @@ test("pre-step revalidation drops context-known, revoked-scope and inapplicable 
   const reasons = result.dropped.map((d) => d.reason).sort();
   assert.deepEqual(reasons, ["context_fully_known", "platform_mismatch:win32", "scope_revoked"]);
 });
+
+test("a conflicted context fact is kept and annotated by default", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "max_concurrent 默认值是多少？" });
+  const fact = kscFact({ id: "F-conflict", statement: "max_concurrent：2" });
+  const runtimeFacts = {
+    contextKnowledge: {
+      classify: () => ({ state: "conflicted", reason: "value_conflict", unitSeq: 13, knownNumbers: ["4"], knownKeys: ["max_concurrent"] })
+    }
+  };
+  const result = revalidateGroups({ groups: [{ need, facts: [fact] }], needsById: new Map([[need.id, need]]), config, runtimeFacts });
+  assert.equal(result.groups.length, 1);
+  assert.deepEqual(result.groups[0].facts.map((f) => f.id), ["F-conflict"]);
+  assert.equal(result.groups[0].contextConflicts[0].reason, "value_conflict");
+  assert.match(result.groups[0].factsValidity[0].marker, /不同取值/);
+  const dropConfig = makeConfig({ context: { awareness: { conflictPolicy: "drop" } } });
+  const dropped = revalidateGroups({ groups: [{ need, facts: [fact] }], needsById: new Map([[need.id, need]]), config: dropConfig, runtimeFacts });
+  assert.equal(dropped.groups.length, 0);
+  assert.equal(dropped.dropped[0].reason, "context_conflicted");
+});

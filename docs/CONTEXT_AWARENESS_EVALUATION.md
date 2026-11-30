@@ -62,3 +62,16 @@ The v2 real-DSH shadow session (`session-302255ea…`) shows the same `known=1`/
 - The official-recall dedupe was verified in one real session with a stub backend; it is not a production-wide measurement.
 - `context.awareness.enabled` remains `false` by default. No production decision uses this classifier.
 - Shadow mode does not persist its decision, so a shadow "known" state cannot be treated as a real context for a later turn.
+
+
+## 4.2 Real active context conflict (2026-11-30)
+
+Session `session-bbfb6725-58c7-422d-a373-d79d7e9da9c9` ran in isolated active mode with the official 0.5.42 plugin and Reflex in the same session. Two stub OpenViking endpoints were used to create a controlled conflict: the official plugin read `max_concurrent：4` (seq 13) and Reflex read `max_concurrent：2` from the same topic URI. The classifier returned `conflicted` / `value_conflict` against unit seq 13.
+
+The first build dropped the group and abstained, which left the old value in context with no correction. The current build applies `context.awareness.conflictPolicy="annotate"` by default: `knowledge_revalidated {dropped:0, annotated:1}`, decision `inject`, seq 28, 213 tokens, ledger `txn-4096307c…`. The injected block carries:
+
+```text
+注：当前上下文含同一属性的不同取值（Facbd7afae7）；该事实与上下文冲突，请核对来源与时间后再采用。
+```
+
+This is a real DSH session surface (official context + Reflex injection) but a controlled stub conflict, not a production conflict. It demonstrates the conflict state, the annotate policy and the injection path; it does not establish conflict-handling accuracy. No version or time evidence was available, so the build does not claim that 2 supersedes 4.

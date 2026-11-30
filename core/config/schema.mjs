@@ -88,7 +88,8 @@ export const DEFAULT_CONFIG = Object.freeze({
       maxUnits: 64,
       maxCandidates: 8,
       useEmbeddings: false,
-      minSimilarity: 0.55
+      minSimilarity: 0.55,
+      conflictPolicy: "annotate"
     }
   },
   budgets: {
@@ -446,6 +447,9 @@ export function normalizeConfig(user = {}) {
   }
   if (typeof cfg.context.awareness.enabled !== "boolean") {
     throw new ConfigError("context.awareness.enabled must be boolean", {});
+  }
+  if (!["annotate", "drop"].includes(cfg.context.awareness.conflictPolicy)) {
+    throw new ConfigError("context.awareness.conflictPolicy must be annotate or drop", { value: cfg.context.awareness.conflictPolicy });
   }
   for (const key of ["maxUnits", "maxCandidates"]) {
     if (!Number.isInteger(cfg.context.awareness[key]) || cfg.context.awareness[key] < 1 || cfg.context.awareness[key] > 512) {

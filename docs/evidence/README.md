@@ -844,3 +844,14 @@
 - 联合冻结场景：`eval/joint-ksc-consumer.mjs` 消费 Memory Ops `memory_ops/tests/ksc_eval/dataset.json` 的 T14/T16/T18/T20/T22/T25/T30/T31/T33，**93/93 checks 通过**；`eval/results/joint-ksc-consumer-20261130.json`。Memory Ops `reference` 控制适配器同数据集 162/162（`_work/ksc-eval/results-joint/reference.result.json`），是控制基线不是生产 KSC。D-107。
 - 测试：标准 414 tests / 396 pass / 18 skipped（`docs/evidence/tests-full-20261130bu.txt`，30,732 B，SHA256 `08f391e85ac2ff1720d2b81d3265dfd82a6c289e4bc716a34150947b2069a66a`）；full live 414/414（`docs/evidence/tests-full-20261130bv.txt`，30,654 B，SHA256 `d866ddb60f50bc2b201d188eff0aefa06ae792c6bdcf32a2633925ed81125247`）。
 - 限制：v2 词项检索对中文配置问句仍返回 0；无生产 lifecycle/successor 正向样本；1943 是隔离服务；C 组为 mock LLM + Shadow；生产 factApi/Active/Tier2 未切换。
+
+
+## 78. 真实上下文冲突与标注注入（2026-11-30）
+
+- 用户 m24791 要求 context awareness 处理冲突；v3.1 §10.6 要求冲突不自动否决。
+- 隔离 active、mock LLM、官方 0.5.42 插件与 Reflex 同会话；两个 stub OpenViking 端口分别提供旧值/新值，强制同一 topic 上的冲突：官方上下文 seq 13 为 `max_concurrent：4`，Reflex 候选 `Facbd7afae7` 为 `max_concurrent：2`。
+- 第一次实现直接丢弃冲突组并弃权（`session-7e773715…`），Agent 保留旧值且得不到更正；改为默认 `context.awareness.conflictPolicy="annotate"`。
+- 当前实现真机 `session-bbfb6725-58c7-422d-a373-d79d7e9da9c9`：分类 `conflicted/value_conflict`（unit seq 13，similarity 0.923），`knowledge_revalidated {dropped:0,annotated:1,remainingGroups:1}`，决策 inject，seq 28，213 tokens，ledger `txn-4096307c…`；注入块含“当前上下文含同一属性的不同取值…请核对来源与时间后再采用”。
+- 证据：`docs/evidence/CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json`（2,324 B，SHA256 `dbdadcff359ca1e3af93e6bf6608f37f76a00bae60317b8b8b571745ac4bb1cb`）；D-111；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.2。
+- 测试：标准 416 tests / 398 pass / 18 skipped（`docs/evidence/tests-full-20261130bw.txt`，31,288 B，SHA256 `95938fcc4f747bd024cc48ea59871fef9d240b4a69a89f4d99448fffee5eb91a`）；full live 416/416（`docs/evidence/tests-full-20261130bx.txt`，31,201 B，SHA256 `424ed0de7bd8de2531eb025ff76fe54256c64dd65d4a359350b1149806f304b1`）。
+- 限制：双 stub 强制冲突、mock LLM、单案例；不是生产 1934/1939 的真实并发；不证明冲突处理准确率，也不判断 2 与 4 谁更新。
