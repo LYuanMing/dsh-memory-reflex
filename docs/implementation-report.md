@@ -1,7 +1,7 @@
 # Implementation Report
 
 > 基线：`dsh-memory-reflex-dev-doc-v3.1.md`（SHA256 `c49dbee7…ca2e`）。状态以代码、测试与真机日志为准。
-> 本报告记录 2026-11-29 检查点：核心链路可运行；19 项能力机制全部实现；m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重与 Tier2 隔离评估已落地；20 条复核为 external_llm_review（非人审，D-027），100 条复核包与 59 行真实工作负载标注模板待人工填写；发布检查仍单独 block shadow-window、human-review 与 coverage-quality（D-028）。
+> 本报告记录 2026-11-29 检查点：核心链路可运行；19 项能力机制全部实现；m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重与 Tier2 隔离评估已落地；20 条复核为 external_llm_review（非人审，D-027），100 条复核包与 59 行真实工作负载标注模板待人工填写；发布检查仍 block shadow-window 与 human-review；coverage-quality 已由 LYM 39/40 复核通过，但 12 条 uncertain（D-097）。
 
 ## 模块状态
 
@@ -44,7 +44,7 @@
 | 多项目 Scope | **已实现（可选，默认 single）** | `core/security/scope-policy.mjs`、`core/retrieval/router.mjs`、`core/runtime/app.mjs`、`core/select/grounding.mjs` | 白名单 + 任务依据词 + 每 need cap；逐 scope 检索与 `effective_scopes` 审计；未知项目不扩全库；6 单测 + 1 集成 + 真机 2 scope 探针（176/62 facts，越界 0） |
 | Fact API 双路召回 | **已实现（隔离环境验证，生产关闭）** | `core/retrieval/fact-api.mjs`、`core/runtime/app.mjs`、`core/runtime/recall.mjs` | 只读 Fact API 可选增强；scope/freshness/identity 复核后与 Topic 候选一起 `mergeRanked`；失败只降级；401/403 不绕过；真机 Shadow 补回 `F54971e3e0d`；D-069 |
 | 服务生命周期 | **已核验（部分持久化）** | `D:/OpenVikingData/service_manager/ov-services.ps1` | 3 服务健康/依赖顺序/端口身份/事件；stop 路径新增 PID 复用防护；任务未安装、supervisor 未运行；见 `SERVICE_LIFECYCLE_REPORT.md` |
-| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
+| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 2 项 block（shadow-window / human-review），不代替人工裁决 |
 | 联合栈状态检查 | **已实现（只读，真机通过）** | `tools/stack-status.mjs` | 校验 publisher 的 CURRENT/PUBLICATION 与逐文件 SHA256、Fact API pointer/counts/validated/read_only、proxy health/upstream、OpenViking health、worker state/backlog/staleness；generation mismatch 默认 warning，`--require-generation-match` 才失败；`test/unit/stack-status.test.mjs` 6/6；真机 publisher 10,144/367、proxy 仍 9,409/332 的“未切换”warning；D-084 |
 
 ## 核心链路
@@ -88,7 +88,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 3. **A–F 的 B/C 是字面近似**：不是官方 0.5.42 插件整套 native baseline；D 臂无真实预算隔离；所有臂都不执行宿主任务，不是 Task Success。
 3a. **真实检索候选池上的 A–F 仍是离线选择对照**：B/C 是字面 top1/top3，不是官方 0.5.42 插件真机；E/F/G/H 不执行宿主任务；100 条标签仍为机器/assistant 标签，不是人审或 Task Success。结果只用于臂间相对比较，不能据此放行 Active。
 3b. **v2 的 1.00 是 oracle 候选池分数**：真实 `find` 在 5-topic 下只把 41 个正例中的 17 个期望事实带回候选池（retrieval recall 0.4146，端到端 expected-fact 0.70）；grounding 修复后四个档位 precision 均为 1.00，top14 的 expected-fact 0.88 但候选 824、tokens 4,453，传输成本高，不能直接作为默认。
-4. **Shadow 仍不满足发布门槛**：有隔离 shadow 会话与冻结轨迹回放，但无 ≥2 周观察、无工具触发回忆的统计；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window、human-review 与 coverage-quality 判为 block。
+4. **Shadow 仍不满足发布门槛**：有隔离 shadow 会话与冻结轨迹回放，但无 ≥2 周观察、无工具触发回忆的统计；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window 与独立 100 条 human-review 判为 block；coverage-quality 已通过（D-097）。
 5. **U2 已闭合为负结果，U6/U8 仍 partial**：pre-step 只接受 UserMessage[]，developer 通道不可用；会话多 frame zstd 可解但完整重放未做；崩溃时点事务重放未做。
 6. **覆盖标签的语义质量仍不足**：外部模型复核仅 1/10 注入事实明确必要、7/10 不必要、2/10 不确定；grounding 修复后该子集 20/20 与机器期望一致，但 40 条 curated 是 assistant 构造，v2 的 1.00 不能当语义金标准；active 放行前必须补 human_review 覆盖标签或 Tier2 质量证据。
 7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
@@ -97,7 +97,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 10. **回放不是时间正确的历史验证**：它用当前记忆库回答历史问题，只能标为 current-memory counterfactual；topic mtime 晚于会话结束不能证明每条事实都产生于会话之后。
 11. **Recall 核心复核不是质量金标准**：F064 可重建但必要性未标注；5 个 R13 是错误 Need；五层召回 topic 0.439、Selection 0.293，主损失在 topic 召回，排序只把到达 top64 的 4 次注入提升到 20 次，不证明语义质量（§2.12/D-058）。
 12. **机制消融只证明机制存在，不证明收益**：24 会话中排序把 F064 带回 top64，但只有 1 次注入、52 tokens；frame 只改变 Need 构成；Provisional 0 命中；Tier2 未运行。不得用这张表声称 Recall 改善或 Task Success（§2.13/D-059）。
-13. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（待 human_review；samples=100 / samplesReviewed=0）三项；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
+13. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）与 human-review（无 human_review 标签）两项；coverage-quality 已由 LYM 39/40 复核通过（27 yes / 12 uncertain / 0 no），但 12 条 uncertain 不是质量证明（D-097）；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
 
 ## 构建与运行
 

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-29T15:37:45.722Z",
-  "answers": "review/coverage-answers.template.json",
+  "generatedAt": "2026-11-30T03:40:55.139Z",
+  "answers": "review/coverage-answers.human.json",
   "gate": {
-    "schemaVersion": 1,
-    "status": "pending-review",
-    "labelSource": null,
-    "reviewer": null,
-    "reviewedAt": null,
+    "schemaVersion": 2,
+    "status": "reviewed",
+    "labelSource": "human_review",
+    "reviewer": "LYM",
+    "reviewedAt": "2026-11-30T03:40:55.137Z",
     "samples": 100,
-    "samplesReviewed": 0,
+    "samplesReviewed": 39,
     "invalidSamples": 0,
     "disagreements": 0,
     "disagreementsReviewed": 0,
@@ -24,17 +24,19 @@
       "onlyInferred": 0,
       "onlyStrict": 0
     },
-    "notes": "Coverage comparison not yet certified: 0 valid samples reviewed, 0 invalid; requires human_review with >=30 reviewed samples."
+    "notes": "Human-reviewed coverage comparison; 39 samples reviewed (0 disagreements)."
   },
   "summary": {
     "rows": 40,
-    "samplesReviewed": 0,
+    "samplesReviewed": 39,
     "invalidSamples": 0,
     "disagreementsReviewed": 0,
-    "decisionYes": 0,
+    "decisionYes": 27,
     "decisionNo": 0,
-    "human": false,
-    "coverage": false,
-    "criteriaMet": false
+    "retrievalMissYes": 0,
+    "selectionMissYes": 0,
+    "human": true,
+    "coverage": true,
+    "criteriaMet": true
   }
 }

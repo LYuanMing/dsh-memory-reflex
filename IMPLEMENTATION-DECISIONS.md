@@ -1414,3 +1414,21 @@
 **证据**：`eval/results/tier2-real-20261130-20.json`（21,217 B，SHA256 `0a98eadc…81362`）、`eval/results/tier2-real-20261130-50.json`（46,733 B，SHA256 `7cb91468…12fd5`）、`docs/evidence/tier2-real-qwen35-20261130.log`（SHA256 `53c7a908…52d26`）、`docs/evidence/tier2-real-qwen35-20261130-50.log`（SHA256 `7aed2bad…ff0f`）。
 
 **限制**：单一本地模型、单一 prompt/schema；44 条实评不是人审 gold；20 条是 50 条的子集，不能当独立复现；延迟受本机 GPU/模型加载影响；Tier2 仍未参与真实选择与注入。
+
+
+## D-097：Coverage 人工复核结果与外部模型复核分离（2026-11-30）
+
+**来源（用户 m21848）**：用户提供 `C:/Users/LYM/Downloads/answers.coverage.json`，文件自报 `labelSource=human_review`、`reviewer=LYM`、40 行、`reviewedAt=2026-11-30T03:37:07Z`；同时贴了一份 GPT 的 40 题复核，该 GPT 文本明确要求标为 `external_llm_review`。两套判断不合并：用户文件按其自报标签计分，GPT 文本单独归档、不进入门禁。
+
+**计分**：把用户文件原样复制为 `eval/review/coverage-answers.human.json`，执行 `node eval/score-coverage-review.mjs eval/review/coverage-answers.human.json`。结果：`status=reviewed`、`samples=100`、`samplesReviewed=39`、`invalidSamples=0`、`disagreements=0`；`decisionAppropriate` yes 27 / uncertain 12 / no 0；`retrievalMiss` yes 0；`selectionMiss` yes 0。40 条中 V2-P030 缺 `factCorrect`（注入题必填），未计入完整样本；其余 39 条完整。
+
+**门禁变化**：`eval/review/coverage-comparison.json` 由 pending-review 变为 reviewed，因此 `coverage-quality` 门禁按现行规则通过（0 分歧且 samplesReviewed=39>=30）。但**这不是质量证明**：39/40 完整、其中 12 条决策判断为 uncertain、1 条未完成；门禁只检查 labelSource/完整性与分歧覆盖，不检查置信度分布。GPT 复核在 P029/P036 等题上与 LYM 的判断相反，保留冲突，不做平均，也不把 GPT 的判断改写进用户文件。
+
+**外部复核（不进入门禁）**：GPT 文本按 `external_llm_review` 记录在 `docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`。其要点：P035/P047 选中事实缺少 `embedding` 属性归属（候选中有更明确事实）；P036 选中 `timeout=900` 旧值而存在 300 的更新证据；P030/P031 单条事实混入多个配置项，P048 注入 277 tokens 源码签名，原子事实粒度不足；P029/P042 疑似 Topic top5 检索遗漏；P059 需确认当前任务是否已包含相关决策知识。上述是 backlog，不是本轮已修复项，也不能作为 Hybrid Fact Retrieval 的验收证据。
+
+**裁决**：
+1. `coverage-quality` 可记为 reviewed；生产 Active 仍被 `shadow-window`（不足 14 天）与独立 100 条 `human-review`（0 条）阻塞。
+2. 不为过门禁改 `minRelevance`/`scoreThreshold`；外部复核发现按实体属性绑定、时效/lifecycle、原子事实粒度、检索层、已知知识抑制分别跟进。
+3. 如果 LYM 确认该文件主要是依据 GPT 建议填写、而非本人逐条判断，应把 `labelSource` 改回 `external_llm_review` 并重跑计分，`coverage-quality` 回到 pending-review。
+
+**证据**：`eval/review/coverage-answers.human.json`（19,308 B，SHA256 `31dbcdc7…e27c558`）、`eval/review/coverage-comparison.json`（SHA256 `058fee7c…37260a`）、`eval/results/coverage-review-score.json`（SHA256 `2a7972d8…5ea8e4`）、`docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`。

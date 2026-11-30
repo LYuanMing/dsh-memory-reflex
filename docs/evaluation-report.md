@@ -608,6 +608,26 @@ Coverage 对照的 341 次比较全部是 same-need/same-candidates 的并行选
 
 证据：`eval/results/tier2-real-20261130-20.json`（SHA256 `0a98eadc…81362`）、`eval/results/tier2-real-20261130-50.json`（SHA256 `7cb91468…12fd5`）、`docs/evidence/tier2-real-qwen35-20261130.log`（SHA256 `53c7a908…52d26`）、`docs/evidence/tier2-real-qwen35-20261130-50.log`（SHA256 `7aed2bad…ff0f`）；D-096。
 
+## 2.24 Coverage 人工复核与外部模型复核分离（2026-11-30）
+
+用户提供了两份材料：① `C:/Users/LYM/Downloads/answers.coverage.json`，文件自报 `labelSource=human_review`、`reviewer=LYM`、40 行；② 一份 GPT 的 40 题复核，明确要求标为 `external_llm_review`。两者不合并：用户文件按 `human_review` 计分，GPT 文本单独归档，不进入门禁。
+
+**人工复核计分**：`node eval/score-coverage-review.mjs eval/review/coverage-answers.human.json` → `status=reviewed`，`samplesReviewed=39/40`（V2-P030 缺 `factCorrect`），`invalidSamples=0`，`disagreements=0`；`decisionAppropriate` yes 27 / uncertain 12 / no 0；`retrievalMiss=yes` 0；`selectionMiss=yes` 0。`coverage-quality` 因此从 pending-review 变为 reviewed（0 分歧且 39>=30）。
+
+**但不能把它当质量证明**：39/40 完整、12 条判断为 uncertain、1 条未完成；门禁只检查 labelSource、完整性与分歧覆盖，不检查置信度分布。GPT 复核与 LYM 在 P029/P036 等题上判断相反，保留冲突，不做平均。生产 Active 仍被 `shadow-window`（不足 14 天）与独立 100 条 `human-review`（0 条）阻塞。
+
+**外部模型复核（不进入门禁）**：GPT 文本归档在 `docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`，核心发现：
+1. P035/P047 选中 Fcf1685def1，但该事实缺少 `embedding` 属性归属；候选中有更明确的 Faf71fab7a3 / F3feeeb9ea8。
+2. P036 注入 `timeout=900` 旧值，而后续证据记录 300；时效/lifecycle/supersedes 处理不足。
+3. P030/P031 单条事实混入多个配置项，P048 注入 277 tokens 源码签名；原子事实粒度与最小注入仍不足。
+4. P029/P042 疑似 Topic top5 检索遗漏；GPT 未取得完整 raw 池，无法区分检索遗漏与选择遗漏。
+5. P059 需确认当前任务是否已经掌握相关决策知识。
+6. 本次复核仍是 `route=find, maxTopics=5`，不能验证事实级混合检索。
+
+这些是 backlog，不是本轮已修复项；没有为过门禁调整 `minRelevance`/`scoreThreshold`，也没有把 `external_llm_review` 计为人工。
+
+**证据**：`eval/review/coverage-answers.human.json`（19,308 B，SHA256 `31dbcdc7…e27c558`）、`eval/review/coverage-comparison.json`（SHA256 `058fee7c…37260a`）、`eval/results/coverage-review-score.json`（SHA256 `2a7972d8…5ea8e4`）、`docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`；D-097。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。
@@ -781,6 +801,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap；50 任务实评 44 条降到 coverage 0.6364、gap 0.9773、p95 8,613ms，且 FN/FP 含“应设值 vs 观测/示例值”的标签歧义；`tier2.enabled=false` 不变，不能进同步路径。
 - Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
 - 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 回到 0）；DecisionFrame 把 R13 从 5 条降到 1 条但不改变本次注入数；Provisional 在本样本 0 命中，Tier2 未运行。不能以 1 次注入证明 Recall 改善。
-- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天，截至 15:28Z）、human-review（无 human_review 标签）与 coverage-quality（pending-review，samples=100/samplesReviewed=0）阻塞；不得把 v2 的 1.00 写进上线放行结论。
+- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天，截至 15:28Z）与独立 100 条 human-review（无 human_review 标签）阻塞；coverage-quality 已由 LYM 39/40 复核变为 reviewed（27 yes / 12 uncertain / 0 no），但 12 条 uncertain 说明它不是质量证明；不得把 v2 的 1.00 写进上线放行结论。
 - 工具触发正向召回（§2.21）：修复前因 focus 停在 `Write-Error`，知识库中的 COM15 失败原因被判 `gap_not_covered`；修复后 active 注入 F006，seq=25、157 estimated tokens、ledger 1，重复失败未二次注入。这证明 Recall→Selection→Injection 在工具结果刺激下可以走通，但知识来自 stub、LLM 是 mock、只有一条正例，不能当质量或生产能力证据。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

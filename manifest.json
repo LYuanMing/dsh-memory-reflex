@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "0d283febb537e8338700eed0302501a1db7f12f407888a7d2bd2b0312f9659ab",
-      "bytes": 164989
+      "sha256": "fa005a5fa6c0501b24dd3fa51e82870f269af902a02fd58ddaaac6b0771477d9",
+      "bytes": 167972
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "eedab7ee4310b8b4398ef7d62bfb08abd0651b47d5ed7b51365444ee98fc54c9",
-      "bytes": 37951
+      "sha256": "693a012fba8f98a6e9f292b6d0f29b6cbd9176c5cb13a0a8f6bbe77f3ce271bc",
+      "bytes": 38260
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "b82ebd2cec8989255c54c9c95cc9d21ae2dc9e3452b75eb8e7058a2f49a909c1",
-      "bytes": 20645
+      "sha256": "d2083e80e847570336f0b094ed8543c5bafaf0b445c10367ca8a7eb66e7237a7",
+      "bytes": 20769
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "1da4a57f3c74b1911b11630780d0aa77be138e558ced140f2e57241597f2fe2a",
-      "bytes": 82395
+      "sha256": "c7cb586038d0604e2bd809aa69ad3dcf6905c0bca086ca73b96dea23f764e37d",
+      "bytes": 84939
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "36227e93093aae36e15c7bad5fd899e8199ecb3d24ef89e33139c2c3731e6280",
-      "bytes": 14033
+      "sha256": "e562884e7dcc5f316b01efd2b13bce1a3436958d68d8feaa81d649a78696fef3",
+      "bytes": 14094
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "f76f5edaaed2ac1e9e7e55c4dc96427779aacc4613a0cbc71c5ec6150f93bc10",
-      "bytes": 10376
+      "sha256": "53ab5fc9f5395745cbc2d4946a675580cc22e97218ecc6966d25824501717403",
+      "bytes": 10444
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -214,13 +214,18 @@
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
-      "sha256": "1b963738b6b8f44d4691677bb4f573cc7c0e88e746f3d5d19998c7dbb5aa9014",
-      "bytes": 4985
+      "sha256": "befbb250ac9b4df743ea48fa2cba557c10d76adb7256b9db3c27ad08aecbafd2",
+      "bytes": 5327
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "7f3556f8b4d09b23b5204eb5ab51da6032faa0b536994d114d12f2ac6071fce4",
-      "bytes": 96211
+      "sha256": "69b6d92f158a9e7f5c3c65b3b165388f1440ede40edd0ab92f4680f4d381750b",
+      "bytes": 98171
+    },
+    "coverageExternalReview": {
+      "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
+      "sha256": "8b13ad4d710fa663fc2578e1b60f718b25b36069ae3a20051e6d269fd6696d61",
+      "bytes": 3482
     }
   },
   "acceptance": {
@@ -1116,10 +1121,9 @@
         "tests": "test/unit/release.test.mjs",
         "blocked": [
           "shadow-window",
-          "human-review",
-          "coverage-quality"
+          "human-review"
         ],
-        "note": "expected block: shadow window <14 days, no human_review labels, coverage quality still pending-review; coverageMode stays inferred"
+        "note": "expected block: shadow window <14 days and the separate 100-task human review has no human_review labels; coverage-quality is reviewed by LYM (39/40, 12 uncertain) but is not a quality proof. coverageMode remains inferred."
       },
       "humanReview": {
         "status": "blocked",
@@ -1141,20 +1145,38 @@
         "note": "D-027: the 20 rows were judged by an external model, not by a human; they answered only the v1 three dimensions and cannot be rescored under schema v2. Release gate requires labelSource=human_review."
       },
       "coverageQuality": {
-        "status": "blocked",
+        "status": "reviewed",
         "file": "eval/review/coverage-comparison.json",
-        "status_": "pending-review",
-        "labelSource": null,
+        "status_": "reviewed",
+        "labelSource": "human_review",
+        "reviewer": "LYM",
         "samples": 100,
+        "samplesReviewed": 39,
+        "invalidSamples": 0,
+        "disagreements": 0,
         "disagreementsReviewed": 0,
         "modes": [
           "inferred",
           "strict",
           "tier2"
         ],
-        "note": "D-028/D-031/D-093: the gate checks verified coverage quality; with 0 disagreements it needs samplesReviewed>=30; tooling and 40-sample form are ready, but the file is still pending-review (0 human reviews).",
-        "disagreements": 0,
-        "samplesReviewed": 0
+        "decisionYes": 27,
+        "decisionNo": 0,
+        "decisionUncertain": 12,
+        "retrievalMissYes": 0,
+        "selectionMissYes": 0,
+        "reviewedAt": "2026-11-30T03:40:55.137Z",
+        "answers": "eval/review/coverage-answers.human.json",
+        "answersSha256": "31dbcdc7374ed11dbf90ad77107e5be48cbdf8bca2e8c93bb83ec82f8e27c558",
+        "gateSha256": "058fee7c144984e19cd68c2221533db0df2ab4adb9492de2235ed973bd37260a",
+        "score": "eval/results/coverage-review-score.json",
+        "scoreSha256": "2a7972d8928b26212c6a302778a95f8552506a90e2fe764d0ff94e9b6f5ea8e4",
+        "externalReview": {
+          "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
+          "labelSource": "external_llm_review",
+          "excludedFromGate": true
+        },
+        "note": "LYM human_review: 39/40 complete (V2-P030 missing factCorrect), 27 yes / 12 uncertain / 0 no, 0 retrieval/selection misses; completeness gate passes, but 12 uncertain means this is not a quality proof. GPT external_llm_review is archived separately and excluded."
       },
       "shadowMetrics": {
         "status": "measured-one-session",
@@ -1330,7 +1352,7 @@
         }
       },
       "coverageComparison": {
-        "status": "pending-review",
+        "status": "reviewed",
         "script": "eval/compare-coverage.mjs",
         "raw": "eval/results/coverage-comparison-raw.json",
         "gateInput": "eval/review/coverage-comparison.json",
@@ -1346,7 +1368,7 @@
         "strictInject": 15,
         "disagreements": 0,
         "tier2": "unavailable: not participating; no model endpoint, not fabricated",
-        "note": "2026-11-30 snapshot after m20994/D-094 and D-095/m21308: the page opens on 8 priority cases, each with an 8-candidate preview (selected fact pinned), and can switch to all 40. Full decision-time pools stay in raw JSON. 0 disagreements still is not equivalence; the gate requires human review (>=30 samples when disagreements=0).",
+        "note": "2026-11-30 LYM human review: 39/40 complete, 27 yes / 12 uncertain / 0 no, 0 disagreements. GPT external_llm_review is separate and not counted; see D-097.",
         "shadow": {
           "module": "core/select/compare-coverage.mjs",
           "tool": "tools/coverage-shadow.mjs",
@@ -1413,6 +1435,17 @@
           "candidatePreview": 8,
           "fullPoolInForm": false,
           "attention": "default 8-case focus view; switch to all 40 for the gate"
+        },
+        "labelSource": "human_review",
+        "reviewer": "LYM",
+        "samplesReviewed": 39,
+        "disagreementsReviewed": 0,
+        "reviewedAt": "2026-11-30T03:40:55.137Z",
+        "gateSha256": "058fee7c144984e19cd68c2221533db0df2ab4adb9492de2235ed973bd37260a",
+        "externalReview": {
+          "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
+          "labelSource": "external_llm_review",
+          "excludedFromGate": true
         }
       },
       "syncBudget": {
@@ -2696,7 +2729,7 @@
       },
       "reviewCoverage": {
         "schemaVersion": 2,
-        "status": "pending-review",
+        "status": "reviewed",
         "decision": "D-094",
         "script": "eval/build-coverage-review.mjs",
         "formModule": "eval/coverage-review-form.mjs",
@@ -2767,14 +2800,14 @@
           "sample": 831952,
           "form": 592105,
           "template": 18263,
-          "gate": 587
+          "gate": 548
         },
         "hashes": {
           "raw": "a2184bb6fd4b409f61e5fc47d78d514db82d55cc7c3c69ecc691f761de07b332",
           "sample": "97a9c0378f6be87b1106e6e0e7c181b7182df3a97e64cc7dac6465e2b3ed6821",
           "form": "9f3de7e26548e54cbe7e0f22d72753bead9f3346ef3c10700d550c779e415dc5",
           "template": "eaf4df19c3cfe5bfb9e4d3b46a86156190c8fc8d236e4083c3dedac9380248bd",
-          "gate": "b1bc1caa03fa5e978915c9bf0961b2a197825e73edc712048d905955f18a3bed"
+          "gate": "058fee7c144984e19cd68c2221533db0df2ab4adb9492de2235ed973bd37260a"
         },
         "tests": "test/unit/coverage-review.test.mjs",
         "testsCount": "7/7",
@@ -2796,7 +2829,14 @@
         },
         "note": "Form repair from m20994, then D-095/m21308: the page opens on an 8-case focus view, each card shows an 8-candidate preview with the selected fact pinned first, and the reviewer can switch to all 40 cases (the gate needs >=30). The full decision-time pool remains in raw JSON. Machine expectations are not embedded; only human_review with a non-model reviewer can pass. This is not Task Success and not a production active release.",
         "candidatePreview": 8,
-        "fullPoolInForm": false
+        "fullPoolInForm": false,
+        "answers": {
+          "path": "eval/review/coverage-answers.human.json",
+          "bytes": 19308,
+          "sha256": "31dbcdc7374ed11dbf90ad77107e5be48cbdf8bca2e8c93bb83ec82f8e27c558",
+          "labelSource": "human_review",
+          "reviewer": "LYM"
+        }
       }
     },
     "capabilities": [
@@ -2941,6 +2981,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T02:27:47.463Z",
+  "updatedAt": "2026-11-30T03:51:22.793Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -68,10 +68,10 @@
 `node tools/release-check.mjs` 当前：
 
 ```json
-{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}
+{"ok":false,"blocked":["shadow-window","human-review"]}
 ```
 
-文档哈希/测试/G01–G10/19 能力通过；三项外部证据未满足。**不得以本 manifest 作为生产发布批准**。
+文档哈希/测试/G01–G10/19 能力通过；两项外部证据未满足（coverage-quality 已由 LYM 39/40 复核通过，但 12 条 uncertain，见 D-097）。**不得以本 manifest 作为生产发布批准**。
 
 ## 6. 证据索引
 

@@ -724,3 +724,18 @@
   - `docs/evidence/tier2-real-qwen35-20261130.log`：538 B，SHA256 53c7a9082e5afd5e26bae957eb70c1e80e04ffa3b6e4a3d2dd08e7fe91e52d26。
   - `docs/evidence/tier2-real-qwen35-20261130-50.log`：549 B，SHA256 7aed2bad9c7704f64f5de1eadb0ea398141dd180900ea461a435601f50e8ff0f。
 - 边界：单一本地模型与 prompt/schema；44 条实评不是人审 gold；20 条是 50 条的子集，不是独立复现；延迟受本机 GPU/加载影响；Tier2 仍未参与真实选择与注入。D-096。
+
+
+## 69. Coverage 人工复核结果与外部模型复核分离（2026-11-30）
+
+- 用户提供 `C:/Users/LYM/Downloads/answers.coverage.json`（自报 `human_review`、reviewer LYM、40 行），原样复制为 `eval/review/coverage-answers.human.json` 后用 `eval/score-coverage-review.mjs` 计分。
+- 计分：`status=reviewed`、`samplesReviewed=39/40`、`invalidSamples=0`、`disagreements=0`；`decisionAppropriate` yes 27 / uncertain 12 / no 0；retrievalMiss yes 0、selectionMiss yes 0。V2-P030 缺 `factCorrect`，未计入完整样本。
+- 门禁：`eval/review/coverage-comparison.json` 变为 reviewed，`coverage-quality` 按现行规则通过（0 分歧、39>=30）。但 12 条 uncertain、1 条未完成；这是完整性门禁，不是质量证明。`release-check` 现在只 blocked `shadow-window` 与独立 100 条 `human-review`。
+- 外部 GPT 复核：用户同时贴了一份 GPT 40 题复核，明确标为 `external_llm_review`；已归档到 `docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`，不进入门禁。其要点：P035/P047 实体/属性绑定不足、P036 旧 timeout=900 vs 300、P030/P031/P048 原子事实粒度过粗、P029/P042 疑似 Topic top5 检索遗漏、P059 已知知识增量存疑；仍是 route=find/maxTopics=5，不能验证事实级混合检索。
+- 两份判断在 P029/P036 等题上冲突，保留冲突，不平均；没有为过门禁改阈值。
+- 产物（SHA256）：
+  - `eval/review/coverage-answers.human.json`：19,308 B，31dbcdc7374ed11dbf90ad77107e5be48cbdf8bca2e8c93bb83ec82f8e27c558。
+  - `eval/review/coverage-comparison.json`：548 B，058fee7c144984e19cd68c2221533db0df2ab4adb9492de2235ed973bd37260a。
+  - `eval/results/coverage-review-score.json`：989 B，2a7972d8928b26212c6a302778a95f8552506a90e2fe764d0ff94e9b6f5ea8e4。
+  - `docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`：3,482 B，8b13ad4d710fa663fc2578e1b60f718b25b36069ae3a20051e6d269fd6696d61。
+- D-097。
