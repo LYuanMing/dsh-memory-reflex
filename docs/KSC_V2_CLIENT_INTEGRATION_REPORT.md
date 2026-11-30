@@ -58,6 +58,8 @@ Observed sequence:
 
 The selected v2 assertion's source is `context-notes.md`, which was absent from Topic Top-1. This is why the case is evidence for the Fact API path rather than a Topic duplicate.
 
+An additional isolated active pair (`KSC-V2-REAL-ACTIVE-DELIVERY-20261130.json`) confirmed persisted delivery in a two-step turn: `session-1a660dbc-4c2c-4871-91c7-e83c9ebde038`, v2 returned 2, recall ready in 628 ms, injection seq 25, 173 tokens, ledger `txn-65138b4d…`. The paired one-step turn (`session-bb405cfe-5185-404b-8aa8-173640fbb966`) received no injection because the model ended the turn after step 1; async candidates only reach a following pre-step. This is a delivery-window limitation, not a v2 client failure.
+
 ### D. Joint frozen KSC scenarios (consumer side)
 
 Memory Ops' frozen synthetic dataset (`memory_ops/tests/ksc_eval/dataset.json`, 33 scenarios T01-T33) is the joint contract fixture. `eval/joint-ksc-consumer.mjs` consumes the consumption-side scenarios **T14, T16, T18, T20, T22, T25, T30, T31, T33** through `assertionToFact` and `assessKnowledgeValidity`; it does not call a live service and does not treat the dataset as production data.

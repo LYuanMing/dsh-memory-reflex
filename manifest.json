@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "08fb8b88c526347baf6353d6458c0cf1c7cbf44bb060d3b797967a0c74265ce1",
-      "bytes": 186711
+      "sha256": "9fde8b1d52e4919c934c1bb23528a43f674d8869ff8573db7ce614a59bdc8a7a",
+      "bytes": 188125
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "4a9a776b90bf2f24845a0999bf5548240d18343f238e4a196802531afb31c8de",
-      "bytes": 114309
+      "sha256": "97fdf79f936f31bc096c22dddc1c56db3912ce443389aa586f04980d273be364",
+      "bytes": 114719
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -344,8 +344,8 @@
     },
     "kscV2ClientIntegration": {
       "path": "docs/KSC_V2_CLIENT_INTEGRATION_REPORT.md",
-      "sha256": "23b51e4e742bfb3eae0f2d665f5329aad4b5e90d17226065081bed29b02d03d9",
-      "bytes": 9318
+      "sha256": "f6b816d52acd9a25838b728dfd3d5ae992829c6ab7eb44a762ec9e372f19a28c",
+      "bytes": 9848
     },
     "preStepRevalidation": {
       "path": "docs/PRE_STEP_REVALIDATION_REPORT.md",
@@ -359,8 +359,8 @@
     },
     "realRuntimeRecallEvaluation": {
       "path": "docs/REAL_RUNTIME_RECALL_EVALUATION.md",
-      "sha256": "64f7ba6a1d5147bc530a26e3232b65a3dda673f792dbd1f7284d92ee0e6087e2",
-      "bytes": 5922
+      "sha256": "0cf41e41c77606e91ea1f8b5cd07b9540361455eb2bedd4757a2e74d4d98e69e",
+      "bytes": 7495
     },
     "backendClientAttribution": {
       "path": "docs/BACKEND_CLIENT_ATTRIBUTION_MATRIX.md",
@@ -3471,6 +3471,40 @@
           "isolated active",
           "no Task Success or production injection"
         ]
+      },
+      "isolatedActiveDelivery": {
+        "status": "delivered-in-two-step-turn; lost-in-one-step-turn",
+        "mode": "active-isolated",
+        "mockLlm": true,
+        "production": false,
+        "decision": "D-109",
+        "evidence": "docs/evidence/KSC-V2-REAL-ACTIVE-DELIVERY-20261130.json",
+        "evidenceBytes": 6646,
+        "evidenceSha256": "6a76082148871a03c32297a1a9b1c10b4681ee65f3deace734d7d8f60f99c467",
+        "twoStep": {
+          "session": "session-1a660dbc-4c2c-4871-91c7-e83c9ebde038",
+          "steps": 2,
+          "factApiReturned": 2,
+          "recallFacts": 10,
+          "recallDurationMs": 628,
+          "selected": "asrt-3be237853d0e0d3e1808",
+          "seq": 25,
+          "tokens": 173,
+          "ledgerTxn": "txn-65138b4d-a922-4d27-9b2f-fb6b353d5138"
+        },
+        "oneStep": {
+          "session": "session-bb405cfe-5185-404b-8aa8-173640fbb966",
+          "steps": 1,
+          "injected": 0,
+          "reason": "model ended the turn after step 1; async candidate only reaches a following pre-step"
+        },
+        "limitations": [
+          "mock LLM",
+          "isolated active",
+          "one prompt",
+          "173 tokens estimated not provider-billed",
+          "no Task Success"
+        ]
       }
     },
     "capabilities": [
@@ -3583,7 +3617,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-30T14:30:34.852Z"
+    "updatedAt": "2026-11-30T14:38:00.186Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -3615,6 +3649,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T14:30:34.852Z",
+  "updatedAt": "2026-11-30T14:38:00.186Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

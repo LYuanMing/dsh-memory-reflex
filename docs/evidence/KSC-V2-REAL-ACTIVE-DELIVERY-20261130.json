@@ -1,0 +1,239 @@
+{
+  "schema": "ksc-v2-real-active-delivery-v1",
+  "generatedAt": "2026-11-30T14:36:06.729Z",
+  "purpose": "Isolated active DSH: verify v2 assertion selection, persisted injection and on-time delivery across a model step.",
+  "production": false,
+  "mockLlm": true,
+  "runs": [
+    {
+      "name": "one-step-turn",
+      "sessionId": "session-bb405cfe-5185-404b-8aa8-173640fbb966",
+      "steps": [
+        {
+          "turn": 1,
+          "step": 1,
+          "decision": "abstain",
+          "needs": 1,
+          "candidates": 0,
+          "abstained": [
+            {
+              "need": "need-70020522-faa9-4ecd-9cff-f40704dfdb9f",
+              "reason": "no_candidates"
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "need": {
+        "ts": "2026-11-30T14:33:38.244Z",
+        "kind": "need_admitted",
+        "id": "need-70020522-faa9-4ecd-9cff-f40704dfdb9f",
+        "needKind": "knowledge",
+        "gap": "parameter",
+        "blocking": false,
+        "ruleId": "R1",
+        "stimulus": "user-message",
+        "tool": null,
+        "questionChars": 23,
+        "decisionId": "df-cd566e4ca675",
+        "focus": "max_concurrent",
+        "requiredAttribute": "parameter",
+        "stimulusChars": 23,
+        "longMessage": false,
+        "step": 1,
+        "turn": 1
+      },
+      "factApi": null,
+      "recall": null,
+      "rankingTop": [],
+      "ledger": [],
+      "turnStopping": {
+        "ts": "2026-11-30T14:33:38.483Z",
+        "kind": "turn_stopping",
+        "sessionId": "session-bb405cfe-5185-404b-8aa8-173640fbb966",
+        "turn": 1,
+        "needs": 1,
+        "candidates": 0,
+        "tokenUsageKind": "estimated",
+        "providerInputTokens": 100,
+        "providerOutputTokens": 10,
+        "providerTotalTokens": 110,
+        "providerRequests": 1,
+        "injectedTokens": 0,
+        "feedbackFinalized": 0
+      }
+    },
+    {
+      "name": "two-step-turn",
+      "sessionId": "session-1a660dbc-4c2c-4871-91c7-e83c9ebde038",
+      "steps": [
+        {
+          "turn": 1,
+          "step": 1,
+          "decision": "abstain",
+          "needs": 1,
+          "candidates": 0,
+          "abstained": [
+            {
+              "need": "need-761cf832-daac-44d0-b064-52e781a1183b",
+              "reason": "no_candidates"
+            }
+          ],
+          "groups": []
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "decision": "inject",
+          "needs": 1,
+          "candidates": 10,
+          "abstained": [],
+          "groups": [
+            {
+              "need": "need-761cf832-daac-44d0-b064-52e781a1183b",
+              "facts": [
+                null
+              ],
+              "tokens": 44
+            }
+          ]
+        }
+      ],
+      "need": {
+        "ts": "2026-11-30T14:34:57.837Z",
+        "kind": "need_admitted",
+        "id": "need-761cf832-daac-44d0-b064-52e781a1183b",
+        "needKind": "knowledge",
+        "gap": "parameter",
+        "blocking": false,
+        "ruleId": "R1",
+        "stimulus": "user-message",
+        "tool": null,
+        "questionChars": 23,
+        "decisionId": "df-0da3a550f359",
+        "focus": "max_concurrent",
+        "requiredAttribute": "parameter",
+        "stimulusChars": 23,
+        "longMessage": false,
+        "step": 1,
+        "turn": 1
+      },
+      "factApi": {
+        "ts": "2026-11-30T14:34:58.467Z",
+        "kind": "fact_api_query",
+        "sessionId": "session-1a660dbc-4c2c-4871-91c7-e83c9ebde038",
+        "need": "need-761cf832-daac-44d0-b064-52e781a1183b",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "returned": 2,
+        "refused": [],
+        "total": 2,
+        "truncated": true,
+        "apiVersion": "fact-api-v2",
+        "relationRevision": 1,
+        "corpusCompleteness": "partial",
+        "generation": "gen-b80ea15824c5a742e64ac8b6"
+      },
+      "recall": {
+        "ts": "2026-11-30T14:34:58.482Z",
+        "kind": "recall_ready",
+        "task": "task-9fb89a01-e0f8-424f-ab96-22ce8632a89a",
+        "need": "need-761cf832-daac-44d0-b064-52e781a1183b",
+        "route": "B",
+        "facts": 10,
+        "extraFacts": 2,
+        "errors": 0,
+        "mode": "active",
+        "durationMs": 628
+      },
+      "rankingTop": [
+        {
+          "id": "asrt-3be237853d0e0d3e1808",
+          "score": 0.698737,
+          "components": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 0,
+            "relatedGap": 0,
+            "grounded": 1,
+            "lexical": 0.632,
+            "decision": 0.5,
+            "evidence": 0.4,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.64,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "F7adcfe84a3",
+          "score": 0.232061,
+          "components": {
+            "entity": 0,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.053,
+            "decision": 0.042,
+            "evidence": 0.8,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "F6fb81b1a53",
+          "score": 0.227061,
+          "components": {
+            "entity": 0,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.053,
+            "decision": 0.042,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        }
+      ],
+      "ledger": [
+        {
+          "kind": "injection_committed",
+          "txnId": "txn-65138b4d-a922-4d27-9b2f-fb6b353d5138",
+          "messageId": "reflex-47d23c9d-0729-4903-9880-7a0d1082e7b1",
+          "seq": 25,
+          "tokens": 173,
+          "facts": [
+            "asrt-3be237853d0e0d3e1808"
+          ]
+        }
+      ],
+      "turnStopping": {
+        "ts": "2026-11-30T14:34:58.940Z",
+        "kind": "turn_stopping",
+        "sessionId": "session-1a660dbc-4c2c-4871-91c7-e83c9ebde038",
+        "turn": 1,
+        "needs": 1,
+        "candidates": 1,
+        "tokenUsageKind": "usage",
+        "providerInputTokens": 112100,
+        "providerOutputTokens": 20,
+        "providerTotalTokens": 112120,
+        "providerRequests": 2,
+        "injectedTokens": 173,
+        "feedbackFinalized": 0
+      }
+    }
+  ]
+}

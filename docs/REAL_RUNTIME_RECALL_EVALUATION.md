@@ -4,7 +4,7 @@
 **Date**: 2026-11-30
 **Runtime**: DSH 0.2.2-rc.3, headless, Node 26.13, OpenViking 0.5.3, isolated Fact API v2 1943, mock LLM 18082
 **Mode**: shadow plus one isolated active probe; production Active/Tier2 off
-**Evidence**: `docs/evidence/KSC-V2-REAL-DSH-20261130.json`, `docs/evidence/KSC-V2-REAL-DSH-decisions-20261130.jsonl`, `docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json`, `docs/evidence/KSC-V2-REAL-TOOL-TRIGGER-20261130.json`
+**Evidence**: `docs/evidence/KSC-V2-REAL-DSH-20261130.json`, `docs/evidence/KSC-V2-REAL-DSH-decisions-20261130.jsonl`, `docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json`, `docs/evidence/KSC-V2-REAL-TOOL-TRIGGER-20261130.json`, `docs/evidence/KSC-V2-REAL-ACTIVE-DELIVERY-20261130.json`
 
 ## 1. The v2 real-DSH case
 
@@ -46,6 +46,22 @@ Two isolated active sessions used the same failing `pwsh` command (`Write-Error 
 This is a **negative** result for delivery, not for the trigger: the tool result did autonomously admit a need and start recall, but the selected Topic set did not contain a fact that covered `failure_cause`, and the v2 lexical query returned 0. The corpus does contain a directly relevant assertion (`asrt-9e6ddf341878fc040574`: "port held -> Access is denied"), so the loss is in retrieval/query, not absence of knowledge. The top-14 run doubled candidates without changing the outcome, so the default `maxTopics=5` was not tuned to force an injection.
 
 **Limit**: one synthetic failure string, mock LLM, isolated active; no Task Success and no production injection. The result must not be counted as evidence that tool-triggered recall improves decisions.
+
+
+## 2.2 Isolated active delivery (2026-11-30)
+
+Two isolated active sessions used the same prompt (`max_concurrent 的默认值是多少？`), `maxTopics=1`, Fact API v2 1943, scope `viking://user/admin/memories/topics/openviking/`, and a text/tool mock. The difference was whether the mock produced a second model step.
+
+| Run | Session | Steps | v2 returned | Recall | Decision | Injection |
+|---|---|---:|---:|---|---|---|
+| one-step turn | `session-bb405cfe-5185-404b-8aa8-173640fbb966` | 1 | n/a (turn ended) | async scheduled, no next pre-step | step 1 abstain `no_candidates` | 0 |
+| two-step turn | `session-1a660dbc-4c2c-4871-91c7-e83c9ebde038` | 2 | 2 | 10 candidates, 628 ms, 0 errors | step 2 inject `asrt-3be237853d0e0d3e1808` | 1, seq 25, 173 tokens, ledger `txn-65138b4d…` |
+
+The two-step run is a real active delivery: the v2 assertion was selected at step 2, the message was appended (seq 25), and the injection ledger recorded 173 estimated tokens. The recall was ready at step 1 (628 ms), before the step-2 pre-step, so it is an on-time recall for the following model call.
+
+The one-step run exposes a real limitation: a non-blocking need recalled asynchronously is only delivered if another model step occurs. When the model ends the turn after step 1, the async candidate is not injected. This is not a crash or a stale injection; it is a delivery-window loss.
+
+**Limit**: mock LLM, isolated active, one prompt. The 173 tokens are estimated, not provider-billed. No Task Success is claimed.
 
 ## 3. What "autonomous" means here
 

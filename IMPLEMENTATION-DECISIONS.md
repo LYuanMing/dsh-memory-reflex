@@ -1616,3 +1616,23 @@
 **证据**：`docs/evidence/KSC-V2-REAL-TOOL-TRIGGER-20261130.json`（6,207 B）；`docs/REAL_RUNTIME_RECALL_EVALUATION.md` §2.1。
 
 **限制**：合成失败字符串、mock LLM、隔离 active；未测真实模型与生产注入。
+
+
+## D-109 隔离 active 的真实 v2 注入与单步回合丢失
+
+**依据**：m24791 的 C 组要求；D-105/D-106。
+
+**实测**：同 prompt、同配置（maxTopics=1、Fact API v2 1943、scope openviking）的两个隔离 active 会话：
+
+1. 两步回合 `session-1a660dbc-4c2c-4871-91c7-e83c9ebde038`：step1 need（knowledge/parameter，focus max_concurrent）；异步 628 ms 返回 10 候选（v2 2 条）；step2 选中 `asrt-3be237853d0e0d3e1808`，真实 append seq=25，ledger `txn-65138b4d…`，173 estimated tokens，turn_stopping injectedTokens=173。
+2. 单步回合 `session-bb405cfe-5185-404b-8aa8-173640fbb966`：step1 后 mock 结束回合，无 step2；异步 recall 已调度但未注入，injectedTokens=0。
+
+**决定**：
+
+1. 记录两步回合为当前构建的隔离 active 交付证据；不把它写成生产 active 或 Task Success。
+2. 记录单步回合为真实限制：非阻塞 need 的异步候选只在后续 pre-step 被消费；模型在 step1 结束回合时该候选丢失，不进入注入账本。
+3. 不为此改同步/异步策略或调阈值；若要改善单步回合，属于调度/交付窗口实验，需独立验证。
+
+**证据**：`docs/evidence/KSC-V2-REAL-ACTIVE-DELIVERY-20261130.json`（6,646 B）；`docs/REAL_RUNTIME_RECALL_EVALUATION.md` §2.2。
+
+**限制**：mock LLM、隔离 active、单 prompt；173 tokens 是估算，不是 provider 计费。
