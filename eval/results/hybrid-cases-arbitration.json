@@ -1,0 +1,2007 @@
+{
+  "schemaVersion": 1,
+  "kind": "hybrid-case-arbitration-v1",
+  "generatedAt": "2026-11-30T07:21:10.762Z",
+  "snapshot": {
+    "path": "D:/OpenVikingData/dsh-memory-reflex/eval/frozen/hybrid-cases-20261130.json",
+    "sha256": "4ffe916bfbaaed44b9d3f56489862f1fa66a53bfd900e5115fdb0f595e208c9b",
+    "tasksSha256": "f3f31fa03a6c873fda2417f990c294381b7615c78bf73b5c8021023c51d769d4",
+    "factsSha256": "ca11b2cde5b499dd75437522f7e4dc1abac8a75779e6f39ba02c05adefb2da2f"
+  },
+  "arms": [
+    "topic5",
+    "fact64",
+    "topic5_fact64"
+  ],
+  "summary": {
+    "topic5": {
+      "decisions": 10,
+      "inject": 0,
+      "abstain": 10,
+      "expectedFactSelected": 0,
+      "expectedFactRate": 0,
+      "answerHit": 0,
+      "answerHitRate": 0,
+      "expectedFactSelectedAll": 0,
+      "injectionPrecision": null,
+      "tokens": 0,
+      "avgCandidates": 414.5,
+      "p50TopicMs": null,
+      "failures": []
+    },
+    "fact64": {
+      "decisions": 10,
+      "inject": 10,
+      "abstain": 0,
+      "expectedFactSelected": 9,
+      "expectedFactRate": 0.9,
+      "answerHit": 10,
+      "answerHitRate": 1,
+      "expectedFactSelectedAll": 9,
+      "injectionPrecision": 1,
+      "tokens": 1230,
+      "avgCandidates": 64,
+      "p50TopicMs": null,
+      "failures": [
+        "V2-P029"
+      ]
+    },
+    "topic5_fact64": {
+      "decisions": 10,
+      "inject": 10,
+      "abstain": 0,
+      "expectedFactSelected": 9,
+      "expectedFactRate": 0.9,
+      "answerHit": 10,
+      "answerHitRate": 1,
+      "expectedFactSelectedAll": 9,
+      "injectionPrecision": 1,
+      "tokens": 1230,
+      "avgCandidates": 200,
+      "p50TopicMs": null,
+      "failures": [
+        "V2-P029"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "V2-P022",
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "acceptableFactIds": [
+        "F5509240b09"
+      ],
+      "answer": "0.45",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+            "score": 0.7585957050323486,
+            "abstractChars": 541,
+            "contentChars": 8780
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-stack-lifecycle-and-unified-status.md",
+            "score": 0.753460168838501,
+            "abstractChars": 1719,
+            "contentChars": 1719
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+            "score": 0.752159595489502,
+            "abstractChars": 16057,
+            "contentChars": 16057
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "score": 0.7499366998672485,
+            "abstractChars": 25826,
+            "contentChars": 60039
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "score": 0.7492002248764038,
+            "abstractChars": 10319,
+            "contentChars": 10319
+          }
+        ],
+        "excludedTopicUris": [
+          "viking://user/admin/memories/topics/openviking/tier2-quality-eval.md",
+          "viking://user/admin/memories/topics/openviking/coverage-external-review.md"
+        ],
+        "facts": 508,
+        "error": null,
+        "ms": 132
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 70,
+        "expectedRanks": [
+          {
+            "id": "F5509240b09",
+            "rank": 7
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 508
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F5509240b09"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 171,
+          "facts": [
+            {
+              "id": "F5509240b09",
+              "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPerTurn=6000）、memoryGain（enabled、threshold=0.3）、filter（deduplicateByUri/Content、excludeInjectedContext、excludeMemoryTools）、logging；建议先 Shadow Mode 验证触发质量再开 Active。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F010"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.85985246,
+              "b": 0.9453524600000001,
+              "rent": 0.0855,
+              "risk": 0,
+              "tokens": 171,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.265847
+              },
+              "rank": 0.85985246
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 1
+            },
+            "seedIds": [
+              "F5509240b09"
+            ],
+            "contextStates": [
+              {
+                "id": "F5509240b09",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F5509240b09"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 171,
+          "facts": [
+            {
+              "id": "F5509240b09",
+              "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPerTurn=6000）、memoryGain（enabled、threshold=0.3）、filter（deduplicateByUri/Content、excludeInjectedContext、excludeMemoryTools）、logging；建议先 Shadow Mode 验证触发质量再开 Active。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F010"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.85985246,
+              "b": 0.9453524600000001,
+              "rent": 0.0855,
+              "risk": 0,
+              "tokens": 171,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.265847
+              },
+              "rank": 0.85985246
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 1
+            },
+            "seedIds": [
+              "F5509240b09"
+            ],
+            "contextStates": [
+              {
+                "id": "F5509240b09",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P025",
+      "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F5509240b09"
+      ],
+      "acceptableFactIds": [
+        "F5509240b09"
+      ],
+      "answer": "8",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "score": 0.7702227830886841,
+            "abstractChars": 7031,
+            "contentChars": 7031
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+            "score": 0.761825442314148,
+            "abstractChars": 11791,
+            "contentChars": 11791
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-ops-implementation-audit.md",
+            "score": 0.7547990679740906,
+            "abstractChars": 6318,
+            "contentChars": 6318
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "score": 0.7525815963745117,
+            "abstractChars": 29021,
+            "contentChars": 29021
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+            "score": 0.7504736185073853,
+            "abstractChars": 517,
+            "contentChars": 16141
+          }
+        ],
+        "excludedTopicUris": [],
+        "facts": 412,
+        "error": null,
+        "ms": 95
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 64,
+        "expectedRanks": [
+          {
+            "id": "F5509240b09",
+            "rank": 3
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 412
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F5509240b09"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 171,
+          "facts": [
+            {
+              "id": "F5509240b09",
+              "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPerTurn=6000）、memoryGain（enabled、threshold=0.3）、filter（deduplicateByUri/Content、excludeInjectedContext、excludeMemoryTools）、logging；建议先 Shadow Mode 验证触发质量再开 Active。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F010"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8778524600000001,
+              "b": 0.9633524600000001,
+              "rent": 0.0855,
+              "risk": 0,
+              "tokens": 171,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.365847
+              },
+              "rank": 0.8778524600000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F5509240b09"
+            ],
+            "contextStates": [
+              {
+                "id": "F5509240b09",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F5509240b09"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 171,
+          "facts": [
+            {
+              "id": "F5509240b09",
+              "statement": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPerTurn=6000）、memoryGain（enabled、threshold=0.3）、filter（deduplicateByUri/Content、excludeInjectedContext、excludeMemoryTools）、logging；建议先 Shadow Mode 验证触发质量再开 Active。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F010"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8778524600000001,
+              "b": 0.9633524600000001,
+              "rent": 0.0855,
+              "risk": 0,
+              "tokens": 171,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.365847
+              },
+              "rank": 0.8778524600000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F5509240b09"
+            ],
+            "contextStates": [
+              {
+                "id": "F5509240b09",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P029",
+      "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F8bf8b47c85"
+      ],
+      "acceptableFactIds": [
+        "F8bf8b47c85"
+      ],
+      "answer": "110000",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-ops-implementation-audit.md",
+            "score": 0.8019791841506958,
+            "abstractChars": 6318,
+            "contentChars": 6318
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "score": 0.8005855083465576,
+            "abstractChars": 25826,
+            "contentChars": 60039
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+            "score": 0.7878321409225464,
+            "abstractChars": 16057,
+            "contentChars": 16057
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/.overview.md",
+            "score": 0.7855094075202942,
+            "abstractChars": 3985,
+            "contentChars": 4221
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "score": 0.7853808999061584,
+            "abstractChars": 29021,
+            "contentChars": 29021
+          }
+        ],
+        "excludedTopicUris": [
+          "viking://user/admin/memories/topics/openviking/tier2-quality-eval.md"
+        ],
+        "facts": 565,
+        "error": null,
+        "ms": 104
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 65,
+        "expectedRanks": [
+          {
+            "id": "F8bf8b47c85",
+            "rank": 2
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 565
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F41849f5df6"
+          ],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": true,
+          "tokens": 74,
+          "facts": [
+            {
+              "id": "F41849f5df6",
+              "statement": "配置解析链路 `shared/plugin-config.mjs` 的 `buildPluginConfig` 回读 24 键全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+              "nativeId": "F004"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.9682147799999999,
+              "b": 1.00521478,
+              "rent": 0.037000000000000005,
+              "risk": 0,
+              "tokens": 74,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.8,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.528971
+              },
+              "rank": 0.9682147799999999
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F41849f5df6"
+            ],
+            "contextStates": [
+              {
+                "id": "F41849f5df6",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F41849f5df6"
+          ],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": true,
+          "tokens": 74,
+          "facts": [
+            {
+              "id": "F41849f5df6",
+              "statement": "配置解析链路 `shared/plugin-config.mjs` 的 `buildPluginConfig` 回读 24 键全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+              "nativeId": "F004"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.9682147799999999,
+              "b": 1.00521478,
+              "rent": 0.037000000000000005,
+              "risk": 0,
+              "tokens": 74,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.8,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.528971
+              },
+              "rank": 0.9682147799999999
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F41849f5df6"
+            ],
+            "contextStates": [
+              {
+                "id": "F41849f5df6",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P037",
+      "question": "自动提交前 pending_token_threshold 应设为多少？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "acceptableFactIds": [
+        "F2c7ecf76dd"
+      ],
+      "answer": "8000",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "score": 0.7777326107025146,
+            "abstractChars": 29021,
+            "contentChars": 29021
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+            "score": 0.777263879776001,
+            "abstractChars": 541,
+            "contentChars": 8780
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+            "score": 0.7771281003952026,
+            "abstractChars": 11791,
+            "contentChars": 11791
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+            "score": 0.7763594388961792,
+            "abstractChars": 517,
+            "contentChars": 16141
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "score": 0.7670352458953857,
+            "abstractChars": 7031,
+            "contentChars": 7031
+          }
+        ],
+        "excludedTopicUris": [
+          "viking://user/admin/memories/topics/openviking/tier2-quality-eval.md"
+        ],
+        "facts": 453,
+        "error": null,
+        "ms": 96
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 61,
+        "expectedRanks": [
+          {
+            "id": "F2c7ecf76dd",
+            "rank": 1
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 453
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F2c7ecf76dd"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 158,
+          "facts": [
+            {
+              "id": "F2c7ecf76dd",
+              "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `auto_commit_policy` 建议初始值 pending_token_threshold=8000、message_count_threshold=30、idle_timeout_seconds=600、keep_recent_count=6、min_commit_interval_seconds=120。用户明确这些是实验初始值，非官方最佳参数。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+              "nativeId": "F009"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8770972800000001,
+              "b": 0.95609728,
+              "rent": 0.079,
+              "risk": 0,
+              "tokens": 158,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.8,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.256096
+              },
+              "rank": 0.8770972800000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 1
+            },
+            "seedIds": [
+              "F2c7ecf76dd"
+            ],
+            "contextStates": [
+              {
+                "id": "F2c7ecf76dd",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F2c7ecf76dd"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 158,
+          "facts": [
+            {
+              "id": "F2c7ecf76dd",
+              "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `auto_commit_policy` 建议初始值 pending_token_threshold=8000、message_count_threshold=30、idle_timeout_seconds=600、keep_recent_count=6、min_commit_interval_seconds=120。用户明确这些是实验初始值，非官方最佳参数。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+              "nativeId": "F009"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8770972800000001,
+              "b": 0.95609728,
+              "rent": 0.079,
+              "risk": 0,
+              "tokens": 158,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.8,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.256096
+              },
+              "rank": 0.8770972800000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 1
+            },
+            "seedIds": [
+              "F2c7ecf76dd"
+            ],
+            "contextStates": [
+              {
+                "id": "F2c7ecf76dd",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P040",
+      "question": "自动提交后 keep_recent_count 保留多少条消息？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F2c7ecf76dd"
+      ],
+      "acceptableFactIds": [
+        "F2c7ecf76dd"
+      ],
+      "answer": "6",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+            "score": 0.7753678560256958,
+            "abstractChars": 11791,
+            "contentChars": 11791
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-outbox-replay.md",
+            "score": 0.7732105255126953,
+            "abstractChars": 5051,
+            "contentChars": 5051
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "score": 0.7709226608276367,
+            "abstractChars": 29021,
+            "contentChars": 29021
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+            "score": 0.7678660154342651,
+            "abstractChars": 517,
+            "contentChars": 16141
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "score": 0.7650498151779175,
+            "abstractChars": 7031,
+            "contentChars": 7031
+          }
+        ],
+        "excludedTopicUris": [],
+        "facts": 419,
+        "error": null,
+        "ms": 91
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 56,
+        "expectedRanks": [
+          {
+            "id": "F2c7ecf76dd",
+            "rank": 1
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 419
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F2c7ecf76dd"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 158,
+          "facts": [
+            {
+              "id": "F2c7ecf76dd",
+              "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `auto_commit_policy` 建议初始值 pending_token_threshold=8000、message_count_threshold=30、idle_timeout_seconds=600、keep_recent_count=6、min_commit_interval_seconds=120。用户明确这些是实验初始值，非官方最佳参数。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+              "nativeId": "F009"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8770972800000001,
+              "b": 0.95609728,
+              "rent": 0.079,
+              "risk": 0,
+              "tokens": 158,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.8,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.256096
+              },
+              "rank": 0.8770972800000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F2c7ecf76dd"
+            ],
+            "contextStates": [
+              {
+                "id": "F2c7ecf76dd",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F2c7ecf76dd"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 158,
+          "facts": [
+            {
+              "id": "F2c7ecf76dd",
+              "statement": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `auto_commit_policy` 建议初始值 pending_token_threshold=8000、message_count_threshold=30、idle_timeout_seconds=600、keep_recent_count=6、min_commit_interval_seconds=120。用户明确这些是实验初始值，非官方最佳参数。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+              "nativeId": "F009"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8770972800000001,
+              "b": 0.95609728,
+              "rent": 0.079,
+              "risk": 0,
+              "tokens": 158,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.8,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.256096
+              },
+              "rank": 0.8770972800000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F2c7ecf76dd"
+            ],
+            "contextStates": [
+              {
+                "id": "F2c7ecf76dd",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P042",
+      "question": "commitTokenThreshold 应设为多少 token？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F8bdf5badf8"
+      ],
+      "acceptableFactIds": [
+        "F8bdf5badf8"
+      ],
+      "answer": "8000",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "score": 0.7591471672058105,
+            "abstractChars": 29021,
+            "contentChars": 29021
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+            "score": 0.7567912340164185,
+            "abstractChars": 517,
+            "contentChars": 16141
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+            "score": 0.756218671798706,
+            "abstractChars": 11791,
+            "contentChars": 11791
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "score": 0.7534708976745605,
+            "abstractChars": 10319,
+            "contentChars": 10319
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+            "score": 0.7484368681907654,
+            "abstractChars": 16057,
+            "contentChars": 16057
+          }
+        ],
+        "excludedTopicUris": [],
+        "facts": 476,
+        "error": null,
+        "ms": 95
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 58,
+        "expectedRanks": [
+          {
+            "id": "F8bdf5badf8",
+            "rank": 1
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 476
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F8bdf5badf8"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 53,
+          "facts": [
+            {
+              "id": "F8bdf5badf8",
+              "statement": "`commitTokenThreshold=8000`：本会话 `pending_tokens=49573`，已产生 11 条排队提交。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+              "nativeId": "F008"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.9532647799999999,
+              "b": 0.9797647799999999,
+              "rent": 0.026500000000000003,
+              "risk": 0,
+              "tokens": 53,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.7,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.526471
+              },
+              "rank": 0.9532647799999999
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F8bdf5badf8"
+            ],
+            "contextStates": [
+              {
+                "id": "F8bdf5badf8",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F8bdf5badf8"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 53,
+          "facts": [
+            {
+              "id": "F8bdf5badf8",
+              "statement": "`commitTokenThreshold=8000`：本会话 `pending_tokens=49573`，已产生 11 条排队提交。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+              "nativeId": "F008"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.9532647799999999,
+              "b": 0.9797647799999999,
+              "rent": 0.026500000000000003,
+              "risk": 0,
+              "tokens": 53,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.7,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.526471
+              },
+              "rank": 0.9532647799999999
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F8bdf5badf8"
+            ],
+            "contextStates": [
+              {
+                "id": "F8bdf5badf8",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P045",
+      "question": "相关性阈值最终定成了多少？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F0293207646"
+      ],
+      "acceptableFactIds": [
+        "F0293207646"
+      ],
+      "answer": "0.25",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "score": 0.757042407989502,
+            "abstractChars": 29021,
+            "contentChars": 29021
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/.overview.md",
+            "score": 0.7542896270751953,
+            "abstractChars": 3985,
+            "contentChars": 4221
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "score": 0.7540432214736938,
+            "abstractChars": 10319,
+            "contentChars": 10319
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+            "score": 0.7538759708404541,
+            "abstractChars": 541,
+            "contentChars": 8780
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+            "score": 0.7516934871673584,
+            "abstractChars": 7031,
+            "contentChars": 7031
+          }
+        ],
+        "excludedTopicUris": [
+          "viking://user/admin/memories/topics/openviking/tier2-quality-eval.md"
+        ],
+        "facts": 348,
+        "error": null,
+        "ms": 104
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 59,
+        "expectedRanks": [
+          {
+            "id": "F0293207646",
+            "rank": 1
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 348
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F0293207646"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 86,
+          "facts": [
+            {
+              "id": "F0293207646",
+              "statement": "助手报告本轮修复：相关性阈值定为 0.25 且只用 `need.question` 计算；blocking need 走同步召回、非 blocking 才异步，避免同一需求耗尽 HTTP 预算。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F206"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.9589999999999997,
+              "b": 1.0019999999999998,
+              "rent": 0.043000000000000003,
+              "risk": 0,
+              "tokens": 86,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.7,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.65
+              },
+              "rank": 0.9589999999999997
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F0293207646"
+            ],
+            "contextStates": [
+              {
+                "id": "F0293207646",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F0293207646"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 86,
+          "facts": [
+            {
+              "id": "F0293207646",
+              "statement": "助手报告本轮修复：相关性阈值定为 0.25 且只用 `need.question` 计算；blocking need 走同步召回、非 blocking 才异步，避免同一需求耗尽 HTTP 预算。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F206"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.9589999999999997,
+              "b": 1.0019999999999998,
+              "rent": 0.043000000000000003,
+              "risk": 0,
+              "tokens": 86,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.7,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.65
+              },
+              "rank": 0.9589999999999997
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F0293207646"
+            ],
+            "contextStates": [
+              {
+                "id": "F0293207646",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P052",
+      "question": "fail-open 是什么？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F4100beeec2"
+      ],
+      "acceptableFactIds": [
+        "F4100beeec2"
+      ],
+      "answer": "保持宿主原有行为",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/cli-language-setting-bug.md",
+            "score": 0.7256963849067688,
+            "abstractChars": 509,
+            "contentChars": 749
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/fact-registry-incremental-sync-orphan-parts.md",
+            "score": 0.7104660272598267,
+            "abstractChars": 1997,
+            "contentChars": 1997
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+            "score": 0.7068384885787964,
+            "abstractChars": 517,
+            "contentChars": 16521
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-ops-implementation-audit.md",
+            "score": 0.7062326073646545,
+            "abstractChars": 6318,
+            "contentChars": 6318
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/entities-category-taxonomy.md",
+            "score": 0.7041987180709839,
+            "abstractChars": 6451,
+            "contentChars": 6451
+          }
+        ],
+        "excludedTopicUris": [
+          "viking://user/admin/memories/topics/openviking/tier2-quality-eval.md",
+          "viking://user/admin/memories/topics/openviking/coverage-external-review.md"
+        ],
+        "facts": 178,
+        "error": null,
+        "ms": 89
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 56,
+        "expectedRanks": [
+          {
+            "id": "F4100beeec2",
+            "rank": 1
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 178
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F4100beeec2"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 59,
+          "facts": [
+            {
+              "id": "F4100beeec2",
+              "statement": "用户强调 fail-open 的含义是保持宿主原有行为，而不是强制 Agent 继续执行。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F165"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.9490000000000001,
+              "b": 0.9785,
+              "rent": 0.029500000000000002,
+              "risk": 0,
+              "tokens": 59,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.45
+              },
+              "rank": 0.9490000000000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F4100beeec2"
+            ],
+            "contextStates": [
+              {
+                "id": "F4100beeec2",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F4100beeec2"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 59,
+          "facts": [
+            {
+              "id": "F4100beeec2",
+              "statement": "用户强调 fail-open 的含义是保持宿主原有行为，而不是强制 Agent 继续执行。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F165"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.9490000000000001,
+              "b": 0.9785,
+              "rent": 0.029500000000000002,
+              "risk": 0,
+              "tokens": 59,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.45
+              },
+              "rank": 0.9490000000000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F4100beeec2"
+            ],
+            "contextStates": [
+              {
+                "id": "F4100beeec2",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P055",
+      "question": "在什么条件下事实集合值得注入？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "F31e3cf0ad0"
+      ],
+      "acceptableFactIds": [
+        "F31e3cf0ad0"
+      ],
+      "answer": "预计净收益大于零",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+            "score": 0.748948872089386,
+            "abstractChars": 11791,
+            "contentChars": 11791
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-ops-implementation-audit.md",
+            "score": 0.7404723763465881,
+            "abstractChars": 6318,
+            "contentChars": 6318
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/fact-registry-incremental-sync-orphan-parts.md",
+            "score": 0.7391173839569092,
+            "abstractChars": 1997,
+            "contentChars": 1997
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+            "score": 0.7374592423439026,
+            "abstractChars": 10319,
+            "contentChars": 10319
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-stack-lifecycle-and-unified-status.md",
+            "score": 0.7370790243148804,
+            "abstractChars": 1719,
+            "contentChars": 1719
+          }
+        ],
+        "excludedTopicUris": [
+          "viking://user/admin/memories/topics/openviking/coverage-external-review.md",
+          "viking://user/admin/memories/topics/openviking/tier2-quality-eval.md"
+        ],
+        "facts": 180,
+        "error": null,
+        "ms": 85
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 53,
+        "expectedRanks": [
+          {
+            "id": "F31e3cf0ad0",
+            "rank": 4
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 180
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "F31e3cf0ad0"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 162,
+          "facts": [
+            {
+              "id": "F31e3cf0ad0",
+              "statement": "用户定义事实净收益 V(f)=E[ΔD_f]−C_rent(f)−C_retrieval(f)−C_latency(f)−C_risk(f)，长期上下文租金 C_rent(f)=L_f·Σ_{k=1}^{H} p_k·c_k（L_f 事实完整注入 Token 数、H 预计剩余推理请求数、p_k 第 k 次请求仍存在概率、c_k 单位上下文成本可考虑 Prompt Cache）；空集收益定义为零，只有预计净收益大于零的事实集合才值得注入。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F139"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8732000000000001,
+              "b": 0.9542,
+              "rent": 0.081,
+              "risk": 0,
+              "tokens": 162,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.315
+              },
+              "rank": 0.8732000000000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F31e3cf0ad0"
+            ],
+            "contextStates": [
+              {
+                "id": "F31e3cf0ad0",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "F31e3cf0ad0"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 162,
+          "facts": [
+            {
+              "id": "F31e3cf0ad0",
+              "statement": "用户定义事实净收益 V(f)=E[ΔD_f]−C_rent(f)−C_retrieval(f)−C_latency(f)−C_risk(f)，长期上下文租金 C_rent(f)=L_f·Σ_{k=1}^{H} p_k·c_k（L_f 事实完整注入 Token 数、H 预计剩余推理请求数、p_k 第 k 次请求仍存在概率、c_k 单位上下文成本可考虑 Prompt Cache）；空集收益定义为零，只有预计净收益大于零的事实集合才值得注入。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F139"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8732000000000001,
+              "b": 0.9542,
+              "rent": 0.081,
+              "risk": 0,
+              "tokens": 162,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.8,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.315
+              },
+              "rank": 0.8732000000000001
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "F31e3cf0ad0"
+            ],
+            "contextStates": [
+              {
+                "id": "F31e3cf0ad0",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    },
+    {
+      "id": "V2-P057",
+      "question": "MVP 版本划分是否仍然有效？",
+      "expectedDecision": "inject",
+      "expectedFacts": [
+        "Fa1e08f1684"
+      ],
+      "acceptableFactIds": [
+        "Fa1e08f1684"
+      ],
+      "answer": "不再按 MVP / V0.1 / V1.0 等版本限制功能范围",
+      "topic": {
+        "topics": [
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+            "score": 0.7653511762619019,
+            "abstractChars": 25826,
+            "contentChars": 60039
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+            "score": 0.7604478597640991,
+            "abstractChars": 16057,
+            "contentChars": 16057
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "score": 0.760041356086731,
+            "abstractChars": 29021,
+            "contentChars": 29021
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+            "score": 0.754783570766449,
+            "abstractChars": 541,
+            "contentChars": 8780
+          },
+          {
+            "uri": "viking://user/admin/memories/topics/openviking/.overview.md",
+            "score": 0.7512329816818237,
+            "abstractChars": 3985,
+            "contentChars": 4221
+          }
+        ],
+        "excludedTopicUris": [
+          "viking://user/admin/memories/topics/openviking/coverage-external-review.md",
+          "viking://user/admin/memories/topics/openviking/tier2-quality-eval.md"
+        ],
+        "facts": 606,
+        "error": null,
+        "ms": 96
+      },
+      "fact": {
+        "facts": 64,
+        "error": null,
+        "ms": 56,
+        "expectedRanks": [
+          {
+            "id": "Fa1e08f1684",
+            "rank": 1
+          }
+        ]
+      },
+      "arms": {
+        "topic5": {
+          "decision": "abstain",
+          "selected": [],
+          "expectedHit": false,
+          "acceptableHit": false,
+          "answerHit": false,
+          "tokens": 0,
+          "facts": [],
+          "reason": "gap_not_covered",
+          "group": null,
+          "rejectedGroups": [],
+          "candidates": 606
+        },
+        "fact64": {
+          "decision": "inject",
+          "selected": [
+            "Fa1e08f1684"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 138,
+          "facts": [
+            {
+              "id": "Fa1e08f1684",
+              "statement": "用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F078"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8995,
+              "b": 0.9685,
+              "rent": 0.069,
+              "risk": 0,
+              "tokens": 138,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.75,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.45
+              },
+              "rank": 0.8995
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "Fa1e08f1684"
+            ],
+            "contextStates": [
+              {
+                "id": "Fa1e08f1684",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 64
+        },
+        "topic5_fact64": {
+          "decision": "inject",
+          "selected": [
+            "Fa1e08f1684"
+          ],
+          "expectedHit": true,
+          "acceptableHit": true,
+          "answerHit": true,
+          "tokens": 138,
+          "facts": [
+            {
+              "id": "Fa1e08f1684",
+              "statement": "用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。",
+              "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+              "nativeId": "F078"
+            }
+          ],
+          "reason": "selected_group",
+          "group": {
+            "score": {
+              "v": 0.8995,
+              "b": 0.9685,
+              "rent": 0.069,
+              "risk": 0,
+              "tokens": 138,
+              "knowledgeGain": 1,
+              "components": {
+                "evidence": 0.75,
+                "gapCoverage": 0.75,
+                "uniqueness": 1,
+                "blocking": 1,
+                "decisionUtility": null,
+                "decisionFactor": 1,
+                "knowledgeGain": 1,
+                "binding": 0.45
+              },
+              "rank": 0.8995
+            },
+            "semantics": {
+              "ownerMatch": 0,
+              "update": 0,
+              "modalityMatch": 0
+            },
+            "seedIds": [
+              "Fa1e08f1684"
+            ],
+            "contextStates": [
+              {
+                "id": "Fa1e08f1684",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          },
+          "rejectedGroups": [],
+          "candidates": 200
+        }
+      }
+    }
+  ]
+}

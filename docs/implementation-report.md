@@ -102,3 +102,18 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 ## 构建与运行
 
 见 `docs/evidence/README.md` 与 `probe/reflex-*.patch.yml`。任何 active 运行必须限定在隔离 scope，且不得写入 OpenViking 生产记忆。
+
+## m23354 KSC 与有效性门禁模块
+
+| 模块 | 文件 | 状态 |
+|---|---|---|
+| KSC 契约 | `core/ksc/contract.mjs` | Implemented/Tested：必填六字段、别名、投影来源、KSC 校验 |
+| Validity Gate | `core/select/validity.mjs` | Implemented/Tested：valid/conditional/historical/invalid；最终复核 |
+| 选择器接线 | `core/select/pipeline.mjs` | Gate 在 necessity 前；依赖闭包事实再校验 |
+| 运行时接线 | `core/runtime/app.mjs` | `applyKnowledgeValidity` 在 Tier2/Context 前；`revalidateGroups` 在注入前 |
+| 注入标记 | `core/inject/format.mjs` | 条件化/历史/证据不足/高风险标记进入注入块 |
+| Fact API 投影 | `core/retrieval/fact-api.mjs` | 保留 `semantics`/`ksc`，来源标记 `fact-api-projection` |
+| 反馈 handoff | `core/feedback/handoff.mjs` | 增补 KSC 身份/版本/lifecycle/risk 字段 |
+| 文档 | `docs/KSC_CLIENT_ADAPTER.md` 等 5 份 | 契约、门禁、移交、依赖、基准 |
+
+边界：Reflex 不建设第二套生产 Registry；FactIndex 仍是隔离实验缓存。

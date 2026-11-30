@@ -758,3 +758,26 @@
   - `eval/review/coverage-answers.human.json`：19,308 B，31dbcdc7374ed11dbf90ad77107e5be48cbdf8bca2e8c93bb83ec82f8e27c558（旧 raw 的 39/40 答案，保留作 delta 合并基线）。
 - 测试：`test/unit/binding.test.mjs` 7/7、`test/unit/coverage-delta.test.mjs` 2/2；标准 **353 tests / 344 pass / 9 skipped**（`tests-full-20261130ba.txt`，SHA256 0fa540b244bda3a0e33daafa1534212122dae319d8b7d6ede29b752ee357fcb9）；full live **353/353**（`tests-full-20261130bb.txt`，SHA256 9dcee0e788d4c18fec83caf7d6f331687c54864b8d55e13aa611e868d3822ef9）。
 - D-099。
+
+
+## 71. KSC 1.0 客户端与 Knowledge Validity Gate（2026-11-30）
+
+- 用户 m23354 调整职责：Reflex 不再建设生产事实基础设施，保留并移交 FactRegistry/FactIndex/BGE/BM25/RRF；统一 Semantic Fact Registry 与断言级索引由 Memory Ops 维护。
+- 新增 `core/ksc/contract.mjs`（KSC 1.0 投影/校验）与 `core/select/validity.mjs`（Knowledge Validity Gate）；门禁在 Necessity、Context Awareness、Memory Gain 之前，注入前 `revalidateGroups` 再核。
+- 真机 KSC Shadow：`session-e5182844-cf2d-4c97-b20c-7167e90e5b23`，`captureToolMaxChars 默认值和上限是多少？`，step2 Shadow 注入 `F54971e3e0d`（251 tokens），`validityConditional=[{reason:"unknown_validity"}]`，注入块含“知识有效性：当前有效性未记录：条件化参考”；无真实注入/账本。
+  - `docs/evidence/KSC-VALIDITY-20261130.json`：1,588 B，SHA256 `ad3b1cd5df2a442d3321ea73e6fb97fb92d49aa0eb5d20ba8fe1e729b651af72`
+  - `docs/evidence/KSC-VALIDITY-20261130.txt`：466 B，SHA256 `1a4034ae8a329da03d61af6b62e07f1bc6b0ca4b097ac37d1a719a423b6db02a`
+- 隔离 Fact API 1945（10,429 facts / 381 topics，`generated_at 2026-11-30T07:14:22.580726Z`，只读）真实返回 `semantics`；KSC live 2/2。
+  - `docs/evidence/FACT-API-KSC-20261130.json`：2,541 B，SHA256 `0d9bf570c7a21844a96ffb411cade909264f2e90a2b1b6edf9db06ed05b1d7ff`
+  - `docs/evidence/FACT-API-KSC-20261130.txt`：519 B，SHA256 `ce5e6eb49a5bc90e0f3d6b704500e66b1fca979824ea0e5a91ef162304bb6d94`
+- 新增文档：`docs/REFLEX_FACT_INFRA_HANDOVER.md`、`docs/KSC_CLIENT_ADAPTER.md`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`、`docs/MEMORY_OPS_DEPENDENCIES.md`。
+- 测试：标准 382 tests / 371 pass / 11 skipped（`docs/evidence/tests-full-20261130bc.txt`，28,183 B，SHA256 `d73fcc18d219aa134d84762ef47a9a362899cf64a0889dcc7beaa74bc26abc4b`）；full live 382/382（`docs/evidence/tests-full-20261130bd.txt`，28,127 B，SHA256 `b38a39e776bfdbbe53d2551896cbd750fc16227bb7be748236f6e172170a904a`）。
+- 限制：KSC 仍为本地投影；无 Memory Ops 正式 lifecycle/supersession；无生产失效样本；生产 Active/Tier2 关闭。
+
+## 72. 评估隔离与算法移交补充（2026-11-30）
+
+- `docs/EVALUATION_ISOLATION_REPORT.md`：生产 topics 中两个评测自生成 topic 污染证据；clean3 排除 2 个 topic（118 次排除），P055 弃权因 Topic Top5 未含期望 topic，不改阈值掩盖。
+- `docs/BINDING_AND_TEMPORAL_SEMANTICS_REPORT.md`：P035/P047 实体归属修复、P036 900→300 时效选择、P055 检索遗漏未用绑定权重掩盖。
+- `docs/HYBRID_RETRIEVAL_INTEGRATION_REPORT.md`：Topic-only 0.439 recall，Fact64 0.8049 expected；明确 5-topic 不是事实级验收。
+- 冻结快照：`eval/snapshot-v2/manifest.json` 同时保留旧数组哈希与本文件 SHA256（facts f20d4487…、tasks f3f31fa0…）；`eval/freeze-snapshot.mjs` 拒绝计数不一致。
+- 新增 `docs/COGNITIVE_RECALL_BENCHMARK.md`（E1–E8 现状与缺口）、`docs/MEMORY_EVOLUTION_BENCHMARK.md`（Reflex 消费侧边界）。

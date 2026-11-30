@@ -87,3 +87,11 @@ app 集成测试 “a fact already asserted in the visible context is not inject
 ## 6. 结论
 
 八态框架可运行，8/8 合成场景符合预期；它已经能区分“可见/压缩不可见/冲突/旧版本/官方已提供”，并在窄守卫下识别同版本+共享实体的改写；通用语义等价与跨语言仍未解决。因此标记 Implemented / Tested / Synthetic-Validated，不标记 Validated 或 Released。
+
+
+## 8. Knowledge Validity Gate 的前置关系（m23354，2026-11-30）
+
+- Validity Gate 现在先于 Context Awareness：`app.applyKnowledgeValidity` 在 `buildContextKnowledge` 之前过滤候选，防止已失效事实被八态误判为“已知/可复用”。
+- 选择器内部再次在 `necessityGate` 前执行 `validityGate`；最终注入前 `revalidateGroups` 二次校验。
+- 这解决的是“失效事实污染已知判断”，不等于八态质量已验收：当前仍为 7/8 场景通过，S3 语义等价仅部分修正；生产样本与人工标注仍缺。
+- 证据与限制见 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。

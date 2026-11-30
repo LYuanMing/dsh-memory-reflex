@@ -174,3 +174,16 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 服务生命周期 | 3 服务 healthy、依赖顺序、端口 owner 已实测；stop 增加 PID 复用防护；未安装任务/supervisor，Windows Service 不可行 | `docs/SERVICE_LIFECYCLE_REPORT.md` |
 
 **仍未证明**：跨项目授权语义、多 scope 延迟预算、Reflex 自动感知发布事件、历史身份映射、服务持久化（开机自启）与生产切换授权。
+
+
+## KSC 1.0 适配与 Knowledge Validity Gate（2026-11-30，m23354）
+
+| 能力 | 状态 | 证据 |
+|---|---|---|
+| KSC 1.0 客户端投影/校验 | Implemented / Tested / Isolated-Validated | `core/ksc/contract.mjs`、`test/unit/ksc-contract.test.mjs` 5/5、`docs/KSC_CLIENT_ADAPTER.md` |
+| Knowledge Validity Gate | Implemented / Tested / Shadow-Observed | `core/select/validity.mjs`、`test/unit/validity.test.mjs` 9/9、真机 Shadow `session-e5182844...`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md` |
+| Fact API KSC/语义投影 | Isolated live | 1945 10,429 facts / 381 topics；`FACT-API-KSC-20261130.json`；`fact-api-ksc-live.test.mjs` 2/2 |
+| 事实基础设施移交 | 文档完成，代码保留 | `docs/REFLEX_FACT_INFRA_HANDOVER.md`；未升级为生产 Registry |
+| Memory Ops 依赖清单 | Open | `docs/MEMORY_OPS_DEPENDENCIES.md`；官方 KSC/lifecycle/supersession 未交付 |
+
+**边界**：KSC 仍为本地投影；无生产 lifecycle/supersession；跨 Topic 取代未由服务提供；生产 Active/Tier2 保持关闭。

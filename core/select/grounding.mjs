@@ -1,5 +1,6 @@
 import { normalizeSpace } from "../util/text.mjs";
 import { assertionUsable } from "../facts/assertion.mjs";
+import { factSemantics, needSemantics, ownerRelation } from "../facts/semantics.mjs";
 
 const STOP = new Set(["用户", "助手", "我们", "这里", "因此", "所以", "但是", "并且", "以及", "可以", "需要", "进行", "通过", "对于", "其中", "同时", "这个", "那个", "一个", "没有", "不是", "第一版", "第二版", "第三版"]);
 
@@ -232,6 +233,11 @@ export function assessGrounding({ need, fact, allowPremiseCorrection = true }) {
   if (!assertionUsable(fact.assertionType ?? "assertion", need)) return { ok: false, reason: "non_assertion_fact", entity, assertionType: fact.assertionType ?? null };
   const text = normalizeSpace(fact.statement ?? "");
   if (!entityIn(text, entity)) return { ok: false, reason: "entity_mismatch", entity };
+  // D-100: a fact that explicitly names a different component cannot answer a
+  // question about this component, even if the attribute name and value match.
+  // Unknown ownership is not a mismatch; it is reported and left to selection.
+  const owner = ownerRelation(needSemantics(need), factSemantics(fact));
+  if (owner.status === "mismatch") return { ok: false, reason: "owner_mismatch", entity, owner };
   const premiseQuestion = /(MVP|V0\.1|V1\.0|版本划分|划分)/i.test(need.question ?? "");
   if (allowPremiseCorrection && premiseQuestion && PREMISE.test(text)) {
     return { ok: true, reason: null, method: "premise_correction", entity };

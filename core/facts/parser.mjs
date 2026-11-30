@@ -59,6 +59,48 @@ const ENTITY_ACTION = new Set([
 const PARAM_ENTITY = new Set(["默认值","默认","上限","下限","阈值","参数","配置","版本","步骤","流程","限制","原因","问题","方法","情况","时候","地方","东西","已知限制","已知问题"]);
 const CJK_SPLIT = /(?:的|了|是|在|和|与|或|及|并|而|但|就|都|也|很|要|会|能|可以|如何|怎么|什么|多少|哪些|是否|目前|现在|然后|因此|所以|但是|并且|以及|对于|通过|进行|需要|必须|应该|可能|已经|没有|一个|这个|那个|我们|你们|他们|其中|同时)/g;
 
+
+/**
+ * Question-oriented entity extraction.  The generic extractor deliberately
+ * keeps long CJK runs together, which is right for statements but turns a
+ * question such as "在什么条件下事实集合值得注入？" into one clause.  A need
+ * focus must be a thing, not the question, so strip interrogative frames and
+ * predicate tails here before falling back to the generic extractor.
+ */
+export function extractQuestionEntities(question) {
+  const base = extractEntities(question);
+  const text = String(question ?? "");
+  const out = [];
+  const seen = new Set();
+  const push = (raw) => {
+    const token = String(raw ?? "").trim().replace(/^[的在了和与或及并而但就都也很要会能可]+/, "").replace(/[的吗呢啊吧？?。.!！]+$/, "");
+    if (token.length < 2 || token.length > 16) return;
+    if (ENTITY_STOP.has(token.toLowerCase()) || PARAM_ENTITY.has(token) || ENTITY_ACTION.has(token)) return;
+    if (seen.has(token)) return;
+    seen.add(token);
+    out.push(token);
+  };
+  for (const entity of base) {
+    if (/^[A-Za-z]/.test(entity) || /[A-Za-z0-9_]/.test(entity)) push(entity);
+  }
+  let body = text
+    .replace(/^\s*(?:请问|请|说明|告诉我)?\s*/, "")
+    .replace(/^(?:在)?(?:什么|哪些|哪种|哪个|为何|为什么|怎么|怎样|如何)(?:条件|情况|场景|前提|时候|阶段|方式|方法)?下?/, "")
+    .replace(/(值得|需要|应该|应当|必须|可以|能够|能|会|要|如何|怎么|怎样|为什么|是什么|有哪些|是多少|多少|是什么样|吗|呢|？|\?|。|！|!).*$/, "")
+    .trim();
+  body = body.replace(/[A-Za-z][A-Za-z0-9_.-]*/g, " ");
+  for (const piece of body.split(CJK_SPLIT)) {
+    const token = piece.replace(/^(有哪些|有什么|是多少|怎么办|为什么|是否|如何|怎么|怎样)/, "").trim();
+    if (token.length < 2 || token.length > 16) continue;
+    if (!/[\u4e00-\u9fff]/.test(token)) continue;
+    if (PARAM_ENTITY.has(token) || ENTITY_ACTION.has(token) || ENTITY_STOP.has(token.toLowerCase())) continue;
+    if (seen.has(token)) continue;
+    seen.add(token);
+    out.push(token);
+  }
+  return out.length ? out : base;
+}
+
 export function extractEntities(statement) {
   const s = String(statement ?? "");
   const out = [];
@@ -94,10 +136,10 @@ export function extractEntities(statement) {
       if (seen.has(token.toLowerCase())) continue;
       seen.add(token.toLowerCase());
       out.push(token);
-      if (out.length >= 20) return out;
+      if (out.length >= 36) return out;
     }
   }
-  return out.slice(0, 20);
+  return out.slice(0, 36);
 }
 
 /**

@@ -65,3 +65,11 @@ test/unit/value.test.mjs 覆盖 decisionUtility 与 legacy V；app 集成测试�
 ## 7. 结论
 
 seedCap=1 的路径问题已修复：选择器现在实际比较有限可行组，并在组级执行依赖、已知知识、预算和风险约束。当前只能标记 Implemented / Tested / Synthetic-Validated；生产权重、真实收益与多 Need 负载仍需联合评测。
+
+
+## 8. Validity 先于 Gain（m23354，2026-11-30）
+
+- Knowledge Validity Gate 在 Memory Gain 之前运行：已确认失效/被取代/不合格的事实不进入组枚举与增益计算，不能因高收益或低租金被注入。
+- 选择器内 `validityGate` 在 `necessityGate` 之前；组装配前仍有 `revalidateGroups`，避免并发 generation 变化把旧事实带进事务。
+- 本报告此前的 MG1–MG7 结构结果仍然成立，但均未包含真实 lifecycle/supersession；不得把“结构正确”写成“失效知识已被生产验证”。
+- 相关证据与限制见 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。

@@ -158,6 +158,18 @@ export const DEFAULT_CONFIG = Object.freeze({
     // Hard entity/scope/attribute grounding before any relevance or Tier-2 path.
     // Disable only for diagnostics; production must keep this on.
     grounding: true,
+    // KSC 1.0 knowledge validity gate. It runs before necessity, context
+    // awareness and memory gain: a fact known to be superseded/expired/
+    // ineligible must not win on relevance, gain or token price. Unknown
+    // lifecycle is not promoted to current; by default it stays an explicitly
+    // marked conditional reference, and a strict profile can abstain.
+    knowledgeValidity: {
+      enabled: true,
+      historicalQueryAllowance: true,
+      unknownPolicy: "conditional", // conditional | abstain
+      allowConditional: true,
+      maxRiskLevel: "high"
+    },
     // Legacy cap used only when group generation is disabled. The selector now
     // enumerates bounded seed groups; seedCap=1 is kept for old configs and
     // diagnostics, not as the production selection path.
@@ -352,6 +364,17 @@ export function normalizeConfig(user = {}) {
   }
   if (typeof cfg.feedback.handoff.includeObservedText !== "boolean") {
     throw new ConfigError("feedback.handoff.includeObservedText must be boolean", {});
+  }
+  const validity = cfg.select.knowledgeValidity;
+  if (typeof validity.enabled !== "boolean" || typeof validity.historicalQueryAllowance !== "boolean"
+    || typeof validity.allowConditional !== "boolean") {
+    throw new ConfigError("select.knowledgeValidity flags must be boolean", {});
+  }
+  if (!["conditional", "abstain"].includes(validity.unknownPolicy)) {
+    throw new ConfigError("select.knowledgeValidity.unknownPolicy must be conditional or abstain", { value: validity.unknownPolicy });
+  }
+  if (!["low", "medium", "high", "critical"].includes(validity.maxRiskLevel)) {
+    throw new ConfigError("select.knowledgeValidity.maxRiskLevel is invalid", { value: validity.maxRiskLevel });
   }
   if (!["inferred", "strict"].includes(cfg.select.coverageMode)) {
     throw new ConfigError("select.coverageMode must be inferred or strict", { value: cfg.select.coverageMode });

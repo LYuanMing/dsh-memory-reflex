@@ -34,12 +34,16 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
   const maxSeeds = enabled ? (gen.maxSeeds ?? 4) : (config.select.seedCap ?? 1);
   const maxSeedFacts = enabled ? (gen.maxSeedFacts ?? 2) : 1;
   const maxGroups = enabled ? (gen.maxGroups ?? 8) : 1;
-  const ranked = [...covered].sort((a, b) => {
-    const ba = assessBinding({ need, fact: a.fact }).score;
-    const bb = assessBinding({ need, fact: b.fact }).score;
-    return (bb - ba) || (b.confidence - a.confidence) || (a.fact.statement.length - b.fact.statement.length);
+  const ranked = covered.map((c) => ({ c, b: assessBinding({ need, fact: c.fact }) })).sort((a, b) => {
+    const ba = a.b, bb = b.b;
+    // Prefer an explicit update to the requested attribute, then a fact whose
+    // explicit owner matches the question. This keeps "900 -> 300" ahead of an
+    // old readback while still preferring the Ollama-owned fact over a generic
+    // max_concurrent value.
+    return (bb.modalityMatch - ba.modalityMatch) || (bb.update - ba.update) || (bb.ownerMatch - ba.ownerMatch) || (bb.score - ba.score)
+      || (b.c.confidence - a.c.confidence) || (a.c.fact.statement.length - b.c.fact.statement.length);
   });
-  const pool = ranked.slice(0, maxSeeds);
+  const pool = ranked.slice(0, maxSeeds).map(({ c }) => c);
   const seedSets = [];
   for (const c of pool) seedSets.push([c.fact]);
   for (let k = 2; k <= maxSeedFacts; k++) for (const combo of combinations(pool.map((c) => c.fact), k)) seedSets.push(combo);
@@ -92,8 +96,18 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       decisionUtility = sameDecision ? 1 : slot ? 0.8 : 0.4;
       if (frame.status === "blocked" && need.source?.type === "tool-result") decisionUtility = 1;
     }
+    const bindingStats = freshFacts.map((f) => assessBinding({ need, fact: f }));
     const binding = freshFacts.length
-      ? freshFacts.reduce((n, f) => n + assessBinding({ need, fact: f }).score, 0) / freshFacts.length
+      ? bindingStats.reduce((n, b) => n + b.score, 0) / freshFacts.length
+      : 0;
+    const ownerMatch = freshFacts.length
+      ? bindingStats.reduce((n, b) => n + b.ownerMatch, 0) / freshFacts.length
+      : 0;
+    const update = freshFacts.length
+      ? bindingStats.reduce((n, b) => n + b.update, 0) / freshFacts.length
+      : 0;
+    const modalityMatch = freshFacts.length
+      ? bindingStats.reduce((n, b) => n + b.modalityMatch, 0) / freshFacts.length
       : 0;
     const score = scoreGroup({
       need, facts: freshFacts, gapCoverage, risk, binding,
@@ -106,9 +120,15 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       score: { ...score, rank }, contradictions: merged.contradictions, dropped: merged.dropped,
       recovery: Boolean(need.recoveryOf), incomplete, missingOptional: closure.missingOptional,
       contextStates: freshFacts.map((f) => ({ id: f.id, ...verdicts.get(f.id) })),
-      seedIds: unclaimed.map((f) => f.id)
+      seedIds: unclaimed.map((f) => f.id),
+      semantics: { ownerMatch, update, modalityMatch }
     });
   }
-  groups.sort((a, b) => (b.score.rank - a.score.rank) || (a.score.tokens - b.score.tokens));
+  groups.sort((a, b) =>
+    (b.semantics.modalityMatch - a.semantics.modalityMatch)
+    || (b.semantics.update - a.semantics.update)
+    || (b.semantics.ownerMatch - a.semantics.ownerMatch)
+    || (b.score.rank - a.score.rank)
+    || (a.score.tokens - b.score.tokens));
   return { groups, rejected, seedCount: seedSets.length };
 }

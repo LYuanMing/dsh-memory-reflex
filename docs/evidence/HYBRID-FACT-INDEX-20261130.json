@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "kind": "hybrid-fact-index-shadow-v1",
+  "generatedAt": "2026-11-30T07:57:18.820Z",
+  "sessionId": "session-76984bd3-643f-4bdd-b1e2-9949db2e05c4",
+  "mode": "shadow",
+  "question": "在什么条件下事实集合值得注入？",
+  "scopeUri": "viking://user/admin/memories/topics/openviking/",
+  "index": {
+    "path": "eval/index/fact-index.json",
+    "facts": 782,
+    "vectors": 782,
+    "mode": "hybrid",
+    "note": "preloaded derived index; no embedding query client in this run, hybrid falls back to sparse branch if dense query vector unavailable"
+  },
+  "events": [
+    {
+      "ts": "2026-11-30T07:49:51.406Z",
+      "kind": "need_admitted",
+      "need": null,
+      "returned": null,
+      "facts": null,
+      "factIds": null,
+      "tokens": null,
+      "decision": null
+    },
+    {
+      "ts": "2026-11-30T07:49:51.408Z",
+      "kind": "pre_step_decision",
+      "need": "need-8eb1ffa7-a406-40b4-8d60-f443bcfb9e9a",
+      "returned": null,
+      "facts": null,
+      "factIds": null,
+      "tokens": null,
+      "decision": "abstain"
+    },
+    {
+      "ts": "2026-11-30T07:49:51.554Z",
+      "kind": "fact_index_query",
+      "need": "need-8eb1ffa7-a406-40b4-8d60-f443bcfb9e9a",
+      "returned": 64,
+      "facts": null,
+      "factIds": null,
+      "tokens": null,
+      "decision": null
+    },
+    {
+      "ts": "2026-11-30T07:49:51.631Z",
+      "kind": "async_recall_ready",
+      "need": "need-8eb1ffa7-a406-40b4-8d60-f443bcfb9e9a",
+      "returned": null,
+      "facts": 162,
+      "factIds": null,
+      "tokens": null,
+      "decision": null
+    },
+    {
+      "ts": "2026-11-30T07:49:51.697Z",
+      "kind": "fact_ranking",
+      "need": "need-8eb1ffa7-a406-40b4-8d60-f443bcfb9e9a",
+      "returned": null,
+      "facts": null,
+      "factIds": null,
+      "tokens": null,
+      "decision": null
+    },
+    {
+      "ts": "2026-11-30T07:49:52.361Z",
+      "kind": "shadow_decision",
+      "need": "need-8eb1ffa7-a406-40b4-8d60-f443bcfb9e9a",
+      "returned": null,
+      "facts": null,
+      "factIds": [
+        "F31e3cf0ad0"
+      ],
+      "tokens": 274,
+      "decision": null
+    },
+    {
+      "ts": "2026-11-30T07:49:52.362Z",
+      "kind": "pre_step_decision",
+      "need": "need-8eb1ffa7-a406-40b4-8d60-f443bcfb9e9a",
+      "returned": null,
+      "facts": null,
+      "factIds": null,
+      "tokens": null,
+      "decision": "inject"
+    }
+  ],
+  "result": {
+    "decision": "inject",
+    "factId": "F31e3cf0ad0",
+    "nativeId": "F139",
+    "tokens": 274,
+    "factTokens": 162,
+    "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+  },
+  "control": {
+    "sessionId": "session-973b715f-0353-4963-ba9e-f1999e78cf0a",
+    "run": "shadow4 before async fact-index wiring",
+    "decision": "abstain",
+    "reason": "gap_not_covered",
+    "candidates": 64
+  },
+  "evidence": {
+    "decisionsFile": "docs/evidence/G16-hybrid-fact-index-decisions.jsonl",
+    "bytes": 11108,
+    "sha256": "dcb71555dd91ccf05d6aa9dcfd9bad06b354b6caa899fc5e906d5e2296a5cc09"
+  }
+}

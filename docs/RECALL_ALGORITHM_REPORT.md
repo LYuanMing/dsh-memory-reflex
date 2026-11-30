@@ -79,3 +79,12 @@
 ## 7. 结论
 
 事实级 Dense/BM25/RRF 检索在冻结快照上显著改善 Topic-only 的候选缺失；索引与断言过滤是可复用算法成果。当前结果只能支持“进入 memory_ops 统一 Fact Registry 的候选算法”，不能支持生产 Active、生产索引或“召回能力已验收”。
+
+
+## 8. m23354 职责调整后的定位（2026-11-30）
+
+- Reflex 继续保留并维护 `core/facts/registry.mjs`、`core/retrieval/fact-index.mjs`、BGE/BM25/RRF 作为**隔离实验算法**；不升级为生产事实权威。
+- 现有算法移交清单见 `docs/REFLEX_FACT_INFRA_HANDOVER.md`；后续统一 Semantic Fact Registry、断言级 BGE/BM25/RRF 索引由 Memory Ops 维护。
+- 事实级检索结果只能作为算法验证与开发诊断；生产事实检索验收需由 Memory Ops 统一 Registry 产生。
+- KSC 1.0 客户端与 Knowledge Validity Gate 已接入 Reflex 消费侧，见 `docs/KSC_CLIENT_ADAPTER.md`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。
+- 本报告的 100 任务数字仍为离线/隔离结果，不是 Task Success，也不用于生产 Active 放行。

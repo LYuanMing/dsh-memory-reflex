@@ -16,5 +16,9 @@
   "facts": 782,
   "factsSha256": "ca11b2cde5b499dd75437522f7e4dc1abac8a75779e6f39ba02c05adefb2da2f",
   "tasksSha256": "3ab4805366516efbd354666ab4369ae7e7915c4953982595f5982187cdcd84ef",
-  "limitation": "20 rows are the user's 2026-11-28 human review. 40 positives are assistant-curated from anchored source facts (entity, attribute, answer span checked). 20 hard negatives and 20 unknown controls have no human label. This is an offline necessity benchmark, not Task Success and not a real Agent execution-trace dataset."
+  "limitation": "20 rows are the user's 2026-11-28 human review. 40 positives are assistant-curated from anchored source facts (entity, attribute, answer span checked). 20 hard negatives and 20 unknown controls have no human label. This is an offline necessity benchmark, not Task Success and not a real Agent execution-trace dataset.",
+  "factsFileSha256": "f20d4487040aa67083c8f766452dc8be54b01e1255a35dff414b441e98922ccd",
+  "tasksFileSha256": "f3f31fa03a6c873fda2417f990c294381b7615c78bf73b5c8021023c51d769d4",
+  "hashConvention": "factsSha256/tasksSha256 hash JSON.stringify(parsed array); factsFileSha256/tasksFileSha256 hash the exact file bytes",
+  "frozenAt": "2026-11-30T08:01:57.140Z"
 }

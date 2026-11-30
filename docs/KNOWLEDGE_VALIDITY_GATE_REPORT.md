@@ -1,0 +1,155 @@
+# Knowledge Validity Gate 实现与实验报告
+
+**状态**：Implemented / Tested / Shadow-Observed；**未生产启用**
+**日期**：2026-11-30
+**需求来源**：m23354 第 4、5 条
+**代码**：`core/ksc/contract.mjs`、`core/select/validity.mjs`、`core/select/pipeline.mjs`、`core/runtime/app.mjs`、`core/inject/format.mjs`
+**报告口径**：实现与隔离证据；不宣称生产 Task Success。
+
+## 1. 结论
+
+1. 门禁已实现在必要性、Context Awareness、Memory Gain **之前**：`app.applyKnowledgeValidity` 在 `expandGraphCandidates` 后、`assessSemantics`/`buildContextKnowledge` 前过滤候选；`select` 内再次在 `necessityGate` 前执行 `validityGate`。
+2. 已确认失效的事实不能靠高相关、高收益或低 token 进入注入：`validityGate` 在打分前移除 `invalid`，并且组级最终复核 `revalidateGroups` 在注入事务前再删一次。
+3. `unknown` 不提升为 current：默认 `conditional` 并附“当前有效性未记录：条件化参考”；可配置 `unknownPolicy=abstain` 或 `allowConditional=false`。
+4. 历史查询允许旧事实，但必须显式标记“历史记录：不是当前有效知识”；当前问句下 `superseded/retired/outdated/expired` 一律拒绝。
+5. 真机 Shadow 已验证标记出现在注入块中：`session-e5182844-cf2d-4c97-b20c-7167e90e5b23` step2，`F54971e3e0d`，`validityConditional=[{reason:"unknown_validity"}]`，注入块含“知识有效性：当前有效性未记录：条件化参考”；无真实注入/账本。
+6. 目前只有隔离 Fact API 的 `semantics` 投影，尚无 Memory Ops 正式 KSC 的 lifecycle/supersession；因此“已确认失效”规则已测，但没有真实生产失效样本。
+
+## 2. 顺序与调用点
+
+```text
+pre-step
+  → 同步/异步召回（Topic、Fact API、FactIndex）
+  → expandGraphCandidates
+  → applyKnowledgeValidity   ← 过滤候选，写 knowledge_validity
+  → assessSemantics (Tier2)
+  → buildContextKnowledge
+  → select:
+        validityGate           ← 必要性之前
+        necessityGate
+        context awareness / known
+        group generation / memory gain
+        dependency closure
+  → revalidateGroups           ← 注入前最终复核
+  → controller.attempt
+```
+
+设计理由：
+
+- 若先做 Context Awareness，失效事实会被误判为“已知/可复用”，污染八态。
+- 若先做 Memory Gain，高收益会掩盖失效状态。
+- 若只在选择前做一次，异步召回或并发 generation 变化可能在准备注入前引入旧事实；所以最终复核单独存在。
+
+## 3. 状态与规则
+
+`assessKnowledgeValidity` 返回四种状态：
+
+| 状态 | 含义 | 是否可注入 | 标记 |
+|---|---|---|---|
+| `valid` | current/active/validated 且证据不弱 | 是 | 无 |
+| `conditional` | unknown lifecycle、弱证据、high/critical 风险 | 是（可配拒绝） | 是 |
+| `historical` | 历史问句下的旧/过期/被取代事实 | 是（仅历史查询） | 是 |
+| `invalid` | 不合格、撤销、retracted、过期当前问句、generation/revision 不匹配等 | 否 | 无 |
+
+硬拒顺序：
+
+1. `eligibility === false`
+2. lifecycle `invalid|revoked`
+3. resolution `retracted|invalid`
+4. `riskOverlay.level === "block"`
+5. registry generation 不匹配
+6. assertion revision 不匹配
+7. `validUntil` 过期（历史问句转 historical）
+8. 旧 lifecycle / `supersededBy` 非空（历史问句转 historical）
+9. high/critical 风险 → conditional（`allowConditional=false` 则 invalid）
+10. current + 弱证据 → conditional
+11. unknown → conditional/abstain
+
+## 4. 配置
+
+```json
+{
+  "select": {
+    "knowledgeValidity": {
+      "enabled": true,
+      "historicalQueryAllowance": true,
+      "unknownPolicy": "conditional",
+      "allowConditional": true,
+      "maxRiskLevel": "high"
+    }
+  }
+}
+```
+
+- `unknownPolicy`：`conditional`（默认）或 `abstain`。
+- `allowConditional=false`：把弱证据/高风险/unknown 直接拒绝，用于严格场景。
+- `maxRiskLevel` 目前用于配置校验与风险分支；后续可细化到 moderate。
+- 未改 `minRelevance`/`scoreThreshold`，门禁不靠调阈值通过。
+
+## 5. 注入块标记
+
+`core/inject/format.mjs` 在每条事实正文后追加：
+
+- `知识有效性：当前有效性未记录：条件化参考`
+- `知识有效性：证据等级不足：作为条件化参考，使用前需核验`
+- `知识有效性：风险标记较高：作为条件化参考，使用前需核验`
+- `知识有效性：历史记录：不是当前有效知识，仅用于历史查询`
+
+标记是注入文本的一部分，模型可见；不是仅日志。
+
+## 6. 实验与证据
+
+### 6.1 真机 Shadow（unknown lifecycle）
+
+- 探针：`probe/reflex-topic-only-shadow.patch.yml`，mock LLM，Topic-only。
+- 会话：`session-e5182844-cf2d-4c97-b20c-7167e90e5b23`。
+- 问题：`captureToolMaxChars 默认值和上限是多少？`
+- step2 `shadow_decision`：注入 `F54971e3e0d`，`tokens=251`。
+- `pre_step_decision.validityConditional=[{"id":"F54971e3e0d","reason":"unknown_validity"}]`。
+- 注入块包含“知识有效性：当前有效性未记录：条件化参考”。
+- 无真实注入、无 ledger（shadow 模式）。
+
+证据：
+
+- `docs/evidence/KSC-VALIDITY-20261130.json`：1,588 B，SHA256 `ad3b1cd5df2a442d3321ea73e6fb97fb92d49aa0eb5d20ba8fe1e729b651af72`。
+- `docs/evidence/KSC-VALIDITY-20261130.txt`：466 B，SHA256 `1a4034ae8a329da03d61af6b62e07f1bc6b0ca4b097ac37d1a719a423b6db02a`。
+
+### 6.2 隔离 Fact API 的 KSC 投影
+
+- 服务：`http://127.0.0.1:1945`，`fact-api-v1`，只读，PID 17136。
+- Registry：`_work/joint-registry-3`，10,429 facts / 381 topics，`generated_at 2026-11-30T07:14:22.580726Z`。
+- 查询 `max_concurrent` 返回 `semantics`：subject=embedding、attribute=max_concurrent、value=2、modality=configured、lifecycle=current、owners=[embedding]。
+- `fact-api-ksc-live.test.mjs` 2/2：真实 semantics 投影与 KSC 投影可 validate；resolve 保持 `fact_uid` 身份。
+
+证据：
+
+- `docs/evidence/FACT-API-KSC-20261130.json`：2,541 B，SHA256 `0d9bf570c7a21844a96ffb411cade909264f2e90a2b1b6edf9db06ed05b1d7ff`。
+- `docs/evidence/FACT-API-KSC-20261130.txt`：519 B，SHA256 `ce5e6eb49a5bc90e0f3d6b704500e66b1fca979824ea0e5a91ef162304bb6d94`。
+
+### 6.3 Generation 失效
+
+- 若 `state.factApiGeneration` 与 health 的 `registry.generated_at` 不一致，Fact API 候选被清空并记录 `fact_api_generation_changed`（D-079）。
+- 这是“候选失效”，不是“已注入上下文撤回”；报告不把两者混同。
+
+### 6.4 测试
+
+- `test/unit/validity.test.mjs` 9/9：ineligible、revoked、retracted、superseded 当前/历史、validUntil、generation/revision mismatch、unknown、block 风险。
+- `test/unit/ksc-contract.test.mjs` 5/5。
+- `test/integration/app.test.mjs`：validity gate 在 pre-step 过滤，最终复核删除组。
+- 全量：382 tests / 371 pass / 11 skipped（标准）；382/382（live）。
+
+## 7. 尚未验证 / 风险
+
+1. **无真实生产 lifecycle**：没有 Memory Ops 正式 `lifecycle/supersession` 返回；规则只用 fixture 与本地投影验证。
+2. **无真实跨 Topic 取代**：`supersededBy` 目前只在事实自身字段中；跨 Topic 解析尚未由 Memory Ops 提供。
+3. **unknown 默认条件化可能仍注入旧知识**：这是有意的保守策略，但在生产前需要人工复核“条件化参考”是否足够安全；严格模式 `unknownPolicy=abstain` 可作对照。
+4. **历史查询识别是启发式**：中文关键词覆盖有限；误判会允许旧事实，需在 E3/E4 数据集验证。
+5. **最终复核的并发窗口**：pre-step 最后检查与事务之间仍有毫秒级窗口；Reflex 不假设能撤回已持久化内容，只保证不在已知失效时注入。
+6. **报告没有证明“失效知识不冒充当前”在真实任务中的比例**；下一阶段用独立 E3 对抗集和 Shadow 统计。
+
+## 8. 下一步
+
+1. 等 Memory Ops 交付正式 KSC 字段后，接入 lifecycle/supersession/relation revision 的真实值。
+2. 构建 E3 对抗集（同名不同实体、同实体不同属性、单位、版本、当前/建议、配置/物理能力、条件、元事实、否定假设）。
+3. 在 Shadow 中统计 `knowledge_invalid`、`conditional`、`historical` 的比例和人工复核。
+4. 与 Memory Ops 联合验证 KSC T01–T33 中涉及失效/取代/历史查询的场景。

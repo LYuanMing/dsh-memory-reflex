@@ -61,6 +61,23 @@ test("hybrid fuses dense and sparse branches with RRF", async () => {
   assert.ok(hit.rows[0].components.dense || hit.rows[0].components.bm25);
 });
 
+test("load re-derives entities so parser fixes apply without a rebuild", () => {
+  const dir = mkdtempSync(join(tmpdir(), "fact-index-load-"));
+  try {
+    const path = join(dir, "index.json");
+    const idx = new FactIndex({ scopeUri: scope });
+    idx.upsert([{ ...f1, entities: ["stale-entity"] }]);
+    idx.save(path);
+    const loaded = new FactIndex({ scopeUri: scope });
+    loaded.load(path);
+    const fact = loaded.registry.get(f1.id);
+    assert.ok(fact.entities.includes("COM15"));
+    assert.ok(!fact.entities.includes("stale-entity"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("read-back verifies the statement in the authoritative document", async () => {
   const idx = new FactIndex({ scopeUri: scope });
   idx.upsert([f1]);

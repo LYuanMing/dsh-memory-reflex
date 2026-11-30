@@ -1462,3 +1462,34 @@
 - 现状：`eval/review/coverage-comparison.json` 为 pending-review，`coverage-quality` 仍 block；生产 Active 仍被 shadow-window（<14 天）、独立 human-review（0 条）与 coverage-quality 阻塞。未伪造 human_review，也未把 4 条变更样本标成 invalid 来凑 30 条。
 
 **测试与证据**：标准 **353 tests / 344 pass / 9 skipped**（`docs/evidence/tests-full-20261130ba.txt`，SHA256 `0fa540b2…57fcb9`）；full live **353/353**（`docs/evidence/tests-full-20261130bb.txt`，SHA256 `9dcee0e7…822ef9`）。v2 oracle 选择恢复 1.00/1.00（binding 修复曾造成 V2-P045 一次选择遗漏，根因是 `相关性阈值定为 0.25` 未被 `bindingValues` 识别；已修复并重跑）。产物：`eval/results/coverage-comparison-raw.json`（SHA256 `175c2bfa…fb08`）、`eval/review/coverage-sample.json`（`b7909cb6…4234`）、`eval/review/coverage-form.html`（`16656b08…1866`）、`eval/review/coverage-delta-form.html`；`test/unit/binding.test.mjs` 7/7、`test/unit/coverage-delta.test.mjs` 2/2。
+
+
+## D-100 KSC 1.0 客户端与 Knowledge Validity Gate
+
+**依据**：m23354 第 3–5 条。
+
+**决定**：
+
+1. Reflex 只实现消费侧 KSC 投影与校验，不铸造权威身份、不写 Registry；来源区分 `local-fact` / `fact-api-projection`，不把投影称为 Memory Ops 正式交付。
+2. Knowledge Validity Gate 在 Necessity、Context Awareness、Memory Gain 之前运行；`select` 内再次执行，注入前 `revalidateGroups` 最终复核。已确认失效事实不能因相关/收益/租金进入注入。
+3. `unknown` 不提升为 current：默认条件化并加标记；可由 `unknownPolicy=abstain` 或 `allowConditional=false` 改为拒绝。历史查询允许旧事实，但必须标记。
+4. 当前只有隔离 Fact API 1945 的 `semantics` 投影与 fixture；没有真实 lifecycle/supersession 生产样本。报告不得把 fixture 当真实集成。
+
+**证据**：`docs/evidence/KSC-VALIDITY-20261130.json`（1,588 B，ad3b1cd5…）、`FACT-API-KSC-20261130.json`（2,541 B，0d9bf570…）、`tests-full-20261130bc/bd.txt`。
+
+**限制**：未与 Memory Ops 正式 KSC 服务联调；`relationRevision`/`indexCheckpoint`/`corpusCompleteness` 仅定义字段；跨 Topic 取代无真实服务样本；生产 Active/Tier2 仍关闭。
+
+## D-101 事实基础设施移交与评测隔离
+
+**依据**：m23354 第 2、9 条；m22514 评测隔离要求。
+
+**决定**：
+
+1. Reflex 的 FactRegistry/FactIndex/BGE/BM25/RRF 保留为隔离实验算法，移交清单见 `docs/REFLEX_FACT_INFRA_HANDOVER.md`；不将其升级为生产权威，也不重复 Memory Ops 的语义身份、生命周期、全局关系与历史演进。
+2. 生产 `eval/snapshot-v2` 的数组哈希缺陷用 `eval/freeze-snapshot.mjs` 修复：保留旧数组哈希并新增 `factsFileSha256/tasksFileSha256`，拒绝 manifest 计数不一致。
+3. 生产 topics 中由评测生成的 `coverage-external-review.md`、`tier2-quality-eval.md` 通过 `eval/lib/corpus-filter.mjs` 排除；报告必须同时给出排除数量，不能把 clean 结果与未 clean 结果混算。
+4. 测试命令改为 `node --test "test/**/*.test.mjs"`：Node 24 会把目录当模块入口，目录形式已不可用。
+
+**证据**：`docs/EVALUATION_ISOLATION_REPORT.md`、`docs/BINDING_AND_TEMPORAL_SEMANTICS_REPORT.md`、`docs/HYBRID_RETRIEVAL_INTEGRATION_REPORT.md`、`docs/COGNITIVE_RECALL_BENCHMARK.md`、`docs/MEMORY_EVOLUTION_BENCHMARK.md`。
+
+**限制**：清洁语料后 P055 仍弃权；BM25/Hybrid 的 1.00 有词汇泄漏；E1–E8 多为 Partial；生产 Active/Tier2 关闭。

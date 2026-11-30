@@ -124,3 +124,45 @@
 2. 不得用“353 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除两项 block：14 天 Shadow、独立 100 条 human_review；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。
+
+## 7. m23354 职责调整与 KSC 1.0 接入（2026-11-30）
+
+### 7.1 职责边界
+
+- Reflex 继续负责全部 Cognitive Recall 与真实 Agent 收益评测；不再独立建设生产事实基础设施。
+- 现有 FactRegistry/FactIndex/BGE/BM25/RRF 保留、提交、形成移交说明（`docs/REFLEX_FACT_INFRA_HANDOVER.md`）；后续统一 Semantic Fact Registry、Knowledge Key Index、断言级向量索引、RRF 由 Memory Ops 维护。
+- Reflex 不重复 Memory Ops 的语义身份、生命周期、全局关系与历史演进；不把实验索引升级为第二套生产 Registry。
+
+### 7.2 已接入
+
+- KSC 1.0 客户端契约：`core/ksc/contract.mjs`（`ksc-1.0`，必填六字段，snake_case 归一化，投影来源区分）。
+- Knowledge Validity Gate：`core/select/validity.mjs`，位于 Necessity、Context Awareness、Memory Gain 之前；`revalidateGroups` 在注入前最终复核。
+- 双路召回保留：Topic + Fact API；Fact API 可独立于 Topic Top-K 发现知识；失败只降级，401/403 不绕过。
+- 反馈 handoff v1 增补 KSC 身份、assertion revision、registry generation、lifecycle、resolution、risk overlay 字段。
+- 隔离 Fact API 1945 真实返回 `semantics` 投影（10,429 facts / 381 topics，只读）；KSC live 测试 2/2。
+
+### 7.3 尚未交付
+
+- 官方 KSC 记录端点、权威 lifecycle/supersession/relation revision、index/semantic checkpoint、corpus completeness、反馈写回、统一断言级索引。
+- 因此“已确认失效不注入”只有 fixture 与本地投影验证，没有生产样本；生产 Active 继续 blocked。
+
+### 7.4 当前状态
+
+| 项目 | 状态 |
+|---|---|
+| Reflex 核心能力 | Implemented / Tested / Shadow-Observed with limitations |
+| KSC 客户端 | Implemented / Tested / Isolated-Validated |
+| Knowledge Validity Gate | Implemented / Tested / Shadow-Observed (unknown lifecycle) |
+| Fact API 真实集成 | Isolated live (1945), production disabled |
+| Recall 算法 | Isolated-Validated, 不作为生产权威 |
+| 生产 Active / Tier2 | 关闭/未授权 |
+| Shadow 14 天 | 进行中，需按代码版本切分 |
+| 100 条 human_review | 0 条独立人工标签（20 条为 external_llm_review） |
+| Coverage 人工复核 | 已完成门禁，但弱（12 uncertain） |
+| Task Success | 未采集（无模型凭据） |
+
+### 7.5 测试与证据
+
+- 标准：382 tests / 371 pass / 11 skipped；live：382/382。
+- 证据：`docs/evidence/tests-full-20261130bc.txt`（28,183 B，SHA256 d73fcc18d219aa134d84762ef47a9a362899cf64a0889dcc7beaa74bc26abc4b）、`tests-full-20261130bd.txt`（28,127 B，SHA256 b38a39e776bfdbbe53d2551896cbd750fc16227bb7be748236f6e172170a904a）。
+- KSC 真机 Shadow：`docs/evidence/KSC-VALIDITY-20261130.json`；Fact API KSC：`docs/evidence/FACT-API-KSC-20261130.json`。

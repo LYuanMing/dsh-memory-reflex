@@ -1,0 +1,155 @@
+import { kscFromFact } from "../ksc/contract.mjs";
+
+const HISTORICAL_QUERY = /历史|以前|曾经|过去|旧版本|当时的|最初|原来|旧值|沿革|演变|曾经是|以前是/;
+const CURRENT_LIFECYCLES = new Set(["current", "active", "validated"]);
+const OLD_LIFECYCLES = new Set(["historical", "outdated", "superseded", "retired", "expired"]);
+const HARD_INVALID_LIFECYCLES = new Set(["invalid", "revoked"]);
+const HARD_INVALID_RESOLUTIONS = new Set(["retracted", "invalid"]);
+const WEAK_EVIDENCE = new Set(["unverified", "assumption", "inference"]);
+
+export function isHistoricalQuery(question) {
+  return HISTORICAL_QUERY.test(String(question ?? ""));
+}
+
+function policyOf(config) {
+  const p = config?.select?.knowledgeValidity ?? {};
+  return {
+    enabled: p.enabled !== false,
+    historicalQueryAllowance: p.historicalQueryAllowance !== false,
+    unknownPolicy: p.unknownPolicy === "abstain" ? "abstain" : "conditional",
+    allowConditional: p.allowConditional !== false,
+    maxRiskLevel: p.maxRiskLevel ?? "high"
+  };
+}
+
+function marker(status, reason) {
+  if (status === "historical") return "历史记录：不是当前有效知识，仅用于历史查询";
+  if (status === "conditional") {
+    if (reason === "unknown_validity") return "当前有效性未记录：条件化参考";
+    if (reason === "evidence_not_current") return "证据等级不足：作为条件化参考，使用前需核验";
+    if (reason === "high_risk") return "风险标记较高：作为条件化参考，使用前需核验";
+    return "条件化参考：使用前需核验";
+  }
+  return null;
+}
+
+function parseTime(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const t = Date.parse(String(value));
+  return Number.isFinite(t) ? t : null;
+}
+
+export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), runtimeFacts = null } = {}) {
+  const policy = policyOf(config);
+  if (!policy.enabled) return { status: "valid", reason: "gate_disabled", marker: null };
+  if (!fact) return { status: "invalid", reason: "missing_fact", marker: null };
+  const ksc = kscFromFact(fact);
+  const historical = policy.historicalQueryAllowance && isHistoricalQuery(need?.question ?? "");
+  const lifecycle = String(ksc.lifecycle?.status ?? "unknown").toLowerCase();
+
+  if (ksc.eligibility === false) return { status: "invalid", reason: "ineligible", marker: null };
+  if (HARD_INVALID_LIFECYCLES.has(lifecycle)) return { status: "invalid", reason: "lifecycle_invalid", marker: null };
+  if (HARD_INVALID_RESOLUTIONS.has(ksc.resolutionStatus)) return { status: "invalid", reason: "resolution_invalid", marker: null };
+  if (ksc.riskOverlay?.level === "block") return { status: "invalid", reason: "risk_blocked", marker: null };
+
+  const expectedGeneration = runtimeFacts?.knowledgeGeneration ?? null;
+  if (expectedGeneration && ksc.registryGeneration && String(expectedGeneration) !== String(ksc.registryGeneration)) {
+    return { status: "invalid", reason: "generation_mismatch", marker: null, expectedGeneration, factGeneration: ksc.registryGeneration };
+  }
+  const expectedRevision = runtimeFacts?.assertionRevisions?.get?.(fact.id) ?? null;
+  if (expectedRevision && ksc.assertionRevision && String(expectedRevision) !== String(ksc.assertionRevision)) {
+    return { status: "invalid", reason: "assertion_revision_mismatch", marker: null };
+  }
+
+  const validUntil = parseTime(ksc.lifecycle?.validUntil);
+  if (validUntil !== null && validUntil < now) {
+    return historical
+      ? { status: "historical", reason: "expired_historical", marker: marker("historical", "expired_historical") }
+      : { status: "invalid", reason: "expired", marker: null };
+  }
+
+  if (OLD_LIFECYCLES.has(lifecycle)) {
+    if (!historical) return { status: "invalid", reason: "stale_lifecycle", marker: null };
+    return { status: "historical", reason: "historical_query", marker: marker("historical", "historical_query") };
+  }
+  if (ksc.supersession?.supersededBy?.length) {
+    if (!historical) return { status: "invalid", reason: "superseded", marker: null, supersededBy: ksc.supersession.supersededBy };
+    return { status: "historical", reason: "superseded_historical", marker: marker("historical", "superseded_historical") };
+  }
+
+  if (ksc.riskOverlay?.level && ["high", "critical"].includes(ksc.riskOverlay.level)) {
+    return policy.allowConditional
+      ? { status: "conditional", reason: "high_risk", marker: marker("conditional", "high_risk") }
+      : { status: "invalid", reason: "high_risk", marker: null };
+  }
+
+  if (CURRENT_LIFECYCLES.has(lifecycle)) {
+    if (WEAK_EVIDENCE.has(String(ksc.evidenceLevel ?? ""))) {
+      return policy.allowConditional
+        ? { status: "conditional", reason: "evidence_not_current", marker: marker("conditional", "evidence_not_current") }
+        : { status: "invalid", reason: "evidence_not_current", marker: null };
+    }
+    return { status: "valid", reason: "current", marker: null };
+  }
+
+  // Unknown lifecycles are not silently promoted to current. The default
+  // policy keeps them as an explicitly marked conditional reference; a strict
+  // profile can abstain. Both outcomes are deliberate, never "current".
+  if (policy.unknownPolicy === "abstain") return { status: "invalid", reason: "unknown_validity", marker: null };
+  return policy.allowConditional
+    ? { status: "conditional", reason: "unknown_validity", marker: marker("conditional", "unknown_validity") }
+    : { status: "invalid", reason: "unknown_validity", marker: null };
+}
+
+export function attachValidity(fact, assessment) {
+  // Hidden metadata: the fact object is shared with evaluation/replay code
+  // that compares JSON before and after select. Validity must be readable by
+  // the formatter without turning the fact into a different serialized value.
+  Object.defineProperty(fact, "knowledgeValidity", {
+    value: assessment, enumerable: false, configurable: true, writable: true
+  });
+  return fact;
+}
+
+export function validityGate({ facts = [], need, config, now = Date.now(), runtimeFacts = null } = {}) {
+  const usable = [];
+  const rejected = [];
+  for (const fact of facts) {
+    const assessment = assessKnowledgeValidity({ fact, need, config, now, runtimeFacts });
+    if (assessment.status === "invalid") rejected.push({ fact: fact.id, nativeId: fact.nativeId ?? null, ...assessment });
+    else usable.push({ fact, validity: assessment });
+  }
+  return {
+    ok: usable.length > 0,
+    usable: usable.map((u) => u.fact),
+    assessments: new Map(usable.map((u) => [u.fact.id, u.validity])),
+    rejected
+  };
+}
+
+/**
+ * Second check immediately before the injection transaction. It must not
+ * resurrect a fact rejected earlier, and it must not turn a conditional fact
+ * into current merely because no time passed.
+ */
+export function revalidateGroups({ groups = [], needsById = new Map(), config, now = Date.now(), runtimeFacts = null } = {}) {
+  const kept = [];
+  const dropped = [];
+  for (const group of groups) {
+    const need = needsById.get(group.need?.id) ?? group.need;
+    const facts = [];
+    const validity = [];
+    for (const fact of group.facts ?? []) {
+      const assessment = assessKnowledgeValidity({ fact, need, config, now, runtimeFacts });
+      if (assessment.status === "invalid") {
+        dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: assessment.reason });
+        continue;
+      }
+      facts.push(fact);
+      validity.push({ id: fact.id, ...assessment });
+    }
+    if (!facts.length) continue;
+    kept.push({ ...group, facts, factsValidity: validity });
+  }
+  return { groups: kept, dropped, changed: dropped.length > 0 };
+}

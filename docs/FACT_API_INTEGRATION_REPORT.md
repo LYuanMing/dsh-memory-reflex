@@ -139,3 +139,14 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 1. 用冻结 100 任务比较 Topic-only / Dense / BM25 / Hybrid / Topic+Fact API 的 fact recall、answerCorrect、注入精度与延迟。
 2. 把 Fact API 接入真实桌面 Shadow（`enabled=false` 默认），观察 14 天窗口中的补回率、误注入与 scope 拒斥。
 3. Generation 门禁、同步/异步失效、Fact API `--watch-current` 与 `registry_sync.py` 增量发布已实现（§5.2–§5.7）；下一步是在授权窗口把隔离 Fact API 以 `--watch-current` 接入真实桌面 Shadow，并由 `registry_sync.py` 触发一次发布，观察 pointer 切换、补回率、延迟与旧候选失效；生产 1939 仍未切换。
+
+
+## 8. KSC 1.0 投影与 1945 真实集成（2026-11-30）
+
+- 隔离 Fact API 1945：`memory_ops.fact_api` 指向 `_work/joint-registry-3`（10,429 facts / 381 topics），只读、validated，`generated_at 2026-11-30T07:14:22.580726Z`，PID 17136。
+- 查询 `max_concurrent` 返回 `semantics` 投影：`subject=embedding`、`attribute=max_concurrent`、`value=2`、`modality=configured`、`lifecycle=current`、`owners=[embedding]`。`FactApiClient` 保留 `semantics`/`ksc`，`kscFromFact` 生成 `fact-api-projection`，可被 `validateKscRecord` 接受。
+- 新增 `test/integration/fact-api-ksc-live.test.mjs` 2/2：真实 semantics 字段存在且可 validate；`resolve` 保持 `fact_uid` 身份、不混淆本地 F 号。
+- Generation 门禁：`expectedGeneration` 必须等于 health 的 `registry.generated_at`；不一致时 `fact_api_generation_mismatch`，候选清空，fallback Topic；已记录 `fact_api_generation_changed` 并清除旧 fact-api 候选。
+- 证据：`docs/evidence/FACT-API-KSC-20261130.json`（2,541 B，SHA256 0d9bf570c7a21844a96ffb411cade909264f2e90a2b1b6edf9db06ed05b1d7ff）、`FACT-API-KSC-20261130.txt`（519 B，SHA256 ce5e6eb49a5bc90e0f3d6b704500e66b1fca979824ea0e5a91ef162304bb6d94）。
+- KSC 消费侧顺序与失效规则见 `docs/KSC_CLIENT_ADAPTER.md`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`；尚未获得 Memory Ops 正式 KSC 端点，详见 `docs/MEMORY_OPS_DEPENDENCIES.md`。
+- 限制：1945 是隔离服务；`semantics` 是投影，不是完整 KSC；没有真实 lifecycle/supersession 生产样本；报告不把该结果当生产集成验收。

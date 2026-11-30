@@ -1,0 +1,120 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assessKnowledgeValidity, validityGate, revalidateGroups, isHistoricalQuery } from "../../core/select/validity.mjs";
+import { formatInjection } from "../../core/inject/format.mjs";
+import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
+
+function kscFact(overrides = {}) {
+  return makeFact({
+    statement: "Ollama 服务端 parallel_slots=2",
+    lifecycleStatus: "current",
+    resolutionStatus: "current",
+    evidenceLevel: "observation",
+    ...overrides
+  });
+}
+
+function ksc(overrides = {}) {
+  return {
+    sourceFactUid: "uid-1", knowledgeKey: "ollama.parallel_slots",
+    assertionId: "ast-1", assertionRevision: "rev-1",
+    text: "Ollama 服务端 parallel_slots=2",
+    lifecycle: { status: "current" }, resolutionStatus: "current",
+    eligibility: true, registryGeneration: "gen-1", ...overrides
+  };
+}
+
+test("current knowledge is valid; superseded and retired knowledge are not current", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "Ollama 的 parallel_slots 是多少？" });
+  const current = kscFact({ ksc: ksc() });
+  assert.equal(assessKnowledgeValidity({ fact: current, need, config }).status, "valid");
+  const superseded = kscFact({ ksc: ksc({ supersession: { supersededBy: ["uid-2"] } }) });
+  assert.equal(assessKnowledgeValidity({ fact: superseded, need, config }).reason, "superseded");
+  const retired = kscFact({ lifecycleStatus: "retired", ksc: ksc({ lifecycle: { status: "retired" } }) });
+  assert.equal(assessKnowledgeValidity({ fact: retired, need, config }).reason, "stale_lifecycle");
+});
+
+test("a historical question may use old knowledge, a current question may not", () => {
+  const config = makeConfig();
+  const fact = kscFact({ lifecycleStatus: "superseded", ksc: ksc({ lifecycle: { status: "superseded" }, supersession: { supersededBy: ["uid-2"] } }) });
+  const currentNeed = makeNeed({ question: "现在 Ollama 的 parallel_slots 是多少？" });
+  const historicalNeed = makeNeed({ question: "历史上 Ollama 的 parallel_slots 曾经是多少？" });
+  assert.equal(assessKnowledgeValidity({ fact, need: currentNeed, config }).status, "invalid");
+  const historical = assessKnowledgeValidity({ fact, need: historicalNeed, config });
+  assert.equal(historical.status, "historical");
+  assert.match(historical.marker, /历史记录/);
+  assert.equal(isHistoricalQuery("旧版本配置是什么"), true);
+});
+
+test("expired, ineligible and risk-blocked facts are invalid", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前配置是什么？" });
+  assert.equal(assessKnowledgeValidity({ fact: kscFact({ ksc: ksc({ lifecycle: { status: "current", validUntil: "2020-01-01T00:00:00Z" } }) }), need, config }).reason, "expired");
+  assert.equal(assessKnowledgeValidity({ fact: kscFact({ ksc: ksc({ eligibility: false }) }), need, config }).reason, "ineligible");
+  assert.equal(assessKnowledgeValidity({ fact: kscFact({ ksc: ksc({ riskOverlay: { level: "block" } }) }), need, config }).reason, "risk_blocked");
+});
+
+test("unknown lifecycle is conditional, never silently current", () => {
+  const need = makeNeed({ question: "captureMaxLength 是多少？" });
+  const fact = kscFact({ lifecycleStatus: "unknown", ksc: ksc({ lifecycle: { status: "unknown" }, resolutionStatus: "unresolved" }) });
+  const lenient = makeConfig();
+  const assessment = assessKnowledgeValidity({ fact, need, config: lenient });
+  assert.equal(assessment.status, "conditional");
+  assert.match(assessment.marker, /条件化参考/);
+  const strict = makeConfig({ select: { grounding: false, knowledgeValidity: { unknownPolicy: "abstain" } } });
+  assert.equal(assessKnowledgeValidity({ fact, need, config: strict }).reason, "unknown_validity");
+  const noConditional = makeConfig({ select: { grounding: false, knowledgeValidity: { allowConditional: false } } });
+  assert.equal(assessKnowledgeValidity({ fact, need, config: noConditional }).status, "invalid");
+});
+
+test("registry generation and assertion revision mismatch invalidation", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "captureMaxLength 是多少？" });
+  const fact = kscFact({ ksc: ksc({ lifecycle: { status: "current" } }) });
+  assert.equal(assessKnowledgeValidity({ fact, need, config, runtimeFacts: { knowledgeGeneration: "gen-2" } }).reason, "generation_mismatch");
+  const revisions = new Map([[fact.id, "rev-old"]]);
+  assert.equal(assessKnowledgeValidity({ fact, need, config, runtimeFacts: { assertionRevisions: revisions } }).reason, "assertion_revision_mismatch");
+});
+
+test("weak evidence is a conditional reference, not current", () => {
+  const fact = kscFact({ ksc: ksc({ evidenceLevel: "unverified" }) });
+  const assessment = assessKnowledgeValidity({ fact, need: makeNeed(), config: makeConfig() });
+  assert.equal(assessment.status, "conditional");
+  assert.equal(assessment.reason, "evidence_not_current");
+});
+
+test("validityGate keeps valid/conditional facts and reports rejected ones", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前配置是什么？" });
+  const valid = kscFact({ id: "F-valid", ksc: ksc() });
+  const invalid = kscFact({ id: "F-invalid", ksc: ksc({ lifecycle: { status: "retired" } }) });
+  const gate = validityGate({ facts: [valid, invalid], need, config });
+  assert.equal(gate.ok, true);
+  assert.deepEqual(gate.usable.map((f) => f.id), ["F-valid"]);
+  assert.equal(gate.rejected.length, 1);
+  assert.equal(gate.rejected[0].reason, "stale_lifecycle");
+});
+
+test("the final revalidation drops a group whose fact became invalid", () => {
+  const config = makeConfig({ select: { grounding: false, knowledgeValidity: { unknownPolicy: "abstain" } } });
+  const need = makeNeed({ question: "当前配置是什么？" });
+  const valid = kscFact({ ksc: ksc() });
+  const unknown = kscFact({ id: "F-unknown", ksc: ksc({ lifecycle: { status: "unknown" } }) });
+  const groups = [{ need, facts: [valid, unknown], score: { v: 1 } }];
+  const result = revalidateGroups({ groups, needsById: new Map([[need.id, need]]), config });
+  assert.equal(result.changed, true);
+  assert.equal(result.groups.length, 1);
+  assert.deepEqual(result.groups[0].facts.map((f) => f.id), [valid.id]);
+  assert.equal(result.dropped[0].reason, "unknown_validity");
+});
+
+test("the injection block carries the validity marker", () => {
+  const config = makeConfig();
+  const need = makeNeed({ id: "n1", kind: "knowledge", gap: { type: "parameter" } });
+  need.epoch = 0;
+  const fact = kscFact({ id: "F-mark", ksc: ksc({ lifecycle: { status: "unknown" } }), knowledgeValidity: { status: "conditional", reason: "unknown_validity", marker: "当前有效性未记录：条件化参考" } });
+  const formatted = formatInjection({ groups: [{ need, facts: [fact] }], config, messageId: "m1" });
+  assert.equal(formatted.ok, true);
+  assert.match(formatted.text, /知识有效性：当前有效性未记录/);
+});

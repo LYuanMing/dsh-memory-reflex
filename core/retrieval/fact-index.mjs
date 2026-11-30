@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { extractEntities } from "../facts/parser.mjs";
 import { FactRegistry } from "../facts/registry.mjs";
 import { normalizeStatement, sha256 } from "../util/hash.mjs";
 import { normalizeSpace } from "../util/text.mjs";
@@ -262,8 +263,13 @@ export class FactIndex {
     this.bm25 = new BM25Index({ k1: this.bm25.k1, b: this.bm25.b });
     this.vectors.clear();
     for (const fact of payload.facts ?? []) {
-      const r = this.registry.upsert(fact);
-      if (r.ok) this.bm25.add(fact.id, fact.statement);
+      // A persisted index may predate the current parser. Re-derive the
+      // entity projection on load so parser fixes apply without forcing a
+      // full embedding rebuild; the statement and revision stay untouched.
+      const entities = extractEntities(fact.statement);
+      const next = entities.length ? { ...fact, entities } : fact;
+      const r = this.registry.upsert(next);
+      if (r.ok) this.bm25.add(next.id, next.statement);
     }
     for (const [id, revision, vector] of payload.vectors ?? []) this.vectors.set(id, { revision, vector });
     return { facts: this.registry.size, vectors: this.vectors.size, updatedAt: payload.updatedAt ?? null };

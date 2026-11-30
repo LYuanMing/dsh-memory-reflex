@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "fact-api-ksc-live",
+  "generatedAt": "2026-11-30T08:33:32.693Z",
+  "baseUrl": "http://127.0.0.1:1945",
+  "httpStatus": {
+    "health": 200,
+    "facts": 200
+  },
+  "health": {
+    "api_version": "fact-api-v1",
+    "read_only": true,
+    "generation": "2026-11-30T07:14:22.580726Z",
+    "counts": {
+      "facts": 10429,
+      "topics": 381,
+      "retired": 0
+    }
+  },
+  "query": {
+    "q": "max_concurrent",
+    "limit": 5,
+    "status": "current",
+    "topic_prefix": "viking://user/admin/memories/topics/openviking/"
+  },
+  "returned": 7,
+  "firstFact": {
+    "fact_uid": "fact-d23e71dbf495e59a2e56",
+    "local_fact_id": "F061",
+    "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+    "statement": "embedding 仍为本地 bge-m3-8k，max_concurrent=2 不变。",
+    "evidence_level": "conclusion:reported",
+    "lifecycle_status": "current",
+    "source_status": "fresh",
+    "source_revision": {
+      "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+      "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+      "version": "10"
+    },
+    "semantics": {
+      "subject": "embedding",
+      "component": "embedding",
+      "owners": [
+        "embedding"
+      ],
+      "owner_ambiguous": false,
+      "attribute": "max_concurrent",
+      "attributes": [
+        "max_concurrent"
+      ],
+      "values": [
+        {
+          "attribute": "max_concurrent",
+          "value": 2
+        }
+      ],
+      "value": 2,
+      "unit": null,
+      "modality": "configured",
+      "conditions": [],
+      "evidence": "conclusion:reported",
+      "lifecycle": "current",
+      "source_revision": {
+        "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+        "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+        "version": "10"
+      },
+      "supersession": {
+        "supersedes": [],
+        "superseded_by": [],
+        "value_before": null,
+        "value_after": null
+      },
+      "known_fields": {
+        "subject": true,
+        "component": true,
+        "attribute": true,
+        "value": true,
+        "unit": false,
+        "modality": true,
+        "lifecycle": true
+      }
+    }
+  },
+  "limitations": [
+    "Read-only isolated Fact API on 1945; not the production 1939 registry.",
+    "The KSC 1.0 fields are not yet served by Memory Ops; semantics is the available projection.",
+    "No write, no promotion, no Admin/Executor path."
+  ]
+}

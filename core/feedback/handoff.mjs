@@ -2,6 +2,7 @@ import { appendFileSync, mkdirSync, readFileSync, renameSync, statSync } from "n
 import { dirname, join } from "node:path";
 import { sha1 } from "../util/hash.mjs";
 import { normalizeSpace } from "../util/text.mjs";
+import { kscFromFact } from "../ksc/contract.mjs";
 
 // Read-only feedback handoff to Memory Ops.
 //
@@ -49,13 +50,24 @@ function decisionOf(state) {
 }
 
 export function factIdentityForHandoff(fact) {
+  const ksc = kscFromFact(fact);
   return {
     fact_uid: fact?.factUid ?? null,
+    source_fact_uid: ksc?.sourceFactUid ?? null,
+    knowledge_key: ksc?.knowledgeKey ?? null,
+    assertion_id: ksc?.assertionId ?? null,
+    assertion_revision: ksc?.assertionRevision ?? null,
     local_fact_id: fact?.id ?? null,
     native_fact_id: fact?.nativeId ?? null,
     topic_uri: fact?.sourceUri ?? fact?.uri ?? null,
     revision: fact?.revision ?? null,
     source_document_revision: fact?.docRevision ?? null,
+    registry_generation: ksc?.registryGeneration ?? fact?.apiGeneration ?? null,
+    relation_revision: ksc?.relationRevision ?? null,
+    lifecycle: ksc?.lifecycle?.status ?? null,
+    resolution_status: ksc?.resolutionStatus ?? null,
+    risk_overlay: ksc?.riskOverlay ?? null,
+    corpus_completeness: ksc?.corpusCompleteness ?? null,
     api_generation: fact?.apiGeneration ?? null,
     statement: fact?.statement ?? "",
     evidence_status: fact?.evidenceStatus ?? fact?.evidenceLevel ?? null,

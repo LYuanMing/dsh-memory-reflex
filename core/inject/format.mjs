@@ -31,6 +31,7 @@ export function formatInjection({ groups, config, messageId }) {
       } else {
         lines.push(`- [${f.nativeId ?? f.id}｜${label}] ${f.statement}`);
       }
+      if (f.knowledgeValidity?.marker) lines.push(`  知识有效性：${f.knowledgeValidity.marker}`);
       const conditions = (f.conditions ?? []).filter((c) => !(g.recovery && isPlaceholderCondition(c)));
       for (const c of conditions) lines.push(`  条件：${c}`);
       for (const e of f.exceptions ?? []) lines.push(`  例外：${e}`);

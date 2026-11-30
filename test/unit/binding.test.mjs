@@ -68,12 +68,12 @@ test("single-attribute embedding fact beats a shorter multi-attribute fact", () 
   assert.deepEqual(res.groups.flatMap((g) => g.facts.map((f) => f.id)), ["F_SINGLE"]);
 });
 
-test("multi-attribute fact does not win solely because it is shorter", () => {
+test("an Ollama question prefers the Ollama-owned fact over an embedding-owned one", () => {
   const n = need("Ollama 最多同时处理多少个请求（max_concurrent）？", "max_concurrent");
   const facts = [fact("F_MULTI", multi), fact("F_SINGLE", single), fact("F_OLLAMA", ollama), fact("F_SEMANTIC", semantic)];
   const res = decide(facts, n);
   assert.equal(res.decision, "inject");
-  assert.deepEqual(res.groups.flatMap((g) => g.facts.map((f) => f.id)), ["F_SINGLE"]);
+  assert.deepEqual(res.groups.flatMap((g) => g.facts.map((f) => f.id)), ["F_OLLAMA"]);
 });
 
 test("timeout question uses the explicit change to 300 rather than the older 900 readback", () => {

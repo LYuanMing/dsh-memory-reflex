@@ -1,5 +1,6 @@
 import { normalizeSpace } from "../util/text.mjs";
 import { attributeTokens, bindingValues, primaryEntity } from "./grounding.mjs";
+import { desiredModality, factSemantics, needSemantics, ownerRelation } from "../facts/semantics.mjs";
 
 const QUALIFIER_STOP = new Set([
   "max", "min", "maximum", "minimum", "many", "much", "what", "which", "how",
@@ -67,13 +68,22 @@ export function assessBinding({ need, fact }) {
   const keys = attributeKeyCount(statement);
   const atomicity = 1 / (1 + 0.7 * Math.max(0, keys - 1));
   const direct = focus && bindingValues(statement, focus).length > 0 ? 1 : 0;
-  const update = focus && /(→|->|改为|调整为|降到|提高到|更新为|降为|升为)/.test(statement)
-    && containsFocus(statement, focus) ? 1 : 0;
+  const focusIdx = focus ? statement.toLowerCase().indexOf(String(focus).toLowerCase()) : -1;
+  const update = focusIdx >= 0 && /(→|->|改为|调整为|降到|提高到|更新为|降为|升为)/.test(statement.slice(Math.max(0, focusIdx - 40), focusIdx + 80)) ? 1 : 0;
   const idx = focus ? statement.toLowerCase().indexOf(String(focus).toLowerCase()) : -1;
   // A value buried in a long log/report is less direct than one whose subject is
   // the requested attribute. This is a tie-breaker only; grounding still gates.
   const salience = idx < 0 ? 0 : idx <= 20 ? 1 : Math.max(0.1, 1 - (idx - 20) / 120);
-  const score = 0.4 * atomicity + 0.3 * direct + 0.3 * salience + 0.1 * qualifier;
+  // D-100: when the question names a component, a fact owned by that component
+  // must outrank a generic fact with the same attribute and value. Unknown
+  // ownership is neutral, not a match.
+  const needSem = needSemantics(need);
+  const factSem = factSemantics(fact);
+  const owner = ownerRelation(needSem, factSem);
+  const ownerMatch = owner.status === "match" ? 1 : 0;
+  const wantedModality = desiredModality(need);
+  const modalityMatch = wantedModality && (factSem.modality === "recommended" || factSem.modality === "decided") ? 1 : 0;
+  const score = 0.3 * atomicity + 0.2 * direct + 0.15 * salience + 0.1 * qualifier + 0.15 * ownerMatch + 0.15 * update;
   return {
     score: Number(score.toFixed(6)),
     qualifier: Number(qualifier.toFixed(3)),
@@ -81,7 +91,11 @@ export function assessBinding({ need, fact }) {
     direct,
     salience: Number(salience.toFixed(3)),
     update,
-    keys
+    keys,
+    ownerStatus: owner.status,
+    ownerMatch,
+    modality: factSem.modality,
+    modalityMatch
   };
 }
 

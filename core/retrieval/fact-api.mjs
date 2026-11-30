@@ -98,7 +98,11 @@ export function factFromApiRecord(record, { scopeUri, allowStale = false, requir
     hedge: detectHedge(statement),
     fetchedAt: Date.now(),
     origin: "fact-api",
-    apiGeneration: generation ? String(generation) : null
+    apiGeneration: generation ? String(generation) : null,
+    // Memory Ops 1.0 projection (read-only). Neither field is authoritative:
+    // the Topic markdown and the Memory Ops registry remain the authority.
+    semantics: record.semantics ?? null,
+    ksc: record.ksc ?? null
   };
   return { ok: true, fact };
 }

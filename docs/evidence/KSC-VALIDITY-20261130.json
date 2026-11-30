@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "ksc-validity-evidence",
+  "generatedAt": "2026-11-30T08:33:15.810Z",
+  "sessionId": "session-e5182844-cf2d-4c97-b20c-7167e90e5b23",
+  "prompt": "captureToolMaxChars 默认值和上限是多少？",
+  "step": 2,
+  "mode": "shadow",
+  "decision": "inject",
+  "factId": "F54971e3e0d",
+  "tokens": 251,
+  "validityConditional": [
+    {
+      "id": "F54971e3e0d",
+      "reason": "unknown_validity"
+    }
+  ],
+  "injectionText": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-f46adf18-ac65-4b35-8258-28c12acd7f71\" kind=\"knowledge\" gap=\"parameter\">\n- [F020｜观察] 代码路径确认生效的键：`captureMaxLength=50000`（`shared/capture-utils.mjs` 截断，默认 24000）、`captureToolMaxChars=100000`（默认 1000000）、`recallMaxTokens=6000`（`shared/recall-core.mjs`，默认 1600）、`recallQueryExpansion=auto`、`recallDedupTurns=3`（默认 5）、`recallCompress=off`（注入块为原始摘要）。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/openviking/dsh-plugin-config.md\n</need>\n</memory-reflex>",
+  "limitations": [
+    "Single mock-LLM shadow session; no real injection or ledger.",
+    "The source topic fact has no recorded lifecycle, so the gate marks it conditional rather than current.",
+    "The marker is visible to the model only in shadow logs; active mode was not enabled."
+  ]
+}

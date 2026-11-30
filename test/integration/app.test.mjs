@@ -66,6 +66,31 @@ test("tool failure focuses on the device rather than the error class", async () 
   assert.equal(need.structure.requiredAttribute, "failure_cause");
 });
 
+test("async recall merges an independent fact-index result", async () => {
+  const indexed = makeFact({
+    id: "F31e3cf0ad0",
+    statement: "在什么条件下事实集合值得注入？只有预计净收益大于零的事实集合才值得注入。",
+    answersGap: ["condition"],
+    entities: ["事实集合", "净收益"],
+    revision: "r-index"
+  });
+  const factIndex = {
+    size: 1,
+    embedder: null,
+    upsert: () => ({ changedIds: [] }),
+    search: async () => ({ facts: [indexed], counts: { bm25: 1 }, denseUnavailable: null, durationMs: 1 })
+  };
+  const app = makeApp({}, { factIndex });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("在什么条件下事实集合值得注入？");
+  const first = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(first.messages.length, 1, "async candidates are not available in the same step");
+  await app.recall.drain();
+  const second = await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [user] });
+  assert.equal(second.messages.length, 2, "the next pre-step injects the fact-index candidate");
+  assert.match(second.messages[1].content[0].text, /F139|事实集合/);
+});
+
 test("missing persisted event releases budget on expiry", async () => {
   const app = makeApp();
   await app.onAgentCreated(agent, "startup");

@@ -825,3 +825,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、独立 100 条 human-review（无 human_review 标签）与 coverage-quality（D-099 重建 raw 后 4 条变更样本待 delta 复核）阻塞；旧 LYM 39/40 复核只对应旧 raw，且 12 条 uncertain 不是质量证明；不得把 v2 的 1.00 写进上线放行结论。
 - 工具触发正向召回（§2.21）：修复前因 focus 停在 `Write-Error`，知识库中的 COM15 失败原因被判 `gap_not_covered`；修复后 active 注入 F006，seq=25、157 estimated tokens、ledger 1，重复失败未二次注入。这证明 Recall→Selection→Injection 在工具结果刺激下可以走通，但知识来自 stub、LLM 是 mock、只有一条正例，不能当质量或生产能力证据。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。
+
+
+## 2.25 KSC 1.0 与 Knowledge Validity Gate（2026-11-30）
+
+- 按 m23354，Validity Gate 位于 Necessity、Context Awareness、Memory Gain 之前；`core/select/validity.mjs` 对 ineligible、revoked、retracted、superseded、expired、generation/revision mismatch 硬拒；unknown 默认条件化，历史查询允许旧事实但标记。
+- 真机 Shadow：`session-e5182844-cf2d-4c97-b20c-7167e90e5b23`，`captureToolMaxChars 默认值和上限是多少？`，step2 Shadow 注入 F54971e3e0d（251 tokens），`validityConditional=[{reason:"unknown_validity"}]`，注入块含“知识有效性：当前有效性未记录：条件化参考”；无真实注入/账本。
+- 隔离 Fact API 1945：10,429 facts / 381 topics，`generated_at 2026-11-30T07:14:22.580726Z`，真实返回 `semantics` 投影；KSC live 2/2。
+- 这证明门禁顺序和标记可见性，不证明生产失效知识已被正确处理：没有 Memory Ops 正式 lifecycle/supersession 样本，也没有跨 Topic 取代服务。
+- 证据：`docs/evidence/KSC-VALIDITY-20261130.json/.txt`、`docs/evidence/FACT-API-KSC-20261130.json/.txt`；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。

@@ -1,4 +1,5 @@
 import { necessityGate } from "./necessity.mjs";
+import { validityGate, assessKnowledgeValidity, attachValidity } from "./validity.mjs";
 import { generateGroupCandidates } from "./groups.mjs";
 import { packGroups } from "./pack.mjs";
 
@@ -29,7 +30,21 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     if (need.status !== "open") continue;
     const raw = candidatesFor(need.id);
     if (!raw.length) { abstained.push({ need: need.id, reason: "no_candidates" }); continue; }
-    const gate = necessityGate({ need, facts: raw, config, logger });
+    // KSC validity runs before necessity/context/gain. A superseded or
+    // ineligible fact cannot win on relevance or token price; an unknown
+    // lifecycle remains conditional rather than silently current.
+    const validity = validityGate({
+      facts: raw, need, config, now: runtimeFacts?.now ?? Date.now(), runtimeFacts
+    });
+    if (!validity.ok) {
+      abstained.push({
+        need: need.id, reason: "knowledge_invalid",
+        rejected: validity.rejected.slice(0, 8)
+      });
+      continue;
+    }
+    for (const fact of validity.usable) attachValidity(fact, validity.assessments.get(fact.id) ?? null);
+    const gate = necessityGate({ need, facts: validity.usable, config, logger });
     if (!gate.ok) { abstained.push({ need: need.id, reason: "gap_not_covered" }); continue; }
     const freshCovered = gate.covered.filter((c) => !isKnown(runtimeFacts, c.fact));
     if (!freshCovered.length) { abstained.push({ need: need.id, reason: "already_injected" }); continue; }
@@ -39,7 +54,23 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
       need, covered: unclaimed, graph, runtimeFacts, config, claimed,
       gapCoverage: gate.maxConfidence, isKnown
     });
-    if (!generated.groups.length) {
+    // Dependency closure may pull in graph nodes that were not in the initial
+    // candidate list; they must pass the same gate before the group can be used.
+    const validGroups = [];
+    for (const group of generated.groups) {
+      const bad = [];
+      for (const fact of group.facts) {
+        if (!fact.knowledgeValidity) {
+          attachValidity(fact, assessKnowledgeValidity({
+            fact, need, config, now: runtimeFacts?.now ?? Date.now(), runtimeFacts
+          }));
+        }
+        if (fact.knowledgeValidity.status === "invalid") bad.push({ fact: fact.id, reason: fact.knowledgeValidity.reason });
+      }
+      if (bad.length) generated.rejected.unshift({ reason: "knowledge_invalid_dependency", facts: bad });
+      else validGroups.push(group);
+    }
+    if (!validGroups.length) {
       const first = generated.rejected[0] ?? { reason: "no_feasible_group" };
       const reason = first.reason === "already_selected" ? "already_selected"
         : first.reason === "fully_known_context" ? "fully_known_context"
@@ -47,7 +78,7 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
       abstained.push({ need: need.id, reason, missing: first.missing, rejected: generated.rejected.slice(0, 8) });
       continue;
     }
-    const best = generated.groups[0];
+    const best = validGroups[0];
     for (const f of best.facts) claimed.add(factKey(f));
     groups.push(best);
   }
@@ -58,6 +89,7 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     rejected: packed.rejected,
     abstained,
     used: packed.used,
+    validityRejected: abstained.filter((a) => a.reason === "knowledge_invalid").flatMap((a) => a.rejected ?? []),
     considerAll: groups.flatMap((g) => g.closureFacts ?? g.facts).filter((f, i, a) => a.findIndex((x) => x.id === f.id && x.revision === f.revision) === i)
   };
 }

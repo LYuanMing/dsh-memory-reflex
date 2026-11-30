@@ -4,6 +4,16 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 > 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖、三任务 pilot 与本地 20/50 任务 pilot（coverage 0.90/0.6364，gap 0.95/0.9773，p95 5.4/8.6s，均超生产 1.5s cap），默认仍关闭且不参与 coverage 对照。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：整机重启后的第三窗口从服务健康时刻 `2026-11-29T11:12:08Z` 重新计时（codeVersion `4ecc01b`），当前 0.18/14 天（1,082 次决策、2 个会话，截至 15:28Z）；旧窗口（9572a2f 0.14 天、更早混合版本 0.18/0.21 天）仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、独立 100 条 human-review 仍为 0、coverage-quality 因 raw 重建后 4 条变更样本待增量复核而回到 pending-review；D-099）。绑定/时效修复已落到选择层：P035/P047 改选 embedding 单属性事实、P036 改选 900→300 更新值；P030/P031/P048 的原子粒度与 P029/P042 的检索遗漏仍未解决。Coverage 40 条人审包已重做（m20994/D-094）：每条展示完整选中事实正文与来源/证据/条件/revision/lifecycle、页面默认只显示重点 8 条案例、8 条候选预览（选中事实置顶），可切换全部 40 条、注入/弃权原因与 gate、检索遗漏/选择遗漏独立维度，Tier2 明确未参与对照；机器期望不进入表单，外部模型复核不计 human_review。包与计分脚本为 `eval/build-coverage-review.mjs` / `eval/score-coverage-review.mjs`；2026-11-30 已收到 LYM 的 39/40 完整答案并计分（27 yes / 12 uncertain / 0 no，0 分歧），D-097。填表步骤见 [人工复核交接](docs/review-handoff.md)。m13860 检索归因诊断（41 条正例：topic 18/41，23 条 topic miss，6 条精确选择 miss）确认主损失在 topic 级而非 Embedding/权重，见 [检索归因报告](docs/retrieval-attribution-report.md)。详见 [能力门禁报告](docs/capability-report.md)。
 
+
+
+### m23354 KSC 1.0 客户端与 Knowledge Validity Gate
+
+- Reflex 继续负责 Cognitive Recall 全部核心能力；不再独立建设生产事实基础设施。现有 FactRegistry / FactIndex / BGE / BM25 / RRF 作为隔离实验算法保留并形成移交清单；统一 Semantic Fact Registry、Knowledge Key Index、断言级索引由 Memory Ops 维护。
+- KSC 1.0 客户端（`core/ksc/contract.mjs`）：必填 `sourceFactUid/knowledgeKey/assertionId/assertionRevision/text/lifecycle`；接受 snake_case 别名；区分 `local-fact` / `fact-api-projection`，不把投影冒充官方 KSC。见 [KSC 客户端适配契约](docs/KSC_CLIENT_ADAPTER.md)。
+- Knowledge Validity Gate（`core/select/validity.mjs`）：位于 Necessity、Context Awareness、Memory Gain **之前**；当前问句拒绝 superseded/retired/outdated/expired/ineligible/retracted；历史问句允许旧事实但标“历史记录”；unknown 默认标“当前有效性未记录：条件化参考”，可配弃权；最终注入前 `revalidateGroups` 再核 revision/generation。见 [Knowledge Validity Gate 报告](docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md)。
+- 隔离 Fact API 1945 真实返回 `semantics` 投影（10,429 facts / 381 topics，只读）；KSC live 2/2；真机 Shadow 注入块已带条件化标记（`session-e5182844…`，251 tokens，无真实注入/账本）。
+- 尚未交付：官方 KSC 记录端点、权威 lifecycle/supersession/relation revision、checkpoint/corpus completeness、反馈写回、统一索引。清单见 [Memory Ops 依赖](docs/MEMORY_OPS_DEPENDENCIES.md)。生产 Active/Tier2 保持关闭。
+
 ### m14964 Fact API 双路召回（实验，生产默认关闭）
 
 - `retrieval.factApi.enabled=false` 默认关闭。Reflex 可在 Topic 召回之外独立调用只读 Fact API（`GET /v1/facts`，`x-api-key`，强制 `topic_prefix`），候选先做 scope/freshness/identity 复核，再与 Topic 候选一起 `mergeRanked`，仍要过 grounding、必要性、依赖与预算；Fact API 失败只降级到 Topic，401/403 不绕过。
@@ -124,9 +134,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test test/                 # 344 pass + 9 live-only skipped（353 tests）
-OPENVIKING_LIVE=1 node --test test/   # 353 tests；Fact API 未启动时 344 pass + 5 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1941 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys-1941.json node --test test/   # 353/353（需临时启动隔离 1941，且带 --memories-root）
+node --test "test/**/*.test.mjs"     # 371 pass + 11 live-only skipped（382 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 382 tests；Fact API 未启动时 371 pass + 11 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1945 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys-1941.json node --test "test/**/*.test.mjs"   # 382/382（需隔离 1945，且带 --memories-root）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```

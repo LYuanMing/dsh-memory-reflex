@@ -18,12 +18,13 @@ import { factsFromDocuments, mergeRanked, rankFacts } from "../retrieval/rank.mj
 import { summarizeDecisionFrame, updateDecisionFrame } from "../need/decision-frame.mjs";
 import { probeProvisional } from "../need/provisional.mjs";
 import { select } from "../select/pipeline.mjs";
+import { revalidateGroups, validityGate, attachValidity } from "../select/validity.mjs";
 import { compareCoverageModes } from "../select/compare-coverage.mjs";
 import { SemanticAssessor } from "../select/semantic.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
 import { bigramContainment, detectHedge, looksLikeFailure } from "../util/text.mjs";
 import { extractMarkedFacts } from "../facts/extract.mjs";
-import { extractEntities } from "../facts/parser.mjs";
+import { extractEntities, extractQuestionEntities } from "../facts/parser.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
 import { conflictsWithInjected, isInvestigativeTask, novelEntities, resultSignature } from "../need/signals.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
@@ -315,6 +316,35 @@ export class MemoryReflexApp {
     });
     return { changed: true, previous: prior, generation: next, removed: unique.length };
   }
+  /**
+   * KSC validity gate, applied before context awareness and Tier-2 assessment.
+   * It removes facts already known to be superseded/expired/ineligible so they
+   * cannot even influence knowledge-state classification or marginal gain.
+   * The selector runs the same gate again; this pass is the ordering guarantee.
+   */
+  applyKnowledgeValidity({ open, view, state }) {
+    const dropped = [];
+    for (const need of open) {
+      const entry = view.candidates.get(need.id);
+      if (!entry?.facts?.length) continue;
+      const gate = validityGate({
+        facts: entry.facts, need, config: this.config, now: Date.now(),
+        runtimeFacts: { knowledgeGeneration: state.factApiGeneration ?? null }
+      });
+      for (const fact of gate.usable) attachValidity(fact, gate.assessments.get(fact.id) ?? null);
+      for (const rejected of gate.rejected) dropped.push({ need: need.id, ...rejected });
+      if (gate.rejected.length) {
+        entry.facts = gate.usable;
+        entry.validityRejected = gate.rejected.slice(0, 8);
+      }
+    }
+    if (dropped.length) {
+      this.loggers.decisions.write("knowledge_validity", {
+        sessionId: state.sessionId, step: state.step, dropped: dropped.slice(0, 16), count: dropped.length
+      });
+    }
+    return { dropped };
+  }
   async buildContextKnowledge(payload, open, view, state) {
     const cfg = this.config.context.awareness;
     const units = mergeContextUnits(
@@ -428,6 +458,32 @@ export class MemoryReflexApp {
     }
     return added;
   }
+  /**
+   * Independent fact-level retrieval. It must not depend on the topic Top-K:
+   * the local hybrid index is preloaded from a frozen/derived registry and is
+   * queried directly, exactly like the Fact API path. Topic facts are still
+   * upserted first so the index tracks newly seen revisions.
+   */
+  async fetchFactIndexCandidates({ state, need, query, seedFacts = null, signal = null }) {
+    if (!this.factIndex) return [];
+    try {
+      const changed = seedFacts?.length ? this.factIndex.upsert(seedFacts) : null;
+      const fi = this.config.retrieval.factIndex;
+      const wantVectors = fi.mode === "dense" || fi.mode === "hybrid";
+      if (wantVectors && this.factIndex.embedder) await this.factIndex.ensureVectors();
+      const indexed = await this.factIndex.search({ query, mode: fi.mode, limit: this.config.limits.maxCandidates });
+      this.loggers.decisions.write("fact_index_query", {
+        sessionId: state.sessionId, need: need.id, mode: fi.mode,
+        indexed: this.factIndex.size, changed: changed?.changedIds?.length ?? 0,
+        returned: indexed.facts.length, counts: indexed.counts,
+        denseUnavailable: indexed.denseUnavailable, durationMs: indexed.durationMs
+      });
+      return indexed.facts;
+    } catch (error) {
+      this.loggers.failures.write("fact_index_failed", { need: need.id, error: String(error?.message ?? error) });
+      return [];
+    }
+  }
   async fetchFactApiCandidates({ state, need, query, signal = null, timeoutMs = null, sync = false, scopeUri = null }) {
     if (!this.factApi) return [];
     const cfg = this.config.retrieval.factApi;
@@ -487,22 +543,8 @@ export class MemoryReflexApp {
     rememberTopicUris(state, result.items);
     let facts = factsFromDocuments(result.documents, { need, decisionFrame: state.decisionFrame, config: this.config });
     if (this.factIndex) {
-      try {
-        const changed = this.factIndex.upsert(facts);
-        const fi = this.config.retrieval.factIndex;
-        const wantVectors = fi.mode === "dense" || fi.mode === "hybrid";
-        if (wantVectors && this.factIndex.embedder) await this.factIndex.ensureVectors();
-        const indexed = await this.factIndex.search({ query, mode: fi.mode, limit: this.config.limits.maxCandidates });
-        this.loggers.decisions.write("fact_index_query", {
-          sessionId: state.sessionId, need: need.id, mode: fi.mode,
-          indexed: this.factIndex.size, changed: changed.changedIds?.length ?? 0,
-          returned: indexed.facts.length, counts: indexed.counts,
-          denseUnavailable: indexed.denseUnavailable, durationMs: indexed.durationMs
-        });
-        if (indexed.facts.length) facts = mergeRanked(facts, indexed.facts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
-      } catch (error) {
-        this.loggers.failures.write("fact_index_failed", { need: need.id, error: String(error?.message ?? error) });
-      }
+      const indexedFacts = await this.fetchFactIndexCandidates({ state, need, query, seedFacts: facts });
+      if (indexedFacts.length) facts = mergeRanked(facts, indexedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
     }
     let apiFacts = [];
     if (scopePlan.scopes.length === 1) {
@@ -579,7 +621,10 @@ export class MemoryReflexApp {
     state.recallMeta.set(need.id, meta);
     const scheduled = this.recall.schedule({
       state, need, mode, reason,
-      extraSources: [({ query, signal, timeoutMs }) => this.fetchFactApiCandidates({ state, need, query, signal, timeoutMs })],
+      extraSources: [
+        ({ query, signal }) => this.fetchFactIndexCandidates({ state, need, query, signal }),
+        ({ query, signal, timeoutMs }) => this.fetchFactApiCandidates({ state, need, query, signal, timeoutMs })
+      ],
       onReady: ({ facts, extraFacts = [], result, durationMs }) => {
         this.loggers.decisions.write("async_recall_ready", {
           sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
@@ -737,7 +782,7 @@ export class MemoryReflexApp {
       // become a user need; tool failures later still need its subject.
       state.taskFrame = frame;
       state.taskSummary = frame.question;
-      for (const e of extractEntities(frame.question)) state.entities.add(e);
+      for (const e of extractQuestionEntities(frame.question)) state.entities.add(e);
       if (isCheckpointMessage(text) || isDelegatedMessage(text)) {
         // A dsh-mnemon checkpoint is a machine envelope, not a user decision
         // request. Treating it as a task produced R12/R7 needs with no subject.
@@ -750,7 +795,7 @@ export class MemoryReflexApp {
       state.bumpEvidence();
       noteUserText(state, frame.question || text, payload.step);
       stimuli.push({
-        type: "user-message", text, entities: extractEntities(frame.question || text),
+        type: "user-message", text, entities: extractQuestionEntities(frame.question || text),
         question: frame.question, taskFrame: frame, confidence: 0.7
       });
     }
@@ -818,6 +863,7 @@ export class MemoryReflexApp {
       }
     }
     this.expandGraphCandidates(view, state);
+    this.applyKnowledgeValidity({ open, view, state });
     await this.assessSemantics({ open, view, state, turn: payload.turn });
     const injectedFactIds = new Set();
     const injectedNativeIds = new Set();
@@ -850,7 +896,9 @@ export class MemoryReflexApp {
       knownNativeIds: injectedNativeIds,
       knownFactRevisions,
       decisionFrame: state.decisionFrame ?? null,
-      contextKnowledge
+      contextKnowledge,
+      knowledgeGeneration: state.factApiGeneration ?? null,
+      now: Date.now()
     };
     const selection = select({
       needs: open,
@@ -860,6 +908,21 @@ export class MemoryReflexApp {
       config: this.config,
       logger: (k, f) => this.loggers.decisions.write(k, f)
     });
+    // Final pre-injection check: a concurrent registry generation change or a
+    // late invalidation must not be injected merely because the selector saw it
+    // earlier in the same step. Dependency facts are rechecked too.
+    const revalidated = revalidateGroups({
+      groups: selection.groups, needsById: new Map(open.map((n) => [n.id, n])),
+      config: this.config, now: Date.now(), runtimeFacts
+    });
+    if (revalidated.changed) {
+      selection.groups = revalidated.groups;
+      if (!selection.groups.length) selection.decision = "abstain";
+      this.loggers.decisions.write("knowledge_revalidated", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step,
+        dropped: revalidated.dropped, remainingGroups: revalidated.groups.length
+      });
+    }
     const alreadyInjectedNeeds = new Set(selection.abstained.filter((a) => a.reason === "already_injected" || a.reason === "fully_known_context").map((a) => a.need));
     for (const need of open) {
       if (need.status !== "open" || !alreadyInjectedNeeds.has(need.id)) continue;
@@ -896,7 +959,9 @@ export class MemoryReflexApp {
       candidates: open.map((n) => ({ need: n.id, candidateIds: this.candidatesFor(view, n.id, state.step).map((f) => f.id) })),
       decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, rank: g.score.rank ?? g.score.v, tokens: g.score.tokens, decisionUtility: g.score.components?.decisionUtility ?? null, knowledgeGain: g.score.knowledgeGain ?? null, contextStates: g.contextStates ?? [] })),
       context: contextKnowledge ? contextKnowledge.summary() : null,
-      abstained: selection.abstained, rejected: selection.rejected, attempt: attempt.reason
+      abstained: selection.abstained, rejected: selection.rejected, attempt: attempt.reason,
+      validityRejected: selection.validityRejected ?? [],
+      validityConditional: selection.groups.flatMap((g) => (g.facts ?? []).filter((f) => f.knowledgeValidity?.status === "conditional").map((f) => ({ id: f.id, reason: f.knowledgeValidity.reason })))
     });
     if (attempt.shadow) {
       // Shadow stops before any external effect, but it still maintains its own

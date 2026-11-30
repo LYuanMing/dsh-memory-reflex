@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "ksc-1.0",
+  "records": [
+    {
+      "source_fact_uid": "uid-current",
+      "knowledge_key": "ollama.parallel_slots",
+      "assertion_id": "ast-1",
+      "assertion_revision": "rev-1",
+      "text": "Ollama 服务端 parallel_slots=2",
+      "assertion_type": "observation",
+      "conditions": [
+        "重启后"
+      ],
+      "evidence": [
+        {
+          "kind": "runtime",
+          "ref": "log:ollama"
+        }
+      ],
+      "evidence_level": "observation",
+      "lifecycle": {
+        "status": "current",
+        "validFrom": "2026-11-29T00:00:00Z"
+      },
+      "resolution_status": "current",
+      "eligibility": true,
+      "risk_overlay": {
+        "level": "low"
+      },
+      "supersession": {
+        "supersedes": []
+      },
+      "registry_generation": "gen-1",
+      "relation_revision": "rel-1",
+      "index_checkpoint": "idx-1",
+      "corpus_completeness": {
+        "complete": true
+      }
+    },
+    {
+      "source_fact_uid": "uid-superseded",
+      "knowledge_key": "embedding.max_concurrent",
+      "assertion_id": "ast-2",
+      "assertion_revision": "rev-2",
+      "text": "embedding max_concurrent=1（旧值）",
+      "assertion_type": "config",
+      "conditions": [],
+      "evidence": [
+        {
+          "kind": "config",
+          "ref": "old"
+        }
+      ],
+      "evidence_level": "config",
+      "lifecycle": {
+        "status": "superseded"
+      },
+      "resolution_status": "resolved",
+      "eligibility": true,
+      "risk_overlay": {
+        "level": "low"
+      },
+      "supersession": {
+        "supersededBy": [
+          "uid-current"
+        ]
+      },
+      "registry_generation": "gen-1",
+      "relation_revision": "rel-1",
+      "index_checkpoint": "idx-1",
+      "corpus_completeness": {
+        "complete": true
+      }
+    },
+    {
+      "source_fact_uid": "uid-unknown",
+      "knowledge_key": "captureMaxLength",
+      "assertion_id": "ast-3",
+      "assertion_revision": "rev-3",
+      "text": "captureMaxLength=50000",
+      "assertion_type": "config",
+      "conditions": [],
+      "evidence": [],
+      "evidence_level": "unverified",
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "resolution_status": "unresolved",
+      "eligibility": true,
+      "risk_overlay": {
+        "level": "medium"
+      },
+      "supersession": {
+        "supersededBy": []
+      },
+      "registry_generation": "gen-1",
+      "relation_revision": "rel-1",
+      "index_checkpoint": "idx-1",
+      "corpus_completeness": {
+        "complete": false,
+        "status": "partial"
+      }
+    }
+  ]
+}

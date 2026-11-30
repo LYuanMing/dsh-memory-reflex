@@ -11,6 +11,7 @@ import { parseTopicsDocument, extractEntities } from "../core/facts/parser.mjs";
 import { buildQuery } from "../core/need/query.mjs";
 import { isWithinScope } from "../core/security/scope.mjs";
 import { sha1 } from "../core/util/hash.mjs";
+import { filterEvalTopics, evalTopicPatterns } from "./lib/corpus-filter.mjs";
 
 // Coverage Comparative Evaluation (m09221): the same cognitive need, context,
 // candidate pool and budget are judged by inferred / strict / tier2 without
@@ -20,6 +21,8 @@ import { sha1 } from "../core/util/hash.mjs";
 const root = resolve(import.meta.dirname, "..");
 const dataset = resolve(root, process.env.EVAL_DATASET_DIR ?? join("eval", "snapshot-v2"));
 const maxTopics = Number(process.env.EVAL_MAX_TOPICS ?? 5);
+const excludeEvalTopics = process.env.EVAL_EXCLUDE_EVAL_TOPICS !== "0";
+const fetchLimit = maxTopics + (excludeEvalTopics ? 8 : 0);
 const outName = process.env.EVAL_RESULT_NAME ?? "coverage-comparison-raw";
 const reviewTarget = Number(process.env.COVERAGE_REVIEW_TARGET ?? 40);
 const lines = (p) => readFileSync(p, "utf8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
@@ -184,12 +187,18 @@ for (const [index, task] of tasks.entries()) {
   });
   let candidates = [];
   const topicUris = [];
+  const excludedTopicUris = [];
+  let fetchedTopicCount = 0;
   let retrievalError = null;
   const query = buildQuery(need);
   try {
-    const payload = await client.find(query, { targetUri: scope, limit: maxTopics, readContent: true, timeoutMs: 15000 });
+    const payload = await client.find(query, { targetUri: scope, limit: fetchLimit, readContent: true, timeoutMs: 15000 });
+    const inScope = listItems(payload).filter((it) => isWithinScope(String(it?.uri ?? ""), scope));
+    fetchedTopicCount = inScope.length;
+    const filtered = excludeEvalTopics ? filterEvalTopics(inScope) : { items: inScope, excluded: [] };
+    excludedTopicUris.push(...filtered.excluded);
     const seen = new Set();
-    for (const item of listItems(payload).filter((it) => isWithinScope(String(it?.uri ?? ""), scope))) {
+    for (const item of filtered.items.slice(0, maxTopics)) {
       topicUris.push(String(item.uri));
       const text = String(item?.content ?? item?.abstract ?? "");
       const doc = parseTopicsDocument(text, { uri: String(item.uri), docRevision: sha1(text), scopeUri: scope });
@@ -213,7 +222,7 @@ for (const [index, task] of tasks.entries()) {
     id: task.id, labelSource: task.labelSource ?? null, candidates: candidates.length, candidateSample,
     expectedDecision: task.expectedDecision,
     task: { question: task.question, needKind: task.needKind, gapType: task.gapType, entities, context: taskContext, knownFacts },
-    retrieval: { query, route: "find", scope, maxTopics, topicUris, error: retrievalError },
+    retrieval: { query, route: "find", scope, maxTopics, fetchLimit, fetchedTopicCount, excludeEvalTopics, excludedTopicUris, topicUris, error: retrievalError },
     inferred, strict,
     tier2: { decision: "unavailable", selected: [], tokens: 0, participated: false, reason: "no model endpoint; Tier2 did not participate in this comparison" },
     disagree: !(sameDecision && sameFacts)
@@ -233,7 +242,7 @@ const summary = {
   schemaVersion: 2,
   kind: "coverage-comparison-v2",
   dataset: join(dataset, "tasks.jsonl").replaceAll("\\", "/").split("/eval/").pop(),
-  retrieval: { route: "find", scope, maxTopics, readContent: true, errors },
+  retrieval: { route: "find", scope, maxTopics, fetchLimit, readContent: true, excludeEvalTopics, topicPatterns: evalTopicPatterns().map((r) => String(r)), errors },
   modes: ["inferred", "strict", "tier2"],
   samples: rows.length,
   disagreements: disagreements.length,

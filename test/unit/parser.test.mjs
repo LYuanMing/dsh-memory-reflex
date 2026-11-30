@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseTopicsDocument, inferGapKinds, extractEntities } from "../../core/facts/parser.mjs";
+import { parseTopicsDocument, inferGapKinds, extractEntities, extractQuestionEntities } from "../../core/facts/parser.mjs";
 
 const uri = "viking://user/admin/memories/topics/test-project/";
 const text = "# 测试话题\n\n- F001 [观察；用户报告，未独立核验] 尚未证实 urgent 能够改变排期优先级。\n  第二行补充。\n- F002 [已验证；配置] 固件 v1.4 需要串口 COM15。\n";
@@ -43,4 +43,16 @@ test("entities survive full-width question marks and drop interrogative prefixes
   assert.deepEqual(extractEntities("什么是合成消息？"), ["合成消息"]);
   assert.ok(extractEntities("如何配置 maxTopics？").includes("maxTopics"));
   assert.ok(!extractEntities("为什么失败？").some((e) => e.startsWith("为什么")));
+});
+
+test("question entities strip the interrogative frame instead of keeping a clause", () => {
+  assert.deepEqual(extractQuestionEntities("在什么条件下事实集合值得注入？"), ["事实集合"]);
+  assert.ok(extractQuestionEntities("死锁的根因是什么？").includes("死锁"));
+  assert.ok(extractQuestionEntities("topics 记忆类型职责边界是什么？").includes("记忆类型职责边界"));
+  assert.ok(extractQuestionEntities("recallMaxTokens 最多可以设多少？").includes("recallMaxTokens"));
+});
+
+test("question entities shrink to the subject, not the whole question", () => {
+  const entities = extractQuestionEntities("在什么条件下事实集合值得注入？");
+  assert.ok(entities.every((entity) => !/值得注入|在什么条件/.test(entity)));
 });

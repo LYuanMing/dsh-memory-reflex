@@ -1,0 +1,19 @@
+HYBRID FACT INDEX SHADOW EVIDENCE (2026-11-30)
+
+Session: session-76984bd3-643f-4bdd-b1e2-9949db2e05c4
+Question: 在什么条件下事实集合值得注入？
+Mode: shadow (no real injection, no ledger write)
+Index: eval/index/fact-index.json, 782 facts / 782 vectors, hybrid mode
+
+Sequence:
+1. step 1: user-message need admitted (knowledge/condition, focus=事实集合); no candidates yet; async fact-index query returned 64 facts.
+2. async recall ready: facts=162 (topic documents plus independent fact-index candidates).
+3. step 2: candidate pool 209; ranked F31e3cf0ad0 (native F139) at score 0.821564 with grounded=1.
+4. shadow_decision: inject 1 fact, 274 framed tokens (162 fact tokens), source memory-reflex-plugin.md.
+
+Control (same question, topic-only async path, before wiring): session-973b715f-0353-4963-ba9e-f1999e78cf0a abstained gap_not_covered over 64 topic candidates.
+
+Interpretation: the independent fact-level index recovered a fact absent from the topic Top-K candidate set. This is mechanism evidence for hybrid retrieval, not a quality or Task Success claim. Shadow mode only; production Active/Tier2 remain off.
+
+Evidence SHA256:
+- decisions.jsonl: dcb71555dd91ccf05d6aa9dcfd9bad06b354b6caa899fc5e906d5e2296a5cc09

@@ -1,6 +1,6 @@
 # Deployment Manifest（m14964）
 
-**生成时间**：2026-11-29T15:40Z
+**生成时间**：2026-11-30T16:55+08:00
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -22,7 +22,7 @@
 |---|---|
 | DSH | 0.2.2-rc.3（`D:/DSHarness/resources/app.asar`） |
 | Cordis | 4.1.0 |
-| Node | v26.13.0 |
+| Node | v24.21.0（ELECTRON_RUN_AS_NODE=1 实测；测试与插件运行环境） |
 | OpenViking server | 0.5.3，127.0.0.1:1934，PID 11800（重启后手动 start-all） |
 | Recall proxy | 5.9.1，127.0.0.1:1939，PID 22304，read_only=true |
 | Memory worker | `production_shadow_worker.py`，daemon PID 17824（父 6840），state `_work/p59-shadow` |
@@ -31,6 +31,7 @@
 | Fact API（旧） | 隔离实例 127.0.0.1:1940（registry 9,566/338）；整机重启后未启动（down）；D-081 live 测试时临时启动，测试后已停止 |
 | Fact API（新） | 隔离实例 127.0.0.1:1941（registry 10,144/367，generated_at `2026-11-29T08:49:16.648694Z`）；整机重启后未启动（down）；D-081 与本轮 live 测试时临时启动，测试后已停止；只读，key 仅本地 |
 | Fact API（发布演练） | 隔离实例 127.0.0.1:1942（`--registry-root _work/registry-publication-2`）；D-083 发布/回滚/前滚演练后停止，端口无监听 |
+| Fact API（KSC/语义投影） | 127.0.0.1:1945（PID 17136），registry `_work/joint-registry-3` 10,429 facts / 381 topics，generated_at `2026-11-30T07:14:22.580726Z`，只读；用于 KSC live 测试与有效性证据，测试后需停止 |
 | Fact API（热加载探针） | 127.0.0.1:1951，`--registry-root _work/watch-current-probe/publication --watch-current`；3 个 generation 实时切换后停止，端口无监听；D-087 |
 | Fact API（同步闭环探针） | 127.0.0.1:1953，`--registry-root _work/registry-sync-e2e/publication --watch-current`；gen1→gen2→gen3 由 `registry_sync.py` 发布后停止，端口无监听；D-089 |
 | Fact API（拓扑边界探针） | 127.0.0.1:1954，`--registry-root _work/registry-sync-edges/publication --watch-current`；重命名/移动/大批增量/并发写入后停止，端口无监听；D-090 |
@@ -95,8 +96,23 @@
 - `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
 - `docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（统一只读 stack 检查：正例全 ok、stop 后 exit=1；D-092）
 - `eval/review/coverage-form.html`、`coverage-sample.json`、`coverage-answers.template.json`、`eval/results/coverage-comparison-raw.json`（Coverage 三模式人审包；14/100 注入快照、0 分歧、40 条样本；score `eval/score-coverage-review.mjs`；delta 复核 `eval/build-coverage-delta.mjs` / `eval/merge-coverage-answers.mjs`；D-093/D-099）
+- KSC/有效性：`docs/evidence/KSC-VALIDITY-20261130.json/.txt`、`docs/evidence/FACT-API-KSC-20261130.json/.txt`；测试 `docs/evidence/tests-full-20261130bc.txt`（标准 382/371+11）、`tests-full-20261130bd.txt`（live 382/382）
 - `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（历史：OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）、`tests-full-20261129bd.txt`（历史：标准 336 tests / 327 pass + 9 skipped）、`tests-full-20261129be.txt`（历史 live）、`tests-full-20261129bf.txt`（标准 340 tests / 331 pass + 9 skipped）、`tests-full-20261129bg.txt`（OpenViking + 隔离 Fact API live：340/340 pass / 0 skipped）
 - memory_ops：217 tests OK（含 `test_registry_publish` 6、`FactApiWatchCurrentTest` 3、`test_registry_sync` 5、`test_memory_stack` 3）；`docs/evidence/tests-memoryops-20261129stack.txt`（SHA256 `7E2E1C7A…`）
+
+
+## 8. KSC 1.0 与 Knowledge Validity Gate（2026-11-30）
+
+**依据**：m23354 职责调整。
+
+- Reflex 不再建设生产事实基础设施；FactRegistry/FactIndex/BGE/BM25/RRF 保留为隔离实验算法，移交清单 `docs/REFLEX_FACT_INFRA_HANDOVER.md`。
+- KSC 1.0 客户端：`core/ksc/contract.mjs`，必填 sourceFactUid/knowledgeKey/assertionId/assertionRevision/text/lifecycle；区分 `local-fact` 与 `fact-api-projection`；契约文档 `docs/KSC_CLIENT_ADAPTER.md`。
+- Knowledge Validity Gate：`core/select/validity.mjs`，在 Necessity、Context Awareness、Memory Gain 之前；注入前 `revalidateGroups` 再核 generation/revision/条件；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。
+- 隔离 Fact API 1945 真实返回 `semantics` 投影；KSC live 2/2；真机 Shadow 注入块带条件化标记（`session-e5182844...`，251 tokens，无真实注入/账本）。
+- 依赖 Memory Ops 的正式接口清单：`docs/MEMORY_OPS_DEPENDENCIES.md`；未交付前只用 fixture/隔离服务，不称 Mock 为真实集成。
+- 测试：标准 382 / 371 pass / 11 skipped；live 382/382；证据 `docs/evidence/tests-full-20261130bc.txt`、`tests-full-20261130bd.txt`。
+
+**限制**：无真实 lifecycle/supersession 生产样本；无跨 Topic 取代服务；生产 Active/Tier2 仍关闭。
 
 ## 7. 变更纪律
 

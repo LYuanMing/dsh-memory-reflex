@@ -180,8 +180,10 @@ const finalTasks = tasks.slice(0, 100);
 if (finalTasks.length !== 100) throw new Error("expected 100 tasks, got " + finalTasks.length);
 mkdirSync(outDir, { recursive: true });
 const jsonl = (rows) => rows.map((r) => JSON.stringify(r)).join("\n") + "\n";
-writeFileSync(join(outDir, "facts.jsonl"), jsonl(facts));
-writeFileSync(join(outDir, "tasks.jsonl"), jsonl(finalTasks));
+const factsText = jsonl(facts);
+const tasksText = jsonl(finalTasks);
+writeFileSync(join(outDir, "facts.jsonl"), factsText);
+writeFileSync(join(outDir, "tasks.jsonl"), tasksText);
 const manifest = {
   schemaVersion: 2,
   kind: "verified-anchored-v2",
@@ -198,8 +200,14 @@ const manifest = {
     unknownControls: finalTasks.filter((t) => t.labelSource === "negative-control-2026-11-28").length
   },
   facts: facts.length,
+  // Backward-compatible array hashes (the historical convention).  The
+  // file hashes are the canonical byte identity; frozen-case builders must
+  // use them so the manifest and the file agree.
   factsSha256: sha(JSON.stringify(facts)),
   tasksSha256: sha(JSON.stringify(finalTasks)),
+  factsFileSha256: sha(factsText),
+  tasksFileSha256: sha(tasksText),
+  hashConvention: "factsSha256/tasksSha256 hash JSON.stringify(parsed array); factsFileSha256/tasksFileSha256 hash the exact file bytes",
   limitation: "20 rows are the user's 2026-11-28 human review. 40 positives are assistant-curated from anchored source facts (entity, attribute, answer span checked). 20 hard negatives and 20 unknown controls have no human label. This is an offline necessity benchmark, not Task Success and not a real Agent execution-trace dataset."
 };
 writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
