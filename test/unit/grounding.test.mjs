@@ -294,3 +294,21 @@ test("grounding rejects a fact that only quotes the limitation question", () => 
   assert.equal(r.ok, false);
   assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
 });
+
+test("grounding accepts a default-value question answered by an unchanged binding", () => {
+  const r = gate({
+    question: "max_concurrent 的默认值是多少？",
+    entities: ["max_concurrent"],
+    gap: "parameter",
+    statement: "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, true);
+});
+
+test("unchanged wording is continuity, not negation", async () => {
+  const { detectNegation } = await import("../../core/util/text.mjs");
+  assert.equal(detectNegation("embedding max_concurrent=2 不变。"), false);
+  assert.equal(detectNegation("维持不变，仍为 2。"), false);
+  assert.equal(detectNegation("服务不可用，未启动。"), true);
+});

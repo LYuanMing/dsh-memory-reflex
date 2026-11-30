@@ -18,7 +18,7 @@ import { factsFromDocuments, mergeRanked, rankFacts } from "../retrieval/rank.mj
 import { summarizeDecisionFrame, updateDecisionFrame } from "../need/decision-frame.mjs";
 import { probeProvisional } from "../need/provisional.mjs";
 import { select } from "../select/pipeline.mjs";
-import { revalidateGroups, validityGate, attachValidity } from "../select/validity.mjs";
+import { revalidateGroups, validityGate, attachValidity, isHistoricalQuery } from "../select/validity.mjs";
 import { compareCoverageModes } from "../select/compare-coverage.mjs";
 import { SemanticAssessor } from "../select/semantic.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
@@ -158,7 +158,8 @@ export class MemoryReflexApp {
         timeoutMs: factApiConfig.timeoutMs, maxFacts: factApiConfig.maxFacts, allowStale: factApiConfig.allowStale,
         requireFresh: factApiConfig.requireFresh, scopeUri: this.config.scope.scopeUri,
         expectedGeneration: factApiConfig.expectedGeneration, requireValidated: factApiConfig.requireValidated,
-        requireReadOnly: factApiConfig.requireReadOnly, healthTtlMs: factApiConfig.healthTtlMs
+        requireReadOnly: factApiConfig.requireReadOnly, healthTtlMs: factApiConfig.healthTtlMs,
+        apiVersion: factApiConfig.apiVersion, requireCurrentSnapshot: factApiConfig.requireCurrentSnapshot
       }) : null);
     this.graphs = new Map();
     this.shadowGraphs = new Map();
@@ -502,19 +503,63 @@ export class MemoryReflexApp {
       if (ksc.relationRevision) state.relationRevision = String(ksc.relationRevision);
     }
   }
+  /**
+   * A current query may only recall an old fact whose successor is available.
+   * Resolve at most two knowledge keys per need through the read-only KSC
+   * current route; the result still runs through the same validity gate.
+   */
+  async resolveFactApiSuccessors({ state, need, facts = [], scopeUri = null, timeoutMs = null, signal = null }) {
+    if (!this.factApi || this.factApi.apiVersion !== "v2" || !facts.length) return [];
+    const keys = new Map();
+    for (const fact of facts) {
+      const key = fact.ksc?.knowledgeKey ?? null;
+      const lifecycle = String(fact.lifecycleStatus ?? "").toLowerCase();
+      const stale = ["superseded", "outdated", "retired", "historical", "expired"].includes(lifecycle)
+        || (fact.ksc?.supersession?.supersededBy?.length ?? 0) > 0;
+      if (key && stale && !keys.has(key)) keys.set(key, fact);
+      if (keys.size >= 2) break;
+    }
+    const out = [];
+    for (const [key] of keys) {
+      try {
+        const payload = await this.factApi.assertionCurrent(key, { timeoutMs, signal });
+        const converted = this.factApi.toFactsV2(payload, { scopeUri: scopeUri ?? this.config.scope.scopeUri, generation: this.factApi.lastHealth?.generation ?? null });
+        for (const fact of converted.facts) {
+          const lifecycle = String(fact.lifecycleStatus ?? "").toLowerCase();
+          if (lifecycle === "current" || lifecycle === "active" || lifecycle === "validated") out.push(fact);
+        }
+      } catch (error) {
+        this.loggers.failures.write("fact_api_successor_failed", {
+          sessionId: state.sessionId, need: need.id, key, error: String(error?.message ?? error), fallback: "old_fact_rejected"
+        });
+      }
+    }
+    return out;
+  }
   async fetchFactApiCandidates({ state, need, query, signal = null, timeoutMs = null, sync = false, scopeUri = null }) {
     if (!this.factApi) return [];
     const cfg = this.config.retrieval.factApi;
     const effectiveTimeout = Math.min(cfg.timeoutMs, timeoutMs ?? cfg.timeoutMs, sync ? this.config.budgets.syncBudgetMs : cfg.timeoutMs);
     try {
-      const apiResult = await this.factApi.searchFacts({ query, limit: cfg.maxFacts, timeoutMs: effectiveTimeout, signal, ...(scopeUri ? { scopeUri } : {}) });
+      const apiResult = await this.factApi.searchFacts({ query, limit: cfg.maxFacts, timeoutMs: effectiveTimeout, signal, includeHistorical: isHistoricalQuery(need.question ?? ""), ...(scopeUri ? { scopeUri } : {}) });
       this.recordFactApiRevisions(state, apiResult.facts);
       this.loggers.decisions.write("fact_api_query", {
         sessionId: state.sessionId, need: need.id, scopeUri: scopeUri ?? this.config.scope.scopeUri, returned: apiResult.facts.length,
         refused: (apiResult.refused ?? []).slice(0, 8), total: apiResult.total, truncated: apiResult.truncated,
+        apiVersion: this.factApi.lastHealth?.apiVersion ?? null,
+        relationRevision: this.factApi.lastHealth?.relationRevision ?? null,
+        corpusCompleteness: this.factApi.lastHealth?.corpusCompleteness ?? null,
         generation: this.factApi.lastHealth?.generation ?? null
       });
-      return apiResult.facts;
+      const resolved = await this.resolveFactApiSuccessors({ state, need, facts: apiResult.facts, scopeUri, timeoutMs: effectiveTimeout, signal });
+      if (resolved.length) {
+        this.recordFactApiRevisions(state, resolved);
+        this.loggers.decisions.write("fact_api_successor_resolved", {
+          sessionId: state.sessionId, need: need.id, returned: resolved.length,
+          facts: resolved.map((f) => ({ id: f.id, nativeId: f.nativeId, lifecycle: f.lifecycleStatus, key: f.ksc?.knowledgeKey ?? null }))
+        });
+      }
+      return [...apiResult.facts, ...resolved];
     } catch (error) {
       this.loggers.failures.write("fact_api_failed", {
         sessionId: state.sessionId, need: need.id, error: String(error?.message ?? error),

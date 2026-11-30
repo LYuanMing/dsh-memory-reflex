@@ -792,3 +792,15 @@
   - `status=current` 10 条：10/10 valid。
 - 结果文件：`eval/results/validity-real-cases.json`，14,444 B，SHA256 `29eb6060ab2478712033eed91a974c76578dd50ae844ba75261e50a8d7a0df25`。
 - 限制：标签来自派生 Registry 的 `lifecycle_status`，不是 Memory Ops 正式 KSC 端点；20 条 superseded 的 `superseded_by_uids` 为空，所以只验证 lifecycle 拒绝，不验证取代链解析；问题为通用合成问句；无注入尝试。
+
+## 74. Fact API v2（KSC 1.0）隔离联调与真机 Shadow（2026-11-30）
+
+- Memory Ops KSC 代码（状态 IN_PROGRESS）构建隔离快照 `D:/OpenVikingData/_work/ksc-snapshot-1`：generation `gen-d71ec77d894471682c7e4dbe`；12,257 assertions / 2,049 knowledge keys / 944 relations / 864 risks；`relation_revision=1`；`semantic_checkpoint=9371af2c…`；`corpus_completeness=partial`（3 个 topic 在 registry-3 构建后新增）；只读。
+- 隔离 Fact API v2 `127.0.0.1:1946`：`/v2/health`、`/v2/assertions`、`/v2/assertions/current`、`/history`、`/relations`、`/risk`、`/v2/eligibility`、`/v2/keys/{key}` 均 200。
+- Reflex v2 客户端：`apiVersion:"v2"`、`assertionToFact`、scope 校验、`requireCurrentSnapshot`、generation 严格匹配；历史查询不带 `status=current`；successor 解析最多 2 个知识键。
+- 真机 Shadow `session-5e737463-ed49-4279-a929-a4d307603875`（prompt `max_concurrent 的默认值是多少？`）：`fact_api_query returned 2 / total 2`；step2 注入候选 `asrt-3be237853d0e0d3e1808`（源 F061），173 framed tokens，`validityConditional=[{reason:"evidence_not_current"}]`；无真实注入/无 injection-ledger。
+- 证据文件：
+  - `docs/evidence/KSC-FACT-API-V2-20261130.json`：2,557 B，SHA256 `df172908cc2d14fac9a57e46bbfb3e20c102c81e7fb43c3f46fe1f095e4a9c55`
+  - `docs/evidence/KSC-FACT-API-V2-20261130.txt`：2,600 B，SHA256 `3eb393a05425d012aac4a543ab5462206065545d102332001ff941cccc757089`
+- 测试：标准 397 tests / 382 pass / 15 skipped（`docs/evidence/tests-full-20261130bq.txt`，29,368 B，SHA256 `8da6498f9baac9c96d2a52e7d79d23afcdb7bd586f9d8122aa3c0b3f2497662c`）；full live 397/397（`docs/evidence/tests-full-20261130br.txt`，29,298 B，SHA256 `e1eadacf9b46d8d79aa343633c2eda2e9a45104513f6fb439bd6907b7e184f8b`）。
+- 限制：Memory Ops KSC 仍 IN_PROGRESS，1946 是隔离服务；v2 搜索是词项计数不是完整语义检索；`corpus_completeness=partial` 只提示不判失效；双路召回与 Topic read 共用每 need 3 次 HTTP，本次 failures 记录了 `httpCallsPerNeed` 预算耗尽，需在后续文档中如实说明降级。

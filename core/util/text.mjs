@@ -16,7 +16,9 @@ const CONDITION = /(如果|若|当|在.*情况下|前提|仅当|只有|unless|if
 const EXCEPTION = /(除.*外|除了|例外|except|except for|unless)/i;
 
 export function detectNegation(text) {
-  return NEGATION.test(String(text ?? ""));
+  // "不变/未变/保持不变" asserts continuity, not negation of the claim.
+  const cleaned = String(text ?? "").replace(/(?:保持不变|维持不变|不变|未变|没有变化|无变化)/g, " ");
+  return NEGATION.test(cleaned);
 }
 export function detectHedge(text) {
   return HEDGE.test(String(text ?? ""));

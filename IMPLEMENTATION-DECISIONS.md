@@ -1493,3 +1493,20 @@
 **证据**：`docs/EVALUATION_ISOLATION_REPORT.md`、`docs/BINDING_AND_TEMPORAL_SEMANTICS_REPORT.md`、`docs/HYBRID_RETRIEVAL_INTEGRATION_REPORT.md`、`docs/COGNITIVE_RECALL_BENCHMARK.md`、`docs/MEMORY_EVOLUTION_BENCHMARK.md`。
 
 **限制**：清洁语料后 P055 仍弃权；BM25/Hybrid 的 1.00 有词汇泄漏；E1–E8 多为 Partial；生产 Active/Tier2 关闭。
+
+## D-102 Fact API v2（KSC 1.0）隔离联调与有效性接线
+
+**依据**：m23354 第 3、4 条；Memory Ops 已提供 draft KSC 1.0 代码（状态 IN_PROGRESS）。
+
+**决定**：
+
+1. Reflex 通过 `retrieval.factApi.apiVersion:"v2"` 消费 `fact-api-v2` 的 `/v2/assertions` 等只读端点；默认仍是 v1，v2 必须显式开启。
+2. `assertionToFact` 强制 scope 校验（所有 `source_facts.topic_uri` 必须在 scope 内）、必填 identity、snapshot current、generation 匹配；不把隔离服务结果写成生产 KSC 交付。
+3. `eligibility=ineligible` 硬拒；`conditional` 转 conditional；`risk.blocked_for_current` 转 block；`lifecycle/assertionRevision/sourceRevision/relationRevision` 继续走 validity gate；v2 health 的 `relation_revision`、`semantic_checkpoint`、`corpus_completeness` 记录并透传，其中 checkpoint 尚未做差异门禁、partial 不判失效。
+4. 当前问句请求 `status=current`，历史查询省略；旧/被取代事实通过 `successorFor` 最多解析 2 个知识键，找不到则保持 validity 拒绝/条件化，不把旧值冒充当前值。
+5. 修复两个使 KSC 事实无法通过选择的实际缺陷：参数问句里的“默认值/上限/阈值”等泛化词不再被当作必须出现的属性名；detectNegation 先剥离“不变/维持不变/未变”等连续性表述，避免把 unchanged binding 误判为否定。
+6. 不新增生产语义基础设施：Reflex 不自建 KSC 索引、不写 Registry；实验 FactIndex 仍只作隔离算法。
+
+**证据**：`docs/evidence/KSC-FACT-API-V2-20261130.json`（2,557 B，df172908…）、`.txt`（2,600 B，3eb393a0…）；隔离 1946 快照 `_work/ksc-snapshot-1`（12,257 assertions / 2,049 keys / 944 relations / 864 risks，generation gen-d71ec77d894471682c7e4dbe，corpus_completeness=partial）；真机 Shadow session-5e737463-ed49-4279-a929-a4d307603875 注入候选 asrt-3be237853d0e0d3e1808（173 framed tokens，evidence_not_current，无真实注入/账本）；测试标准 397/382+15、live 397/397。
+
+**限制**：Memory Ops KSC 仍 IN_PROGRESS，1946 是隔离服务；v2 搜索是词项计数，不是完整语义检索；无生产 lifecycle/跨 Topic 取代样本；双路召回与 Topic read 共用每 need 3 次 HTTP，本次出现 `httpCallsPerNeed` 预算耗尽；生产 Active/Tier2 仍关闭。

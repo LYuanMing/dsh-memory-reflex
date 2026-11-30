@@ -1,0 +1,81 @@
+{
+  "schema": "memory-reflex-evidence-v1",
+  "kind": "ksc-fact-api-v2-shadow",
+  "recordedAt": "2026-11-30T09:45:57.192Z",
+  "sessionId": "session-5e737463-ed49-4279-a929-a4d307603875",
+  "mode": "shadow",
+  "generation": "gen-d71ec77d894471682c7e4dbe",
+  "apiVersion": "fact-api-v2",
+  "corpusCompleteness": "partial",
+  "relationRevision": 1,
+  "retrieval": {
+    "factApiReturned": 2,
+    "total": 2,
+    "truncated": true,
+    "asyncFacts": 374,
+    "asyncDurationMs": 1088
+  },
+  "injection": {
+    "tokens": 173,
+    "factIds": [
+      "asrt-3be237853d0e0d3e1808"
+    ],
+    "factText": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-cce34aef-cf3c-4bd0-a372-5738c097b7e3\" kind=\"knowledge\" gap=\"parameter\">\n- [F061｜未验证] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。\n  知识有效性：证据等级不足：作为条件化参考，使用前需核验\n  来源：viking://user/admin/memories/topics/openviking/context-notes.md\n</need>\n</memory-reflex>"
+  },
+  "preStepDecisions": [
+    {
+      "step": 1,
+      "decision": "abstain",
+      "needCount": 1,
+      "candidateCounts": [
+        0
+      ],
+      "reasons": [
+        "no_candidates"
+      ],
+      "validityConditional": []
+    },
+    {
+      "step": 2,
+      "decision": "inject",
+      "needCount": 1,
+      "candidateCounts": [
+        64
+      ],
+      "reasons": [],
+      "validityConditional": [
+        {
+          "id": "asrt-3be237853d0e0d3e1808",
+          "reason": "evidence_not_current"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "decision": "abstain",
+      "needCount": 0,
+      "candidateCounts": [],
+      "reasons": [],
+      "validityConditional": []
+    },
+    {
+      "step": 4,
+      "decision": "abstain",
+      "needCount": 0,
+      "candidateCounts": [],
+      "reasons": [],
+      "validityConditional": []
+    }
+  ],
+  "ledgerWritten": false,
+  "files": {
+    "decisionsBytes": 15122,
+    "decisionsSha256": "7ad68d86240a167f51914c7739a26a3bc305d4db1dcd724adc787cd054261e35"
+  },
+  "limitations": [
+    "Mock LLM, not a real model.",
+    "Fact API v2 search is lexical over claim/quote; the Chinese 100-task queries are not a KSC search-quality test.",
+    "The KSC snapshot is derived from registry-3 and reports corpus_completeness=partial (3 topics missing at build time).",
+    "Shadow only: no real session injection and no ledger account."
+  ]
+}

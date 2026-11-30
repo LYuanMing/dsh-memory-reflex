@@ -120,7 +120,7 @@ export function bindingValues(statement, entity) {
 }
 
 function parameterSupport(need, fact, entity) {
-  const tokens = attributeTokens(need).filter((t) => !/^(取值或限制|取值|限制|参数|多少)$/.test(t));
+  const tokens = attributeTokens(need).filter((t) => !/^(取值或限制|取值|限制|参数|多少|默认值|默认|上限|下限|最大值|最小值|阈值|范围)$/.test(t));
   const limitMarker = /(上限|下限|默认|最大|最小|阈值|范围|不超过|至少|最多|限制)/;
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "parameter")) continue;

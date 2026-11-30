@@ -832,5 +832,7 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 按 m23354，Validity Gate 位于 Necessity、Context Awareness、Memory Gain 之前；`core/select/validity.mjs` 对 ineligible、revoked、retracted、superseded、expired、generation/revision mismatch 硬拒；unknown 默认条件化，历史查询允许旧事实但标记。
 - 真机 Shadow：`session-e5182844-cf2d-4c97-b20c-7167e90e5b23`，`captureToolMaxChars 默认值和上限是多少？`，step2 Shadow 注入 F54971e3e0d（251 tokens），`validityConditional=[{reason:"unknown_validity"}]`，注入块含“知识有效性：当前有效性未记录：条件化参考”；无真实注入/账本。
 - 隔离 Fact API 1945：10,429 facts / 381 topics，`generated_at 2026-11-30T07:14:22.580726Z`，真实返回 `semantics` 投影；KSC live 2/2。
-- 这证明门禁顺序和标记可见性，不证明生产失效知识已被正确处理：没有 Memory Ops 正式 lifecycle/supersession 样本，也没有跨 Topic 取代服务。
-- 证据：`docs/evidence/KSC-VALIDITY-20261130.json/.txt`、`docs/evidence/FACT-API-KSC-20261130.json/.txt`；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。
+- 这证明门禁顺序和标记可见性，不证明生产失效知识已被正确处理：Memory Ops KSC 仍是 IN_PROGRESS，没有生产 lifecycle/跨 Topic 取代样本。
+- **Fact API v2（KSC 1.0）隔离联调**：快照 `_work/ksc-snapshot-1`，generation `gen-d71ec77d894471682c7e4dbe`，12,257 assertions / 2,049 keys / 944 relations / 864 risks，`corpus_completeness=partial`；隔离 1946 只读提供 `/v2/assertions` 等端点。Reflex `apiVersion:"v2"` 通过 `assertionToFact` 消费，强制 scope、snapshot current、generation 匹配；真机 Shadow `session-5e737463-ed49-4279-a929-a4d307603875`（`max_concurrent 的默认值是多少？`）由 v2 路径带回 `asrt-3be237853d0e0d3e1808`，step2 以 `evidence_not_current` 条件化注入候选（173 framed tokens，无真实注入/账本）。
+- v2 搜索仍是 claim/quote/知识键上的词项计数，不是完整语义检索；`corpus_completeness=partial` 只记录不判失效；双路召回与 Topic read 共用每 need 3 次 HTTP，本次 failures 记录了 `httpCallsPerNeed` 预算耗尽。
+- 证据：`docs/evidence/KSC-VALIDITY-20261130.json/.txt`、`docs/evidence/FACT-API-KSC-20261130.json/.txt`、`docs/evidence/KSC-FACT-API-V2-20261130.json/.txt`；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`、`docs/KSC_CLIENT_ADAPTER.md`。

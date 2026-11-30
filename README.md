@@ -12,8 +12,9 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 - KSC 1.0 客户端（`core/ksc/contract.mjs`）：必填 `sourceFactUid/knowledgeKey/assertionId/assertionRevision/text/lifecycle`；接受 snake_case 别名；区分 `local-fact` / `fact-api-projection`，不把投影冒充官方 KSC。见 [KSC 客户端适配契约](docs/KSC_CLIENT_ADAPTER.md)。
 - Knowledge Validity Gate（`core/select/validity.mjs`）：位于 Necessity、Context Awareness、Memory Gain **之前**；当前问句拒绝 superseded/retired/outdated/expired/ineligible/retracted；历史问句允许旧事实但标“历史记录”；unknown 默认标“当前有效性未记录：条件化参考”，可配弃权；最终注入前 `revalidateGroups` 再核 revision/generation。见 [Knowledge Validity Gate 报告](docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md)。
 - 隔离 Fact API 1945 真实返回 `semantics` 投影（10,429 facts / 381 topics，只读）；KSC live 2/2；真机 Shadow 注入块已带条件化标记（`session-e5182844…`，251 tokens，无真实注入/账本）。
+- **KSC 1.0 v2 隔离联调**：Memory Ops 的 KSC 代码生成快照 `ksc-snapshot-1`（12,257 assertions / 2,049 knowledge keys / 944 relations / 864 risks，generation `gen-d71ec77d894471682c7e4dbe`，`corpus_completeness=partial`），隔离 Fact API v2 端口 1946 只读提供 `/v2/assertions` 等端点；Reflex `apiVersion:"v2"` 通过 `assertionToFact` 消费，强制 scope、snapshot current、generation 匹配。真机 Shadow 把 `asrt-3be237853d0e0d3e1808` 以 `evidence_not_current` 条件化注入候选（173 framed tokens，无真实注入/账本；`session-5e737463…`）。
 - 真实 lifecycle 标签检查（`eval/validity-real-cases.mjs`）：20/20 superseded 在当前问句被拒、20/20 在历史问句允许；10/10 hypothesis 条件化；10/10 current 有效。结果 `eval/results/validity-real-cases.json`（14,444 B，SHA256 29eb6060…）。
-- 尚未交付：官方 KSC 记录端点、权威 lifecycle/supersession/relation revision、checkpoint/corpus completeness、反馈写回、统一索引。清单见 [Memory Ops 依赖](docs/MEMORY_OPS_DEPENDENCIES.md)。生产 Active/Tier2 保持关闭。
+- 仍缺：Memory Ops KSC 生产部署与版本承诺、生产 lifecycle/跨 Topic 取代样本、checkpoint 差异门禁、反馈写回、统一索引。清单见 [Memory Ops 依赖](docs/MEMORY_OPS_DEPENDENCIES.md)。生产 Active/Tier2 保持关闭。
 
 ### m14964 Fact API 双路召回（实验，生产默认关闭）
 
@@ -135,9 +136,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 371 pass + 11 live-only skipped（383 tests）
-OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 383 tests；Fact API 未启动时 372 pass + 11 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1945 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys-1941.json node --test "test/**/*.test.mjs"   # 383/383（需隔离 1945，且带 --memories-root）
+node --test "test/**/*.test.mjs"     # 382 pass + 15 live-only skipped（397 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 397 tests；Fact API 未启动时 382 pass + 15 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=e75af0618923b4dc node --test "test/**/*.test.mjs"   # 397/397（需隔离 1946 KSC v2 快照）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```

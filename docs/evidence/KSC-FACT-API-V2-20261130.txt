@@ -1,0 +1,44 @@
+KSC Fact API v2 real integration (2026-11-30)
+
+Purpose: prove Reflex can consume the Memory Ops KSC 1.0 read-only contract
+(Fact API v2) without building a second production registry.
+
+Snapshot
+- Builder: memory_ops.ksc.pipeline (Memory Ops KSC workstream, status IN_PROGRESS)
+- Registry input: D:/OpenVikingData/_work/joint-registry-3 (10,429 facts / 381 topics)
+- Snapshot: D:/OpenVikingData/_work/ksc-snapshot-1
+- Generation: gen-d71ec77d894471682c7e4dbe
+- Assertions 12,257; knowledge keys 2,049; relations 944; risks 864
+- relation_revision 1; semantic_checkpoint 9371af2cf8b19fffdc11ab9e0e1c4290d3c733170f40709991b4c9fbaf139334
+- corpus_completeness partial (3 topics on disk were not in registry-3 at build time)
+- read_only true; snapshot_status current
+
+Fact API v2 (isolated)
+- memory_ops.fact_api --registry joint-registry-3 --ksc-registry ksc-snapshot-1 --port 1946
+- /v2/health 200, /v2/assertions?q=max_concurrent 200, /v2/assertions/current 200,
+  /v2/assertions/history, /relations, /risk, /v2/eligibility, /v2/keys/{key} 200
+- Contract facts: assertions carry assertion_id/revision, knowledge_key, lifecycle_status,
+  eligibility {status}, resolution_status, successor, risk.blocked_for_current, source_facts,
+  source_revision, evidence_refs.
+
+Reflex shadow session
+- session-5e737463-ed49-4279-a929-a4d307603875
+- Headless DSH with mock LLM; mode shadow; Fact API v2 enabled; scope openviking; maxTopics 5
+- Prompt: "max_concurrent 的默认值是多少？"
+- fact_api_query: returned 2 / total 2, generation gen-d71ec77..., apiVersion fact-api-v2,
+  corpusCompleteness partial, relationRevision 1
+- shadow_decision step 2: inject asrt-3be237853d0e0d3e1808 (source F061), 173 framed tokens,
+  fact text "embedding 仍为本地 bge-m3-8k，max_concurrent=2 不变。"
+- validityConditional: evidence_not_current (KSC evidence_status=unverified; current query
+  therefore gets an explicit conditional marker, never "current")
+- No injection-ledger.jsonl; no real session message; shadow only.
+- The KSC path was the only path that produced this candidate: native Topic top-5 did not
+  include context-notes.md F061.
+
+Honest limits
+- Mock LLM; not a real model benefit measurement.
+- KSC snapshot built from registry-3, not the live registry; corpus_completeness=partial.
+- Fact API v2 search is lexical over claim/quote (Memory Ops in-progress); Chinese question
+  recall is not a search-quality result. The test only proves contract normalization,
+  generation/snapshot gates, scope refusal and shadow selection.
+- No production Active, no Tier2, no write to production OpenViking.

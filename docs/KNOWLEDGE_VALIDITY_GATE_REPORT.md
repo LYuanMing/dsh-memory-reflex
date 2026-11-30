@@ -13,7 +13,8 @@
 3. `unknown` 不提升为 current：默认 `conditional` 并附“当前有效性未记录：条件化参考”；可配置 `unknownPolicy=abstain` 或 `allowConditional=false`。
 4. 历史查询允许旧事实，但必须显式标记“历史记录：不是当前有效知识”；当前问句下 `superseded/retired/outdated/expired` 一律拒绝。
 5. 真机 Shadow 已验证标记出现在注入块中：`session-e5182844-cf2d-4c97-b20c-7167e90e5b23` step2，`F54971e3e0d`，`validityConditional=[{reason:"unknown_validity"}]`，注入块含“知识有效性：当前有效性未记录：条件化参考”；无真实注入/账本。
-6. 目前只有隔离 Fact API 的 `semantics` 投影，尚无 Memory Ops 正式 KSC 的 lifecycle/supersession；“已确认失效”规则已在隔离 Fact API 的真实 lifecycle 标签上验证（20/20 superseded 被当前问句拒绝，20/20 历史问句允许；10/10 hypothesis 条件化；10/10 current 有效），但这不是生产 KSC，也不是生产失效样本。
+6. Memory Ops KSC 代码（IN_PROGRESS）已通过隔离 Fact API v2（127.0.0.1:1946，只读）提供 assertion/lifecycle/eligibility/risk/successor；Reflex 已消费并在真机 Shadow 中把 `asrt-3be237853d0e0d3e1808` 判为 `conditional`（`evidence_not_current`）。这仍是隔离联调，不是生产 KSC。
+7. “已确认失效”规则已在隔离 Fact API 的真实 lifecycle 标签上验证（20/20 superseded 被当前问句拒绝，20/20 历史问句允许；10/10 hypothesis 条件化；10/10 current 有效），但这不是生产 KSC，也不是生产失效样本。
 
 ## 2. 顺序与调用点
 
@@ -114,7 +115,7 @@ pre-step
 - `docs/evidence/KSC-VALIDITY-20261130.json`：1,588 B，SHA256 `ad3b1cd5df2a442d3321ea73e6fb97fb92d49aa0eb5d20ba8fe1e729b651af72`。
 - `docs/evidence/KSC-VALIDITY-20261130.txt`：466 B，SHA256 `1a4034ae8a329da03d61af6b62e07f1bc6b0ca4b097ac37d1a719a423b6db02a`。
 
-### 6.2 隔离 Fact API 的 KSC 投影
+### 6.2 隔离 Fact API 的 KSC 投影（v1 semantics）
 
 - 服务：`http://127.0.0.1:1945`，`fact-api-v1`，只读，PID 17136。
 - Registry：`_work/joint-registry-3`，10,429 facts / 381 topics，`generated_at 2026-11-30T07:14:22.580726Z`。
@@ -125,6 +126,14 @@ pre-step
 
 - `docs/evidence/FACT-API-KSC-20261130.json`：2,541 B，SHA256 `0d9bf570c7a21844a96ffb411cade909264f2e90a2b1b6edf9db06ed05b1d7ff`。
 - `docs/evidence/FACT-API-KSC-20261130.txt`：519 B，SHA256 `ce5e6eb49a5bc90e0f3d6b704500e66b1fca979824ea0e5a91ef162304bb6d94`。
+
+### 6.2.1 Fact API v2（KSC 1.0）隔离联调
+
+- 服务：`http://127.0.0.1:1946`，`fact-api-v2`，只读；快照 `_work/ksc-snapshot-1`，generation `gen-d71ec77d894471682c7e4dbe`；12,257 assertions / 2,049 keys / 944 relations / 864 risks；`relation_revision=1`，`semantic_checkpoint=9371af2c…`，`corpus_completeness=partial`。
+- 客户端：`core/retrieval/fact-api.mjs` 的 `apiVersion:"v2"`；`assertionToFact` 强制 scope 校验，保留 assertion/lifecycle/eligibility/risk/source revision；`requireCurrentSnapshot` 拒绝非 current 快照与 generation 不一致。
+- 真机 Shadow：`session-5e737463-ed49-4279-a929-a4d307603875`，`max_concurrent 的默认值是多少？`；`fact_api_query returned 2/total 2`，step2 Shadow 注入 `asrt-3be237853d0e0d3e1808`（173 framed tokens），`validityConditional=[{reason:"evidence_not_current"}]`，注入块显示“证据等级不足：作为条件化参考，使用前需核验”；无真实注入/账本。
+- 证据：`docs/evidence/KSC-FACT-API-V2-20261130.json`（2,557 B，SHA256 `df172908cc2d14fac9a57e46bbfb3e20c102c81e7fb43c3f46fe1f095e4a9c55`）、`.txt`（2,600 B，SHA256 `3eb393a05425d012aac4a543ab5462206065545d102332001ff941cccc757089`）。
+- 限制：v2 搜索是词项计数，不是完整语义检索；`corpus_completeness=partial`；只验证了一条注入路径，不能据此宣称失效知识生产可用。
 
 ### 6.3 Generation 失效
 
@@ -151,12 +160,13 @@ pre-step
 - `test/unit/validity.test.mjs` 10/10：ineligible、revoked、retracted、superseded 当前/历史、validUntil、generation/revision mismatch、unknown、block 风险。
 - `test/unit/ksc-contract.test.mjs` 5/5。
 - `test/integration/app.test.mjs`：validity gate 在 pre-step 过滤，最终复核删除组。
-- 全量：383 tests / 372 pass / 11 skipped（标准）；383/383（live）。
+- `test/unit/fact-api-v2.test.mjs` 8/8、`test/integration/fact-api-v2-live.test.mjs` 4/4（隔离 1946）。
+- 全量：397 tests / 382 pass / 15 skipped（标准，`tests-full-20261130bq.txt`）；397/397（live，`tests-full-20261130br.txt`）。
 
 ## 7. 尚未验证 / 风险
 
-1. **无真实生产 KSC lifecycle**：隔离 Fact API 的 lifecycle 标签已验证（§6.5），但没有 Memory Ops 正式 KSC 端点；取代链仍为空。
-2. **无真实跨 Topic 取代**：`supersededBy` 目前只在事实自身字段中；跨 Topic 解析尚未由 Memory Ops 提供。
+1. **无生产 KSC**：Memory Ops KSC 仍是 IN_PROGRESS；1946 是隔离服务，没有生产 lifecycle 样本。
+2. **无真实跨 Topic 取代**：v2 返回 `successor`/`source_revision`，但尚未用真实跨 Topic 取代链验证。
 3. **unknown 默认条件化可能仍注入旧知识**：这是有意的保守策略，但在生产前需要人工复核“条件化参考”是否足够安全；严格模式 `unknownPolicy=abstain` 可作对照。
 4. **历史查询识别是启发式**：中文关键词覆盖有限；误判会允许旧事实，需在 E3/E4 数据集验证。
 5. **最终复核的并发窗口**：pre-step 最后检查与事务之间仍有毫秒级窗口；Reflex 不假设能撤回已持久化内容，只保证不在已知失效时注入。
@@ -166,7 +176,7 @@ pre-step
 
 ## 8. 下一步
 
-1. 等 Memory Ops 交付正式 KSC 字段后，接入 lifecycle/supersession/relation revision 的真实值。
+1. Memory Ops KSC 转入生产前，继续用隔离 1946 做客户端回归；不得把隔离结果写成生产交付。
 2. 构建 E3 对抗集（同名不同实体、同实体不同属性、单位、版本、当前/建议、配置/物理能力、条件、元事实、否定假设）。
 3. 在 Shadow 中统计 `knowledge_invalid`、`conditional`、`historical` 的比例和人工复核。
-4. 与 Memory Ops 联合验证 KSC T01–T33 中涉及失效/取代/历史查询的场景。
+4. 用真实跨 Topic 取代链验证 `successor` 解析与 `corpus_completeness=partial` 的降级语义。

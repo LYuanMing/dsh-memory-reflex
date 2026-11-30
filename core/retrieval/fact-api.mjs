@@ -17,6 +17,7 @@ import { RetrievalError } from "../errors.mjs";
  * credentials are never guessed or bypassed.
  */
 export const FACT_API_VERSION = "fact-api-v1";
+export const FACT_API_V2_VERSION = "fact-api-v2";
 
 function statusOf(value) {
   return String(value ?? "").toLowerCase();
@@ -107,13 +108,170 @@ export function factFromApiRecord(record, { scopeUri, allowStale = false, requir
   return { ok: true, fact };
 }
 
+const KSC_EVIDENCE = {
+  verified: "verified",
+  static_checked: "static",
+  user_reported: "reported",
+  user_decided: "decision",
+  unverified: "unverified",
+  disproved: "unverified",
+  unknown: "unverified"
+};
+
+function stripFactPrefix(text) {
+  return String(text ?? "").replace(/^-\s*F\d+\s*\[[^\]]*\]\s*/, "").trim();
+}
+
+export function evidenceLevelFromKsc(value) {
+  return KSC_EVIDENCE[statusOf(value)] ?? "observation";
+}
+
+export function conditionsFromKsc(assertion) {
+  const out = [];
+  for (const key of ["shared_conditions", "local_conditions"]) {
+    for (const item of conditionsFromApi(assertion?.[key])) out.push(item);
+  }
+  for (const exc of assertion?.exceptions ?? []) {
+    const text = String(exc ?? "").trim();
+    if (text) out.push("exception=" + text);
+  }
+  return [...new Set(out)];
+}
+
+/**
+ * Convert one KSC assertion (fact-api-v2) into the internal fact shape.
+ *
+ * The assertion is the atomic unit; the source fact keeps the original Topic
+ * line for display and evidence binding. Every source topic must remain inside
+ * the caller scope. KSC lifecycle/eligibility/resolution are preserved so the
+ * Knowledge Validity Gate, not this converter, decides usability.
+ */
+export function assertionToFact(assertion, { scopeUri, generation = null, relationRevision = null, semanticCheckpoint = null, corpusCompleteness = null } = {}) {
+  if (!assertion || typeof assertion !== "object") return { ok: false, reason: "not_object" };
+  const assertionId = String(assertion.assertion_id ?? "").trim();
+  const revision = Number(assertion.assertion_revision ?? 0);
+  const sourceFacts = Array.isArray(assertion.source_facts) ? assertion.source_facts : [];
+  if (!assertionId || !sourceFacts.length) return { ok: false, reason: "malformed_assertion" };
+  const sources = [];
+  for (const source of sourceFacts) {
+    const uri = normalizeUri(source?.topic_uri ?? source?.source_uri ?? "");
+    if (!uri || !isWithinScope(uri, scopeUri)) {
+      return { ok: false, reason: "scope_mismatch", uri: source?.topic_uri ?? null, assertionId };
+    }
+    sources.push({ ...source, normalizedUri: uri });
+  }
+  const primary = sources[0];
+  const statement = stripFactPrefix(primary.original_text) || String(assertion.claim?.text ?? "").trim();
+  if (!statement) return { ok: false, reason: "malformed_assertion", assertionId };
+  const sourceRevision = primary.source_revision && typeof primary.source_revision === "object" ? primary.source_revision : {};
+  const docRevision = String(sourceRevision.sha256 ?? sourceRevision.version ?? sha1(statement));
+  const lifecycleStatus = statusOf(assertion.lifecycle_status) || "unknown";
+  const eligibilityStatus = statusOf(assertion.eligibility?.status ?? assertion.eligibility_status);
+  const risk = assertion.risk ?? null;
+  const riskLevel = risk?.blocked_for_current === true ? "block" : null;
+  const claim = assertion.claim && typeof assertion.claim === "object" ? assertion.claim : {};
+  const entities = extractEntities(statement);
+  const owner = String(claim.owner ?? "").trim();
+  if (owner && !["_unknown", "unknown", "null"].includes(owner.toLowerCase()) && !entities.includes(owner)) entities.push(owner);
+  const conditions = conditionsFromKsc(assertion);
+  const evidenceLevel = evidenceLevelFromKsc(assertion.evidence_status);
+  const ksc = {
+    contractVersion: "ksc-1.0",
+    source: "fact-api-v2",
+    sourceFactUid: primary.fact_uid ?? null,
+    knowledgeKey: assertion.knowledge_key ?? null,
+    assertionId,
+    assertionRevision: String(revision),
+    sourceRevision: docRevision,
+    text: String(claim.text ?? statement),
+    assertionType: assertion.assertion_type ?? null,
+    conditions,
+    evidence: (assertion.evidence_refs ?? []).slice(0, 8).map((e) => ({ evidenceId: e.evidence_id ?? null, sourceUri: e.source_uri ?? null, sourceRevision: e.source_revision?.sha256 ?? null })),
+    evidenceLevel,
+    lifecycle: {
+      status: lifecycleStatus,
+      basis: assertion.lifecycle_basis ?? null,
+      validFrom: assertion.valid_from ?? null,
+      validUntil: assertion.valid_to ?? null
+    },
+    resolutionStatus: statusOf(assertion.resolution_status) || "unknown",
+    eligibility: eligibilityStatus === "eligible" ? true : eligibilityStatus === "ineligible" ? false : null,
+    eligibilityStatus: eligibilityStatus || null,
+    riskOverlay: riskLevel ? { level: "block", blockedForCurrent: true } : null,
+    supersession: {
+      supersededBy: [assertion.superseded_by ?? []].flat().filter(Boolean).map(String),
+      supersedes: [assertion.supersedes ?? []].flat().filter(Boolean).map(String),
+      successor: assertion.successor ?? null
+    },
+    registryGeneration: generation ? String(generation) : null,
+    relationRevision: relationRevision == null ? null : String(relationRevision),
+    indexCheckpoint: semanticCheckpoint ? String(semanticCheckpoint) : null,
+    corpusCompleteness: corpusCompleteness ?? null
+  };
+  return {
+    ok: true,
+    fact: {
+      id: assertionId,
+      nativeId: primary.local_fact_id ?? null,
+      revision: assertionId + "@" + String(revision),
+      assertionRevision: revision,
+      native: true,
+      factUid: primary.fact_uid ?? null,
+      statement,
+      tags: [],
+      evidenceLevel,
+      evidenceLevels: [evidenceLevel],
+      evidenceStatus: String(assertion.evidence_status ?? evidenceLevel),
+      conditions,
+      exceptions: (assertion.exceptions ?? []).map(String),
+      answersGap: inferGapKinds(statement, []),
+      entities,
+      relations: [],
+      requires: [],
+      sourceUri: primary.normalizedUri,
+      scopeUri,
+      docRevision,
+      lifecycleStatus,
+      validFrom: assertion.valid_from ?? null,
+      validUntil: assertion.valid_to ?? null,
+      supersedes: [assertion.supersedes ?? []].flat().filter(Boolean).map(String),
+      supersededBy: [assertion.superseded_by ?? []].flat().filter(Boolean).map(String),
+      sourceStatus: statusOf(assertion.source_status) || "unknown",
+      assertionType: classifyAssertion(statement, { tags: [] }),
+      negation: Number(claim.polarity ?? 1) < 0 || detectNegation(statement),
+      hedge: detectHedge(statement),
+      fetchedAt: Date.now(),
+      origin: "fact-api",
+      apiGeneration: generation ? String(generation) : null,
+      registryGeneration: generation ? String(generation) : null,
+      relationRevision: relationRevision == null ? null : String(relationRevision),
+      resolutionStatus: ksc.resolutionStatus,
+      eligibility: ksc.eligibility,
+      eligibilityStatus: ksc.eligibilityStatus,
+      riskOverlay: ksc.riskOverlay,
+      semantics: {
+        subject: owner || null,
+        owner: owner && owner !== "_unknown" ? owner : null,
+        attribute: claim.predicate ?? null,
+        attributes: claim.predicate ? [claim.predicate] : [],
+        value: claim.value ?? null,
+        unit: claim.unit ?? null,
+        valueKind: claim.value_kind ?? null,
+        polarity: claim.polarity ?? 1,
+        text: claim.text ?? statement
+      },
+      ksc
+    }
+  };
+}
+
 export class FactApiClient {
   constructor({
     baseUrl = "http://127.0.0.1:1940", apiKey = "", apiKeyEnv = "FACT_API_KEY",
     timeoutMs = 1200, scopeUri, allowStale = false, requireFresh = true,
     fetchImpl = globalThis.fetch, maxFacts = 40,
     expectedGeneration = null, requireValidated = true, requireReadOnly = true,
-    healthTtlMs = 60_000
+    healthTtlMs = 60_000, apiVersion = "v1", requireCurrentSnapshot = true
   } = {}) {
     this.baseUrl = baseUrl;
     this.configKey = apiKey;
@@ -128,6 +286,8 @@ export class FactApiClient {
     this.requireValidated = Boolean(requireValidated);
     this.requireReadOnly = Boolean(requireReadOnly);
     this.healthTtlMs = Number.isFinite(healthTtlMs) ? Math.max(0, healthTtlMs) : 60_000;
+    this.apiVersion = apiVersion === "v2" ? "v2" : "v1";
+    this.requireCurrentSnapshot = Boolean(requireCurrentSnapshot);
     this.failures = 0;
     this.lastError = null;
     this.lastHealth = null;
@@ -173,7 +333,7 @@ export class FactApiClient {
       if (signal) signal.removeEventListener?.("abort", onAbort);
     }
   }
-  async health() { return this.request("/v1/health"); }
+  async health() { return this.request(this.apiVersion === "v2" ? "/v2/health" : "/v1/health"); }
   /**
    * A Fact API is only usable when its registry is validated, read-only, and
    * (when configured) the generation the caller expects. This is a readiness
@@ -185,14 +345,20 @@ export class FactApiClient {
     if (!force && this.lastHealth && now - this.healthCheckedAt < this.healthTtlMs) return this.lastHealth;
     const payload = await this.health({ timeoutMs, signal });
     const registry = payload?.registry ?? {};
-    const generation = String(registry.generated_at ?? "").trim() || null;
-    const validated = registry.validated === true;
+    const v2 = this.apiVersion === "v2";
+    const generation = String(v2 ? (payload?.registry_generation ?? registry.generation) : (registry.generated_at ?? "")).trim() || null;
     const readOnly = registry.read_only === true || payload?.read_only === true;
+    const schemaOk = v2 ? (payload?.schema_version === FACT_API_V2_VERSION) : true;
+    const validated = v2 ? (schemaOk && registry.ok === true && readOnly) : registry.validated === true;
+    const snapshotStatus = v2 ? String(payload?.snapshot_status ?? "unknown") : null;
     if (this.requireValidated && !validated) {
-      throw new RetrievalError("fact api registry is not validated", { code: "fact_api_not_ready", reason: "not_validated", generation });
+      throw new RetrievalError("fact api registry is not validated", { code: "fact_api_not_ready", reason: schemaOk ? "not_validated" : "schema_mismatch", generation });
     }
     if (this.requireReadOnly && !readOnly) {
       throw new RetrievalError("fact api is not read-only", { code: "fact_api_not_ready", reason: "not_read_only", generation });
+    }
+    if (v2 && this.requireCurrentSnapshot && snapshotStatus !== "current") {
+      throw new RetrievalError("fact api KSC snapshot is not current", { code: "fact_api_not_ready", reason: "snapshot_" + snapshotStatus, generation });
     }
     if (this.expectedGeneration && generation !== this.expectedGeneration) {
       throw new RetrievalError("fact api registry generation mismatch", {
@@ -202,10 +368,15 @@ export class FactApiClient {
       });
     }
     this.lastHealth = {
-      apiVersion: payload?.api_version ?? null,
+      apiVersion: payload?.schema_version ?? payload?.api_version ?? null,
       generation,
       validated,
       readOnly,
+      snapshotStatus,
+      relationRevision: v2 ? (payload?.relation_revision ?? registry.relation_revision ?? null) : null,
+      semanticCheckpoint: v2 ? (payload?.semantic_checkpoint ?? registry.semantic_checkpoint ?? null) : null,
+      corpusCompleteness: v2 ? (payload?.corpus_completeness ?? registry.corpus_completeness ?? "unknown") : null,
+      assertions: v2 ? Number(payload?.counts?.assertions ?? registry?.counts?.assertions ?? 0) : null,
       facts: Number(registry?.counts?.facts ?? payload?.counts?.facts ?? 0),
       topics: Number(registry?.counts?.topics ?? payload?.counts?.topics ?? 0),
       checkedAt: new Date(now).toISOString()
@@ -213,12 +384,22 @@ export class FactApiClient {
     this.healthCheckedAt = now;
     return this.lastHealth;
   }
-  async searchFacts({ query, limit = this.maxFacts, includeStale = this.allowStale, timeoutMs, signal, scopeUri = this.scopeUri } = {}) {
+  async searchFacts({ query, limit = this.maxFacts, includeStale = this.allowStale, timeoutMs, signal, scopeUri = this.scopeUri, includeHistorical = false } = {}) {
     const q = String(query ?? "").trim();
     if (!q) return { facts: [], refused: [], total: 0, query: null };
     if (!scopeUri) throw new RetrievalError("fact api scope is not configured");
     await this.ensureReady({ timeoutMs, signal });
     const generation = this.lastHealth?.generation ?? null;
+    if (this.apiVersion === "v2") {
+      const payload = await this.request("/v2/assertions", {
+        query: {
+          q, limit, topic_prefix: scopeUri,
+          ...(includeHistorical ? {} : { status: "current" })
+        },
+        timeoutMs, signal
+      });
+      return this.toFactsV2(payload, { scopeUri, generation });
+    }
     const payload = await this.request("/v1/facts", {
       query: {
         q, limit, include_stale: includeStale ? "true" : "false", status: "current",
@@ -229,12 +410,88 @@ export class FactApiClient {
     return this.toFacts(payload, { scopeUri, generation });
   }
   async resolve(topicUri, localFactId, { timeoutMs, signal } = {}) {
+    await this.ensureReady({ timeoutMs, signal });
+    const generation = this.lastHealth?.generation ?? null;
+    if (this.apiVersion === "v2") {
+      const payload = await this.request("/v2/assertions/resolve", { query: { topic_uri: topicUri, local_fact_id: localFactId }, timeoutMs, signal });
+      return this.toFactsV2(payload, { generation });
+    }
     const payload = await this.request("/v1/facts/resolve", { query: { topic_uri: topicUri, local_fact_id: localFactId }, timeoutMs, signal });
     return this.toFacts(payload);
   }
   async getFact(uid, { timeoutMs, signal } = {}) {
+    await this.ensureReady({ timeoutMs, signal });
+    const generation = this.lastHealth?.generation ?? null;
+    if (this.apiVersion === "v2") {
+      const payload = await this.request("/v2/assertions/" + encodeURIComponent(uid), { timeoutMs, signal });
+      return this.toFactsV2(payload, { generation });
+    }
     const payload = await this.request("/v1/facts/" + encodeURIComponent(uid), { timeoutMs, signal });
     return this.toFacts(payload);
+  }
+  async assertionById(assertionId, { timeoutMs, signal } = {}) {
+    if (this.apiVersion !== "v2") throw new RetrievalError("KSC assertion routes require apiVersion=v2");
+    await this.ensureReady({ timeoutMs, signal });
+    return this.request("/v2/assertions/" + encodeURIComponent(assertionId), { timeoutMs, signal });
+  }
+  async assertionCurrent(knowledgeKey, { conditions = null, asOf = null, timeoutMs, signal } = {}) {
+    if (this.apiVersion !== "v2") throw new RetrievalError("KSC assertion routes require apiVersion=v2");
+    await this.ensureReady({ timeoutMs, signal });
+    return this.request("/v2/assertions/current", { query: { knowledge_key: knowledgeKey, conditions, as_of: asOf }, timeoutMs, signal });
+  }
+  async assertionHistory(assertionId, { asOf = null, timeoutMs, signal } = {}) {
+    if (this.apiVersion !== "v2") throw new RetrievalError("KSC assertion routes require apiVersion=v2");
+    await this.ensureReady({ timeoutMs, signal });
+    return this.request("/v2/assertions/history", { query: { assertion_id: assertionId, as_of: asOf }, timeoutMs, signal });
+  }
+  async assertionRelations(assertionId, { direction = "both", type = null, timeoutMs, signal } = {}) {
+    if (this.apiVersion !== "v2") throw new RetrievalError("KSC assertion routes require apiVersion=v2");
+    await this.ensureReady({ timeoutMs, signal });
+    return this.request("/v2/assertions/relations", { query: { assertion_id: assertionId, direction, type }, timeoutMs, signal });
+  }
+  async assertionRisk(assertionId, { asOf = null, timeoutMs, signal } = {}) {
+    if (this.apiVersion !== "v2") throw new RetrievalError("KSC assertion routes require apiVersion=v2");
+    await this.ensureReady({ timeoutMs, signal });
+    return this.request("/v2/assertions/risk", { query: { assertion_id: assertionId, as_of: asOf }, timeoutMs, signal });
+  }
+  async assertionEligibility(assertionId, { use = "current_value", conditions = null, asOf = null, timeoutMs, signal } = {}) {
+    if (this.apiVersion !== "v2") throw new RetrievalError("KSC assertion routes require apiVersion=v2");
+    await this.ensureReady({ timeoutMs, signal });
+    return this.request("/v2/eligibility", { query: { assertion_id: assertionId, use, conditions, as_of: asOf }, timeoutMs, signal });
+  }
+  async successorFor(assertion, { timeoutMs, signal } = {}) {
+    if (this.apiVersion !== "v2") return null;
+    const successor = assertion?.successor ?? null;
+    const successorId = typeof successor === "object" ? successor.assertion_id : (successor ? String(successor) : null);
+    if (successorId) {
+      const payload = await this.assertionById(successorId, { timeoutMs, signal });
+      return payload?.assertion ? assertionToFact(payload.assertion, { scopeUri: this.scopeUri, generation: this.lastHealth?.generation ?? null }) : null;
+    }
+    const supersededBy = [assertion?.superseded_by ?? []].flat().filter(Boolean);
+    if (!supersededBy.length) return null;
+    const payload = await this.assertionById(String(supersededBy[0]), { timeoutMs, signal });
+    return payload?.assertion ? assertionToFact(payload.assertion, { scopeUri: this.scopeUri, generation: this.lastHealth?.generation ?? null }) : null;
+  }
+  toFactsV2(payload, { scopeUri = this.scopeUri, generation = this.lastHealth?.generation ?? null } = {}) {
+    const items = Array.isArray(payload?.items) ? payload.items : payload?.assertion ? [payload.assertion] : [];
+    const relationRevision = payload?.relation_revision ?? this.lastHealth?.relationRevision ?? null;
+    const semanticCheckpoint = payload?.semantic_checkpoint ?? this.lastHealth?.semanticCheckpoint ?? null;
+    const corpusCompleteness = payload?.corpus_completeness ?? this.lastHealth?.corpusCompleteness ?? null;
+    const facts = [];
+    const refused = [];
+    const seen = new Set();
+    for (const item of items) {
+      const converted = assertionToFact(item, { scopeUri, generation, relationRevision, semanticCheckpoint, corpusCompleteness });
+      if (!converted.ok) {
+        refused.push({ reason: converted.reason, uri: converted.uri ?? item?.source_facts?.[0]?.topic_uri ?? null, assertionId: converted.assertionId ?? item?.assertion_id ?? null });
+        continue;
+      }
+      const key = converted.fact.statement + "|" + (converted.fact.factUid ?? converted.fact.id);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      facts.push(converted.fact);
+    }
+    return { facts, refused, total: Number(payload?.total ?? items.length), truncated: Boolean(payload?.truncated), sourceStatus: payload?.snapshot_status ?? null, apiVersion: FACT_API_V2_VERSION };
   }
   toFacts(payload, { scopeUri = this.scopeUri, generation = this.lastHealth?.generation ?? null } = {}) {
     const items = Array.isArray(payload?.items) ? payload.items : payload?.fact ? [payload.fact] : [];

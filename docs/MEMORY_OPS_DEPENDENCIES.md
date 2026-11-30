@@ -1,6 +1,6 @@
 # 尚依赖 Memory Ops 交付的接口清单
 
-**状态**：Open / Partially mocked
+**状态**：Partially available in isolated KSC draft / production Open
 **日期**：2026-11-30
 **用途**：按 m23354 第 3、5、7 条，明确 Reflex 侧尚未获得正式实现、只能用固定 fixture 或隔离服务验证的接口；禁止把 mock 当真实集成结果。
 
@@ -8,7 +8,9 @@
 
 | 接口/字段 | 当前来源 | 验证方式 | 限制 |
 |---|---|---|---|
-| Fact API health/search/resolve | 隔离 `memory_ops.fact_api` 127.0.0.1:1941/1945 | live 测试 6/6、KSC live 2/2 | 只读隔离 Registry，不是生产 1939 |
+| Fact API v1 health/search/resolve | 隔离 `memory_ops.fact_api` 127.0.0.1:1941/1945 | live 测试 6/6、KSC live 2/2 | 只读隔离 Registry，不是生产 1939 |
+| Fact API v2 KSC 断言 | 隔离 127.0.0.1:1946，`fact-api-v2`，KSC 快照 `ksc-snapshot-1` | live 测试 4/4；12,257 assertions / 2,049 keys / 944 relations / 864 risks；generation `gen-d71ec77d894471682c7e4dbe` | Memory Ops KSC 状态 IN_PROGRESS；隔离，不是生产集成 |
+| KSC lifecycle/eligibility/risk/successor | `/v2/assertions` 记录字段 | v2 live + 真机 Shadow（`asrt-3be237853d0e0d3e1808`，conditional） | 快照 `corpus_completeness=partial`；无生产 KSC 样本 |
 | `semantics` 投影 | Fact API 记录 | `FACT-API-KSC-20261130.json` | subject/attribute/value/modality/owners/lifecycle，非完整 KSC |
 | `source_fact_uid` | Fact API `fact_uid` | live 测试 | 与本地 F 号映射仍需权威说明 |
 | Registry Generation | health `registry.generated_at` | generation 门禁测试 | 只是 generation，不是 Relation Revision |
@@ -18,38 +20,33 @@
 
 ### 2.1 KSC 记录端点
 
-- **需要**：按 `source_fact_uid` / `knowledge_key` / `assertion_id` 返回官方 KSC 1.0 记录。
-- **当前替代**：`kscFromFact` 本地投影；`fact.ksc` 字段从未由真实服务返回。
-- **阻塞**：官方 lifecycle/supersession/eligibility/risk 的端到端验证。
-- **验收**：固定 fixture 之外，至少一个真实服务返回必填六字段并通过 `validateKscRecord`。
+- **状态**：Memory Ops KSC 代码已提供 `/v2/assertions` 等隔离端点（`fact-api-v2`，端口 1946）；Reflex 已接入并通过 `assertionToFact` 消费。
+- **仍缺**：生产部署、正式版本兼容承诺、跨版本身份映射。
+- **验收**：已在隔离服务上完成必填字段、lifecycle/eligibility/risk 的端到端测试；生产验收未完成。
 
 ### 2.2 Lifecycle / Supersession
 
-- **需要**：`lifecycle.status`、`validFrom/validUntil`、`supersededBy/supersedes`、取代链解析。
-- **当前替代**：本地事实字段；unit 用 fixture。
-- **阻塞**：真实“旧值被新值取代”场景；跨 Topic 取代（旧 Topic SHA 不变）。
-- **验收**：同一知识键的旧/新断言均可解析，旧断言在当前问句被拒、历史问句被允许。
+- **现状**：v2 断言返回 `lifecycle_status`、`successor`、`source_revision`、`eligibility`；Reflex 已拒 superseded/retracted 并允许历史查询。
+- **仍缺**：跨 Topic 真实取代链的端到端样本；`corpus_completeness=partial` 时 successor 不可用语义。
+- **验收**：同一 knowledge_key 的旧/新断言均可隔离解析，旧断言当前问句被拒、历史问句允许；生产样本未完成。
 
 ### 2.3 Relation Revision
 
-- **需要**：关系变更版本，用于使旧候选失效。
-- **当前替代**：无；字段已定义但未参与门禁。
-- **阻塞**：关系更新后的缓存失效。
-- **验收**：relation revision 变化后，旧候选在下一次 pre-step 被 `invalid`。
+- **现状**：v2 health 返回 `relation_revision=1`；Reflex 记录并透传，候选 revision 不一致时判 `relation_revision_mismatch`。
+- **仍缺**：真实关系变更事件、跨发布持久化、生产缓存失效演练。
+- **验收**：relation revision 变化后旧候选在下一次 pre-step 被 `invalid`；未完成。
 
 ### 2.4 Index / Semantic Checkpoint
 
-- **需要**：`indexCheckpoint` / `semanticCheckpoint`，说明候选对应的索引/语义快照。
-- **当前替代**：无。
-- **阻塞**：跨发布缓存一致性、候选陈旧判定。
-- **验收**：checkpoint 不一致时候选拒绝或降级，不能静默复用。
+- **现状**：v2 health 返回 `semantic_checkpoint=9371af2c…`；Reflex 记录并随候选透传。
+- **仍缺**：checkpoint 差异门禁；当前不会因 checkpoint 不同而拒绝候选。
+- **验收**：checkpoint 不一致时候选拒绝或降级，不能静默复用；未完成。
 
 ### 2.5 Corpus Completeness
 
-- **需要**：机器可读的 `corpusCompleteness`（complete/partial、missingSources、checkedAt）。
-- **当前替代**：health counts 与 stale_excluded；不是完整性证明。
-- **阻塞**：区分“检索不到”与“语料不完整”。
-- **验收**：partial 时报告显式降级，不把空结果当“知识不存在”。
+- **现状**：v2 health 返回 `corpus_completeness=partial`（3 个 topic 在 registry-3 构建后新增）；Reflex 记录并展示，不把它当失效依据。
+- **仍缺**：missingSources/checkedAt 明细与生产完整性证明。
+- **验收**：partial 时报告显式降级，不把空结果当“知识不存在”；已记录，未完成生产验收。
 
 ### 2.6 反馈写回端点
 
@@ -84,14 +81,15 @@
 明确不允许：
 
 - 把 fixture 结果写进 `docs/` 的生产集成结论。
-- 把隔离 1945 的 `semantics` 说成 Memory Ops KSC 正式交付。
+- 把隔离 1945 的 `semantics` 或 1946 的 v2 断言说成 Memory Ops KSC 正式生产交付。
 - 用 mock 的 `lifecycle=current` 证明生产事实当前有效。
+- 把 `corpus_completeness=partial` 当作“知识不存在”。
 
 ## 4. 依赖解除后的接入顺序
 
-1. KSC 记录端点 → 替换 `kscFromFact` 投影，保留 fallback。
-2. Lifecycle/supersession → 打开真实 validity 规则。
-3. Relation Revision / Checkpoint → 加入缓存失效。
+1. 生产 KSC 记录端点 → 替换隔离 1946，保留 `kscFromFact` fallback。
+2. Lifecycle/supersession → 用生产样本验证跨 Topic 取代链。
+3. Relation Revision / Checkpoint → 完成 checkpoint 差异门禁。
 4. 反馈写回 → 打开 handoff 的写入端（仍只读审计到确认）。
 5. 统一索引 → 以 Memory Ops 检索为权威，Reflex 删除实验索引的生产化计划。
 

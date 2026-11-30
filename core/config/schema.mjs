@@ -63,6 +63,8 @@ export const DEFAULT_CONFIG = Object.freeze({
     // default is off; a failed call degrades to native topic recall.
     factApi: {
       enabled: false,
+      apiVersion: "v1",
+      requireCurrentSnapshot: true,
       baseUrl: "http://127.0.0.1:1940",
       apiKeyEnv: "FACT_API_KEY",
       apiKey: "",
@@ -406,6 +408,12 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isInteger(factApi.maxFacts) || factApi.maxFacts < 1 || factApi.maxFacts > 200) {
     throw new ConfigError("retrieval.factApi.maxFacts must be an integer within [1, 200]", { value: factApi.maxFacts });
+  }
+  if (factApi.apiVersion !== "v1" && factApi.apiVersion !== "v2") {
+    throw new ConfigError("retrieval.factApi.apiVersion must be v1 or v2", { value: factApi.apiVersion });
+  }
+  if (typeof factApi.requireCurrentSnapshot !== "boolean") {
+    throw new ConfigError("retrieval.factApi.requireCurrentSnapshot must be boolean", {});
   }
   if (typeof factApi.allowStale !== "boolean" || typeof factApi.requireFresh !== "boolean" || typeof factApi.allowRemote !== "boolean"
     || typeof factApi.requireValidated !== "boolean" || typeof factApi.requireReadOnly !== "boolean") {

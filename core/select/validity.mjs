@@ -28,6 +28,7 @@ function marker(status, reason) {
     if (reason === "unknown_validity") return "当前有效性未记录：条件化参考";
     if (reason === "evidence_not_current") return "证据等级不足：作为条件化参考，使用前需核验";
     if (reason === "high_risk") return "风险标记较高：作为条件化参考，使用前需核验";
+    if (reason === "ksc_conditional") return "KSC 资格为条件化：使用前需核验适用条件";
     return "条件化参考：使用前需核验";
   }
   return null;
@@ -47,7 +48,7 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
   const historical = policy.historicalQueryAllowance && isHistoricalQuery(need?.question ?? "");
   const lifecycle = String(ksc.lifecycle?.status ?? "unknown").toLowerCase();
 
-  if (ksc.eligibility === false) return { status: "invalid", reason: "ineligible", marker: null };
+  if (ksc.eligibility === false || ksc.eligibilityStatus === "ineligible") return { status: "invalid", reason: "ineligible", marker: null };
   if (HARD_INVALID_LIFECYCLES.has(lifecycle)) return { status: "invalid", reason: "lifecycle_invalid", marker: null };
   if (HARD_INVALID_RESOLUTIONS.has(ksc.resolutionStatus)) return { status: "invalid", reason: "resolution_invalid", marker: null };
   if (ksc.riskOverlay?.level === "block") return { status: "invalid", reason: "risk_blocked", marker: null };
@@ -90,6 +91,12 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
     return policy.allowConditional
       ? { status: "conditional", reason: "high_risk", marker: marker("conditional", "high_risk") }
       : { status: "invalid", reason: "high_risk", marker: null };
+  }
+
+  if (ksc.eligibilityStatus === "conditional") {
+    return policy.allowConditional
+      ? { status: "conditional", reason: "ksc_conditional", marker: marker("conditional", "ksc_conditional") }
+      : { status: "invalid", reason: "ksc_conditional", marker: null };
   }
 
   if (CURRENT_LIFECYCLES.has(lifecycle)) {

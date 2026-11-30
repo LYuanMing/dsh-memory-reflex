@@ -93,6 +93,7 @@
 - `docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`（指针回滚但 Topic 已前进时 served total=0/stale_excluded=5；恢复 corpus 后恢复；D-088）
 - `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（增量同步→发布→Fact API 热加载闭环；同一进程 gen1→gen2→gen3；D-089）
 - `docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt/.json`（重命名/移动、20×10 大批增量、220 次并发写入；修复孤儿 part 缺陷；D-090）
+- KSC v2：`docs/evidence/KSC-FACT-API-V2-20261130.json/.txt`（隔离 1946；12,257 assertions / 2,049 keys / 944 relations / 864 risks；真机 Shadow conditional 注入）；`tests-full-20261130bq.txt`（标准 397/382+15）、`tests-full-20261130br.txt`（live 397/397）
 - `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
 - `docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（统一只读 stack 检查：正例全 ok、stop 后 exit=1；D-092）
 - `eval/review/coverage-form.html`、`coverage-sample.json`、`coverage-answers.template.json`、`eval/results/coverage-comparison-raw.json`（Coverage 三模式人审包；14/100 注入快照、0 分歧、40 条样本；score `eval/score-coverage-review.mjs`；delta 复核 `eval/build-coverage-delta.mjs` / `eval/merge-coverage-answers.mjs`；D-093/D-099）
@@ -108,11 +109,12 @@
 - Reflex 不再建设生产事实基础设施；FactRegistry/FactIndex/BGE/BM25/RRF 保留为隔离实验算法，移交清单 `docs/REFLEX_FACT_INFRA_HANDOVER.md`。
 - KSC 1.0 客户端：`core/ksc/contract.mjs`，必填 sourceFactUid/knowledgeKey/assertionId/assertionRevision/text/lifecycle；区分 `local-fact` 与 `fact-api-projection`；契约文档 `docs/KSC_CLIENT_ADAPTER.md`。
 - Knowledge Validity Gate：`core/select/validity.mjs`，在 Necessity、Context Awareness、Memory Gain 之前；注入前 `revalidateGroups` 再核 generation/revision/条件；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。
-- 隔离 Fact API 1945 真实返回 `semantics` 投影；KSC live 2/2；真机 Shadow 注入块带条件化标记（`session-e5182844...`，251 tokens，无真实注入/账本）。
-- 依赖 Memory Ops 的正式接口清单：`docs/MEMORY_OPS_DEPENDENCIES.md`；未交付前只用 fixture/隔离服务，不称 Mock 为真实集成。
-- 测试：标准 383 / 372 pass / 11 skipped；live 383/383；证据 `docs/evidence/tests-full-20261130be.txt`、`tests-full-20261130bf.txt`。
+- 隔离 Fact API 1945 真实返回 `semantics` 投影；KSC v1 live 2/2；真机 Shadow 注入块带条件化标记（`session-e5182844...`，251 tokens，无真实注入/账本）。
+- Fact API v2（KSC 1.0）联调：隔离 1946 消费快照 `_work/ksc-snapshot-1`（12,257 assertions / 2,049 keys / 944 relations / 864 risks，generation `gen-d71ec77d894471682c7e4dbe`，`corpus_completeness=partial`）；Reflex `apiVersion:"v2"`，强制 scope/snapshot current/generation；真机 Shadow `session-5e737463...` 注入 `asrt-3be237853d0e0d3e1808`（173 framed tokens，`evidence_not_current` 条件化，无真实注入/账本）。
+- 依赖 Memory Ops 的正式接口清单：`docs/MEMORY_OPS_DEPENDENCIES.md`；KSC 代码隔离可用但状态 IN_PROGRESS，不称 Mock 或隔离服务为真实生产集成。
+- 测试：标准 397 / 382 pass / 15 skipped；live 397/397；证据 `docs/evidence/tests-full-20261130bq.txt`、`tests-full-20261130br.txt`。
 
-**限制**：无真实 lifecycle/supersession 生产样本；无跨 Topic 取代服务；生产 Active/Tier2 仍关闭。
+**限制**：Memory Ops KSC 仍 IN_PROGRESS；无生产 lifecycle/跨 Topic 取代样本；`corpus_completeness=partial`；生产 Active/Tier2 仍关闭。
 
 ## 7. 变更纪律
 

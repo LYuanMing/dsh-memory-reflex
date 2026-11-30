@@ -112,8 +112,10 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 | 选择器接线 | `core/select/pipeline.mjs` | Gate 在 necessity 前；依赖闭包事实再校验 |
 | 运行时接线 | `core/runtime/app.mjs` | `applyKnowledgeValidity` 在 Tier2/Context 前；`revalidateGroups` 在注入前 |
 | 注入标记 | `core/inject/format.mjs` | 条件化/历史/证据不足/高风险标记进入注入块 |
-| Fact API 投影 | `core/retrieval/fact-api.mjs` | 保留 `semantics`/`ksc`，来源标记 `fact-api-projection` |
+| Fact API v1 投影 | `core/retrieval/fact-api.mjs` | 保留 `semantics`/`ksc`，来源标记 `fact-api-projection` |
+| Fact API v2 客户端 | `core/retrieval/fact-api.mjs` | `apiVersion:"v2"`、`assertionToFact`、scope/snapshot/generation 门禁、successor 查询；8+4 测试 |
+| v2 运行时接线 | `core/runtime/app.mjs` | 历史查询不带 status；记录 relationRevision/corpusCompleteness；successor 解析最多 2 个知识键 |
 | 反馈 handoff | `core/feedback/handoff.mjs` | 增补 KSC 身份/版本/lifecycle/risk 字段 |
 | 文档 | `docs/KSC_CLIENT_ADAPTER.md` 等 5 份 | 契约、门禁、移交、依赖、基准 |
 
-边界：Reflex 不建设第二套生产 Registry；FactIndex 仍是隔离实验缓存。
+边界：Reflex 不建设第二套生产 Registry；FactIndex 仍是隔离实验缓存。v2 仅与 Memory Ops KSC 隔离服务联调，Memory Ops KSC 状态 IN_PROGRESS。

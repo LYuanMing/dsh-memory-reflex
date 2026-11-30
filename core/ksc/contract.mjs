@@ -13,7 +13,14 @@ export const KSC_REQUIRED_FIELDS = Object.freeze([
 ]);
 
 export const KSC_LIFECYCLES = Object.freeze(["current", "active", "validated", "historical", "outdated", "superseded", "retired", "expired", "invalid", "revoked", "unknown"]);
-export const KSC_RESOLUTIONS = Object.freeze(["current", "resolved", "unresolved", "ambiguous", "retracted", "invalid", "unknown"]);
+export const KSC_RESOLUTIONS = Object.freeze([
+  "current", "resolved", "unresolved", "ambiguous", "retracted", "invalid", "unknown",
+  "not_found", "registry_incomplete", "relation_incomplete", "pending_evolution",
+  "identity_ambiguous", "conditions_unknown", "conditions_unmatched",
+  "unresolved_conflict", "stale_snapshot", "successor_unavailable_in_scope", "unavailable"
+]);
+
+export const KSC_ELIGIBILITY = Object.freeze(["eligible", "conditional", "ineligible"]);
 
 const FIELD_ALIASES = Object.freeze({
   source_fact_uid: "sourceFactUid", sourceFactUID: "sourceFactUid", fact_uid: "sourceFactUid", factUid: "sourceFactUid",
@@ -48,6 +55,31 @@ function normalizeSupersession(value) {
   };
 }
 
+function normalizeEligibility(value) {
+  if (value === true) return { status: "eligible", boolean: true };
+  if (value === false) return { status: "ineligible", boolean: false };
+  const raw = value && typeof value === "object" ? (value.status ?? value.eligibility) : value;
+  const status = String(raw ?? "").toLowerCase();
+  if (status === "eligible") return { status, boolean: true };
+  if (status === "ineligible") return { status, boolean: false };
+  if (status === "conditional") return { status, boolean: null };
+  return { status: null, boolean: null };
+}
+
+function normalizeRiskOverlay(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value === "string") return { level: value, reasons: [] };
+  if (value.blocked_for_current === true || value.blockedForCurrent === true) {
+    return { level: "block", reasons: value.reasons ?? [], items: value.items ?? [] };
+  }
+  const summary = value.summary ?? null;
+  const confirmed = Number(summary?.confirmed ?? 0) + Number(summary?.committed ?? 0);
+  const suspected = Number(summary?.suspected ?? 0);
+  if (confirmed > 0) return { level: "high", reasons: value.reasons ?? [], items: value.items ?? [] };
+  if (suspected > 0) return { level: "medium", reasons: value.reasons ?? [], items: value.items ?? [] };
+  return { level: String(value.level ?? value.severity ?? "none"), reasons: value.reasons ?? [], items: value.items ?? [] };
+}
+
 function normalizeCorpusCompleteness(value) {
   if (!value) return null;
   if (typeof value === "boolean") return { complete: value, status: value ? "complete" : "partial" };
@@ -64,10 +96,11 @@ export function normalizeKscRecord(input = {}) {
   for (const [key, value] of Object.entries(input ?? {})) mapped[FIELD_ALIASES[key] ?? key] = value;
   const lifecycleRaw = mapped.lifecycle;
   const lifecycle = typeof lifecycleRaw === "object" && lifecycleRaw !== null
-    ? { status: String(lifecycleRaw.status ?? lifecycleRaw.state ?? "unknown").toLowerCase(), validFrom: lifecycleRaw.validFrom ?? lifecycleRaw.valid_from ?? null, validUntil: lifecycleRaw.validUntil ?? lifecycleRaw.valid_until ?? null }
-    : { status: String(lifecycleRaw ?? "unknown").toLowerCase(), validFrom: mapped.validFrom ?? null, validUntil: mapped.validUntil ?? null };
-  const supersession = normalizeSupersession(mapped.supersession ?? { supersededBy: mapped.supersededBy, supersedes: mapped.supersedes });
-  const risk = mapped.riskOverlay;
+    ? { status: String(lifecycleRaw.status ?? lifecycleRaw.state ?? "unknown").toLowerCase(), basis: lifecycleRaw.basis ?? null, validFrom: lifecycleRaw.validFrom ?? lifecycleRaw.valid_from ?? null, validUntil: lifecycleRaw.validUntil ?? lifecycleRaw.valid_until ?? null }
+    : { status: String(lifecycleRaw ?? "unknown").toLowerCase(), basis: mapped.lifecycleBasis ?? null, validFrom: mapped.validFrom ?? null, validUntil: mapped.validUntil ?? null };
+  const supersession = normalizeSupersession(mapped.supersession ?? { supersededBy: mapped.supersededBy ?? mapped.superseded_by ?? mapped.successor, supersedes: mapped.supersedes });
+  const eligibility = normalizeEligibility(mapped.eligibility ?? mapped.eligibilityStatus ?? mapped.eligibility_status);
+  const risk = normalizeRiskOverlay(mapped.riskOverlay ?? mapped.risk_overlay ?? mapped.risk);
   return {
     contractVersion: KSC_CONTRACT_VERSION,
     source: mapped.source ?? "local-fact",
@@ -83,8 +116,9 @@ export function normalizeKscRecord(input = {}) {
     evidenceLevel: mapped.evidenceLevel ?? mapped.evidence_level ?? null,
     lifecycle,
     resolutionStatus: String(mapped.resolutionStatus ?? "unknown").toLowerCase(),
-    eligibility: mapped.eligibility === undefined || mapped.eligibility === null ? null : Boolean(mapped.eligibility),
-    riskOverlay: risk == null ? null : (typeof risk === "string" ? { level: risk } : { level: String(risk.level ?? risk.severity ?? "unknown"), reasons: risk.reasons ?? [] }),
+    eligibility: eligibility.boolean,
+    eligibilityStatus: eligibility.status,
+    riskOverlay: risk,
     supersession,
     registryGeneration: mapped.registryGeneration == null ? null : String(mapped.registryGeneration),
     relationRevision: mapped.relationRevision == null ? null : String(mapped.relationRevision),
@@ -104,6 +138,7 @@ export function validateKscRecord(record) {
   if (record?.lifecycle && !KSC_LIFECYCLES.includes(record.lifecycle.status)) errors.push("unknown_lifecycle");
   if (record?.resolutionStatus && !KSC_RESOLUTIONS.includes(record.resolutionStatus)) errors.push("unknown_resolution_status");
   if (record?.eligibility !== null && record?.eligibility !== undefined && typeof record.eligibility !== "boolean") errors.push("eligibility_not_boolean");
+  if (record?.eligibilityStatus && !KSC_ELIGIBILITY.includes(record.eligibilityStatus)) errors.push("unknown_eligibility_status");
   return { ok: errors.length === 0, missing, errors };
 }
 
