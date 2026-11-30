@@ -48,7 +48,7 @@ node tools/release-check.mjs
 - 原始任务、实体、need/gap、认知上下文、已知知识；
 - inferred 与 strict 的决策、原因、gate 覆盖/拒绝统计与组；
 - 实际选中事实的完整正文、来源、证据等级、条件/例外、revision/docRevision、生命周期（未记录时明确 unknown）；
-- 完整候选池（可展开、可过滤，不是前 8 条样本）；
+- 8 条候选预览（选中事实置顶；完整候选池在 raw 审计 JSON，不展开到页面）；
 - 注入/弃权原因与 Tier2「未参与对照」标记。
 
 表单维度：问题有效性、上下文充分性、决策适当性、事实正确性（inject）、事实必要性（inject）、事实充分性（inject）、**检索遗漏**、**选择遗漏**（两个独立入口）、时效性（仅 P036）、模式比较（仅分歧）、置信度。允许 `uncertain`；样本无效必须勾 `invalid_sample` 并写原因。外部模型复核默认 `external_llm_review`，不得改成 `human_review`。
@@ -65,7 +65,7 @@ node tools/release-check.mjs
 操作步骤：
 
 1. 浏览器打开 `eval/review/coverage-form.html`（40 条，隐藏机器期望；11.4 MB，先等页面渲染完）。
-2. 逐条填写上述维度；需要核对候选时展开「完整候选池」，可搜索。
+2. 逐条填写上述维度；候选预览已含实际选中事实（选中置顶）。需要完整池时查 `eval/results/coverage-comparison-raw.json`。
 3. 底部下载 `answers.coverage.json`，保存到 `eval/review/answers.coverage.json`；把 `reviewer` 改成真实姓名/`human:<alias>`，人工复核才选 `human_review`。
 4. 计分：
 

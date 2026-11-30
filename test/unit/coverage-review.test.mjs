@@ -67,18 +67,21 @@ test("builder keeps recorded order, full pool, selected bodies, reasons and the 
   assert.deepEqual(built.rows.map((r) => r.id), ["I1", "A1"]);
   const inject = built.rows[0];
   assert.equal(inject.selectedFacts[0].statement, "选中事实正文 I1");
-  assert.equal(inject.candidatePool.length, 2);
+  assert.equal(inject.candidatePreview.length, 2);
+  assert.equal(inject.candidatePoolCount, 2);
   assert.equal(inject.modes.inferred.reason.code, "selected_group");
   assert.equal(inject.tier2.participated, false);
   assert.equal(inject.tier2.label, "未参与对照");
   assert.equal(inject.context.nextDecision, "决策 I1");
 });
 
-test("form shows complete selected facts, full pool, reasons and independent miss questions, and hides expectations", () => {
+test("form shows selected facts, eight-candidate preview, reasons and independent miss questions, and hides expectations", () => {
   const built = buildCoverageReviewRows({ rows: [row("I1", "inject", { review: { checks: [{ code: "temporal_validity", prompt: "时效检查" }], candidatePool: [FACT("F1"), FACT("F2")] } })], review: { ids: ["I1"] }, samples: 1 }, [], { target: 1 });
   const html = renderCoverageReviewForm(built.rows, { total: 1 });
   assert.ok(html.includes("选中事实正文 I1"));
-  assert.ok(html.includes("展开完整候选池"));
+  assert.ok(html.includes("候选事实（8 条预览"));
+  assert.ok(html.includes("重点 8 条（默认）"));
+  assert.ok(html.includes("全部 "));
   assert.ok(html.includes("检索遗漏（独立判断）"));
   assert.ok(html.includes("选择遗漏（独立判断）"));
   assert.ok(html.includes("时效检查"));
@@ -88,6 +91,24 @@ test("form shows complete selected facts, full pool, reasons and independent mis
   assert.ok(!html.includes("expectedDecision"));
   assert.ok(!html.includes("expectedFacts"));
   assert.ok(!html.includes("datasetLabel"));
+});
+
+test("preview is capped at eight and pins the selected fact", () => {
+  const pool = [];
+  for (let i = 0; i < 20; i++) pool.push({ id: "P" + i, statement: "候选 " + i });
+  const selected = { id: "P15", statement: "被选中的事实", sourceUri: "viking://x", evidenceLevel: "观察" };
+  pool[15] = selected;
+  const item = row("S1", "inject", { review: { checks: [], candidatePool: pool } });
+  item.inferred.selectedFacts = [selected];
+  item.inferred.selected = ["P15"];
+  const built = buildCoverageReviewRows({ rows: [item], review: { ids: ["S1"] }, samples: 1 }, [], { target: 1 });
+  assert.equal(built.rows[0].candidatePreview.length, 8);
+  assert.equal(built.rows[0].candidatePreview[0].id, "P15");
+  assert.equal(built.rows[0].candidatePoolCount, 20);
+  const html = renderCoverageReviewForm(built.rows, { total: 1 });
+  assert.ok(html.includes("被选中的事实"));
+  assert.ok(html.includes("页面只列 8 条预览"));
+  assert.ok(html.includes("candidatePoolCount"));
 });
 
 test("zero disagreements require thirty valid samples and a human reviewer", () => {

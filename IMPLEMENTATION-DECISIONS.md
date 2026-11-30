@@ -1366,3 +1366,19 @@
 **测试**：`test/unit/coverage-review.test.mjs` 6/6（选择顺序、builder 保留完整池/选中正文/原因/Tier2、表单隐藏期望、30 条 human 才 reviewed、uncertain/invalid、10 分歧门槛）；全量标准 **342 tests / 333 pass / 9 skipped**（`docs/evidence/tests-full-20261130aa.txt`），full live（OpenViking + 隔离 Fact API 1941）**342 tests / 342 pass / 0 skipped**（`docs/evidence/tests-full-20261130ac.txt`）。
 
 **限制**：40 条仍是确定性抽样；Tier2 未参与；所有覆盖判断仍需真人独立复核，`external_llm_review` 不计 human；生产 Active 与 coverage-quality 继续 blocked。
+
+
+## D-095：复核页回到 8 条候选预览，选中事实置顶（2026-11-30）
+
+**背景（用户 m21308）**：D-094 把完整候选池嵌入页面后，单条样本的候选正文过长，用户明确要求“改回原来的8条样本吧太多了看不完”。这里的“8 条样本”按上下文解释为每卡候选预览数量，不是把 40 个复核案例砍到 8 个——coverage 门禁在零分歧时至少需要 30 条 human_review，砍到 8 条会让门禁永远无法通过，且用户没有要求改门禁。
+
+**实现**：
+- `eval/coverage-review-form.mjs` 新增 `previewCandidates(row)`：从决策时候选池取事实，选中事实优先置顶，再按原顺序补足，最多 8 条；builder 输出 `candidatePreview`（8 条）与 `candidatePoolCount`，不再把完整池写进 sample/form。
+- 表单第 5 节标题改为“候选事实（8 条预览，选中优先）”，并显示“候选池共 N 条；页面只列 8 条预览，完整池保存在 raw 审计 JSON”；选中项带“选中”pill；完整池仍保留在 `eval/results/coverage-comparison-raw.json`。
+- 40 个复核案例与 8 条重点弃权 + 5 条专项 + 15 inject + 25 abstain 的抽样结构不变；计分脚本与门禁不变。
+
+**重建结果**：sample 831,952 B（SHA256 `97a9c037…d6821`）、form 592,105 B（SHA256 `9f3de7e2…15dc5`）、template 18,263 B、raw 17,862,124 B 不变。页面默认只渲染重点 8 条案例，顶部可切换“全部 40 条 / 仅注入 15 条 / 仅弃权 25 条”；门禁仍在完整 40 条数据上。15 条 inject 的实际选中事实全部出现在各自预览且置顶；P030/P031/P035/P047/P036 已核对。
+
+**测试**：`test/unit/coverage-review.test.mjs` 7/7（新增“预览最多 8 条且选中置顶”）；全量标准 **343 tests / 334 pass / 9 skipped**（`docs/evidence/tests-full-20261130af.txt`，SHA256 `cb49b696…95f08`），full live **343/343**（`docs/evidence/tests-full-20261130ae.txt`，SHA256 `e2d00b66…443c`；Fact API 需 `--memories-root` 且用 `FACT_API_KEY_FILE`，不是 `keys[0].api_key`）。
+
+**限制**：页面只给 8 条预览，复核更大候选池时必须查 raw；这不是覆盖率证明；Tier2 未参与；Human review 仍为 0，coverage-quality 与生产 Active 继续 blocked。

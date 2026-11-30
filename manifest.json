@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "023f9570407a442948f5711fe051b7015b0cb4bf8e7bacdadbb0d93665ce2510",
-      "bytes": 158816
+      "sha256": "7e03eaa4025b3a14c6881cde52645336ca738036ce44b1560c009c788316dce3",
+      "bytes": 161112
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "92664b794de40dc94f29b8917e407bbef08a801d8af409efedb096b56482a116",
-      "bytes": 37769
+      "sha256": "c4e394a0328e644a64394f2d4a4e61c076d8bf94b36c1f4369dbc2f34822e6d6",
+      "bytes": 37777
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "17b063cdf158101e9ae581152a5ef501286f5e8957eb23cfd4ffaa7b3ad0eed5",
-      "bytes": 20151
+      "sha256": "512ccd4ca8e8923f24fe751d5d86d385e1be380e19c34079247e8dd61052d295",
+      "bytes": 20159
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "3687c7ae8053103ae5b653c7f9cb462e3bdbb2ad688e349fe50ce9d6cf4fbfd1",
-      "bytes": 79435
+      "sha256": "c62e1b463010e841f163a7cb9182fdeef342cb1084a8f506927c52d74de9bd92",
+      "bytes": 79766
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "b06e55e379e9764be9ce678196eb2d2b7a4329ab77da6ff9c666b4219773c61d",
-      "bytes": 13798
+      "sha256": "611518bdbbc174fa6be087d7fde606d1fbc763e2398502787d7377a333ad1568",
+      "bytes": 13815
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,7 +119,7 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "06cdba122ae09364c8f7ce657ece12e86acb66ef5fb2e922789fab40768ff214",
+      "sha256": "f76f5edaaed2ac1e9e7e55c4dc96427779aacc4613a0cbc71c5ec6150f93bc10",
       "bytes": 10376
     },
     "rollback": {
@@ -214,13 +214,13 @@
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
-      "sha256": "6d8b8ce7ff10753cd265c286e69f736546b10aaff0b77f4c86a388fe04c48ccc",
-      "bytes": 4890
+      "sha256": "1b963738b6b8f44d4691677bb4f573cc7c0e88e746f3d5d19998c7dbb5aa9014",
+      "bytes": 4985
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "5a9b0818552aec68f3396b163e962f825b91d7b094c555effbd8457218986c2a",
-      "bytes": 93251
+      "sha256": "1c22ffdb8f596322910c2bfd2b7df485a7f5e8a12cd4dc58750bc8f9c0487a93",
+      "bytes": 93880
     }
   },
   "acceptance": {
@@ -269,20 +269,20 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261130ac.txt",
-        "live": "docs/evidence/tests-full-20261130ac.txt",
-        "standard": "docs/evidence/tests-full-20261130aa.txt",
+        "full": "docs/evidence/tests-full-20261130ae.txt",
+        "live": "docs/evidence/tests-full-20261130ae.txt",
+        "standard": "docs/evidence/tests-full-20261130af.txt",
         "count": {
-          "tests": 342,
-          "pass": 342,
+          "tests": 343,
+          "pass": 343,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 342,
-          "livePass": 342,
+          "liveTests": 343,
+          "livePass": 343,
           "liveSkipped": 0,
           "standard": {
-            "tests": 342,
-            "pass": 333,
+            "tests": 343,
+            "pass": 334,
             "skipped": 9
           }
         }
@@ -1346,7 +1346,7 @@
         "strictInject": 15,
         "disagreements": 0,
         "tier2": "unavailable: not participating; no model endpoint, not fabricated",
-        "note": "2026-11-30 snapshot after m20994/D-094: each review sample keeps the decision-time full candidate pool and the selected facts' full bodies. 0 disagreements still is not equivalence; the gate requires human review (>=30 samples when disagreements=0).",
+        "note": "2026-11-30 snapshot after m20994/D-094 and D-095/m21308: the page opens on 8 priority cases, each with an 8-candidate preview (selected fact pinned), and can switch to all 40. Full decision-time pools stay in raw JSON. 0 disagreements still is not equivalence; the gate requires human review (>=30 samples when disagreements=0).",
         "shadow": {
           "module": "core/select/compare-coverage.mjs",
           "tool": "tools/coverage-shadow.mjs",
@@ -1405,11 +1405,14 @@
         "rawSha256": "a2184bb6fd4b409f61e5fc47d78d514db82d55cc7c3c69ecc691f761de07b332",
         "reviewPackage": {
           "sample": "eval/review/coverage-sample.json",
-          "sampleSha256": "0eaea6e0633b8ba10a58182179c3a5e6500af53eb26a6b19cf400962413812b2",
+          "sampleSha256": "97a9c0378f6be87b1106e6e0e7c181b7182df3a97e64cc7dac6465e2b3ed6821",
           "form": "eval/review/coverage-form.html",
-          "formSha256": "579042c542ef420930dbd92f6737f202c444f7bfff3c61e89afdc96527e29860",
+          "formSha256": "9f3de7e26548e54cbe7e0f22d72753bead9f3346ef3c10700d550c779e415dc5",
           "fullPoolCaptured": 40,
-          "selectedInFullPool": 15
+          "selectedInFullPool": 15,
+          "candidatePreview": 8,
+          "fullPoolInForm": false,
+          "attention": "default 8-case focus view; switch to all 40 for the gate"
         }
       },
       "syncBudget": {
@@ -2683,11 +2686,12 @@
           "cognitive context and known knowledge",
           "inferred and strict decision/reason/gate/groups",
           "full selected-fact body with source/evidence/conditions/exceptions/revision/docRevision/lifecycle",
-          "full candidate pool (expandable and filterable)",
+          "8-candidate preview with the selected fact pinned first; the full pool stays in the raw audit JSON",
           "retrieval query/route/maxTopics/topics",
           "injection/abstention reason",
           "independent retrieval-miss and selection-miss questions",
-          "Tier2 not participating"
+          "Tier2 not participating",
+          "default 8-case focus view with a selector for all 40 / inject 15 / abstain 25"
         ],
         "dimensions": [
           "questionValid",
@@ -2725,23 +2729,23 @@
         },
         "bytes": {
           "raw": 17862124,
-          "sample": 15151595,
-          "form": 11419515,
+          "sample": 831952,
+          "form": 592105,
           "template": 18263,
           "gate": 587
         },
         "hashes": {
           "raw": "a2184bb6fd4b409f61e5fc47d78d514db82d55cc7c3c69ecc691f761de07b332",
-          "sample": "0eaea6e0633b8ba10a58182179c3a5e6500af53eb26a6b19cf400962413812b2",
-          "form": "579042c542ef420930dbd92f6737f202c444f7bfff3c61e89afdc96527e29860",
+          "sample": "97a9c0378f6be87b1106e6e0e7c181b7182df3a97e64cc7dac6465e2b3ed6821",
+          "form": "9f3de7e26548e54cbe7e0f22d72753bead9f3346ef3c10700d550c779e415dc5",
           "template": "eaf4df19c3cfe5bfb9e4d3b46a86156190c8fc8d236e4083c3dedac9380248bd",
           "gate": "b1bc1caa03fa5e978915c9bf0961b2a197825e73edc712048d905955f18a3bed"
         },
         "tests": "test/unit/coverage-review.test.mjs",
-        "testsCount": "6/6",
+        "testsCount": "7/7",
         "testsEvidence": {
-          "standard": "docs/evidence/tests-full-20261130aa.txt",
-          "fullLive": "docs/evidence/tests-full-20261130ac.txt"
+          "standard": "docs/evidence/tests-full-20261130af.txt",
+          "fullLive": "docs/evidence/tests-full-20261130ae.txt"
         },
         "verified": {
           "selectedInFullPool": 15,
@@ -2752,9 +2756,12 @@
           "disagreement10of12": "reviewed",
           "template": "pending-review",
           "invalidNeedsReason": true,
-          "uncertainAllowed": true
+          "uncertainAllowed": true,
+          "selectedInPreview": 15
         },
-        "note": "Form repair from m20994. Machine expectations are not embedded; only human_review with a non-model reviewer can pass. This is not Task Success and not a production active release."
+        "note": "Form repair from m20994, then D-095/m21308: the page opens on an 8-case focus view, each card shows an 8-candidate preview with the selected fact pinned first, and the reviewer can switch to all 40 cases (the gate needs >=30). The full decision-time pool remains in raw JSON. Machine expectations are not embedded; only human_review with a non-model reviewer can pass. This is not Task Success and not a production active release.",
+        "candidatePreview": 8,
+        "fullPoolInForm": false
       }
     },
     "capabilities": [
@@ -2899,6 +2906,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T00:16:00+08:00",
+  "updatedAt": "2026-11-30T01:52:59.143Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
