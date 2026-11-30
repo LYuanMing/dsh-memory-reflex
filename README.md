@@ -6,12 +6,13 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 
 
-### E3/E4 基准（2026-12-01）
+### E3–E6 基准（2026-12-01）
 
 - `eval/build-binding-benchmark.mjs` 生成 `eval/binding-cases.json`：78 条合成对抗案例（60 注入 + 18 弃权对照），覆盖同名不同实体、同实体不同属性、单位、版本/当前、当前/建议、配置/物理能力、条件、元事实、否定假设；标签 `assistant_curated`，不是人审。
 - 生产选择器在 oracle 候选池上 78/78（inject 60、abstain 18、expectedHit 78、distractorHit 0）。期间修复“整条事实单位污染多键事实”的真实回归：v2 oracle 从 0.95 恢复 1.00（100 任务、5,111 tokens）。
 - 限制：oracle 候选池不测真实检索；60 条注入全为 inject，不测歧义问题弃权；单次运行、非 Task Success。证据 `eval/results/binding-benchmark.json`、`eval/results/selection-v2-20261201-binding-fixed.json`；D-120。
 - E4 上下文感知基准 80 条（8 态 × 10，assistant_curated，lexical）：修复前 70/80，10 条 partially_known 被误判 fully_known；改为全部键值与数字被覆盖才算 known 后 80/80，KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0。证据 `eval/results/context-benchmark.json`；D-121。
+- E6 Runtime Delivery（2026-12-01，`eval/runtime-delivery.mjs`）：只用真实 DSH 审计日志。Shadow 40 条 need 中候选按时 11、迟到 24、从未 5（OTR 0.275，最终可得 0.875）；5 个 active 探针目录 202 条 need 中按时 86、迟到 86、从未 30（OTR 0.426，最终可得 0.852），40 次注入全部在下一请求前落账（p50 5 ms / p95 8 ms）。同时修复多 need 注入的账本粒度：transaction/ledger/persistence/recovery 记录 `needIds`，旧行按决策 groups 归属后 missing injection 0。限制：非受控 A/B、跨多个 commit、含自诊断负载，且 1.0 injection OTR 只是“已有候选后送达”，不是召回成功率。见 [RUNTIME_DELIVERY_REPORT](docs/RUNTIME_DELIVERY_REPORT.md)；D-123/D-124。
 
 ### m23354 KSC 1.0 客户端与 Knowledge Validity Gate
 
@@ -272,6 +273,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 
 - E5 Memory Gain 40 条（§2.38）：8 类机制回归 40/40（inject 30、abstain 10、1,274 tokens），修复协调属性问句解析；合成标签 + oracle 候选池，不是真实检索或 Task Success。
+- E6 运行时送达（§2.39）：候选按时率 0.426（shadow 0.275）、最终可得率 0.852（shadow 0.875），注入落账 p50 5 ms / p95 8 ms；这些是探针/桌面审计的时序观测，不是受控 A/B，也不能用 1.0 注入按时率代替召回质量。
 
 ## 安全
 

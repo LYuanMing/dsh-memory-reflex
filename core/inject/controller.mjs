@@ -43,6 +43,7 @@ export class InjectionController {
     const txn = this.transactions.prepare({
       sessionId: state.sessionId,
       need: primary.need,
+      needs: groups.map((g) => g.need),
       facts: uniqueFacts,
       tokens: formatted.tokens,
       step,

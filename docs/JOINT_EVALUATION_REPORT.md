@@ -208,3 +208,10 @@
 - 首次 35/40，known_overlap 0/5；根因是协调属性问句解析，不是 Memory Gain 算法。修复 `attributeTokens`/`parameterSupport` 后 40/40（inject 30、abstain 10、1,274 tokens）。
 - 这是机制回归基准：合成标签、oracle 候选池、单次运行；不替代 E6 运行时送达、E7 Task Success 或真实 Shadow。
 - 证据：`eval/results/memory-gain-benchmark.json`、`eval/memory-gain-cases.json`；D-122。
+
+### 7.9 E6 Runtime Delivery：候选按时率与注入送达（2026-12-01）
+
+- 真实审计日志（`eval/runtime-delivery.mjs`）：Shadow 40 条 need 中候选按时 11、迟到 24、从未 5（OTR 0.275，最终可得 0.875）；5 个 active 探针目录 202 条 need 中按时 86、迟到 86、从未 30（OTR 0.426，最终可得 0.852）。
+- 40 次注入全部在下一请求前落账（p50 5 ms / p95 8 ms）；但注入 OTR 1.0 是“已有候选后送达”，不是召回成功率。blocking need 的候选按时率（59/102）高于 non-blocking（27/100），与每回合 1 次同步调用一致。
+- 修复多 need 事务的账本粒度：transaction/ledger/persistence/recovery 记录 `needIds`；旧单 need 行按决策 groups 归属后 missing injection 为 0（39 条 ledger 行覆盖 40 个 need 级注入）。
+- 限制：非受控 A/B，active 跨多个 commit 且含自诊断负载；不测事实正确性/使用率，不满足 14 天 Shadow 门禁。报告 `docs/RUNTIME_DELIVERY_REPORT.md`；D-123/D-124。

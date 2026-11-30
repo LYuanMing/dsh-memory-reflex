@@ -972,3 +972,11 @@
 - 修复：协调属性问句（“X 的默认值和上限分别是多少”）按“和/与/、”拆分属性，`parameterSupport` 对协调列表保留限制词；新增 grounding 回归测试。
 - 测试：标准 452（434 pass + 18 skipped）`tests-full-20261201ao.txt`（33,723 B，SHA256 524f828c…）、full live 452/452 `tests-full-20261201ap.txt`（33,640 B，bab8f363…）。
 - 限制：合成标签、oracle 候选池、单次运行；不测真实检索/真实 Agent 决策；非人审、非 Task Success。
+## 90. E6 Runtime Delivery（2026-12-01）
+
+- `eval/runtime-delivery.mjs` + `eval/lib/delivery-metrics.mjs`：只读真实 `decisions.jsonl`（含轮转段）与 `injection-ledger.jsonl`，统计候选按时/迟到/从未、候选 OTR、最终可得率、注入 OTR 与延迟。
+- Shadow 官方窗口（since 2026-11-29T11:12:08Z）：40 条 need，按时 11、迟到 24、从未 5，候选 OTR 0.275、最终可得 0.875；候选延迟 p50 20,643 ms、p95 2,424,581 ms（35 样本）。
+- Active 5 个探针目录：202 条 need，按时 86、迟到 86、从未 30，候选 OTR 0.426、最终可得 0.852；40 次注入全部按时（p50 5 ms / p95 8 ms）；blocking 102 条中按时 59、注入 13，non-blocking 100 条中按时 27、注入 27。
+- 账本修复：transaction/ledger/persistence/recovery 记录 `needIds`；旧行按决策 groups 归属后 missing injection 0（39 条 ledger 行 = 40 个 need 级注入）。
+- 证据：`eval/results/runtime-delivery.json`（12,025 B，SHA256 815079DE03DAF06C3E69236704C7F3AE18B65C5D160DA0972DC197652D92367B）、`.md`（753 B，525EEC9A…）；报告 `docs/RUNTIME_DELIVERY_REPORT.md`；测试 `tests-full-20261201aq.txt`（标准 456/438+18）、`tests-full-20261201ar.txt`（live 456/456）。
+- 限制：非受控 A/B、跨多个 commit、含自诊断流量；1.0 注入 OTR 不是召回成功率；不测事实正确性或 Task Success。

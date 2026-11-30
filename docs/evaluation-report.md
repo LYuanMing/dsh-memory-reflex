@@ -965,3 +965,13 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 修复 `core/select/grounding.mjs`：`cleanAttribute` 去掉尾部“分别/各自”；`attributeTokens` 在捕获短语含“和/与/、/以及”时按属性拆开；`parameterSupport` 对协调列表保留“默认值/上限”等限制词（单个泛化词仍走 generic 路径）。新增回归测试“a coordinated attribute question grounds facts for either attribute”。
 - 修复后 40/40：inject 30、abstain 10、1,274 tokens；8 类均 5/5。
 - 限制：全部合成 assistant_curated、oracle 候选池（不回填期望事实）、单次运行；不测真实检索/真实 Agent 决策；known/known-dependency 的上下文由测试构造；不是人审或 Task Success。证据 `eval/results/memory-gain-benchmark.json`（18,024 B，SHA256 c6eadff1…）、`eval/results/memory-gain-benchmark.md`；D-122。
+
+## 2.39 E6 Runtime Delivery：真实审计日志的按时送达（2026-12-01）
+
+- 新增 `eval/runtime-delivery.mjs` 与 `eval/lib/delivery-metrics.mjs`：只读真实 `decisions.jsonl`（含轮转段）与 `injection-ledger.jsonl`，不补造时间戳、不把离线回放当运行时观测。候选按时 = need 首次 `pre_step_decision` 时已有候选；迟到 = 后续步骤才出现；从未 = need 消失前没有候选。注入按时 = ledger 落账不晚于该 session 注入决策后的首个 `assistant_usage`。
+- Shadow 官方窗口（since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）：40 条 need，按时 11、迟到 24、从未 5；候选 OTR 0.275、最终可得 0.875；blocking 20 条中按时 10（0.50），non-blocking 20 条中按时 1（0.05）。候选延迟 p50 20,643 ms、p95 2,424,581 ms（35 个有候选样本）。
+- 5 个 active 探针目录（2026-11-27–11-30，跨多个 commit）：202 条 need，按时 86、迟到 86、从未 30；候选 OTR 0.426、最终可得 0.852；40 次注入全部按时落账，注入延迟 p50 5 ms / p95 8 ms。blocking 102 条中按时 59（0.578）、注入 13；non-blocking 100 条中按时 27（0.27）、注入 27。
+- 修复真实账本粒度缺陷（D-123）：一个格式化块可覆盖多个 group/need，但 `controller.attempt` 只把 `groups[0].need` 传给 transaction，ledger 只记单 `needId`，导致 2026-11-27 的 `txn-10bbf8dd…` 只归属第一个 need、第二个 need 被误报 missing injection。现 transaction/ledger/persistence/recovery 记录 `needIds`（保留 `needId` 兼容），分析器对旧行按产生该事务的决策 groups 归属。结果 39 条 ledger 行覆盖 40 个 need 级注入，missing 0；这不是投递失败，也不是新增一次注入。
+- 解释：候选按时率低而最终可得率高，说明异步召回大多晚于首次决策；1.0 的注入 OTR 只说明“已有候选后落账很快”，不能当召回成功率。blocking need 的按时率更高，与每回合 1 次同步后端调用有关。
+- 限制：非受控 A/B；active 目录跨多个代码版本且含自诊断流量；时间戳只反映插件观测点；注入 deadline 用下一次 `assistant_usage` 近似；不回答事实是否正确/被使用，也不满足 14 天 Shadow 门禁。
+- 证据：`eval/results/runtime-delivery.json`（12,025 B，SHA256 815079DE…）、`eval/results/runtime-delivery.md`；测试 `docs/evidence/tests-full-20261201aq.txt`（标准 456/438+18）、`tests-full-20261201ar.txt`（live 456/456）；报告 `docs/RUNTIME_DELIVERY_REPORT.md`；D-123/D-124。

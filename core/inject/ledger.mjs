@@ -9,6 +9,7 @@ export class InjectionLedger {
       txnId: txn.id,
       sessionId: txn.sessionId,
       needId: txn.needId,
+      needIds: Array.isArray(txn.needIds) ? txn.needIds : (txn.needId ? [txn.needId] : []),
       messageId: txn.messageId,
       seq: txn.seq,
       tokens: txn.tokens,

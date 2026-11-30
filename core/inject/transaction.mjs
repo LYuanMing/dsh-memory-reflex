@@ -10,12 +10,16 @@ export class InjectionTransactions {
     this.logger = logger;
     this.byMessageId = new Map();
   }
-  prepare({ sessionId, need, facts, tokens, step, turn, text, messageId }) {
+  prepare({ sessionId, need, needs = null, facts, tokens, step, turn, text, messageId }) {
+    // One formatted block may serve several groups/needs. The ledger must keep
+    // every need it was charged to; needId stays the primary for compatibility.
+    const needIds = [...new Set((needs ?? [need]).filter(Boolean).map((n) => n.id))];
     const txn = {
       id: "txn-" + randomUUID(),
       messageId: messageId ?? configSafeMessageId(),
       sessionId,
       needId: need.id,
+      needIds,
       facts: facts.map((f) => ({
         id: f.id,
         nativeId: f.nativeId ?? null,

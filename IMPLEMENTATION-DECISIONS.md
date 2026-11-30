@@ -1892,3 +1892,31 @@
 **证据**：`eval/memory-gain-cases.json`（110,175 B，SHA256 `c28d22d6d77873e788a193d1f7c952232b316bd976d3b9c0121721bddf521016`）、`eval/results/memory-gain-benchmark.json`（18,024 B，`c6eadff1a611277008af76ca409ccd928f66825ea110640b1d243936941f2293`）、`eval/results/memory-gain-benchmark.md`（452 B，`3fe6222d7add08446ebdc4a4a234e4e540255bc7fcd155081bcf4933a8545c08`）；测试 `docs/evidence/tests-full-20261201ao.txt`（33,723 B，`524f828c9ac95c9b2157a50b6477e69ed9b759da1b195936c745de4626f30e01`）、`docs/evidence/tests-full-20261201ap.txt`（33,640 B，`bab8f36368077d9907f69383efd10e06e86ac1d5a3c58d3f10231472e5a757a3`）。
 
 **限制**：全部合成 assistant_curated；oracle 候选池；单次运行；不测真实检索、真实 Agent 决策、真实负载；不是人审或 Task Success。
+
+## D-123 多 need 注入事务按 needIds 记账
+
+**背景**：E6 首次分析在 2026-11-27 的 `reflex-live-active` 中发现 1 个 “missing injection”：`txn-10bbf8dd-2777-4a75-8e16-a6d92c18125c`（seq=12，252 tokens）的决策 groups 含 `need-f966949d` 与 `need-3eaa6d1f`，ledger 只记录 `need-f966949d`。
+
+**根因**：`core/inject/controller.mjs` 只把 `groups[0].need` 传给 `transactions.prepare`，`core/inject/ledger.mjs` 只写单 `needId`。一个格式化块可覆盖多个 need，导致第二个 need 没有独立账本归属；这不是投递失败，也不应重复计 token 租金。
+
+**决定**：transaction 携带 `needIds`（保留 `needId` 为主 need 兼容字段）；ledger 记录 `needIds`；持久化快照与 surface recovery 同步保存；`eval/runtime-delivery.mjs` 对旧单 need 行按产生该事务的决策 groups 归属，对 `needIds` 行直接使用。token 只按事务计一次。
+
+**验收**：`test/unit/transaction.test.mjs` 新增多 need 事务用例；E6 重跑后 39 条 ledger 行覆盖 40 个 need 级注入，`missingInjections=0`，注入 OTR 1.0。
+
+**限制**：旧日志无 `needIds`，只能按决策 groups 回填；若一个决策产生多个事务或 group 跨多个事务，回填可能有歧义（当前日志未出现）。
+
+## D-124 E6 Runtime Delivery 口径与结果
+
+**背景**：m22514 E6 要求“时间戳与 OTR”，此前只有 shadow-metrics 的候选 OTR，没有注入落账延迟、active 探针送达或 eventually-available 对照。
+
+**决定**：
+
+- 候选按时 = need 首次 `pre_step_decision` 已有候选；迟到 = 后续步骤出现；从未 = 消失前无候选；最终可得 = 按时 + 迟到。
+- 注入按时 = ledger 落账不晚于注入决策后的首个 `assistant_usage`（缺失时 5 s 上限）；注入延迟 = ledger 时间 − 注入决策时间。
+- 只用真实审计日志，不补造时间戳，不用离线回放替代运行时观测；Shadow 与 active 分开报告，不混算。
+
+**结果**：Shadow 40 条 need（11/24/5，OTR 0.275，最终 0.875，候选 p50 20,643 ms/p95 2,424,581 ms）；Active 5 目录 202 条 need（86/86/30，OTR 0.426，最终 0.852，注入 40/40 按时，p50 5 ms/p95 8 ms，候选 p50 523 ms/p95 37,798 ms）。blocking 102 条中按时 59、注入 13；non-blocking 100 条中按时 27、注入 27。
+
+**解释**：候选按时率低而最终可得率高，说明异步召回大多晚于首次决策；注入 OTR 1.0 只覆盖“已有候选后落账很快”，是条件样本，不能当召回成功率。
+
+**限制**：非受控 A/B；active 跨多个 commit 且含自诊断流量；时间戳是插件观测点；不测事实正确性、必要性或 Task Success；不满足 14 天 Shadow 门禁。

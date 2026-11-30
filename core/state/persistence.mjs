@@ -21,7 +21,7 @@ export class SessionPersistence {
     const now = Date.now();
     const facts = [...state.facts.values()].slice(-this.maxFacts);
     const injections = [...state.injections.values()].slice(-256).map((r) => ({
-      id: r.id, needId: r.needId, messageId: r.messageId ?? null, seq: r.seq ?? null,
+      id: r.id, needId: r.needId, needIds: r.needIds ?? (r.needId ? [r.needId] : []), messageId: r.messageId ?? null, seq: r.seq ?? null,
       tokens: r.tokens ?? 0, turn: r.turn ?? null, step: r.step ?? null,
       facts: (r.facts ?? []).map((f) => ({ id: f.id, nativeId: f.nativeId ?? null, statement: f.statement ?? "" })),
       feedback: r.feedback ?? null

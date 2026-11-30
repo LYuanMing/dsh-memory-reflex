@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { InjectionTransactions } from "../../core/inject/transaction.mjs";
+import { InjectionLedger } from "../../core/inject/ledger.mjs";
 
 test("prepared -> submitted -> persisted", () => {
   const t = new InjectionTransactions({ pendingTtlSteps: 2 });
@@ -29,6 +30,20 @@ test("prepared transactions keep the fact identity consumers need", () => {
   assert.equal(txn.facts[0].factUid, "uid-1");
   assert.deepEqual(txn.facts[0].entities, ["COM15"]);
   assert.deepEqual(txn.facts[0].conditions, ["v1.4"]);
+});
+
+test("a multi-need transaction keeps every charged need", () => {
+  const t = new InjectionTransactions();
+  const txn = t.prepare({
+    sessionId: "s", need: { id: "n1" }, needs: [{ id: "n1" }, { id: "n2" }],
+    facts: [], tokens: 10, step: 1, turn: 1, text: "x", messageId: "m1"
+  });
+  assert.equal(txn.needId, "n1");
+  assert.deepEqual(txn.needIds, ["n1", "n2"]);
+  const ledger = new InjectionLedger();
+  const record = ledger.commit({ ...txn, seq: 4 });
+  assert.equal(record.needId, "n1");
+  assert.deepEqual(record.needIds, ["n1", "n2"]);
 });
 
 test("expire returns only unpersisted transactions past ttl", () => {

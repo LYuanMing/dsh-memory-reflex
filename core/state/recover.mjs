@@ -50,6 +50,7 @@ export function recoverSurfaceInjections(state, log, { limit = 64 } = {}) {
     const record = {
       id: "recovered:" + message.id,
       needId: needIds[0] ?? null,
+      needIds,
       messageId: message.id,
       seq,
       tokens: estimateText(text),
