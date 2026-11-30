@@ -116,3 +116,16 @@ The blocks carry:
 Two real bugs were fixed before these results: the current user question was being counted as visible context knowledge and classified `evidence_insufficient`; and `2（默认值）` was normalized to `2（` before the parenthetical was removed, producing a false `value_conflict`. `buildContextKnowledge` now filters current user messages and task questions, and `pairs()` removes the parenthetical before trailing punctuation.
 
 **Limit**: stub backend, mock LLM, one prompt per state; official `autoCapture=false`; the annotation is present in the injected block but the experiment does not show that the model used it or improved a decision.
+
+
+## 4.5 Real active semantic-equivalent context (2026-12-01)
+
+One isolated active session used two stub endpoints with the same topic URI. The official 0.5.42 plugin put a paraphrase in the context (seq 13) and Reflex retrieved the original fact:
+
+| Official context | Reflex fact | Classifier | Decision |
+|---|---|---|---|
+| `OpenViking 的 max_concurrent 默认值是 2。` | `OpenViking 的 max_concurrent：2（默认值）。` | `fully_known`, increment 0, `same_assertion_visible`, similarity 0.923 | abstain `fully_known_context`; no injection, no ledger |
+
+This is the intended suppression behavior: the same knowledge is already visible, so a duplicate injection would add permanent context rent without adding information. The classifier guard is deliberately narrow (shared entity, equal version, similarity >= 0.55); this one machine-authored paraphrase does not establish broad or cross-language equivalence accuracy.
+
+**Limit**: stub backend, mock LLM, one prompt, machine paraphrase; no model decision or task benefit is measured.

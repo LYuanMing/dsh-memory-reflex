@@ -1731,3 +1731,26 @@
 **证据**：`docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json`（5,515 B）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.4。
 
 **限制**：stub 后端、mock LLM、单 prompt；官方 `autoCapture=false`；不证明真实模型会因标注而改变决策。
+
+
+## D-114 真实语义等价上下文：抑制重复注入
+
+**依据**：m24791 要求 Context Knowledge Awareness 区分“语义等价”与“完全未知/部分已知”；v3.1 的“检索可以积极，注入必须克制”。
+
+**问题**：官方 Auto Recall 已用不同措辞提供同一条知识时，Reflex 若仍注入原事实，会产生重复知识并增加永久租金。此前只有合成单测覆盖“同版本改写 + 共享实体”守卫，没有真实 active 证据。
+
+**实现现状**：`core/context/awareness.mjs` 的语义等价守卫要求同版本、共享实体、bigram 相似度 ≥0.55，且只在保守条件下返回 `fully_known`；不满足时回落 `partially_known`，不会把弱相似当已知。
+
+**真机验证**（隔离 active、mock LLM、官方 0.5.42 + Reflex、双 stub）：
+
+- 官方上下文 seq 13：“OpenViking 的 max_concurrent 默认值是 2。”
+- Reflex 候选 `F0945142a87`（F002）：“OpenViking 的 max_concurrent：2（默认值）。”
+- 分类 `fully_known`（increment 0，reason `same_assertion_visible`，similarity 0.923，knownNumbers `["2"]`，knownKeys `["max_concurrent"]`）。
+- 决策 abstain，reason `fully_known_context`；无 Reflex 注入消息、无新 ledger 条目；step3 不再重复建 need。
+- 会话 `session-a5094ec0-2bbe-4acd-843a-41d6816dec76`。
+
+**决定**：语义等价时以“不重复注入”为正确行为，而不是追求注入次数；该守卫是保守的窄条件，不宣称覆盖跨语言/广义改写。若守卫不命中，允许回落部分已知并注入增量，而不是一律抑制。
+
+**证据**：`docs/evidence/CONTEXT-EQUIVALENT-REAL-ACTIVE-20261201.json`（3,230 B）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.5。
+
+**限制**：改写由机器构造，不是人工语义等价标签；stub 后端、mock LLM、单 prompt；不证明模型使用了官方上下文，也不证明任务收益。

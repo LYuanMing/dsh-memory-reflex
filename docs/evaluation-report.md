@@ -876,3 +876,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 修了两个真实 bug：当前用户问题被当作可见知识导致 `evidence_insufficient`；`2（默认值）` 的括号注解清理顺序错误导致假 `value_conflict`。
 - 这是 stub + mock LLM 的受控两态验证，不是生产八态数据集；不证明模型因标注改变决策，也不证明真实模型的任务收益。生产 Active/Tier2 未启用。
 - 证据：`docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json`（5,515 B）；D-113；`docs/CONTEXT_AWARENESS_EVALUATION.md` §4.4。
+
+
+## 2.30 真实语义等价上下文：抑制重复注入（2026-12-01）
+
+- 隔离 active、mock LLM、官方 0.5.42 + Reflex、双 stub；官方上下文 seq 13 用改写“OpenViking 的 max_concurrent 默认值是 2。”，Reflex 候选为原文“OpenViking 的 max_concurrent：2（默认值）。”。
+- 分类 `fully_known`（increment 0、reason `same_assertion_visible`、similarity 0.923、knownNumbers `["2"]`、knownKeys `["max_concurrent"]`）；决策 abstain，reason `fully_known_context`；无 Reflex 注入、无新 ledger 条目；step3 不再重复建 need。
+- 会话 `session-a5094ec0-2bbe-4acd-843a-41d6816dec76`。这是“已知知识抑制”的正向真实执行证据，但改写由机器构造，不是人工语义等价标签。
+- 守卫条件窄（共享实体、同版本、相似度 ≥0.55）；不宣称跨语言/广义改写准确率，也不证明模型使用了官方上下文或获得任务收益。生产 Active/Tier2 未启用。
+- 证据：`docs/evidence/CONTEXT-EQUIVALENT-REAL-ACTIVE-20261201.json`（3,230 B）；D-114；`docs/CONTEXT_AWARENESS_EVALUATION.md` §4.5。

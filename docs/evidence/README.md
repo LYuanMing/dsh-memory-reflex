@@ -877,3 +877,11 @@
 - 证据：`docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json`（5,515 B，SHA256 `a6c180c371d3e1d64ad9b4535e107c22a09adf4d34a70e2c0df05b6033b66c8e`）；D-113；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.4。
 - 测试：标准 421 tests / 403 pass / 18 skipped（`docs/evidence/tests-full-20261201aa.txt`，31,274 B，SHA256 `29ba9a7de1cd489655a67956a86e9baf8d80cc556a507a8271431d6e93c6ed3a`）；full live 421/421（`docs/evidence/tests-full-20261201ab.txt`，31,178 B，SHA256 `727d9b99219e97a4f1b567299e339a964d2921190082a285622184def59af3f6`）。
 - 限制：stub 后端、mock LLM、单 prompt；官方 `autoCapture=false`；块内标注存在不等于模型使用标注，也不证明任务收益；生产 Active/Tier2 未启用。
+
+
+## 81. 真实语义等价上下文：抑制重复注入（2026-12-01）
+
+- 隔离 active、mock LLM、官方 0.5.42 + Reflex、双 stub；官方上下文 seq 13 为改写“OpenViking 的 max_concurrent 默认值是 2。”，Reflex 候选为原文“OpenViking 的 max_concurrent：2（默认值）。”。
+- 分类 `fully_known`（increment 0、reason `same_assertion_visible`、similarity 0.923、knownNumbers `["2"]`、knownKeys `["max_concurrent"]`）；决策 abstain，reason `fully_known_context`；无 Reflex 注入、无新 ledger 条目；step3 不再重复建 need。
+- 会话 `session-a5094ec0-2bbe-4acd-843a-41d6816dec76`；证据 `docs/evidence/CONTEXT-EQUIVALENT-REAL-ACTIVE-20261201.json`（3,230 B，SHA256 `066121b558a8af7320296463dc1f09cf1b064cd1733f30165dac42c9b1999454`）；D-114；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.5。
+- 限制：改写由机器构造，不是人工语义等价标签；stub 后端、mock LLM、单 prompt；守卫条件窄，不证明跨语言/广义改写，也不证明模型使用官方上下文或任务收益。

@@ -1,0 +1,74 @@
+{
+  "schema": "context-equivalent-real-active-v1",
+  "generatedAt": "2026-12-01T00:40:00Z",
+  "mode": "isolated active (mock LLM, official plugin + Reflex in one headless session)",
+  "purpose": "Verify that a semantically equivalent paraphrase already visible in official Auto Recall context suppresses the duplicate Reflex injection instead of re-injecting the same knowledge.",
+  "environment": {
+    "dsh": "0.2.2-rc.3",
+    "officialPlugin": "@openviking/dsh-memory-plugin 0.5.42",
+    "reflexMode": "active",
+    "contextAwareness": {
+      "enabled": true,
+      "maxUnits": 64,
+      "maxCandidates": 8,
+      "conflictPolicy": "annotate"
+    },
+    "mockLLM": "probe/mock-llm.mjs on 127.0.0.1:18089",
+    "officialEndpoint": "probe/ov-stub-context-state.mjs on 127.0.0.1:18090 (STUB_SCENARIO=equivalent)",
+    "reflexEndpoint": "probe/ov-stub-context-state.mjs on 127.0.0.1:18091 (STUB_SCENARIO=equivalent)",
+    "patch": "probe/reflex-context-state.patch.yml",
+    "topicUri": "viking://user/admin/memories/topics/openviking/stub-context-state-topic.md",
+    "maxTopics": 1,
+    "prompt": "max_concurrent 的默认值是多少？"
+  },
+  "officialContext": {
+    "seq": 13,
+    "sourceKind": "plugin:openviking-memory",
+    "text": "<openviking-context source=\"profile\">\n<user-profile uri=\"viking://user/admin/memories/profile.md\">\n# stub-context-state-topic\n\n## Facts\n- F001 [结论；已验证] OpenViking 的 max_concurrent 默认值是 2。\n</user-profile>\n</openviking-context>",
+    "statement": "OpenViking 的 max_concurrent 默认值是 2。"
+  },
+  "reflexFact": {
+    "id": "F0945142a87",
+    "nativeId": "F002",
+    "statement": "OpenViking 的 max_concurrent：2（默认值）。",
+    "sourceUri": "viking://user/admin/memories/topics/openviking/stub-context-state-topic.md"
+  },
+  "sessionId": "session-a5094ec0-2bbe-4acd-843a-41d6816dec76",
+  "step": 2,
+  "contextState": {
+    "state": "fully_known",
+    "increment": 0,
+    "reason": "same_assertion_visible",
+    "similarity": 0.9230769230769231,
+    "knownNumbers": [
+      "2"
+    ],
+    "knownKeys": [
+      "max_concurrent"
+    ],
+    "unitSeq": 13,
+    "candidates": 5,
+    "visibleCandidates": true
+  },
+  "knowledgeGain": 0,
+  "decision": "abstain",
+  "abstainReason": "fully_known_context",
+  "injection": null,
+  "ledger": "unchanged; last entry is the condition_missing session-d046f10f injection (txn-0d00d76b-8f7f-4837-84c1-20041cdfaa99)",
+  "checks": {
+    "noReflexInjectionMessage": true,
+    "noNewLedgerEntry": true,
+    "step3NoRepeatNeed": true
+  },
+  "tests": [
+    "test/unit/awareness.test.mjs 13/13 (same-version paraphrase guard)",
+    "full suite unchanged at 421 (probe-only change)"
+  ],
+  "limitations": [
+    "Paraphrase is machine-authored, not a human semantic-equivalence label.",
+    "Stub OpenViking endpoints, not production 1934/1939.",
+    "Mock LLM; no model decision or task benefit is measured.",
+    "The classifier's paraphrase guard is narrow (shared entity, version equality, similarity >= 0.55); this one positive case does not establish cross-language or broad paraphrase accuracy.",
+    "Suppression means no duplicate injection; it does not prove the model used the official context."
+  ]
+}

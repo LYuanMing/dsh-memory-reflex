@@ -10,10 +10,14 @@ const uri = scope + "stub-context-state-topic.md";
 const scenario = process.env.STUB_SCENARIO ?? "partial";
 const contextText = scenario === "partial"
   ? ["# stub-context-state-topic", "", "## Facts", "- F001 [结论；已验证] OpenViking 的 max_concurrent 需要配置。"].join("\n")
-  : ["# stub-context-state-topic", "", "## Facts", "- F001 [结论；已验证] OpenViking 的 max_concurrent：2。"].join("\n");
+  : scenario === "equivalent"
+    ? ["# stub-context-state-topic", "", "## Facts", "- F001 [结论；已验证] OpenViking 的 max_concurrent 默认值是 2。"].join("\n")
+    : ["# stub-context-state-topic", "", "## Facts", "- F001 [结论；已验证] OpenViking 的 max_concurrent：2。"].join("\n");
 const factText = scenario === "partial"
   ? ["# stub-context-state-topic", "", "## Facts", "- F002 [结论；已验证] OpenViking 的 max_concurrent：2（默认值）。"].join("\n")
-  : ["# stub-context-state-topic", "", "## Facts", "- F002 [结论；已验证] 如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。"].join("\n");
+  : scenario === "equivalent"
+    ? ["# stub-context-state-topic", "", "## Facts", "- F002 [结论；已验证] OpenViking 的 max_concurrent：2（默认值）。"].join("\n")
+    : ["# stub-context-state-topic", "", "## Facts", "- F002 [结论；已验证] 如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。"].join("\n");
 function body(req) { return new Promise((r) => { let d = ""; req.on("data", (c) => { d += c; }); req.on("end", () => r(d)); }); }
 const server = createServer(async (req, res) => {
   const raw = await body(req);
@@ -24,7 +28,7 @@ const server = createServer(async (req, res) => {
   if (path.startsWith("/api/v1/system/status")) return send({ status: "ok", result: { version: "stub", user: "admin", space: "admin" } });
   if (path.startsWith("/api/v1/skills")) return send({ status: "ok", result: [] });
   if (path.startsWith("/api/v1/fs/ls")) return send({ status: "ok", result: { items: [] } });
-  if (path.startsWith("/api/v1/search/search")) return send({ status: "ok", result: { memories: [{ uri, level: "abstract", score: 0.91, abstract: oldText, content: oldText }] } });
+  if (path.startsWith("/api/v1/search/search")) return send({ status: "ok", result: { memories: [{ uri, level: "abstract", score: 0.91, abstract: contextText, content: contextText }] } });
   if (path.startsWith("/api/v1/search/find")) {
     const text = port === 18091 ? factText : contextText;
     return send({ status: "ok", result: { memories: [{ uri, level: "abstract", score: 0.91, abstract: text, content: text }] } });
