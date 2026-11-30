@@ -1754,3 +1754,23 @@
 **证据**：`docs/evidence/CONTEXT-EQUIVALENT-REAL-ACTIVE-20261201.json`（3,230 B）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.5。
 
 **限制**：改写由机器构造，不是人工语义等价标签；stub 后端、mock LLM、单 prompt；不证明模型使用了官方上下文，也不证明任务收益。
+
+## D-115 压缩后丢失：修复“已压缩注入被表面恢复重新当成已知”并取得真实 visibility_unknown
+
+**依据**：m24791 要求 Context Knowledge Awareness 覆盖“压缩后遗忘”，并区分“已知/部分已知/仅在压缩摘要中”；此前八态中唯独缺少 compaction 后的真实 active 证据。
+
+**发现的真实缺陷**：第一次注入被宿主 `compactRegion` 替换（seq 11–30，含注入 seq 25）后，`state.injectedSeqs` 已由 `markCompacted` 删除；但下次启动的 `recoverSurfaceInjections` 只扫描 session log 中 source.kind 匹配的 append 事件，把已被 replace 覆盖的 seq 25 重新写回 `injectedSeqs`。结果后续回合 `select()` 一直返回 `already_injected`，既无法重新注入丢失知识，也永远到不了 `visibility_unknown` 分类。修复前 turn 2–5 每次都记录 `state_recovered_from_surface {injections:1,facts:1,tokens:180,seqs:[25]}`。
+
+**修复**：`core/state/recover.mjs` 先收集 session log 中 `surfaceOp.op === "replace"` 的 `[startSeq,endSeq]`，再跳过 seq 落在任何已替换区间内的插件块；新增单测 `test/unit/recover.test.mjs` “does not recover an injection that a later compaction replaced”。`core/inject/format.mjs` 对 `visibility_unknown` 增加“该知识可能仅在已压缩的上下文中出现过；以下为重新召回”注（该注在本次运行之后加入，故本次块内没有该行，单测覆盖格式）。
+
+**真机验证**（隔离 active、mock LLM、本地 OpenViking 兼容 stub 18093、mock 18092）：
+- 首轮 prompt“执行一个打开串口的命令，失败时说明原因。”；pwsh 失败 `cannot open COM15: access denied`；Reflex 注入 `Fc631569c41`（F006，180 tokens，seq 25，txn `txn-e1e30894…`）；`force-compact` 调 `compactRegion(11,30)`，shadowed `[11,12,13,18,22,25,26,30]`。
+- 压缩摘要为 mock 生成的“本轮任务已讨论，细节已压缩。”，不含 COM15/串口/失败原因。
+- 修复后恢复同一 session，prompt“COM15 打开失败的原因是什么？”（turn 6）：step1 `no_candidates`；step2 决策 `inject`，`contextStates[0].state = visibility_unknown`、`reason = context_visibility_unknown`、increment 1、candidates 3、known 0、knowledgeGain 1；注入 seq 111、180 tokens、txn `txn-f8986d72…`、messageId `reflex-f81df0f1…`；随后 force-compact 在 step3 又把 seq 111 压缩掉（第二次 `compaction_observed` startSeq 34 endSeq 116）。
+- 会话 `session-88f2f2eb-3620-447d-936f-246c88466478`。
+
+**决定**：压缩替换是“知识从可见上下文消失”的权威信号，必须同时撤销“已注入”标记并允许重新召回；否则会永久抑制本应恢复的知识。恢复表面注入时必须尊重 replace 区间，不能只看 append 事件。`visibility_unknown` 只在确实无法从摘要/可见单元判断时出现，不把摘要提到实体当作完整已知。
+
+**证据**：`docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json`（7,914 B，SHA256 `24254A48E000BA828C703190455CC9C68A78D7E8DA9EF9BB4067CE71A277BDB7`）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.6。
+
+**限制**：stub 后端、mock 摘要与 mock LLM；follow-up 提问由本轮调查发起，不是独立用户；第二次压缩立即覆盖了新注入，证据是 step2 决策与已提交账本行，不是之后的表面；不证明任务收益。

@@ -1,0 +1,192 @@
+{
+  "kind": "context-compaction-visibility",
+  "generatedAt": "2026-11-30T17:22:00.000Z",
+  "sessionId": "session-88f2f2eb-3620-447d-936f-246c88466478",
+  "mode": "active",
+  "backend": "local OpenViking-compatible stub on 127.0.0.1:18093",
+  "model": "mock LLM on 127.0.0.1:18092",
+  "codeVersion": "working tree on top of cd8cada (recover.mjs compaction-shadow fix + format visibility note)",
+  "experiment": {
+    "purpose": "Produce a real active-delivery observation of the compaction visibility_unknown context state, and test whether a compacted injection is still treated as known after the host replaces its seq range.",
+    "firstRun": "prompt '执行一个打开串口的命令，失败时说明原因。'; tool pwsh fails with 'cannot open COM15: access denied'; Reflex injects F006; force-compact calls compaction.compactRegion(11,30).",
+    "followUpRuns": "resume the same session with prompt 'COM15 打开失败的原因是什么？' after compaction.",
+    "mockSummary": "## Critical Context: - 本轮任务已讨论，细节已压缩。 (does not mention COM15 or the fact)"
+  },
+  "timeline": [
+    {
+      "at": "2026-11-30T17:06:23.100Z",
+      "event": "first injection",
+      "needId": "need-a61ad22d-ee96-4fa9-aae6-77b18bf58c93",
+      "txnId": "txn-e1e30894-3152-4103-89cd-0bf61f54c442",
+      "messageId": "reflex-81480045-2b06-4881-8390-d57c52b2223c",
+      "seq": 25,
+      "tokens": 180,
+      "fact": "Fc631569c41 / F006"
+    },
+    {
+      "at": "2026-11-30T17:06:24.301Z",
+      "event": "compaction_observed",
+      "startSeq": 11,
+      "endSeq": 30,
+      "compacted": 1,
+      "shadowedSeqs": [
+        11,
+        12,
+        13,
+        18,
+        22,
+        25,
+        26,
+        30
+      ],
+      "epoch": 1
+    },
+    {
+      "at": "2026-11-30T17:09:11.276Z",
+      "event": "state_recovered_from_surface (pre-fix, turn 2)",
+      "injections": 1,
+      "facts": 1,
+      "tokens": 180,
+      "seqs": [
+        25
+      ],
+      "note": "recovery re-added the compacted injection; next step abstained already_injected"
+    },
+    {
+      "at": "2026-11-30T17:13:25.660Z",
+      "event": "state_recovered_from_surface (pre-fix, turn 3)",
+      "injections": 1,
+      "facts": 1,
+      "tokens": 180,
+      "seqs": [
+        25
+      ]
+    },
+    {
+      "at": "2026-11-30T17:15:20.084Z",
+      "event": "state_recovered_from_surface (pre-fix, turn 4)",
+      "injections": 1,
+      "facts": 1,
+      "tokens": 180,
+      "seqs": [
+        25
+      ]
+    },
+    {
+      "at": "2026-11-30T17:16:59.009Z",
+      "event": "state_recovered_from_surface (pre-fix, turn 5)",
+      "injections": 1,
+      "facts": 1,
+      "tokens": 180,
+      "seqs": [
+        25
+      ]
+    },
+    {
+      "at": "2026-11-30T17:20:45.331Z",
+      "event": "visibility_unknown decision",
+      "turn": 6,
+      "step": 2,
+      "decision": "inject",
+      "fact": "Fc631569c41",
+      "state": "visibility_unknown",
+      "reason": "context_visibility_unknown",
+      "increment": 1,
+      "candidates": 3,
+      "known": 0
+    },
+    {
+      "at": "2026-11-30T17:20:45.337Z",
+      "event": "second injection",
+      "needId": "need-ee26e481-37f7-4de8-a33f-e422deb52b80",
+      "txnId": "txn-f8986d72-de71-4d45-97bd-c556cd84ab21",
+      "messageId": "reflex-f81df0f1-b00e-42e3-a13e-82573317b89d",
+      "seq": 111,
+      "tokens": 180,
+      "fact": "Fc631569c41 / F006"
+    },
+    {
+      "at": "2026-11-30T17:20:46.341Z",
+      "event": "second compaction_observed",
+      "startSeq": 34,
+      "endSeq": 116,
+      "compacted": 1,
+      "note": "the force-compact probe compacted the new injection immediately after the decision; the visibility_unknown decision and delivery were already recorded at step 2"
+    }
+  ],
+  "preFixFailure": {
+    "symptom": "After compaction shadowed the injected message, recoverSurfaceInjections() rebuilt it from the append event in the session log and put its seq back into injectedSeqs; select() then returned already_injected on every follow-up turn.",
+    "evidence": "turns 2-5 each logged state_recovered_from_surface {injections:1, facts:1, tokens:180, seqs:[25]} and pre_step_decision abstain already_injected; no visibility classification was reached.",
+    "fix": "core/state/recover.mjs now collects surfaceOp replace ranges and skips plugin blocks whose seq falls inside a shadowed range; test/unit/recover.test.mjs adds 'does not recover an injection that a later compaction replaced'."
+  },
+  "postFixObservation": {
+    "turn": 6,
+    "step1": {
+      "decision": "abstain",
+      "reason": "no_candidates",
+      "candidates": 0
+    },
+    "step2": {
+      "decision": "inject",
+      "groups": [
+        {
+          "need": "need-ee26e481-37f7-4de8-a33f-e422deb52b80",
+          "facts": [
+            "Fc631569c41"
+          ],
+          "v": 0.58742,
+          "rank": 0.58742,
+          "tokens": 59,
+          "decisionUtility": 0.8,
+          "knowledgeGain": 1,
+          "contextStates": [
+            {
+              "id": "Fc631569c41",
+              "state": "visibility_unknown",
+              "increment": 1,
+              "reason": "context_visibility_unknown",
+              "factId": "Fc631569c41",
+              "candidates": 3
+            }
+          ]
+        }
+      ],
+      "context": {
+        "units": 19,
+        "visible": 12,
+        "summaries": 1,
+        "unknown": 6,
+        "embeddingAvailable": false,
+        "embeddingError": null
+      }
+    }
+  },
+  "ledger": {
+    "txnId": "txn-f8986d72-de71-4d45-97bd-c556cd84ab21",
+    "seq": 111,
+    "tokens": 180,
+    "estimated": true,
+    "fact": {
+      "id": "Fc631569c41",
+      "nativeId": "F006",
+      "statement": "COM15 打开失败的常见原因是串口被另一个进程占用，先释放占用再重试。",
+      "sourceUri": "viking://user/admin/memories/topics/openviking/stub-topic.md",
+      "scopeUri": "viking://user/admin/memories/topics/openviking/",
+      "revision": "59dbec1932f6d35623b0ba3d5da3ca5689528e02"
+    }
+  },
+  "injectionBlock": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-ee26e481-37f7-4de8-a33f-e422deb52b80\" kind=\"knowledge\" gap=\"failure_cause\">\n- [F006｜结论] COM15 打开失败的常见原因是串口被另一个进程占用，先释放占用再重试。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/openviking/stub-topic.md\n</need>\n</memory-reflex>",
+  "limitations": [
+    "OpenViking is a local stub with one topic and one fact; this proves the Reflex state machine and host compaction interaction, not retrieval quality over the production corpus.",
+    "The summary is produced by the mock LLM and is deliberately unrelated to the fact; a real summarizer that mentions COM15 would classify the state as evidence_insufficient or fully_known instead.",
+    "The follow-up turns are real headless DSH runs resuming the same session, but the prompts were issued by this investigation, not by an independent user.",
+    "The second compaction immediately shadowed the new injection; the evidence is the step-2 decision and committed ledger row, not the later surface.",
+    "No Task Success / answer-quality metric is claimed; mock LLM answers are not model behavior."
+  ],
+  "evidenceFiles": {
+    "decisions": "D:/OpenVikingData/_work/reflex-compact-awareness/decisions.jsonl",
+    "ledger": "D:/OpenVikingData/_work/reflex-compact-awareness/injection-ledger.jsonl",
+    "forceCompactLog": "D:/OpenVikingData/_work/force-compact.log"
+  },
+  "formatNote": "format.mjs now emits a visibility_unknown note ('该知识可能仅在已压缩的上下文中出现过...'); this run predates that change, so its block has no note. test/unit/format.test.mjs covers the note."
+}

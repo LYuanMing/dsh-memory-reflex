@@ -121,3 +121,13 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 | 文档 | `docs/KSC_CLIENT_ADAPTER.md` 等 5 份 | 契约、门禁、移交、依赖、基准 |
 
 边界：Reflex 不建设第二套生产 Registry；FactIndex 仍是隔离实验缓存。v2 仅与 Memory Ops KSC 隔离服务联调，Memory Ops KSC 状态 IN_PROGRESS。
+
+## 压缩后丢失（2026-12-01）
+
+| 模块 | 文件 | 状态 |
+|---|---|---|
+| 表面恢复尊重压缩区间 | `core/state/recover.mjs` | 修复：先收集 `surfaceOp.replace` 的 [startSeq,endSeq]，跳过落在其中的插件块；新增单测 1 条 |
+| visibility_unknown 注入注 | `core/inject/format.mjs` | 对 `visibility_unknown` 输出“仅在已压缩的上下文中出现过”的提示；format 测试 8/8 |
+| 真实 active 证据 | `docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json` | 首轮注入 seq 25 → compactRegion(11,30) → 恢复同一 session 后 turn 6 step 2 分类 visibility_unknown，注入 seq 111 / 180 tokens / txn-f8986d72... |
+
+边界：stub 后端、mock 摘要与 mock LLM；follow-up 提问由本轮调查发起；第二次压缩立即覆盖新注入，证据是 step2 决策与账本行；不证明真实摘要器、真实模型或任务收益。

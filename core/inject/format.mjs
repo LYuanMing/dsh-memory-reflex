@@ -39,6 +39,9 @@ export function formatInjection({ groups, config, messageId }) {
       if (stateNote?.state === "condition_missing") {
         lines.push("  注：当前上下文缺少该事实的条件/前提；使用前请核对条件。");
       }
+      if (stateNote?.state === "visibility_unknown") {
+        lines.push("  注：该知识可能仅在已压缩的上下文中出现过；以下为重新召回，请结合当前上下文核对。");
+      }
       const conditions = (f.conditions ?? []).filter((c) => !(g.recovery && isPlaceholderCondition(c)));
       for (const c of conditions) lines.push(`  条件：${c}`);
       for (const e of f.exceptions ?? []) lines.push(`  例外：${e}`);

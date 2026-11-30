@@ -29,11 +29,19 @@ export function textOfMessage(message) {
 export function recoverSurfaceInjections(state, log, { limit = 64 } = {}) {
   const events = Array.isArray(log) ? log : [];
   const recovered = [];
+  // A later compaction replaces a seq range; an injected message inside that
+  // range is no longer visible even though its append event remains in the log.
+  const shadowedRanges = events
+    .filter((event) => event?.surfaceOp && typeof event.surfaceOp === "object" && event.surfaceOp.op === "replace")
+    .map((event) => [Number(event.surfaceOp.startSeq), Number(event.surfaceOp.endSeq)])
+    .filter(([start, end]) => Number.isFinite(start) && Number.isFinite(end));
   for (const event of events.slice(-4000)) {
     const message = event?.data ?? event;
     if (!message || message.source?.kind !== REFLEX_SOURCE_KIND) continue;
     if (!message.id) continue;
     if (event?.surfaceOp && typeof event.surfaceOp === "object") continue;
+    const seq = Number.isFinite(event?.seq) ? event.seq : null;
+    if (seq !== null && shadowedRanges.some(([start, end]) => seq >= start && seq <= end)) continue;
     const text = textOfMessage(message);
     if (!text.includes("memory-reflex")) continue;
     const needIds = [...text.matchAll(NEED_RE)].map((m) => m[1]);
@@ -43,7 +51,7 @@ export function recoverSurfaceInjections(state, log, { limit = 64 } = {}) {
       id: "recovered:" + message.id,
       needId: needIds[0] ?? null,
       messageId: message.id,
-      seq: Number.isFinite(event?.seq) ? event.seq : null,
+      seq,
       tokens: estimateText(text),
       facts: nativeIds.map((nativeId) => ({ id: null, nativeId, statement: null })),
       recovered: true,

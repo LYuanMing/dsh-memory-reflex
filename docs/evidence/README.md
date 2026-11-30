@@ -885,3 +885,12 @@
 - 分类 `fully_known`（increment 0、reason `same_assertion_visible`、similarity 0.923、knownNumbers `["2"]`、knownKeys `["max_concurrent"]`）；决策 abstain，reason `fully_known_context`；无 Reflex 注入、无新 ledger 条目；step3 不再重复建 need。
 - 会话 `session-a5094ec0-2bbe-4acd-843a-41d6816dec76`；证据 `docs/evidence/CONTEXT-EQUIVALENT-REAL-ACTIVE-20261201.json`（3,230 B，SHA256 `066121b558a8af7320296463dc1f09cf1b064cd1733f30165dac42c9b1999454`）；D-114；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.5。
 - 限制：改写由机器构造，不是人工语义等价标签；stub 后端、mock LLM、单 prompt；守卫条件窄，不证明跨语言/广义改写，也不证明模型使用官方上下文或任务收益。
+
+## 82. 真实压缩后 visibility_unknown（2026-12-01）
+
+- 首轮 active 会话注入 Fc631569c41（seq 25，180 tokens，txn-e1e30894...），宿主 compactRegion(11,30) 覆盖之，shadowed [11,12,13,18,22,25,26,30]。
+- 发现并修复真实状态 bug：recoverSurfaceInjections() 只按 append 事件重建注入，未尊重 surfaceOp.replace 区间，把已压缩的 seq 25 重新写回 injectedSeqs；后续回合一直 already_injected，无法重新召回。修复后跳过落在 replace 区间内的插件块，新增单测 test/unit/recover.test.mjs。
+- 修复后恢复同一 session，prompt“COM15 打开失败的原因是什么？”（turn 6）：step1 no_candidates；step2 visibility_unknown（increment 1、reason context_visibility_unknown、candidates 3、known 0），inject Fc631569c41，seq 111、180 tokens、txn-f8986d72...；context units 19 / visible 12 / summary 1 / unknown 6。
+- 会话 session-88f2f2eb-3620-447d-936f-246c88466478；第二次压缩在 step3 覆盖 seq 111，证据是 step2 决策与已提交账本行。
+- 证据：docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json（7,914 B，SHA256 24254A48E000BA828C703190455CC9C68A78D7E8DA9EF9BB4067CE71A277BDB7）；D-115；报告 docs/CONTEXT_AWARENESS_EVALUATION.md §4.6。
+- 限制：stub 后端、mock 摘要（刻意不含 COM15）、mock LLM；follow-up 提问由本轮调查发起；不证明真实摘要器、真实模型或任务收益；生产 Active/Tier2 未启用。

@@ -22,6 +22,17 @@ test("recovers a plugin block from the session log", () => {
   assert.equal(state.injectedSeqs.get("reflex-a"), 12);
 });
 
+test("does not recover an injection that a later compaction replaced", () => {
+  const state = new AgentState("session-r3");
+  const log = [
+    { type: "user/message", seq: 12, surfaceOp: "append", data: { id: "reflex-a", role: "user", source: { kind: REFLEX_SOURCE_KIND }, content: [{ type: "text", text: block("need-1", "F005", "合成消息必须跳过。") }] } },
+    { type: "user/message", seq: 31, surfaceOp: { op: "replace", startSeq: 11, endSeq: 30 }, data: { id: "checkpoint", role: "user", source: { kind: "compact-checkpoint" }, content: [{ type: "text", text: "checkpoint" }] } }
+  ];
+  assert.equal(recoverSurfaceInjections(state, log).length, 0);
+  assert.equal(state.injectedSeqs.size, 0);
+  assert.equal(state.injections.size, 0);
+});
+
 test("ignores other sources, replaced blocks and repeated passes", () => {
   const state = new AgentState("session-r2");
   const log = [

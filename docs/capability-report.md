@@ -189,3 +189,16 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | Memory Ops 依赖清单 | Partial | `docs/MEMORY_OPS_DEPENDENCIES.md`；KSC 代码隔离可用但状态 IN_PROGRESS；生产部署/反馈写回未交付 |
 
 **边界**：v2 已通过 1943 真实 HTTP 消费 Memory Ops KSC 隔离快照，并有一次 v2 独有补回；但 Memory Ops KSC 仍 IN_PROGRESS，不是正式生产交付；v2 词项检索对中文配置问句仍为 0，无生产 lifecycle/跨 Topic 取代样本，`corpus_completeness=partial`；生产 Active/Tier2 保持关闭。
+
+## 上下文知识八态（2026-12-01）
+
+| 能力 | 状态 | 证据 |
+|---|---|---|
+| 完全未知 / 完全已知 | Implemented / Tested / Shadow-Observed | awareness 单测；真机 semantic-equivalent 会话 |
+| 语义等价 | Implemented / Tested / Real-Active | `session-a5094ec0...`；fully_known、相似度 0.923、无重复注入；D-114 |
+| 部分已知 / 缺条件 | Implemented / Tested / Real-Active | `session-54057944...`、`session-d046f10f...`；D-113 |
+| 冲突 / 旧版本 | Implemented / Tested / Real-Active | 冲突标注注入与旧版本双向处理；D-111/D-112 |
+| 压缩后丢失 visibility_unknown | Implemented / Tested / Real-Active | 修复表面恢复重复把已压缩注入当已知；`session-88f2f2eb...` turn 6 step 2 分类 visibility_unknown，注入 seq 111/180 tokens；D-115 |
+| 官方 Auto Recall 已提供 | Implemented / Tested / Real-Active | 官方 seq 13 与 Reflex 候选同键去重；G13；D-076 |
+
+边界：八态的真实 active 证据分别来自隔离 stub + mock LLM 的受控会话，不是生产语料上的独立八态数据集；compaction 的摘要由 mock 生成，且 follow-up 提问由本轮调查发起；不证明真实摘要器、真实模型或任务收益。

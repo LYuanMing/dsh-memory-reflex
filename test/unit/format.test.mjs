@@ -90,4 +90,10 @@ test("partial and condition-missing context states are called out", () => {
   });
   assert.equal(condition.ok, true);
   assert.match(condition.text, /缺少该事实的条件/);
+  const invisible = formatInjection({
+    groups: [{ need: makeNeed(), facts: [fact], contradictions: [], contextStates: [{ id: "F010", state: "visibility_unknown", reason: "context_visibility_unknown" }] }],
+    config, messageId: "reflex-vu"
+  });
+  assert.equal(invisible.ok, true);
+  assert.match(invisible.text, /仅在已压缩的上下文中出现过/);
 });

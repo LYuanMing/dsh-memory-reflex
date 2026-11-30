@@ -7,12 +7,18 @@ const MODEL = "mock-agent";
 let n = 0;
 
 const TOOL_COMMAND = process.env.MOCK_TOOL_COMMAND || "echo probe-ok";
+const TOOL_COMMAND_2 = process.env.MOCK_TOOL_COMMAND_2 || TOOL_COMMAND;
+const TOOL_COMMAND_3 = process.env.MOCK_TOOL_COMMAND_3 || TOOL_COMMAND_2;
 const TOOL_DESCRIPTION = process.env.MOCK_TOOL_DESCRIPTION || "Run probe echo";
-const toolCall = {
-  id: "call_probe_1",
+const makeToolCall = (command, id) => ({
+  id,
   type: "function",
-  function: { name: "pwsh", arguments: JSON.stringify({ command: TOOL_COMMAND, description: TOOL_DESCRIPTION }) },
-};
+  function: { name: "pwsh", arguments: JSON.stringify({ command, description: TOOL_DESCRIPTION }) },
+});
+const toolCall = makeToolCall(TOOL_COMMAND, "call_probe_1");
+const toolCall2 = makeToolCall(TOOL_COMMAND_2, "call_probe_2");
+const toolCall3 = makeToolCall(TOOL_COMMAND_3, "call_probe_3");
+const compactionToolCall = makeToolCall(process.env.MOCK_COMPACTION_TOOL_COMMAND || "echo checkpoint-ok", "call_probe_after_compaction");
 
 function lastText(messages) {
   const last = messages[messages.length - 1];
@@ -24,12 +30,23 @@ function lastText(messages) {
 
 function bodyFor(messages, stream) {
   if (lastText(messages).includes("compaction engine")) {
-    return { content: "## Primary Request and Intent\n- probe request\n\n## Key Technical Concepts\n- probe\n\n## Files and Code\n- (none)\n\n## Errors and Fixes\n- (none)\n\n## Pending Jobs\n- (none)\n\n## Current Work\n- probe\n\n## Next Step\n- continue\n\n## Critical Context\n- probe checkpoint", toolCalls: null };
+    const extra = process.env.MOCK_COMPACTION_CONTEXT || "";
+    return { content: "## Primary Request and Intent\n- probe request\n\n## Key Technical Concepts\n- probe\n\n## Files and Code\n- (none)\n\n## Errors and Fixes\n- (none)\n\n## Pending Jobs\n- (none)\n\n## Current Work\n- probe\n\n## Next Step\n- continue\n\n## Critical Context\n- probe checkpoint" + (extra ? "\n- " + extra : ""), toolCalls: null };
   }
+  const lastRole = messages[messages.length - 1]?.role;
+  if (process.env.MOCK_TOOL_ONCE_PER_TURN === "1" && lastRole !== "tool" && lastRole !== "tool_result") {
+    return { content: null, toolCalls: [compactionToolCall] };
+  }
+  const hasCheckpoint = (messages || []).some(m => typeof m.content === "string" && m.content.includes("automatically generated checkpoint"));
   const toolCount = (messages || []).filter(m => m.role === "tool" || m.role === "tool_result").length;
+  if (hasCheckpoint) {
+    if (toolCount === 0) return { content: null, toolCalls: [compactionToolCall] };
+    return { content: "done", toolCalls: null };
+  }
   const maxTools = Number(process.env.MOCK_MAX_TOOLS || 2);
   if (toolCount >= maxTools) return { content: "done", toolCalls: null };
-  if (toolCount === 1) return { content: null, toolCalls: [{ ...toolCall, id: "call_probe_2" }] };
+  if (toolCount === 1) return { content: null, toolCalls: [toolCall2] };
+  if (toolCount === 2) return { content: null, toolCalls: [toolCall3] };
   return { content: null, toolCalls: [toolCall] };
 }
 

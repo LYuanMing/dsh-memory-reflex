@@ -129,3 +129,23 @@ One isolated active session used two stub endpoints with the same topic URI. The
 This is the intended suppression behavior: the same knowledge is already visible, so a duplicate injection would add permanent context rent without adding information. The classifier guard is deliberately narrow (shared entity, equal version, similarity >= 0.55); this one machine-authored paraphrase does not establish broad or cross-language equivalence accuracy.
 
 **Limit**: stub backend, mock LLM, one prompt, machine paraphrase; no model decision or task benefit is measured.
+
+## 4.6 Real active compaction visibility_unknown (2026-12-01)
+
+The first real compaction attempt exposed a state bug rather than the intended state. After the host replaced seq 11–30 (including the Reflex injection at seq 25), `recoverSurfaceInjections()` rebuilt the injection from its append event in the session log and put seq 25 back into `injectedSeqs`; every follow-up turn then abstained `already_injected` and never reached the classifier. The fix skips plugin blocks whose seq falls inside a later `surfaceOp.replace` range.
+
+After the fix, the same session was resumed with a new user question after compaction:
+
+| Item | Value |
+|---|---|
+| Session | `session-88f2f2eb-3620-447d-936f-246c88466478` |
+| First injection | `Fc631569c41` (F006), seq 25, 180 tokens, `txn-e1e30894…` |
+| Compaction | startSeq 11, endSeq 30, shadowed `[11,12,13,18,22,25,26,30]` |
+| Follow-up | turn 6, step 2, prompt `COM15 打开失败的原因是什么？` |
+| Classifier | `visibility_unknown`, increment 1, reason `context_visibility_unknown`, candidates 3 |
+| Decision | inject `Fc631569c41`, seq 111, 180 tokens, `txn-f8986d72…` |
+| Context units | 19 total, 12 visible, 1 summary, 6 unknown |
+
+The block injected at seq 111 carried the fact and the validity marker. The `visibility_unknown` note in `format.mjs` was added after this run, so the captured block predates it; the note is covered by `test/unit/format.test.mjs`.
+
+**Limit**: stub backend with one fact, mock summary deliberately unrelated to the fact, mock LLM; the follow-up question was issued by this investigation, not an independent user; the second compaction immediately shadowed seq 111, so the evidence is the step-2 decision and committed ledger row. A real summary that mentions COM15 would classify as `evidence_insufficient` or `fully_known` instead.

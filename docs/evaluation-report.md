@@ -885,3 +885,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 会话 `session-a5094ec0-2bbe-4acd-843a-41d6816dec76`。这是“已知知识抑制”的正向真实执行证据，但改写由机器构造，不是人工语义等价标签。
 - 守卫条件窄（共享实体、同版本、相似度 ≥0.55）；不宣称跨语言/广义改写准确率，也不证明模型使用了官方上下文或获得任务收益。生产 Active/Tier2 未启用。
 - 证据：`docs/evidence/CONTEXT-EQUIVALENT-REAL-ACTIVE-20261201.json`（3,230 B）；D-114；`docs/CONTEXT_AWARENESS_EVALUATION.md` §4.5。
+
+## 2.31 真实压缩后 visibility_unknown（2026-12-01）
+
+- 首轮 active 会话注入 Fc631569c41（seq 25，180 tokens，txn-e1e30894...），宿主 compactRegion(11,30) 将其覆盖，shadowed [11,12,13,18,22,25,26,30]。
+- 发现并修复真实状态 bug：恢复进程的 recoverSurfaceInjections() 只按 append 事件重建注入，未尊重新出现的 surfaceOp.replace 区间，把已被压缩的 seq 25 重新写回 injectedSeqs；后续回合一直 already_injected，无法重新召回，也到不了 visibility_unknown。修复后跳过落在 replace 区间内的插件块，新增单测。
+- 修复后恢复同一 session，prompt“COM15 打开失败的原因是什么？”（turn 6）：step1 no_candidates；step2 分类 visibility_unknown（increment 1、reason context_visibility_unknown、candidates 3、known 0），决策 inject Fc631569c41，seq 111、180 tokens、txn-f8986d72...；context units 19 / visible 12 / summary 1 / unknown 6。
+- 会话 session-88f2f2eb-3620-447d-936f-246c88466478。第二次压缩在 step3 立即覆盖 seq 111，故证据是 step2 决策与已提交账本行，不是之后表面。
+- 限制：stub 后端、mock 摘要（刻意不含 COM15）、mock LLM；follow-up 提问由本轮调查发起；不证明真实摘要器、真实模型或任务收益。生产 Active/Tier2 未启用。
+- 证据：docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json（7,914 B，SHA256 24254A48...BDB7）；D-115；docs/CONTEXT_AWARENESS_EVALUATION.md §4.6。

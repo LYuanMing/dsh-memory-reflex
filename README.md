@@ -34,7 +34,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 ### m14558 事实级检索与上下文感知（实验）
 
 - **事实级混合检索**（`retrieval.factIndex.enabled=false` 默认关闭）：BM25 + BGE-M3 dense + RRF；`eval/build-fact-index.mjs` 在冻结 v2 上构建 782 fact 实验索引，`eval/run-fact-retrieval-eval.mjs` 对比 Topic-only / Dense / BM25 / Hybrid。Dense@5 把 fact recall 从 0.439 提到 0.7805、answerCorrect 0.45→0.80；BM25/Hybrid 的 1.00 是关键词泄漏，不能当生产能力。FactIndex 只是可丢弃派生缓存，OpenViking 仍是权威。
-- **上下文知识感知**（`context.awareness.enabled=false` 默认关闭）：从目标模型可见的 user/assistant/tool/官方 recall/Reflex 注入/compaction summary/replace 覆盖重建知识单元，输出 unknown / fully_known / partially_known / condition_missing / evidence_insufficient / conflicted / outdated / visibility_unknown。8 个合成控制 8/8；S3 由“同版本+共享实体+词面≥0.55”的窄守卫通过，通用语义等价/跨语言仍未解决。
+- **上下文知识感知**（`context.awareness.enabled=false` 默认关闭）：从目标模型可见的 user/assistant/tool/官方 recall/Reflex 注入/compaction summary/replace 覆盖重建知识单元，输出 unknown / fully_known / partially_known / condition_missing / evidence_insufficient / conflicted / outdated / visibility_unknown。8 个合成控制 8/8；S3 由“同版本+共享实体+词面≥0.55”的窄守卫通过，通用语义等价/跨语言仍未解决。真实 active 隔离证据已覆盖语义等价、部分已知、缺条件、冲突、旧版本与压缩后 visibility_unknown；压缩恢复修复了“已压缩注入被表面恢复重新当成已知”的状态 bug（D-115）。
 - **Memory Gain 多组选择**：有界 seed 组枚举 + 依赖闭包 + 已知知识过滤；默认 `knowledgeWeight=0`，不改变既有 V。已知依赖不再重复注入，packing 按 rank 而不是 V。
 - 报告：[RECALL_ALGORITHM_REPORT](docs/RECALL_ALGORITHM_REPORT.md)、[CONTEXT_AWARENESS_REPORT](docs/CONTEXT_AWARENESS_REPORT.md)、[MEMORY_GAIN_EVALUATION](docs/MEMORY_GAIN_EVALUATION.md)。
 
@@ -137,9 +137,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 403 pass + 18 live-only skipped（421 tests）
-OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 421 tests；Fact API 未启动时 403 pass + 18 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1943 FACT_API_V2_BASE_URL=http://127.0.0.1:1943 FACT_API_KEY=<1943 key> node --test "test/**/*.test.mjs"   # 414/414（需隔离 1943 KSC v2 快照；key 不入库）
+node --test "test/**/*.test.mjs"     # 404 pass + 18 live-only skipped（422 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 422 tests；Fact API 未启动时 404 pass + 18 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 422/422（需隔离 KSC v2 快照；key 不入库）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```

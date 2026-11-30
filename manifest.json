@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "d67ca3c400d91ec6540d12cbbfee2f11e000e887abf973494d7ec3629aab0b80",
-      "bytes": 198288
+      "sha256": "8662406943e473b5b63c48432f33a664e5edf3a6ec12756658d815366ec118fb",
+      "bytes": 201715
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "7672893afedaa27783d88fe4cacbf88b409e64988964506356df93ca5a151fe4",
-      "bytes": 41014
+      "sha256": "212f72da31b6ca5193b3ac9d5c99d35389c95e2bb4ba1fb0d725731b0c8c7dbf",
+      "bytes": 42245
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "5a5b64e6d51a1317ba25ee5938ea3741293d890c2e6972128f05ce3d33ad0235",
-      "bytes": 22952
+      "sha256": "92c00e767e486000107acfb9ada9ed9b78e6ea8b3560f30f2cd8c99ab40f1ee4",
+      "bytes": 23854
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "c3a013ff86035fe4038db2161ac51cc13626a37c21ab4d032d8999ab70946e43",
-      "bytes": 97078
+      "sha256": "52c7e648951f02bf427622c96124e5de8c8804346684c0bec802ecc55925fd15",
+      "bytes": 98588
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "6c5cdd9d3bab9278d3f4b14ebe6cf980f93833159b556573f5d8cc74617c4ee4",
-      "bytes": 121847
+      "sha256": "275891012df7dd89770274ca1b7b7715a3722b55af532f84f8c106135842cecb",
+      "bytes": 123327
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -354,8 +354,8 @@
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
-      "sha256": "a35cda659a2dfbed485b2b973f27069fb0e2d936c9c46bc810fe0575a9d579f8",
-      "bytes": 10976
+      "sha256": "08411dafdc3c32f1d4ed9d7eeb4d0b4e21cd17e6ebad453bdd8962b28455a275",
+      "bytes": 12806
     },
     "realRuntimeRecallEvaluation": {
       "path": "docs/REAL_RUNTIME_RECALL_EVALUATION.md",
@@ -414,22 +414,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261201ab.txt",
-        "live": "docs/evidence/tests-full-20261201ab.txt",
-        "standard": "docs/evidence/tests-full-20261201aa.txt",
-        "fullSha256": "727d9b99219e97a4f1b567299e339a964d2921190082a285622184def59af3f6",
-        "standardSha256": "29ba9a7de1cd489655a67956a86e9baf8d80cc556a507a8271431d6e93c6ed3a",
+        "full": "docs/evidence/tests-full-20261201ad.txt",
+        "live": "docs/evidence/tests-full-20261201ad.txt",
+        "standard": "docs/evidence/tests-full-20261201ac.txt",
+        "fullSha256": "5532e2d3ff6a2a1b0ec35aa3d51f7d119ec1b9f26701be305e5da786ee6f88ff",
+        "standardSha256": "56ffc6080275309b9700037cc4c1ee585c4502dd2a610d9a79491fd4211f0fc2",
         "count": {
-          "tests": 421,
-          "pass": 421,
+          "tests": 422,
+          "pass": 422,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 421,
-          "livePass": 421,
+          "liveTests": 422,
+          "livePass": 422,
           "liveSkipped": 0,
           "standard": {
-            "tests": 421,
-            "pass": 403,
+            "tests": 422,
+            "pass": 404,
             "skipped": 18
           }
         }
@@ -3620,14 +3620,14 @@
         ]
       },
       "testsFullStandard": {
-        "path": "docs/evidence/tests-full-20261201aa.txt",
-        "sha256": "29ba9a7de1cd489655a67956a86e9baf8d80cc556a507a8271431d6e93c6ed3a",
-        "bytes": 31274
+        "path": "docs/evidence/tests-full-20261201ac.txt",
+        "sha256": "56ffc6080275309b9700037cc4c1ee585c4502dd2a610d9a79491fd4211f0fc2",
+        "bytes": 31349
       },
       "testsFullLive": {
-        "path": "docs/evidence/tests-full-20261201ab.txt",
-        "sha256": "727d9b99219e97a4f1b567299e339a964d2921190082a285622184def59af3f6",
-        "bytes": 31178
+        "path": "docs/evidence/tests-full-20261201ad.txt",
+        "sha256": "5532e2d3ff6a2a1b0ec35aa3d51f7d119ec1b9f26701be305e5da786ee6f88ff",
+        "bytes": 31252
       },
       "contextPartialCondition": {
         "path": "docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json",
@@ -3655,6 +3655,43 @@
         "decision": "abstain",
         "reason": "fully_known_context",
         "injection": null
+      },
+      "contextCompactionVisibility": {
+        "path": "docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json",
+        "sha256": "24254a48e000ba828c703190455cc9c68a78d7e8da9ef9bb4067ce71a277bdb7",
+        "bytes": 7914,
+        "session": "session-88f2f2eb-3620-447d-936f-246c88466478",
+        "state": "visibility_unknown",
+        "reason": "context_visibility_unknown",
+        "firstInjection": {
+          "seq": 25,
+          "tokens": 180,
+          "txnId": "txn-e1e30894-3152-4103-89cd-0bf61f54c442",
+          "fact": "Fc631569c41"
+        },
+        "compaction": {
+          "startSeq": 11,
+          "endSeq": 30,
+          "shadowed": [
+            11,
+            12,
+            13,
+            18,
+            22,
+            25,
+            26,
+            30
+          ]
+        },
+        "secondInjection": {
+          "seq": 111,
+          "tokens": 180,
+          "txnId": "txn-f8986d72-de71-4d45-97bd-c556cd84ab21",
+          "turn": 6,
+          "step": 2
+        },
+        "recoveryFix": "core/state/recover.mjs skips plugin blocks inside a later surfaceOp.replace range",
+        "decision": "D-115"
       }
     },
     "capabilities": [
@@ -3799,6 +3836,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T00:48:00+08:00",
+  "updatedAt": "2026-12-01T01:38:00+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
