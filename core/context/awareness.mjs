@@ -261,6 +261,8 @@ export class ContextKnowledge {
       state: best.state, increment, reason: best.reason, factId: fact.id,
       unitId: best.unit?.id ?? null, unitSeq: best.unit?.seq ?? null,
       similarity: best.score ?? null, missing: best.missing ?? [],
+      unitVersion: best.unitVersion ?? null, factVersion: best.factVersion ?? null,
+      factOlder: best.factOlder === true,
       knownNumbers: best.knownNumbers ?? [], knownKeys: best.knownKeys ?? [],
       assertionType: best.unit?.assertionType ?? null, candidates: candidates.length,
       visibleCandidates: sawVisible

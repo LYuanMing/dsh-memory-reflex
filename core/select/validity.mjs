@@ -163,6 +163,7 @@ export function revalidateGroups({ groups = [], needsById = new Map(), config, n
     const facts = [];
     const validity = [];
     const conflicts = [];
+    const outdated = [];
     for (const fact of group.facts ?? []) {
       const allowedScopes = Array.isArray(runtimeFacts?.allowedScopes) ? runtimeFacts.allowedScopes : null;
       if (allowedScopes && fact.scopeUri && !allowedScopes.includes(fact.scopeUri)) {
@@ -189,9 +190,24 @@ export function revalidateGroups({ groups = [], needsById = new Map(), config, n
           unitSeq: context.unitSeq ?? null, knownNumbers: context.knownNumbers ?? [], knownKeys: context.knownKeys ?? []
         };
       }
-      if (context && ["fully_known", "outdated"].includes(context.state)) {
-        dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: "context_" + context.state, contextReason: context.reason ?? null });
+      if (context && context.state === "fully_known") {
+        dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: "context_fully_known", contextReason: context.reason ?? null });
         continue;
+      }
+      let contextOutdated = null;
+      if (context && context.state === "outdated") {
+        // Only a fact that is itself older than visible context is stale. When the
+        // context holds the older value, the newer fact is the correction and must
+        // not be dropped as if it were stale.
+        if (context.factOlder === true || context.reason === "fact_is_older_than_context") {
+          dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: "context_outdated", contextReason: context.reason ?? null });
+          continue;
+        }
+        contextOutdated = {
+          factId: fact.id, state: context.state, reason: context.reason ?? null,
+          unitSeq: context.unitSeq ?? null, unitVersion: context.unitVersion ?? null,
+          factVersion: context.factVersion ?? null
+        };
       }
       const assessment = assessKnowledgeValidity({ fact, need, config, now, runtimeFacts });
       if (assessment.status === "invalid") {
@@ -205,9 +221,14 @@ export function revalidateGroups({ groups = [], needsById = new Map(), config, n
         annotated += 1;
         validity[validity.length - 1].marker = "上下文存在同一属性的不同取值，需核对后再采用";
       }
+      if (contextOutdated) {
+        outdated.push(contextOutdated);
+        annotated += 1;
+        validity[validity.length - 1].marker = "上下文为较旧版本，当前事实为较新版本，需核对后再采用";
+      }
     }
     if (!facts.length) continue;
-    kept.push({ ...group, facts, factsValidity: validity, contextConflicts: conflicts });
+    kept.push({ ...group, facts, factsValidity: validity, contextConflicts: conflicts, contextOutdated: outdated });
   }
   return { groups: kept, dropped, annotated, changed: dropped.length > 0 || annotated > 0 };
 }

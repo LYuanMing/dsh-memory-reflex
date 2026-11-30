@@ -82,7 +82,9 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     const knownFacts = merged.facts.filter((f) => !freshFacts.includes(f));
     for (const f of knownDependencies) if (!knownFacts.includes(f)) knownFacts.push(f);
     if (!freshFacts.length) {
-      rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "fully_known_context", contextStates: [...verdicts.values()].map((v) => v.state) });
+      const states = [...verdicts.values()].map((v) => v.state);
+      const reason = states.length && states.every((s) => s === "outdated") ? "outdated_context" : "fully_known_context";
+      rejected.push({ seedIds: seedSet.map((f) => f.id), reason, contextStates: states });
       continue;
     }
     const knowledgeGain = 1 - freshFacts.reduce((p, f) => p * (1 - Math.max(0, Math.min(1, Number(verdicts.get(f.id).increment ?? 1)))), 1);

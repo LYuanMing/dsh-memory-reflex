@@ -856,3 +856,13 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 当前默认 `context.awareness.conflictPolicy="annotate"`：`knowledge_revalidated {dropped:0,annotated:1}`，决策 inject，seq 28，213 tokens，ledger `txn-4096307c…`；注入块带“当前上下文含同一属性的不同取值…请核对来源与时间后再采用”。
 - 这是真实 DSH session surface（官方上下文 + Reflex 注入），但冲突由双 stub 强制、单案例、mock LLM；不证明冲突处理准确率，也不判断 2 与 4 谁更新。生产 Active/Tier2 未启用。
 - 证据：`docs/evidence/CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json`（2,324 B，`dbdadcff…`）；D-111；`docs/CONTEXT_AWARENESS_EVALUATION.md` §4.2。
+
+
+## 2.28 真实上下文旧版本：更正与抑制两方向（2026-11-30）
+
+- 隔离 active、mock LLM、官方 0.5.42 与 Reflex 同会话；两个 stub 端口分别提供同一 topic 的 v1.0/v2.0 值，制造两个方向。
+- 上下文较旧、事实较新：`session-cd449485…`，官方 seq 13 为 v1.0 的 2，Reflex 候选 v2.0 的 4；分类 `outdated/context_has_older_value`；`knowledge_revalidated {annotated:1}`，inject seq 28、209 tokens、ledger `txn-04a2738e…`；注入块含“当前上下文含较旧版本/旧值（Fd8f915678e:1.0:2.0）”。
+- 上下文较新、事实较旧：`session-8a4cddd9…`，官方 seq 13 为 v2.0 的 4，Reflex 候选 v1.0 的 2；分类 `outdated/fact_is_older_than_context`；decision abstain，reason `outdated_context`，无注入、无 ledger。
+- 修复点：旧实现把所有 `outdated` 都丢弃，会把“上下文旧、事实新”的更正也丢掉；现在只抑制事实本身较旧的方向，并在日志中区分 `outdated_context` 与 `fully_known_context`。
+- 这是受控 stub 两方向验证，不是生产 lifecycle/supersedes；不证明版本语义准确率。生产 Active/Tier2 未启用。
+- 证据：`docs/evidence/CONTEXT-OUTDATED-REAL-ACTIVE-20261130.json`（2,923 B，`4dd9501e…`）；D-112；`docs/CONTEXT_AWARENESS_EVALUATION.md` §4.3。

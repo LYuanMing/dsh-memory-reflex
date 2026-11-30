@@ -135,3 +135,16 @@ test("packing honours rank when two groups have different knowledge gain", async
   });
   assert.deepEqual(out.chosen.map((g) => g.need.id), ["n2", "n1"]);
 });
+
+test("a group whose facts are all outdated is rejected as outdated_context", () => {
+  const out = generateGroupCandidates({
+    need, covered, graph: graph(),
+    runtimeFacts: {
+      platform: process.platform, scopeUri: cfg.scope.scopeUri,
+      contextKnowledge: { classify: () => ({ state: "outdated", increment: 0, factOlder: true }) }
+    },
+    config: cfg, claimed: new Set(), gapCoverage: 0.9
+  });
+  assert.equal(out.groups.length, 0);
+  assert.ok(out.rejected.some((r) => r.reason === "outdated_context"), JSON.stringify(out.rejected));
+});

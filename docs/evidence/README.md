@@ -855,3 +855,14 @@
 - 证据：`docs/evidence/CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json`（2,324 B，SHA256 `dbdadcff359ca1e3af93e6bf6608f37f76a00bae60317b8b8b571745ac4bb1cb`）；D-111；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.2。
 - 测试：标准 416 tests / 398 pass / 18 skipped（`docs/evidence/tests-full-20261130bw.txt`，30,864 B，SHA256 `859add57a65217f5505a1662afaa22168313f4440118bff390979993ae9884e1`）；full live 416/416（`docs/evidence/tests-full-20261130bx.txt`，30,777 B，SHA256 `927b0e9e7786c3dc75d70540c406d5f76e213a4435162de4bc5006d741853343`）。
 - 限制：双 stub 强制冲突、mock LLM、单案例；不是生产 1934/1939 的真实并发；不证明冲突处理准确率，也不判断 2 与 4 谁更新。
+
+
+## 79. 真实上下文旧版本：更正与抑制（2026-11-30）
+
+- 隔离 active、mock LLM、官方 0.5.42 + Reflex；两个 stub 端口提供同一 topic 的 v1.0/v2.0 值。
+- 更正方向 `session-cd449485-a442-4f31-a814-aa295cc44ede`：官方上下文 seq 13 为 `max_concurrent：2（v1.0）`，Reflex 候选 `max_concurrent：4（v2.0）`；分类 `outdated/context_has_older_value`（unitVersion 1.0、factVersion 2.0、factOlder false）；`knowledge_revalidated {annotated:1}`，inject seq 28、209 tokens、ledger `txn-04a2738e…`；块内含“当前上下文含较旧版本/旧值（Fd8f915678e:1.0:2.0）”。
+- 抑制方向 `session-8a4cddd9-554b-496e-bbaf-86a691b1ee21`：官方上下文 seq 13 为 v2.0 的 4，Reflex 候选 v1.0 的 2；分类 `outdated/fact_is_older_than_context`；decision abstain，reason `outdated_context`，无注入、无 ledger。
+- 修复：只抑制事实本身较旧的方向；上下文较旧时保留较新事实并标注；`groups.mjs` 对全 outdated 组记 `outdated_context` 而非 `fully_known_context`。
+- 证据：`docs/evidence/CONTEXT-OUTDATED-REAL-ACTIVE-20261130.json`（2,923 B，SHA256 `4dd9501ed9af069c0c2e1024d5f8248590bc2268d29cf3338774da0f7ad087fb`）；D-112；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.3。
+- 测试：标准 419 tests / 401 pass / 18 skipped（`docs/evidence/tests-full-20261130by.txt`，31,115 B，SHA256 `b3f6205a3fa1e676ca094ad7232d507edac1be8d209d3eadd6fd9ff8f9d6510d`）；full live 419/419（`docs/evidence/tests-full-20261130bz.txt`，31,024 B，SHA256 `f7ac737e00c808fe927da838c3c4b3f0a1c8f5dabed9a3442715990f99b3a60d`）。
+- 限制：双 stub、mock LLM、单 prompt 两方向；版本号是 statement 文本，不是真实 KSC lifecycle/supersedes；不证明版本语义准确率。

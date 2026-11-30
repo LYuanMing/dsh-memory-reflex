@@ -75,3 +75,23 @@ The first build dropped the group and abstained, which left the old value in con
 ```
 
 This is a real DSH session surface (official context + Reflex injection) but a controlled stub conflict, not a production conflict. It demonstrates the conflict state, the annotate policy and the injection path; it does not establish conflict-handling accuracy. No version or time evidence was available, so the build does not claim that 2 supersedes 4.
+
+
+## 4.3 Real active outdated context (2026-11-30)
+
+Two isolated active sessions used the same topic with a versioned value and two stub endpoints, so the official plugin context and the Reflex candidate could differ in version.
+
+| Direction | Official context (seq 13) | Reflex candidate | Classifier | Decision |
+|---|---|---|---|---|
+| Context older, fact newer | `max_concurrent：2（v1.0）` | `max_concurrent：4（v2.0）` | `outdated / context_has_older_value` | inject seq 28, 209 tokens, ledger `txn-04a2738e…` |
+| Context newer, fact older | `max_concurrent：4（v2.0）` | `max_concurrent：2（v1.0）` | `outdated / fact_is_older_than_context` | abstain `outdated_context`, no ledger |
+
+The correction direction previously would have been dropped because `revalidateGroups` treated every `outdated` state as stale. It now keeps the newer fact and writes `contextOutdated`; the block carries:
+
+```text
+注：当前上下文含较旧版本/旧值（Fd8f915678e:1.0:2.0）；以下事实为较新版本，请核对来源与时间。
+```
+
+The suppression direction still abstains, but the audit reason is now `outdated_context` rather than `fully_known_context`.
+
+**Limit**: two controlled stub sessions, mock LLM, one prompt. Versions are text in the statement, not real KSC lifecycle records; this demonstrates direction handling, not version-semantics accuracy.

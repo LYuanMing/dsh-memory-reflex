@@ -1679,3 +1679,28 @@
 **证据**：`docs/evidence/CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json`（2,324 B）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.2。
 
 **限制**：双 stub 强制冲突、mock LLM、单案例；官方插件与 Reflex 使用不同 stub 端口，不是生产 1934/1939 的真实并发；不证明冲突处理准确率。
+
+
+## D-112 真实上下文旧版本：保留较新事实并标注，较旧事实按 outdated 弃权
+
+**依据**：m24791 的八态要求；v3.1 §10.6 “冲突不自动否决”；D-111。
+
+**问题**：`revalidateGroups` 原先把所有 `outdated` 状态都当作陈旧事实丢弃。分类器实际上有两个方向：上下文比事实旧（`context_has_older_value` / `context_has_older_version`）时，事实是更正；事实比上下文旧（`fact_is_older_than_context`）时，事实才应抑制。旧实现把更正也丢掉。
+
+**修改**：
+
+1. `core/select/validity.mjs`：`outdated` 仅在 `factOlder === true` 或 `reason === "fact_is_older_than_context"` 时丢弃（reason `context_outdated`）；上下文较旧时保留事实，写 `contextOutdated` 与 marker“上下文为较旧版本…”。
+2. `core/inject/format.mjs`：注入块输出“当前上下文含较旧版本/旧值（factId:unitVersion:factVersion）…”。
+3. `core/context/awareness.mjs`：classify 返回 `unitVersion/factVersion/factOlder`，避免日志只有 factId。
+4. `core/select/groups.mjs`：全部事实为 outdated 时拒绝原因从 `fully_known_context` 改为 `outdated_context`，避免把“旧值”记成“已完全已知”。
+
+**真机验证**（隔离 active、mock LLM、双 stub 端口）：
+
+- 更正方向 `session-cd449485-a442-4f31-a814-aa295cc44ede`：官方上下文 seq 13 为 v1.0 的 2；Reflex 候选 v2.0 的 4；`knowledge_revalidated {annotated:1}`，inject seq 28、209 tokens、ledger `txn-04a2738e…`；块内含版本 1.0→2.0 的较旧上下文提示。
+- 抑制方向 `session-8a4cddd9-554b-496e-bbaf-86a691b1ee21`：官方上下文 seq 13 为 v2.0 的 4；Reflex 候选 v1.0 的 2；decision abstain，reason `outdated_context`，无注入、无 ledger。
+
+**决定**：旧版本不是单一布尔；按“事实相对上下文更新还是更旧”决定标注或抑制，不用丢弃处理所有 outdated。
+
+**证据**：`docs/evidence/CONTEXT-OUTDATED-REAL-ACTIVE-20261130.json`（2,923 B）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.3。
+
+**限制**：双 stub、mock LLM、单 prompt 两方向；版本号写在 statement 文本里，不是真实 KSC lifecycle/supersedes；不证明版本语义准确率。

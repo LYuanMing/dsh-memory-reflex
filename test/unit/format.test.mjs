@@ -59,3 +59,18 @@ test("a context conflict is annotated, not silently dropped", () => {
   assert.match(out.text, /当前上下文含同一属性的不同取值/);
   assert.match(out.text, /F001:4:max_concurrent/);
 });
+
+test("an older context version is called out when injecting the newer fact", () => {
+  const config = makeConfig();
+  const out = formatInjection({
+    groups: [{
+      need: makeNeed(), facts: [makeFact()], contradictions: [],
+      contextOutdated: [{ factId: "F002", unitVersion: "1.0", factVersion: "2.0", reason: "context_has_older_value" }]
+    }],
+    config,
+    messageId: "reflex-o"
+  });
+  assert.equal(out.ok, true);
+  assert.match(out.text, /当前上下文含较旧版本/);
+  assert.match(out.text, /F002:1\.0:2\.0/);
+});

@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "ee079d88b10f2d695da4168282c321909d04fd5370535444064c8fa98e4da6e0",
-      "bytes": 191464
+      "sha256": "38550b0e510b219f6b0760752ba9ce5de99bf883fa1dd7adf5b87780733dc47a",
+      "bytes": 193729
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "745ea81424f2eac37507ea27a5c932d59134c0b2aa1cd8da60ca7cf8f880b618",
-      "bytes": 93077
+      "sha256": "f046165a8d9d3f717415dffb293064fc43304dd381ab7a4aa2d57dff06b3df67",
+      "bytes": 94410
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -203,14 +203,14 @@
       "bytes": 2030
     },
     "testsFullStandard": {
-      "path": "docs/evidence/tests-full-20261130bw.txt",
-      "sha256": "859add57a65217f5505a1662afaa22168313f4440118bff390979993ae9884e1",
-      "bytes": 30864
+      "path": "docs/evidence/tests-full-20261130by.txt",
+      "sha256": "b3f6205a3fa1e676ca094ad7232d507edac1be8d209d3eadd6fd9ff8f9d6510d",
+      "bytes": 31115
     },
     "testsFullLive": {
-      "path": "docs/evidence/tests-full-20261130bx.txt",
-      "sha256": "927b0e9e7786c3dc75d70540c406d5f76e213a4435162de4bc5006d741853343",
-      "bytes": 30777
+      "path": "docs/evidence/tests-full-20261130bz.txt",
+      "sha256": "f7ac737e00c808fe927da838c3c4b3f0a1c8f5dabed9a3442715990f99b3a60d",
+      "bytes": 31024
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "7a02bb424e509fca045ca86087252ec15b8d4a4d95a6b1e0dc3e5d21bf1810bb",
-      "bytes": 116887
+      "sha256": "ae7f38f720fb5595286b015fb1e3a016dcddabcf278438bb943aa8f9eb4a2e5b",
+      "bytes": 118682
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -354,8 +354,8 @@
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
-      "sha256": "a338b7c6d1b3f96672b9d2b63f29e298ddc7e283562d99241e00158dbf9075b4",
-      "bytes": 6781
+      "sha256": "f22e146d15ade73a4811252c8765afb8350ebc651f9a3784b06fe87321318a76",
+      "bytes": 8160
     },
     "realRuntimeRecallEvaluation": {
       "path": "docs/REAL_RUNTIME_RECALL_EVALUATION.md",
@@ -3582,6 +3582,42 @@
           "not a production concurrency observation",
           "does not establish conflict-handling accuracy"
         ]
+      },
+      "contextOutdatedRealActive": {
+        "status": "real-active-outdated-both-directions",
+        "mode": "active-isolated",
+        "mockLlm": true,
+        "production": false,
+        "decision": "D-112",
+        "evidence": "docs/evidence/CONTEXT-OUTDATED-REAL-ACTIVE-20261130.json",
+        "evidenceBytes": 2923,
+        "evidenceSha256": "4dd9501ed9af069c0c2e1024d5f8248590bc2268d29cf3338774da0f7ad087fb",
+        "correction": {
+          "session": "session-cd449485-a442-4f31-a814-aa295cc44ede",
+          "officialContext": "v1.0 max_concurrent 2",
+          "candidate": "v2.0 max_concurrent 4",
+          "classifier": "outdated/context_has_older_value",
+          "decision": "inject",
+          "seq": 28,
+          "tokens": 209,
+          "txnId": "txn-04a2738e-c1cc-40f7-8d62-303959ce3bd6"
+        },
+        "suppression": {
+          "session": "session-8a4cddd9-554b-496e-bbaf-86a691b1ee21",
+          "officialContext": "v2.0 max_concurrent 4",
+          "candidate": "v1.0 max_concurrent 2",
+          "classifier": "outdated/fact_is_older_than_context",
+          "decision": "abstain",
+          "reason": "outdated_context",
+          "ledgerEntries": 0
+        },
+        "limitations": [
+          "two stub endpoints",
+          "mock LLM",
+          "single prompt",
+          "versions are statement text, not KSC lifecycle",
+          "does not establish version-semantics accuracy"
+        ]
       }
     },
     "capabilities": [
@@ -3694,7 +3730,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-30T15:38:09.395Z"
+    "updatedAt": "2026-11-30T15:55:32.336Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -3726,6 +3762,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T15:38:09.395Z",
+  "updatedAt": "2026-11-30T15:55:32.336Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

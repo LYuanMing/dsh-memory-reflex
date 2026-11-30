@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "context-outdated-real-active",
+  "generatedAt": "2026-11-30T15:53:52.919Z",
+  "mode": "active-isolated",
+  "mockLlm": true,
+  "production": false,
+  "decision": "D-112",
+  "direction": "fact newer than visible context",
+  "session": "session-cd449485-a442-4f31-a814-aa295cc44ede",
+  "prompt": "max_concurrent 默认值是多少？",
+  "officialContext": {
+    "sourceKind": "plugin:openviking-memory",
+    "seq": 13,
+    "statement": "OpenViking 的 max_concurrent：2（v1.0 默认值）",
+    "endpoint": "http://127.0.0.1:18090"
+  },
+  "reflexCandidate": {
+    "id": "Fd8f915678e",
+    "nativeId": "F002",
+    "statement": "OpenViking 的 max_concurrent：4（v2.0 默认值）",
+    "endpoint": "http://127.0.0.1:18091"
+  },
+  "classifier": {
+    "state": "outdated",
+    "reason": "context_has_older_value",
+    "unitSeq": 13,
+    "unitVersion": "1.0",
+    "factVersion": "2.0",
+    "factOlder": false,
+    "similarity": 0.8620689655172413
+  },
+  "policy": {
+    "outdatedDirection": "context_older_than_fact",
+    "action": "keep-and-annotate"
+  },
+  "injection": {
+    "decision": "inject",
+    "seq": 28,
+    "tokens": 209,
+    "messageId": "reflex-7a9dfff5-7de6-44d9-a18b-9274e3b86679",
+    "txnId": "txn-04a2738e-c1cc-40f7-8d62-303959ce3bd6",
+    "ledger": "injection-ledger.jsonl"
+  },
+  "block": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-787d4636-d87c-42ae-8c31-754489327621\" kind=\"knowledge\" gap=\"parameter\">\n- [F002｜结论] OpenViking 的 max_concurrent：4（v2.0 默认值）。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/openviking/stub-outdated-topic.md\n  注：当前上下文含较旧版本/旧值（Fd8f915678e:1.0:2.0）；以下事实为较新版本，请核对来源与时间。\n</need>\n</memory-reflex>",
+  "oppositeDirection": {
+    "session": "session-8a4cddd9-554b-496e-bbaf-86a691b1ee21",
+    "officialContext": {
+      "seq": 13,
+      "statement": "OpenViking 的 max_concurrent：4（v2.0 默认值）"
+    },
+    "reflexCandidate": {
+      "id": "F2140bd0c86",
+      "statement": "OpenViking 的 max_concurrent：2（v1.0 默认值）"
+    },
+    "classifier": {
+      "state": "outdated",
+      "reason": "fact_is_older_than_context",
+      "factOlder": true
+    },
+    "decision": "abstain",
+    "reason": "outdated_context",
+    "ledgerEntries": 0
+  },
+  "limitations": [
+    "Stub OpenViking endpoints, not production 1934/1939",
+    "Mock LLM and synthetic topic",
+    "Two controlled sessions, one prompt",
+    "Versions are embedded in the statement text; no real lifecycle/supersedes record",
+    "Does not establish version-semantics accuracy",
+    "Production Active/Tier2 remain disabled"
+  ]
+}

@@ -208,3 +208,24 @@ test("a conflicted context fact is kept and annotated by default", () => {
   assert.equal(dropped.groups.length, 0);
   assert.equal(dropped.dropped[0].reason, "context_conflicted");
 });
+
+test("a newer fact corrects older visible context instead of being dropped", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "max_concurrent 默认值是多少？" });
+  const newer = kscFact({ id: "F-newer", statement: "max_concurrent：4（v2.0）" });
+  const older = kscFact({ id: "F-older", statement: "max_concurrent：2（v1.0）" });
+  const contextNewer = {
+    contextKnowledge: {
+      classify: (fact) => fact.id === "F-older"
+        ? { state: "outdated", reason: "fact_is_older_than_context", factOlder: true, unitSeq: 13 }
+        : { state: "outdated", reason: "context_has_older_value", unitSeq: 13, unitVersion: "1.0", factVersion: "2.0" }
+    }
+  };
+  const kept = revalidateGroups({ groups: [{ need, facts: [newer] }], needsById: new Map([[need.id, need]]), config, runtimeFacts: contextNewer });
+  assert.equal(kept.groups.length, 1);
+  assert.equal(kept.groups[0].contextOutdated[0].reason, "context_has_older_value");
+  assert.match(kept.groups[0].factsValidity[0].marker, /较旧版本/);
+  const dropped = revalidateGroups({ groups: [{ need, facts: [older] }], needsById: new Map([[need.id, need]]), config, runtimeFacts: contextNewer });
+  assert.equal(dropped.groups.length, 0);
+  assert.equal(dropped.dropped[0].reason, "context_outdated");
+});
