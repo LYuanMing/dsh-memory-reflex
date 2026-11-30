@@ -924,7 +924,7 @@
 ### 83.3 修复后复跑：T2 当前值、T3 不再错误归属（2026-12-01）
 
 - 代码：`core/need/detector.mjs`（焦点优先属性名；排除“只回答/只调用/不要重复”格式指令）、`core/facts/parser.mjs`（数值改值推断 parameter）、`core/retrieval/fact-index.mjs`（加载重算 answersGap）、`core/select/necessity.mjs`（实体门接受 structure.focus）、`core/facts/semantics.mjs`（`dsh-*.md` 无显式 owner 归 DSH）。
-- T2 会话 `session-d6314556-d522-40f6-b17e-e962c35113ee`：注入 F059 `F66425e094a`（35 framed tokens），输出 300（当前值）；修复前注入旧 F012 并输出 900。
-- T3 会话 `session-78fb048c-4ed1-4883-8cb6-31908d38cd76`：知识 need 弃权 `gap_not_covered`，不再注入 DSH 事实 F008；模型输出 10。问题本身无效，仍是 ambiguous，不是正确答案。
+- 全 6 任务修复后复跑（每任务 1 次）：T1 6000 注入 F007（success）、T2 300 注入 F059（success）、T3 弃权不注入 DSH 事实（ambiguous，问题无效）、T4 30 注入 F054（ambiguous，同一事实含 5.0/30.0）、T5 0.0 注入 F052（success）、T6 8080 弃权（failure，端口属性语义缺口）。
+- 会话：T1 `session-71ec4d35-…`、T2 `session-d6314556-…`、T3 `session-78fb048c-…`、T4 `session-0ca3a0ca-…`、T5 `session-6b6cc0b9-…`、T6 `session-bcebc039-…`。
 - 汇总：A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3、T4）、failure 1/6（T6）。每任务只复跑 1 次，是机制验证不是统计结论。
-- 证据：`TASK-SUCCESS-FIX-20261201.json`（3,982 B，SHA256 `2EB70AFEB6CF1230AEF90FA22464C1A231B758DF99B849ABA07610C716F46512`）；报告 §9.1；evaluation-report §2.32.2；D-119。
+- 证据：`TASK-SUCCESS-FIX-20261201.json`（5,638 B，SHA256 `E113073D183B7C4226336EBCF99CD03956C0510698BC78A8B97DACEA494ECCF6`）；报告 §9.1；evaluation-report §2.32.2；D-119。

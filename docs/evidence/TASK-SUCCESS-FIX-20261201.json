@@ -126,5 +126,63 @@
     "T2/T3 post-fix runs are single samples with a local qwen3.5:4b-32k model and a mock-style working_directory call.",
     "T3 is still an invalid question; abstaining is safer than injecting a DSH-owned fact, but it is not a correct OpenViking answer.",
     "The live OpenViking corpus and retrieval order drift between runs; 100-task real-retrieval numbers are not directly comparable across dates."
+  ],
+  "postFixRuns": [
+    {
+      "id": "T1",
+      "question": "Phase 4.2 查询用的 max_tokens 是多少？",
+      "sessionId": "session-71ec4d35-686b-47b6-96a9-aea96981cd07",
+      "injectedFacts": [
+        "Ff9484cc511"
+      ],
+      "answer": 6000,
+      "status": "success"
+    },
+    {
+      "id": "T2",
+      "question": "配置回读 timeout 的值是多少？",
+      "sessionId": "session-d6314556-d522-40f6-b17e-e962c35113ee",
+      "injectedFacts": [
+        "F66425e094a"
+      ],
+      "answer": 300,
+      "status": "success"
+    },
+    {
+      "id": "T3",
+      "question": "OpenViking 的 commitTokenThreshold 是多少？",
+      "sessionId": "session-78fb048c-4ed1-4883-8cb6-31908d38cd76",
+      "injectedFacts": [],
+      "answer": 10,
+      "status": "ambiguous_invalid_question"
+    },
+    {
+      "id": "T4",
+      "question": "OpenViking 的 retrieval.recall_intent_timeout_s 默认是多少秒？",
+      "sessionId": "session-0ca3a0ca-0e31-43ae-bec6-1dc0194ac215",
+      "injectedFacts": [
+        "F5591b569e0"
+      ],
+      "answer": 30,
+      "status": "ambiguous"
+    },
+    {
+      "id": "T5",
+      "question": "OpenViking 的 pathlock_acquire_* 的 timeout_secs 默认值是多少？",
+      "sessionId": "session-6b6cc0b9-22e4-4fb8-b0d9-47f4a9de5689",
+      "injectedFacts": [
+        "F229d0ca2b0"
+      ],
+      "answer": 0,
+      "status": "success"
+    },
+    {
+      "id": "T6",
+      "question": "OpenViking 的健康检查端口是多少？",
+      "sessionId": "session-bcebc039-3f4d-476c-ac88-ca60f3ecb440",
+      "injectedFacts": [],
+      "answer": 8080,
+      "status": "failure_grounding_miss"
+    }
   ]
 }

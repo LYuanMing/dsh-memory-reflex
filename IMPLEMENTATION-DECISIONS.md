@@ -1839,8 +1839,8 @@
 - `core/select/necessity.mjs`：`entityMatch` 同时接受 `primaryEntity(need)`（即 structure.focus）。
 - `core/facts/semantics.mjs`：句子无显式 owner 时，`dsh-*` / `openviking-*` / `ollama-*` 来源文件提供 owner 线索；`dsh-plugin-config.md` 的 F008 归 dsh，OpenViking 问题会触发 owner mismatch。
 
-**结果**：T2 会话 `session-d6314556-d522-40f6-b17e-e962c35113ee` 注入 F059 `F66425e094a`（35 framed tokens），输出 300；T3 会话 `session-78fb048c-4ed1-4883-8cb6-31908d38cd76` 知识 need 弃权 `gap_not_covered`，不再注入 DSH 事实 F008。修复后 A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3、T4）、failure 1/6（T6）。
+**结果**：全 6 任务修复后复跑（每任务 1 次）：T1 6000（注入 F007，success）、T2 300（注入 F059 `F66425e094a`，success）、T3 弃权 `gap_not_covered` 不注入 DSH 事实（ambiguous，问题无效）、T4 30（注入 F054 `F5591b569e0`，ambiguous）、T5 0.0（注入 F052 `F229d0ca2b0`，success）、T6 8080 弃权（failure，端口属性语义缺口）。修复后 A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3、T4）、failure 1/6（T6）。
 
-**证据**：`docs/evidence/TASK-SUCCESS-FIX-20261201.json`（3,982 B，SHA256 `2EB70AFEB6CF1230AEF90FA22464C1A231B758DF99B849ABA07610C716F46512`）；T2/T3 审计日志 `D:/OpenVikingData/_work/reflex-ollama-t2fix4/decisions.jsonl`、`.../t3fix/decisions.jsonl`；测试 441/441 live。
+**证据**：`docs/evidence/TASK-SUCCESS-FIX-20261201.json`（5,638 B，SHA256 `E113073D183B7C4226336EBCF99CD03956C0510698BC78A8B97DACEA494ECCF6`）；审计日志 `D:/OpenVikingData/_work/reflex-ollama-{t1,t2fix4,t3fix,t4,t5,t6}-postfix/decisions.jsonl`；测试 441/441 live。
 
 **限制**：每任务只复跑 1 次；T3 弃权只是不再错误归属，问题本身无效，不能算正确答案；T4 同事实含 5.0/30.0、T6 端口属性语义仍未解决；来源 owner 只是启发式，不能替代 Memory Ops 的统一事实 owner。

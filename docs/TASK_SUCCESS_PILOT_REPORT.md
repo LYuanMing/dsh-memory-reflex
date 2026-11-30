@@ -141,9 +141,13 @@ T1/T2 的轨迹相同；B 的 `fact_index_query` 分别在 148–231 ms 内返�
 
 | 任务 | 修复前 | 修复后 | 判定 |
 |---|---|---|---|
+| T1 Phase 4.2 max_tokens | B 6000 | B 6000，注入 F007 `Ff9484cc511` | success |
 | T2 配置回读 timeout | 注入旧事实 F012，输出 900 | 注入 F059 `F66425e094a`（35 tokens），输出 300 | success（当前值） |
 | T3 OpenViking commitTokenThreshold | 注入 DSH 事实 F008，输出 8000 | 知识 need 弃权 `gap_not_covered`，不注入 DSH 事实；模型输出 10 | 不再错误归属；但问题本身无效，仍是 ambiguous，不是正确答案 |
+| T4 retrieval.recall_intent_timeout_s | 注入 F054，输出 30 | 注入 F054 `F5591b569e0`，输出 30 | ambiguous（同一事实含默认 5.0 与后来 30.0） |
+| T5 pathlock timeout_secs | B 0.0 | B 0.0，注入 F052 `F229d0ca2b0` | success |
+| T6 健康检查端口 | 弃权，输出 80 | 弃权，输出 8080 | failure（端口属性无字面覆盖，且 1933/1934 有争议） |
 
-修复后明确成功：T1、T2、T5，合计 3/6；ambiguous 2/6（T3、T4）；failure 1/6（T6）。A 仍为 0/6。证据 `docs/evidence/TASK-SUCCESS-FIX-20261201.json`；T2 会话 `session-d6314556-d522-40f6-b17e-e962c35113ee`，T3 会话 `session-78fb048c-4ed1-4883-8cb6-31908d38cd76`。
+修复后明确成功：T1、T2、T5，合计 3/6；ambiguous 2/6（T3、T4）；failure 1/6（T6）。A 仍为 0/6。证据 `docs/evidence/TASK-SUCCESS-FIX-20261201.json`；会话：T1 `session-71ec4d35-…`、T2 `session-d6314556-…`、T3 `session-78fb048c-…`、T4 `session-0ca3a0ca-…`、T5 `session-6b6cc0b9-…`、T6 `session-bcebc039-…`。
 
 **限制**：修复后每任务只复跑 1 次，是机制验证不是统计结论；T3 的“弃权”比“注入 DSH 事实”安全，但不能当作 OpenViking 的正确答案；T4 的同一事实同时含默认 5.0 与后来 30.0、T6 的端口属性语义仍未解决。
