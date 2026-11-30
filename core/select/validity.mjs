@@ -1,4 +1,5 @@
 import { kscFromFact } from "../ksc/contract.mjs";
+import { checkApplicability } from "./applicability.mjs";
 
 const HISTORICAL_QUERY = /历史|以前|曾经|过去|旧版本|当时的|最初|原来|旧值|沿革|演变|曾经是|以前是/;
 const CURRENT_LIFECYCLES = new Set(["current", "active", "validated"]);
@@ -70,6 +71,10 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
   const expectedRelation = runtimeFacts?.relationRevision ?? null;
   if (expectedRelation && ksc.relationRevision && String(expectedRelation) !== String(ksc.relationRevision)) {
     return { status: "invalid", reason: "relation_revision_mismatch", marker: null };
+  }
+  const expectedRiskRevision = runtimeFacts?.riskRevision ?? null;
+  if (expectedRiskRevision && ksc.riskRevision && String(expectedRiskRevision) !== String(ksc.riskRevision)) {
+    return { status: "invalid", reason: "risk_revision_mismatch", marker: null, expectedRiskRevision, factRiskRevision: ksc.riskRevision };
   }
 
   const validUntil = parseTime(ksc.lifecycle?.validUntil);
@@ -157,6 +162,21 @@ export function revalidateGroups({ groups = [], needsById = new Map(), config, n
     const facts = [];
     const validity = [];
     for (const fact of group.facts ?? []) {
+      const allowedScopes = Array.isArray(runtimeFacts?.allowedScopes) ? runtimeFacts.allowedScopes : null;
+      if (allowedScopes && fact.scopeUri && !allowedScopes.includes(fact.scopeUri)) {
+        dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: "scope_revoked" });
+        continue;
+      }
+      const applicability = checkApplicability({ facts: [fact], runtimeFacts: runtimeFacts ?? {}, config });
+      if (!applicability.ok) {
+        dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: applicability.risk?.[0]?.reason ?? "condition_not_applicable" });
+        continue;
+      }
+      const context = runtimeFacts?.contextKnowledge?.classify?.(fact, { need }) ?? null;
+      if (context && ["fully_known", "conflicted", "outdated"].includes(context.state)) {
+        dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: "context_" + context.state, contextReason: context.reason ?? null });
+        continue;
+      }
       const assessment = assessKnowledgeValidity({ fact, need, config, now, runtimeFacts });
       if (assessment.status === "invalid") {
         dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: assessment.reason });

@@ -73,3 +73,17 @@ seedCap=1 的路径问题已修复：选择器现在实际比较有限可行组�
 - 选择器内 `validityGate` 在 `necessityGate` 之前；组装配前仍有 `revalidateGroups`，避免并发 generation 变化把旧事实带进事务。
 - 本报告此前的 MG1–MG7 结构结果仍然成立，但均未包含真实 lifecycle/supersession；不得把“结构正确”写成“失效知识已被生产验证”。
 - 相关证据与限制见 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。
+
+## 9. KSC v2 real-DSH case (2026-11-30)
+
+In session `session-302255ea-aa96-4eeb-83ed-adb08645abde` (headless, shadow, mock LLM), the v2 Fact API supplied an assertion from `context-notes.md` that was absent from the Topic Top-1 (`maxTopics=1`, Topic Top-1 `dsh-runtime-and-mcp.md`). The selector chose exactly one group: `asrt-3be237853d0e0d3e1808` (local `F061`), 173 framed tokens, step 2. The fact was marked `validityConditional` with reason `evidence_not_current`; the injection block therefore said "条件化参考，使用前需核验" rather than presenting it as a current value. Step 3 had `known=1`, `needs=[]`, and no second injection.
+
+This is a real-path gain case in the narrow sense: a candidate outside Topic Top-1 entered the selector through the v2 path and was chosen as a single atomic group. It is **not** a multi-group competition, not a tight-budget case, and not evidence of task benefit. The LLM was a mock; the session was shadow, so no injection was persisted.
+
+## 10. Limits added by the v2 run
+
+- The v2 corpus is `partial` and the assertion search is lexical; a single successful `max_concurrent` query does not establish general recall.
+- No real multi-need, tight-budget case was produced with v2. MG1–MG7 remain synthetic.
+- The selected v2 fact was conditional, not current; the gain is for a conditional reference, not a verified current value.
+- The observed 173 tokens include the injection frame; the fact statement itself is shorter. Do not compare this number directly with the fact-only token counts in the synthetic scenarios.
+- Production `groupGeneration`, `knowledgeWeight`, and Active remain off/unchanged.

@@ -137,6 +137,7 @@ export function factSemantics(fact) {
   const conflict = owners.length > 1;
   return {
     subject: fact?.semantics?.subject ?? fact?.subject ?? null,
+    owner: explicitOwner ? normOwner(explicitOwner) : (owners.length === 1 ? owners[0] : null),
     component: explicitOwner ? normOwner(explicitOwner) : (owners.length === 1 ? owners[0] : null),
     owners,
     ownerAmbiguous: conflict,

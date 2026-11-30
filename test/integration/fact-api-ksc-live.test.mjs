@@ -24,9 +24,9 @@ test("live Fact API exposes the Memory Ops semantics projection", { skip: !LIVE 
   assert.ok(withSemantics, "expected at least one fact with semantics.attribute");
   assert.equal(typeof withSemantics.semantics.attribute, "string");
   assert.ok(Array.isArray(withSemantics.semantics.owners));
-  assert.ok(withSemantics.semantics.known_fields);
+  assert.ok(withSemantics.semantics.knownFields || withSemantics.semantics.known_fields);
   const ksc = kscFromFact(withSemantics);
-  assert.equal(ksc.source, "fact-api-projection");
+  assert.ok(["fact-api-v2", "fact-api-projection"].includes(ksc.source));
   assert.equal(ksc.registryGeneration, client.lastHealth.generation);
   assert.equal(validateKscRecord(ksc).ok, true);
 });

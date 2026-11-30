@@ -119,6 +119,7 @@ export function normalizeKscRecord(input = {}) {
     eligibility: eligibility.boolean,
     eligibilityStatus: eligibility.status,
     riskOverlay: risk,
+    riskRevision: mapped.riskRevision == null ? null : String(mapped.riskRevision),
     supersession,
     registryGeneration: mapped.registryGeneration == null ? null : String(mapped.registryGeneration),
     relationRevision: mapped.relationRevision == null ? null : String(mapped.relationRevision),

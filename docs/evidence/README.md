@@ -825,3 +825,18 @@
 - 41 条正例中 37 条可通过 `/v2/assertions/resolve` 找到断言；差距在搜索层，不是快照缺事实。原因：KSC 词项索引只索引 claim/knowledge_key/assertion_type/topic_uri/conditions，不索引 source fact 原文。
 - 结果：`eval/results/ksc-v2-retrieval-20261130.json`（59,044 B，SHA256 `6faf9b486e7b23c9038492aaeb173eee96a282da93570e551138afb7504beb0e`）、`eval/results/ksc-v2-query-variants-20261130.json`（52,526 B，SHA256 `0b181faf1bfb7c9d9dd110da274bd46e567997c7191abad83bcd08814a73f900`）。
 - 限制：机器/assistant 标签；不是独立人审；不是 Task Success；不外推到全部 KSC 或生产。
+
+
+## 77. KSC v2 真实 HTTP 接线、pre-step 重验与真机 C 组（2026-11-30）
+
+- 用户 m24791 要求真实 v2 消费；客户端默认 `apiVersion="v2"`，v1 保留但显式降级（缺 lifecycle 记 `unknown`，写一次 `fact_api_v1_degraded`）。
+- 隔离 1943：`gen-b80ea15824c5a742e64ac8b6`、11,148 assertions / 367 topics / 2,002 keys / 521 relations / 681 risks、relation_revision 1、corpus partial、只读。8 个 v2 路由真实 HTTP 全 200（health 202ms / assertions 233ms / assertion 159ms / current 318ms / history 109ms / relations 112ms / risk 108ms / eligibility 166ms）。
+  - `docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json`：84,578 B，SHA256 `73130eff62478a6063ceb5341910c2885533cec0a083e02aa2f3744be1b47501`。
+- A 组固定契约：`test/contract/ksc-v2-fixtures.test.mjs` 5/5；B 组真实 v2：`fact-api-v2.test.mjs` 11/11、`fact-api-v2-live.test.mjs` 7/7。
+- 资格语义：`eligibilityStatus` 不再压成 Boolean；`ineligible` 硬拒、`conditional` 保留为条件化参考；risk revision 不匹配拒绝；pre-step 重验 scope/applicability/context/validity。
+- C 组真机 Shadow `session-302255ea-aa96-4eeb-83ed-adb08645abde`（`max_concurrent 的默认值是多少？`，maxTopics=1）：v2 断言 `asrt-3be237853d0e0d3e1808` 补回 Topic Top-1 之外的 `context-notes.md` 事实，173 tokens，conditional（`evidence_not_current`），step3 已知抑制、无重复注入；mock LLM、Shadow、无真实注入/账本、无 Task Success。
+  - `docs/evidence/KSC-V2-REAL-DSH-20261130.json`：9,591 B，SHA256 `a6b7e1e5f61ac5fa43483e050ebb04129095efeaf105ea482f70e4af1f24776e`。
+  - `docs/evidence/KSC-V2-REAL-DSH-decisions-20261130.jsonl`：17,268 B，SHA256 `31c9f66f4774083cb8ac2cade5c18a165a75f712b91a75c333eeff743ab78074`。
+- 报告：`docs/KSC_V2_CLIENT_INTEGRATION_REPORT.md`、`docs/PRE_STEP_REVALIDATION_REPORT.md`、`docs/CONTEXT_AWARENESS_EVALUATION.md`、`docs/REAL_RUNTIME_RECALL_EVALUATION.md`、`docs/BACKEND_CLIENT_ATTRIBUTION_MATRIX.md`；`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`、`docs/MEMORY_GAIN_EVALUATION.md`、`docs/KSC_CLIENT_ADAPTER.md`、`docs/FACT_API_INTEGRATION_REPORT.md` 已更新。
+- 测试：标准 414 tests / 396 pass / 18 skipped（`docs/evidence/tests-full-20261130bu.txt`，30,732 B，SHA256 `08f391e85ac2ff1720d2b81d3265dfd82a6c289e4bc716a34150947b2069a66a`）；full live 414/414（`docs/evidence/tests-full-20261130bv.txt`，30,654 B，SHA256 `d866ddb60f50bc2b201d188eff0aefa06ae792c6bdcf32a2633925ed81125247`）。
+- 限制：v2 词项检索对中文配置问句仍返回 0；无生产 lifecycle/successor 正向样本；1943 是隔离服务；C 组为 mock LLM + Shadow；生产 factApi/Active/Tier2 未切换。

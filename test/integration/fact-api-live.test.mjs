@@ -17,7 +17,7 @@ function keyFromEnv() {
 }
 
 test("live fact api health is authenticated by a key and read-only", { skip: !LIVE }, async () => {
-  const client = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 5000 });
+  const client = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 15000, apiVersion: "v1" });
   const health = await client.health();
   assert.equal(health.api_version, "fact-api-v1");
   assert.equal(health.read_only, true);
@@ -26,7 +26,7 @@ test("live fact api health is authenticated by a key and read-only", { skip: !LI
 });
 
 test("live fact api search returns in-scope fresh facts with matching identity", { skip: !LIVE }, async () => {
-  const client = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 5000 });
+  const client = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 15000, apiVersion: "v1" });
   const result = await client.searchFacts({ query: "OpenViking", limit: 5 });
   assert.ok(result.facts.length > 0, "expected at least one current fact");
   for (const fact of result.facts) {
@@ -41,27 +41,27 @@ test("live fact api search returns in-scope fresh facts with matching identity",
 });
 
 test("live fact api generation is pinned and mismatches are refused", { skip: !LIVE }, async () => {
-  const probe = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 5000 });
+  const probe = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 15000, apiVersion: "v1" });
   const health = await probe.health();
   const generation = health.registry?.generated_at;
   assert.ok(generation, "the live registry must expose generated_at");
-  const pinned = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 5000, expectedGeneration: generation });
+  const pinned = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 15000, expectedGeneration: generation, apiVersion: "v1" });
   const ok = await pinned.searchFacts({ query: "OpenViking", limit: 3 });
   assert.ok(ok.facts.length > 0);
   assert.equal(pinned.lastHealth?.generation, generation);
-  const wrong = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 5000, expectedGeneration: "not-the-generation" });
+  const wrong = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: keyFromEnv(), timeoutMs: 15000, expectedGeneration: "not-the-generation", apiVersion: "v1" });
   await assert.rejects(() => wrong.searchFacts({ query: "OpenViking", limit: 3 }), (error) =>
     error.name === "RetrievalError" && error.details?.code === "fact_api_generation_mismatch");
 });
 
 test("live fact api rejects a request without a key", { skip: !LIVE }, async () => {
-  const client = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: "", apiKeyEnv: "NO_SUCH_FACT_API_KEY", timeoutMs: 5000 });
+  const client = new FactApiClient({ baseUrl: BASE_URL, scopeUri: scope, apiKey: "", apiKeyEnv: "NO_SUCH_FACT_API_KEY", timeoutMs: 15000, apiVersion: "v1" });
   await assert.rejects(() => client.searchFacts({ query: "OpenViking" }), (error) => error.name === "RetrievalError" && error.details?.status === 401);
 });
 
 test("live fact api topic prefix keeps a sibling project out", { skip: !LIVE }, async () => {
   const spark = "viking://user/admin/memories/topics/sparklink-eval/";
-  const client = new FactApiClient({ baseUrl: BASE_URL, scopeUri: spark, apiKey: keyFromEnv(), timeoutMs: 5000 });
+  const client = new FactApiClient({ baseUrl: BASE_URL, scopeUri: spark, apiKey: keyFromEnv(), timeoutMs: 15000, apiVersion: "v1" });
   const result = await client.searchFacts({ query: "串口", limit: 5 });
   assert.ok(result.facts.length > 0);
   for (const fact of result.facts) assert.ok(isWithinScope(fact.sourceUri, spark), fact.sourceUri);

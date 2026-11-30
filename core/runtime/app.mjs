@@ -542,11 +542,20 @@ export class MemoryReflexApp {
   }
   async fetchFactApiCandidates({ state, need, query, signal = null, timeoutMs = null, sync = false, scopeUri = null }) {
     if (!this.factApi) return [];
+    if (this.factApi.apiVersion === "v1" && !state.factApiV1Degraded) {
+      state.factApiV1Degraded = true;
+      this.loggers.decisions.write("fact_api_v1_degraded", {
+        sessionId: state.sessionId, need: need.id,
+        missing: ["knowledgeValidity", "assertionSearch", "currentResolution", "history", "successor", "eligibility", "relations", "risk"],
+        note: "v1 keeps compatibility only; validity/lifecycle/eligibility are unknown, not current"
+      });
+    }
     const cfg = this.config.retrieval.factApi;
     const effectiveTimeout = Math.min(cfg.timeoutMs, timeoutMs ?? cfg.timeoutMs, sync ? this.config.budgets.syncBudgetMs : cfg.timeoutMs);
     try {
       const apiResult = await this.factApi.searchFacts({ query, limit: cfg.maxFacts, timeoutMs: effectiveTimeout, signal, includeHistorical: isHistoricalQuery(need.question ?? ""), ...(scopeUri ? { scopeUri } : {}) });
       this.recordFactApiRevisions(state, apiResult.facts);
+      if (this.factApi?.lastHealth?.riskRevision) state.factApiRiskRevision = String(this.factApi.lastHealth.riskRevision);
       this.loggers.decisions.write("fact_api_query", {
         sessionId: state.sessionId, need: need.id, scopeUri: scopeUri ?? this.config.scope.scopeUri, returned: apiResult.facts.length,
         refused: (apiResult.refused ?? []).slice(0, 8), total: apiResult.total, truncated: apiResult.truncated,
@@ -960,6 +969,7 @@ export class MemoryReflexApp {
     const runtimeFacts = {
       platform: process.platform,
       scopeUri: this.config.scope.scopeUri,
+      allowedScopes: [this.config.scope.scopeUri, ...(this.config.scope.projects ?? [])].filter(Boolean),
       knownFactIds: injectedFactIds,
       knownNativeIds: injectedNativeIds,
       knownFactRevisions,
@@ -969,6 +979,7 @@ export class MemoryReflexApp {
       assertionRevisions: state.assertionRevisions,
       sourceRevisions: state.sourceRevisions,
       relationRevision: state.relationRevision,
+      riskRevision: this.factApi?.lastHealth?.riskRevision ?? state.factApiRiskRevision ?? null,
       now: Date.now()
     };
     const selection = select({

@@ -1,0 +1,2293 @@
+{
+  "schemaVersion": 1,
+  "kind": "ksc-v2-client-http-trace-v1",
+  "baseUrl": "http://127.0.0.1:1943",
+  "scopeUri": "viking://user/admin/memories/topics/openviking/",
+  "apiVersion": "v2",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:1943/v2/health",
+      "path": "/v2/health",
+      "query": {},
+      "requestHeaders": {
+        "accept": "application/json",
+        "x-api-key": "<redacted>"
+      },
+      "status": 200,
+      "durationMs": 202,
+      "responseBytes": 1242,
+      "response": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+        "relation_revision": 1,
+        "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+        "corpus_completeness": "partial",
+        "generated_at": "2026-11-30T09:22:51.609770+00:00",
+        "evaluated_at": "2026-11-30T13:26:32.232941Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "ksc-v2-test",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/admin/memories/topics/"
+          ]
+        },
+        "status": "ok",
+        "service": {
+          "name": "dsh-memory-reflex-fact-api",
+          "host": "127.0.0.1",
+          "port": 1943,
+          "read_only": true
+        },
+        "registry": {
+          "ok": true,
+          "generation": "gen-b80ea15824c5a742e64ac8b6",
+          "parent_generation": "",
+          "stale": false,
+          "problems": [],
+          "path": "D:\\OpenVikingData\\_work\\ksc-impl\\snapshot-20261130T1725Z",
+          "read_only": true,
+          "schema_version": "ksc-registry-v1",
+          "relation_revision": 1,
+          "corpus_completeness": "partial",
+          "counts": {
+            "assertions": 11148,
+            "assertion_revisions": 11910,
+            "knowledge_keys": 2002,
+            "relations": 521,
+            "risks": 681,
+            "evidence": 11131,
+            "lineage": 11148,
+            "topics": 367
+          },
+          "pointer_root": null
+        },
+        "counts": {
+          "assertions": 11148,
+          "assertion_revisions": 11910,
+          "knowledge_keys": 2002,
+          "relations": 521,
+          "risks": 681,
+          "evidence": 11131,
+          "lineage": 11148,
+          "topics": 367
+        },
+        "pending_evolution_count": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:1943/v2/assertions?q=max_concurrent&limit=3&topic_prefix=viking%3A%2F%2Fuser%2Fadmin%2Fmemories%2Ftopics%2Fopenviking%2F&status=current",
+      "path": "/v2/assertions",
+      "query": {
+        "q": "max_concurrent",
+        "limit": "3",
+        "topic_prefix": "viking://user/admin/memories/topics/openviking/",
+        "status": "current"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "x-api-key": "<redacted>"
+      },
+      "status": 200,
+      "durationMs": 233,
+      "responseBytes": 8688,
+      "response": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+        "relation_revision": 1,
+        "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+        "corpus_completeness": "partial",
+        "generated_at": "2026-11-30T09:22:51.609770+00:00",
+        "evaluated_at": "2026-11-30T13:26:32.488133Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "ksc-v2-test",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/admin/memories/topics/"
+          ]
+        },
+        "query": {
+          "q": "max_concurrent",
+          "topic_prefix": "viking://user/admin/memories/topics/openviking/",
+          "knowledge_key": null,
+          "status": [
+            "current"
+          ],
+          "limit": 3,
+          "cursor": null
+        },
+        "items": [
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-3be237853d0e0d3e1808",
+            "assertion_revision": 2,
+            "atomic_fact_revision": 2,
+            "source_revision": {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            },
+            "source_revisions": [
+              {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              }
+            ],
+            "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+            "identity_status": "provisional",
+            "assertion_type": "configuration",
+            "claim": {
+              "owner": null,
+              "predicate": "max_concurrent",
+              "value": 2,
+              "unit": null,
+              "value_kind": "number",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "`max_concurrent=2"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-d23e71dbf495e59a2e56",
+                "line_end": 76,
+                "line_start": 76,
+                "local_fact_id": "F061",
+                "offset_end": 9781,
+                "offset_start": 9764,
+                "original_text": "- F061 [结论；未独立核验] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+                "project": "openviking",
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "registry_fact_uid": "fact-d23e71dbf495e59a2e56",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "span_status": "exact",
+                "topic_title": "OpenViking 配置与上下文核查",
+                "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-aea68d6c7127fc412cef",
+                "fact_uid": "fact-d23e71dbf495e59a2e56",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F061",
+                "parent_evidence_ids": [],
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "relation_hint": null,
+                "root_origin_id": "origin-e516883f4218818ca607",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "current",
+            "lifecycle_basis": "derived_supported",
+            "evidence_status": "unverified",
+            "evidence_availability": "available",
+            "conflict_status": "unknown",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [],
+            "superseded_by": [],
+            "successor": null,
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "eligible",
+              "use": "current_value",
+              "as_of": null,
+              "conditions_checked": {
+                "shared": {
+                  "label": "shared",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                },
+                "local": {
+                  "label": "local",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                }
+              },
+              "reasons": []
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          },
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-4afd6ba041c672e614e5",
+            "assertion_revision": 2,
+            "atomic_fact_revision": 2,
+            "source_revision": {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            },
+            "source_revisions": [
+              {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              }
+            ],
+            "knowledge_key": "kk:v1:configuration:vlm:max_concurrent",
+            "identity_status": "resolved",
+            "assertion_type": "configuration",
+            "claim": {
+              "owner": "vlm",
+              "predicate": "max_concurrent",
+              "value": 2,
+              "unit": null,
+              "value_kind": "number",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "`vlm.max_concurrent: 2"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-5ab1053e23b07c0f9569",
+                "line_end": 138,
+                "line_start": 138,
+                "local_fact_id": "F168",
+                "offset_end": 19909,
+                "offset_start": 19887,
+                "original_text": "- F168 [结论；未独立核验] 建议改法 A（对齐并发）：ov.conf 设 `vlm.max_concurrent: 2`、`embedding.max_concurrent: 2`；`start-ollama-igpu.cmd` 设 `OLLAMA_NUM_PARALLEL=2`（原 1，注释里当初选 2 即为防 900s 超时）、`OLLAMA_KEEP_ALIVE=10m`（原 1m，模型反复冷加载）；理由 2 槽 × 16384 上下文、KV q8_0 每槽约 1 GB，qwen 3.3 GB + 2 GB KV 大致压在内存内。",
+                "project": "openviking",
+                "quote": "`vlm.max_concurrent: 2",
+                "quote_sha256": "9642cedc1f08f0578a1b41559f4deb8b254019c7b370d05382b944383d786740",
+                "registry_fact_uid": "fact-5ab1053e23b07c0f9569",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "span_status": "exact",
+                "topic_title": "OpenViking 配置与上下文核查",
+                "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-2a386950ebc66bed3b44",
+                "fact_uid": "fact-5ab1053e23b07c0f9569",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F168",
+                "parent_evidence_ids": [],
+                "quote": "`vlm.max_concurrent: 2",
+                "quote_sha256": "9642cedc1f08f0578a1b41559f4deb8b254019c7b370d05382b944383d786740",
+                "relation_hint": null,
+                "root_origin_id": "origin-b6d7d55c816c8d696ade",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "current",
+            "lifecycle_basis": "derived_supported",
+            "evidence_status": "unverified",
+            "evidence_availability": "available",
+            "conflict_status": "unknown",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [],
+            "superseded_by": [],
+            "successor": null,
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "eligible",
+              "use": "current_value",
+              "as_of": null,
+              "conditions_checked": {
+                "shared": {
+                  "label": "shared",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                },
+                "local": {
+                  "label": "local",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                }
+              },
+              "reasons": []
+            },
+            "risk": {
+              "summary": {
+                "suspected": 1,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [
+                {
+                  "assertion_id": "asrt-4afd6ba041c672e614e5",
+                  "assertion_revision": 2,
+                  "authority_effect": "none",
+                  "authority_mutation": false,
+                  "basis": [
+                    "assertion is current but evidence is unverified"
+                  ],
+                  "binding": {
+                    "ambiguous": false,
+                    "assertion_id": "asrt-4afd6ba041c672e614e5",
+                    "basis": "assertion",
+                    "unbound": false
+                  },
+                  "conditions": {
+                    "assertion_revision": 2,
+                    "assertion_type": "configuration",
+                    "authority_effect": "none",
+                    "authority_mutation": false,
+                    "bases": [
+                      "assertion is current but evidence is unverified"
+                    ],
+                    "binding": {
+                      "ambiguous": false,
+                      "assertion_id": "asrt-4afd6ba041c672e614e5",
+                      "basis": "assertion",
+                      "unbound": false
+                    },
+                    "detail": {},
+                    "finding_refs": [],
+                    "invalidates": false,
+                    "overlay_only": true,
+                    "proposal_refs": [],
+                    "severity": "low",
+                    "sources": [
+                      "derived"
+                    ]
+                  },
+                  "evidence_refs": [],
+                  "finding_refs": [],
+                  "invalidates": false,
+                  "judgment": null,
+                  "overlay_only": true,
+                  "overlay_version": "ksc-risk-overlay-v1",
+                  "proposal_ref": null,
+                  "proposal_refs": [],
+                  "revision": 1,
+                  "risk_id": "risk-6cc5f21d947d79efbf52",
+                  "risk_type": "evidence_insufficient",
+                  "schema": "ksc-risk-v1",
+                  "severity": "low",
+                  "sources": [
+                    "derived"
+                  ],
+                  "status": "suspected"
+                }
+              ],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          }
+        ],
+        "count": 2,
+        "total": null,
+        "offset": 0,
+        "limit": 3,
+        "truncated": false,
+        "next_cursor": null
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:1943/v2/assertions/asrt-3be237853d0e0d3e1808",
+      "path": "/v2/assertions/asrt-3be237853d0e0d3e1808",
+      "query": {},
+      "requestHeaders": {
+        "accept": "application/json",
+        "x-api-key": "<redacted>"
+      },
+      "status": 200,
+      "durationMs": 159,
+      "responseBytes": 7211,
+      "response": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+        "relation_revision": 1,
+        "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+        "corpus_completeness": "partial",
+        "generated_at": "2026-11-30T09:22:51.609770+00:00",
+        "evaluated_at": "2026-11-30T13:26:32.654095Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "ksc-v2-test",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/admin/memories/topics/"
+          ]
+        },
+        "query": {
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "revision": 2
+        },
+        "assertion": {
+          "schema": "ksc-assertion-v1",
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "assertion_revision": 2,
+          "atomic_fact_revision": 2,
+          "source_revision": {
+            "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "version": "10"
+          },
+          "source_revisions": [
+            {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            }
+          ],
+          "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+          "identity_status": "provisional",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "max_concurrent",
+            "value": 2,
+            "unit": null,
+            "value_kind": "number",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "`max_concurrent=2"
+          },
+          "shared_conditions": {},
+          "local_conditions": {},
+          "exceptions": [],
+          "required_assertions": [],
+          "source_facts": [
+            {
+              "fact_uid": "fact-d23e71dbf495e59a2e56",
+              "line_end": 76,
+              "line_start": 76,
+              "local_fact_id": "F061",
+              "offset_end": 9781,
+              "offset_start": 9764,
+              "original_text": "- F061 [结论；未独立核验] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+              "project": "openviking",
+              "quote": "`max_concurrent=2",
+              "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+              "registry_fact_uid": "fact-d23e71dbf495e59a2e56",
+              "source_revision": {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              },
+              "span_status": "exact",
+              "topic_title": "OpenViking 配置与上下文核查",
+              "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+            }
+          ],
+          "evidence_refs": [
+            {
+              "availability": "available",
+              "capture_origin": "topic_markdown",
+              "contradicts": [],
+              "event_id": null,
+              "evidence_id": "ev-aea68d6c7127fc412cef",
+              "fact_uid": "fact-d23e71dbf495e59a2e56",
+              "observed_at": null,
+              "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F061",
+              "parent_evidence_ids": [],
+              "quote": "`max_concurrent=2",
+              "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+              "relation_hint": null,
+              "root_origin_id": "origin-e516883f4218818ca607",
+              "source_revision": {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              },
+              "source_role": "topic_markdown",
+              "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "tool_call_id": null
+            }
+          ],
+          "lifecycle_status": "current",
+          "lifecycle_basis": "derived_supported",
+          "evidence_status": "unverified",
+          "evidence_availability": "available",
+          "conflict_status": "unknown",
+          "source_status": "fresh",
+          "execution_status": "not_applicable",
+          "semantic_processing": "projected",
+          "observed_at": null,
+          "recorded_at": null,
+          "valid_from": null,
+          "valid_to": null,
+          "supersedes": [],
+          "superseded_by": [],
+          "successor": null,
+          "resolution_status": "resolved",
+          "eligibility": {
+            "status": "eligible",
+            "use": "current_value",
+            "as_of": null,
+            "conditions_checked": {
+              "shared": {
+                "label": "shared",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              },
+              "local": {
+                "label": "local",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              }
+            },
+            "reasons": []
+          },
+          "risk": {
+            "summary": {
+              "suspected": 0,
+              "confirmed": 0,
+              "committed": 0,
+              "rejected": 0,
+              "expired": 0
+            },
+            "items": [],
+            "blocked_for_current": false
+          },
+          "unresolved": []
+        },
+        "items": [
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-3be237853d0e0d3e1808",
+            "assertion_revision": 2,
+            "atomic_fact_revision": 2,
+            "source_revision": {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            },
+            "source_revisions": [
+              {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              }
+            ],
+            "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+            "identity_status": "provisional",
+            "assertion_type": "configuration",
+            "claim": {
+              "owner": null,
+              "predicate": "max_concurrent",
+              "value": 2,
+              "unit": null,
+              "value_kind": "number",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "`max_concurrent=2"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-d23e71dbf495e59a2e56",
+                "line_end": 76,
+                "line_start": 76,
+                "local_fact_id": "F061",
+                "offset_end": 9781,
+                "offset_start": 9764,
+                "original_text": "- F061 [结论；未独立核验] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+                "project": "openviking",
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "registry_fact_uid": "fact-d23e71dbf495e59a2e56",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "span_status": "exact",
+                "topic_title": "OpenViking 配置与上下文核查",
+                "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-aea68d6c7127fc412cef",
+                "fact_uid": "fact-d23e71dbf495e59a2e56",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F061",
+                "parent_evidence_ids": [],
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "relation_hint": null,
+                "root_origin_id": "origin-e516883f4218818ca607",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "current",
+            "lifecycle_basis": "derived_supported",
+            "evidence_status": "unverified",
+            "evidence_availability": "available",
+            "conflict_status": "unknown",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [],
+            "superseded_by": [],
+            "successor": null,
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "eligible",
+              "use": "current_value",
+              "as_of": null,
+              "conditions_checked": {
+                "shared": {
+                  "label": "shared",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                },
+                "local": {
+                  "label": "local",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                }
+              },
+              "reasons": []
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          }
+        ],
+        "count": 1,
+        "total": 1,
+        "truncated": false,
+        "resolution_status": "resolved"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:1943/v2/assertions/current?knowledge_key=kk%3Av1%3Aconfiguration%3A_unknown%3Amax_concurrent",
+      "path": "/v2/assertions/current",
+      "query": {
+        "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "x-api-key": "<redacted>"
+      },
+      "status": 200,
+      "durationMs": 318,
+      "responseBytes": 4367,
+      "response": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+        "relation_revision": 1,
+        "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+        "corpus_completeness": "partial",
+        "generated_at": "2026-11-30T09:22:51.609770+00:00",
+        "evaluated_at": "2026-11-30T13:26:32.972088Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "ksc-v2-test",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/admin/memories/topics/"
+          ]
+        },
+        "query": {
+          "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+          "conditions": null,
+          "as_of": "2026-11-30T13:26:32.674273Z"
+        },
+        "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+        "items": [
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-3be237853d0e0d3e1808",
+            "assertion_revision": 2,
+            "atomic_fact_revision": 2,
+            "source_revision": {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            },
+            "source_revisions": [
+              {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              }
+            ],
+            "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+            "identity_status": "provisional",
+            "assertion_type": "configuration",
+            "claim": {
+              "owner": null,
+              "predicate": "max_concurrent",
+              "value": 2,
+              "unit": null,
+              "value_kind": "number",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "`max_concurrent=2"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-d23e71dbf495e59a2e56",
+                "line_end": 76,
+                "line_start": 76,
+                "local_fact_id": "F061",
+                "offset_end": 9781,
+                "offset_start": 9764,
+                "original_text": "- F061 [结论；未独立核验] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+                "project": "openviking",
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "registry_fact_uid": "fact-d23e71dbf495e59a2e56",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "span_status": "exact",
+                "topic_title": "OpenViking 配置与上下文核查",
+                "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-aea68d6c7127fc412cef",
+                "fact_uid": "fact-d23e71dbf495e59a2e56",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F061",
+                "parent_evidence_ids": [],
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "relation_hint": null,
+                "root_origin_id": "origin-e516883f4218818ca607",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "current",
+            "lifecycle_basis": "derived_supported",
+            "evidence_status": "unverified",
+            "evidence_availability": "available",
+            "conflict_status": "unknown",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [],
+            "superseded_by": [],
+            "successor": null,
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "eligible",
+              "use": "current_value",
+              "as_of": "2026-11-30T13:26:32.674273Z",
+              "conditions_checked": {
+                "shared": {
+                  "label": "shared",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                },
+                "local": {
+                  "label": "local",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                }
+              },
+              "reasons": []
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          }
+        ],
+        "count": 1,
+        "resolution_status": "resolved",
+        "truncated": false,
+        "eligibility": {
+          "status": "eligible",
+          "use": "current_value",
+          "as_of": "2026-11-30T13:26:32.674273Z",
+          "conditions_checked": {
+            "shared": {
+              "label": "shared",
+              "expected": [],
+              "matched": [],
+              "unknown": [],
+              "mismatched": []
+            },
+            "local": {
+              "label": "local",
+              "expected": [],
+              "matched": [],
+              "unknown": [],
+              "mismatched": []
+            }
+          },
+          "reasons": []
+        },
+        "successor": null
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:1943/v2/assertions/history?assertion_id=asrt-3be237853d0e0d3e1808",
+      "path": "/v2/assertions/history",
+      "query": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "x-api-key": "<redacted>"
+      },
+      "status": 200,
+      "durationMs": 109,
+      "responseBytes": 7756,
+      "response": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+        "relation_revision": 1,
+        "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+        "corpus_completeness": "partial",
+        "generated_at": "2026-11-30T09:22:51.609770+00:00",
+        "evaluated_at": "2026-11-30T13:26:33.080914Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "ksc-v2-test",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/admin/memories/topics/"
+          ]
+        },
+        "query": {
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "as_of": null
+        },
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "as_of": null,
+        "is_historical": false,
+        "revisions": [
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-3be237853d0e0d3e1808",
+            "assertion_revision": 1,
+            "atomic_fact_revision": 1,
+            "source_revision": {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            },
+            "source_revisions": [
+              {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              }
+            ],
+            "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+            "identity_status": "provisional",
+            "assertion_type": "configuration",
+            "claim": {
+              "owner": null,
+              "predicate": "max_concurrent",
+              "value": 2,
+              "unit": null,
+              "value_kind": "number",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "`max_concurrent=2"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-dfcb806482804ff51976",
+                "line_end": 21,
+                "line_start": 21,
+                "local_fact_id": "F012",
+                "offset_end": 1952,
+                "offset_start": 1935,
+                "original_text": "- F012 [观察；用户报告，未独立核验] 配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "project": "openviking",
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "registry_fact_uid": "fact-dfcb806482804ff51976",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "span_status": "exact",
+                "topic_title": "OpenViking 配置与上下文核查",
+                "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-171e728cb4f4ef3da486",
+                "fact_uid": "fact-dfcb806482804ff51976",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F012",
+                "parent_evidence_ids": [],
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "relation_hint": null,
+                "root_origin_id": "origin-5bf5574b8228e4a5a293",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "historical",
+            "lifecycle_basis": "derived_supported",
+            "evidence_status": "user_reported",
+            "evidence_availability": "available",
+            "conflict_status": "unknown",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [],
+            "superseded_by": [],
+            "successor": {
+              "assertion_id": "asrt-3be237853d0e0d3e1808",
+              "assertion_revision": 2,
+              "atomic_fact_revision": 2,
+              "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+              "identity_status": "provisional",
+              "lifecycle_status": "current",
+              "assertion_type": "configuration",
+              "claim": {
+                "owner": null,
+                "predicate": "max_concurrent",
+                "value": 2,
+                "unit": null,
+                "value_kind": "number",
+                "polarity": 1,
+                "prior_value": null,
+                "text": "`max_concurrent=2"
+              },
+              "resolution_status": "resolved"
+            },
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "eligible",
+              "use": "historical",
+              "as_of": null,
+              "conditions_checked": {
+                "shared": {
+                  "label": "shared",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                },
+                "local": {
+                  "label": "local",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                }
+              },
+              "reasons": []
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          },
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-3be237853d0e0d3e1808",
+            "assertion_revision": 2,
+            "atomic_fact_revision": 2,
+            "source_revision": {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            },
+            "source_revisions": [
+              {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              }
+            ],
+            "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+            "identity_status": "provisional",
+            "assertion_type": "configuration",
+            "claim": {
+              "owner": null,
+              "predicate": "max_concurrent",
+              "value": 2,
+              "unit": null,
+              "value_kind": "number",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "`max_concurrent=2"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-d23e71dbf495e59a2e56",
+                "line_end": 76,
+                "line_start": 76,
+                "local_fact_id": "F061",
+                "offset_end": 9781,
+                "offset_start": 9764,
+                "original_text": "- F061 [结论；未独立核验] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+                "project": "openviking",
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "registry_fact_uid": "fact-d23e71dbf495e59a2e56",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "span_status": "exact",
+                "topic_title": "OpenViking 配置与上下文核查",
+                "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-aea68d6c7127fc412cef",
+                "fact_uid": "fact-d23e71dbf495e59a2e56",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F061",
+                "parent_evidence_ids": [],
+                "quote": "`max_concurrent=2",
+                "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+                "relation_hint": null,
+                "root_origin_id": "origin-e516883f4218818ca607",
+                "source_revision": {
+                  "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                  "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                  "version": "10"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "current",
+            "lifecycle_basis": "derived_supported",
+            "evidence_status": "unverified",
+            "evidence_availability": "available",
+            "conflict_status": "unknown",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [],
+            "superseded_by": [],
+            "successor": null,
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "eligible",
+              "use": "historical",
+              "as_of": null,
+              "conditions_checked": {
+                "shared": {
+                  "label": "shared",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                },
+                "local": {
+                  "label": "local",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                }
+              },
+              "reasons": []
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          }
+        ],
+        "count": 2,
+        "resolution_status": "resolved"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:1943/v2/assertions/relations?assertion_id=asrt-3be237853d0e0d3e1808&direction=both",
+      "path": "/v2/assertions/relations",
+      "query": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "direction": "both"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "x-api-key": "<redacted>"
+      },
+      "status": 200,
+      "durationMs": 112,
+      "responseBytes": 1053,
+      "response": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+        "relation_revision": 1,
+        "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+        "corpus_completeness": "partial",
+        "generated_at": "2026-11-30T09:22:51.609770+00:00",
+        "evaluated_at": "2026-11-30T13:26:33.195235Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "ksc-v2-test",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/admin/memories/topics/"
+          ]
+        },
+        "query": {
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "direction": "both",
+          "type": null
+        },
+        "assertion": {
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "assertion_revision": 2,
+          "atomic_fact_revision": 2,
+          "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+          "identity_status": "provisional",
+          "lifecycle_status": "current",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "max_concurrent",
+            "value": 2,
+            "unit": null,
+            "value_kind": "number",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "`max_concurrent=2"
+          }
+        },
+        "direction": "both",
+        "edges": [],
+        "count": 0,
+        "resolution_status": "resolved"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:1943/v2/assertions/risk?assertion_id=asrt-3be237853d0e0d3e1808",
+      "path": "/v2/assertions/risk",
+      "query": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "x-api-key": "<redacted>"
+      },
+      "status": 200,
+      "durationMs": 108,
+      "responseBytes": 1123,
+      "response": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+        "relation_revision": 1,
+        "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+        "corpus_completeness": "partial",
+        "generated_at": "2026-11-30T09:22:51.609770+00:00",
+        "evaluated_at": "2026-11-30T13:26:33.301594Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "ksc-v2-test",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/admin/memories/topics/"
+          ]
+        },
+        "query": {
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "as_of": null
+        },
+        "assertion": {
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "assertion_revision": 2,
+          "atomic_fact_revision": 2,
+          "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+          "identity_status": "provisional",
+          "lifecycle_status": "current",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "max_concurrent",
+            "value": 2,
+            "unit": null,
+            "value_kind": "number",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "`max_concurrent=2"
+          }
+        },
+        "summary": {
+          "suspected": 0,
+          "confirmed": 0,
+          "committed": 0,
+          "rejected": 0,
+          "expired": 0
+        },
+        "blocked_for_current": false,
+        "risks": [],
+        "count": 0,
+        "resolution_status": "resolved"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:1943/v2/eligibility?assertion_id=asrt-3be237853d0e0d3e1808&use=current_value",
+      "path": "/v2/eligibility",
+      "query": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "use": "current_value"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "x-api-key": "<redacted>"
+      },
+      "status": 200,
+      "durationMs": 166,
+      "responseBytes": 1495,
+      "response": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+        "relation_revision": 1,
+        "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+        "corpus_completeness": "partial",
+        "generated_at": "2026-11-30T09:22:51.609770+00:00",
+        "evaluated_at": "2026-11-30T13:26:33.468307Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "ksc-v2-test",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/admin/memories/topics/"
+          ]
+        },
+        "query": {
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "use": "current_value",
+          "conditions": null,
+          "as_of": null
+        },
+        "assertion": {
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "assertion_revision": 2,
+          "atomic_fact_revision": 2,
+          "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+          "identity_status": "provisional",
+          "lifecycle_status": "current",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "max_concurrent",
+            "value": 2,
+            "unit": null,
+            "value_kind": "number",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "`max_concurrent=2"
+          }
+        },
+        "assertion_revision": 2,
+        "use": "current_value",
+        "as_of": null,
+        "eligibility": {
+          "status": "eligible",
+          "resolution_status": "resolved",
+          "reasons": [],
+          "conditions_checked": {
+            "shared": {
+              "label": "shared",
+              "expected": [],
+              "matched": [],
+              "unknown": [],
+              "mismatched": []
+            },
+            "local": {
+              "label": "local",
+              "expected": [],
+              "matched": [],
+              "unknown": [],
+              "mismatched": []
+            }
+          }
+        },
+        "successor": null,
+        "risk": {
+          "summary": {
+            "suspected": 0,
+            "confirmed": 0,
+            "committed": 0,
+            "rejected": 0,
+            "expired": 0
+          },
+          "blocked_for_current": false
+        },
+        "resolution_status": "resolved"
+      }
+    }
+  ],
+  "summary": {
+    "health": {
+      "apiVersion": "fact-api-v2",
+      "generation": "gen-b80ea15824c5a742e64ac8b6",
+      "validated": true,
+      "readOnly": true,
+      "snapshotStatus": "current",
+      "relationRevision": 1,
+      "semanticCheckpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+      "corpusCompleteness": "partial",
+      "assertions": 11148,
+      "riskRevision": null,
+      "capabilities": {
+        "assertionSearch": true,
+        "currentResolution": true,
+        "history": true,
+        "successor": true,
+        "eligibility": true,
+        "relations": true,
+        "risk": true,
+        "knowledgeValidity": true
+      },
+      "facts": 0,
+      "topics": 367,
+      "checkedAt": "2026-11-30T13:26:32.071Z"
+    },
+    "search": {
+      "returned": 2,
+      "total": 2,
+      "truncated": false,
+      "facts": [
+        {
+          "id": "asrt-3be237853d0e0d3e1808",
+          "nativeId": "F061",
+          "lifecycle": "current",
+          "eligibility": "eligible",
+          "risk": null,
+          "revision": "asrt-3be237853d0e0d3e1808@2",
+          "knowledgeKey": "kk:v1:configuration:_unknown:max_concurrent"
+        },
+        {
+          "id": "asrt-4afd6ba041c672e614e5",
+          "nativeId": "F168",
+          "lifecycle": "current",
+          "eligibility": "eligible",
+          "risk": null,
+          "revision": "asrt-4afd6ba041c672e614e5@2",
+          "knowledgeKey": "kk:v1:configuration:vlm:max_concurrent"
+        }
+      ]
+    },
+    "assertion": {
+      "id": "asrt-3be237853d0e0d3e1808",
+      "hasClaim": true,
+      "lifecycle": "current",
+      "eligibility": {
+        "status": "eligible",
+        "use": "current_value",
+        "as_of": null,
+        "conditions_checked": {
+          "shared": {
+            "label": "shared",
+            "expected": [],
+            "matched": [],
+            "unknown": [],
+            "mismatched": []
+          },
+          "local": {
+            "label": "local",
+            "expected": [],
+            "matched": [],
+            "unknown": [],
+            "mismatched": []
+          }
+        },
+        "reasons": []
+      }
+    },
+    "current": {
+      "schema_version": "fact-api-v2",
+      "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+      "relation_revision": 1,
+      "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+      "corpus_completeness": "partial",
+      "generated_at": "2026-11-30T09:22:51.609770+00:00",
+      "evaluated_at": "2026-11-30T13:26:32.972088Z",
+      "read_only": true,
+      "snapshot_status": "current",
+      "auth": {
+        "name": "ksc-v2-test",
+        "allow_all": false,
+        "allowed_topic_prefixes": [
+          "viking://user/admin/memories/topics/"
+        ]
+      },
+      "query": {
+        "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+        "conditions": null,
+        "as_of": "2026-11-30T13:26:32.674273Z"
+      },
+      "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+      "items": [
+        {
+          "schema": "ksc-assertion-v1",
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "assertion_revision": 2,
+          "atomic_fact_revision": 2,
+          "source_revision": {
+            "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "version": "10"
+          },
+          "source_revisions": [
+            {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            }
+          ],
+          "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+          "identity_status": "provisional",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "max_concurrent",
+            "value": 2,
+            "unit": null,
+            "value_kind": "number",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "`max_concurrent=2"
+          },
+          "shared_conditions": {},
+          "local_conditions": {},
+          "exceptions": [],
+          "required_assertions": [],
+          "source_facts": [
+            {
+              "fact_uid": "fact-d23e71dbf495e59a2e56",
+              "line_end": 76,
+              "line_start": 76,
+              "local_fact_id": "F061",
+              "offset_end": 9781,
+              "offset_start": 9764,
+              "original_text": "- F061 [结论；未独立核验] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+              "project": "openviking",
+              "quote": "`max_concurrent=2",
+              "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+              "registry_fact_uid": "fact-d23e71dbf495e59a2e56",
+              "source_revision": {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              },
+              "span_status": "exact",
+              "topic_title": "OpenViking 配置与上下文核查",
+              "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+            }
+          ],
+          "evidence_refs": [
+            {
+              "availability": "available",
+              "capture_origin": "topic_markdown",
+              "contradicts": [],
+              "event_id": null,
+              "evidence_id": "ev-aea68d6c7127fc412cef",
+              "fact_uid": "fact-d23e71dbf495e59a2e56",
+              "observed_at": null,
+              "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F061",
+              "parent_evidence_ids": [],
+              "quote": "`max_concurrent=2",
+              "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+              "relation_hint": null,
+              "root_origin_id": "origin-e516883f4218818ca607",
+              "source_revision": {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              },
+              "source_role": "topic_markdown",
+              "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "tool_call_id": null
+            }
+          ],
+          "lifecycle_status": "current",
+          "lifecycle_basis": "derived_supported",
+          "evidence_status": "unverified",
+          "evidence_availability": "available",
+          "conflict_status": "unknown",
+          "source_status": "fresh",
+          "execution_status": "not_applicable",
+          "semantic_processing": "projected",
+          "observed_at": null,
+          "recorded_at": null,
+          "valid_from": null,
+          "valid_to": null,
+          "supersedes": [],
+          "superseded_by": [],
+          "successor": null,
+          "resolution_status": "resolved",
+          "eligibility": {
+            "status": "eligible",
+            "use": "current_value",
+            "as_of": "2026-11-30T13:26:32.674273Z",
+            "conditions_checked": {
+              "shared": {
+                "label": "shared",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              },
+              "local": {
+                "label": "local",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              }
+            },
+            "reasons": []
+          },
+          "risk": {
+            "summary": {
+              "suspected": 0,
+              "confirmed": 0,
+              "committed": 0,
+              "rejected": 0,
+              "expired": 0
+            },
+            "items": [],
+            "blocked_for_current": false
+          },
+          "unresolved": []
+        }
+      ],
+      "count": 1,
+      "resolution_status": "resolved",
+      "truncated": false,
+      "eligibility": {
+        "status": "eligible",
+        "use": "current_value",
+        "as_of": "2026-11-30T13:26:32.674273Z",
+        "conditions_checked": {
+          "shared": {
+            "label": "shared",
+            "expected": [],
+            "matched": [],
+            "unknown": [],
+            "mismatched": []
+          },
+          "local": {
+            "label": "local",
+            "expected": [],
+            "matched": [],
+            "unknown": [],
+            "mismatched": []
+          }
+        },
+        "reasons": []
+      },
+      "successor": null
+    },
+    "history": {
+      "schema_version": "fact-api-v2",
+      "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+      "relation_revision": 1,
+      "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+      "corpus_completeness": "partial",
+      "generated_at": "2026-11-30T09:22:51.609770+00:00",
+      "evaluated_at": "2026-11-30T13:26:33.080914Z",
+      "read_only": true,
+      "snapshot_status": "current",
+      "auth": {
+        "name": "ksc-v2-test",
+        "allow_all": false,
+        "allowed_topic_prefixes": [
+          "viking://user/admin/memories/topics/"
+        ]
+      },
+      "query": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "as_of": null
+      },
+      "assertion_id": "asrt-3be237853d0e0d3e1808",
+      "as_of": null,
+      "is_historical": false,
+      "revisions": [
+        {
+          "schema": "ksc-assertion-v1",
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "assertion_revision": 1,
+          "atomic_fact_revision": 1,
+          "source_revision": {
+            "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "version": "10"
+          },
+          "source_revisions": [
+            {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            }
+          ],
+          "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+          "identity_status": "provisional",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "max_concurrent",
+            "value": 2,
+            "unit": null,
+            "value_kind": "number",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "`max_concurrent=2"
+          },
+          "shared_conditions": {},
+          "local_conditions": {},
+          "exceptions": [],
+          "required_assertions": [],
+          "source_facts": [
+            {
+              "fact_uid": "fact-dfcb806482804ff51976",
+              "line_end": 21,
+              "line_start": 21,
+              "local_fact_id": "F012",
+              "offset_end": 1952,
+              "offset_start": 1935,
+              "original_text": "- F012 [观察；用户报告，未独立核验] 配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+              "project": "openviking",
+              "quote": "`max_concurrent=2",
+              "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+              "registry_fact_uid": "fact-dfcb806482804ff51976",
+              "source_revision": {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              },
+              "span_status": "exact",
+              "topic_title": "OpenViking 配置与上下文核查",
+              "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+            }
+          ],
+          "evidence_refs": [
+            {
+              "availability": "available",
+              "capture_origin": "topic_markdown",
+              "contradicts": [],
+              "event_id": null,
+              "evidence_id": "ev-171e728cb4f4ef3da486",
+              "fact_uid": "fact-dfcb806482804ff51976",
+              "observed_at": null,
+              "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F012",
+              "parent_evidence_ids": [],
+              "quote": "`max_concurrent=2",
+              "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+              "relation_hint": null,
+              "root_origin_id": "origin-5bf5574b8228e4a5a293",
+              "source_revision": {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              },
+              "source_role": "topic_markdown",
+              "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "tool_call_id": null
+            }
+          ],
+          "lifecycle_status": "historical",
+          "lifecycle_basis": "derived_supported",
+          "evidence_status": "user_reported",
+          "evidence_availability": "available",
+          "conflict_status": "unknown",
+          "source_status": "fresh",
+          "execution_status": "not_applicable",
+          "semantic_processing": "projected",
+          "observed_at": null,
+          "recorded_at": null,
+          "valid_from": null,
+          "valid_to": null,
+          "supersedes": [],
+          "superseded_by": [],
+          "successor": {
+            "assertion_id": "asrt-3be237853d0e0d3e1808",
+            "assertion_revision": 2,
+            "atomic_fact_revision": 2,
+            "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+            "identity_status": "provisional",
+            "lifecycle_status": "current",
+            "assertion_type": "configuration",
+            "claim": {
+              "owner": null,
+              "predicate": "max_concurrent",
+              "value": 2,
+              "unit": null,
+              "value_kind": "number",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "`max_concurrent=2"
+            },
+            "resolution_status": "resolved"
+          },
+          "resolution_status": "resolved",
+          "eligibility": {
+            "status": "eligible",
+            "use": "historical",
+            "as_of": null,
+            "conditions_checked": {
+              "shared": {
+                "label": "shared",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              },
+              "local": {
+                "label": "local",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              }
+            },
+            "reasons": []
+          },
+          "risk": {
+            "summary": {
+              "suspected": 0,
+              "confirmed": 0,
+              "committed": 0,
+              "rejected": 0,
+              "expired": 0
+            },
+            "items": [],
+            "blocked_for_current": false
+          },
+          "unresolved": []
+        },
+        {
+          "schema": "ksc-assertion-v1",
+          "assertion_id": "asrt-3be237853d0e0d3e1808",
+          "assertion_revision": 2,
+          "atomic_fact_revision": 2,
+          "source_revision": {
+            "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+            "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+            "version": "10"
+          },
+          "source_revisions": [
+            {
+              "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+              "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "version": "10"
+            }
+          ],
+          "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+          "identity_status": "provisional",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "max_concurrent",
+            "value": 2,
+            "unit": null,
+            "value_kind": "number",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "`max_concurrent=2"
+          },
+          "shared_conditions": {},
+          "local_conditions": {},
+          "exceptions": [],
+          "required_assertions": [],
+          "source_facts": [
+            {
+              "fact_uid": "fact-d23e71dbf495e59a2e56",
+              "line_end": 76,
+              "line_start": 76,
+              "local_fact_id": "F061",
+              "offset_end": 9781,
+              "offset_start": 9764,
+              "original_text": "- F061 [结论；未独立核验] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+              "project": "openviking",
+              "quote": "`max_concurrent=2",
+              "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+              "registry_fact_uid": "fact-d23e71dbf495e59a2e56",
+              "source_revision": {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              },
+              "span_status": "exact",
+              "topic_title": "OpenViking 配置与上下文核查",
+              "topic_uri": "viking://user/admin/memories/topics/openviking/context-notes.md"
+            }
+          ],
+          "evidence_refs": [
+            {
+              "availability": "available",
+              "capture_origin": "topic_markdown",
+              "contradicts": [],
+              "event_id": null,
+              "evidence_id": "ev-aea68d6c7127fc412cef",
+              "fact_uid": "fact-d23e71dbf495e59a2e56",
+              "observed_at": null,
+              "origin_key": "topic:viking://user/admin/memories/topics/openviking/context-notes.md#F061",
+              "parent_evidence_ids": [],
+              "quote": "`max_concurrent=2",
+              "quote_sha256": "b2c16faa84a5dd744dba9c188390182901858344b45242ab673c93ff430a12a7",
+              "relation_hint": null,
+              "root_origin_id": "origin-e516883f4218818ca607",
+              "source_revision": {
+                "sha256": "024d6dabc560eb08f7530461cfdeb78f125644404efd95d99eba5d83a18339c9",
+                "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+                "version": "10"
+              },
+              "source_role": "topic_markdown",
+              "source_uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+              "tool_call_id": null
+            }
+          ],
+          "lifecycle_status": "current",
+          "lifecycle_basis": "derived_supported",
+          "evidence_status": "unverified",
+          "evidence_availability": "available",
+          "conflict_status": "unknown",
+          "source_status": "fresh",
+          "execution_status": "not_applicable",
+          "semantic_processing": "projected",
+          "observed_at": null,
+          "recorded_at": null,
+          "valid_from": null,
+          "valid_to": null,
+          "supersedes": [],
+          "superseded_by": [],
+          "successor": null,
+          "resolution_status": "resolved",
+          "eligibility": {
+            "status": "eligible",
+            "use": "historical",
+            "as_of": null,
+            "conditions_checked": {
+              "shared": {
+                "label": "shared",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              },
+              "local": {
+                "label": "local",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              }
+            },
+            "reasons": []
+          },
+          "risk": {
+            "summary": {
+              "suspected": 0,
+              "confirmed": 0,
+              "committed": 0,
+              "rejected": 0,
+              "expired": 0
+            },
+            "items": [],
+            "blocked_for_current": false
+          },
+          "unresolved": []
+        }
+      ],
+      "count": 2,
+      "resolution_status": "resolved"
+    },
+    "relations": {
+      "schema_version": "fact-api-v2",
+      "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+      "relation_revision": 1,
+      "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+      "corpus_completeness": "partial",
+      "generated_at": "2026-11-30T09:22:51.609770+00:00",
+      "evaluated_at": "2026-11-30T13:26:33.195235Z",
+      "read_only": true,
+      "snapshot_status": "current",
+      "auth": {
+        "name": "ksc-v2-test",
+        "allow_all": false,
+        "allowed_topic_prefixes": [
+          "viking://user/admin/memories/topics/"
+        ]
+      },
+      "query": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "direction": "both",
+        "type": null
+      },
+      "assertion": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "assertion_revision": 2,
+        "atomic_fact_revision": 2,
+        "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+        "identity_status": "provisional",
+        "lifecycle_status": "current",
+        "assertion_type": "configuration",
+        "claim": {
+          "owner": null,
+          "predicate": "max_concurrent",
+          "value": 2,
+          "unit": null,
+          "value_kind": "number",
+          "polarity": 1,
+          "prior_value": null,
+          "text": "`max_concurrent=2"
+        }
+      },
+      "direction": "both",
+      "edges": [],
+      "count": 0,
+      "resolution_status": "resolved"
+    },
+    "risk": {
+      "schema_version": "fact-api-v2",
+      "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+      "relation_revision": 1,
+      "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+      "corpus_completeness": "partial",
+      "generated_at": "2026-11-30T09:22:51.609770+00:00",
+      "evaluated_at": "2026-11-30T13:26:33.301594Z",
+      "read_only": true,
+      "snapshot_status": "current",
+      "auth": {
+        "name": "ksc-v2-test",
+        "allow_all": false,
+        "allowed_topic_prefixes": [
+          "viking://user/admin/memories/topics/"
+        ]
+      },
+      "query": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "as_of": null
+      },
+      "assertion": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "assertion_revision": 2,
+        "atomic_fact_revision": 2,
+        "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+        "identity_status": "provisional",
+        "lifecycle_status": "current",
+        "assertion_type": "configuration",
+        "claim": {
+          "owner": null,
+          "predicate": "max_concurrent",
+          "value": 2,
+          "unit": null,
+          "value_kind": "number",
+          "polarity": 1,
+          "prior_value": null,
+          "text": "`max_concurrent=2"
+        }
+      },
+      "summary": {
+        "suspected": 0,
+        "confirmed": 0,
+        "committed": 0,
+        "rejected": 0,
+        "expired": 0
+      },
+      "blocked_for_current": false,
+      "risks": [],
+      "count": 0,
+      "resolution_status": "resolved"
+    },
+    "eligibility": {
+      "schema_version": "fact-api-v2",
+      "registry_generation": "gen-b80ea15824c5a742e64ac8b6",
+      "relation_revision": 1,
+      "semantic_checkpoint": "058eb203239911461b12a10743dafab31c4f0ef15f6aea4e8d887851722a297d",
+      "corpus_completeness": "partial",
+      "generated_at": "2026-11-30T09:22:51.609770+00:00",
+      "evaluated_at": "2026-11-30T13:26:33.468307Z",
+      "read_only": true,
+      "snapshot_status": "current",
+      "auth": {
+        "name": "ksc-v2-test",
+        "allow_all": false,
+        "allowed_topic_prefixes": [
+          "viking://user/admin/memories/topics/"
+        ]
+      },
+      "query": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "use": "current_value",
+        "conditions": null,
+        "as_of": null
+      },
+      "assertion": {
+        "assertion_id": "asrt-3be237853d0e0d3e1808",
+        "assertion_revision": 2,
+        "atomic_fact_revision": 2,
+        "knowledge_key": "kk:v1:configuration:_unknown:max_concurrent",
+        "identity_status": "provisional",
+        "lifecycle_status": "current",
+        "assertion_type": "configuration",
+        "claim": {
+          "owner": null,
+          "predicate": "max_concurrent",
+          "value": 2,
+          "unit": null,
+          "value_kind": "number",
+          "polarity": 1,
+          "prior_value": null,
+          "text": "`max_concurrent=2"
+        }
+      },
+      "assertion_revision": 2,
+      "use": "current_value",
+      "as_of": null,
+      "eligibility": {
+        "status": "eligible",
+        "resolution_status": "resolved",
+        "reasons": [],
+        "conditions_checked": {
+          "shared": {
+            "label": "shared",
+            "expected": [],
+            "matched": [],
+            "unknown": [],
+            "mismatched": []
+          },
+          "local": {
+            "label": "local",
+            "expected": [],
+            "matched": [],
+            "unknown": [],
+            "mismatched": []
+          }
+        }
+      },
+      "successor": null,
+      "risk": {
+        "summary": {
+          "suspected": 0,
+          "confirmed": 0,
+          "committed": 0,
+          "rejected": 0,
+          "expired": 0
+        },
+        "blocked_for_current": false
+      },
+      "resolution_status": "resolved"
+    },
+    "convertedFact": {
+      "id": "asrt-3be237853d0e0d3e1808",
+      "nativeId": "F061",
+      "lifecycleStatus": "current",
+      "eligibility": true,
+      "eligibilityStatus": "eligible",
+      "riskOverlay": null,
+      "riskRevision": null,
+      "apiVersion": "v2",
+      "kscLifecycle": "current",
+      "validity": {
+        "status": "conditional",
+        "reason": "evidence_not_current",
+        "marker": "证据等级不足：作为条件化参考，使用前需核验"
+      }
+    },
+    "requestCount": 8,
+    "statuses": [
+      200
+    ]
+  }
+}

@@ -150,3 +150,11 @@ D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api   --registry D:
 - 证据：`docs/evidence/FACT-API-KSC-20261130.json`（2,541 B，SHA256 0d9bf570c7a21844a96ffb411cade909264f2e90a2b1b6edf9db06ed05b1d7ff）、`FACT-API-KSC-20261130.txt`（519 B，SHA256 ce5e6eb49a5bc90e0f3d6b704500e66b1fca979824ea0e5a91ef162304bb6d94）。
 - KSC 消费侧顺序与失效规则见 `docs/KSC_CLIENT_ADAPTER.md`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`；尚未获得 Memory Ops 正式 KSC 端点，详见 `docs/MEMORY_OPS_DEPENDENCIES.md`。
 - 限制：1945 是隔离服务；`semantics` 是投影，不是完整 KSC；没有真实 lifecycle/supersession 生产样本；报告不把该结果当生产集成验收。
+
+
+## 10. 2026-11-30 v2 默认与真实联调
+
+- Reflex 客户端默认 `apiVersion="v2"`；v1 仅在显式配置时启用。
+- 隔离 1943（`fact-api-v2`，generation `gen-b80ea15824c5a742e64ac8b6`）真实 HTTP 八路由全 200；真机 Shadow 会话 `session-302255ea-aa96-4eeb-83ed-adb08645abde` 由 v2 断言 `asrt-3be237853d0e0d3e1808` 补回 Topic Top-1 之外的 `context-notes.md` 事实，173 tokens，conditional。
+- 资格语义、pre-step 重验、后端/客户端归因分别见 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`、`docs/PRE_STEP_REVALIDATION_REPORT.md`、`docs/BACKEND_CLIENT_ATTRIBUTION_MATRIX.md`。
+- 生产 `factApi` 仍关闭；不切换到 1941；不宣称生产 KSC 或 Task Success。

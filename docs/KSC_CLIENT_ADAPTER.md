@@ -151,3 +151,13 @@ Fact API / Topic candidates
 证据：`eval/results/ksc-v2-retrieval-20261130.json`（59,044 B，SHA256 `6faf9b486e7b23c9038492aaeb173eee96a282da93570e551138afb7504beb0e`）、`eval/results/ksc-v2-query-variants-20261130.json`（52,526 B，SHA256 `0b181faf1bfb7c9d9dd110da274bd46e567997c7191abad83bcd08814a73f900`）；脚本 `eval/run-ksc-retrieval-eval.mjs`、`eval/diagnose-ksc-query-variants.mjs`。
 
 限制：100 条 v2 是机器/assistant 标签，不是独立人审；41 条正例中 4 条在隔离快照里没有可 resolve 的断言；本实测只说明该快照与这批查询下的召回，不外推到全部 KSC 或生产。
+
+
+## 11. 2026-11-30 v2 真实接线更新
+
+- `FactApiClient` 默认 `apiVersion="v2"`；v1 保留为显式兼容路径，缺 lifecycle 时默认 `unknown`，缺 validity 能力时记录 `fact_api_v1_degraded`。
+- 真实 HTTP 1943 已验证 assertion search / by-id / current / history / relations / risk / eligibility / health 八个路由，全部 200；`probe/ksc-v2-client-trace.mjs` 记录请求与响应。
+- 真机 Shadow `session-302255ea-aa96-4eeb-83ed-adb08645abde` 首次由 v2 断言补回 Topic Top-1 之外的事实（`asrt-3be237853d0e0d3e1808`，F061，173 tokens，conditional），见 `docs/evidence/KSC-V2-REAL-DSH-20261130.json`。
+- 修复：`successorFor(null)` 崩溃、`assertionToFact` 缺少 `semantics.owners/knownFields`、v1 lifecycle 默认 current、客户端默认 v1。
+- 限制：1943 `corpus_completeness=partial`；v2 词项检索对中文自然语言配置问句仍为 0；health 无全局 `risk_revision`；真实 successor 链缺失。
+- 详细报告：`docs/KSC_V2_CLIENT_INTEGRATION_REPORT.md`、`docs/BACKEND_CLIENT_ATTRIBUTION_MATRIX.md`。

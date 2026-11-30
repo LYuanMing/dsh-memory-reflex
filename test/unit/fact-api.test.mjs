@@ -30,7 +30,7 @@ function healthPayload(overrides = {}) {
 }
 
 function clientWith(handler, overrides = {}) {
-  return new FactApiClient({
+  return new FactApiClient({ apiVersion: "v1",
     scopeUri: scope, apiKey: "k-test", requireFresh: true,
     fetchImpl: async (url, init) => {
       const text = String(url);
@@ -79,18 +79,18 @@ test("search sends the api key and parses facts", async () => {
 });
 
 test("401 is a typed refusal and never becomes an empty success", async () => {
-  const client = new FactApiClient({ scopeUri: scope, apiKey: "wrong", fetchImpl: async () => new Response('{"error":{"code":"invalid_api_key"}}', { status: 401 }) });
+  const client = new FactApiClient({ apiVersion: "v1", scopeUri: scope, apiKey: "wrong", fetchImpl: async () => new Response('{"error":{"code":"invalid_api_key"}}', { status: 401 }) });
   await assert.rejects(() => client.searchFacts({ query: "x" }), (error) => error.name === "RetrievalError" && error.details?.status === 401);
 });
 
 test("malformed JSON is a typed refusal", async () => {
-  const client = new FactApiClient({ scopeUri: scope, apiKey: "k", fetchImpl: async () => new Response("not-json", { status: 200 }) });
+  const client = new FactApiClient({ apiVersion: "v1", scopeUri: scope, apiKey: "k", fetchImpl: async () => new Response("not-json", { status: 200 }) });
   await assert.rejects(() => client.searchFacts({ query: "x" }), /non-JSON/);
 });
 
 test("empty query never calls the backend", async () => {
   let calls = 0;
-  const client = new FactApiClient({ scopeUri: scope, apiKey: "k", fetchImpl: async () => { calls++; return new Response("{}", { status: 200 }); } });
+  const client = new FactApiClient({ apiVersion: "v1", scopeUri: scope, apiKey: "k", fetchImpl: async () => { calls++; return new Response("{}", { status: 200 }); } });
   const result = await client.searchFacts({ query: "   " });
   assert.equal(calls, 0);
   assert.deepEqual(result.facts, []);
@@ -118,12 +118,12 @@ test("a generation mismatch is a typed refusal, not a silent mix", async () => {
 });
 
 test("unvalidated or writable registries are refused", async () => {
-  const unvalidated = new FactApiClient({
+  const unvalidated = new FactApiClient({ apiVersion: "v1",
     scopeUri: scope, apiKey: "k",
     fetchImpl: async () => new Response(JSON.stringify(healthPayload({ registry: { generated_at: generation, validated: false, read_only: true } })), { status: 200 })
   });
   await assert.rejects(() => unvalidated.searchFacts({ query: "x" }), (error) => error.details?.code === "fact_api_not_ready" && error.details?.reason === "not_validated");
-  const writable = new FactApiClient({
+  const writable = new FactApiClient({ apiVersion: "v1",
     scopeUri: scope, apiKey: "k",
     fetchImpl: async () => new Response(JSON.stringify(healthPayload({ registry: { generated_at: generation, validated: true, read_only: false }, read_only: false })), { status: 200 })
   });
@@ -133,7 +133,7 @@ test("unvalidated or writable registries are refused", async () => {
 test("a healthy generation is cached for the configured TTL", async () => {
   let healthCalls = 0;
   let failHealth = false;
-  const client = new FactApiClient({
+  const client = new FactApiClient({ apiVersion: "v1",
     scopeUri: scope, apiKey: "k", healthTtlMs: 60000,
     fetchImpl: async (url) => {
       if (String(url).includes("/v1/health")) {
@@ -154,7 +154,7 @@ test("a healthy generation is cached for the configured TTL", async () => {
 
 test("healthTtlMs=0 revalidates before every search", async () => {
   let healthCalls = 0;
-  const client = new FactApiClient({
+  const client = new FactApiClient({ apiVersion: "v1",
     scopeUri: scope, apiKey: "k", healthTtlMs: 0,
     fetchImpl: async (url) => {
       if (String(url).includes("/v1/health")) healthCalls++;

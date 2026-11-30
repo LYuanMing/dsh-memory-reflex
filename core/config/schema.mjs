@@ -63,7 +63,7 @@ export const DEFAULT_CONFIG = Object.freeze({
     // default is off; a failed call degrades to native topic recall.
     factApi: {
       enabled: false,
-      apiVersion: "v1",
+      apiVersion: "v2",
       requireCurrentSnapshot: true,
       baseUrl: "http://127.0.0.1:1940",
       apiKeyEnv: "FACT_API_KEY",

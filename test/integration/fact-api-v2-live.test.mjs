@@ -55,3 +55,34 @@ test("live KSC v2 assertion relations and risk routes answer explicitly", { skip
   const risk = await client.assertionRisk(id);
   assert.equal(typeof risk.blocked_for_current, "boolean");
 });
+
+test("live KSC v2 history and eligibility routes answer explicitly", { skip: !enabled }, async () => {
+  const client = liveClient();
+  const result = await client.searchFacts({ query: "max_concurrent", limit: 1 });
+  const id = result.facts[0].id;
+  const history = await client.assertionHistory(id);
+  assert.ok(Array.isArray(history.revisions));
+  assert.ok(history.revisions.length >= 1);
+  const eligibility = await client.assertionEligibility(id);
+  assert.ok(["eligible", "conditional", "ineligible"].includes(eligibility.eligibility.status));
+});
+
+test("live KSC v2 health is cached within the TTL", { skip: !enabled }, async () => {
+  const paths = [];
+  const counting = new FactApiClient({
+    baseUrl, apiKey, apiVersion: "v2", scopeUri: scope, timeoutMs: 5000,
+    fetchImpl: async (url, init) => { paths.push(new URL(url).pathname); return fetch(url, init); }
+  });
+  await counting.ensureReady({ force: true });
+  await counting.ensureReady();
+  assert.equal(paths.filter((p) => p === "/v2/health").length, 1);
+});
+
+test("live KSC v2 successor resolution is explicit when the relation is incomplete", { skip: !enabled }, async () => {
+  const client = liveClient();
+  const superseded = await client.searchFacts({ query: "见证模块", limit: 5, includeHistorical: true });
+  const candidate = superseded.facts.find((f) => f.lifecycleStatus === "superseded") ?? null;
+  if (!candidate) return;
+  const successor = await client.successorFor({ superseded_by: candidate.ksc?.supersession?.supersededBy ?? [] });
+  assert.ok(successor === null || successor.id.startsWith("asrt-"));
+});

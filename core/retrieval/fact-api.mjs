@@ -5,6 +5,7 @@ import { detectCondition, detectException, detectHedge, detectNegation } from ".
 import { isWithinScope, normalizeUri } from "../security/scope.mjs";
 import { sha1 } from "../util/hash.mjs";
 import { RetrievalError } from "../errors.mjs";
+import { factSemantics } from "../facts/semantics.mjs";
 
 /**
  * Read-only client for the memory_ops Fact Query API (fact-api-v1).
@@ -90,7 +91,12 @@ export function factFromApiRecord(record, { scopeUri, allowStale = false, requir
     sourceUri: uri,
     scopeUri,
     docRevision,
-    lifecycleStatus: record.lifecycle_status ?? record.status ?? "current",
+    lifecycleStatus: record.lifecycle_status ?? record.status ?? "unknown",
+    resolutionStatus: statusOf(record.resolution_status) || "unknown",
+    eligibility: null,
+    eligibilityStatus: null,
+    riskOverlay: null,
+    riskRevision: null,
     supersedes: record.supersedes ?? [],
     supersededBy: record.superseded_by ?? [],
     sourceStatus: status,
@@ -198,6 +204,7 @@ export function assertionToFact(assertion, { scopeUri, generation = null, relati
     eligibility: eligibilityStatus === "eligible" ? true : eligibilityStatus === "ineligible" ? false : null,
     eligibilityStatus: eligibilityStatus || null,
     riskOverlay: riskLevel ? { level: "block", blockedForCurrent: true } : null,
+    riskRevision: assertion.risk_revision == null ? null : String(assertion.risk_revision),
     supersession: {
       supersededBy: [assertion.superseded_by ?? []].flat().filter(Boolean).map(String),
       supersedes: [assertion.supersedes ?? []].flat().filter(Boolean).map(String),
@@ -208,9 +215,7 @@ export function assertionToFact(assertion, { scopeUri, generation = null, relati
     indexCheckpoint: semanticCheckpoint ? String(semanticCheckpoint) : null,
     corpusCompleteness: corpusCompleteness ?? null
   };
-  return {
-    ok: true,
-    fact: {
+  const fact = {
       id: assertionId,
       nativeId: primary.local_fact_id ?? null,
       revision: assertionId + "@" + String(revision),
@@ -249,6 +254,8 @@ export function assertionToFact(assertion, { scopeUri, generation = null, relati
       eligibility: ksc.eligibility,
       eligibilityStatus: ksc.eligibilityStatus,
       riskOverlay: ksc.riskOverlay,
+      riskRevision: ksc.riskRevision,
+      apiVersion: "v2",
       semantics: {
         subject: owner || null,
         owner: owner && owner !== "_unknown" ? owner : null,
@@ -261,8 +268,9 @@ export function assertionToFact(assertion, { scopeUri, generation = null, relati
         text: claim.text ?? statement
       },
       ksc
-    }
-  };
+    };
+  fact.semantics = factSemantics(fact);
+  return { ok: true, fact };
 }
 
 export class FactApiClient {
@@ -271,7 +279,7 @@ export class FactApiClient {
     timeoutMs = 1200, scopeUri, allowStale = false, requireFresh = true,
     fetchImpl = globalThis.fetch, maxFacts = 40,
     expectedGeneration = null, requireValidated = true, requireReadOnly = true,
-    healthTtlMs = 60_000, apiVersion = "v1", requireCurrentSnapshot = true
+    healthTtlMs = 60_000, apiVersion = "v2", requireCurrentSnapshot = true
   } = {}) {
     this.baseUrl = baseUrl;
     this.configKey = apiKey;
@@ -377,6 +385,11 @@ export class FactApiClient {
       semanticCheckpoint: v2 ? (payload?.semantic_checkpoint ?? registry.semantic_checkpoint ?? null) : null,
       corpusCompleteness: v2 ? (payload?.corpus_completeness ?? registry.corpus_completeness ?? "unknown") : null,
       assertions: v2 ? Number(payload?.counts?.assertions ?? registry?.counts?.assertions ?? 0) : null,
+      riskRevision: v2 ? (payload?.risk_revision ?? registry?.risk_revision ?? null) : null,
+      capabilities: {
+        assertionSearch: v2, currentResolution: v2, history: v2, successor: v2,
+        eligibility: v2, relations: v2, risk: v2, knowledgeValidity: v2
+      },
       facts: Number(registry?.counts?.facts ?? payload?.counts?.facts ?? 0),
       topics: Number(registry?.counts?.topics ?? payload?.counts?.topics ?? 0),
       checkedAt: new Date(now).toISOString()
@@ -462,10 +475,12 @@ export class FactApiClient {
   async successorFor(assertion, { timeoutMs, signal } = {}) {
     if (this.apiVersion !== "v2") return null;
     const successor = assertion?.successor ?? null;
-    const successorId = typeof successor === "object" ? successor.assertion_id : (successor ? String(successor) : null);
+    const successorId = successor && typeof successor === "object" ? successor.assertion_id : (successor ? String(successor) : null);
     if (successorId) {
       const payload = await this.assertionById(successorId, { timeoutMs, signal });
-      return payload?.assertion ? assertionToFact(payload.assertion, { scopeUri: this.scopeUri, generation: this.lastHealth?.generation ?? null }) : null;
+      if (!payload?.assertion) return null;
+      const converted = assertionToFact(payload.assertion, { scopeUri: this.scopeUri, generation: this.lastHealth?.generation ?? null });
+      return converted.ok ? converted.fact : null;
     }
     const supersededBy = [assertion?.superseded_by ?? []].flat().filter(Boolean);
     if (!supersededBy.length) return null;

@@ -1,0 +1,178 @@
+{
+  "health": {
+    "schema_version": "fact-api-v2",
+    "registry_generation": "gen-fixture-001",
+    "relation_revision": 7,
+    "semantic_checkpoint": "checkpoint-fixture",
+    "corpus_completeness": "complete",
+    "snapshot_status": "current",
+    "read_only": true,
+    "registry": {
+      "ok": true,
+      "read_only": true,
+      "counts": {
+        "facts": 1,
+        "topics": 1,
+        "assertions": 1
+      }
+    }
+  },
+  "assertion": {
+    "assertion_id": "asrt-fixture-001",
+    "assertion_revision": 2,
+    "assertion_type": "configuration",
+    "knowledge_key": "kk:v1:configuration:fixture:max_concurrent",
+    "claim": {
+      "text": "max_concurrent=2",
+      "owner": "fixture",
+      "predicate": "max_concurrent",
+      "value": 2,
+      "unit": null,
+      "polarity": 1
+    },
+    "lifecycle_status": "current",
+    "lifecycle_basis": "fixture",
+    "eligibility": {
+      "status": "eligible"
+    },
+    "risk_revision": 3,
+    "evidence_status": "user_reported",
+    "evidence_refs": [
+      {
+        "evidence_id": "ev-fixture-1",
+        "source_uri": "viking://user/admin/memories/topics/fixture/context.md",
+        "source_revision": {
+          "sha256": "abc123"
+        }
+      }
+    ],
+    "source_facts": [
+      {
+        "fact_uid": "fact-fixture-001",
+        "local_fact_id": "F001",
+        "topic_uri": "viking://user/admin/memories/topics/fixture/context.md",
+        "original_text": "- F001 [观察；用户报告] max_concurrent=2",
+        "source_revision": {
+          "sha256": "abc123",
+          "version": "3"
+        }
+      }
+    ],
+    "shared_conditions": {},
+    "local_conditions": {},
+    "exceptions": [],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  "assertions": {
+    "items": [
+      {
+        "assertion_id": "asrt-fixture-001",
+        "assertion_revision": 2,
+        "assertion_type": "configuration",
+        "knowledge_key": "kk:v1:configuration:fixture:max_concurrent",
+        "claim": {
+          "text": "max_concurrent=2",
+          "owner": "fixture",
+          "polarity": 1
+        },
+        "lifecycle_status": "current",
+        "eligibility": {
+          "status": "eligible"
+        },
+        "risk_revision": 3,
+        "evidence_status": "user_reported",
+        "source_facts": [
+          {
+            "fact_uid": "fact-fixture-001",
+            "local_fact_id": "F001",
+            "topic_uri": "viking://user/admin/memories/topics/fixture/context.md",
+            "original_text": "- F001 [观察；用户报告] max_concurrent=2",
+            "source_revision": {
+              "sha256": "abc123",
+              "version": "3"
+            }
+          }
+        ]
+      }
+    ],
+    "total": 1,
+    "truncated": false,
+    "relation_revision": 7,
+    "semantic_checkpoint": "checkpoint-fixture",
+    "corpus_completeness": "complete"
+  },
+  "history": {
+    "assertion_id": "asrt-fixture-001",
+    "revisions": [
+      {
+        "assertion_id": "asrt-fixture-001",
+        "assertion_revision": 1,
+        "claim": {
+          "text": "max_concurrent=1"
+        },
+        "lifecycle_status": "superseded"
+      },
+      {
+        "assertion_id": "asrt-fixture-001",
+        "assertion_revision": 2,
+        "claim": {
+          "text": "max_concurrent=2"
+        },
+        "lifecycle_status": "current"
+      }
+    ],
+    "is_historical": true
+  },
+  "current": {
+    "items": [
+      {
+        "assertion_id": "asrt-fixture-001",
+        "assertion_revision": 2,
+        "claim": {
+          "text": "max_concurrent=2",
+          "owner": "fixture",
+          "polarity": 1
+        },
+        "knowledge_key": "kk:v1:configuration:fixture:max_concurrent",
+        "lifecycle_status": "current",
+        "eligibility": {
+          "status": "conditional"
+        },
+        "evidence_status": "user_reported",
+        "source_facts": [
+          {
+            "fact_uid": "fact-fixture-001",
+            "local_fact_id": "F001",
+            "topic_uri": "viking://user/admin/memories/topics/fixture/context.md",
+            "original_text": "- F001 [观察；用户报告] max_concurrent=2",
+            "source_revision": {
+              "sha256": "abc123"
+            }
+          }
+        ]
+      }
+    ],
+    "relation_revision": 7
+  },
+  "relations": {
+    "edges": [
+      {
+        "type": "SUPERSEDE",
+        "from": "asrt-fixture-001",
+        "to": "asrt-fixture-000"
+      }
+    ]
+  },
+  "risk": {
+    "assertion_id": "asrt-fixture-001",
+    "blocked_for_current": true,
+    "level": "high",
+    "reason": "fixture risk"
+  },
+  "eligibility": {
+    "assertion_id": "asrt-fixture-001",
+    "status": "ineligible",
+    "reason": "fixture ineligible"
+  }
+}

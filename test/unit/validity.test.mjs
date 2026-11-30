@@ -155,3 +155,36 @@ test("source revisions are compared only within the same retrieval origin", () =
     fact: factApi, need, config, runtimeFacts: { sourceRevisions: new Map([["fact-api|" + uri, "registry-r0"]]) }
   }).reason, "source_revision_mismatch");
 });
+
+test("risk revision mismatch invalidates a cached candidate", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前风险状态是什么？" });
+  const fact = kscFact({ ksc: ksc({ riskRevision: "risk-r1" }) });
+  assert.equal(assessKnowledgeValidity({
+    fact, need, config, runtimeFacts: { riskRevision: "risk-r2" }
+  }).reason, "risk_revision_mismatch");
+  assert.equal(assessKnowledgeValidity({
+    fact, need, config, runtimeFacts: { riskRevision: "risk-r1" }
+  }).status, "valid");
+});
+
+test("pre-step revalidation drops context-known, revoked-scope and inapplicable facts", () => {
+  const config = makeConfig();
+  const need = makeNeed({ id: "n-ctx", question: "当前配置是什么？" });
+  const known = kscFact({ id: "F-known", ksc: ksc({}) });
+  const revoked = kscFact({ id: "F-revoked", ksc: ksc({}) });
+  const wrongPlatform = kscFact({ id: "F-platform", conditions: ["Windows 专用"], ksc: ksc({}) });
+  revoked.scopeUri = "viking://user/admin/memories/topics/other-project/";
+  const groups = [{ need, facts: [known, revoked, wrongPlatform] }];
+  const result = revalidateGroups({
+    groups, needsById: new Map([[need.id, need]]), config,
+    runtimeFacts: {
+      platform: "linux",
+      allowedScopes: [known.scopeUri],
+      contextKnowledge: { classify: (fact) => fact.id === "F-known" ? { state: "fully_known", reason: "same_assertion_visible" } : { state: "unknown" } }
+    }
+  });
+  assert.equal(result.groups.length, 0);
+  const reasons = result.dropped.map((d) => d.reason).sort();
+  assert.deepEqual(reasons, ["context_fully_known", "platform_mismatch:win32", "scope_revoked"]);
+});

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FactApiClient, assertionToFact, FACT_API_V2_VERSION } from "../../core/retrieval/fact-api.mjs";
+import { FactApiClient, assertionToFact, factFromApiRecord, FACT_API_V2_VERSION } from "../../core/retrieval/fact-api.mjs";
 
 const scope = "viking://user/admin/memories/topics/test-project/";
 const topic = scope + "state.md";
@@ -142,4 +142,32 @@ test("v2 health exposes relation revision and corpus completeness", async () => 
   assert.equal(healthState.relationRevision, 1);
   assert.equal(healthState.corpusCompleteness, "partial");
   assert.equal(healthState.assertions, 10);
+});
+
+test("v2 health exposes the knowledge-validity capability set", async () => {
+  const healthState = await client().ensureReady({ force: true });
+  assert.deepEqual(healthState.capabilities, {
+    assertionSearch: true, currentResolution: true, history: true, successor: true,
+    eligibility: true, relations: true, risk: true, knowledgeValidity: true
+  });
+});
+
+test("v2 is the client default; v1 remains an explicit compatibility path", () => {
+  const c = new FactApiClient({ baseUrl: "http://127.0.0.1:1940", scopeUri: scope });
+  assert.equal(c.apiVersion, "v2");
+  const v1 = new FactApiClient({ baseUrl: "http://127.0.0.1:1940", scopeUri: scope, apiVersion: "v1" });
+  assert.equal(v1.apiVersion, "v1");
+});
+
+test("v1 records without lifecycle stay unknown and do not claim validity", () => {
+  const converted = factFromApiRecord({
+    topic_uri: topic, local_fact_id: "F011", statement: "vlm timeout: 300 秒。",
+    evidence_level: "配置", source_status: "fresh"
+  }, { scopeUri: scope, requireFresh: true });
+  assert.equal(converted.ok, true);
+  assert.equal(converted.fact.lifecycleStatus, "unknown");
+  assert.equal(converted.fact.eligibility, null);
+  assert.equal(converted.fact.eligibilityStatus, null);
+  assert.equal(converted.fact.riskOverlay, null);
+  assert.equal(converted.fact.riskRevision, null);
 });

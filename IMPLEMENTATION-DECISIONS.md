@@ -1547,3 +1547,38 @@
 **证据**：`eval/results/ksc-v2-retrieval-20261130.json`（59,044 B，`6faf9b48…`）、`eval/results/ksc-v2-query-variants-20261130.json`（52,526 B，`0b181faf…`）；脚本 `eval/run-ksc-retrieval-eval.mjs`、`eval/diagnose-ksc-query-variants.mjs`。
 
 **限制**：机器/assistant 标签，不是独立人审或 Task Success；4/41 正例在快照中无可 resolve 断言；只代表该快照与这批查询。
+
+
+## D-105 KSC v2 真实接线与 v1 显式降级
+
+**依据**：m24791；D-102/D-103/D-104。
+
+**问题**：适配 harness 与 fixture 通过不等于真实 HTTP v2 消费；旧客户端默认仍请求 v1，且 v1 缺 lifecycle 时默认 `current` 会把未知状态冒充当前。
+
+**决定**：
+
+1. `FactApiClient` 默认 `apiVersion="v2"`；`ensureReady` 从 `/v2/health` 读取 `registry_generation`、`relation_revision`、`semantic_checkpoint`、`corpus_completeness`，并要求 `snapshot_status=current`、`read_only=true`、`registry.ok`。
+2. 实现并实测 Assertion Search、Current、History、Relations、Risk、Eligibility、Successor、Generation/Health 八类路由；successor 无结果返回 `null`，不崩溃。
+3. v1 保留但显式降级：缺 lifecycle 记为 `unknown`，输出 `resolutionStatus="unknown"`，eligibility/risk 为 `null`，并写一次 `fact_api_v1_degraded`；不得把 v1 缺失能力当 v2 能力。
+4. 端口来自 `retrieval.factApi.baseUrl` 或 `FACT_API_BASE_URL`，不硬编码生产 1941；本轮只使用隔离 1943。
+
+**证据**：`docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json`（84,578 B，73130eff…，8 路由全 200）；`test/contract/ksc-v2-fixtures.test.mjs` 5/5、`test/unit/fact-api-v2.test.mjs` 11/11、`test/integration/fact-api-v2-live.test.mjs` 7/7；报告 `docs/KSC_V2_CLIENT_INTEGRATION_REPORT.md`。
+
+**限制**：1943 是隔离服务；v2 搜索仍为词项计数，中文配置问句召回 0；无生产 lifecycle/successor 正向样本。
+
+## D-106 pre-step 重验与资格语义保留
+
+**依据**：m24791；D-105。
+
+**问题**：只在候选转换时检查资格，异步候选迟到、缓存过期、scope 变更、上下文已覆盖或 knowledge 更新后，旧候选仍可能被注入；把 eligible/conditional/ineligible 压成 Boolean 会丢失用途限制。
+
+**决定**：
+
+1. `assertionToFact` 保留 `eligibilityStatus`、`lifecycleStatus`、`resolutionStatus`、`riskOverlay`、`riskRevision`、`conditions`、`semantics`；`conditional` 不作为确定当前值，只允许带标记的条件化参考；`ineligible` 硬拒。
+2. `revalidateGroups` 在注入前检查 assertion/source/registry/relation/risk revision、scope 是否仍授权、平台/版本/条件适用性、当前上下文是否已 `fully_known/conflicted/outdated`；任一不通过则整组 drop 或拒绝，不靠高相关/高收益绕过。
+3. 来源 revision 分域（`topic|uri` / `fact-api|uri`）保持；risk revision 不匹配拒绝。
+4. 不宣称线性一致注入：已持久化内容无法撤回；只能做注入前复核与后续更正。
+
+**证据**：`test/unit/validity.test.mjs` 13/13；真机 C `session-302255ea-aa96-4eeb-83ed-adb08645abde`（v2 独有补回、173 tokens、conditional、step3 已知抑制）；`docs/evidence/KSC-V2-REAL-DSH-20261130.json`（9,591 B，a6b7e1e5…）；报告 `docs/PRE_STEP_REVALIDATION_REPORT.md`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md` §8。
+
+**限制**：无真实并发竞态/SIGKILL 时点测试；C 组是 mock LLM + Shadow，无真实注入或 Task Success。

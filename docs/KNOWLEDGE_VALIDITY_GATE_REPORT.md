@@ -13,7 +13,7 @@
 3. `unknown` 不提升为 current：默认 `conditional` 并附“当前有效性未记录：条件化参考”；可配置 `unknownPolicy=abstain` 或 `allowConditional=false`。
 4. 历史查询允许旧事实，但必须显式标记“历史记录：不是当前有效知识”；当前问句下 `superseded/retired/outdated/expired` 一律拒绝。
 5. 真机 Shadow 已验证标记出现在注入块中：`session-e5182844-cf2d-4c97-b20c-7167e90e5b23` step2，`F54971e3e0d`，`validityConditional=[{reason:"unknown_validity"}]`，注入块含“知识有效性：当前有效性未记录：条件化参考”；无真实注入/账本。
-6. Memory Ops KSC 代码（IN_PROGRESS）已通过隔离 Fact API v2（127.0.0.1:1946，只读）提供 assertion/lifecycle/eligibility/risk/successor；Reflex 已消费。修复内联正文读取后，同 prompt 的 Topic-only 与 Topic+v2 都选中 Topic 事实 `F3feeeb9ea8`（164 tokens，`unknown_validity` 条件化）；v2 查询正常返回 2 条但未改变选择。这仍是隔离联调，不是生产 KSC，也不是 v2 独有召回的证据。
+6. Memory Ops KSC 代码（IN_PROGRESS）已通过隔离 Fact API v2（1943，只读）提供 assertion/lifecycle/eligibility/risk/successor；Reflex 客户端默认 `apiVersion=v2` 并已真实消费。2026-11-30 的 `maxTopics=1` 真机 Shadow 会话 `session-302255ea-aa96-4eeb-83ed-adb08645abde` 首次由 v2 断言 `asrt-3be237853d0e0d3e1808`（F061）独有补回 Topic Top-1 之外的 `context-notes.md` 事实，选中 173 tokens，并因 `evidence_not_current` 标为条件化；step3 已抑制重复注入。这仍是隔离 KSC，不是生产 KSC，也不是 Task Success 证据。
 7. “已确认失效”规则已在隔离 Fact API 的真实 lifecycle 标签上验证（20/20 superseded 被当前问句拒绝，20/20 历史问句允许；10/10 hypothesis 条件化；10/10 current 有效），但这不是生产 KSC，也不是生产失效样本。
 
 ## 2. 顺序与调用点
@@ -127,17 +127,15 @@ pre-step
 - `docs/evidence/FACT-API-KSC-20261130.json`：2,541 B，SHA256 `0d9bf570c7a21844a96ffb411cade909264f2e90a2b1b6edf9db06ed05b1d7ff`。
 - `docs/evidence/FACT-API-KSC-20261130.txt`：519 B，SHA256 `ce5e6eb49a5bc90e0f3d6b704500e66b1fca979824ea0e5a91ef162304bb6d94`。
 
-### 6.2.1 Fact API v2（KSC 1.0）隔离联调
+### 6.2.1 Fact API v2（KSC 1.0）真实 HTTP 联调
 
-- 服务：`http://127.0.0.1:1946`，`fact-api-v2`，只读；快照 `_work/ksc-snapshot-1`，generation `gen-d71ec77d894471682c7e4dbe`；12,257 assertions / 2,049 keys / 944 relations / 864 risks；`relation_revision=1`，`semantic_checkpoint=9371af2c…`，`corpus_completeness=partial`。
-- 客户端：`core/retrieval/fact-api.mjs` 的 `apiVersion:"v2"`；`assertionToFact` 强制 scope 校验，保留 assertion/lifecycle/eligibility/risk/source revision；`requireCurrentSnapshot` 拒绝非 current 快照与 generation 不一致。
-- 真机 A/B Shadow（修复逐 topic read 预算后）：
-  - Topic-only `session-719be38b-2772-4484-b00e-e8a884380c2a`：643 facts、0 errors、196 ms，选中 `F3feeeb9ea8`（164 tokens，`unknown_validity`）。
-  - Topic+v2 `session-a03f38c9-155d-43fe-b050-43eda1d29191`：`fact_api_query returned 2/total 2`，generation `gen-d71ec77d894471682c7e4dbe`、relationRevision 1、corpus partial；644 facts、0 errors、909 ms，仍选中 `F3feeeb9ea8`（164 tokens，`unknown_validity`）。
-  - 结论：v2 消费正确，但本案例没有证明 v2 独有召回或改变选择。
-- 早先 `session-5e737463…` 选 `asrt-3be237853d0e0d3e1808`（173 tokens）是 `maxTopics=5` 但每 need 只允许 3 次 read、2 个 topic read 失败（含 context-notes.md）造成的路径差异，不是 v2 独有召回证据。
-- 证据：`docs/evidence/KSC-FACT-API-V2-20261130.json/.txt`（v2 消费初测，历史）、`docs/evidence/KSC-FACT-API-V2-INLINE-20261130.json`（3,002 B，SHA256 `d9bf40cc4bf2ac2bf458533f1cd2f1333702f42e4e897c5c6bdfa9f6cba7d9cd`）、`.txt`（1,899 B，SHA256 `b87865b64662f0a1105b92fa1899d30c5eb4343a9140e7b193c38f3ff45e0d1b`）。
-- 限制：v2 搜索是词项计数，不是完整语义检索；`corpus_completeness=partial`；单 prompt、mock LLM、Shadow，无真实注入/账本；不能据此宣称失效知识生产可用。
+- 隔离服务：`http://127.0.0.1:1943`，`fact-api-v2`，只读；快照 generation `gen-b80ea15824c5a742e64ac8b6`；11,148 assertions / 367 topics / 2,002 knowledge keys / 521 relations / 681 risks；`relation_revision=1`，`semantic_checkpoint=058eb203…`，`corpus_completeness=partial`。
+- 客户端：`core/retrieval/fact-api.mjs` 默认 `apiVersion:"v2"`；`ensureReady` 校验 schema、snapshot current、read-only、generation；`assertionToFact` 强制 scope 并保留 assertion/lifecycle/eligibility/risk/source revision；v1 仅在显式 `apiVersion:"v1"` 时启用，缺失 validity 能力时写 `fact_api_v1_degraded`。
+- 真实 HTTP：8 个 v2 路由全部 200（health 202 ms、search 233 ms、by-id 159 ms、current 318 ms、history 109 ms、relations 112 ms、risk 108 ms、eligibility 166 ms），证据 `docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json`。
+- 真机 C（`session-302255ea-aa96-4eeb-83ed-adb08645abde`，headless shadow，mock LLM，`maxTopics=1`）：step1 准入 need；step1 异步 518 ms 返回 10 候选；v2 断言 `asrt-3be237853d0e0d3e1808`（F061，lifecycle current，eligibility eligible）排名第一；step2 选中 173 tokens，`validityConditional=[{reason:"evidence_not_current"}]`；step3 `needs=[]`、`known=1`，无重复注入。Topic Top-1 是 `dsh-runtime-and-mcp.md`，断言来源 `context-notes.md` 不在 Top-1，因此这是 v2 路径补回，不是 Topic 重复。
+- 早先 `session-5e737463…` 的 173 tokens 归因已撤回：该次是 Topic read 预算失败造成的路径差异，不是 v2 独有召回证据；保留为历史。
+- 证据：`docs/evidence/KSC-V2-REAL-DSH-20261130.json`、`KSC-V2-REAL-DSH-decisions-20261130.jsonl`、`KSC-V2-CLIENT-HTTP-1943-20261130.json`。
+- 限制：v2 搜索是短文本词项检索，中文自然语言配置问句和多数配置键返回 0；`corpus_completeness=partial`；单 prompt、mock LLM、Shadow，无真实注入/账本；不能据此宣称失效知识生产可用或 Task Success。
 
 ### 6.3 Generation 失效
 
@@ -164,13 +162,13 @@ pre-step
 - `test/unit/validity.test.mjs` 10/10：ineligible、revoked、retracted、superseded 当前/历史、validUntil、generation/revision mismatch、unknown、block 风险。
 - `test/unit/ksc-contract.test.mjs` 5/5。
 - `test/integration/app.test.mjs`：validity gate 在 pre-step 过滤，最终复核删除组。
-- `test/unit/fact-api-v2.test.mjs` 8/8、`test/integration/fact-api-v2-live.test.mjs` 4/4（隔离 1946）。
-- 全量：401 tests / 386 pass / 15 skipped（标准，`tests-full-20261130bs.txt`）；401/401（live，`tests-full-20261130bt.txt`）。
+- `test/unit/fact-api-v2.test.mjs` 11/11、`test/integration/fact-api-v2-live.test.mjs` 7/7（隔离 1943）、`test/contract/ksc-v2-fixtures.test.mjs` 5/5。
+- 全量：414 tests / 396 pass / 18 skipped（标准，`tests-full-20261130bu.txt`）；414/414（live，`tests-full-20261130bv.txt`）。
 
 ## 7. 尚未验证 / 风险
 
-1. **无生产 KSC**：Memory Ops KSC 仍是 IN_PROGRESS；1946 是隔离服务，没有生产 lifecycle 样本。
-2. **无真实跨 Topic 取代**：v2 返回 `successor`/`source_revision`，但尚未用真实跨 Topic 取代链验证。
+1. **无生产 KSC**：Memory Ops KSC 仍是 IN_PROGRESS；1943 是隔离服务，没有生产 lifecycle 样本。
+2. **无真实跨 Topic 取代**：1943 的 superseded 样本 `superseded_by=[]`、`resolution_status=relation_incomplete`，客户端 `successorFor` 返回 null；fixture 覆盖分支，真实取代链仍未验证。
 3. **unknown 默认条件化可能仍注入旧知识**：这是有意的保守策略，但在生产前需要人工复核“条件化参考”是否足够安全；严格模式 `unknownPolicy=abstain` 可作对照。
 4. **历史查询识别是启发式**：中文关键词覆盖有限；误判会允许旧事实，需在 E3/E4 数据集验证。
 5. **最终复核的并发窗口**：pre-step 最后检查与事务之间仍有毫秒级窗口；Reflex 不假设能撤回已持久化内容，只保证不在已知失效时注入。
@@ -184,3 +182,10 @@ pre-step
 2. 构建 E3 对抗集（同名不同实体、同实体不同属性、单位、版本、当前/建议、配置/物理能力、条件、元事实、否定假设）。
 3. 在 Shadow 中统计 `knowledge_invalid`、`conditional`、`historical` 的比例和人工复核。
 4. 用真实跨 Topic 取代链验证 `successor` 解析与 `corpus_completeness=partial` 的降级语义。
+
+## 8. KSC v2 资格语义与 pre-step 重验（2026-11-30）
+
+- v2 断言转换不再把资格压成布尔：`eligibilityStatus` 保留 `eligible/conditional/ineligible`，`conditional` 保持条件化参考，`ineligible` 在 validity gate 硬拒。
+- v1 缺失 lifecycle 时默认 `unknown`，不再冒充 `current`；v1 缺 validity 能力时记录 `fact_api_v1_degraded`。
+- pre-step 最终复核检查 assertion/source/registry/relation/risk revision、scope、适用性、上下文已知与条件；组级失败整组拒绝。
+- 真机 C 只观察到 `validityConditional`，没有诱发并发 generation/relation 变化；因此 pre-step 重验是单测/集成级证据，不是真实竞态证据。详见 `docs/PRE_STEP_REVALIDATION_REPORT.md`。
