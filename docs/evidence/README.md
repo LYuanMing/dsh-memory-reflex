@@ -980,3 +980,11 @@
 - 账本修复：transaction/ledger/persistence/recovery 记录 `needIds`；旧行按决策 groups 归属后 missing injection 0（39 条 ledger 行 = 40 个 need 级注入）。
 - 证据：`eval/results/runtime-delivery.json`（12,025 B，SHA256 815079DE03DAF06C3E69236704C7F3AE18B65C5D160DA0972DC197652D92367B）、`.md`（753 B，525EEC9A…）；报告 `docs/RUNTIME_DELIVERY_REPORT.md`；测试 `tests-full-20261201aq.txt`（标准 456/438+18）、`tests-full-20261201ar.txt`（live 456/456）。
 - 限制：非受控 A/B、跨多个 commit、含自诊断流量；1.0 注入 OTR 不是召回成功率；不测事实正确性或 Task Success。
+
+## 91. E1 Need Detection 基准（2026-12-01）
+
+- `eval/need-cases.json`：100 个决策点 = 50 正例 + 50 负例，10 类各 10；30 条真实会话摘录（tool_error/successful_tool/delegated）+ 70 条合成场景；labelSource=assistant_curated，rubric need-rubric-v2。
+- 首轮 precision 0.9245 / recall 0.98；4 个格式指令或 imperative check 误报、1 个格式指令误标正例、2 个历史问句 gap 标错。修复 R2 输出指令负向前瞻、R1 imperative 守卫、历史 gap 期望后 100/100（precision/recall/F1/accuracy/specificity 1.00，kind/gap 1.00）。
+- 真实负载回归：24 会话 v9、`EVAL_MAX_RETRIEVALS=0` 只跑检测，修复前后 admitted 均 28；旧 v9 的 29 条来自更早检测器版本，不能归因于 E1。
+- 证据：`eval/need-cases.json`（446,766 B，SHA256 775316B3…）、`eval/results/need-benchmark.json`（52,046 B，0C28CB14…）、`.md`；`eval/results/workload-replay-need-e1-v9.json`（65AC331C…）与 `workload-replay-need-before-e1-v9.json`（DA99576D…）。
+- 限制：70% 合成场景、assistant_curated、修复后回归基准；不是真实负载流行率、不是人审、不是 Task Success。

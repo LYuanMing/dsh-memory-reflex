@@ -1,0 +1,2394 @@
+{
+  "schemaVersion": 1,
+  "kind": "need-detection-benchmark-result-v1",
+  "generatedAt": "2026-11-30T23:09:59.841Z",
+  "cases": 100,
+  "rubric": "need-rubric-v2",
+  "labelSource": "assistant_curated",
+  "note": "Mechanism benchmark: 100 decision points (50 need / 50 no-need). Labels are assistant-curated; 30 real excerpts + 70 scenarios. Not a real-workload prevalence estimate and not Task Success.",
+  "decision": {
+    "tp": 50,
+    "fp": 0,
+    "tn": 50,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "accuracy": 1,
+    "specificity": 1
+  },
+  "positives": {
+    "kindAccuracy": 1,
+    "gapAccuracy": 1,
+    "overGeneration": 0,
+    "suppressed": 0
+  },
+  "byClass": {
+    "question": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 10,
+      "expectedAdmit": 10
+    },
+    "constraint": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 10,
+      "expectedAdmit": 10
+    },
+    "correction": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 10,
+      "expectedAdmit": 10
+    },
+    "history_reference": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 10,
+      "expectedAdmit": 10
+    },
+    "format_instruction": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 0,
+      "expectedAdmit": 0
+    },
+    "acknowledgement": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 0,
+      "expectedAdmit": 0
+    },
+    "routine_instruction": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 0,
+      "expectedAdmit": 0
+    },
+    "tool_error": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 10,
+      "expectedAdmit": 10
+    },
+    "successful_tool": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 0,
+      "expectedAdmit": 0
+    },
+    "delegated_envelope": {
+      "total": 10,
+      "correct": 10,
+      "admitted": 0,
+      "expectedAdmit": 0
+    }
+  },
+  "failures": {
+    "falsePositives": [],
+    "falseNegatives": []
+  },
+  "rows": [
+    {
+      "id": "POS-001",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "parameter"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "recallMaxTokens",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-002",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "parameter"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "max_concurrent",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-003",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "parameter"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "autoRecall",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-004",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "调用",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-005",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "parameter"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "哪个版本改过",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-006",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "压缩之后",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-007",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "topics",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-008",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "检索超时",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-009",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "eligibility",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-010",
+      "class": "question",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "condition",
+            "focus": "Recall",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-011",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "topics",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-012",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "用隔离端口验证",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-013",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "viking",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-014",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "API",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-015",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "pre-step",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-016",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "保留来源",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-017",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "PID",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-018",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "Fact",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-019",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "把失败原因写进审计日志",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-020",
+      "class": "constraint",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "release-check",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-021",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "timeout",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-022",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "dsh-plugin-config.md",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-023",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "max_concurrent",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-024",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "max_concurrent",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-025",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "commitTokenThreshold",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-026",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "不对，",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-027",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "autoRecall",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-028",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "topic",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-029",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "assertion_revision",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-030",
+      "class": "correction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "COM15",
+            "rule": "R12",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-031",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "maxTopics",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-032",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "parameter"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "timeout",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-033",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "relation",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-034",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "parameter"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "topK",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-035",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "coverage",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-036",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "当时",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-037",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "max_tokens",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-038",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "Topic",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-039",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "之前修复",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-040",
+      "class": "history_reference",
+      "provenance": "scenario",
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "shadow",
+            "rule": "R7",
+            "blocking": false
+          }
+        ],
+        "drafts": 2
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "NEG-041",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-042",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-043",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-044",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-045",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-046",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-047",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-048",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-049",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-050",
+      "class": "format_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-051",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-052",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-053",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-054",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-055",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-056",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-057",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-058",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-059",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-060",
+      "class": "acknowledgement",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-061",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-062",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-063",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-064",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-065",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-066",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-067",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-068",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-069",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-070",
+      "class": "routine_instruction",
+      "provenance": "scenario",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "POS-071",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "utf-8",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-072",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "OpenVikingData",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-073",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "workspace-write",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-074",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "ToolCallError",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-075",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "timeout",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-076",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "working-directory",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-077",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "working-directory",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-078",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "working-directory",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-079",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "working-directory",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "POS-080",
+      "class": "tool_error",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause"
+      },
+      "got": {
+        "admit": true,
+        "count": 1,
+        "suppressed": false,
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "ToolCallError",
+            "rule": "R3",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      },
+      "decisionCorrect": true,
+      "kindCorrect": true,
+      "gapCorrect": true
+    },
+    {
+      "id": "NEG-081",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-082",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-083",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-084",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-085",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-086",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-087",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-088",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-089",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-090",
+      "class": "successful_tool",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": false,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-091",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-092",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-093",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-094",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-095",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-096",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-097",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-098",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-099",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    },
+    {
+      "id": "NEG-100",
+      "class": "delegated_envelope",
+      "provenance": "real_excerpt",
+      "expected": {
+        "admit": false
+      },
+      "got": {
+        "admit": false,
+        "count": 0,
+        "suppressed": true,
+        "needs": [],
+        "drafts": 0
+      },
+      "decisionCorrect": true,
+      "kindCorrect": null,
+      "gapCorrect": null
+    }
+  ]
+}

@@ -4,8 +4,11 @@ import { detectCondition, detectException, detectHedge, detectNegation, normaliz
 // "只回答数字" / "只调用一次" are output or execution format instructions, not
 // domain constraints. Keep the real constraint words (只能/只允许/必须/不能) while
 // ignoring the bare "只/仅" prefix when it introduces an instruction verb.
-const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|必须用|不要(?!重复|再|多次)|仅(?!回答|输出|返回|给出|回复|说|调用|执行)|只(?!回答|输出|返回|给出|回复|说|需|要|调用|执行))/;
+const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|必须用|不要(?!重复|再|多次|解释|说明|输出|打印|展示|回复|回答|给出|返回|推理|思考|分析|写)|仅(?!回答|输出|返回|给出|回复|说|调用|执行)|只(?!回答|输出|返回|给出|回复|说|需|要|调用|执行))/;
 const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|哪个|哪些|多少|吗[?？]|[?？])/;
+// "检查 X 是否 Y" is an imperative action, not a knowledge question. Without
+// this guard the R1 rule turns every verification instruction into a memory need.
+const IMPERATIVE_CHECK = /^(检查|确认|查看|看看|验证|测试|运行|读取|列出|统计|跑|执行)/;
 const HISTORY = /(上次|之前|原来|当时|前面提到|先前|以前)/;
 const CORRECTION = /(不对|不是|错了|我指的是|纠正)/;
 
@@ -62,7 +65,7 @@ const RULES = [
   { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(s.text) },
   { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
   { id: "R7", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && HISTORY.test(s.text) },
-  { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) },
+  { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) && !(IMPERATIVE_CHECK.test(String(s.text ?? "").trim()) && !/[?？]/.test(String(s.text ?? ""))) },
   { id: "R5", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-start" && (s.newEntities?.length ?? 0) > 0 },
   { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty },
   { id: "R11", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "tool-result" && s.conflictsWithInjected },

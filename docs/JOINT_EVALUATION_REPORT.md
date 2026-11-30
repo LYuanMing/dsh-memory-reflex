@@ -215,3 +215,10 @@
 - 40 次注入全部在下一请求前落账（p50 5 ms / p95 8 ms）；但注入 OTR 1.0 是“已有候选后送达”，不是召回成功率。blocking need 的候选按时率（59/102）高于 non-blocking（27/100），与每回合 1 次同步调用一致。
 - 修复多 need 事务的账本粒度：transaction/ledger/persistence/recovery 记录 `needIds`；旧单 need 行按决策 groups 归属后 missing injection 为 0（39 条 ledger 行覆盖 40 个 need 级注入）。
 - 限制：非受控 A/B，active 跨多个 commit 且含自诊断负载；不测事实正确性/使用率，不满足 14 天 Shadow 门禁。报告 `docs/RUNTIME_DELIVERY_REPORT.md`；D-123/D-124。
+
+### 7.10 E1 Need Detection 基准：100 个决策点（2026-12-01）
+
+- `eval/need-cases.json`：50 正例 + 50 负例，10 类各 10；30 条真实会话摘录 + 70 条合成场景；labelSource=assistant_curated。
+- 首轮 precision 0.9245 / recall 0.98；4 个格式指令/imperative check 误报、1 个格式指令误标、2 个历史问句 gap 标错。修复 R2 输出指令负向前瞻、R1 imperative 守卫与历史 gap 期望后回归 100/100（kind/gap 1.00）。
+- 同 24 会话 v9 只跑检测：修复前后 admitted 均 28，E1 修复未改变真实负载 need 数；旧 v9 的 29 条来自更早检测器版本。
+- 限制：合成占比 70%、assistant_curated、非独立验证；不测检索/选择/注入/Task Success。证据 `eval/results/need-benchmark.json`；D-125。

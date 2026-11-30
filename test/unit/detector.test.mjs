@@ -170,6 +170,23 @@ test("focus prefers a recognizable attribute over a CJK context label", () => {
   assert.equal(need.structure.focus, "timeout");
 });
 
+test("output-only instructions are not domain constraints", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  for (const text of ["只回答数字，不要解释。", "不要输出推理过程。", "不要解释原因，直接给结论。", "仅返回 JSON。"]) {
+    const admitted = det.detectAndAdmit({ type: "user-message", text }, state());
+    assert.equal(admitted.some((n) => n.kind === "constraint"), false, text);
+  }
+});
+
+test("an imperative check is not a knowledge question", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const admitted = det.detectAndAdmit({ type: "user-message", text: "检查 git 工作树是否干净。" }, st);
+  assert.equal(admitted.length, 0);
+  const [asked] = det.detectAndAdmit({ type: "user-message", text: "工作树是否干净？" }, state());
+  assert.equal(asked.kind, "knowledge");
+});
+
 test("a tool result that merely mentions an error is not a failure", () => {
   const det = new NeedDetector({ config: makeConfig() });
   const st = state();

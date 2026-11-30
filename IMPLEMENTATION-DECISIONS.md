@@ -1920,3 +1920,19 @@
 **解释**：候选按时率低而最终可得率高，说明异步召回大多晚于首次决策；注入 OTR 1.0 只覆盖“已有候选后落账很快”，是条件样本，不能当召回成功率。
 
 **限制**：非受控 A/B；active 跨多个 commit 且含自诊断流量；时间戳是插件观测点；不测事实正确性、必要性或 Task Success；不满足 14 天 Shadow 门禁。
+
+## D-125 E1 Need Detection 基准口径与两处修复
+
+**背景**：m22514 E1 要求 Need Detection 的 Precision/Recall，并包含“未触发决策点”。此前没有独立基准，只有真实负载 replay 的 admitted 计数。
+
+**决定**：
+
+- 基准 100 个决策点，正负各 50、10 类各 10；30 条取自真实会话摘录（tool_error/successful_tool/delegated），70 条为合成场景；labelSource=`assistant_curated`，rubric `need-rubric-v2`。真实负载流行率不由此基准代表。
+- 负例包含 format_instruction、acknowledgement、routine_instruction、successful_tool、delegated_envelope；delegated/checkpoint 在 app 的 pre-step 前抑制，runner 复刻该行为。
+- 首轮 0.9245/0.98 暴露两类真实误判：输出/执行格式指令被 R2 当约束；imperative check（“检查 X 是否 Y”）被 R1 当知识问题。修复 detector 的负向前瞻与 imperative 守卫，不调 minRelevance/scoreThreshold。
+- 历史问句的期望 gap 由 `questionGap(text)` 推断，不再固定 definition；1 条“不要重复执行同一条命令”复核为格式指令，改标负例。
+- 真实负载回归用同一 24 会话 v9、`EVAL_MAX_RETRIEVALS=0` 只跑检测，并临时回退检测器做同条件对比；修复前后 admitted 均 28。
+
+**结果**：修复后 100/100（precision/recall/F1/accuracy/specificity 1.00，kind/gap 1.00）；24 会话 admitted 28 不变。旧 v9 快照的 29 条来自更早检测器版本（R13 5、R3 5、R5 18），不能归因于本轮。
+
+**限制**：70% 合成场景；assistant_curated 不是人审；修复后 100/100 是回归基准而非独立验证；不测检索/选择/注入/Task Success。

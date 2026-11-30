@@ -975,3 +975,13 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 解释：候选按时率低而最终可得率高，说明异步召回大多晚于首次决策；1.0 的注入 OTR 只说明“已有候选后落账很快”，不能当召回成功率。blocking need 的按时率更高，与每回合 1 次同步后端调用有关。
 - 限制：非受控 A/B；active 目录跨多个代码版本且含自诊断流量；时间戳只反映插件观测点；注入 deadline 用下一次 `assistant_usage` 近似；不回答事实是否正确/被使用，也不满足 14 天 Shadow 门禁。
 - 证据：`eval/results/runtime-delivery.json`（12,025 B，SHA256 815079DE…）、`eval/results/runtime-delivery.md`；测试 `docs/evidence/tests-full-20261201aq.txt`（标准 456/438+18）、`tests-full-20261201ar.txt`（live 456/456）；报告 `docs/RUNTIME_DELIVERY_REPORT.md`；D-123/D-124。
+
+## 2.40 E1 Need Detection 基准：100 个决策点（2026-12-01）
+
+- 新建 `eval/build-need-benchmark.mjs` 生成 `eval/need-cases.json`：100 个决策点 = 50 正例 + 50 负例，10 类各 10。正类 question / constraint / correction / history_reference / tool_error；负类 format_instruction / acknowledgement / routine_instruction / successful_tool / delegated_envelope。30 条取自真实会话摘录（tool_error 10、successful_tool 10、delegated 10），70 条为合成场景；labelSource=`assistant_curated`，rubric `need-rubric-v2`。runner `eval/run-need-benchmark.mjs` 复刻 app 的 stimulus 构造（delegated/checkpoint 在 pre-step 前抑制，tool-result 用 pickErrorFocusEntities/novelEntities/isInvestigativeTask/toolQuestion）。
+- 首轮（修复前）：precision 0.9245、recall 0.98、F1 0.9515、accuracy 0.95、specificity 0.92；kindAccuracy 0.98、gapAccuracy 0.94。4 个 FP 全部是输出/执行格式指令被 R2 当约束（“只回答数字，不要解释。”“不要输出推理过程。”“不要解释原因，直接给结论。”）或 imperative check 被 R1 当知识问题（“检查 git 工作树是否干净。”）；1 个 FN 是“不要重复执行同一条命令”被 R2 负向前瞻排除，复核后判为执行格式指令，改标负例；2 个 gap 错误来自历史问句期望固定为 definition。
+- 修复 `core/need/detector.mjs`：R2 的“不要”负向前瞻扩到解释/说明/输出/打印/展示/回复/回答/给出/返回/推理/思考/分析/写；R1 增加 imperative 前缀守卫（检查/确认/查看/验证/测试/运行/读取/列出/统计/跑/执行），但带问号的“工作树是否干净？”仍产生 knowledge need。`eval/build-need-benchmark.mjs` 把历史问句期望 gap 改为 `questionGap(text)`，并替换 1 条格式指令正例。新增 detector 单测 2 条。
+- 修复后回归 100/100：precision/recall/F1/accuracy/specificity 1.00，kindAccuracy 1.00、gapAccuracy 1.00、overGeneration 0；10 类均 10/10。
+- 真实负载回归：同一 24 会话 v9 集合、`EVAL_MAX_RETRIEVALS=0` 只跑检测，admitted 28（R5 20、R13 2、R3 4、R1 1、R2 1）；把检测器临时回退到 E1 修复前再跑仍是 28，说明本轮修复没有改变该负载的 need 数。旧 `workload-replay-v9.json` 的 29 条来自更早的检测器版本（R13 5、R3 5、R5 18），不能归因于 E1。
+- 限制：30% real_excerpt + 70% scenario，不是真实负载流行率；标签为 assistant_curated，不是人审；修复后 100/100 是回归基准，不是独立验证；不测检索、选择、注入或 Task Success。
+- 证据：`eval/need-cases.json`（446,766 B，SHA256 775316B3D06AFE0ADA737F459240AA54C42EF8DD1B4E6ECE44D4A197F20CFA56）、`eval/results/need-benchmark.json`（52,046 B，0C28CB14…）、`eval/results/need-benchmark.md`；回放 `eval/results/workload-replay-need-e1-v9.json`（110,961 B，65AC331C…）与修复前 `workload-replay-need-before-e1-v9.json`（110,961 B，DA99576D…）；D-125。

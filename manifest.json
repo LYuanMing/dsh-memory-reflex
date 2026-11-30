@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "8a2742e26d1f0807c606c87a31c3cf6e77dac183f0ed3e023de4f2c62825e5c6",
-      "bytes": 223780
+      "sha256": "63753a4e0ef21cb5996f3ff23aaadd30aabac2f4d3d818c3f26adffa8bbc8d3e",
+      "bytes": 225477
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "3bbc9584a9ab772973a04b09bb878c9336e0c1b0aa91070466060fe8dcb65682",
-      "bytes": 115330
+      "sha256": "c6b82a1db45d8643cdeb18f29dd79203b15e3a8476c48dc72f5205ad9a7b2e33",
+      "bytes": 118372
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "cee43764dc00314fee10927f79c59411c8f4f840af1f3b87c4dc76a74b1193eb",
-      "bytes": 24255
+      "sha256": "c681bd021efe74c27255afc1bc61438c4d666845eb55a964ee2b7da73c986695",
+      "bytes": 25051
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "c175e830e1a36afc9f72938568807b32d2f031111d589f93b18550edd0aa148d",
-      "bytes": 136637
+      "sha256": "e07231a897f71f596b08233619b142c3cc46998df042728686ebeefea62ab6ad",
+      "bytes": 137821
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -421,6 +421,31 @@
       "path": "docs/RUNTIME_DELIVERY_REPORT.md",
       "sha256": "c9408cdcb829817910c5bb011a4fc61a8d1d54b044e933b5943f279a8b218fb1",
       "bytes": 8470
+    },
+    "needBenchmarkCases": {
+      "path": "eval/need-cases.json",
+      "sha256": "775316b3d06afe0ada737f459240aa54c42ef8dd1b4e6ece44d4a197f20cfa56",
+      "bytes": 446766
+    },
+    "needBenchmarkResult": {
+      "path": "eval/results/need-benchmark.json",
+      "sha256": "0c28cb14d48b464cf4acab91b9302908ba9fdf568f17b05f9d4c64c7a8d8a828",
+      "bytes": 52046
+    },
+    "needBenchmarkMd": {
+      "path": "eval/results/need-benchmark.md",
+      "sha256": "5cc350c698cc42bbc16fbc02d54469ccd234eacab26a01f316b9cb4a42598961",
+      "bytes": 839
+    },
+    "workloadReplayNeedE1": {
+      "path": "eval/results/workload-replay-need-e1-v9.json",
+      "sha256": "65ac331cb753aedd55464b784838852737d9176e91dea15cf10a17fe56556bcc",
+      "bytes": 110961
+    },
+    "workloadReplayNeedBeforeE1": {
+      "path": "eval/results/workload-replay-need-before-e1-v9.json",
+      "sha256": "da99576dd25c6729881c1c9c8c0fb3394307db02ae76d7177c70d8b653913e36",
+      "bytes": 110961
     }
   },
   "acceptance": {
@@ -469,22 +494,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261201ar.txt",
-        "live": "docs/evidence/tests-full-20261201ar.txt",
-        "standard": "docs/evidence/tests-full-20261201aq.txt",
-        "fullSha256": "4914a0184cbd36e96ed454d4308bb51ecdff2d43f2af756679e5839b4d29805c",
-        "standardSha256": "773a7405bfafd8a8314c00e85ff7ab22f02495caae07482bf06b561ae25391be",
+        "full": "docs/evidence/tests-full-20261201at.txt",
+        "live": "docs/evidence/tests-full-20261201at.txt",
+        "standard": "docs/evidence/tests-full-20261201as.txt",
+        "fullSha256": "ac10be65eaf6e69184e1c2e3988bdc514f1dcd596ce2575199a0422c5f752940",
+        "standardSha256": "02945704a9d4855b5f4b19d38c2e037d74eceeb5553d77ef8116505ad02793f9",
         "count": {
-          "tests": 456,
-          "pass": 456,
+          "tests": 458,
+          "pass": 458,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 456,
-          "livePass": 456,
+          "liveTests": 458,
+          "livePass": 458,
           "liveSkipped": 0,
           "standard": {
-            "tests": 456,
-            "pass": 438,
+            "tests": 458,
+            "pass": 440,
             "skipped": 18
           }
         }
@@ -4137,6 +4162,62 @@
         },
         "ledgerFix": "D-123 needIds; old rows attributed by decision groups; missingInjections 0",
         "note": "real audit logs across multiple commits; not a controlled A/B; 1.0 injection OTR is conditioned on candidate availability; not Task Success"
+      },
+      "needBenchmark": {
+        "status": "benchmarked",
+        "date": "2026-12-01",
+        "script": "eval/run-need-benchmark.mjs",
+        "builder": "eval/build-need-benchmark.mjs",
+        "cases": {
+          "path": "eval/need-cases.json",
+          "sha256": "775316b3d06afe0ada737f459240aa54c42ef8dd1b4e6ece44d4a197f20cfa56",
+          "bytes": 446766,
+          "counts": {
+            "positives": 50,
+            "negatives": 50,
+            "real": 30,
+            "scenario": 70,
+            "classes": 10
+          }
+        },
+        "result": {
+          "path": "eval/results/need-benchmark.json",
+          "sha256": "0c28cb14d48b464cf4acab91b9302908ba9fdf568f17b05f9d4c64c7a8d8a828",
+          "bytes": 52046,
+          "decision": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "accuracy": 1,
+            "specificity": 1
+          },
+          "kindAccuracy": 1,
+          "gapAccuracy": 1,
+          "overGeneration": 0,
+          "firstPass": {
+            "precision": 0.9245,
+            "recall": 0.98,
+            "f1": 0.9515,
+            "accuracy": 0.95,
+            "specificity": 0.92
+          }
+        },
+        "replay": {
+          "after": {
+            "path": "eval/results/workload-replay-need-e1-v9.json",
+            "sha256": "65ac331cb753aedd55464b784838852737d9176e91dea15cf10a17fe56556bcc",
+            "admitted": 28
+          },
+          "before": {
+            "path": "eval/results/workload-replay-need-before-e1-v9.json",
+            "sha256": "da99576dd25c6729881c1c9c8c0fb3394307db02ae76d7177c70d8b653913e36",
+            "admitted": 28
+          },
+          "note": "same 24-session v9 set, detection only; old v9 snapshot admitted 29 under an earlier detector build"
+        },
+        "labelSource": "assistant_curated",
+        "rubric": "need-rubric-v2",
+        "note": "70% scenario; regression benchmark after fixes, not independent validation; no retrieval/selection/injection/Task Success"
       }
     },
     "capabilities": [
@@ -4281,6 +4362,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T23:04:29.498Z",
+  "updatedAt": "2026-12-01T07:20:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
