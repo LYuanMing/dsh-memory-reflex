@@ -1936,3 +1936,19 @@
 **结果**：修复后 100/100（precision/recall/F1/accuracy/specificity 1.00，kind/gap 1.00）；24 会话 admitted 28 不变。旧 v9 快照的 29 条来自更早检测器版本（R13 5、R3 5、R5 18），不能归因于本轮。
 
 **限制**：70% 合成场景；assistant_curated 不是人审；修复后 100/100 是回归基准而非独立验证；不测检索/选择/注入/Task Success。
+
+## D-126 E2 Fact Retrieval 基准口径与结果
+
+**背景**：m22514 E2 要求 Topic5/Topic14/Dense/BM25/Hybrid/Topic+Hybrid 的 Recall@5/@64、MRR、延迟、索引体积/更新成本，以及语义充分事实集召回。此前只有 `fact-retrieval-v1` 的六模式结果和零散 Topic 深度诊断，没有统一报告。
+
+**决定**：
+
+- 六模式沿用 2026-11-29 冻结快照 `eval/snapshot-v2`（782 facts / 100 tasks / 41 正例），候选池不回填 expected fact；负例不进入 recall 分子。BM25 的 1.00 明确标注为关键词泄漏。
+- Topic 深度用今天真实 OpenViking 0.5.3 复测 5/8/14，并记录正文量与延迟；与冻结快照 topic5 0.439 的差异归因于生产 topics 增长（快照漂移），不归因算法。
+- 绑定检索压力测试复用 E3 的 138 条唯一事实，测 dense/bm25/hybrid 的 recall@1/3/5、MRR 与“同属性干扰排在期望前”，说明检索层与选择层的分工。
+- 索引成本实测：全量 build、load、10 条更新（含 embedding）、save 增量、10 条删除。
+- **不伪造 semantic sufficient set recall**：冻结快照的 facts 没有 dependency 边，v2 tasks 只有单事实 acceptable 集；`retrieval-sufficiency-20261201.json` 只作口径检查（sufficient set 平均 1.0），不作为 E2 结论。
+
+**结果**：topic5 topic recall 0.439；dense64 @64 0.9756；hybrid64 1.00；当前 topic 深度 5/8/14 recall 0.2927/0.3659/0.6341；绑定检索 recall@5 0.9833–1.00 但约 1/3 干扰排在期望前；索引 10.9 MB、build 51.5 s、10 条更新 593 ms。
+
+**限制**：BM25 关键词泄漏；快照漂移；无 dependency/acceptable 标注故无语义充分集；无 held-out 改写；不测 Task Success。生产 Active/Tier2 仍关闭。

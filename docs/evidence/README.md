@@ -988,3 +988,12 @@
 - 真实负载回归：24 会话 v9、`EVAL_MAX_RETRIEVALS=0` 只跑检测，修复前后 admitted 均 28；旧 v9 的 29 条来自更早检测器版本，不能归因于 E1。
 - 证据：`eval/need-cases.json`（446,766 B，SHA256 775316B3…）、`eval/results/need-benchmark.json`（52,046 B，0C28CB14…）、`.md`；`eval/results/workload-replay-need-e1-v9.json`（65AC331C…）与 `workload-replay-need-before-e1-v9.json`（DA99576D…）。
 - 限制：70% 合成场景、assistant_curated、修复后回归基准；不是真实负载流行率、不是人审、不是 Task Success。
+
+## 92. E2 Fact Retrieval 基准（2026-12-01）
+
+- 冻结快照 `eval/snapshot-v2`（782 facts / 14 topics / 100 tasks / 41 正例）：topic5 topic recall 0.439；dense5/64 recall@5/@64 0.7805/0.9756；bm25 1.00（关键词泄漏）；hybrid5/64 0.9512/1.00；topic5+hybrid64 @64 1.00、候选均值 544.62、p50 101 ms。
+- 真实 Topic 深度（当前生产 topics）：5/8/14 → topic recall 0.2927/0.3659/0.6341，正文 61,480/101,074/170,448 字符，p50 76/90/109 ms；差异来自快照漂移。
+- 绑定检索（E3 的 138 条事实 / 60 案例）：dense recall@1/3/5 0.6667/0.9167/0.9833、MRR 0.8102；bm25 0.6833/0.9833/1.00；hybrid 0.6500/0.9500/0.9833；约 1/3 同属性干扰排在期望前。
+- 索引：10,924,323 B、782 facts、vector 6,406,144 B；build 51,520 ms、load 97 ms、10 条更新 593 ms、save +45,006 B、删除 8 ms。
+- 证据：`eval/results/fact-retrieval-v1.json`（A74910D6…）、`topic-depth-20261201.json`（37B23753…）、`binding-retrieval-20261201.json`（CB64FE56…）、`fact-index-update-cost-20261201.json`（25092CA3…）；报告 `docs/E2_RETRIEVAL_BENCHMARK.md`；D-126。
+- 限制：冻结快照无依赖边，未计算 semantic sufficient set；v2 问句为机器模板、BM25 有泄漏；无 held-out 改写与 Task Success。

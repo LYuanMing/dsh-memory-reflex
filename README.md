@@ -6,13 +6,14 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 
 
-### E1、E3–E6 基准（2026-12-01）
+### E1–E6 基准（2026-12-01）
 
 - `eval/build-binding-benchmark.mjs` 生成 `eval/binding-cases.json`：78 条合成对抗案例（60 注入 + 18 弃权对照），覆盖同名不同实体、同实体不同属性、单位、版本/当前、当前/建议、配置/物理能力、条件、元事实、否定假设；标签 `assistant_curated`，不是人审。
 - 生产选择器在 oracle 候选池上 78/78（inject 60、abstain 18、expectedHit 78、distractorHit 0）。期间修复“整条事实单位污染多键事实”的真实回归：v2 oracle 从 0.95 恢复 1.00（100 任务、5,111 tokens）。
 - 限制：oracle 候选池不测真实检索；60 条注入全为 inject，不测歧义问题弃权；单次运行、非 Task Success。证据 `eval/results/binding-benchmark.json`、`eval/results/selection-v2-20261201-binding-fixed.json`；D-120。
 - E4 上下文感知基准 80 条（8 态 × 10，assistant_curated，lexical）：修复前 70/80，10 条 partially_known 被误判 fully_known；改为全部键值与数字被覆盖才算 known 后 80/80，KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0。证据 `eval/results/context-benchmark.json`；D-121。
 - E1 Need Detection（2026-12-01，`eval/build-need-benchmark.mjs` / `eval/run-need-benchmark.mjs`）：100 个决策点 = 50 正例 + 50 负例，10 类各 10；30 条取自真实会话摘录（tool_error / successful_tool / delegated），70 条为合成场景，标签 `assistant_curated`、rubric `need-rubric-v2`。首轮 precision 0.9245 / recall 0.98（4 个格式指令或 imperative check 误报、1 个格式指令误标正例、2 个历史问句 gap 标错）；修复 `不要解释/不要输出` 等输出指令的约束误判、`检查 X 是否 Y` 的 imperative 误判，并把历史问句期望 gap 改为按问句推断后，回归 100/100（precision/recall/F1/accuracy/specificity 1.00，kind/gap 1.00）。24 会话 v9 回放同条件 admitted 28（修复前临时回退检测器也是 28），E1 修复未改变真实负载的 need 数；旧 v9 快照的 29 条来自更早的检测器版本，不能归因于 E1。证据 `eval/need-cases.json`（446,766 B，SHA256 775316B3…）、`eval/results/need-benchmark.json`；D-125。
+- E2 Fact Retrieval（2026-12-01，`eval/run-fact-retrieval-eval.mjs` + `eval/run-topic-depth-eval.mjs` + `eval/run-binding-retrieval-eval.mjs` + `eval/measure-index-update.mjs`）：冻结快照 782 facts / 100 tasks / 41 正例上，topic5 topic recall 0.439，dense64 recall@64 0.9756，hybrid64 1.00，bm25 1.00 为关键词泄漏；当前生产 topics 的 topic 深度 5/8/14 recall 0.2927/0.3659/0.6341、正文 61k/101k/170k 字符；绑定检索 recall@5 0.9833–1.00 但约 1/3 同属性干扰排在期望前；索引 10.9 MB、build 51.5 s、10 条更新 593 ms。未测 semantic sufficient set（快照无依赖边）、held-out 改写与 Task Success；见 [E2 报告](docs/E2_RETRIEVAL_BENCHMARK.md)，D-126。
 - E6 Runtime Delivery（2026-12-01，`eval/runtime-delivery.mjs`）：只用真实 DSH 审计日志。Shadow 40 条 need 中候选按时 11、迟到 24、从未 5（OTR 0.275，最终可得 0.875）；5 个 active 探针目录 202 条 need 中按时 86、迟到 86、从未 30（OTR 0.426，最终可得 0.852），40 次注入全部在下一请求前落账（p50 5 ms / p95 8 ms）。同时修复多 need 注入的账本粒度：transaction/ledger/persistence/recovery 记录 `needIds`，旧行按决策 groups 归属后 missing injection 0。限制：非受控 A/B、跨多个 commit、含自诊断负载，且 1.0 injection OTR 只是“已有候选后送达”，不是召回成功率。见 [RUNTIME_DELIVERY_REPORT](docs/RUNTIME_DELIVERY_REPORT.md)；D-123/D-124。
 
 ### m23354 KSC 1.0 客户端与 Knowledge Validity Gate

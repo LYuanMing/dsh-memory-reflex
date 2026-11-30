@@ -222,3 +222,11 @@
 - 首轮 precision 0.9245 / recall 0.98；4 个格式指令/imperative check 误报、1 个格式指令误标、2 个历史问句 gap 标错。修复 R2 输出指令负向前瞻、R1 imperative 守卫与历史 gap 期望后回归 100/100（kind/gap 1.00）。
 - 同 24 会话 v9 只跑检测：修复前后 admitted 均 28，E1 修复未改变真实负载 need 数；旧 v9 的 29 条来自更早检测器版本。
 - 限制：合成占比 70%、assistant_curated、非独立验证；不测检索/选择/注入/Task Success。证据 `eval/results/need-benchmark.json`；D-125。
+
+### 7.11 E2 Fact Retrieval：六模式、Topic 深度与绑定检索（2026-12-01）
+
+- 冻结快照（782 facts / 100 tasks / 41 正例）：topic5 topic recall 0.439；dense64 recall@64 0.9756；hybrid64 1.00；bm25 1.00 为关键词泄漏。topic5+hybrid64 候选均值 544.62、p50 101 ms。
+- 当前生产 topics 的 topic 深度 5/8/14：recall 0.2927/0.3659/0.6341，正文 61k/101k/170k 字符；与冻结快照 0.439 的差异是快照漂移。
+- 绑定检索（138 facts / 60 案例）：dense/bm25/hybrid recall@5 0.9833/1.00/0.9833，但约 1/3 的同属性干扰排在期望前；检索不能替代 grounding/owner/单位/版本选择。
+- 索引：10.9 MB、build 51.5 s、load 97 ms、10 条更新 593 ms（embedding 591 ms）、删除 8 ms。
+- 未测 semantic sufficient set（快照无依赖边）、held-out 改写与 Task Success。报告 `docs/E2_RETRIEVAL_BENCHMARK.md`；D-126。

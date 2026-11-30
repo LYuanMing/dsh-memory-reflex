@@ -985,3 +985,13 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 真实负载回归：同一 24 会话 v9 集合、`EVAL_MAX_RETRIEVALS=0` 只跑检测，admitted 28（R5 20、R13 2、R3 4、R1 1、R2 1）；把检测器临时回退到 E1 修复前再跑仍是 28，说明本轮修复没有改变该负载的 need 数。旧 `workload-replay-v9.json` 的 29 条来自更早的检测器版本（R13 5、R3 5、R5 18），不能归因于 E1。
 - 限制：30% real_excerpt + 70% scenario，不是真实负载流行率；标签为 assistant_curated，不是人审；修复后 100/100 是回归基准，不是独立验证；不测检索、选择、注入或 Task Success。
 - 证据：`eval/need-cases.json`（446,766 B，SHA256 775316B3D06AFE0ADA737F459240AA54C42EF8DD1B4E6ECE44D4A197F20CFA56）、`eval/results/need-benchmark.json`（52,046 B，0C28CB14…）、`eval/results/need-benchmark.md`；回放 `eval/results/workload-replay-need-e1-v9.json`（110,961 B，65AC331C…）与修复前 `workload-replay-need-before-e1-v9.json`（110,961 B，DA99576D…）；D-125。
+
+## 2.41 E2 Fact Retrieval 基准：六模式、Topic 深度与绑定检索（2026-12-01）
+
+- 在 2026-11-29 冻结的 `eval/snapshot-v2`（782 facts / 14 topics / 100 tasks / 41 正例）上汇总六种检索模式：topic5、dense5/64、bm25_5/64、hybrid5/64、topic5+hybrid64。候选池不回填 expected fact；负例不进入 recall 分子。
+- 结果：topic5 的 topic recall 0.439（冻结快照口径）；dense5 recall@5 0.7805、dense64 @64 0.9756；bm25 1.00（关键词泄漏，不作生产能力）；hybrid5 0.9512、hybrid64 1.00；topic5+hybrid64 @64 1.00 但候选均值 544.62、p50 101 ms。答案级：dense64 0.925、hybrid64 0.95、topic5 0.45。
+- 真实 Topic 深度复测（当前生产 topics，同一 100 tasks）：depth 5/8/14 的 topic recall 0.2927/0.3659/0.6341，平均正文 61,480/101,074/170,448 字符，p50 76/90/109 ms。深度能补回但成本约 2.8×；与冻结快照 topic5 0.439 的差异主要是生产 topics 增长导致的快照漂移，不是算法退化。
+- 绑定事实检索压力测试（E3 的 138 条唯一事实，60 条应注入案例）：dense recall@1/3/5 0.6667/0.9167/0.9833、MRR 0.8102；bm25 0.6833/0.9833/1.00、0.8339；hybrid 0.6500/0.9500/0.9833、0.8155。约 1/3 案例中同属性干扰排在期望事实前，说明 E3 的 78/78 不能归功于检索，选择层的 grounding/owner/单位/版本/条件仍是必要环节。
+- 索引成本：10,924,323 B、782 facts、vector 6,406,144 B；全量 build 51,520 ms、load 97 ms；更新 10 条（含 embedding）593 ms、save +45,006 B；删除 10 条 8 ms。
+- 未完成：冻结快照没有 dependency 边、v2 任务只有单事实 acceptable 集，因此**没有计算 semantic sufficient fact set recall**；`retrieval-sufficiency-20261201.json` 只作口径检查（sufficient set 平均 1.0），不作为 E2 结论。也没有 held-out 改写集与 Task Success。
+- 证据：`eval/results/fact-retrieval-v1.json`（A74910D6…）、`eval/results/topic-depth-20261201.json`（37B23753…）、`eval/results/binding-retrieval-20261201.json`（CB64FE56…）、`eval/results/fact-index-update-cost-20261201.json`（25092CA3…）；报告 `docs/E2_RETRIEVAL_BENCHMARK.md`；D-126。

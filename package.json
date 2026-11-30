@@ -58,7 +58,11 @@
     "eval:memory-gain:bench": "node eval/build-memory-gain-benchmark.mjs && node eval/run-memory-gain-benchmark.mjs",
     "eval:delivery": "node eval/runtime-delivery.mjs",
     "eval:need": "node eval/run-need-benchmark.mjs",
-    "eval:need:build": "node eval/build-need-benchmark.mjs"
+    "eval:need:build": "node eval/build-need-benchmark.mjs",
+    "eval:e2:topic": "node eval/run-topic-depth-eval.mjs",
+    "eval:e2:binding": "node eval/run-binding-retrieval-eval.mjs",
+    "eval:e2:index": "node eval/measure-index-update.mjs",
+    "eval:e2:sufficiency": "node eval/analyze-retrieval-sufficiency.mjs"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "retrieval-sufficiency-v1",
+  "dataset": {
+    "factsSha256": "f20d4487040aa67083c8f766452dc8be54b01e1255a35dff414b441e98922ccd",
+    "tasksSha256": "f3f31fa03a6c873fda2417f990c294381b7615c78bf73b5c8021023c51d769d4"
+  },
+  "modes": [
+    {
+      "mode": "dense5",
+      "positives": 41,
+      "sufficientSetRecallAt5": 0.7805,
+      "sufficientSetRecallAt64": 0.7805,
+      "sufficientSetCompleteAt5": 0.7805,
+      "sufficientSetCompleteAt64": 0.7805,
+      "avgSufficientSetSize": 1,
+      "withDependencies": 0
+    },
+    {
+      "mode": "dense64",
+      "positives": 41,
+      "sufficientSetRecallAt5": 0.7805,
+      "sufficientSetRecallAt64": 0.9756,
+      "sufficientSetCompleteAt5": 0.7805,
+      "sufficientSetCompleteAt64": 0.9756,
+      "avgSufficientSetSize": 1,
+      "withDependencies": 0
+    },
+    {
+      "mode": "bm25_5",
+      "positives": 41,
+      "sufficientSetRecallAt5": 1,
+      "sufficientSetRecallAt64": 1,
+      "sufficientSetCompleteAt5": 1,
+      "sufficientSetCompleteAt64": 1,
+      "avgSufficientSetSize": 1,
+      "withDependencies": 0
+    },
+    {
+      "mode": "bm25_64",
+      "positives": 41,
+      "sufficientSetRecallAt5": 1,
+      "sufficientSetRecallAt64": 1,
+      "sufficientSetCompleteAt5": 1,
+      "sufficientSetCompleteAt64": 1,
+      "avgSufficientSetSize": 1,
+      "withDependencies": 0
+    },
+    {
+      "mode": "hybrid5",
+      "positives": 41,
+      "sufficientSetRecallAt5": 0.9512,
+      "sufficientSetRecallAt64": 0.9512,
+      "sufficientSetCompleteAt5": 0.9512,
+      "sufficientSetCompleteAt64": 0.9512,
+      "avgSufficientSetSize": 1,
+      "withDependencies": 0
+    },
+    {
+      "mode": "hybrid64",
+      "positives": 41,
+      "sufficientSetRecallAt5": 0.9512,
+      "sufficientSetRecallAt64": 1,
+      "sufficientSetCompleteAt5": 0.9512,
+      "sufficientSetCompleteAt64": 1,
+      "avgSufficientSetSize": 1,
+      "withDependencies": 0
+    },
+    {
+      "mode": "topic5+hybrid64",
+      "positives": 41,
+      "sufficientSetRecallAt5": 0.9512,
+      "sufficientSetRecallAt64": 1,
+      "sufficientSetCompleteAt5": 0.9512,
+      "sufficientSetCompleteAt64": 1,
+      "avgSufficientSetSize": 1,
+      "withDependencies": 0
+    }
+  ],
+  "generatedAt": "2026-11-30T23:20:13.660Z"
+}

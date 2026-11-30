@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "63753a4e0ef21cb5996f3ff23aaadd30aabac2f4d3d818c3f26adffa8bbc8d3e",
-      "bytes": 225477
+      "sha256": "841561c8d78ae04a6ad13263894ffd4d4cf11aa29c571060892a9cc96dde52ae",
+      "bytes": 227234
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "c6b82a1db45d8643cdeb18f29dd79203b15e3a8476c48dc72f5205ad9a7b2e33",
-      "bytes": 118372
+      "sha256": "9fa0104c293d7426fe28c52812514515188f3bbb8b286965fa670720d468c87f",
+      "bytes": 120588
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "c681bd021efe74c27255afc1bc61438c4d666845eb55a964ee2b7da73c986695",
-      "bytes": 25051
+      "sha256": "5b1424dd88bdc51285677f053035970f743c575d5faae5e89e34134d41dc7d39",
+      "bytes": 25955
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "e07231a897f71f596b08233619b142c3cc46998df042728686ebeefea62ab6ad",
-      "bytes": 137821
+      "sha256": "53669e1e76ffebad29176fcae3ba3e0e6f7af6a5c4d96cd3aa9339792f17d9aa",
+      "bytes": 139114
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -446,6 +446,31 @@
       "path": "eval/results/workload-replay-need-before-e1-v9.json",
       "sha256": "da99576dd25c6729881c1c9c8c0fb3394307db02ae76d7177c70d8b653913e36",
       "bytes": 110961
+    },
+    "e2RetrievalReport": {
+      "path": "docs/E2_RETRIEVAL_BENCHMARK.md",
+      "sha256": "78aa653319bcf4baf63d3cf916c6d4201ec928c40b1aad181dcc445789a78fb7",
+      "bytes": 7859
+    },
+    "e2TopicDepth": {
+      "path": "eval/results/topic-depth-20261201.json",
+      "sha256": "37b23753a7db9d39a071402a669a90f1661e7f9042f8e263f5b3ce7824c68c73",
+      "bytes": 118240
+    },
+    "e2BindingRetrieval": {
+      "path": "eval/results/binding-retrieval-20261201.json",
+      "sha256": "cb64fe56842bef39e0f4eca2268e82ced78dad8d06e8767c5976c766e98c6791",
+      "bytes": 50134
+    },
+    "e2IndexCost": {
+      "path": "eval/results/fact-index-update-cost-20261201.json",
+      "sha256": "25092ca3d465c4ae20c9aeb312e3629312e0909f4cfe6b8019f3d84af8285799",
+      "bytes": 2487
+    },
+    "e2Sufficiency": {
+      "path": "eval/results/retrieval-sufficiency-20261201.json",
+      "sha256": "fa9ee925359dcb0274cc0e8a75c9c87dedf89c3dc3245ccb8cf013ffa6b07408",
+      "bytes": 2280
     }
   },
   "acceptance": {
@@ -4218,6 +4243,115 @@
         "labelSource": "assistant_curated",
         "rubric": "need-rubric-v2",
         "note": "70% scenario; regression benchmark after fixes, not independent validation; no retrieval/selection/injection/Task Success"
+      },
+      "retrievalBenchmark": {
+        "status": "benchmarked",
+        "date": "2026-12-01",
+        "report": "docs/E2_RETRIEVAL_BENCHMARK.md",
+        "dataset": {
+          "snapshot": "eval/snapshot-v2",
+          "facts": 782,
+          "topics": 14,
+          "tasks": 100,
+          "positives": 41,
+          "factsSha256": "f20d4487040aa67083c8f766452dc8be54b01e1255a35dff414b441e98922ccd",
+          "tasksSha256": "f3f31fa03a6c873fda2417f990c294381b7615c78bf73b5c8021023c51d769d4"
+        },
+        "modes": {
+          "topic5": {
+            "topicRecall": 0.439,
+            "answer": 0.45
+          },
+          "dense5": {
+            "recallAt5": 0.7805
+          },
+          "dense64": {
+            "recallAt64": 0.9756
+          },
+          "bm25_5": {
+            "recallAt5": 1,
+            "keywordLeakage": true
+          },
+          "hybrid5": {
+            "recallAt5": 0.9512
+          },
+          "hybrid64": {
+            "recallAt64": 1,
+            "topicPlusHybrid64": true,
+            "candidates": 544.62,
+            "p50Ms": 101
+          }
+        },
+        "topicDepth": {
+          "path": "eval/results/topic-depth-20261201.json",
+          "sha256": "37b23753a7db9d39a071402a669a90f1661e7f9042f8e263f5b3ce7824c68c73",
+          "depths": [
+            {
+              "depth": 5,
+              "topicRecall": 0.2927,
+              "payloadChars": 61480,
+              "p50Ms": 76
+            },
+            {
+              "depth": 8,
+              "topicRecall": 0.3659,
+              "payloadChars": 101074,
+              "p50Ms": 90
+            },
+            {
+              "depth": 14,
+              "topicRecall": 0.6341,
+              "payloadChars": 170448,
+              "p50Ms": 109
+            }
+          ]
+        },
+        "bindingRetrieval": {
+          "path": "eval/results/binding-retrieval-20261201.json",
+          "sha256": "cb64fe56842bef39e0f4eca2268e82ced78dad8d06e8767c5976c766e98c6791",
+          "cases": 60,
+          "poolFacts": 138,
+          "dense": {
+            "recallAt5": 0.9833,
+            "mrr": 0.8102
+          },
+          "bm25": {
+            "recallAt5": 1,
+            "mrr": 0.8339
+          },
+          "hybrid": {
+            "recallAt5": 0.9833,
+            "mrr": 0.8155
+          },
+          "distractorAboveExpected": {
+            "dense": 20,
+            "bm25": 19,
+            "hybrid": 21
+          }
+        },
+        "indexCost": {
+          "path": "eval/results/fact-index-update-cost-20261201.json",
+          "sha256": "25092ca3d465c4ae20c9aeb312e3629312e0909f4cfe6b8019f3d84af8285799",
+          "bytes": 10924323,
+          "buildMs": 51520,
+          "loadMs": 97,
+          "update10Ms": 593,
+          "remove10Ms": 8,
+          "saveDeltaBytes": 45006
+        },
+        "sufficiency": {
+          "path": "eval/results/retrieval-sufficiency-20261201.json",
+          "sha256": "fa9ee925359dcb0274cc0e8a75c9c87dedf89c3dc3245ccb8cf013ffa6b07408",
+          "status": "not_meaningful",
+          "reason": "snapshot has no dependency edges and tasks only single-fact acceptable sets; average sufficient set size 1.0"
+        },
+        "limitations": [
+          "BM25 1.00 is keyword leakage",
+          "topic depth rerun against current production topics, not the frozen snapshot",
+          "no dependency/acceptable annotation so semantic sufficient-set recall not computed",
+          "no held-out paraphrase set",
+          "not Task Success"
+        ]
       }
     },
     "capabilities": [
@@ -4362,6 +4496,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T07:25:00.000Z",
+  "updatedAt": "2026-12-01T07:35:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

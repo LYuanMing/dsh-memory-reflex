@@ -1,0 +1,2595 @@
+{
+  "schemaVersion": 1,
+  "kind": "binding-retrieval-v1",
+  "pool": {
+    "facts": 138,
+    "categories": 78
+  },
+  "index": {
+    "buildMs": 4777,
+    "embedded": {
+      "ok": true,
+      "embedded": 138,
+      "durationMs": 4774
+    },
+    "stats": {
+      "scopeUri": "viking://user/admin/memories/topics/binding-benchmark/",
+      "facts": 138,
+      "sources": 1,
+      "vectors": 138,
+      "vectorBytes": 1130496,
+      "statementBytes": 4841,
+      "denseError": null,
+      "bm25": {
+        "documents": 138,
+        "terms": 142,
+        "postings": 970
+      },
+      "fingerprint": "d34881ff3f0d1e2a76a2e2e04ac89951810dac5e92b542a46ddf32a083df23ae"
+    }
+  },
+  "modes": [
+    {
+      "mode": "dense",
+      "cases": 60,
+      "recallAt1": 0.6667,
+      "recallAt3": 0.9167,
+      "recallAt5": 0.9833,
+      "mrr": 0.8102,
+      "missed": 1,
+      "distractorAboveExpected": 20,
+      "p50SearchMs": 42
+    },
+    {
+      "mode": "bm25",
+      "cases": 60,
+      "recallAt1": 0.6833,
+      "recallAt3": 0.9833,
+      "recallAt5": 1,
+      "mrr": 0.8339,
+      "missed": 0,
+      "distractorAboveExpected": 19,
+      "p50SearchMs": 0
+    },
+    {
+      "mode": "hybrid",
+      "cases": 60,
+      "recallAt1": 0.65,
+      "recallAt3": 0.95,
+      "recallAt5": 0.9833,
+      "mrr": 0.8155,
+      "missed": 1,
+      "distractorAboveExpected": 21,
+      "p50SearchMs": 0
+    }
+  ],
+  "rows": {
+    "dense": [
+      {
+        "id": "B-001",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S1-A",
+          "S37-A",
+          "S40-A",
+          "S37-B",
+          "S40-B"
+        ],
+        "ms": 55
+      },
+      {
+        "id": "B-002",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S2-A",
+          "S43-A",
+          "S43-B",
+          "S67-A",
+          "S37-B"
+        ],
+        "ms": 45
+      },
+      {
+        "id": "B-003",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S3-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S49-A"
+        ],
+        "ms": 43
+      },
+      {
+        "id": "B-004",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S4-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S4-B"
+        ],
+        "ms": 46
+      },
+      {
+        "id": "B-005",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S5-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S49-B"
+        ],
+        "ms": 46
+      },
+      {
+        "id": "B-006",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S6-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S49-A"
+        ],
+        "ms": 43
+      },
+      {
+        "id": "B-007",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S7-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S55-B"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-008",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S8-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S55-B"
+        ],
+        "ms": 46
+      },
+      {
+        "id": "B-009",
+        "category": "same_entity_diff_attribute",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S9-A",
+          "S16-B",
+          "S14-B",
+          "S15-A",
+          "S13-A"
+        ],
+        "ms": 45
+      },
+      {
+        "id": "B-010",
+        "category": "same_entity_diff_attribute",
+        "rank": 3,
+        "distractorRank": 1,
+        "ids": [
+          "S9-B",
+          "S3-B",
+          "S10-A",
+          "S37-B",
+          "S40-B"
+        ],
+        "ms": 46
+      },
+      {
+        "id": "B-011",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S10-B",
+          "S11-A",
+          "S59-B",
+          "S13-B",
+          "S14-A"
+        ],
+        "ms": 46
+      },
+      {
+        "id": "B-012",
+        "category": "same_entity_diff_attribute",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S12-A",
+          "S11-B",
+          "S14-A",
+          "S13-A",
+          "S13-B"
+        ],
+        "ms": 49
+      },
+      {
+        "id": "B-013",
+        "category": "same_entity_diff_attribute",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S13-A",
+          "S12-B",
+          "S15-A",
+          "S14-B",
+          "S14-A"
+        ],
+        "ms": 46
+      },
+      {
+        "id": "B-014",
+        "category": "same_entity_diff_attribute",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S14-A",
+          "S13-B",
+          "S11-A",
+          "S10-B",
+          "S9-B"
+        ],
+        "ms": 48
+      },
+      {
+        "id": "B-015",
+        "category": "same_entity_diff_attribute",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S15-A",
+          "S14-B",
+          "S16-A",
+          "S15-B",
+          "S9-A"
+        ],
+        "ms": 45
+      },
+      {
+        "id": "B-016",
+        "category": "same_entity_diff_attribute",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S16-A",
+          "S15-B",
+          "S15-A",
+          "S14-B",
+          "S13-B"
+        ],
+        "ms": 43
+      },
+      {
+        "id": "B-017",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S17-A",
+          "S17-B",
+          "S64-A",
+          "S66-A",
+          "S50-A"
+        ],
+        "ms": 45
+      },
+      {
+        "id": "B-018",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S18-A",
+          "S18-B",
+          "S19-B",
+          "S57-B",
+          "S25-B"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-019",
+        "category": "unit_mismatch",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S19-B",
+          "S19-A",
+          "S57-B",
+          "S25-A",
+          "S29-A"
+        ],
+        "ms": 48
+      },
+      {
+        "id": "B-020",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S20-A",
+          "S20-B",
+          "S37-B",
+          "S40-B",
+          "S61-A"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-021",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S21-A",
+          "S21-B",
+          "S39-B",
+          "S42-B",
+          "S63-A"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-022",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S22-A",
+          "S22-B",
+          "S65-A",
+          "S17-B",
+          "S64-A"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-023",
+        "category": "version_current_vs_old",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S50-A",
+          "S23-A",
+          "S27-A",
+          "S56-A",
+          "S32-A"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-024",
+        "category": "version_current_vs_old",
+        "rank": 5,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S49-A",
+          "S24-A"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-025",
+        "category": "version_current_vs_old",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S51-A",
+          "S25-A",
+          "S29-A",
+          "S73-A",
+          "S57-B"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-026",
+        "category": "version_current_vs_old",
+        "rank": 5,
+        "distractorRank": 1,
+        "ids": [
+          "S52-A",
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S26-A"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-027",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S27-B",
+          "S23-B",
+          "S70-A",
+          "S50-B",
+          "S50-A"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-028",
+        "category": "version_current_vs_old",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S49-B",
+          "S28-B",
+          "S37-B",
+          "S40-B",
+          "S61-A"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-029",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S29-B",
+          "S73-A",
+          "S51-B",
+          "S25-B",
+          "S51-A"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-030",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S30-B",
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S52-B"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-031",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S31-A",
+          "S34-A",
+          "S37-B",
+          "S40-B",
+          "S61-A"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-032",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S32-A",
+          "S35-A",
+          "S50-A",
+          "S23-A",
+          "S27-A"
+        ],
+        "ms": 43
+      },
+      {
+        "id": "B-033",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S33-A",
+          "S36-A",
+          "S51-A",
+          "S25-A",
+          "S29-A"
+        ],
+        "ms": 39
+      },
+      {
+        "id": "B-034",
+        "category": "current_vs_recommended",
+        "rank": 0,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S55-B",
+          "S55-A"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-035",
+        "category": "current_vs_recommended",
+        "rank": 3,
+        "distractorRank": 1,
+        "ids": [
+          "S56-B",
+          "S32-B",
+          "S35-B",
+          "S56-A",
+          "S50-A"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-036",
+        "category": "current_vs_recommended",
+        "rank": 3,
+        "distractorRank": 1,
+        "ids": [
+          "S57-B",
+          "S33-B",
+          "S36-B",
+          "S57-A",
+          "S73-A"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-037",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S37-A",
+          "S40-A",
+          "S1-A",
+          "S37-B",
+          "S40-B"
+        ],
+        "ms": 43
+      },
+      {
+        "id": "B-038",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S38-A",
+          "S41-A",
+          "S38-B",
+          "S41-B",
+          "S62-A"
+        ],
+        "ms": 44
+      },
+      {
+        "id": "B-039",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S39-A",
+          "S42-A",
+          "S37-A",
+          "S40-A",
+          "S38-A"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-040",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S49-B",
+          "S55-B"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-041",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S38-B",
+          "S41-B",
+          "S62-A",
+          "S38-A",
+          "S41-A"
+        ],
+        "ms": 46
+      },
+      {
+        "id": "B-042",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S58-B",
+          "S52-A"
+        ],
+        "ms": 47
+      },
+      {
+        "id": "B-043",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S43-A",
+          "S43-B",
+          "S67-A",
+          "S2-A",
+          "S55-B"
+        ],
+        "ms": 45
+      },
+      {
+        "id": "B-044",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S44-A",
+          "S44-B",
+          "S68-A",
+          "S46-A",
+          "S48-A"
+        ],
+        "ms": 46
+      },
+      {
+        "id": "B-045",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S45-A",
+          "S45-B",
+          "S69-A",
+          "S47-A",
+          "S47-B"
+        ],
+        "ms": 43
+      },
+      {
+        "id": "B-046",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S46-A",
+          "S46-B",
+          "S78-A",
+          "S58-B",
+          "S52-A"
+        ],
+        "ms": 43
+      },
+      {
+        "id": "B-047",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S47-A",
+          "S47-B",
+          "S59-B",
+          "S45-A",
+          "S53-A"
+        ],
+        "ms": 44
+      },
+      {
+        "id": "B-048",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S48-A",
+          "S48-B",
+          "S45-A",
+          "S60-B",
+          "S47-A"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-049",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S49-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S49-B"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-050",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S50-A",
+          "S56-A",
+          "S23-A",
+          "S27-A",
+          "S50-B"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-051",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S51-A",
+          "S73-A",
+          "S25-A",
+          "S29-A",
+          "S51-B"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-052",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S52-A",
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S58-A"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-053",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S53-A",
+          "S53-B",
+          "S59-A",
+          "S59-B",
+          "S10-B"
+        ],
+        "ms": 45
+      },
+      {
+        "id": "B-054",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S54-A",
+          "S54-B",
+          "S60-A",
+          "S60-B",
+          "S75-A"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-055",
+        "category": "negation_hypothesis",
+        "rank": 5,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S55-B",
+          "S55-A"
+        ],
+        "ms": 42
+      },
+      {
+        "id": "B-056",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S56-B",
+          "S56-A",
+          "S50-B",
+          "S32-B",
+          "S35-B"
+        ],
+        "ms": 43
+      },
+      {
+        "id": "B-057",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S57-B",
+          "S57-A",
+          "S51-B",
+          "S33-B",
+          "S36-B"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-058",
+        "category": "negation_hypothesis",
+        "rank": 5,
+        "distractorRank": 1,
+        "ids": [
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S58-B",
+          "S58-A"
+        ],
+        "ms": 40
+      },
+      {
+        "id": "B-059",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S59-B",
+          "S59-A",
+          "S53-B",
+          "S53-A",
+          "S47-B"
+        ],
+        "ms": 41
+      },
+      {
+        "id": "B-060",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S60-B",
+          "S60-A",
+          "S54-B",
+          "S48-B",
+          "S54-A"
+        ],
+        "ms": 39
+      }
+    ],
+    "bm25": [
+      {
+        "id": "B-001",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S1-A",
+          "S37-A",
+          "S40-A",
+          "S37-B",
+          "S40-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-002",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S2-A",
+          "S43-A",
+          "S43-B",
+          "S67-A",
+          "S37-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-003",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S3-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-004",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S4-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-005",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S5-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-006",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S6-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-007",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S7-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-008",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S8-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-009",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S16-B",
+          "S9-A",
+          "S10-B",
+          "S11-A",
+          "S11-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-010",
+        "category": "same_entity_diff_attribute",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S10-A",
+          "S3-B",
+          "S9-B",
+          "S13-B",
+          "S14-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-011",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S10-B",
+          "S11-A",
+          "S11-B",
+          "S12-A",
+          "S14-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-012",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S11-B",
+          "S12-A",
+          "S10-B",
+          "S11-A",
+          "S14-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-013",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S12-B",
+          "S13-A",
+          "S39-B",
+          "S42-B",
+          "S63-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-014",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S13-B",
+          "S14-A",
+          "S10-A",
+          "S3-B",
+          "S9-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-015",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S14-B",
+          "S15-A",
+          "S10-B",
+          "S11-A",
+          "S11-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-016",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S15-B",
+          "S16-A",
+          "S10-B",
+          "S11-A",
+          "S11-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-017",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S17-A",
+          "S17-B",
+          "S64-A",
+          "S66-A",
+          "S37-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-018",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S18-A",
+          "S18-B",
+          "S19-B",
+          "S37-B",
+          "S38-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-019",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S19-A",
+          "S19-B",
+          "S37-B",
+          "S38-B",
+          "S39-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-020",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S20-A",
+          "S20-B",
+          "S37-B",
+          "S38-B",
+          "S39-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-021",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 5,
+        "ids": [
+          "S21-A",
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S21-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-022",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S22-A",
+          "S22-B",
+          "S65-A",
+          "S17-B",
+          "S64-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-023",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S23-A",
+          "S27-A",
+          "S50-A",
+          "S32-A",
+          "S35-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-024",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S24-A",
+          "S28-A",
+          "S37-B",
+          "S40-B",
+          "S61-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-025",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S25-A",
+          "S29-A",
+          "S51-A",
+          "S33-A",
+          "S36-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-026",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S26-A",
+          "S30-A",
+          "S39-B",
+          "S42-B",
+          "S63-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-027",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 5,
+        "ids": [
+          "S27-B",
+          "S28-B",
+          "S29-B",
+          "S30-B",
+          "S23-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-028",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 3,
+        "ids": [
+          "S28-B",
+          "S29-B",
+          "S37-B",
+          "S40-B",
+          "S61-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-029",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S29-B",
+          "S25-A",
+          "S29-A",
+          "S13-B",
+          "S14-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-030",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S30-B",
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S26-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-031",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S31-A",
+          "S34-A",
+          "S33-A",
+          "S36-A",
+          "S32-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-032",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S32-A",
+          "S35-A",
+          "S31-A",
+          "S33-A",
+          "S34-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-033",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S33-A",
+          "S36-A",
+          "S25-A",
+          "S29-A",
+          "S31-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-034",
+        "category": "current_vs_recommended",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S31-B",
+          "S34-B",
+          "S55-B",
+          "S37-B",
+          "S40-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-035",
+        "category": "current_vs_recommended",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S32-B",
+          "S35-B",
+          "S56-B",
+          "S56-A",
+          "S23-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-036",
+        "category": "current_vs_recommended",
+        "rank": 3,
+        "distractorRank": 1,
+        "ids": [
+          "S57-B",
+          "S33-B",
+          "S36-B",
+          "S25-A",
+          "S29-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-037",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S37-A",
+          "S40-A",
+          "S38-A",
+          "S39-A",
+          "S41-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-038",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S38-A",
+          "S41-A",
+          "S38-B",
+          "S41-B",
+          "S62-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-039",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S39-A",
+          "S42-A",
+          "S37-A",
+          "S38-A",
+          "S40-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-040",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S38-B",
+          "S39-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-041",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S38-B",
+          "S41-B",
+          "S62-A",
+          "S38-A",
+          "S41-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-042",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S37-B",
+          "S38-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-043",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S43-A",
+          "S43-B",
+          "S67-A",
+          "S2-A",
+          "S45-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-044",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S44-A",
+          "S44-B",
+          "S68-A",
+          "S47-A",
+          "S48-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-045",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S45-A",
+          "S45-B",
+          "S69-A",
+          "S25-A",
+          "S29-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-046",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S46-A",
+          "S46-B",
+          "S26-A",
+          "S30-A",
+          "S78-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-047",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S47-A",
+          "S47-B",
+          "S44-A",
+          "S48-A",
+          "S44-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-048",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S48-A",
+          "S48-B",
+          "S44-A",
+          "S47-A",
+          "S44-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-049",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S49-A",
+          "S24-A",
+          "S28-A",
+          "S55-A",
+          "S51-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-050",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 4,
+        "ids": [
+          "S50-A",
+          "S53-A",
+          "S54-A",
+          "S56-A",
+          "S23-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-051",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S51-A",
+          "S25-A",
+          "S29-A",
+          "S57-A",
+          "S33-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-052",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S52-A",
+          "S26-A",
+          "S30-A",
+          "S39-B",
+          "S42-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-053",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S53-A",
+          "S59-A",
+          "S50-A",
+          "S54-A",
+          "S49-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-054",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S54-A",
+          "S60-A",
+          "S50-A",
+          "S53-A",
+          "S49-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-055",
+        "category": "negation_hypothesis",
+        "rank": 5,
+        "distractorRank": 1,
+        "ids": [
+          "S55-B",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S55-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-056",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S56-B",
+          "S56-A",
+          "S44-B",
+          "S68-A",
+          "S50-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-057",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S57-B",
+          "S57-A",
+          "S45-B",
+          "S69-A",
+          "S25-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-058",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S58-B",
+          "S58-A",
+          "S46-B",
+          "S39-B",
+          "S42-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-059",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S59-B",
+          "S59-A",
+          "S47-B",
+          "S53-B",
+          "S10-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-060",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S60-B",
+          "S60-A",
+          "S48-B",
+          "S54-B",
+          "S15-B"
+        ],
+        "ms": 0
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "B-001",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S1-A",
+          "S37-A",
+          "S40-A",
+          "S37-B",
+          "S40-B"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-002",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S2-A",
+          "S43-A",
+          "S43-B",
+          "S67-A",
+          "S37-B"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-003",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S3-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-004",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S4-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S4-B"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-005",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S5-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-006",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S6-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-B"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-007",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S7-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-008",
+        "category": "same_name_diff_entity",
+        "rank": 1,
+        "distractorRank": 0,
+        "ids": [
+          "S8-A",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S1-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-009",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S16-B",
+          "S9-A",
+          "S14-B",
+          "S15-A",
+          "S12-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-010",
+        "category": "same_entity_diff_attribute",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S10-A",
+          "S9-B",
+          "S3-B",
+          "S13-B",
+          "S14-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-011",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S10-B",
+          "S11-A",
+          "S13-B",
+          "S14-A",
+          "S59-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-012",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S11-B",
+          "S12-A",
+          "S15-A",
+          "S9-A",
+          "S13-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-013",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S12-B",
+          "S13-A",
+          "S39-B",
+          "S42-B",
+          "S63-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-014",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S13-B",
+          "S14-A",
+          "S11-A",
+          "S10-B",
+          "S9-B"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-015",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S14-B",
+          "S15-A",
+          "S16-A",
+          "S15-B",
+          "S9-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-016",
+        "category": "same_entity_diff_attribute",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S15-B",
+          "S16-A",
+          "S15-A",
+          "S14-B",
+          "S9-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-017",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S17-A",
+          "S17-B",
+          "S64-A",
+          "S66-A",
+          "S39-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-018",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S18-A",
+          "S18-B",
+          "S19-B",
+          "S37-B",
+          "S40-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-019",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S19-A",
+          "S19-B",
+          "S37-B",
+          "S40-B",
+          "S61-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-020",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S20-A",
+          "S20-B",
+          "S37-B",
+          "S40-B",
+          "S39-B"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-021",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 3,
+        "ids": [
+          "S21-A",
+          "S39-B",
+          "S21-B",
+          "S42-B",
+          "S63-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-022",
+        "category": "unit_mismatch",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S22-A",
+          "S22-B",
+          "S65-A",
+          "S17-B",
+          "S64-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-023",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S23-A",
+          "S50-A",
+          "S27-A",
+          "S32-A",
+          "S56-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-024",
+        "category": "version_current_vs_old",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S24-A",
+          "S40-B",
+          "S28-A",
+          "S61-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-025",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S25-A",
+          "S51-A",
+          "S29-A",
+          "S33-A",
+          "S36-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-026",
+        "category": "version_current_vs_old",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S39-B",
+          "S26-A",
+          "S52-A",
+          "S42-B",
+          "S30-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-027",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S27-B",
+          "S23-B",
+          "S23-A",
+          "S27-A",
+          "S70-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-028",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S28-B",
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S24-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-029",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S29-B",
+          "S25-A",
+          "S29-A",
+          "S25-B",
+          "S73-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-030",
+        "category": "version_current_vs_old",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S30-B",
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S26-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-031",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S31-A",
+          "S34-A",
+          "S37-B",
+          "S40-B",
+          "S24-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-032",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S32-A",
+          "S35-A",
+          "S23-A",
+          "S50-A",
+          "S27-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-033",
+        "category": "current_vs_recommended",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S33-A",
+          "S36-A",
+          "S25-A",
+          "S29-A",
+          "S51-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-034",
+        "category": "current_vs_recommended",
+        "rank": 0,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S40-B",
+          "S55-B",
+          "S31-B",
+          "S61-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-035",
+        "category": "current_vs_recommended",
+        "rank": 3,
+        "distractorRank": 1,
+        "ids": [
+          "S32-B",
+          "S56-B",
+          "S35-B",
+          "S56-A",
+          "S23-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-036",
+        "category": "current_vs_recommended",
+        "rank": 3,
+        "distractorRank": 1,
+        "ids": [
+          "S57-B",
+          "S33-B",
+          "S36-B",
+          "S57-A",
+          "S25-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-037",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S37-A",
+          "S40-A",
+          "S1-A",
+          "S37-B",
+          "S40-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-038",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S38-A",
+          "S41-A",
+          "S38-B",
+          "S41-B",
+          "S62-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-039",
+        "category": "config_vs_physical_capability",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S39-A",
+          "S42-A",
+          "S37-A",
+          "S38-A",
+          "S40-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-040",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S40-B",
+          "S61-A",
+          "S24-A",
+          "S28-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-041",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S38-B",
+          "S41-B",
+          "S62-A",
+          "S38-A",
+          "S41-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-042",
+        "category": "config_vs_physical_capability",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S39-B",
+          "S42-B",
+          "S63-A",
+          "S37-B",
+          "S58-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-043",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S43-A",
+          "S43-B",
+          "S67-A",
+          "S2-A",
+          "S76-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-044",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S44-A",
+          "S44-B",
+          "S68-A",
+          "S48-A",
+          "S46-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-045",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S45-A",
+          "S45-B",
+          "S69-A",
+          "S25-A",
+          "S29-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-046",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S46-A",
+          "S46-B",
+          "S78-A",
+          "S58-B",
+          "S52-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-047",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S47-A",
+          "S47-B",
+          "S59-B",
+          "S45-A",
+          "S10-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-048",
+        "category": "condition_missing",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S48-A",
+          "S48-B",
+          "S47-A",
+          "S45-A",
+          "S47-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-049",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S49-A",
+          "S37-B",
+          "S24-A",
+          "S40-B",
+          "S55-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-050",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S50-A",
+          "S56-A",
+          "S23-A",
+          "S27-A",
+          "S32-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-051",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S51-A",
+          "S25-A",
+          "S29-A",
+          "S57-A",
+          "S33-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-052",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S52-A",
+          "S39-B",
+          "S26-A",
+          "S42-B",
+          "S30-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-053",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S53-A",
+          "S59-A",
+          "S10-B",
+          "S59-B",
+          "S53-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-054",
+        "category": "meta_fact",
+        "rank": 1,
+        "distractorRank": 2,
+        "ids": [
+          "S54-A",
+          "S60-A",
+          "S60-B",
+          "S54-B",
+          "S51-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-055",
+        "category": "negation_hypothesis",
+        "rank": 5,
+        "distractorRank": 1,
+        "ids": [
+          "S37-B",
+          "S55-B",
+          "S40-B",
+          "S61-A",
+          "S55-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-056",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S56-B",
+          "S56-A",
+          "S50-B",
+          "S44-B",
+          "S68-A"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-057",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S57-B",
+          "S57-A",
+          "S51-B",
+          "S25-A",
+          "S45-B"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-058",
+        "category": "negation_hypothesis",
+        "rank": 4,
+        "distractorRank": 1,
+        "ids": [
+          "S39-B",
+          "S58-B",
+          "S42-B",
+          "S58-A",
+          "S63-A"
+        ],
+        "ms": 1
+      },
+      {
+        "id": "B-059",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S59-B",
+          "S59-A",
+          "S53-B",
+          "S47-B",
+          "S10-B"
+        ],
+        "ms": 0
+      },
+      {
+        "id": "B-060",
+        "category": "negation_hypothesis",
+        "rank": 2,
+        "distractorRank": 1,
+        "ids": [
+          "S60-B",
+          "S60-A",
+          "S48-B",
+          "S54-B",
+          "S54-A"
+        ],
+        "ms": 0
+      }
+    ]
+  },
+  "generatedAt": "2026-11-30T23:21:43.760Z"
+}
