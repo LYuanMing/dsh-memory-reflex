@@ -99,3 +99,21 @@ test("binding prefers atomic single-attribute statements", () => {
   assert.ok(b.atomicity > a.atomicity);
   assert.ok(b.score > a.score);
 });
+
+test("a historical question selects the superseded value over the current one", () => {
+  const n = need("历史上 timeout 曾经是多少？", "timeout");
+  const current = fact("F_CURRENT", "当前 timeout 为 300。", { lifecycleStatus: "current" });
+  const old = fact("F_OLD", "历史上 timeout 曾为 900。", { lifecycleStatus: "superseded" });
+  const res = decide([current, old], n);
+  assert.equal(res.decision, "inject");
+  assert.deepEqual(res.groups.flatMap((g) => g.facts.map((f) => f.id)), ["F_OLD"]);
+});
+
+test("a recommendation question selects the recommendation over the current value", () => {
+  const n = need("建议把 max_concurrent 设为多少？", "max_concurrent");
+  const current = fact("F_CURRENT", "当前生效的 max_concurrent 为 2。");
+  const recommended = fact("F_RECOMMENDED", "建议将 max_concurrent 调整为 8。", { assertionType: "recommendation" });
+  const res = decide([current, recommended], n);
+  assert.equal(res.decision, "inject");
+  assert.deepEqual(res.groups.flatMap((g) => g.facts.map((f) => f.id)), ["F_RECOMMENDED"]);
+});

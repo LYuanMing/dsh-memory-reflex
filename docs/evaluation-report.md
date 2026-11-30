@@ -945,3 +945,10 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - `no_candidates` 的主因是时序：同一回合多条 blocking need 时 `sync_turn_suppressed why=budget_exhausted`（每回合同步后端调用上限 1），异步召回 3,122 ms 后才就绪，pre-step 已用空候选池弃权；下一步 `abstain_no_gap_coverage` 记录 64 个候选，证明候选池后来存在。
 - 结论：本窗口 0 注入不能当作“正确弃权率 100%”，也没有证据表明存在系统性选择遗漏；它主要是自诊断负载、通用 focus 与同步预算时序的结果。需要真实用户工作负载与更长窗口才能估计必要注入/正确弃权比例。
 - 证据：`docs/shadow-need-audit-20261201.md`、`eval/results/shadow-need-audit-20261201.json`、`eval/audit-shadow-needs.mjs`；D-073/D-085。
+## 2.36 E3 绑定对抗集：78 条（2026-12-01）
+
+- 新建 `eval/binding-cases.json`（60 条注入 + 18 条弃权对照，labelSource=assistant_curated）与 `eval/run-binding-eval.mjs`，用生产选择器在 oracle 候选池上评估。
+- 60 条注入覆盖 same_name_diff_entity 8、same_entity_diff_attribute 8、unit_mismatch 6、version_current_vs_old 8、current_vs_recommended 6、config_vs_physical_capability 6、condition_missing 6、meta_fact 6、negation_hypothesis 6；18 条弃权覆盖 owner/unit/condition/stale/meta-hypothesis 明显错配。
+- 结果 78/78（inject 60、abstain 18、expectedHit 78、distractorHit 0）。修复包括绑定词形、属性 token 回退、单位硬门、结构化条件、recommendation 可用性与历史 lifecycle 排序；期间发现并修复“整条事实单位污染多键事实”的真实回归，v2 oracle 从 0.95 恢复 1.00（5,111 tokens）。
+- 这不是 E3 完成：oracle 候选池不测真实检索；60 条注入全为 inject，不测歧义问题弃权；标签非人审；单次运行。证据 `eval/results/binding-benchmark.json`、`eval/results/selection-v2-20261201-binding-fixed.json`；D-120。
+

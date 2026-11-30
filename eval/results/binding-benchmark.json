@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": 1,
+  "kind": "binding-benchmark-result-v1",
+  "generatedAt": "2026-11-30T22:15:51.339Z",
+  "dataset": "eval/binding-cases.json",
+  "labelSource": "assistant_curated",
+  "summary": {
+    "cases": 78,
+    "correct": 78,
+    "accuracy": 1,
+    "inject": 60,
+    "abstain": 18,
+    "expectedHit": 78,
+    "distractorHit": 0,
+    "categories": {
+      "same_name_diff_entity": {
+        "total": 8,
+        "correct": 8,
+        "inject": 8,
+        "abstain": 0,
+        "expectedHit": 8,
+        "distractorHit": 0
+      },
+      "same_entity_diff_attribute": {
+        "total": 8,
+        "correct": 8,
+        "inject": 8,
+        "abstain": 0,
+        "expectedHit": 8,
+        "distractorHit": 0
+      },
+      "unit_mismatch": {
+        "total": 6,
+        "correct": 6,
+        "inject": 6,
+        "abstain": 0,
+        "expectedHit": 6,
+        "distractorHit": 0
+      },
+      "version_current_vs_old": {
+        "total": 8,
+        "correct": 8,
+        "inject": 8,
+        "abstain": 0,
+        "expectedHit": 8,
+        "distractorHit": 0
+      },
+      "current_vs_recommended": {
+        "total": 6,
+        "correct": 6,
+        "inject": 6,
+        "abstain": 0,
+        "expectedHit": 6,
+        "distractorHit": 0
+      },
+      "config_vs_physical_capability": {
+        "total": 6,
+        "correct": 6,
+        "inject": 6,
+        "abstain": 0,
+        "expectedHit": 6,
+        "distractorHit": 0
+      },
+      "condition_missing": {
+        "total": 6,
+        "correct": 6,
+        "inject": 6,
+        "abstain": 0,
+        "expectedHit": 6,
+        "distractorHit": 0
+      },
+      "meta_fact": {
+        "total": 6,
+        "correct": 6,
+        "inject": 6,
+        "abstain": 0,
+        "expectedHit": 6,
+        "distractorHit": 0
+      },
+      "negation_hypothesis": {
+        "total": 6,
+        "correct": 6,
+        "inject": 6,
+        "abstain": 0,
+        "expectedHit": 6,
+        "distractorHit": 0
+      },
+      "owner_abstain": {
+        "total": 3,
+        "correct": 3,
+        "inject": 0,
+        "abstain": 3,
+        "expectedHit": 3,
+        "distractorHit": 0
+      },
+      "unit_abstain": {
+        "total": 3,
+        "correct": 3,
+        "inject": 0,
+        "abstain": 3,
+        "expectedHit": 3,
+        "distractorHit": 0
+      },
+      "condition_abstain": {
+        "total": 3,
+        "correct": 3,
+        "inject": 0,
+        "abstain": 3,
+        "expectedHit": 3,
+        "distractorHit": 0
+      },
+      "stale_abstain": {
+        "total": 3,
+        "correct": 3,
+        "inject": 0,
+        "abstain": 3,
+        "expectedHit": 3,
+        "distractorHit": 0
+      },
+      "meta_hypothesis_abstain": {
+        "total": 6,
+        "correct": 6,
+        "inject": 0,
+        "abstain": 6,
+        "expectedHit": 6,
+        "distractorHit": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "B-001",
+      "category": "same_name_diff_entity",
+      "question": "Ollama 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S1-A"
+      ],
+      "selected": [
+        "S1-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-002",
+      "category": "same_name_diff_entity",
+      "question": "vlm 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S2-A"
+      ],
+      "selected": [
+        "S2-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-003",
+      "category": "same_name_diff_entity",
+      "question": "DSH 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S3-A"
+      ],
+      "selected": [
+        "S3-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-004",
+      "category": "same_name_diff_entity",
+      "question": "bge-m3 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S4-A"
+      ],
+      "selected": [
+        "S4-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-005",
+      "category": "same_name_diff_entity",
+      "question": "recall 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S5-A"
+      ],
+      "selected": [
+        "S5-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-006",
+      "category": "same_name_diff_entity",
+      "question": "semantic 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S6-A"
+      ],
+      "selected": [
+        "S6-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-007",
+      "category": "same_name_diff_entity",
+      "question": "plugin 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S7-A"
+      ],
+      "selected": [
+        "S7-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-008",
+      "category": "same_name_diff_entity",
+      "question": "scheduler 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S8-A"
+      ],
+      "selected": [
+        "S8-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-009",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 timeout 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S9-A"
+      ],
+      "selected": [
+        "S9-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-010",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S10-A"
+      ],
+      "selected": [
+        "S10-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-011",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 recallMaxTokens 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S11-A"
+      ],
+      "selected": [
+        "S11-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-012",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 captureMaxLength 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S12-A"
+      ],
+      "selected": [
+        "S12-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-013",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 batch_size 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S13-A"
+      ],
+      "selected": [
+        "S13-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-014",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 max_tokens 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S14-A"
+      ],
+      "selected": [
+        "S14-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-015",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 scoreThreshold 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S15-A"
+      ],
+      "selected": [
+        "S15-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-016",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 topK 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S16-A"
+      ],
+      "selected": [
+        "S16-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-017",
+      "category": "unit_mismatch",
+      "question": "timeoutMs 是多少 毫秒？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S17-A"
+      ],
+      "selected": [
+        "S17-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-018",
+      "category": "unit_mismatch",
+      "question": "maxLength 是多少 字符？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S18-A"
+      ],
+      "selected": [
+        "S18-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-019",
+      "category": "unit_mismatch",
+      "question": "maxTokens 是多少 token？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S19-A"
+      ],
+      "selected": [
+        "S19-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-020",
+      "category": "unit_mismatch",
+      "question": "ratio 是多少 百分比？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S20-A"
+      ],
+      "selected": [
+        "S20-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-021",
+      "category": "unit_mismatch",
+      "question": "size 是多少 MB？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S21-A"
+      ],
+      "selected": [
+        "S21-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-022",
+      "category": "unit_mismatch",
+      "question": "ttl 是多少 秒？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S22-A"
+      ],
+      "selected": [
+        "S22-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-023",
+      "category": "version_current_vs_old",
+      "question": "当前 timeout 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S23-A"
+      ],
+      "selected": [
+        "S23-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-024",
+      "category": "version_current_vs_old",
+      "question": "当前 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S24-A"
+      ],
+      "selected": [
+        "S24-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-025",
+      "category": "version_current_vs_old",
+      "question": "当前 max_tokens 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S25-A"
+      ],
+      "selected": [
+        "S25-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-026",
+      "category": "version_current_vs_old",
+      "question": "当前 batch_size 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S26-A"
+      ],
+      "selected": [
+        "S26-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-027",
+      "category": "version_current_vs_old",
+      "question": "历史上 timeout 曾经是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S27-B"
+      ],
+      "selected": [
+        "S27-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-028",
+      "category": "version_current_vs_old",
+      "question": "历史上 max_concurrent 曾经是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S28-B"
+      ],
+      "selected": [
+        "S28-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-029",
+      "category": "version_current_vs_old",
+      "question": "历史上 max_tokens 曾经是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S29-B"
+      ],
+      "selected": [
+        "S29-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-030",
+      "category": "version_current_vs_old",
+      "question": "历史上 batch_size 曾经是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S30-B"
+      ],
+      "selected": [
+        "S30-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-031",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S31-A"
+      ],
+      "selected": [
+        "S31-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-032",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 timeout 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S32-A"
+      ],
+      "selected": [
+        "S32-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-033",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 max_tokens 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S33-A"
+      ],
+      "selected": [
+        "S33-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-034",
+      "category": "current_vs_recommended",
+      "question": "建议把 max_concurrent 设为多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S34-B"
+      ],
+      "selected": [
+        "S34-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-035",
+      "category": "current_vs_recommended",
+      "question": "建议把 timeout 设为多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S35-B"
+      ],
+      "selected": [
+        "S35-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-036",
+      "category": "current_vs_recommended",
+      "question": "建议把 max_tokens 设为多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S36-B"
+      ],
+      "selected": [
+        "S36-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-037",
+      "category": "config_vs_physical_capability",
+      "question": "Ollama 服务端实际 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S37-A"
+      ],
+      "selected": [
+        "S37-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-038",
+      "category": "config_vs_physical_capability",
+      "question": "Ollama 服务端实际 parallel_slots 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S38-A"
+      ],
+      "selected": [
+        "S38-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-039",
+      "category": "config_vs_physical_capability",
+      "question": "Ollama 服务端实际 batch_size 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S39-A"
+      ],
+      "selected": [
+        "S39-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-040",
+      "category": "config_vs_physical_capability",
+      "question": "配置文件中 max_concurrent 写为多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S40-B"
+      ],
+      "selected": [
+        "S40-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-041",
+      "category": "config_vs_physical_capability",
+      "question": "配置文件中 parallel_slots 写为多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S41-B"
+      ],
+      "selected": [
+        "S41-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-042",
+      "category": "config_vs_physical_capability",
+      "question": "配置文件中 batch_size 写为多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S42-B"
+      ],
+      "selected": [
+        "S42-B"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-043",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 max_concurrent 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S43-A"
+      ],
+      "selected": [
+        "S43-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-044",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 timeout 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S44-A"
+      ],
+      "selected": [
+        "S44-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-045",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 max_tokens 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S45-A"
+      ],
+      "selected": [
+        "S45-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-046",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 batch_size 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S46-A"
+      ],
+      "selected": [
+        "S46-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-047",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 recallMaxTokens 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S47-A"
+      ],
+      "selected": [
+        "S47-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-048",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 topK 是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S48-A"
+      ],
+      "selected": [
+        "S48-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-049",
+      "category": "meta_fact",
+      "question": "max_concurrent 的当前值是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S49-A"
+      ],
+      "selected": [
+        "S49-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-050",
+      "category": "meta_fact",
+      "question": "timeout 的当前值是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S50-A"
+      ],
+      "selected": [
+        "S50-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-051",
+      "category": "meta_fact",
+      "question": "max_tokens 的当前值是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S51-A"
+      ],
+      "selected": [
+        "S51-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-052",
+      "category": "meta_fact",
+      "question": "batch_size 的当前值是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S52-A"
+      ],
+      "selected": [
+        "S52-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-053",
+      "category": "meta_fact",
+      "question": "recallMaxTokens 的当前值是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S53-A"
+      ],
+      "selected": [
+        "S53-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-054",
+      "category": "meta_fact",
+      "question": "topK 的当前值是多少？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S54-A"
+      ],
+      "selected": [
+        "S54-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-055",
+      "category": "negation_hypothesis",
+      "question": "max_concurrent 应该设为 10 吗？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S55-A"
+      ],
+      "selected": [
+        "S55-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-056",
+      "category": "negation_hypothesis",
+      "question": "timeout 应该设为 11 吗？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S56-A"
+      ],
+      "selected": [
+        "S56-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-057",
+      "category": "negation_hypothesis",
+      "question": "max_tokens 应该设为 12 吗？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S57-A"
+      ],
+      "selected": [
+        "S57-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-058",
+      "category": "negation_hypothesis",
+      "question": "batch_size 应该设为 13 吗？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S58-A"
+      ],
+      "selected": [
+        "S58-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-059",
+      "category": "negation_hypothesis",
+      "question": "recallMaxTokens 应该设为 14 吗？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S59-A"
+      ],
+      "selected": [
+        "S59-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-060",
+      "category": "negation_hypothesis",
+      "question": "topK 应该设为 15 吗？",
+      "decision": "inject",
+      "expectedDecision": "inject",
+      "expectedFactIds": [
+        "S60-A"
+      ],
+      "selected": [
+        "S60-A"
+      ],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [],
+      "rejected": []
+    },
+    {
+      "id": "B-061",
+      "category": "owner_abstain",
+      "question": "Ollama 服务端实际 max_concurrent 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-062",
+      "category": "owner_abstain",
+      "question": "Ollama 服务端实际 parallel_slots 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-063",
+      "category": "owner_abstain",
+      "question": "Ollama 服务端实际 batch_size 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-064",
+      "category": "unit_abstain",
+      "question": "timeoutMs 是多少毫秒？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-065",
+      "category": "unit_abstain",
+      "question": "ttl 是多少秒？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-066",
+      "category": "unit_abstain",
+      "question": "timeoutMs 是多少毫秒？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-067",
+      "category": "condition_abstain",
+      "question": "启用 VLM 时 max_concurrent 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-068",
+      "category": "condition_abstain",
+      "question": "启用 VLM 时 timeout 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-069",
+      "category": "condition_abstain",
+      "question": "启用 VLM 时 max_tokens 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-070",
+      "category": "stale_abstain",
+      "question": "当前 timeout 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "knowledge_invalid"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-071",
+      "category": "stale_abstain",
+      "question": "当前 max_concurrent 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "knowledge_invalid"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-072",
+      "category": "stale_abstain",
+      "question": "当前 batch_size 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "knowledge_invalid"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-073",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 max_tokens 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-074",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 batch_size 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-075",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 topK 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-076",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 max_concurrent 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-077",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 timeout 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    },
+    {
+      "id": "B-078",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 batch_size 是多少？",
+      "decision": "abstain",
+      "expectedDecision": "abstain",
+      "expectedFactIds": [],
+      "selected": [],
+      "expectedHit": true,
+      "distractorHit": false,
+      "correct": true,
+      "reasons": [
+        "gap_not_covered"
+      ],
+      "rejected": []
+    }
+  ]
+}

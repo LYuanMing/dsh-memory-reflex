@@ -60,10 +60,12 @@
 - P033 弱证据；P036 旧值（900→300）；P035 三个 max_concurrent 概念混用；P047 实体归属。
 - 40 条 coverage 样本 + 20 条旧人审样本；不是完整 E3 对抗集。
 
-缺口：
+2026-12-01 新增 `eval/binding-cases.json`：78 条合成对抗案例（60 注入 + 18 弃权对照），覆盖同名不同实体、同实体不同属性、单位、版本/当前、当前/建议、配置/物理能力、条件、元事实、否定假设，以及 owner/unit/condition/stale/meta-hypothesis 的明显错配弃权。生产选择器在 oracle 候选池上 78/78；期间修复“整条事实单位污染多键事实”的真实回归，v2 oracle 恢复 1.00。证据 `eval/results/binding-benchmark.json`、`eval/results/selection-v2-20261201-binding-fixed.json`；D-120。
 
-- 需 60 条 Binding 对抗集、80 条 Knowledge Awareness、40 条 Memory Gain、100 个 Need 决策点、30 个 Runtime、50 个 Task、50 个 Evolution 序列。
-- 需要“可接受事实集合”而不是单一 Fact ID 评分。
+仍缺：
+
+- 80 条 Knowledge Awareness、40 条 Memory Gain、100 个 Need 决策点、30 个 Runtime、50 个 Task、50 个 Evolution 序列。
+- 需要“可接受事实集合”而不是单一 Fact ID 评分；绑定集目前只测 oracle 候选池，不测真实检索与歧义问题弃权。
 
 ## 5. E4 Context Awareness
 

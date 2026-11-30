@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { assessGapCoverage } from "../../core/select/necessity.mjs";
 import { assessGrounding, attributeTokens, primaryEntity } from "../../core/select/grounding.mjs";
+import { unitForEntity } from "../../core/facts/semantics.mjs";
 import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
 
 const config = makeConfig({ select: { grounding: true, minRelevance: 0 } });
@@ -390,5 +391,77 @@ test("grounding strips a generic value suffix and binds the attribute token", ()
     assertionType: "assertion"
   };
   assert.deepEqual(attributeTokens(need), ["timeout"]);
+  assert.equal(assessGrounding({ need, fact }).ok, true);
+});
+
+test("grounding rejects a value in the wrong unit", () => {
+  const need = {
+    question: "timeoutMs 是多少毫秒？",
+    entities: ["timeoutMs"],
+    structure: { focus: "timeoutMs", requiredAttribute: "timeoutMs" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "timeoutMs 为 30 秒。",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "assertion"
+  };
+  const r = assessGrounding({ need, fact });
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, "attribute_gap_mismatch");
+});
+
+test("a neighbouring key's unit does not reject a multi-key fact", () => {
+  // The unit must belong to this attribute's own value. A recall configuration
+  // list also contains maxTokensPerRecall; that must not turn timeoutMs into a
+  // token-valued key and suppress a millisecond answer.
+  const need = {
+    question: "recall 请求超时，timeoutMs 应设为多少毫秒？",
+    entities: ["timeoutMs"],
+    structure: { focus: "timeoutMs", requiredAttribute: "timeoutMs" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "用户建议第一版配置含 recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPerTurn=6000）。",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "assertion"
+  };
+  assert.equal(unitForEntity(fact.statement, "timeoutMs"), null);
+  const r = assessGrounding({ need, fact });
+  assert.equal(r.ok, true);
+});
+
+test("grounding accepts a recommendation when the question asks for one", () => {
+  const need = {
+    question: "建议把 max_concurrent 设为多少？",
+    entities: ["max_concurrent"],
+    structure: { focus: "max_concurrent", requiredAttribute: "max_concurrent" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "建议将 max_concurrent 调整为 8。",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "recommendation"
+  };
+  assert.equal(assessGrounding({ need, fact }).ok, true);
+});
+
+test("grounding accepts a superseded value for a historical question", () => {
+  const need = {
+    question: "历史上 timeout 曾经是多少？",
+    entities: ["timeout"],
+    structure: { focus: "timeout", requiredAttribute: "timeout" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "历史上 timeout 曾为 900。",
+    lifecycleStatus: "superseded",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "assertion"
+  };
   assert.equal(assessGrounding({ need, fact }).ok, true);
 });

@@ -176,3 +176,21 @@ test("a tool result that merely mentions an error is not a failure", () => {
   const admitted = det.detectAndAdmit({ type: "tool-result", tool: "read", text: "1: import { BudgetExceeded } from \"../errors.mjs\"; // error class", isError: false }, st);
   assert.equal(admitted.length, 0);
 });
+
+test("requiredAttribute keeps a concrete key but not an entity code", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const [keyed] = det.detectAndAdmit({
+    type: "user-message",
+    text: "OpenViking 的 max_concurrent 是多少？",
+    entities: ["OpenViking", "max_concurrent"],
+    question: "OpenViking 的 max_concurrent 是多少？"
+  }, state());
+  assert.equal(keyed.structure.requiredAttribute, "max_concurrent");
+  const [coded] = det.detectAndAdmit({
+    type: "user-message",
+    text: "必须用 COM15 烧录，固件版本是多少？",
+    entities: ["COM15"],
+    question: "必须用 COM15 烧录，固件版本是多少？"
+  }, state());
+  assert.notEqual(coded.structure.requiredAttribute, "COM15");
+});

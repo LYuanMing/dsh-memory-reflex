@@ -1844,3 +1844,21 @@
 **证据**：`docs/evidence/TASK-SUCCESS-FIX-20261201.json`（5,638 B，SHA256 `E113073D183B7C4226336EBCF99CD03956C0510698BC78A8B97DACEA494ECCF6`）；审计日志 `D:/OpenVikingData/_work/reflex-ollama-{t1,t2fix4,t3fix,t4,t5,t6}-postfix/decisions.jsonl`；测试 441/441 live。
 
 **限制**：每任务只复跑 1 次；T3 弃权只是不再错误归属，问题本身无效，不能算正确答案；T4 同事实含 5.0/30.0、T6 端口属性语义仍未解决；来源 owner 只是启发式，不能替代 Memory Ops 的统一事实 owner。
+
+## D-120 E3 绑定对抗集：78 条（60 注入 + 18 弃权）与单位作用域修复
+
+**背景**：m22514 要求 E3 事实正确性对抗集覆盖同名不同实体、同实体不同属性、单位、版本、当前/建议、配置/物理能力、条件、元事实、否定假设。此前只有 P035/P036/P047 等零散案例，不能作为对抗集。
+
+**决定**：
+
+- `eval/build-binding-benchmark.mjs` 生成 `eval/binding-cases.json`：60 条注入案例（same_name_diff_entity 8、same_entity_diff_attribute 8、unit_mismatch 6、version_current_vs_old 8、current_vs_recommended 6、config_vs_physical_capability 6、condition_missing 6、meta_fact 6、negation_hypothesis 6）+ 18 条弃权对照（owner_abstain 3、unit_abstain 3、condition_abstain 3、stale_abstain 3、meta_hypothesis_abstain 6）。`labelSource=assistant_curated`，不是人审；每个案例的 oracle 候选池只含本案例事实，不测真实检索。
+- `eval/run-binding-eval.mjs` 用生产 `normalizeConfig/createNeed/select/FactGraph` 评估，不注入、不写账本；弃权案例要求 decision=abstain。
+- 六项真实修复：① `bindingValues` 支持“X 的当前值为 N / 曾为 N / 写为 N / 不应设为 N”等绑定；② `attributeTokens` 取最后一个标识符、空时回退 `structure.requiredAttribute`；③ `parameterSupport` 增加单位硬门与 yes/no 否定允许；④ `conditionSupport` 优先结构化条件；⑤ `assertion.mjs` 增加 recommendation 类型与“建议”问句可用性；⑥ 历史问句按 lifecycleMatch 排序，`lifecycleOf` 先读 `lifecycleStatus`。语义投影同时收紧 owner（命名空间属性、来源文件 owner、`chineseOwner`），detector 用 `questionAttributeKey` 只接受真实属性名。
+- **回归与修复**：首轮改完后 v2 oracle 从 1.00 降到 0.95（V2-P023/P024/P030/P031/P041 弃权）。根因是 `factSemantics.unit` 对整条事实取单位：多键事实含 `maxTokensPerRecall` 时整条被当成 tokens，单位硬门把毫秒/秒/字符键误拒。改为 `unitForEntity` 只在实体出现的窄窗口（以 `，,；;。\n、` 分界）内取单位，邻键单位不泄漏；`parameterSupport` 用它替代整条事实单位。v2 恢复 1.00 / 5,111 tokens，并新增“邻键单位不否决多键事实”回归测试。
+
+**结果**：绑定对抗集 78/78（inject 60、abstain 18、expectedHit 78、distractorHit 0）；v2 oracle 100 任务 decision/expected-fact/precision/abstain 全 1.00，5,111 tokens。测试标准 449（431 pass + 18 skipped）、full live 449/449。
+
+**证据**：`eval/binding-cases.json`（175,333 B，SHA256 `3B85F02F2305805438900F6E2747ABFAF38806F0182F4DE0B8D184D115369FE7`）、`eval/results/binding-benchmark.json`（35,122 B，`7D2A61DF2EE478C9959E21159B9A6F32B13007AD644261D535197C5299535648`）、`eval/results/binding-benchmark.md`（899 B，`E393770233E40580919CE0B7D87657A7B2AED252493F6E29F5A080F983572E96`）、`eval/results/selection-v2-20261201-binding-fixed.json`（46,486 B，`9ACD0D9356F9B232CF7CB83466D83211E207EA99060AC50D21C53D11A7E59D52`）；测试 `docs/evidence/tests-full-20261201ak.txt`（33,488 B，`10911EA73D8EE5CFCC743FD5BBFC3BB94072E080EDF2547A9B2AD7DBF26C6E54`）、`docs/evidence/tests-full-20261201al.txt`（33,396 B，`F7A16940F0C499B8DB2B294D6BD607E88F0D6219B26EE619287A0C641731687C`）。
+
+**限制**：78 条为合成 assistant_curated 案例，不是人审；oracle 候选池不测真实检索、不测 Task Success；弃权对照只覆盖明显错配，不覆盖问题本身歧义（P035 类）或多解释；单次运行，无统计显著性。60 条注入案例全为 expectedDecision=inject，因此 78/78 只说明“给对候选时能选对”，不说明生产召回率。
+

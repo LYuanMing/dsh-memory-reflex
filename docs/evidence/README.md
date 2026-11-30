@@ -952,3 +952,11 @@
 - `no_candidates` 主因是时序：同回合多条 blocking need 时 `sync_turn_suppressed why=budget_exhausted`（同步上限 1/回合），异步召回 3,122 ms 后才就绪；下一步 `abstain_no_gap_coverage` 记录 64 个候选。
 - 结论：0 注入不能当作“正确弃权率 100%”；也没有证据表明系统性选择遗漏；窗口主要是自诊断负载。需真实用户负载与更长窗口。
 - 证据：`docs/shadow-need-audit-20261201.md`、`eval/results/shadow-need-audit-20261201.json`、`eval/audit-shadow-needs.mjs`；标签 assistant_curated。
+## 87. E3 绑定对抗集（2026-12-01）
+
+- `eval/binding-cases.json`：78 条合成对抗案例（60 注入 + 18 弃权），9 类绑定 + 5 类弃权对照；labelSource=assistant_curated，scope openviking，oracle 候选池。
+- `eval/results/binding-benchmark.json`：78/78（inject 60、abstain 18、expectedHit 78、distractorHit 0）。
+- 期间修复“整条事实单位污染多键事实”回归：v2 oracle 从 0.95 恢复 1.00（100 任务、5,111 tokens），结果 `eval/results/selection-v2-20261201-binding-fixed.json`。
+- 测试：标准 449（431 pass + 18 skipped）`tests-full-20261201ak.txt`；full live 449/449 `tests-full-20261201al.txt`。
+- 限制：合成标签、oracle 候选池、非真实检索、非 Task Success、非人审；不能当生产召回率。
+

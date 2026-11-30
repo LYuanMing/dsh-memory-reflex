@@ -6,7 +6,7 @@ import { normalizeSpace } from "../util/text.mjs";
  * not a current knowledge assertion, even when it contains the right entity
  * and attribute words. This is the P021 guard.
  */
-export const ASSERTION_TYPES = ["assertion", "historical_question", "quoted", "comment", "plan", "hypothesis", "outdated"];
+export const ASSERTION_TYPES = ["assertion", "recommendation", "historical_question", "quoted", "comment", "plan", "hypothesis", "outdated"];
 
 const QUOTED = /(问题|提问|原文|引用|摘录|记录)[「“"]|[「“"][^」”"]{6,}(有哪些|是什么|怎么|如何|为什么|是否)[^」”"]*[」”"]/;
 const META = /(抽查|(?:上面|前文|上文|之前|前面)提到|提到(?:过|该|此)|引用|评论|备注|注[:：]|补充说明|原文|问题[「“"]|S\d+\s*中\s*F\d+|F\d{3,}.*(?:早期|旧|已过时|可能已过时|设计建议))/i;
@@ -39,6 +39,7 @@ export function assertionUsable(type, need = null) {
   if (type === "assertion") return true;
   const q = String(need?.question ?? "");
   if (type === "outdated") return /(旧|历史|之前|过时|曾经|版本变化)/.test(q);
+  if (type === "recommendation") return /(建议|应该|应当|推荐|应设|设为|调整)/.test(q);
   if (type === "historical_question" || type === "quoted" || type === "comment") {
     return /(历史|之前|曾经|评论|问题记录|提问|引用)/.test(q);
   }

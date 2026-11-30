@@ -7,7 +7,9 @@ const ATTR_WORDS = new Set([
   "top_k", "recallmaxtokens", "capturetoolmaxchars", "scorethreshold",
   "minrelevance", "maxiterations", "max_iterations", "committhreshold",
   "committokenthreshold", "max_loaded_models", "parallel_slots", "retries",
-  "retry", "concurrency", "contextwindow", "context_window"
+  "retry", "concurrency", "contextwindow", "context_window",
+  "capturemaxlength", "batch_size", "maxlength", "timeoutms", "maxtokens",
+  "ratio", "size", "ttl", "batchsize", "max_input_tokens"
 ]);
 
 const OWNER_STOP = new Set([
@@ -36,6 +38,11 @@ const COMPONENT_HINTS = new Set([
   "proxy", "worker", "mcp", "llm", "model", "service", "client", "server",
   "collector", "extractor", "compaction", "session", "agent", "gateway"
 ]);
+const NAMESPACED_OWNER_HINTS = new Set([
+  "embedding", "vlm", "ollama", "openviking", "dsh", "plugin-config", "fact-api",
+  "memory-ops", "registry", "reflex", "proxy", "worker", "mcp", "llm", "model",
+  "service", "client", "server", "gateway"
+]);
 const MODEL_STOP = new Set(["bge", "bge-m3", "bge-m3-8k", "qwen", "qwen3", "qwen3.5", "deepseek", "gpt", "llama", "llama-server"]);
 
 function words(text) {
@@ -47,7 +54,11 @@ function normOwner(value) {
 }
 
 function isAttribute(word) {
-  return ATTR_WORDS.has(String(word).toLowerCase());
+  const w = String(word ?? "").toLowerCase();
+  if (ATTR_WORDS.has(w)) return true;
+  // Attribute-shaped identifiers (captureMaxLength, timeoutMs, batch_size) are
+  // not component owners even when the durable vocabulary has not listed them.
+  return /(?:length|tokens?|timeout|ms|ratio|ttl|threshold|concurrent|slots|chars|limit|count|size)$/.test(w);
 }
 
 function isModel(word) {
@@ -71,17 +82,30 @@ function sourceOwner(fact) {
   return m ? m[1].toLowerCase() : null;
 }
 
+// Chinese location words are a small bootstrap vocabulary for the same owner
+// relation: "配置文件中" and "配置项" both name the config surface, while a
+// runtime observation names the service. Unknown nouns are not promoted.
+function chineseOwner(text) {
+  const s = String(text ?? "");
+  if (/配置文件(?:中|里|的)?|配置项/.test(s)) return "config";
+  return null;
+}
+
 function ownerCandidates(text) {
   const s = String(text ?? "");
   const out = [];
   // Namespaced attributes are the strongest explicit owner signal:
   // embedding.max_concurrent -> embedding.
-  for (const m of s.matchAll(/([A-Za-z][A-Za-z0-9_-]{2,})\.[a-z_][a-z0-9_]*/g)) {
-    if (!isAttribute(m[1]) && !isModel(m[1]) && !OWNER_STOP.has(m[1].toLowerCase())) out.push(normOwner(m[1]));
+  for (const m of s.matchAll(/([A-Za-z][A-Za-z0-9_-]{2,})\.([a-z_][a-z0-9_]*)/g)) {
+    // A module-qualified config key such as retrieval.recall_intent_timeout_s
+    // is an attribute, not an owner. Only a known attribute suffix or a strong
+    // component prefix turns the namespace into an owner.
+    if (!isAttribute(m[2]) && !NAMESPACED_OWNER_HINTS.has(m[1].toLowerCase())) continue;
+    if (!isAttribute(m[1]) && !isModel(m[1]) && !OWNER_STOP.has(m[1].toLowerCase()) && isComponent(m[1])) out.push(normOwner(m[1]));
   }
   // Start of a clause, or a token followed by a component-ish particle.
   for (const m of s.matchAll(/(?:^|[，,；;。\n\s])([A-Za-z][A-Za-z0-9_.-]{2,})\s*(?:的|仍|已|实参|配置|服务|请求|并发|超时|模型|provider|是|为|在)/g)) {
-    if (!isAttribute(m[1]) && !isModel(m[1]) && !OWNER_STOP.has(m[1].toLowerCase())) out.push(normOwner(m[1]));
+    if (!isAttribute(m[1]) && !isModel(m[1]) && !OWNER_STOP.has(m[1].toLowerCase()) && isComponent(m[1])) out.push(normOwner(m[1]));
   }
   return [...new Set(out)];
 }
@@ -104,7 +128,42 @@ function unitOf(text) {
   return null;
 }
 
+/**
+ * Unit attached to the specific attribute occurrence, not to the whole fact.
+ * A multi-key configuration fact mentions tokens, seconds and chars in the
+ * same sentence; the fact-level unit is then the wrong evidence for one key.
+ * Only clauses that actually mention the entity/attribute contribute a unit.
+ */
+export function unitForEntity(text, entity) {
+  const s = String(text ?? "");
+  const lower = s.toLowerCase();
+  const needle = String(entity ?? "").trim().toLowerCase();
+  if (!needle) return null;
+  const boundaries = [];
+  for (const m of s.matchAll(/[，,；;。\n、]/g)) boundaries.push(m.index);
+  const at = [];
+  let from = 0;
+  while (true) {
+    const idx = lower.indexOf(needle, from);
+    if (idx < 0) break;
+    at.push(idx);
+    from = idx + needle.length;
+  }
+  for (const idx of at) {
+    const start = boundaries.filter((b) => b < idx).pop() ?? -1;
+    const end = boundaries.find((b) => b > idx) ?? s.length;
+    // Keep the window narrow: the value and its unit follow the key, but a
+    // neighbouring key in the same list (separated by 、) must not leak its unit.
+    const window = s.slice(start + 1, end);
+    const u = unitOf(window);
+    if (u) return u;
+  }
+  return null;
+}
+
 function lifecycleOf(fact, text) {
+  const declared = String(fact?.lifecycleStatus ?? fact?.lifecycle_status ?? "").toLowerCase();
+  if (declared) return declared;
   const tags = (fact?.tags ?? []).join(" ").toLowerCase();
   if (/superseded|已废弃|已过时|已被取代|过期/.test(tags) || /superseded|已废弃|已过时|已被取代/.test(text)) return "superseded";
   if (/(→|->|改为|调整为|降到|提高到|更新为|降为|升为)/.test(text)) return "updated";
@@ -145,7 +204,8 @@ export function factSemantics(fact) {
   const explicitOwner = fact?.semantics?.owner ?? fact?.owner ?? fact?.component ?? null;
   const statementOwners = explicitOwner ? [normOwner(explicitOwner)] : ownerCandidates(statement);
   const source = statementOwners.length ? null : sourceOwner(fact);
-  const owners = source ? [...statementOwners, source] : statementOwners;
+  const chinese = chineseOwner(statement);
+  const owners = [...statementOwners, ...(source ? [source] : []), ...(chinese ? [chinese] : [])];
   const attrs = attributeWords(statement);
   const conflict = owners.length > 1;
   return {
@@ -190,6 +250,8 @@ export function needSemantics(need) {
   // Parenthesized attribute: "Ollama ...（max_concurrent）".
   const paren = question.match(/^\s*([A-Za-z][A-Za-z0-9_.-]{2,})[^（(]{0,60}[（(]\s*[A-Za-z_][A-Za-z0-9_.-]{2,}\s*[）)]/);
   if (paren && isComponent(paren[1])) owners.push(normOwner(paren[1]));
+  const chinese = chineseOwner(question);
+  if (chinese) owners.push(chinese);
   const unique = [...new Set(owners)];
   return {
     owner: unique.length === 1 ? unique[0] : null,

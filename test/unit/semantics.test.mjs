@@ -98,3 +98,8 @@ test("P047 accepts an embedding-owned fact for an embedding question", () => {
   const g = assessGrounding({ need: n2, fact: right });
   assert.equal(g.ok, true);
 });
+
+test("a module-qualified config key is not a component owner", () => {
+  const sem = factSemantics(fact({ statement: "检索意图识别：timeout=retrieval.recall_intent_timeout_s，默认 5.0 秒。" }));
+  assert.deepEqual(sem.owners, []);
+});

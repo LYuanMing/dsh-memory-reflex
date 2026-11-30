@@ -1,6 +1,7 @@
 import { normalizeSpace } from "../util/text.mjs";
+import { GAP_TYPES } from "../need/model.mjs";
 import { assertionUsable } from "../facts/assertion.mjs";
-import { factSemantics, needSemantics, ownerRelation } from "../facts/semantics.mjs";
+import { factSemantics, needSemantics, ownerRelation, unitForEntity } from "../facts/semantics.mjs";
 
 const STOP = new Set(["用户", "助手", "我们", "这里", "因此", "所以", "但是", "并且", "以及", "可以", "需要", "进行", "通过", "对于", "其中", "同时", "这个", "那个", "一个", "没有", "不是", "第一版", "第二版", "第三版"]);
 
@@ -104,6 +105,13 @@ export function attributeTokens(need) {
     const parts = raw.split("的").map((s) => s.trim()).filter(Boolean);
     raw = parts.length ? parts[parts.length - 1] : "";
   }
+  // A captured phrase may include the component and modifiers before the
+  // attribute ("Ollama 服务端实际 max_concurrent"). The attribute is the last
+  // identifier; keeping the whole phrase would never match a fact.
+  if (/\s/.test(raw)) {
+    const parts = raw.split(/\s+/).map((s) => s.trim()).filter(Boolean);
+    raw = parts.length ? parts[parts.length - 1] : "";
+  }
   // "配置回读 timeout 的值是多少" captures only the generic word 值. Recover
   // the attribute immediately before 的 instead of treating 值 as a key.
   if (!raw) {
@@ -113,6 +121,14 @@ export function attributeTokens(need) {
   // No explicit attribute phrase: treat it as a scenario question and let
   // parameterSupport require a concrete entity binding instead of inventing a
   // token from the gap type (which would demand the literal word "parameter").
+  // A detector may already know the exact attribute name (structured need)
+  // while the question phrasing ("X 的当前值是多少") defeats QUESTION_ATTR.
+  // Reuse it only when it is a concrete attribute, never when it is just the
+  // gap type ("parameter"), which would demand the literal word "parameter".
+  if (!raw) {
+    const required = String(need?.structure?.requiredAttribute ?? "").trim();
+    if (required.length >= 2 && !GAP_TYPES.includes(required) && !STOP.has(required)) raw = required;
+  }
   if (!raw) return [];
   return raw.split(/[或/、|]/).map((s) => s.trim()).filter(Boolean);
 }
@@ -131,7 +147,7 @@ export function bindingValues(statement, entity) {
   const text = normalizeSpace(statement ?? "").replace(/`/g, "");
   const escaped = escapeRegex(e);
   const out = [];
-  const direct = new RegExp(escaped + "\\s*(?:/\\s*[\\p{L}][\\p{L}0-9_]*)?\\s*(?:最终|目前|当前|本轮|本次|实际|默认)?\\s*(?:定为|定成|设为|设置为|默认为|取为|等于|为|是|=|:|：)\\s*(-?\\d+(?:\\.\\d+)?)", "giu");
+  const direct = new RegExp(escaped + "\\s*(?:/\\s*[\\p{L}][\\p{L}0-9_]*)?\\s*的?\\s*(?:最终|目前|当前|本轮|本次|实际|默认|曾经|此前|原来)?\\s*(?:值)?\\s*(?:不|未|无需|不要)?\\s*(?:应|应该|应当)?\\s*(?:定为|定成|设为|设置为|默认为|取为|等于|写为|记为|配置为|调整为|改为|改到|降为|降到|提高到|升为|更新为|调低为|降低为|曾为|曾是|原为|此前为|旧值为|旧为|为|是|=|:|：)\\s*(-?\\d+(?:\\.\\d+)?)", "giu");
   for (const m of text.matchAll(direct)) out.push(Number(m[1]));
   const change = new RegExp(escaped + "[^，,；;。\\n]{0,32}?(-?\\d+(?:\\.\\d+)?)\\s*(?:→|->|改为|调整为|降到|提高到|降为|升为|更新为)\\s*(-?\\d+(?:\\.\\d+)?)", "giu");
   for (const m of text.matchAll(change)) out.push(Number(m[2]));
@@ -139,10 +155,18 @@ export function bindingValues(statement, entity) {
 }
 
 function parameterSupport(need, fact, entity) {
+  // A value in the wrong unit is not the requested value ("30 秒" cannot answer
+  // "多少毫秒"). Only reject when both sides declare a unit; unknown stays open.
+  // The unit must belong to this attribute's clause: a multi-key fact that also
+  // mentions "tokens" elsewhere must not make a millisecond key look like tokens.
+  const wantedUnit = needSemantics(need).unit;
   const tokens = attributeTokens(need).filter((t) => !/^(取值或限制|取值|限制|参数|多少|默认值|默认|上限|下限|最大值|最小值|阈值|范围)$/.test(t));
+  const actualUnit = unitForEntity(fact.statement, entity) ?? tokens.map((t) => unitForEntity(fact.statement, t)).find(Boolean) ?? null;
+  if (wantedUnit && actualUnit && wantedUnit !== actualUnit) return false;
   const limitMarker = /(上限|下限|默认|最大|最小|阈值|范围|不超过|至少|最多|限制)/;
+  const yesNo = /吗|是否|应不应该|要不要|对不对|可不可以/.test(String(need.question ?? ""));
   const clauseMatch = (c) => {
-    if (negatedGap(c, "parameter")) return false;
+    if (negatedGap(c, "parameter") && !yesNo) return false;
     if (!entityIn(c, entity)) return false;
     const values = bindingValues(c, entity);
     if (tokens.length) {
@@ -189,6 +213,11 @@ function limitationSupport(fact, entity) {
 
 function conditionSupport(need, fact, entity) {
   if (isLimitationQuestion(need) && limitationSupport(fact, entity)) return true;
+  const wanted = (need?.structure?.conditions ?? []).map((c) => normalizeSpace(c).toLowerCase()).filter(Boolean);
+  const actual = (fact?.conditions ?? []).map((c) => normalizeSpace(c).toLowerCase()).filter(Boolean);
+  if (wanted.length && actual.length) {
+    if (actual.some((a) => wanted.some((w) => a === w || a.includes(w) || w.includes(a)))) return true;
+  }
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "condition")) continue;
     if (entityIn(c, entity) && COND.test(c)) return true;

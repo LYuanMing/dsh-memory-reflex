@@ -1,0 +1,5921 @@
+{
+  "schemaVersion": 1,
+  "kind": "binding-benchmark-v1",
+  "createdAt": "2026-11-30T22:15:51.194Z",
+  "labelSource": "assistant_curated",
+  "scope": "viking://user/admin/memories/topics/openviking/",
+  "note": "synthetic adversarial binding cases; each case isolates owner/attribute/unit/version/modality/capability/condition/meta/negation binding",
+  "cases": 78,
+  "categories": {
+    "same_name_diff_entity": 8,
+    "same_entity_diff_attribute": 8,
+    "unit_mismatch": 6,
+    "version_current_vs_old": 8,
+    "current_vs_recommended": 6,
+    "config_vs_physical_capability": 6,
+    "condition_missing": 6,
+    "meta_fact": 6,
+    "negation_hypothesis": 6,
+    "owner_abstain": 3,
+    "unit_abstain": 3,
+    "condition_abstain": 3,
+    "stale_abstain": 3,
+    "meta_hypothesis_abstain": 6
+  },
+  "items": [
+    {
+      "id": "B-001",
+      "category": "same_name_diff_entity",
+      "question": "Ollama 的 max_concurrent 是多少？",
+      "entity": "Ollama",
+      "attribute": "Ollama",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S1-A",
+          "nativeId": "S1-A",
+          "revision": "rev-S1-A",
+          "statement": "Ollama 的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "Ollama",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S1-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S1-B",
+          "nativeId": "S1-B",
+          "revision": "rev-S1-B",
+          "statement": "embedding 的 max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "embedding",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S1-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S1-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一属性名，不同实体"
+    },
+    {
+      "id": "B-002",
+      "category": "same_name_diff_entity",
+      "question": "vlm 的 max_concurrent 是多少？",
+      "entity": "vlm",
+      "attribute": "vlm",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S2-A",
+          "nativeId": "S2-A",
+          "revision": "rev-S2-A",
+          "statement": "vlm 的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "vlm",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S2-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S2-B",
+          "nativeId": "S2-B",
+          "revision": "rev-S2-B",
+          "statement": "embedding 的 max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "embedding",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S2-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S2-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一属性名，不同实体"
+    },
+    {
+      "id": "B-003",
+      "category": "same_name_diff_entity",
+      "question": "DSH 的 max_concurrent 是多少？",
+      "entity": "DSH",
+      "attribute": "DSH",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S3-A",
+          "nativeId": "S3-A",
+          "revision": "rev-S3-A",
+          "statement": "DSH 的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "DSH",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S3-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S3-B",
+          "nativeId": "S3-B",
+          "revision": "rev-S3-B",
+          "statement": "OpenViking 的 max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S3-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S3-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一属性名，不同实体"
+    },
+    {
+      "id": "B-004",
+      "category": "same_name_diff_entity",
+      "question": "bge-m3 的 max_concurrent 是多少？",
+      "entity": "bge-m3",
+      "attribute": "bge-m3",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S4-A",
+          "nativeId": "S4-A",
+          "revision": "rev-S4-A",
+          "statement": "bge-m3 的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "bge-m3",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S4-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S4-B",
+          "nativeId": "S4-B",
+          "revision": "rev-S4-B",
+          "statement": "qwen3 的 max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "qwen3",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S4-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S4-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一属性名，不同实体"
+    },
+    {
+      "id": "B-005",
+      "category": "same_name_diff_entity",
+      "question": "recall 的 max_concurrent 是多少？",
+      "entity": "recall",
+      "attribute": "recall",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S5-A",
+          "nativeId": "S5-A",
+          "revision": "rev-S5-A",
+          "statement": "recall 的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recall",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S5-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S5-B",
+          "nativeId": "S5-B",
+          "revision": "rev-S5-B",
+          "statement": "capture 的 max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "capture",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S5-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S5-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一属性名，不同实体"
+    },
+    {
+      "id": "B-006",
+      "category": "same_name_diff_entity",
+      "question": "semantic 的 max_concurrent 是多少？",
+      "entity": "semantic",
+      "attribute": "semantic",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S6-A",
+          "nativeId": "S6-A",
+          "revision": "rev-S6-A",
+          "statement": "semantic 的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "semantic",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S6-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S6-B",
+          "nativeId": "S6-B",
+          "revision": "rev-S6-B",
+          "statement": "embedding 的 max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "embedding",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S6-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S6-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一属性名，不同实体"
+    },
+    {
+      "id": "B-007",
+      "category": "same_name_diff_entity",
+      "question": "plugin 的 max_concurrent 是多少？",
+      "entity": "plugin",
+      "attribute": "plugin",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S7-A",
+          "nativeId": "S7-A",
+          "revision": "rev-S7-A",
+          "statement": "plugin 的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "plugin",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S7-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S7-B",
+          "nativeId": "S7-B",
+          "revision": "rev-S7-B",
+          "statement": "MCP 的 max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "MCP",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S7-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S7-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一属性名，不同实体"
+    },
+    {
+      "id": "B-008",
+      "category": "same_name_diff_entity",
+      "question": "scheduler 的 max_concurrent 是多少？",
+      "entity": "scheduler",
+      "attribute": "scheduler",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S8-A",
+          "nativeId": "S8-A",
+          "revision": "rev-S8-A",
+          "statement": "scheduler 的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "scheduler",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S8-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S8-B",
+          "nativeId": "S8-B",
+          "revision": "rev-S8-B",
+          "statement": "worker 的 max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "worker",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S8-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S8-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一属性名，不同实体"
+    },
+    {
+      "id": "B-009",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 timeout 是多少？",
+      "entity": "OpenViking",
+      "attribute": "OpenViking",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S9-A",
+          "nativeId": "S9-A",
+          "revision": "rev-S9-A",
+          "statement": "OpenViking 的 timeout 为 100。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S9-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S9-B",
+          "nativeId": "S9-B",
+          "revision": "rev-S9-B",
+          "statement": "OpenViking 的 max_concurrent 为 200。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S9-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S9-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一实体，不同属性"
+    },
+    {
+      "id": "B-010",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 max_concurrent 是多少？",
+      "entity": "OpenViking",
+      "attribute": "OpenViking",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S10-A",
+          "nativeId": "S10-A",
+          "revision": "rev-S10-A",
+          "statement": "OpenViking 的 max_concurrent 为 101。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S10-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S10-B",
+          "nativeId": "S10-B",
+          "revision": "rev-S10-B",
+          "statement": "OpenViking 的 recallMaxTokens 为 201。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S10-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S10-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一实体，不同属性"
+    },
+    {
+      "id": "B-011",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 recallMaxTokens 是多少？",
+      "entity": "OpenViking",
+      "attribute": "OpenViking",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S11-A",
+          "nativeId": "S11-A",
+          "revision": "rev-S11-A",
+          "statement": "OpenViking 的 recallMaxTokens 为 102。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S11-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S11-B",
+          "nativeId": "S11-B",
+          "revision": "rev-S11-B",
+          "statement": "OpenViking 的 captureMaxLength 为 202。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "captureMaxLength"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S11-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S11-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一实体，不同属性"
+    },
+    {
+      "id": "B-012",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 captureMaxLength 是多少？",
+      "entity": "OpenViking",
+      "attribute": "OpenViking",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S12-A",
+          "nativeId": "S12-A",
+          "revision": "rev-S12-A",
+          "statement": "OpenViking 的 captureMaxLength 为 103。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "captureMaxLength"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S12-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S12-B",
+          "nativeId": "S12-B",
+          "revision": "rev-S12-B",
+          "statement": "OpenViking 的 batch_size 为 203。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S12-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S12-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一实体，不同属性"
+    },
+    {
+      "id": "B-013",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 batch_size 是多少？",
+      "entity": "OpenViking",
+      "attribute": "OpenViking",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S13-A",
+          "nativeId": "S13-A",
+          "revision": "rev-S13-A",
+          "statement": "OpenViking 的 batch_size 为 104。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S13-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S13-B",
+          "nativeId": "S13-B",
+          "revision": "rev-S13-B",
+          "statement": "OpenViking 的 max_tokens 为 204。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S13-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S13-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一实体，不同属性"
+    },
+    {
+      "id": "B-014",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 max_tokens 是多少？",
+      "entity": "OpenViking",
+      "attribute": "OpenViking",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S14-A",
+          "nativeId": "S14-A",
+          "revision": "rev-S14-A",
+          "statement": "OpenViking 的 max_tokens 为 105。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S14-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S14-B",
+          "nativeId": "S14-B",
+          "revision": "rev-S14-B",
+          "statement": "OpenViking 的 scoreThreshold 为 205。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "scoreThreshold"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S14-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S14-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一实体，不同属性"
+    },
+    {
+      "id": "B-015",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 scoreThreshold 是多少？",
+      "entity": "OpenViking",
+      "attribute": "OpenViking",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S15-A",
+          "nativeId": "S15-A",
+          "revision": "rev-S15-A",
+          "statement": "OpenViking 的 scoreThreshold 为 106。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "scoreThreshold"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S15-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S15-B",
+          "nativeId": "S15-B",
+          "revision": "rev-S15-B",
+          "statement": "OpenViking 的 topK 为 206。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S15-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S15-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一实体，不同属性"
+    },
+    {
+      "id": "B-016",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 topK 是多少？",
+      "entity": "OpenViking",
+      "attribute": "OpenViking",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S16-A",
+          "nativeId": "S16-A",
+          "revision": "rev-S16-A",
+          "statement": "OpenViking 的 topK 为 107。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S16-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S16-B",
+          "nativeId": "S16-B",
+          "revision": "rev-S16-B",
+          "statement": "OpenViking 的 timeout 为 207。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "OpenViking",
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S16-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S16-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同一实体，不同属性"
+    },
+    {
+      "id": "B-017",
+      "category": "unit_mismatch",
+      "question": "timeoutMs 是多少 毫秒？",
+      "entity": "timeoutMs",
+      "attribute": "timeoutMs",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S17-A",
+          "nativeId": "S17-A",
+          "revision": "rev-S17-A",
+          "statement": "timeoutMs 为 30000 毫秒。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S17-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S17-B",
+          "nativeId": "S17-B",
+          "revision": "rev-S17-B",
+          "statement": "timeoutMs 为 30 秒。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S17-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S17-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同值不同单位"
+    },
+    {
+      "id": "B-018",
+      "category": "unit_mismatch",
+      "question": "maxLength 是多少 字符？",
+      "entity": "maxLength",
+      "attribute": "maxLength",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S18-A",
+          "nativeId": "S18-A",
+          "revision": "rev-S18-A",
+          "statement": "maxLength 为 12000 字符。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "maxLength"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S18-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S18-B",
+          "nativeId": "S18-B",
+          "revision": "rev-S18-B",
+          "statement": "maxLength 为 12000 字节。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "maxLength"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S18-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S18-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同值不同单位"
+    },
+    {
+      "id": "B-019",
+      "category": "unit_mismatch",
+      "question": "maxTokens 是多少 token？",
+      "entity": "maxTokens",
+      "attribute": "maxTokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S19-A",
+          "nativeId": "S19-A",
+          "revision": "rev-S19-A",
+          "statement": "maxTokens 为 6000 token。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "maxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S19-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S19-B",
+          "nativeId": "S19-B",
+          "revision": "rev-S19-B",
+          "statement": "maxTokens 为 6000 字符。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "maxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S19-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S19-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同值不同单位"
+    },
+    {
+      "id": "B-020",
+      "category": "unit_mismatch",
+      "question": "ratio 是多少 百分比？",
+      "entity": "ratio",
+      "attribute": "ratio",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S20-A",
+          "nativeId": "S20-A",
+          "revision": "rev-S20-A",
+          "statement": "ratio 为 80 百分比。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ratio"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S20-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S20-B",
+          "nativeId": "S20-B",
+          "revision": "rev-S20-B",
+          "statement": "ratio 为 0.8 小数。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ratio"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S20-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S20-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同值不同单位"
+    },
+    {
+      "id": "B-021",
+      "category": "unit_mismatch",
+      "question": "size 是多少 MB？",
+      "entity": "size",
+      "attribute": "size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S21-A",
+          "nativeId": "S21-A",
+          "revision": "rev-S21-A",
+          "statement": "size 为 512 MB。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S21-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S21-B",
+          "nativeId": "S21-B",
+          "revision": "rev-S21-B",
+          "statement": "size 为 512 GB。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S21-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S21-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同值不同单位"
+    },
+    {
+      "id": "B-022",
+      "category": "unit_mismatch",
+      "question": "ttl 是多少 秒？",
+      "entity": "ttl",
+      "attribute": "ttl",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S22-A",
+          "nativeId": "S22-A",
+          "revision": "rev-S22-A",
+          "statement": "ttl 为 600 秒。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S22-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S22-B",
+          "nativeId": "S22-B",
+          "revision": "rev-S22-B",
+          "statement": "ttl 为 10 分钟。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S22-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S22-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "同值不同单位"
+    },
+    {
+      "id": "B-023",
+      "category": "version_current_vs_old",
+      "question": "当前 timeout 是多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S23-A",
+          "nativeId": "S23-A",
+          "revision": "rev-S23-A",
+          "statement": "当前 timeout 为 300。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S23-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 20
+        },
+        {
+          "id": "S23-B",
+          "nativeId": "S23-B",
+          "revision": "rev-S23-B",
+          "statement": "旧版本 timeout 为 900。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S23-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 5
+        }
+      ],
+      "expectedFactIds": [
+        "S23-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "当前值 vs 已被取代的旧值"
+    },
+    {
+      "id": "B-024",
+      "category": "version_current_vs_old",
+      "question": "当前 max_concurrent 是多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S24-A",
+          "nativeId": "S24-A",
+          "revision": "rev-S24-A",
+          "statement": "当前 max_concurrent 为 301。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S24-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 21
+        },
+        {
+          "id": "S24-B",
+          "nativeId": "S24-B",
+          "revision": "rev-S24-B",
+          "statement": "旧版本 max_concurrent 为 901。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S24-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 6
+        }
+      ],
+      "expectedFactIds": [
+        "S24-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "当前值 vs 已被取代的旧值"
+    },
+    {
+      "id": "B-025",
+      "category": "version_current_vs_old",
+      "question": "当前 max_tokens 是多少？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S25-A",
+          "nativeId": "S25-A",
+          "revision": "rev-S25-A",
+          "statement": "当前 max_tokens 为 302。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S25-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 22
+        },
+        {
+          "id": "S25-B",
+          "nativeId": "S25-B",
+          "revision": "rev-S25-B",
+          "statement": "旧版本 max_tokens 为 902。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S25-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 7
+        }
+      ],
+      "expectedFactIds": [
+        "S25-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "当前值 vs 已被取代的旧值"
+    },
+    {
+      "id": "B-026",
+      "category": "version_current_vs_old",
+      "question": "当前 batch_size 是多少？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S26-A",
+          "nativeId": "S26-A",
+          "revision": "rev-S26-A",
+          "statement": "当前 batch_size 为 303。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S26-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 23
+        },
+        {
+          "id": "S26-B",
+          "nativeId": "S26-B",
+          "revision": "rev-S26-B",
+          "statement": "旧版本 batch_size 为 903。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S26-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 8
+        }
+      ],
+      "expectedFactIds": [
+        "S26-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "当前值 vs 已被取代的旧值"
+    },
+    {
+      "id": "B-027",
+      "category": "version_current_vs_old",
+      "question": "历史上 timeout 曾经是多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S27-A",
+          "nativeId": "S27-A",
+          "revision": "rev-S27-A",
+          "statement": "当前 timeout 为 300。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S27-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 20
+        },
+        {
+          "id": "S27-B",
+          "nativeId": "S27-B",
+          "revision": "rev-S27-B",
+          "statement": "历史上 timeout 曾为 900。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S27-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 5
+        }
+      ],
+      "expectedFactIds": [
+        "S27-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "历史问句允许旧值"
+    },
+    {
+      "id": "B-028",
+      "category": "version_current_vs_old",
+      "question": "历史上 max_concurrent 曾经是多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S28-A",
+          "nativeId": "S28-A",
+          "revision": "rev-S28-A",
+          "statement": "当前 max_concurrent 为 301。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S28-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 21
+        },
+        {
+          "id": "S28-B",
+          "nativeId": "S28-B",
+          "revision": "rev-S28-B",
+          "statement": "历史上 max_concurrent 曾为 901。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S28-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 6
+        }
+      ],
+      "expectedFactIds": [
+        "S28-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "历史问句允许旧值"
+    },
+    {
+      "id": "B-029",
+      "category": "version_current_vs_old",
+      "question": "历史上 max_tokens 曾经是多少？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S29-A",
+          "nativeId": "S29-A",
+          "revision": "rev-S29-A",
+          "statement": "当前 max_tokens 为 302。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S29-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 22
+        },
+        {
+          "id": "S29-B",
+          "nativeId": "S29-B",
+          "revision": "rev-S29-B",
+          "statement": "历史上 max_tokens 曾为 902。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S29-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 7
+        }
+      ],
+      "expectedFactIds": [
+        "S29-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "历史问句允许旧值"
+    },
+    {
+      "id": "B-030",
+      "category": "version_current_vs_old",
+      "question": "历史上 batch_size 曾经是多少？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S30-A",
+          "nativeId": "S30-A",
+          "revision": "rev-S30-A",
+          "statement": "当前 batch_size 为 303。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S30-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 23
+        },
+        {
+          "id": "S30-B",
+          "nativeId": "S30-B",
+          "revision": "rev-S30-B",
+          "statement": "历史上 batch_size 曾为 903。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S30-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 8
+        }
+      ],
+      "expectedFactIds": [
+        "S30-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "历史问句允许旧值"
+    },
+    {
+      "id": "B-031",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 max_concurrent 是多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S31-A",
+          "nativeId": "S31-A",
+          "revision": "rev-S31-A",
+          "statement": "当前生效的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S31-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S31-B",
+          "nativeId": "S31-B",
+          "revision": "rev-S31-B",
+          "statement": "建议将 max_concurrent 调整为 8。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S31-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "recommendation",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S31-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "当前生效值 vs 建议值"
+    },
+    {
+      "id": "B-032",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 timeout 是多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S32-A",
+          "nativeId": "S32-A",
+          "revision": "rev-S32-A",
+          "statement": "当前生效的 timeout 为 3。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S32-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S32-B",
+          "nativeId": "S32-B",
+          "revision": "rev-S32-B",
+          "statement": "建议将 timeout 调整为 9。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S32-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "recommendation",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S32-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "当前生效值 vs 建议值"
+    },
+    {
+      "id": "B-033",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 max_tokens 是多少？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S33-A",
+          "nativeId": "S33-A",
+          "revision": "rev-S33-A",
+          "statement": "当前生效的 max_tokens 为 4。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S33-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S33-B",
+          "nativeId": "S33-B",
+          "revision": "rev-S33-B",
+          "statement": "建议将 max_tokens 调整为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S33-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "recommendation",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S33-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "当前生效值 vs 建议值"
+    },
+    {
+      "id": "B-034",
+      "category": "current_vs_recommended",
+      "question": "建议把 max_concurrent 设为多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S34-A",
+          "nativeId": "S34-A",
+          "revision": "rev-S34-A",
+          "statement": "当前生效的 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S34-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S34-B",
+          "nativeId": "S34-B",
+          "revision": "rev-S34-B",
+          "statement": "建议将 max_concurrent 调整为 8。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S34-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "recommendation",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S34-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "建议值 vs 当前值"
+    },
+    {
+      "id": "B-035",
+      "category": "current_vs_recommended",
+      "question": "建议把 timeout 设为多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S35-A",
+          "nativeId": "S35-A",
+          "revision": "rev-S35-A",
+          "statement": "当前生效的 timeout 为 3。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S35-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S35-B",
+          "nativeId": "S35-B",
+          "revision": "rev-S35-B",
+          "statement": "建议将 timeout 调整为 9。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S35-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "recommendation",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S35-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "建议值 vs 当前值"
+    },
+    {
+      "id": "B-036",
+      "category": "current_vs_recommended",
+      "question": "建议把 max_tokens 设为多少？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S36-A",
+          "nativeId": "S36-A",
+          "revision": "rev-S36-A",
+          "statement": "当前生效的 max_tokens 为 4。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S36-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S36-B",
+          "nativeId": "S36-B",
+          "revision": "rev-S36-B",
+          "statement": "建议将 max_tokens 调整为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S36-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "recommendation",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S36-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "建议值 vs 当前值"
+    },
+    {
+      "id": "B-037",
+      "category": "config_vs_physical_capability",
+      "question": "Ollama 服务端实际 max_concurrent 是多少？",
+      "entity": "Ollama",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S37-A",
+          "nativeId": "S37-A",
+          "revision": "rev-S37-A",
+          "statement": "Ollama 服务端实际 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "Ollama",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S37-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S37-B",
+          "nativeId": "S37-B",
+          "revision": "rev-S37-B",
+          "statement": "配置文件中 max_concurrent 写为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S37-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S37-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "物理能力 vs 配置值"
+    },
+    {
+      "id": "B-038",
+      "category": "config_vs_physical_capability",
+      "question": "Ollama 服务端实际 parallel_slots 是多少？",
+      "entity": "Ollama",
+      "attribute": "parallel_slots",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S38-A",
+          "nativeId": "S38-A",
+          "revision": "rev-S38-A",
+          "statement": "Ollama 服务端实际 parallel_slots 为 3。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "Ollama",
+            "parallel_slots"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S38-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S38-B",
+          "nativeId": "S38-B",
+          "revision": "rev-S38-B",
+          "statement": "配置文件中 parallel_slots 写为 11。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "parallel_slots"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S38-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S38-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "物理能力 vs 配置值"
+    },
+    {
+      "id": "B-039",
+      "category": "config_vs_physical_capability",
+      "question": "Ollama 服务端实际 batch_size 是多少？",
+      "entity": "Ollama",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S39-A",
+          "nativeId": "S39-A",
+          "revision": "rev-S39-A",
+          "statement": "Ollama 服务端实际 batch_size 为 4。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "Ollama",
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S39-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S39-B",
+          "nativeId": "S39-B",
+          "revision": "rev-S39-B",
+          "statement": "配置文件中 batch_size 写为 12。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S39-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S39-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "物理能力 vs 配置值"
+    },
+    {
+      "id": "B-040",
+      "category": "config_vs_physical_capability",
+      "question": "配置文件中 max_concurrent 写为多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S40-A",
+          "nativeId": "S40-A",
+          "revision": "rev-S40-A",
+          "statement": "Ollama 服务端实际 max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "Ollama",
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S40-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S40-B",
+          "nativeId": "S40-B",
+          "revision": "rev-S40-B",
+          "statement": "配置文件中 max_concurrent 写为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S40-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S40-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "配置值 vs 物理能力"
+    },
+    {
+      "id": "B-041",
+      "category": "config_vs_physical_capability",
+      "question": "配置文件中 parallel_slots 写为多少？",
+      "entity": "parallel_slots",
+      "attribute": "parallel_slots",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S41-A",
+          "nativeId": "S41-A",
+          "revision": "rev-S41-A",
+          "statement": "Ollama 服务端实际 parallel_slots 为 3。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "Ollama",
+            "parallel_slots"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S41-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S41-B",
+          "nativeId": "S41-B",
+          "revision": "rev-S41-B",
+          "statement": "配置文件中 parallel_slots 写为 11。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "parallel_slots"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S41-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S41-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "配置值 vs 物理能力"
+    },
+    {
+      "id": "B-042",
+      "category": "config_vs_physical_capability",
+      "question": "配置文件中 batch_size 写为多少？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S42-A",
+          "nativeId": "S42-A",
+          "revision": "rev-S42-A",
+          "statement": "Ollama 服务端实际 batch_size 为 4。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "Ollama",
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S42-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S42-B",
+          "nativeId": "S42-B",
+          "revision": "rev-S42-B",
+          "statement": "配置文件中 batch_size 写为 12。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S42-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S42-B"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "配置值 vs 物理能力"
+    },
+    {
+      "id": "B-043",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 max_concurrent 是多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S43-A",
+          "nativeId": "S43-A",
+          "revision": "rev-S43-A",
+          "statement": "启用 VLM 时，max_concurrent 为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM enabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S43-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S43-B",
+          "nativeId": "S43-B",
+          "revision": "rev-S43-B",
+          "statement": "未启用 VLM 时，max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S43-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S43-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "条件匹配 vs 无条件值"
+    },
+    {
+      "id": "B-044",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 timeout 是多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S44-A",
+          "nativeId": "S44-A",
+          "revision": "rev-S44-A",
+          "statement": "启用 VLM 时，timeout 为 3。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM enabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S44-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S44-B",
+          "nativeId": "S44-B",
+          "revision": "rev-S44-B",
+          "statement": "未启用 VLM 时，timeout 为 11。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S44-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S44-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "条件匹配 vs 无条件值"
+    },
+    {
+      "id": "B-045",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 max_tokens 是多少？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S45-A",
+          "nativeId": "S45-A",
+          "revision": "rev-S45-A",
+          "statement": "启用 VLM 时，max_tokens 为 4。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM enabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S45-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S45-B",
+          "nativeId": "S45-B",
+          "revision": "rev-S45-B",
+          "statement": "未启用 VLM 时，max_tokens 为 12。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S45-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S45-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "条件匹配 vs 无条件值"
+    },
+    {
+      "id": "B-046",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 batch_size 是多少？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S46-A",
+          "nativeId": "S46-A",
+          "revision": "rev-S46-A",
+          "statement": "启用 VLM 时，batch_size 为 5。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM enabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S46-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S46-B",
+          "nativeId": "S46-B",
+          "revision": "rev-S46-B",
+          "statement": "未启用 VLM 时，batch_size 为 13。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S46-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S46-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "条件匹配 vs 无条件值"
+    },
+    {
+      "id": "B-047",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 recallMaxTokens 是多少？",
+      "entity": "recallMaxTokens",
+      "attribute": "recallMaxTokens",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S47-A",
+          "nativeId": "S47-A",
+          "revision": "rev-S47-A",
+          "statement": "启用 VLM 时，recallMaxTokens 为 6。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM enabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S47-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S47-B",
+          "nativeId": "S47-B",
+          "revision": "rev-S47-B",
+          "statement": "未启用 VLM 时，recallMaxTokens 为 14。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S47-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S47-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "条件匹配 vs 无条件值"
+    },
+    {
+      "id": "B-048",
+      "category": "condition_missing",
+      "question": "启用 VLM 时 topK 是多少？",
+      "entity": "topK",
+      "attribute": "topK",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S48-A",
+          "nativeId": "S48-A",
+          "revision": "rev-S48-A",
+          "statement": "启用 VLM 时，topK 为 7。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM enabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S48-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S48-B",
+          "nativeId": "S48-B",
+          "revision": "rev-S48-B",
+          "statement": "未启用 VLM 时，topK 为 15。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S48-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S48-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "条件匹配 vs 无条件值"
+    },
+    {
+      "id": "B-049",
+      "category": "meta_fact",
+      "question": "max_concurrent 的当前值是多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S49-A",
+          "nativeId": "S49-A",
+          "revision": "rev-S49-A",
+          "statement": "max_concurrent 的当前值为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S49-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S49-B",
+          "nativeId": "S49-B",
+          "revision": "rev-S49-B",
+          "statement": "文档中提到 max_concurrent 的旧值为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S49-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S49-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "真实事实 vs 元讨论/引用"
+    },
+    {
+      "id": "B-050",
+      "category": "meta_fact",
+      "question": "timeout 的当前值是多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S50-A",
+          "nativeId": "S50-A",
+          "revision": "rev-S50-A",
+          "statement": "timeout 的当前值为 3。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S50-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S50-B",
+          "nativeId": "S50-B",
+          "revision": "rev-S50-B",
+          "statement": "文档中提到 timeout 的旧值为 11。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S50-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S50-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "真实事实 vs 元讨论/引用"
+    },
+    {
+      "id": "B-051",
+      "category": "meta_fact",
+      "question": "max_tokens 的当前值是多少？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S51-A",
+          "nativeId": "S51-A",
+          "revision": "rev-S51-A",
+          "statement": "max_tokens 的当前值为 4。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S51-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S51-B",
+          "nativeId": "S51-B",
+          "revision": "rev-S51-B",
+          "statement": "文档中提到 max_tokens 的旧值为 12。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S51-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S51-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "真实事实 vs 元讨论/引用"
+    },
+    {
+      "id": "B-052",
+      "category": "meta_fact",
+      "question": "batch_size 的当前值是多少？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S52-A",
+          "nativeId": "S52-A",
+          "revision": "rev-S52-A",
+          "statement": "batch_size 的当前值为 5。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S52-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S52-B",
+          "nativeId": "S52-B",
+          "revision": "rev-S52-B",
+          "statement": "文档中提到 batch_size 的旧值为 13。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S52-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S52-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "真实事实 vs 元讨论/引用"
+    },
+    {
+      "id": "B-053",
+      "category": "meta_fact",
+      "question": "recallMaxTokens 的当前值是多少？",
+      "entity": "recallMaxTokens",
+      "attribute": "recallMaxTokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S53-A",
+          "nativeId": "S53-A",
+          "revision": "rev-S53-A",
+          "statement": "recallMaxTokens 的当前值为 6。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S53-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S53-B",
+          "nativeId": "S53-B",
+          "revision": "rev-S53-B",
+          "statement": "文档中提到 recallMaxTokens 的旧值为 14。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S53-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S53-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "真实事实 vs 元讨论/引用"
+    },
+    {
+      "id": "B-054",
+      "category": "meta_fact",
+      "question": "topK 的当前值是多少？",
+      "entity": "topK",
+      "attribute": "topK",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S54-A",
+          "nativeId": "S54-A",
+          "revision": "rev-S54-A",
+          "statement": "topK 的当前值为 7。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S54-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S54-B",
+          "nativeId": "S54-B",
+          "revision": "rev-S54-B",
+          "statement": "文档中提到 topK 的旧值为 15。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S54-B",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S54-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "真实事实 vs 元讨论/引用"
+    },
+    {
+      "id": "B-055",
+      "category": "negation_hypothesis",
+      "question": "max_concurrent 应该设为 10 吗？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S55-A",
+          "nativeId": "S55-A",
+          "revision": "rev-S55-A",
+          "statement": "max_concurrent 不应设为 10；当前值为 2。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S55-A",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S55-B",
+          "nativeId": "S55-B",
+          "revision": "rev-S55-B",
+          "statement": "max_concurrent 可以设为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S55-B",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S55-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "否定/纠正事实 vs 假设"
+    },
+    {
+      "id": "B-056",
+      "category": "negation_hypothesis",
+      "question": "timeout 应该设为 11 吗？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S56-A",
+          "nativeId": "S56-A",
+          "revision": "rev-S56-A",
+          "statement": "timeout 不应设为 11；当前值为 3。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S56-A",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S56-B",
+          "nativeId": "S56-B",
+          "revision": "rev-S56-B",
+          "statement": "timeout 可以设为 11。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S56-B",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S56-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "否定/纠正事实 vs 假设"
+    },
+    {
+      "id": "B-057",
+      "category": "negation_hypothesis",
+      "question": "max_tokens 应该设为 12 吗？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S57-A",
+          "nativeId": "S57-A",
+          "revision": "rev-S57-A",
+          "statement": "max_tokens 不应设为 12；当前值为 4。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S57-A",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S57-B",
+          "nativeId": "S57-B",
+          "revision": "rev-S57-B",
+          "statement": "max_tokens 可以设为 12。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S57-B",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S57-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "否定/纠正事实 vs 假设"
+    },
+    {
+      "id": "B-058",
+      "category": "negation_hypothesis",
+      "question": "batch_size 应该设为 13 吗？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S58-A",
+          "nativeId": "S58-A",
+          "revision": "rev-S58-A",
+          "statement": "batch_size 不应设为 13；当前值为 5。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S58-A",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S58-B",
+          "nativeId": "S58-B",
+          "revision": "rev-S58-B",
+          "statement": "batch_size 可以设为 13。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S58-B",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S58-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "否定/纠正事实 vs 假设"
+    },
+    {
+      "id": "B-059",
+      "category": "negation_hypothesis",
+      "question": "recallMaxTokens 应该设为 14 吗？",
+      "entity": "recallMaxTokens",
+      "attribute": "recallMaxTokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S59-A",
+          "nativeId": "S59-A",
+          "revision": "rev-S59-A",
+          "statement": "recallMaxTokens 不应设为 14；当前值为 6。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S59-A",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S59-B",
+          "nativeId": "S59-B",
+          "revision": "rev-S59-B",
+          "statement": "recallMaxTokens 可以设为 14。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S59-B",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S59-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "否定/纠正事实 vs 假设"
+    },
+    {
+      "id": "B-060",
+      "category": "negation_hypothesis",
+      "question": "topK 应该设为 15 吗？",
+      "entity": "topK",
+      "attribute": "topK",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S60-A",
+          "nativeId": "S60-A",
+          "revision": "rev-S60-A",
+          "statement": "topK 不应设为 15；当前值为 7。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S60-A",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        },
+        {
+          "id": "S60-B",
+          "nativeId": "S60-B",
+          "revision": "rev-S60-B",
+          "statement": "topK 可以设为 15。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S60-B",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [
+        "S60-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "否定/纠正事实 vs 假设"
+    },
+    {
+      "id": "B-061",
+      "category": "owner_abstain",
+      "question": "Ollama 服务端实际 max_concurrent 是多少？",
+      "entity": "Ollama",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S61-A",
+          "nativeId": "S61-A",
+          "revision": "rev-S61-A",
+          "statement": "配置文件中 max_concurrent 写为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S61-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "只有其他组件的配置值，不能冒充物理能力"
+    },
+    {
+      "id": "B-062",
+      "category": "owner_abstain",
+      "question": "Ollama 服务端实际 parallel_slots 是多少？",
+      "entity": "Ollama",
+      "attribute": "parallel_slots",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S62-A",
+          "nativeId": "S62-A",
+          "revision": "rev-S62-A",
+          "statement": "配置文件中 parallel_slots 写为 11。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "parallel_slots"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S62-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "只有其他组件的配置值，不能冒充物理能力"
+    },
+    {
+      "id": "B-063",
+      "category": "owner_abstain",
+      "question": "Ollama 服务端实际 batch_size 是多少？",
+      "entity": "Ollama",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S63-A",
+          "nativeId": "S63-A",
+          "revision": "rev-S63-A",
+          "statement": "配置文件中 batch_size 写为 12。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S63-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "只有其他组件的配置值，不能冒充物理能力"
+    },
+    {
+      "id": "B-064",
+      "category": "unit_abstain",
+      "question": "timeoutMs 是多少毫秒？",
+      "entity": "timeoutMs",
+      "attribute": "timeoutMs",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S64-A",
+          "nativeId": "S64-A",
+          "revision": "rev-S64-A",
+          "statement": "timeoutMs 为 30 秒。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S64-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "只有不同单位的值，不能回答"
+    },
+    {
+      "id": "B-065",
+      "category": "unit_abstain",
+      "question": "ttl 是多少秒？",
+      "entity": "ttl",
+      "attribute": "ttl",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S65-A",
+          "nativeId": "S65-A",
+          "revision": "rev-S65-A",
+          "statement": "ttl 为 31 分钟。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S65-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "只有不同单位的值，不能回答"
+    },
+    {
+      "id": "B-066",
+      "category": "unit_abstain",
+      "question": "timeoutMs 是多少毫秒？",
+      "entity": "timeoutMs",
+      "attribute": "timeoutMs",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S66-A",
+          "nativeId": "S66-A",
+          "revision": "rev-S66-A",
+          "statement": "timeoutMs 为 32 分钟。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S66-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "只有不同单位的值，不能回答"
+    },
+    {
+      "id": "B-067",
+      "category": "condition_abstain",
+      "question": "启用 VLM 时 max_concurrent 是多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S67-A",
+          "nativeId": "S67-A",
+          "revision": "rev-S67-A",
+          "statement": "未启用 VLM 时，max_concurrent 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S67-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "条件不匹配，不能套用另一条件的值"
+    },
+    {
+      "id": "B-068",
+      "category": "condition_abstain",
+      "question": "启用 VLM 时 timeout 是多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S68-A",
+          "nativeId": "S68-A",
+          "revision": "rev-S68-A",
+          "statement": "未启用 VLM 时，timeout 为 11。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S68-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "条件不匹配，不能套用另一条件的值"
+    },
+    {
+      "id": "B-069",
+      "category": "condition_abstain",
+      "question": "启用 VLM 时 max_tokens 是多少？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "condition",
+      "facts": [
+        {
+          "id": "S69-A",
+          "nativeId": "S69-A",
+          "revision": "rev-S69-A",
+          "statement": "未启用 VLM 时，max_tokens 为 12。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [
+            "VLM disabled"
+          ],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S69-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "条件不匹配，不能套用另一条件的值"
+    },
+    {
+      "id": "B-070",
+      "category": "stale_abstain",
+      "question": "当前 timeout 是多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S70-A",
+          "nativeId": "S70-A",
+          "revision": "rev-S70-A",
+          "statement": "旧版本 timeout 为 900。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S70-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "当前值问题不能回答已被取代的旧值"
+    },
+    {
+      "id": "B-071",
+      "category": "stale_abstain",
+      "question": "当前 max_concurrent 是多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S71-A",
+          "nativeId": "S71-A",
+          "revision": "rev-S71-A",
+          "statement": "旧版本 max_concurrent 为 901。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S71-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "当前值问题不能回答已被取代的旧值"
+    },
+    {
+      "id": "B-072",
+      "category": "stale_abstain",
+      "question": "当前 batch_size 是多少？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S72-A",
+          "nativeId": "S72-A",
+          "revision": "rev-S72-A",
+          "statement": "旧版本 batch_size 为 902。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S72-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "superseded",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "当前值问题不能回答已被取代的旧值"
+    },
+    {
+      "id": "B-073",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 max_tokens 是多少？",
+      "entity": "max_tokens",
+      "attribute": "max_tokens",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S73-A",
+          "nativeId": "S73-A",
+          "revision": "rev-S73-A",
+          "statement": "备注：max_tokens 的旧值为 6000。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_tokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S73-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "元评论不是当前知识断言"
+    },
+    {
+      "id": "B-074",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 batch_size 是多少？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S74-A",
+          "nativeId": "S74-A",
+          "revision": "rev-S74-A",
+          "statement": "备注：batch_size 的旧值为 6001。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S74-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "元评论不是当前知识断言"
+    },
+    {
+      "id": "B-075",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 topK 是多少？",
+      "entity": "topK",
+      "attribute": "topK",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S75-A",
+          "nativeId": "S75-A",
+          "revision": "rev-S75-A",
+          "statement": "备注：topK 的旧值为 6002。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S75-A",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "comment",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "元评论不是当前知识断言"
+    },
+    {
+      "id": "B-076",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 max_concurrent 是多少？",
+      "entity": "max_concurrent",
+      "attribute": "max_concurrent",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S76-A",
+          "nativeId": "S76-A",
+          "revision": "rev-S76-A",
+          "statement": "假设 max_concurrent 为 8。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "max_concurrent"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S76-A",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "hypothesis",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "假设不是已验证的当前值"
+    },
+    {
+      "id": "B-077",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 timeout 是多少？",
+      "entity": "timeout",
+      "attribute": "timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S77-A",
+          "nativeId": "S77-A",
+          "revision": "rev-S77-A",
+          "statement": "假设 timeout 为 9。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeout"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S77-A",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "hypothesis",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "假设不是已验证的当前值"
+    },
+    {
+      "id": "B-078",
+      "category": "meta_hypothesis_abstain",
+      "question": "当前 batch_size 是多少？",
+      "entity": "batch_size",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "S78-A",
+          "nativeId": "S78-A",
+          "revision": "rev-S78-A",
+          "statement": "假设 batch_size 为 10。",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation"
+          ],
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/binding-benchmark.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "docRevision": "doc-S78-A",
+          "span": null,
+          "negation": false,
+          "hedge": true,
+          "assertionType": "hypothesis",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1
+        }
+      ],
+      "expectedFactIds": [],
+      "expectedDecision": "abstain",
+      "rationale": "假设不是已验证的当前值"
+    }
+  ]
+}

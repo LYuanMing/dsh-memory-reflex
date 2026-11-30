@@ -27,6 +27,18 @@ function questionAttributeName(question) {
   return null;
 }
 
+// A concrete attribute key, unlike questionAttributeName which may return an
+// entity such as COM15. Only known attributes, snake_case keys and long
+// technical identifiers qualify; a serial port or model name does not.
+function questionAttributeKey(question) {
+  const tokens = String(question ?? "").match(/[A-Za-z][A-Za-z0-9_.-]{1,40}/g) ?? [];
+  for (const token of tokens) {
+    if (QUESTION_ATTRIBUTE.has(token.toLowerCase())) return token;
+    if (token.includes("_") || token.length >= 12) return token;
+  }
+  return null;
+}
+
 /** Infer the answer shape the user is asking for, not just "knowledge". */
 export function inferQuestionGap(text) {
   const s = String(text ?? "");
@@ -139,7 +151,7 @@ export class NeedDetector {
       const focus = (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
       const structure = {
         focus,
-        requiredAttribute: gapType,
+        requiredAttribute: questionAttributeKey(question) ?? gapType,
         conditions: frame?.constraints ?? [],
         evidenceRequired: rule.kind === "counterevidence" ? "counterexample" : rule.kind === "recovery" ? "failure_evidence" : "answer",
         goal: frame?.objective ?? null,
