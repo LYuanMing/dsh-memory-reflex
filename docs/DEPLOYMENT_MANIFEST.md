@@ -134,3 +134,7 @@
 - 2026-11-29 用户重启机器；3 个托管服务全部停止，手动 `ov-services.ps1 -Action start-all -Wait -Json` 恢复（1934 pid 11800、1939 pid 22304、worker pid 6840），详见 `docs/evidence/REBOOT-RECOVERY-20261129.txt`。
 - 旧 Worker 24h 窗口在重启时中断，新窗口从 2026-11-29T11:12:08Z 重新计时；Shadow 第三窗口以 11:12:08Z 为切点、codeVersion `4ecc01b`。
 - 该证据只证明手动冷启动恢复，不证明开机自启；生产 Active/Tier2/Admin Strict/Executor/Canary 仍未启用。
+## E5 Memory Gain 基准证据（2026-12-01）
+
+- 40 条 / 8 类 / 40/40（inject 30、abstain 10、1,274 tokens）；修复协调属性问句解析；证据 `eval/memory-gain-cases.json`、`eval/results/memory-gain-benchmark.json`、`docs/evidence/tests-full-20261201ao.txt` / `ap.txt`；D-122。
+- 测试 452（标准 434 pass + 18 skipped；full live 452/452）；生产 Active/Tier2 未放行。

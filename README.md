@@ -271,6 +271,8 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - 认知上下文投影、工作记忆状态机、persisted 后原子快照/重启恢复、受控图扩展、离线策略校准（`eval/policy-v1.json`）与冻结轨迹回放已实现；SIGKILL 时点重放、100 条人工复核、覆盖三模式对照与 2 周 Shadow 观察仍未完成。
 - 预算 token 是估算器上限，不承诺与模型分词一致。
 
+- E5 Memory Gain 40 条（§2.38）：8 类机制回归 40/40（inject 30、abstain 10、1,274 tokens），修复协调属性问句解析；合成标签 + oracle 候选池，不是真实检索或 Task Success。
+
 ## 安全
 
 - 默认只允许 `viking://user/<space>/memories/topics/<project>/` 前缀；检索结果再次做 scope 校验。

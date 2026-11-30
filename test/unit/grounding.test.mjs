@@ -465,3 +465,18 @@ test("grounding accepts a superseded value for a historical question", () => {
   };
   assert.equal(assessGrounding({ need, fact }).ok, true);
 });
+
+test("a coordinated attribute question grounds facts for either attribute", () => {
+  const need = makeNeed({
+    question: "topK 的默认值和上限分别是多少？",
+    entities: ["topK"],
+    gap: { type: "parameter", description: "parameter" },
+    structure: { focus: "topK", requiredAttribute: "topK", conditions: [], goal: "topK 的默认值和上限分别是多少？" }
+  });
+  assert.deepEqual(attributeTokens(need), ["默认值", "上限"]);
+  for (const statement of ["配置 topK 默认值是 5。", "配置 topK 上限是 10。"]) {
+    const fact = makeFact({ statement, answersGap: ["parameter"], entities: ["topK"] });
+    const r = assessGrounding({ need, fact });
+    assert.equal(r.ok, true, statement + " -> " + r.reason);
+  }
+});

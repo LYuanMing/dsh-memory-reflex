@@ -1,0 +1,3216 @@
+{
+  "schemaVersion": 1,
+  "kind": "memory-gain-benchmark-v1",
+  "createdAt": "2026-11-30T22:30:44.436Z",
+  "labelSource": "assistant_curated",
+  "scope": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+  "note": "40 synthetic Memory Gain cases: dedupe, atomic budget, known overlap, dependency closure, evidence/rent ordering, empty set, known dependency",
+  "cases": 40,
+  "categories": {
+    "multi_need_dedupe": 5,
+    "tight_budget": 5,
+    "known_overlap": 5,
+    "dependency_closure": 5,
+    "evidence_ordering": 5,
+    "empty_set": 5,
+    "rent_ordering": 5,
+    "known_dependency": 5
+  },
+  "items": [
+    {
+      "id": "MG-001",
+      "category": "multi_need_dedupe",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A0"
+        ],
+        "groups": 1
+      },
+      "needs": [
+        {
+          "id": "n-a0",
+          "question": "topK 应设为多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        },
+        {
+          "id": "n-b0",
+          "question": "topK 配置是多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "A0",
+          "nativeId": "A0",
+          "revision": "rev-A0",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值是 5。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "两个 need 争用同一事实，只能计一次租金"
+    },
+    {
+      "id": "MG-002",
+      "category": "multi_need_dedupe",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A1"
+        ],
+        "groups": 1
+      },
+      "needs": [
+        {
+          "id": "n-a1",
+          "question": "timeoutMs 应设为多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        },
+        {
+          "id": "n-b1",
+          "question": "timeoutMs 配置是多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "A1",
+          "nativeId": "A1",
+          "revision": "rev-A1",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值是 3000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "两个 need 争用同一事实，只能计一次租金"
+    },
+    {
+      "id": "MG-003",
+      "category": "multi_need_dedupe",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A2"
+        ],
+        "groups": 1
+      },
+      "needs": [
+        {
+          "id": "n-a2",
+          "question": "recallMaxTokens 应设为多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        },
+        {
+          "id": "n-b2",
+          "question": "recallMaxTokens 配置是多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "A2",
+          "nativeId": "A2",
+          "revision": "rev-A2",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值是 6000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "两个 need 争用同一事实，只能计一次租金"
+    },
+    {
+      "id": "MG-004",
+      "category": "multi_need_dedupe",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A3"
+        ],
+        "groups": 1
+      },
+      "needs": [
+        {
+          "id": "n-a3",
+          "question": "batch_size 应设为多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        },
+        {
+          "id": "n-b3",
+          "question": "batch_size 配置是多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "A3",
+          "nativeId": "A3",
+          "revision": "rev-A3",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值是 25。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "两个 need 争用同一事实，只能计一次租金"
+    },
+    {
+      "id": "MG-005",
+      "category": "multi_need_dedupe",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A4"
+        ],
+        "groups": 1
+      },
+      "needs": [
+        {
+          "id": "n-a4",
+          "question": "ttl 应设为多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        },
+        {
+          "id": "n-b4",
+          "question": "ttl 配置是多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "A4",
+          "nativeId": "A4",
+          "revision": "rev-A4",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值是 600。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "两个 need 争用同一事实，只能计一次租金"
+    },
+    {
+      "id": "MG-006",
+      "category": "tight_budget",
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "needs": [
+        {
+          "id": "n-b0",
+          "question": "topK 应设为多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "B0",
+          "nativeId": "B0",
+          "revision": "rev-B0",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值是 5。补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "超过 600 token 的组整组拒绝，不截断语义"
+    },
+    {
+      "id": "MG-007",
+      "category": "tight_budget",
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "needs": [
+        {
+          "id": "n-b1",
+          "question": "timeoutMs 应设为多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "B1",
+          "nativeId": "B1",
+          "revision": "rev-B1",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值是 3000。补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "超过 600 token 的组整组拒绝，不截断语义"
+    },
+    {
+      "id": "MG-008",
+      "category": "tight_budget",
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "needs": [
+        {
+          "id": "n-b2",
+          "question": "recallMaxTokens 应设为多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "B2",
+          "nativeId": "B2",
+          "revision": "rev-B2",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值是 6000。补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "超过 600 token 的组整组拒绝，不截断语义"
+    },
+    {
+      "id": "MG-009",
+      "category": "tight_budget",
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "needs": [
+        {
+          "id": "n-b3",
+          "question": "batch_size 应设为多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "B3",
+          "nativeId": "B3",
+          "revision": "rev-B3",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值是 25。补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "超过 600 token 的组整组拒绝，不截断语义"
+    },
+    {
+      "id": "MG-010",
+      "category": "tight_budget",
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "needs": [
+        {
+          "id": "n-b4",
+          "question": "ttl 应设为多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "B4",
+          "nativeId": "B4",
+          "revision": "rev-B4",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值是 600。补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明补充说明",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "超过 600 token 的组整组拒绝，不截断语义"
+    },
+    {
+      "id": "MG-011",
+      "category": "known_overlap",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C0-N"
+        ],
+        "forbidden": [
+          "C0-K"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-c0",
+          "question": "topK 的默认值和上限分别是多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "C0-K",
+          "nativeId": "C0-K",
+          "revision": "rev-C0-K",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值是 5。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "C0-N",
+          "nativeId": "C0-N",
+          "revision": "rev-C0-N",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 上限是 10。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "C0-K"
+      ],
+      "note": "上下文已含默认值，只补上限"
+    },
+    {
+      "id": "MG-012",
+      "category": "known_overlap",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C1-N"
+        ],
+        "forbidden": [
+          "C1-K"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-c1",
+          "question": "timeoutMs 的默认值和上限分别是多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "C1-K",
+          "nativeId": "C1-K",
+          "revision": "rev-C1-K",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值是 3000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "C1-N",
+          "nativeId": "C1-N",
+          "revision": "rev-C1-N",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 上限是 6000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "C1-K"
+      ],
+      "note": "上下文已含默认值，只补上限"
+    },
+    {
+      "id": "MG-013",
+      "category": "known_overlap",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C2-N"
+        ],
+        "forbidden": [
+          "C2-K"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-c2",
+          "question": "recallMaxTokens 的默认值和上限分别是多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "C2-K",
+          "nativeId": "C2-K",
+          "revision": "rev-C2-K",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值是 6000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "C2-N",
+          "nativeId": "C2-N",
+          "revision": "rev-C2-N",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 上限是 12000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "C2-K"
+      ],
+      "note": "上下文已含默认值，只补上限"
+    },
+    {
+      "id": "MG-014",
+      "category": "known_overlap",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C3-N"
+        ],
+        "forbidden": [
+          "C3-K"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-c3",
+          "question": "batch_size 的默认值和上限分别是多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "C3-K",
+          "nativeId": "C3-K",
+          "revision": "rev-C3-K",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值是 25。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "C3-N",
+          "nativeId": "C3-N",
+          "revision": "rev-C3-N",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 上限是 50。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "C3-K"
+      ],
+      "note": "上下文已含默认值，只补上限"
+    },
+    {
+      "id": "MG-015",
+      "category": "known_overlap",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C4-N"
+        ],
+        "forbidden": [
+          "C4-K"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-c4",
+          "question": "ttl 的默认值和上限分别是多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "C4-K",
+          "nativeId": "C4-K",
+          "revision": "rev-C4-K",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值是 600。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "C4-N",
+          "nativeId": "C4-N",
+          "revision": "rev-C4-N",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 上限是 1200。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "C4-K"
+      ],
+      "note": "上下文已含默认值，只补上限"
+    },
+    {
+      "id": "MG-016",
+      "category": "dependency_closure",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D0-SEED",
+          "D0-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-d0",
+          "question": "topK 应设为多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "D0-SEED",
+          "nativeId": "F003",
+          "revision": "rev-D0-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值是 5，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "D0-BASE",
+          "nativeId": "F002",
+          "revision": "rev-D0-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "依赖 F002 必须随 seed 一起进入组，组原子"
+    },
+    {
+      "id": "MG-017",
+      "category": "dependency_closure",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D1-SEED",
+          "D1-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-d1",
+          "question": "timeoutMs 应设为多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "D1-SEED",
+          "nativeId": "F004",
+          "revision": "rev-D1-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值是 3000，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "D1-BASE",
+          "nativeId": "F002",
+          "revision": "rev-D1-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "依赖 F002 必须随 seed 一起进入组，组原子"
+    },
+    {
+      "id": "MG-018",
+      "category": "dependency_closure",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D2-SEED",
+          "D2-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-d2",
+          "question": "recallMaxTokens 应设为多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "D2-SEED",
+          "nativeId": "F005",
+          "revision": "rev-D2-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值是 6000，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "D2-BASE",
+          "nativeId": "F002",
+          "revision": "rev-D2-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "依赖 F002 必须随 seed 一起进入组，组原子"
+    },
+    {
+      "id": "MG-019",
+      "category": "dependency_closure",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D3-SEED",
+          "D3-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-d3",
+          "question": "batch_size 应设为多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "D3-SEED",
+          "nativeId": "F006",
+          "revision": "rev-D3-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值是 25，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "D3-BASE",
+          "nativeId": "F002",
+          "revision": "rev-D3-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "依赖 F002 必须随 seed 一起进入组，组原子"
+    },
+    {
+      "id": "MG-020",
+      "category": "dependency_closure",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D4-SEED",
+          "D4-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-d4",
+          "question": "ttl 应设为多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "D4-SEED",
+          "nativeId": "F007",
+          "revision": "rev-D4-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值是 600，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "D4-BASE",
+          "nativeId": "F002",
+          "revision": "rev-D4-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "依赖 F002 必须随 seed 一起进入组，组原子"
+    },
+    {
+      "id": "MG-021",
+      "category": "evidence_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E0-V"
+        ],
+        "forbidden": [
+          "E0-W"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-e0",
+          "question": "topK 应设为多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "E0-V",
+          "nativeId": "E0-V",
+          "revision": "rev-E0-V",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值是 5。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "E0-W",
+          "nativeId": "E0-W",
+          "revision": "rev-E0-W",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值可能是 5。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "unverified",
+          "evidenceLevels": [
+            "unverified"
+          ],
+          "evidenceStatus": "unverified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "证据强度参与组收益排序"
+    },
+    {
+      "id": "MG-022",
+      "category": "evidence_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E1-V"
+        ],
+        "forbidden": [
+          "E1-W"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-e1",
+          "question": "timeoutMs 应设为多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "E1-V",
+          "nativeId": "E1-V",
+          "revision": "rev-E1-V",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值是 3000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "E1-W",
+          "nativeId": "E1-W",
+          "revision": "rev-E1-W",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值可能是 3000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "unverified",
+          "evidenceLevels": [
+            "unverified"
+          ],
+          "evidenceStatus": "unverified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "证据强度参与组收益排序"
+    },
+    {
+      "id": "MG-023",
+      "category": "evidence_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E2-V"
+        ],
+        "forbidden": [
+          "E2-W"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-e2",
+          "question": "recallMaxTokens 应设为多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "E2-V",
+          "nativeId": "E2-V",
+          "revision": "rev-E2-V",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值是 6000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "E2-W",
+          "nativeId": "E2-W",
+          "revision": "rev-E2-W",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值可能是 6000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "unverified",
+          "evidenceLevels": [
+            "unverified"
+          ],
+          "evidenceStatus": "unverified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "证据强度参与组收益排序"
+    },
+    {
+      "id": "MG-024",
+      "category": "evidence_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E3-V"
+        ],
+        "forbidden": [
+          "E3-W"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-e3",
+          "question": "batch_size 应设为多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "E3-V",
+          "nativeId": "E3-V",
+          "revision": "rev-E3-V",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值是 25。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "E3-W",
+          "nativeId": "E3-W",
+          "revision": "rev-E3-W",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值可能是 25。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "unverified",
+          "evidenceLevels": [
+            "unverified"
+          ],
+          "evidenceStatus": "unverified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "证据强度参与组收益排序"
+    },
+    {
+      "id": "MG-025",
+      "category": "evidence_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E4-V"
+        ],
+        "forbidden": [
+          "E4-W"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-e4",
+          "question": "ttl 应设为多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "E4-V",
+          "nativeId": "E4-V",
+          "revision": "rev-E4-V",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值是 600。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "E4-W",
+          "nativeId": "E4-W",
+          "revision": "rev-E4-W",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值可能是 600。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "unverified",
+          "evidenceLevels": [
+            "unverified"
+          ],
+          "evidenceStatus": "unverified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "证据强度参与组收益排序"
+    },
+    {
+      "id": "MG-026",
+      "category": "empty_set",
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "needs": [
+        {
+          "id": "n-f0",
+          "question": "topK 应设为多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [],
+      "note": "空候选集默认弃权"
+    },
+    {
+      "id": "MG-027",
+      "category": "empty_set",
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "needs": [
+        {
+          "id": "n-f1",
+          "question": "timeoutMs 应设为多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [],
+      "note": "空候选集默认弃权"
+    },
+    {
+      "id": "MG-028",
+      "category": "empty_set",
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "needs": [
+        {
+          "id": "n-f2",
+          "question": "recallMaxTokens 应设为多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [],
+      "note": "空候选集默认弃权"
+    },
+    {
+      "id": "MG-029",
+      "category": "empty_set",
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "needs": [
+        {
+          "id": "n-f3",
+          "question": "batch_size 应设为多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [],
+      "note": "空候选集默认弃权"
+    },
+    {
+      "id": "MG-030",
+      "category": "empty_set",
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "needs": [
+        {
+          "id": "n-f4",
+          "question": "ttl 应设为多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [],
+      "note": "空候选集默认弃权"
+    },
+    {
+      "id": "MG-031",
+      "category": "rent_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G0-S"
+        ],
+        "forbidden": [
+          "G0-L"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-g0",
+          "question": "topK 应设为多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "G0-S",
+          "nativeId": "G0-S",
+          "revision": "rev-G0-S",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值是 5。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "G0-L",
+          "nativeId": "G0-L",
+          "revision": "rev-G0-L",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值是 5。历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "同信息量下短事实租金更低，应胜出"
+    },
+    {
+      "id": "MG-032",
+      "category": "rent_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G1-S"
+        ],
+        "forbidden": [
+          "G1-L"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-g1",
+          "question": "timeoutMs 应设为多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "G1-S",
+          "nativeId": "G1-S",
+          "revision": "rev-G1-S",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值是 3000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "G1-L",
+          "nativeId": "G1-L",
+          "revision": "rev-G1-L",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值是 3000。历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "同信息量下短事实租金更低，应胜出"
+    },
+    {
+      "id": "MG-033",
+      "category": "rent_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G2-S"
+        ],
+        "forbidden": [
+          "G2-L"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-g2",
+          "question": "recallMaxTokens 应设为多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "G2-S",
+          "nativeId": "G2-S",
+          "revision": "rev-G2-S",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值是 6000。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "G2-L",
+          "nativeId": "G2-L",
+          "revision": "rev-G2-L",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值是 6000。历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "同信息量下短事实租金更低，应胜出"
+    },
+    {
+      "id": "MG-034",
+      "category": "rent_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G3-S"
+        ],
+        "forbidden": [
+          "G3-L"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-g3",
+          "question": "batch_size 应设为多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "G3-S",
+          "nativeId": "G3-S",
+          "revision": "rev-G3-S",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值是 25。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "G3-L",
+          "nativeId": "G3-L",
+          "revision": "rev-G3-L",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值是 25。历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "同信息量下短事实租金更低，应胜出"
+    },
+    {
+      "id": "MG-035",
+      "category": "rent_ordering",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G4-S"
+        ],
+        "forbidden": [
+          "G4-L"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-g4",
+          "question": "ttl 应设为多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "G4-S",
+          "nativeId": "G4-S",
+          "revision": "rev-G4-S",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值是 600。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "G4-L",
+          "nativeId": "G4-L",
+          "revision": "rev-G4-L",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值是 600。历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景历史背景",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "note": "同信息量下短事实租金更低，应胜出"
+    },
+    {
+      "id": "MG-036",
+      "category": "known_dependency",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H0-SEED"
+        ],
+        "forbidden": [
+          "H0-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-h0",
+          "question": "topK 应设为多少？",
+          "entities": [
+            "topK"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "H0-SEED",
+          "nativeId": "F001",
+          "revision": "rev-H0-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 topK 默认值是 5，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "topK"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "H0-BASE",
+          "nativeId": "F002",
+          "revision": "rev-H0-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "H0-BASE"
+      ],
+      "note": "依赖已在上下文，保留审计但不重复注入"
+    },
+    {
+      "id": "MG-037",
+      "category": "known_dependency",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H1-SEED"
+        ],
+        "forbidden": [
+          "H1-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-h1",
+          "question": "timeoutMs 应设为多少？",
+          "entities": [
+            "timeoutMs"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "H1-SEED",
+          "nativeId": "F001",
+          "revision": "rev-H1-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 timeoutMs 默认值是 3000，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "timeoutMs"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "H1-BASE",
+          "nativeId": "F002",
+          "revision": "rev-H1-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "H1-BASE"
+      ],
+      "note": "依赖已在上下文，保留审计但不重复注入"
+    },
+    {
+      "id": "MG-038",
+      "category": "known_dependency",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H2-SEED"
+        ],
+        "forbidden": [
+          "H2-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-h2",
+          "question": "recallMaxTokens 应设为多少？",
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "H2-SEED",
+          "nativeId": "F001",
+          "revision": "rev-H2-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 recallMaxTokens 默认值是 6000，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "recallMaxTokens"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "H2-BASE",
+          "nativeId": "F002",
+          "revision": "rev-H2-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "H2-BASE"
+      ],
+      "note": "依赖已在上下文，保留审计但不重复注入"
+    },
+    {
+      "id": "MG-039",
+      "category": "known_dependency",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H3-SEED"
+        ],
+        "forbidden": [
+          "H3-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-h3",
+          "question": "batch_size 应设为多少？",
+          "entities": [
+            "batch_size"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "H3-SEED",
+          "nativeId": "F001",
+          "revision": "rev-H3-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 batch_size 默认值是 25，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "batch_size"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "H3-BASE",
+          "nativeId": "F002",
+          "revision": "rev-H3-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "H3-BASE"
+      ],
+      "note": "依赖已在上下文，保留审计但不重复注入"
+    },
+    {
+      "id": "MG-040",
+      "category": "known_dependency",
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H4-SEED"
+        ],
+        "forbidden": [
+          "H4-BASE"
+        ]
+      },
+      "needs": [
+        {
+          "id": "n-h4",
+          "question": "ttl 应设为多少？",
+          "entities": [
+            "ttl"
+          ],
+          "gap": "parameter"
+        }
+      ],
+      "facts": [
+        {
+          "id": "H4-SEED",
+          "nativeId": "F001",
+          "revision": "rev-H4-SEED",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "配置 ttl 默认值是 600，调整前依赖 F002。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "parameter"
+          ],
+          "entities": [
+            "ttl"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        },
+        {
+          "id": "H4-BASE",
+          "nativeId": "F002",
+          "revision": "rev-H4-BASE",
+          "uri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "statement": "串口配置使用 COM15。",
+          "tags": [
+            "结论",
+            "已验证"
+          ],
+          "evidenceLevel": "verified",
+          "evidenceLevels": [
+            "verified"
+          ],
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "answersGap": [
+            "condition"
+          ],
+          "entities": [
+            "COM15"
+          ],
+          "relations": [],
+          "requires": [],
+          "sourceUri": "viking://user/admin/memories/topics/memory-gain-benchmark/cases.md",
+          "scopeUri": "viking://user/admin/memories/topics/memory-gain-benchmark/",
+          "docRevision": "doc-1",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "assertionType": "assertion",
+          "lifecycleStatus": "current",
+          "sourceOrder": 1,
+          "confidence": 0.9
+        }
+      ],
+      "knownFactIds": [
+        "H4-BASE"
+      ],
+      "note": "依赖已在上下文，保留审计但不重复注入"
+    }
+  ]
+}

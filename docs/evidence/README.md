@@ -965,5 +965,10 @@
 - 修复前 70/80：10 条 partially_known 被误判 fully_known（旧逻辑任一共享数字即完整已知）。修复后 80/80，KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0。
 - 证据：`eval/results/context-benchmark.json`（29,403 B，SHA256 8AF83420…）、`eval/results/context-benchmark.md`；测试 `tests-full-20261201am.txt`（标准 451/433+18）、`tests-full-20261201an.txt`（live 451/451）。
 - 限制：合成标签、lexical 模式、修复后回归基准而非独立验证；不覆盖注入格式/预算/真实 Agent 决策。
+## 89. E5 Memory Gain 基准（2026-12-01）
 
-
+- `eval/memory-gain-cases.json`：40 条 = 8 类 × 5（multi_need_dedupe、tight_budget、known_overlap、dependency_closure、evidence_ordering、empty_set、rent_ordering、known_dependency）；labelSource=assistant_curated。
+- `eval/results/memory-gain-benchmark.json`：40/40（inject 30、abstain 10、1,274 tokens）。首次 35/40，known_overlap 0/5。
+- 修复：协调属性问句（“X 的默认值和上限分别是多少”）按“和/与/、”拆分属性，`parameterSupport` 对协调列表保留限制词；新增 grounding 回归测试。
+- 测试：标准 452（434 pass + 18 skipped）`tests-full-20261201ao.txt`（33,723 B，SHA256 524f828c…）、full live 452/452 `tests-full-20261201ap.txt`（33,640 B，bab8f363…）。
+- 限制：合成标签、oracle 候选池、单次运行；不测真实检索/真实 Agent 决策；非人审、非 Task Success。

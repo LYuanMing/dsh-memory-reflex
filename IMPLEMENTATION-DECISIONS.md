@@ -1876,5 +1876,19 @@
 **证据**：`eval/context-benchmark-cases.json`（129,935 B，SHA256 `DD1E02D4509F1533F735FA64E120344A6A0E0AA2D32306CAA269397315D4F6F2`）、`eval/results/context-benchmark.json`（29,403 B，`8AF83420B7F6040F53CD5948CB603EA7D97350ACA3ACF9F761094C6E2BA09589`）、`eval/results/context-benchmark.md`（708 B，`61B018DA52E55F31BB5220990B87C055988CB8C4D3EC51E6836E73BE2C374FCF`）；测试 `docs/evidence/tests-full-20261201am.txt`（33,645 B，`B79A49E06F3857F95EF2659EF61F26D2D9CC792C5D7BD18499CBB7F456CA2A78`）、`docs/evidence/tests-full-20261201an.txt`（33,546 B，`DB9CFF07B4A5798EC51A91742C0ADD9FC7329F4B63C5A8D9C52A8F974A5A6A78`）。
 
 **限制**：80 条由助手构造，且修复是在看到基准结果后完成的；80/80 是回归基准，不是独立验证。lexical 模式不含 BGE embedding；冲突/旧版本的“应注入/应抑制”只覆盖分类与增量，不覆盖最终注入格式、预算与真实 Agent 决策；不是人审，也不是真实运行负载。
+## D-122 E5 Memory Gain 基准与协调属性解析
 
+**背景**：m22514 要求 E5 覆盖多组竞争、预算、空集、已知重叠、依赖闭包等 Memory Gain 场景；此前只有 7 个 scenario 脚本（eval/memory-gain-scenarios.mjs），不足以做 40 条基准。
 
+**决定**：
+
+- 新增 `eval/build-memory-gain-benchmark.mjs` 生成 40 条（8 类 × 5），`eval/run-memory-gain-benchmark.mjs` 用生产 normalizeConfig/createNeed/select/FactGraph/ContextKnowledge 执行；检查 decision、期望/禁止事实、组数、拒绝原因、预算上限、组原子性（未截断）与 known dependency 审计。
+- 首次 35/40，known_overlap 0/5。根因：问句“topK 的默认值和上限分别是多少？”的 `QUESTION_ATTR` 捕获“默认值和上限分别”，`cleanAttribute` 后成“默认值和上限”，`attributeTokens` 返回单个不可匹配 token，导致两条 sibling 事实都被 grounding 拒绝，而不是 Memory Gain 去重失败。
+- 修复 `core/select/grounding.mjs`：`cleanAttribute` 去掉尾部“分别/各自”；`attributeTokens` 在短语含“和/与/、/以及”时拆成独立属性；`parameterSupport` 对长度>1 的协调列表保留“默认值/上限/下限”等限制词（单个泛化词仍走 generic 路径，避免把问句回声当属性）。
+- 新增回归测试 `a coordinated attribute question grounds facts for either attribute`。
+
+**结果**：40/40（inject 30、abstain 10、1,274 tokens）；8 类各 5/5。E3 78/78、E4 80/80、v2 oracle 1.00 未回归。
+
+**证据**：`eval/memory-gain-cases.json`（110,175 B，SHA256 `c28d22d6d77873e788a193d1f7c952232b316bd976d3b9c0121721bddf521016`）、`eval/results/memory-gain-benchmark.json`（18,024 B，`c6eadff1a611277008af76ca409ccd928f66825ea110640b1d243936941f2293`）、`eval/results/memory-gain-benchmark.md`（452 B，`3fe6222d7add08446ebdc4a4a234e4e540255bc7fcd155081bcf4933a8545c08`）；测试 `docs/evidence/tests-full-20261201ao.txt`（33,723 B，`524f828c9ac95c9b2157a50b6477e69ed9b759da1b195936c745de4626f30e01`）、`docs/evidence/tests-full-20261201ap.txt`（33,640 B，`bab8f36368077d9907f69383efd10e06e86ac1d5a3c58d3f10231472e5a757a3`）。
+
+**限制**：全部合成 assistant_curated；oracle 候选池；单次运行；不测真实检索、真实 Agent 决策、真实负载；不是人审或 Task Success。

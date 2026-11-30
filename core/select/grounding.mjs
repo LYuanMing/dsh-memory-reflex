@@ -89,6 +89,7 @@ export function primaryEntity(need) {
 function cleanAttribute(raw) {
   return String(raw ?? "")
     .replace(/必须|到底|究竟|大概|一般|具体/g, "")
+    .replace(/\s*(?:分别|各自)\s*$/g, "")
     .replace(/\s*(?:的)?\s*(?:取值|数值|参数值|值)\s*$/g, "")
     .replace(/\s*(?:默认|当前|目前)\s*$/g, "")
     .replace(/\s*(?:应|应该|应当|需要|必须|可|可以)?\s*(?:设为|设置为|调整为|改为|改到|降到|调到|减少到|增加到|降低到|提高到|调低|提高|降低|减少|增加|调整|设|取)\s*(?:到|为|成)?\s*$/g, "")
@@ -111,6 +112,16 @@ export function attributeTokens(need) {
   if (/\s/.test(raw)) {
     const parts = raw.split(/\s+/).map((s) => s.trim()).filter(Boolean);
     raw = parts.length ? parts[parts.length - 1] : "";
+  }
+  // A coordinated question asks for several attributes at once ("X 的默认值和
+  // 上限分别是多少"). Treat each part as an attribute name instead of one
+  // unmatchable phrase; the parts stay distinct so a fact that names either
+  // attribute can ground. A single generic word still takes the generic path
+  // below (a bare limit word is often just an echo of the question).
+  const coordinated = raw.split(/(?:和|与|、|以及)/).map((s) => s.trim()).filter(Boolean);
+  if (coordinated.length > 1) {
+    const kept = coordinated.filter((t) => !/^(取值或限制|取值|限制|参数|多少)$/.test(t));
+    if (kept.length) return kept;
   }
   // "配置回读 timeout 的值是多少" captures only the generic word 值. Recover
   // the attribute immediately before 的 instead of treating 值 as a key.
@@ -160,7 +171,13 @@ function parameterSupport(need, fact, entity) {
   // The unit must belong to this attribute's clause: a multi-key fact that also
   // mentions "tokens" elsewhere must not make a millisecond key look like tokens.
   const wantedUnit = needSemantics(need).unit;
-  const tokens = attributeTokens(need).filter((t) => !/^(取值或限制|取值|限制|参数|多少|默认值|默认|上限|下限|最大值|最小值|阈值|范围)$/.test(t));
+  const allTokens = attributeTokens(need);
+  // A coordinated list ("默认值和上限") keeps the limit words: each one names a
+  // real attribute a fact can mention. A lone generic word is still dropped so
+  // that "默认值是多少" does not demand the literal word 默认值.
+  const tokens = allTokens.length > 1
+    ? allTokens.filter((t) => !/^(取值或限制|取值|限制|参数|多少)$/.test(t))
+    : allTokens.filter((t) => !/^(取值或限制|取值|限制|参数|多少|默认值|默认|上限|下限|最大值|最小值|阈值|范围)$/.test(t));
   const actualUnit = unitForEntity(fact.statement, entity) ?? tokens.map((t) => unitForEntity(fact.statement, t)).find(Boolean) ?? null;
   if (wantedUnit && actualUnit && wantedUnit !== actualUnit) return false;
   const limitMarker = /(上限|下限|默认|最大|最小|阈值|范围|不超过|至少|最多|限制)/;

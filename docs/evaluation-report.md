@@ -957,5 +957,11 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 修复前：stateAccuracy 0.875、NovelKnowledgeRecall 0.846、FalseSuppressionRate 0.154；10 条 partially_known 全被判 fully_known（旧逻辑“任一共享数字即完整已知”）。
 - 修复：`core/context/awareness.mjs` 要求全部 fact pairs 与 numbers 被可见上下文覆盖才 fullCoverage，否则 partially_known（increment 0.35，返回 missingKeys/missingNumbers）。修复后 80/80：KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0。
 - 限制：案例由助手构造且修复在结果之后完成，80/80 是回归基准而非独立验证；lexical 无 embedding；不覆盖最终注入格式/预算/真实 Agent 决策；非人审。证据 `eval/results/context-benchmark.json`；D-121。
+## 2.38 E5 Memory Gain 基准：40 条（2026-12-01）
 
-
+- 新建 `eval/build-memory-gain-benchmark.mjs` 生成 `eval/memory-gain-cases.json`：40 条 = 8 类 × 5（multi_need_dedupe、tight_budget、known_overlap、dependency_closure、evidence_ordering、empty_set、rent_ordering、known_dependency），labelSource=assistant_curated。
+- `eval/run-memory-gain-benchmark.mjs` 用生产 normalizeConfig/createNeed/select/FactGraph/ContextKnowledge；检查决策、期望/禁止事实、组数、拒绝原因、≤600 token、组原子性（未截断）与 known dependency 审计。
+- 首次 35/40：known_overlap 0/5。根因不是 Memory Gain，而是协调属性问句“topK 的默认值和上限分别是多少？”被 `attributeTokens` 当作一个不可匹配短语，两条 sibling 事实都过不了 grounding。
+- 修复 `core/select/grounding.mjs`：`cleanAttribute` 去掉尾部“分别/各自”；`attributeTokens` 在捕获短语含“和/与/、/以及”时按属性拆开；`parameterSupport` 对协调列表保留“默认值/上限”等限制词（单个泛化词仍走 generic 路径）。新增回归测试“a coordinated attribute question grounds facts for either attribute”。
+- 修复后 40/40：inject 30、abstain 10、1,274 tokens；8 类均 5/5。
+- 限制：全部合成 assistant_curated、oracle 候选池（不回填期望事实）、单次运行；不测真实检索/真实 Agent 决策；known/known-dependency 的上下文由测试构造；不是人审或 Task Success。证据 `eval/results/memory-gain-benchmark.json`（18,024 B，SHA256 c6eadff1…）、`eval/results/memory-gain-benchmark.md`；D-122。

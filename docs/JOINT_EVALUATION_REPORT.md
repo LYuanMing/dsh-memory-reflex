@@ -202,3 +202,9 @@
 - G 不再是与 E 可分离的 seedCap 消融：`select.groupGeneration.enabled=true` 后 group 路径取代 legacy seedCap；旧 11-30 的 G 结果（29 facts / 2,225 token）只作历史。H 与 E 相同是因为该数据集每任务一个 need、预算不紧，租金未绑定。
 - 限制：100 条标签为 v2 机器/assistant 标签，不是人审或 Task Success；语料和检索顺序漂移，跨日期数字不可直接比较；fact token 是 statement 估算，不含注入块框架。
 - 证据：`eval/results/selection-v2-retrieval-top5-20261201.json`、`eval/results/arms-retrieval-top5-20261201.json`。
+## 7.8 E5 Memory Gain 基准（2026-12-01）
+
+- 40 条 = 8 类 × 5：多 need 去重、紧预算整组拒绝、已知 sibling 抑制、依赖闭包、证据排序、空集、租金排序、已知依赖审计。
+- 首次 35/40，known_overlap 0/5；根因是协调属性问句解析，不是 Memory Gain 算法。修复 `attributeTokens`/`parameterSupport` 后 40/40（inject 30、abstain 10、1,274 tokens）。
+- 这是机制回归基准：合成标签、oracle 候选池、单次运行；不替代 E6 运行时送达、E7 Task Success 或真实 Shadow。
+- 证据：`eval/results/memory-gain-benchmark.json`、`eval/memory-gain-cases.json`；D-122。

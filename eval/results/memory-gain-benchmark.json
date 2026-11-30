@@ -1,0 +1,916 @@
+{
+  "schemaVersion": 1,
+  "kind": "memory-gain-benchmark-result-v1",
+  "generatedAt": "2026-11-30T22:35:11.522Z",
+  "dataset": "eval/memory-gain-cases.json",
+  "labelSource": "assistant_curated",
+  "summary": {
+    "cases": 40,
+    "pass": 40,
+    "accuracy": 1,
+    "inject": 30,
+    "abstain": 10,
+    "totalTokens": 1274,
+    "categories": {
+      "multi_need_dedupe": {
+        "total": 5,
+        "pass": 5
+      },
+      "tight_budget": {
+        "total": 5,
+        "pass": 5
+      },
+      "known_overlap": {
+        "total": 5,
+        "pass": 5
+      },
+      "dependency_closure": {
+        "total": 5,
+        "pass": 5
+      },
+      "evidence_ordering": {
+        "total": 5,
+        "pass": 5
+      },
+      "empty_set": {
+        "total": 5,
+        "pass": 5
+      },
+      "rent_ordering": {
+        "total": 5,
+        "pass": 5
+      },
+      "known_dependency": {
+        "total": 5,
+        "pass": 5
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "MG-001",
+      "category": "multi_need_dedupe",
+      "decision": "inject",
+      "selected": [
+        "A0"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A0"
+        ],
+        "groups": 1
+      },
+      "groups": 1,
+      "tokens": 34,
+      "reasons": [
+        "already_selected"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-002",
+      "category": "multi_need_dedupe",
+      "decision": "inject",
+      "selected": [
+        "A1"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A1"
+        ],
+        "groups": 1
+      },
+      "groups": 1,
+      "tokens": 36,
+      "reasons": [
+        "already_selected"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-003",
+      "category": "multi_need_dedupe",
+      "decision": "inject",
+      "selected": [
+        "A2"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A2"
+        ],
+        "groups": 1
+      },
+      "groups": 1,
+      "tokens": 38,
+      "reasons": [
+        "already_selected"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-004",
+      "category": "multi_need_dedupe",
+      "decision": "inject",
+      "selected": [
+        "A3"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A3"
+        ],
+        "groups": 1
+      },
+      "groups": 1,
+      "tokens": 36,
+      "reasons": [
+        "already_selected"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-005",
+      "category": "multi_need_dedupe",
+      "decision": "inject",
+      "selected": [
+        "A4"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "A4"
+        ],
+        "groups": 1
+      },
+      "groups": 1,
+      "tokens": 34,
+      "reasons": [
+        "already_selected"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-006",
+      "category": "tight_budget",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "over_group_budget"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-007",
+      "category": "tight_budget",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "over_group_budget"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-008",
+      "category": "tight_budget",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "over_group_budget"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-009",
+      "category": "tight_budget",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "over_group_budget"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-010",
+      "category": "tight_budget",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "over_group_budget"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "over_group_budget"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-011",
+      "category": "known_overlap",
+      "decision": "inject",
+      "selected": [
+        "C0-N"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C0-N"
+        ],
+        "forbidden": [
+          "C0-K"
+        ]
+      },
+      "groups": 1,
+      "tokens": 33,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-012",
+      "category": "known_overlap",
+      "decision": "inject",
+      "selected": [
+        "C1-N"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C1-N"
+        ],
+        "forbidden": [
+          "C1-K"
+        ]
+      },
+      "groups": 1,
+      "tokens": 35,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-013",
+      "category": "known_overlap",
+      "decision": "inject",
+      "selected": [
+        "C2-N"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C2-N"
+        ],
+        "forbidden": [
+          "C2-K"
+        ]
+      },
+      "groups": 1,
+      "tokens": 37,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-014",
+      "category": "known_overlap",
+      "decision": "inject",
+      "selected": [
+        "C3-N"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C3-N"
+        ],
+        "forbidden": [
+          "C3-K"
+        ]
+      },
+      "groups": 1,
+      "tokens": 35,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-015",
+      "category": "known_overlap",
+      "decision": "inject",
+      "selected": [
+        "C4-N"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "C4-N"
+        ],
+        "forbidden": [
+          "C4-K"
+        ]
+      },
+      "groups": 1,
+      "tokens": 34,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-016",
+      "category": "dependency_closure",
+      "decision": "inject",
+      "selected": [
+        "D0-SEED",
+        "D0-BASE"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D0-SEED",
+          "D0-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 68,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-017",
+      "category": "dependency_closure",
+      "decision": "inject",
+      "selected": [
+        "D1-SEED",
+        "D1-BASE"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D1-SEED",
+          "D1-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 70,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-018",
+      "category": "dependency_closure",
+      "decision": "inject",
+      "selected": [
+        "D2-SEED",
+        "D2-BASE"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D2-SEED",
+          "D2-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 72,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-019",
+      "category": "dependency_closure",
+      "decision": "inject",
+      "selected": [
+        "D3-SEED",
+        "D3-BASE"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D3-SEED",
+          "D3-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 70,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-020",
+      "category": "dependency_closure",
+      "decision": "inject",
+      "selected": [
+        "D4-SEED",
+        "D4-BASE"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "D4-SEED",
+          "D4-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 68,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-021",
+      "category": "evidence_ordering",
+      "decision": "inject",
+      "selected": [
+        "E0-V"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E0-V"
+        ],
+        "forbidden": [
+          "E0-W"
+        ]
+      },
+      "groups": 1,
+      "tokens": 34,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-022",
+      "category": "evidence_ordering",
+      "decision": "inject",
+      "selected": [
+        "E1-V"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E1-V"
+        ],
+        "forbidden": [
+          "E1-W"
+        ]
+      },
+      "groups": 1,
+      "tokens": 36,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-023",
+      "category": "evidence_ordering",
+      "decision": "inject",
+      "selected": [
+        "E2-V"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E2-V"
+        ],
+        "forbidden": [
+          "E2-W"
+        ]
+      },
+      "groups": 1,
+      "tokens": 38,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-024",
+      "category": "evidence_ordering",
+      "decision": "inject",
+      "selected": [
+        "E3-V"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E3-V"
+        ],
+        "forbidden": [
+          "E3-W"
+        ]
+      },
+      "groups": 1,
+      "tokens": 36,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-025",
+      "category": "evidence_ordering",
+      "decision": "inject",
+      "selected": [
+        "E4-V"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "E4-V"
+        ],
+        "forbidden": [
+          "E4-W"
+        ]
+      },
+      "groups": 1,
+      "tokens": 34,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-026",
+      "category": "empty_set",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "no_candidates"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-027",
+      "category": "empty_set",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "no_candidates"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-028",
+      "category": "empty_set",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "no_candidates"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-029",
+      "category": "empty_set",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "no_candidates"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-030",
+      "category": "empty_set",
+      "decision": "abstain",
+      "selected": [],
+      "expected": {
+        "decision": "abstain",
+        "reason": "no_candidates"
+      },
+      "groups": 0,
+      "tokens": 0,
+      "reasons": [
+        "no_candidates"
+      ],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-031",
+      "category": "rent_ordering",
+      "decision": "inject",
+      "selected": [
+        "G0-S"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G0-S"
+        ],
+        "forbidden": [
+          "G0-L"
+        ]
+      },
+      "groups": 1,
+      "tokens": 34,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-032",
+      "category": "rent_ordering",
+      "decision": "inject",
+      "selected": [
+        "G1-S"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G1-S"
+        ],
+        "forbidden": [
+          "G1-L"
+        ]
+      },
+      "groups": 1,
+      "tokens": 36,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-033",
+      "category": "rent_ordering",
+      "decision": "inject",
+      "selected": [
+        "G2-S"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G2-S"
+        ],
+        "forbidden": [
+          "G2-L"
+        ]
+      },
+      "groups": 1,
+      "tokens": 38,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-034",
+      "category": "rent_ordering",
+      "decision": "inject",
+      "selected": [
+        "G3-S"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G3-S"
+        ],
+        "forbidden": [
+          "G3-L"
+        ]
+      },
+      "groups": 1,
+      "tokens": 36,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-035",
+      "category": "rent_ordering",
+      "decision": "inject",
+      "selected": [
+        "G4-S"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "G4-S"
+        ],
+        "forbidden": [
+          "G4-L"
+        ]
+      },
+      "groups": 1,
+      "tokens": 34,
+      "reasons": [],
+      "knownDependencyAudited": null,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-036",
+      "category": "known_dependency",
+      "decision": "inject",
+      "selected": [
+        "H0-SEED"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H0-SEED"
+        ],
+        "forbidden": [
+          "H0-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 42,
+      "reasons": [],
+      "knownDependencyAudited": true,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-037",
+      "category": "known_dependency",
+      "decision": "inject",
+      "selected": [
+        "H1-SEED"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H1-SEED"
+        ],
+        "forbidden": [
+          "H1-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 44,
+      "reasons": [],
+      "knownDependencyAudited": true,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-038",
+      "category": "known_dependency",
+      "decision": "inject",
+      "selected": [
+        "H2-SEED"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H2-SEED"
+        ],
+        "forbidden": [
+          "H2-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 46,
+      "reasons": [],
+      "knownDependencyAudited": true,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-039",
+      "category": "known_dependency",
+      "decision": "inject",
+      "selected": [
+        "H3-SEED"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H3-SEED"
+        ],
+        "forbidden": [
+          "H3-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 44,
+      "reasons": [],
+      "knownDependencyAudited": true,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "id": "MG-040",
+      "category": "known_dependency",
+      "decision": "inject",
+      "selected": [
+        "H4-SEED"
+      ],
+      "expected": {
+        "decision": "inject",
+        "facts": [
+          "H4-SEED"
+        ],
+        "forbidden": [
+          "H4-BASE"
+        ]
+      },
+      "groups": 1,
+      "tokens": 42,
+      "reasons": [],
+      "knownDependencyAudited": true,
+      "failures": [],
+      "pass": true
+    }
+  ]
+}
