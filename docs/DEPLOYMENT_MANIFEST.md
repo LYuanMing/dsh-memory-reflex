@@ -1,6 +1,6 @@
 # Deployment Manifest（m14964）
 
-**生成时间**：2026-12-01T07:25+08:00
+**生成时间**：2026-12-01T07:40+08:00
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `3c095df`（2026-12-01：E1 Need Detection 100 决策点基准（50 正 + 50 负、10 类各 10、30 条真实摘录 + 70 条场景）修复后 100/100，修复输出指令被当约束、imperative check 被当知识问题；24 会话 v9 检测 admitted 28，修复前后不变；测试 458/458 live；前序 `4effd0a`：E6 Runtime Delivery 真实审计日志与多 need `needIds` 记账，Shadow 候选 OTR 0.275、active 0.426，40 次注入 p50 5 ms / p95 8 ms；前序 `99bd9f3` E5 Memory Gain 40/40、`9cfe73c` E4 上下文感知基准 80 条（8 态 × 10）；修复“多键事实只覆盖一键仍判 fully_known”，修复前 70/80、修复后 80/80，KnownSuppressionRate 1.00 / NovelKnowledgeRecall 1.00 / FalseSuppressionRate 0；测试 451/451 live；前序 `234b07f` E3 绑定对抗集 78 条（60 注入 + 18 弃权）78/78 与单位作用域回归修复、`2489652` Shadow 需求审计、`6d8aeba` Shadow 窗口、`816159d` 联合检索复核、`1611cef` T2/T3 修复、`4365223` E1–E7 benchmark 刷新、`1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `565ca13`（2026-12-01：E2 Fact Retrieval 基准（冻结 782 facts / 100 tasks / 41 正例）：topic5 topic recall 0.439、dense64 @64 0.9756、hybrid64 1.00（bm25 1.00 为关键词泄漏）；当前生产 topics 深度 5/8/14 recall 0.2927/0.3659/0.6341；绑定检索 recall@5 0.9833–1.00 但约 1/3 同属性干扰排在期望前；索引 10.9 MB、build 51.5 s、10 条更新 593 ms；未测 semantic sufficient set/held-out/Task Success；前序 `3c095df`：E1 Need Detection 100 决策点基准（50 正 + 50 负、10 类各 10、30 条真实摘录 + 70 条场景）修复后 100/100，修复输出指令被当约束、imperative check 被当知识问题；24 会话 v9 检测 admitted 28，修复前后不变；测试 458/458 live；前序 `4effd0a`：E6 Runtime Delivery 真实审计日志与多 need `needIds` 记账，Shadow 候选 OTR 0.275、active 0.426，40 次注入 p50 5 ms / p95 8 ms；前序 `99bd9f3` E5 Memory Gain 40/40、`9cfe73c` E4 上下文感知基准 80 条（8 态 × 10）；修复“多键事实只覆盖一键仍判 fully_known”，修复前 70/80、修复后 80/80，KnownSuppressionRate 1.00 / NovelKnowledgeRecall 1.00 / FalseSuppressionRate 0；测试 451/451 live；前序 `234b07f` E3 绑定对抗集 78 条（60 注入 + 18 弃权）78/78 与单位作用域回归修复、`2489652` Shadow 需求审计、`6d8aeba` Shadow 窗口、`816159d` 联合检索复核、`1611cef` T2/T3 修复、`4365223` E1–E7 benchmark 刷新、`1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
@@ -155,3 +155,13 @@
 - 真实负载回归：24 会话 v9、`EVAL_MAX_RETRIEVALS=0` 只跑检测，修复前后 admitted 均 28；旧 v9 的 29 条来自更早检测器版本，不能归因于 E1。
 - 证据 `eval/need-cases.json`、`eval/results/need-benchmark.json`、`eval/results/workload-replay-need-e1-v9.json` 与 `workload-replay-need-before-e1-v9.json`；测试 458（标准 440 pass + 18 skipped；full live 458/458）；D-125。
 - 限制：70% 合成场景、assistant_curated、修复后回归基准；不是真实负载流行率、不是人审、不是 Task Success；生产 Active/Tier2 未放行。
+
+## E2 Fact Retrieval 基准证据（2026-12-01）
+
+- 冻结快照 `eval/snapshot-v2`（782 facts / 14 topics / 100 tasks / 41 正例）：topic5 topic recall 0.439；dense5/64 recall@5/@64 0.7805/0.9756；bm25 1.00（关键词泄漏）；hybrid5/64 0.9512/1.00；topic5+hybrid64 @64 1.00、候选均值 544.62、p50 101 ms。
+- 真实 Topic 深度（当前生产 topics）：5/8/14 → topic recall 0.2927/0.3659/0.6341，正文 61,480/101,074/170,448 字符，p50 76/90/109 ms；与冻结快照 0.439 的差异来自快照漂移。
+- 绑定检索（E3 的 138 条事实 / 60 案例）：dense/bm25/hybrid recall@5 0.9833/1.00/0.9833，约 1/3 同属性干扰排在期望前，说明选择层仍必要。
+- 索引：10,924,323 B、782 facts、vector 6,406,144 B；build 51,520 ms、load 97 ms、10 条更新 593 ms（embedding 591 ms）、save +45,006 B、删除 8 ms。
+- 未计算 semantic sufficient set：冻结快照无 dependency 边、v2 任务只有单事实 acceptable 集；`retrieval-sufficiency-20261201.json` 只作口径检查。无 held-out 改写、无 Task Success。
+- 证据 `docs/E2_RETRIEVAL_BENCHMARK.md`、`eval/results/{fact-retrieval-v1,topic-depth-20261201,binding-retrieval-20261201,fact-index-update-cost-20261201}.json`；D-126；测试 458（标准 440 pass + 18 skipped；full live 458/458）。
+- 生产 Active/Tier2 未放行。
