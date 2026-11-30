@@ -1704,3 +1704,30 @@
 **证据**：`docs/evidence/CONTEXT-OUTDATED-REAL-ACTIVE-20261130.json`（2,923 B）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.3。
 
 **限制**：双 stub、mock LLM、单 prompt 两方向；版本号写在 statement 文本里，不是真实 KSC lifecycle/supersedes；不证明版本语义准确率。
+
+
+## D-113 真实 partially_known 与 condition_missing：标注补全，不误判为已知或冲突
+
+**依据**：m24791 要求 Context Knowledge Awareness 区分八态；D-111/D-112。
+
+**问题**：两个状态此前没有真实 active 证据：
+
+1. 官方上下文只提到属性存在（“max_concurrent 需要配置”），Reflex 事实给出值；分类器应判 `partially_known`，不能判 `fully_known` 后抑制。
+2. 官方上下文给出无条件值，Reflex 事实带“如果启用 VLM”条件；分类器应判 `condition_missing`，不能因数值相同判 `fully_known` 或 `conflicted`。
+
+**修复**：
+
+1. `core/inject/format.mjs`：按 `contextStates` 输出“当前上下文仅部分提及该事实；以下为完整事实，请补全缺失部分。”或“当前上下文缺少该事实的条件/前提；使用前请核对条件。”
+2. `core/runtime/app.mjs`：`buildContextKnowledge` 过滤当前用户消息与任务问句，避免把当前问题本身当成已掌握知识；否则会得到 `evidence_insufficient` 并掩盖真实状态。
+3. `core/context/awareness.mjs`：`pairs()` 先移除括号注解再移除末尾标点，避免 `2（默认值）` 被截成 `2（` 后与 `2` 误判为冲突。
+
+**真机验证**（隔离 active、mock LLM、官方 0.5.42 + Reflex、双 stub）：
+
+- partial `session-54057944-3bd5-429a-83d9-584f1ef9bebf`：官方上下文“OpenViking 的 max_concurrent 需要配置。”，Reflex 事实“OpenViking 的 max_concurrent：2（默认值）。”；`partially_known`（increment 0.35、similarity 0.846），knowledgeGain 0.35；inject seq 28、199 tokens、ledger `txn-ba9f1b10…`；块内含“仅部分提及该事实”。
+- condition `session-d046f10f-70d0-4de3-9a60-555ad88e784a`：官方上下文“OpenViking 的 max_concurrent：2。”，Reflex 事实“如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。”；`condition_missing`（increment 0.5、similarity 0.727），knowledgeGain 0.5；inject seq 28、221 tokens、ledger `txn-0d00d76b…`；块内含“缺少该事实的条件/前提”。
+
+**决定**：部分已知与缺条件都保留事实并标注增量，不把“上下文提到过”当作“已经知道”，也不把“值相同但条件不同”当作冲突。标注是提示，不是模型已使用的证明。
+
+**证据**：`docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json`（5,515 B）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.4。
+
+**限制**：stub 后端、mock LLM、单 prompt；官方 `autoCapture=false`；不证明真实模型会因标注而改变决策。

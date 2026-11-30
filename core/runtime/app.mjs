@@ -22,7 +22,7 @@ import { revalidateGroups, validityGate, attachValidity, isHistoricalQuery } fro
 import { compareCoverageModes } from "../select/compare-coverage.mjs";
 import { SemanticAssessor } from "../select/semantic.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
-import { bigramContainment, detectHedge, looksLikeFailure } from "../util/text.mjs";
+import { bigramContainment, detectHedge, looksLikeFailure, normalizeSpace } from "../util/text.mjs";
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities, extractQuestionEntities } from "../facts/parser.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
@@ -354,10 +354,18 @@ export class MemoryReflexApp {
   }
   async buildContextKnowledge(payload, open, view, state) {
     const cfg = this.config.context.awareness;
+    const currentUserIds = new Set((payload.messages ?? [])
+      .filter((m) => m?.role === "user" && (m?.source?.kind ?? "user") === "user")
+      .map((m) => m?.id)
+      .filter(Boolean));
+    const taskQuestions = new Set([state.taskSummary, ...(open ?? []).map((n) => n.question)]
+      .map((q) => normalizeSpace(String(q ?? "")))
+      .filter(Boolean));
     const units = mergeContextUnits(
       contextUnitsFromLog(payload.agent?.session?.log ?? []),
       contextUnitsFromMessages(payload.messages ?? [])
-    );
+    ).filter((u) => !currentUserIds.has(u.messageId))
+      .filter((u) => !(u.kind === "user" && taskQuestions.has(normalizeSpace(u.text))));
     const ctx = new ContextKnowledge({
       units, embedder: cfg.useEmbeddings ? this.contextEmbedder : null,
       maxUnits: cfg.maxUnits, candidateLimit: cfg.maxCandidates

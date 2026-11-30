@@ -866,3 +866,13 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 修复点：旧实现把所有 `outdated` 都丢弃，会把“上下文旧、事实新”的更正也丢掉；现在只抑制事实本身较旧的方向，并在日志中区分 `outdated_context` 与 `fully_known_context`。
 - 这是受控 stub 两方向验证，不是生产 lifecycle/supersedes；不证明版本语义准确率。生产 Active/Tier2 未启用。
 - 证据：`docs/evidence/CONTEXT-OUTDATED-REAL-ACTIVE-20261130.json`（2,923 B，`4dd9501e…`）；D-112；`docs/CONTEXT_AWARENESS_EVALUATION.md` §4.3。
+
+
+## 2.29 真实 partially_known 与 condition_missing（2026-11-30）
+
+- 隔离 active、mock LLM、官方 0.5.42 + Reflex、双 stub；官方上下文与 Reflex 事实分别构造“部分提及”和“缺条件”两种状态。
+- partial `session-54057944-3bd5-429a-83d9-584f1ef9bebf`：官方上下文“OpenViking 的 max_concurrent 需要配置。”，Reflex 事实“OpenViking 的 max_concurrent：2（默认值）。”；分类 `partially_known`（increment 0.35、similarity 0.846），knowledgeGain 0.35；inject seq 28、199 tokens、ledger `txn-ba9f1b10…`；块内含“仅部分提及该事实”。
+- condition `session-d046f10f-70d0-4de3-9a60-555ad88e784a`：官方上下文“OpenViking 的 max_concurrent：2。”，Reflex 事实“如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。”；分类 `condition_missing`（increment 0.5、similarity 0.727），knowledgeGain 0.5；inject seq 28、221 tokens、ledger `txn-0d00d76b…`；块内含“缺少该事实的条件/前提”。
+- 修了两个真实 bug：当前用户问题被当作可见知识导致 `evidence_insufficient`；`2（默认值）` 的括号注解清理顺序错误导致假 `value_conflict`。
+- 这是 stub + mock LLM 的受控两态验证，不是生产八态数据集；不证明模型因标注改变决策，也不证明真实模型的任务收益。生产 Active/Tier2 未启用。
+- 证据：`docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json`（5,515 B）；D-113；`docs/CONTEXT_AWARENESS_EVALUATION.md` §4.4。

@@ -95,3 +95,24 @@ The correction direction previously would have been dropped because `revalidateG
 The suppression direction still abstains, but the audit reason is now `outdated_context` rather than `fully_known_context`.
 
 **Limit**: two controlled stub sessions, mock LLM, one prompt. Versions are text in the statement, not real KSC lifecycle records; this demonstrates direction handling, not version-semantics accuracy.
+
+
+## 4.4 Real active partially_known and condition_missing (2026-11-30)
+
+Two isolated active sessions used the same topic URI with two stub OpenViking endpoints. The official 0.5.42 plugin supplied a partial context and Reflex supplied the full fact; in the second scenario the context had a value without a condition and the Reflex fact carried "如果启用 VLM".
+
+| State | Official context (seq 13) | Reflex fact | Classifier | Decision |
+|---|---|---|---|---|
+| `partially_known` | `OpenViking 的 max_concurrent 需要配置。` | `OpenViking 的 max_concurrent：2（默认值）。` | increment 0.35, similarity 0.846 | inject seq 28, 199 tokens, ledger `txn-ba9f1b10…` |
+| `condition_missing` | `OpenViking 的 max_concurrent：2。` | `如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。` | increment 0.5, similarity 0.727 | inject seq 28, 221 tokens, ledger `txn-0d00d76b…` |
+
+The blocks carry:
+
+```text
+注：当前上下文仅部分提及该事实；以下为完整事实，请补全缺失部分。
+注：当前上下文缺少该事实的条件/前提；使用前请核对条件。
+```
+
+Two real bugs were fixed before these results: the current user question was being counted as visible context knowledge and classified `evidence_insufficient`; and `2（默认值）` was normalized to `2（` before the parenthetical was removed, producing a false `value_conflict`. `buildContextKnowledge` now filters current user messages and task questions, and `pairs()` removes the parenthetical before trailing punctuation.
+
+**Limit**: stub backend, mock LLM, one prompt per state; official `autoCapture=false`; the annotation is present in the injected block but the experiment does not show that the model used it or improved a decision.

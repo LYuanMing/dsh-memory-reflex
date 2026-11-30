@@ -32,6 +32,13 @@ export function formatInjection({ groups, config, messageId }) {
         lines.push(`- [${f.nativeId ?? f.id}｜${label}] ${f.statement}`);
       }
       if (f.knowledgeValidity?.marker) lines.push(`  知识有效性：${f.knowledgeValidity.marker}`);
+      const stateNote = (g.contextStates ?? []).find((s) => (s.id ?? s.factId) === f.id);
+      if (stateNote?.state === "partially_known") {
+        lines.push("  注：当前上下文仅部分提及该事实；以下为完整事实，请补全缺失部分。");
+      }
+      if (stateNote?.state === "condition_missing") {
+        lines.push("  注：当前上下文缺少该事实的条件/前提；使用前请核对条件。");
+      }
       const conditions = (f.conditions ?? []).filter((c) => !(g.recovery && isPlaceholderCondition(c)));
       for (const c of conditions) lines.push(`  条件：${c}`);
       for (const e of f.exceptions ?? []) lines.push(`  例外：${e}`);

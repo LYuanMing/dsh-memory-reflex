@@ -111,3 +111,11 @@ test("a multi-fact official recall block does not conflict with the fact it cont
   assert.equal(out.state, "fully_known");
   assert.equal(out.increment, 0);
 });
+
+
+test("a parenthetical annotation on the value is not a value conflict", () => {
+  const ctx = new ContextKnowledge({ units: units("OpenViking 的 max_concurrent：2。") });
+  const out = ctx.classify(makeFact({ statement: "如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/", entities: ["OpenViking", "max_concurrent"] }));
+  assert.equal(out.state, "condition_missing");
+  assert.equal(out.increment, 0.5);
+});

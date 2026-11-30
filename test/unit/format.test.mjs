@@ -74,3 +74,20 @@ test("an older context version is called out when injecting the newer fact", () 
   assert.match(out.text, /当前上下文含较旧版本/);
   assert.match(out.text, /F002:1\.0:2\.0/);
 });
+
+test("partial and condition-missing context states are called out", () => {
+  const config = makeConfig();
+  const fact = makeFact({ id: "F010" });
+  const partial = formatInjection({
+    groups: [{ need: makeNeed(), facts: [fact], contradictions: [], contextStates: [{ id: "F010", state: "partially_known", reason: "partial_assertion_visible" }] }],
+    config, messageId: "reflex-p"
+  });
+  assert.equal(partial.ok, true);
+  assert.match(partial.text, /仅部分提及/);
+  const condition = formatInjection({
+    groups: [{ need: makeNeed(), facts: [fact], contradictions: [], contextStates: [{ id: "F010", state: "condition_missing", reason: "condition_not_visible" }] }],
+    config, messageId: "reflex-cm"
+  });
+  assert.equal(condition.ok, true);
+  assert.match(condition.text, /缺少该事实的条件/);
+});

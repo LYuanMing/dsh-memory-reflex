@@ -1,0 +1,98 @@
+{
+  "schema": "context-partial-condition-real-active-v1",
+  "generatedAt": "2026-11-30T16:16:00Z",
+  "mode": "isolated active (mock LLM, official plugin + Reflex in one headless session)",
+  "purpose": "Verify that partially known context and missing conditions produce an annotated injection instead of a false fully_known suppression or a false value conflict.",
+  "environment": {
+    "dsh": "0.2.2-rc.3",
+    "officialPlugin": "@openviking/dsh-memory-plugin 0.5.42",
+    "reflexMode": "active",
+    "contextAwareness": {
+      "enabled": true,
+      "maxUnits": 64,
+      "maxCandidates": 8,
+      "conflictPolicy": "annotate"
+    },
+    "mockLLM": "probe/mock-llm.mjs on 127.0.0.1:18089",
+    "officialEndpoint": "probe/ov-stub-context-state.mjs on 127.0.0.1:18090 (STUB_SCENARIO=partial|condition)",
+    "reflexEndpoint": "probe/ov-stub-context-state.mjs on 127.0.0.1:18091",
+    "patch": "probe/reflex-context-state.patch.yml",
+    "topicUri": "viking://user/admin/memories/topics/openviking/stub-context-state-topic.md",
+    "maxTopics": 1,
+    "prompt": "max_concurrent 的默认值是多少？"
+  },
+  "scenarios": [
+    {
+      "name": "partial",
+      "officialContextText": "OpenViking 的 max_concurrent 需要配置。",
+      "reflexFactStatement": "OpenViking 的 max_concurrent：2（默认值）。",
+      "sessionId": "session-54057944-3bd5-429a-83d9-584f1ef9bebf",
+      "step": 2,
+      "contextState": {
+        "state": "partially_known",
+        "increment": 0.35,
+        "reason": "partial_assertion_visible",
+        "similarity": 0.8461538461538461,
+        "unitSeq": 13,
+        "candidates": 5,
+        "visibleCandidates": true
+      },
+      "knowledgeGain": 0.35,
+      "decision": "inject",
+      "injection": {
+        "messageId": "reflex-fb4b503e-353e-4af4-a2ac-b78e6d3d345c",
+        "seq": 28,
+        "estimatedTokens": 199,
+        "txnId": "txn-ba9f1b10-5d55-46fd-aa33-aaa080e5788e",
+        "needId": "need-07043c68-c6ca-4bc0-b184-f97218ba7c71"
+      },
+      "blockContainsPartialNote": true,
+      "block": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-07043c68-c6ca-4bc0-b184-f97218ba7c71\" kind=\"knowledge\" gap=\"parameter\">\n- [F002｜结论] OpenViking 的 max_concurrent：2（默认值）。\n  知识有效性：当前有效性未记录：条件化参考\n  注：当前上下文仅部分提及该事实；以下为完整事实，请补全缺失部分。\n  来源：viking://user/admin/memories/topics/openviking/stub-context-state-topic.md\n</need>\n</memory-reflex>"
+    },
+    {
+      "name": "condition",
+      "officialContextText": "OpenViking 的 max_concurrent：2。",
+      "reflexFactStatement": "如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。",
+      "sessionId": "session-d046f10f-70d0-4de3-9a60-555ad88e784a",
+      "step": 2,
+      "contextState": {
+        "state": "condition_missing",
+        "increment": 0.5,
+        "reason": "condition_not_visible",
+        "similarity": 0.7272727272727273,
+        "unitSeq": 13,
+        "candidates": 4,
+        "visibleCandidates": true,
+        "missing": [
+          "如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）"
+        ]
+      },
+      "knowledgeGain": 0.5,
+      "decision": "inject",
+      "injection": {
+        "messageId": "reflex-81209435-1ba5-4751-8399-b89e15535696",
+        "seq": 28,
+        "estimatedTokens": 221,
+        "txnId": "txn-0d00d76b-8f7f-4837-84c1-20041cdfaa99",
+        "needId": "need-77a8ad88-b4da-4503-b44b-c6f4084466c5"
+      },
+      "blockContainsConditionNote": true,
+      "block": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-77a8ad88-b4da-4503-b44b-c6f4084466c5\" kind=\"knowledge\" gap=\"parameter\">\n- [F002｜结论] 如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。\n  知识有效性：当前有效性未记录：条件化参考\n  注：当前上下文缺少该事实的条件/前提；使用前请核对条件。\n  条件：原文含条件/前提，见 statement 与证据\n  来源：viking://user/admin/memories/topics/openviking/stub-context-state-topic.md\n</need>\n</memory-reflex>"
+    }
+  ],
+  "regressionsFixedBeforeResult": [
+    "Current user question was counted as visible context knowledge and classified evidence_insufficient (session-3c7d7361-5081-4a33-85b1-c4808609fcf2, unitSeq 14). buildContextKnowledge now filters current user message ids and task questions.",
+    "Parenthetical annotation normalization stripped the closing parenthesis before removing the parenthetical, leaving '2（' and producing a false value_conflict (session-0d9f614b-0dd1-4173-9edc-d8164f81aa15). pairs() now removes the parenthetical first."
+  ],
+  "tests": [
+    "test/unit/format.test.mjs 7/7",
+    "test/unit/awareness.test.mjs 13/13"
+  ],
+  "limitations": [
+    "Stub OpenViking endpoints, not production 1934/1939.",
+    "Mock LLM; no real model decision benefit is measured.",
+    "One prompt and one fact per scenario.",
+    "Official plugin autoCapture=false, so this does not exercise capture of the injected block.",
+    "The block annotation proves presentation; it does not prove the model used the condition or improved a decision."
+  ]
+}

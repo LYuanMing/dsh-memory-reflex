@@ -89,7 +89,10 @@ function pairs(text) {
   for (const re of [CONFIG_KEY, CN_KEY]) {
     for (const m of String(text ?? "").matchAll(re)) {
       const key = m[1].toLowerCase();
-      const value = m[2].replace(/["'\)\]）】]+$/g, "");
+      const value = m[2]
+        .replace(/[（(][^）)]*[）)]\s*$/, "")
+        .replace(/["'\)\]）】]+$/g, "")
+        .replace(/(默认值|默认|可选|建议)$/, "");
       if (key.length < 2 || !value) continue;
       if (!out.has(key)) out.set(key, new Set());
       out.get(key).add(value.toLowerCase());

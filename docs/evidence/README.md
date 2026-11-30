@@ -866,3 +866,14 @@
 - 证据：`docs/evidence/CONTEXT-OUTDATED-REAL-ACTIVE-20261130.json`（2,923 B，SHA256 `4dd9501ed9af069c0c2e1024d5f8248590bc2268d29cf3338774da0f7ad087fb`）；D-112；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.3。
 - 测试：标准 419 tests / 401 pass / 18 skipped（`docs/evidence/tests-full-20261130by.txt`，31,115 B，SHA256 `b3f6205a3fa1e676ca094ad7232d507edac1be8d209d3eadd6fd9ff8f9d6510d`）；full live 419/419（`docs/evidence/tests-full-20261130bz.txt`，31,024 B，SHA256 `f7ac737e00c808fe927da838c3c4b3f0a1c8f5dabed9a3442715990f99b3a60d`）。
 - 限制：双 stub、mock LLM、单 prompt 两方向；版本号是 statement 文本，不是真实 KSC lifecycle/supersedes；不证明版本语义准确率。
+
+
+## 80. 真实 partially_known 与 condition_missing（2026-12-01）
+
+- 隔离 active、mock LLM、官方 0.5.42 与 Reflex 同会话；两个 stub OpenViking 端口分别提供部分上下文/完整事实，以及无条件值/带条件事实。
+- partial `session-54057944-3bd5-429a-83d9-584f1ef9bebf`：官方上下文“OpenViking 的 max_concurrent 需要配置。”，Reflex 事实“OpenViking 的 max_concurrent：2（默认值）。”；`partially_known`（increment 0.35、similarity 0.846），knowledgeGain 0.35；inject seq 28、199 tokens、ledger `txn-ba9f1b10…`；块内含“当前上下文仅部分提及该事实；以下为完整事实，请补全缺失部分。”。
+- condition `session-d046f10f-70d0-4de3-9a60-555ad88e784a`：官方上下文“OpenViking 的 max_concurrent：2。”，Reflex 事实“如果启用 VLM，OpenViking 的 max_concurrent：2（默认值）。”；`condition_missing`（increment 0.5、similarity 0.727），knowledgeGain 0.5；inject seq 28、221 tokens、ledger `txn-0d00d76b…`；块内含“当前上下文缺少该事实的条件/前提；使用前请核对条件。”。
+- 修复的真实 bug：当前用户问题被当作可见上下文知识导致 `evidence_insufficient`；`2（默认值）` 的括号注解清理顺序错误导致假 `value_conflict`。
+- 证据：`docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json`（5,515 B，SHA256 `a6c180c371d3e1d64ad9b4535e107c22a09adf4d34a70e2c0df05b6033b66c8e`）；D-113；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.4。
+- 测试：标准 421 tests / 403 pass / 18 skipped（`docs/evidence/tests-full-20261201aa.txt`，31,274 B，SHA256 `29ba9a7de1cd489655a67956a86e9baf8d80cc556a507a8271431d6e93c6ed3a`）；full live 421/421（`docs/evidence/tests-full-20261201ab.txt`，31,178 B，SHA256 `727d9b99219e97a4f1b567299e339a964d2921190082a285622184def59af3f6`）。
+- 限制：stub 后端、mock LLM、单 prompt；官方 `autoCapture=false`；块内标注存在不等于模型使用标注，也不证明任务收益；生产 Active/Tier2 未启用。
