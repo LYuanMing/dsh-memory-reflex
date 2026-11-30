@@ -1,6 +1,7 @@
 import { bigramContainment, detectNegation, normalizeSpace } from "../util/text.mjs";
 import { evidenceScore } from "../select/conflict.mjs";
 import { assessGrounding, containsEntity, scopeCompatible } from "../select/grounding.mjs";
+import { assessBinding } from "../select/binding.mjs";
 
 const RELATED_GAPS = {
   condition: ["parameter", "condition", "version"],
@@ -56,6 +57,7 @@ export function rankFact({ fact, need, decisionFrame = null, config = null }) {
     return token.length >= 2 && statement.includes(token);
   });
   const scope = scopeCompatible(need, fact) ? 1 : 0;
+  const binding = assessBinding({ need, fact });
   const relatedGap = RELATED_GAPS[need?.gap?.type]?.some((t) => (fact?.answersGap ?? []).includes(t)) ?? false;
   // Rank by the same hard gate the selector uses. Without this, a fact that
   // actually grounds the need can sit below lexical neighbours and be dropped
@@ -76,6 +78,7 @@ export function rankFact({ fact, need, decisionFrame = null, config = null }) {
     0.15 * lexical +
     0.10 * decision +
     0.05 * evidence +
+    0.10 * binding.score +
     0.05 * (version > 0 ? 1 : 0) +
     (condition ? 0.05 : 0) +
     (version < 0 ? -0.20 : 0) +
@@ -85,7 +88,7 @@ export function rankFact({ fact, need, decisionFrame = null, config = null }) {
     components: {
       entity: entityHit ? 1 : 0, attribute: attributeHit ? 1 : 0, gap: gapHit ? 1 : 0, relatedGap: relatedGap ? 1 : 0, grounded: grounded ? 1 : 0,
       lexical: Number(lexical.toFixed(3)), decision: Number(decision.toFixed(3)),
-      evidence, version, condition: condition ? 1 : 0, negated
+      evidence, version, condition: condition ? 1 : 0, negated, binding: binding.score, atomicity: binding.atomicity, qualifier: binding.qualifier
     }
   };
 }

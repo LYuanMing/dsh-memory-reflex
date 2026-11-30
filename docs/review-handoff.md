@@ -41,7 +41,7 @@ node tools/release-check.mjs
 
 ## 4. Coverage 复核
 
-`eval/review/coverage-comparison.json` 目前是 `reviewed`：LYM 于 2026-11-30 提交 39/40 完整答案（27 yes / 12 uncertain / 0 no，0 分歧，1 条 V2-P030 缺 factCorrect），来源是 `eval/compare-coverage.mjs` 的 100 条真实检索对照（2026-11-29 快照：inferred 与 strict 各注入 15 次、0 分歧）。这是覆盖判定的完整性门禁，不是质量证明；GPT 的 external_llm_review 不计入。复核包由 `node eval/build-coverage-review.mjs` 生成：固定 40 条（15 inject + 25 abstain），优先包含 8 条重点弃权 V2-P022/P025/P029/P037/P040/P045/P052/P057，以及专项 P030/P031/P035/P047/P036。
+`eval/review/coverage-comparison.json` 目前是 `pending-review`。LYM 2026-11-30 的 39/40 人类答案仍在 `eval/review/coverage-answers.human.json`（27 yes / 12 uncertain / 0 no，0 分歧，1 条 V2-P030 缺 factCorrect），但 2026-11-30 的绑定/时效修复已重建 raw 与 40 条复核样本，4 条样本的选中事实/决策发生变化（V2-P035、V2-P036、V2-P047、V2-P055）。旧答案不能直接给新 raw 打分；门禁现在还会校验 `rawSha256`。这是覆盖判定的完整性门禁，不是质量证明；GPT 的 external_llm_review 不计入。复核包由 `node eval/build-coverage-review.mjs` 生成：固定 40 条（当前快照 14 inject + 26 abstain），优先包含 8 条重点弃权 V2-P022/P025/P029/P037/P040/P045/P052/P057，以及专项 P030/P031/P035/P047/P036。
 
 每条样本必须按页面展示的证据独立判断：
 
@@ -74,7 +74,21 @@ cd D:/OpenVikingData/dsh-memory-reflex
 node eval/score-coverage-review.mjs eval/review/coverage-answers.human.json
 ```
 
-输出 `eval/review/coverage-comparison.json`（gate 输入）与 `eval/results/coverage-review-score.json`。当前结果：`reviewed`、`samplesReviewed=39`、`decisionAppropriate` yes 27 / uncertain 12 / no 0；D-097。
+输出 `eval/review/coverage-comparison.json`（gate 输入）与 `eval/results/coverage-review-score.json`。当前是 `pending-review`；D-097 的 reviewed 结果对应旧 raw，D-099 已记录 raw 绑定和增量复核，不得直接复用。
+
+### 4.1 变更样本增量复核（当前待办）
+
+本轮只替换 4 条发生变化的答案，其余 36 条保留原 human 答案：
+
+```powershell
+cd D:/OpenVikingData/dsh-memory-reflex
+node eval/build-coverage-delta.mjs --ids V2-P035,V2-P036,V2-P047,V2-P055
+# 浏览器打开 eval/review/coverage-delta-form.html，填完后下载 answers.coverage.delta.json
+node eval/merge-coverage-answers.mjs eval/review/coverage-answers.human.json eval/review/answers.coverage.delta.json eval/review/coverage-answers.merged.json
+node eval/score-coverage-review.mjs eval/review/coverage-answers.merged.json
+```
+
+合并脚本只替换 delta 中出现的样本，其余答案逐字保留；`score-coverage-review` 会拒绝错误/过期的 `rawSha256`。若 4 条中有任何一条被勾为 `invalid_sample`，必须写原因，不能为了凑 30 条把它标无效。
 
 真实桌面 shadow 的分歧样本仍可用 `node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit eval/review/coverage-shadow.json` 聚合；当前窗口内为 0 分歧（tier2 仍未接端点）。
 

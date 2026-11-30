@@ -71,7 +71,7 @@
 {"ok":false,"blocked":["shadow-window","human-review"]}
 ```
 
-文档哈希/测试/G01–G10/19 能力通过；两项外部证据未满足（coverage-quality 已由 LYM 39/40 复核通过，但 12 条 uncertain，见 D-097）。**不得以本 manifest 作为生产发布批准**。
+文档哈希/测试/G01–G10/19 能力通过；三项外部证据未满足（shadow-window、独立 human-review、coverage-quality；D-099 重建 raw 后 4 条变更样本待 delta 复核，旧 LYM 39/40 只对应旧 raw）。**不得以本 manifest 作为生产发布批准**。
 
 ## 6. 证据索引
 
@@ -94,7 +94,7 @@
 - `docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt/.json`（重命名/移动、20×10 大批增量、220 次并发写入；修复孤儿 part 缺陷；D-090）
 - `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
 - `docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（统一只读 stack 检查：正例全 ok、stop 后 exit=1；D-092）
-- `eval/review/coverage-form.html`、`coverage-sample.json`、`coverage-answers.template.json`、`eval/results/coverage-comparison-raw.json`（Coverage 三模式人审包；15/100 注入快照、0 分歧、40 条样本；score `eval/score-coverage-review.mjs`；D-093）
+- `eval/review/coverage-form.html`、`coverage-sample.json`、`coverage-answers.template.json`、`eval/results/coverage-comparison-raw.json`（Coverage 三模式人审包；14/100 注入快照、0 分歧、40 条样本；score `eval/score-coverage-review.mjs`；delta 复核 `eval/build-coverage-delta.mjs` / `eval/merge-coverage-answers.mjs`；D-093/D-099）
 - `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（历史：OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）、`tests-full-20261129bd.txt`（历史：标准 336 tests / 327 pass + 9 skipped）、`tests-full-20261129be.txt`（历史 live）、`tests-full-20261129bf.txt`（标准 340 tests / 331 pass + 9 skipped）、`tests-full-20261129bg.txt`（OpenViking + 隔离 Fact API live：340/340 pass / 0 skipped）
 - memory_ops：217 tests OK（含 `test_registry_publish` 6、`FactApiWatchCurrentTest` 3、`test_registry_sync` 5、`test_memory_stack` 3）；`docs/evidence/tests-memoryops-20261129stack.txt`（SHA256 `7E2E1C7A…`）
 

@@ -22,7 +22,8 @@ const good = {
   testSummary: { tests: 10, pass: 10, fail: 0, skipped: 0 },
   humanReview: { labelSource: "human_review", reviewer: "evan", reviewed: 20, missing: [], malformed: [] },
   shadow: { observationDays: 14, decisions: 12 },
-  coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 40, disagreements: 12, disagreementsReviewed: 12 }
+  coverageRawSha256: "abc",
+  coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 40, disagreements: 12, disagreementsReviewed: 12, rawSha256: "abc" }
 };
 
 test("release passes only when every gate has evidence", () => {
@@ -46,7 +47,7 @@ test("external model review, short shadow window and unverified coverage quality
 test("coverage quality needs reviewed human assessment of mode disagreements", () => {
   const thin = evaluateRelease({
     ...good,
-    coverageComparison: { status: "pending", labelSource: "human_review", reviewer: "evan", samples: 40, disagreements: 12, disagreementsReviewed: 2 }
+    coverageComparison: { status: "pending", labelSource: "human_review", reviewer: "evan", samples: 40, disagreements: 12, disagreementsReviewed: 2, rawSha256: "abc" }
   });
   assert.equal(thin.ok, false);
   assert.ok(thin.checks.find((c) => c.id === "coverage-quality").detail.includes("disagreementsReviewed=2"));
@@ -61,7 +62,7 @@ test("coverage quality needs reviewed human assessment of mode disagreements", (
 test("coverage quality accepts a reviewed comparison that found no disagreements", () => {
   const none = evaluateRelease({
     ...good,
-    coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 100, disagreements: 0, samplesReviewed: 40 }
+    coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 100, disagreements: 0, samplesReviewed: 40, rawSha256: "abc" }
   });
   assert.equal(none.ok, true);
   const detail = none.checks.find((c) => c.id === "coverage-quality").detail;
@@ -70,9 +71,16 @@ test("coverage quality accepts a reviewed comparison that found no disagreements
 
   const underReviewed = evaluateRelease({
     ...good,
-    coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 100, disagreements: 0, samplesReviewed: 12 }
+    coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 100, disagreements: 0, samplesReviewed: 12, rawSha256: "abc" }
   });
   assert.equal(underReviewed.ok, false);
+});
+
+test("coverage quality is bound to the exact raw comparison it reviewed", () => {
+  const stale = evaluateRelease({ ...good, coverageRawSha256: "def" });
+  assert.equal(stale.ok, false);
+  const detail = stale.checks.find((c) => c.id === "coverage-quality").detail;
+  assert.ok(detail.includes("rawSha256=abc"));
 });
 
 test("failed or skipped tests and incomplete capabilities block release", () => {

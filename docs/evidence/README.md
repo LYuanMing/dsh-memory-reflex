@@ -692,7 +692,7 @@
 - 测试：`test/unit/coverage-review.test.mjs` 4/4；全量标准 340 tests / 331 pass / 9 skipped（`tests-full-20261129bf.txt`，SHA256 440fa94b388c937332a9b7bb170c1962fc579f86cce2df9b6f000df4f498ba2b），live 340/340（`tests-full-20261129bg.txt`，SHA256 83ab631e99a3b30247164414be33500f599d4b4d51c236643378939b85332f37）。
 - 边界：40 条是抽样，不是全量；机器标签不是 Task Success；不允许伪造 human_review；coverage-quality 仍 block，生产 Active 仍 blocked。D-093。
 
-## 67. Coverage 复核表修复：完整证据与独立遗漏判断（2026-11-30；同日按用户要求回到 8 条预览）
+## 67. Coverage 复核表修复：完整证据与独立遗漏判断（2026-11-30；D-099 前快照，当前见 §70）
 
 - 用户 m20994 判定旧表不通过：40 条中 inferred/strict 各 15 注入、25 弃权、0 分歧；Tier2 全 unavailable；15 条 inject 的实际选中事实不在展示的 8 条候选正文中。只修复复核表与证据采集，不改 Recall 算法/阈值。
 - `eval/compare-coverage.mjs` 现在保留每个 review 样本**决策时**的完整候选池（第一轮检索结果，不事后重查），并记录 selectedFacts、reason、gate（covered/rejected 摘要）、groups、abstained、rejectedGroups、retrieval、task.context、knownFacts。40 条固定为 8 条重点弃权 + 5 条专项 + 全部 15 条 inject + 按步长补 25 条 abstain。
@@ -739,3 +739,22 @@
   - `eval/results/coverage-review-score.json`：989 B，2a7972d8928b26212c6a302778a95f8552506a90e2fe764d0ff94e9b6f5ea8e4。
   - `docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`：3,482 B，8b13ad4d710fa663fc2578e1b60f718b25b36069ae3a20051e6d269fd6696d61。
 - D-097。
+
+
+## 70. GPT 复核后的绑定/时效修复、覆盖 raw 重建与增量复核（2026-11-30）
+
+- 用户 m21981 认可 GPT 40 题复核的实质发现，m21985 澄清 coverage 答案文件由本人填写（human_review），GPT 文本只是外部复核；D-099 记录修复与限制。
+- 代码：`core/select/binding.mjs`（限定词/原子性/直接绑定/salience）、`bindingValues` 支持中文“相关性阈值最终定为 0.25”、箭头旧值→新值、`timeout/重试`；rank/value/groups 接入 binding。K=0、grounding、依赖、预算仍在前，组不截断，未调 `minRelevance`/`scoreThreshold`。
+- v2 oracle 选择恢复 1.00/1.00（5,111 tokens）。中途 V2-P045 曾因“相关性阈值定为 0.25”未被 `bindingValues` 识别而弃权，修复后恢复；新增中文绑定与 P033 salience 回归测试。
+- 真实覆盖复评（OpenViking 1934，`route=find` Top5，100 任务）：`samples=100`、`inferredInject=14`、`strictInject=14`、`disagreements=0`、`errors=0`。与 6912416 的 raw 相比仅 4 条变化：P035/P047 改选 `F3feeeb9ea8`、P036 改选 `F66425e094a`（900→300）、P055 由注入改弃权（候选池 421→168，F31e 未返回；检索非确定性，不是绑定代码）。
+- 未解决：P030/P031/P048 候选无更短单属性事实，按组原子不截断保留；P029/P042 是 Topic Top5 检索遗漏，不能验收 Hybrid；P059 `knownFactIds` 为空，不能证明已知知识抑制；Tier2 未参与。
+- 复核门禁：raw 重建后旧 39/40 human 答案对应旧样本，不能直接沿用。`eval/build-coverage-delta.mjs --ids V2-P035,V2-P036,V2-P047,V2-P055` 生成 4 条增量复核页；`eval/merge-coverage-answers.mjs` 只替换 delta 中出现的答案；`eval/score-coverage-review.mjs` 与 `tools/release-check.mjs` 增加 `rawSha256` 绑定，旧复核不能给新 raw 过门禁。当前 `coverage-comparison.json` 为 `pending-review`。
+- 产物（SHA256）：
+  - `eval/results/coverage-comparison-raw.json`：17,322,032 B，175c2bfa16798efe1593dbe9885ed0c4cc6a9f1c7c8a62edf5af012e9ef7fb08。
+  - `eval/review/coverage-sample.json`：838,875 B，b7909cb68ba5844e07d234df931872ab97d603814f4e371982ffc5c720af4234。
+  - `eval/review/coverage-form.html`：598,359 B，16656b087283a2c24ce85b40d257a01aef478c0a99403254a056ea7fcd051866。
+  - `eval/review/coverage-answers.template.json`：18,299 B，3ce6bf1d55ab436ed4be2baf0038927b30ff1fb0a776a3748b2e9f3c442da2d5。
+  - `eval/review/coverage-delta-form.html`：4 条变更样本；`eval/review/coverage-delta-sample.json`；`eval/review/coverage-answers.delta.template.json`。
+  - `eval/review/coverage-answers.human.json`：19,308 B，31dbcdc7374ed11dbf90ad77107e5be48cbdf8bca2e8c93bb83ec82f8e27c558（旧 raw 的 39/40 答案，保留作 delta 合并基线）。
+- 测试：`test/unit/binding.test.mjs` 7/7、`test/unit/coverage-delta.test.mjs` 2/2；标准 **353 tests / 344 pass / 9 skipped**（`tests-full-20261130ba.txt`，SHA256 0fa540b244bda3a0e33daafa1534212122dae319d8b7d6ede29b752ee357fcb9）；full live **353/353**（`tests-full-20261130bb.txt`，SHA256 9dcee0e788d4c18fec83caf7d6f331687c54864b8d55e13aa611e868d3822ef9）。
+- D-099。

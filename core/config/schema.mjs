@@ -170,6 +170,9 @@ export const DEFAULT_CONFIG = Object.freeze({
     },
     // Marginal knowledge gain is compared with V only when this is non-zero.
     knowledgeWeight: 0,
+    // Deterministic attribute-binding tie-breaker (atomicity + explicit value
+    // binding + same-clause qualifier). It never bypasses grounding/K=0.
+    bindingWeight: 0.18,
     lambdaToken: 0.0002,
     remainingRequests: 10,
     valueEpsilon: 0,
@@ -366,6 +369,9 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isFinite(cfg.select.knowledgeWeight) || cfg.select.knowledgeWeight < 0 || cfg.select.knowledgeWeight > 1) {
     throw new ConfigError("select.knowledgeWeight must be within [0, 1]", { value: cfg.select.knowledgeWeight });
+  }
+  if (!Number.isFinite(cfg.select.bindingWeight) || cfg.select.bindingWeight < 0 || cfg.select.bindingWeight > 1) {
+    throw new ConfigError("select.bindingWeight must be within [0, 1]", { value: cfg.select.bindingWeight });
   }
   if (!["dense", "bm25", "hybrid"].includes(cfg.retrieval.factIndex.mode)) {
     throw new ConfigError("retrieval.factIndex.mode must be dense|bm25|hybrid", { value: cfg.retrieval.factIndex.mode });

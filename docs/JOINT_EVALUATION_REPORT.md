@@ -93,13 +93,13 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 343 tests：标准 334 pass + 9 skipped；含 OpenViking 与隔离 Fact API live 343/343 pass / 0 skipped / 0 fail | `tests-full-20261130af/ae.txt` |
+| 单元/集成/live | 353 tests：标准 344 pass + 9 skipped；含 OpenViking 与隔离 Fact API live 353/353 pass / 0 skipped / 0 fail | `tests-full-20261130ba/bb.txt` |
 | memory_ops 测试 | 214 tests OK（含 registry_publish 6、watch-current 3、registry_sync 5） | `tests-memoryops-20261129edges.txt` |
 | Tier2 本地模型（隔离） | 未参与生产 | qwen3.5:4b：20 任务 coverage 0.90/gap 0.95；50 任务实评 44 条 coverage 0.6364/gap 0.9773；p95 5.4/8.6s > 1.5s cap；`tier2.enabled=false` 不变；D-096 |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 重启后新窗口 0.18 天（截至 15:28Z，since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
 | human_review ≥20 | **blocked** | 独立 100 条复核为 0 条人工；20 条旧复核为 external_llm_review |
-| coverage-quality | **pass** | 40 条 coverage 复核已由 LYM 提交 39/40 完整答案：27 yes / 12 uncertain / 0 no，0 分歧；门禁按完整性通过，但 12 条 uncertain 说明不是质量证明；GPT 的 external_llm_review 不计入；D-097 |
+| coverage-quality | **block** | D-099 的绑定/时效修复重建 raw 与 40 条样本，P035/P036/P047/P055 变化；旧 LYM 39/40 复核只对应旧 raw（27 yes / 12 uncertain / 0 no，0 分歧），当前 pending-review，需 4 条 delta 复核；门禁校验 rawSha256；GPT 的 external_llm_review 不计入；D-097/D-099 |
 | Task Success | 未采集 | 无真实模型凭据；mock 只验证机制 |
 | 100 条全量人审 | 未完成 | 80 条待填 |
 | 真实多步轨迹 | pilot 5 条 | 2 注入/3 弃权，非生产样本 |
@@ -121,6 +121,6 @@
 ## 7. 结论与下一阶段
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
-2. 不得用“343 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
+2. 不得用“353 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
 3. 发布前必须消除两项 block：14 天 Shadow、独立 100 条 human_review；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。

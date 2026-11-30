@@ -1432,3 +1432,33 @@
 3. 如果 LYM 确认该文件主要是依据 GPT 建议填写、而非本人逐条判断，应把 `labelSource` 改回 `external_llm_review` 并重跑计分，`coverage-quality` 回到 pending-review。
 
 **证据**：`eval/review/coverage-answers.human.json`（19,308 B，SHA256 `31dbcdc7…e27c558`）、`eval/review/coverage-comparison.json`（SHA256 `058fee7c…37260a`）、`eval/results/coverage-review-score.json`（SHA256 `2a7972d8…5ea8e4`）、`docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`。
+
+## D-099：实体属性绑定、时效优先与覆盖复核增量（2026-11-30）
+
+**背景（用户 m21981/m21985）**：用户认可 GPT 40 题复核的实质发现，要求按它修复；同时澄清 coverage 答案文件是本人填写（human_review），GPT 文本只是外部复核，不得把答案文件改标为 external_llm_review。约束不变：不改总体架构、不改 OpenViking 生产 Schema/Embedding/索引、不改官方 0.5.42 插件、不调 minRelevance/scoreThreshold、生产 Active 继续 blocked。
+
+**实现（选择层，不截断语义）**：
+- 新增 `core/select/binding.mjs`：`questionQualifiers(need)` 提取问题中的 ASCII 限定词（如 Ollama、embedding）；`assessBinding({need,fact})` 计算 atomicity（单属性得分高）、direct（同子句有显式绑定值）、salience（focus 越靠前越高）、qualifier（限定词与 focus 同句）；`score=0.4*atomicity+0.3*direct+0.3*salience+0.1*qualifier`。
+- `core/select/grounding.mjs`：新增 `bindingValues(statement,entity)`，支持 `max_concurrent：2`、`timeout=900`、`timeout/重试：300 / 2`、timeout 900 → 300、以及中文 `相关性阈值最终定为 0.25`；`parameterSupport` 改为要求同子句命名属性 + 绑定值。
+- `core/retrieval/rank.mjs` 增 `binding=0.10*binding.score`；`core/select/value.mjs` 的组价值加入 `select.bindingWeight=0.18`；`core/select/groups.mjs` 的 covered 排序改为 binding 降序 → confidence 降序 → statement 长度升序。
+- 这解决的是“选哪条事实”，不是放宽必要性门：K=0、grounding、依赖、预算仍在前；组仍原子、不截断。
+
+**真实覆盖复评**（真实 OpenViking 1934，`route=find` Top5，100 任务）：
+- 与 HEAD 6912416 的 raw 逐条比较，只有 4 条变化：V2-P035 `Fcf1685def1→F3feeeb9ea8`、V2-P036 `Fa25c513d9e(900)→F66425e094a(300)`、V2-P047 `Fcf1685def1→F3feeeb9ea8`、V2-P055 `inject F31e3cf0ad0→abstain`。
+- V2-P055 的原因是本次真实检索候选池从 421 变 168，F31e 未进入候选；这是检索非确定性/遗漏，不是绑定代码导致，也没有用调阈值掩盖。
+- V2-P033 曾被 qualifier 提升到无关重启日志，加入 salience 后恢复选中直接配置事实 `F3e8b92eae4`，已有回归测试。
+- 最终 `samples=100`、`inferredInject=14`、`strictInject=14`、`disagreements=0`、`errors=0`。这只说明两种覆盖模式在该集合仍同判，不是质量证明。
+
+**未解决（按 GPT 复核逐项保留）**：
+- P030/P031/P048：候选池没有更短的单属性事实；按“组原子、不截断语义”原则保留整条，记录为源粒度粗，不伪装成已修复。
+- P029/P042：`route=find` Top5 的 Topic 检索遗漏；Fact API/混合检索未启用，本次不能验收 Hybrid。
+- P059：`context.knownFactIds` 为空，不能证明已知知识被抑制。
+- Tier2 仍未参与选择与 coverage 对照；生产 `tier2.enabled=false`。
+
+**复核门禁**：`eval/compare-coverage.mjs` 重建 raw 后，旧 human 答案对应的样本事实已改变，不能直接沿用。新增：
+- `eval/build-coverage-delta.mjs --ids V2-P035,V2-P036,V2-P047,V2-P055` 生成 `eval/review/coverage-delta-form.html`（4 条变更样本，不减少 40 条主样本）；
+- `eval/merge-coverage-answers.mjs` 把 delta 答案合并回旧 human 答案，只替换明确变更的 4 条；
+- `eval/score-coverage-review.mjs` 与 `tools/release-check.mjs` 新增 `rawSha256` 绑定：复核必须对应**当前** raw，不能拿旧复核给新 raw 过门禁。
+- 现状：`eval/review/coverage-comparison.json` 为 pending-review，`coverage-quality` 仍 block；生产 Active 仍被 shadow-window（<14 天）、独立 human-review（0 条）与 coverage-quality 阻塞。未伪造 human_review，也未把 4 条变更样本标成 invalid 来凑 30 条。
+
+**测试与证据**：标准 **353 tests / 344 pass / 9 skipped**（`docs/evidence/tests-full-20261130ba.txt`，SHA256 `0fa540b2…57fcb9`）；full live **353/353**（`docs/evidence/tests-full-20261130bb.txt`，SHA256 `9dcee0e7…822ef9`）。v2 oracle 选择恢复 1.00/1.00（binding 修复曾造成 V2-P045 一次选择遗漏，根因是 `相关性阈值定为 0.25` 未被 `bindingValues` 识别；已修复并重跑）。产物：`eval/results/coverage-comparison-raw.json`（SHA256 `175c2bfa…fb08`）、`eval/review/coverage-sample.json`（`b7909cb6…4234`）、`eval/review/coverage-form.html`（`16656b08…1866`）、`eval/review/coverage-delta-form.html`；`test/unit/binding.test.mjs` 7/7、`test/unit/coverage-delta.test.mjs` 2/2。

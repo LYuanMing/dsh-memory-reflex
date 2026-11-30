@@ -44,7 +44,9 @@
     "eval:memory-gain": "node eval/memory-gain-scenarios.mjs",
     "test:live:fact-api": "node --test test/integration/fact-api-live.test.mjs",
     "eval:coverage": "node eval/build-coverage-review.mjs",
-    "eval:coverage:score": "node eval/score-coverage-review.mjs"
+    "eval:coverage:score": "node eval/score-coverage-review.mjs",
+    "eval:coverage:delta": "node eval/build-coverage-delta.mjs",
+    "eval:coverage:merge": "node eval/merge-coverage-answers.mjs"
   },
   "repository": {
     "type": "git",

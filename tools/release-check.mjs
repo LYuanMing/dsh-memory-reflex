@@ -47,7 +47,8 @@ export function evaluateRelease({
   testSummary = null,
   humanReview = null,
   shadow = null,
-  coverageComparison = null
+  coverageComparison = null,
+  coverageRawSha256 = null
 } = {}) {
   const checks = [];
   const add = (id, ok, detail) => checks.push({ id, ok: Boolean(ok), detail });
@@ -98,10 +99,11 @@ export function evaluateRelease({
   const covCoverage = covDisagreements > 0
     ? covDisagreementsReviewed >= 10
     : covSamplesReviewed >= 30;
+  const covRawOk = Boolean(cov?.rawSha256) && Boolean(coverageRawSha256) && cov.rawSha256 === coverageRawSha256;
   const covOk = Boolean(cov) && cov.status === "reviewed" && cov.labelSource === "human_review" &&
-    !NON_HUMAN_REVIEWER.test(covReviewer) && covSamples >= 30 && covCoverage;
+    !NON_HUMAN_REVIEWER.test(covReviewer) && covSamples >= 30 && covCoverage && covRawOk;
   add("coverage-quality", covOk, cov
-    ? "status=" + String(cov.status) + " labelSource=" + String(cov.labelSource ?? "unknown") + " samples=" + covSamples + " disagreements=" + covDisagreements + " disagreementsReviewed=" + covDisagreementsReviewed + " samplesReviewed=" + covSamplesReviewed + " (requires a human-reviewed coverage comparison)"
+    ? "status=" + String(cov.status) + " labelSource=" + String(cov.labelSource ?? "unknown") + " samples=" + covSamples + " disagreements=" + covDisagreements + " disagreementsReviewed=" + covDisagreementsReviewed + " samplesReviewed=" + covSamplesReviewed + " rawSha256=" + String(cov?.rawSha256 ?? "missing") + " (requires a human-reviewed coverage comparison that matches the current raw)"
     : "missing eval/review/coverage-comparison.json");
 
   return { ok: checks.every((c) => c.ok), checks, generatedAt: new Date().toISOString() };
@@ -135,7 +137,9 @@ export function main() {
   const coverageComparison = readCoverageComparison(root);
   let shadow = null;
   try { shadow = JSON.parse(readFileSync(resolve(root, "eval/review/shadow-window.json"), "utf8")); } catch { shadow = manifest.acceptance?.evidence?.shadow ?? null; }
-  const result = evaluateRelease({ manifest, documentHashes, testSummary, humanReview, shadow, coverageComparison });
+  let coverageRawSha256 = null;
+  try { coverageRawSha256 = sha256File(resolve(root, "eval/results/coverage-comparison-raw.json")); } catch { /* missing raw blocks coverage quality */ }
+  const result = evaluateRelease({ manifest, documentHashes, testSummary, humanReview, shadow, coverageComparison, coverageRawSha256 });
   writeFileSync(resolve(root, "docs/evidence/release-check.json"), JSON.stringify(result, null, 2) + "\n");
   writeFileSync(resolve(root, "docs/evidence/release-check.md"), renderReleaseMarkdown(result));
   console.log(JSON.stringify({ ok: result.ok, blocked: result.checks.filter((c) => !c.ok).map((c) => c.id) }));

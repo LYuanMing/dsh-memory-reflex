@@ -1,7 +1,7 @@
 # Implementation Report
 
 > 基线：`dsh-memory-reflex-dev-doc-v3.1.md`（SHA256 `c49dbee7…ca2e`）。状态以代码、测试与真机日志为准。
-> 本报告记录 2026-11-29 检查点：核心链路可运行；19 项能力机制全部实现；m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重与 Tier2 隔离评估已落地；20 条复核为 external_llm_review（非人审，D-027），100 条复核包与 59 行真实工作负载标注模板待人工填写；发布检查仍 block shadow-window 与 human-review；coverage-quality 已由 LYM 39/40 复核通过，但 12 条 uncertain（D-097）。
+> 本报告记录 2026-11-30 检查点：核心链路可运行；19 项能力机制全部实现；m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重与 Tier2 隔离评估已落地；GPT 复核驱动的实体属性绑定/时效优先修复已落地（D-099）；20 条复核为 external_llm_review（非人审，D-027），100 条复核包与 59 行真实工作负载标注模板待人工填写；发布检查仍 block shadow-window、human-review 与 coverage-quality（raw 重建后 4 条变更样本待增量复核）。
 
 ## 模块状态
 
@@ -13,7 +13,7 @@
 | 检索适配器 A/B/C/D | **已实现（C 需显式授权）** | `core/retrieval/client.mjs`、`router.mjs` | live 4/4；项目限定 find+read；`retrieval.route='global'` + `allowGlobalOverfetch=true` 才走 C，且与 `isolation.strict` 冲突时 ConfigError；默认 D 弃权 |
 | 事实解析/抽取/验证 | **已实现** | `core/facts/{identity,parser,verify,extract}.mjs` | parser 4、verify 6、extract 2；真实 104 事实解析 |
 | 关联图 | **已实现（受控扩展）** | `core/graph/index.mjs`、`core/runtime/app.mjs` `expandGraphCandidates` | 解析依赖/版本/例外/矛盾、跨文档 nativeIndex；每需求 1 跳、最多 4 条新事实、只走允许边型；app 集成用例 |
-| 选择流水线（必要性硬门） | **已实现（默认 inferred；strict/Tier2 可选）** | `core/select/{necessity,grounding,dependency,applicability,conflict,value,pack,pipeline,semantic}.mjs`、`core/runtime/app.mjs#assessSemantics` | necessity 8、grounding 21、dependency 4、app 集成；K=0 → Abstain；entity+scope+同子句属性/缺口硬门，否定句与显式命名属性不能绕过，Tier2 不能绕过 entity/scope；strict 用同子句答案形状；诊断见 D-019/D-021/D-022/D-025 |
+| 选择流水线（必要性硬门） | **已实现（默认 inferred；strict/Tier2 可选）** | `core/select/{necessity,grounding,binding,dependency,applicability,conflict,value,pack,pipeline,semantic}.mjs`、`core/runtime/app.mjs#assessSemantics` | necessity 8、grounding 21、binding 7、dependency 4、app 集成；K=0 → Abstain；entity+scope+同子句属性/缺口硬门，否定句与显式命名属性不能绕过，Tier2 不能绕过 entity/scope；binding 负责实体限定词、原子性、直接绑定与 salience，不改阈值；strict 用同子句答案形状；D-019/D-021/D-022/D-025/D-099 |
 | DecisionFrame | **已实现（参与算法）** | `core/need/decision-frame.mjs`、`core/need/detector.mjs`、`core/select/value.mjs`、`core/select/pipeline.mjs` | 目标/观察/pendingDecision/已知/缺失/实体/状态；参与 Need 的 decisionId、查询、排序 decision 分量、knownKnowledge、价值 15%；无 frame 时退化为旧行为；`decision-frame.test.mjs` 3、`value.test.mjs` 2、app 集成用例 |
 | 事实级排序 | **已实现（规则分，含消融开关）** | `core/retrieval/rank.mjs`、`core/runtime/app.mjs` | 实体/属性/gap/词面/决策/证据/版本/条件 + related-gap + grounded；每 topic 先排序再取 60，全局排序后截 64；依赖闭包越种子补全；`retrieval.factRanking=false` 复现到达顺序；`rank.test.mjs` 6；D-055/D-059 |
 | 机制消融回放 | **已实现（24 会话）** | `eval/replay-workload.mjs`、`eval/compare-replay-arms.mjs` | 固定 24 个 v9 session；A/B/C/D/F 与 F−Frame/F−Rank/F−Provisional 同条件；排序是唯一把 F064 带回 top64 的机制，frame 把 R13 5→1，Provisional 0 命中，Tier2 未运行；D-059 |
@@ -34,7 +34,7 @@
 | Shadow | **已实现（含冻结轨迹回放）** | app shadow 分支、`shadowInjections`、`core/runtime/replay.mjs`、`tools/shadow-window.mjs` | app 集成 + 真机 shadow：只写决策，无真实账本/注入；同一冻结轨迹分别回放 shadow 与 active，比较每步 `pre_step_decision`，3/3 一致；观察窗统计 4 次决策 / 0.18 天；`test/contract/replay.test.mjs` 2、`test/unit/shadow-window.test.mjs` 2 |
 | 可观测与审计 | **已实现（基础）** | `core/log/jsonl.mjs`、`core/observability/metrics.mjs`、`core/observability/shadow.mjs`、`core/runtime/app.mjs` | decisions/failures/injection-ledger/feedback；OTR/abstain/feedback 聚合 CLI；G06 真机读取 `assistant/message.data.usage` 并累计，估算与 provider 差值入审计 |
 | Shadow 质量指标 | **已实现（真机首次）** | `core/observability/shadow.mjs`、`tools/shadow-metrics.mjs`、日志补 `need_admitted.stimulus/tool`、`tool_result_observed`、`async_recall_ready` | 按刺激源分组、注入 OTR 与 candidate OTR、延迟 p50/p95、租金估计、阶段分布；真机工具触发会话 candidate OTR 1/1、answered 1/1；`test/unit/shadow-metrics.test.mjs` 3；D-029 |
-| 覆盖三模式对照 | **已实现（待人工复核）** | `eval/compare-coverage.mjs` | 100 条真实 top5 候选池：2026-11-29 快照 inferred/strict 各 15 注入、0 分歧、0 检索错误；tier2 unavailable；输出 `eval/results/coverage-comparison-raw.json` 与门禁输入 `eval/review/coverage-comparison.json`；40 条人审包 `eval/review/coverage-form.html` 已按 m20994/D-094 重做（8 条候选预览/选中正文/原因/独立遗漏维度），计分 `eval/score-coverage-review.mjs` 只认 human_review；仍 `pending-review`；D-031/D-094 |
+| 覆盖三模式对照 | **已实现（待增量人工复核）** | `eval/compare-coverage.mjs`、`eval/build-coverage-delta.mjs`、`eval/merge-coverage-answers.mjs` | 100 条真实 top5 候选池：2026-11-30 快照 inferred/strict 各 14 注入、0 分歧、0 检索错误；tier2 unavailable；40 条人审包已按 m20994/D-094 重做；绑定/时效修复后 4 条样本变更（P035/P036/P047/P055），旧 human 答案对应旧 raw，门禁回到 `pending-review`，并校验 `rawSha256`；delta 复核后再合并计分；D-031/D-094/D-099 |
 | 官方插件共存 | **已实现（真机共跑，stub 服务端）** | `probe/coexist.patch.yml`、`probe/ov-stub.mjs`、`test/contract/official-compat.test.mjs` | 官方 0.5.42 与 Reflex 同一 headless 会话同时运行：官方 `/api/v1/sessions` + 5 次 capture + commit，Reflex 注入 seq=28；官方 capture 未包含任一方合成消息（`seq 13`、`seq 28`）。stub 隔离生产记忆；`docs/evidence/G03-coexistence.txt`；D-033 |
 | Shadow 检测器与窗口修复 | **已实现（真机驱动）** | `core/util/text.mjs`、`core/runtime/app.mjs`、`tools/shadow-window.mjs` | 失败判定锚定行首（D-038）；窗口统计 shadow-mode pre-step（D-039）；真机 227 次决策显示为 0.02 天而不是 0 |
 | Shadow 内覆盖对照 | **已实现（真机 0 分歧）** | `core/select/compare-coverage.mjs`、`tools/coverage-shadow.mjs`、`core/runtime/app.mjs` | 仅 shadow；同一候选池跑 inferred/strict，tier2 未接端点记 unavailable；日志 `coverage_comparison`（disagree/decision/facts/tokens），不注入不写账本；真机 3 次比较、0 分歧；D-037 |
@@ -44,7 +44,7 @@
 | 多项目 Scope | **已实现（可选，默认 single）** | `core/security/scope-policy.mjs`、`core/retrieval/router.mjs`、`core/runtime/app.mjs`、`core/select/grounding.mjs` | 白名单 + 任务依据词 + 每 need cap；逐 scope 检索与 `effective_scopes` 审计；未知项目不扩全库；6 单测 + 1 集成 + 真机 2 scope 探针（176/62 facts，越界 0） |
 | Fact API 双路召回 | **已实现（隔离环境验证，生产关闭）** | `core/retrieval/fact-api.mjs`、`core/runtime/app.mjs`、`core/runtime/recall.mjs` | 只读 Fact API 可选增强；scope/freshness/identity 复核后与 Topic 候选一起 `mergeRanked`；失败只降级；401/403 不绕过；真机 Shadow 补回 `F54971e3e0d`；D-069 |
 | 服务生命周期 | **已核验（部分持久化）** | `D:/OpenVikingData/service_manager/ov-services.ps1` | 3 服务健康/依赖顺序/端口身份/事件；stop 路径新增 PID 复用防护；任务未安装、supervisor 未运行；见 `SERVICE_LIFECYCLE_REPORT.md` |
-| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 2 项 block（shadow-window / human-review），不代替人工裁决 |
+| 发布检查 | **已实现（BLOCKED）** | `tools/release-check.mjs`、`test/unit/release.test.mjs` | 校验文档哈希、测试计数、G01–G10、19 能力、Shadow ≥14 天、human_review 标签、覆盖判定质量（coverage-quality）；当前 3 项 block（shadow-window / human-review / coverage-quality），不代替人工裁决 |
 | 联合栈状态检查 | **已实现（只读，真机通过）** | `tools/stack-status.mjs` | 校验 publisher 的 CURRENT/PUBLICATION 与逐文件 SHA256、Fact API pointer/counts/validated/read_only、proxy health/upstream、OpenViking health、worker state/backlog/staleness；generation mismatch 默认 warning，`--require-generation-match` 才失败；`test/unit/stack-status.test.mjs` 6/6；真机 publisher 10,144/367、proxy 仍 9,409/332 的“未切换”warning；D-084 |
 
 ## 核心链路
@@ -66,7 +66,7 @@ agent/disposed       取消任务、释放预留
 
 ```bash
 cd D:/OpenVikingData/dsh-memory-reflex
-$env:OPENVIKING_LIVE="1"; node --test test/     # 343 tests, 343 pass, 0 skipped (live included)
+$env:OPENVIKING_LIVE="1"; node --test test/     # 353 tests, 353 pass, 0 skipped (live included)
 node eval/replay-workload.mjs                  # current-memory counterfactual, v9
 node eval/annotation/build-annotation-set.mjs  # 59 行未标注模板
 node test/contract/replay.mjs test/fixtures/turns/basic.json
@@ -88,7 +88,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 3. **A–F 的 B/C 是字面近似**：不是官方 0.5.42 插件整套 native baseline；D 臂无真实预算隔离；所有臂都不执行宿主任务，不是 Task Success。
 3a. **真实检索候选池上的 A–F 仍是离线选择对照**：B/C 是字面 top1/top3，不是官方 0.5.42 插件真机；E/F/G/H 不执行宿主任务；100 条标签仍为机器/assistant 标签，不是人审或 Task Success。结果只用于臂间相对比较，不能据此放行 Active。
 3b. **v2 的 1.00 是 oracle 候选池分数**：真实 `find` 在 5-topic 下只把 41 个正例中的 17 个期望事实带回候选池（retrieval recall 0.4146，端到端 expected-fact 0.70）；grounding 修复后四个档位 precision 均为 1.00，top14 的 expected-fact 0.88 但候选 824、tokens 4,453，传输成本高，不能直接作为默认。
-4. **Shadow 仍不满足发布门槛**：有隔离 shadow 会话与冻结轨迹回放，但无 ≥2 周观察、无工具触发回忆的统计；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window 与独立 100 条 human-review 判为 block；coverage-quality 已通过（D-097）。
+4. **Shadow 仍不满足发布门槛**：有隔离 shadow 会话与冻结轨迹回放，但无 ≥2 周观察、无工具触发回忆的统计；受控 Active 仅限隔离 scope + mock LLM。`tools/release-check.mjs` 把 shadow-window、独立 100 条 human-review 与 coverage-quality（4 条变更样本待 delta 复核）判为 block；旧 LYM 39/40 复核属于旧 raw（D-097/D-099）。
 5. **U2 已闭合为负结果，U6/U8 仍 partial**：pre-step 只接受 UserMessage[]，developer 通道不可用；会话多 frame zstd 可解但完整重放未做；崩溃时点事务重放未做。
 6. **覆盖标签的语义质量仍不足**：外部模型复核仅 1/10 注入事实明确必要、7/10 不必要、2/10 不确定；grounding 修复后该子集 20/20 与机器期望一致，但 40 条 curated 是 assistant 构造，v2 的 1.00 不能当语义金标准；active 放行前必须补 human_review 覆盖标签或 Tier2 质量证据。
 7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
@@ -97,7 +97,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 10. **回放不是时间正确的历史验证**：它用当前记忆库回答历史问题，只能标为 current-memory counterfactual；topic mtime 晚于会话结束不能证明每条事实都产生于会话之后。
 11. **Recall 核心复核不是质量金标准**：F064 可重建但必要性未标注；5 个 R13 是错误 Need；五层召回 topic 0.439、Selection 0.293，主损失在 topic 召回，排序只把到达 top64 的 4 次注入提升到 20 次，不证明语义质量（§2.12/D-058）。
 12. **机制消融只证明机制存在，不证明收益**：24 会话中排序把 F064 带回 top64，但只有 1 次注入、52 tokens；frame 只改变 Need 构成；Provisional 0 命中；Tier2 未运行。不得用这张表声称 Recall 改善或 Task Success（§2.13/D-059）。
-13. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）与 human-review（无 human_review 标签）两项；coverage-quality 已由 LYM 39/40 复核通过（27 yes / 12 uncertain / 0 no），但 12 条 uncertain 不是质量证明（D-097）；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
+13. **发布检查当前 BLOCKED**：`docs/evidence/release-check.md` 记录 shadow-window（0.18/14 天）、human-review（无 human_review 标签）与 coverage-quality（raw 重建后 4 条变更样本待 delta 复核）三项；旧 LYM 39/40 复核（27 yes / 12 uncertain / 0 no）属于旧 raw，不是当前 raw 的质量证明（D-097/D-099）；文档、测试、G01–G10 与 19 能力均已通过；其中任一项不消，生产 active 不得启用。
 
 ## 构建与运行
 

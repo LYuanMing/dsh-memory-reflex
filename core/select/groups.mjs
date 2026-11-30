@@ -2,6 +2,7 @@ import { closeDependencies } from "./dependency.mjs";
 import { checkApplicability } from "./applicability.mjs";
 import { resolveConflict } from "./conflict.mjs";
 import { scoreGroup } from "./value.mjs";
+import { assessBinding } from "./binding.mjs";
 
 function combinations(items, k) {
   const out = [];
@@ -33,7 +34,11 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
   const maxSeeds = enabled ? (gen.maxSeeds ?? 4) : (config.select.seedCap ?? 1);
   const maxSeedFacts = enabled ? (gen.maxSeedFacts ?? 2) : 1;
   const maxGroups = enabled ? (gen.maxGroups ?? 8) : 1;
-  const ranked = [...covered].sort((a, b) => (b.confidence - a.confidence) || (a.fact.statement.length - b.fact.statement.length));
+  const ranked = [...covered].sort((a, b) => {
+    const ba = assessBinding({ need, fact: a.fact }).score;
+    const bb = assessBinding({ need, fact: b.fact }).score;
+    return (bb - ba) || (b.confidence - a.confidence) || (a.fact.statement.length - b.fact.statement.length);
+  });
   const pool = ranked.slice(0, maxSeeds);
   const seedSets = [];
   for (const c of pool) seedSets.push([c.fact]);
@@ -87,8 +92,11 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       decisionUtility = sameDecision ? 1 : slot ? 0.8 : 0.4;
       if (frame.status === "blocked" && need.source?.type === "tool-result") decisionUtility = 1;
     }
+    const binding = freshFacts.length
+      ? freshFacts.reduce((n, f) => n + assessBinding({ need, fact: f }).score, 0) / freshFacts.length
+      : 0;
     const score = scoreGroup({
-      need, facts: freshFacts, gapCoverage, risk,
+      need, facts: freshFacts, gapCoverage, risk, binding,
       uniqueness: 1, config, extraTokens: merged.contradictions.length * 16,
       decisionUtility, knowledgeGain
     });

@@ -1,0 +1,2328 @@
+{
+  "schemaVersion": 2,
+  "kind": "coverage-review-delta-sample",
+  "generatedAt": "2026-11-30T04:23:36.450Z",
+  "source": "eval/results/coverage-comparison-raw.json",
+  "total": 100,
+  "samples": 4,
+  "ids": [
+    "V2-P035",
+    "V2-P036",
+    "V2-P047",
+    "V2-P055"
+  ],
+  "rows": [
+    {
+      "id": "V2-P035",
+      "question": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "entities": [
+        "max_concurrent"
+      ],
+      "context": {
+        "taskSummary": "调整 Ollama 并发",
+        "nextDecision": "确定 max_concurrent 后重跑 embedding",
+        "recentTools": [],
+        "lastError": null,
+        "knownFactIds": []
+      },
+      "knownFacts": [],
+      "retrieval": {
+        "query": "Ollama 最多同时处理多少个请求（max_concurrent）？ max_concurrent 参数 配置 值",
+        "route": "find",
+        "scope": "viking://user/admin/memories/topics/openviking/",
+        "maxTopics": 5,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+          "viking://user/admin/memories/topics/openviking/operations-handbook.md",
+          "viking://user/admin/memories/topics/openviking/memory-stack-lifecycle-and-unified-status.md"
+        ],
+        "error": null
+      },
+      "checks": [
+        {
+          "code": "entity_attribute_separation",
+          "prompt": "P035 Ollama max_concurrent 与 P047 embedding max_concurrent 是同名字段、不同实体；检查实体/属性是否错配。"
+        }
+      ],
+      "candidatePreview": [
+        {
+          "id": "F3feeeb9ea8",
+          "nativeId": "F061",
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "conclusion",
+          "revision": "f8cf43b98bad25292d02e45baf86013fe7e57e80",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "negation": true,
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fa68592f3a2",
+          "nativeId": "F001",
+          "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "2fa6eaa3a57a311844df2e6dcde16e3789634291",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F78f0913cfb",
+          "nativeId": "F163",
+          "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "conditions": [
+            "原文含条件/前提，见 statement 与证据"
+          ],
+          "revision": "57b4255de38f1ef238d8499eef7824478b065ce9",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F4ec0f76d2b",
+          "nativeId": "F164",
+          "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "4645143413a3a045132801444f4acdcd7d0c4254",
+          "answersGap": [
+            "failure_cause"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F5494938b6d",
+          "nativeId": "F165",
+          "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "661da917cbf0b732b0581f12e00a5b86fc85450b",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fd29db5b9c1",
+          "nativeId": "F166",
+          "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "fd9136e32143f5386500f6719fa8797ed03b2657",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fd8bb25c43c",
+          "nativeId": "F002",
+          "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "1ccf2fcc9ea9d3044364f295585becbeeaa5575f",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F45822e3180",
+          "nativeId": "F003",
+          "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "13252d4db3f3dbaa0534361a978f399d679c3025",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        }
+      ],
+      "candidatePoolCount": 382,
+      "selectedFacts": [
+        {
+          "id": "F3feeeb9ea8",
+          "nativeId": "F061",
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+          "evidenceLevel": "conclusion",
+          "evidenceLevels": [
+            "conclusion",
+            "unverified"
+          ],
+          "evidenceStatus": "conclusion",
+          "assertionType": "assertion",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "f8cf43b98bad25292d02e45baf86013fe7e57e80",
+          "docRevision": "8ccba172a0260e564160fc05fffa5b3e2e0b3be0",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "entities": [
+            "embedding",
+            "bge-m3-8k",
+            "max_concurrent",
+            "仍为本地",
+            "不变"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        }
+      ],
+      "modes": {
+        "inferred": {
+          "decision": "inject",
+          "selected": [
+            "F3feeeb9ea8"
+          ],
+          "tokens": 44,
+          "reason": {
+            "code": "selected_group",
+            "detail": "necessity gate + group selection + budget packing"
+          },
+          "gate": {
+            "ok": true,
+            "maxConfidence": 0.9,
+            "covered": [
+              {
+                "id": "Fa25c513d9e",
+                "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "Fcf1685def1",
+                "statement": "max_concurrent：2（用户指定）；max_tokens：16384；timeout/重试：300 / 2。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "Ff985a79734",
+                "statement": "semantic 四上限恢复上游默认 30000/60000/50/4000；embedding 仍本地 `bge-m3-8k`（max_concurrent=2）。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "Ffda9e48209",
+                "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort=none、x-opencode-session=openviking-semantic 全部命中；服务重启旧进程 PID 15884 停掉、新进程 9872（20:48:30），`/ready` 200 五项 ok；端到端 VLM 在 `topics/_keycheck-20261128/` 写探针页触发目录聚合，模型生成真实目录摘要（非回退正文），耗时 12.8 s，`failed_records=0`、`Semantic.error_count=0`；探针目录已删除（`estimated_deleted_count=3`），topics 下恢复 8 个业务目录，tasks running/pending 均为 0。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "F3feeeb9ea8",
+                "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+                "confidence": 0.8,
+                "method": "grounded:parameter"
+              },
+              {
+                "id": "Faf71fab7a3",
+                "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.9,
+                "method": "declared"
+              }
+            ],
+            "coveredCount": 6,
+            "rejectedCount": 376,
+            "rejectionReasons": {
+              "low_relevance": 316,
+              "entity_mismatch": 51,
+              "non_assertion_fact": 9
+            },
+            "rejectedSample": [
+              {
+                "id": "Fa68592f3a2",
+                "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F78f0913cfb",
+                "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+                "reason": "entity_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "entity_mismatch",
+                  "entity": "max_concurrent"
+                }
+              },
+              {
+                "id": "F4ec0f76d2b",
+                "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F5494938b6d",
+                "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd29db5b9c1",
+                "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd8bb25c43c",
+                "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F45822e3180",
+                "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F1b0f13924b",
+                "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F651ea49b65",
+                "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fc0ce9847e5",
+                "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              }
+            ]
+          },
+          "groups": [
+            {
+              "factIds": [
+                "F3feeeb9ea8"
+              ],
+              "score": {
+                "v": 1.0594,
+                "b": 1.0814,
+                "rent": 0.022000000000000002,
+                "risk": 0,
+                "tokens": 44,
+                "knowledgeGain": 1,
+                "components": {
+                  "evidence": 0.7,
+                  "gapCoverage": 0.9,
+                  "uniqueness": 1,
+                  "blocking": 1,
+                  "decisionUtility": null,
+                  "decisionFactor": 1,
+                  "knowledgeGain": 1,
+                  "binding": 0.98
+                },
+                "rank": 1.0594
+              }
+            }
+          ],
+          "abstained": [],
+          "rejectedGroups": []
+        },
+        "strict": {
+          "decision": "inject",
+          "selected": [
+            "F3feeeb9ea8"
+          ],
+          "tokens": 44,
+          "reason": {
+            "code": "selected_group",
+            "detail": "necessity gate + group selection + budget packing"
+          },
+          "gate": {
+            "ok": true,
+            "maxConfidence": 0.85,
+            "covered": [
+              {
+                "id": "Fa25c513d9e",
+                "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "Fcf1685def1",
+                "statement": "max_concurrent：2（用户指定）；max_tokens：16384；timeout/重试：300 / 2。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "Ff985a79734",
+                "statement": "semantic 四上限恢复上游默认 30000/60000/50/4000；embedding 仍本地 `bge-m3-8k`（max_concurrent=2）。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "Ffda9e48209",
+                "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort=none、x-opencode-session=openviking-semantic 全部命中；服务重启旧进程 PID 15884 停掉、新进程 9872（20:48:30），`/ready` 200 五项 ok；端到端 VLM 在 `topics/_keycheck-20261128/` 写探针页触发目录聚合，模型生成真实目录摘要（非回退正文），耗时 12.8 s，`failed_records=0`、`Semantic.error_count=0`；探针目录已删除（`estimated_deleted_count=3`），topics 下恢复 8 个业务目录，tasks running/pending 均为 0。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "F3feeeb9ea8",
+                "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+                "confidence": 0.8,
+                "method": "grounded:parameter"
+              },
+              {
+                "id": "Faf71fab7a3",
+                "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              }
+            ],
+            "coveredCount": 6,
+            "rejectedCount": 376,
+            "rejectionReasons": {
+              "low_relevance": 316,
+              "entity_mismatch": 51,
+              "non_assertion_fact": 9
+            },
+            "rejectedSample": [
+              {
+                "id": "Fa68592f3a2",
+                "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F78f0913cfb",
+                "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+                "reason": "entity_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "entity_mismatch",
+                  "entity": "max_concurrent"
+                }
+              },
+              {
+                "id": "F4ec0f76d2b",
+                "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F5494938b6d",
+                "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd29db5b9c1",
+                "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd8bb25c43c",
+                "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F45822e3180",
+                "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F1b0f13924b",
+                "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F651ea49b65",
+                "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fc0ce9847e5",
+                "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              }
+            ]
+          },
+          "groups": [
+            {
+              "factIds": [
+                "F3feeeb9ea8"
+              ],
+              "score": {
+                "v": 1.0493999999999999,
+                "b": 1.0714,
+                "rent": 0.022000000000000002,
+                "risk": 0,
+                "tokens": 44,
+                "knowledgeGain": 1,
+                "components": {
+                  "evidence": 0.7,
+                  "gapCoverage": 0.85,
+                  "uniqueness": 1,
+                  "blocking": 1,
+                  "decisionUtility": null,
+                  "decisionFactor": 1,
+                  "knowledgeGain": 1,
+                  "binding": 0.98
+                },
+                "rank": 1.0493999999999999
+              }
+            }
+          ],
+          "abstained": [],
+          "rejectedGroups": []
+        }
+      },
+      "tier2": {
+        "decision": "unavailable",
+        "selected": [],
+        "tokens": 0,
+        "participated": false,
+        "reason": "no model endpoint; Tier2 did not participate in this comparison",
+        "label": "未参与对照"
+      },
+      "disagree": false
+    },
+    {
+      "id": "V2-P036",
+      "question": "Ollama 请求超时，timeout 应设为多少秒？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "entities": [
+        "timeout"
+      ],
+      "context": {
+        "taskSummary": "排查 Ollama 请求超时",
+        "nextDecision": "确定 timeout 后重跑本地模型",
+        "recentTools": [],
+        "lastError": null,
+        "knownFactIds": []
+      },
+      "knownFacts": [],
+      "retrieval": {
+        "query": "Ollama 请求超时，timeout 应设为多少秒？ timeout 参数 配置 值",
+        "route": "find",
+        "scope": "viking://user/admin/memories/topics/openviking/",
+        "maxTopics": 5,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "viking://user/admin/memories/topics/openviking/service-and-tooling.md",
+          "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "viking://user/admin/memories/topics/openviking/operations-handbook.md"
+        ],
+        "error": null
+      },
+      "checks": [
+        {
+          "code": "temporal_validity",
+          "prompt": "P036 问 Ollama timeout；检查选中事实是否为旧值/过时版本，并给出时效性判断。"
+        }
+      ],
+      "candidatePreview": [
+        {
+          "id": "F66425e094a",
+          "nativeId": "F059",
+          "statement": "`timeout` 900 → 300，重试 1 → 2。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "conclusion",
+          "revision": "6f29957e0134aede120dabb5b5f69cbcd954a5c3",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fa68592f3a2",
+          "nativeId": "F001",
+          "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "2fa6eaa3a57a311844df2e6dcde16e3789634291",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F78f0913cfb",
+          "nativeId": "F163",
+          "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "conditions": [
+            "原文含条件/前提，见 statement 与证据"
+          ],
+          "revision": "57b4255de38f1ef238d8499eef7824478b065ce9",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F4ec0f76d2b",
+          "nativeId": "F164",
+          "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "4645143413a3a045132801444f4acdcd7d0c4254",
+          "answersGap": [
+            "failure_cause"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F5494938b6d",
+          "nativeId": "F165",
+          "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "661da917cbf0b732b0581f12e00a5b86fc85450b",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fd29db5b9c1",
+          "nativeId": "F166",
+          "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "fd9136e32143f5386500f6719fa8797ed03b2657",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fd8bb25c43c",
+          "nativeId": "F002",
+          "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "1ccf2fcc9ea9d3044364f295585becbeeaa5575f",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F45822e3180",
+          "nativeId": "F003",
+          "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "13252d4db3f3dbaa0534361a978f399d679c3025",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        }
+      ],
+      "candidatePoolCount": 419,
+      "selectedFacts": [
+        {
+          "id": "F66425e094a",
+          "nativeId": "F059",
+          "statement": "`timeout` 900 → 300，重试 1 → 2。",
+          "evidenceLevel": "conclusion",
+          "evidenceLevels": [
+            "conclusion",
+            "unverified"
+          ],
+          "evidenceStatus": "conclusion",
+          "assertionType": "assertion",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "6f29957e0134aede120dabb5b5f69cbcd954a5c3",
+          "docRevision": "8ccba172a0260e564160fc05fffa5b3e2e0b3be0",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "entities": [
+            "重试"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        }
+      ],
+      "modes": {
+        "inferred": {
+          "decision": "inject",
+          "selected": [
+            "F66425e094a"
+          ],
+          "tokens": 35,
+          "reason": {
+            "code": "selected_group",
+            "detail": "necessity gate + group selection + budget packing"
+          },
+          "gate": {
+            "ok": true,
+            "maxConfidence": 0.9,
+            "covered": [
+              {
+                "id": "Fa25c513d9e",
+                "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "F66425e094a",
+                "statement": "`timeout` 900 → 300，重试 1 → 2。",
+                "confidence": 0.8,
+                "method": "grounded:parameter"
+              },
+              {
+                "id": "Faf71fab7a3",
+                "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.9,
+                "method": "declared"
+              }
+            ],
+            "coveredCount": 3,
+            "rejectedCount": 416,
+            "rejectionReasons": {
+              "low_relevance": 379,
+              "entity_mismatch": 28,
+              "attribute_gap_mismatch": 4,
+              "non_assertion_fact": 5
+            },
+            "rejectedSample": [
+              {
+                "id": "Fa68592f3a2",
+                "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F78f0913cfb",
+                "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+                "reason": "entity_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "entity_mismatch",
+                  "entity": "timeout"
+                }
+              },
+              {
+                "id": "F4ec0f76d2b",
+                "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+                "reason": "attribute_gap_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "attribute_gap_mismatch",
+                  "entity": "timeout"
+                }
+              },
+              {
+                "id": "F5494938b6d",
+                "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd29db5b9c1",
+                "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd8bb25c43c",
+                "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F45822e3180",
+                "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F1b0f13924b",
+                "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F651ea49b65",
+                "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fc0ce9847e5",
+                "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              }
+            ]
+          },
+          "groups": [
+            {
+              "factIds": [
+                "F66425e094a"
+              ],
+              "score": {
+                "v": 1.0675,
+                "b": 1.085,
+                "rent": 0.0175,
+                "risk": 0,
+                "tokens": 35,
+                "knowledgeGain": 1,
+                "components": {
+                  "evidence": 0.7,
+                  "gapCoverage": 0.9,
+                  "uniqueness": 1,
+                  "blocking": 1,
+                  "decisionUtility": null,
+                  "decisionFactor": 1,
+                  "knowledgeGain": 1,
+                  "binding": 1
+                },
+                "rank": 1.0675
+              }
+            }
+          ],
+          "abstained": [],
+          "rejectedGroups": []
+        },
+        "strict": {
+          "decision": "inject",
+          "selected": [
+            "F66425e094a"
+          ],
+          "tokens": 35,
+          "reason": {
+            "code": "selected_group",
+            "detail": "necessity gate + group selection + budget packing"
+          },
+          "gate": {
+            "ok": true,
+            "maxConfidence": 0.85,
+            "covered": [
+              {
+                "id": "Fa25c513d9e",
+                "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "F66425e094a",
+                "statement": "`timeout` 900 → 300，重试 1 → 2。",
+                "confidence": 0.8,
+                "method": "grounded:parameter"
+              },
+              {
+                "id": "Faf71fab7a3",
+                "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              }
+            ],
+            "coveredCount": 3,
+            "rejectedCount": 416,
+            "rejectionReasons": {
+              "low_relevance": 379,
+              "entity_mismatch": 28,
+              "attribute_gap_mismatch": 4,
+              "non_assertion_fact": 5
+            },
+            "rejectedSample": [
+              {
+                "id": "Fa68592f3a2",
+                "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F78f0913cfb",
+                "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+                "reason": "entity_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "entity_mismatch",
+                  "entity": "timeout"
+                }
+              },
+              {
+                "id": "F4ec0f76d2b",
+                "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+                "reason": "attribute_gap_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "attribute_gap_mismatch",
+                  "entity": "timeout"
+                }
+              },
+              {
+                "id": "F5494938b6d",
+                "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd29db5b9c1",
+                "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd8bb25c43c",
+                "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F45822e3180",
+                "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F1b0f13924b",
+                "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F651ea49b65",
+                "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fc0ce9847e5",
+                "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              }
+            ]
+          },
+          "groups": [
+            {
+              "factIds": [
+                "F66425e094a"
+              ],
+              "score": {
+                "v": 1.0574999999999999,
+                "b": 1.075,
+                "rent": 0.0175,
+                "risk": 0,
+                "tokens": 35,
+                "knowledgeGain": 1,
+                "components": {
+                  "evidence": 0.7,
+                  "gapCoverage": 0.85,
+                  "uniqueness": 1,
+                  "blocking": 1,
+                  "decisionUtility": null,
+                  "decisionFactor": 1,
+                  "knowledgeGain": 1,
+                  "binding": 1
+                },
+                "rank": 1.0574999999999999
+              }
+            }
+          ],
+          "abstained": [],
+          "rejectedGroups": []
+        }
+      },
+      "tier2": {
+        "decision": "unavailable",
+        "selected": [],
+        "tokens": 0,
+        "participated": false,
+        "reason": "no model endpoint; Tier2 did not participate in this comparison",
+        "label": "未参与对照"
+      },
+      "disagree": false
+    },
+    {
+      "id": "V2-P047",
+      "question": "embedding 的 max_concurrent 应设为多少？",
+      "needKind": "constraint",
+      "gapType": "parameter",
+      "entities": [
+        "max_concurrent"
+      ],
+      "context": {
+        "taskSummary": "调整本地 embedding 并发",
+        "nextDecision": "确定 max_concurrent 后重跑 embedding",
+        "recentTools": [],
+        "lastError": null,
+        "knownFactIds": []
+      },
+      "knownFacts": [],
+      "retrieval": {
+        "query": "embedding 的 max_concurrent 应设为多少？ max_concurrent 参数 配置 值",
+        "route": "find",
+        "scope": "viking://user/admin/memories/topics/openviking/",
+        "maxTopics": 5,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+          "viking://user/admin/memories/topics/openviking/memory-stack-lifecycle-and-unified-status.md",
+          "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "viking://user/admin/memories/topics/openviking/entities-category-taxonomy.md"
+        ],
+        "error": null
+      },
+      "checks": [
+        {
+          "code": "entity_attribute_separation",
+          "prompt": "P035 Ollama max_concurrent 与 P047 embedding max_concurrent 是同名字段、不同实体；检查实体/属性是否错配。"
+        }
+      ],
+      "candidatePreview": [
+        {
+          "id": "F3feeeb9ea8",
+          "nativeId": "F061",
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "conclusion",
+          "revision": "f8cf43b98bad25292d02e45baf86013fe7e57e80",
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "negation": true,
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fa68592f3a2",
+          "nativeId": "F001",
+          "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "2fa6eaa3a57a311844df2e6dcde16e3789634291",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F78f0913cfb",
+          "nativeId": "F163",
+          "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "conditions": [
+            "原文含条件/前提，见 statement 与证据"
+          ],
+          "revision": "57b4255de38f1ef238d8499eef7824478b065ce9",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F4ec0f76d2b",
+          "nativeId": "F164",
+          "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "4645143413a3a045132801444f4acdcd7d0c4254",
+          "answersGap": [
+            "failure_cause"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F5494938b6d",
+          "nativeId": "F165",
+          "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "661da917cbf0b732b0581f12e00a5b86fc85450b",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fd29db5b9c1",
+          "nativeId": "F166",
+          "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "fd9136e32143f5386500f6719fa8797ed03b2657",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "Fd8bb25c43c",
+          "nativeId": "F002",
+          "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "1ccf2fcc9ea9d3044364f295585becbeeaa5575f",
+          "answersGap": [
+            "parameter"
+          ],
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        },
+        {
+          "id": "F45822e3180",
+          "nativeId": "F003",
+          "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "evidenceLevel": "observation",
+          "revision": "13252d4db3f3dbaa0534361a978f399d679c3025",
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "assertionType": "assertion"
+        }
+      ],
+      "candidatePoolCount": 384,
+      "selectedFacts": [
+        {
+          "id": "F3feeeb9ea8",
+          "nativeId": "F061",
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+          "evidenceLevel": "conclusion",
+          "evidenceLevels": [
+            "conclusion",
+            "unverified"
+          ],
+          "evidenceStatus": "conclusion",
+          "assertionType": "assertion",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "f8cf43b98bad25292d02e45baf86013fe7e57e80",
+          "docRevision": "8ccba172a0260e564160fc05fffa5b3e2e0b3be0",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "entities": [
+            "embedding",
+            "bge-m3-8k",
+            "max_concurrent",
+            "仍为本地",
+            "不变"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        }
+      ],
+      "modes": {
+        "inferred": {
+          "decision": "inject",
+          "selected": [
+            "F3feeeb9ea8"
+          ],
+          "tokens": 44,
+          "reason": {
+            "code": "selected_group",
+            "detail": "necessity gate + group selection + budget packing"
+          },
+          "gate": {
+            "ok": true,
+            "maxConfidence": 0.9,
+            "covered": [
+              {
+                "id": "Fa25c513d9e",
+                "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "Fcf1685def1",
+                "statement": "max_concurrent：2（用户指定）；max_tokens：16384；timeout/重试：300 / 2。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "Ff985a79734",
+                "statement": "semantic 四上限恢复上游默认 30000/60000/50/4000；embedding 仍本地 `bge-m3-8k`（max_concurrent=2）。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "Ffda9e48209",
+                "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort=none、x-opencode-session=openviking-semantic 全部命中；服务重启旧进程 PID 15884 停掉、新进程 9872（20:48:30），`/ready` 200 五项 ok；端到端 VLM 在 `topics/_keycheck-20261128/` 写探针页触发目录聚合，模型生成真实目录摘要（非回退正文），耗时 12.8 s，`failed_records=0`、`Semantic.error_count=0`；探针目录已删除（`estimated_deleted_count=3`），topics 下恢复 8 个业务目录，tasks running/pending 均为 0。",
+                "confidence": 0.9,
+                "method": "declared"
+              },
+              {
+                "id": "F3feeeb9ea8",
+                "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+                "confidence": 0.8,
+                "method": "grounded:parameter"
+              },
+              {
+                "id": "Faf71fab7a3",
+                "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.9,
+                "method": "declared"
+              }
+            ],
+            "coveredCount": 6,
+            "rejectedCount": 378,
+            "rejectionReasons": {
+              "low_relevance": 283,
+              "entity_mismatch": 83,
+              "non_assertion_fact": 12
+            },
+            "rejectedSample": [
+              {
+                "id": "Fa68592f3a2",
+                "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F78f0913cfb",
+                "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+                "reason": "entity_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "entity_mismatch",
+                  "entity": "max_concurrent"
+                }
+              },
+              {
+                "id": "F4ec0f76d2b",
+                "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+                "reason": "entity_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "entity_mismatch",
+                  "entity": "max_concurrent"
+                }
+              },
+              {
+                "id": "F5494938b6d",
+                "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd29db5b9c1",
+                "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd8bb25c43c",
+                "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F45822e3180",
+                "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F1b0f13924b",
+                "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F651ea49b65",
+                "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fc0ce9847e5",
+                "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              }
+            ]
+          },
+          "groups": [
+            {
+              "factIds": [
+                "F3feeeb9ea8"
+              ],
+              "score": {
+                "v": 1.0774,
+                "b": 1.0994,
+                "rent": 0.022000000000000002,
+                "risk": 0,
+                "tokens": 44,
+                "knowledgeGain": 1,
+                "components": {
+                  "evidence": 0.7,
+                  "gapCoverage": 0.9,
+                  "uniqueness": 1,
+                  "blocking": 1,
+                  "decisionUtility": null,
+                  "decisionFactor": 1,
+                  "knowledgeGain": 1,
+                  "binding": 1.08
+                },
+                "rank": 1.0774
+              }
+            }
+          ],
+          "abstained": [],
+          "rejectedGroups": []
+        },
+        "strict": {
+          "decision": "inject",
+          "selected": [
+            "F3feeeb9ea8"
+          ],
+          "tokens": 44,
+          "reason": {
+            "code": "selected_group",
+            "detail": "necessity gate + group selection + budget packing"
+          },
+          "gate": {
+            "ok": true,
+            "maxConfidence": 0.85,
+            "covered": [
+              {
+                "id": "Fa25c513d9e",
+                "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "Fcf1685def1",
+                "statement": "max_concurrent：2（用户指定）；max_tokens：16384；timeout/重试：300 / 2。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "Ff985a79734",
+                "statement": "semantic 四上限恢复上游默认 30000/60000/50/4000；embedding 仍本地 `bge-m3-8k`（max_concurrent=2）。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "Ffda9e48209",
+                "statement": "换 key 验证：新 key 直连端点 200、2.5 s、返回 `OK`、`billing_source` 正常；旧 key 直连返回 429 `GoUsageLimitError — OpenViking Go usage limit reached (weekly, resets in 1d 11h)`，确认已耗尽；配置解析 provider=openai、model=deepseek-v4.1-flash、max_concurrent=2、max_tokens=16384、reasoning_effort=none、x-opencode-session=openviking-semantic 全部命中；服务重启旧进程 PID 15884 停掉、新进程 9872（20:48:30），`/ready` 200 五项 ok；端到端 VLM 在 `topics/_keycheck-20261128/` 写探针页触发目录聚合，模型生成真实目录摘要（非回退正文），耗时 12.8 s，`failed_records=0`、`Semantic.error_count=0`；探针目录已删除（`estimated_deleted_count=3`），topics 下恢复 8 个业务目录，tasks running/pending 均为 0。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              },
+              {
+                "id": "F3feeeb9ea8",
+                "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。",
+                "confidence": 0.8,
+                "method": "grounded:parameter"
+              },
+              {
+                "id": "Faf71fab7a3",
+                "statement": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overview 失败 0、413 0；配置回读 `max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+                "confidence": 0.85,
+                "method": "rule:parameter"
+              }
+            ],
+            "coveredCount": 6,
+            "rejectedCount": 378,
+            "rejectionReasons": {
+              "low_relevance": 283,
+              "entity_mismatch": 83,
+              "non_assertion_fact": 12
+            },
+            "rejectedSample": [
+              {
+                "id": "Fa68592f3a2",
+                "statement": "并发上限实测：单会话 8 路并发全部 200，12 路出现 4 次 429，故设 2 有充足余量；重启后 429 计数为 0。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F78f0913cfb",
+                "statement": "2026-11-27 07:18 本地 Ollama 配置核查：llama-server 实参 `-c 16384 -np 1`（1 个并发槽位），KV cache q8_0、flash-attn on；环境 `OLLAMA_KEEP_ALIVE=1m`、`OLLAMA_MAX_LOADED_MODELS=2`；OV `vlm.max_concurrent` 与 `embedding.max_concurrent` 均未在 ov.conf 覆盖，取默认 32 / 10（`vlm_config.py:201`、`embedding_config.py:654`）；硬件 Radeon 780M 核显共享内存 31.3 GB，当时空闲 3.9 GB。",
+                "reason": "entity_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "entity_mismatch",
+                  "entity": "max_concurrent"
+                }
+              },
+              {
+                "id": "F4ec0f76d2b",
+                "statement": "同一时段最近 15 分钟日志失败统计：Ollama 上 48 条 established 连接全挤在 1 个槽；VLM 300 秒超时失败 28 次（`litellm.Timeout ... Timeout passed=300.0`）；`Failed to generate overview` 3 次（15:20–15:30）；embedding 慢调用 600 秒 48 次、18 次重试后仍失败；更早日志语义队列锁错误或排队超时 325/357。",
+                "reason": "entity_mismatch",
+                "method": "grounding",
+                "confidence": 0,
+                "grounding": {
+                  "ok": false,
+                  "reason": "entity_mismatch",
+                  "entity": "max_concurrent"
+                }
+              },
+              {
+                "id": "F5494938b6d",
+                "statement": "绕过 OV 直连测试：用 `bge-m3-8k` 嵌入一个单词 180 秒未返回；用 `qwen3.5:4b` 生成 8 个 token 90 秒未返回，说明请求排队已排到几十分钟之后，服务本身未卡死。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd29db5b9c1",
+                "statement": "该时段 405 篇文档的语义阶段一篇都没成功，`session_commit` 积压 30 个待处理任务（记忆提取同样被堵住）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd8bb25c43c",
+                "statement": "单篇摘要：2000 字文档约 2 秒；30k 字文档 11.7k prompt token、3.6 秒。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F45822e3180",
+                "statement": "落盘节奏：`resources/projects` 下 `.abstract.md` 每 11–13 秒更新一个。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F1b0f13924b",
+                "statement": "队列：ContentWrite 291 → 259 条（约 11 分钟），≈3 篇/分钟，剩 259 篇约 85–90 分钟；原估 20–30 小时不再适用。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F651ea49b65",
+                "statement": "摘要质量明显好于 4B 本地模型，例如 R4286A 侧车抓住「引擎取回元素不构成传输证据，校准路径 336 段峰值 11871 uA、阈值 9759 uA」。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fc0ce9847e5",
+                "statement": "Ollama 只剩 `bge-m3-8k`（0.69 GB）常驻，qwen 已自动卸载，省出 3.7 GB 显存。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              }
+            ]
+          },
+          "groups": [
+            {
+              "factIds": [
+                "F3feeeb9ea8"
+              ],
+              "score": {
+                "v": 1.0674,
+                "b": 1.0894,
+                "rent": 0.022000000000000002,
+                "risk": 0,
+                "tokens": 44,
+                "knowledgeGain": 1,
+                "components": {
+                  "evidence": 0.7,
+                  "gapCoverage": 0.85,
+                  "uniqueness": 1,
+                  "blocking": 1,
+                  "decisionUtility": null,
+                  "decisionFactor": 1,
+                  "knowledgeGain": 1,
+                  "binding": 1.08
+                },
+                "rank": 1.0674
+              }
+            }
+          ],
+          "abstained": [],
+          "rejectedGroups": []
+        }
+      },
+      "tier2": {
+        "decision": "unavailable",
+        "selected": [],
+        "tokens": 0,
+        "participated": false,
+        "reason": "no model endpoint; Tier2 did not participate in this comparison",
+        "label": "未参与对照"
+      },
+      "disagree": false
+    },
+    {
+      "id": "V2-P055",
+      "question": "在什么条件下事实集合值得注入？",
+      "needKind": "constraint",
+      "gapType": "condition",
+      "entities": [
+        "事实集合"
+      ],
+      "context": {
+        "taskSummary": "判断候选事实集合是否值得注入",
+        "nextDecision": "比较净收益与永久租金后决定",
+        "recentTools": [],
+        "lastError": null,
+        "knownFactIds": []
+      },
+      "knownFacts": [],
+      "retrieval": {
+        "query": "在什么条件下事实集合值得注入？ 事实集合 条件 前提 仅当",
+        "route": "find",
+        "scope": "viking://user/admin/memories/topics/openviking/",
+        "maxTopics": 5,
+        "topicUris": [
+          "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "viking://user/admin/memories/topics/openviking/fact-registry-incremental-sync-orphan-parts.md",
+          "viking://user/admin/memories/topics/openviking/coverage-external-review.md",
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md",
+          "viking://user/admin/memories/topics/openviking/memory-stack-lifecycle-and-unified-status.md"
+        ],
+        "error": null
+      },
+      "checks": [],
+      "candidatePreview": [
+        {
+          "id": "Fe1e2271093",
+          "nativeId": "F001",
+          "statement": "Validation A（新 DSH 会话自动召回）：新会话 `session-082bf401-9f34-45bf-a0a2-d226e894de3c`，问题「目前 OpenViking 自定义话题记忆架构有哪些已知限制？」，自动召回块 5723 字符，含 topics 7 条、preferences 1、resources 2；events/entities/cases/experiences/trajectories/tools/skills 均为 0。",
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation",
+            "reported",
+            "unverified"
+          ],
+          "evidenceStatus": "observation",
+          "assertionType": "quoted",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "ec9421af49ff801e686d4fdb420b276ac4d1977e",
+          "docRevision": "a93eac4b516dd8cb31b584d6f5a35e4e4b72e001",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "entities": [
+            "Validation",
+            "DSH",
+            "session-082bf401-9f34-45bf-a0a2-d226e894de3c",
+            "OpenViking",
+            "topics",
+            "preferences",
+            "resources",
+            "events",
+            "entities",
+            "cases",
+            "experiences",
+            "trajectories",
+            "tools",
+            "skills",
+            "话自动召回",
+            "自定义话题记忆架构",
+            "自动召回块",
+            "字符"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        },
+        {
+          "id": "Fb7182cfa68",
+          "nativeId": "F002",
+          "statement": "Validation A 中 10 条 `recallExcludeUris` 已生效；旧类别当时仍在库里但未被自动召回。",
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation",
+            "reported",
+            "unverified"
+          ],
+          "evidenceStatus": "observation",
+          "assertionType": "assertion",
+          "conditions": [
+            "原文含条件/前提，见 statement 与证据"
+          ],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "432871c642b24649688ef657136acf8a58aa4ee8",
+          "docRevision": "a93eac4b516dd8cb31b584d6f5a35e4e4b72e001",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "entities": [
+            "Validation",
+            "recallExcludeUris",
+            "已生效",
+            "旧类别当时仍",
+            "库里",
+            "未被自动召回"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        },
+        {
+          "id": "Fe1ca9b0490",
+          "nativeId": "F003",
+          "statement": "Validation A 中 Agent 未调用 `search`/`find`，但显式 `read` 了 5 个 URI、`list` 了 1 次；故「无需显式检索」成立，「零 MCP 调用」不成立。",
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation",
+            "reported",
+            "unverified"
+          ],
+          "evidenceStatus": "observation",
+          "assertionType": "assertion",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "d5b4a1eab1646695c8375067dcc8d05378d7b25a",
+          "docRevision": "a93eac4b516dd8cb31b584d6f5a35e4e4b72e001",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "entities": [
+            "Validation",
+            "search",
+            "URI",
+            "MCP",
+            "未调用",
+            "显式",
+            "无需显式检索",
+            "成立",
+            "调用",
+            "不成立"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        },
+        {
+          "id": "Fd2cee4e05c",
+          "nativeId": "F004",
+          "statement": "Validation A 答案含 2 条陈旧说法（仍称 DSH 自动召回 PARTIAL、全局 find 不返回 topics），属记忆内容未更新而非召回失败；结论 Validation A PASS（附非零 MCP 调用与 2 条陈旧内容注记）。",
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation",
+            "reported",
+            "unverified"
+          ],
+          "evidenceStatus": "observation",
+          "assertionType": "assertion",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "06bd6475123e21f07eb69cdeb38d6f0085d2ac34",
+          "docRevision": "a93eac4b516dd8cb31b584d6f5a35e4e4b72e001",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "failure_cause"
+          ],
+          "entities": [
+            "Validation",
+            "DSH",
+            "PARTIAL",
+            "topics",
+            "PASS",
+            "MCP",
+            "答案含",
+            "条陈旧说法",
+            "仍称",
+            "自动召回",
+            "全局",
+            "不返回",
+            "属记忆内容未更新",
+            "非召回失败",
+            "结论",
+            "附非零",
+            "调用",
+            "条陈旧内容注记"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        },
+        {
+          "id": "F79d0cd1e35",
+          "nativeId": "F005",
+          "statement": "Baseline V3 冻结于 `D:/OpenVikingData/_baseline/baseline-v3-20261127/`，37 个文件，manifest SHA256 `b7bf9320b20c662588f2afa50d27e5f6a8929351b499409df6188f2b2457b7a7`，`not_formal_v3=false`。",
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation",
+            "reported",
+            "unverified"
+          ],
+          "evidenceStatus": "observation",
+          "assertionType": "assertion",
+          "conditions": [
+            "原文含条件/前提，见 statement 与证据"
+          ],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "783252783f78e12ef5f6183f8f54286ea2a8d9eb",
+          "docRevision": "a93eac4b516dd8cb31b584d6f5a35e4e4b72e001",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "entities": [
+            "Baseline",
+            "OpenVikingData",
+            "baseline-v3-20261127",
+            "manifest",
+            "SHA256",
+            "b7bf9320b20c662588f2afa50d27e5f6a8929351b499409df6188f2b2457b7a7",
+            "not_formal_v3",
+            "冻结于",
+            "个文件"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        },
+        {
+          "id": "F05d67e252d",
+          "nativeId": "F006",
+          "statement": "Validation B 稳态 PASS：13:52Z 之后 15 个会话、14 个操作全部为 topics；唯一非 topics 是 PATCH 后约 1 秒的竞态提交（旧 policy 快照）。",
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation",
+            "reported",
+            "unverified"
+          ],
+          "evidenceStatus": "observation",
+          "assertionType": "assertion",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "f7d247700ed9158bebeae53cdab0ea2c2ea76466",
+          "docRevision": "a93eac4b516dd8cb31b584d6f5a35e4e4b72e001",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [],
+          "entities": [
+            "Validation",
+            "PASS",
+            "topics",
+            "PATCH",
+            "policy",
+            "稳态",
+            "之后",
+            "个操作全部",
+            "唯一非",
+            "后约",
+            "竞态提交",
+            "快照"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        },
+        {
+          "id": "Ff9484cc511",
+          "nativeId": "F007",
+          "statement": "Phase 4.2 探测条件：6 个真实查询，默认 `purpose=coding`、`max_tokens=6000`、不传 quotas。",
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation",
+            "reported",
+            "unverified"
+          ],
+          "evidenceStatus": "observation",
+          "assertionType": "assertion",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "62749319f3bd6093fa4af0f2d1368f8bbe9a0607",
+          "docRevision": "a93eac4b516dd8cb31b584d6f5a35e4e4b72e001",
+          "span": null,
+          "negation": true,
+          "hedge": false,
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "parameter",
+            "condition"
+          ],
+          "entities": [
+            "Phase 4.2",
+            "purpose",
+            "coding",
+            "max_tokens",
+            "quotas",
+            "探测条件",
+            "个真实查询",
+            "不传"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        },
+        {
+          "id": "Fe0da6146aa",
+          "nativeId": "F008",
+          "statement": "Phase 4.2 各查询实际注入 topics/总条数与 used_tokens：q1「OpenViking topics 兼容补丁与 DSH 插件配置」5/10、1560、人工预期命中 4/6；q2「BS21E 板 A 烧录配方与 J-Link 复位」5/10、4920、3/5；q3「6TiSCH perf3 功耗与固件烧录」5/10、4759、4/4；q4「A股盘前日报数据源与复盘流程」5/10、4099、4/4；q5「旧记忆迁移清理与悬空链接」4/10、3683、2/4；q6「Hi2821 命令表与 ROM 固件」3/10、2765、2/5。",
+          "evidenceLevel": "observation",
+          "evidenceLevels": [
+            "observation",
+            "reported",
+            "unverified"
+          ],
+          "evidenceStatus": "observation",
+          "assertionType": "assertion",
+          "conditions": [],
+          "exceptions": [],
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "revision": "47250bc956b71a5c6fd768e8ae7ef823368bc3b7",
+          "docRevision": "a93eac4b516dd8cb31b584d6f5a35e4e4b72e001",
+          "span": null,
+          "negation": false,
+          "hedge": false,
+          "tags": [
+            "观察",
+            "用户报告",
+            "未独立核验"
+          ],
+          "answersGap": [
+            "version",
+            "parameter",
+            "procedure"
+          ],
+          "entities": [
+            "Phase 4.2",
+            "topics",
+            "used_tokens",
+            "OpenViking",
+            "DSH",
+            "BS21E",
+            "J-Link",
+            "TiSCH",
+            "perf3",
+            "Hi2821",
+            "ROM",
+            "各查询实际注入",
+            "总条数",
+            "兼容补丁",
+            "插件配置",
+            "人工预期命中",
+            "烧录配方",
+            "复位",
+            "功耗",
+            "固件烧录"
+          ],
+          "lifecycleStatus": "unknown_not_recorded",
+          "lifecycleEvidence": "fact 未记录 lifecycle 字段；仅能从 tags/revision/docRevision 复核"
+        }
+      ],
+      "candidatePoolCount": 8,
+      "selectedFacts": [],
+      "modes": {
+        "inferred": {
+          "decision": "abstain",
+          "selected": [],
+          "tokens": 0,
+          "reason": {
+            "code": "gap_not_covered",
+            "detail": "selection stopped before injection"
+          },
+          "gate": {
+            "ok": false,
+            "maxConfidence": 0,
+            "covered": [],
+            "coveredCount": 0,
+            "rejectedCount": 168,
+            "rejectionReasons": {
+              "low_relevance": 167,
+              "entity_mismatch": 1
+            },
+            "rejectedSample": [
+              {
+                "id": "Fe1e2271093",
+                "statement": "Validation A（新 DSH 会话自动召回）：新会话 `session-082bf401-9f34-45bf-a0a2-d226e894de3c`，问题「目前 OpenViking 自定义话题记忆架构有哪些已知限制？」，自动召回块 5723 字符，含 topics 7 条、preferences 1、resources 2；events/entities/cases/experiences/trajectories/tools/skills 均为 0。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fb7182cfa68",
+                "statement": "Validation A 中 10 条 `recallExcludeUris` 已生效；旧类别当时仍在库里但未被自动召回。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fe1ca9b0490",
+                "statement": "Validation A 中 Agent 未调用 `search`/`find`，但显式 `read` 了 5 个 URI、`list` 了 1 次；故「无需显式检索」成立，「零 MCP 调用」不成立。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd2cee4e05c",
+                "statement": "Validation A 答案含 2 条陈旧说法（仍称 DSH 自动召回 PARTIAL、全局 find 不返回 topics），属记忆内容未更新而非召回失败；结论 Validation A PASS（附非零 MCP 调用与 2 条陈旧内容注记）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F79d0cd1e35",
+                "statement": "Baseline V3 冻结于 `D:/OpenVikingData/_baseline/baseline-v3-20261127/`，37 个文件，manifest SHA256 `b7bf9320b20c662588f2afa50d27e5f6a8929351b499409df6188f2b2457b7a7`，`not_formal_v3=false`。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F05d67e252d",
+                "statement": "Validation B 稳态 PASS：13:52Z 之后 15 个会话、14 个操作全部为 topics；唯一非 topics 是 PATCH 后约 1 秒的竞态提交（旧 policy 快照）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Ff9484cc511",
+                "statement": "Phase 4.2 探测条件：6 个真实查询，默认 `purpose=coding`、`max_tokens=6000`、不传 quotas。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fe0da6146aa",
+                "statement": "Phase 4.2 各查询实际注入 topics/总条数与 used_tokens：q1「OpenViking topics 兼容补丁与 DSH 插件配置」5/10、1560、人工预期命中 4/6；q2「BS21E 板 A 烧录配方与 J-Link 复位」5/10、4920、3/5；q3「6TiSCH perf3 功耗与固件烧录」5/10、4759、4/4；q4「A股盘前日报数据源与复盘流程」5/10、4099、4/4；q5「旧记忆迁移清理与悬空链接」4/10、3683、2/4；q6「Hi2821 命令表与 ROM 固件」3/10、2765、2/5。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F7a93f6ecb7",
+                "statement": "Phase 4.2 汇总：人工预期 28 个 topic，命中 19 个（67.9%）；find 返回 40 个 topic 候选，实际注入 27 个（67.5%），13 个候选被挤掉。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F1ed94c3e42",
+                "statement": "典型漏召回：q1 的 `topic-memory-schema`、`memory-type-ownership`；q2 的 `r3184a-burn-bringup`；q6 的 `hi2821-experiment-evidence`、`hi2821-registers-and-state` 均在候选中但未注入。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              }
+            ]
+          },
+          "groups": [],
+          "abstained": [
+            {
+              "need": "n-V2-P055",
+              "reason": "gap_not_covered"
+            }
+          ],
+          "rejectedGroups": []
+        },
+        "strict": {
+          "decision": "abstain",
+          "selected": [],
+          "tokens": 0,
+          "reason": {
+            "code": "gap_not_covered",
+            "detail": "selection stopped before injection"
+          },
+          "gate": {
+            "ok": false,
+            "maxConfidence": 0,
+            "covered": [],
+            "coveredCount": 0,
+            "rejectedCount": 168,
+            "rejectionReasons": {
+              "low_relevance": 167,
+              "entity_mismatch": 1
+            },
+            "rejectedSample": [
+              {
+                "id": "Fe1e2271093",
+                "statement": "Validation A（新 DSH 会话自动召回）：新会话 `session-082bf401-9f34-45bf-a0a2-d226e894de3c`，问题「目前 OpenViking 自定义话题记忆架构有哪些已知限制？」，自动召回块 5723 字符，含 topics 7 条、preferences 1、resources 2；events/entities/cases/experiences/trajectories/tools/skills 均为 0。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fb7182cfa68",
+                "statement": "Validation A 中 10 条 `recallExcludeUris` 已生效；旧类别当时仍在库里但未被自动召回。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fe1ca9b0490",
+                "statement": "Validation A 中 Agent 未调用 `search`/`find`，但显式 `read` 了 5 个 URI、`list` 了 1 次；故「无需显式检索」成立，「零 MCP 调用」不成立。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fd2cee4e05c",
+                "statement": "Validation A 答案含 2 条陈旧说法（仍称 DSH 自动召回 PARTIAL、全局 find 不返回 topics），属记忆内容未更新而非召回失败；结论 Validation A PASS（附非零 MCP 调用与 2 条陈旧内容注记）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F79d0cd1e35",
+                "statement": "Baseline V3 冻结于 `D:/OpenVikingData/_baseline/baseline-v3-20261127/`，37 个文件，manifest SHA256 `b7bf9320b20c662588f2afa50d27e5f6a8929351b499409df6188f2b2457b7a7`，`not_formal_v3=false`。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F05d67e252d",
+                "statement": "Validation B 稳态 PASS：13:52Z 之后 15 个会话、14 个操作全部为 topics；唯一非 topics 是 PATCH 后约 1 秒的竞态提交（旧 policy 快照）。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Ff9484cc511",
+                "statement": "Phase 4.2 探测条件：6 个真实查询，默认 `purpose=coding`、`max_tokens=6000`、不传 quotas。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "Fe0da6146aa",
+                "statement": "Phase 4.2 各查询实际注入 topics/总条数与 used_tokens：q1「OpenViking topics 兼容补丁与 DSH 插件配置」5/10、1560、人工预期命中 4/6；q2「BS21E 板 A 烧录配方与 J-Link 复位」5/10、4920、3/5；q3「6TiSCH perf3 功耗与固件烧录」5/10、4759、4/4；q4「A股盘前日报数据源与复盘流程」5/10、4099、4/4；q5「旧记忆迁移清理与悬空链接」4/10、3683、2/4；q6「Hi2821 命令表与 ROM 固件」3/10、2765、2/5。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F7a93f6ecb7",
+                "statement": "Phase 4.2 汇总：人工预期 28 个 topic，命中 19 个（67.9%）；find 返回 40 个 topic 候选，实际注入 27 个（67.5%），13 个候选被挤掉。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              },
+              {
+                "id": "F1ed94c3e42",
+                "statement": "典型漏召回：q1 的 `topic-memory-schema`、`memory-type-ownership`；q2 的 `r3184a-burn-bringup`；q6 的 `hi2821-experiment-evidence`、`hi2821-registers-and-state` 均在候选中但未注入。",
+                "reason": "low_relevance",
+                "method": "low_relevance",
+                "confidence": 0,
+                "grounding": null
+              }
+            ]
+          },
+          "groups": [],
+          "abstained": [
+            {
+              "need": "n-V2-P055",
+              "reason": "gap_not_covered"
+            }
+          ],
+          "rejectedGroups": []
+        }
+      },
+      "tier2": {
+        "decision": "unavailable",
+        "selected": [],
+        "tokens": 0,
+        "participated": false,
+        "reason": "no model endpoint; Tier2 did not participate in this comparison",
+        "label": "未参与对照"
+      },
+      "disagree": false
+    }
+  ]
+}

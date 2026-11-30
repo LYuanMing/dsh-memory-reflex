@@ -105,22 +105,38 @@ function versionSupport(need, fact, entity) {
   return false;
 }
 
+export function bindingValues(statement, entity) {
+  const e = String(entity ?? "").trim();
+  if (!e) return [];
+  const text = normalizeSpace(statement ?? "").replace(/`/g, "");
+  const escaped = escapeRegex(e);
+  const out = [];
+  const direct = new RegExp(escaped + "\\s*(?:/\\s*[\\p{L}][\\p{L}0-9_]*)?\\s*(?:最终|目前|当前|本轮|本次|实际|默认)?\\s*(?:定为|定成|设为|设置为|默认为|取为|等于|为|是|=|:|：)\\s*(-?\\d+(?:\\.\\d+)?)", "giu");
+  for (const m of text.matchAll(direct)) out.push(Number(m[1]));
+  const change = new RegExp(escaped + "[^，,；;。\\n]{0,32}?(-?\\d+(?:\\.\\d+)?)\\s*(?:→|->|改为|调整为|降到|提高到|降为|升为|更新为)\\s*(-?\\d+(?:\\.\\d+)?)", "giu");
+  for (const m of text.matchAll(change)) out.push(Number(m[2]));
+  return [...new Set(out)];
+}
+
 function parameterSupport(need, fact, entity) {
   const tokens = attributeTokens(need).filter((t) => !/^(取值或限制|取值|限制|参数|多少)$/.test(t));
-  const binding = new RegExp(escapeRegex(entity) + "\\s*(?:[=:：]|定为|设为|为|是|默认)\\s*[^，,；;。]{0,20}\\d", "i");
   const limitMarker = /(上限|下限|默认|最大|最小|阈值|范围|不超过|至少|最多|限制)/;
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "parameter")) continue;
     if (!entityIn(c, entity)) continue;
+    const values = bindingValues(c, entity);
     if (tokens.length) {
       const namesAttribute = tokens.some((t) => c.toLowerCase().includes(t.toLowerCase()));
       if (!namesAttribute) continue;
-      if (binding.test(c) || (limitMarker.test(c) && /\d/.test(c))) return true;
-    } else if (binding.test(c)) {
-      // Generic "取值或限制" questions carry no attribute name. A limit word in
-      // the fact may just echo the question, so require an explicit binding.
-      return true;
+      // A binding (including "timeout/重试：300" and "timeout 900 -> 300") is
+      // stronger evidence than a bare limit word, but keep the old fallback
+      // for facts that phrase the limit without an equals/colon.
+      if (values.length || (limitMarker.test(c) && /\d/.test(c))) return true;
+      continue;
     }
+    // Generic "取值/限制" question: require an actual value binding. A bare
+    // limit word is usually an echo of the question.
+    if (values.length) return true;
   }
   return false;
 }

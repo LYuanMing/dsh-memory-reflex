@@ -173,10 +173,10 @@ task 级注入精确率 = 注入任务中 `expectedDecision=inject` 的比例，
 
 - grounding 硬门生效后，strict 在这 100 条上不再改变任何决策。此前“strict 0.52”来自旧机器标签集且无 grounding，不能与本次结果并列引用。
 - 0 分歧 **不等于** 两种模式等价：只说明在这 100 条、这套候选池上二者同判；两者也可能一起错。因此门禁不接受“模式名”，只接受人审过的覆盖判定质量（D-028 / D-031）。
-- 供人审的机器可读包已生成：`eval/build-coverage-review.mjs` 按 raw 记录的 `review.ids` 固定 40 条（15 inject + 25 abstain，含全部分歧；优先 8 条弃权 V2-P022/P025/P029/P037/P040/P045/P052/P057 与专项 P030/P031/P035/P047/P036），输出 `eval/review/coverage-sample.json`、`coverage-answers.template.json`、自包含 `coverage-form.html`（首版 11,419,515 B；按 m21308 回到 8 条候选预览后 592,105 B，sample 831,952 B；页面默认只显示重点 8 条，可切换全部 40 条）。每条样本展示：原始任务/实体/need/gap、认知上下文与已知知识、inferred 与 strict 的决策/原因/gate/组、**实际选中事实的完整正文与来源/证据/条件/例外/revision/docRevision/lifecycle**、**8 条候选预览（选中事实优先）**、检索 query/route/maxTopics/topic、Tier2“未参与对照”；完整候选池保留在 raw 审计 JSON，不塞进页面。机器期望与数据集标签不进入表单。
+- 供人审的机器可读包已生成：`eval/build-coverage-review.mjs` 按 raw 记录的 `review.ids` 固定 40 条（2026-11-29 快照 15 inject + 25 abstain；D-099 重建后 14 + 26，见 §2.25；优先 8 条弃权 V2-P022/P025/P029/P037/P040/P045/P052/P057 与专项 P030/P031/P035/P047/P036），输出 `eval/review/coverage-sample.json`、`coverage-answers.template.json`、自包含 `coverage-form.html`（首版 11,419,515 B；按 m21308 回到 8 条候选预览后 592,105 B，sample 831,952 B；页面默认只显示重点 8 条，可切换全部 40 条）。每条样本展示：原始任务/实体/need/gap、认知上下文与已知知识、inferred 与 strict 的决策/原因/gate/组、**实际选中事实的完整正文与来源/证据/条件/例外/revision/docRevision/lifecycle**、**8 条候选预览（选中事实优先）**、检索 query/route/maxTopics/topic、Tier2“未参与对照”；完整候选池保留在 raw 审计 JSON，不塞进页面。机器期望与数据集标签不进入表单。
 - 表单维度：问题有效性、上下文充分性、决策适当性、事实正确性、事实必要性、事实充分性、**检索遗漏**、**选择遗漏**（两个独立判断）、时效性（仅 P036）、模式比较（仅分歧）、置信度；允许 `uncertain`，无效样本必须填 `invalid_sample` 原因。外部模型复核默认 `external_llm_review`，不冒充人审。
 - 计分脚本 `eval/score-coverage-review.mjs`：`human_review` 且 reviewer 非模型、`samples>=30`、0 分歧时 `samplesReviewed>=30`（有分歧时 `disagreementsReviewed>=10`）才写 `status=reviewed`；`external_llm_review`、缺新维度或无效样本原因一律 `pending-review`。当前正式 gate 输入 `eval/review/coverage-comparison.json` 为 `pending-review`（samples=100、samplesReviewed=0、invalid=0、disagreements=0）。
-- 修复记录（m20994）：旧表单只展示 `candidateSample` 前 8 条，15 条 inject 的实际选中事实可能不在其中，且没有完整候选池/选中正文/独立遗漏入口，复核材料不成立。现 raw（`a2184bb6…b332`，17,862,124 B）为每个 review 样本保留决策时完整候选池；页面按用户 2026-11-30 要求只展示 8 条预览（选中事实置顶），sample/form 因此缩到 831,952 B / 591,191 B；完整池仍可从 raw 审计。抽样 40 条的 inferred/strict 仍各 15 注入、25 弃权、0 分歧；Tier2 明确 `participated=false`，不是“unavailable 所以同判”。测试 `test/unit/coverage-review.test.mjs` 7/7（含预览上限与选中置顶）。
+- 修复记录（m20994）：旧表单只展示 `candidateSample` 前 8 条，15 条 inject 的实际选中事实可能不在其中，且没有完整候选池/选中正文/独立遗漏入口，复核材料不成立。D-099 前的 raw（`a2184bb6…b332`，17,862,124 B）为每个 review 样本保留决策时完整候选池；页面按用户 2026-11-30 要求只展示 8 条预览（选中事实置顶），当时 sample/form 缩到 831,952 B / 591,191 B。D-099 重建后 raw 为 `175c2bfa…fb08`，17,322,032 B，sample/form 为 838,875 B / 598,359 B，抽样 40 条为 14 注入 + 26 弃权、0 分歧；见 §2.25。完整池仍可从 raw 审计；Tier2 明确 `participated=false`，不是“unavailable 所以同判”。测试 `test/unit/coverage-review.test.mjs` 7/7（含预览上限与选中置顶）。
 
 ### 2.6 Shadow 指标与工具结果触发的回忆（2026-11-28，真机）
 
@@ -612,7 +612,7 @@ Coverage 对照的 341 次比较全部是 same-need/same-candidates 的并行选
 
 用户提供了两份材料：① `C:/Users/LYM/Downloads/answers.coverage.json`，文件自报 `labelSource=human_review`、`reviewer=LYM`、40 行；② 一份 GPT 的 40 题复核，明确要求标为 `external_llm_review`。两者不合并：用户文件按 `human_review` 计分，GPT 文本单独归档，不进入门禁。
 
-**人工复核计分**：`node eval/score-coverage-review.mjs eval/review/coverage-answers.human.json` → `status=reviewed`，`samplesReviewed=39/40`（V2-P030 缺 `factCorrect`），`invalidSamples=0`，`disagreements=0`；`decisionAppropriate` yes 27 / uncertain 12 / no 0；`retrievalMiss=yes` 0；`selectionMiss=yes` 0。`coverage-quality` 因此从 pending-review 变为 reviewed（0 分歧且 39>=30）。
+**人工复核计分（当时对应旧 raw）**：`node eval/score-coverage-review.mjs eval/review/coverage-answers.human.json` → `status=reviewed`，`samplesReviewed=39/40`（V2-P030 缺 `factCorrect`），`invalidSamples=0`，`disagreements=0`；`decisionAppropriate` yes 27 / uncertain 12 / no 0；`retrievalMiss=yes` 0；`selectionMiss=yes` 0。`coverage-quality` 因此从 pending-review 变为 reviewed（0 分歧且 39>=30）。
 
 **但不能把它当质量证明**：39/40 完整、12 条判断为 uncertain、1 条未完成；门禁只检查 labelSource、完整性与分歧覆盖，不检查置信度分布。GPT 复核与 LYM 在 P029/P036 等题上判断相反，保留冲突，不做平均。生产 Active 仍被 `shadow-window`（不足 14 天）与独立 100 条 `human-review`（0 条）阻塞。
 
@@ -626,7 +626,28 @@ Coverage 对照的 341 次比较全部是 same-need/same-candidates 的并行选
 
 这些是 backlog，不是本轮已修复项；没有为过门禁调整 `minRelevance`/`scoreThreshold`，也没有把 `external_llm_review` 计为人工。
 
-**证据**：`eval/review/coverage-answers.human.json`（19,308 B，SHA256 `31dbcdc7…e27c558`）、`eval/review/coverage-comparison.json`（SHA256 `058fee7c…37260a`）、`eval/results/coverage-review-score.json`（SHA256 `2a7972d8…5ea8e4`）、`docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`；D-097。
+**证据**：`eval/review/coverage-answers.human.json`（19,308 B，SHA256 `31dbcdc7…e27c558`）、`eval/review/coverage-comparison.json`（旧 raw 时 SHA256 `058fee7c…37260a`）、`eval/results/coverage-review-score.json`（SHA256 `2a7972d8…5ea8e4`）、`docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md`；D-097。**后续**：D-099 的绑定/时效修复重建了 raw 与 40 条样本，P035/P036/P047/P055 变化；本节 reviewed 结论只对应旧 raw，当前为 pending-review，见 §2.25。
+
+## 2.25 GPT 复核后的绑定/时效修复与覆盖复核增量（2026-11-30）
+
+用户 m21981 认可 GPT 40 题复核的实质发现，m21985 澄清 coverage 答案文件由本人填写（human_review），GPT 文本只是外部复核。本轮按复核修选择层，不改总体架构、不调 minRelevance/scoreThreshold，也不把外部文本算 human_review。
+
+**修复**：新增 `core/select/binding.mjs`（限定词、原子性、直接绑定、salience）；`bindingValues` 支持中文“相关性阈值最终定为 0.25”、箭头旧值→新值、`timeout/重试：300 / 2`；rank/value/groups 接入 binding，covered 排序 binding 降序 → confidence 降序 → 长度升序。组仍原子、不截断。
+
+**真实覆盖复评**（OpenViking 1934，route=find Top5，100 任务）：最终 samples 100、inferredInject 14、strictInject 14、disagreements 0、errors 0。与 HEAD 6912416 相比仅 4 条变化：
+
+| 样本 | 旧选中 | 新选中/决策 | 说明 |
+|---|---|---|---|
+| V2-P035 | Fcf1685def1 | F3feeeb9ea8 | embedding 单属性事实 |
+| V2-P036 | Fa25c513d9e（timeout=900） | F66425e094a（900→300） | 时效/更新优先 |
+| V2-P047 | Fcf1685def1 | F3feeeb9ea8 | embedding 限定词绑定 |
+| V2-P055 | F31e3cf0ad0 | abstain | 候选池 421→168，F31e 未返回；检索非确定性，不是绑定代码 |
+
+**回归与限制**：v2 oracle 选择恢复 1.00/1.00（5,111 tokens）。中途 binding 曾使 V2-P045 弃权，根因是“相关性阈值定为 0.25”未被 `bindingValues` 识别；修复后恢复，并新增中文绑定与 P033 salience 回归测试。P030/P031/P048 仍只有多属性/源码签名事实，按“组原子、不截断”保留；P029/P042 是 route=find Top5 的检索遗漏，不能验收 Hybrid；P059 的 knownFactIds 为空，不能证明已知知识抑制。
+
+**门禁**：`compare-coverage` 重建 raw 后，旧 human 答案对应的样本事实已变，不能直接沿用。新增 `eval/build-coverage-delta.mjs --ids V2-P035,V2-P036,V2-P047,V2-P055` 与 `eval/merge-coverage-answers.mjs`；`score-coverage-review`/release-check 新增 rawSha256 绑定，旧复核不能给新 raw 过门禁。当前 coverage-comparison 为 pending-review，release-check 仍 3 项 block；未伪造 human_review，也未把 4 条变更样本标 invalid 凑 30 条。
+
+**测试/证据**：标准 353 tests / 344 pass / 9 skipped（`docs/evidence/tests-full-20261130ba.txt`，SHA256 `0fa540b2…57fcb9`）；full live 353/353（`docs/evidence/tests-full-20261130bb.txt`，SHA256 `9dcee0e7…822ef9`）；`test/unit/binding.test.mjs` 7/7、`test/unit/coverage-delta.test.mjs` 2/2；raw `175c2bfa…fb08`、sample `b7909cb6…4234`、form `16656b08…1866`。
 
 ## 3. A–F 离线对照
 
@@ -801,6 +822,6 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap；50 任务实评 44 条降到 coverage 0.6364、gap 0.9773、p95 8,613ms，且 FN/FP 含“应设值 vs 观测/示例值”的标签歧义；`tier2.enabled=false` 不变，不能进同步路径。
 - Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
 - 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 回到 0）；DecisionFrame 把 R13 从 5 条降到 1 条但不改变本次注入数；Provisional 在本样本 0 命中，Tier2 未运行。不能以 1 次注入证明 Recall 改善。
-- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天，截至 15:28Z）与独立 100 条 human-review（无 human_review 标签）阻塞；coverage-quality 已由 LYM 39/40 复核变为 reviewed（27 yes / 12 uncertain / 0 no），但 12 条 uncertain 说明它不是质量证明；不得把 v2 的 1.00 写进上线放行结论。
+- 生产 active 仍被 release-check 的 shadow-window（0.18/14 天）、独立 100 条 human-review（无 human_review 标签）与 coverage-quality（D-099 重建 raw 后 4 条变更样本待 delta 复核）阻塞；旧 LYM 39/40 复核只对应旧 raw，且 12 条 uncertain 不是质量证明；不得把 v2 的 1.00 写进上线放行结论。
 - 工具触发正向召回（§2.21）：修复前因 focus 停在 `Write-Error`，知识库中的 COM15 失败原因被判 `gap_not_covered`；修复后 active 注入 F006，seq=25、157 estimated tokens、ledger 1，重复失败未二次注入。这证明 Recall→Selection→Injection 在工具结果刺激下可以走通，但知识来自 stub、LLM 是 mock、只有一条正例，不能当质量或生产能力证据。
 - 下一步：用 eval/review/form-v2*.html 取得 human_review 标签（含 uncertain/invalid_sample），在 Shadow 中做 inferred/strict/tier2 三模式并行对照并复核不一致样本，补真实执行轨迹与 known/next-decision 标注；之后才是官方插件整套 native baseline 与 Task Success。

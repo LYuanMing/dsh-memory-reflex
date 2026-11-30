@@ -7,6 +7,7 @@
  * disagreements it requires at least 10 reviewed disagreements.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { normalizeLabelSource } from "./review-labels.mjs";
@@ -37,7 +38,7 @@ function answerComplete(row, answer) {
   return true;
 }
 
-export function scoreCoverageReview({ raw, sample, answers, reviewer = null, labelSource = null, reviewedAt = null } = {}) {
+export function scoreCoverageReview({ raw, sample, answers, reviewer = null, labelSource = null, reviewedAt = null, rawSha256 = null } = {}) {
   const rows = Array.isArray(sample?.rows) ? sample.rows : (raw?.rows ?? []);
   const answered = answers?.answers && typeof answers.answers === "object" ? answers.answers : {};
   const sourceLabel = normalizeLabelSource(labelSource ?? answers?.labelSource);
@@ -78,6 +79,7 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
     disagreementsReviewed,
     modes: raw?.modes ?? ["inferred", "strict", "tier2"],
     counts: raw?.counts ?? null,
+    rawSha256: rawSha256 ?? null,
     notes: reviewed
       ? "Human-reviewed coverage comparison; " + samplesReviewed + " samples reviewed (" + disagreementsReviewed + " disagreements)."
       : "Coverage comparison not yet certified: " + samplesReviewed + " valid samples reviewed, " + invalidSamples + " invalid; requires human_review with " + (disagreements > 0 ? ">=10 reviewed disagreements" : ">=30 reviewed samples") + "."
@@ -114,7 +116,8 @@ function main() {
   const raw = JSON.parse(readFileSync(rawPath, "utf8"));
   const sample = existsSync(samplePath) ? JSON.parse(readFileSync(samplePath, "utf8")) : { rows: raw.rows ?? [] };
   const answers = JSON.parse(readFileSync(answersPath, "utf8"));
-  const { gate, summary } = scoreCoverageReview({ raw, sample, answers });
+  const rawSha256 = createHash("sha256").update(readFileSync(rawPath)).digest("hex");
+  const { gate, summary } = scoreCoverageReview({ raw, sample, answers, rawSha256 });
   mkdirSync(resolve(root, "eval/review"), { recursive: true });
   mkdirSync(resolve(root, "eval/results"), { recursive: true });
   writeFileSync(outPath, JSON.stringify(gate, null, 2) + "\n");
