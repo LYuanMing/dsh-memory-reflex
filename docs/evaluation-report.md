@@ -936,3 +936,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 解释边界：0 注入不等于“正确弃权”；它说明当前真实桌面负载下 K=0 门没有放行任何事实，也说明尚未观测到真实注入收益。27 个 session 包含本 agent 自己的诊断会话，不是纯用户工作负载；候选 OTR 高而注入 OTR 0，损失在必要性/知识缺口判定层，而不是召回层。
 - 与 2026-11-29 的 0.18 天/1,082 次相比，时间推进来自真实运行，不是补造日志；仍远低于 14 天，不能解除 shadow-window 门禁。
 - 证据：`eval/review/shadow-window.json`、`eval/review/shadow-metrics.desktop-latest.json` / `.md`；D-073/D-085。
+
+## 2.35 Shadow 需求质量审计：0 注入的归因（2026-12-01）
+
+- 对 1.43 天窗口内 40 条 `need_admitted` 逐条匹配 `pre_step_decision` 候选池与弃权原因；候选 ID 用 `eval/snapshot-v2/facts.jsonl` 映射（620 个唯一 ID 中 341 个可映射，55%）。标签为 assistant_curated，不是人审。
+- 结果：29 条 `no_candidates`、11 条 `gap_not_covered`、0 注入；18/40 的 focus 是 `code`、`TypeError`、`danger-full-access`、`LYM`、`这里` 等通用/临时词。
+- 自动标记的 3 个“潜在选择遗漏”逐条复核后全部为假阳性：focus 词面出现在无关事实里（例如 `danger-full-access` 出现在 `ov language` 的 ACL 事实中），而 need 本身是本 agent 自己的代码/命令语法错误。
+- `no_candidates` 的主因是时序：同一回合多条 blocking need 时 `sync_turn_suppressed why=budget_exhausted`（每回合同步后端调用上限 1），异步召回 3,122 ms 后才就绪，pre-step 已用空候选池弃权；下一步 `abstain_no_gap_coverage` 记录 64 个候选，证明候选池后来存在。
+- 结论：本窗口 0 注入不能当作“正确弃权率 100%”，也没有证据表明存在系统性选择遗漏；它主要是自诊断负载、通用 focus 与同步预算时序的结果。需要真实用户工作负载与更长窗口才能估计必要注入/正确弃权比例。
+- 证据：`docs/shadow-need-audit-20261201.md`、`eval/results/shadow-need-audit-20261201.json`、`eval/audit-shadow-needs.mjs`；D-073/D-085。

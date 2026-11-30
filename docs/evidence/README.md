@@ -944,3 +944,11 @@
 - 6,652 次 pre-step 全部弃权、0 注入；候选可用 35/40=0.875、answered 0.875；异步召回 102 样本 p50/p95 181/753.2ms、max 3,122ms；租金 0。
 - 边界：0 注入不等于正确弃权；27 个 session 包含本 agent 自己的诊断会话；候选 OTR 高而注入 OTR 0，损失在必要性/知识缺口判定层。窗口仍远低于 14 天，不能解除门禁。
 - 证据：`eval/review/shadow-window.json`（1.43 天/6,652 决策/27 session）、`eval/review/shadow-metrics.desktop-latest.json` / `.md`；D-073/D-085。
+
+## 86. Shadow 需求质量审计（2026-12-01）
+
+- 40 条 admitted need：29 条 `no_candidates`、11 条 `gap_not_covered`、0 注入；18/40 focus 为通用/临时词（`code`、`TypeError`、`danger-full-access`、`LYM`、`这里` 等）。
+- 自动标记的 3 个“潜在选择遗漏”复核后全部是假阳性：focus 词面出现在无关事实里，need 本身是本 agent 的代码/命令语法错误。
+- `no_candidates` 主因是时序：同回合多条 blocking need 时 `sync_turn_suppressed why=budget_exhausted`（同步上限 1/回合），异步召回 3,122 ms 后才就绪；下一步 `abstain_no_gap_coverage` 记录 64 个候选。
+- 结论：0 注入不能当作“正确弃权率 100%”；也没有证据表明系统性选择遗漏；窗口主要是自诊断负载。需真实用户负载与更长窗口。
+- 证据：`docs/shadow-need-audit-20261201.md`、`eval/results/shadow-need-audit-20261201.json`、`eval/audit-shadow-needs.mjs`；标签 assistant_curated。

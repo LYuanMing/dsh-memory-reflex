@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "9801f7cb58d8d331effde7fa3af60a3ad2024417b4f605f1302dcc62b3c4e7a4",
-      "bytes": 107374
+      "sha256": "4f8555c1f90e6f96f8d6e6fdda553a22bf869d598dd1ddcb1b8130c0b6238dfe",
+      "bytes": 108905
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "ca647e9dfcd21d7da0252fa08e13a25d46475166c27bdec06258fb4e89558e49",
-      "bytes": 131647
+      "sha256": "a55864d5a746e9203e03fef2320627764976e6e317fd2dbdc8eb682ece82acf0",
+      "bytes": 132641
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -3976,6 +3976,21 @@
           "max": 3122
         },
         "rent": 0
+      },
+      "shadowNeedAudit": {
+        "status": "assistant_curated",
+        "date": "2026-12-01",
+        "report": "docs/shadow-need-audit-20261201.md",
+        "json": "eval/results/shadow-need-audit-20261201.json",
+        "script": "eval/audit-shadow-needs.mjs",
+        "admitted": 40,
+        "noCandidates": 29,
+        "gapNotCovered": 11,
+        "injected": 0,
+        "genericFocus": 18,
+        "autoFlaggedSelectionMisses": 3,
+        "confirmedSelectionMisses": 0,
+        "note": "0 injections are not proof of correct abstention; 29/40 had no candidates at decision time, mostly self-diagnostic workload and sync-budget timing; labels are assistant-curated"
       }
     },
     "capabilities": [
