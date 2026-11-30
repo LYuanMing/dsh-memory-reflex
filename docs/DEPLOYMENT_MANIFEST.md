@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `1611cef`（T2/T3 修复后复跑：焦点属性、格式指令过滤、数值 gap、索引加载、实体 focus、dsh 来源 owner；T2 注入当前值 300、T3 弃权不再注入 DSH 事实；441/441 live；前序 `1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `816159d`（2026-12-01 联合检索复核：同批真实 top5 候选池 A–H 臂；E 14/100 任务、14 事实、精确率 1.00、false 0、1,251 token；G_seed4 因 groupGeneration 取代 legacy seedCap 而与 E 相同；441/441 live；前序 `1611cef` T2/T3 修复、`4365223` E1–E7 benchmark 刷新、`1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
