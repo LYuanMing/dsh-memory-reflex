@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `6d8aeba`（2026-12-01：Shadow 窗口推进到 1.43/14 天、6,652 次 pre-step、27 session、40 need、0 注入、候选 OTR 0.875、异步 p50/p95 181/753ms；前序 `816159d` 联合检索复核、`1611cef` T2/T3 修复、`4365223` E1–E7 benchmark 刷新、`1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `2489652`（2026-12-01：Shadow 1.43/14 天、6,652 pre-step、27 session、40 need、0 注入；需求质量审计 29 no_candidates/11 gap_not_covered/18 通用 focus/3 自动标记全为假阳性；前序 `6d8aeba` Shadow 窗口、`816159d` 联合检索复核、`1611cef` T2/T3 修复、`4365223` E1–E7 benchmark 刷新、`1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
