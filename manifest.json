@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "da23de5b64b47cc13e80b3f75a27f9b77cb74e97ed537c5dfbd1771626489389",
-      "bytes": 205283
+      "sha256": "e4ef3466445862a6a27d38257837d1c4dcd9958d3d39249a78a2fd4098285aa0",
+      "bytes": 207636
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "78e31cf8356ec03260ec3d63ef3d5d64d4a9225c1f0a2d16d78ab50c4df9cde4",
-      "bytes": 100526
+      "sha256": "171b8f6a880ebaec5ae94dd5d5ecf18e17afcc419bef2b40cba2b634db35b3e6",
+      "bytes": 102096
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -203,14 +203,14 @@
       "bytes": 2030
     },
     "testsFullStandard": {
-      "path": "docs/evidence/tests-full-20261201ae.txt",
-      "sha256": "d81301b9edc726a47f5e90132840094cbe5ff65c38b4008ae79cbbaee2ba22bf",
-      "bytes": 32053
+      "path": "docs/evidence/tests-full-20261201ag.txt",
+      "sha256": "47b7d32d3e303de8199c992a6945899e5463800bb21a2589367af128a802eabf",
+      "bytes": 32370
     },
     "testsFullLive": {
-      "path": "docs/evidence/tests-full-20261201af.txt",
-      "sha256": "eb25f989c8a3ff6f93f5492d1cc742720467b0d9c0b07d91e9ea449b6abfe18a",
-      "bytes": 31975
+      "path": "docs/evidence/tests-full-20261201ah.txt",
+      "sha256": "4dd1942bd3e83f6ac2b4b8e44ab88514e393831c7099668a27b63b239cb7c381",
+      "bytes": 32293
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "e74185f9452401a722b4968b9a18584eaee84a0c2f1e56161a1c0a20231f791d",
-      "bytes": 125284
+      "sha256": "1fb74c5cecf53540d62cd1b5ef18c44d0f801f06e04020002eeddd7246b2e463",
+      "bytes": 126933
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -369,8 +369,8 @@
     },
     "taskSuccessPilot": {
       "path": "docs/TASK_SUCCESS_PILOT_REPORT.md",
-      "sha256": "5d4cfdeb530ee86d113c7194f3b938a4a1f9173529f6e233b2caca12276c24ac",
-      "bytes": 6171
+      "sha256": "06dcadf7f3dcc44b1b9ac378d23b3a8b435c49ffffced5c9db8e3f17709b2b40",
+      "bytes": 8462
     },
     "taskSuccessEvidence": {
       "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json",
@@ -391,6 +391,21 @@
       "path": "eval/snapshot-live/manifest.json",
       "sha256": "3b1c6da0484c2336143dce1186123fa51eca85316fcc8362560af9e7eecca9aa",
       "bytes": 5507
+    },
+    "taskSuccessExtension": {
+      "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json",
+      "sha256": "0402ec19b25bcb993382cf1d63b398406761ed00cf85fe03ca9d56fed01645fa",
+      "bytes": 4052
+    },
+    "taskSuccessExtensionDecisions": {
+      "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension-decisions.jsonl",
+      "sha256": "75edf0c038b0ed88be7ebcb3c860fd06cfa60548b360143cf7b373696ab0ba26",
+      "bytes": 117425
+    },
+    "taskSuccessExtensionLedger": {
+      "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension-ledger.jsonl",
+      "sha256": "2f1bccd6fe729d633965a98b1ad6cb0aecba8aa5fb34eb52eaa841cfca6e2756",
+      "bytes": 2936
     }
   },
   "acceptance": {
@@ -439,22 +454,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261201af.txt",
-        "live": "docs/evidence/tests-full-20261201af.txt",
-        "standard": "docs/evidence/tests-full-20261201ae.txt",
-        "fullSha256": "eb25f989c8a3ff6f93f5492d1cc742720467b0d9c0b07d91e9ea449b6abfe18a",
-        "standardSha256": "d81301b9edc726a47f5e90132840094cbe5ff65c38b4008ae79cbbaee2ba22bf",
+        "full": "docs/evidence/tests-full-20261201ah.txt",
+        "live": "docs/evidence/tests-full-20261201ah.txt",
+        "standard": "docs/evidence/tests-full-20261201ag.txt",
+        "fullSha256": "4dd1942bd3e83f6ac2b4b8e44ab88514e393831c7099668a27b63b239cb7c381",
+        "standardSha256": "47b7d32d3e303de8199c992a6945899e5463800bb21a2589367af128a802eabf",
         "count": {
-          "tests": 431,
-          "pass": 431,
+          "tests": 435,
+          "pass": 435,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 431,
-          "livePass": 431,
+          "liveTests": 435,
+          "livePass": 435,
           "liveSkipped": 0,
           "standard": {
-            "tests": 431,
-            "pass": 413,
+            "tests": 435,
+            "pass": 417,
             "skipped": 18
           }
         }
@@ -3712,6 +3727,24 @@
           "session-85126416-9539-4cae-ac6e-ff468cf885ed"
         ],
         "note": "Pilot only: n=3, one local model, non-blind, non-human-reviewed; not Task Success rate and not production approval."
+      },
+      "taskSuccessExtension": {
+        "report": "docs/TASK_SUCCESS_PILOT_REPORT.md",
+        "evidence": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json",
+        "decisions": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension-decisions.jsonl",
+        "ledger": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension-ledger.jsonl",
+        "tasks": 3,
+        "success": 1,
+        "ambiguous": 1,
+        "failure": 1,
+        "summary": "T5 success (A 50 / B 0.0, F052); T4 ambiguous (F054 contains default 5.0 and later 30.0, B 30); T6 grounding miss (A 8081 / B 80, attribute 健康检查端口 absent from URL-only fact).",
+        "fixes": [
+          "cleanAttribute trailing default",
+          "META bare 提到",
+          "attributeTokens last possessive",
+          "FactIndex.load assertionType"
+        ],
+        "note": "Extension only: n=3, one local model, non-blind, non-human-reviewed; the T6 failure is kept as a semantic coverage gap, not converted into a success."
       }
     },
     "capabilities": [
@@ -3856,6 +3889,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T03:41:54.755+08:00",
+  "updatedAt": "2026-12-01T04:13:57.241+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

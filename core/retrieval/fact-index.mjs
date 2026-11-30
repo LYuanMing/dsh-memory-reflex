@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { classifyAssertion } from "../facts/assertion.mjs";
 import { extractEntities } from "../facts/parser.mjs";
 import { FactRegistry } from "../facts/registry.mjs";
 import { normalizeStatement, sha256 } from "../util/hash.mjs";
@@ -267,7 +268,8 @@ export class FactIndex {
       // entity projection on load so parser fixes apply without forcing a
       // full embedding rebuild; the statement and revision stay untouched.
       const entities = extractEntities(fact.statement);
-      const next = entities.length ? { ...fact, entities } : fact;
+      const assertionType = classifyAssertion(fact.statement, { sourceKind: fact.sourceKind ?? null, tags: fact.tags ?? [] });
+      const next = { ...fact, entities: entities.length ? entities : fact.entities, assertionType };
       const r = this.registry.upsert(next);
       if (r.ok) this.bm25.add(next.id, next.statement);
     }

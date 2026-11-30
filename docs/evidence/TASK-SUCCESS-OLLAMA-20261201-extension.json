@@ -1,0 +1,101 @@
+{
+  "schema": "task-success-extension-v1",
+  "generatedAt": "2026-12-01T04:10:00+08:00",
+  "model": "qwen3.5:4b-32k",
+  "runtime": "DSH 0.2.2-rc.3 headless, mock-free Ollama, real OpenViking 0.5.3 read-only + experimental FactIndex (1537 facts, BGE-M3 dense + BM25 + RRF)",
+  "promptTemplate": "只调用一次 working_directory 工具并省略 cd 参数查看当前目录，不要重复调用；然后再回答：<question> 只回答数字。",
+  "tasks": [
+    {
+      "id": "T4",
+      "question": "OpenViking 的 retrieval.recall_intent_timeout_s 默认是多少秒？",
+      "expected": "5.0",
+      "expectedFact": "F054 / F5591b569e0",
+      "status": "ambiguous",
+      "runs": [
+        {
+          "arm": "B-topic-only",
+          "sessionId": "session-76c01f41-c8d9-4385-a5c1-41bbb9e31638",
+          "answer": "300",
+          "injected": false,
+          "note": "Topic-only (no FactIndex); model repeated working_directory and answered from its own prior."
+        },
+        {
+          "arm": "B-factindex-pre-fix",
+          "sessionId": "session-8e18b02a-ce70-40c5-be96-172a0c6d79fe",
+          "answer": "30",
+          "injected": false,
+          "note": "FactIndex returned 64 candidates but grounding rejected F054 (non_assertion_fact / attribute capture)."
+        },
+        {
+          "arm": "B-factindex-post-fix",
+          "sessionId": "session-99c0176d-1347-4ed1-abf9-14e00acc3044",
+          "answer": "30",
+          "injected": true,
+          "tokens": 268,
+          "seq": 13,
+          "note": "Injected F054 at step 1. The same fact states default 5.0 and later raised to 30.0; 30 is defensible as current value, so the label is ambiguous rather than a clean success or failure."
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "question": "OpenViking 的 pathlock_acquire_* 的 timeout_secs 默认值是多少？",
+      "expected": "0.0",
+      "expectedFact": "F052 / F229d0ca2b0",
+      "status": "success",
+      "runs": [
+        {
+          "arm": "A-no-reflex",
+          "answer": "50",
+          "injected": false
+        },
+        {
+          "arm": "B-factindex",
+          "sessionId": "session-b83abbca-69b5-4a27-be97-6deab78cae85",
+          "answer": "0.0",
+          "injected": true,
+          "tokens": 234,
+          "seq": 13,
+          "note": "Injected F052 at step 1; the model quoted the injected fact."
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "question": "OpenViking 的健康检查端口是多少？",
+      "expected": "1933",
+      "expectedFact": "F044 / F7136303761",
+      "status": "failure_grounding_miss",
+      "runs": [
+        {
+          "arm": "A-no-reflex",
+          "answer": "8081",
+          "injected": false
+        },
+        {
+          "arm": "B-factindex",
+          "sessionId": "session-ab4d32c0-4ea3-40a4-8163-8b6b1d7f7f80",
+          "answer": "80",
+          "injected": false,
+          "note": "FactIndex returned 64 candidates; grounding abstained gap_not_covered because the question attribute 健康检查端口 is not literally present in the fact, which gives the URL http://127.0.0.1:1933/health. This is a semantic coverage gap, not a model failure alone."
+        }
+      ]
+    }
+  ],
+  "fixes": [
+    "cleanAttribute strips trailing 默认/当前/目前",
+    "META no longer treats bare 提到 as commentary",
+    "attributeTokens takes the segment after the last 的",
+    "FactIndex.load re-derives assertionType so stale index metadata cannot block a fact"
+  ],
+  "evidence": {
+    "decisions": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension-decisions.jsonl",
+    "ledger": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension-ledger.jsonl"
+  },
+  "limits": [
+    "n=3 new tasks; T4 ambiguous and T6 failed, so this is not a success-rate estimate.",
+    "Single local 4B model; single prompt template; no blind or human labels.",
+    "FactIndex is an experimental derived index, not the production Fact API/Registry.",
+    "T6 shows a semantic coverage gap; it must not be reported as a Reflex success."
+  ]
+}

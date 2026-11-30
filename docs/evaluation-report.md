@@ -903,3 +903,10 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 关键对照：同一 commitTokenThreshold 问题在 Topic-only B 运行（`session-9cbfb6e3-0b79-4cc8-b2c1-93a8c2542e1b`）中 focus 已正确但 25 个 topic 候选全部 entity=0，最终输出 5；接 FactIndex 后 step2 注入 F008，输出 8000。这证明事实级召回补回了 Topic Top-5 的遗漏，而不仅是改了措辞。
 - 限制：n=3、单模型、单 prompt 模板、任务在早前失败案例上选定、非盲测、非人审；注入事实 lifecycle=unknown（conditional）；FactIndex 是实验派生索引，不是生产 Fact API/Registry；不证明真实用户 Task Success、Steps/Wrong-path 收益或生产 Active/Tier2。
 - 证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json`（8,010 B，SHA256 7867a59d...92a0）、`-decisions.jsonl`（11,668 B）、`-ledger.jsonl`（3,169 B）；快照 `eval/snapshot-live/`；D-116；详见 [TASK_SUCCESS_PILOT_REPORT](TASK_SUCCESS_PILOT_REPORT.md)。
+
+### 2.32.1 扩展 3 个任务与 4 个真实修复（同日）
+
+- 追加 T4/T5/T6，仍用相同 prompt 模板与 FactIndex。结果不是 3/3：T5 成功（A 50 / B 0.0，注入 F052，234 tokens，seq 13）；T4 为 **ambiguous**（注入 F054，268 tokens；同一事实同时写“默认 5.0”和“后来提到 30.0”，B 输出 30 可解释为当前有效值）；T6 为 **grounding miss**（A 8081 / B 80；FactIndex 返回 64 候选，但问题属性“健康检查端口”未字面出现在只给 URL 的事实里，gate 以 gap_not_covered 弃权）。
+- 扩展运行暴露并修复 4 个缺陷：`cleanAttribute` 未剥离尾部“默认/当前/目前”；`META` 把裸“提到”当元评论，使“把 timeout 提到 30.0”被判 comment；`attributeTokens` 未取最后一个“的”后的属性段；`FactIndex.load` 未重算 `assertionType`，旧索引元数据继续阻止已修复事实。
+- 结论：事实级召回之后仍存在“属性语义覆盖”缺口；T4 暴露同一事实混合默认值与变更值，应按原子事实/生命周期拆分，而不是调阈值。新增 n=3 中 1 成功、1 ambiguous、1 失败，不能提高成功率口径。
+- 证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json`（4,052 B，SHA256 0402ec19...45fa）、`-extension-decisions.jsonl`（117,425 B，75edf0c0...ba26）、`-extension-ledger.jsonl`（2,936 B，2f1bccd6...2756）；会话 T4 `session-76c01f41-…` / `session-8e18b02a-…` / `session-99c0176d-…`，T5 `session-b83abbca-…`，T6 `session-ab4d32c0-…`；D-117。

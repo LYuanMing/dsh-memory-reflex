@@ -89,6 +89,7 @@ function cleanAttribute(raw) {
   return String(raw ?? "")
     .replace(/必须|到底|究竟|大概|一般|具体/g, "")
     .replace(/\s*(?:的)?\s*(?:取值|数值|参数值|值)\s*$/g, "")
+    .replace(/\s*(?:默认|当前|目前)\s*$/g, "")
     .replace(/\s*(?:应|应该|应当|需要|必须|可|可以)?\s*(?:设为|设置为|调整为|改为|改到|降到|调到|减少到|增加到|降低到|提高到|调低|提高|降低|减少|增加|调整|设|取)\s*(?:到|为|成)?\s*$/g, "")
     .trim();
 }
@@ -97,6 +98,12 @@ export function attributeTokens(need) {
   const q = String(need?.question ?? "");
   const m = q.match(QUESTION_ATTR);
   let raw = cleanAttribute(m?.[1] ?? "");
+  // "X 的 Y 的 timeout_secs 默认值" captures the whole phrase; the
+  // attribute is the segment after the last possessive marker.
+  if (raw.includes("的")) {
+    const parts = raw.split("的").map((s) => s.trim()).filter(Boolean);
+    raw = parts.length ? parts[parts.length - 1] : "";
+  }
   // "配置回读 timeout 的值是多少" captures only the generic word 值. Recover
   // the attribute immediately before 的 instead of treating 值 as a key.
   if (!raw) {

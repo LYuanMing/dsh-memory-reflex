@@ -342,7 +342,41 @@ test("grounding rejects a parameter binding from a different sentence", () => {
     assertionType: "assertion"
   };
   assert.equal(assessGrounding({ need, fact }).ok, false);
-});test("grounding strips a generic value suffix and binds the attribute token", () => {
+});test("grounding takes the attribute after the last possessive marker", () => {
+  const need = {
+    question: "OpenViking 的 pathlock_acquire_* 的 timeout_secs 默认值是多少？",
+    entities: ["OpenViking", "pathlock_acquire_*", "timeout_secs"],
+    structure: { focus: "pathlock_acquire_*" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "`.path.ovlock` 是会泄漏的路径租约，`pyagfs/async_client.py:363` 的 `pathlock_acquire_*` 默认 `timeout_secs=0.0`——既不等也不回收陈旧租约。",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "assertion"
+  };
+  assert.deepEqual(attributeTokens(need), ["timeout_secs"]);
+  assert.equal(assessGrounding({ need, fact }).ok, true);
+});
+
+test("grounding strips a trailing default modifier from the attribute", () => {
+  const need = {
+    question: "OpenViking 的 retrieval.recall_intent_timeout_s 默认是多少秒？",
+    entities: ["OpenViking", "retrieval.recall_intent_timeout_s"],
+    structure: { focus: "retrieval.recall_intent_timeout_s" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "检索意图识别：`retrieve/context_assembler/expansion.py:47-59` 用 `asyncio.wait_for(..., timeout=retrieval.recall_intent_timeout_s)`，默认 5.0 秒，超时则降级成「用原查询」。",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "assertion"
+  };
+  assert.deepEqual(attributeTokens(need), ["retrieval.recall_intent_timeout_s"]);
+  assert.equal(assessGrounding({ need, fact }).ok, true);
+});
+
+test("grounding strips a generic value suffix and binds the attribute token", () => {
   const need = {
     question: "配置回读 timeout 的值是多少？",
     entities: ["配置回读", "timeout"],

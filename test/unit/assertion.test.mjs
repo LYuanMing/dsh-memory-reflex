@@ -14,6 +14,12 @@ test("a real value assertion remains injectable", () => {
   assert.equal(assertionUsable("assertion"), true);
 });
 
+test("a change record that raises a value is not meta commentary", () => {
+  const text = "检索意图识别：把 retrieval.recall_intent_timeout_s 提到 30.0 后，IntentAnalyzer.analyze 直接调用成功。";
+  assert.equal(classifyAssertion(text), "assertion");
+  assert.equal(assertionUsable(classifyAssertion(text), { question: "retrieval.recall_intent_timeout_s 默认是多少秒？" }), true);
+});
+
 test("a change record is an assertion, not automatically outdated", () => {
   assert.equal(classifyAssertion("timeout 已从 600 调整为 900。"), "assertion");
   assert.equal(classifyAssertion("旧值是 600，已被 900 取代。"), "outdated");

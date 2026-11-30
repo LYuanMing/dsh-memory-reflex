@@ -85,3 +85,24 @@ T1/T2 的轨迹相同；B 的 `fact_index_query` 分别在 148–231 ms 内返�
 ## 7. 结论
 
 这是 Reflex 的第一个**真实模型端到端 Task Success pilot**：执行期工具步骤后按时注入、最终答案由错转对。它把 E7 从 pending 推进到 “pilot / mechanism-level”，但不改变生产 Active 的 blocked 状态；下一步应把它扩展为 50 任务、独立盲测、多模型与人工判分，并单独报告 Task Success、Steps、Wrong-path、tokens 与 OTR。
+
+## 8. 扩展运行（2026-12-01，3 个新任务）
+
+原 3 个任务之后追加 3 个问题，使用相同 prompt 模板（“只调用一次 working_directory…”），B 臂使用 FactIndex。结果不是 3/3，必须按原样记录：
+
+| 任务 | 问题 | 期望 | A 无 Reflex | B Reflex | 结论 |
+|---|---|---|---|---|---|
+| T4 | `retrieval.recall_intent_timeout_s` 默认多少秒 | 5.0 | 未跑 | 30 | **ambiguous**：注入 F054（268 tokens，seq 13），但同一事实同时写“默认 5.0”和“后来提到 30.0”；30 可解释为当前有效值，标签本身有歧义 |
+| T5 | `pathlock_acquire_*` 的 `timeout_secs` 默认值 | 0.0 | 50 | 0.0 | **success**：注入 F052（234 tokens，seq 13），模型引用注入事实 |
+| T6 | OpenViking 健康检查端口 | 1933 | 8081 | 80 | **failure（grounding miss）**：FactIndex 返回 64 候选，但问题属性“健康检查端口”没有字面出现在只给 URL 的事实里，gate 以 `gap_not_covered` 弃权；这是语义覆盖缺口，不是模型单独失败 |
+
+扩展运行暴露并修复了 4 个真实缺陷：
+
+1. `cleanAttribute` 未剥离尾部“默认/当前/目前”，导致“默认是多少”把“默认”当成属性名。
+2. `META` 正则把裸“提到”当作元评论，使“把 timeout 提到 30.0”这类真实变更事实被判 `comment` 而拒绝注入。
+3. `attributeTokens` 对“X 的 Y 的 timeout_secs”只取整段，现改为取最后一个“的”后的属性段。
+4. `FactIndex.load` 只重算 entities、不重算 `assertionType`，旧索引元数据会把已修复的事实继续判为 comment；现在加载时重新分类。
+
+证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json`、`…-extension-decisions.jsonl`、`…-extension-ledger.jsonl`。会话：T4 `session-76c01f41-…`（topic-only，300）、`session-8e18b02a-…`（修复前，30）、`session-99c0176d-…`（修复后注入，30）；T5 `session-b83abbca-…`（注入，0.0）；T6 `session-ab4d32c0-…`（弃权，80）。
+
+限制：新增 n=3，其中 1 个 ambiguous、1 个 failure，不能据此提高成功率；仍为单模型、单模板、非盲测、非人审。T6 说明事实级召回之后仍需要属性语义覆盖；不能用增加正则或调阈值掩盖。

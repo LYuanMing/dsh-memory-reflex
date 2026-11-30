@@ -1794,3 +1794,19 @@
 **证据**：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json`（8,010 B，SHA256 `7867a59d3561de9cec09d4b3d07cd63964e20e3619ba188c0a281f19de8e92a0`）、`-decisions.jsonl`（11,668 B，SHA256 `283752c65778a62c6eea3b7adb96527d01d84d9800e8b8b35f5d68b2dcee553e`）、`-ledger.jsonl`（3,169 B，SHA256 `ae4b217839617d13bbb0ed7299127236ad84c671f40a63f1828a322dc179b53c`）；报告 `docs/TASK_SUCCESS_PILOT_REPORT.md`；evaluation-report §2.32。
 
 **限制**：n=3、单模型、单 prompt 模板、任务在早前失败案例上选定、非盲测、非人审；注入事实 lifecycle=unknown（conditional）；FactIndex 是实验派生索引，不是生产 Fact API/Registry；不证明真实用户 Task Success、Steps/Wrong-path 收益或生产 Active/Tier2。
+
+## D-117 任务成功扩展：属性默认词、裸“提到”、多“的”属性与索引断言类型
+
+**背景**：在 D-116 的 3 个成功任务后追加 T4/T5/T6，结果不是 3/3。T5 成功（A 50 / B 0.0，注入 F052）；T4 ambiguous（注入 F054，但同一事实同时写“默认 5.0”和“后来提到 30.0”，输出 30 可解释为当前值）；T6 失败（A 8081 / B 80，FactIndex 有 64 候选但 gate 以 `gap_not_covered` 弃权）。排查发现四个真实缺陷，均在选择/解析层，不在模型或阈值。
+
+**修复**：
+- `core/select/grounding.mjs` 的 `cleanAttribute` 剥离尾部“默认/当前/目前”，避免“默认是多少”把“默认”当成属性名。
+- `core/facts/assertion.mjs` 的 `META` 不再把裸“提到”当作元评论；只把“上面/前文提到”“提到过/该/此”视为评论，使“把 timeout 提到 30.0”成为可注入的变更断言。
+- `core/select/grounding.mjs` 的 `attributeTokens` 在属性短语含多个“的”时取最后一个“的”后的段，修复“pathlock_acquire_* 的 timeout_secs”。
+- `core/retrieval/fact-index.mjs` 的 `load` 重新计算 `assertionType`（与 entities 一样），避免旧索引把已修复事实继续判为 comment。
+
+**决定**：这些是解析/覆盖层的确定性修复，不是为 T4/T6 调阈值；T6 的属性语义覆盖缺口保留为真实失败，不用增加正则掩盖。T4 暴露同一事实混合默认值与变更值，后续应按原子事实/生命周期拆分，而不是改标签。
+
+**证据**：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json`（4,052 B，SHA256 `0402ec19b25bcb993382cf1d63b398406761ed00cf85fe03ca9d56fed01645fa`）、`…-extension-decisions.jsonl`（117,425 B，`75edf0c038b0ed88be7ebcb3c860fd06cfa60548b360143cf7b373696ab0ba26`）、`…-extension-ledger.jsonl`（2,936 B，`2f1bccd6fe729d633965a98b1ad6cb0aecba8aa5fb34eb52eaa841cfca6e2756`）；报告 `docs/TASK_SUCCESS_PILOT_REPORT.md` §8；evaluation-report §2.32.1；测试 `test/unit/{grounding,assertion,fact-index}.test.mjs`。
+
+**限制**：新增 n=3 中 1 成功、1 ambiguous、1 失败，不能提高成功率口径；仍为单模型、单模板、非盲测、非人审；FactIndex 是实验派生索引；T6 失败归因于属性语义覆盖，不是生产 Active 的放行依据。

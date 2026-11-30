@@ -904,3 +904,12 @@
 - 关键负对照：同一 commitTokenThreshold 问题在 Topic-only B 运行 `session-9cbfb6e3-0b79-4cc8-b2c1-93a8c2542e1b` 中 focus 正确但 25 个 topic 候选全部 `entity=0`，输出 5；接 FactIndex 后 step2 注入 F008，输出 8000。
 - 证据：`TASK-SUCCESS-OLLAMA-20261201.json`（8,010 B，SHA256 `7867a59d3561de9cec09d4b3d07cd63964e20e3619ba188c0a281f19de8e92a0`）、`TASK-SUCCESS-OLLAMA-20261201-decisions.jsonl`（11,668 B，SHA256 `283752c65778a62c6eea3b7adb96527d01d84d9800e8b8b35f5d68b2dcee553e`）、`TASK-SUCCESS-OLLAMA-20261201-ledger.jsonl`（3,169 B，SHA256 `ae4b217839617d13bbb0ed7299127236ad84c671f40a63f1828a322dc179b53c`）；快照 `eval/snapshot-live/`；报告 `docs/TASK_SUCCESS_PILOT_REPORT.md`；D-116。
 - 限制：n=3、单模型、单 prompt 模板、非盲测、非人审；FactIndex 是实验派生索引，不是生产 Fact API/Registry；不证明真实用户 Task Success、Steps/Wrong-path 收益或生产 Active/Tier2。
+
+### 83.1 扩展 3 个任务与 4 个真实修复（2026-12-01）
+
+- 追加 T4/T5/T6，仍用相同 prompt 模板与 FactIndex。T5 成功：A 50 / B 0.0，注入 F052（234 tokens，seq 13），会话 `session-b83abbca-69b5-4a27-be97-6deab78cae85`。
+- T4 ambiguous：B 注入 F054（268 tokens，seq 13），但同一事实同时写“默认 5.0”和“后来提到 30.0”，输出 30 可解释为当前有效值；会话 `session-99c0176d-1347-4ed1-abf9-14e00acc3044`；修复前 `session-8e18b02a-ce70-40c5-be96-172a0c6d79fe` 无注入输出 30，Topic-only `session-76c01f41-c8d9-4385-a5c1-41bbb9e31638` 输出 300。
+- T6 failure（grounding miss）：A 8081 / B 80；FactIndex 返回 64 候选但问题属性“健康检查端口”未字面出现在只给 URL 的事实里，gate 以 `gap_not_covered` 弃权；会话 `session-ab4d32c0-4ea3-40a4-8163-8b6b1d7f7f80`。
+- 修复 4 个缺陷：`cleanAttribute` 剥离尾部“默认/当前/目前”；`META` 不再把裸“提到”当元评论；`attributeTokens` 取最后一个“的”后的属性段；`FactIndex.load` 重算 `assertionType`。
+- 证据：`TASK-SUCCESS-OLLAMA-20261201-extension.json`（4,052 B，SHA256 `0402ec19b25bcb993382cf1d63b398406761ed00cf85fe03ca9d56fed01645fa`）、`…-extension-decisions.jsonl`（117,425 B，`75edf0c038b0ed88be7ebcb3c860fd06cfa60548b360143cf7b373696ab0ba26`）、`…-extension-ledger.jsonl`（2,936 B，`2f1bccd6fe729d633965a98b1ad6cb0aecba8aa5fb34eb52eaa841cfca6e2756`）；D-117。
+- 限制：新增 n=3 中 1 成功、1 ambiguous、1 失败，不能提高成功率口径；T6 是属性语义覆盖缺口，不能用调阈值掩盖。

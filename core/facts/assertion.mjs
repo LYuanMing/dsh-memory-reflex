@@ -9,7 +9,7 @@ import { normalizeSpace } from "../util/text.mjs";
 export const ASSERTION_TYPES = ["assertion", "historical_question", "quoted", "comment", "plan", "hypothesis", "outdated"];
 
 const QUOTED = /(问题|提问|原文|引用|摘录|记录)[「“"]|[「“"][^」”"]{6,}(有哪些|是什么|怎么|如何|为什么|是否)[^」”"]*[」”"]/;
-const META = /(抽查|提到|引用|评论|备注|注[:：]|补充说明|原文|问题[「“"]|S\d+\s*中\s*F\d+|F\d{3,}.*(?:早期|旧|已过时|可能已过时|设计建议))/i;
+const META = /(抽查|(?:上面|前文|上文|之前|前面)提到|提到(?:过|该|此)|引用|评论|备注|注[:：]|补充说明|原文|问题[「“"]|S\d+\s*中\s*F\d+|F\d{3,}.*(?:早期|旧|已过时|可能已过时|设计建议))/i;
 const QUESTION = /[?？]|(是否|有哪些|是什么|怎么|如何|为什么|哪个|多少)/;
 const PLAN = /(计划|打算|拟|将要|待办|准备|后续会|将会|下一步(?:计划|将|会|拟|打算))/;
 const HYPOTHESIS = /(假设|假如|推测|猜测|可能|也许|待验证|未验证)/;

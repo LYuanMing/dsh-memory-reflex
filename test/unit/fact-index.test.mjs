@@ -78,6 +78,19 @@ test("load re-derives entities so parser fixes apply without a rebuild", () => {
   }
 });
 
+test("load re-derives assertion typing so stale index metadata cannot block a fact", () => {
+  const dir = mkdtempSync(join(tmpdir(), "fact-index-assertion-"));
+  try {
+    const path = join(dir, "index.json");
+    const idx = new FactIndex({ scopeUri: scope });
+    idx.upsert([{ ...f1, assertionType: "comment" }]);
+    idx.save(path);
+    const loaded = new FactIndex({ scopeUri: scope });
+    loaded.load(path);
+    assert.equal(loaded.registry.get(f1.id).assertionType, "assertion");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("read-back verifies the statement in the authoritative document", async () => {
   const idx = new FactIndex({ scopeUri: scope });
   idx.upsert([f1]);
