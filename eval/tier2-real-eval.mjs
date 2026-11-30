@@ -8,6 +8,7 @@ const endpoint = process.env.TIER2_ENDPOINT ?? "http://127.0.0.1:11434/api/chat"
 const model = process.env.TIER2_MODEL ?? "qwen3.5:4b";
 const limit = Number(process.env.TIER2_LIMIT ?? 20);
 const timeoutMs = Number(process.env.TIER2_TIMEOUT_MS ?? 45000);
+const outName = process.env.TIER2_OUT ?? `tier2-real-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${limit}`;
 
 const tasks = readFileSync(join(root, "eval/snapshot-v2/tasks.jsonl"), "utf8").split(/\r?\n/).filter(Boolean).map(JSON.parse);
 const facts = new Map();
@@ -26,7 +27,7 @@ const config = makeConfig({
 config.budgets.tier2TimeoutMs = timeoutMs;
 const assessor = new SemanticAssessor(config, { fetchImpl: globalThis.fetch });
 const rows = [], latencies = [];
-let gapCalls = 0, gapCorrect = 0, coverageTp = 0, coverageTn = 0, coverageFp = 0, coverageFn = 0, unknown = 0;
+let gapCalls = 0, gapCorrect = 0, coverageTp = 0, coverageTn = 0, coverageFp = 0, coverageFn = 0, unknown = 0, skipped = 0;
 
 async function inferGap(question) {
   const body = { model, messages: [
@@ -47,7 +48,7 @@ for (const task of picked) {
   const need = { kind: task.needKind, gap: { type: task.gapType }, question: task.question };
   const factId = task.expectedDecision === "inject" ? task.expectedFacts[0] : task.sourceFact;
   const fact = facts.get(factId);
-  if (!fact) { rows.push({ id: task.id, skipped: "missing_fact", factId }); continue; }
+  if (!fact) { skipped++; rows.push({ id: task.id, skipped: "missing_fact", factId }); continue; }
   const started = Date.now();
   const verdict = await assessor.assess({ need, fact });
   const durationMs = Date.now() - started;
@@ -70,11 +71,13 @@ const summary = {
   generatedAt: new Date().toISOString(), kind: "tier2-real-model-pilot",
   endpoint, model, limit, timeoutMs,
   tasks: rows.length,
-  coverage: { tp: coverageTp, tn: coverageTn, fp: coverageFp, fn: coverageFn, unknown, accuracy: pct(coverageTp + coverageTn, rows.length), precision: pct(coverageTp, coverageTp + coverageFp), recall: pct(coverageTp, coverageTp + coverageFn) },
+  assessed: coverageTp + coverageTn + coverageFp + coverageFn,
+  skipped,
+  coverage: { tp: coverageTp, tn: coverageTn, fp: coverageFp, fn: coverageFn, unknown, accuracy: pct(coverageTp + coverageTn, coverageTp + coverageTn + coverageFp + coverageFn), precision: pct(coverageTp, coverageTp + coverageFp), recall: pct(coverageTp, coverageTp + coverageFn) },
   gapInference: { calls: gapCalls, correct: gapCorrect, accuracy: pct(gapCorrect, gapCalls) },
   latency: { p50: sorted[Math.floor((sorted.length - 1) / 2)] ?? null, p95: sorted[Math.floor((sorted.length - 1) * 0.95)] ?? null, n: sorted.length }
 };
 mkdirSync(join(root, "eval/results"), { recursive: true });
-writeFileSync(join(root, "eval/results/tier2-real-20261129.json"), JSON.stringify({ summary, rows }, null, 2));
-writeFileSync(join(root, "eval/results/tier2-real-20261129.md"), "# Tier-2 real-model pilot\n\n" + JSON.stringify(summary, null, 2) + "\n");
+writeFileSync(join(root, `eval/results/${outName}.json`), JSON.stringify({ summary, rows }, null, 2));
+writeFileSync(join(root, `eval/results/${outName}.md`), "# Tier-2 real-model pilot\n\n" + JSON.stringify(summary, null, 2) + "\n");
 console.log(JSON.stringify(summary, null, 2));

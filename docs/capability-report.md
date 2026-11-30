@@ -104,12 +104,12 @@
 | 补充召回去重 | 证据版本未变时 `no_new_evidence`；同步预算耗尽后每回合只记一次 `sync_turn_suppressed` | app 集成用例；D-047 |
 | 跨 need/版本去重 | `id:revision`；同 id 不同 revision 可重选；`claimed` 防同 step 重复；`already_selected` | `test/unit/selection-dedupe.test.mjs` 3；D-048 |
 | 修复前后同条件回放 | 24 会话/3,511 事件：need 56→29，注入 0→1（52 tokens），R5 18/R13 5；重复 rule+question 35→8 | `eval/results/workload-replay-pre-repair-6be7933.json`、`workload-replay-v9.json`；§2.11；D-050 |
-| Tier2 真实模型隔离评估 | qwen3.5:4b：coverage 0.90（tp8/tn10/fp0/fn2）、gap 0.95；p50 4,189ms/p95 6,097ms，超生产 cap 1,500ms | `eval/results/tier2-real-20261129.json`；D-049 |
+| Tier2 真实模型隔离评估 | qwen3.5:4b：20 任务 coverage 0.90（tp8/tn10/fp0/fn2）、gap 0.95；50 任务实评 44 条 coverage 0.6364（tp13/tn15/fp4/fn12）、gap 0.9773；p95 5,394/8,613ms，超生产 cap 1,500ms；仅离线，不参与选择 | `eval/results/tier2-real-20261130-{20,50}.json`；D-049/D-096 |
 | 独立标注模板 | 从 v9 的 29 准入 + 527 silent 分层抽 59 行；隐藏检测器决策、候选、gate、事实；`labelSource=unannotated` | `eval/annotation/real-workload-20261129.json`、`eval/annotation/README.md` |
 | 认知上下文审计 | 12 字段此前只写日志；现在只有 taskFrame 进入 question/entities/工具问题，其余字段仍审计；不声称能预测 nextDecision | D-051 |
 | CASE-C 限制类问题 | “已知限制/职责边界”归 condition；限制事实须同子句含实体+限制标记；关闭 parameter→version 的 RELATED 回退；新增 2 条 grounding 回归 | `core/select/grounding.mjs`、`core/need/detector.mjs`；D-053 |
 
-**仍未证明**：必要性、漏召回、Task Success、真实决策收益都需要 59 行人工标注与模型执行；回放是 current-memory counterfactual，不是时间正确的历史验证；Tier2 的 0.90 不是 gold，且延迟不适合同步路径。
+**仍未证明**：必要性、漏召回、Task Success、真实决策收益都需要 59 行人工标注与模型执行；回放是 current-memory counterfactual，不是时间正确的历史验证；Tier2 的 0.90/0.6364 都不是 gold，且延迟不适合同步路径，生产 `tier2.enabled=false` 不变。
 
 ## 判定规则
 

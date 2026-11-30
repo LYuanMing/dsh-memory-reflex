@@ -652,7 +652,7 @@
 
 **方法**：`eval/tier2-real-eval.mjs` 取 v2 的 20 条任务（10 正/10 负），事实来自 `eval/snapshot-v2`，调用本地 Ollama `qwen3.5:4b` 原生 `/api/chat`（`stream:false, think:false, format:"json"`），同时测事实覆盖判定与 gap 推断；eval-only 超时 45,000ms，生产 cap 仍是 1,500ms。
 
-**结果**：`eval/results/tier2-real-20261129.json`：coverage tp8/tn10/fp0/fn2，accuracy 0.90，precision 1.00，recall 0.80；gap inference 19/20=0.95；延迟 p50 4,189ms、p95 6,097ms。4 条 pilot 的 coverage 只有 0.50，说明小样本波动大。
+**结果（2026-11-29 首次运行）**：coverage tp8/tn10/fp0/fn2，accuracy 0.90，precision 1.00，recall 0.80；gap inference 19/20=0.95；延迟 p50 4,189ms、p95 6,097ms。4 条 pilot 的 coverage 只有 0.50，说明小样本波动大。2026-11-30 复跑同一 20 条时 p50/p95 为 3,677/5,394ms，复跑结果在 `eval/results/tier2-real-20261130-20.json`；原始 2026-11-29 结果文件保留在 `eval/results/tier2-real-20261129.json/.md`，上面的 4,189/6,097ms 即其内容。
 
 **裁决**：
 1. 只作为隔离实验证据，不改变 `tier2.enabled=false` 的生产默认，也不把 0.90 当 gold。
@@ -660,7 +660,7 @@
 3. 本地模型延迟是生产 cap 的 2.7–4 倍，不能直接进同步路径；若未来启用，只能异步/离线复核。
 4. 真实模型评估不绕过权限与项目隔离：Tier2 输入仍受 scope 校验，结果只影响属性/缺口判定。
 
-**证据**：`eval/tier2-real-eval.mjs`、`eval/results/tier2-real-20261129.json/.md`；D-021 的接线不变。
+**证据**：`eval/tier2-real-eval.mjs`、`eval/results/tier2-real-20261129.json/.md`（首次）与 `eval/results/tier2-real-20261130-20.json/.md`（复跑）；D-021 的接线不变。
 
 ## D-050 修复前后同条件回放与真实标注模板（2026-11-29）
 
@@ -1382,3 +1382,35 @@
 **测试**：`test/unit/coverage-review.test.mjs` 7/7（新增“预览最多 8 条且选中置顶”）；全量标准 **343 tests / 334 pass / 9 skipped**（`docs/evidence/tests-full-20261130af.txt`，SHA256 `cb49b696…95f08`），full live **343/343**（`docs/evidence/tests-full-20261130ae.txt`，SHA256 `e2d00b66…443c`；Fact API 需 `--memories-root` 且用 `FACT_API_KEY_FILE`，不是 `keys[0].api_key`）。
 
 **限制**：页面只给 8 条预览，复核更大候选池时必须查 raw；这不是覆盖率证明；Tier2 未参与；Human review 仍为 0，coverage-quality 与生产 Active 继续 blocked。
+
+
+## D-096：Tier2 本地模型 50 任务 pilot 与分母修正（2026-11-30）
+
+**背景（用户 m21519）**：用户启动 Ollama 与 OpenViking 后，要求继续把 Tier2 的真实模型质量作为独立证据评估，而不是停留在 20 条 pilot；生产 `tier2.enabled=false`、Tier2 不参与 coverage 对照、不改 Recall 阈值的约束不变。
+
+**方法**：`eval/tier2-real-eval.mjs` 从 `eval/snapshot-v2` 取任务，本地 Ollama `qwen3.5:4b`（`/api/chat`、`temperature:0`、`think:false`、`format:json`），正例给 `expectedFacts[0]`、负例给 `sourceFact`，同时测事实覆盖判定与 `inferGap`。eval-only 超时 45,000ms；生产 Tier2 cap 仍是 1,500ms。
+
+**结果**：
+
+| 运行 | 选取 | 实评 | TP/TN/FP/FN | accuracy | precision | recall | gap | latency p50/p95 |
+|---|---|---|---|---|---|---|---|---|
+| 20 任务（10 正/10 负） | 20 | 20 | 8/10/0/2 | 0.90 | 1.00 | 0.80 | 19/20=0.95 | 3,677 / 5,394 ms |
+| 50 任务（25 正/25 负） | 50 | 44（6 条负例缺 sourceFact） | 13/15/4/12 | 0.6364 | 0.7647 | 0.52 | 43/44=0.9773 | 4,998 / 8,613 ms |
+
+**分母修正**：50 任务首次汇总沿用 `rows.length=50` 作 accuracy 分母，得到 0.56；其中 6 条 `missing_fact` 被跳过，实际评估 44 条，正确 accuracy 是 `28/44=0.6364`。`eval/tier2-real-eval.mjs` 已改为 `assessed=tp+tn+fp+fn`、单列 `skipped`、accuracy 分母用 `assessed`；两份结果文件已按记录行重算汇总（模型原始 verdict 未改）。
+
+**FN/FP 抽查（不能当纯模型错误）**：
+- `V2-P030/P031`：模型以“事实同时列多个参数、场景不明”拒绝；问题问“最多保留多少字符”，事实给的是代码路径确认的 `captureMaxLength=50000` 与同段其他参数，拒绝理由有一定合理性。
+- `V2-P036`：事实记录 read-back 的 `timeout=900`，问题问“应设为多少秒”；模型说“只观察值不代表应设值”，这是“观测值 vs 建议值”的标签歧义。
+- `V2-P037`：事实明确写“实验初始值，不是官方最佳参数”，模型因此拒绝；问句却用“应设为多少”。
+- `V2-N062`：模型把“用户建议第一版配置 topK=5”当成“OpenVikingData 配置项 topK”的答案（FP），说明实体/属性区分仍会误导。
+
+**裁决**：
+1. 本地 4B 的 gap 分类稳定（0.95–0.98），但事实覆盖判定在更难的 50 条切片只有 0.6364；20 条 0.90 是较容易的子集，两者不是独立样本，不能只报 0.90。
+2. p50/p95 均远超 1,500ms 生产 cap，Tier2 不能进同步路径；若未来启用，只能异步/离线复核，且必须先解决标签与问句的“应设值 vs 示例/观测值”歧义。
+3. 生产 `tier2.enabled=false` 不变；Tier2 继续不参与 coverage 三模式对照；不因此调 `minRelevance`/`scoreThreshold`。
+4. 这组数据只说明“本地小模型 + 当前 v2 标签”的隔离表现，不是 Tier2 的最终质量结论，也不授权生产启用。
+
+**证据**：`eval/results/tier2-real-20261130-20.json`（21,217 B，SHA256 `0a98eadc…81362`）、`eval/results/tier2-real-20261130-50.json`（46,733 B，SHA256 `7cb91468…12fd5`）、`docs/evidence/tier2-real-qwen35-20261130.log`（SHA256 `53c7a908…52d26`）、`docs/evidence/tier2-real-qwen35-20261130-50.log`（SHA256 `7aed2bad…ff0f`）。
+
+**限制**：单一本地模型、单一 prompt/schema；44 条实评不是人审 gold；20 条是 50 条的子集，不能当独立复现；延迟受本机 GPU/模型加载影响；Tier2 仍未参与真实选择与注入。

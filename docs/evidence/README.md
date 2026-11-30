@@ -708,3 +708,19 @@
   - `eval/review/coverage-comparison.json`：b1bc1caa03fa5e978915c9bf0961b2a197825e73edc712048d905955f18a3bed（587 B，pending-review）
 - 测试：`test/unit/coverage-review.test.mjs` 7/7；全量标准 **343 tests / 334 pass / 9 skipped**（`tests-full-20261130af.txt`，SHA256 cb49b696ea732c642327d87ceb21e4cef92ff3fb4646ce64c44a531f26795f08）；full live（OpenViking + 隔离 Fact API 1941，`FACT_API_KEY_FILE`）**343 tests / 343 pass / 0 skipped**（`tests-full-20261130ae.txt`，SHA256 e2d00b6675026136062a1704c03692b3ee6d9121ac7f81f8822fa25b1277443c）。D-094/D-095。
 - 边界：40 条是抽样；页面只有 8 条候选预览，完整池须查 raw；Tier2 未参与；仍需真人填写；`external_llm_review` 不计 human；coverage-quality 与生产 Active 继续 blocked。
+
+
+## 68. Tier2 本地模型 20/50 任务 pilot（2026-11-30）
+
+- 用户启动 Ollama（`qwen3.5:4b`、`bge-m3*`、`qwen3-embedding:0.6b`、`guoxuter/ov_intent_analysis_sft:v7_q8`）后，用 `eval/tier2-real-eval.mjs` 做隔离质量评估；Tier2 不参与选择/注入与 coverage 对照，生产 `tier2.enabled=false`。
+- 命令：`$env:TIER2_LIMIT=50; node eval/tier2-real-eval.mjs`；输出默认为 `eval/results/tier2-real-<yyyyMMdd>-<limit>.json/.md`，可用 `TIER2_OUT` 覆盖；eval-only 超时 45s，生产 cap 1,500ms。
+- 20 任务（10 正/10 负）：TP8/TN10/FP0/FN2、accuracy 0.90、precision 1.00、recall 0.80、gap 19/20=0.95；p50/p95 3,677/5,394ms。
+- 50 任务（25 正/25 负）：6 条负例缺 `sourceFact` skipped，实评 44 条；TP13/TN15/FP4/FN12、accuracy 0.6364、precision 0.7647、recall 0.52、gap 43/44=0.9773；p50/p95 4,998/8,613ms。
+- 分母修正：50 任务首次汇总把 6 条 skipped 算进 accuracy 分母得到 0.56；脚本已改为 `assessed=tp+tn+fp+fn`、单列 `skipped`，结果文件按记录行重算（verdict 未改）。
+- FN/FP 抽查说明 0.6364 不是纯模型错误：P030/P031 因事实同段多参数而拒绝；P036 因“read-back 观测值不等于应设值”拒绝；P037 因事实明写“实验初始值，不是官方最佳”拒绝；N062 把“用户建议第一版配置 topK=5”当成 OpenVikingData 的配置答案（FP）。
+- 产物：
+  - `eval/results/tier2-real-20261130-20.json`：21,217 B，SHA256 0a98eadc9f733ee2d5c349d4739888a09e6324225693eac76ad28ea005381362；`.md` 87f02b22f4d97d341f5b162d2bea7a3b53cf6e7167a63bbf8696777a64199c29。
+  - `eval/results/tier2-real-20261130-50.json`：46,733 B，SHA256 7cb91468d93fe97fc27353e06b12fd152a8cc7d11409c2dd10eafac15eb12fd5；`.md` ce337efd66eac981a66ff6112a3b2fa2ccb4ac9707a11911195a426f7ae63617。
+  - `docs/evidence/tier2-real-qwen35-20261130.log`：538 B，SHA256 53c7a9082e5afd5e26bae957eb70c1e80e04ffa3b6e4a3d2dd08e7fe91e52d26。
+  - `docs/evidence/tier2-real-qwen35-20261130-50.log`：549 B，SHA256 7aed2bad9c7704f64f5de1eadb0ea398141dd180900ea461a435601f50e8ff0f。
+- 边界：单一本地模型与 prompt/schema；44 条实评不是人审 gold；20 条是 50 条的子集，不是独立复现；延迟受本机 GPU/加载影响；Tier2 仍未参与真实选择与注入。D-096。

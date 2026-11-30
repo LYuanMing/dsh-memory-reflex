@@ -591,6 +591,23 @@ Coverage 对照的 341 次比较全部是 same-need/same-candidates 的并行选
 
 证据：`eval/review/shadow-window.json`、`eval/review/shadow-metrics.desktop-20261129-postreboot.json/.md`、`eval/review/coverage-shadow-postreboot.json`；D-085。
 
+## 2.23 Tier2 本地模型 20/50 任务 pilot（2026-11-30，隔离本地模型）
+
+用户启动 Ollama 后，用 `eval/tier2-real-eval.mjs` 对 v2 任务做两轮隔离评估：本地 `qwen3.5:4b`、`/api/chat`、`temperature:0`、`think:false`、`format:json`，正例给 `expectedFacts[0]`、负例给 `sourceFact`；eval-only 超时 45s，生产 Tier2 cap 仍为 1,500ms。Tier2 不参与选择/注入，也不参与 coverage 对照。
+
+| 运行 | 选取 | 实评 | TP/TN/FP/FN | accuracy | precision | recall | gap | latency p50/p95 |
+|---|---|---|---|---|---|---|---|---|
+| 20 任务（10 正/10 负） | 20 | 20 | 8/10/0/2 | 0.90 | 1.00 | 0.80 | 19/20=0.95 | 3,677 / 5,394 ms |
+| 50 任务（25 正/25 负） | 50 | 44（6 条负例缺 sourceFact） | 13/15/4/12 | 0.6364 | 0.7647 | 0.52 | 43/44=0.9773 | 4,998 / 8,613 ms |
+
+**分母修正**：50 任务首次汇总用 `rows.length=50` 作 accuracy 分母，得到 0.56；其中 6 条 `missing_fact` 被跳过，实评 44 条，正确 accuracy 为 28/44=0.6364。脚本已改为 `assessed=tp+tn+fp+fn`、单列 `skipped`，两份结果文件已按记录行重算汇总。
+
+**FN/FP 抽查**：`V2-P030/P031` 模型以“事实同时列多个参数、场景不明”拒绝；`V2-P036` 事实记录 read-back 的 `timeout=900`，模型说“只观察值不代表应设值”；`V2-P037` 事实明写“实验初始值，不是官方最佳参数”，模型因此拒绝；`V2-N062` 把“用户建议第一版配置 topK=5”当成“OpenVikingData 配置项 topK”的答案（FP）。这些说明 v2 标签/问句仍有“应设值 vs 示例/观测值”的语义歧义，0.6364 不是纯模型错误。
+
+**判定**：本地 4B 的 gap 分类稳定（0.95–0.98），但事实覆盖判定在更难的 50 条切片只有 0.6364；20 条 0.90 是其子集，不能当独立复现。p50/p95 均远超 1,500ms 生产 cap，Tier2 不能进同步路径；生产 `tier2.enabled=false` 不变，若未来启用只能异步/离线复核，且必须先解决标签歧义。这不是 Tier2 的最终质量结论，也不授权生产启用。
+
+证据：`eval/results/tier2-real-20261130-20.json`（SHA256 `0a98eadc…81362`）、`eval/results/tier2-real-20261130-50.json`（SHA256 `7cb91468…12fd5`）、`docs/evidence/tier2-real-qwen35-20261130.log`（SHA256 `53c7a908…52d26`）、`docs/evidence/tier2-real-qwen35-20261130-50.log`（SHA256 `7aed2bad…ff0f`）；D-096。
+
 ## 3. A–F 离线对照
 
 脚本：`eval/compare-arms.mjs`；结果：`eval/results/arms-real-snapshot.json` / `.md`。使用同一 100 任务快照、每个任务同一组 20 条真实干扰候选。**这是 oracle 候选池对照**；同一批臂在真实检索候选池上的结果见 §2.4，两者不可混用。
@@ -742,7 +759,7 @@ strict 要求在子句内同时出现 need 实体与答案形状。v2 上 strict
 | 消融 F−T2/−R/−C/−S/−I/−W/−A | partial | 已完成 no-gap、seedCap、rent 三项；T2 默认关闭，dependency/conflict 在该快照无触发样本 |
 | Shadow 质量评估 | partial | 有真机 shadow 轨迹、离线回放、冻结轨迹回放与首个工具触发回忆的指标统计（§2.6），但仍无 ≥2 周观察、无跨项目/任务类型分布、无 Coverage 三模式在 shadow 中的人工复核 |
 | m11422 修复前后同条件对照 | partial | §2.11：24 会话 need 56→29、注入 0→1、重复 rule+question 35→8；必要性/漏召回/OTR/Task Success 仍未测 |
-| Tier2 真实模型隔离评估 | partial | §2.11：qwen3.5:4b coverage 0.90、gap 0.95，p95 6.1s 超生产 cap；默认仍关闭 |
+| Tier2 真实模型隔离评估 | partial | §2.11/§2.23：qwen3.5:4b 20 任务 coverage 0.90、gap 0.95、p95 6.1s；50 任务实评 44 条 coverage 0.6364、gap 0.9773、p95 8.6s；均超生产 cap，默认仍关闭 |
 | 真实工作负载独立标注 | pending | 59 行模板已生成但 `labelSource=unannotated`，0 条 human_review |
 | 受控 Active | probe-only | G01–G10 均有通过证据；真机 active 仅在隔离 scope + mock LLM 下运行，生产 active 仍需发布检查 |
 
@@ -761,7 +778,7 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - Coverage 对照（§2.5）在 100 条真实检索候选池上给出 inferred 与 strict **0 分歧**（各 15 次注入，2026-11-29 快照）：grounding 之后 strict 在这套数据上不再改变决策。这只是“同判”，不是“等价”，更不是“正确”；门禁仍要求人审样本，不接受模式名。复核工具已就绪，`coverage-comparison.json` 仍为 `pending-review`。
 - Shadow 指标（§2.6）第一次量到工具结果触发的回忆：报错触发 recovery need，异步召回 111ms 在下一步决策前就绪（candidate OTR 1/1），最终因 K=0 正确弃权（injection OTR 0/1、answered 1/1）。样本 1 个会话，只能证明链路通，不能证明质量。
 - m11422 修复前后同条件回放（§2.11）只支持机制变化：24 个真实会话里 need 56→29、注入 0→1（52 tokens）、重复 rule+question 35→8；delegated 抑制与 R5/R13 改变了刺激构成，不能把 need 数下降当成漏检减少。必要性、漏召回、重复检索率、OTR 与决策收益仍未测。
-- Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap，且两个 false negative 是标签问题；`tier2.enabled=false` 不变。
+- Tier2 隔离实验用 qwen3.5:4b 在 20 条 v2 任务上得到 coverage 0.90、gap 0.95，但 p50 4,189ms/p95 6,097ms 超生产 1,500ms cap；50 任务实评 44 条降到 coverage 0.6364、gap 0.9773、p95 8,613ms，且 FN/FP 含“应设值 vs 观测/示例值”的标签歧义；`tier2.enabled=false` 不变，不能进同步路径。
 - Recall 核心复核（§2.12）：F064 可重建（52 tokens、top64 第 3）但必要性未证明；5 个历史 R13 全是错误 Need（focus 是技能名/cwd/源文件名，gap 被“反例”模板固定），不是正确事实被 64 截断；五层召回显示 topic 0.439、Fact@64 0.439、Selection/End-to-end 0.293、Dependency 1.00，主损失在 topic 召回。排序 top64 把到达顺序的 4 次注入提升到 20 次，但语义质量未验证。
 - 同 24 会话机制消融（§2.13）：排序是唯一把 F064 带回 top64 的机制（A/C/D 0 注入，B/F 1 注入 52 tokens；F−Rank 回到 0）；DecisionFrame 把 R13 从 5 条降到 1 条但不改变本次注入数；Provisional 在本样本 0 命中，Tier2 未运行。不能以 1 次注入证明 Recall 改善。
 - 生产 active 仍被 release-check 的 shadow-window（0.18/14 天，截至 15:28Z）、human-review（无 human_review 标签）与 coverage-quality（pending-review，samples=100/samplesReviewed=0）阻塞；不得把 v2 的 1.00 写进上线放行结论。

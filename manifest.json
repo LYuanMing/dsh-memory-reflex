@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "7e03eaa4025b3a14c6881cde52645336ca738036ce44b1560c009c788316dce3",
-      "bytes": 161112
+      "sha256": "0d283febb537e8338700eed0302501a1db7f12f407888a7d2bd2b0312f9659ab",
+      "bytes": 164989
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "c4e394a0328e644a64394f2d4a4e61c076d8bf94b36c1f4369dbc2f34822e6d6",
-      "bytes": 37777
+      "sha256": "eedab7ee4310b8b4398ef7d62bfb08abd0651b47d5ed7b51365444ee98fc54c9",
+      "bytes": 37951
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "512ccd4ca8e8923f24fe751d5d86d385e1be380e19c34079247e8dd61052d295",
-      "bytes": 20159
+      "sha256": "b82ebd2cec8989255c54c9c95cc9d21ae2dc9e3452b75eb8e7058a2f49a909c1",
+      "bytes": 20645
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "c62e1b463010e841f163a7cb9182fdeef342cb1084a8f506927c52d74de9bd92",
-      "bytes": 79766
+      "sha256": "1da4a57f3c74b1911b11630780d0aa77be138e558ced140f2e57241597f2fe2a",
+      "bytes": 82395
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "611518bdbbc174fa6be087d7fde606d1fbc763e2398502787d7377a333ad1568",
-      "bytes": 13815
+      "sha256": "36227e93093aae36e15c7bad5fd899e8199ecb3d24ef89e33139c2c3731e6280",
+      "bytes": 14033
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -203,9 +203,9 @@
       "bytes": 2030
     },
     "testsFullStandard": {
-      "path": "docs/evidence/tests-full-20261129bf.txt",
-      "sha256": "440fa94b388c937332a9b7bb170c1962fc579f86cce2df9b6f000df4f498ba2b",
-      "bytes": 24795
+      "path": "docs/evidence/tests-full-20261130ag.txt",
+      "sha256": "33392d5f63a7c24010865c228722810ef7081764791b6ec00ae231f9873494b2",
+      "bytes": 25125
     },
     "testsFullLive": {
       "path": "docs/evidence/tests-full-20261129bg.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "1c22ffdb8f596322910c2bfd2b7df485a7f5e8a12cd4dc58750bc8f9c0487a93",
-      "bytes": 93880
+      "sha256": "7f3556f8b4d09b23b5204eb5ab51da6032faa0b536994d114d12f2ac6071fce4",
+      "bytes": 96211
     }
   },
   "acceptance": {
@@ -271,7 +271,7 @@
       "tests": {
         "full": "docs/evidence/tests-full-20261130ae.txt",
         "live": "docs/evidence/tests-full-20261130ae.txt",
-        "standard": "docs/evidence/tests-full-20261130af.txt",
+        "standard": "docs/evidence/tests-full-20261130ag.txt",
         "count": {
           "tests": 343,
           "pass": 343,
@@ -1813,29 +1813,64 @@
         "status": "isolated-pilot",
         "model": "qwen3.5:4b",
         "endpoint": "http://127.0.0.1:11434/api/chat",
-        "tasks": 20,
-        "result": "eval/results/tier2-real-20261129.json",
-        "coverage": {
-          "tp": 8,
-          "tn": 10,
-          "fp": 0,
-          "fn": 2,
-          "accuracy": 0.9,
-          "precision": 1,
-          "recall": 0.8
-        },
-        "gapInference": {
-          "correct": 19,
-          "total": 20,
-          "accuracy": 0.95
-        },
-        "latencyMs": {
-          "p50": 4189,
-          "p95": 6097
-        },
         "productionCapMs": 1500,
         "enabledInProduction": false,
-        "note": "not gold; two false negatives are label-quality cases; latency exceeds production cap"
+        "runs": [
+          {
+            "tasks": 20,
+            "assessed": 20,
+            "skipped": 0,
+            "result": "eval/results/tier2-real-20261130-20.json",
+            "resultSha256": "0a98eadc9f733ee2d5c349d4739888a09e6324225693eac76ad28ea005381362",
+            "coverage": {
+              "tp": 8,
+              "tn": 10,
+              "fp": 0,
+              "fn": 2,
+              "accuracy": 0.9,
+              "precision": 1,
+              "recall": 0.8
+            },
+            "gapInference": {
+              "correct": 19,
+              "total": 20,
+              "accuracy": 0.95
+            },
+            "latencyMs": {
+              "p50": 3677,
+              "p95": 5394
+            },
+            "note": "balanced subset; same 0.90 as the 2026-11-29 first run, but latency differs (3,677/5,394 vs 4,189/6,097) because it is a rerun"
+          },
+          {
+            "tasks": 50,
+            "assessed": 44,
+            "skipped": 6,
+            "result": "eval/results/tier2-real-20261130-50.json",
+            "resultSha256": "7cb91468d93fe97fc27353e06b12fd152a8cc7d11409c2dd10eafac15eb12fd5",
+            "coverage": {
+              "tp": 13,
+              "tn": 15,
+              "fp": 4,
+              "fn": 12,
+              "accuracy": 0.6364,
+              "precision": 0.7647,
+              "recall": 0.52
+            },
+            "gapInference": {
+              "correct": 43,
+              "total": 44,
+              "accuracy": 0.9773
+            },
+            "latencyMs": {
+              "p50": 4998,
+              "p95": 8613
+            },
+            "note": "harder slice; 6 negatives skipped because sourceFact was missing; FN/FP include label ambiguity between 'should set' and observed/example values"
+          }
+        ],
+        "gapInferenceNote": "gap inference is stable (0.95-0.9773) while fact coverage judgement drops on the harder 50-task slice",
+        "note": "not gold; local model only; latency exceeds the 1,500 ms production cap; Tier2 stays disabled and does not participate in coverage comparison"
       },
       "tier2ThreeTasks": {
         "status": "isolated-pilot-negative",
@@ -2906,6 +2941,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T01:52:59.143Z",
+  "updatedAt": "2026-11-30T02:27:47.463Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

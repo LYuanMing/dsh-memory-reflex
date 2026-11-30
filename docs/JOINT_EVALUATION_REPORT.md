@@ -95,6 +95,7 @@
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
 | 单元/集成/live | 343 tests：标准 334 pass + 9 skipped；含 OpenViking 与隔离 Fact API live 343/343 pass / 0 skipped / 0 fail | `tests-full-20261130af/ae.txt` |
 | memory_ops 测试 | 214 tests OK（含 registry_publish 6、watch-current 3、registry_sync 5） | `tests-memoryops-20261129edges.txt` |
+| Tier2 本地模型（隔离） | 未参与生产 | qwen3.5:4b：20 任务 coverage 0.90/gap 0.95；50 任务实评 44 条 coverage 0.6364/gap 0.9773；p95 5.4/8.6s > 1.5s cap；`tier2.enabled=false` 不变；D-096 |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 重启后新窗口 0.18 天（截至 15:28Z，since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
 | human_review ≥20 | **blocked** | 0 条人工；20 条为 external_llm_review |

@@ -1,0 +1,1001 @@
+{
+  "summary": {
+    "generatedAt": "2026-11-30T02:07:15.632Z",
+    "kind": "tier2-real-model-pilot",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model": "qwen3.5:4b",
+    "limit": 50,
+    "timeoutMs": 45000,
+    "tasks": 50,
+    "coverage": {
+      "tp": 13,
+      "tn": 15,
+      "fp": 4,
+      "fn": 12,
+      "unknown": 0,
+      "accuracy": 0.6364,
+      "precision": 0.7647,
+      "recall": 0.52
+    },
+    "gapInference": {
+      "calls": 44,
+      "correct": 43,
+      "accuracy": 0.9773
+    },
+    "latency": {
+      "p50": 4998,
+      "p95": 8613,
+      "n": 44
+    },
+    "assessed": 44,
+    "skipped": 6
+  },
+  "rows": [
+    {
+      "id": "REV-005",
+      "question": "MVP 对应哪个版本？",
+      "expected": true,
+      "gapType": "version",
+      "factId": "Fa1e08f1684",
+      "fact": "用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.85,
+        "method": "tier2",
+        "reason": "The fact describes the architectural design approach and feature scope (Memory Reflex, DSH + OpenViking infrastructure) but does not explicitly state which specific version number corresponds to 'MVP'. It implies a shift away from strict versioning rather than defining a mapping.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 12078,
+      "inferredGap": {
+        "gap": "version",
+        "durationMs": 780
+      }
+    },
+    {
+      "id": "V2-P021",
+      "question": "调整 recall 候选数量时，topK 应设为多少？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "虽然 fact 中提到了 recall 的 topK=5，但问题询问的是'调整 recall 候选数量时，topK 应设为多少？'这一动态调整场景下的策略或规则。fact 仅陈述了一个具体的配置实例（topK=5），并未说明当需要调整候选数量时应遵循的原则、计算公式或推荐做法，因此未能完全回答关于'如何调整'的隐含逻辑问题。",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 7179,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 753
+      }
+    },
+    {
+      "id": "V2-P022",
+      "question": "评分截断时，scoreThreshold 应设为多少？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'scoreThreshold=0.45' within the configuration parameters for the first version, directly answering the question about what value to set for scoreThreshold during truncation.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 4145,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 754
+      }
+    },
+    {
+      "id": "V2-P023",
+      "question": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'timeoutMs=3000' within the recall configuration parameters, which directly answers the question about the timeout value in milliseconds.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3650,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 826
+      }
+    },
+    {
+      "id": "V2-P024",
+      "question": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'cooldownMs=5000' within the recall configuration parameters, which directly answers the question about the value to set for cooldownMs during continuous triggering.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3990,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 816
+      }
+    },
+    {
+      "id": "V2-P025",
+      "question": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'maxRecallsPerTurn=8' within the suggested configuration parameters, directly answering the question about the maximum number of recalls allowed per turn.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3869,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 968
+      }
+    },
+    {
+      "id": "V2-P026",
+      "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'maxTokensPerRecall=1500', which directly answers the question about the maximum number of tokens allocated per recall.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3675,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 971
+      }
+    },
+    {
+      "id": "V2-P027",
+      "question": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'maxTokensPerTurn=6000' within the configuration details, which directly answers the question about the maximum tokens per turn.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3708,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 799
+      }
+    },
+    {
+      "id": "V2-P028",
+      "question": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F8bf8b47c85",
+      "fact": "配置解析链路实测（`shared/plugin-config.mjs` 的 `buildPluginConfig`）：24 键回读全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states that the derived value for captureTimeoutMs is 60000, which directly answers the question about how many milliseconds it should be set to.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3727,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 954
+      }
+    },
+    {
+      "id": "V2-P029",
+      "question": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F8bf8b47c85",
+      "fact": "配置解析链路实测（`shared/plugin-config.mjs` 的 `buildPluginConfig`）：24 键回读全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states the measured value for recallCompressTimeoutMs is 110000, which directly answers the question asking for the millisecond setting.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3700,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 952
+      }
+    },
+    {
+      "id": "V2-P030",
+      "question": "单条 capture 最多保留多少字符（captureMaxLength）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F54971e3e0d",
+      "fact": "代码路径确认生效的键：`captureMaxLength=50000`（`shared/capture-utils.mjs` 截断，默认 24000）、`captureToolMaxChars=100000`（默认 1000000）、`recallMaxTokens=6000`（`shared/recall-core.mjs`，默认 1600）、`recallQueryExpansion=auto",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.2,
+        "method": "tier2",
+        "reason": "提供的 fact 中虽然提到了 `captureMaxLength=50000`，但同时也列出了其他多个参数（如 `captureToolMaxChars`, `recallMaxTokens` 等），且未明确说明这些参数是否同时适用于“单条 capture”场景或是否存在优先级/默认值覆盖关系。因此无法仅凭该 fact 确定‘单条 capture 最多保留多少字符’的确切答案，存在信息模糊性。",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 7537,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 879
+      }
+    },
+    {
+      "id": "V2-P031",
+      "question": "工具输出最多保留多少字符（captureToolMaxChars）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F54971e3e0d",
+      "fact": "代码路径确认生效的键：`captureMaxLength=50000`（`shared/capture-utils.mjs` 截断，默认 24000）、`captureToolMaxChars=100000`（默认 1000000）、`recallMaxTokens=6000`（`shared/recall-core.mjs`，默认 1600）、`recallQueryExpansion=auto",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.2,
+        "method": "tier2",
+        "reason": "The provided fact lists multiple parameters including `captureMaxLength`, `captureToolMaxChars`, and others, but it does not explicitly state which value corresponds to the specific parameter name `captureToolMaxChars` asked in the question. It only provides values for `captureMaxLength` (50000) and mentions `captureToolMaxChars` with a default of 1000000 without confirming if that is the 'effective' or 'actual' value used in the context of the question's specific scenario.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 8613,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 862
+      }
+    },
+    {
+      "id": "V2-P032",
+      "question": "recall 最多使用多少 token（recallMaxTokens）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F54971e3e0d",
+      "fact": "代码路径确认生效的键：`captureMaxLength=50000`（`shared/capture-utils.mjs` 截断，默认 24000）、`captureToolMaxChars=100000`（默认 1000000）、`recallMaxTokens=6000`（`shared/recall-core.mjs`，默认 1600）、`recallQueryExpansion=auto",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states that `recallMaxTokens` has a default value of 1600, which directly answers the question about the maximum number of tokens used by recall.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3950,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 767
+      }
+    },
+    {
+      "id": "V2-P033",
+      "question": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F3e8b92eae4",
+      "fact": "`timeoutMs=30000`：doctor 显示 timeouts 30000ms request（原 10000）；`recallTimeoutMs=120000` 由 doctor 与 plugin-config 派生确认。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states that `timeoutMs` should be set to 30000 milliseconds, directly answering the question about the required value for DSH plugin request timeout.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3646,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 918
+      }
+    },
+    {
+      "id": "V2-P034",
+      "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F3e8b92eae4",
+      "fact": "`timeoutMs=30000`：doctor 显示 timeouts 30000ms request（原 10000）；`recallTimeoutMs=120000` 由 doctor 与 plugin-config 派生确认。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states that `recallTimeoutMs` should be set to 120000, directly answering the question about the required millisecond value.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3421,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 827
+      }
+    },
+    {
+      "id": "V2-P035",
+      "question": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "Faf71fab7a3",
+      "fact": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overvi",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states the configuration parameters read back from Ollama after restart, specifically mentioning 'max_concurrent=2', which directly answers the question about the maximum number of concurrent requests.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 4271,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 935
+      }
+    },
+    {
+      "id": "V2-P036",
+      "question": "Ollama 请求超时，timeout 应设为多少秒？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "Faf71fab7a3",
+      "fact": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overvi",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.8,
+        "method": "tier2",
+        "reason": "The fact states that the configuration read back includes 'timeout=900', but it does not explicitly state that this value is the correct setting to resolve an Ollama request timeout issue or answer the question of 'how many seconds should it be set to'. It only reports what was observed in the logs after a restart, without confirming if 900s solves the specific problem mentioned in the question.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 7293,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 879
+      }
+    },
+    {
+      "id": "V2-P037",
+      "question": "自动提交前 pending_token_threshold 应设为多少？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F2c7ecf76dd",
+      "fact": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "The fact provides a specific example configuration for `ov.conf` and mentions that the session side's `auto_commit_policy` suggests initial values including `pending_token_threshold=8000`. However, it explicitly states these are 'experimental initial values, not official best parameters'. Therefore, while it gives a number, it does not definitively answer what value *should* be set (implying the optimal or required value) without further context on whether to use the experimental default or adjust it. The gap asks for a definitive setting recommendation, which the fact only offers as an unverified example.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 9360,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 833
+      }
+    },
+    {
+      "id": "V2-P038",
+      "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F2c7ecf76dd",
+      "fact": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "The fact provides a specific example configuration for `message_count_threshold` (30) but explicitly states these are 'experimental initial values, not official best parameters'. It does not definitively answer the question of what value should be set, as it presents an example rather than a definitive rule or recommendation.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 5423,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 852
+      }
+    },
+    {
+      "id": "V2-P039",
+      "question": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F2c7ecf76dd",
+      "fact": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "The provided fact mentions 'idle_timeout_seconds=600' as an experimental initial value for the session side, but it explicitly states these are not official best parameters and does not confirm if this is the definitive answer to when the automatic submission is triggered in a general context.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 5091,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 870
+      }
+    },
+    {
+      "id": "V2-P040",
+      "question": "自动提交后 keep_recent_count 保留多少条消息？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F2c7ecf76dd",
+      "fact": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "虽然 fact 中提到了 keep_recent_count=6，但这是作为'实验初始值'给出的，且问题询问的是具体的保留数量（隐含对默认行为或推荐值的确认）。fact 明确声明这些是'非官方最佳参数'，因此它没有提供关于该参数在标准配置下确切行为的确定性答案，仅提供了一个特定的实验场景数值。",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 6328,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 747
+      }
+    },
+    {
+      "id": "V2-P041",
+      "question": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F2c7ecf76dd",
+      "fact": "用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "The provided fact mentions 'min_commit_interval_seconds=120' as an experimental initial value for the session side, but it explicitly states these are not official best parameters and does not definitively answer the question about the minimum required interval or the standard constraint.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 5162,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 875
+      }
+    },
+    {
+      "id": "V2-P042",
+      "question": "commitTokenThreshold 应设为多少 token？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F8bdf5badf8",
+      "fact": "`commitTokenThreshold=8000`：本会话 `pending_tokens=49573`，已产生 11 条排队提交。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.2,
+        "method": "tier2",
+        "reason": "The fact states the current threshold value (8000) and the resulting queue status, but it does not explicitly state what the 'correct' or 'recommended' value should be set to in order to answer the question 'how many tokens should it be set to?'. It describes a state rather than prescribing a target.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 5744,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 857
+      }
+    },
+    {
+      "id": "V2-P043",
+      "question": "embedding 输入最多保留多少 token（max_input_tokens）？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F422bee4f72",
+      "fact": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报了 413（发生在改配置之前）；现在 `max_input_tokens=4096` 的截断生效。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "The fact states that the current configuration sets max_input_tokens to 4096 and mentions historical errors occurring when input exceeded BGE's 8192 limit, but it does not explicitly state the absolute maximum token limit allowed by the embedding model itself (which is implied as 8192 for BGE). The question asks for the 'maximum retained tokens', which could be interpreted as the model's hard limit or the system's configured limit. Since the fact only confirms the current *configured* limit (4096) and references a past error at 8192 without explicitly stating 'the maximum is X', it does not fully answer if the question implies the theoretical max of the embedding model vs the system cap.",
+        "cached": false
+      },
+      "outcome": "fn",
+      "durationMs": 11148,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 853
+      }
+    },
+    {
+      "id": "V2-P044",
+      "question": "profileTokenBudget 应给多少 token？",
+      "expected": true,
+      "gapType": "parameter",
+      "factId": "F457d041cbd",
+      "fact": "`profileTokenBudget=4000`：prompt 顶部 `<openviking-context source=\"profile\">` 已注入。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states the value of profileTokenBudget is 4000, which directly answers the question asking for the token amount.",
+        "cached": false
+      },
+      "outcome": "tp",
+      "durationMs": 3263,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 770
+      }
+    },
+    {
+      "id": "REV-001",
+      "question": "Agent 的操作步骤是什么？",
+      "expected": false,
+      "gapType": "step",
+      "factId": "F4692b33dac",
+      "fact": "用户指出缺口：现有 Agent 能存储与检索知识，但缺少执行任务过程中主动唤醒相关知识的机制；现有 DSH Memory Plugin 明确排除工具执行结果作为自动召回触发源，只在收到新真实用户输入时召回。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact describes a specific gap in the current Agent's mechanism (lack of active knowledge retrieval during task execution) and notes a limitation of the DSH Memory Plugin regarding tool execution results. It does not provide the actual steps or procedure for how an Agent operates, nor does it answer 'what are the steps'.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 5354,
+      "inferredGap": {
+        "gap": "step",
+        "durationMs": 873
+      }
+    },
+    {
+      "id": "REV-002",
+      "question": "Baseline 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "Fd76de96cf4",
+      "fact": "用户要求用实验证明插件改善任务执行表现，而非仅证明能自动检索；实验组 Baseline A（无长期记忆）、B（OpenViking 原生 Auto Recall）、C（原生+Agent 主动检索）、D（每次工具执行后自动检索）、Proposed（Memory Reflex + Memory Gain Filtering）；指标含任务完成率、重复工具调用/实验次数、历史知识利用率、无效注入率、总 T",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The provided fact lists the specific baselines (A, B, C, D) and metrics used in the experiment but does not explicitly state the numerical value or specific constraint limit for 'Baseline'. It only describes Baseline D's purpose relative to others.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 4998,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 1156
+      }
+    },
+    {
+      "id": "REV-003",
+      "question": "DSHarness 对应哪个版本？",
+      "expected": false,
+      "gapType": "version",
+      "factId": "F4dc64ba115",
+      "fact": "助手解包 `D:\\DSHarness\\resources\\app.asar`（手写 asar 解析器，索引 21717 条目），读取 asar 内官方插件文档 `@deepseek-ai/dsh-agent-preset/skills/dsh-doc/references/*.md`，并对照已安装 `@openviking/dsh-memory-plugin@0.5.42` 源码核验调用点。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0,
+        "method": "tier2",
+        "reason": "The fact describes the process of unpacking an asar file, reading specific documentation paths, and verifying plugin call points against a known version (0.5.42). It does not explicitly state or answer which version DSHarness itself corresponds to.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 5128,
+      "inferredGap": {
+        "gap": "version",
+        "durationMs": 733
+      }
+    },
+    {
+      "id": "REV-004",
+      "question": "JSON 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F5194e3a22f",
+      "fact": "文档含完整配置 JSON 与可运行骨架 `index.mjs` / `core/stimulus.mjs` / `core/gain.mjs` / `adapters/openviking.mjs`，新增 `need.mjs` / `facts.mjs` / `select.mjs`；4 个 JSON 块通过 `JSON.parse`，13 个 JS 块全部通过 `node --check`，代码",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.2,
+        "method": "tier2",
+        "reason": "The fact describes the project's file structure, build process (JSON.parse, node --check), and code quality checks, but it does not explicitly state the specific values or constraints of JSON itself.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 4135,
+      "inferredGap": {
+        "gap": "definition",
+        "durationMs": 803
+      }
+    },
+    {
+      "id": "REV-006",
+      "question": "事实七条强制原则 对应哪个版本？",
+      "expected": false,
+      "gapType": "version",
+      "factId": "F4de3774986",
+      "fact": "用户给出原子事实七条强制原则：事实 ID 必须带命名空间；内容更新必须产生不同版本标识；原始条件、例外、否定词及证据状态必须完整保留；解析失败不得用章节摘要冒充原子事实；支持跨文档事实去重；支持同一事实多证据来源；允许矛盾但适用条件不同的事实共存。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact provided lists the seven principles of 'Atomic Facts' (e.g., namespace requirement, versioning for updates) but does not explicitly state which specific version number or standard these principles belong to. Therefore, it does not answer the question asking for the corresponding version.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 5049,
+      "inferredGap": {
+        "gap": "version",
+        "durationMs": 739
+      }
+    },
+    {
+      "id": "REV-007",
+      "question": "cited 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F18bf125f0e",
+      "fact": "用户要求完整实现反馈与自适应：事实利用检测反馈类型 cited、applied、verified、corrected、contradicted、ignored、unknown，且 ignored 不得简单解释为事实无价值、更不能据此删除长期记忆；自适应可调触发阈值、需求优先级、检索宽度、必要性评分权重、联想传播系数、注入预算、任务类型策略、额外语义模型调用条件、召回冷却与缓存策略。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact lists the specific feedback types (including 'cited') but does not define their values, constraints, or usage rules. It only states that 'ignored' has specific restrictions regarding memory deletion, without defining the actual value or constraint for 'cited'.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 4858,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 760
+      }
+    },
+    {
+      "id": "REV-008",
+      "question": "Memory 的操作步骤是什么？",
+      "expected": false,
+      "gapType": "step",
+      "factId": "F2037f24303",
+      "fact": "用户给出 Memory Reflex 与 RAG / 普通 Auto Recall 的能力对比表（知识检索、自动回忆、Agent 执行期回忆、认知需求检测、动态记忆激活、联想回忆、原子事实选择、最小充分知识选择、工作记忆生命周期、事实利用反馈、自适应策略），并声明比较针对典型实现、不声称其他系统不存在类似机制。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0,
+        "method": "tier2",
+        "reason": "The fact provides a comparison table of Memory Reflex against RAG/Auto Recall and lists various capabilities (e.g., knowledge retrieval, dynamic memory activation), but it does not explicitly state the specific step-by-step procedure or algorithm for how Memory operates. It describes features rather than defining the procedural steps.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 5391,
+      "inferredGap": {
+        "gap": "step",
+        "durationMs": 822
+      }
+    },
+    {
+      "id": "REV-009",
+      "question": "request 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F4a338fef4f",
+      "fact": "与运行时事实冲突 5：只有 `request/context.contextWindow`（`types.ts:262-271`）与 assistant `usage` 记账（`types.ts:343-357`），无 per-message token 账，预算只能估算，`maxTokensPerTurn: 3000` 无法硬保证。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact states that there is no per-message token accounting and the budget can only be estimated, which implies a lack of strict guarantees for `request.maxTokens`. The question asks for the value or limits of `request`, but the provided fact explicitly contradicts the possibility of hard constraints on this parameter, meaning it does not provide a valid answer to 'what are the limits'.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 6565,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 742
+      }
+    },
+    {
+      "id": "REV-010",
+      "question": "turn 的操作步骤是什么？",
+      "expected": false,
+      "gapType": "step",
+      "factId": "F57b56e26c4",
+      "fact": "助手指出两处定义问题：①「独立、持续运行」不成立——插件不是守护进程，没有 turn 就没有事件，「持续感知」实为「回合内感知」，跨会话持久状态需落盘+锁+重启恢复+多实例隔离，是一整个子系统，与「不引入独立自主 Memory Agent」的裁决自相矛盾；②分类学膨胀——12 need/10 fact/10 lifecycle/8 relation，判据应是「触发条件可区分+处置动作不同」，`hi",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact discusses classification errors and architectural contradictions regarding 'independent/sustained operation' but does not explicitly define the specific operational steps (turn 的操作步骤) requested by the question.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 4251,
+      "inferredGap": {
+        "gap": "step",
+        "durationMs": 766
+      }
+    },
+    {
+      "id": "REV-011",
+      "question": "LLM 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "Ff43b6ee34f",
+      "fact": "用户主张采用双层/轻量事件驱动架构，不引入独立 LLM Agent 专门负责回忆（避免资源消耗与决策延迟）；模块为 Stimulus Detector、Recall Gate、OpenViking Retrieval、Memory Relevance Filter、Working Memory Injection；真正有设计价值的是第 1、2、4 模块，检索复用 OpenViking。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The fact describes a specific architectural design choice (double-layer/event-driven, avoiding independent LLM Agents) and lists specific modules for a memory system. It does not explicitly state the numerical value, range, or specific constraints of 'LLM' itself (e.g., temperature, max tokens, context window), which is what the question asks about.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 5952,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 749
+      }
+    },
+    {
+      "id": "REV-012",
+      "question": "RAG 的操作步骤是什么？",
+      "expected": false,
+      "gapType": "step",
+      "factId": "Ff8416e8611",
+      "fact": "用户定义最终目标：不是开发更精细的 RAG 插件，而是为 Agent 建立独立、持续运行、需求驱动的自动记忆唤醒系统；项目正式定名 Memory Reflex: Cognitive Need-driven Autonomous Memory Activation for Agents（中文：认知需求驱动的 Agent 自主记忆激活系统）。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The provided fact describes the project's final goal, naming convention, and strategic direction (building an autonomous memory system), but it does not list or describe the specific operational steps of RAG (Retrieval-Augmented Generation).",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 4302,
+      "inferredGap": {
+        "gap": "step",
+        "durationMs": 763
+      }
+    },
+    {
+      "id": "REV-013",
+      "question": "在什么条件下 覆盖 成立？",
+      "expected": false,
+      "gapType": "condition",
+      "factId": "F20ee02d997",
+      "fact": "用户给出概念模拟（明确非实际实验数据）：仅 F1 覆盖 45%（缺条件）、F1+F2 80%、F1+F2+F4 100%（含关键反例）、全部六条 100%（额外事实未改善覆盖），故选择 F1+F2+F4；实现可用边际增益贪心、带依赖约束的集合优化、事实覆盖模型，并通过实际任务数据比较算法而非预设某公式最优。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.5,
+        "method": "tier2",
+        "reason": "The fact describes a scenario where F1+F2+F4 achieves 100% coverage, but explicitly states that the condition for this specific result is missing ('缺条件'). It also notes that adding more features (all six) did not improve coverage. Therefore, the fact does not provide the general 'conditions under which coverage holds' as a rule or formula, but rather presents a specific case study with an incomplete premise.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 7290,
+      "inferredGap": {
+        "gap": "condition",
+        "durationMs": 741
+      }
+    },
+    {
+      "id": "REV-014",
+      "question": "D_f 的取值或限制是什么？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F31e3cf0ad0",
+      "fact": "用户定义事实净收益 V(f)=E[ΔD_f]−C_rent(f)−C_retrieval(f)−C_latency(f)−C_risk(f)，长期上下文租金 C_rent(f)=L_f·Σ_{k=1}^{H} p_k·c_k（L_f 事实完整注入 Token 数、H 预计剩余推理请求数、p_k 第 k 次请求仍存在概率、c_k 单位上下文成本可考虑 Prompt Cache）；空集收益定义为零，只",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The provided fact defines the formula for net benefit V(f) and the cost components (C_rent, C_retrieval, etc.), but it does not explicitly state the specific value or constraint range for D_f itself. It only implies that D_f is related to expected delta E[ΔD_f], without defining what D_f represents or its limits.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 6230,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 742
+      }
+    },
+    {
+      "id": "REV-015",
+      "skipped": "missing_fact",
+      "factId": null
+    },
+    {
+      "id": "REV-016",
+      "skipped": "missing_fact",
+      "factId": null
+    },
+    {
+      "id": "REV-017",
+      "skipped": "missing_fact",
+      "factId": null
+    },
+    {
+      "id": "REV-018",
+      "skipped": "missing_fact",
+      "factId": null
+    },
+    {
+      "id": "REV-019",
+      "skipped": "missing_fact",
+      "factId": null
+    },
+    {
+      "id": "REV-020",
+      "skipped": "missing_fact",
+      "factId": null
+    },
+    {
+      "id": "V2-N061",
+      "question": "DSHarness 的版本是什么？",
+      "expected": false,
+      "gapType": "version",
+      "factId": "Fa1e08f1684",
+      "fact": "用户决定不再按 MVP / V0.1 / V1.0 等版本限制功能范围，也不以降低开发复杂度为由删减功能，直接面向 Memory Reflex 完整形态做架构设计；保留现有 DSH + OpenViking 基础设施，对认知需求检测、事实选择、动态激活、上下文管理与反馈机制做完整设计。",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.1,
+        "method": "tier2",
+        "reason": "The provided fact describes the architectural design philosophy and feature scope of DSHarness (focusing on Memory Reflex, cognitive detection, etc.) but does not explicitly state a specific version number (e.g., v1.2, beta). It implies a shift away from traditional versioning constraints rather than confirming a current version.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 5650,
+      "inferredGap": {
+        "gap": "version",
+        "durationMs": 754
+      }
+    },
+    {
+      "id": "V2-N062",
+      "question": "配置项 OpenVikingData 的 topK 应设为多少？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F5509240b09",
+      "fact": "用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states 'recall（topK=5...）', which directly answers the question about the value for topK in the OpenVikingData configuration.",
+        "cached": false
+      },
+      "outcome": "fp",
+      "durationMs": 3822,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 942
+      }
+    },
+    {
+      "id": "V2-N063",
+      "question": "配置项 MemoryReflex 的 captureTimeoutMs 应设为多少？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F8bf8b47c85",
+      "fact": "配置解析链路实测（`shared/plugin-config.mjs` 的 `buildPluginConfig`）：24 键回读全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutMs=110000`。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states the value of captureTimeoutMs is 60000, which directly answers the question asking for its setting.",
+        "cached": false
+      },
+      "outcome": "fp",
+      "durationMs": 3453,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 938
+      }
+    },
+    {
+      "id": "V2-N064",
+      "question": "配置项 RAG 的 captureMaxLength 应设为多少？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F54971e3e0d",
+      "fact": "代码路径确认生效的键：`captureMaxLength=50000`（`shared/capture-utils.mjs` 截断，默认 24000）、`captureToolMaxChars=100000`（默认 1000000）、`recallMaxTokens=6000`（`shared/recall-core.mjs`，默认 1600）、`recallQueryExpansion=auto",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states that the effective key `captureMaxLength` is set to 50000, directly answering the question about its configuration value.",
+        "cached": false
+      },
+      "outcome": "fp",
+      "durationMs": 3743,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 833
+      }
+    },
+    {
+      "id": "V2-N065",
+      "question": "配置项 LLM 的 timeoutMs 应设为多少？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "F3e8b92eae4",
+      "fact": "`timeoutMs=30000`：doctor 显示 timeouts 30000ms request（原 10000）；`recallTimeoutMs=120000` 由 doctor 与 plugin-config 派生确认。",
+      "verdict": {
+        "ok": true,
+        "confidence": 1,
+        "method": "tier2",
+        "reason": "The fact explicitly states the value for `timeoutMs` as 30000, directly answering the question about what it should be set to.",
+        "cached": false
+      },
+      "outcome": "fp",
+      "durationMs": 3342,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 855
+      }
+    },
+    {
+      "id": "V2-N066",
+      "question": "配置项 JSON 的 max_concurrent 应设为多少？",
+      "expected": false,
+      "gapType": "parameter",
+      "factId": "Faf71fab7a3",
+      "fact": "重启后实测 Ollama 实参为 `-c 32768 -np 2`（每槽 16384，共 2 槽）；常驻模型 `qwen3.5:4b` 3.75 GB + `bge-m3-8k` 0.69 GB；嵌入延迟冷启 4s → 热 1.0s，4k 字符 1.06s；生成速度单请求 14.9 tok/s，两槽并发时约 5–7 tok/s/槽；重启后日志（16:13 起）ERROR 0、超时 0、overvi",
+      "verdict": {
+        "ok": false,
+        "confidence": 0.8,
+        "method": "tier2",
+        "reason": "The fact states that the configuration read back shows 'max_concurrent=2', but it does not explicitly state what value should be set for max_concurrent to achieve optimal performance or answer the question of 'how much it should be set to'. It only reports the current setting and its effects.",
+        "cached": false
+      },
+      "outcome": "tn",
+      "durationMs": 5796,
+      "inferredGap": {
+        "gap": "parameter",
+        "durationMs": 839
+      }
+    }
+  ],
+  "assessed": 44,
+  "skipped": 6,
+  "coverage": {
+    "tp": 13,
+    "tn": 15,
+    "fp": 4,
+    "fn": 12,
+    "unknown": 0,
+    "accuracy": 0.6364,
+    "precision": 0.7647,
+    "recall": 0.52
+  }
+}

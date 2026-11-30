@@ -18,6 +18,7 @@
 | 事实级排序 | **已实现（规则分，含消融开关）** | `core/retrieval/rank.mjs`、`core/runtime/app.mjs` | 实体/属性/gap/词面/决策/证据/版本/条件 + related-gap + grounded；每 topic 先排序再取 60，全局排序后截 64；依赖闭包越种子补全；`retrieval.factRanking=false` 复现到达顺序；`rank.test.mjs` 6；D-055/D-059 |
 | 机制消融回放 | **已实现（24 会话）** | `eval/replay-workload.mjs`、`eval/compare-replay-arms.mjs` | 固定 24 个 v9 session；A/B/C/D/F 与 F−Frame/F−Rank/F−Provisional 同条件；排序是唯一把 F064 带回 top64 的机制，frame 把 R13 5→1，Provisional 0 命中，Tier2 未运行；D-059 |
 | Tier2 三任务评估 | **已实现（隔离 pilot，生产关闭）** | `eval/tier2-three-tasks.mjs`、`core/select/semantic.mjs` | qwen3.5:4b 5 任务：decisionUnderstanding 4/5、needRefinement gap/focus 各 1/5、factSet accuracy 0.40、选中期望 0.20、p95 8.4s；结论为不能承担选择裁决；`tier2.enabled=false` 不变；D-060 |
+| Tier2 本地 20/50 任务 pilot | **已实现（隔离 pilot，生产关闭）** | `eval/tier2-real-eval.mjs`、`core/select/semantic.mjs` | qwen3.5:4b：20 任务 coverage 0.90、gap 0.95、p50/p95 3.7/5.4s；50 任务实评 44 条 coverage 0.6364、gap 0.9773、p50/p95 5.0/8.6s；6 条负例缺 sourceFact skipped；分母已修正；Tier2 不参与选择/coverage 对照，`tier2.enabled=false` 不变；D-096 |
 | 引述问句防护 | **已修复（真机 Shadow 驱动）** | `core/select/grounding.mjs` | `stripQuotedSpans` 在 limitation 支持判断前剥离引述；只引述问题的 F001 由注入转为弃权；grounding 25 用例；D-061 |
 | 工具触发与决策键 | **已修复（真机 Shadow 驱动）** | `core/need/decision-frame.mjs`、`core/need/subject.mjs`、`core/runtime/app.mjs` | 失败工具触发 R3 need；decisionKey 去掉 required/missing，Need.decisionId 与 frame 一致；错误类名（Write-Error）不再当 focus，改用 COM15 等具体主体，隔离真机修复后注入 F006 seq=25/157 tokens；`decision-frame.test.mjs` 4、`tool-focus.test.mjs` 3、app 集成；D-062、D-077 |
 | 数据集与审计 | **已实现（v2 锚定集）** | `eval/build-verified-dataset.mjs`、`eval/curated-v2.json`、`tools/audit-dataset.mjs` | 100 任务 = 20 external_llm_review + 40 curated + 20 硬负例 + 20 控制；审计 0 failures；结果见 `eval/results/dataset-audit-v2.*`、`selection-v2-*` |
@@ -72,7 +73,7 @@ node test/contract/replay.mjs test/fixtures/turns/basic.json
 node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit --out eval/review/shadow-window.json
 ```
 
-证据：`docs/evidence/tests-full-20261129r.txt`（含 live 296/296）、`docs/evidence/tests-full-20261129q.txt`（标准 288 pass + 8 skipped）；Tier2 三任务见 `eval/results/tier2-three-tasks-20261129.json`；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`；修复前后回放见 `eval/results/workload-replay-{pre-repair-6be7933,v9}.json`；Tier2 见 `eval/results/tier2-real-20261129.json`。
+证据：`docs/evidence/tests-full-20261129r.txt`（含 live 296/296）、`docs/evidence/tests-full-20261129q.txt`（标准 288 pass + 8 skipped）；Tier2 三任务见 `eval/results/tier2-three-tasks-20261129.json`；v2 选择与审计见 `eval/results/selection-v2-*`、`dataset-audit-v2.*`；真实轨迹 pilot 见 `eval/results/selection-real-traces.*`；修复前后回放见 `eval/results/workload-replay-{pre-repair-6be7933,v9}.json`；Tier2 见 `eval/results/tier2-real-20261130-20.json` 与 `tier2-real-20261130-50.json`（D-049/D-096）。
 
 ## 真机运行结果
 
@@ -92,7 +93,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 6. **覆盖标签的语义质量仍不足**：外部模型复核仅 1/10 注入事实明确必要、7/10 不必要、2/10 不确定；grounding 修复后该子集 20/20 与机器期望一致，但 40 条 curated 是 assistant 构造，v2 的 1.00 不能当语义金标准；active 放行前必须补 human_review 覆盖标签或 Tier2 质量证据。
 7. **服务端 ACL 不在插件内**：插件保证项目 URI 前缀、检索后复核与越界拒读，不冒充 OpenViking 的身份/ACL。
 8. `contextPressure` 不是计费/gating 输入；预算 token 为估算，不承诺与模型分词一致。
-9. **m11422 修复后的质量仍未标注**：修复前后同条件回放只证明 need 数从 56 降到 29、注入从 0 到 1、重复 rule+question 从 35 降到 8；必要性、漏召回、重复检索率、OTR、Task Success 仍需 59 行人工标注与 shadow 调度日志。Tier2 的 0.90 coverage 是 20 条隔离实验，不是 gold；本地模型 p95 6.1s 超生产 1.5s cap，不能直接启用。
+9. **m11422 修复后的质量仍未标注**：修复前后同条件回放只证明 need 数从 56 降到 29、注入从 0 到 1、重复 rule+question 从 35 降到 8；必要性、漏召回、重复检索率、OTR、Task Success 仍需 59 行人工标注与 shadow 调度日志。Tier2 的 0.90/0.6364 coverage 是 20/50 条隔离实验，不是 gold；本地模型 p95 5.4/8.6s 超生产 1.5s cap，不能直接启用。
 10. **回放不是时间正确的历史验证**：它用当前记忆库回答历史问题，只能标为 current-memory counterfactual；topic mtime 晚于会话结束不能证明每条事实都产生于会话之后。
 11. **Recall 核心复核不是质量金标准**：F064 可重建但必要性未标注；5 个 R13 是错误 Need；五层召回 topic 0.439、Selection 0.293，主损失在 topic 召回，排序只把到达 top64 的 4 次注入提升到 20 次，不证明语义质量（§2.12/D-058）。
 12. **机制消融只证明机制存在，不证明收益**：24 会话中排序把 F064 带回 top64，但只有 1 次注入、52 tokens；frame 只改变 Need 构成；Provisional 0 命中；Tier2 未运行。不得用这张表声称 Recall 改善或 Task Success（§2.13/D-059）。
