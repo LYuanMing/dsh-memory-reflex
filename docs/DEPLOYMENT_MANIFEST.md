@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `d0d0322`（真实 partially_known / condition_missing 标注注入；前序 `83105f5` 旧版本更正/抑制、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `9e6a905`（真实语义等价上下文抑制重复注入；前序 `d0d0322` partial/condition 标注、`83105f5` 旧版本更正/抑制、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
@@ -95,6 +95,7 @@
 - `docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt/.json`（重命名/移动、20×10 大批增量、220 次并发写入；修复孤儿 part 缺陷；D-090）
 - KSC v2：`docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json`（隔离 1943；11,148 assertions / 367 topics；8 个 v2 路由真实 HTTP 全 200；D-105）、`KSC-V2-REAL-DSH-20261130.json/.jsonl`（真机 C：v2 独有补回 `asrt-3be237853d0e0d3e1808`，173 tokens，conditional；D-106）；`KSC-V2-REAL-TOOL-TRIGGER-20261130.json`（工具触发自主回忆：need 触发成立、top5/top14 均 `gap_not_covered` 弃权，无注入；D-108）；`eval/results/joint-ksc-consumer-20261130.json`（联合冻结 T14/T16/T18/T20/T22/T25/T30/T31/T33 消费端 93/93；D-107）；`KSC-V2-REAL-ACTIVE-DELIVERY-20261130.json`（隔离 active 两步回合注入 seq=25/173 tokens，单步回合丢失；D-109）；`CONTEXT-AWARENESS-REAL-ACTIVE-20261130.json`（三步 active：step2 注入、step3 known=1/needs=[]、无重复；D-110）；历史 `KSC-FACT-API-V2-20261130.json/.txt`（隔离 1946）保留。测试：`tests-full-20261130bu.txt`（当前标准 414/396+18）、`tests-full-20261130bv.txt`（当前 live 414/414）；历史 `tests-full-20261130bq/br/bs/bt.txt`
 - 真实上下文两态：`docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json`（partial 199 tokens / condition 221 tokens，块内标注；D-113）；前序 `CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json`（D-111）、`CONTEXT-OUTDATED-REAL-ACTIVE-20261130.json`（D-112）
+- 语义等价上下文：`docs/evidence/CONTEXT-EQUIVALENT-REAL-ACTIVE-20261201.json`（official 改写 seq 13 vs Reflex 原文，分类 fully_known，abstain `fully_known_context`，无注入/无 ledger；D-114）
 - `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
 - `docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（统一只读 stack 检查：正例全 ok、stop 后 exit=1；D-092）
 - `eval/review/coverage-form.html`、`coverage-sample.json`、`coverage-answers.template.json`、`eval/results/coverage-comparison-raw.json`（Coverage 三模式人审包；14/100 注入快照、0 分歧、40 条样本；score `eval/score-coverage-review.mjs`；delta 复核 `eval/build-coverage-delta.mjs` / `eval/merge-coverage-answers.mjs`；D-093/D-099）
