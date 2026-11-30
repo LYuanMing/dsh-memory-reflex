@@ -1,0 +1,81 @@
+{
+  "schema": "memory-reflex-evidence-v1",
+  "kind": "ksc-fact-api-v2-inline-content",
+  "recordedAt": "2026-11-30T10:14:59.613Z",
+  "purpose": "Prove find(read_content) parses all selected topics without per-topic read budget exhaustion, and separate Fact API v2 consumption from unique recall value with an A/B shadow run.",
+  "codeChanges": [
+    "core/retrieval/router.mjs requests read_content:true and parses inline content before using the per-need read budget",
+    "core/facts/parser.mjs keeps inline content on topic items",
+    "source revision cache is keyed by retrieval origin so a stale registry snapshot cannot invalidate a newer live topic"
+  ],
+  "arms": [
+    {
+      "id": "topic-only",
+      "sessionId": "session-719be38b-2772-4484-b00e-e8a884380c2a",
+      "factApiEnabled": false,
+      "recall": {
+        "facts": 643,
+        "errors": 0,
+        "durationMs": 196,
+        "route": "B"
+      },
+      "shadowDecision": {
+        "decision": "inject",
+        "factIds": [
+          "F3feeeb9ea8"
+        ],
+        "framedTokens": 164,
+        "validityConditionalReason": "unknown_validity"
+      }
+    },
+    {
+      "id": "topic+fact-api-v2",
+      "sessionId": "session-a03f38c9-155d-43fe-b050-43eda1d29191",
+      "factApiEnabled": true,
+      "factApiQuery": {
+        "returned": 2,
+        "total": 2,
+        "apiVersion": "fact-api-v2",
+        "generation": "gen-d71ec77d894471682c7e4dbe",
+        "relationRevision": 1,
+        "corpusCompleteness": "partial"
+      },
+      "recall": {
+        "facts": 644,
+        "errors": 0,
+        "durationMs": 909,
+        "route": "B"
+      },
+      "shadowDecision": {
+        "decision": "inject",
+        "factIds": [
+          "F3feeeb9ea8"
+        ],
+        "framedTokens": 164,
+        "validityConditionalReason": "unknown_validity"
+      }
+    }
+  ],
+  "comparison": {
+    "decisionSame": true,
+    "factSame": true,
+    "tokensSame": true,
+    "factCountDelta": 1,
+    "readErrorsBoth": 0
+  },
+  "priorConfound": {
+    "sessionId": "session-5e737463-ed49-4279-a929-a4d307603875",
+    "selectedAssertion": "asrt-3be237853d0e0d3e1808",
+    "facts": 374,
+    "documentsRead": 3,
+    "readErrors": 2,
+    "explanation": "maxTopics=5 returned five topics but the per-need read budget allowed three; the two failed reads included context-notes.md. The earlier Fact API-only attribution was therefore confounded by a read-budget defect, not proof of unique Fact API recall."
+  },
+  "conclusion": "Fact API v2 is consumed correctly (2 assertions, generation/snapshot gates, no fallback error), but this case does not show unique recall value: with the read-budget defect fixed, topic-only selects the same fact and the same 164-token block. Unique Fact API recall remains unproven.",
+  "limits": [
+    "one prompt and one need",
+    "mock LLM and shadow mode; no real injection or ledger",
+    "Fact API v2 search is term counting, not full semantic retrieval",
+    "no Task Success or answer-level evaluation"
+  ]
+}

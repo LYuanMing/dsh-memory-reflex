@@ -1,0 +1,36 @@
+KSC Fact API v2 inline-content A/B (2026-11-30)
+
+Purpose
+- Fix find(read_content) consumption so all selected topics can be parsed inside one HTTP call.
+- Separate Fact API v2 consumption from unique recall value with same-prompt A/B shadow runs.
+
+Code changes
+- core/retrieval/router.mjs: find(read_content:true); topicDocument() parses inline body before per-need read budget.
+- core/facts/parser.mjs: preserve item.content.
+- Source revisions keyed by retrieval origin: "fact-api|<uri>" vs "topic|<uri>", so an older registry snapshot cannot invalidate a newer live topic.
+
+A: topic-only (Fact API disabled)
+- session-719be38b-2772-4484-b00e-e8a884380c2a
+- prompt: max_concurrent 的默认值是多少？
+- recall: 643 facts, 0 errors, 196 ms, route B
+- shadow decision: inject F3feeeb9ea8, 164 framed tokens, conditional unknown_validity
+
+B: topic + Fact API v2
+- session-a03f38c9-155d-43fe-b050-43eda1d29191
+- fact_api_query: returned 2 / total 2; generation gen-d71ec77d894471682c7e4dbe; relationRevision 1; corpusCompleteness partial
+- recall: 644 facts, 0 errors, 909 ms, route B
+- shadow decision: inject F3feeeb9ea8, 164 framed tokens, conditional unknown_validity
+
+Comparison
+- decision same, selected fact same, token count same; only +1 candidate fact from the API.
+- Conclusion: v2 is consumed correctly, but this case does not prove unique Fact API recall.
+
+Prior confound
+- session-5e737463-ed49-4279-a929-a4d307603875 selected asrt-3be237853d0e0d3e1808 with 374 facts.
+- maxTopics=5 returned five topics; the per-need read budget allowed three reads; two reads (including context-notes.md) failed with httpCallsPerNeed.
+- The earlier attribution to a Fact-API-only path was a read-budget artifact.
+
+Limits
+- one prompt/need; mock LLM; shadow mode, no real injection or ledger.
+- v2 search is term counting, not full semantic retrieval.
+- no Task Success or answer-level evaluation.

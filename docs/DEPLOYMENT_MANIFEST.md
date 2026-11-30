@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `715547c`（m23354 KSC 1.0 / Knowledge Validity Gate / Fact API v2 隔离联调；397 tests；证据元数据 `0545fe0`；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `715547c`（m23354 KSC 1.0 / Knowledge Validity Gate / Fact API v2 隔离联调；证据元数据 `0545fe0`；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
@@ -93,7 +93,7 @@
 - `docs/evidence/FACT-API-ROLLBACK-FRESHNESS-20261129.txt/.json`（指针回滚但 Topic 已前进时 served total=0/stale_excluded=5；恢复 corpus 后恢复；D-088）
 - `docs/evidence/REGISTRY-SYNC-20261129.txt/.json`（增量同步→发布→Fact API 热加载闭环；同一进程 gen1→gen2→gen3；D-089）
 - `docs/evidence/REGISTRY-SYNC-EDGES-20261129.txt/.json`（重命名/移动、20×10 大批增量、220 次并发写入；修复孤儿 part 缺陷；D-090）
-- KSC v2：`docs/evidence/KSC-FACT-API-V2-20261130.json/.txt`（隔离 1946；12,257 assertions / 2,049 keys / 944 relations / 864 risks；真机 Shadow conditional 注入）；`tests-full-20261130bq.txt`（标准 397/382+15）、`tests-full-20261130br.txt`（live 397/397）
+- KSC v2：`docs/evidence/KSC-FACT-API-V2-20261130.json/.txt`（隔离 1946；12,257 assertions / 2,049 keys / 944 relations / 864 risks；真机 Shadow conditional 注入）；`tests-full-20261130bq.txt`（历史标准 397/382+15）、`tests-full-20261130br.txt`（历史 live 397/397）、`tests-full-20261130bs.txt`（当前标准 401/386+15）、`tests-full-20261130bt.txt`（当前 live 401/401）
 - `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
 - `docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（统一只读 stack 检查：正例全 ok、stop 后 exit=1；D-092）
 - `eval/review/coverage-form.html`、`coverage-sample.json`、`coverage-answers.template.json`、`eval/results/coverage-comparison-raw.json`（Coverage 三模式人审包；14/100 注入快照、0 分歧、40 条样本；score `eval/score-coverage-review.mjs`；delta 复核 `eval/build-coverage-delta.mjs` / `eval/merge-coverage-answers.mjs`；D-093/D-099）
@@ -110,9 +110,10 @@
 - KSC 1.0 客户端：`core/ksc/contract.mjs`，必填 sourceFactUid/knowledgeKey/assertionId/assertionRevision/text/lifecycle；区分 `local-fact` 与 `fact-api-projection`；契约文档 `docs/KSC_CLIENT_ADAPTER.md`。
 - Knowledge Validity Gate：`core/select/validity.mjs`，在 Necessity、Context Awareness、Memory Gain 之前；注入前 `revalidateGroups` 再核 generation/revision/条件；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。
 - 隔离 Fact API 1945 真实返回 `semantics` 投影；KSC v1 live 2/2；真机 Shadow 注入块带条件化标记（`session-e5182844...`，251 tokens，无真实注入/账本）。
-- Fact API v2（KSC 1.0）联调：隔离 1946 消费快照 `_work/ksc-snapshot-1`（12,257 assertions / 2,049 keys / 944 relations / 864 risks，generation `gen-d71ec77d894471682c7e4dbe`，`corpus_completeness=partial`）；Reflex `apiVersion:"v2"`，强制 scope/snapshot current/generation；真机 Shadow `session-5e737463...` 注入 `asrt-3be237853d0e0d3e1808`（173 framed tokens，`evidence_not_current` 条件化，无真实注入/账本）。
+- Fact API v2（KSC 1.0）联调：隔离 1946 消费快照 `_work/ksc-snapshot-1`（12,257 assertions / 2,049 keys / 944 relations / 864 risks，generation `gen-d71ec77d894471682c7e4dbe`，`corpus_completeness=partial`）；Reflex `apiVersion:"v2"`，强制 scope/snapshot current/generation。同 prompt A/B：Topic-only（643 facts）与 Topic+v2（644 facts）都选中 `F3feeeb9ea8`（164 tokens，`unknown_validity`），v2 查询 2 条但未改变选择，**不证明独有召回**。
+- 内联正文读取与来源版本分域：`find(read_content:true)` 消除每 need 3 次 read 预算造成的 2 个 topic read 失败；revision 按 `topic|uri` / `fact-api|uri` 分域，旧快照不误杀 live topic；证据 `KSC-FACT-API-V2-INLINE-20261130.json/.txt`。
 - 依赖 Memory Ops 的正式接口清单：`docs/MEMORY_OPS_DEPENDENCIES.md`；KSC 代码隔离可用但状态 IN_PROGRESS，不称 Mock 或隔离服务为真实生产集成。
-- 测试：标准 397 / 382 pass / 15 skipped；live 397/397；证据 `docs/evidence/tests-full-20261130bq.txt`、`tests-full-20261130br.txt`。
+- 测试：标准 401 / 386 pass / 15 skipped；live 401/401；证据 `docs/evidence/tests-full-20261130bs.txt`、`tests-full-20261130bt.txt`。
 
 **限制**：Memory Ops KSC 仍 IN_PROGRESS；无生产 lifecycle/跨 Topic 取代样本；`corpus_completeness=partial`；生产 Active/Tier2 仍关闭。
 

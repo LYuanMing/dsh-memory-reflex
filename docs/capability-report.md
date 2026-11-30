@@ -183,8 +183,9 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | KSC 1.0 客户端投影/校验 | Implemented / Tested / Isolated-Validated | `core/ksc/contract.mjs`、`test/unit/ksc-contract.test.mjs` 5/5、`docs/KSC_CLIENT_ADAPTER.md` |
 | Knowledge Validity Gate | Implemented / Tested / Shadow-Observed | `core/select/validity.mjs`、`test/unit/validity.test.mjs` 10/10、真机 Shadow `session-e5182844...`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md` |
 | Fact API v1 KSC/语义投影 | Isolated live | 1945 10,429 facts / 381 topics；`FACT-API-KSC-20261130.json`；`fact-api-ksc-live.test.mjs` 2/2 |
-| Fact API v2（KSC 1.0）客户端 | Implemented / Tested / Isolated-Validated | 1946 `fact-api-v2`；12,257 assertions / 2,049 keys / 944 relations / 864 risks；`fact-api-v2.test.mjs` 8/8、`fact-api-v2-live.test.mjs` 4/4；真机 Shadow `session-5e737463...`；`KSC-FACT-API-V2-20261130.json` |
+| Fact API v2（KSC 1.0）客户端 | Implemented / Tested / Isolated-Validated | 1946 `fact-api-v2`；12,257 assertions / 2,049 keys / 944 relations / 864 risks；`fact-api-v2.test.mjs` 8/8、`fact-api-v2-live.test.mjs` 4/4；同 prompt A/B 中 Topic-only 与 Topic+v2 选中同一事实，未证明独有召回；`KSC-FACT-API-V2-INLINE-20261130.json` |
+| 内联正文与来源版本分域 | Implemented / Tested / Shadow-Observed | `find(read_content:true)` 内联解析消除 2/5 read 预算失败；`topic|uri` / `fact-api|uri` 分域 revision，避免误杀新 topic；`router-inline.test.mjs` 3/3、`validity.test.mjs` 11/11 |
 | 事实基础设施移交 | 文档完成，代码保留 | `docs/REFLEX_FACT_INFRA_HANDOVER.md`；未升级为生产 Registry |
 | Memory Ops 依赖清单 | Partial | `docs/MEMORY_OPS_DEPENDENCIES.md`；KSC 代码隔离可用但状态 IN_PROGRESS；生产部署/反馈写回未交付 |
 
-**边界**：v2 已消费 Memory Ops KSC 隔离快照，但 Memory Ops KSC 仍 IN_PROGRESS，不是正式生产交付；无生产 lifecycle/跨 Topic 取代样本；`corpus_completeness=partial`；生产 Active/Tier2 保持关闭。
+**边界**：v2 已消费 Memory Ops KSC 隔离快照，但 Memory Ops KSC 仍 IN_PROGRESS，不是正式生产交付；A/B 未证明 v2 独有召回；无生产 lifecycle/跨 Topic 取代样本；`corpus_completeness=partial`；生产 Active/Tier2 保持关闭。

@@ -235,7 +235,8 @@ export function parseTopicList(payload) {
       uri: it?.uri ?? it?.target_uri ?? it?.path ?? it?.thscode ?? "",
       title: it?.title ?? it?.name ?? it?.abstract ?? "",
       score: it?.score ?? it?.relevance ?? null,
-      abstract: it?.abstract ?? it?.content ?? it?.text ?? ""
+      abstract: it?.abstract ?? it?.content ?? it?.text ?? "",
+      content: it?.content ?? null
     }))
     .filter((x) => typeof x.uri === "string" && x.uri.startsWith("viking://"));
 }

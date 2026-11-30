@@ -802,5 +802,17 @@
 - 证据文件：
   - `docs/evidence/KSC-FACT-API-V2-20261130.json`：2,557 B，SHA256 `df172908cc2d14fac9a57e46bbfb3e20c102c81e7fb43c3f46fe1f095e4a9c55`
   - `docs/evidence/KSC-FACT-API-V2-20261130.txt`：2,600 B，SHA256 `3eb393a05425d012aac4a543ab5462206065545d102332001ff941cccc757089`
-- 测试：标准 397 tests / 382 pass / 15 skipped（`docs/evidence/tests-full-20261130bq.txt`，29,368 B，SHA256 `8da6498f9baac9c96d2a52e7d79d23afcdb7bd586f9d8122aa3c0b3f2497662c`）；full live 397/397（`docs/evidence/tests-full-20261130br.txt`，29,298 B，SHA256 `e1eadacf9b46d8d79aa343633c2eda2e9a45104513f6fb439bd6907b7e184f8b`）。
-- 限制：Memory Ops KSC 仍 IN_PROGRESS，1946 是隔离服务；v2 搜索是词项计数不是完整语义检索；`corpus_completeness=partial` 只提示不判失效；双路召回与 Topic read 共用每 need 3 次 HTTP，本次 failures 记录了 `httpCallsPerNeed` 预算耗尽，需在后续文档中如实说明降级。
+- 测试（§74 当时）：标准 397 tests / 382 pass / 15 skipped（`tests-full-20261130bq.txt`）；full live 397/397（`tests-full-20261130br.txt`）。§75 修复后当前为 401/386+15、live 401/401。
+- 限制：Memory Ops KSC 仍 IN_PROGRESS，1946 是隔离服务；v2 搜索是词项计数不是完整语义检索；`corpus_completeness=partial` 只提示不判失效。该次运行中 `maxTopics=5` 但每 need 只有 3 次 read 预算，2 个 topic read 被 `httpCallsPerNeed` 拒绝；后续 §75 修复并重跑，本节不作为 v2 独有召回证据。
+
+## 75. 内联正文读取、来源版本分域与 v2 A/B 对照（2026-11-30）
+
+- 修复 `core/retrieval/router.mjs`：`find` 带 `read_content:true`，同一 HTTP 调用返回正文；`topicDocument` 先解析内联正文，不再逐个 topic read。`core/facts/parser.mjs` 保留 `item.content`。这消除了 `maxTopics=5` 却只有 3 次 per-need read 预算造成的 2 个 read 失败。
+- 修复 `core/runtime/app.mjs` / `core/select/validity.mjs`：来源 revision 按 origin 分域（`topic|uri` 与 `fact-api|uri`），旧 Registry 快照不会误杀更新的 live topic。
+- A/B Shadow（同 prompt `max_concurrent 的默认值是多少？`）：
+  - Topic-only `session-719be38b-2772-4484-b00e-e8a884380c2a`：643 facts、0 errors、196 ms，选中 `F3feeeb9ea8`（164 tokens，`unknown_validity`）。
+  - Topic+Fact API v2 `session-a03f38c9-155d-43fe-b050-43eda1d29191`：v2 查询 2/2、generation `gen-d71ec77d894471682c7e4dbe`、relationRevision 1、corpus partial；644 facts、0 errors、909 ms；仍选中 `F3feeeb9ea8`（164 tokens）。
+- 结论：v2 消费与门禁正常，但本案例不证明 v2 独有召回；早先 `asrt-3be237853d0e0d3e1808` 的路径差异归因撤回。
+- 证据：`docs/evidence/KSC-FACT-API-V2-INLINE-20261130.json`（3,002 B，SHA256 `d9bf40cc4bf2ac2bf458533f1cd2f1333702f42e4e897c5c6bdfa9f6cba7d9cd`）、`.txt`（1,899 B，SHA256 `b87865b64662f0a1105b92fa1899d30c5eb4343a9140e7b193c38f3ff45e0d1b`）。
+- 测试：标准 401 tests / 386 pass / 15 skipped（`docs/evidence/tests-full-20261130bs.txt`，29,670 B，SHA256 `9850b5a579f472fb663d4ce379db043f917e3a098258272191294384e3d221b3`）；full live 401/401（`docs/evidence/tests-full-20261130bt.txt`，29,602 B，SHA256 `e2800c6278b868fd7fb044819c4805d26ea093bd3288e173bda4b848bf68ac2f`）。
+- 限制：单 prompt、mock LLM、Shadow；无真实注入/账本；Task Success 未测。

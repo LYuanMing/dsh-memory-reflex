@@ -498,7 +498,11 @@ export class MemoryReflexApp {
       const ksc = kscFromFact(fact);
       if (!ksc) continue;
       if (ksc.assertionRevision && fact.id) state.assertionRevisions.set(fact.id, String(ksc.assertionRevision));
-      const sourceKey = fact.sourceUri ?? fact.source_uri ?? null;
+      const sourceUri = fact.sourceUri ?? fact.source_uri ?? null;
+      // Source revisions are only comparable within one retrieval origin. The
+      // registry snapshot and the live topic can legitimately have different
+      // revisions for the same URI; comparing them would reject the newer topic.
+      const sourceKey = sourceUri ? `${fact.origin === "fact-api" ? "fact-api" : "topic"}|${sourceUri}` : null;
       if (ksc.sourceRevision && sourceKey) state.sourceRevisions.set(sourceKey, String(ksc.sourceRevision));
       if (ksc.relationRevision) state.relationRevision = String(ksc.relationRevision);
     }

@@ -120,7 +120,8 @@ Fact API / Topic candidates
 - `test/integration/fact-api-ksc-live.test.mjs` 2/2（需隔离 1945）：真实 `semantics` 投影、KSC 投影可 validate、resolve 身份。
 - `test/unit/fact-api-v2.test.mjs` 8/8：assertion 投影、scope、conditional/ineligible、v2 status 过滤、stale snapshot、generation mismatch。
 - `test/integration/fact-api-v2-live.test.mjs` 4/4（需隔离 1946）：v2 health、assertions 搜索、current by knowledge_key、relations/risk。
-- 全量测试：397 / 382 pass / 15 skipped（标准，`tests-full-20261130bq.txt`）；397/397（live，`tests-full-20261130br.txt`）。
+- `test/unit/router-inline.test.mjs` 3/3：`find(read_content)` 内联正文、无内容回退 read、scope 校验。
+- 全量测试：401 / 386 pass / 15 skipped（标准，`tests-full-20261130bs.txt`）；401/401（live，`tests-full-20261130bt.txt`）。
 
 ## 9. 限制
 

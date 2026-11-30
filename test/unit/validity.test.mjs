@@ -125,7 +125,7 @@ test("source and relation revision mismatches invalidate a cached candidate", ()
   const fact = kscFact({ ksc: ksc({ sourceRevision: "doc-r1", relationRevision: "rel-r1" }) });
   const sourceMismatch = assessKnowledgeValidity({
     fact, need, config,
-    runtimeFacts: { sourceRevisions: new Map([[fact.sourceUri, "doc-r2"]]) }
+    runtimeFacts: { sourceRevisions: new Map([["topic|" + fact.sourceUri, "doc-r2"]]) }
   });
   assert.equal(sourceMismatch.reason, "source_revision_mismatch");
   const relationMismatch = assessKnowledgeValidity({
@@ -135,7 +135,23 @@ test("source and relation revision mismatches invalidate a cached candidate", ()
   assert.equal(relationMismatch.reason, "relation_revision_mismatch");
   const matching = assessKnowledgeValidity({
     fact, need, config,
-    runtimeFacts: { sourceRevisions: new Map([[fact.sourceUri, "doc-r1"]]), relationRevision: "rel-r1" }
+    runtimeFacts: { sourceRevisions: new Map([["topic|" + fact.sourceUri, "doc-r1"]]), relationRevision: "rel-r1" }
   });
   assert.equal(matching.status, "valid");
+});
+
+test("source revisions are compared only within the same retrieval origin", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前配置是什么？" });
+  const topic = kscFact({ origin: undefined, ksc: ksc({ sourceRevision: "live-r1" }) });
+  const factApi = kscFact({ id: "asrt-1", origin: "fact-api", ksc: ksc({ sourceRevision: "registry-r1" }) });
+  const uri = topic.sourceUri;
+  // A stale registry snapshot must not invalidate the newer live topic.
+  assert.equal(assessKnowledgeValidity({
+    fact: topic, need, config, runtimeFacts: { sourceRevisions: new Map([["fact-api|" + uri, "registry-r1"]]) }
+  }).status, "valid");
+  // Fact API revisions are also tracked under their own origin key.
+  assert.equal(assessKnowledgeValidity({
+    fact: factApi, need, config, runtimeFacts: { sourceRevisions: new Map([["fact-api|" + uri, "registry-r0"]]) }
+  }).reason, "source_revision_mismatch");
 });

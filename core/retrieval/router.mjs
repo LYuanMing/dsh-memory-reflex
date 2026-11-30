@@ -45,21 +45,33 @@ export class RetrievalRouter {
     // no topics, so directory enumeration is a find with context_type=memory.
     // A non-empty query is still required by the server when no filter is given.
     if (query) {
-      const found = await this.client.find(query, { targetUri: this.scopeUri, limit: this.config.retrieval.maxTopics, timeoutMs, signal });
+      const found = await this.client.find(query, { targetUri: this.scopeUri, limit: this.config.retrieval.maxTopics, readContent: true, timeoutMs, signal });
       return this.topicItemsFromList(found).map((it) => ({ ...it, via: "find_query" }));
     }
     const enumerated = await this.client.find("", {
       targetUri: this.scopeUri,
       limit: this.config.retrieval.maxTopics,
       contextType: "memory",
+      readContent: true,
       timeoutMs,
       signal
     });
     return this.topicItemsFromList(enumerated).map((it) => ({ ...it, via: "find_context_type" }));
   }
   async discoverByFind({ query, sessionId, needId, timeoutMs, signal } = {}) {
-    const payload = await this.client.find(query, { targetUri: this.scopeUri, limit: this.config.retrieval.maxTopics, timeoutMs, signal });
+    const payload = await this.client.find(query, { targetUri: this.scopeUri, limit: this.config.retrieval.maxTopics, readContent: true, timeoutMs, signal });
     return this.topicItemsFromList(payload).map((it) => ({ ...it, via: "find" }));
+  }
+  topicDocument(item, text) {
+    if (!this.config.isolation.validateEveryRead) return null;
+    if (!this.validate(item.uri)) throw new RetrievalError("refusing to read outside scope");
+    const docRevision = item.docRevision ?? sha1(text);
+    const parsed = parseTopicsDocument(text, {
+      uri: item.uri,
+      docRevision: String(docRevision),
+      scopeUri: this.scopeUri
+    });
+    return { item, text, parsed, docRevision: String(docRevision) };
   }
   async readTopic(item, { timeoutMs, signal } = {}) {
     if (!this.config.isolation.validateEveryRead) return null;
@@ -67,12 +79,7 @@ export class RetrievalRouter {
     const payload = await this.client.read(item.uri, { timeoutMs, signal });
     const text = textOf(payload);
     const docRevision = payload?.docRevision ?? payload?.data?.docRevision ?? payload?.revision ?? payload?.data?.revision ?? sha1(text);
-    const parsed = parseTopicsDocument(text, {
-      uri: item.uri,
-      docRevision: String(docRevision),
-      scopeUri: this.scopeUri
-    });
-    return { item, text, parsed, docRevision: String(docRevision) };
+    return this.topicDocument({ ...item, docRevision }, text);
   }
   async searchGlobal({ query, sessionId, needId, timeoutMs, signal } = {}) {
     if (!this.config.retrieval.allowGlobalOverfetch) throw new RetrievalError("global overfetch is not allowed");
@@ -130,6 +137,13 @@ export class RetrievalRouter {
     const sorted = selected.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
     for (const item of sorted) {
       try {
+        // find(read_content) returns the body in the same HTTP call; use it
+        // before spending a separate read call against the per-need budget.
+        if (item.content) {
+          const inline = this.topicDocument(item, String(item.content));
+          if (inline) docs.push(inline);
+          continue;
+        }
         if (this.budget && sessionId && needId) this.budget.reserveHttp(sessionId, needId);
         const doc = await this.readTopic(item, { timeoutMs: t, signal });
         if (doc) docs.push(doc);

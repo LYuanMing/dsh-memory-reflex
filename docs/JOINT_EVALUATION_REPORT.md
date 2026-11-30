@@ -20,7 +20,7 @@
 | 真实工作负载回放 | 24 会话：29 need / 1 注入 / 52 tokens；重复 rule+question 35→8 | `workload-replay-v9.json` |
 | Fact API 双路召回 | Topic-only 3 次弃权；Topic+Fact API Shadow 注入 `F54971e3e0d`（234 tokens） | `G11-*.jsonl` |
 | Fact API Generation 失效 | 1940→1941 generation 变化时旧候选全部清空、新候选保留；同 generation 幂等 | `FACT-API-GENERATION-20261129.json`；D-079 |
-| Fact API v2（KSC 1.0）隔离联调 | 1946 快照 12,257 assertions / 2,049 keys / 944 relations / 864 risks，`corpus_completeness=partial`；真机 Shadow 由 v2 带回 `asrt-3be237853d0e0d3e1808` 并以 `evidence_not_current` 条件化注入候选（173 framed tokens，无真实注入/账本） | `KSC-FACT-API-V2-20261130.json/.txt`；D-102 |
+| Fact API v2（KSC 1.0）隔离联调 | 1946 快照 12,257 assertions / 2,049 keys / 944 relations / 864 risks，`corpus_completeness=partial`；同 prompt A/B：Topic-only 与 Topic+v2 都选中 `F3feeeb9ea8`（164 tokens），v2 查询 2 条但未改变选择，**不证明独有召回** | `KSC-FACT-API-V2-INLINE-20261130.json`；D-102/D-103 |
 | Context Awareness | 8 合成场景 8/8；S3 由同版本+共享实体+词面≥0.55 的窄守卫通过，通用语义等价仍未解决 | `context-states-v1.json`（SHA256 85854C9D…） |
 | Memory Gain | 7 场景结构符合；known dependency 不再重复注入；packing 按 rank | `memory-gain-scenarios-v1.json` |
 | Shadow | 2026-11-29 重启后第三窗口 0.18/14 天（截至 15:28Z，1,082 次 shadow pre-step，2 个 session，code 4ecc01b）；较早统计 4 条 tool-result need、0 注入、候选 OTR 4/4；Coverage 对照 341 次、inferred/strict 均弃权、0 分歧。11:08:53–11:12:08 热身期排除；旧窗口 0.14 天（9572a2f）与 0.21 天只作历史 | `shadow-window.json`、`shadow-metrics.desktop-20261129-postreboot.json`、`coverage-shadow-postreboot.json` |

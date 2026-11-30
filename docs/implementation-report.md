@@ -115,6 +115,8 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 | Fact API v1 投影 | `core/retrieval/fact-api.mjs` | 保留 `semantics`/`ksc`，来源标记 `fact-api-projection` |
 | Fact API v2 客户端 | `core/retrieval/fact-api.mjs` | `apiVersion:"v2"`、`assertionToFact`、scope/snapshot/generation 门禁、successor 查询；8+4 测试 |
 | v2 运行时接线 | `core/runtime/app.mjs` | 历史查询不带 status；记录 relationRevision/corpusCompleteness；successor 解析最多 2 个知识键 |
+| 内联正文读取 | `core/retrieval/router.mjs`、`core/facts/parser.mjs` | `find(read_content:true)`；先解析内联正文，再回退单 topic read；3/3 测试 |
+| 来源版本分域 | `core/runtime/app.mjs`、`core/select/validity.mjs` | `topic|uri` 与 `fact-api|uri` 分开比较，避免旧快照误杀 live topic；测试覆盖 |
 | 反馈 handoff | `core/feedback/handoff.mjs` | 增补 KSC 身份/版本/lifecycle/risk 字段 |
 | 文档 | `docs/KSC_CLIENT_ADAPTER.md` 等 5 份 | 契约、门禁、移交、依赖、基准 |
 

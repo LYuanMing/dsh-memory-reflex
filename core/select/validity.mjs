@@ -61,7 +61,8 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
   if (expectedRevision && ksc.assertionRevision && String(expectedRevision) !== String(ksc.assertionRevision)) {
     return { status: "invalid", reason: "assertion_revision_mismatch", marker: null };
   }
-  const sourceKey = fact.sourceUri ?? fact.source_uri ?? null;
+  const sourceUri = fact.sourceUri ?? fact.source_uri ?? null;
+  const sourceKey = sourceUri ? `${fact.origin === "fact-api" ? "fact-api" : "topic"}|${sourceUri}` : null;
   const expectedSource = sourceKey ? runtimeFacts?.sourceRevisions?.get?.(sourceKey) ?? null : null;
   if (expectedSource && ksc.sourceRevision && String(expectedSource) !== String(ksc.sourceRevision)) {
     return { status: "invalid", reason: "source_revision_mismatch", marker: null };

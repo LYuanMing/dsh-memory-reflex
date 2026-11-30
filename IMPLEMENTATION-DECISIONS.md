@@ -1507,6 +1507,25 @@
 5. 修复两个使 KSC 事实无法通过选择的实际缺陷：参数问句里的“默认值/上限/阈值”等泛化词不再被当作必须出现的属性名；detectNegation 先剥离“不变/维持不变/未变”等连续性表述，避免把 unchanged binding 误判为否定。
 6. 不新增生产语义基础设施：Reflex 不自建 KSC 索引、不写 Registry；实验 FactIndex 仍只作隔离算法。
 
-**证据**：`docs/evidence/KSC-FACT-API-V2-20261130.json`（2,557 B，df172908…）、`.txt`（2,600 B，3eb393a0…）；隔离 1946 快照 `_work/ksc-snapshot-1`（12,257 assertions / 2,049 keys / 944 relations / 864 risks，generation gen-d71ec77d894471682c7e4dbe，corpus_completeness=partial）；真机 Shadow session-5e737463-ed49-4279-a929-a4d307603875 注入候选 asrt-3be237853d0e0d3e1808（173 framed tokens，evidence_not_current，无真实注入/账本）；测试标准 397/382+15、live 397/397。
+**证据**：`docs/evidence/KSC-FACT-API-V2-20261130.json`（2,557 B，df172908…）、`.txt`（2,600 B，3eb393a0…）是 v2 消费初测，其中 asrt-3be237853d0e0d3e1808 的路径差异已被 D-103 撤回；隔离 1946 快照 `_work/ksc-snapshot-1`（12,257 assertions / 2,049 keys / 944 relations / 864 risks，generation gen-d71ec77d894471682c7e4dbe，corpus_completeness=partial）；测试标准 397/382+15、live 397/397。
 
 **限制**：Memory Ops KSC 仍 IN_PROGRESS，1946 是隔离服务；v2 搜索是词项计数，不是完整语义检索；无生产 lifecycle/跨 Topic 取代样本；双路召回与 Topic read 共用每 need 3 次 HTTP，本次出现 `httpCallsPerNeed` 预算耗尽；生产 Active/Tier2 仍关闭。
+
+## D-103 内联正文读取、来源版本分域与 v2 独有召回撤回
+
+**依据**：m23354；D-102 的真机 Shadow 复核。
+
+**问题**：
+
+1. `maxTopics=5` 时 Router 对每个 topic 单独 `content/read`，但每 need 只有 `httpCallsPerNeed=3` 次预算；5 个 topic 中 2 个 read 被拒绝并记入 failures。`session-5e737463…` 的 `context-notes.md` 正在失败列表里，因此该次运行中 Fact API 是唯一带回 F061 的路径，不能据此证明 Fact API 独有召回。
+2. Fact API 的 registry 快照与 live topic 对同一 URI 有不同 source revision；旧实现把两者放进同一个 `sourceRevisions` 键，导致 live topic 的新版本被旧快照 revision 判为 `source_revision_mismatch`，出现大面积误拒。
+
+**决定**：
+
+1. `find` 统一带 `read_content:true`；`topicItemsFromList` 保留 `content`；Router 先用内联正文构造 `topicDocument`，仅对没有正文的 topic 回退单次 read 并占用预算。
+2. 来源 revision 按检索来源分域：Topic 用 `topic|<uri>`，Fact API 用 `fact-api|<uri>`；两种来源的 revision 不互相比较。
+3. 同 prompt A/B：Topic-only 643 facts / 0 errors / 196ms，Topic+v2 644 facts / 0 errors / 909ms；两者都选 `F3feeeb9ea8`、164 tokens、`unknown_validity`。撤回“v2 带回独有事实”的归因；v2 集成只证明消费、scope/snapshot/generation 门禁与降级路径。
+
+**证据**：`docs/evidence/KSC-FACT-API-V2-INLINE-20261130.json`（3,002 B，d9bf40cc…）、`.txt`（1,899 B，b87865b6…）；测试标准 401/386+15、live 401/401（`tests-full-20261130bs/bt.txt`）。
+
+**限制**：单 prompt、mock LLM、Shadow，无真实注入/账本；v2 搜索仍是词项计数；独有召回与 Task Success 未证明。
