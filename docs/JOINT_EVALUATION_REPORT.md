@@ -94,14 +94,14 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 353 tests：标准 344 pass + 9 skipped；含 OpenViking 与隔离 Fact API live 353/353 pass / 0 skipped / 0 fail | `tests-full-20261130ba/bb.txt` |
+| 单元/集成/live | 435 tests：标准 417 pass + 18 skipped；含 OpenViking 与隔离 Fact API live 435/435 pass / 0 skipped / 0 fail | `tests-full-20261201ag/ah.txt` |
 | memory_ops 测试 | 214 tests OK（含 registry_publish 6、watch-current 3、registry_sync 5） | `tests-memoryops-20261129edges.txt` |
 | Tier2 本地模型（隔离） | 未参与生产 | qwen3.5:4b：20 任务 coverage 0.90/gap 0.95；50 任务实评 44 条 coverage 0.6364/gap 0.9773；p95 5.4/8.6s > 1.5s cap；`tier2.enabled=false` 不变；D-096 |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 重启后新窗口 0.18 天（截至 15:28Z，since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
 | human_review ≥20 | **blocked** | 独立 100 条复核为 0 条人工；20 条旧复核为 external_llm_review |
 | coverage-quality | **block** | D-099 的绑定/时效修复重建 raw 与 40 条样本，P035/P036/P047/P055 变化；旧 LYM 39/40 复核只对应旧 raw（27 yes / 12 uncertain / 0 no，0 分歧），当前 pending-review，需 4 条 delta 复核；门禁校验 rawSha256；GPT 的 external_llm_review 不计入；D-097/D-099 |
-| Task Success | 未采集 | 无真实模型凭据；mock 只验证机制 |
+| Task Success | pilot（n=6） | 本地 Ollama qwen3.5:4b-32k：A 0/3、B 3/3；扩展 T5 成功、T4 ambiguous、T6 grounding miss；非盲测、非人审，不解除门禁 |
 | 100 条全量人审 | 未完成 | 80 条待填 |
 | 真实多步轨迹 | pilot 5 条 | 2 注入/3 弃权，非生产样本 |
 
@@ -123,8 +123,8 @@
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
 2. 不得用“353 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
-3. 发布前必须消除两项 block：14 天 Shadow、独立 100 条 human_review；Task Success 另行取得模型凭据。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
-4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 真实模型 Task Success → 才讨论生产 Active。
+3. 发布前必须消除两项 block：14 天 Shadow、独立 100 条 human_review；Task Success 已有 n=6 本地模型 pilot，但仍需独立盲测集、更大样本与人工标注，不能用它替代门禁。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
+4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 扩大真实模型 Task Success/盲测 → 才讨论生产 Active。
 
 ## 7. m23354 职责调整与 KSC 1.0 接入（2026-11-30）
 
@@ -160,10 +160,20 @@
 | Shadow 14 天 | 进行中，需按代码版本切分 |
 | 100 条 human_review | 0 条独立人工标签（20 条为 external_llm_review） |
 | Coverage 人工复核 | 已完成门禁，但弱（12 uncertain） |
-| Task Success | 未采集（无模型凭据） |
+| Task Success | pilot：A 0/3、B 3/3；扩展 1 成功 / 1 ambiguous / 1 grounding miss（非盲测） |
 
 ### 7.5 测试与证据
 
-- 标准：383 tests / 372 pass / 11 skipped；live：383/383。
-- 证据：`docs/evidence/tests-full-20261130be.txt`（28,288 B，SHA256 4b2e64c22d96da06923c8966497499b5bbd6b03d95db931db3a04405552a1bc8）、`tests-full-20261130bf.txt`（28,221 B，SHA256 a2e96ebaf7fbeebda96f77fda57118eee52ee4a3cd24e6e28308463b6676d628）。
+- 标准：435 tests / 417 pass / 18 skipped；live：435/435。
+- 证据：`docs/evidence/tests-full-20261201ag.txt`（31,483 B）、`tests-full-20261201ah.txt`（31,406 B）。
 - KSC 真机 Shadow：`docs/evidence/KSC-VALIDITY-20261130.json`；Fact API KSC：`docs/evidence/FACT-API-KSC-20261130.json`。
+
+
+### 7.6 真实模型 Task Success pilot（2026-12-01）
+
+- 环境：本地 Ollama qwen3.5:4b-32k（num_ctx=32768）+ 真实 OpenViking 0.5.3 只读快照 + 实验 FactIndex（1,537 facts，BGE-M3 dense + BM25 + RRF）；DSH headless，真实 working_directory 工具。
+- 第一批 3 个任务：A（无 Reflex）0/3，B（Reflex active + FactIndex）3/3；B 都是 step 1 弃权 → 工具成功 → step 2 注入。
+- 扩展 3 个任务：T5 pathlock_acquire_* timeout_secs 成功（A 50 / B 0.0，注入 F052）；T4 recall_intent_timeout_s ambiguous（注入 F054，事实同时含默认 5.0 与后来 30.0）；T6 健康检查端口 grounding miss（A 8081 / B 80，未注入）。
+- 修复 4 个真实缺陷：尾部“默认”被当属性名、裸“提到”被误判 comment、多“的”属性名捕获、FactIndex 旧元数据不重算 assertionType。
+- 证据：docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json（8,010 B，SHA256 7867a59d…）、…-extension.json（4,052 B，SHA256 0402ec19…）、…-decisions.jsonl、…-ledger.jsonl；报告 docs/TASK_SUCCESS_PILOT_REPORT.md §8；D-116/D-117。
+- 限制：n=6、单模型、非盲测、非人审、部分任务依赖 stub/工具错误；不能作为统计收益或生产放行依据。
