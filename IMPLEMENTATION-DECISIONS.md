@@ -1862,3 +1862,19 @@
 
 **限制**：78 条为合成 assistant_curated 案例，不是人审；oracle 候选池不测真实检索、不测 Task Success；弃权对照只覆盖明显错配，不覆盖问题本身歧义（P035 类）或多解释；单次运行，无统计显著性。60 条注入案例全为 expectedDecision=inject，因此 78/78 只说明“给对候选时能选对”，不说明生产召回率。
 
+## D-121 E4 上下文感知基准：80 条（8 态 × 10）与“部分已知”误判修复
+
+**背景**：m22514 要求 E4 覆盖完全未知/完全已知/语义等价/部分已知/冲突/旧版本/压缩后丢失/官方 Auto Recall 已提供八态，并给出 KnownSuppressionRate 与 NovelKnowledgeRecall。此前只有 8 个合成场景与真实单例证据，没有可重复的 80 条基准。
+
+**决定**：
+
+- 新增 `eval/build-context-benchmark.mjs` 生成 `eval/context-benchmark-cases.json`：80 条 = 8 态 × 10，labelSource=assistant_curated，lexical 模式（无 embedder）。fully_known 含 5 条原样复述 + 5 条语义等价改写；partially_known 为“事实有两个键、上下文只出现一个”；condition_missing/evidence_insufficient/conflicted 各 10；outdated 5 条上下文旧值（应更正）+ 5 条事实旧值（应抑制）；visibility_unknown 5 条压缩摘要 + 5 条被 replace 的消息；unknown 10。
+- 新增 `eval/run-context-benchmark.mjs`：用生产 `ContextKnowledge.classify` 分类，统计 stateAccuracy、decisionAccuracy、KnownSuppressionRate（应抑制样本中被抑制比例）、NovelKnowledgeRecall（应注入样本中增量>0 比例）、FalseSuppressionRate。
+- **发现并修复真实缺陷**：修复前 stateAccuracy 0.875、novelRecall 0.846、falseSuppression 0.154——10 条 partially_known 全部被判 fully_known，因为旧逻辑“任一共享数字即视为完整已知”。`core/context/awareness.mjs` 改为按事实的键值对与数字计算覆盖率：只有全部 fact pairs 与 numbers 都被可见上下文覆盖才算 fullCoverage；部分覆盖判 partially_known（increment 0.35），并在 verdict 中返回 `missingKeys/missingNumbers`。
+- 修复后 80/80：stateAccuracy/decisionAccuracy 1.00、KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0；新增 2 条单测（多键事实部分覆盖、全覆盖仍 fully_known）。
+
+**证据**：`eval/context-benchmark-cases.json`（129,935 B，SHA256 `DD1E02D4509F1533F735FA64E120344A6A0E0AA2D32306CAA269397315D4F6F2`）、`eval/results/context-benchmark.json`（29,403 B，`8AF83420B7F6040F53CD5948CB603EA7D97350ACA3ACF9F761094C6E2BA09589`）、`eval/results/context-benchmark.md`（708 B，`61B018DA52E55F31BB5220990B87C055988CB8C4D3EC51E6836E73BE2C374FCF`）；测试 `docs/evidence/tests-full-20261201am.txt`（33,645 B，`B79A49E06F3857F95EF2659EF61F26D2D9CC792C5D7BD18499CBB7F456CA2A78`）、`docs/evidence/tests-full-20261201an.txt`（33,546 B，`DB9CFF07B4A5798EC51A91742C0ADD9FC7329F4B63C5A8D9C52A8F974A5A6A78`）。
+
+**限制**：80 条由助手构造，且修复是在看到基准结果后完成的；80/80 是回归基准，不是独立验证。lexical 模式不含 BGE embedding；冲突/旧版本的“应注入/应抑制”只覆盖分类与增量，不覆盖最终注入格式、预算与真实 Agent 决策；不是人审，也不是真实运行负载。
+
+

@@ -227,7 +227,19 @@ export class ContextKnowledge {
         if (!best || c.score > best.score) best = { state: "outdated", reason: "context_has_older_version", unit: u, score: c.score, unitVersion: uversion, factVersion: fversion };
         continue;
       }
-      const assertion = sharedNumbers.length > 0 || (sharedKeys.length > 0 && [...fpairs.keys()].some((k) => upairs.get(k)?.size)) || (sameVersion && c.entityHit && c.score >= 0.55);
+      // Being "known" requires the visible context to cover the whole fact, not
+      // just one of its keys. A two-key fact whose context shows only one value
+      // is partially known; treating any shared number as complete knowledge
+      // suppresses the missing half (E4 2026-12-01).
+      const missingKeys = [...fpairs.keys()].filter((k) => !upairs.has(k) || [...fpairs.get(k)].some((v) => !upairs.get(k).has(v)));
+      const missingNumbers = [...fnumbers].filter((n) => !unitNumbers.has(n));
+      const fullCoverage = (fpairs.size === 0 || missingKeys.length === 0) && (fnumbers.size === 0 || missingNumbers.length === 0);
+      const partialCoverage = !fullCoverage && (sharedKeys.length > 0 || sharedNumbers.length > 0 || (sameVersion && c.entityHit && c.score >= 0.55));
+      const assertion = fullCoverage && (fpairs.size > 0 || fnumbers.size > 0 || (sameVersion && c.entityHit && c.score >= 0.55));
+      if (!assertion && partialCoverage) {
+        if (!best || c.score > best.score) best = { state: "partially_known", reason: "partial_assertion_visible", unit: u, score: c.score, knownNumbers: sharedNumbers, knownKeys: sharedKeys, missingKeys, missingNumbers };
+        continue;
+      }
       if (!assertion && c.score < 0.55) {
         if (!best || c.score > best.score) best = { state: "evidence_insufficient", reason: "mention_without_value", unit: u, score: c.score };
         continue;
@@ -267,6 +279,7 @@ export class ContextKnowledge {
       unitVersion: best.unitVersion ?? null, factVersion: best.factVersion ?? null,
       factOlder: best.factOlder === true,
       knownNumbers: best.knownNumbers ?? [], knownKeys: best.knownKeys ?? [],
+      missingKeys: best.missingKeys ?? [], missingNumbers: best.missingNumbers ?? [],
       assertionType: best.unit?.assertionType ?? null, candidates: candidates.length,
       visibleCandidates: sawVisible
     };

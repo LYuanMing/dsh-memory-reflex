@@ -69,7 +69,7 @@
 
 ## 5. E4 Context Awareness
 
-8 个合成场景：8/8 符合（S3“语义等价改写”由窄守卫修复）。真实 active 已逐项取得 unknown/known/语义等价/partial/condition/conflict/outdated/compaction visibility_unknown 的单例证据（`docs/CONTEXT_AWARENESS_EVALUATION.md` §4）；指标尚未形成 KnownSuppressionRate / NovelKnowledgeRecall 的大样本统计。
+8 个旧合成场景：8/8（S3“语义等价改写”由窄守卫修复）。2026-12-01 新增 80 条基准（8 态 × 10，assistant_curated，lexical）：修复前 70/80，10 条 partially_known 被误判 fully_known；改为“全部 fact pairs 与 numbers 被覆盖才算 known”后 80/80，KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0。真实 active 已逐项取得 unknown/known/语义等价/partial/condition/conflict/outdated/compaction visibility_unknown 的单例证据（`docs/CONTEXT_AWARENESS_EVALUATION.md` §4）。仍缺：真实模型/真实工作负载下的大样本统计，以及 80 条案例的独立人审。证据 `eval/results/context-benchmark.json`；D-121。
 
 ## 6. E5 Memory Gain
 

@@ -959,4 +959,11 @@
 - 期间修复“整条事实单位污染多键事实”回归：v2 oracle 从 0.95 恢复 1.00（100 任务、5,111 tokens），结果 `eval/results/selection-v2-20261201-binding-fixed.json`。
 - 测试：标准 449（431 pass + 18 skipped）`tests-full-20261201ak.txt`；full live 449/449 `tests-full-20261201al.txt`。
 - 限制：合成标签、oracle 候选池、非真实检索、非 Task Success、非人审；不能当生产召回率。
+## 88. E4 上下文感知基准（2026-12-01）
+
+- `eval/context-benchmark-cases.json`：80 条 = 8 态 × 10（fully_known 含 5 原样 + 5 语义等价；partially_known 为多键事实只覆盖一键；condition/evidence/conflict/outdated 双向/visibility_unknown/unknown 各 10）。
+- 修复前 70/80：10 条 partially_known 被误判 fully_known（旧逻辑任一共享数字即完整已知）。修复后 80/80，KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0。
+- 证据：`eval/results/context-benchmark.json`（29,403 B，SHA256 8AF83420…）、`eval/results/context-benchmark.md`；测试 `tests-full-20261201am.txt`（标准 451/433+18）、`tests-full-20261201an.txt`（live 451/451）。
+- 限制：合成标签、lexical 模式、修复后回归基准而非独立验证；不覆盖注入格式/预算/真实 Agent 决策。
+
 

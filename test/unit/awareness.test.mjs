@@ -119,3 +119,29 @@ test("a parenthetical annotation on the value is not a value conflict", () => {
   assert.equal(out.state, "condition_missing");
   assert.equal(out.increment, 0.5);
 });
+
+
+test("a multi-key fact is partially known when the context covers only one key", () => {
+  const ctx = new ContextKnowledge({ units: units("OpenViking 的 max_concurrent 为 2。") });
+  const out = ctx.classify(makeFact({
+    statement: "OpenViking 的 max_concurrent 为 2，timeout 为 300。",
+    sourceUri: "viking://user/admin/memories/topics/test-project/",
+    scopeUri: "viking://user/admin/memories/topics/test-project/",
+    entities: ["OpenViking", "max_concurrent", "timeout"],
+  }));
+  assert.equal(out.state, "partially_known");
+  assert.equal(out.increment, 0.35);
+  assert.deepEqual(out.missingKeys, ["timeout"]);
+});
+
+test("full coverage of every key is still fully known", () => {
+  const ctx = new ContextKnowledge({ units: units("OpenViking 的 max_concurrent 为 2，timeout 为 300。") });
+  const out = ctx.classify(makeFact({
+    statement: "OpenViking 的 max_concurrent 为 2，timeout 为 300。",
+    sourceUri: "viking://user/admin/memories/topics/test-project/",
+    scopeUri: "viking://user/admin/memories/topics/test-project/",
+    entities: ["OpenViking", "max_concurrent", "timeout"],
+  }));
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});

@@ -6,11 +6,12 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 
 
-### E3 绑定对抗集（2026-12-01）
+### E3/E4 基准（2026-12-01）
 
 - `eval/build-binding-benchmark.mjs` 生成 `eval/binding-cases.json`：78 条合成对抗案例（60 注入 + 18 弃权对照），覆盖同名不同实体、同实体不同属性、单位、版本/当前、当前/建议、配置/物理能力、条件、元事实、否定假设；标签 `assistant_curated`，不是人审。
 - 生产选择器在 oracle 候选池上 78/78（inject 60、abstain 18、expectedHit 78、distractorHit 0）。期间修复“整条事实单位污染多键事实”的真实回归：v2 oracle 从 0.95 恢复 1.00（100 任务、5,111 tokens）。
 - 限制：oracle 候选池不测真实检索；60 条注入全为 inject，不测歧义问题弃权；单次运行、非 Task Success。证据 `eval/results/binding-benchmark.json`、`eval/results/selection-v2-20261201-binding-fixed.json`；D-120。
+- E4 上下文感知基准 80 条（8 态 × 10，assistant_curated，lexical）：修复前 70/80，10 条 partially_known 被误判 fully_known；改为全部键值与数字被覆盖才算 known 后 80/80，KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0。证据 `eval/results/context-benchmark.json`；D-121。
 
 ### m23354 KSC 1.0 客户端与 Knowledge Validity Gate
 
@@ -144,9 +145,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 431 pass + 18 live-only skipped（449 tests）
-OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 449 tests；Fact API 未启动时 431 pass + 18 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 449/449（需隔离 KSC v2 快照；key 不入库）
+node --test "test/**/*.test.mjs"     # 433 pass + 18 live-only skipped（451 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 451 tests；Fact API 未启动时 433 pass + 18 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 451/451（需隔离 KSC v2 快照；key 不入库）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```

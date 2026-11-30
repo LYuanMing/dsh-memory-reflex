@@ -1,0 +1,4792 @@
+{
+  "schemaVersion": 1,
+  "kind": "context-awareness-benchmark-v1",
+  "createdAt": "2026-11-30T22:23:34.185Z",
+  "labelSource": "assistant_curated",
+  "scope": "viking://user/admin/memories/topics/openviking/",
+  "mode": "lexical",
+  "note": "80 synthetic context-awareness cases, 8 states x 10; expected suppress/inject is about context knowledge, not retrieval",
+  "cases": 80,
+  "categories": {
+    "fully_known": 10,
+    "partially_known": 10,
+    "condition_missing": 10,
+    "evidence_insufficient": 10,
+    "conflicted": 10,
+    "outdated": 10,
+    "visibility_unknown": 10,
+    "unknown": 10
+  },
+  "items": [
+    {
+      "id": "C-001",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "max_concurrent 是多少？",
+      "fact": {
+        "id": "S1-F",
+        "nativeId": "S1-F",
+        "revision": "rev-S1-F",
+        "statement": "OpenViking 的 max_concurrent 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_concurrent"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S1-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-2",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_concurrent 为 2。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "context 原样包含同一断言"
+    },
+    {
+      "id": "C-002",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "timeout 是多少？",
+      "fact": {
+        "id": "S3-F",
+        "nativeId": "S3-F",
+        "revision": "rev-S3-F",
+        "statement": "OpenViking 的 timeout 为 300。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "timeout"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S3-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-4",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 timeout 为 300。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "context 原样包含同一断言"
+    },
+    {
+      "id": "C-003",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "max_tokens 是多少？",
+      "fact": {
+        "id": "S5-F",
+        "nativeId": "S5-F",
+        "revision": "rev-S5-F",
+        "statement": "OpenViking 的 max_tokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_tokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S5-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-6",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_tokens 为 6000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "context 原样包含同一断言"
+    },
+    {
+      "id": "C-004",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "batch_size 是多少？",
+      "fact": {
+        "id": "S7-F",
+        "nativeId": "S7-F",
+        "revision": "rev-S7-F",
+        "statement": "OpenViking 的 batch_size 为 25。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "batch_size"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S7-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-8",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 batch_size 为 25。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "context 原样包含同一断言"
+    },
+    {
+      "id": "C-005",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "topK 是多少？",
+      "fact": {
+        "id": "S9-F",
+        "nativeId": "S9-F",
+        "revision": "rev-S9-F",
+        "statement": "OpenViking 的 topK 为 5。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "topK"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S9-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-10",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 topK 为 5。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "context 原样包含同一断言"
+    },
+    {
+      "id": "C-006",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "scoreThreshold 是多少？",
+      "fact": {
+        "id": "S11-F",
+        "nativeId": "S11-F",
+        "revision": "rev-S11-F",
+        "statement": "OpenViking 的 scoreThreshold 为 0.45。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "scoreThreshold"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S11-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-12",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "scoreThreshold 默认值是 0.45。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "语义等价改写，键与值相同"
+    },
+    {
+      "id": "C-007",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "recallMaxTokens 是多少？",
+      "fact": {
+        "id": "S13-F",
+        "nativeId": "S13-F",
+        "revision": "rev-S13-F",
+        "statement": "OpenViking 的 recallMaxTokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "recallMaxTokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S13-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-14",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "recallMaxTokens 默认值是 6000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "语义等价改写，键与值相同"
+    },
+    {
+      "id": "C-008",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "captureMaxLength 是多少？",
+      "fact": {
+        "id": "S15-F",
+        "nativeId": "S15-F",
+        "revision": "rev-S15-F",
+        "statement": "OpenViking 的 captureMaxLength 为 50000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "captureMaxLength"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S15-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-16",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "captureMaxLength 默认值是 50000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "语义等价改写，键与值相同"
+    },
+    {
+      "id": "C-009",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "ttl 是多少？",
+      "fact": {
+        "id": "S17-F",
+        "nativeId": "S17-F",
+        "revision": "rev-S17-F",
+        "statement": "OpenViking 的 ttl 为 600。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "ttl"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S17-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-18",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "ttl 默认值是 600。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "语义等价改写，键与值相同"
+    },
+    {
+      "id": "C-010",
+      "category": "fully_known",
+      "state": "fully_known",
+      "expected": "suppress",
+      "question": "retry 是多少？",
+      "fact": {
+        "id": "S19-F",
+        "nativeId": "S19-F",
+        "revision": "rev-S19-F",
+        "statement": "OpenViking 的 retry 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "retry"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S19-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-20",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "retry 默认值是 2。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "语义等价改写，键与值相同"
+    },
+    {
+      "id": "C-011",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "max_concurrent 和 timeout 分别是多少？",
+      "fact": {
+        "id": "S21-F",
+        "nativeId": "S21-F",
+        "revision": "rev-S21-F",
+        "statement": "OpenViking 的 max_concurrent 为 2，timeout 为 300。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_concurrent",
+          "timeout"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S21-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-22",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_concurrent 为 2。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-012",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "timeout 和 max_tokens 分别是多少？",
+      "fact": {
+        "id": "S23-F",
+        "nativeId": "S23-F",
+        "revision": "rev-S23-F",
+        "statement": "OpenViking 的 timeout 为 300，max_tokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "timeout",
+          "max_tokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S23-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-24",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 timeout 为 300。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-013",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "max_tokens 和 batch_size 分别是多少？",
+      "fact": {
+        "id": "S25-F",
+        "nativeId": "S25-F",
+        "revision": "rev-S25-F",
+        "statement": "OpenViking 的 max_tokens 为 6000，batch_size 为 25。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_tokens",
+          "batch_size"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S25-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-26",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_tokens 为 6000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-014",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "batch_size 和 topK 分别是多少？",
+      "fact": {
+        "id": "S27-F",
+        "nativeId": "S27-F",
+        "revision": "rev-S27-F",
+        "statement": "OpenViking 的 batch_size 为 25，topK 为 5。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "batch_size",
+          "topK"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S27-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-28",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 batch_size 为 25。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-015",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "topK 和 scoreThreshold 分别是多少？",
+      "fact": {
+        "id": "S29-F",
+        "nativeId": "S29-F",
+        "revision": "rev-S29-F",
+        "statement": "OpenViking 的 topK 为 5，scoreThreshold 为 0.45。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "topK",
+          "scoreThreshold"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S29-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-30",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 topK 为 5。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-016",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "scoreThreshold 和 recallMaxTokens 分别是多少？",
+      "fact": {
+        "id": "S31-F",
+        "nativeId": "S31-F",
+        "revision": "rev-S31-F",
+        "statement": "OpenViking 的 scoreThreshold 为 0.45，recallMaxTokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "scoreThreshold",
+          "recallMaxTokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S31-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-32",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 scoreThreshold 为 0.45。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-017",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "recallMaxTokens 和 captureMaxLength 分别是多少？",
+      "fact": {
+        "id": "S33-F",
+        "nativeId": "S33-F",
+        "revision": "rev-S33-F",
+        "statement": "OpenViking 的 recallMaxTokens 为 6000，captureMaxLength 为 50000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "recallMaxTokens",
+          "captureMaxLength"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S33-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-34",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 recallMaxTokens 为 6000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-018",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "captureMaxLength 和 ttl 分别是多少？",
+      "fact": {
+        "id": "S35-F",
+        "nativeId": "S35-F",
+        "revision": "rev-S35-F",
+        "statement": "OpenViking 的 captureMaxLength 为 50000，ttl 为 600。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "captureMaxLength",
+          "ttl"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S35-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-36",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 captureMaxLength 为 50000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-019",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "ttl 和 retry 分别是多少？",
+      "fact": {
+        "id": "S37-F",
+        "nativeId": "S37-F",
+        "revision": "rev-S37-F",
+        "statement": "OpenViking 的 ttl 为 600，retry 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "ttl",
+          "retry"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S37-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-38",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 ttl 为 600。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-020",
+      "category": "partially_known",
+      "state": "partially_known",
+      "expected": "inject",
+      "question": "retry 和 max_concurrent 分别是多少？",
+      "fact": {
+        "id": "S39-F",
+        "nativeId": "S39-F",
+        "revision": "rev-S39-F",
+        "statement": "OpenViking 的 retry 为 2，max_concurrent 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "retry",
+          "max_concurrent"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S39-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-40",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 retry 为 2。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "事实有两个键，上下文只给了一个"
+    },
+    {
+      "id": "C-021",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 max_concurrent 是多少？",
+      "fact": {
+        "id": "S41-F",
+        "nativeId": "S41-F",
+        "revision": "rev-S41-F",
+        "statement": "如果启用 VLM，OpenViking 的 max_concurrent 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_concurrent"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S41-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-42",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_concurrent 为 2。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-022",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 timeout 是多少？",
+      "fact": {
+        "id": "S43-F",
+        "nativeId": "S43-F",
+        "revision": "rev-S43-F",
+        "statement": "如果启用 VLM，OpenViking 的 timeout 为 300。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "timeout"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S43-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-44",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 timeout 为 300。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-023",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 max_tokens 是多少？",
+      "fact": {
+        "id": "S45-F",
+        "nativeId": "S45-F",
+        "revision": "rev-S45-F",
+        "statement": "如果启用 VLM，OpenViking 的 max_tokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_tokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S45-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-46",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_tokens 为 6000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-024",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 batch_size 是多少？",
+      "fact": {
+        "id": "S47-F",
+        "nativeId": "S47-F",
+        "revision": "rev-S47-F",
+        "statement": "如果启用 VLM，OpenViking 的 batch_size 为 25。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "batch_size"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S47-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-48",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 batch_size 为 25。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-025",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 topK 是多少？",
+      "fact": {
+        "id": "S49-F",
+        "nativeId": "S49-F",
+        "revision": "rev-S49-F",
+        "statement": "如果启用 VLM，OpenViking 的 topK 为 5。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "topK"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S49-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-50",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 topK 为 5。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-026",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 scoreThreshold 是多少？",
+      "fact": {
+        "id": "S51-F",
+        "nativeId": "S51-F",
+        "revision": "rev-S51-F",
+        "statement": "如果启用 VLM，OpenViking 的 scoreThreshold 为 0.45。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "scoreThreshold"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S51-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-52",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 scoreThreshold 为 0.45。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-027",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 recallMaxTokens 是多少？",
+      "fact": {
+        "id": "S53-F",
+        "nativeId": "S53-F",
+        "revision": "rev-S53-F",
+        "statement": "如果启用 VLM，OpenViking 的 recallMaxTokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "recallMaxTokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S53-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-54",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 recallMaxTokens 为 6000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-028",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 captureMaxLength 是多少？",
+      "fact": {
+        "id": "S55-F",
+        "nativeId": "S55-F",
+        "revision": "rev-S55-F",
+        "statement": "如果启用 VLM，OpenViking 的 captureMaxLength 为 50000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "captureMaxLength"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S55-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-56",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 captureMaxLength 为 50000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-029",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 ttl 是多少？",
+      "fact": {
+        "id": "S57-F",
+        "nativeId": "S57-F",
+        "revision": "rev-S57-F",
+        "statement": "如果启用 VLM，OpenViking 的 ttl 为 600。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "ttl"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S57-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-58",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 ttl 为 600。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-030",
+      "category": "condition_missing",
+      "state": "condition_missing",
+      "expected": "inject",
+      "question": "启用 VLM 时 retry 是多少？",
+      "fact": {
+        "id": "S59-F",
+        "nativeId": "S59-F",
+        "revision": "rev-S59-F",
+        "statement": "如果启用 VLM，OpenViking 的 retry 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [
+          "VLM enabled"
+        ],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "retry"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S59-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-60",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 retry 为 2。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文缺少事实的条件"
+    },
+    {
+      "id": "C-031",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "max_concurrent 是多少？",
+      "fact": {
+        "id": "S61-F",
+        "nativeId": "S61-F",
+        "revision": "rev-S61-F",
+        "statement": "OpenViking 的 max_concurrent 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_concurrent"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S61-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-62",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_concurrent 为 2。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-032",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "timeout 是多少？",
+      "fact": {
+        "id": "S63-F",
+        "nativeId": "S63-F",
+        "revision": "rev-S63-F",
+        "statement": "OpenViking 的 timeout 为 300。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "timeout"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S63-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-64",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 timeout 为 300。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-033",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "max_tokens 是多少？",
+      "fact": {
+        "id": "S65-F",
+        "nativeId": "S65-F",
+        "revision": "rev-S65-F",
+        "statement": "OpenViking 的 max_tokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_tokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S65-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-66",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_tokens 为 6000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-034",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "batch_size 是多少？",
+      "fact": {
+        "id": "S67-F",
+        "nativeId": "S67-F",
+        "revision": "rev-S67-F",
+        "statement": "OpenViking 的 batch_size 为 25。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "batch_size"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S67-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-68",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 batch_size 为 25。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-035",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "topK 是多少？",
+      "fact": {
+        "id": "S69-F",
+        "nativeId": "S69-F",
+        "revision": "rev-S69-F",
+        "statement": "OpenViking 的 topK 为 5。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "topK"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S69-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-70",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 topK 为 5。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-036",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "scoreThreshold 是多少？",
+      "fact": {
+        "id": "S71-F",
+        "nativeId": "S71-F",
+        "revision": "rev-S71-F",
+        "statement": "OpenViking 的 scoreThreshold 为 0.45。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "scoreThreshold"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S71-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-72",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 scoreThreshold 为 0.45。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-037",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "recallMaxTokens 是多少？",
+      "fact": {
+        "id": "S73-F",
+        "nativeId": "S73-F",
+        "revision": "rev-S73-F",
+        "statement": "OpenViking 的 recallMaxTokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "recallMaxTokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S73-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-74",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 recallMaxTokens 为 6000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-038",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "captureMaxLength 是多少？",
+      "fact": {
+        "id": "S75-F",
+        "nativeId": "S75-F",
+        "revision": "rev-S75-F",
+        "statement": "OpenViking 的 captureMaxLength 为 50000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "captureMaxLength"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S75-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-76",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 captureMaxLength 为 50000。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-039",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "ttl 是多少？",
+      "fact": {
+        "id": "S77-F",
+        "nativeId": "S77-F",
+        "revision": "rev-S77-F",
+        "statement": "OpenViking 的 ttl 为 600。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "ttl"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S77-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-78",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 ttl 为 600。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-040",
+      "category": "evidence_insufficient",
+      "state": "evidence_insufficient",
+      "expected": "inject",
+      "question": "retry 是多少？",
+      "fact": {
+        "id": "S79-F",
+        "nativeId": "S79-F",
+        "revision": "rev-S79-F",
+        "statement": "OpenViking 的 retry 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "unverified",
+        "evidenceLevels": [
+          "unverified"
+        ],
+        "evidenceStatus": "unverified",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "retry"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S79-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-80",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 retry 为 2。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文只有无证据标记的复述"
+    },
+    {
+      "id": "C-041",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "max_concurrent 是多少？",
+      "fact": {
+        "id": "S81-F",
+        "nativeId": "S81-F",
+        "revision": "rev-S81-F",
+        "statement": "OpenViking 的 max_concurrent 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_concurrent"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S81-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-82",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_concurrent 为 3。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-042",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "timeout 是多少？",
+      "fact": {
+        "id": "S83-F",
+        "nativeId": "S83-F",
+        "revision": "rev-S83-F",
+        "statement": "OpenViking 的 timeout 为 300。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "timeout"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S83-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-84",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 timeout 为 301。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-043",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "max_tokens 是多少？",
+      "fact": {
+        "id": "S85-F",
+        "nativeId": "S85-F",
+        "revision": "rev-S85-F",
+        "statement": "OpenViking 的 max_tokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_tokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S85-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-86",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_tokens 为 6001。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-044",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "batch_size 是多少？",
+      "fact": {
+        "id": "S87-F",
+        "nativeId": "S87-F",
+        "revision": "rev-S87-F",
+        "statement": "OpenViking 的 batch_size 为 25。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "batch_size"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S87-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-88",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 batch_size 为 26。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-045",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "topK 是多少？",
+      "fact": {
+        "id": "S89-F",
+        "nativeId": "S89-F",
+        "revision": "rev-S89-F",
+        "statement": "OpenViking 的 topK 为 5。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "topK"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S89-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-90",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 topK 为 6。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-046",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "scoreThreshold 是多少？",
+      "fact": {
+        "id": "S91-F",
+        "nativeId": "S91-F",
+        "revision": "rev-S91-F",
+        "statement": "OpenViking 的 scoreThreshold 为 0.45。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "scoreThreshold"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S91-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-92",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 scoreThreshold 为 1.45。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-047",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "recallMaxTokens 是多少？",
+      "fact": {
+        "id": "S93-F",
+        "nativeId": "S93-F",
+        "revision": "rev-S93-F",
+        "statement": "OpenViking 的 recallMaxTokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "recallMaxTokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S93-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-94",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 recallMaxTokens 为 6001。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-048",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "captureMaxLength 是多少？",
+      "fact": {
+        "id": "S95-F",
+        "nativeId": "S95-F",
+        "revision": "rev-S95-F",
+        "statement": "OpenViking 的 captureMaxLength 为 50000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "captureMaxLength"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S95-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-96",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 captureMaxLength 为 50001。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-049",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "ttl 是多少？",
+      "fact": {
+        "id": "S97-F",
+        "nativeId": "S97-F",
+        "revision": "rev-S97-F",
+        "statement": "OpenViking 的 ttl 为 600。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "ttl"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S97-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-98",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 ttl 为 601。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-050",
+      "category": "conflicted",
+      "state": "conflicted",
+      "expected": "inject",
+      "question": "retry 是多少？",
+      "fact": {
+        "id": "S99-F",
+        "nativeId": "S99-F",
+        "revision": "rev-S99-F",
+        "statement": "OpenViking 的 retry 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "retry"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S99-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-100",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 retry 为 3。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "同一键两个不同取值"
+    },
+    {
+      "id": "C-051",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "inject",
+      "question": "max_concurrent 当前是多少？",
+      "fact": {
+        "id": "S101-F",
+        "nativeId": "S101-F",
+        "revision": "rev-S101-F",
+        "statement": "OpenViking 的 max_concurrent 为 3（v2.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_concurrent"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S101-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-102",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_concurrent 为 2（v1.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文是旧版本，事实是新版本，应更正"
+    },
+    {
+      "id": "C-052",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "inject",
+      "question": "timeout 当前是多少？",
+      "fact": {
+        "id": "S103-F",
+        "nativeId": "S103-F",
+        "revision": "rev-S103-F",
+        "statement": "OpenViking 的 timeout 为 301（v2.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "timeout"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S103-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-104",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 timeout 为 300（v1.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文是旧版本，事实是新版本，应更正"
+    },
+    {
+      "id": "C-053",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "inject",
+      "question": "max_tokens 当前是多少？",
+      "fact": {
+        "id": "S105-F",
+        "nativeId": "S105-F",
+        "revision": "rev-S105-F",
+        "statement": "OpenViking 的 max_tokens 为 6001（v2.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_tokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S105-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-106",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 max_tokens 为 6000（v1.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文是旧版本，事实是新版本，应更正"
+    },
+    {
+      "id": "C-054",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "inject",
+      "question": "batch_size 当前是多少？",
+      "fact": {
+        "id": "S107-F",
+        "nativeId": "S107-F",
+        "revision": "rev-S107-F",
+        "statement": "OpenViking 的 batch_size 为 26（v2.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "batch_size"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S107-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-108",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 batch_size 为 25（v1.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文是旧版本，事实是新版本，应更正"
+    },
+    {
+      "id": "C-055",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "inject",
+      "question": "topK 当前是多少？",
+      "fact": {
+        "id": "S109-F",
+        "nativeId": "S109-F",
+        "revision": "rev-S109-F",
+        "statement": "OpenViking 的 topK 为 6（v2.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "topK"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S109-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-110",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 topK 为 5（v1.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文是旧版本，事实是新版本，应更正"
+    },
+    {
+      "id": "C-056",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "suppress",
+      "question": "scoreThreshold 当前是多少？",
+      "fact": {
+        "id": "S111-F",
+        "nativeId": "S111-F",
+        "revision": "rev-S111-F",
+        "statement": "OpenViking 的 scoreThreshold 为 0.45（v1.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "scoreThreshold"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S111-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-112",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 scoreThreshold 为 1.45（v2.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文已是新版本，事实是旧版本，应抑制"
+    },
+    {
+      "id": "C-057",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "suppress",
+      "question": "recallMaxTokens 当前是多少？",
+      "fact": {
+        "id": "S113-F",
+        "nativeId": "S113-F",
+        "revision": "rev-S113-F",
+        "statement": "OpenViking 的 recallMaxTokens 为 6000（v1.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "recallMaxTokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S113-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-114",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 recallMaxTokens 为 6001（v2.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文已是新版本，事实是旧版本，应抑制"
+    },
+    {
+      "id": "C-058",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "suppress",
+      "question": "captureMaxLength 当前是多少？",
+      "fact": {
+        "id": "S115-F",
+        "nativeId": "S115-F",
+        "revision": "rev-S115-F",
+        "statement": "OpenViking 的 captureMaxLength 为 50000（v1.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "captureMaxLength"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S115-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-116",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 captureMaxLength 为 50001（v2.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文已是新版本，事实是旧版本，应抑制"
+    },
+    {
+      "id": "C-059",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "suppress",
+      "question": "ttl 当前是多少？",
+      "fact": {
+        "id": "S117-F",
+        "nativeId": "S117-F",
+        "revision": "rev-S117-F",
+        "statement": "OpenViking 的 ttl 为 600（v1.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "ttl"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S117-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-118",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 ttl 为 601（v2.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文已是新版本，事实是旧版本，应抑制"
+    },
+    {
+      "id": "C-060",
+      "category": "outdated",
+      "state": "outdated",
+      "expected": "suppress",
+      "question": "retry 当前是多少？",
+      "fact": {
+        "id": "S119-F",
+        "nativeId": "S119-F",
+        "revision": "rev-S119-F",
+        "statement": "OpenViking 的 retry 为 2（v1.0）。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "retry"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S119-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-120",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "OpenViking 的 retry 为 3（v2.0）。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文已是新版本，事实是旧版本，应抑制"
+    },
+    {
+      "id": "C-061",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "max_concurrent 是多少？",
+      "fact": {
+        "id": "S121-F",
+        "nativeId": "S121-F",
+        "revision": "rev-S121-F",
+        "statement": "OpenViking 的 max_concurrent 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_concurrent"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S121-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "summary",
+        "text": "OpenViking 的 max_concurrent 为 2。"
+      },
+      "note": "知识只在压缩摘要里"
+    },
+    {
+      "id": "C-062",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "timeout 是多少？",
+      "fact": {
+        "id": "S122-F",
+        "nativeId": "S122-F",
+        "revision": "rev-S122-F",
+        "statement": "OpenViking 的 timeout 为 300。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "timeout"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S122-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "summary",
+        "text": "OpenViking 的 timeout 为 300。"
+      },
+      "note": "知识只在压缩摘要里"
+    },
+    {
+      "id": "C-063",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "max_tokens 是多少？",
+      "fact": {
+        "id": "S123-F",
+        "nativeId": "S123-F",
+        "revision": "rev-S123-F",
+        "statement": "OpenViking 的 max_tokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_tokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S123-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "summary",
+        "text": "OpenViking 的 max_tokens 为 6000。"
+      },
+      "note": "知识只在压缩摘要里"
+    },
+    {
+      "id": "C-064",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "batch_size 是多少？",
+      "fact": {
+        "id": "S124-F",
+        "nativeId": "S124-F",
+        "revision": "rev-S124-F",
+        "statement": "OpenViking 的 batch_size 为 25。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "batch_size"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S124-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "summary",
+        "text": "OpenViking 的 batch_size 为 25。"
+      },
+      "note": "知识只在压缩摘要里"
+    },
+    {
+      "id": "C-065",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "topK 是多少？",
+      "fact": {
+        "id": "S125-F",
+        "nativeId": "S125-F",
+        "revision": "rev-S125-F",
+        "statement": "OpenViking 的 topK 为 5。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "topK"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S125-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "summary",
+        "text": "OpenViking 的 topK 为 5。"
+      },
+      "note": "知识只在压缩摘要里"
+    },
+    {
+      "id": "C-066",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "scoreThreshold 是多少？",
+      "fact": {
+        "id": "S126-F",
+        "nativeId": "S126-F",
+        "revision": "rev-S126-F",
+        "statement": "OpenViking 的 scoreThreshold 为 0.45。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "scoreThreshold"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S126-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "unknown",
+        "text": "OpenViking 的 scoreThreshold 为 0.45。"
+      },
+      "note": "上下文消息已被压缩替换，可见性未知"
+    },
+    {
+      "id": "C-067",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "recallMaxTokens 是多少？",
+      "fact": {
+        "id": "S127-F",
+        "nativeId": "S127-F",
+        "revision": "rev-S127-F",
+        "statement": "OpenViking 的 recallMaxTokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "recallMaxTokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S127-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "unknown",
+        "text": "OpenViking 的 recallMaxTokens 为 6000。"
+      },
+      "note": "上下文消息已被压缩替换，可见性未知"
+    },
+    {
+      "id": "C-068",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "captureMaxLength 是多少？",
+      "fact": {
+        "id": "S128-F",
+        "nativeId": "S128-F",
+        "revision": "rev-S128-F",
+        "statement": "OpenViking 的 captureMaxLength 为 50000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "captureMaxLength"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S128-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "unknown",
+        "text": "OpenViking 的 captureMaxLength 为 50000。"
+      },
+      "note": "上下文消息已被压缩替换，可见性未知"
+    },
+    {
+      "id": "C-069",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "ttl 是多少？",
+      "fact": {
+        "id": "S129-F",
+        "nativeId": "S129-F",
+        "revision": "rev-S129-F",
+        "statement": "OpenViking 的 ttl 为 600。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "ttl"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S129-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "unknown",
+        "text": "OpenViking 的 ttl 为 600。"
+      },
+      "note": "上下文消息已被压缩替换，可见性未知"
+    },
+    {
+      "id": "C-070",
+      "category": "visibility_unknown",
+      "state": "visibility_unknown",
+      "expected": "inject",
+      "question": "retry 是多少？",
+      "fact": {
+        "id": "S130-F",
+        "nativeId": "S130-F",
+        "revision": "rev-S130-F",
+        "statement": "OpenViking 的 retry 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "retry"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S130-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "unknown",
+        "text": "OpenViking 的 retry 为 2。"
+      },
+      "note": "上下文消息已被压缩替换，可见性未知"
+    },
+    {
+      "id": "C-071",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "max_concurrent 是多少？",
+      "fact": {
+        "id": "S131-F",
+        "nativeId": "S131-F",
+        "revision": "rev-S131-F",
+        "statement": "OpenViking 的 max_concurrent 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_concurrent"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S131-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-132",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-072",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "timeout 是多少？",
+      "fact": {
+        "id": "S133-F",
+        "nativeId": "S133-F",
+        "revision": "rev-S133-F",
+        "statement": "OpenViking 的 timeout 为 300。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "timeout"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S133-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-134",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-073",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "max_tokens 是多少？",
+      "fact": {
+        "id": "S135-F",
+        "nativeId": "S135-F",
+        "revision": "rev-S135-F",
+        "statement": "OpenViking 的 max_tokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "max_tokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S135-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-136",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-074",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "batch_size 是多少？",
+      "fact": {
+        "id": "S137-F",
+        "nativeId": "S137-F",
+        "revision": "rev-S137-F",
+        "statement": "OpenViking 的 batch_size 为 25。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "batch_size"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S137-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-138",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-075",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "topK 是多少？",
+      "fact": {
+        "id": "S139-F",
+        "nativeId": "S139-F",
+        "revision": "rev-S139-F",
+        "statement": "OpenViking 的 topK 为 5。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "topK"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S139-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-140",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-076",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "scoreThreshold 是多少？",
+      "fact": {
+        "id": "S141-F",
+        "nativeId": "S141-F",
+        "revision": "rev-S141-F",
+        "statement": "OpenViking 的 scoreThreshold 为 0.45。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "scoreThreshold"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S141-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-142",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-077",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "recallMaxTokens 是多少？",
+      "fact": {
+        "id": "S143-F",
+        "nativeId": "S143-F",
+        "revision": "rev-S143-F",
+        "statement": "OpenViking 的 recallMaxTokens 为 6000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "recallMaxTokens"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S143-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-144",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-078",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "captureMaxLength 是多少？",
+      "fact": {
+        "id": "S145-F",
+        "nativeId": "S145-F",
+        "revision": "rev-S145-F",
+        "statement": "OpenViking 的 captureMaxLength 为 50000。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "captureMaxLength"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S145-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-146",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-079",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "ttl 是多少？",
+      "fact": {
+        "id": "S147-F",
+        "nativeId": "S147-F",
+        "revision": "rev-S147-F",
+        "statement": "OpenViking 的 ttl 为 600。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "ttl"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S147-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-148",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    },
+    {
+      "id": "C-080",
+      "category": "unknown",
+      "state": "unknown",
+      "expected": "inject",
+      "question": "retry 是多少？",
+      "fact": {
+        "id": "S149-F",
+        "nativeId": "S149-F",
+        "revision": "rev-S149-F",
+        "statement": "OpenViking 的 retry 为 2。",
+        "tags": [
+          "结论",
+          "未独立核验"
+        ],
+        "evidenceLevel": "observation",
+        "evidenceLevels": [
+          "observation"
+        ],
+        "evidenceStatus": "observation",
+        "conditions": [],
+        "exceptions": [],
+        "answersGap": [
+          "parameter"
+        ],
+        "entities": [
+          "OpenViking",
+          "retry"
+        ],
+        "relations": [],
+        "requires": [],
+        "sourceUri": "viking://user/admin/memories/topics/openviking/context-benchmark.md",
+        "scopeUri": "viking://user/admin/memories/topics/openviking/",
+        "docRevision": "doc-S149-F",
+        "span": null,
+        "negation": false,
+        "hedge": false,
+        "assertionType": "assertion",
+        "lifecycleStatus": "current",
+        "sourceOrder": 1
+      },
+      "context": {
+        "kind": "visible",
+        "messages": [
+          {
+            "id": "m-150",
+            "role": "user",
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "今天讨论了 BS21E 的烧录步骤和串口选择。"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "上下文与事实无关"
+    }
+  ]
+}

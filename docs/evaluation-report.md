@@ -951,4 +951,11 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 60 条注入覆盖 same_name_diff_entity 8、same_entity_diff_attribute 8、unit_mismatch 6、version_current_vs_old 8、current_vs_recommended 6、config_vs_physical_capability 6、condition_missing 6、meta_fact 6、negation_hypothesis 6；18 条弃权覆盖 owner/unit/condition/stale/meta-hypothesis 明显错配。
 - 结果 78/78（inject 60、abstain 18、expectedHit 78、distractorHit 0）。修复包括绑定词形、属性 token 回退、单位硬门、结构化条件、recommendation 可用性与历史 lifecycle 排序；期间发现并修复“整条事实单位污染多键事实”的真实回归，v2 oracle 从 0.95 恢复 1.00（5,111 tokens）。
 - 这不是 E3 完成：oracle 候选池不测真实检索；60 条注入全为 inject，不测歧义问题弃权；标签非人审；单次运行。证据 `eval/results/binding-benchmark.json`、`eval/results/selection-v2-20261201-binding-fixed.json`；D-120。
+## 2.37 E4 上下文感知基准：80 条（2026-12-01）
+
+- 新建 `eval/context-benchmark-cases.json`（8 态 × 10，assistant_curated，lexical 模式）与 `eval/run-context-benchmark.mjs`，用生产 `ContextKnowledge.classify` 分类。
+- 修复前：stateAccuracy 0.875、NovelKnowledgeRecall 0.846、FalseSuppressionRate 0.154；10 条 partially_known 全被判 fully_known（旧逻辑“任一共享数字即完整已知”）。
+- 修复：`core/context/awareness.mjs` 要求全部 fact pairs 与 numbers 被可见上下文覆盖才 fullCoverage，否则 partially_known（increment 0.35，返回 missingKeys/missingNumbers）。修复后 80/80：KnownSuppressionRate 1.00、NovelKnowledgeRecall 1.00、FalseSuppressionRate 0。
+- 限制：案例由助手构造且修复在结果之后完成，80/80 是回归基准而非独立验证；lexical 无 embedding；不覆盖最终注入格式/预算/真实 Agent 决策；非人审。证据 `eval/results/context-benchmark.json`；D-121。
+
 
