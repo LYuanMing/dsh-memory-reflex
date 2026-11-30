@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "9fde8b1d52e4919c934c1bb23528a43f674d8869ff8573db7ce614a59bdc8a7a",
-      "bytes": 188125
+      "sha256": "1b6d86b8383dd786f98f7249214b3680e7216a53e938579e22e7a4a9d197f2cf",
+      "bytes": 189417
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "97fdf79f936f31bc096c22dddc1c56db3912ce443389aa586f04980d273be364",
-      "bytes": 114719
+      "sha256": "800d9625384efa5fd7c8b52ffa2f90dc5b36847eb0367373ce0b3ef10b86a980",
+      "bytes": 115163
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -354,8 +354,8 @@
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
-      "sha256": "77c1144497fb53c115aea8af7055b90cdb20db6b2eed83e6483cbec87f940b1a",
-      "bytes": 3899
+      "sha256": "b1b3212b89f34a804756bfe00d3d4853ce1722b61e28a4718b9e07e6cccf0c2a",
+      "bytes": 5473
     },
     "realRuntimeRecallEvaluation": {
       "path": "docs/REAL_RUNTIME_RECALL_EVALUATION.md",
@@ -3505,6 +3505,42 @@
           "173 tokens estimated not provider-billed",
           "no Task Success"
         ]
+      },
+      "contextAwarenessRealActive": {
+        "status": "real-active-known-suppression-observed",
+        "mode": "active-isolated",
+        "mockLlm": true,
+        "production": false,
+        "decision": "D-110",
+        "evidence": "docs/evidence/CONTEXT-AWARENESS-REAL-ACTIVE-20261130.json",
+        "evidenceBytes": 2648,
+        "evidenceSha256": "d3c952a475cfab7366d29140b0fd07e163381a4d29621b6736ad7e19a523e648",
+        "session": "session-1a613bf9-0cf6-4daf-bd60-7935e0ecbec9",
+        "steps": 3,
+        "factApiReturned": 2,
+        "recallFacts": 10,
+        "recallDurationMs": 638,
+        "selected": "asrt-3be237853d0e0d3e1808",
+        "injection": {
+          "seq": 25,
+          "tokens": 173,
+          "ledgerTxn": "txn-eb405828-8f10-438d-a667-49bd63d5f0af"
+        },
+        "knownSuppression": {
+          "step3Known": 1,
+          "step3Needs": 0,
+          "step3Decision": "abstain",
+          "duplicateInjection": false
+        },
+        "classifierUsed": false,
+        "classifierReason": "no_context_awareness",
+        "limitations": [
+          "single session",
+          "single prompt",
+          "mock LLM",
+          "only fully_known path",
+          "not an eight-state real-context evaluation"
+        ]
       }
     },
     "capabilities": [
@@ -3617,7 +3653,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-30T14:39:21.862Z"
+    "updatedAt": "2026-11-30T14:47:14.004Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -3649,6 +3685,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T14:39:21.862Z",
+  "updatedAt": "2026-11-30T14:47:14.004Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -1,0 +1,115 @@
+{
+  "schema": "context-awareness-real-active-v1",
+  "generatedAt": "2026-11-30T14:46:17.400Z",
+  "sourceDir": "D:/OpenVikingData/_work/reflex-ksc-v2-1943-active-max-concurrent-3step",
+  "production": false,
+  "sessionId": "session-1a613bf9-0cf6-4daf-bd60-7935e0ecbec9",
+  "factApi": {
+    "ts": "2026-11-30T14:43:05.943Z",
+    "kind": "fact_api_query",
+    "sessionId": "session-1a613bf9-0cf6-4daf-bd60-7935e0ecbec9",
+    "need": "need-68a2addd-754c-4b34-bc55-749e98f50e56",
+    "scopeUri": "viking://user/admin/memories/topics/openviking/",
+    "returned": 2,
+    "refused": [],
+    "total": 2,
+    "truncated": true,
+    "apiVersion": "fact-api-v2",
+    "relationRevision": 1,
+    "corpusCompleteness": "partial",
+    "generation": "gen-b80ea15824c5a742e64ac8b6"
+  },
+  "recall": {
+    "ts": "2026-11-30T14:43:05.957Z",
+    "kind": "recall_ready",
+    "task": "task-7c5b6916-96e4-4e36-8240-7c26886226c3",
+    "need": "need-68a2addd-754c-4b34-bc55-749e98f50e56",
+    "route": "B",
+    "facts": 10,
+    "extraFacts": 2,
+    "errors": 0,
+    "mode": "active",
+    "durationMs": 638
+  },
+  "steps": [
+    {
+      "step": 1,
+      "decision": "abstain",
+      "known": 0,
+      "needs": 1,
+      "candidates": 0,
+      "abstained": [
+        {
+          "need": "need-68a2addd-754c-4b34-bc55-749e98f50e56",
+          "reason": "no_candidates"
+        }
+      ],
+      "groups": []
+    },
+    {
+      "step": 2,
+      "decision": "inject",
+      "known": 0,
+      "needs": 1,
+      "candidates": 10,
+      "abstained": [],
+      "groups": [
+        {
+          "facts": [
+            "asrt-3be237853d0e0d3e1808"
+          ],
+          "tokens": 44
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "decision": "abstain",
+      "known": 1,
+      "needs": 0,
+      "candidates": 0,
+      "abstained": [],
+      "groups": []
+    }
+  ],
+  "injection": [
+    {
+      "txnId": "txn-eb405828-8f10-438d-a667-49bd63d5f0af",
+      "messageId": "reflex-796a7605-e016-4207-985c-493f8babd17d",
+      "seq": 25,
+      "tokens": 173,
+      "facts": [
+        "asrt-3be237853d0e0d3e1808"
+      ]
+    }
+  ],
+  "providerUsage": [
+    {
+      "step": 1,
+      "inputTokens": 100,
+      "outputTokens": 10,
+      "totalTokens": 110,
+      "requests": 1
+    },
+    {
+      "step": 2,
+      "inputTokens": 112000,
+      "outputTokens": 10,
+      "totalTokens": 112010,
+      "requests": 2
+    },
+    {
+      "step": 3,
+      "inputTokens": 112000,
+      "outputTokens": 10,
+      "totalTokens": 112010,
+      "requests": 3
+    }
+  ],
+  "knownSuppression": {
+    "step3Known": 1,
+    "step3Needs": 0,
+    "step3Decision": "abstain",
+    "duplicateInjection": false
+  }
+}

@@ -3,7 +3,7 @@
 **Status**: Implemented / Tested / Synthetic-Validated; not production-enabled and not a real-context acceptance result.
 **Date**: 2026-11-30
 **Code**: `core/context/awareness.mjs`, `core/runtime/app.mjs`, `core/select/validity.mjs`
-**Evidence**: `eval/results/context-states-v1.json` (SHA256 `85854C9D5A56B3B371FCB6667F484847211F82B0CD32B9A552B034426B9E4E2E`), `test/unit/awareness.test.mjs` 12/12, `docs/evidence/G13-official-reflex-awareness.txt`
+**Evidence**: `eval/results/context-states-v1.json` (SHA256 `85854C9D5A56B3B371FCB6667F484847211F82B0CD32B9A552B034426B9E4E2E`), `test/unit/awareness.test.mjs` 12/12, `docs/evidence/G13-official-reflex-awareness.txt`, `docs/evidence/CONTEXT-AWARENESS-REAL-ACTIVE-20261130.json`
 
 ## 1. Eight states
 
@@ -38,9 +38,26 @@ Fix: a conflict requires the same key and **disjoint** value sets (`!fv.some(v =
 
 Session `session-302255ea-aa96-4eeb-83ed-adb08645abde` step 3 shows `known=1`, `needs=[]`, and no duplicate injection after the step-2 v2 assertion was selected. This is **known-suppression through the need/satisfaction and injected-id path**, not through the eight-state classifier: the probe did not enable `context.awareness`, and shadow mode does not persist an injection. It is therefore not evidence for the eight-state mechanism in a real context.
 
+
+## 4.1 Real active known suppression (2026-11-30)
+
+Session `session-1a613bf9-0cf6-4daf-bd60-7935e0ecbec9` ran in isolated active mode with `maxTopics=1`, Fact API v2 1943, and a mock LLM that produced three model steps. This is a real persisted-context observation, not a shadow simulation:
+
+| Step | Decision | known | needs | candidates | Injection |
+|---|---|---:|---:|---:|---|
+| 1 | abstain `no_candidates` | 0 | 1 | 0 | none |
+| 2 | inject | 0 | 1 | 10 | `asrt-3be237853d0e0d3e1808`, seq 25, 173 tokens, ledger `txn-eb405828…` |
+| 3 | abstain | 1 | 0 | 0 | none; no duplicate |
+
+Because the injection was persisted at seq 25, step 3's pre-step ran with the fact actually visible in the session surface; it reported `known=1`, closed the need, and did not re-inject. This is real **known-suppression through need satisfaction and the injected-id path**, not through the eight-state classifier: `context.awareness.enabled` remained false, and step 2 recorded `contextStates[0].reason="no_context_awareness"`.
+
+The v2 real-DSH shadow session (`session-302255ea…`) shows the same `known=1`/`needs=[]` pattern but did not persist the injection; it is weaker evidence and is not counted as a real context.
+
+**Limit**: one active session, one prompt, mock LLM. It demonstrates the known-suppression path, not the eight-state classifier on a real context; the 8-state real evaluation set is still absent.
+
 ## 5. Honest limits
 
-- No real-context eight-state dataset has been collected; the 8/8 result is synthetic.
+- No real-context eight-state dataset has been collected; the 8/8 result is synthetic. One real active fully_known observation exists, but it exercises need satisfaction, not the classifier.
 - The semantic-equivalence guard is narrow and does not cover cross-language paraphrase.
 - The official-recall dedupe was verified in one real session with a stub backend; it is not a production-wide measurement.
 - `context.awareness.enabled` remains `false` by default. No production decision uses this classifier.

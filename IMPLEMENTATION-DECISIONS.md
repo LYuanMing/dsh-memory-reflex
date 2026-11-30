@@ -1636,3 +1636,24 @@
 **证据**：`docs/evidence/KSC-V2-REAL-ACTIVE-DELIVERY-20261130.json`（6,646 B）；`docs/REAL_RUNTIME_RECALL_EVALUATION.md` §2.2。
 
 **限制**：mock LLM、隔离 active、单 prompt；173 tokens 是估算，不是 provider 计费。
+
+
+## D-110 真实 active 上下文已知抑制（单会话）
+
+**依据**：m24791 对 C 组和上下文八态的要求；D-109。
+
+**实测**：隔离 active、mock LLM、maxTopics=1、Fact API v2 1943，会话 `session-1a613bf9-0cf6-4daf-bd60-7935e0ecbec9`：
+
+1. step1 need（knowledge/parameter，focus max_concurrent），无候选；
+2. step2 v2 返回 2、召回 10 候选，注入 `asrt-3be237853d0e0d3e1808`，真实 append seq=25，173 estimated tokens，ledger `txn-eb405828…`；
+3. step3 pre-step `known=1`、`needs=[]`、`decision=abstain`，无重复注入。
+
+**决定**：
+
+1. 记录为真实 active 的 fully_known 观测：注入已持久化，下一步确实看到该事实并关闭 need。
+2. 明确它不是八态分类器结果：`context.awareness.enabled=false`，step2 记录 `contextStates[0].reason="no_context_awareness"`；不得把它算作八态验收。
+3. 真实八态数据集仍缺失；合成 8/8 只作机制测试。
+
+**证据**：`docs/evidence/CONTEXT-AWARENESS-REAL-ACTIVE-20261130.json`（2,800 B）；脚本 `eval/context-awareness-real.mjs`；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.1。
+
+**限制**：单会话、单 prompt、mock LLM；只覆盖 fully_known 路径，未覆盖 semantic/partial/conflict/outdated/visibility_unknown。
