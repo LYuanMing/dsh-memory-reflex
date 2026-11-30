@@ -1,0 +1,1927 @@
+{
+  "schemaVersion": 1,
+  "kind": "ksc-v2-query-variant-diagnostic-v1",
+  "dataset": {
+    "tasks": "eval/snapshot-v2/tasks.jsonl",
+    "positives": 41,
+    "facts": 782
+  },
+  "scopeUri": "viking://user/admin/memories/topics/openviking/",
+  "factApi": {
+    "baseUrl": "http://127.0.0.1:1946",
+    "apiVersion": "v2",
+    "snapshot": {
+      "apiVersion": "fact-api-v2",
+      "generation": "gen-d71ec77d894471682c7e4dbe",
+      "validated": true,
+      "readOnly": true,
+      "snapshotStatus": "current",
+      "relationRevision": 1,
+      "semanticCheckpoint": "9371af2cf8b19fffdc11ab9e0e1c4290d3c733170f40709991b4c9fbaf139334",
+      "corpusCompleteness": "partial",
+      "assertions": 11432,
+      "facts": 0,
+      "topics": 381,
+      "checkedAt": "2026-11-30T12:47:41.925Z"
+    }
+  },
+  "variants": {
+    "full": {
+      "tasks": 41,
+      "withAny": 8,
+      "hit": 1,
+      "returned": 14,
+      "samples": [
+        {
+          "task": "V2-P046",
+          "query": "长文档 embedding 的 max_input_tokens 应降到多少？ max_input_tokens 参数 配置 值",
+          "rank": 1,
+          "returned": 3
+        }
+      ],
+      "recall": 0.0244,
+      "avgReturned": 0.34
+    },
+    "raw": {
+      "tasks": 41,
+      "withAny": 9,
+      "hit": 1,
+      "returned": 16,
+      "samples": [
+        {
+          "task": "V2-P046",
+          "query": "长文档 embedding 的 max_input_tokens 应降到多少？",
+          "rank": 1,
+          "returned": 3
+        }
+      ],
+      "recall": 0.0244,
+      "avgReturned": 0.39
+    },
+    "focus": {
+      "tasks": 41,
+      "withAny": 7,
+      "hit": 1,
+      "returned": 9,
+      "samples": [
+        {
+          "task": "V2-P046",
+          "query": "max_input_tokens",
+          "rank": 1,
+          "returned": 1
+        }
+      ],
+      "recall": 0.0244,
+      "avgReturned": 0.22
+    },
+    "entities": {
+      "tasks": 41,
+      "withAny": 7,
+      "hit": 1,
+      "returned": 9,
+      "samples": [
+        {
+          "task": "V2-P046",
+          "query": "max_input_tokens",
+          "rank": 1,
+          "returned": 1
+        }
+      ],
+      "recall": 0.0244,
+      "avgReturned": 0.22
+    },
+    "attributes": {
+      "tasks": 41,
+      "withAny": 0,
+      "hit": 0,
+      "returned": 0,
+      "samples": [],
+      "recall": 0,
+      "avgReturned": 0
+    },
+    "attribute_entities": {
+      "tasks": 41,
+      "withAny": 7,
+      "hit": 1,
+      "returned": 9,
+      "samples": [
+        {
+          "task": "V2-P046",
+          "query": "max_input_tokens",
+          "rank": 1,
+          "returned": 1
+        }
+      ],
+      "recall": 0.0244,
+      "avgReturned": 0.22
+    }
+  },
+  "note": "v2 lexical search indexes assertion claim/key text, not source_fact.original_text; natural-language questions are expected to miss. This diagnostic measures query formulations, not semantic retrieval.",
+  "rows": [
+    {
+      "id": "REV-005",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F078"
+      ],
+      "variants": {
+        "full": {
+          "query": "MVP 对应哪个版本？ MVP 版本 固件 兼容",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "MVP 对应哪个版本？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "MVP",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "MVP",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "MVP",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P021",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "variants": {
+        "full": {
+          "query": "调整 recall 候选数量时，topK 应设为多少？ topK 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "调整 recall 候选数量时，topK 应设为多少？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "topK",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "topK",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "topK",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P022",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "variants": {
+        "full": {
+          "query": "评分截断时，scoreThreshold 应设为多少？ scoreThreshold 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "评分截断时，scoreThreshold 应设为多少？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "scoreThreshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "scoreThreshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "scoreThreshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P023",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "variants": {
+        "full": {
+          "query": "recall 请求超时，timeoutMs 应设为多少毫秒？ timeoutMs 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "recall 请求超时，timeoutMs 应设为多少毫秒？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "timeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "timeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "timeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P024",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "variants": {
+        "full": {
+          "query": "recall 连续触发时，cooldownMs 应设为多少毫秒？ cooldownMs 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "recall 连续触发时，cooldownMs 应设为多少毫秒？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "cooldownMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "cooldownMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "cooldownMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P025",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "variants": {
+        "full": {
+          "query": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？ maxRecallsPerTurn 参数 配置 值",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "每个 turn 最多允许召回几次（maxRecallsPerTurn）？",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "maxRecallsPerTurn",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "maxRecallsPerTurn",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "maxRecallsPerTurn",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P026",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "variants": {
+        "full": {
+          "query": "单次 recall 最多分配多少 token（maxTokensPerRecall）？ maxTokensPerRecall 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "maxTokensPerRecall",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "maxTokensPerRecall",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "maxTokensPerRecall",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P027",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "variants": {
+        "full": {
+          "query": "单个 turn 最多分配多少 token（maxTokensPerTurn）？ maxTokensPerTurn 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "单个 turn 最多分配多少 token（maxTokensPerTurn）？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "maxTokensPerTurn",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "maxTokensPerTurn",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "maxTokensPerTurn",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P028",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F012"
+      ],
+      "variants": {
+        "full": {
+          "query": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？ captureTimeoutMs 参数 配置 值",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "capture 超时由 captureTimeoutMs 控制，应设为多少毫秒？",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "captureTimeoutMs",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "captureTimeoutMs",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "captureTimeoutMs",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P029",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F012"
+      ],
+      "variants": {
+        "full": {
+          "query": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？ recallCompressTimeoutMs 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "recall 压缩超时由 recallCompressTimeoutMs 控制，应设为多少毫秒？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "recallCompressTimeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "recallCompressTimeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "recallCompressTimeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P030",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F020"
+      ],
+      "variants": {
+        "full": {
+          "query": "单条 capture 最多保留多少字符（captureMaxLength）？ captureMaxLength 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "单条 capture 最多保留多少字符（captureMaxLength）？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "captureMaxLength",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "captureMaxLength",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "captureMaxLength",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P031",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F020"
+      ],
+      "variants": {
+        "full": {
+          "query": "工具输出最多保留多少字符（captureToolMaxChars）？ captureToolMaxChars 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "工具输出最多保留多少字符（captureToolMaxChars）？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "captureToolMaxChars",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "captureToolMaxChars",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "captureToolMaxChars",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P032",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F020"
+      ],
+      "variants": {
+        "full": {
+          "query": "recall 最多使用多少 token（recallMaxTokens）？ recallMaxTokens 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "recall 最多使用多少 token（recallMaxTokens）？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "recallMaxTokens",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "recallMaxTokens",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "recallMaxTokens",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P033",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F016"
+      ],
+      "variants": {
+        "full": {
+          "query": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？ timeoutMs 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "DSH 插件请求超时，timeoutMs 应设为多少毫秒？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "timeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "timeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "timeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P034",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F016"
+      ],
+      "variants": {
+        "full": {
+          "query": "recall 超时，recallTimeoutMs 应设为多少毫秒？ recallTimeoutMs 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "recallTimeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "recallTimeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "recallTimeoutMs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P035",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F024"
+      ],
+      "variants": {
+        "full": {
+          "query": "Ollama 最多同时处理多少个请求（max_concurrent）？ max_concurrent 参数 配置 值",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "Ollama 最多同时处理多少个请求（max_concurrent）？",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "max_concurrent",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "max_concurrent",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "max_concurrent",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P036",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F024"
+      ],
+      "variants": {
+        "full": {
+          "query": "Ollama 请求超时，timeout 应设为多少秒？ timeout 参数 配置 值",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "Ollama 请求超时，timeout 应设为多少秒？",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "timeout",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "timeout",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "timeout",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P037",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "variants": {
+        "full": {
+          "query": "自动提交前 pending_token_threshold 应设为多少？ pending_token_threshold 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "自动提交前 pending_token_threshold 应设为多少？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "pending_token_threshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "pending_token_threshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "pending_token_threshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P038",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "variants": {
+        "full": {
+          "query": "自动提交前 message_count_threshold 应设为多少条消息？ message_count_threshold 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "自动提交前 message_count_threshold 应设为多少条消息？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "message_count_threshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "message_count_threshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "message_count_threshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P039",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "variants": {
+        "full": {
+          "query": "会话空闲多久后触发自动提交（idle_timeout_seconds）？ idle_timeout_seconds 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "会话空闲多久后触发自动提交（idle_timeout_seconds）？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "idle_timeout_seconds",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "idle_timeout_seconds",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "idle_timeout_seconds",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P040",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "variants": {
+        "full": {
+          "query": "自动提交后 keep_recent_count 保留多少条消息？ keep_recent_count 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "自动提交后 keep_recent_count 保留多少条消息？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "keep_recent_count",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "keep_recent_count",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "keep_recent_count",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P041",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "variants": {
+        "full": {
+          "query": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？ min_commit_interval_seconds 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "两次自动提交至少间隔多少秒（min_commit_interval_seconds）？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "min_commit_interval_seconds",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "min_commit_interval_seconds",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "min_commit_interval_seconds",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P042",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F008"
+      ],
+      "variants": {
+        "full": {
+          "query": "commitTokenThreshold 应设为多少 token？ commitTokenThreshold 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "commitTokenThreshold 应设为多少 token？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "commitTokenThreshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "commitTokenThreshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "commitTokenThreshold",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P043",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F025"
+      ],
+      "variants": {
+        "full": {
+          "query": "embedding 输入最多保留多少 token（max_input_tokens）？ max_input_tokens 参数 配置 值",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "embedding 输入最多保留多少 token（max_input_tokens）？",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "max_input_tokens",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "max_input_tokens",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "max_input_tokens",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P044",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F013"
+      ],
+      "variants": {
+        "full": {
+          "query": "profileTokenBudget 应给多少 token？ profileTokenBudget 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "profileTokenBudget 应给多少 token？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "profileTokenBudget",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "profileTokenBudget",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "profileTokenBudget",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P045",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F206"
+      ],
+      "variants": {
+        "full": {
+          "query": "相关性阈值最终定成了多少？ 相关性阈值 参数 配置 值",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "相关性阈值最终定成了多少？",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "相关性阈值",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "相关性阈值",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "相关性阈值",
+          "returned": 1,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P046",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md|F065"
+      ],
+      "variants": {
+        "full": {
+          "query": "长文档 embedding 的 max_input_tokens 应降到多少？ max_input_tokens 参数 配置 值",
+          "returned": 3,
+          "expectedRank": 1,
+          "expectedHits": 1
+        },
+        "raw": {
+          "query": "长文档 embedding 的 max_input_tokens 应降到多少？",
+          "returned": 3,
+          "expectedRank": 1,
+          "expectedHits": 1
+        },
+        "focus": {
+          "query": "max_input_tokens",
+          "returned": 1,
+          "expectedRank": 1,
+          "expectedHits": 1
+        },
+        "entities": {
+          "query": "max_input_tokens",
+          "returned": 1,
+          "expectedRank": 1,
+          "expectedHits": 1
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "max_input_tokens",
+          "returned": 1,
+          "expectedRank": 1,
+          "expectedHits": 1
+        }
+      }
+    },
+    {
+      "id": "V2-P047",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md|F047"
+      ],
+      "variants": {
+        "full": {
+          "query": "embedding 的 max_concurrent 应设为多少？ max_concurrent 参数 配置 值",
+          "returned": 3,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "embedding 的 max_concurrent 应设为多少？",
+          "returned": 3,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "max_concurrent",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "max_concurrent",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "max_concurrent",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P048",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md|F107"
+      ],
+      "variants": {
+        "full": {
+          "query": "schema 生成最多迭代多少次（max_iterations）？ max_iterations 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "schema 生成最多迭代多少次（max_iterations）？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "max_iterations",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "max_iterations",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "max_iterations",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P049",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md|F045"
+      ],
+      "variants": {
+        "full": {
+          "query": "KB 文件枚举的 node_limit 应设为多少？ node_limit 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "KB 文件枚举的 node_limit 应设为多少？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "node_limit",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "node_limit",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "node_limit",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P050",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md|F052"
+      ],
+      "variants": {
+        "full": {
+          "query": "pathlock 获取租约时 timeout_secs 默认取多少秒？ timeout_secs 参数 配置 值",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+          "returned": 2,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "timeout_secs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "timeout_secs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "timeout_secs",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P051",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F013"
+      ],
+      "variants": {
+        "full": {
+          "query": "@openviking/dsh-memory-plugin 的版本是什么？ @openviking/dsh-memory-plugin 版本 固件 兼容",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "@openviking/dsh-memory-plugin 的版本是什么？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "@openviking/dsh-memory-plugin",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "@openviking/dsh-memory-plugin",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "@openviking/dsh-memory-plugin",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P052",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F165"
+      ],
+      "variants": {
+        "full": {
+          "query": "fail-open 是什么？ fail-open 定义 含义 是什么",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "fail-open 是什么？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "fail-open",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "fail-open",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "fail-open",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P053",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F173"
+      ],
+      "variants": {
+        "full": {
+          "query": "闭包返回结构应包含哪些字段？ 返回结构 定义 含义 是什么",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "闭包返回结构应包含哪些字段？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "返回结构",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "返回结构",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "返回结构",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P054",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F088"
+      ],
+      "variants": {
+        "full": {
+          "query": "在什么条件下事实才进入上下文？ 事实 条件 前提 仅当",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "在什么条件下事实才进入上下文？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "事实",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "事实",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "事实",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P055",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F139"
+      ],
+      "variants": {
+        "full": {
+          "query": "在什么条件下事实集合值得注入？ 事实集合 条件 前提 仅当",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "在什么条件下事实集合值得注入？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "事实集合",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "事实集合",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "事实集合",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P056",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F177"
+      ],
+      "variants": {
+        "full": {
+          "query": "在什么条件下关闭 Need？ Need 条件 前提 仅当",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "在什么条件下关闭 Need？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "Need",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "Need",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "Need",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P057",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F078"
+      ],
+      "variants": {
+        "full": {
+          "query": "MVP 版本划分是否仍然有效？ MVP 版本 固件 兼容",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "MVP 版本划分是否仍然有效？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "MVP",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "MVP",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "MVP",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P058",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md|F076"
+      ],
+      "variants": {
+        "full": {
+          "query": "记忆提取失败的原因是什么？ 记忆提取 失败 原因 报错",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "记忆提取失败的原因是什么？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "记忆提取",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "记忆提取",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "记忆提取",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P059",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F052"
+      ],
+      "variants": {
+        "full": {
+          "query": "只改 topics.yaml 为什么无法阻止重复内容？ topics.yaml 失败 原因 报错",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "只改 topics.yaml 为什么无法阻止重复内容？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "topics.yaml",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "topics.yaml",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "topics.yaml",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    },
+    {
+      "id": "V2-P060",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F065"
+      ],
+      "variants": {
+        "full": {
+          "query": "重要反例能否因可信度低被排除？ 反例 反例 未验证 失败",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "raw": {
+          "query": "重要反例能否因可信度低被排除？",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "focus": {
+          "query": "反例",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "entities": {
+          "query": "反例",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attributes": {
+          "query": "",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        },
+        "attribute_entities": {
+          "query": "反例",
+          "returned": 0,
+          "expectedRank": null,
+          "expectedHits": 0
+        }
+      }
+    }
+  ],
+  "generatedAt": "2026-11-30T12:48:29.135Z"
+}

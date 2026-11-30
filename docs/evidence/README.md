@@ -816,3 +816,12 @@
 - 证据：`docs/evidence/KSC-FACT-API-V2-INLINE-20261130.json`（3,002 B，SHA256 `d9bf40cc4bf2ac2bf458533f1cd2f1333702f42e4e897c5c6bdfa9f6cba7d9cd`）、`.txt`（1,899 B，SHA256 `b87865b64662f0a1105b92fa1899d30c5eb4343a9140e7b193c38f3ff45e0d1b`）。
 - 测试：标准 401 tests / 386 pass / 15 skipped（`docs/evidence/tests-full-20261130bs.txt`，29,670 B，SHA256 `9850b5a579f472fb663d4ce379db043f917e3a098258272191294384e3d221b3`）；full live 401/401（`docs/evidence/tests-full-20261130bt.txt`，29,602 B，SHA256 `e2800c6278b868fd7fb044819c4805d26ea093bd3288e173bda4b848bf68ac2f`）。
 - 限制：单 prompt、mock LLM、Shadow；无真实注入/账本；Task Success 未测。
+
+## 76. KSC v2 检索召回实测（2026-11-30）
+
+- 隔离 Fact API v2 127.0.0.1:1946，快照 `_work/ksc-snapshot-1`，generation `gen-d71ec77d894471682c7e4dbe`，11,432 assertions / 381 topics，`corpus_completeness=partial`，只读。
+- `eval/run-ksc-retrieval-eval.mjs`：100 条 v2 任务、41 条正例，limit=5/64/200 的正例召回均为 1/41=0.0244，MRR 0.0244，平均返回 0.22/0.23/0.26，p50 226/213/229 ms、p95 459/385/400 ms；有返回任务 14/15/17。
+- `eval/diagnose-ksc-query-variants.mjs`：buildQuery/raw/focus/entities/attribute_entities 均 1/41，attributeTokens 0/41；唯一命中 V2-P046（含 `max_input_tokens`）。
+- 41 条正例中 37 条可通过 `/v2/assertions/resolve` 找到断言；差距在搜索层，不是快照缺事实。原因：KSC 词项索引只索引 claim/knowledge_key/assertion_type/topic_uri/conditions，不索引 source fact 原文。
+- 结果：`eval/results/ksc-v2-retrieval-20261130.json`（59,044 B，SHA256 `6faf9b486e7b23c9038492aaeb173eee96a282da93570e551138afb7504beb0e`）、`eval/results/ksc-v2-query-variants-20261130.json`（52,526 B，SHA256 `0b181faf1bfb7c9d9dd110da274bd46e567997c7191abad83bcd08814a73f900`）。
+- 限制：机器/assistant 标签；不是独立人审；不是 Task Success；不外推到全部 KSC 或生产。

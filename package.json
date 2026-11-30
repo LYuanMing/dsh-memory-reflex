@@ -47,7 +47,9 @@
     "eval:coverage": "node eval/build-coverage-review.mjs",
     "eval:coverage:score": "node eval/score-coverage-review.mjs",
     "eval:coverage:delta": "node eval/build-coverage-delta.mjs",
-    "eval:coverage:merge": "node eval/merge-coverage-answers.mjs"
+    "eval:coverage:merge": "node eval/merge-coverage-answers.mjs",
+    "eval:ksc:retrieval": "node eval/run-ksc-retrieval-eval.mjs",
+    "eval:ksc:variants": "node eval/diagnose-ksc-query-variants.mjs"
   },
   "repository": {
     "type": "git",

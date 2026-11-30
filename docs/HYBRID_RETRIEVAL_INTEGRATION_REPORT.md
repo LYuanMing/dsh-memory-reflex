@@ -64,3 +64,21 @@
 - `eval/results/hybrid-cases-arbitration.json`
 - `eval/build-hybrid-case-snapshot.mjs`、`eval/run-hybrid-cases.mjs`
 - `docs/evidence/HYBRID-FACT-INDEX-20261130.*`、`G16-hybrid-fact-index-decisions.jsonl`
+## 8. KSC v2 Fact API 检索实测（2026-11-30）
+
+隔离 Fact API v2（1946，`gen-d71ec77d894471682c7e4dbe`，11,432 assertions / 381 topics，`corpus_completeness=partial`）在 `eval/snapshot-v2` 100 条任务上实测：
+
+| 检索器 | limit | 正例召回 | 平均返回 | p50/p95 |
+|---|---:|---:|---:|---:|
+| KSC v2 lexical | 5 | 1/41 = 0.0244 | 0.22 | 226/459 ms |
+| KSC v2 lexical | 64 | 1/41 = 0.0244 | 0.23 | 213/385 ms |
+| KSC v2 lexical | 200 | 1/41 = 0.0244 | 0.26 | 229/400 ms |
+| FactIndex hybrid（对照） | 64 | 33/41 = 0.8049 | 64 | — |
+
+41 条正例中 37 条可通过 `/v2/assertions/resolve` 找到断言，说明差距主要在搜索层，不是快照缺事实。KSC 词项索引只索引 claim/knowledge_key/assertion_type/topic_uri/conditions，不索引 source fact 原文；中文自然语言问句与短 claim/数值 quote 不重合。
+
+结论：**不把 KSC v2 当候选召回器**；v2 继续承担断言身份、revision、lifecycle、eligibility、risk、relations 与有效性门禁。候选召回仍由 Topic 检索与 FactIndex hybrid 承担，v2 为空时 fail-open 到 Topic。该负结果也说明“接上 KSC 就会提升召回”的说法不成立，必须分层报告。
+
+证据：`eval/results/ksc-v2-retrieval-20261130.json`（SHA256 `6faf9b486e7b23c9038492aaeb173eee96a282da93570e551138afb7504beb0e`）、`eval/results/ksc-v2-query-variants-20261130.json`（SHA256 `0b181faf1bfb7c9d9dd110da274bd46e567997c7191abad83bcd08814a73f900`）。
+
+限制：v2 100 条为机器/assistant 标签；FactIndex 对照来自同一 100 条冻结集，不是同一候选池的在线融合；生产 Active/Tier2 仍关闭。

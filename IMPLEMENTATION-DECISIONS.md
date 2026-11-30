@@ -1529,3 +1529,21 @@
 **证据**：`docs/evidence/KSC-FACT-API-V2-INLINE-20261130.json`（3,002 B，d9bf40cc…）、`.txt`（1,899 B，b87865b6…）；测试标准 401/386+15、live 401/401（`tests-full-20261130bs/bt.txt`）。
 
 **限制**：单 prompt、mock LLM、Shadow，无真实注入/账本；v2 搜索仍是词项计数；独有召回与 Task Success 未证明。
+
+## D-104 KSC v2 检索召回上限与职责分层
+
+**依据**：m23354；D-102/D-103 的 KSC v2 隔离联调。
+
+**问题**：Reflex 已能消费 Fact API v2 的断言，但需要判断 v2 是否可承担候选召回，还是只承担事实身份/有效性。
+
+**实测**：隔离 1946（KSC 快照 `_work/ksc-snapshot-1`，11,432 assertions / 381 topics，corpus partial）在 100 条 v2 任务、41 条正例上，v2 lexical 在 limit=5/64/200 的正例召回均为 1/41=0.0244；41 条正例中 37 条可 resolve 到断言，说明不是快照缺事实。查询变体（buildQuery/raw/focus/entities/attributeTokens）均未超过 1/41。KSC 词项索引只索引 claim/knowledge_key/assertion_type/topic_uri/conditions，不索引 `source_facts[].original_text`。
+
+**决定**：
+
+1. v2 的职责限定为：断言身份、assertion/source/relation revision、lifecycle、eligibility、risk、relations、successor 与 Knowledge Validity Gate；**不作为候选召回主路径**。
+2. 候选召回继续由 Topic 检索与 FactIndex（BGE-M3 + BM25 + RRF）承担；v2 返回为空/失败时按既有 fail-open 降级到 Topic，不把空结果当“知识不存在”。
+3. 不为了 v2 召回改 Reflex 的 query 模板、minRelevance、scoreThreshold 或 KSC 服务端索引；若未来要提升 v2 召回，属于 Memory Ops 侧索引/接口变更，需独立授权与验证。
+
+**证据**：`eval/results/ksc-v2-retrieval-20261130.json`（59,044 B，`6faf9b48…`）、`eval/results/ksc-v2-query-variants-20261130.json`（52,526 B，`0b181faf…`）；脚本 `eval/run-ksc-retrieval-eval.mjs`、`eval/diagnose-ksc-query-variants.mjs`。
+
+**限制**：机器/assistant 标签，不是独立人审或 Task Success；4/41 正例在快照中无可 resolve 断言；只代表该快照与这批查询。

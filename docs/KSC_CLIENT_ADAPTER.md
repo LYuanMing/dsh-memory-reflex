@@ -129,3 +129,25 @@ Fact API / Topic candidates
 - `relationRevision` 已透传并参与失效判断；`semanticCheckpoint` 只记录，未做差异门禁；`corpusCompleteness=partial` 只提示，不判失效。
 - v2 搜索是词项计数（claim/quote/知识键的 bigram），不是完整语义检索；不能用它单独评价检索质量。
 - 生产 Active/Tier2 仍关闭；本适配不改变发布状态。
+
+## 10. v2 检索召回实测（2026-11-30）
+
+隔离 Fact API v2（127.0.0.1:1946，快照 `_work/ksc-snapshot-1`，generation `gen-d71ec77d894471682c7e4dbe`，11,432 assertions / 381 topics，`corpus_completeness=partial`）用 `eval/snapshot-v2` 的 100 条任务、41 条正例实测：
+
+| 指标 | limit=5 | limit=64 | limit=200 |
+|---|---:|---:|---:|
+| 有返回的任务 | 14/100 | 15/100 | 17/100 |
+| 平均返回 | 0.22 | 0.23 | 0.26 |
+| 正例召回 | 1/41 = 0.0244 | 1/41 = 0.0244 | 1/41 = 0.0244 |
+| MRR | 0.0244 | 0.0244 | 0.0244 |
+| p50 / p95 | 226 / 459 ms | 213 / 385 ms | 229 / 400 ms |
+
+期望事实中有 37/41 能通过 `/v2/assertions/resolve` 找到断言，说明不是“快照完全没有这些事实”，而是**搜索层找不回来**。查询变体诊断（同一 41 条正例、limit=64）：`buildQuery` 1/41、原始问句 1/41、focus 实体 1/41、实体列表 1/41、`attributeTokens` 0/41。唯一命中的是含 ASCII 属性名 `max_input_tokens` 的 V2-P046。
+
+原因：KSC 的词项索引（`memory_ops/ksc/registry.py` 的 `_assertion_text`）索引 `claim`、`knowledge_key`、`assertion_type`、`topic_uri`、`conditions`，**不索引 `source_facts[].original_text`**；自然语言问句的中文 bigram 与短 claim/数值 quote 不重合。这不是 Reflex 客户端能通过调 `limit` 或换问句模板修复的召回上限。
+
+结论：**v2 用于断言身份、revision、lifecycle、eligibility、risk、relations 和有效性门禁；不作为候选召回主路径。** Reflex 的候选召回仍以 Topic 检索和 FactIndex（BGE-M3 + BM25 + RRF）为主；v2 搜索为空时按既有 fail-open 降级到 Topic，不把空结果当“知识不存在”。
+
+证据：`eval/results/ksc-v2-retrieval-20261130.json`（59,044 B，SHA256 `6faf9b486e7b23c9038492aaeb173eee96a282da93570e551138afb7504beb0e`）、`eval/results/ksc-v2-query-variants-20261130.json`（52,526 B，SHA256 `0b181faf1bfb7c9d9dd110da274bd46e567997c7191abad83bcd08814a73f900`）；脚本 `eval/run-ksc-retrieval-eval.mjs`、`eval/diagnose-ksc-query-variants.mjs`。
+
+限制：100 条 v2 是机器/assistant 标签，不是独立人审；41 条正例中 4 条在隔离快照里没有可 resolve 的断言；本实测只说明该快照与这批查询下的召回，不外推到全部 KSC 或生产。

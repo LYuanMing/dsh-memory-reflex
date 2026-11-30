@@ -1,0 +1,2898 @@
+{
+  "schemaVersion": 1,
+  "kind": "ksc-v2-retrieval-eval-v1",
+  "dataset": {
+    "tasks": "eval/snapshot-v2/tasks.jsonl",
+    "tasksCount": 100,
+    "factsCount": 782
+  },
+  "scopeUri": "viking://user/admin/memories/topics/openviking/",
+  "factApi": {
+    "baseUrl": "http://127.0.0.1:1946",
+    "apiVersion": "v2",
+    "snapshot": {
+      "apiVersion": "fact-api-v2",
+      "generation": "gen-d71ec77d894471682c7e4dbe",
+      "validated": true,
+      "readOnly": true,
+      "snapshotStatus": "current",
+      "relationRevision": 1,
+      "semanticCheckpoint": "9371af2cf8b19fffdc11ab9e0e1c4290d3c733170f40709991b4c9fbaf139334",
+      "corpusCompleteness": "partial",
+      "assertions": 11432,
+      "facts": 0,
+      "topics": 381,
+      "checkedAt": "2026-11-30T12:43:24.513Z"
+    }
+  },
+  "modes": [
+    {
+      "limit": 5,
+      "tasks": 100,
+      "positives": 41,
+      "tasksWithAny": 14,
+      "avgReturned": 0.22,
+      "retrievalRecall": 0.0244,
+      "mrr": 0.0244,
+      "p50Ms": 226,
+      "p95Ms": 459,
+      "errors": 0
+    },
+    {
+      "limit": 64,
+      "tasks": 100,
+      "positives": 41,
+      "tasksWithAny": 15,
+      "avgReturned": 0.23,
+      "retrievalRecall": 0.0244,
+      "mrr": 0.0244,
+      "p50Ms": 213,
+      "p95Ms": 385,
+      "errors": 0
+    },
+    {
+      "limit": 200,
+      "tasks": 100,
+      "positives": 41,
+      "tasksWithAny": 17,
+      "avgReturned": 0.26,
+      "retrievalRecall": 0.0244,
+      "mrr": 0.0244,
+      "p50Ms": 229,
+      "p95Ms": 400,
+      "errors": 0
+    }
+  ],
+  "generatedAt": "2026-11-30T12:43:39.571Z",
+  "rows": [
+    {
+      "id": "REV-001",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 536,
+        "64": 186,
+        "200": 1117
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-002",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 170,
+        "64": 166,
+        "200": 164
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-003",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 151,
+        "64": 155,
+        "200": 154
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-004",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 156,
+        "64": 159,
+        "200": 164
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-005",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F078"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 160,
+        "64": 160,
+        "200": 161
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-006",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 167,
+        "64": 166,
+        "200": 166
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-007",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 156,
+        "64": 155,
+        "200": 202
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-008",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 157,
+        "64": 223,
+        "200": 211
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-009",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 237,
+        "64": 200,
+        "200": 242
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-010",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 228,
+        "64": 184,
+        "200": 205
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-011",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 237,
+        "64": 217,
+        "200": 250
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-012",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 194,
+        "64": 199,
+        "200": 209
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-013",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 226,
+        "64": 223,
+        "200": 330
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F071",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "无论离线或真实 VLM + 内存 FS，都不覆盖完整服务的 AGFS、ACL、锁、队列、embedding、检索召回、session commit/重启恢复端到端行为。"
+        }
+      ]
+    },
+    {
+      "id": "REV-014",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 173,
+        "64": 166,
+        "200": 167
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-015",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 166,
+        "64": 149,
+        "200": 165
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-016",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 151,
+        "64": 163,
+        "200": 161
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-017",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 162,
+        "64": 161,
+        "200": 239
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-018",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 229,
+        "64": 227,
+        "200": 178
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-019",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 203,
+        "64": 256,
+        "200": 210
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "REV-020",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 177,
+        "64": 184,
+        "200": 230
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P021",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 238,
+        "64": 192,
+        "200": 238
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P022",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 238,
+        "64": 249,
+        "200": 229
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P023",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 239,
+        "64": 256,
+        "200": 271
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P024",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 283,
+        "64": 269,
+        "200": 266
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P025",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 286,
+        "64": 346,
+        "200": 417
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F071",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "无论离线或真实 VLM + 内存 FS，都不覆盖完整服务的 AGFS、ACL、锁、队列、embedding、检索召回、session commit/重启恢复端到端行为。"
+        }
+      ]
+    },
+    {
+      "id": "V2-P026",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 286,
+        "64": 284,
+        "200": 328
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P027",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F010"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 278,
+        "64": 300,
+        "200": 274
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P028",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F012"
+      ],
+      "returned": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 1364,
+        "64": 261,
+        "200": 262
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F004",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "配置解析链路 `shared/plugin-config.mjs` 的 `buildPluginConfig` 回读 24 键全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutM"
+        }
+      ]
+    },
+    {
+      "id": "V2-P029",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F012"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 186,
+        "64": 194,
+        "200": 226
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P030",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F020"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 292,
+        "64": 192,
+        "200": 223
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P031",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F020"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 200,
+        "64": 215,
+        "200": 216
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P032",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F020"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 203,
+        "64": 254,
+        "200": 223
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P033",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F016"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 216,
+        "64": 223,
+        "200": 315
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P034",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F016"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 301,
+        "64": 292,
+        "200": 274
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P035",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F024"
+      ],
+      "returned": {
+        "5": 2,
+        "64": 2,
+        "200": 2
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 455,
+        "64": 446,
+        "200": 432
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F061",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。"
+        },
+        {
+          "nativeId": "F168",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "建议改法 A（对齐并发）：ov.conf 设 `vlm.max_concurrent: 2`、`embedding.max_concurrent: 2`；`start-ollama-igpu.cmd` 设 `OLLAMA_NUM_PARAL"
+        }
+      ]
+    },
+    {
+      "id": "V2-P036",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F024"
+      ],
+      "returned": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 350,
+        "64": 368,
+        "200": 370
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F059",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "`timeout` 900 → 300，重试 1 → 2。"
+        }
+      ]
+    },
+    {
+      "id": "V2-P037",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 247,
+        "64": 271,
+        "200": 276
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P038",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 275,
+        "64": 266,
+        "200": 247
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P039",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 241,
+        "64": 266,
+        "200": 281
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P040",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 248,
+        "64": 213,
+        "200": 203
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P041",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F009"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 175,
+        "64": 191,
+        "200": 200
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P042",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F008"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 178,
+        "64": 184,
+        "200": 179
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P043",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md|F025"
+      ],
+      "returned": {
+        "5": 2,
+        "64": 2,
+        "200": 2
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 309,
+        "64": 299,
+        "200": 319
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F065",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报 413（发生在改配置之前）。现 `max_input_tokens=4096` 截断已生效"
+        },
+        {
+          "nativeId": "F071",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "无论离线或真实 VLM + 内存 FS，都不覆盖完整服务的 AGFS、ACL、锁、队列、embedding、检索召回、session commit/重启恢复端到端行为。"
+        }
+      ]
+    },
+    {
+      "id": "V2-P044",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md|F013"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 179,
+        "64": 169,
+        "200": 165
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P045",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F206"
+      ],
+      "returned": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 240,
+        "64": 267,
+        "200": 262
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F024",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "`SessionCommit` 积压且按回合重复入队：本会话 11 条排队，worker 单条需 5–10 分钟（VLM 抽取）；阈值从 20000 降到 8000 会让入队更频繁。"
+        }
+      ]
+    },
+    {
+      "id": "V2-P046",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md|F065"
+      ],
+      "returned": {
+        "5": 3,
+        "64": 3,
+        "200": 3
+      },
+      "expectedRank": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "ms": {
+        "5": 370,
+        "64": 379,
+        "200": 400
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F065",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报 413（发生在改配置之前）。现 `max_input_tokens=4096` 截断已生效"
+        },
+        {
+          "nativeId": "F024",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "`SessionCommit` 积压且按回合重复入队：本会话 11 条排队，worker 单条需 5–10 分钟（VLM 抽取）；阈值从 20000 降到 8000 会让入队更频繁。"
+        },
+        {
+          "nativeId": "F071",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "无论离线或真实 VLM + 内存 FS，都不覆盖完整服务的 AGFS、ACL、锁、队列、embedding、检索召回、session commit/重启恢复端到端行为。"
+        }
+      ]
+    },
+    {
+      "id": "V2-P047",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md|F047"
+      ],
+      "returned": {
+        "5": 3,
+        "64": 3,
+        "200": 3
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 413,
+        "64": 411,
+        "200": 391
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F061",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。"
+        },
+        {
+          "nativeId": "F168",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "建议改法 A（对齐并发）：ov.conf 设 `vlm.max_concurrent: 2`、`embedding.max_concurrent: 2`；`start-ollama-igpu.cmd` 设 `OLLAMA_NUM_PARAL"
+        },
+        {
+          "nativeId": "F071",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/legacy-events-20261127.md",
+          "statement": "无论离线或真实 VLM + 内存 FS，都不覆盖完整服务的 AGFS、ACL、锁、队列、embedding、检索召回、session commit/重启恢复端到端行为。"
+        }
+      ]
+    },
+    {
+      "id": "V2-P048",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md|F107"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 958,
+        "64": 212,
+        "200": 181
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P049",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md|F045"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 170,
+        "64": 184,
+        "200": 178
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P050",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/service-and-tooling.md|F052"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 2
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 169,
+        "64": 173,
+        "200": 323
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F026",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "运行时旋钮对新会话已生效（`runtime.mjs:55` 每会话按 cwd 重解析），但 MCP 代理超时、技能挂载、子代理跳过等启动期项需重启 DeepSeek Harness Desktop 才统一；当前 DSH 进程在改配置前启动，"
+        },
+        {
+          "nativeId": "F023",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "`debug: true` 不落文件：`createLogger` 需要 `debugLogPath` 非空，DSH 不传 logFile 默认给空串，直接返回 noop；要落盘需在 `plugin.dsh` 加 `debugLogPath"
+        }
+      ]
+    },
+    {
+      "id": "V2-P051",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F013"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 164,
+        "64": 171,
+        "200": 178
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P052",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F165"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 161,
+        "64": 157,
+        "200": 156
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P053",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F173"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 184,
+        "64": 172,
+        "200": 183
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P054",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F088"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 170,
+        "64": 184,
+        "200": 190
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P055",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F139"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 180,
+        "64": 185,
+        "200": 185
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P056",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F177"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 170,
+        "64": 178,
+        "200": 184
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P057",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F078"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 171,
+        "64": 176,
+        "200": 181
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P058",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/context-notes.md|F076"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 180,
+        "64": 177,
+        "200": 183
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P059",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/topic-memory-schema.md|F052"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 179,
+        "64": 203,
+        "200": 192
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-P060",
+      "expectedDecision": "inject",
+      "expectedKeys": [
+        "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md|F065"
+      ],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 184,
+        "64": 175,
+        "200": 187
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N061",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 174,
+        "64": 175,
+        "200": 207
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N062",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 192,
+        "64": 173,
+        "200": 187
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N063",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 241,
+        "64": 260,
+        "200": 244
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F004",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "配置解析链路 `shared/plugin-config.mjs` 的 `buildPluginConfig` 回读 24 键全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutM"
+        }
+      ]
+    },
+    {
+      "id": "V2-N064",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 171,
+        "64": 173,
+        "200": 184
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N065",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 177,
+        "64": 183,
+        "200": 180
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N066",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 2,
+        "64": 2,
+        "200": 2
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 323,
+        "64": 465,
+        "200": 401
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F061",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。"
+        },
+        {
+          "nativeId": "F168",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "建议改法 A（对齐并发）：ov.conf 设 `vlm.max_concurrent: 2`、`embedding.max_concurrent: 2`；`start-ollama-igpu.cmd` 设 `OLLAMA_NUM_PARAL"
+        }
+      ]
+    },
+    {
+      "id": "V2-N067",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 240,
+        "64": 182,
+        "200": 237
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N068",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 230,
+        "64": 279,
+        "200": 282
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N069",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 373,
+        "64": 378,
+        "200": 335
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F065",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报 413（发生在改配置之前）。现 `max_input_tokens=4096` 截断已生效"
+        }
+      ]
+    },
+    {
+      "id": "V2-N070",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 281,
+        "64": 272,
+        "200": 311
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N071",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 244,
+        "64": 264,
+        "200": 282
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N072",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 373,
+        "64": 1261,
+        "200": 391
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F004",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "配置解析链路 `shared/plugin-config.mjs` 的 `buildPluginConfig` 回读 24 键全部命中，派生值 `captureTimeoutMs=60000`、`recallCompressTimeoutM"
+        }
+      ]
+    },
+    {
+      "id": "V2-N073",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 298,
+        "64": 251,
+        "200": 239
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N074",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 266,
+        "64": 256,
+        "200": 271
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N075",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 2,
+        "64": 2,
+        "200": 2
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 459,
+        "64": 429,
+        "200": 473
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F061",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。"
+        },
+        {
+          "nativeId": "F168",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "建议改法 A（对齐并发）：ov.conf 设 `vlm.max_concurrent: 2`、`embedding.max_concurrent: 2`；`start-ollama-igpu.cmd` 设 `OLLAMA_NUM_PARAL"
+        }
+      ]
+    },
+    {
+      "id": "V2-N076",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 265,
+        "64": 239,
+        "200": 270
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N077",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 246,
+        "64": 279,
+        "200": 213
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N078",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 396,
+        "64": 355,
+        "200": 319
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F065",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "statement": "`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报 413（发生在改配置之前）。现 `max_input_tokens=4096` 截断已生效"
+        }
+      ]
+    },
+    {
+      "id": "V2-N079",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 240,
+        "64": 238,
+        "200": 234
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N080",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 1,
+        "64": 1,
+        "200": 1
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 594,
+        "64": 385,
+        "200": 366
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": [
+        {
+          "nativeId": "F024",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "statement": "`SessionCommit` 积压且按回合重复入队：本会话 11 条排队，worker 单条需 5–10 分钟（VLM 抽取）；阈值从 20000 降到 8000 会让入队更频繁。"
+        }
+      ]
+    },
+    {
+      "id": "V2-N081",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 224,
+        "64": 213,
+        "200": 252
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N082",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 196,
+        "64": 220,
+        "200": 254
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N083",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 233,
+        "64": 212,
+        "200": 244
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N084",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 249,
+        "64": 213,
+        "200": 246
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N085",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 239,
+        "64": 249,
+        "200": 285
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N086",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 219,
+        "64": 245,
+        "200": 221
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N087",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 276,
+        "64": 270,
+        "200": 211
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N088",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 201,
+        "64": 188,
+        "200": 219
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N089",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 220,
+        "64": 221,
+        "200": 238
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N090",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 200,
+        "64": 220,
+        "200": 249
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N091",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 237,
+        "64": 263,
+        "200": 240
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N092",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 180,
+        "64": 208,
+        "200": 189
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N093",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 227,
+        "64": 190,
+        "200": 193
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N094",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 185,
+        "64": 179,
+        "200": 171
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N095",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 166,
+        "64": 166,
+        "200": 168
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N096",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 166,
+        "64": 174,
+        "200": 173
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N097",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 974,
+        "64": 167,
+        "200": 178
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N098",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 168,
+        "64": 188,
+        "200": 267
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N099",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 209,
+        "64": 229,
+        "200": 227
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    },
+    {
+      "id": "V2-N100",
+      "expectedDecision": "abstain",
+      "expectedKeys": [],
+      "returned": {
+        "5": 0,
+        "64": 0,
+        "200": 0
+      },
+      "expectedRank": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "ms": {
+        "5": 235,
+        "64": 222,
+        "200": 246
+      },
+      "error": {
+        "5": null,
+        "64": null,
+        "200": null
+      },
+      "sample": []
+    }
+  ]
+}

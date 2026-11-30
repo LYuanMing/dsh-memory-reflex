@@ -838,3 +838,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 早先 `session-5e737463…` 选中 `asrt-3be237853d0e0d3e1808`（173 tokens）是因为 `maxTopics=5` 却只有 3 次 per-need read 预算、2 个 topic read 失败；修复后该 attribution 撤回。
 - v2 搜索仍是 claim/quote/知识键上的词项计数，不是完整语义检索；`corpus_completeness=partial` 只记录不判失效。
 - 证据：`docs/evidence/KSC-VALIDITY-20261130.json/.txt`、`docs/evidence/FACT-API-KSC-20261130.json/.txt`、`docs/evidence/KSC-FACT-API-V2-20261130.json/.txt`；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`、`docs/KSC_CLIENT_ADAPTER.md`。
+
+## 2.26 KSC v2 Fact API 检索召回实测（2026-11-30）
+
+- 隔离 1946（KSC 快照 `_work/ksc-snapshot-1`，generation `gen-d71ec77d894471682c7e4dbe`，11,432 assertions / 381 topics，corpus partial）在 `eval/snapshot-v2` 100 条任务、41 条正例上：v2 lexical 在 limit=5/64/200 的正例召回均为 **1/41 = 0.0244**，MRR 0.0244，平均返回 0.22/0.23/0.26，p50 226/213/229 ms。
+- 41 条正例中 37 条能通过 `/v2/assertions/resolve` 找到断言，说明不是快照缺事实；查询变体（buildQuery、原始问句、focus、实体列表、attributeTokens）均未超过 1/41，唯一命中是含 ASCII 属性名的 V2-P046。
+- 原因：KSC 词项索引只索引 claim/knowledge_key/assertion_type/topic_uri/conditions，不索引 source fact 原文；中文问句与短 claim/数值 quote 不重合。这是 KSC 侧检索上限，不能靠 Reflex 调 limit 或换问句模板修复。
+- 结论：v2 作为断言身份/版本/lifecycle/eligibility/risk/relations 与有效性门禁来源，不作为候选召回主路径；候选召回仍由 Topic 与 FactIndex hybrid 承担，v2 空结果 fail-open 到 Topic。
+- 证据：`eval/results/ksc-v2-retrieval-20261130.json`（59,044 B，`6faf9b48…`）、`eval/results/ksc-v2-query-variants-20261130.json`（52,526 B，`0b181faf…`）；脚本 `eval/run-ksc-retrieval-eval.mjs`、`eval/diagnose-ksc-query-variants.mjs`。
+- 限制：机器/assistant 标签；4/41 正例无可 resolve 断言；只代表该快照与这批查询。

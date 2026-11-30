@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "64704b79501f98382d8b2733489e4eaaf72304045af1bdf8b8e2c06c257a24b6",
-      "bytes": 179201
+      "sha256": "6252b1dc70eb4b5530962dea080b375a773315e7c67a76c3be554679bc0627b8",
+      "bytes": 181010
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "f49f732b77fd8ffa65c3acafca00c32e3369af9de5a0d35848035629cdb84009",
-      "bytes": 90323
+      "sha256": "aa726f068ca4a34f500b726edae73495980018980761a86846dc4e4d419a36a9",
+      "bytes": 91835
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "8e9a7480248e19c14e22a0950a6e85097155e593dc50c6efbb087541650dbe19",
-      "bytes": 109331
+      "sha256": "3e3324c3edb14caaf05229635f4d60b82261d8ee552464a2fc612c8577b580a0",
+      "bytes": 110639
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -234,8 +234,8 @@
     },
     "kscClientAdapter": {
       "path": "docs/KSC_CLIENT_ADAPTER.md",
-      "sha256": "0ff7de68129ce4186d94b6666021305693eecd8a6cf1db7c0c4ec66e9527547a",
-      "bytes": 9448
+      "sha256": "9dcfa0bee7df783dd015a221afe81e2cd85881e0ff2910797da9d2dfdca135a2",
+      "bytes": 11768
     },
     "knowledgeValidityGate": {
       "path": "docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md",
@@ -264,8 +264,8 @@
     },
     "hybridRetrievalIntegration": {
       "path": "docs/HYBRID_RETRIEVAL_INTEGRATION_REPORT.md",
-      "sha256": "9b6d2b8b81cee4a88f9dd447f2852bbcce47956def8fa58cf3d4335b6a431753",
-      "bytes": 5502
+      "sha256": "503101795fe9d08dc14068b568fb6eccd0c377a2ee6af627109f41f2332e4b5c",
+      "bytes": 7161
     },
     "evaluationIsolation": {
       "path": "docs/EVALUATION_ISOLATION_REPORT.md",
@@ -331,6 +331,16 @@
       "path": "docs/evidence/KSC-FACT-API-V2-INLINE-20261130.txt",
       "sha256": "b87865b64662f0a1105b92fa1899d30c5eb4343a9140e7b193c38f3ff45e0d1b",
       "bytes": 1899
+    },
+    "kscV2RetrievalJson": {
+      "path": "eval/results/ksc-v2-retrieval-20261130.json",
+      "sha256": "6faf9b486e7b23c9038492aaeb173eee96a282da93570e551138afb7504beb0e",
+      "bytes": 59044
+    },
+    "kscV2QueryVariantsJson": {
+      "path": "eval/results/ksc-v2-query-variants-20261130.json",
+      "sha256": "0b181faf1bfb7c9d9dd110da274bd46e567997c7191abad83bcd08814a73f900",
+      "bytes": 52526
     }
   },
   "acceptance": {
@@ -984,6 +994,59 @@
             "eval/results/arms-selection-ablation-live.json": "c45d7b5d98657ff07ec4cf4a686f5af666acebe966ea3093dbfff51869869a55"
           },
           "note": "Diagnosis only; no production threshold, embedding, index or Active change. 6 exact-fact misses have identical numeric answers; P021 is a meta-fact false injection caused by a topic miss."
+        },
+        "kscV2Retrieval": {
+          "status": "negative-result",
+          "dataset": "eval/snapshot-v2",
+          "tasks": 100,
+          "positives": 41,
+          "scopeUri": "viking://user/admin/memories/topics/openviking/",
+          "factApi": "http://127.0.0.1:1946",
+          "generation": "gen-d71ec77d894471682c7e4dbe",
+          "assertions": 11432,
+          "topics": 381,
+          "corpusCompleteness": "partial",
+          "limits": [
+            5,
+            64,
+            200
+          ],
+          "retrievalRecall": 0.0244,
+          "mrr": 0.0244,
+          "tasksWithAny": {
+            "5": 14,
+            "64": 15,
+            "200": 17
+          },
+          "avgReturned": {
+            "5": 0.22,
+            "64": 0.23,
+            "200": 0.26
+          },
+          "latencyP50Ms": {
+            "5": 226,
+            "64": 213,
+            "200": 229
+          },
+          "latencyP95Ms": {
+            "5": 459,
+            "64": 385,
+            "200": 400
+          },
+          "expectedResolvable": "37/41",
+          "queryVariants": {
+            "buildQuery": 0.0244,
+            "raw": 0.0244,
+            "focus": 0.0244,
+            "entities": 0.0244,
+            "attributeTokens": 0
+          },
+          "result": "eval/results/ksc-v2-retrieval-20261130.json",
+          "resultSha256": "6faf9b486e7b23c9038492aaeb173eee96a282da93570e551138afb7504beb0e",
+          "variants": "eval/results/ksc-v2-query-variants-20261130.json",
+          "variantsSha256": "0b181faf1bfb7c9d9dd110da274bd46e567997c7191abad83bcd08814a73f900",
+          "conclusion": "KSC v2 is an assertion identity/validity source, not a candidate recall path; recall remains Topic + FactIndex.",
+          "note": "machine/assistant labels; 4/41 positives have no resolvable assertion in the isolated snapshot; not Task Success"
         }
       },
       "providerUsage": {
@@ -3347,7 +3410,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-30T10:22:45.150Z"
+    "updatedAt": "2026-11-30T12:51:28.990Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -3379,6 +3442,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T10:22:45.150Z",
+  "updatedAt": "2026-11-30T12:51:28.990Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
