@@ -13,10 +13,12 @@
 | 指标 | 结果 | 证据 |
 |---|---|---|
 | 100 任务 v2（oracle 候选池） | decision 1.00 / expected-fact 1.00 / precision 1.00 | `eval/results/selection-v2-*` |
-| 真实 Topic top5 端到端 | retrieval recall 0.4146、decision 0.76、expected-fact 0.70、precision 1.00、1,899 tokens | `selection-v2-retrieval-top5.json` |
+| 真实 Topic top5 端到端（2026-11-30） | retrieval recall 0.4146、decision 0.76、expected-fact 0.70、precision 1.00、1,899 tokens | `selection-v2-retrieval-top5.json` |
+| 真实 Topic top5 端到端（2026-12-01 当前代码） | retrieval recall 0.2927、decision 0.73、expected-fact 0.67、precision 1.00、1,563 tokens、avg candidates 352.15；语料漂移，不与 11-30 直接比较 | `selection-v2-retrieval-top5-20261201.json` |
 | top14 上界 | recall 0.9024、decision 0.96、expected 0.88、precision 1.00、4,453 tokens | 同上 |
 | 真实检索 miss 归因 | 24/24 是期望 Topic 未进前 5；0 条等价事实；21/24 同 nativeId 不同内容 | `retrieval-miss-diagnosis-top5.json`、`retrieval-equivalence-top5.json` |
-| A–F/G/H 臂 | E reflex：17/100 任务、18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59 | `arms-retrieval-top5.json` |
+| A–F/G/H 臂（2026-11-30） | E reflex：17/100 任务、18 事实、task 精确率 1.00、false 0、1,539 token；B/C/D false 54/54/59 | `arms-retrieval-top5.json` |
+| A–F/G/H 臂（2026-12-01 当前代码） | E reflex：14/100 任务、14 事实、task 精确率 1.00、false 0、1,251 token；B/C/D false 53/53/59、16,104/46,206/3,328,805 token；G seedCap=4 与 E 相同（groupGeneration 已取代 seedCap 路径）；H 与 E 相同（本数据集租金不绑定预算） | `arms-retrieval-top5-20261201.json` |
 | 真实工作负载回放 | 24 会话：29 need / 1 注入 / 52 tokens；重复 rule+question 35→8 | `workload-replay-v9.json` |
 | Fact API 双路召回 | Topic-only 3 次弃权；Topic+Fact API Shadow 注入 `F54971e3e0d`（234 tokens） | `G11-*.jsonl` |
 | Fact API Generation 失效 | 1940→1941 generation 变化时旧候选全部清空、新候选保留；同 generation 幂等 | `FACT-API-GENERATION-20261129.json`；D-079 |
@@ -164,8 +166,8 @@
 
 ### 7.5 测试与证据
 
-- 标准：435 tests / 417 pass / 18 skipped；live：435/435。
-- 证据：`docs/evidence/tests-full-20261201ag.txt`（31,483 B）、`tests-full-20261201ah.txt`（31,406 B）。
+- 标准：441 tests / 423 pass / 18 skipped；live：441/441。
+- 证据：`docs/evidence/tests-full-20261201ai.txt`（32,860 B）、`tests-full-20261201aj.txt`（32,776 B）。
 - KSC 真机 Shadow：`docs/evidence/KSC-VALIDITY-20261130.json`；Fact API KSC：`docs/evidence/FACT-API-KSC-20261130.json`。
 
 
@@ -179,3 +181,24 @@
 - 标签审计（2026-12-01）：原始 T2/T3 不成立，扩展 T4 ambiguous、T5 成功、T6 grounding miss；合计 A 0/6，B 明确成功 2/6（T1、T5），ambiguous 3/6，failure 1/6。证据 `docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json`；D-118。
 - 修复后复跑（2026-12-01，D-119）：T2 注入当前值 F059 并输出 300；T3 知识 need 弃权、不再注入 DSH 事实（问题仍无效）。B 明确成功改为 3/6（T1、T2、T5），ambiguous 2/6（T3、T4），failure 1/6（T6）。证据 `docs/evidence/TASK-SUCCESS-FIX-20261201.json`。
 - 限制：n=6、单模型、非盲测、非人审、部分任务依赖 stub/工具错误；不能作为统计收益或生产放行依据。
+
+### 7.7 当前代码的联合检索复核（2026-12-01）
+
+同一批 v2 100 任务、真实 OpenViking 0.5.3 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`），候选池不回填 expected fact；A–H 臂在同一候选池上运行。
+
+| 臂 | decision | expected-fact | fact precision | fact recall | 注入率 | false inject | facts | fact tokens |
+|---|---|---|---|---|---|---|---|---|
+| A_none | 0.59 | 0.59 | – | 0 | 0 | 0 | 0 | 0 |
+| B_native_top1 | 0.44 | 0.14 | 0.0879 | 0.1951 | 0.91 | 53 | 91 | 16,104 |
+| C_native_top3 | 0.44 | 0.17 | 0.0410 | 0.2683 | 0.91 | 53 | 268 | 46,206 |
+| D_indiscriminate | 0.41 | 0.12 | 0.0003 | 0.2927 | 1.00 | 59 | 35,215 | 3,328,805 |
+| E_reflex | 0.73 | 0.67 | 0.5714 | 0.1951 | 0.14 | 0 | 14 | 1,251 |
+| F_reflex_no_gap | 0.44 | 0.14 | 0.0879 | 0.1951 | 0.91 | 53 | 91 | 15,816 |
+| G_seed4 | 0.73 | 0.67 | 0.5714 | 0.1951 | 0.14 | 0 | 14 | 1,251 |
+| H_no_rent | 0.73 | 0.66 | 0.5000 | 0.1707 | 0.14 | 0 | 14 | 1,295 |
+
+- 检索层：avgTopics 4.97、avgCandidates 352.15、errors 0、retrievalRecall 0.2927。
+- E 的 task 级注入精确率 1.00、false 0；B/C/D 注入 91/91/100 个任务、false 53/53/59、token 16,104/46,206/3,328,805。去掉 gap 门的 F 退化到 B 级，说明知识缺口门仍是主要载荷路径。
+- G 不再是与 E 可分离的 seedCap 消融：`select.groupGeneration.enabled=true` 后 group 路径取代 legacy seedCap；旧 11-30 的 G 结果（29 facts / 2,225 token）只作历史。H 与 E 相同是因为该数据集每任务一个 need、预算不紧，租金未绑定。
+- 限制：100 条标签为 v2 机器/assistant 标签，不是人审或 Task Success；语料和检索顺序漂移，跨日期数字不可直接比较；fact token 是 statement 估算，不含注入块框架。
+- 证据：`eval/results/selection-v2-retrieval-top5-20261201.json`、`eval/results/arms-retrieval-top5-20261201.json`。

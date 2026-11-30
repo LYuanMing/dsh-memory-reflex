@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "806fb62c5f6f780f249b4e42f29a3a3f0ee2ce7e06f220f3acec957d011ae55f",
-      "bytes": 104360
+      "sha256": "de26c37bf98de73d8cf06f2590012695d487854041a49453daf0ac216bda3772",
+      "bytes": 105842
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "f60c381521bc53475edb8a01e6185e03925f0e26bb4a964a020ba3f7358b09ec",
-      "bytes": 19877
+      "sha256": "3f220696f16fd185af268eac36021976fa1ba326a0afcec2c47157bb212be6e8",
+      "bytes": 22476
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "7396c6d491e832cb327f59e5b8e4fc5b41c4c2fda7b8a8f825a9614bccf47f5a",
-      "bytes": 129265
+      "sha256": "ec347bffad3c319678041c8c718495ce1051e6d1bf80eb79be0c2d811db28555",
+      "bytes": 130628
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -744,6 +744,24 @@
             "withEquivalent": 0,
             "withNativeCollision": 21,
             "conclusion": "no returned topic contained an equivalent statement; all 24 misses are true retrieval misses. 21/24 returned a different fact with the same native F number, proving nativeId is not globally unique."
+          },
+          "latest20261201": {
+            "status": "measured",
+            "date": "2026-12-01",
+            "tasks": 100,
+            "positives": 41,
+            "selectedDefault": 5,
+            "avgTopics": 4.97,
+            "avgCandidates": 352.15,
+            "retrievalRecall": 0.2927,
+            "decisionAccuracy": 0.73,
+            "expectedFactAccuracy": 0.67,
+            "injectionPrecision": 1,
+            "abstainAccuracy": 1,
+            "injectedTokens": 1563,
+            "result": "eval/results/selection-v2-retrieval-top5-20261201.json",
+            "resultSha256": "DA7C9AE907D73AFF0D64160E8E04A30AC3A64E0C7BBA63015CE25F110C936735",
+            "note": "corpus and ranking drift; not comparable to the 2026-11-30 0.4146 run"
           }
         },
         "realRetrievalArms": {
@@ -859,7 +877,101 @@
               "injectedTokens": 1539
             }
           },
-          "note": "same real top5 candidate pool per task, expected facts not seeded; E has task injection precision 1.00 and 0 false injections with 18 facts/1539 tokens, while B/C/D inject 92/92/100 tasks with 54/54/59 false injections; F (no gap gate) regresses to B level; G seed4 raises expected-fact to 0.75 but costs 29 facts/2225 tokens; H equals E because this snapshot has one need per task and no budget pressure"
+          "note": "same real top5 candidate pool per task, expected facts not seeded; E has task injection precision 1.00 and 0 false injections with 18 facts/1539 tokens, while B/C/D inject 92/92/100 tasks with 54/54/59 false injections; F (no gap gate) regresses to B level; G seed4 raises expected-fact to 0.75 but costs 29 facts/2225 tokens; H equals E because this snapshot has one need per task and no budget pressure",
+          "latest20261201": {
+            "status": "measured",
+            "date": "2026-12-01",
+            "tasks": 100,
+            "positives": 41,
+            "negatives": 59,
+            "avgTopics": 4.97,
+            "avgCandidates": 352.15,
+            "retrievalRecall": 0.2927,
+            "result": "eval/results/arms-retrieval-top5-20261201.json",
+            "resultSha256": "699D758DB7C567128BEAC0C7B4E123C3550C4BE70AA4B6DB76CF654C9BD914C4",
+            "arms": {
+              "A_none": {
+                "decisionAccuracy": 0.59,
+                "expectedFactAccuracy": 0.59,
+                "falseInjections": 0,
+                "injectedFacts": 0,
+                "injectedTokens": 0
+              },
+              "B_native_top1": {
+                "decisionAccuracy": 0.44,
+                "expectedFactAccuracy": 0.14,
+                "factPrecision": 0.0879,
+                "factRecall": 0.1951,
+                "injectionPrecision": 0.4176,
+                "falseInjections": 53,
+                "injectedFacts": 91,
+                "injectedTokens": 16104
+              },
+              "C_native_top3": {
+                "decisionAccuracy": 0.44,
+                "expectedFactAccuracy": 0.17,
+                "factPrecision": 0.041,
+                "factRecall": 0.2683,
+                "injectionPrecision": 0.4176,
+                "falseInjections": 53,
+                "injectedFacts": 268,
+                "injectedTokens": 46206
+              },
+              "D_indiscriminate": {
+                "decisionAccuracy": 0.41,
+                "expectedFactAccuracy": 0.12,
+                "factPrecision": 0.0003,
+                "factRecall": 0.2927,
+                "injectionPrecision": 0.41,
+                "falseInjections": 59,
+                "injectedFacts": 35215,
+                "injectedTokens": 3328805
+              },
+              "E_reflex": {
+                "decisionAccuracy": 0.73,
+                "expectedFactAccuracy": 0.67,
+                "factPrecision": 0.5714,
+                "factRecall": 0.1951,
+                "injectionPrecision": 1,
+                "falseInjections": 0,
+                "injectedFacts": 14,
+                "injectedTokens": 1251
+              },
+              "F_reflex_no_gap": {
+                "decisionAccuracy": 0.44,
+                "expectedFactAccuracy": 0.14,
+                "factPrecision": 0.0879,
+                "factRecall": 0.1951,
+                "injectionPrecision": 0.4176,
+                "falseInjections": 53,
+                "injectedFacts": 91,
+                "injectedTokens": 15816
+              },
+              "G_seed4": {
+                "decisionAccuracy": 0.73,
+                "expectedFactAccuracy": 0.67,
+                "factPrecision": 0.5714,
+                "factRecall": 0.1951,
+                "injectionPrecision": 1,
+                "falseInjections": 0,
+                "injectedFacts": 14,
+                "injectedTokens": 1251,
+                "note": "same as E because groupGeneration supersedes legacy seedCap"
+              },
+              "H_no_rent": {
+                "decisionAccuracy": 0.73,
+                "expectedFactAccuracy": 0.66,
+                "factPrecision": 0.5,
+                "factRecall": 0.1707,
+                "injectionPrecision": 1,
+                "falseInjections": 0,
+                "injectedFacts": 14,
+                "injectedTokens": 1295,
+                "note": "same as E because rent is not binding on this dataset"
+              }
+            },
+            "note": "v2 machine/assistant labels, not human review or Task Success"
+          }
         },
         "realWorkloadReplay": {
           "result": "eval/results/workload-replay.json",
@@ -1122,6 +1234,15 @@
           "variantsSha256": "0b181faf1bfb7c9d9dd110da274bd46e567997c7191abad83bcd08814a73f900",
           "conclusion": "KSC v2 is an assertion identity/validity source, not a candidate recall path; recall remains Topic + FactIndex.",
           "note": "machine/assistant labels; 4/41 positives have no resolvable assertion in the isolated snapshot; not Task Success"
+        },
+        "jointRetrieval20261201": {
+          "status": "measured",
+          "date": "2026-12-01",
+          "report": "docs/JOINT_EVALUATION_REPORT.md §7.7",
+          "evaluationReport": "docs/evaluation-report.md §2.33",
+          "endToEnd": "eval/results/selection-v2-retrieval-top5-20261201.json",
+          "arms": "eval/results/arms-retrieval-top5-20261201.json",
+          "note": "same live candidate pool for all arms; corpus drift prevents cross-date comparison"
         }
       },
       "providerUsage": {

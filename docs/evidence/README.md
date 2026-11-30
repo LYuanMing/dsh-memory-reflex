@@ -928,3 +928,11 @@
 - 会话：T1 `session-71ec4d35-…`、T2 `session-d6314556-…`、T3 `session-78fb048c-…`、T4 `session-0ca3a0ca-…`、T5 `session-6b6cc0b9-…`、T6 `session-bcebc039-…`。
 - 汇总：A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3、T4）、failure 1/6（T6）。每任务只复跑 1 次，是机制验证不是统计结论。
 - 证据：`TASK-SUCCESS-FIX-20261201.json`（5,638 B，SHA256 `E113073D183B7C4226336EBCF99CD03956C0510698BC78A8B97DACEA494ECCF6`）；报告 §9.1；evaluation-report §2.32.2；D-119。
+
+## 84. 当前代码的联合检索复核（2026-12-01）
+
+- 同一批 v2 100 任务、真实 OpenViking 0.5.3 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`）；候选池只来自返回 topic 正文，不回填 expected fact；A–H 臂共用同一候选池。
+- Topic top5：avgTopics 4.97、avgCandidates 352.15、errors 0、retrievalRecall 0.2927、decision 0.73、expected-fact 0.67、precision 1.00、abstain 1.00、1,563 tokens。
+- 臂结果：E_reflex 注入 14/100 任务、14 事实、task 级注入精确率 1.00、false 0、1,251 token；B/C/D false 53/53/59、token 16,104/46,206/3,328,805；F 去 gap 门后退化到 B 级。G_seed4 与 E 相同（groupGeneration 取代 legacy seedCap），H 与 E 相同（租金未绑定）。
+- 限制：v2 标签为机器/assistant 生成，不是人审或 Task Success；生产语料与检索顺序漂移，跨日期不可直接比较；fact token 是 statement 估算，不含注入块框架。
+- 证据：`eval/results/selection-v2-retrieval-top5-20261201.json`（136,860 B，SHA256 `DA7C9AE907D73AFF0D64160E8E04A30AC3A64E0C7BBA63015CE25F110C936735`）、`eval/results/arms-retrieval-top5-20261201.json`（1,106,315 B，SHA256 `699D758DB7C567128BEAC0C7B4E123C3550C4BE70AA4B6DB76CF654C9BD914C4`）；JOINT_EVALUATION_REPORT §7.7；evaluation-report §2.33。

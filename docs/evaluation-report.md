@@ -918,3 +918,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 审计后：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。原始证据 JSON 不改写；审计为 assistant_curated，不是人审。
 - 结论：T2 暴露“找到相关事实但选到旧版本”，T3 暴露“问题 owner 错误”；两者都是选择层/标签层缺陷，不能用提高注入率或调阈值掩盖。证据 `docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json`（3,247 B，SHA256 BC9C6E48100195071CFA783D8DA73A504E1D4E63D54973011E271CCADD4D030E）；D-118。
 - 修复后复跑（D-119）：焦点优先属性名、格式指令不再生成约束 need、数值改值推断 parameter、FactIndex 加载重算 answersGap、实体门接受 structure.focus、dsh-*.md 无显式 owner 时归 DSH。T2 注入 F059 `F66425e094a`（35 tokens）并输出 300；T3 知识 need 弃权 `gap_not_covered`，不再注入 DSH 事实，但问题本身无效仍是 ambiguous。修复后 A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3、T4）、failure 1/6（T6）。证据 `docs/evidence/TASK-SUCCESS-FIX-20261201.json`（5,638 B，SHA256 e113073d183b7c4226336ebcf99cd03956c0510698bc78a8b97dacea494eccf6）；T1 `session-71ec4d35-…`、T2 `session-d6314556-…`、T3 `session-78fb048c-…`、T4 `session-0ca3a0ca-…`、T5 `session-6b6cc0b9-…`、T6 `session-bcebc039-…`；仍为单次复跑、非盲测、非人审。
+
+## 2.33 当前代码的联合检索复核（2026-12-01）
+
+- 同一批 v2 100 任务、真实 OpenViking 0.5.3 `find`（top5、`read_content:true`、scope `viking://user/admin/memories/topics/openviking/`）；候选池只来自返回 topic 正文，不回填 expected fact；A–H 臂共用同一候选池。
+- Topic top5 端到端：avgTopics 4.97、avgCandidates 352.15、errors 0、retrievalRecall 0.2927、decision 0.73、expected-fact 0.67、injection precision 1.00、abstain 1.00、injectedTokens 1,563。
+- 臂结果：E_reflex 注入 14/100 任务、14 事实、task 级注入精确率 1.00、false 0、1,251 token；B/C/D 注入 91/91/100 个任务、false 53/53/59、token 16,104/46,206/3,328,805；F 去掉 gap 门后退化到 B 级（false 53、精确率 0.4176），说明知识缺口门仍是主要载荷路径。
+- G_seed4 与 E 相同：`select.groupGeneration.enabled=true` 后 group 路径取代 legacy `seedCap`，旧 11-30 的 G 结果（29 facts / 2,225 token）只作历史。H_no_rent 与 E 相同，因为该数据集每任务一个 need、预算不紧，租金未绑定。
+- 限制：100 条为 v2 机器/assistant 标签，不是人审或 Task Success；OpenViking 生产语料与检索顺序会漂移，跨日期数字不可直接比较；fact token 是 statement 估算，不含注入块框架。
+- 证据：`eval/results/selection-v2-retrieval-top5-20261201.json`、`eval/results/arms-retrieval-top5-20261201.json`；JOINT_EVALUATION_REPORT §7.7。
