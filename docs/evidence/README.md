@@ -913,3 +913,10 @@
 - 修复 4 个缺陷：`cleanAttribute` 剥离尾部“默认/当前/目前”；`META` 不再把裸“提到”当元评论；`attributeTokens` 取最后一个“的”后的属性段；`FactIndex.load` 重算 `assertionType`。
 - 证据：`TASK-SUCCESS-OLLAMA-20261201-extension.json`（4,052 B，SHA256 `0402ec19b25bcb993382cf1d63b398406761ed00cf85fe03ca9d56fed01645fa`）、`…-extension-decisions.jsonl`（117,425 B，`75edf0c038b0ed88be7ebcb3c860fd06cfa60548b360143cf7b373696ab0ba26`）、`…-extension-ledger.jsonl`（2,936 B，`2f1bccd6fe729d633965a98b1ad6cb0aecba8aa5fb34eb52eaa841cfca6e2756`）；D-117。
 - 限制：新增 n=3 中 1 成功、1 ambiguous、1 失败，不能提高成功率口径；T6 是属性语义覆盖缺口，不能用调阈值掩盖。
+
+### 83.2 标签审计：原始 3/3 降为 2/6 明确成功（2026-12-01）
+
+- T2 的 expected 900 是旧值：F012（sourceOrder 15）是较早观察，F059（sourceOrder 67）写 `timeout 900 → 300，重试 1 → 2`，F046 也写 `timeout/重试：300 / 2`；B 注入旧事实并输出 900，按当前值判错。
+- T3 的 `commitTokenThreshold` 属于 DSH 官方插件配置（`dsh-plugin-config.md`），不是 OpenViking 属性；F027/F034 明确说 8000 与 20000 仍无法区分，问题 owner 写错，不能算干净成功。
+- 审计后：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。原始证据 JSON 不改写；审计为 assistant_curated，不是人审。
+- 证据：`TASK-SUCCESS-LABEL-AUDIT-20261201.json`（3,247 B，SHA256 `BC9C6E48100195071CFA783D8DA73A504E1D4E63D54973011E271CCADD4D030E`）；报告 `docs/TASK_SUCCESS_PILOT_REPORT.md` §9；evaluation-report §2.32.2；D-118。

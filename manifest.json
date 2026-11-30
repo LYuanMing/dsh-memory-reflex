@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e4ef3466445862a6a27d38257837d1c4dcd9958d3d39249a78a2fd4098285aa0",
-      "bytes": 207636
+      "sha256": "ec8792b15393fe8472f577615ec20c8096f46e0775f7b3eef6b37b2c41d4c8d4",
+      "bytes": 209210
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "171b8f6a880ebaec5ae94dd5d5ecf18e17afcc419bef2b40cba2b634db35b3e6",
-      "bytes": 102096
+      "sha256": "f481b3f60655a90d29d1a84fb9f35566bc87c818ff4e5751a2ab3fe4b995df5b",
+      "bytes": 103466
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "3ca135519743ae401ee521e3903ca89c3e7785833368943d7291cf1c021226a0",
-      "bytes": 19028
+      "sha256": "4b6030543bedccd99b501dcefeccbb8728c6a9cb4b71c2bcb3bcc0484dca0ca9",
+      "bytes": 19495
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "1fb74c5cecf53540d62cd1b5ef18c44d0f801f06e04020002eeddd7246b2e463",
-      "bytes": 126933
+      "sha256": "b6ed626e62474c6ec2bb4a6cd2cc546fee52f37cbc9fd32325afd19aaba62748",
+      "bytes": 127888
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -369,8 +369,8 @@
     },
     "taskSuccessPilot": {
       "path": "docs/TASK_SUCCESS_PILOT_REPORT.md",
-      "sha256": "06dcadf7f3dcc44b1b9ac378d23b3a8b435c49ffffced5c9db8e3f17709b2b40",
-      "bytes": 8462
+      "sha256": "3bb0462fadedd573568747a7d92d61200fe90f293ba01a4edf7a42143e6f6713",
+      "bytes": 11432
     },
     "taskSuccessEvidence": {
       "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json",
@@ -406,6 +406,11 @@
       "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension-ledger.jsonl",
       "sha256": "2f1bccd6fe729d633965a98b1ad6cb0aecba8aa5fb34eb52eaa841cfca6e2756",
       "bytes": 2936
+    },
+    "taskSuccessLabelAudit": {
+      "path": "docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json",
+      "sha256": "bc9c6e48100195071cfa783d8da73a504e1d4e63d54973011e271ccadd4d030e",
+      "bytes": 3247
     }
   },
   "acceptance": {
@@ -3718,7 +3723,7 @@
         "model": "qwen3.5:4b-32k",
         "tasks": 3,
         "armACorrect": 0,
-        "armBCorrect": 3,
+        "armBCorrect": 1,
         "injectionStep": 2,
         "factIndexFacts": 1537,
         "sessions": [
@@ -3726,7 +3731,9 @@
           "session-c554debc-2fd9-4609-a426-ff686f644b66",
           "session-85126416-9539-4cae-ac6e-ff468cf885ed"
         ],
-        "note": "Pilot only: n=3, one local model, non-blind, non-human-reviewed; not Task Success rate and not production approval."
+        "note": "Pilot only: raw labels A 0/3, B 3/3; after label audit T1 success, T2 stale value (current 300, injected old 900), T3 owner misattributed (DSH plugin config, 8000 vs 20000 unresolved). Corrected B clean success 1/3. Not Task Success rate and not production approval.",
+        "armBAmbiguous": 2,
+        "correctedBy": "taskSuccessLabelAudit"
       },
       "taskSuccessExtension": {
         "report": "docs/TASK_SUCCESS_PILOT_REPORT.md",
@@ -3744,7 +3751,41 @@
           "attributeTokens last possessive",
           "FactIndex.load assertionType"
         ],
-        "note": "Extension only: n=3, one local model, non-blind, non-human-reviewed; the T6 failure is kept as a semantic coverage gap, not converted into a success."
+        "note": "Extension only: n=3, one local model, non-blind, non-human-reviewed; the T6 failure is kept as a semantic coverage gap, not converted into a success.",
+        "labelAudit": "docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json",
+        "correctedSummary": {
+          "tasks": 6,
+          "armACorrect": 0,
+          "armBCleanSuccess": 2,
+          "ambiguous": 3,
+          "failure": 1
+        }
+      },
+      "taskSuccessLabelAudit": {
+        "path": "docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json",
+        "sha256": "bc9c6e48100195071cfa783d8da73a504e1d4e63d54973011e271ccadd4d030e",
+        "bytes": 3247,
+        "kind": "assistant_curated_label_audit",
+        "correctedSummary": {
+          "tasks": 6,
+          "armACorrect": 0,
+          "armBCleanSuccess": 2,
+          "ambiguous": 3,
+          "failure": 1,
+          "cleanSuccessIds": [
+            "T1",
+            "T5"
+          ],
+          "ambiguousIds": [
+            "T2",
+            "T3",
+            "T4"
+          ],
+          "failureIds": [
+            "T6"
+          ]
+        },
+        "note": "Raw evidence unchanged; supersedes the summary labels of taskSuccessPilot and taskSuccessExtension. Not human review."
       }
     },
     "capabilities": [
@@ -3889,6 +3930,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T04:19:27.951+08:00",
+  "updatedAt": "2026-12-01T04:34:55.266+08:00",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

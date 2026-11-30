@@ -2,6 +2,8 @@
 
 ## 1. 范围
 
+> **2026-12-01 标签审计更正**：原始 T2（timeout=900）与 T3（OpenViking commitTokenThreshold=8000）的标签不成立。T2 的 900 是旧值，后续事实明确写 `timeout 900 → 300`；T3 的 `commitTokenThreshold` 属于 DSH 官方插件配置，不是 OpenViking 属性，且同一 topic 记录 8000 与 20000 仍无法区分。审计后明确成功为 T1、T5，合计 2/6；详见 §9。原始证据文件保留不改，本报告以审计后标签为准。
+
 本报告只回答一个窄问题：**当 Agent 在真实执行中先调用工具、再回答一个项目知识问题时，Reflex 的 FactIndex 混合召回能否把正确事实按时送达并改变最终答案？**
 
 - 模型：本地 Ollama `qwen3.5:4b-32k`（`num_ctx=32768`），真实生成，不是 mock LLM。
@@ -15,10 +17,10 @@
 | 任务 | 问题 | 期望 | A（无记忆） | B（Reflex + FactIndex） | B 注入 |
 |---|---|---|---|---|---|
 | T1 | OpenViking Phase 4.2 查询用的 max_tokens 是多少？ | 6000 | 32768（错） | **6000（对）** | F007 `Ff9484cc511`，step 2，180 tokens |
-| T2 | 配置回读 timeout 的值是多少？ | 900 | 5000（错） | **900（对）** | F012 `Fa25c513d9e`，step 2，183 tokens |
-| T3 | OpenViking 的 commitTokenThreshold 是多少？ | 8000 | 1500（错） | **8000（对）** | F008 `F8bdf5badf8`，step 2，175 tokens |
+| T2 | 配置回读 timeout 的值是多少？ | 900（旧值；当前 300） | 5000（错） | 900（旧值，非当前） | F012 `Fa25c513d9e`，step 2，183 tokens；**审计后 ambiguous/stale** |
+| T3 | OpenViking 的 commitTokenThreshold 是多少？ | 8000（DSH 插件配置；8000/20000 未区分） | 1500（错） | 8000 | F008 `F8bdf5badf8`，step 2，175 tokens；**审计后 ambiguous/entity misattributed** |
 
-合计：A 0/3，B 3/3。B 的三次注入都发生在 **step 1 弃权（no_candidates）→ 工具成功（isError=false）→ step 2 注入**；即知识是在执行期、由工具结果创造的第二模型步骤中到达的，不是首轮用户消息前预置。
+原始标签合计 A 0/3、B 3/3；标签审计后为 A 0/3、B 明确成功 1/3（T1），T2/T3 降为 ambiguous。三次注入都发生在 **step 1 弃权（no_candidates）→ 工具成功（isError=false）→ step 2 注入**；即知识是在执行期、由工具结果创造的第二模型步骤中到达的，不是首轮用户消息前预置。
 
 三个 B 会话：
 
@@ -56,7 +58,9 @@ T1/T2 的轨迹相同；B 的 `fact_index_query` 分别在 148–231 ms 内返�
 
 不能证明：
 
-- 不能把 3/3 当作 Task Success 率：n=3、单模型、单 prompt 模板、任务非盲测。
+- 不能把原始 3/3 或审计后的 1/3 当作 Task Success 率：n=3、单模型、单 prompt 模板、任务非盲测。
+- T2 的 B 输出 900 是旧值，当前事实为 300；这暴露了“找到相关事实但选到旧版本”的风险，不能算成功。
+- T3 的问题把 DSH 插件配置属性误写成 OpenViking 属性，且 8000/20000 未区分；不能算干净成功。
 - 不能证明真实用户任务的收益、Steps 减少、Wrong-path 减少或成本收益。
 - 不能证明生产 Fact API/Registry、生产 Active/Tier2、官方 0.5.42 Auto Recall 的行为。
 - 注入事实的 lifecycle 仍为 `unknown`，因此按 conditional 注入；这不等于生产级事实有效性已验证。
@@ -84,7 +88,7 @@ T1/T2 的轨迹相同；B 的 `fact_index_query` 分别在 148–231 ms 内返�
 
 ## 7. 结论
 
-这是 Reflex 的第一个**真实模型端到端 Task Success pilot**：执行期工具步骤后按时注入、最终答案由错转对。它把 E7 从 pending 推进到 “pilot / mechanism-level”，但不改变生产 Active 的 blocked 状态；下一步应把它扩展为 50 任务、独立盲测、多模型与人工判分，并单独报告 Task Success、Steps、Wrong-path、tokens 与 OTR。
+这是 Reflex 的第一个**真实模型端到端 Task Success pilot**：T1 明确成功（A 32768 / B 6000），证明执行期工具步骤后按时注入可以改变最终答案；T2/T3 经标签审计不成立，扩展 T5 成功、T4 ambiguous、T6 grounding miss。审计后明确成功 2/6（T1、T5），不是 6/6，也不是原始 3/3。它把 E7 从 pending 推进到 “pilot / mechanism-level”，但不改变生产 Active 的 blocked 状态；下一步应把它扩展为 50 任务、独立盲测、多模型与人工判分，并单独报告 Task Success、Steps、Wrong-path、tokens 与 OTR。
 
 ## 8. 扩展运行（2026-12-01，3 个新任务）
 
@@ -106,3 +110,19 @@ T1/T2 的轨迹相同；B 的 `fact_index_query` 分别在 148–231 ms 内返�
 证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json`、`…-extension-decisions.jsonl`、`…-extension-ledger.jsonl`。会话：T4 `session-76c01f41-…`（topic-only，300）、`session-8e18b02a-…`（修复前，30）、`session-99c0176d-…`（修复后注入，30）；T5 `session-b83abbca-…`（注入，0.0）；T6 `session-ab4d32c0-…`（弃权，80）。
 
 限制：新增 n=3，其中 1 个 ambiguous、1 个 failure，不能据此提高成功率；仍为单模型、单模板、非盲测、非人审。T6 说明事实级召回之后仍需要属性语义覆盖；不能用增加正则或调阈值掩盖。
+## 9. 标签审计（2026-12-01）
+
+对原始 T1–T3 的 expected 值逐条与快照中的后续事实、属性归属和 sourceOrder 对照，结果如下：
+
+| 任务 | 原始标签 | 审计发现 | 审计后状态 |
+|---|---|---|---|
+| T1 | 6000 | F007（sourceOrder 6）明确写 Phase 4.2 探测 max_tokens=6000，未发现后续改写 | success |
+| T2 | 900 | F012（sourceOrder 15）是较早的“配置回读”观察；F059（sourceOrder 67）明确写 timeout 900 → 300，重试 1 → 2，F046 也写 timeout/重试：300 / 2。当前值是 300，900 是旧值 | ambiguous（stale label）；按当前值判 B 错 |
+| T3 | 8000 | F008 属于 dsh-plugin-config.md，是 DSH 官方插件配置，不是 OpenViking 属性；F027/F034 明确说 commitTokenThreshold 8000 与 20000 仍无法区分 | ambiguous（entity misattributed + value unresolved） |
+| T4 | 5.0 | F054 同一事实同时写默认 5.0 与后来 30.0 | ambiguous（原报告已注明） |
+| T5 | 0.0 | F052 明确 timeout_secs=0.0 | success |
+| T6 | 1933 | F044 只给 URL http://127.0.0.1:1933/health，问题属性“端口”无字面覆盖；另有事实说实际服务在 1934 | failure（grounding/属性语义缺口） |
+
+**审计后汇总**：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。原始证据 JSON 不改写，审计记录见 docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json。
+
+**结论**：T2 说明“找到相关事实”不等于“找到当前有效值”，选择层需要优先较新 sourceOrder/明确 lifecycle；T3 说明问题本身可能把属性归属写错，评测标签必须先校验 owner，不能把 DSH 插件配置当成 OpenViking 配置。两者都不能用来支持 Task Success 3/3。

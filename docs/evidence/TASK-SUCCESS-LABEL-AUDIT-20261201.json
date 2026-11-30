@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "kind": "task-success-label-audit-v1",
+  "auditedAt": "2026-12-01T04:30:00+08:00",
+  "auditedBy": "assistant_curated",
+  "warning": "This is an assistant label audit, not human review. Raw evidence files are unchanged.",
+  "sources": [
+    {
+      "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json",
+      "sha256": "7867a59d3561de9cec09d4b3d07cd63964e20e3619ba188c0a281f19de8e92a0"
+    },
+    {
+      "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json",
+      "sha256": "0402ec19b25bcb993382cf1d63b398406761ed00cf85fe03ca9d56fed01645fa"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "T1",
+      "originalExpected": 6000,
+      "auditedStatus": "success",
+      "evidence": "Ff9484cc511 (native F007) sourceOrder 6; no later update found",
+      "note": "Phase 4.2 max_tokens=6000 stands."
+    },
+    {
+      "id": "T2",
+      "originalExpected": 900,
+      "auditedStatus": "ambiguous_stale_label",
+      "currentExpected": 300,
+      "evidence": [
+        "Fa25c513d9e sourceOrder 15 (old config readback)",
+        "F66425e094a sourceOrder 67: timeout 900 -> 300, retry 1 -> 2",
+        "Fcf1685def1: timeout/retry 300/2"
+      ],
+      "note": "B injected the old fact and answered 900; under the current-value criterion this is incorrect. The original label 900 is not a clean success."
+    },
+    {
+      "id": "T3",
+      "originalExpected": 8000,
+      "auditedStatus": "ambiguous_entity_and_value",
+      "evidence": [
+        "F8bdf5badf8 sourceUri topics/openviking/dsh-plugin-config.md",
+        "F33e407bf0b: commitTokenThreshold 8000 vs 20000 cannot be distinguished"
+      ],
+      "note": "commitTokenThreshold belongs to the DSH official plugin, not OpenViking; the question owner is wrong and the runtime value is unresolved."
+    },
+    {
+      "id": "T4",
+      "originalExpected": 5,
+      "auditedStatus": "ambiguous",
+      "evidence": "F5591b569e0 contains both default 5.0 and later 30.0",
+      "note": "Already recorded as ambiguous in the extension evidence."
+    },
+    {
+      "id": "T5",
+      "originalExpected": 0,
+      "auditedStatus": "success",
+      "evidence": "F229d0ca2b0 states pathlock_acquire_* timeout_secs=0.0",
+      "note": "Clean success."
+    },
+    {
+      "id": "T6",
+      "originalExpected": 1933,
+      "auditedStatus": "failure_grounding_miss",
+      "evidence": "F7136303761 gives URL http://127.0.0.1:1933/health; Fb4ca65db92 says the live service is on 1934",
+      "note": "Question attribute port is not literally covered; also the expected value is contested by another fact."
+    }
+  ],
+  "correctedSummary": {
+    "tasks": 6,
+    "armACorrect": 0,
+    "armBCleanSuccess": 2,
+    "armBAmbiguous": 3,
+    "armBFailure": 1,
+    "cleanSuccessIds": [
+      "T1",
+      "T5"
+    ],
+    "ambiguousIds": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "failureIds": [
+      "T6"
+    ]
+  },
+  "limitations": [
+    "Assistant label audit, not human review.",
+    "Raw evidence files remain unchanged; this audit supersedes their summary labels only.",
+    "n=6, single local 4B model, non-blind, single prompt template.",
+    "T2 exposes stale-value selection; T3 exposes question owner misattribution; neither is fixed by this audit."
+  ]
+}

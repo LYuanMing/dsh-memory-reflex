@@ -1810,3 +1810,13 @@
 **证据**：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json`（4,052 B，SHA256 `0402ec19b25bcb993382cf1d63b398406761ed00cf85fe03ca9d56fed01645fa`）、`…-extension-decisions.jsonl`（117,425 B，`75edf0c038b0ed88be7ebcb3c860fd06cfa60548b360143cf7b373696ab0ba26`）、`…-extension-ledger.jsonl`（2,936 B，`2f1bccd6fe729d633965a98b1ad6cb0aecba8aa5fb34eb52eaa841cfca6e2756`）；报告 `docs/TASK_SUCCESS_PILOT_REPORT.md` §8；evaluation-report §2.32.1；测试 `test/unit/{grounding,assertion,fact-index}.test.mjs`。
 
 **限制**：新增 n=3 中 1 成功、1 ambiguous、1 失败，不能提高成功率口径；仍为单模型、单模板、非盲测、非人审；FactIndex 是实验派生索引；T6 失败归因于属性语义覆盖，不是生产 Active 的放行依据。
+
+## D-118 Task Success 标签审计：原始 3/3 不成立，降为 2/6 明确成功
+
+**背景**：D-116 把 T1/T2/T3 都记为成功。复盘快照中的后续事实与属性归属后发现两处标签错误：T2 的 expected 900 是旧值，F059（sourceOrder 67）明确写 `timeout 900 → 300，重试 1 → 2`，F046 也写 `timeout/重试：300 / 2`；B 注入的是旧事实 F012，输出 900，按当前值判错。T3 的 `commitTokenThreshold` 属于 DSH 官方插件配置（`dsh-plugin-config.md`），不是 OpenViking 属性，且 F027/F034 明确说 8000 与 20000 仍无法区分；问题 owner 写错，不能算干净成功。
+
+**决定**：原始证据 JSON 不改写，新增 `docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json` 记录逐条审计；报告、evaluation-report、JOINT、README、manifest 以审计后口径为准。审计后：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。这是 assistant_curated 标签审计，不是人审。
+
+**证据**：`docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json`（3,247 B，SHA256 `BC9C6E48100195071CFA783D8DA73A504E1D4E63D54973011E271CCADD4D030E`）；`docs/TASK_SUCCESS_PILOT_REPORT.md` §9；evaluation-report §2.32.2；D-116/D-117。
+
+**限制**：T2 暴露“找到相关事实但选到旧版本”，T3 暴露“问题 owner 错误”；这两类缺陷不能用提高注入率或调阈值掩盖，后续应由 KSC lifecycle/sourceOrder 排序与问题语义校验解决。审计不改变 n=6、单模型、非盲测、非人审的限制。

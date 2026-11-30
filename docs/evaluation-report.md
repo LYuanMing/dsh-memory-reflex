@@ -898,11 +898,11 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 ## 2.32 真实模型 Task Success pilot：工具步骤后的按时注入（2026-12-01）
 
 - 目的：补 E7 的真实模型端到端证据。本地 Ollama `qwen3.5:4b-32k`（num_ctx 32768）+ 真实 OpenViking 0.5.3 只读快照 + 实验 FactIndex（1,537 facts，BGE-M3 dense + BM25 + RRF）；A 臂不加载 Reflex，B 臂加载 Reflex active + FactIndex，两臂提示词相同，都先调用成功的 `working_directory`（省略 cd），再回答一个单值配置问题。
-- 结果：A 0/3、B 3/3。T1 Phase 4.2 max_tokens：A 32768 / B 6000（F007 `Ff9484cc511`，180 tokens）；T2 配置回读 timeout：A 5000 / B 900（F012 `Fa25c513d9e`，183 tokens）；T3 commitTokenThreshold：A 1500 / B 8000（F008 `F8bdf5badf8`，175 tokens）。
+- 原始结果：A 0/3、B 3/3。T1 Phase 4.2 max_tokens：A 32768 / B 6000（F007 `Ff9484cc511`，180 tokens）；T2 配置回读 timeout：A 5000 / B 900（F012 `Fa25c513d9e`，183 tokens）；T3 commitTokenThreshold：A 1500 / B 8000（F008 `F8bdf5badf8`，175 tokens）。**标签审计后 T2/T3 不成立**，见 §2.32.2。
 - 机制：三个 B 会话都是 step 1 `no_candidates` → 工具成功（isError=false）→ step 2 注入；FactIndex 查询 148–231 ms 返回 64 条候选；注入块带来源 URI、native id、revision 与 conditional（lifecycle unknown）标注。
 - 关键对照：同一 commitTokenThreshold 问题在 Topic-only B 运行（`session-9cbfb6e3-0b79-4cc8-b2c1-93a8c2542e1b`）中 focus 已正确但 25 个 topic 候选全部 entity=0，最终输出 5；接 FactIndex 后 step2 注入 F008，输出 8000。这证明事实级召回补回了 Topic Top-5 的遗漏，而不仅是改了措辞。
-- 限制：n=3、单模型、单 prompt 模板、任务在早前失败案例上选定、非盲测、非人审；注入事实 lifecycle=unknown（conditional）；FactIndex 是实验派生索引，不是生产 Fact API/Registry；不证明真实用户 Task Success、Steps/Wrong-path 收益或生产 Active/Tier2。
-- 证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json`（8,010 B，SHA256 7867a59d...92a0）、`-decisions.jsonl`（11,668 B）、`-ledger.jsonl`（3,169 B）；快照 `eval/snapshot-live/`；D-116；详见 [TASK_SUCCESS_PILOT_REPORT](TASK_SUCCESS_PILOT_REPORT.md)。
+- 限制：n=3、单模型、单 prompt 模板、任务在早前失败案例上选定、非盲测、非人审；注入事实 lifecycle=unknown（conditional）；FactIndex 是实验派生索引，不是生产 Fact API/Registry；不证明真实用户 Task Success、Steps/Wrong-path 收益或生产 Active/Tier2。审计后 T2 是旧值、T3 是属性归属错误，不能算干净成功。
+- 证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json`（8,010 B，SHA256 7867a59d...92a0）、`-decisions.jsonl`（11,668 B）、`-ledger.jsonl`（3,169 B）、标签审计 `TASK-SUCCESS-LABEL-AUDIT-20261201.json`（3,247 B，SHA256 BC9C6E48...030E）；快照 `eval/snapshot-live/`；D-116/D-118；详见 [TASK_SUCCESS_PILOT_REPORT](TASK_SUCCESS_PILOT_REPORT.md) §9。
 
 ### 2.32.1 扩展 3 个任务与 4 个真实修复（同日）
 
@@ -910,3 +910,10 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 扩展运行暴露并修复 4 个缺陷：`cleanAttribute` 未剥离尾部“默认/当前/目前”；`META` 把裸“提到”当元评论，使“把 timeout 提到 30.0”被判 comment；`attributeTokens` 未取最后一个“的”后的属性段；`FactIndex.load` 未重算 `assertionType`，旧索引元数据继续阻止已修复事实。
 - 结论：事实级召回之后仍存在“属性语义覆盖”缺口；T4 暴露同一事实混合默认值与变更值，应按原子事实/生命周期拆分，而不是调阈值。新增 n=3 中 1 成功、1 ambiguous、1 失败，不能提高成功率口径。
 - 证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json`（4,052 B，SHA256 0402ec19...45fa）、`-extension-decisions.jsonl`（117,425 B，75edf0c0...ba26）、`-extension-ledger.jsonl`（2,936 B，2f1bccd6...2756）；会话 T4 `session-76c01f41-…` / `session-8e18b02a-…` / `session-99c0176d-…`，T5 `session-b83abbca-…`，T6 `session-ab4d32c0-…`；D-117。
+
+### 2.32.2 标签审计：原始 3/3 降为 2/6 明确成功（2026-12-01）
+
+- T2 的 expected 900 是旧值：F012（sourceOrder 15）是较早的“配置回读”观察，F059（sourceOrder 67）明确写 `timeout 900 → 300，重试 1 → 2`，F046 也写 `timeout/重试：300 / 2`。B 注入旧事实并输出 900，按当前值判错；原标签不成立。
+- T3 的 `commitTokenThreshold` 属于 DSH 官方插件配置（`dsh-plugin-config.md`），不是 OpenViking 属性；F027/F034 明确说 8000 与 20000 仍无法区分。问题本身把 owner 写错，不能算干净成功。
+- 审计后：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。原始证据 JSON 不改写；审计为 assistant_curated，不是人审。
+- 结论：T2 暴露“找到相关事实但选到旧版本”，T3 暴露“问题 owner 错误”；两者都是选择层/标签层缺陷，不能用提高注入率或调阈值掩盖。证据 `docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json`（3,247 B，SHA256 BC9C6E48100195071CFA783D8DA73A504E1D4E63D54973011E271CCADD4D030E）；D-118。
