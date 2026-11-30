@@ -920,3 +920,11 @@
 - T3 的 `commitTokenThreshold` 属于 DSH 官方插件配置（`dsh-plugin-config.md`），不是 OpenViking 属性；F027/F034 明确说 8000 与 20000 仍无法区分，问题 owner 写错，不能算干净成功。
 - 审计后：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。原始证据 JSON 不改写；审计为 assistant_curated，不是人审。
 - 证据：`TASK-SUCCESS-LABEL-AUDIT-20261201.json`（3,247 B，SHA256 `BC9C6E48100195071CFA783D8DA73A504E1D4E63D54973011E271CCADD4D030E`）；报告 `docs/TASK_SUCCESS_PILOT_REPORT.md` §9；evaluation-report §2.32.2；D-118。
+
+### 83.3 修复后复跑：T2 当前值、T3 不再错误归属（2026-12-01）
+
+- 代码：`core/need/detector.mjs`（焦点优先属性名；排除“只回答/只调用/不要重复”格式指令）、`core/facts/parser.mjs`（数值改值推断 parameter）、`core/retrieval/fact-index.mjs`（加载重算 answersGap）、`core/select/necessity.mjs`（实体门接受 structure.focus）、`core/facts/semantics.mjs`（`dsh-*.md` 无显式 owner 归 DSH）。
+- T2 会话 `session-d6314556-d522-40f6-b17e-e962c35113ee`：注入 F059 `F66425e094a`（35 framed tokens），输出 300（当前值）；修复前注入旧 F012 并输出 900。
+- T3 会话 `session-78fb048c-4ed1-4883-8cb6-31908d38cd76`：知识 need 弃权 `gap_not_covered`，不再注入 DSH 事实 F008；模型输出 10。问题本身无效，仍是 ambiguous，不是正确答案。
+- 汇总：A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3、T4）、failure 1/6（T6）。每任务只复跑 1 次，是机制验证不是统计结论。
+- 证据：`TASK-SUCCESS-FIX-20261201.json`（3,982 B，SHA256 `2EB70AFEB6CF1230AEF90FA22464C1A231B758DF99B849ABA07610C716F46512`）；报告 §9.1；evaluation-report §2.32.2；D-119。

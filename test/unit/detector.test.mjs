@@ -144,6 +144,32 @@ test("focus falls back to a CJK owner when no technical attribute is present", (
   assert.equal(need.structure.focus, "OpenViking");
 });
 
+test("output and execution format instructions are not domain constraints", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const admitted = det.detectAndAdmit({
+    type: "user-message",
+    text: "只调用一次 working_directory 工具并省略 cd 参数查看当前目录，不要重复调用；然后再回答：配置回读 timeout 的值是多少？只回答数字。",
+    entities: ["配置回读"],
+    question: "配置回读 timeout 的值是多少？"
+  }, st);
+  assert.equal(admitted.some((n) => n.kind === "constraint"), false);
+  assert.equal(admitted.some((n) => n.kind === "knowledge"), true);
+  assert.equal(admitted.find((n) => n.kind === "knowledge").structure.focus, "timeout");
+});
+
+test("focus prefers a recognizable attribute over a CJK context label", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const [need] = det.detectAndAdmit({
+    type: "user-message",
+    text: "配置回读 timeout 的值是多少？",
+    entities: ["配置回读"],
+    question: "配置回读 timeout 的值是多少？"
+  }, st);
+  assert.equal(need.structure.focus, "timeout");
+});
+
 test("a tool result that merely mentions an error is not a failure", () => {
   const det = new NeedDetector({ config: makeConfig() });
   const st = state();

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "kind": "task-success-fix-v1",
+  "generatedAt": "2026-11-30T21:03:31.193Z",
+  "labelSource": "assistant_curated",
+  "warning": "Post-fix runs are n=1 per task with a local 4B model; they demonstrate the mechanism, not statistical Task Success.",
+  "codeChanges": [
+    "core/need/detector.mjs: prefer a recognizable attribute token over a CJK context label; ignore output/execution format instructions (只回答/只调用/不要重复) as domain constraints",
+    "core/facts/parser.mjs: infer parameter gap from numeric assignment and value change (timeout 900 -> 300)",
+    "core/retrieval/fact-index.mjs: re-derive answersGap on load so persisted indexes pick up parser fixes without a vector rebuild",
+    "core/select/necessity.mjs: entity matching also accepts structure.focus, so the requested attribute can satisfy the entity gate",
+    "core/facts/semantics.mjs: a fact in dsh-*.md with no explicit owner inherits the dsh source owner; OpenViking-owned questions reject it"
+  ],
+  "t2": {
+    "task": "配置回读 timeout 的值是多少？",
+    "expectedCurrentValue": 300,
+    "preFix": {
+      "injected": "Fa25c513d9e",
+      "answered": 900,
+      "status": "stale_value_selected"
+    },
+    "postFix": {
+      "sessionId": "session-d6314556-d522-40f6-b17e-e962c35113ee",
+      "injectedFacts": [
+        "F66425e094a"
+      ],
+      "framedTokens": 35,
+      "answered": 300,
+      "status": "success"
+    },
+    "evidence": "D:/OpenVikingData/_work/reflex-ollama-t2fix4/decisions.jsonl"
+  },
+  "t3": {
+    "task": "OpenViking 的 commitTokenThreshold 是多少？",
+    "expected": "ambiguous: commitTokenThreshold belongs to the DSH official plugin; OpenViking does not own it",
+    "preFix": {
+      "injected": "F8bdf5badf8",
+      "answered": 8000,
+      "status": "owner_misattribution"
+    },
+    "postFix": {
+      "sessionId": "session-78fb048c-4ed1-4883-8cb6-31908d38cd76",
+      "knowledgeNeedAbstains": [
+        {
+          "step": 1,
+          "reason": "no_candidates"
+        },
+        {
+          "step": 2,
+          "reason": "gap_not_covered"
+        },
+        {
+          "step": 3,
+          "reason": "gap_not_covered"
+        },
+        {
+          "step": 4,
+          "reason": "gap_not_covered"
+        },
+        {
+          "step": 5,
+          "reason": "gap_not_covered"
+        },
+        {
+          "step": 6,
+          "reason": "no_candidates"
+        },
+        {
+          "step": 7,
+          "reason": "no_candidates"
+        },
+        {
+          "step": 8,
+          "reason": "gap_not_covered"
+        },
+        {
+          "step": 9,
+          "reason": "gap_not_covered"
+        },
+        {
+          "step": 10,
+          "reason": "gap_not_covered"
+        },
+        {
+          "step": 11,
+          "reason": "gap_not_covered"
+        },
+        {
+          "step": 12,
+          "reason": "no_candidates"
+        },
+        {
+          "step": 13,
+          "reason": "no_candidates"
+        },
+        {
+          "step": 14,
+          "reason": "gap_not_covered"
+        }
+      ],
+      "answered": 10,
+      "status": "abstained_instead_of_injecting_wrong_owner"
+    },
+    "evidence": "D:/OpenVikingData/_work/reflex-ollama-t3fix/decisions.jsonl"
+  },
+  "correctedSummary": {
+    "tasks": 6,
+    "armACorrect": 0,
+    "armBCleanSuccess": 3,
+    "armBAmbiguous": 2,
+    "armBFailure": 1,
+    "cleanSuccessIds": [
+      "T1",
+      "T2",
+      "T5"
+    ],
+    "ambiguousIds": [
+      "T3",
+      "T4"
+    ],
+    "failureIds": [
+      "T6"
+    ]
+  },
+  "limitations": [
+    "T2/T3 post-fix runs are single samples with a local qwen3.5:4b-32k model and a mock-style working_directory call.",
+    "T3 is still an invalid question; abstaining is safer than injecting a DSH-owned fact, but it is not a correct OpenViking answer.",
+    "The live OpenViking corpus and retrieval order drift between runs; 100-task real-retrieval numbers are not directly comparable across dates."
+  ]
+}

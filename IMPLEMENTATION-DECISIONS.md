@@ -1820,3 +1820,27 @@
 **证据**：`docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json`（3,247 B，SHA256 `BC9C6E48100195071CFA783D8DA73A504E1D4E63D54973011E271CCADD4D030E`）；`docs/TASK_SUCCESS_PILOT_REPORT.md` §9；evaluation-report §2.32.2；D-116/D-117。
 
 **限制**：T2 暴露“找到相关事实但选到旧版本”，T3 暴露“问题 owner 错误”；这两类缺陷不能用提高注入率或调阈值掩盖，后续应由 KSC lifecycle/sourceOrder 排序与问题语义校验解决。审计不改变 n=6、单模型、非盲测、非人审的限制。
+
+## D-119 修复 T2 旧值与 T3 owner 误归属
+
+**背景**：D-118 把 T2 标为 stale、T3 标为 owner 错误后，定位到五处机制缺陷：
+
+1. 焦点取到了上下文标签“配置回读”，而不是属性 `timeout`；`extractEntities` 又把参数名 `timeout` 排除，导致 `need.entities` 只有“配置回读”。
+2. prompt 中的“只调用一次 / 不要重复调用 / 只回答数字”被 R2 约束正则当成领域约束，生成一个 blocking condition need，先一步选中旧事实。
+3. F059 的 `answersGap` 为空：语句 `timeout 900 → 300` 没有“参数/配置/值”字面词，gap 推断漏掉数值改值。
+4. 持久 FactIndex 加载时只重算 entities/assertionType，不重算 `answersGap`，旧索引继续使用空 gap。
+5. 实体门只看 `need.entities`，不接受 `structure.focus`；owner 投影只看句子，不利用 `dsh-*.md` 这类来源文件名。
+
+**决定**：
+
+- `core/need/detector.mjs`：新增可识别属性名集合与 `questionAttributeName`，焦点顺序为 phase → technical attribute → question attribute → entities；R2 约束正则对“只/仅/不要”后接回答、输出、调用、执行、重复等格式指令加负向前瞻。
+- `core/facts/parser.mjs`：parameter gap 增加数值赋值与显式改值模式。
+- `core/retrieval/fact-index.mjs`：load 时重算 `answersGap`。
+- `core/select/necessity.mjs`：`entityMatch` 同时接受 `primaryEntity(need)`（即 structure.focus）。
+- `core/facts/semantics.mjs`：句子无显式 owner 时，`dsh-*` / `openviking-*` / `ollama-*` 来源文件提供 owner 线索；`dsh-plugin-config.md` 的 F008 归 dsh，OpenViking 问题会触发 owner mismatch。
+
+**结果**：T2 会话 `session-d6314556-d522-40f6-b17e-e962c35113ee` 注入 F059 `F66425e094a`（35 framed tokens），输出 300；T3 会话 `session-78fb048c-4ed1-4883-8cb6-31908d38cd76` 知识 need 弃权 `gap_not_covered`，不再注入 DSH 事实 F008。修复后 A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3、T4）、failure 1/6（T6）。
+
+**证据**：`docs/evidence/TASK-SUCCESS-FIX-20261201.json`（3,982 B，SHA256 `2EB70AFEB6CF1230AEF90FA22464C1A231B758DF99B849ABA07610C716F46512`）；T2/T3 审计日志 `D:/OpenVikingData/_work/reflex-ollama-t2fix4/decisions.jsonl`、`.../t3fix/decisions.jsonl`；测试 441/441 live。
+
+**限制**：每任务只复跑 1 次；T3 弃权只是不再错误归属，问题本身无效，不能算正确答案；T4 同事实含 5.0/30.0、T6 端口属性语义仍未解决；来源 owner 只是启发式，不能替代 Memory Ops 的统一事实 owner。

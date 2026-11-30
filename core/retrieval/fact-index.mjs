@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { classifyAssertion } from "../facts/assertion.mjs";
-import { extractEntities } from "../facts/parser.mjs";
+import { extractEntities, inferGapKinds } from "../facts/parser.mjs";
 import { FactRegistry } from "../facts/registry.mjs";
 import { normalizeStatement, sha256 } from "../util/hash.mjs";
 import { normalizeSpace } from "../util/text.mjs";
@@ -269,7 +269,11 @@ export class FactIndex {
       // full embedding rebuild; the statement and revision stay untouched.
       const entities = extractEntities(fact.statement);
       const assertionType = classifyAssertion(fact.statement, { sourceKind: fact.sourceKind ?? null, tags: fact.tags ?? [] });
-      const next = { ...fact, entities: entities.length ? entities : fact.entities, assertionType };
+      // The persisted index may also predate a gap-inference fix. answersGap is
+      // always machine-inferred from the statement and tags, so re-derive it on
+      // load instead of rebuilding vectors for the whole corpus.
+      const answersGap = inferGapKinds(fact.statement, fact.tags ?? []);
+      const next = { ...fact, entities: entities.length ? entities : fact.entities, assertionType, answersGap, answersGapSource: "inferred" };
       const r = this.registry.upsert(next);
       if (r.ok) this.bm25.add(next.id, next.statement);
     }

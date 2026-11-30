@@ -2,7 +2,7 @@
 
 ## 1. 范围
 
-> **2026-12-01 标签审计更正**：原始 T2（timeout=900）与 T3（OpenViking commitTokenThreshold=8000）的标签不成立。T2 的 900 是旧值，后续事实明确写 `timeout 900 → 300`；T3 的 `commitTokenThreshold` 属于 DSH 官方插件配置，不是 OpenViking 属性，且同一 topic 记录 8000 与 20000 仍无法区分。审计后明确成功为 T1、T5，合计 2/6；详见 §9。原始证据文件保留不改，本报告以审计后标签为准。
+> **2026-12-01 标签审计与修复后复跑**：原始 T2（timeout=900）与 T3（OpenViking commitTokenThreshold=8000）的标签不成立。T2 的 900 是旧值，后续事实明确写 `timeout 900 → 300`；T3 的 `commitTokenThreshold` 属于 DSH 官方插件配置，不是 OpenViking 属性，且同一 topic 记录 8000 与 20000 仍无法区分。修复后复跑 T2 注入当前值 F059 并输出 300（success），T3 知识 need 弃权、不再注入 DSH 事实（仍 ambiguous）。修复后明确成功为 T1、T2、T5，合计 3/6；详见 §9 与 §9.1。原始证据文件保留不改，本报告以审计后标签和修复后复跑为准。
 
 本报告只回答一个窄问题：**当 Agent 在真实执行中先调用工具、再回答一个项目知识问题时，Reflex 的 FactIndex 混合召回能否把正确事实按时送达并改变最终答案？**
 
@@ -88,7 +88,7 @@ T1/T2 的轨迹相同；B 的 `fact_index_query` 分别在 148–231 ms 内返�
 
 ## 7. 结论
 
-这是 Reflex 的第一个**真实模型端到端 Task Success pilot**：T1 明确成功（A 32768 / B 6000），证明执行期工具步骤后按时注入可以改变最终答案；T2/T3 经标签审计不成立，扩展 T5 成功、T4 ambiguous、T6 grounding miss。审计后明确成功 2/6（T1、T5），不是 6/6，也不是原始 3/3。它把 E7 从 pending 推进到 “pilot / mechanism-level”，但不改变生产 Active 的 blocked 状态；下一步应把它扩展为 50 任务、独立盲测、多模型与人工判分，并单独报告 Task Success、Steps、Wrong-path、tokens 与 OTR。
+这是 Reflex 的第一个**真实模型端到端 Task Success pilot**：T1 明确成功（A 32768 / B 6000），证明执行期工具步骤后按时注入可以改变最终答案；T2/T3 经标签审计不成立，扩展 T5 成功、T4 ambiguous、T6 grounding miss。修复后 T2 改为注入当前值并输出 300，T3 不再注入 DSH 事实；修复后明确成功 3/6（T1、T2、T5），不是 6/6，也不是原始 3/3。它把 E7 从 pending 推进到 “pilot / mechanism-level”，但不改变生产 Active 的 blocked 状态；下一步应把它扩展为 50 任务、独立盲测、多模型与人工判分，并单独报告 Task Success、Steps、Wrong-path、tokens 与 OTR。
 
 ## 8. 扩展运行（2026-12-01，3 个新任务）
 
@@ -123,6 +123,27 @@ T1/T2 的轨迹相同；B 的 `fact_index_query` 分别在 148–231 ms 内返�
 | T5 | 0.0 | F052 明确 timeout_secs=0.0 | success |
 | T6 | 1933 | F044 只给 URL http://127.0.0.1:1933/health，问题属性“端口”无字面覆盖；另有事实说实际服务在 1934 | failure（grounding/属性语义缺口） |
 
-**审计后汇总**：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。原始证据 JSON 不改写，审计记录见 docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json。
+**审计后（修复前）汇总**：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。原始证据 JSON 不改写，审计记录见 docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json。
 
 **结论**：T2 说明“找到相关事实”不等于“找到当前有效值”，选择层需要优先较新 sourceOrder/明确 lifecycle；T3 说明问题本身可能把属性归属写错，评测标签必须先校验 owner，不能把 DSH 插件配置当成 OpenViking 配置。两者都不能用来支持 Task Success 3/3。
+
+## 9.1 修复后复跑（2026-12-01）
+
+针对 T2/T3 暴露的机制缺陷做了 5 处修复（D-119）：
+
+1. `core/need/detector.mjs`：焦点优先可识别的属性名，而不是“配置回读”这类上下文标签；同时把“只回答/只调用一次/不要重复调用”等输出或执行格式指令排除出领域约束，避免生成错误的 R2 constraint need。
+2. `core/facts/parser.mjs`：数值赋值与显式改值（`timeout 900 → 300`）也推断为 parameter，不再依赖“参数/配置/值”字面词。
+3. `core/retrieval/fact-index.mjs`：加载持久索引时重新计算 `answersGap`，让解析修复不必重建全部向量。
+4. `core/select/necessity.mjs`：实体匹配同时接受 `structure.focus`，请求属性本身可以满足实体门。
+5. `core/facts/semantics.mjs`：`dsh-*.md` 且句子未显式声明 owner 的事实在语义投影中归 DSH；OpenViking 问题的 owner 校验会拒绝它。
+
+复跑结果（同一本地 Ollama 模型、真实 OpenViking 只读快照、实验 FactIndex）：
+
+| 任务 | 修复前 | 修复后 | 判定 |
+|---|---|---|---|
+| T2 配置回读 timeout | 注入旧事实 F012，输出 900 | 注入 F059 `F66425e094a`（35 tokens），输出 300 | success（当前值） |
+| T3 OpenViking commitTokenThreshold | 注入 DSH 事实 F008，输出 8000 | 知识 need 弃权 `gap_not_covered`，不注入 DSH 事实；模型输出 10 | 不再错误归属；但问题本身无效，仍是 ambiguous，不是正确答案 |
+
+修复后明确成功：T1、T2、T5，合计 3/6；ambiguous 2/6（T3、T4）；failure 1/6（T6）。A 仍为 0/6。证据 `docs/evidence/TASK-SUCCESS-FIX-20261201.json`；T2 会话 `session-d6314556-d522-40f6-b17e-e962c35113ee`，T3 会话 `session-78fb048c-4ed1-4883-8cb6-31908d38cd76`。
+
+**限制**：修复后每任务只复跑 1 次，是机制验证不是统计结论；T3 的“弃权”比“注入 DSH 事实”安全，但不能当作 OpenViking 的正确答案；T4 的同一事实同时含默认 5.0 与后来 30.0、T6 的端口属性语义仍未解决。

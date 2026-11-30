@@ -1,10 +1,31 @@
 import { createNeed, mergeNeed, needKey } from "./model.mjs";
 import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
 
-const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|仅|必须用|不要)/;
+// "只回答数字" / "只调用一次" are output or execution format instructions, not
+// domain constraints. Keep the real constraint words (只能/只允许/必须/不能) while
+// ignoring the bare "只/仅" prefix when it introduces an instruction verb.
+const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|必须用|不要(?!重复|再|多次)|仅(?!回答|输出|返回|给出|回复|说|调用|执行)|只(?!回答|输出|返回|给出|回复|说|需|要|调用|执行))/;
 const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|哪个|哪些|多少|吗[?？]|[?？])/;
 const HISTORY = /(上次|之前|原来|当时|前面提到|先前|以前)/;
 const CORRECTION = /(不对|不是|错了|我指的是|纠正)/;
+
+// Parameter names are intentionally not entities (extractEntities drops them),
+// so a question like "配置回读 timeout 的值是多少" would otherwise focus on the
+// context label "配置回读". Prefer an explicit, recognizable attribute token.
+const QUESTION_ATTRIBUTE = new Set([
+  "timeout", "max_tokens", "max_concurrent", "max_input_tokens", "max_retries",
+  "batch", "file_chars", "top_k", "topk", "parallel_slots", "num_parallel",
+  "context_length", "commit_token_threshold", "recall_max_tokens",
+  "capture_max_length", "capture_tool_max_chars"
+]);
+
+function questionAttributeName(question) {
+  const m = String(question ?? "").match(/([A-Za-z][A-Za-z0-9_.-]{1,40})\s*(?=\s|$)/);
+  if (!m) return null;
+  const token = m[1];
+  if (QUESTION_ATTRIBUTE.has(token.toLowerCase()) || /[_0-9]/.test(token) || token.length >= 12) return token;
+  return null;
+}
 
 /** Infer the answer shape the user is asking for, not just "knowledge". */
 export function inferQuestionGap(text) {
@@ -115,7 +136,7 @@ export class NeedDetector {
       const technicalAttribute = afterDe && asciiEntities.includes(afterDe)
         ? afterDe
         : asciiEntities.find((entity) => /[_0-9.]/.test(entity) || String(entity).length >= 12) ?? null;
-      const focus = (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
+      const focus = (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
       const structure = {
         focus,
         requiredAttribute: gapType,

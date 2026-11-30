@@ -31,7 +31,9 @@ export function classifyTags(tagText) {
 
 const GAP_HINTS = [
   { gap: "version", re: /(版本|v\d+\.\d+|固件|SDK|0\.\d+\.\d+)/i },
-  { gap: "parameter", re: /(参数|配置|阈值|端口|串口|波特率|token|上限|值)/i },
+  // A numeric assignment or an explicit value change ("timeout 900 → 300")
+  // is parameter knowledge even when the sentence never says 参数/配置/值.
+  { gap: "parameter", re: /(参数|配置|阈值|端口|串口|波特率|token|上限|值|[A-Za-z_][A-Za-z0-9_.-]*\s*(?:=|:|：)\s*\d|\d+(?:\.\d+)?\s*(?:→|->)\s*\d+(?:\.\d+)?)/i },
   { gap: "procedure", re: /(步骤|先|然后|执行|命令|运行|烧录|安装|启动)/ },
   { gap: "condition", re: /(条件|前提|仅当|如果|只有|适用于)/ },
   { gap: "failure_cause", re: /(失败|错误|报错|异常|超时|不能|不可|原因)/ },

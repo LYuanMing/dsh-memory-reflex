@@ -136,6 +136,40 @@ test("packing honours rank when two groups have different knowledge gain", async
   assert.deepEqual(out.chosen.map((g) => g.need.id), ["n2", "n1"]);
 });
 
+test("a newer update outranks an older readback for the same attribute", () => {
+  const oldFact = makeFact({
+    id: "F-old-timeout",
+    statement: "配置回读（服务同一加载路径）：max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25 全部命中。",
+    answersGap: ["parameter"], entities: ["配置回读"], sourceOrder: 15
+  });
+  const newFact = makeFact({
+    id: "F-new-timeout",
+    statement: "timeout 900 → 300，重试 1 → 2。",
+    answersGap: ["parameter"], entities: ["timeout"], sourceOrder: 67
+  });
+  const timeoutNeed = makeNeed({
+    id: "need-timeout",
+    question: "配置回读 timeout 的值是多少？",
+    entities: ["配置回读"],
+    gap: { type: "parameter", description: "timeout" },
+    structure: { focus: "timeout", requiredAttribute: "parameter" }
+  });
+  const g = new FactGraph();
+  g.addFacts([oldFact, newFact]);
+  const out = generateGroupCandidates({
+    need: timeoutNeed,
+    covered: [
+      { fact: oldFact, confidence: 0.9, method: "grounded:parameter" },
+      { fact: newFact, confidence: 0.9, method: "grounded:parameter" }
+    ],
+    graph: g,
+    runtimeFacts: { platform: process.platform, scopeUri: cfg.scope.scopeUri },
+    config: cfg, claimed: new Set(), gapCoverage: 0.9
+  });
+  assert.ok(out.groups.length > 0);
+  assert.deepEqual(out.groups[0].facts.map((f) => f.id), ["F-new-timeout"]);
+});
+
 test("a group whose facts are all outdated is rejected as outdated_context", () => {
   const out = generateGroupCandidates({
     need, covered, graph: graph(),

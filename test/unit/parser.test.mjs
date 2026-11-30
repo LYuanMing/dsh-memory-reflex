@@ -29,6 +29,11 @@ test("revision is stable for the same document and statement", () => {
   assert.equal(a.id, b.id);
 });
 
+test("a numeric value change is parameter knowledge even without the word 参数", () => {
+  assert.ok(inferGapKinds("`timeout` 900 → 300，重试 1 → 2。", []).includes("parameter"));
+  assert.ok(inferGapKinds("max_concurrent=2", []).includes("parameter"));
+});
+
 test("gap inference covers version/parameter/condition", () => {
   assert.ok(inferGapKinds("固件 v1.4 需要串口 COM15", []).includes("version"));
   assert.ok(inferGapKinds("仅当温度低于 10 度时适用", []).includes("condition"));

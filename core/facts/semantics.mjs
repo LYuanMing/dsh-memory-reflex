@@ -60,6 +60,17 @@ function isComponent(word) {
   return COMPONENT_HINTS.has(w) || /(?:-|_)(?:config|service|server|client|api|proxy|worker|registry|gateway|plugin|store|index)$/.test(w);
 }
 
+// A topic file name can name the component a fact belongs to even when the
+// sentence omits it: facts in dsh-plugin-config.md are about the DSH plugin,
+// not about the surrounding project. Keep this narrow: only a known component
+// prefix at the start of the basename contributes an owner.
+function sourceOwner(fact) {
+  const uri = String(fact?.sourceUri ?? "");
+  const base = uri.split("/").pop()?.replace(/\.md$/i, "") ?? "";
+  const m = base.match(/^(dsh|openviking|ollama)(?:[-_]|$)/i);
+  return m ? m[1].toLowerCase() : null;
+}
+
 function ownerCandidates(text) {
   const s = String(text ?? "");
   const out = [];
@@ -132,7 +143,9 @@ export function desiredModality(need) {
 export function factSemantics(fact) {
   const statement = normalizeSpace(fact?.statement ?? "");
   const explicitOwner = fact?.semantics?.owner ?? fact?.owner ?? fact?.component ?? null;
-  const owners = explicitOwner ? [normOwner(explicitOwner)] : ownerCandidates(statement);
+  const statementOwners = explicitOwner ? [normOwner(explicitOwner)] : ownerCandidates(statement);
+  const source = statementOwners.length ? null : sourceOwner(fact);
+  const owners = source ? [...statementOwners, source] : statementOwners;
   const attrs = attributeWords(statement);
   const conflict = owners.length > 1;
   return {

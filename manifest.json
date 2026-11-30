@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "ec8792b15393fe8472f577615ec20c8096f46e0775f7b3eef6b37b2c41d4c8d4",
-      "bytes": 209210
+      "sha256": "47268b665f88d65b714bab2f63911c08df1ab65a0c93bafc97cad51508a928dd",
+      "bytes": 211839
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "f481b3f60655a90d29d1a84fb9f35566bc87c818ff4e5751a2ab3fe4b995df5b",
-      "bytes": 103466
+      "sha256": "f01eca89cf60f041da8fd31bacf810b61bab662ceb104c6b43159936ffe5f655",
+      "bytes": 104248
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "4b6030543bedccd99b501dcefeccbb8728c6a9cb4b71c2bcb3bcc0484dca0ca9",
-      "bytes": 19495
+      "sha256": "f60c381521bc53475edb8a01e6185e03925f0e26bb4a964a020ba3f7358b09ec",
+      "bytes": 19877
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "46041fc0fc7f943d6f5b00da4f37d934102ad5ee1b96f049fc23a70f669cb425",
-      "bytes": 127920
+      "sha256": "9e8863cb51281f5643a5f89b650281e11e75b24eae1e4d49a56f1bc893a55351",
+      "bytes": 129138
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -369,8 +369,8 @@
     },
     "taskSuccessPilot": {
       "path": "docs/TASK_SUCCESS_PILOT_REPORT.md",
-      "sha256": "3bb0462fadedd573568747a7d92d61200fe90f293ba01a4edf7a42143e6f6713",
-      "bytes": 11432
+      "sha256": "2dd3e23e4ded1d5fb52ae07c5545ce73d32b3a4f8267a4e24cb6139b66096eb8",
+      "bytes": 13788
     },
     "taskSuccessEvidence": {
       "path": "docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json",
@@ -411,6 +411,11 @@
       "path": "docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json",
       "sha256": "bc9c6e48100195071cfa783d8da73a504e1d4e63d54973011e271ccadd4d030e",
       "bytes": 3247
+    },
+    "taskSuccessFix": {
+      "path": "docs/evidence/TASK-SUCCESS-FIX-20261201.json",
+      "sha256": "2eb70afeb6cf1230aef90fa22464c1a231b758df99b849aba07610c716f46512",
+      "bytes": 3982
     }
   },
   "acceptance": {
@@ -459,22 +464,22 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261201ah.txt",
-        "live": "docs/evidence/tests-full-20261201ah.txt",
-        "standard": "docs/evidence/tests-full-20261201ag.txt",
-        "fullSha256": "4dd1942bd3e83f6ac2b4b8e44ab88514e393831c7099668a27b63b239cb7c381",
-        "standardSha256": "47b7d32d3e303de8199c992a6945899e5463800bb21a2589367af128a802eabf",
+        "full": "docs/evidence/tests-full-20261201aj.txt",
+        "live": "docs/evidence/tests-full-20261201aj.txt",
+        "standard": "docs/evidence/tests-full-20261201ai.txt",
+        "fullSha256": "4b256bc5be9574038978538e90660602e79d8ab3412b9571f2c78084636edab3",
+        "standardSha256": "c52bb80711500b54ca9eead173e3c1270b202c7ab1e8d723e33c53d918dfaad1",
         "count": {
-          "tests": 435,
-          "pass": 435,
+          "tests": 441,
+          "pass": 441,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 435,
-          "livePass": 435,
+          "liveTests": 441,
+          "livePass": 441,
           "liveSkipped": 0,
           "standard": {
-            "tests": 435,
-            "pass": 417,
+            "tests": 441,
+            "pass": 423,
             "skipped": 18
           }
         }
@@ -3731,9 +3736,10 @@
           "session-c554debc-2fd9-4609-a426-ff686f644b66",
           "session-85126416-9539-4cae-ac6e-ff468cf885ed"
         ],
-        "note": "Pilot only: raw labels A 0/3, B 3/3; after label audit T1 success, T2 stale value (current 300, injected old 900), T3 owner misattributed (DSH plugin config, 8000 vs 20000 unresolved). Corrected B clean success 1/3. Not Task Success rate and not production approval.",
+        "note": "Pilot only: raw labels A 0/3, B 3/3; after label audit T1 success, T2 stale value (current 300, injected old 900), T3 owner misattributed (DSH plugin config, 8000 vs 20000 unresolved). Corrected B clean success 1/3. Not Task Success rate and not production approval. Post-fix T2 now injects the current fact and answers 300; see taskSuccessFix.",
         "armBAmbiguous": 2,
-        "correctedBy": "taskSuccessLabelAudit"
+        "correctedBy": "taskSuccessLabelAudit+taskSuccessFix",
+        "armBCorrectAfterFix": 2
       },
       "taskSuccessExtension": {
         "report": "docs/TASK_SUCCESS_PILOT_REPORT.md",
@@ -3756,9 +3762,22 @@
         "correctedSummary": {
           "tasks": 6,
           "armACorrect": 0,
-          "armBCleanSuccess": 2,
-          "ambiguous": 3,
-          "failure": 1
+          "armBCleanSuccess": 3,
+          "ambiguous": 2,
+          "failure": 1,
+          "cleanSuccessIds": [
+            "T1",
+            "T2",
+            "T5"
+          ],
+          "ambiguousIds": [
+            "T3",
+            "T4"
+          ],
+          "failureIds": [
+            "T6"
+          ],
+          "postFix": "docs/evidence/TASK-SUCCESS-FIX-20261201.json"
         }
       },
       "taskSuccessLabelAudit": {
@@ -3786,6 +3805,36 @@
           ]
         },
         "note": "Raw evidence unchanged; supersedes the summary labels of taskSuccessPilot and taskSuccessExtension. Not human review."
+      },
+      "taskSuccessFix": {
+        "path": "docs/evidence/TASK-SUCCESS-FIX-20261201.json",
+        "sha256": "2eb70afeb6cf1230aef90fa22464c1a231b758df99b849aba07610c716f46512",
+        "bytes": 3982,
+        "kind": "post_fix_mechanism_check",
+        "summary": {
+          "tasks": 6,
+          "armACorrect": 0,
+          "armBCleanSuccess": 3,
+          "armBAmbiguous": 2,
+          "armBFailure": 1,
+          "cleanSuccessIds": [
+            "T1",
+            "T2",
+            "T5"
+          ],
+          "ambiguousIds": [
+            "T3",
+            "T4"
+          ],
+          "failureIds": [
+            "T6"
+          ]
+        },
+        "sessions": {
+          "T2": "session-d6314556-d522-40f6-b17e-e962c35113ee",
+          "T3": "session-78fb048c-4ed1-4883-8cb6-31908d38cd76"
+        },
+        "note": "Post-fix single runs: T2 injected the current fact F66425e094a and answered 300; T3 abstained instead of injecting the DSH-owned fact F008. T3 remains an invalid question, not a correct answer. Not Task Success rate, not human review."
       }
     },
     "capabilities": [

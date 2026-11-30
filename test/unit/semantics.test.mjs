@@ -77,6 +77,21 @@ test("P036 keeps an owner-unknown update fact and treats it as unknown evidence"
   assert.equal(sem.owners.length, 0);
 });
 
+test("a fact from dsh-plugin-config.md is not OpenViking-owned", () => {
+  const n = { ...need("OpenViking 的 commitTokenThreshold 是多少？", ["OpenViking", "commitTokenThreshold"]), structure: { focus: "commitTokenThreshold", requiredAttribute: "parameter" } };
+  const f = fact({
+    statement: "`commitTokenThreshold=8000`：本会话 `pending_tokens=49573`，已产生 11 条排队提交。",
+    answersGap: ["parameter"],
+    sourceUri: SCOPE + "dsh-plugin-config.md"
+  });
+  const sem = factSemantics(f);
+  assert.deepEqual(sem.owners, ["dsh"]);
+  assert.equal(ownerRelation(needSemantics(n), sem).status, "mismatch");
+  const g = assessGrounding({ need: n, fact: f });
+  assert.equal(g.ok, false);
+  assert.equal(g.reason, "owner_mismatch");
+});
+
 test("P047 accepts an embedding-owned fact for an embedding question", () => {
   const n2 = need("embedding 的 max_concurrent 应设为多少？", ["max_concurrent"]);
   const right = fact({ statement: "embedding 仍为本地 bge-m3-8k，max_concurrent=2 不变。" });

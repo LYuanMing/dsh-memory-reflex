@@ -27,9 +27,14 @@ function lexicalRelevance(need, fact) {
 }
 
 function entityMatch(need, fact) {
-  if (!need.entities?.length) return true;
+  // The need may carry a context label ("配置回读") in entities while its
+  // structure.focus is the actual requested attribute ("timeout"). The fact
+  // only needs to bind one of them; otherwise a newer value that omits the
+  // conversational label is rejected even though grounding found the attribute.
+  const required = [...(need.entities ?? []), primaryEntity(need)].filter(Boolean);
+  if (!required.length) return true;
   const text = (fact.statement + " " + (fact.entities ?? []).join(" ")).toLowerCase();
-  return need.entities.some((e) => e && text.includes(String(e).toLowerCase()));
+  return required.some((e) => text.includes(String(e).toLowerCase()));
 }
 
 /**

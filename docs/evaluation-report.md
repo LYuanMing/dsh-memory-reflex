@@ -911,9 +911,10 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 结论：事实级召回之后仍存在“属性语义覆盖”缺口；T4 暴露同一事实混合默认值与变更值，应按原子事实/生命周期拆分，而不是调阈值。新增 n=3 中 1 成功、1 ambiguous、1 失败，不能提高成功率口径。
 - 证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-extension.json`（4,052 B，SHA256 0402ec19...45fa）、`-extension-decisions.jsonl`（117,425 B，75edf0c0...ba26）、`-extension-ledger.jsonl`（2,936 B，2f1bccd6...2756）；会话 T4 `session-76c01f41-…` / `session-8e18b02a-…` / `session-99c0176d-…`，T5 `session-b83abbca-…`，T6 `session-ab4d32c0-…`；D-117。
 
-### 2.32.2 标签审计：原始 3/3 降为 2/6 明确成功（2026-12-01）
+### 2.32.2 标签审计与修复后复跑：原始 3/3 → 修复前 2/6 → 修复后 3/6（2026-12-01）
 
 - T2 的 expected 900 是旧值：F012（sourceOrder 15）是较早的“配置回读”观察，F059（sourceOrder 67）明确写 `timeout 900 → 300，重试 1 → 2`，F046 也写 `timeout/重试：300 / 2`。B 注入旧事实并输出 900，按当前值判错；原标签不成立。
 - T3 的 `commitTokenThreshold` 属于 DSH 官方插件配置（`dsh-plugin-config.md`），不是 OpenViking 属性；F027/F034 明确说 8000 与 20000 仍无法区分。问题本身把 owner 写错，不能算干净成功。
 - 审计后：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2、T3、T4）、failure 1/6（T6）。原始证据 JSON 不改写；审计为 assistant_curated，不是人审。
 - 结论：T2 暴露“找到相关事实但选到旧版本”，T3 暴露“问题 owner 错误”；两者都是选择层/标签层缺陷，不能用提高注入率或调阈值掩盖。证据 `docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json`（3,247 B，SHA256 BC9C6E48100195071CFA783D8DA73A504E1D4E63D54973011E271CCADD4D030E）；D-118。
+- 修复后复跑（D-119）：焦点优先属性名、格式指令不再生成约束 need、数值改值推断 parameter、FactIndex 加载重算 answersGap、实体门接受 structure.focus、dsh-*.md 无显式 owner 时归 DSH。T2 注入 F059 `F66425e094a`（35 tokens）并输出 300；T3 知识 need 弃权 `gap_not_covered`，不再注入 DSH 事实，但问题本身无效仍是 ambiguous。修复后 A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3、T4）、failure 1/6（T6）。证据 `docs/evidence/TASK-SUCCESS-FIX-20261201.json`（3,982 B，SHA256 2eb70afeb6cf1230aef90fa22464c1a231b758df99b849aba07610c716f46512）；T2 `session-d6314556-…`，T3 `session-78fb048c-…`；仍为单次复跑、非盲测、非人审。

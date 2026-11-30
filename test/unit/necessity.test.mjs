@@ -74,6 +74,24 @@ test("grounding admits a failure cause without answersGap metadata", () => {
   assert.equal(gate.covered[0].method, "grounded:failure_cause");
 });
 
+test("the focus attribute can satisfy entity matching without the context label", () => {
+  const cfg = makeConfig({ select: { grounding: true } });
+  const need = makeNeed({
+    question: "配置回读 timeout 的值是多少？",
+    entities: ["配置回读"],
+    structure: { focus: "timeout", requiredAttribute: "parameter" },
+    gap: { type: "parameter", description: "timeout" }
+  });
+  const fact = makeFact({
+    statement: "`timeout` 900 → 300，重试 1 → 2。",
+    answersGap: ["parameter"],
+    entities: ["重试"]
+  });
+  const gate = necessityGate({ need, facts: [fact], config: cfg });
+  assert.equal(gate.ok, true);
+  assert.equal(gate.covered[0].method, "declared");
+});
+
 test("entity mismatch blocks coverage", () => {
   const need = makeNeed({ entities: ["BS21E"], gap: { type: "condition", description: "x" } });
   const fact = makeFact({ statement: "固件 v1.4 需要串口 COM15。", answersGap: ["condition"], entities: ["COM15"] });

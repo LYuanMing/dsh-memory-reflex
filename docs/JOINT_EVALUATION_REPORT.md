@@ -101,7 +101,7 @@
 | Shadow ≥14 天 | **blocked** | 重启后新窗口 0.18 天（截至 15:28Z，since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
 | human_review ≥20 | **blocked** | 独立 100 条复核为 0 条人工；20 条旧复核为 external_llm_review |
 | coverage-quality | **block** | D-099 的绑定/时效修复重建 raw 与 40 条样本，P035/P036/P047/P055 变化；旧 LYM 39/40 复核只对应旧 raw（27 yes / 12 uncertain / 0 no，0 分歧），当前 pending-review，需 4 条 delta 复核；门禁校验 rawSha256；GPT 的 external_llm_review 不计入；D-097/D-099 |
-| Task Success | pilot（n=6，标签审计后） | 本地 Ollama qwen3.5:4b-32k：A 0/6；B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2/T3/T4）、failure 1/6（T6）；T2 旧值、T3 属性归属错误；非盲测、非人审，不解除门禁 |
+| Task Success | pilot（n=6，标签审计 + 修复后复跑） | 本地 Ollama qwen3.5:4b-32k：A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3/T4）、failure 1/6（T6）；T2 已注入当前值 300，T3 不再注入 DSH 事实但仍无正确答案；非盲测、非人审，不解除门禁 |
 | 100 条全量人审 | 未完成 | 80 条待填 |
 | 真实多步轨迹 | pilot 5 条 | 2 注入/3 弃权，非生产样本 |
 
@@ -160,7 +160,7 @@
 | Shadow 14 天 | 进行中，需按代码版本切分 |
 | 100 条 human_review | 0 条独立人工标签（20 条为 external_llm_review） |
 | Coverage 人工复核 | 已完成门禁，但弱（12 uncertain） |
-| Task Success | pilot：A 0/6；B 明确成功 2/6、ambiguous 3/6、failure 1/6（标签审计后，非盲测） |
+| Task Success | pilot：A 0/6；B 明确成功 3/6、ambiguous 2/6、failure 1/6（标签审计 + 修复后复跑，非盲测） |
 
 ### 7.5 测试与证据
 
@@ -177,4 +177,5 @@
 - 修复 4 个真实缺陷：尾部“默认”被当属性名、裸“提到”被误判 comment、多“的”属性名捕获、FactIndex 旧元数据不重算 assertionType。
 - 证据：docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json（8,010 B，SHA256 7867a59d…）、…-extension.json（4,052 B，SHA256 0402ec19…）、…-decisions.jsonl、…-ledger.jsonl；报告 docs/TASK_SUCCESS_PILOT_REPORT.md §8；D-116/D-117。
 - 标签审计（2026-12-01）：原始 T2/T3 不成立，扩展 T4 ambiguous、T5 成功、T6 grounding miss；合计 A 0/6，B 明确成功 2/6（T1、T5），ambiguous 3/6，failure 1/6。证据 `docs/evidence/TASK-SUCCESS-LABEL-AUDIT-20261201.json`；D-118。
+- 修复后复跑（2026-12-01，D-119）：T2 注入当前值 F059 并输出 300；T3 知识 need 弃权、不再注入 DSH 事实（问题仍无效）。B 明确成功改为 3/6（T1、T2、T5），ambiguous 2/6（T3、T4），failure 1/6（T6）。证据 `docs/evidence/TASK-SUCCESS-FIX-20261201.json`。
 - 限制：n=6、单模型、非盲测、非人审、部分任务依赖 stub/工具错误；不能作为统计收益或生产放行依据。
