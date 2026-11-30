@@ -118,3 +118,24 @@ test("the injection block carries the validity marker", () => {
   assert.equal(formatted.ok, true);
   assert.match(formatted.text, /知识有效性：当前有效性未记录/);
 });
+
+test("source and relation revision mismatches invalidate a cached candidate", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前配置是什么？" });
+  const fact = kscFact({ ksc: ksc({ sourceRevision: "doc-r1", relationRevision: "rel-r1" }) });
+  const sourceMismatch = assessKnowledgeValidity({
+    fact, need, config,
+    runtimeFacts: { sourceRevisions: new Map([[fact.sourceUri, "doc-r2"]]) }
+  });
+  assert.equal(sourceMismatch.reason, "source_revision_mismatch");
+  const relationMismatch = assessKnowledgeValidity({
+    fact, need, config,
+    runtimeFacts: { relationRevision: "rel-r2" }
+  });
+  assert.equal(relationMismatch.reason, "relation_revision_mismatch");
+  const matching = assessKnowledgeValidity({
+    fact, need, config,
+    runtimeFacts: { sourceRevisions: new Map([[fact.sourceUri, "doc-r1"]]), relationRevision: "rel-r1" }
+  });
+  assert.equal(matching.status, "valid");
+});

@@ -19,6 +19,9 @@ export class AgentState {
     this.execHistory = [];
     this.recallMeta = new Map();
     this.evidenceVersion = 0;
+    this.assertionRevisions = new Map();
+    this.sourceRevisions = new Map();
+    this.relationRevision = null;
     this.taskFrame = null;
     this.decisionFrame = null;
     this.observations = [];

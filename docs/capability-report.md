@@ -181,7 +181,7 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 能力 | 状态 | 证据 |
 |---|---|---|
 | KSC 1.0 客户端投影/校验 | Implemented / Tested / Isolated-Validated | `core/ksc/contract.mjs`、`test/unit/ksc-contract.test.mjs` 5/5、`docs/KSC_CLIENT_ADAPTER.md` |
-| Knowledge Validity Gate | Implemented / Tested / Shadow-Observed | `core/select/validity.mjs`、`test/unit/validity.test.mjs` 9/9、真机 Shadow `session-e5182844...`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md` |
+| Knowledge Validity Gate | Implemented / Tested / Shadow-Observed | `core/select/validity.mjs`、`test/unit/validity.test.mjs` 10/10、真机 Shadow `session-e5182844...`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md` |
 | Fact API KSC/语义投影 | Isolated live | 1945 10,429 facts / 381 topics；`FACT-API-KSC-20261130.json`；`fact-api-ksc-live.test.mjs` 2/2 |
 | 事实基础设施移交 | 文档完成，代码保留 | `docs/REFLEX_FACT_INFRA_HANDOVER.md`；未升级为生产 Registry |
 | Memory Ops 依赖清单 | Open | `docs/MEMORY_OPS_DEPENDENCIES.md`；官方 KSC/lifecycle/supersession 未交付 |

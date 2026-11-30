@@ -15,7 +15,7 @@
 | `assertionRevision` | 是 | pre-step 最终复核、缓存失效 | 不启用 revision 门 |
 | `text` | 是 | 注入正文、语义判断 | 记 `malformed` |
 | `lifecycle` | 是 | Knowledge Validity Gate 主状态 | 归一化为 `unknown`，默认条件化参考 |
-| `sourceRevision` | 否 | source 变化检测 | 只核 generation |
+| `sourceRevision` | 否 | 同一 source 的缓存失效 | 有 runtime 最新值且不一致则 `source_revision_mismatch` |
 | `assertionType` | 否 | 元事实/历史提问过滤 | 走本地 `assertionType` |
 | `conditions` | 否 | 适用性与条件标注 | 空数组 |
 | `evidence` / `evidenceLevel` | 否 | 证据质量与条件化 | 弱证据转 conditional |
@@ -24,7 +24,7 @@
 | `riskOverlay` | 否 | block 拒绝，high 条件化 | 无风险层 |
 | `supersession` | 否 | 当前问句拒绝旧事实；历史问句允许 | 不启用取代判断 |
 | `registryGeneration` | 否 | 与当前 Fact API generation 比对 | 只按本地状态 |
-| `relationRevision` | 否 | 关系更新失效 | 未接 |
+| `relationRevision` | 否 | 关系更新失效 | 有 runtime 最新值且不一致则 `relation_revision_mismatch` |
 | `indexCheckpoint`/`semanticCheckpoint` | 否 | 索引/语义检查点核对 | 未接 |
 | `corpusCompleteness` | 否 | 语料完整性提示 | 未接 |
 
@@ -76,6 +76,8 @@ Fact API / Topic candidates
 |---|---|
 | `registryGeneration` 与当前 Fact API health generation 不一致 | 候选判 `invalid`，reason `generation_mismatch` |
 | `assertionRevision` 与 runtime 记录不一致 | 判 `invalid`，reason `assertion_revision_mismatch` |
+| `sourceRevision` 与同一 source 的 runtime 最新值不一致 | 判 `invalid`，reason `source_revision_mismatch` |
+| `relationRevision` 与 runtime 最新关系版本不一致 | 判 `invalid`，reason `relation_revision_mismatch` |
 | `lifecycle.validUntil` 过期 | 当前问句 `invalid`；历史问句 `historical` |
 | `lifecycle` = superseded/retired/outdated/expired | 当前问句 `invalid`；历史问句 `historical` |
 | `supersession.supersededBy` 非空 | 同上；跨 Topic 取代也按此失效，不要求旧 Topic SHA 变化 |
@@ -114,9 +116,9 @@ Fact API / Topic candidates
 ## 8. 测试
 
 - `test/unit/ksc-contract.test.mjs` 5/5：必填、别名、null eligibility、非法枚举、投影来源。
-- `test/unit/validity.test.mjs` 9/9：ineligible、revoked/retracted、superseded 当前/历史、validUntil、generation/revision mismatch、unknown 条件化、block 风险。
+- `test/unit/validity.test.mjs` 10/10：ineligible、revoked/retracted、superseded 当前/历史、validUntil、generation/revision mismatch、unknown 条件化、block 风险。
 - `test/integration/fact-api-ksc-live.test.mjs` 2/2（需隔离 1945）：真实 `semantics` 投影、KSC 投影可 validate、resolve 身份。
-- 全量测试：382 / 371 pass / 11 skipped（标准）；382/382（live，2026-11-30）。
+- 全量测试：383 / 372 pass / 11 skipped（标准）；383/383（live，2026-11-30）。
 
 ## 9. 限制
 

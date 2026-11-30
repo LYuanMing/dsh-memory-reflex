@@ -134,9 +134,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 371 pass + 11 live-only skipped（382 tests）
-OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 382 tests；Fact API 未启动时 371 pass + 11 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1945 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys-1941.json node --test "test/**/*.test.mjs"   # 382/382（需隔离 1945，且带 --memories-root）
+node --test "test/**/*.test.mjs"     # 371 pass + 11 live-only skipped（383 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 383 tests；Fact API 未启动时 372 pass + 11 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1945 FACT_API_KEY_FILE=D:/OpenVikingData/_work/fact-api/keys-1941.json node --test "test/**/*.test.mjs"   # 383/383（需隔离 1945，且带 --memories-root）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```

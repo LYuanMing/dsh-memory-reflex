@@ -133,10 +133,10 @@ pre-step
 
 ### 6.4 测试
 
-- `test/unit/validity.test.mjs` 9/9：ineligible、revoked、retracted、superseded 当前/历史、validUntil、generation/revision mismatch、unknown、block 风险。
+- `test/unit/validity.test.mjs` 10/10：ineligible、revoked、retracted、superseded 当前/历史、validUntil、generation/revision mismatch、unknown、block 风险。
 - `test/unit/ksc-contract.test.mjs` 5/5。
 - `test/integration/app.test.mjs`：validity gate 在 pre-step 过滤，最终复核删除组。
-- 全量：382 tests / 371 pass / 11 skipped（标准）；382/382（live）。
+- 全量：383 tests / 372 pass / 11 skipped（标准）；383/383（live）。
 
 ## 7. 尚未验证 / 风险
 
@@ -146,6 +146,8 @@ pre-step
 4. **历史查询识别是启发式**：中文关键词覆盖有限；误判会允许旧事实，需在 E3/E4 数据集验证。
 5. **最终复核的并发窗口**：pre-step 最后检查与事务之间仍有毫秒级窗口；Reflex 不假设能撤回已持久化内容，只保证不在已知失效时注入。
 6. **报告没有证明“失效知识不冒充当前”在真实任务中的比例**；下一阶段用独立 E3 对抗集和 Shadow 统计。
+
+7. **版本缓存只覆盖同一 session 内看到的较新值**：Fact API 每次返回后记录 assertion/source/relation revision；缓存中较旧候选会被拒。但跨进程/跨 session 的 revision 地图不持久化，且没有服务端 relation revision 字段，不能宣称完整跨代校验。
 
 ## 8. 下一步
 

@@ -38,6 +38,7 @@ import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, mergeC
 import { BgeEmbeddingClient } from "../retrieval/embedding.mjs";
 import { makeFactIndexFromConfig } from "../retrieval/fact-index.mjs";
 import { FactApiClient } from "../retrieval/fact-api.mjs";
+import { kscFromFact } from "../ksc/contract.mjs";
 import { resolveEffectiveScopes } from "../security/scope-policy.mjs";
 import { pickErrorFocusEntities } from "../need/subject.mjs";
 
@@ -329,7 +330,12 @@ export class MemoryReflexApp {
       if (!entry?.facts?.length) continue;
       const gate = validityGate({
         facts: entry.facts, need, config: this.config, now: Date.now(),
-        runtimeFacts: { knowledgeGeneration: state.factApiGeneration ?? null }
+        runtimeFacts: {
+          knowledgeGeneration: state.factApiGeneration ?? null,
+          assertionRevisions: state.assertionRevisions,
+          sourceRevisions: state.sourceRevisions,
+          relationRevision: state.relationRevision
+        }
       });
       for (const fact of gate.usable) attachValidity(fact, gate.assessments.get(fact.id) ?? null);
       for (const rejected of gate.rejected) dropped.push({ need: need.id, ...rejected });
@@ -484,12 +490,25 @@ export class MemoryReflexApp {
       return [];
     }
   }
+  /** Track the newest KSC revisions seen from the authoritative read path. A
+   * cached candidate that predates a later fetch is rejected by validityGate. */
+  recordFactApiRevisions(state, facts) {
+    for (const fact of facts ?? []) {
+      const ksc = kscFromFact(fact);
+      if (!ksc) continue;
+      if (ksc.assertionRevision && fact.id) state.assertionRevisions.set(fact.id, String(ksc.assertionRevision));
+      const sourceKey = fact.sourceUri ?? fact.source_uri ?? null;
+      if (ksc.sourceRevision && sourceKey) state.sourceRevisions.set(sourceKey, String(ksc.sourceRevision));
+      if (ksc.relationRevision) state.relationRevision = String(ksc.relationRevision);
+    }
+  }
   async fetchFactApiCandidates({ state, need, query, signal = null, timeoutMs = null, sync = false, scopeUri = null }) {
     if (!this.factApi) return [];
     const cfg = this.config.retrieval.factApi;
     const effectiveTimeout = Math.min(cfg.timeoutMs, timeoutMs ?? cfg.timeoutMs, sync ? this.config.budgets.syncBudgetMs : cfg.timeoutMs);
     try {
       const apiResult = await this.factApi.searchFacts({ query, limit: cfg.maxFacts, timeoutMs: effectiveTimeout, signal, ...(scopeUri ? { scopeUri } : {}) });
+      this.recordFactApiRevisions(state, apiResult.facts);
       this.loggers.decisions.write("fact_api_query", {
         sessionId: state.sessionId, need: need.id, scopeUri: scopeUri ?? this.config.scope.scopeUri, returned: apiResult.facts.length,
         refused: (apiResult.refused ?? []).slice(0, 8), total: apiResult.total, truncated: apiResult.truncated,
@@ -898,6 +917,9 @@ export class MemoryReflexApp {
       decisionFrame: state.decisionFrame ?? null,
       contextKnowledge,
       knowledgeGeneration: state.factApiGeneration ?? null,
+      assertionRevisions: state.assertionRevisions,
+      sourceRevisions: state.sourceRevisions,
+      relationRevision: state.relationRevision,
       now: Date.now()
     };
     const selection = select({

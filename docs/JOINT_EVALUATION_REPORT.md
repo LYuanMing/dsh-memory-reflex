@@ -163,6 +163,6 @@
 
 ### 7.5 测试与证据
 
-- 标准：382 tests / 371 pass / 11 skipped；live：382/382。
-- 证据：`docs/evidence/tests-full-20261130bc.txt`（28,183 B，SHA256 d73fcc18d219aa134d84762ef47a9a362899cf64a0889dcc7beaa74bc26abc4b）、`tests-full-20261130bd.txt`（28,127 B，SHA256 b38a39e776bfdbbe53d2551896cbd750fc16227bb7be748236f6e172170a904a）。
+- 标准：383 tests / 372 pass / 11 skipped；live：383/383。
+- 证据：`docs/evidence/tests-full-20261130be.txt`（28,288 B，SHA256 4b2e64c22d96da06923c8966497499b5bbd6b03d95db931db3a04405552a1bc8）、`tests-full-20261130bf.txt`（28,221 B，SHA256 a2e96ebaf7fbeebda96f77fda57118eee52ee4a3cd24e6e28308463b6676d628）。
 - KSC 真机 Shadow：`docs/evidence/KSC-VALIDITY-20261130.json`；Fact API KSC：`docs/evidence/FACT-API-KSC-20261130.json`。

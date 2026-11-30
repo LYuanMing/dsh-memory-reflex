@@ -35,7 +35,7 @@
 - `core/select/pipeline.mjs`：Validity 先于 Necessity；依赖闭包新增事实再校验。
 - `core/runtime/app.mjs`：`applyKnowledgeValidity`、`revalidateGroups`、generation 失效。
 - `core/feedback/handoff.mjs`：七类反馈、KSC 身份字段。
-- 测试：validity 9/9、ksc 5/5、generation 失效集成测试、feedback handoff 测试。
+- 测试：validity 10/10、ksc 5/5、generation 失效集成测试、feedback handoff 测试。
 
 ## 4. 联合验收建议（与 Memory Ops）
 

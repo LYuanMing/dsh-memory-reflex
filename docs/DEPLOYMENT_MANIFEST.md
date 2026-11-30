@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `e97d8d3`（m23354 KSC 1.0 / Knowledge Validity Gate / 事实基础设施移交；382 tests；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `e97d8d3`（m23354 KSC 1.0 / Knowledge Validity Gate / 事实基础设施移交；383 tests；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
@@ -96,7 +96,7 @@
 - `docs/evidence/MEMORY-STACK-20261129.txt/.json`（受控隔离 Memory Stack：start/status/热切换/崩溃恢复/端口冲突；D-091）
 - `docs/evidence/MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`（统一只读 stack 检查：正例全 ok、stop 后 exit=1；D-092）
 - `eval/review/coverage-form.html`、`coverage-sample.json`、`coverage-answers.template.json`、`eval/results/coverage-comparison-raw.json`（Coverage 三模式人审包；14/100 注入快照、0 分歧、40 条样本；score `eval/score-coverage-review.mjs`；delta 复核 `eval/build-coverage-delta.mjs` / `eval/merge-coverage-answers.mjs`；D-093/D-099）
-- KSC/有效性：`docs/evidence/KSC-VALIDITY-20261130.json/.txt`、`docs/evidence/FACT-API-KSC-20261130.json/.txt`；测试 `docs/evidence/tests-full-20261130bc.txt`（标准 382/371+11）、`tests-full-20261130bd.txt`（live 382/382）
+- KSC/有效性：`docs/evidence/KSC-VALIDITY-20261130.json/.txt`、`docs/evidence/FACT-API-KSC-20261130.json/.txt`；测试 `docs/evidence/tests-full-20261130be.txt`（标准 383/372+11）、`tests-full-20261130bf.txt`（live 383/383）
 - `docs/evidence/tests-full-20261129ay.txt`（历史：标准 333 tests / 324 pass + 9 skipped）、`tests-full-20261129az.txt`（历史 live）、`tests-full-20261129ba.txt`（标准 334 tests / 325 pass + 9 skipped）、`tests-full-20261129bb.txt`（OpenViking live：334 tests / 329 pass + 5 skipped）、`tests-full-20261129bc.txt`（历史：OpenViking + 临时 Fact API live：334/334 pass / 0 skipped）、`tests-full-20261129bd.txt`（历史：标准 336 tests / 327 pass + 9 skipped）、`tests-full-20261129be.txt`（历史 live）、`tests-full-20261129bf.txt`（标准 340 tests / 331 pass + 9 skipped）、`tests-full-20261129bg.txt`（OpenViking + 隔离 Fact API live：340/340 pass / 0 skipped）
 - memory_ops：217 tests OK（含 `test_registry_publish` 6、`FactApiWatchCurrentTest` 3、`test_registry_sync` 5、`test_memory_stack` 3）；`docs/evidence/tests-memoryops-20261129stack.txt`（SHA256 `7E2E1C7A…`）
 
@@ -110,7 +110,7 @@
 - Knowledge Validity Gate：`core/select/validity.mjs`，在 Necessity、Context Awareness、Memory Gain 之前；注入前 `revalidateGroups` 再核 generation/revision/条件；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`。
 - 隔离 Fact API 1945 真实返回 `semantics` 投影；KSC live 2/2；真机 Shadow 注入块带条件化标记（`session-e5182844...`，251 tokens，无真实注入/账本）。
 - 依赖 Memory Ops 的正式接口清单：`docs/MEMORY_OPS_DEPENDENCIES.md`；未交付前只用 fixture/隔离服务，不称 Mock 为真实集成。
-- 测试：标准 382 / 371 pass / 11 skipped；live 382/382；证据 `docs/evidence/tests-full-20261130bc.txt`、`tests-full-20261130bd.txt`。
+- 测试：标准 383 / 372 pass / 11 skipped；live 383/383；证据 `docs/evidence/tests-full-20261130be.txt`、`tests-full-20261130bf.txt`。
 
 **限制**：无真实 lifecycle/supersession 生产样本；无跨 Topic 取代服务；生产 Active/Tier2 仍关闭。
 

@@ -771,7 +771,7 @@
   - `docs/evidence/FACT-API-KSC-20261130.json`：2,541 B，SHA256 `0d9bf570c7a21844a96ffb411cade909264f2e90a2b1b6edf9db06ed05b1d7ff`
   - `docs/evidence/FACT-API-KSC-20261130.txt`：519 B，SHA256 `ce5e6eb49a5bc90e0f3d6b704500e66b1fca979824ea0e5a91ef162304bb6d94`
 - 新增文档：`docs/REFLEX_FACT_INFRA_HANDOVER.md`、`docs/KSC_CLIENT_ADAPTER.md`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md`、`docs/MEMORY_OPS_DEPENDENCIES.md`。
-- 测试：标准 382 tests / 371 pass / 11 skipped（`docs/evidence/tests-full-20261130bc.txt`，28,183 B，SHA256 `d73fcc18d219aa134d84762ef47a9a362899cf64a0889dcc7beaa74bc26abc4b`）；full live 382/382（`docs/evidence/tests-full-20261130bd.txt`，28,127 B，SHA256 `b38a39e776bfdbbe53d2551896cbd750fc16227bb7be748236f6e172170a904a`）。
+- 测试：标准 383 tests / 372 pass / 11 skipped（`docs/evidence/tests-full-20261130be.txt`，28,288 B，SHA256 `4b2e64c22d96da06923c8966497499b5bbd6b03d95db931db3a04405552a1bc8`）；full live 383/383（`docs/evidence/tests-full-20261130bf.txt`，28,221 B，SHA256 `a2e96ebaf7fbeebda96f77fda57118eee52ee4a3cd24e6e28308463b6676d628`）。
 - 限制：KSC 仍为本地投影；无 Memory Ops 正式 lifecycle/supersession；无生产失效样本；生产 Active/Tier2 关闭。
 
 ## 72. 评估隔离与算法移交补充（2026-11-30）
