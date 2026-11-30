@@ -895,7 +895,7 @@
 - 证据：docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json（7,914 B，SHA256 24254A48E000BA828C703190455CC9C68A78D7E8DA9EF9BB4067CE71A277BDB7）；D-115；报告 docs/CONTEXT_AWARENESS_EVALUATION.md §4.6。
 - 限制：stub 后端、mock 摘要（刻意不含 COM15）、mock LLM；follow-up 提问由本轮调查发起；不证明真实摘要器、真实模型或任务收益；生产 Active/Tier2 未启用。
 
-## 83. 真实模型 Task Success pilot（2026-12-01）
+## 83. 真实模型 Task Success pilot（2026-12-01；原始标签，审计见 83.2）
 
 - 本地 Ollama `qwen3.5:4b-32k`（num_ctx 32768）+ 真实 OpenViking 0.5.3 只读快照 + 实验 FactIndex（1,537 facts，BGE-M3 dense + BM25 + RRF）；A 无 Reflex、B Reflex active + FactIndex，同 prompt，都先调用成功的 `working_directory`（省略 cd）。
 - 结果 A 0/3、B 3/3：Phase 4.2 max_tokens 32768→6000（F007 `Ff9484cc511`，180 tokens）；配置回读 timeout 5000→900（F012 `Fa25c513d9e`，183 tokens）；commitTokenThreshold 1500→8000（F008 `F8bdf5badf8`，175 tokens）。

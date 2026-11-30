@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `4a721f2`（Task Success 扩展与 4 个属性/断言修复；前序 `9929f2b` 首批 3 任务 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `7a3583b`（Task Success 标签审计：原始 3/3 降为 2/6 明确成功；前序 `4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
@@ -116,7 +116,7 @@
 - 内联正文读取与来源版本分域：`find(read_content:true)` 消除每 need 3 次 read 预算造成的 2 个 topic read 失败；revision 按 `topic|uri` / `fact-api|uri` 分域，旧快照不误杀 live topic；证据 `KSC-FACT-API-V2-INLINE-20261130.json/.txt`。
 - 依赖 Memory Ops 的正式接口清单：`docs/MEMORY_OPS_DEPENDENCIES.md`；KSC 代码隔离可用但状态 IN_PROGRESS，不称 Mock 或隔离服务为真实生产集成。
 - 测试：标准 435 / 417 pass / 18 skipped；live 435/435；证据 `docs/evidence/tests-full-20261201ag.txt`、`tests-full-20261201ah.txt`。
-- Task Success pilot：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json` 与 `…-extension.json`（A 0/3、B 3/3；扩展 1 成功 / 1 ambiguous / 1 grounding miss；D-116/D-117）。
+- Task Success pilot：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json` 与 `…-extension.json`（原始 A 0/3、B 3/3；标签审计后 A 0/6、B 明确成功 2/6（T1、T5）、ambiguous 3/6、failure 1/6）；审计 `TASK-SUCCESS-LABEL-AUDIT-20261201.json`；D-116/D-117/D-118。
 
 **限制**：Memory Ops KSC 仍 IN_PROGRESS；无生产 lifecycle/跨 Topic 取代样本；`corpus_completeness=partial`；生产 Active/Tier2 仍关闭。
 
