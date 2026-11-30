@@ -58,6 +58,20 @@ Observed sequence:
 
 The selected v2 assertion's source is `context-notes.md`, which was absent from Topic Top-1. This is why the case is evidence for the Fact API path rather than a Topic duplicate.
 
+### D. Joint frozen KSC scenarios (consumer side)
+
+Memory Ops' frozen synthetic dataset (`memory_ops/tests/ksc_eval/dataset.json`, 33 scenarios T01-T33) is the joint contract fixture. `eval/joint-ksc-consumer.mjs` consumes the consumption-side scenarios **T14, T16, T18, T20, T22, T25, T30, T31, T33** through `assertionToFact` and `assessKnowledgeValidity`; it does not call a live service and does not treat the dataset as production data.
+
+Result: **93/93 checks pass** across 9 scenarios (`eval/results/joint-ksc-consumer-20261130.json`). Covered:
+
+- stale anchor (`superseded`) is never valid, while the successor resolves valid;
+- `identity_ambiguous` and `relation_incomplete` anchors are not promoted to current;
+- cross-scope successor is rejected with `scope_mismatch`;
+- generation mismatch is rejected while the pinned generation is accepted;
+- eligibility `eligible|conditional|ineligible`, lifecycle and resolution status survive conversion unchanged.
+
+Reference point: Memory Ops' own `reference` adapter on the same frozen dataset reports 162/162 checks and 1.0 on its control metrics (`_work/ksc-eval/results-joint/reference.result.json`). That adapter is a calibration control, not production KSC; the two results are complementary (backend reference vs Reflex consumer), not two independent quality proofs.
+
 ## 4. Bugs Found and Fixed
 
 | Bug | Impact | Fix |
@@ -74,4 +88,5 @@ The selected v2 assertion's source is `context-notes.md`, which was absent from 
 - Health has no global `risk_revision`; the client records `null` and cannot pin a risk revision from health.
 - The superseded sample in 1943 had `superseded_by=[]` and `resolution_status=relation_incomplete`; live successor resolution could not be positively demonstrated. The fixture covers the client branch; the backend relation gap remains.
 - The LLM was a mock. No Task Success or real decision-benefit claim is made.
+- The joint T14/T16/T18/T20/T22/T25/T30/T31/T33 check is a frozen-fixture consumer check, not a live KSC service run; it verifies preservation/gating, not backend resolution quality.
 - Production `factApi` remains disabled; 1941 was not switched; no production Active or Tier2 was enabled.

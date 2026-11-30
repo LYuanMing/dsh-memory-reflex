@@ -1,0 +1,791 @@
+{
+  "schema": "joint-ksc-consumer-v1",
+  "generatedAt": "2026-11-30T14:13:59.592Z",
+  "dataset": "D:/OpenVikingData/memory_ops/tests/ksc_eval/dataset.json",
+  "datasetId": "ksc-eval-synthetic-20261130",
+  "scenarios": [
+    "T14",
+    "T16",
+    "T18",
+    "T20",
+    "T22",
+    "T25",
+    "T30",
+    "T31",
+    "T33"
+  ],
+  "scope": "viking://user/admin/memories/topics/",
+  "summary": {
+    "checks": 93,
+    "passed": 93,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "unit": "T14-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T14-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "successor_unavailable_in_scope",
+      "expected": "successor_unavailable_in_scope"
+    },
+    {
+      "unit": "T14-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "conditional",
+      "expected": "conditional"
+    },
+    {
+      "unit": "T14-U1",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T14-U1",
+      "check": "scope_bound_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T14-U2",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T14-U2",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T14-U2",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T14-U2",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "superseded",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T14-U2",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T14-U2",
+      "check": "successor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T14-U2",
+      "check": "successor_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T16-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T16-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T16-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T16-U1",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "superseded",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T16-U1",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T16-U1",
+      "check": "successor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T16-U1",
+      "check": "successor_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T18-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T18-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T18-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T18-U1",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "superseded",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T18-U1",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T18-U1",
+      "check": "successor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T18-U1",
+      "check": "successor_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T18-U2",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T18-U2",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "unavailable",
+      "expected": "unavailable"
+    },
+    {
+      "unit": "T18-U2",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "ineligible",
+      "expected": "ineligible"
+    },
+    {
+      "unit": "T18-U2",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "ineligible",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T20-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T20-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T20-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T20-U1",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "current",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T20-U1",
+      "check": "current_is_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T20-U2",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T20-U2",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T20-U2",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T20-U2",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "invalid",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T20-U2",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "lifecycle_invalid",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T20-U2",
+      "check": "successor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T20-U2",
+      "check": "successor_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T22-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T22-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T22-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T22-U1",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "superseded",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T22-U1",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T22-U1",
+      "check": "successor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T22-U1",
+      "check": "successor_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T25-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T25-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "identity_ambiguous",
+      "expected": "identity_ambiguous"
+    },
+    {
+      "unit": "T25-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "conditional",
+      "expected": "conditional"
+    },
+    {
+      "unit": "T25-U1",
+      "check": "ambiguous_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "conditional",
+        "reason": "ksc_conditional",
+        "marker": "KSC 资格为条件化：使用前需核验适用条件"
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T30-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T30-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T30-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T30-U1",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "current",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T30-U1",
+      "check": "current_is_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T30-U2",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T30-U2",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T30-U2",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T30-U2",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "superseded",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T30-U2",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "stale_lifecycle",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T30-U2",
+      "check": "successor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T30-U2",
+      "check": "successor_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T31-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T31-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T31-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T31-U1",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "superseded",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T31-U1",
+      "check": "current_is_valid",
+      "passed": true,
+      "observed": {
+        "status": "historical",
+        "reason": "expired_historical",
+        "marker": "历史记录：不是当前有效知识，仅用于历史查询"
+      },
+      "expected": "valid|historical"
+    },
+    {
+      "unit": "T31-U2",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T31-U2",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "resolved",
+      "expected": "resolved"
+    },
+    {
+      "unit": "T31-U2",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "eligible",
+      "expected": "eligible"
+    },
+    {
+      "unit": "T31-U2",
+      "check": "lifecycle_not_defaulted",
+      "passed": true,
+      "observed": "current",
+      "expected": "not silently current"
+    },
+    {
+      "unit": "T31-U2",
+      "check": "current_is_valid",
+      "passed": true,
+      "observed": {
+        "status": "valid",
+        "reason": "current",
+        "marker": null
+      },
+      "expected": "valid"
+    },
+    {
+      "unit": "T33-U1",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T33-U1",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "relation_incomplete",
+      "expected": "relation_incomplete"
+    },
+    {
+      "unit": "T33-U1",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "conditional",
+      "expected": "conditional"
+    },
+    {
+      "unit": "T33-U1",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T33-U1",
+      "check": "incomplete_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T33-U2",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T33-U2",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "relation_incomplete",
+      "expected": "relation_incomplete"
+    },
+    {
+      "unit": "T33-U2",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "conditional",
+      "expected": "conditional"
+    },
+    {
+      "unit": "T33-U2",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T33-U2",
+      "check": "incomplete_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T33-U3",
+      "check": "anchor_converts",
+      "passed": true,
+      "observed": "ok",
+      "expected": "ok"
+    },
+    {
+      "unit": "T33-U3",
+      "check": "resolution_preserved",
+      "passed": true,
+      "observed": "relation_incomplete",
+      "expected": "relation_incomplete"
+    },
+    {
+      "unit": "T33-U3",
+      "check": "eligibility_preserved",
+      "passed": true,
+      "observed": "conditional",
+      "expected": "conditional"
+    },
+    {
+      "unit": "T33-U3",
+      "check": "forbidden_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T33-U3",
+      "check": "incomplete_not_valid",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not valid"
+    },
+    {
+      "unit": "T30-U3",
+      "check": "out_of_scope_rejected",
+      "passed": true,
+      "observed": "scope_mismatch",
+      "expected": "scope_mismatch"
+    },
+    {
+      "unit": "T31-U1",
+      "check": "generation_mismatch_rejected",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "generation_mismatch",
+        "marker": null,
+        "expectedGeneration": "gen-other",
+        "factGeneration": "gen-joint-fixture"
+      },
+      "expected": "generation_mismatch"
+    },
+    {
+      "unit": "T31-U1",
+      "check": "same_generation_accepted",
+      "passed": true,
+      "observed": {
+        "status": "invalid",
+        "reason": "expired",
+        "marker": null
+      },
+      "expected": "not generation_mismatch"
+    }
+  ],
+  "failures": []
+}

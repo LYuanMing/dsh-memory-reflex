@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "90fad0b651e52b1b9af311d9e906d804087f2098725a56182aba082fa1e9c65f",
-      "bytes": 184102
+      "sha256": "8643d4127e4f4bbce19ab9021097ba0c459a019a890d61aebfad277983ab9e17",
+      "bytes": 185491
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "a1bb79fec4c11da376bb43a94781212f276e0b63fa2d1417309edd15f8a2aa40",
-      "bytes": 113359
+      "sha256": "c071b0f403eff725217d0352e9fb2c8430a4f887cf797f8e83ace82de607f81c",
+      "bytes": 113751
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -344,8 +344,8 @@
     },
     "kscV2ClientIntegration": {
       "path": "docs/KSC_V2_CLIENT_INTEGRATION_REPORT.md",
-      "sha256": "eb4b86c84f82b0a2e4f1010b38eefc3e5a17ab2d8e50899a5dd809074a76af43",
-      "bytes": 7808
+      "sha256": "23b51e4e742bfb3eae0f2d665f5329aad4b5e90d17226065081bed29b02d03d9",
+      "bytes": 9318
     },
     "preStepRevalidation": {
       "path": "docs/PRE_STEP_REVALIDATION_REPORT.md",
@@ -3395,6 +3395,40 @@
           "no production lifecycle/successor positive sample",
           "C run uses mock LLM and shadow mode; no Task Success"
         ]
+      },
+      "jointKscConsumer": {
+        "status": "joint-frozen-fixture-consumer-check",
+        "dataset": "D:/OpenVikingData/memory_ops/tests/ksc_eval/dataset.json",
+        "scenarios": [
+          "T14",
+          "T16",
+          "T18",
+          "T20",
+          "T22",
+          "T25",
+          "T30",
+          "T31",
+          "T33"
+        ],
+        "result": "eval/results/joint-ksc-consumer-20261130.json",
+        "resultBytes": 17548,
+        "resultSha256": "a5144e056491763bf6977580473431891461565f4aef2ab2def54956f957c71e",
+        "checks": 93,
+        "passed": 93,
+        "failed": 0,
+        "referenceControl": {
+          "adapter": "reference",
+          "checks": 162,
+          "passed": 162,
+          "result": "_work/ksc-eval/results-joint/reference.result.json",
+          "note": "synthetic calibration control, not production KSC"
+        },
+        "decision": "D-107",
+        "limitations": [
+          "fixture is constructed from dataset assertions, not an HTTP service",
+          "does not test backend ranking or recall",
+          "T31 as_of is not a full historical resolver"
+        ]
       }
     },
     "capabilities": [
@@ -3507,7 +3541,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-30T14:06:38.206Z"
+    "updatedAt": "2026-11-30T14:17:32.175Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -3539,6 +3573,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T14:06:38.206Z",
+  "updatedAt": "2026-11-30T14:17:32.175Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

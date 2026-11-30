@@ -1582,3 +1582,20 @@
 **证据**：`test/unit/validity.test.mjs` 13/13；真机 C `session-302255ea-aa96-4eeb-83ed-adb08645abde`（v2 独有补回、173 tokens、conditional、step3 已知抑制）；`docs/evidence/KSC-V2-REAL-DSH-20261130.json`（9,591 B，a6b7e1e5…）；报告 `docs/PRE_STEP_REVALIDATION_REPORT.md`、`docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md` §8。
 
 **限制**：无真实并发竞态/SIGKILL 时点测试；C 组是 mock LLM + Shadow，无真实注入或 Task Success。
+
+
+## D-107 联合冻结 KSC 场景的消费端验证
+
+**依据**：m24791；D-104/D-105/D-106。
+
+**问题**：真实 1943 服务只有生产派生语料，缺少 T14/T16/T18/T20/T22/T25/T30/T31/T33 这些生命周期/资格/作用域/并发的受控样本；只跑 Memory Ops 自己的 reference 评估不能证明 Reflex 客户端消费语义正确。
+
+**决定**：
+
+1. 以 Memory Ops 冻结合成数据集 `memory_ops/tests/ksc_eval/dataset.json` 作为联合契约 fixture，新增 `eval/joint-ksc-consumer.mjs` 消费 T14/T16/T18/T20/T22/T25/T30/T31/T33。
+2. 只验证消费端：`assertionToFact` 是否保留 resolution/eligibility/lifecycle，`assessKnowledgeValidity` 是否拒绝 forbidden/ambiguous/incomplete/cross-scope/generation-mismatch，current 与 successor 是否可用。
+3. 不把该 fixture 结果写成真实 KSC 服务或生产语料质量；与 Memory Ops `reference` 控制适配器（162/162）并列记录，二者互补而非双重独立证明。
+
+**结果**：93/93 checks 通过（9 scenarios）；`eval/results/joint-ksc-consumer-20261130.json`。参考控制结果 `_work/ksc-eval/results-joint/reference.result.json`（162/162，synthetic control）。
+
+**限制**：fixture 由数据集断言直接构造，不是 HTTP 服务；不测后端排序/召回；T31 的 as_of 历史语义由客户端返回 `historical`，不等价于完整 as_of 解析。
