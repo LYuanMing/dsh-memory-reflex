@@ -74,7 +74,8 @@ export function extractQuestionEntities(question) {
   const seen = new Set();
   const push = (raw) => {
     const token = String(raw ?? "").trim().replace(/^[的在了和与或及并而但就都也很要会能可]+/, "").replace(/[的吗呢啊吧？?。.!！]+$/, "");
-    if (token.length < 2 || token.length > 16) return;
+    const maxLength = /^[A-Za-z]/.test(token) ? 64 : 16;
+    if (token.length < 2 || token.length > maxLength) return;
     if (ENTITY_STOP.has(token.toLowerCase()) || PARAM_ENTITY.has(token) || ENTITY_ACTION.has(token)) return;
     if (seen.has(token)) return;
     seen.add(token);

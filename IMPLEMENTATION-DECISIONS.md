@@ -1774,3 +1774,23 @@
 **证据**：`docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json`（7,914 B，SHA256 `24254A48E000BA828C703190455CC9C68A78D7E8DA9EF9BB4067CE71A277BDB7`）；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.6。
 
 **限制**：stub 后端、mock 摘要与 mock LLM；follow-up 提问由本轮调查发起，不是独立用户；第二次压缩立即覆盖了新注入，证据是 step2 决策与已提交账本行，不是之后的表面；不证明任务收益。
+
+## D-116 任务焦点：技术属性优先、Phase 限定词优先；真实模型 Task Success pilot
+
+**背景**：用本地 Ollama 真实模型跑 A/B Task Success pilot 时发现两个 Need focus 缺陷。① `extractQuestionEntities` 把超过 16 字符的 ASCII 技术属性（如 `commitTokenThreshold`，20 字符）丢弃，导致 `OpenViking 的 commitTokenThreshold 是多少` 的 focus 只剩 `OpenViking`，所有候选 `entity=0`，Topic-only 输出 5、注入路径完全失效。② 修复长度后，把 `OpenViking Phase 4.2 查询用的 max_tokens` 的 focus 选成通用属性 `max_tokens`，FactIndex 注入 `legacy-events` 里的 2048，输出 2048；而正确事实是 `Phase 4.2 ... max_tokens=6000`。
+
+**修复**：
+- `core/facts/parser.mjs` 的 question-entity 长度上限按 ASCII 64 / CJK 16 区分，保留长技术属性。
+- `core/need/detector.mjs` 的 focus 选择顺序：R13 frame entity → phase/version 限定词（`Phase 4.2`、`v0.5.3`）→ `的` 后的技术属性（排除“用的/所需/所的”）→ 其他技术 token（含 `_`/数字/`.` 或长度 ≥12）→ entities[0] → frame entity。
+- `core/need/task-frame.mjs`：显式问号句优先于尾部“只回答数字”等回答指令；冒号后的问句与指令前缀分离。
+- `core/select/grounding.mjs`：`primaryEntity` 优先 `need.structure.focus`；parameter 支持同句实体-值绑定（不跨句）；`cleanAttribute` 剥离“的值/数值/取值/参数值/值”，必要时从“的”前恢复英文属性名。
+
+**真实模型 pilot**：Ollama `qwen3.5:4b-32k`（num_ctx 32768）+ 真实 OpenViking 0.5.3 只读快照 + 实验 FactIndex（1,537 facts，BGE-M3 dense + BM25 + RRF）。A 臂不加载 Reflex，B 臂加载 Reflex active + FactIndex，两臂同一提示词，都先调用成功的 `working_directory`（省略 cd），再回答单值配置问题。结果 A 0/3、B 3/3：Phase 4.2 max_tokens 32768→6000（F007）、配置回读 timeout 5000→900（F012）、commitTokenThreshold 1500→8000（F008）。三个 B 会话均为 step 1 `no_candidates` → 工具成功 → step 2 注入；FactIndex 查询 148–231 ms 返回 64 候选。
+
+**关键负对照**：同一 commitTokenThreshold 问题在 Topic-only B 运行（`session-9cbfb6e3-0b79-4cc8-b2c1-93a8c2542e1b`）中 focus 已正确但 25 个 topic 候选全部 `entity=0`，最终输出 5；接 FactIndex 后 step2 注入 F008，输出 8000。这说明事实级召回补回了 Topic Top-5 的遗漏，不是措辞变化。
+
+**决定**：Need focus 必须优先“问题真正问的那个属性/限定词”，不能优先产品名或通用参数名；Phase/版本限定词比通用属性更具体。该修复只改选择/焦点，不改 `minRelevance`、`scoreThreshold`、总体架构或生产默认值。
+
+**证据**：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json`（8,010 B，SHA256 `7867a59d3561de9cec09d4b3d07cd63964e20e3619ba188c0a281f19de8e92a0`）、`-decisions.jsonl`（11,668 B，SHA256 `283752c65778a62c6eea3b7adb96527d01d84d9800e8b8b35f5d68b2dcee553e`）、`-ledger.jsonl`（3,169 B，SHA256 `ae4b217839617d13bbb0ed7299127236ad84c671f40a63f1828a322dc179b53c`）；报告 `docs/TASK_SUCCESS_PILOT_REPORT.md`；evaluation-report §2.32。
+
+**限制**：n=3、单模型、单 prompt 模板、任务在早前失败案例上选定、非盲测、非人审；注入事实 lifecycle=unknown（conditional）；FactIndex 是实验派生索引，不是生产 Fact API/Registry；不证明真实用户 Task Success、Steps/Wrong-path 收益或生产 Active/Tier2。

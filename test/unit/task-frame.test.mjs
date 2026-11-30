@@ -12,6 +12,18 @@ test("long brief keeps the goal and the final ask, not the first 160 characters"
   assert.equal(f.constraints.length >= 1, true);
 });
 
+test("an explicit question wins over a trailing answer instruction", () => {
+  const f = extractTaskFrame("recallMaxTokens 最多可以设多少？必须根据项目记忆回答，只回答数字。");
+  assert.match(f.ask, /recallMaxTokens/);
+  assert.match(f.question, /recallMaxTokens/);
+});
+
+test("a question after a colon is separated from the instruction prefix", () => {
+  const f = extractTaskFrame("先调用 working_directory 工具查看当前目录，然后再回答：配置回读 timeout 的值是多少？只回答数字。");
+  assert.match(f.question, /配置回读 timeout/);
+  assert.doesNotMatch(f.question, /working_directory/);
+});
+
 test("delegated subagent briefs are not user tasks", () => {
   assert.equal(isDelegatedMessage("你是 Phase 5.9.1 的实现 subagent（独立工作区）。"), true);
   assert.equal(isDelegatedMessage("检查 subagent 的调度实现"), false);

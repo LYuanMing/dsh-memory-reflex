@@ -1,0 +1,87 @@
+# Task Success Pilot — 本地真实模型 A/B（2026-12-01）
+
+## 1. 范围
+
+本报告只回答一个窄问题：**当 Agent 在真实执行中先调用工具、再回答一个项目知识问题时，Reflex 的 FactIndex 混合召回能否把正确事实按时送达并改变最终答案？**
+
+- 模型：本地 Ollama `qwen3.5:4b-32k`（`num_ctx=32768`），真实生成，不是 mock LLM。
+- 宿主：DSH 0.2.2-rc.3 headless，Node 26.13.0，隔离 profile + patch。
+- 记忆后端：真实 OpenViking 0.5.3（127.0.0.1:1934）的只读 topic 快照；FactIndex 是从该快照构建的实验派生索引（BGE-M3 dense + BM25 + RRF，1,537 facts），不是生产 Fact API/Registry。
+- 两臂提示词完全相同；都先调用 `working_directory`（省略 `cd` 参数，调用成功），再回答。A 臂不加载 Reflex，B 臂加载 Reflex active + FactIndex。
+- 任务答案为单个数字，由真实配置事实唯一确定；任务在早前失败案例基础上选定，**不是独立盲测集**。
+
+## 2. 结果
+
+| 任务 | 问题 | 期望 | A（无记忆） | B（Reflex + FactIndex） | B 注入 |
+|---|---|---|---|---|---|
+| T1 | OpenViking Phase 4.2 查询用的 max_tokens 是多少？ | 6000 | 32768（错） | **6000（对）** | F007 `Ff9484cc511`，step 2，180 tokens |
+| T2 | 配置回读 timeout 的值是多少？ | 900 | 5000（错） | **900（对）** | F012 `Fa25c513d9e`，step 2，183 tokens |
+| T3 | OpenViking 的 commitTokenThreshold 是多少？ | 8000 | 1500（错） | **8000（对）** | F008 `F8bdf5badf8`，step 2，175 tokens |
+
+合计：A 0/3，B 3/3。B 的三次注入都发生在 **step 1 弃权（no_candidates）→ 工具成功（isError=false）→ step 2 注入**；即知识是在执行期、由工具结果创造的第二模型步骤中到达的，不是首轮用户消息前预置。
+
+三个 B 会话：
+
+- T1 `session-6d429ef1-985b-44f9-aef1-41bb17c9f6ef`，事实来源 `viking://user/admin/memories/topics/openviking/topic-recall-capacity.md`
+- T2 `session-c554debc-2fd9-4609-a426-ff686f644b66`，事实来源 `viking://user/admin/memories/topics/openviking/context-notes.md`
+- T3 `session-85126416-9539-4cae-ac6e-ff468cf885ed`，事实来源 `viking://user/admin/memories/topics/openviking/dsh-plugin-config.md`
+
+## 3. 机制轨迹（T3，完整）
+
+1. step 1：user 问题准入 knowledge/parameter need，focus=`commitTokenThreshold`；FactIndex 异步尚未返回，pre-step 弃权 `no_candidates`。
+2. 模型调用 `working_directory`（无参数），工具成功返回 `D:\OpenVikingData\dsh-memory-reflex`。
+3. step 2：异步召回已就绪；pre-step 选择 `F8bdf5badf8`（native F008，53 fact tokens / 175 framed tokens），写入 `user/message` seq=20；模型在第二次请求看到注入块，输出 8000。
+4. step 3：need 已 satisfied，不再重复注入。
+
+T1/T2 的轨迹相同；B 的 `fact_index_query` 分别在 148–231 ms 内返回 64 条候选。
+
+## 4. 证据
+
+- 结构化证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json`
+  - SHA256 `7867a59d3561de9cec09d4b3d07cd63964e20e3619ba188c0a281f19de8e92a0`，8,010 B。
+- 三会话决策子集：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-decisions.jsonl`
+  - SHA256 `283752c65778a62c6eea3b7adb96527d01d84d9800e8b8b35f5d68b2dcee553e`，11,668 B。
+- 三会话注入账本：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201-ledger.jsonl`
+  - SHA256 `ae4b217839617d13bbb0ed7299127236ad84c671f40a63f1828a322dc179b53c`，3,169 B。
+- 冻结快照：`eval/snapshot-live/`（1,537 facts；排除 2 个评测自生成 topic；`factsSha256=68818ce6…f22`）。
+- FactIndex 构建产物不入库（21,682,673 B，SHA256 `b0d2523d8e1fb095ce54091e3e8cb2aba004d87de81f30090fae549d39fe90cf`）；构建命令见 §6。
+
+## 5. 能证明什么、不能证明什么
+
+能证明：
+
+- 在本机真实模型 + 真实 OpenViking 快照 + 隔离 headless DSH 中，Reflex 可以在工具执行后的第二模型步骤注入正确事实，并改变最终数值答案。
+- FactIndex 能找回 Topic Top-5 未带回的 `commitTokenThreshold` 事实：同一问题的 Topic-only B 运行（`session-9cbfb6e3-…`）focus 已正确但 25 个 topic 候选全部 entity=0，最终输出 5；接 FactIndex 后 step2 注入 F008，输出 8000。
+- 注入块包含来源 URI、native fact id、revision、证据状态与“知识有效性未知”的条件化标注；不是整段 topic 注入。
+
+不能证明：
+
+- 不能把 3/3 当作 Task Success 率：n=3、单模型、单 prompt 模板、任务非盲测。
+- 不能证明真实用户任务的收益、Steps 减少、Wrong-path 减少或成本收益。
+- 不能证明生产 Fact API/Registry、生产 Active/Tier2、官方 0.5.42 Auto Recall 的行为。
+- 注入事实的 lifecycle 仍为 `unknown`，因此按 conditional 注入；这不等于生产级事实有效性已验证。
+- 不替代 100 条 human_review、14 天 Shadow、Coverage 人工复核或发布门禁。
+
+## 6. 复现
+
+1. 启动 OpenViking 1934 与 Ollama；创建 32k 模型：
+
+   ```
+   FROM qwen3.5:4b
+   PARAMETER num_ctx 32768
+   ```
+
+2. 构建冻结快照与索引（不写生产 topics）：
+
+   ```
+   $env:EVAL_OUT_DIR='eval/snapshot-live'; node eval/build-live-dataset.mjs
+   $env:EVAL_DATASET_DIR='eval/snapshot-live'; $env:EVAL_INDEX_PATH='_work/ollama-fact-index.json'; node eval/build-fact-index.mjs
+   ```
+
+3. 用 `_work/ollama-no-reflex.patch.yml`（A）和 `_work/ollama-reflex-factindex.patch.yml`（B）跑 headless；B 的 `retrieval.factIndex.statePath` 指向第 2 步产物。两臂提示词必须相同，并让 `working_directory` 省略 `cd`。
+
+4. 审计目录 `D:/OpenVikingData/_work/reflex-ollama-task` 检查 `pre_step_decision`、`fact_index_query`、`injection-ledger.jsonl`。
+
+## 7. 结论
+
+这是 Reflex 的第一个**真实模型端到端 Task Success pilot**：执行期工具步骤后按时注入、最终答案由错转对。它把 E7 从 pending 推进到 “pilot / mechanism-level”，但不改变生产 Active 的 blocked 状态；下一步应把它扩展为 50 任务、独立盲测、多模型与人工判分，并单独报告 Task Success、Steps、Wrong-path、tokens 与 OTR。

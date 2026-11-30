@@ -4,9 +4,10 @@ import { createHash } from "node:crypto";
 import { normalizeConfig } from "../core/config/schema.mjs";
 import { OpenVikingClient } from "../core/retrieval/client.mjs";
 import { RetrievalRouter } from "../core/retrieval/router.mjs";
+import { filterEvalTopics } from "./lib/corpus-filter.mjs";
 
 const root = resolve(import.meta.dirname, "..");
-const outDir = join(root, "eval", "snapshot");
+const outDir = process.env.EVAL_OUT_DIR ? resolve(root, process.env.EVAL_OUT_DIR) : join(root, "eval", "snapshot");
 const project = process.env.EVAL_PROJECT ?? "openviking";
 const config = normalizeConfig({
   mode: "active",
@@ -18,9 +19,12 @@ const client = new OpenVikingClient(config);
 const router = new RetrievalRouter({ config, client });
 const recall = await router.recall({ query: "", sessionId: "snapshot", needId: "snapshot" });
 if (!recall.documents.length) throw new Error("no topics returned for " + config.scope.scopeUri);
+const filtered = filterEvalTopics(recall.documents.map((doc) => ({ ...doc, uri: doc.item.uri })));
+const documents = filtered.items;
+const excludedTopics = filtered.excluded;
 
 const facts = [];
-for (const doc of recall.documents) {
+for (const doc of documents) {
   for (const f of doc.parsed.facts) facts.push({ ...f, sourceUri: doc.item.uri, docRevision: doc.docRevision });
 }
 const byEntity = new Map();
@@ -83,7 +87,8 @@ const manifest = {
   project,
   scopeUri: config.scope.scopeUri,
   generatedAt: new Date().toISOString(),
-  topics: recall.documents.map((d) => ({ uri: d.item.uri, docRevision: d.docRevision, facts: d.parsed.facts.length })),
+  topics: documents.map((d) => ({ uri: d.item.uri, docRevision: d.docRevision, facts: d.parsed.facts.length })),
+  excludedEvalTopics: excludedTopics,
   facts: unique.length,
   tasks: tasks.length,
   positives: positiveFacts.length,

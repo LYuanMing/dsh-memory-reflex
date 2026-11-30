@@ -73,6 +73,11 @@ function quoteWrapped(clause) {
 }
 
 export function primaryEntity(need) {
+  // The detector's structured focus is the subject the need was admitted for;
+  // the raw entity list is extraction order and may start with a broader
+  // product name ("OpenViking") while the decision is about "Phase 4.2".
+  const focus = String(need?.structure?.focus ?? "").trim();
+  if (focus.length >= 2 && !STOP.has(focus)) return focus;
   for (const e of need?.entities ?? []) {
     const s = String(e ?? "").trim();
     if (s.length >= 2 && !STOP.has(s)) return s;
@@ -83,6 +88,7 @@ export function primaryEntity(need) {
 function cleanAttribute(raw) {
   return String(raw ?? "")
     .replace(/必须|到底|究竟|大概|一般|具体/g, "")
+    .replace(/\s*(?:的)?\s*(?:取值|数值|参数值|值)\s*$/g, "")
     .replace(/\s*(?:应|应该|应当|需要|必须|可|可以)?\s*(?:设为|设置为|调整为|改为|改到|降到|调到|减少到|增加到|降低到|提高到|调低|提高|降低|减少|增加|调整|设|取)\s*(?:到|为|成)?\s*$/g, "")
     .trim();
 }
@@ -90,7 +96,13 @@ function cleanAttribute(raw) {
 export function attributeTokens(need) {
   const q = String(need?.question ?? "");
   const m = q.match(QUESTION_ATTR);
-  const raw = cleanAttribute(m?.[1] ?? "");
+  let raw = cleanAttribute(m?.[1] ?? "");
+  // "配置回读 timeout 的值是多少" captures only the generic word 值. Recover
+  // the attribute immediately before 的 instead of treating 值 as a key.
+  if (!raw) {
+    const m2 = q.match(/([A-Za-z][A-Za-z0-9_.-]{1,40})\s*的\s*(?:值|取值|数值|参数值|多少|上限|下限|默认值)/);
+    if (m2) raw = m2[1];
+  }
   // No explicit attribute phrase: treat it as a scenario question and let
   // parameterSupport require a concrete entity binding instead of inventing a
   // token from the gap type (which would demand the literal word "parameter").
@@ -122,22 +134,29 @@ export function bindingValues(statement, entity) {
 function parameterSupport(need, fact, entity) {
   const tokens = attributeTokens(need).filter((t) => !/^(取值或限制|取值|限制|参数|多少|默认值|默认|上限|下限|最大值|最小值|阈值|范围)$/.test(t));
   const limitMarker = /(上限|下限|默认|最大|最小|阈值|范围|不超过|至少|最多|限制)/;
-  for (const c of clauses(fact.statement)) {
-    if (negatedGap(c, "parameter")) continue;
-    if (!entityIn(c, entity)) continue;
+  const clauseMatch = (c) => {
+    if (negatedGap(c, "parameter")) return false;
+    if (!entityIn(c, entity)) return false;
     const values = bindingValues(c, entity);
     if (tokens.length) {
       const namesAttribute = tokens.some((t) => c.toLowerCase().includes(t.toLowerCase()));
-      if (!namesAttribute) continue;
+      if (!namesAttribute) return false;
       // A binding (including "timeout/重试：300" and "timeout 900 -> 300") is
       // stronger evidence than a bare limit word, but keep the old fallback
       // for facts that phrase the limit without an equals/colon.
-      if (values.length || (limitMarker.test(c) && /\d/.test(c))) return true;
-      continue;
+      const attributeBound = tokens.some((t) => bindingValues(c, t).length > 0);
+      return values.length > 0 || attributeBound || (limitMarker.test(c) && /\d/.test(c));
     }
     // Generic "取值/限制" question: require an actual value binding. A bare
     // limit word is usually an echo of the question.
-    if (values.length) return true;
+    return values.length > 0;
+  };
+  for (const c of clauses(fact.statement)) if (clauseMatch(c)) return true;
+  // A sentence often introduces the subject once and lists values in a later
+  // comma clause ("Phase 4.2 ...：默认 purpose=coding、max_tokens=6000").
+  // Allow that association only inside one sentence, never across sentences.
+  for (const s of String(fact.statement ?? "").split(/[。；;\n]/).map((x) => x.trim()).filter(Boolean)) {
+    if (clauseMatch(s)) return true;
   }
   return false;
 }

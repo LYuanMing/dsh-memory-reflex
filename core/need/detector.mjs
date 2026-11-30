@@ -102,7 +102,20 @@ export class NeedDetector {
       // fallback only when no task subject exists.
       const gapSource = rule.id === "R13" && frame?.objective ? frame.objective : question;
       const gapType = rule.kind === "knowledge" ? inferQuestionGap(gapSource) : rule.gap;
-      const focus = (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
+      // A technical attribute name is a more useful focus than a product or
+      // project owner: "OpenViking 的 commitTokenThreshold 是多少" must look up
+      // commitTokenThreshold, while OpenViking is only the owner.  Prefer the
+      // ASCII token after "的", then a clearly technical token (separator,
+      // digit, or a long camelCase name); CJK owners otherwise stay first.
+      const asciiEntities = entities.filter((entity) => /^[A-Za-z][A-Za-z0-9_.-]{2,}$/.test(String(entity)));
+      // "Phase 4.2 查询用的 max_tokens" is about that phase, not about the
+      // generic max_tokens setting, so a phase/version qualifier wins first.
+      const phaseEntity = entities.find((entity) => /^Phase\s+\d/i.test(String(entity)) || /^v\d+\.\d+/i.test(String(entity)));
+      const afterDe = String(question).match(/(?<![用所需])的\s*([A-Za-z][A-Za-z0-9_.-]{2,})/)?.[1];
+      const technicalAttribute = afterDe && asciiEntities.includes(afterDe)
+        ? afterDe
+        : asciiEntities.find((entity) => /[_0-9.]/.test(entity) || String(entity).length >= 12) ?? null;
+      const focus = (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
       const structure = {
         focus,
         requiredAttribute: gapType,

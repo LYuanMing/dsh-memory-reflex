@@ -36,11 +36,24 @@ export function extractTaskFrame(text) {
   const sentences = splitSentences(body).filter((s) => !BOILERPLATE.test(s));
   const foreground = sentences.filter((s) => !BACKGROUND.test(s));
   const goal = foreground.find((s) => GOAL.test(s) && !ASK.test(s) && !CONSTRAINT.test(s)) ?? "";
-  const ask = [...foreground].reverse().find((s) => ASK.test(s) || /[?？]$/.test(s)) ?? "";
+  // A trailing instruction clause can contain 回答 (ASK) and would otherwise
+  // replace the actual question, losing the subject ("recallMaxTokens 是多少？
+  // 只回答数字。" must keep the first sentence). Prefer a sentence that ends in
+  // a question mark, then fall back to the ASK verb.
+  const explicitQuestion = [...foreground].reverse().find((s) => /[?？]$/.test(s));
+  const ask = explicitQuestion ?? [...foreground].reverse().find((s) => ASK.test(s)) ?? "";
+  // "先做 X，然后再回答：问题？" is one sentence because the colon does not
+  // terminate it. Keep only the question after the last colon so the subject
+  // is not lost to the instruction prefix.
+  const askTail = (() => {
+    const idx = Math.max(ask.lastIndexOf("："), ask.lastIndexOf(":"));
+    if (idx >= 0 && /[?？]$/.test(ask)) return normalizeSpace(ask.slice(idx + 1));
+    return ask;
+  })();
   const constraints = foreground.filter((s) => CONSTRAINT.test(s)).slice(0, 4);
   const deliverable = foreground.filter((s) => DELIVERABLE.test(s)).slice(-2);
   const parts = [];
-  for (const p of [goal, ask]) {
+  for (const p of [goal, askTail]) {
     if (p && !parts.includes(p)) parts.push(p);
   }
   if (!parts.length && foreground.length) parts.push(foreground[0]);

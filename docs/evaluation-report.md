@@ -894,3 +894,12 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 会话 session-88f2f2eb-3620-447d-936f-246c88466478。第二次压缩在 step3 立即覆盖 seq 111，故证据是 step2 决策与已提交账本行，不是之后表面。
 - 限制：stub 后端、mock 摘要（刻意不含 COM15）、mock LLM；follow-up 提问由本轮调查发起；不证明真实摘要器、真实模型或任务收益。生产 Active/Tier2 未启用。
 - 证据：docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json（7,914 B，SHA256 24254A48...BDB7）；D-115；docs/CONTEXT_AWARENESS_EVALUATION.md §4.6。
+
+## 2.32 真实模型 Task Success pilot：工具步骤后的按时注入（2026-12-01）
+
+- 目的：补 E7 的真实模型端到端证据。本地 Ollama `qwen3.5:4b-32k`（num_ctx 32768）+ 真实 OpenViking 0.5.3 只读快照 + 实验 FactIndex（1,537 facts，BGE-M3 dense + BM25 + RRF）；A 臂不加载 Reflex，B 臂加载 Reflex active + FactIndex，两臂提示词相同，都先调用成功的 `working_directory`（省略 cd），再回答一个单值配置问题。
+- 结果：A 0/3、B 3/3。T1 Phase 4.2 max_tokens：A 32768 / B 6000（F007 `Ff9484cc511`，180 tokens）；T2 配置回读 timeout：A 5000 / B 900（F012 `Fa25c513d9e`，183 tokens）；T3 commitTokenThreshold：A 1500 / B 8000（F008 `F8bdf5badf8`，175 tokens）。
+- 机制：三个 B 会话都是 step 1 `no_candidates` → 工具成功（isError=false）→ step 2 注入；FactIndex 查询 148–231 ms 返回 64 条候选；注入块带来源 URI、native id、revision 与 conditional（lifecycle unknown）标注。
+- 关键对照：同一 commitTokenThreshold 问题在 Topic-only B 运行（`session-9cbfb6e3-0b79-4cc8-b2c1-93a8c2542e1b`）中 focus 已正确但 25 个 topic 候选全部 entity=0，最终输出 5；接 FactIndex 后 step2 注入 F008，输出 8000。这证明事实级召回补回了 Topic Top-5 的遗漏，而不仅是改了措辞。
+- 限制：n=3、单模型、单 prompt 模板、任务在早前失败案例上选定、非盲测、非人审；注入事实 lifecycle=unknown（conditional）；FactIndex 是实验派生索引，不是生产 Fact API/Registry；不证明真实用户 Task Success、Steps/Wrong-path 收益或生产 Active/Tier2。
+- 证据：`docs/evidence/TASK-SUCCESS-OLLAMA-20261201.json`（8,010 B，SHA256 7867a59d...92a0）、`-decisions.jsonl`（11,668 B）、`-ledger.jsonl`（3,169 B）；快照 `eval/snapshot-live/`；D-116；详见 [TASK_SUCCESS_PILOT_REPORT](TASK_SUCCESS_PILOT_REPORT.md)。

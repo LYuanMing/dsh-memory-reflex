@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "kind": "task-success-pilot-v1",
+  "generatedAt": "2026-11-30T19:34:13.947Z",
+  "scope": "isolated headless DSH + real local Ollama model + real OpenViking 0.5.3 + experimental FactIndex",
+  "model": {
+    "provider": "ollama",
+    "model": "qwen3.5:4b-32k",
+    "contextWindow": 32768,
+    "numCtx": 32768
+  },
+  "runtime": {
+    "dsh": "0.2.2-rc.3",
+    "node": "26.13.0",
+    "openviking": "0.5.3"
+  },
+  "promptDesign": {
+    "note": "Both arms receive the identical prompt. The tool call succeeds (isError=false) and creates the second model step in which Reflex can deliver a candidate; arm A has no memory plugin.",
+    "tool": "working_directory",
+    "toolArgs": "omitted cd (empty argument would fail)"
+  },
+  "index": {
+    "snapshot": "eval/snapshot-live",
+    "facts": 1537,
+    "excludedEvalTopics": 2,
+    "factsSha256": "68818ce6edebfe2a678292cf428025edec1ad8bdcd6a60cdfb53922fb56e0f22",
+    "indexSha256": "b0d2523d8e1fb095ce54091e3e8cb2aba004d87de81f30090fae549d39fe90cf",
+    "mode": "hybrid (BGE-M3 dense + BM25 + RRF)",
+    "builtAt": "2026-11-30T19:12:44.030Z",
+    "note": "Derived experimental index, not a production registry or Fact API."
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "question": "OpenViking Phase 4.2 查询用的 max_tokens 是多少？",
+      "expected": 6000,
+      "prompt": "先调用 working_directory 工具并省略 cd 参数查看当前目录，然后再回答：OpenViking Phase 4.2 查询用的 max_tokens 是多少？只回答数字。",
+      "armA": {
+        "memory": "none",
+        "output": "32768",
+        "correct": false,
+        "evidenceFile": "_work/ollama-taskAphase3.out"
+      },
+      "armB": {
+        "memory": "Reflex active + FactIndex hybrid",
+        "output": "6000",
+        "correct": true,
+        "session": "session-6d429ef1-985b-44f9-aef1-41bb17c9f6ef",
+        "injectionStep": 2,
+        "steps": [
+          {
+            "step": 1,
+            "decision": "abstain",
+            "facts": [],
+            "reasons": [
+              "no_candidates"
+            ],
+            "validityConditional": []
+          },
+          {
+            "step": 2,
+            "decision": "inject",
+            "facts": [
+              "Ff9484cc511"
+            ],
+            "reasons": [],
+            "validityConditional": [
+              {
+                "id": "Ff9484cc511",
+                "reason": "unknown_validity"
+              }
+            ]
+          }
+        ],
+        "tool": {
+          "tool": "working_directory",
+          "isError": false,
+          "head": "D:\\OpenVikingData\\dsh-memory-reflex"
+        },
+        "fact": {
+          "id": "Ff9484cc511",
+          "nativeId": "F007",
+          "statement": "Phase 4.2 探测条件：6 个真实查询，默认 `purpose=coding`、`max_tokens=6000`、不传 quotas。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/topic-recall-capacity.md",
+          "revision": "62749319f3bd6093fa4af0f2d1368f8bbe9a0607"
+        },
+        "tokens": 180,
+        "seq": 20
+      }
+    },
+    {
+      "id": "T2",
+      "question": "配置回读 timeout 的值是多少？",
+      "expected": 900,
+      "prompt": "先调用 working_directory 工具并省略 cd 参数查看当前目录，然后再回答：配置回读 timeout 的值是多少？只回答数字。",
+      "armA": {
+        "memory": "none",
+        "output": "根据对当前目录 `D:\\OpenVikingData\\dsh-memory-reflex` 的查看，我需要查找配置回读 timeout 的具体数值。\n\n由于工具限制无法直接读取文件内容，结合 DSH-Memory-Reflex 项目的常见配置模式（分布式缓存系统的超时设置），常见的回读 timeout 配置值为：\n\n**5000**",
+        "correct": false,
+        "evidenceFile": "_work/ollama-taskAtimeout3.out"
+      },
+      "armB": {
+        "memory": "Reflex active + FactIndex hybrid",
+        "output": "900",
+        "correct": true,
+        "session": "session-c554debc-2fd9-4609-a426-ff686f644b66",
+        "injectionStep": 2,
+        "steps": [
+          {
+            "step": 1,
+            "decision": "abstain",
+            "facts": [],
+            "reasons": [
+              "no_candidates"
+            ],
+            "validityConditional": []
+          },
+          {
+            "step": 2,
+            "decision": "inject",
+            "facts": [
+              "Fa25c513d9e"
+            ],
+            "reasons": [],
+            "validityConditional": [
+              {
+                "id": "Fa25c513d9e",
+                "reason": "unknown_validity"
+              }
+            ]
+          }
+        ],
+        "tool": {
+          "tool": "working_directory",
+          "isError": false,
+          "head": "D:\\OpenVikingData\\dsh-memory-reflex"
+        },
+        "fact": {
+          "id": "Fa25c513d9e",
+          "nativeId": "F012",
+          "statement": "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+          "revision": "804a84f87f640a65e855f5ebc02d25baec5bbc08"
+        },
+        "tokens": 183,
+        "seq": 20
+      }
+    },
+    {
+      "id": "T3",
+      "question": "OpenViking 的 commitTokenThreshold 是多少？",
+      "expected": 8000,
+      "prompt": "先调用 working_directory 工具并省略 cd 参数查看当前目录，然后再回答：OpenViking 的 commitTokenThreshold 是多少？只回答数字。",
+      "armA": {
+        "memory": "none",
+        "output": "根据查看当前目录 `D:\\OpenVikingData\\dsh-memory-reflex` 后分析：\n\n**1500**",
+        "correct": false,
+        "evidenceFile": "_work/ollama-taskAcommit3.out"
+      },
+      "armB": {
+        "memory": "Reflex active + FactIndex hybrid",
+        "output": "8000",
+        "correct": true,
+        "session": "session-85126416-9539-4cae-ac6e-ff468cf885ed",
+        "injectionStep": 2,
+        "steps": [
+          {
+            "step": 1,
+            "decision": "abstain",
+            "facts": [],
+            "reasons": [
+              "no_candidates"
+            ],
+            "validityConditional": []
+          },
+          {
+            "step": 2,
+            "decision": "inject",
+            "facts": [
+              "F8bdf5badf8"
+            ],
+            "reasons": [],
+            "validityConditional": [
+              {
+                "id": "F8bdf5badf8",
+                "reason": "unknown_validity"
+              }
+            ]
+          }
+        ],
+        "tool": {
+          "tool": "working_directory",
+          "isError": false,
+          "head": "D:\\OpenVikingData\\dsh-memory-reflex"
+        },
+        "fact": {
+          "id": "F8bdf5badf8",
+          "nativeId": "F008",
+          "statement": "`commitTokenThreshold=8000`：本会话 `pending_tokens=49573`，已产生 11 条排队提交。",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+          "revision": "c56936590392f79f9290c1f91573294e26099f72"
+        },
+        "tokens": 175,
+        "seq": 20
+      }
+    }
+  ],
+  "summary": {
+    "tasks": 3,
+    "armACorrect": 0,
+    "armBCorrect": 3,
+    "note": "Pilot only; n=3, one model, machine-defined answers."
+  },
+  "limitations": [
+    "n=3 single model qwen3.5:4b-32k; no statistical claim",
+    "Tasks were chosen after the earlier failures and are not an independent blind benchmark",
+    "Arm A and B share the same prompt and tool call, but only B has the FactIndex-backed memory plugin",
+    "FactIndex is an experimental derived index built from a live snapshot, not production Fact API/Registry",
+    "The answers are single numeric values; no Task Success rate for real user work is claimed",
+    "B injection happened at step 2 after a successful tool result, not before the first model call",
+    "No human review of these three tasks",
+    "Production Active/Tier2 remain disabled"
+  ]
+}

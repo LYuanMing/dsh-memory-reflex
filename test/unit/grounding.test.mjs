@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { assessGapCoverage } from "../../core/select/necessity.mjs";
-import { assessGrounding, attributeTokens } from "../../core/select/grounding.mjs";
+import { assessGrounding, attributeTokens, primaryEntity } from "../../core/select/grounding.mjs";
 import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
 
 const config = makeConfig({ select: { grounding: true, minRelevance: 0 } });
@@ -311,4 +311,50 @@ test("unchanged wording is continuity, not negation", async () => {
   assert.equal(detectNegation("embedding max_concurrent=2 不变。"), false);
   assert.equal(detectNegation("维持不变，仍为 2。"), false);
   assert.equal(detectNegation("服务不可用，未启动。"), true);
+});test("grounding accepts a parameter binding in the same sentence as the subject", () => {
+  const need = {
+    question: "OpenViking Phase 4.2 查询用的 max_tokens 是多少？",
+    entities: ["OpenViking", "Phase 4.2", "max_tokens"],
+    structure: { focus: "Phase 4.2" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "Phase 4.2 探测条件：6 个真实查询，默认 `purpose=coding`、`max_tokens=6000`、不传 quotas。",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "assertion"
+  };
+  assert.equal(primaryEntity(need), "Phase 4.2");
+  assert.equal(assessGrounding({ need, fact }).ok, true);
+});
+
+test("grounding rejects a parameter binding from a different sentence", () => {
+  const need = {
+    question: "Phase 4.2 的 max_tokens 是多少？",
+    entities: ["Phase 4.2", "max_tokens"],
+    structure: { focus: "Phase 4.2" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "Phase 4.2 只是背景说明。另一个配置的 max_tokens=6000。",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "assertion"
+  };
+  assert.equal(assessGrounding({ need, fact }).ok, false);
+});test("grounding strips a generic value suffix and binds the attribute token", () => {
+  const need = {
+    question: "配置回读 timeout 的值是多少？",
+    entities: ["配置回读", "timeout"],
+    structure: { focus: "配置回读" },
+    gap: { type: "parameter" },
+    scopeUri: "viking://user/admin/memories/topics/openviking/"
+  };
+  const fact = {
+    statement: "配置回读（服务同一加载路径）：`max_concurrent=2 / timeout=900 / file_chars=12000 / batch=25` 全部命中。",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    assertionType: "assertion"
+  };
+  assert.deepEqual(attributeTokens(need), ["timeout"]);
+  assert.equal(assessGrounding({ need, fact }).ok, true);
 });

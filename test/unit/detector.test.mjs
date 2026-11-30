@@ -108,6 +108,42 @@ test("different failures from the same tool are still separate needs", () => {
   assert.equal(second.length, 1);
 });
 
+test("focus prefers a technical attribute over its owner", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const [need] = det.detectAndAdmit({
+    type: "user-message",
+    text: "OpenViking 的 commitTokenThreshold 是多少？",
+    entities: ["OpenViking", "commitTokenThreshold"],
+    question: "OpenViking 的 commitTokenThreshold 是多少？"
+  }, st);
+  assert.equal(need.structure.focus, "commitTokenThreshold");
+});
+
+test("focus keeps a phase qualifier instead of a generic attribute", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const [need] = det.detectAndAdmit({
+    type: "user-message",
+    text: "OpenViking Phase 4.2 查询用的 max_tokens 是多少？",
+    entities: ["Phase 4.2", "OpenViking", "max_tokens", "4.2 查询用"],
+    question: "OpenViking Phase 4.2 查询用的 max_tokens 是多少？"
+  }, st);
+  assert.equal(need.structure.focus, "Phase 4.2");
+});
+
+test("focus falls back to a CJK owner when no technical attribute is present", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const [need] = det.detectAndAdmit({
+    type: "user-message",
+    text: "OpenViking 有哪些已知限制？",
+    entities: ["OpenViking"],
+    question: "OpenViking 有哪些已知限制？"
+  }, st);
+  assert.equal(need.structure.focus, "OpenViking");
+});
+
 test("a tool result that merely mentions an error is not a failure", () => {
   const det = new NeedDetector({ config: makeConfig() });
   const st = state();

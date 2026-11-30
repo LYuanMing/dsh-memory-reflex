@@ -894,3 +894,13 @@
 - 会话 session-88f2f2eb-3620-447d-936f-246c88466478；第二次压缩在 step3 覆盖 seq 111，证据是 step2 决策与已提交账本行。
 - 证据：docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json（7,914 B，SHA256 24254A48E000BA828C703190455CC9C68A78D7E8DA9EF9BB4067CE71A277BDB7）；D-115；报告 docs/CONTEXT_AWARENESS_EVALUATION.md §4.6。
 - 限制：stub 后端、mock 摘要（刻意不含 COM15）、mock LLM；follow-up 提问由本轮调查发起；不证明真实摘要器、真实模型或任务收益；生产 Active/Tier2 未启用。
+
+## 83. 真实模型 Task Success pilot（2026-12-01）
+
+- 本地 Ollama `qwen3.5:4b-32k`（num_ctx 32768）+ 真实 OpenViking 0.5.3 只读快照 + 实验 FactIndex（1,537 facts，BGE-M3 dense + BM25 + RRF）；A 无 Reflex、B Reflex active + FactIndex，同 prompt，都先调用成功的 `working_directory`（省略 cd）。
+- 结果 A 0/3、B 3/3：Phase 4.2 max_tokens 32768→6000（F007 `Ff9484cc511`，180 tokens）；配置回读 timeout 5000→900（F012 `Fa25c513d9e`，183 tokens）；commitTokenThreshold 1500→8000（F008 `F8bdf5badf8`，175 tokens）。
+- 三个 B 会话都是 step 1 `no_candidates` → 工具成功（isError=false）→ step 2 注入；FactIndex 查询 148–231 ms 返回 64 候选；注入块含来源 URI、native id、revision 与 conditional（lifecycle unknown）标注。
+- 会话：T1 `session-6d429ef1-985b-44f9-aef1-41bb17c9f6ef`；T2 `session-c554debc-2fd9-4609-a426-ff686f644b66`；T3 `session-85126416-9539-4cae-ac6e-ff468cf885ed`。
+- 关键负对照：同一 commitTokenThreshold 问题在 Topic-only B 运行 `session-9cbfb6e3-0b79-4cc8-b2c1-93a8c2542e1b` 中 focus 正确但 25 个 topic 候选全部 `entity=0`，输出 5；接 FactIndex 后 step2 注入 F008，输出 8000。
+- 证据：`TASK-SUCCESS-OLLAMA-20261201.json`（8,010 B，SHA256 `7867a59d3561de9cec09d4b3d07cd63964e20e3619ba188c0a281f19de8e92a0`）、`TASK-SUCCESS-OLLAMA-20261201-decisions.jsonl`（11,668 B，SHA256 `283752c65778a62c6eea3b7adb96527d01d84d9800e8b8b35f5d68b2dcee553e`）、`TASK-SUCCESS-OLLAMA-20261201-ledger.jsonl`（3,169 B，SHA256 `ae4b217839617d13bbb0ed7299127236ad84c671f40a63f1828a322dc179b53c`）；快照 `eval/snapshot-live/`；报告 `docs/TASK_SUCCESS_PILOT_REPORT.md`；D-116。
+- 限制：n=3、单模型、单 prompt 模板、非盲测、非人审；FactIndex 是实验派生索引，不是生产 Fact API/Registry；不证明真实用户 Task Success、Steps/Wrong-path 收益或生产 Active/Tier2。

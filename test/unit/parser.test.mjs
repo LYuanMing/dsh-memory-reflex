@@ -56,3 +56,9 @@ test("question entities shrink to the subject, not the whole question", () => {
   const entities = extractQuestionEntities("在什么条件下事实集合值得注入？");
   assert.ok(entities.every((entity) => !/值得注入|在什么条件/.test(entity)));
 });
+
+test("question entities keep a long technical attribute after the owner", () => {
+  const entities = extractQuestionEntities("OpenViking 的 commitTokenThreshold 是多少？");
+  assert.ok(entities.includes("OpenViking"));
+  assert.ok(entities.includes("commitTokenThreshold"));
+});
