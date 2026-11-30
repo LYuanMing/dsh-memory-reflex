@@ -48,7 +48,7 @@
 
 ## 5. 当前缺口
 
-- Memory Ops 正式 KSC 端点未交付；Reflex 无真实 lifecycle/supersession 输入。
+- Memory Ops KSC 已有隔离 v2 端点（1943/1946）并完成 Reflex 消费联调；生产 KSC 端点仍未交付，真实 lifecycle/supersession 样本仍少。
 - 跨 Topic 取代链解析未由服务提供；Reflex 只读事实自身字段。
 - 已持久化旧知识的“显式纠正”没有真实实验；不能声称可撤回。
 - E8 的整合/纠正质量、信息损失、误改率由 Memory Ops 评测；Reflex 不代答。

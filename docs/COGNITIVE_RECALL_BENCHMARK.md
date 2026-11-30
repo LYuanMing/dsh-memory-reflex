@@ -1,6 +1,6 @@
 # Cognitive Recall Benchmark（E1–E8）
 
-**状态**：Benchmark design + partial measurements；**未完成独立验收**
+**状态**：Benchmark design + partial measurements；E7 已加入本地模型 pilot；**未完成独立验收**
 **日期**：2026-11-30
 **依据**：m22514 八层评测要求；m23354 继续 E1–E8 与 A/B/C/D/Proposed 对照
 **原则**：开发集/独立测试集分离；不针对 100 题调规则；Mock LLM 只作契约验证；真实收益需真实模型。
@@ -12,10 +12,10 @@
 | E1 Need Detection | 是否存在真实知识缺口？ | Precision/Recall（按决策点） | 32 会话 / 75 needs 的重放；无全量标注 | Partial |
 | E2 Fact Retrieval | 能否找到必要事实？ | Recall@5/@64、MRR、延迟、索引成本 | v2 100 任务 Topic/Dense/BM25/Hybrid；隔离 Registry | Partial |
 | E3 Fact Correctness | 事实是否正确/适用？ | 答案级正确率、可接受集合、证据/版本正确 | 40 场景 + 20 人审样本；P035/P036/P047 案例 | Partial |
-| E4 Context Awareness | 上下文是否已知？ | KnownSuppressionRate、NovelKnowledgeRecall | 8 状态场景 7/8；无大样本 | Partial |
+| E4 Context Awareness | 上下文是否已知？ | KnownSuppressionRate、NovelKnowledgeRecall | 8 状态合成场景 8/8；真实 active 八态逐项有单例证据；无大样本 | Partial |
 | E5 Memory Gain | 该不该注入/注入多少？ | 组选择质量、空集正确率、token 租金 | MG1–MG7 结构场景 7/7 | Partial |
 | E6 Runtime Delivery | 是否按时送达？ | On-time Recall Rate、p50/p95 | Shadow 观测（视窗口） | Partial |
-| E7 Task Performance | 是否改善真实任务？ | Task Success、Wrong Decisions、历史利用率 | 未采集（无真实模型凭据） | Blocked |
+| E7 Task Performance | 是否改善真实任务？ | Task Success、Wrong Decisions、历史利用率 | 本地 Ollama 真实模型 pilot：A 0/6，B 修复后明确成功 3/6（T1/T2/T5）、ambiguous 2/6、failure 1/6；非盲测、非人审 | Partial |
 | E8 Memory Evolution | 长期知识是否演进正确？ | 整合/纠正/取代正确性 | Reflex 只做消费侧；Memory Ops 负责 | Out of scope (handoff) |
 
 ## 2. E1 Need Detection
@@ -34,7 +34,7 @@
 
 ## 3. E2 Fact Retrieval
 
-已有结果（100 任务，穷举候选池）：
+已有结果（100 任务，2026-11-29/30 快照；真实语料与检索顺序会漂移，跨日期数字不可直接比较）：
 
 | 方法 | Recall@5 | Recall@64 | 备注 |
 |---|---|---|---|
@@ -67,7 +67,7 @@
 
 ## 5. E4 Context Awareness
 
-8 个合成场景：7/8 符合；S3“语义等价改写”仅部分已知，修复后仍不是 8/8。指标尚未形成 KnownSuppressionRate / NovelKnowledgeRecall 的大样本统计。
+8 个合成场景：8/8 符合（S3“语义等价改写”由窄守卫修复）。真实 active 已逐项取得 unknown/known/语义等价/partial/condition/conflict/outdated/compaction visibility_unknown 的单例证据（`docs/CONTEXT_AWARENESS_EVALUATION.md` §4）；指标尚未形成 KnownSuppressionRate / NovelKnowledgeRecall 的大样本统计。
 
 ## 6. E5 Memory Gain
 
@@ -79,7 +79,7 @@ Shadow 指标已实现：OTR（注入与候选分开口径）、p50/p95、租金
 
 ## 8. E7 Task Performance
 
-未采集。缺少真实模型凭据；Mock LLM 只能验证契约。需要 A 无记忆 / B 官方 Auto Recall / C 官方+主动检索 / D 每次工具后检索 / Proposed Reflex+Memory Gain 的真实模型对照。
+已用本地 Ollama `qwen3.5:4b-32k` 做 n=6 pilot（`docs/TASK_SUCCESS_PILOT_REPORT.md`）：A 无记忆 0/6；B Reflex active + FactIndex 在标签审计后明确成功 2/6，修复 T2/T3 暴露的机制缺陷后复跑为 3/6（T1/T2/T5），ambiguous 2/6（T3/T4），failure 1/6（T6）。这不是统计 Task Success，也不是官方 Auto Recall 基线；仍需 A 无记忆 / B 官方 Auto Recall / C 官方+主动检索 / D 每次工具后检索 / Proposed Reflex+Memory Gain 的同条件真实模型对照、50 任务与人工判分。
 
 ## 9. E8 与 Memory Ops 的边界
 
@@ -87,6 +87,6 @@ Reflex 只提供：知识有效性消费、反馈 handoff、候选失效。知�
 
 ## 10. 当前结论
 
-- 机制链路已实现并有隔离证据；E1/E2/E3/E4/E5/E6 均为 Partial。
-- 不能把 100 题 1.00、95.12% 或注入次数当作 Task Success。
+- 机制链路已实现并有隔离证据；E1–E7 均为 Partial（E7 仅有 n=6 本地模型 pilot，E8 由 Memory Ops 负责）。
+- 不能把 100 题 1.00、95.12% 或注入次数当作 Task Success；E7 的 3/6 也不是统计成功率。
 - 生产 Active/Tier2 保持关闭。
