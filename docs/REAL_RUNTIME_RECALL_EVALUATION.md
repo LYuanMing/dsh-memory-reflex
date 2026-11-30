@@ -3,8 +3,8 @@
 **Status**: Real DSH execution observed; mock LLM; no Task Success claim.
 **Date**: 2026-11-30
 **Runtime**: DSH 0.2.2-rc.3, headless, Node 26.13, OpenViking 0.5.3, isolated Fact API v2 1943, mock LLM 18082
-**Mode**: shadow; production Active/Tier2 off
-**Evidence**: `docs/evidence/KSC-V2-REAL-DSH-20261130.json`, `docs/evidence/KSC-V2-REAL-DSH-decisions-20261130.jsonl`, `docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json`
+**Mode**: shadow plus one isolated active probe; production Active/Tier2 off
+**Evidence**: `docs/evidence/KSC-V2-REAL-DSH-20261130.json`, `docs/evidence/KSC-V2-REAL-DSH-decisions-20261130.jsonl`, `docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json`, `docs/evidence/KSC-V2-REAL-TOOL-TRIGGER-20261130.json`
 
 ## 1. The v2 real-DSH case
 
@@ -33,9 +33,23 @@ The model was a mock, so the run proves the recall/selection/delivery mechanics 
 | Compaction recovery | `session-f8c25bc6-79e6-457f-83fc-8390a7786d91` | after a real surface replace, a new need re-injected only conditions/evidence | one synthetic probe |
 | Persistence / SIGKILL window | `session-acad81d1-fcc6-4cb6-9bdd-a10a1614d3fc`; `G04-sigkill-recovery.txt` | snapshot loss after publish was recovered from the session surface; no duplicate injection | deleting the snapshot models the window; it is not a real SIGKILL |
 
+
+## 2.1 Tool-triggered autonomous recall probe (2026-11-30)
+
+Two isolated active sessions used the same failing `pwsh` command (`Write-Error "cannot open COM15: access denied"; exit 1`) and a mock LLM. No new user message and no model-visible memory tool call occurred between the tool result and the recall. Scope was `viking://user/admin/memories/topics/sparklink-eval/`; Fact API v2 was 1943.
+
+| Run | Session | maxTopics | Trigger | Recall | v2 result | Decision |
+|---|---|---|---|---|---|---|
+| COM15 top-5 | `session-5883735b-5d78-4d3e-b3dd-59b8e514d236` | 5 | tool result, R3 recovery/failure_cause, focus COM15 | 67 facts, 0 errors, 838 ms | 0 assertions | abstain `gap_not_covered`; no injection/ledger |
+| COM15 top-14 diagnostic | `session-8dfd7af5-09e0-412d-9d2a-9500eb192afb` | 14 | same | 247 facts, 0 errors, 773 ms | 0 assertions | abstain `gap_not_covered`; no injection/ledger |
+
+This is a **negative** result for delivery, not for the trigger: the tool result did autonomously admit a need and start recall, but the selected Topic set did not contain a fact that covered `failure_cause`, and the v2 lexical query returned 0. The corpus does contain a directly relevant assertion (`asrt-9e6ddf341878fc040574`: "port held -> Access is denied"), so the loss is in retrieval/query, not absence of knowledge. The top-14 run doubled candidates without changing the outcome, so the default `maxTopics=5` was not tuned to force an injection.
+
+**Limit**: one synthetic failure string, mock LLM, isolated active; no Task Success and no production injection. The result must not be counted as evidence that tool-triggered recall improves decisions.
+
 ## 3. What "autonomous" means here
 
-The v2 case had no new user input between the need and the injection, and no active memory tool call. The recall was triggered by the user question at step 1, completed asynchronously, and consumed at step 2. The tool-triggered G14 case was triggered by a tool result rather than a user message. Neither case used a model-visible "memory search" tool.
+The v2 case had no new user input between the need and the injection, and no active memory tool call. The COM15 probes had no new user input at all after the tool result; they admitted a need and recalled asynchronously, but abstained because no candidate covered the gap. The recall was triggered by the user question at step 1, completed asynchronously, and consumed at step 2. The tool-triggered G14 case was triggered by a tool result rather than a user message. Neither case used a model-visible "memory search" tool.
 
 ## 4. Honest limits
 

@@ -1599,3 +1599,20 @@
 **结果**：93/93 checks 通过（9 scenarios）；`eval/results/joint-ksc-consumer-20261130.json`。参考控制结果 `_work/ksc-eval/results-joint/reference.result.json`（162/162，synthetic control）。
 
 **限制**：fixture 由数据集断言直接构造，不是 HTTP 服务；不测后端排序/召回；T31 的 as_of 历史语义由客户端返回 `historical`，不等价于完整 as_of 解析。
+
+
+## D-108 工具触发自主回忆：触发成立、交付为负
+
+**依据**：m24791 的 C 组要求；D-105/D-106。
+
+**实测**：隔离 active、mock LLM，失败 `pwsh` 结果（`cannot open COM15: access denied`）在无新用户输入、无记忆工具调用时触发 R3 recovery/failure_cause need（focus COM15）。top5 召回 67 facts/838ms，top14 诊断 247 facts/773ms；v2 均返回 0；两次均 `gap_not_covered` 弃权，无注入/账本。语料存在直接相关断言 `asrt-9e6ddf341878fc040574`（端口占用导致 Access is denied），说明损失在 Topic/query 检索层，不是知识缺失。
+
+**决定**：
+
+1. 记录为“触发成立、交付未成立”的负结果；不因单次探针调 `maxTopics`、`minRelevance` 或 `scoreThreshold`。
+2. 该案例不进入正例统计，不作为 Task Success 或工具触发收益证据。
+3. 后续若要提升工具失败召回，属于检索层/查询构造问题，需在 E2/E6 实验中单独验证。
+
+**证据**：`docs/evidence/KSC-V2-REAL-TOOL-TRIGGER-20261130.json`（6,207 B）；`docs/REAL_RUNTIME_RECALL_EVALUATION.md` §2.1。
+
+**限制**：合成失败字符串、mock LLM、隔离 active；未测真实模型与生产注入。

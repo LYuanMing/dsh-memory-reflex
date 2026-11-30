@@ -1,0 +1,252 @@
+{
+  "schema": "ksc-v2-real-tool-trigger-v1",
+  "generatedAt": "2026-11-30T14:26:42.754Z",
+  "purpose": "Isolated active DSH: a failing pwsh tool result must trigger autonomous recall without a new user message or a memory tool call.",
+  "mode": "active-isolated",
+  "production": false,
+  "mockLlm": true,
+  "runs": [
+    {
+      "name": "com15-top5",
+      "maxTopics": 5,
+      "sessionId": "session-5883735b-5d78-4d3e-b3dd-59b8e514d236",
+      "turns": [
+        {
+          "turn": 1,
+          "step": 1,
+          "decision": "abstain",
+          "needs": 0,
+          "candidateIds": 0,
+          "abstained": []
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "decision": "abstain",
+          "needs": 1,
+          "candidateIds": 64,
+          "abstained": [
+            {
+              "need": "need-98257cb5-5ab4-49bf-93d7-6cbc21eb4fe1",
+              "reason": "gap_not_covered"
+            }
+          ]
+        }
+      ],
+      "need": {
+        "id": "need-98257cb5-5ab4-49bf-93d7-6cbc21eb4fe1",
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "stimulus": "tool-result",
+        "tool": "pwsh",
+        "focus": "COM15",
+        "blocking": true,
+        "ruleId": "R3"
+      },
+      "factApi": {
+        "returned": 0,
+        "total": 0,
+        "apiVersion": "fact-api-v2",
+        "generation": "gen-b80ea15824c5a742e64ac8b6"
+      },
+      "recall": {
+        "facts": 67,
+        "errors": 0,
+        "durationMs": 838,
+        "route": "B"
+      },
+      "rankingTop": [
+        {
+          "id": "F13cd6c9e84",
+          "score": 0.441667,
+          "components": {
+            "entity": 0,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.016,
+            "decision": 0.143,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Fae69ff6524",
+          "score": 0.434602,
+          "components": {
+            "entity": 0,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.016,
+            "decision": 0.071,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Ff423936414",
+          "score": 0.434,
+          "components": {
+            "entity": 0,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.06,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        }
+      ],
+      "abstainReasons": [
+        {
+          "need": "need-98257cb5-5ab4-49bf-93d7-6cbc21eb4fe1",
+          "gap": "failure_cause",
+          "candidates": 64
+        }
+      ],
+      "ledgerExists": false,
+      "injected": 0
+    },
+    {
+      "name": "com15-top14-diagnostic",
+      "maxTopics": 14,
+      "sessionId": "session-8dfd7af5-09e0-412d-9d2a-9500eb192afb",
+      "turns": [
+        {
+          "turn": 1,
+          "step": 1,
+          "decision": "abstain",
+          "needs": 0,
+          "candidateIds": 0,
+          "abstained": []
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "decision": "abstain",
+          "needs": 1,
+          "candidateIds": 64,
+          "abstained": [
+            {
+              "need": "need-18631a75-6b65-4b13-aec0-6cf8a4cb8061",
+              "reason": "gap_not_covered"
+            }
+          ]
+        }
+      ],
+      "need": {
+        "id": "need-18631a75-6b65-4b13-aec0-6cf8a4cb8061",
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "stimulus": "tool-result",
+        "tool": "pwsh",
+        "focus": "COM15",
+        "blocking": true,
+        "ruleId": "R3"
+      },
+      "factApi": {
+        "returned": 0,
+        "total": 0,
+        "apiVersion": "fact-api-v2",
+        "generation": "gen-b80ea15824c5a742e64ac8b6"
+      },
+      "recall": {
+        "facts": 247,
+        "errors": 0,
+        "durationMs": 773,
+        "route": "B"
+      },
+      "rankingTop": [
+        {
+          "id": "F13cd6c9e84",
+          "score": 0.441667,
+          "components": {
+            "entity": 0,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.016,
+            "decision": 0.143,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Fae69ff6524",
+          "score": 0.434602,
+          "components": {
+            "entity": 0,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.016,
+            "decision": 0.071,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Ff423936414",
+          "score": 0.434,
+          "components": {
+            "entity": 0,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.06,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        }
+      ],
+      "abstainReasons": [
+        {
+          "need": "need-18631a75-6b65-4b13-aec0-6cf8a4cb8061",
+          "gap": "failure_cause",
+          "candidates": 64
+        }
+      ],
+      "ledgerExists": false,
+      "injected": 0
+    }
+  ]
+}
