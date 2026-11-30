@@ -853,5 +853,5 @@
 - 第一次实现直接丢弃冲突组并弃权（`session-7e773715…`），Agent 保留旧值且得不到更正；改为默认 `context.awareness.conflictPolicy="annotate"`。
 - 当前实现真机 `session-bbfb6725-58c7-422d-a373-d79d7e9da9c9`：分类 `conflicted/value_conflict`（unit seq 13，similarity 0.923），`knowledge_revalidated {dropped:0,annotated:1,remainingGroups:1}`，决策 inject，seq 28，213 tokens，ledger `txn-4096307c…`；注入块含“当前上下文含同一属性的不同取值…请核对来源与时间后再采用”。
 - 证据：`docs/evidence/CONTEXT-CONFLICT-REAL-ACTIVE-20261130.json`（2,324 B，SHA256 `dbdadcff359ca1e3af93e6bf6608f37f76a00bae60317b8b8b571745ac4bb1cb`）；D-111；报告 `docs/CONTEXT_AWARENESS_EVALUATION.md` §4.2。
-- 测试：标准 416 tests / 398 pass / 18 skipped（`docs/evidence/tests-full-20261130bw.txt`，31,288 B，SHA256 `95938fcc4f747bd024cc48ea59871fef9d240b4a69a89f4d99448fffee5eb91a`）；full live 416/416（`docs/evidence/tests-full-20261130bx.txt`，31,201 B，SHA256 `424ed0de7bd8de2531eb025ff76fe54256c64dd65d4a359350b1149806f304b1`）。
+- 测试：标准 416 tests / 398 pass / 18 skipped（`docs/evidence/tests-full-20261130bw.txt`，30,864 B，SHA256 `859add57a65217f5505a1662afaa22168313f4440118bff390979993ae9884e1`）；full live 416/416（`docs/evidence/tests-full-20261130bx.txt`，30,777 B，SHA256 `927b0e9e7786c3dc75d70540c406d5f76e213a4435162de4bc5006d741853343`）。
 - 限制：双 stub 强制冲突、mock LLM、单案例；不是生产 1934/1939 的真实并发；不证明冲突处理准确率，也不判断 2 与 4 谁更新。
