@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "task-performance-cases-v1",
+  "labelSource": "assistant_curated",
+  "note": "T1/T5/T2 audited; T3/T4 ambiguous; T6 grounding failure; T7-T9 from v2 snapshot current facts",
+  "cases": [
+    {
+      "id": "T1",
+      "question": "Phase 4.2 查询用的 max_tokens 是多少？",
+      "expected": "6000",
+      "status": "success",
+      "source": "v2 snapshot F007 / Ff9484cc511"
+    },
+    {
+      "id": "T2",
+      "question": "OpenViking 配置回读的 timeout 值是多少？",
+      "expected": "300",
+      "status": "success",
+      "source": "F66425e094a (900→300)"
+    },
+    {
+      "id": "T3",
+      "question": "OpenViking 的 commitTokenThreshold 应设为多少 token？",
+      "expected": "8000",
+      "status": "ambiguous",
+      "reason": "owner misattributed: fact is DSH plugin config; F027/F034 say 8000 vs 20000 indistinguishable"
+    },
+    {
+      "id": "T4",
+      "question": "retrieval.recall_intent_timeout_s 的默认值是多少秒？",
+      "expected": "30",
+      "status": "ambiguous",
+      "reason": "same fact records 5.0 default and later 30.0"
+    },
+    {
+      "id": "T5",
+      "question": "pathlock_acquire_* 的 timeout_secs 默认值是多少秒？",
+      "expected": "0.0",
+      "status": "success",
+      "source": "F229d0ca2b0"
+    },
+    {
+      "id": "T6",
+      "question": "OpenViking 的健康检查端口是多少？",
+      "expected": "1933",
+      "status": "failure_grounding",
+      "reason": "fact only has URL http://127.0.0.1:1933/health; attribute '健康检查端口' not literally present"
+    },
+    {
+      "id": "T7",
+      "question": "KB 文件枚举的 node_limit 应设为多少？",
+      "expected": "50000",
+      "status": "success",
+      "source": "V2-P049 F... node_limit=50000"
+    },
+    {
+      "id": "T8",
+      "question": "profileTokenBudget 应给多少 token？",
+      "expected": "4000",
+      "status": "success",
+      "source": "V2-P044 profileTokenBudget=4000"
+    },
+    {
+      "id": "T9",
+      "question": "embedding 的 max_input_tokens 是多少？",
+      "expected": "4096",
+      "status": "success",
+      "source": "V2-P043 max_input_tokens=4096"
+    }
+  ]
+}

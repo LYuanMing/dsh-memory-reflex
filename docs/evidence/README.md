@@ -997,3 +997,11 @@
 - 索引：10,924,323 B、782 facts、vector 6,406,144 B；build 51,520 ms、load 97 ms、10 条更新 593 ms、save +45,006 B、删除 8 ms。
 - 证据：`eval/results/fact-retrieval-v1.json`（A74910D6…）、`topic-depth-20261201.json`（37B23753…）、`binding-retrieval-20261201.json`（CB64FE56…）、`fact-index-update-cost-20261201.json`（25092CA3…）；报告 `docs/E2_RETRIEVAL_BENCHMARK.md`；D-126。
 - 限制：冻结快照无依赖边，未计算 semantic sufficient set；v2 问句为机器模板、BM25 有泄漏；无 held-out 改写与 Task Success。
+
+## 93. E7 Task Performance pilot（2026-12-01）
+
+- 9 个真实配置问题（`eval/task-performance-cases.json`），Ollama qwen3.5:4b-32k + 真实 OpenViking 0.5.3 只读；prompt 要求先调用一次 working_directory 再只回答数字。
+- A 无记忆：success 0、wrong 6、ambiguous 2、failure_grounding 1；B Reflex active + FactIndex：success 5、wrong 1、ambiguous 2、failure_grounding 1，6 个会话有注入，5 个 success 均注入期望事实；C 官方 Auto Recall 仅 T1/T5/T7：0 success、2 wrong、1 timeout（200 s）。
+- B 唯一 wrong 的 T2 无注入（gap_not_covered），属弃权后幻觉；T4 注入同一 ambiguous 事实仍记 ambiguous；T6 两臂都答错，与 grounding miss 一致。
+- 证据：`eval/results/task-performance-ab-20261201.json`（A54107C5…）、`.md`、`eval/results/task-performance-c-20261201.json`（42A29A50…）；报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
+- 限制：每任务每臂 1 次、非盲测、4B 模型、assistant 审计；严格可比 6 任务中 B 5/6、A 0/6；未测 token、重复工具、历史利用率；不是生产能力或放行证据。

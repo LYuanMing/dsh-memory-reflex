@@ -1952,3 +1952,18 @@
 **结果**：topic5 topic recall 0.439；dense64 @64 0.9756；hybrid64 1.00；当前 topic 深度 5/8/14 recall 0.2927/0.3659/0.6341；绑定检索 recall@5 0.9833–1.00 但约 1/3 干扰排在期望前；索引 10.9 MB、build 51.5 s、10 条更新 593 ms。
 
 **限制**：BM25 关键词泄漏；快照漂移；无 dependency/acceptable 标注故无语义充分集；无 held-out 改写；不测 Task Success。生产 Active/Tier2 仍关闭。
+
+## D-127 E7 Task Performance pilot 口径与结果
+
+**背景**：m22514 E7 要求 A 无记忆 / B 官方 Auto Recall / C 官方+主动检索 / D 每次工具后检索 / Proposed Reflex+Memory Gain 的真实模型 Task Success 对照。此前只有 6 个任务的 A/B pilot，且部分标签在审计后降级。
+
+**决定**：
+
+- 扩展为 9 个真实配置问题（T1–T9），保留 T3/T4 为 ambiguous、T6 为 grounding failure 对照；T7–T9 取自 v2 快照当前事实（node_limit=50000、profileTokenBudget=4000、max_input_tokens=4096）。
+- A 无记忆、B Reflex active + FactIndex 各跑 9 任务；C 官方 Auto Recall 使用官方 0.5.42、autoRecall=true、autoCapture=false、隔离 `OPENVIKING_CLI_CONFIG_FILE`，不改生产 `~/.openviking/ovcli.conf`，只跑 T1/T5/T7（官方 recall 慢且会超时）。
+- 评分：数值等价（提取答案数字与期望比较）；ambiguous 不计 success；failure_grounding 若答出 1933 记 unexpected_success。每任务每臂 1 次，非盲测。
+- 不把 B 的成功归因于“注入必然正确”：T2 是弃权后模型幻觉，T4 注入的是同一 ambiguous 事实；只有 T1/T5/T7/T8/T9 的 success 伴随期望事实注入。
+
+**结果**：A 0/9（6 wrong、2 ambiguous、1 failure）；B 5/9（1 wrong、2 ambiguous、1 failure），6 个会话有注入，5 个 success 均注入期望事实；C 0/3（2 wrong、1 timeout 200 s）。
+
+**限制**：单样本、非盲测、4B 模型、assistant 审计；T3/T4/T6 不是严格 success 比较项，严格可比 6 任务中 B 5/6、A 0/6；未测 token、重复工具、历史利用率；不是统计结论或放行证据。

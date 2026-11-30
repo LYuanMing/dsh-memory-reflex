@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "841561c8d78ae04a6ad13263894ffd4d4cf11aa29c571060892a9cc96dde52ae",
-      "bytes": 227234
+      "sha256": "84bcaa5247969fe404a02a348e4693f884279f77edf343933b6798e665972a0d",
+      "bytes": 228888
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "9fa0104c293d7426fe28c52812514515188f3bbb8b286965fa670720d468c87f",
-      "bytes": 120588
+      "sha256": "66176c530775b02cf96b2080c614ec0a26adf5156bf65653ea222f515a5f9e1c",
+      "bytes": 122401
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "5b1424dd88bdc51285677f053035970f743c575d5faae5e89e34134d41dc7d39",
-      "bytes": 25955
+      "sha256": "e4c600acae756ebb94f5f12a0c076f9f2698e7b255d1329866c98607f006b4f0",
+      "bytes": 26845
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "53669e1e76ffebad29176fcae3ba3e0e6f7af6a5c4d96cd3aa9339792f17d9aa",
-      "bytes": 139114
+      "sha256": "1c97daf523ab76c08cf6223e2249d66ecdd8ac8e2cac8fea5524641e32ea10b9",
+      "bytes": 140249
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -471,6 +471,41 @@
       "path": "eval/results/retrieval-sufficiency-20261201.json",
       "sha256": "fa9ee925359dcb0274cc0e8a75c9c87dedf89c3dc3245ccb8cf013ffa6b07408",
       "bytes": 2280
+    },
+    "taskPerformanceReport": {
+      "path": "docs/E7_TASK_PERFORMANCE.md",
+      "sha256": "11066cdcd89442bff80f29f865e9d97eeb566083d141244be9febe7995f758b7",
+      "bytes": 6529
+    },
+    "taskPerformanceCases": {
+      "path": "eval/task-performance-cases.json",
+      "sha256": "f62a6844f28b74d8c7c54872c65c212fc53c3f28290e03f59b27cc5f0daafac4",
+      "bytes": 2204
+    },
+    "taskPerformanceAb": {
+      "path": "eval/results/task-performance-ab-20261201.json",
+      "sha256": "a54107c548ead486fd3f5b7ced56daed7410295448d75552373dfa5ef0daf7f4",
+      "bytes": 29840
+    },
+    "taskPerformanceAbMd": {
+      "path": "eval/results/task-performance-ab-20261201.md",
+      "sha256": "1b274fb3f18d2187b573a320ee2d95de760984e9a5c6aa9c4f50bf12a731ff9a",
+      "bytes": 2204
+    },
+    "taskPerformanceC": {
+      "path": "eval/results/task-performance-c-20261201.json",
+      "sha256": "42a29a50272a0e624daeafcf2b292a5abc99f08ec11eeabe9c919c754a0c0c7b",
+      "bytes": 6119
+    },
+    "taskPerformanceRunner": {
+      "path": "eval/task-performance.mjs",
+      "sha256": "9ae86261b261c5a0a047fa64bcb22342d431413bb590bad1e20355406e9cf51d",
+      "bytes": 5711
+    },
+    "taskPerformanceSummary": {
+      "path": "eval/summarize-task-performance.mjs",
+      "sha256": "44db28947dc79f7232450d3ccebe2165fafa7fa141ae307f53e465f25e2e6306",
+      "bytes": 3000
     }
   },
   "acceptance": {
@@ -4352,6 +4387,60 @@
           "no held-out paraphrase set",
           "not Task Success"
         ]
+      },
+      "taskPerformance": {
+        "status": "pilot",
+        "date": "2026-12-01",
+        "report": "docs/E7_TASK_PERFORMANCE.md",
+        "tasks": 9,
+        "model": "qwen3.5:4b-32k",
+        "knowledge": "OpenViking 0.5.3 read-only",
+        "arms": {
+          "A": {
+            "success": 0,
+            "wrong": 6,
+            "ambiguous": 2,
+            "failureGrounding": 1,
+            "p50Ms": 35114,
+            "p95Ms": 146368
+          },
+          "B": {
+            "success": 5,
+            "wrong": 1,
+            "ambiguous": 2,
+            "failureGrounding": 1,
+            "injectedSessions": 6,
+            "p50Ms": 26441,
+            "p95Ms": 130520
+          },
+          "C": {
+            "tasks": 3,
+            "success": 0,
+            "wrong": 2,
+            "empty": 1,
+            "note": "official 0.5.42 autoRecall=true, isolated ovcli config"
+          }
+        },
+        "strictComparable": {
+          "tasks": 6,
+          "A": 0,
+          "B": 5
+        },
+        "evidence": {
+          "ab": "eval/results/task-performance-ab-20261201.json",
+          "abSha256": "a54107c548ead486fd3f5b7ced56daed7410295448d75552373dfa5ef0daf7f4",
+          "c": "eval/results/task-performance-c-20261201.json",
+          "cSha256": "42a29a50272a0e624daeafcf2b292a5abc99f08ec11eeabe9c919c754a0c0c7b"
+        },
+        "limitations": [
+          "single run per task per arm",
+          "not blind",
+          "4B model",
+          "assistant-curated labels",
+          "T3/T4 ambiguous and T6 grounding failure are not strict success comparisons",
+          "no token accounting",
+          "not production evidence"
+        ]
       }
     },
     "capabilities": [
@@ -4464,7 +4553,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-11-30T23:04:29.498Z"
+    "updatedAt": "2026-11-30T23:58:00.000Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -4496,6 +4585,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T07:40:00.000Z",
+  "updatedAt": "2026-11-30T23:58:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
