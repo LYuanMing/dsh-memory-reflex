@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "172a3a8e5a366f912355f99816b60d5c2b2e49752d839af01cdc0d06559025a4",
-      "bytes": 16988
+      "sha256": "e7d35f37d276b5d1f5a9edae2877a4e1c6d90f2cc4de196ae590752174383eca",
+      "bytes": 17193
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "45f1e0ad0e327b52279055ef003523a2ff38f8b1f85f26d67556b58e062d9f82",
-      "bytes": 12435
+      "sha256": "9c65388fdce3913ac2dc0967142162dc27ee08a37d0090abd377a4e67747c7ce",
+      "bytes": 12602
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "bab4cd603362b237376563996526ba96016b7759fcb06a2e36e01398fef80d02",
-      "bytes": 104424
+      "sha256": "221127172af309928d28291fab2dadd478f41aa1c2738555e91496d6e50049ba",
+      "bytes": 105388
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -239,8 +239,8 @@
     },
     "knowledgeValidityGate": {
       "path": "docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md",
-      "sha256": "6a5941ee5f1a1bd54a6424a376fac66989cd999af7e3496f39c95e387fd14b07",
-      "bytes": 8780
+      "sha256": "8138039031721c12cfcb1ddf61dd709cbb7be69b01c97c1035fa7f98ff2be9d6",
+      "bytes": 10051
     },
     "memoryOpsDependencies": {
       "path": "docs/MEMORY_OPS_DEPENDENCIES.md",
@@ -306,6 +306,11 @@
       "path": "docs/evidence/G16-hybrid-fact-index-decisions.jsonl",
       "sha256": "dcb71555dd91ccf05d6aa9dcfd9bad06b354b6caa899fc5e906d5e2296a5cc09",
       "bytes": 11108
+    },
+    "validityRealCases": {
+      "path": "eval/results/validity-real-cases.json",
+      "sha256": "29eb6060ab2478712033eed91a974c76578dd50ae844ba75261e50a8d7a0df25",
+      "bytes": 14444
     }
   },
   "acceptance": {
@@ -2987,7 +2992,34 @@
           "sourceRevision",
           "relationRevision"
         ],
-        "revisionLimitation": "Runtime maps hold the newest revisions seen by this session; relationRevision has no authoritative server field yet."
+        "revisionLimitation": "Runtime maps hold the newest revisions seen by this session; relationRevision has no authoritative server field yet.",
+        "realLifecycleCases": {
+          "status": "isolated-real-labels",
+          "result": "eval/results/validity-real-cases.json",
+          "resultSha256": "29eb6060ab2478712033eed91a974c76578dd50ae844ba75261e50a8d7a0df25",
+          "counts": {
+            "superseded": 20,
+            "hypothesis": 10,
+            "current": 10
+          },
+          "summary": {
+            "supersededCurrentInvalid": 20,
+            "supersededHistoricalAllowed": 20,
+            "hypothesisCurrentConditional": 10,
+            "currentCurrentValid": 10
+          },
+          "gate": {
+            "currentUsable": 0,
+            "currentRejected": 20,
+            "historicalUsable": 20,
+            "historicalRejected": 0
+          },
+          "limitations": [
+            "Labels come from the derived registry lifecycle_status, not a Memory Ops KSC endpoint.",
+            "The 20 superseded records have empty superseded_by_uids, so lifecycle rejection is tested but supersession-chain resolution is not.",
+            "Questions are generic and synthetic; no injection was attempted."
+          ]
+        }
       },
       "factApiKsc": {
         "status": "isolated-live",
@@ -3224,6 +3256,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-11-30T09:06:22.924Z",
+  "updatedAt": "2026-11-30T09:12:09.923Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

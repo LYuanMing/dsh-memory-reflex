@@ -13,7 +13,7 @@
 3. `unknown` 不提升为 current：默认 `conditional` 并附“当前有效性未记录：条件化参考”；可配置 `unknownPolicy=abstain` 或 `allowConditional=false`。
 4. 历史查询允许旧事实，但必须显式标记“历史记录：不是当前有效知识”；当前问句下 `superseded/retired/outdated/expired` 一律拒绝。
 5. 真机 Shadow 已验证标记出现在注入块中：`session-e5182844-cf2d-4c97-b20c-7167e90e5b23` step2，`F54971e3e0d`，`validityConditional=[{reason:"unknown_validity"}]`，注入块含“知识有效性：当前有效性未记录：条件化参考”；无真实注入/账本。
-6. 目前只有隔离 Fact API 的 `semantics` 投影，尚无 Memory Ops 正式 KSC 的 lifecycle/supersession；因此“已确认失效”规则已测，但没有真实生产失效样本。
+6. 目前只有隔离 Fact API 的 `semantics` 投影，尚无 Memory Ops 正式 KSC 的 lifecycle/supersession；“已确认失效”规则已在隔离 Fact API 的真实 lifecycle 标签上验证（20/20 superseded 被当前问句拒绝，20/20 历史问句允许；10/10 hypothesis 条件化；10/10 current 有效），但这不是生产 KSC，也不是生产失效样本。
 
 ## 2. 顺序与调用点
 
@@ -131,7 +131,22 @@ pre-step
 - 若 `state.factApiGeneration` 与 health 的 `registry.generated_at` 不一致，Fact API 候选被清空并记录 `fact_api_generation_changed`（D-079）。
 - 这是“候选失效”，不是“已注入上下文撤回”；报告不把两者混同。
 
-### 6.4 测试
+
+### 6.4 隔离 Fact API 的真实 lifecycle 标签（2026-11-30）
+
+脚本 `eval/validity-real-cases.mjs` 从只读 Fact API 1945 读取已有 lifecycle 标签，不构造失效事实：
+
+| 输入 | 数量 | 当前问句 | 历史问句 |
+|---|---:|---|---|
+| `status=superseded` | 20 | 20/20 invalid（stale_lifecycle） | 20/20 historical，允许且带标记 |
+| `status=hypothesis` | 10 | 10/10 conditional（unknown lifecycle） | 未单独统计 |
+| `status=current` | 10 | 10/10 valid | 未单独统计 |
+
+- `validityGate`：当前问句 usable=0 / rejected=20；历史问句 usable=20 / rejected=0。
+- 结果文件：`eval/results/validity-real-cases.json`，14,444 B，SHA256 `29eb6060ab2478712033eed91a974c76578dd50ae844ba75261e50a8d7a0df25`。
+- 限制：lifecycle 标签来自派生 Registry 的 `lifecycle_status`，不是 Memory Ops 正式 KSC 端点；这 20 条 superseded 的 `superseded_by_uids` 为空，所以只验证 lifecycle 拒绝，不验证取代链解析；问题为通用合成问句，不评估 Need Detection；无注入尝试。
+
+### 6.5 测试
 
 - `test/unit/validity.test.mjs` 10/10：ineligible、revoked、retracted、superseded 当前/历史、validUntil、generation/revision mismatch、unknown、block 风险。
 - `test/unit/ksc-contract.test.mjs` 5/5。
@@ -140,14 +155,14 @@ pre-step
 
 ## 7. 尚未验证 / 风险
 
-1. **无真实生产 lifecycle**：没有 Memory Ops 正式 `lifecycle/supersession` 返回；规则只用 fixture 与本地投影验证。
+1. **无真实生产 KSC lifecycle**：隔离 Fact API 的 lifecycle 标签已验证（§6.5），但没有 Memory Ops 正式 KSC 端点；取代链仍为空。
 2. **无真实跨 Topic 取代**：`supersededBy` 目前只在事实自身字段中；跨 Topic 解析尚未由 Memory Ops 提供。
 3. **unknown 默认条件化可能仍注入旧知识**：这是有意的保守策略，但在生产前需要人工复核“条件化参考”是否足够安全；严格模式 `unknownPolicy=abstain` 可作对照。
 4. **历史查询识别是启发式**：中文关键词覆盖有限；误判会允许旧事实，需在 E3/E4 数据集验证。
 5. **最终复核的并发窗口**：pre-step 最后检查与事务之间仍有毫秒级窗口；Reflex 不假设能撤回已持久化内容，只保证不在已知失效时注入。
 6. **报告没有证明“失效知识不冒充当前”在真实任务中的比例**；下一阶段用独立 E3 对抗集和 Shadow 统计。
 
-7. **版本缓存只覆盖同一 session 内看到的较新值**：Fact API 每次返回后记录 assertion/source/relation revision；缓存中较旧候选会被拒。但跨进程/跨 session 的 revision 地图不持久化，且没有服务端 relation revision 字段，不能宣称完整跨代校验。
+8. **版本缓存只覆盖同一 session 内看到的较新值**：Fact API 每次返回后记录 assertion/source/relation revision；缓存中较旧候选会被拒。但跨进程/跨 session 的 revision 地图不持久化，且没有服务端 relation revision 字段，不能宣称完整跨代校验。
 
 ## 8. 下一步
 

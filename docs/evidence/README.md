@@ -781,3 +781,14 @@
 - `docs/HYBRID_RETRIEVAL_INTEGRATION_REPORT.md`：Topic-only 0.439 recall，Fact64 0.8049 expected；明确 5-topic 不是事实级验收。
 - 冻结快照：`eval/snapshot-v2/manifest.json` 同时保留旧数组哈希与本文件 SHA256（facts f20d4487…、tasks f3f31fa0…）；`eval/freeze-snapshot.mjs` 拒绝计数不一致。
 - 新增 `docs/COGNITIVE_RECALL_BENCHMARK.md`（E1–E8 现状与缺口）、`docs/MEMORY_EVOLUTION_BENCHMARK.md`（Reflex 消费侧边界）。
+
+
+## 73. 真实 lifecycle 标签下的 Validity Gate（2026-11-30）
+
+- 脚本 `eval/validity-real-cases.mjs` 从隔离只读 Fact API 1945 读取已有 lifecycle 标签（不是 Reflex 构造的失效事实）。
+- 结果：
+  - `status=superseded` 20 条：当前问句 20/20 invalid（stale_lifecycle）；历史问句 20/20 historical 且带标记；`validityGate` 当前 usable=0/rejected=20，历史 usable=20/rejected=0。
+  - `status=hypothesis` 10 条：10/10 conditional（unknown lifecycle）。
+  - `status=current` 10 条：10/10 valid。
+- 结果文件：`eval/results/validity-real-cases.json`，14,444 B，SHA256 `29eb6060ab2478712033eed91a974c76578dd50ae844ba75261e50a8d7a0df25`。
+- 限制：标签来自派生 Registry 的 `lifecycle_status`，不是 Memory Ops 正式 KSC 端点；20 条 superseded 的 `superseded_by_uids` 为空，所以只验证 lifecycle 拒绝，不验证取代链解析；问题为通用合成问句；无注入尝试。

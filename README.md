@@ -12,6 +12,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 - KSC 1.0 客户端（`core/ksc/contract.mjs`）：必填 `sourceFactUid/knowledgeKey/assertionId/assertionRevision/text/lifecycle`；接受 snake_case 别名；区分 `local-fact` / `fact-api-projection`，不把投影冒充官方 KSC。见 [KSC 客户端适配契约](docs/KSC_CLIENT_ADAPTER.md)。
 - Knowledge Validity Gate（`core/select/validity.mjs`）：位于 Necessity、Context Awareness、Memory Gain **之前**；当前问句拒绝 superseded/retired/outdated/expired/ineligible/retracted；历史问句允许旧事实但标“历史记录”；unknown 默认标“当前有效性未记录：条件化参考”，可配弃权；最终注入前 `revalidateGroups` 再核 revision/generation。见 [Knowledge Validity Gate 报告](docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md)。
 - 隔离 Fact API 1945 真实返回 `semantics` 投影（10,429 facts / 381 topics，只读）；KSC live 2/2；真机 Shadow 注入块已带条件化标记（`session-e5182844…`，251 tokens，无真实注入/账本）。
+- 真实 lifecycle 标签检查（`eval/validity-real-cases.mjs`）：20/20 superseded 在当前问句被拒、20/20 在历史问句允许；10/10 hypothesis 条件化；10/10 current 有效。结果 `eval/results/validity-real-cases.json`（14,444 B，SHA256 29eb6060…）。
 - 尚未交付：官方 KSC 记录端点、权威 lifecycle/supersession/relation revision、checkpoint/corpus completeness、反馈写回、统一索引。清单见 [Memory Ops 依赖](docs/MEMORY_OPS_DEPENDENCIES.md)。生产 Active/Tier2 保持关闭。
 
 ### m14964 Fact API 双路召回（实验，生产默认关闭）

@@ -144,7 +144,7 @@
 ### 7.3 尚未交付
 
 - 官方 KSC 记录端点、权威 lifecycle/supersession/relation revision、index/semantic checkpoint、corpus completeness、反馈写回、统一断言级索引。
-- 因此“已确认失效不注入”只有 fixture 与本地投影验证，没有生产样本；生产 Active 继续 blocked。
+- 隔离 Fact API 的真实 lifecycle 标签已补一轮：20/20 superseded 在当前问句被拒、20/20 历史问句允许；10/10 hypothesis 条件化；10/10 current 有效（`eval/results/validity-real-cases.json`，SHA256 29eb6060…）。这不是 Memory Ops 正式 KSC，也不是生产样本；生产 Active 继续 blocked。
 
 ### 7.4 当前状态
 
