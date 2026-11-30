@@ -1,6 +1,6 @@
 # Deployment Manifest（m14964）
 
-**生成时间**：2026-12-01T04:20+08:00
+**生成时间**：2026-12-01T07:06+08:00
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `9cfe73c`（2026-12-01：E4 上下文感知基准 80 条（8 态 × 10）；修复“多键事实只覆盖一键仍判 fully_known”，修复前 70/80、修复后 80/80，KnownSuppressionRate 1.00 / NovelKnowledgeRecall 1.00 / FalseSuppressionRate 0；测试 451/451 live；前序 `234b07f` E3 绑定对抗集 78 条（60 注入 + 18 弃权）78/78 与单位作用域回归修复、`2489652` Shadow 需求审计、`6d8aeba` Shadow 窗口、`816159d` 联合检索复核、`1611cef` T2/T3 修复、`4365223` E1–E7 benchmark 刷新、`1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `4effd0a`（2026-12-01：E6 Runtime Delivery 真实审计日志与多 need `needIds` 记账，Shadow 候选 OTR 0.275、active 0.426，40 次注入 p50 5 ms / p95 8 ms；前序 `99bd9f3` E5 Memory Gain 40/40、`9cfe73c` E4 上下文感知基准 80 条（8 态 × 10）；修复“多键事实只覆盖一键仍判 fully_known”，修复前 70/80、修复后 80/80，KnownSuppressionRate 1.00 / NovelKnowledgeRecall 1.00 / FalseSuppressionRate 0；测试 451/451 live；前序 `234b07f` E3 绑定对抗集 78 条（60 注入 + 18 弃权）78/78 与单位作用域回归修复、`2489652` Shadow 需求审计、`6d8aeba` Shadow 窗口、`816159d` 联合检索复核、`1611cef` T2/T3 修复、`4365223` E1–E7 benchmark 刷新、`1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
@@ -138,3 +138,12 @@
 
 - 40 条 / 8 类 / 40/40（inject 30、abstain 10、1,274 tokens）；修复协调属性问句解析；证据 `eval/memory-gain-cases.json`、`eval/results/memory-gain-benchmark.json`、`docs/evidence/tests-full-20261201ao.txt` / `ap.txt`；D-122。
 - 测试 452（标准 434 pass + 18 skipped；full live 452/452）；生产 Active/Tier2 未放行。
+
+## E6 Runtime Delivery 证据（2026-12-01）
+
+- 新增 `eval/runtime-delivery.mjs` + `eval/lib/delivery-metrics.mjs`，只读真实 `decisions.jsonl`（含轮转段）与 `injection-ledger.jsonl`。
+- Shadow 官方窗口：40 条 need，按时 11 / 迟到 24 / 从未 5，候选 OTR 0.275、最终可得 0.875；候选延迟 p50 20,643 ms、p95 2,424,581 ms（35 样本）。
+- Active 5 个探针目录：202 条 need，按时 86 / 迟到 86 / 从未 30，候选 OTR 0.426、最终可得 0.852；40 次注入全部按时，注入延迟 p50 5 ms / p95 8 ms。
+- 账本修复（D-123）：transaction/ledger/persistence/recovery 记录 `needIds`；旧单 need 行按决策 groups 归属后 missing injection 0（39 条 ledger 行 = 40 个 need 级注入）。
+- 报告 `docs/RUNTIME_DELIVERY_REPORT.md`；结果 `eval/results/runtime-delivery.json`；测试 456（标准 438 pass + 18 skipped；full live 456/456）。限制：非受控 A/B、跨多个 commit、1.0 注入 OTR 不是召回成功率。
+- 生产 Active/Tier2 仍未放行。
