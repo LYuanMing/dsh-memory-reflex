@@ -265,3 +265,9 @@
 - 修复（D-133）：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE hint，被标记断言投影为 `superseded`，canonical 目标保持 current；修 user-space 不一致（`--user-space` 贯穿 registry_sync/ksc.pipeline/project_registry）。
 - 消费端：隔离 Fact API v2 同一快照 4 条 assertion 中仅 1 条 current，3 条 superseded，`status=current` 只返回 canonical，`superseded_by` 可跟随；证据 `docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json`。
 - 限制：合成 fixture、手工提案、不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`已合并`→SUPERSEDE 是消费端语义选择，不等于 Consolidator 质量已验证。报告 `docs/E8_EVOLUTION_PROPAGATION.md`；D-132/D-133。
+### 7.17 E8 消费端：Reflex 运行时只注入 KSC canonical（2026-12-01）
+
+- 隔离 Fact API v2 + Reflex `active`（mock LLM，两步会话 `session-015c29ec…`）：对「控制周期」只召回 1 条 current assertion（200 ms），step2 注入 seq=25、132 tokens；注入块不含旧 137 ms。
+- Fact API 全量查询 4 条（1 current、3 superseded），旧断言的 `superseded_by` 指向 canonical；`status=current` 只返回 canonical。
+- 对照：关闭 Fact API 的同 prompt 会话两步均 `abstain/no_candidates`，无注入无账本；本案例原生 Topic 路径对隔离命名空间 403，结论限于 Fact API 路径。
+- 证据 `docs/evidence/E8-CONSUMER-REFLEX-20261201.json`（8/8 检查，SHA256 c34975aa…3251）；限制：5-fact 合成 fixture、mock LLM、非 Task Success。

@@ -33,6 +33,16 @@ E8 的 50 步不变量实验只验证了 Registry/KSC 自身的稳定性和演�
 
 合计 **8/8 通过**。Fact API v2 同一快照的查询结果：4 条 assertion 中只有 1 条 `current`（beta F002，控制周期 200 ms），另外 3 条（alpha F001 137 ms、alpha F002 重复、beta F001 跨 topic 重复）均为 `superseded`；canonical 链为 alpha F001 →（被取代）beta F002，两个重复项 →（合并）alpha F001。`/v2/assertions?status=current` 只返回 canonical 行，`superseded_by` 可跟随。
 
+### 3.1 消费端验证：Reflex 只注入 canonical 事实
+
+- 用同一 KSC 快照启动隔离 Fact API v2（loopback:1948，`--allowed-topic-prefix viking://user/topic-verify/memories/topics/`），Reflex `mode=active`、`scope.space=topic-verify`、`scope.project=ovtest`、`retrieval.factApi.apiVersion=v2`，mock LLM 跑两步会话 `session-015c29ec-3874-433c-a5f4-6f5299f95ef3`，prompt「控制周期是多少？只回答数字和单位。」。
+- step 1：need `need-b10bbecf-177c-4122-b001-3fb26e182b57`（knowledge / parameter，focus=控制周期）；异步召回 `async_recall_ready {facts:1, route:"find"}`；`fact_api_query {returned:1, total:1, apiVersion:"fact-api-v2", generation:"gen-83f7ed5818be932b43d4d24f"}`。原生 Topic 路径对隔离 `topic-verify` 命名空间返回 HTTP 403，因此本会话的候选完全来自 Fact API v2，这是“Fact API 补足原生路径”的验证，不是对生产 Topic 召回的判断。
+- step 2：`pre_step_decision {decision:"inject", candidateIds:["asrt-492818c058a8ceec8355"], tokens:33}`；写入 `injection_committed`：seq=25、132 tokens、事实 statement「控制周期为 200 ms。」、revision `asrt-492818c058a8ceec8355@1`、来源 `viking://user/topic-verify/memories/topics/ovtest/beta.md`。
+- 解压 session surface 后，seq=25 注入块只含「控制周期为 200 ms。」，**不含 137 ms**；没有旧的 superseded/duplicate 断言进入候选池。
+- 对照：同一 prompt、同一 scope、关闭 Fact API（`enabled=false`）的会话 `session-3229d73a-c0a8-4532-823b-7de7050cc3ba`，step1/step2 均 `abstain/no_candidates`，无注入、无账本。说明该案例的召回来自 Fact API v2，而非 Topic 路径。
+- 8 条机器检查全部通过（`fact_api_v2_ready`、`current_query_returns_only_canonical`、`all_query_exposes_superseded_with_successor`、`reflex_query_returned_one`、`candidate_pool_canonical_only`、`injected_statement_is_current`、`injection_block_contains_no_old_value`、`topic_only_control_abstains`）。
+- 证据：`docs/evidence/E8-CONSUMER-REFLEX-20261201.json`（43,356 B，SHA256 c34975aac26660157d81c02bf8c24cd3a666a17da43433c74d65bf5eac183251）与同名 `.txt`（5,650 B，SHA256 c4825b1df5e1bb9f27964bcca6414b0adddfc45653da011e1b2727fa463d2e32）。
+
 ## 4. 修复内容
 
 1. **新增 KSC 标记解析层**：`memory_ops/ksc/markers.py` 从断言正文/来源 quote 解析 `已取代；由 …#Fxxx 取代`、`已合并；与 Fxxx 重复`、`已合并；见 …#Fxxx`，解析成显式 SUPERSEDE relation hint，并把被取代/被合并断言投影为 `superseded`。
@@ -47,6 +57,7 @@ E8 的 50 步不变量实验只验证了 Registry/KSC 自身的稳定性和演�
 - 没有生产写入、没有 OpenViking 请求、没有 LLM 调用；结果只说明“Executor 写入后 KSC 的传播行为”。
 - `idempotent_existing` 说明同一 proposal 未重复写，但不等价于并发 CAS；FileBackend 的 `conditional_write` 仍为 false。
 - “已合并”被映射为 SUPERSEDE 是消费端语义选择：重复项不应再作为 current 注入，canonical 保留 current；这不等于 Memory Ops 的 Consolidator 质量已经验证。
+- 消费端验证使用 mock LLM、两步会话和隔离 `topic-verify` 命名空间；原生 Topic 路径在该命名空间返回 403，因此不能把本次结果外推为生产 Topic 召回质量。
 - 该缺口修复不改变生产 Active/Tier2 关闭状态。
 
 ## 6. 复现
@@ -56,4 +67,10 @@ cd D:/OpenVikingData/dsh-memory-reflex
 node eval/memory-evolution-propagation.mjs
 node --test test/unit/evolution-propagation.test.mjs
 D:/OpenVikingData/venv/Scripts/python.exe -m unittest discover -s memory_ops/tests -p "test_ksc_*.py"
+```
+消费端验证（需先启动隔离 Fact API 1948 与 mock LLM；完整命令与观测见 `docs/evidence/E8-CONSUMER-REFLEX-20261201.txt`）：
+
+```powershell
+D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api --registry _work/e8-evolution-propagation/index --memories-root _work/e8-evolution-propagation/memories --ksc-registry _work/e8-evolution-propagation/ksc --api-key-file _work/e8-factapi-keys.json --allowed-topic-prefix viking://user/topic-verify/memories/topics/ --port 1948
+# 另一个终端：以 probe/e8-consume 的配置跑 headless DSH，active 模式，prompt「控制周期是多少？只回答数字和单位。」
 ```

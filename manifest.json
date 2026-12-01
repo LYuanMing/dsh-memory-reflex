@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "59386ea74a4d204455e3a0c644f57fbaf16d560c5e841c41daeee4929200958b",
-      "bytes": 238566
+      "sha256": "58d1b214b921a7100fd1c8fc0455d658ac887cf2dea31d10fe4eccf7627d8738",
+      "bytes": 240608
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "18ec8f9124f3e26f133a2ad09e9fec3c5b256abe46fa1c4631a0da53946756df",
-      "bytes": 128343
+      "sha256": "0411ba97aa1edb80ab776fa3d92641b845cf54d62bb9bc16bb76a00adef6b603",
+      "bytes": 129901
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "7ae7f27219d0af6e98f0f194a09c5d3984c3ed6b8fe1e5b2be113f5fb9eab79f",
-      "bytes": 30018
+      "sha256": "6b9aa1bcafa1a7c1a25c4345f5a1478b3c909f1d1ad8a03d9779c2f14db656cb",
+      "bytes": 30831
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "7ed37d5253914cc8f46f77c772f29775f14af1cc4f5ae6f8652f90a77a5a3074",
-      "bytes": 145047
+      "sha256": "2afc52ee31891e9849492f35f7076d18686f3191691b764d3d17d1f4cde678b2",
+      "bytes": 146569
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -564,8 +564,8 @@
     },
     "e8EvolutionPropagationReport": {
       "path": "docs/E8_EVOLUTION_PROPAGATION.md",
-      "sha256": "b0d5d99aa9676d925c63f55b68e5490cd0710109b2c9b36060e525ff6143fd51",
-      "bytes": 5331
+      "sha256": "8b48bcfe944da803312bbf38d9f13662d4cc2afbc6c499b9cda3de9b25e8a883",
+      "bytes": 8472
     },
     "e8EvolutionPropagationRunner": {
       "path": "eval/memory-evolution-propagation.mjs",
@@ -596,6 +596,16 @@
       "path": "docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json",
       "sha256": "112200cfa57be20d90f89ea3aaff7f94fda8908ccb8b48381ed5aa97856a6a49",
       "bytes": 35301
+    },
+    "e8ConsumerReflex": {
+      "path": "docs/evidence/E8-CONSUMER-REFLEX-20261201.json",
+      "sha256": "c34975aac26660157d81c02bf8c24cd3a666a17da43433c74d65bf5eac183251",
+      "bytes": 43356
+    },
+    "e8ConsumerReflexTxt": {
+      "path": "docs/evidence/E8-CONSUMER-REFLEX-20261201.txt",
+      "sha256": "c4825b1df5e1bb9f27964bcca6414b0adddfc45653da011e1b2727fa463d2e32",
+      "bytes": 5650
     }
   },
   "acceptance": {
@@ -4705,6 +4715,80 @@
           "tests": 611,
           "status": "ok"
         }
+      },
+      "e8ConsumerVerification": {
+        "status": "benchmarked",
+        "date": "2026-12-01",
+        "purpose": "Verify Reflex consumes the E8 KSC registry at runtime: only the canonical current assertion is retrieved and injected; superseded/duplicate 137 ms assertions do not enter the candidate pool.",
+        "factApi": {
+          "port": 1948,
+          "schemaVersion": "fact-api-v2",
+          "registryOk": true,
+          "snapshotStatus": "current",
+          "assertions": 5,
+          "allQuery": 4,
+          "currentQuery": 1,
+          "supersededAssertions": 3,
+          "currentOnlyCanonical": true
+        },
+        "run": {
+          "sessionId": "session-015c29ec-3874-433c-a5f4-6f5299f95ef3",
+          "mode": "active",
+          "prompt": "控制周期是多少？只回答数字和单位。",
+          "factApiQuery": {
+            "returned": 1,
+            "total": 1
+          },
+          "decision": "inject",
+          "candidateIds": [
+            "asrt-492818c058a8ceec8355"
+          ],
+          "injection": {
+            "seq": 25,
+            "tokens": 132,
+            "statement": "控制周期为 200 ms。",
+            "revision": "asrt-492818c058a8ceec8355@1"
+          },
+          "blockContainsOldValue": false
+        },
+        "control": {
+          "sessionId": "session-3229d73a-c0a8-4532-823b-7de7050cc3ba",
+          "factApiEnabled": false,
+          "decisions": [
+            "abstain",
+            "abstain"
+          ],
+          "reason": "no_candidates",
+          "ledgerLines": 0
+        },
+        "checks": {
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "ids": [
+            "fact_api_v2_ready",
+            "current_query_returns_only_canonical",
+            "all_query_exposes_superseded_with_successor",
+            "reflex_query_returned_one",
+            "candidate_pool_canonical_only",
+            "injected_statement_is_current",
+            "injection_block_contains_no_old_value",
+            "topic_only_control_abstains"
+          ]
+        },
+        "evidence": {
+          "path": "docs/evidence/E8-CONSUMER-REFLEX-20261201.json",
+          "sha256": "c34975aac26660157d81c02bf8c24cd3a666a17da43433c74d65bf5eac183251",
+          "bytes": 43356
+        },
+        "limitations": [
+          "synthetic 5-fact fixture",
+          "mock LLM and a two-step session",
+          "isolated topic-verify namespace; native Topic route returned HTTP 403 there, so the result covers the Fact API path only",
+          "not Task Success and not human review"
+        ],
+        "decision": "D-134",
+        "note": "production Active/Tier2 remain closed"
       }
     },
     "capabilities": [
@@ -4849,6 +4933,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T02:06:21.161Z",
+  "updatedAt": "2026-12-01T02:46:29.971Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

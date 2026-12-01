@@ -2044,3 +2044,19 @@
 **限制**：5-fact 合成 fixture、手工提案；不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；\`已合并\`→SUPERSEDE 是消费端语义选择，不等于 Consolidator 质量已验证；不改生产 Active/Tier2。
 
 **证据**：\`eval/results/memory-evolution-propagation-20261201.json\`、\`docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json\`（SHA256 112200cf…6a49）、\`docs/E8_EVOLUTION_PROPAGATION.md\`；Python 611 tests OK（含 9 条 markers 单测），Node 470 tests 基线。
+
+## D-134 E8 消费端：Reflex 只注入 KSC canonical 事实
+
+**背景**：D-133 证明了 KSC 投影与 Fact API v2 静态返回，但没有证明 Reflex 运行时真正消费——候选是否只含 canonical、旧 superseded 事实是否被排除、注入块是否不含旧值。
+
+**验证**：隔离 Fact API v2（E8 index+ksc，端口 1948，`--allowed-topic-prefix viking://user/topic-verify/memories/topics/`）+ Reflex `active`（scope space=topic-verify / project=ovtest、`factApi.apiVersion=v2`）+ mock LLM，两步会话 `session-015c29ec-3874-433c-a5f4-6f5299f95ef3`，prompt「控制周期是多少？只回答数字和单位。」。
+
+**结果**：
+1. 健康 `registry.ok=true`、`snapshot_status=current`、`schema_version=fact-api-v2`、assertions=5；Fact API 全量查询「控制周期」返回 4 条：1 current（asrt-492818…，200 ms）+ 3 superseded（旧 137 ms 与两条重复），旧断言的 `superseded_by` 指向 canonical。
+2. Reflex `fact_api_query {returned:1,total:1}`；step2 `pre_step_decision decision=inject`，候选仅 `asrt-492818c058a8ceec8355`；`injection_committed` seq=25、132 tokens、statement「控制周期为 200 ms。」、revision `asrt-492818c058a8ceec8355@1`。
+3. surface seq=25 的 `<memory-reflex>` 块只含 200 ms，不含 137 ms；旧的 superseded/duplicate 断言没有进入候选池。
+4. 对照（同 prompt、同 scope、`factApi.enabled=false`）会话 `session-3229d73a-c0a8-4532-823b-7de7050cc3ba` 两步均 `abstain/no_candidates`，无注入、无账本。
+
+**限制**：5-fact 合成 fixture、mock LLM、两步会话、隔离 `topic-verify` 命名空间；原生 Topic 路径对该命名空间返回 HTTP 403，因此本案例只证明 Fact API 路径的消费正确性，不外推为生产 Topic 召回质量；不是 Task Success 或人审。
+
+**证据**：`docs/evidence/E8-CONSUMER-REFLEX-20261201.json`（8/8 检查，SHA256 c34975aac26660157d81c02bf8c24cd3a666a17da43433c74d65bf5eac183251）、同名 `.txt`、`docs/E8_EVOLUTION_PROPAGATION.md` §3.1。

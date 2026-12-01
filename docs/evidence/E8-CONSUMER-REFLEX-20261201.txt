@@ -1,0 +1,77 @@
+E8 consumer verification - Reflex reads KSC v2 (2026-12-01)
+
+Fact API: python -m memory_ops.fact_api --registry _work/e8-evolution-propagation/index --memories-root _work/e8-evolution-propagation/memories --ksc-registry _work/e8-evolution-propagation/ksc --api-key-file _work/e8-factapi-keys.json --allowed-topic-prefix viking://user/topic-verify/memories/topics/ --port 1948
+Health: registry.ok=true snapshot=current assertions=5
+
+All assertions matching 控制周期:
+[
+ {
+  "id": "asrt-492818c058a8ceec8355",
+  "lifecycle": "current",
+  "text": "控制周期为 200 ms。",
+  "superseded_by": []
+ },
+ {
+  "id": "asrt-4afb98ac12259d2bd6d4",
+  "lifecycle": "superseded",
+  "text": "控制周期为 137 ms。 [已合并；与 F001 重复]",
+  "superseded_by": [
+   "asrt-ba98ee52c88b9ed337a2"
+  ]
+ },
+ {
+  "id": "asrt-4cd8adc5c1fedd85df06",
+  "lifecycle": "superseded",
+  "text": "控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]",
+  "superseded_by": [
+   "asrt-ba98ee52c88b9ed337a2"
+  ]
+ },
+ {
+  "id": "asrt-ba98ee52c88b9ed337a2",
+  "lifecycle": "superseded",
+  "text": "控制周期为 137 ms。 [已取代；由 viking://user/topic-verify/memories/topics/ovtest/beta.md#F002 取代]",
+  "superseded_by": [
+   "asrt-492818c058a8ceec8355"
+  ]
+ }
+]
+
+Current-only assertions:
+[
+ {
+  "id": "asrt-492818c058a8ceec8355",
+  "text": "控制周期为 200 ms。"
+ }
+]
+
+Active run session-015c29ec-3874-433c-a5f4-6f5299f95ef3
+- fact_api_query: {"ts":"2026-12-01T02:37:59.148Z","kind":"fact_api_query","sessionId":"session-015c29ec-3874-433c-a5f4-6f5299f95ef3","need":"need-b10bbecf-177c-4122-b001-3fb26e182b57","scopeUri":"viking://user/topic-verify/memories/topics/ovtest/","returned":1,"refused":[],"total":1,"truncated":false,"apiVersion":"fact-api-v2","relationRevision":1,"corpusCompleteness":"complete","generation":"gen-83f7ed5818be932b43d4d24f"}
+- pre_step step 2: decision=inject candidateIds=["asrt-492818c058a8ceec8355"] groups=[{"need":"need-b10bbecf-177c-4122-b001-3fb26e182b57","facts":["asrt-492818c058a8ceec8355"],"v":0.555315,"rank":0.555315,"tokens":33,"decisionUtility":0.8,"knowledgeGain":1,"contextStates":[{"id":"asrt-492818c058a8ceec8355","state":"unknown","increment":1,"reason":"no_context_awareness"}]}]
+- ledger: [{"ts":"2026-12-01T02:37:59.958Z","kind":"injection_committed","txnId":"txn-ffd0554c-86cd-4bd9-9885-7aee7e33a8a1","sessionId":"session-015c29ec-3874-433c-a5f4-6f5299f95ef3","needId":"need-b10bbecf-177c-4122-b001-3fb26e182b57","needIds":["need-b10bbecf-177c-4122-b001-3fb26e182b57"],"messageId":"reflex-35ff07e8-ea2b-4408-a462-487bb3bca8ed","seq":25,"tokens":132,"estimated":true,"facts":[{"id":"asrt-492818c058a8ceec8355","nativeId":"F002","factUid":"fact-deb089bc9dd9245ffe84","statement":"控制周期为 200 ms。","evidenceLevel":"reported","evidenceStatus":"user_reported","assertionType":"assertion","sourceUri":"viking://user/topic-verify/memories/topics/ovtest/beta.md","scopeUri":"viking://user/topic-verify/memories/topics/ovtest/","revision":"asrt-492818c058a8ceec8355@1","docRevision":"4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4","apiGeneration":"gen-83f7ed5818be932b43d4d24f","entities":["控制周期"],"conditions":[],"exceptions":[]}],"turn":1,"step":2,"at":"2026-12-01T02:37:59.958Z"}]
+- injection block:
+<memory-reflex epoch="0">
+[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。
+<need id="need-b10bbecf-177c-4122-b001-3fb26e182b57" kind="knowledge" gap="parameter">
+- [F002｜用户报告] 控制周期为 200 ms。
+  来源：viking://user/topic-verify/memories/topics/ovtest/beta.md
+</need>
+</memory-reflex>
+
+Topic-only control session-3229d73a-c0a8-4532-823b-7de7050cc3ba
+- decisions: [{"step":1,"decision":"abstain","reason":[{"need":"need-fae1d17c-21cf-4b22-b929-150c9316be8f","reason":"no_candidates"}]},{"step":2,"decision":"abstain","reason":[{"need":"need-fae1d17c-21cf-4b22-b929-150c9316be8f","reason":"no_candidates"}]}] 
+- ledger lines: 0
+
+Checks:
+- fact_api_v2_ready: PASS (registry.ok=true, snapshot=current, schema=fact-api-v2)
+- current_query_returns_only_canonical: PASS (current items=1; id=asrt-492818c058a8ceec8355)
+- all_query_exposes_superseded_with_successor: PASS (all items=4; superseded=3)
+- reflex_query_returned_one: PASS (returned=1, total=1)
+- candidate_pool_canonical_only: PASS ([{"need":"need-b10bbecf-177c-4122-b001-3fb26e182b57","candidateIds":["asrt-492818c058a8ceec8355"]}])
+- injected_statement_is_current: PASS ({"id":"asrt-492818c058a8ceec8355","nativeId":"F002","factUid":"fact-deb089bc9dd9245ffe84","statement":"控制周期为 200 ms。","evidenceLevel":"reported","evidenceStatus":"user_reported","assertionType":"assertion","sourceUri":"viking://user/topic-verify/memories/topics/ovtest/beta.md","scopeUri":"viking://user/topic-verify/memories/topics/ovtest/","revision":"asrt-492818c058a8ceec8355@1","docRevision":"4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4","apiGeneration":"gen-83f7ed5818be932b43d4d24f","entities":["控制周期"],"conditions":[],"exceptions":[]})
+- injection_block_contains_no_old_value: PASS (<memory-reflex epoch="0">
+[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。
+<need id="need-b10bbecf-177c-4122-b001-3fb26e182b57" kind="knowledge" gap="parameter">
+- [F002｜用户报告] 控制周期为 200 ms。
+  来源：viking://user/topic-verify/m)
+- topic_only_control_abstains: PASS (abstain,abstain)

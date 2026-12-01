@@ -1039,3 +1039,12 @@
 - 方法：隔离 `_work/e8-evolution-propagation` 5-fact / 2-topic fixture（隔离 user space `topic-verify`）；Executor 执行 `DEDUP_FACT`、`CROSS_TOPIC_DEDUP`、`SUPERSEDE_FACT`；`registry_sync --user-space topic-verify` + `ksc.pipeline --user-space topic-verify` 重建后检查 lifecycle/successor/duplicate；无 OpenViking/LLM/生产写入。
 - 修复（D-133）：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`，canonical 保持 current；`relations.py` 允许 `explicit_marker` 满足 SUPERSEDE 的 `effective_time` guard；修 `--user-space` 未贯穿 topic 投影的 bug。
 - 限制：合成 fixture、手工提案；不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`idempotent_existing` 不等于并发 CAS；`已合并`→SUPERSEDE 是消费端语义选择。
+
+## 98. E8 消费端：Reflex 只注入 KSC canonical 事实（2026-12-01）
+
+- 证据 `docs/evidence/E8-CONSUMER-REFLEX-20261201.json`（43,356 B，SHA256 C34975AAC26660157D81C02BF8C24CD3A666A17DA43433C74D65BF5EAC183251）与 `.txt`（5,650 B，SHA256 C4825B1DF5E1BB9F27964BCCA6414B0ADDDfc45653da011e1b2727fa463d2e32）。
+- Fact API v2（隔离 1948）健康 `registry.ok=true`、`snapshot_status=current`、assertions=5；全量查询 4 条中 1 条 current（200 ms）、3 条 superseded，`status=current` 只返回 canonical，旧断言 `superseded_by` 指向 canonical。
+- Reflex active 会话 `session-015c29ec-3874-433c-a5f4-6f5299f95ef3`：step1 `async_recall_ready facts=1`；step2 `inject` 候选仅 `asrt-492818…`，ledger seq=25、132 tokens、statement「控制周期为 200 ms。」；surface seq=25 注入块不含 137 ms。
+- 对照（Fact API 关闭）`session-3229d73a-c0a8-4532-823b-7de7050cc3ba` 两步均 `abstain/no_candidates`，无注入无账本。原生 Topic 路径对隔离 `topic-verify` 命名空间返回 403，结论限于 Fact API 路径。
+- 8/8 检查：`fact_api_v2_ready`、`current_query_returns_only_canonical`、`all_query_exposes_superseded_with_successor`、`reflex_query_returned_one`、`candidate_pool_canonical_only`、`injected_statement_is_current`、`injection_block_contains_no_old_value`、`topic_only_control_abstains`。
+- 限制：5-fact 合成 fixture、mock LLM、两步会话、隔离命名空间；不是 Task Success/人审；生产 Active/Tier2 仍关闭。
