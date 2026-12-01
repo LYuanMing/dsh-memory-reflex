@@ -1,4 +1,5 @@
 import { createNeed, mergeNeed, needKey } from "./model.mjs";
+import { isStatusOnlyOutput } from "./signals.mjs";
 import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
 
 // "只回答数字" / "只调用一次" are output or execution format instructions, not
@@ -70,7 +71,7 @@ const RULES = [
   { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty },
   { id: "R11", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "tool-result" && s.conflictsWithInjected },
   { id: "R9", kind: "recovery", gap: "condition", blocking: false, test: (s) => s.type === "compaction" },
-  { id: "R13", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-result" && s.successNovelty === true }
+  { id: "R13", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-result" && s.successNovelty === true && !isStatusOnlyOutput(s.text) }
 ];
 
 export class NeedDetector {

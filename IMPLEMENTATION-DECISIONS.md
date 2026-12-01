@@ -2003,3 +2003,15 @@
 **限制**：合成语料、只测 Registry+KSC 不变量，未跑 Fact API/Reflex active/自动整合/CAS/崩溃恢复；冲突只验证标注不验证裁决；不是 24h Worker 或 14 天 Shadow。
 
 **证据**：`eval/results/memory-evolution-20261201.json`（SHA256 3e33984d…c617）、`docs/E8_MEMORY_EVOLUTION_BENCHMARK.md`。
+
+## D-131 E1 真实工作负载 Need Detection 与状态 JSON 误触发
+
+**做法**：从 32 个真实会话（8 workspace）重放 `stimuliFromEvents`，按 sha1 确定性抽取 30 个 user-message + 30 个 tool-result；用独立规则 `real-need-rubric-v1` 标注（user：排除 delegated/checkpoint/格式指令/ACK 后，问题/纠正/历史/约束/缺口请求为 need；tool：仅 isError 为 need），再用生产 `NeedDetector` 重放，不检索、不注入。
+
+**结果**：60 点中 10 正例（user 8、tool 2）、0 FP、0 FN，precision/recall/accuracy 1.00；合成 100 点回归仍 100/100。
+
+**修复**：首版把 investigative success 标 need，造成 8 个假阴性，已确认是标签过宽；改保守口径后出现 2 个 FP（`{"recorded":true}` 触发 R13）。新增 `core/need/signals.mjs:isStatusOnlyOutput`（≤3 键、标量值的纯状态 JSON）并在 R13 中排除；状态词加入通用实体过滤；新增 detector 单测。
+
+**限制**：标签为 assistant_curated 非人审；仅 10 个正例、2 个 tool 错误；会话是本机开发/诊断负载；离线重放不是真实执行；FP 修复发生在观察到 FP 之后，因此 1.00 不是独立盲测。
+
+**证据**：`eval/results/need-real-benchmark-20261201.json`（SHA256 ad807938…3872）、`eval/session-ids-e1.txt`（a8f928b4…0392）、`docs/E1_REAL_WORKLOAD_BENCHMARK.md`。

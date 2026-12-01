@@ -251,3 +251,10 @@
 - 50 步隔离演进：0 错误；facts 50/50；active 集合与全量重建 10/10；assertion_id 稳定 267/267；冲突 9/9；删除 5/5。
 - 关键发现：index_digest 10/10 不等而 active 集合相等——增量 Registry 保留 retired 墓碑（63），全量重建 0；需 active digest 与墓碑压缩。
 - 限制：合成语料，只测 Registry/KSC 不变量；未跑 Fact API/Reflex active/自动整合/CAS/崩溃恢复。报告 `docs/E8_MEMORY_EVOLUTION_BENCHMARK.md`；D-130。
+
+### 7.15 E1 真实工作负载 Need Detection（2026-12-01）
+
+- 32 个真实会话 / 8 workspace，60 个决策点（30 user、30 tool），`assistant_curated` 规则标签；生产 NeedDetector 重放，不检索不注入。
+- 结果：10 正例、0 FP、0 FN，precision/recall 1.00；合成 100 点仍 100/100。
+- 过程中修正过宽标签（成功读取≠need）并修复 2 个 R13 状态 JSON FP（`{"recorded":true}`）；修复在观察之后，不是盲测。
+- 限制：10 个正例、2 个 tool 错误、本机开发负载、离线重放、非人审。报告 `docs/E1_REAL_WORKLOAD_BENCHMARK.md`；D-131。

@@ -6,7 +6,9 @@ const GENERIC = new Set([
   "error","errors","failed","failure","cannot","could","would","should","exception","stderr","stdout","traceback",
   "access","denied","timeout","timed","exit","code","command","output","result","value","file","path","task",
   "user","agent","tool","call","args","argument","function","return","async","await","true","false","null",
-  "undefined","const","let","var","run_code","pwsh","read","grep","glob","edit","write","bash","shell","phase"
+  "undefined","const","let","var","run_code","pwsh","read","grep","glob","edit","write","bash","shell","phase",
+  "recorded","updated","created","saved","written","deleted","inserted","success","ok","done","completed","started","stopped",
+  "status","enabled","disabled","present","absent","count","total","items","rows","record","entry"
 ]);
 const ENTITY_ACTION = new Set([
   "分析","检查","查看","解释","说明","总结","比较","修复","实现","记录","评估","确认","判断","处理","继续","开始","完成",
@@ -139,6 +141,25 @@ export function conflictsWithInjected({ text = "", entities = [], injections = [
     if (hits.length >= 2) break;
   }
   return hits.slice(0, 2);
+}
+
+/**
+ * A tiny JSON status object such as {"recorded":true} acknowledges an action;
+ * it does not reveal knowledge and must not trigger a knowledge need.
+ */
+export function isStatusOnlyOutput(text) {
+  const s = String(text ?? "").trim();
+  if (!s || s.length > 200) return false;
+  if (!/^\{[^{}]*\}$/.test(s)) return false;
+  try {
+    const value = JSON.parse(s);
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const keys = Object.keys(value);
+    if (keys.length === 0 || keys.length > 3) return false;
+    return keys.every((key) => value[key] === null || typeof value[key] === "boolean" || typeof value[key] === "number" || (typeof value[key] === "string" && value[key].length <= 40));
+  } catch {
+    return false;
+  }
 }
 
 export function resultSignature(text) {

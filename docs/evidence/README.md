@@ -1021,3 +1021,12 @@
 - 指标：0 错误；facts 50/50；active 集合与全量重建 10/10；assertion_id 稳定 267/267；冲突 9/9；删除 5/5；publications 36、unchanged 14。
 - 关键发现：index_digest 10/10 不等（retired 墓碑 11→63 vs 全量 0），active 集合相等；不能用 index_digest 比较增量/全量。
 - 限制：合成语料；只测 Registry/KSC 不变量；未跑 Fact API/Reflex active/自动整合/CAS/崩溃恢复；冲突只验证标注不验证裁决。
+
+## 96. E1 真实工作负载 Need Detection（2026-12-01）
+
+- 结果 `eval/results/need-real-benchmark-20261201.json`（30,481 B，SHA256 AD8079388F7711102733ADA4F53A343591F9C2443CC8E30A19DC18B2596E3872）
+- 会话清单 `eval/session-ids-e1.txt`（1,486 B，SHA256 A8F928B4F16E912ECA047EA4552CACA46B2C007AABEFD6AB1AFA9FC231A00392）；32 会话 / 8 workspace。
+- 脚本 `eval/freeze-e1-sessions.mjs`、`eval/run-need-real-benchmark.mjs`、`eval/lib/need-labels.mjs`；单测 `test/unit/need-labels.test.mjs` 4/4、`test/unit/detector.test.mjs` 新增状态 JSON 用例。
+- 指标：60 点（30 user + 30 tool）中 10 正例、0 FP、0 FN；user 8/8、tool 2/2；22 条 user 负例与 28 条成功工具结果未触发。
+- 修复：`isStatusOnlyOutput` 阻止 `{"recorded":true}` 触发 R13；状态词加入通用实体过滤。
+- 限制：标签 assistant_curated 非人审；10 个正例、2 个 tool 错误；本机开发负载；离线重放；FP 修复在观察之后，非盲测；不测检索/注入/Task Success。

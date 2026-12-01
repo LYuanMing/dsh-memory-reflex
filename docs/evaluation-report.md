@@ -1025,3 +1025,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - **关键发现**：index_digest 10/10 不等，但 active 集合 10/10 相等——增量 Registry 保留 retired 墓碑（累积到 63），全量重建为 0。不能用 index_digest 比较增量/全量；应比较 active 集合，并需要墓碑压缩策略。
 - 限制：合成语料；只测 Registry+KSC 不变量；未跑 Fact API/Reflex active/自动整合/CAS/崩溃恢复；冲突只验证标注不验证裁决；不是 24h Worker 或 14 天 Shadow。
 - 报告 `docs/E8_MEMORY_EVOLUTION_BENCHMARK.md`；D-130；结果 `eval/results/memory-evolution-20261201.json`（SHA256 3e33984d…c617）。
+
+## 2.45 E1 真实工作负载 Need Detection（2026-12-01）
+
+- 32 个真实会话 / 8 workspace 中按 sha1 确定性抽取 30 user-message + 30 tool-result，共 60 个决策点；标签 `assistant_curated`、rubric `real-need-rubric-v1`。
+- 结果：10 正例（user 8、tool 2）、0 FP、0 FN，precision/recall/accuracy 1.00；user 与 tool 分项均 1.00；22 条 user 负例（18 delegated/checkpoint）与 28 条成功工具结果均未触发。
+- 首版把 investigative success 标 need，tool recall 0.2（8 假阴性）；改保守口径后出现 2 个 FP（`{"recorded":true}` 触发 R13）。新增 `isStatusOnlyOutput` 并在 R13 排除，复跑 60/60。该修复在观察 FP 之后完成，不是独立盲测。
+- 限制：仅 10 个正例、2 个 tool 错误；本机开发负载；离线重放；不测检索/注入/OTR/Task Success；标签非人审。
+- 报告 `docs/E1_REAL_WORKLOAD_BENCHMARK.md`；D-131；结果 `eval/results/need-real-benchmark-20261201.json`（SHA256 ad807938…3872）。

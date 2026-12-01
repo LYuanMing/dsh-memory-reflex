@@ -211,3 +211,13 @@ test("requiredAttribute keeps a concrete key but not an entity code", () => {
   }, state());
   assert.notEqual(coded.structure.requiredAttribute, "COM15");
 });
+
+test("a status-only JSON acknowledgement is not a knowledge need", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const none = det.detectAndAdmit({ type: "tool-result", tool: "run_code", text: '{"recorded":true}', successNovelty: true, investigative: true }, st);
+  assert.equal(none.length, 0);
+  const real = det.detectAndAdmit({ type: "tool-result", tool: "run_code", text: "profileTokenBudget=4000 applies to the desktop profile.", successNovelty: true, investigative: true }, st);
+  assert.equal(real.length, 1);
+  assert.equal(real[0].ruleId, "R13");
+});

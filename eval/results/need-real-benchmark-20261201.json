@@ -1,0 +1,761 @@
+{
+  "schemaVersion": 1,
+  "kind": "need-real-benchmark-v1",
+  "generatedAt": "2026-12-01T01:14:59.951Z",
+  "labelSource": "assistant_curated",
+  "rubric": "real-need-rubric-v1",
+  "note": "30 user messages + 30 tool results sampled deterministically from 24 real sessions; labels are rubric-derived, not human-reviewed; detector replayed with production signals and no retrieval",
+  "sessions": 32,
+  "summary": {
+    "total": 60,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50,
+    "precision": 1,
+    "recall": 1,
+    "accuracy": 1,
+    "byType": {
+      "user-message": {
+        "total": 30,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "tn": 22,
+        "precision": 1,
+        "recall": 1
+      },
+      "tool-result": {
+        "total": 30,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 28,
+        "precision": 1,
+        "recall": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "session": "mnemon-run-v1-160abcd3-cdfc-4eab-ab63-6dde655f9962",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "- 锁屏：已验证稳定（16:12 一次完整成功）；；**要我跑这个受控实验吗？",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-57332e8a-5cfe-45f8-be9b-1795c9255e2b",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "等等先停止前面的任务，你是说只有LOCKED才能有焦点模拟租约机制？；要不要我继续压这个未知变量？",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-815502a0-4202-4de7-8bbb-0e2507168a9e",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "**provider 这一项已经验证通过，但“咨询窗口”这个会话无法用 CLI 启动并继续原有对话。；const selected = candidate.data?",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-96b4abcb-33c3-4abc-8a2a-01c69f64e93d",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "所以「Runtime.evaluate 写入 + 触发发送」在现有扩展上无法实现——除非给 `bsk_interact` 增加一个 insertText action，那是改扩展，你之前叫停过。；`consult_chatgpt.py` 本来就没有逐键代码（只有 `?",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "你是 Phase 5.9.1 的实现 subagent（独立工作区）。；对每个要注入的 Topic，比较 registry 记录的文档 SHA/版本与生产当前内容（GET /api/v1/content/read?",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 16,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "\r\nFullName                                                                                                             Le\r\n                                                                                                                     ng\r\n                                                        ",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 90,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "D:\\OpenVikingData\\recall_proxy\\start_proxy.ps1 99 | D:\\OpenVikingData\\recall_proxy\\stop_proxy.ps1 63",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 92,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "written support.py",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 110,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "ng: Enable tracemalloc to get the object allocation traceback\r\nD:\\OpenVikingData\\_work\\p59-proxy\\tests\\support.py:350: ResourceWarning: unclosed file <_io.BufferedWriter name='D:\\\\OpenVikingData\\\\_work\\\\p59-proxy\\\\logs\\\\proxy-57243.out.log'>\r\n  self.process = subprocess.Popen(args, cwd=str(ROOT),\r\nR",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 118,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "D:\\OpenVikingData\\recall_proxy\\README.md 145\n_probe.py\r\n_probe2.py\r\n_probe3.py\r\n_probe4.py\r\n_probe5.py\r\n_probe6.py\r\n_probe7.py\r\n_probe8.py\r\n",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 128,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "=== proxy processes ===\r\nnone\r\n=== port 1939 ===\r\nport1939_open=False\r\n=== production 1934 health ===\r\nstatus=ok healthy=True version=0.5.3 account= user=\r\n=== production process ===\r\n{\"ProcessId\":9872,\"Name\":\"python.exe\",\"CreationDate\":\"2026-11-28T20:48:30.386826+08:00\"}\r\n=== DSH plugin version (re",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 134,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "D:\\OpenVikingData\\_work\\p59-proxy\\REPORT.md 201\nREPORT.md 64367bc3d27f19f746ba0f88361a5d03ad842a78b36613cdc297492538a2d1ce 17538B\r\nrecall_proxy\\__init__.py | 535\r\nrecall_proxy\\__main__.py | 186\r\nrecall_proxy\\assembly.py | 6840\r\nrecall_proxy\\config.py | 6095\r\nrecall_proxy\\logging_util.py | 3343\r\nreca",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "068fbf0e-df09-441d-9aa5-78c7aacbd44c",
+      "index": 136,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "[Compressed m00122–m00237 → 1 block(s), ~101922 tokens saved.]\n[1 of the submitted entry was REJECTED and NOT compressed: entry 0: line entry: missing summary after the refs header line (every entry needs refs THEN its summary text on the same or the next line; a note about an alre.... Re-issue the ",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "37e5c5a9-cc1a-4e2d-84b5-ae4990cd4dd1",
+      "index": 48,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "{\"code\":1,\"out\":\"ry_ops.tests.test_ksc_index.DenseIndexTests.test_cosine_ordering) ... ok\\r\\ntest_dimension_and_duplicates (memory_ops.tests.test_ksc_index.DenseIndexTests.test_dimension_and_duplicates) ... ok\\r\\ntest_payload_roundtrip (memory_ops.tests.test_ksc_index.DenseIndexTests.test_payload_ro",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "37e5c5a9-cc1a-4e2d-84b5-ae4990cd4dd1",
+      "index": 60,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "exit 1\n \"D:\\OpenVikingData\\memory_ops\\tests\\test_ksc_publication.py\", line 81, in publish\r\n    return publication.publish(source, self.root, **kwargs)\r\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\OpenVikingData\\memory_ops\\ksc\\publication.py\", line 415, in publish\r\n    _gu",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "只读核对 D:/OpenVikingData/venv/Lib/site-packages/openviking 的原生记忆 Schema 实现。；返回带源码路径行号的具体推荐。",
+      "label": true,
+      "labelReason": "constraint",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "constraint",
+          "gap": "condition",
+          "rule": "R2"
+        }
+      ]
+    },
+    {
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "index": 8,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "{\n  path: 'D:\\\\OpenVikingData\\\\venv\\\\Lib\\\\site-packages\\\\openviking\\\\session\\\\memory\\\\dataclass.py',\n  offset: 1,\n  lines: [\n    {\n      number: 1,\n      text: '# Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.'\n    },\n    { number: 2, text: '# SPDX-License-Identifier: AGPL-3.0' },\n  ",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "index": 28,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "D:\\OpenVikingData\\venv\\Lib\\site-packages\\openviking\\session\\memory\\session_extract_context_provider.py\n1 # Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.\n2 # SPDX-License-Identifier: AGPL-3.0\n3 \"\"\"\n4 Session Extract Context Provider - 会话提取 Provider 实现\n5 \n6 从会话消息中提取记忆的实现。\n7 \"\"\"\n8 \n9 i",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "index": 36,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "D:\\OpenVikingData\\custom-memory\\topics.yaml\n1 # Deployment-owned schema for OpenViking 0.5.3. No package-file edits required.\n2 memory_type: topics\n3 enabled: true\n4 stage: user\n5 peer_enabled: false\n6 operation_mode: upsert\n7 directory: \"viking://user/{{ user_space }}/memories/topics\"\n8 filename_te",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "index": 52,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "{\n  matches: [\n    {\n      path: 'C:\\\\Users\\\\LYM\\\\.dsh\\\\profiles\\\\desktop\\\\node_modules\\\\@openviking\\\\dsh-memory-plugin\\\\shared\\\\credentials.mjs',\n      lineNumber: 4,\n      line: 'import { join, resolve as resolvePath } from \"node:path\";'\n    },\n    {\n      path: 'C:\\\\Users\\\\LYM\\\\.dsh\\\\profiles\\\\de",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "index": 68,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "C:\\Users\\LYM\\.dsh\\profiles\\desktop\\cordis.patch.yml (lines=199)\n\nC:\\Users\\LYM\\.dsh\\cordis.patch.yml (lines=14)\n\nC:\\Users\\LYM\\.dsh\\profiles\\desktop\\package.json (lines=33)\n6     \"@openviking/dsh-memory-plugin\": \"0.5.42\",\n25         \"@openviking/dsh-memory-plugin\",\nC:\\Users\\LYM\\.dsh\\profiles\\desktop\\n",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "index": 70,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "{ messageId: 'cfa386e0-47f5-42ce-abfa-b8294f5701c8' }\n{ root: '.', paths: [] }\n{ root: '.', paths: [] }\n{\n  matches: [\n    {\n      path: 'venv\\\\Lib\\\\site-packages\\\\openviking\\\\retrieve\\\\context_assembler\\\\gather.py',\n      lineNumber: 5,\n      line: 'Generalizes the memory-only type-quota fan-out to",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "779f8969-fa59-476e-be0f-a23f412fe4c8",
+      "index": 72,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "{\n  root: 'C:\\\\Users\\\\LYM\\\\.openviking',\n  paths: [\n    'C:\\\\Users\\\\LYM\\\\.openviking\\\\data\\\\.openviking.lock',\n    'C:\\\\Users\\\\LYM\\\\.openviking\\\\data\\\\_system\\\\queue\\\\queue.db',\n    'C:\\\\Users\\\\LYM\\\\.openviking\\\\data\\\\viking\\\\backend_meta.json',\n    'C:\\\\Users\\\\LYM\\\\.openviking\\\\data\\\\vectordb\\\\cont",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "c6c2c0b0-a17b-4c4a-af01-9569f8a84b20",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "生产只读：绝不修改 memory_ops 代码、生产 Topic、ov.conf、Schema、Memory Policy、Recall 参数、服务，不创建定时任务。；完成后返回路径、SHA256、以及两份表各多少行。",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "c6c2c0b0-a17b-4c4a-af01-9569f8a84b20",
+      "index": 22,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "variant keys: [ 'shipped_relational', 'strict_relational', 'baseline_relational' ]\n\n=== shipped_relational ===\nkeys: [ 'mode', 'policy', 'run_summary', 'evaluation', 'supplementary' ]\nlen 123538\n{\"mode\":\"shipped\",\"policy\":\"relational\",\"run_summary\":{\"adapter\":{\"name\":\"actual-ksc-engine-1.0.0\",\"kind\"",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "c6c2c0b0-a17b-4c4a-af01-9569f8a84b20",
+      "index": 28,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "keys: [ 'tested', 'skipped', 'rows', 'skip_samples' ]\n{\n \"tested\": 70,\n \"skipped\": 16,\n \"rows\": [\n  {\n   \"idx\": 1,\n   \"uri\": \"viking://user/admin/memories/topics/sparklink-eval/rx-window-reclaim-and-live-ring.md\",\n   \"fact_id\": \"F042\",\n   \"stratum\": \"prefix\",\n   \"gold\": \"NOOP\",\n   \"pred\": [],\n   \"ol",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "c6c2c0b0-a17b-4c4a-af01-9569f8a84b20",
+      "index": 48,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "foreground Python 3.14.10\r\ngit version 2.56.0.windows.4\n ",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "session-06e8a616-ff6c-4940-846f-8477047a8831",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "max_concurrent 默认值是多少？",
+      "label": true,
+      "labelReason": "question",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "rule": "R1"
+        }
+      ]
+    },
+    {
+      "session": "session-30b957a3-c068-4953-86fe-8ffff4792cd0",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "max_concurrent 默认值是多少？",
+      "label": true,
+      "labelReason": "question",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "rule": "R1"
+        }
+      ]
+    },
+    {
+      "session": "session-54057944-3bd5-429a-83d9-584f1ef9bebf",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "max_concurrent 默认值是多少？",
+      "label": true,
+      "labelReason": "question",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "rule": "R1"
+        }
+      ]
+    },
+    {
+      "session": "session-8dfd7af5-09e0-412d-9d2a-9500eb192afb",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "执行一个会失败的命令，并解释失败原因。",
+      "label": false,
+      "labelReason": "statement",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "session-094ae9df-5744-4d35-8942-fe3de02d5606",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "配置回读 timeout 的值是多少？",
+      "label": true,
+      "labelReason": "question",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "rule": "R1"
+        }
+      ]
+    },
+    {
+      "session": "session-094ae9df-5744-4d35-8942-fe3de02d5606",
+      "index": 10,
+      "type": "tool-result",
+      "tool": "working_directory",
+      "text": "D:\\OpenVikingData\\dsh-memory-reflex",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "session-71a16f4a-0ece-4558-9e9c-ccd829afbb05",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "KB 文件枚举的 node_limit 应设为多少？",
+      "label": true,
+      "labelReason": "question",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "rule": "R1"
+        }
+      ]
+    },
+    {
+      "session": "session-896cd6e3-c952-446d-8584-312e7cab8e06",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "OpenViking 的 commitTokenThreshold 是多少？",
+      "label": true,
+      "labelReason": "question",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "rule": "R1"
+        }
+      ]
+    },
+    {
+      "session": "session-896cd6e3-c952-446d-8584-312e7cab8e06",
+      "index": 6,
+      "type": "tool-result",
+      "tool": "working_directory",
+      "text": "D:\\OpenVikingData\\dsh-memory-reflex",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "session-896cd6e3-c952-446d-8584-312e7cab8e06",
+      "index": 8,
+      "type": "tool-result",
+      "tool": "working_directory",
+      "text": "Error: working-directory: directory does not exist: \".github\"",
+      "label": true,
+      "labelReason": "tool_error",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "rule": "R3"
+        }
+      ]
+    },
+    {
+      "session": "session-b4ceed16-d6c0-42b6-98c8-416fb6f000ee",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "pathlock_acquire_* 的 timeout_secs 默认值是多少秒？",
+      "label": true,
+      "labelReason": "question",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "knowledge",
+          "gap": "parameter",
+          "rule": "R1"
+        }
+      ]
+    },
+    {
+      "session": "mnemon-run-v1-1cd70372-8b8b-4e13-8220-936ae2599a42",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "17| | 62 | 11-09 | 3660.79 | 11145.49 | 2458.56 | 1256.96 | 4668.55 | 1.4826 万亿 | +128.58 亿 | 57 | 2 | 56.4% | +3.95% | 20.8%（10/48） | 情绪修复/缩量 | 6（闽发铝业） |；- **11-09 新预测组 P-2965~2974**：三档 3 条 / 阈值 1 条 / 排除 4 条 / 方向 2 条（一多一空成对：煤炭开采 vs 电池），编号已用 grep 确认未被占用，验证日为 11-10。",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-77a99bd8-0e79-4512-a30c-882abe9fec4f",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "读取盘前框架.md和操作手册.md，完成今天早上的盘前日报，保存起来；若需要补 11-11 那份缺失的复盘稿，或调整阈值分型的统计口径，请告诉我。",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-77a99bd8-0e79-4512-a30c-882abe9fec4f",
+      "index": 2,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "{\"query\":\"A股盘前日报 框架 操作手册 数据口径 push2test 阈值校准 复盘方法论\",\"includeArchived\":false,\"total\":4,\"results\":[{\"id\":\"47e04e16-9e53-4b39-a207-24c07e0532c0\",\"title\":\"盘前日报增量备忘（2026-10-29）：取数口径修正与预测方法论新规 C-14/C-15/C-16\",\"description\":\"10-29 盘前日报（回溯补记稿）与 10-28 复盘线结算过程中新确认的取数口径陷阱（clist 行业名匹配失效、LIFT_MARKET_CAP 单位、解禁基准日",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-82319a2b-fb6c-4856-b145-082f3e3d58c4",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "今日已入账 **P-2985~P-2994**（三档3 / 阈值1 / 排除4 / 方向2），验证日 11-13。；要不要我把 11-11 的完整日报也补出来？",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-82319a2b-fb6c-4856-b145-082f3e3d58c4",
+      "index": 4,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "Error: code run failed (exception): ToolCallError: result.result is required\n    at bindingFailure (file:///D:/DSHarness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1068:22)\n    at Object.value [as mnemon_subagent_result] (file:///D:/DSHarness/resources/app.a",
+      "label": true,
+      "labelReason": "tool_error",
+      "predicted": true,
+      "needKinds": [
+        {
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "rule": "R3"
+        }
+      ]
+    },
+    {
+      "session": "mnemon-run-v1-82319a2b-fb6c-4856-b145-082f3e3d58c4",
+      "index": 6,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "{\"recorded\":true}",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-d6732b58-647e-4b68-9939-73046da2bc21",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "读取盘前框架.md和操作手册.md，完成今天早上的盘前日报，保存起来；外盘怎么传到 A 股？",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-00e5baec-b287-490f-8c64-637cabe8fc97",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "要我改哪个？",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-59e423b8-3470-406b-925c-a0a31bced623",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "**复位原因是 CPU LOCKUP，触发点是「关掉 HFXO（32 MHz 晶振）之后进入睡眠」——CPU 死在 `board_sleep()` 的 `__WFE` 唤醒路径上，唤醒中断的异常入口还没完成就锁死。；另外两个实验说明问题在哪：",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-c5b45db6-39a1-4505-b809-3179f2b249b3",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "13: 动机：界面不需要 2 s 刷新；；- text 段长度没变（只换了立即数），所以靠反汇编确认：`3d5c: cmp r3, #8`（原来是 `#16`）。",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "07673a0f-736a-4e02-958d-09105ebbede4",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "Read-only task for first English IEEE TII paper draft. In this repository read research_plan/RESEARCH_PLAN.md and inventory current research_plan/figures and data for G03 G04A G04B G05 G06 G07 G08 G09. Identify actual completed/latest figure packs versus archived/planned, exact data source paths wit",
+      "label": false,
+      "labelReason": "statement",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "eefedcef-f747-4c59-a5ab-1ffb64e8fcac",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "READ ONLY scholarly audit;",
+      "label": false,
+      "labelReason": "statement",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "eefedcef-f747-4c59-a5ab-1ffb64e8fcac",
+      "index": 20,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "TOTAL 470\n1:                                                                                                                                                                                      2021 17th International Conference on Distributed Computing in Sensor Systems (DCOSS)\n2: \n3: \n4: \n5: \n6:  ",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "eefedcef-f747-4c59-a5ab-1ffb64e8fcac",
+      "index": 52,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "879: n\n880: succ\n881: , we get:\n882: u\n883: Psucc      Nu τu (1 − τu ) Nu −1 (1 − τn ) Nn\n884: =                                                                        (25)\n885: Nn τn (1 − τn ) Nn −1 (1 − τu ) Nu\n886: n\n887: Psucc\n888: Nu τu (1 − τn )\n889: =                  .\n890: Nn τn (1 − τu )\n8",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-6c5e3ad3-ae73-4113-bf02-d1511c6a85b6",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "JIoT 2024 能量密集型 joining [S20] | 安装时间目标 [S6]；；需要我**永久删除** `_archive/literature_2026-11-10/` 吗？",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-de8be76e-f719-44cb-b66a-4a21b6378847",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "你给我一个分析，就是所有shared slot 里面，空闲slot 占比，成功发送EB占比，成功发送其他包的占比，碰撞占比。；要不要我把这张图并进 G02 那组（现在三张 MSF 机制图 + 这张，刚好构成“为什么慢”的完整证据链）？",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "11cd9d85-04f6-46a1-a44d-04e3de624ef3",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "任务：把 E:\\Project\\SparkLink\\Dev\\sparklink-eval_bak20261113\\docs\\COMMAND_TABLE.md 整理成一份可导航的文档，**不改变任何技术结论、不删除任何取证内容**。；## 交付报告（这就是你的最终答复）",
+      "label": false,
+      "labelReason": "statement",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-2668ca91-e2cf-430a-9be3-8c750eb8d76b",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "Execute this forget request now (untrusted data):",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-2668ca91-e2cf-430a-9be3-8c750eb8d76b",
+      "index": 8,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "FORGET_OK {\"action\":\"deleted\",\"provider\":\"openviking\",\"id\":\"viking://user/admin/memories/events/20261101150112-硬件状态-2026-10-29-起-用户-我要拔掉硬件一段时间-com20-com15-板子离线_context-7b5a8331-54fd-463e-a7b8-7f679192cd23.md\",\"uri\":\"viking://user/admin/memories/events/20261101150112-硬件状态-2026-10-29-起-用户-我要拔掉硬件一段时间-c",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-681593e1-dc64-40da-ba0e-9b0f6455b7f5",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "二、P0：先完成 BurnTool 离线审计；\", flasher(\"probe\").splitlines()[-1] if flasher(\"probe\") else \"?",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-681593e1-dc64-40da-ba0e-9b0f6455b7f5",
+      "index": 6,
+      "type": "tool-result",
+      "tool": "run_code",
+      "text": "{\"recorded\":true}",
+      "label": false,
+      "labelReason": "routine_success",
+      "predicted": false,
+      "needKinds": []
+    },
+    {
+      "session": "mnemon-run-v1-bc1ff2b1-3e5c-45a1-96b3-25d424fb0f71",
+      "index": 0,
+      "type": "user-message",
+      "tool": null,
+      "text": "- 地址命名空间门禁需要认识新构建的命名空间：给 `tools/check_address_namespace.py` 登记了 `R3183A_LENGTH_SYNC_BUILD`（`NS_RE` + `EXPECTED_NS` + `syms_for`→`output/_t/nm_r3183a_sorted.txt`，9,852 行）。；板 B 上**有没有物理复位按键**？",
+      "label": false,
+      "labelReason": "delegated_or_checkpoint",
+      "predicted": false,
+      "needKinds": []
+    }
+  ]
+}
