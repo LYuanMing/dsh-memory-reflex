@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `5de6061`（2026-12-01：E8 演进传播修复：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`；`relations.py` 允许 `explicit_marker` 满足 `effective_time` guard；`registry_sync`/`ksc.pipeline`/`project_registry` 支持 `--user-space`。E8 检查 8/8；隔离 Fact API v2 同一快照仅 1 条 current、3 条 superseded。测试 470（标准 452 pass + 18 skipped；full live 470/470）；memory_ops 611 tests OK；前序 `a0cf840`：E8 演进传播 5/8 缺口实验；前序 E1 真实工作负载 `4832b92`（32 会话 30+30 点、10 正例、0 FP/FN） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `bd46bcf`（2026-12-01：E8 消费端验证：Reflex active + Fact API v2 两步会话只注入 canonical 200 ms，8/8 检查；前序 `5de6061`：E8 演进传播修复：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`；`relations.py` 允许 `explicit_marker` 满足 `effective_time` guard；`registry_sync`/`ksc.pipeline`/`project_registry` 支持 `--user-space`。E8 检查 8/8；隔离 Fact API v2 同一快照仅 1 条 current、3 条 superseded。测试 470（标准 452 pass + 18 skipped；full live 470/470）；memory_ops 611 tests OK；前序 `a0cf840`：E8 演进传播 5/8 缺口实验；前序 E1 真实工作负载 `4832b92`（32 会话 30+30 点、10 正例、0 FP/FN） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、`ksc/markers.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照 `_backup/memory_ops-20261201T0205-e8markers.zip`（7,923,817 B，SHA256 `B1CF39BA…ECF7`） |
@@ -176,6 +176,16 @@
 - 消费端：隔离 Fact API v2 同一快照 4 条 assertion 中仅 1 条 current，3 条 superseded；`status=current` 只返回 canonical，`superseded_by` 可跟随。
 - 证据 `eval/results/memory-evolution-propagation-20261201.json`（4,852 B，SHA256 `87A708F9…E30E`）、`docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json`（34,727 B，SHA256 `112200CF…6A49`）、`docs/E8_EVOLUTION_PROPAGATION.md`；D-132/D-133；Node 470 tests、memory_ops 611 tests。
 - 限制：合成 fixture、手工提案；不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`已合并`→SUPERSEDE 是消费端语义选择，不等于 Consolidator 质量已验证；生产 Active/Tier2 未放行。
+
+## E8 消费端证据（2026-12-01）
+
+- Reflex `active` + 隔离 Fact API v2（E8 index+ksc，端口 1948）+ mock LLM，两步会话 `session-015c29ec-3874-433c-a5f4-6f5299f95ef3`，prompt「控制周期是多少？只回答数字和单位。」。
+- Fact API v2 健康 `registry.ok=true`、`snapshot_status=current`、assertions=5；「控制周期」全量 4 条（1 current 200 ms、3 superseded 137 ms/重复），`status=current` 只返回 canonical。
+- Reflex step1 异步召回 1 条；step2 注入候选仅 `asrt-492818c058a8ceec8355`，ledger seq=25、132 tokens、statement「控制周期为 200 ms。」；surface seq=25 注入块不含旧 137 ms。
+- 对照：关闭 Fact API 的 `session-3229d73a-c0a8-4532-823b-7de7050cc3ba` 两步均 `abstain/no_candidates`，无注入无账本；本案例原生 Topic 路径对隔离命名空间 403，结论限于 Fact API 路径。
+- 证据 `docs/evidence/E8-CONSUMER-REFLEX-20261201.json`（43,356 B，SHA256 `C34975AA…3251`）与 `.txt`（5,650 B）；D-134；8/8 机器检查通过。
+- 限制：5-fact 合成 fixture、mock LLM、两步会话、隔离命名空间；非 Task Success/人审；生产 Active/Tier2 仍关闭。
+
 ## E2 Fact Retrieval 基准证据（2026-12-01）
 
 - 冻结快照 `eval/snapshot-v2`（782 facts / 14 topics / 100 tasks / 41 正例）：topic5 topic recall 0.439；dense5/64 recall@5/@64 0.7805/0.9756；bm25 1.00（关键词泄漏）；hybrid5/64 0.9512/1.00；topic5+hybrid64 @64 1.00、候选均值 544.62、p50 101 ms。
