@@ -2122,3 +2122,16 @@
 **限制**：这是 pre-step 的读取时切换处理，仍不提供线性一致性；读取后到注入落盘前的窗口不能保证；没有在真实 DSH 会话中诱发 generation 切换，当前证据是单元/集成级。真实异步候选跨 generation 已有 `fact_api_stale_candidates_dropped` 路径，但同样不是竞态证明。
 
 **真实 DSH 观测（补充）**：`session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4`，step1 generation gen-027…（2 候选）；模型工具 `pwsh Start-Sleep -Seconds 25` 期间外部 PowerShell job 把 1949 从 ksc3 换到 ksc2；step2 记录 `fact_api_generation_changed {removedFacts:1}`、`generationChanged:true`，候选清空，abstain/no_candidates，无注入。8/8 检查通过；证据 `docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`（3,348 B，SHA256 63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214）；探针 `probe/reflex-generation-switch.patch.yml`。仍是单会话、mock LLM、外部 job 交换，不是 Task Success，也不证明线性一致。
+
+
+## D-139 后端版本保证不足：relation_revision 固定而语义变化（2026-12-01，m31928）
+
+**观测**：同一份 P036 Topic 内容（alpha.md SHA256 ed3e9bc8…3863、beta.md SHA256 41204bd0…e731）分别构建两个 KSC 快照：ksc3 用 `--commit-authority isolated_eval`（关系 committed），ksc2 用派生快照（关系 confirmed 未 committed）。两次 `/v2/health` 的 `relation_revision` 都是 1；但 `risk_revision` 0→1、`registry_generation` gen-027…→gen-a310… 变化。
+
+**差异**：ksc3 的 `/v2/assertions/resolve` 对旧 900 返回 `lifecycle=superseded`、`basis=relation_inferred`、`superseded_by=[asrt-ae769…]`；ksc2 返回 `lifecycle=superseded`、`basis=explicit_authoritative`，但 `superseded_by=[]`。两者 `/v2/assertions/current` 都返回 300（unknown/conditional/registry_incomplete），旧断言 eligibility 都是 ineligible。
+
+**结论**：固定 `relation_revision` 不能证明关系权威或后继链接未变；消费端若只比较 relation_revision，会把两个语义不同的快照当成同一版本。Reflex 的 pre-step 以 `generation` 作为注册表边界并清旧候选（D-138），这条真实 DSH 观测（session-7ec84ef2）证明该路径生效；`risk_revision` 也在本样本中变化，不能当作全局版本。
+
+**限制**：5-fact / 2-topic 合成 fixture、同一 registry index、两个 KSC 快照；不证明所有后端版本变化都可见；不消除读取后到落盘之间的非线性一致窗口。
+
+**证据**：`docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`（3,020 B，SHA256 89e5502271354116602fc466c433778b0e7bec93f92700f5823d6a2d6ef7818e）。

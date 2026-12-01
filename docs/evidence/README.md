@@ -1084,3 +1084,5 @@
 - 限制：不是读取后到落盘之间的并发证明，也不是线性一致；尚无真实 DSH 竞态样本。D-138。
 
 - 真实 DSH 观测：session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4，step1 gen-027…（2 候选）→ 外部 job 在工具 sleep 中换到 ksc2 → step2 generationChanged:true、removedFacts:1、候选清空、abstain/no_candidates、无注入；8/8 检查。证据 `docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`（3,348 B，SHA256 63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214）；探针 `probe/reflex-generation-switch.patch.yml`。限制：mock LLM、外部 job 交换、单会话、非 Task Success、非线性一致证明。
+
+- 后端版本保证不足：同一 Topic 内容下 ksc3 committed 与 ksc2 confirmed 的 relation_revision 都为 1，但 risk_revision 0→1、generation 不同；ksc3 旧 900 有 superseded_by，ksc2 为空。证据 `docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`（3,020 B，SHA256 89e5502271354116602fc466c433778b0e7bec93f92700f5823d6a2d6ef7818e），D-139。限制：合成 fixture，不是生产变化。

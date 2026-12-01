@@ -1,0 +1,94 @@
+{
+  "schema": "backend-version-guarantee-v1",
+  "generatedAt": "2026-12-01T05:50:12.425Z",
+  "fixture": "D:/OpenVikingData/dsh-memory-reflex/_work/p036b-successor",
+  "registry": {
+    "index": "same index for both snapshots",
+    "topics": [
+      "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+      "viking://user/topic-verify/memories/topics/ovtest/beta.md"
+    ]
+  },
+  "topicSha256": {
+    "alpha": "ed3e9bc8023f562dcbfc6b237471ca43d65e64b9b596d085f79cb574ee363863",
+    "beta": "c0a8095995a33064c094389efc9568008554e807e4a9fa3fb20e4fcccaf595c2"
+  },
+  "snapshotA": {
+    "ksc": "ksc3",
+    "authority": "isolated_eval",
+    "note": "explicit authoritative transaction commit",
+    "generation": "gen-0273581a2da4ac940277ab03",
+    "relationRevision": 1,
+    "riskRevision": 0,
+    "resolve": [
+      {
+        "id": "asrt-1dd8b2cc55008fad08ca",
+        "value": 900,
+        "lifecycle": "superseded",
+        "basis": "relation_inferred",
+        "supersededBy": [
+          "asrt-ae7693939f9fa04dead1"
+        ],
+        "supersedes": [],
+        "eligibility": "ineligible",
+        "resolution": "resolved"
+      }
+    ],
+    "current": [
+      {
+        "id": "asrt-ae7693939f9fa04dead1",
+        "value": 300,
+        "lifecycle": "unknown",
+        "eligibility": "conditional",
+        "resolution": "registry_incomplete"
+      }
+    ]
+  },
+  "snapshotB": {
+    "ksc": "ksc2",
+    "authority": "derived_snapshot",
+    "note": "confirmed but not committed relation",
+    "generation": "gen-a310a5a4ec66917ef096dbcc",
+    "relationRevision": 1,
+    "riskRevision": 1,
+    "resolve": [
+      {
+        "id": "asrt-1dd8b2cc55008fad08ca",
+        "value": 900,
+        "lifecycle": "superseded",
+        "basis": "explicit_authoritative",
+        "supersededBy": [],
+        "supersedes": [],
+        "eligibility": "ineligible",
+        "resolution": "resolved"
+      }
+    ],
+    "current": [
+      {
+        "id": "asrt-ae7693939f9fa04dead1",
+        "value": 300,
+        "lifecycle": "unknown",
+        "eligibility": "conditional",
+        "resolution": "registry_incomplete"
+      }
+    ]
+  },
+  "checks": {
+    "relation_revision_same": true,
+    "risk_revision_differs": true,
+    "generation_differs": true,
+    "successor_link_only_in_committed": true,
+    "old_fact_ineligible_both": true,
+    "current_value_same": true,
+    "current_resolution_same": true,
+    "topic_hashes_recorded": true
+  },
+  "implication": "relation_revision can stay 1 while the relation authority changes: the committed snapshot exposes the successor link, the derived snapshot does not. A consumer that only compares relation_revision cannot tell these apart. generation and risk_revision changed, and Reflex pre-step compares generation before injection.",
+  "limitations": [
+    "5-fact / 2-topic synthetic fixture",
+    "same registry index, two KSC snapshots",
+    "no production topic change",
+    "does not prove all backend version changes are visible",
+    "non-linearizable window remains"
+  ]
+}

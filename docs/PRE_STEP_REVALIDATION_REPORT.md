@@ -71,3 +71,13 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 - 8/8 机器检查：step1 观察到 A、step2 观察到 B、记录切换、移除旧候选、step1 有候选、step2 候选清空、step2 no_candidates 弃权、无注入。
 - 证据：`docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`（3,348 B，SHA256 63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214）；探针 `probe/reflex-generation-switch.patch.yml`。
 - 限制：单会话、mock LLM、工具只是 sleep，后端由外部 job 交换；这是 fail-closed 观测，不是 Task Success；不证明线性一致，只证明 pre-step 读取时能识别 generation 边界并清旧候选。
+
+
+### 2.1 后端版本保证不足的实测（m31928）
+
+同一 Topic 内容分别构建 `ksc3`（committed relation）与 `ksc2`（confirmed not committed）：两者 `relation_revision` 均为 1，但 `risk_revision` 0→1、`generation` 不同。ksc3 的旧 900 resolve 带 `superseded_by=[asrt-ae769…]`，ksc2 的旧 900 仍 superseded 但 `superseded_by=[]`；`current` 都返回 300（unknown/conditional）。
+
+结论：不能只靠 `relation_revision` 判断关系语义是否变化；Reflex 以 `generation` 为注册表边界（D-138），真实 DSH 会话 session-7ec84ef2 已在 step2 清除旧候选。`risk_revision` 是独立计数器，也不能替代全局版本。
+
+- 证据：`docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`（3,020 B，SHA256 89e5502271354116602fc466c433778b0e7bec93f92700f5823d6a2d6ef7818e），8/8 结构检查。
+- 限制：合成 fixture，同一 registry index；不证明所有版本变化可见，也不消除非线性一致窗口。

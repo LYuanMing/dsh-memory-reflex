@@ -1092,3 +1092,8 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 会话 `session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4`：step1 generation gen-027…（ksc3，2 候选）→ 工具 sleep 期间外部 job 把 1949 切到 ksc2（gen-a310…）→ step2 `fact_api_generation_changed removedFacts:1`、`generationChanged:true`、候选清空、abstain/no_candidates、无注入。
 - 证据 `docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`（3,348 B，SHA256 63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214）；8/8 检查。
 - 限制：mock LLM、外部 job 交换、单会话；fail-closed 观测，不是 Task Success，也不是线性一致证明。
+
+
+### 2.51.2 后端版本保证不足的实测
+- 同一 P036 Topic 内容，ksc3（committed）与 ksc2（confirmed 未 committed）的 `relation_revision` 都是 1；`risk_revision` 0→1，`generation` 不同。ksc3 旧 900 的 `superseded_by` 指向 300，ksc2 为空；两快照 `current` 都返回 300（unknown/conditional/registry_incomplete）。
+- 结论：固定 relation_revision 不能证明关系语义未变；Reflex 用 generation 作为边界（D-138），D-139。证据 `docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`（3,020 B，SHA256 89e5502271354116602fc466c433778b0e7bec93f92700f5823d6a2d6ef7818e）。

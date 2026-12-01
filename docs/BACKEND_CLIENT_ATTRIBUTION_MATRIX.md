@@ -27,3 +27,5 @@
 The dominant limitation is backend retrieval quality: the v2 assertion index does not index original Topic text, so Chinese natural-language questions and most config keys return 0. Reflex-side bugs found in this round were real (v1 default, null successor, partial semantics, lifecycle default) and are fixed with tests. The successful `max_concurrent` case proves the client can consume a real v2 assertion and carry it through selection, validity marking, and the pre-step decision, but it does not prove general v2 recall or production task benefit.
 
 Production `factApi` remains disabled; no 1941 switch, no Active, no Tier2.
+
+- relation_revision 固定但语义变化（D-139）：同一 Topic 内容的 ksc3/ksc2 都 relation_revision=1；ksc3 旧 900 有 superseded_by=[300]，ksc2 为空；risk_revision 0→1、generation 不同。Reflex 以 generation 为边界（D-138），不能只信 relation_revision。证据 `docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`。
