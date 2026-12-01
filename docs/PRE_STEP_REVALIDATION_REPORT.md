@@ -3,7 +3,7 @@
 **Status**: Implemented / Tested (unit and integration paths); real concurrent mutation not induced.
 **Date**: 2026-11-30
 **Code**: `core/select/validity.mjs` (`assessKnowledgeValidity`, `revalidateGroups`), `core/runtime/app.mjs` (`applyKnowledgeValidity`, pre-step `revalidateGroups`), `core/retrieval/fact-api.mjs` (`ensureReady`, `searchFacts`, revision fields)
-**Tests**: `test/unit/validity.test.mjs` 13/13, `test/integration/app.test.mjs` 30+ path tests, `test/integration/fact-api-v2-live.test.mjs` 7/7
+**Tests**: `test/unit/validity.test.mjs` 21/21, `test/integration/app.test.mjs` 45/45, `test/integration/fact-api-v2-live.test.mjs` 7/7
 
 ## 1. What is rechecked before injection
 
@@ -35,10 +35,11 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 - Cross-topic updates are covered by source revisions and by the Fact API resolve/current routes; the client never repairs a mismatched source.
 - **2026-12-01 revision refresh**: a cached relation/risk revision is not treated as a guarantee. If the open needs have candidates carrying KSC `relationRevision` or `riskRevision`, `app.refreshBackendRevisions()` forces `ensureReady({force:true})` immediately before the final validity pass, updates `state.relationRevision` and `state.factApiRiskRevision`, and logs `fact_api_revision_refresh`; a 1 s floor prevents duplicate health reads in the same step. If the read fails, `state.revisionUnverified=true`, and `assessKnowledgeValidity` rejects revision-bearing KSC facts with `revision_unverified`; facts without KSC revisions are unaffected. This closes the case where the health cache still holds revision 1 while the backend has moved on, but it is a recheck, not a linearizability guarantee.
 - **Revision 0**: the previous truthiness checks silently skipped `riskRevision: 0`. The comparison now uses `!== null`, so 0 is a first-class revision.
+- **Missing counter**: if the fact carries a KSC `relationRevision`/`riskRevision` but the backend health omits the corresponding counter, `refreshBackendRevisions` sets `relationRevisionUnverified`/`riskRevisionUnverified`; the validity gate then keeps the fact as `conditional` with reason `relation_revision_unverified` or `risk_revision_unverified` (or rejects it when `allowConditional=false`). An absent counter is no longer silently treated as "nothing changed".
 
 ## 4. Evidence
 
-- Unit: "source and relation revision mismatches invalidate a cached candidate", "risk revision mismatch invalidates a cached candidate", "risk revision zero is compared, not skipped as falsy", "a failed backend revision refresh rejects revision-bearing KSC facts", "pre-step revalidation drops context-known, revoked-scope and inapplicable facts" — 20/20 in `test/unit/validity.test.mjs`.
+- Unit: "source and relation revision mismatches invalidate a cached candidate", "risk revision mismatch invalidates a cached candidate", "risk revision zero is compared, not skipped as falsy", "a failed backend revision refresh rejects revision-bearing KSC facts", "a missing backend counter degrades revision-bearing facts to conditional", "pre-step revalidation drops context-known, revoked-scope and inapplicable facts" — 21/21 in `test/unit/validity.test.mjs`.
 - Integration: the app path runs `applyKnowledgeValidity` before context/Tier2, `refreshBackendRevisions` before the final pass, and `revalidateGroups` before injection. The new test "pre-step revalidation refreshes backend revisions and fails closed on error" covers a successful forced health read (revision 1→2, risk 0→3) and a failed read setting `revisionUnverified`; the app suite is 45/45. Existing app tests also cover shadow/active, expiry, compaction, persistence and feedback.
 - Real DSH: session `session-302255ea-aa96-4eeb-83ed-adb08645abde` records `validityConditional=[{reason:"evidence_not_current"}]` for the selected v2 assertion. That is the gate marking weak evidence as conditional, not a claim that a concurrent mutation was observed.
 - Real HTTP: `docs/evidence/KSC-V2-CLIENT-HTTP-1943-20261130.json` includes the health generation and relation revision used by the pass.
@@ -50,5 +51,5 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 - The 1943 sample did not contain a current ineligible or risk-blocked assertion suitable for a positive live drop; current assertions were either eligible or conditional.
 - Revalidation does not retract knowledge already persisted in earlier turns. It only prevents a stale candidate from being injected again; the design does not claim linearizable injection.
 - The forced health read is bounded to one per second and only runs when open needs have revision-bearing KSC candidates. It is not a subscribe/push mechanism: a relation or risk change between the read and the persisted injection is still possible, and the design does not claim linearizable injection.
-- `riskRevision` is only checked when both the fact and the current runtime expose a revision. The isolated 1946 health exposes `risk_revision: 0`; a v2 server that omits the field cannot be checked, and that gap is reported rather than treated as "no risk".
+- `riskRevision` is only compared when both the fact and the current runtime expose a revision. The isolated 1946 health exposes `risk_revision: 0`; a v2 server that omits the field now degrades the fact to a conditional reference (`risk_revision_unverified`), so the gap is surfaced rather than treated as "no risk".
 - The 1 s floor and the refresh itself are unit/integration-tested; no live concurrent relation/risk mutation was induced during a DSH step in this round.

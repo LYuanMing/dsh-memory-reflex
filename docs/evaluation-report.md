@@ -1066,6 +1066,7 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 目的：m31928 要求 `relation_revision` 固定值、`riskRevision=null` 不满足缓存失效契约；验证 Reflex 在最终注入前显式重查，而不是把 60 s TTL 缓存当保证。
 - 修复：`app.refreshBackendRevisions` 在 open need 的候选携带 KSC `relationRevision`/`riskRevision` 时强制 `ensureReady({force:true})`，更新 state 并写 `fact_api_revision_refresh`；失败置 `revisionUnverified`，validity gate 对 revision-bearing KSC 事实返回 `revision_unverified`。同时修正 `riskRevision=0` 被 truthiness 跳过的 bug。
 - 测试：validity 20/20（新增 risk 0 与 revision_unverified 两例）；app 集成 45/45（强制刷新 revision 1→2、risk 0→3；失败后 `revisionUnverified=true`）。
-- 全量：标准 477 tests / 459 pass / 18 skipped（`docs/evidence/tests-full-20261201bl.txt`，SHA256 02441203…a091）；full live 477/477（`docs/evidence/tests-full-20261201bm.txt`，SHA256 93745ca5…dc）。
+- 全量：标准 478 tests / 460 pass / 18 skipped（`docs/evidence/tests-full-20261201bn.txt`，SHA256 5ca50250…8141）；full live 478/478（`docs/evidence/tests-full-20261201bo.txt`，SHA256 4a5748c2…a9ce）。
 - 真实 DSH（04:47Z，`session-3723d72d-5552-412d-9665-034350fda006`）：step 2 `fact_api_revision_refresh {relationRevision:1, riskRevision:0}`；旧 Topic 900 被 `knowledge_validity` 以 `ineligible` 丢弃；只注入 300（161 tokens，条件化 marker），块不含 900。证据 `docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json`（5,096 B，SHA256 32120FDD…486A）。
-- 限制：这次真机只证明重查调用、revision 0 记录与旧候选拒绝，没有诱发并发 relation/risk 变化；这是显式重查 + 失败降级，不是线性一致性；刷新后到落盘前仍有窗口；v2 服务不暴露 `risk_revision` 时该维度无法校验。D-136。
+- 缺失计数器：事实带 KSC revision 而 health 不返回对应计数器时，降级为 `relation_revision_unverified`/`risk_revision_unverified` 条件化参考（单测 + app 集成覆盖，尚未取得真实 DSH 样本）。
+- 限制：这次真机只证明重查调用、revision 0 记录与旧候选拒绝，没有诱发并发 relation/risk 变化；这是显式重查 + 失败降级，不是线性一致性；刷新后到落盘前仍有窗口。D-136。

@@ -961,26 +961,37 @@ export class MemoryReflexApp {
     const fa = this.factApi;
     if (!fa || fa.apiVersion !== "v2" || typeof fa.ensureReady !== "function") return;
     if (!this.config.retrieval.factApi.enabled || !open?.length) return;
-    const anyKsc = open.some((need) => this.candidatesFor(view, need.id, state.step)
-      .some((fact) => fact.ksc && (fact.ksc.relationRevision !== null || fact.ksc.riskRevision !== null)));
-    if (!anyKsc) return;
+    const candidates = open.flatMap((need) => this.candidatesFor(view, need.id, state.step));
+    const hasRelation = candidates.some((fact) => fact.ksc?.relationRevision !== null && fact.ksc?.relationRevision !== undefined);
+    const hasRisk = candidates.some((fact) => fact.ksc?.riskRevision !== null && fact.ksc?.riskRevision !== undefined);
+    if (!hasRelation && !hasRisk) return;
     const now = Date.now();
     if (this.lastRevisionRefreshAt && now - this.lastRevisionRefreshAt < 1000) return;
     try {
       const health = await fa.ensureReady({ force: true, timeoutMs: Math.min(800, fa.timeoutMs || 800) });
       const relationRevision = health?.relationRevision ?? null;
       const riskRevision = health?.riskRevision ?? null;
-      state.relationRevision = relationRevision ?? state.relationRevision;
-      if (riskRevision !== null && riskRevision !== undefined) state.factApiRiskRevision = riskRevision;
+      state.relationRevision = relationRevision;
+      state.factApiRiskRevision = riskRevision;
+      // A missing revision is not revision 0. If the fact carries a KSC
+      // revision but the backend does not expose the corresponding counter,
+      // the validity pass must degrade to a conditional reference, not treat
+      // the fact as confirmed current.
+      state.relationRevisionUnverified = hasRelation && relationRevision === null;
+      state.riskRevisionUnverified = hasRisk && riskRevision === null;
       state.revisionUnverified = false;
       this.lastRevisionRefreshAt = now;
       this.loggers.decisions.write("fact_api_revision_refresh", {
         sessionId: state.sessionId, step: state.step,
         relationRevision, riskRevision,
+        relationRevisionUnverified: state.relationRevisionUnverified,
+        riskRevisionUnverified: state.riskRevisionUnverified,
         generation: health?.generation ?? null
       });
     } catch (error) {
       state.revisionUnverified = true;
+      state.relationRevisionUnverified = false;
+      state.riskRevisionUnverified = false;
       this.loggers.failures.write("fact_api_revision_unverified", {
         sessionId: state.sessionId, step: state.step,
         code: error?.code ?? null, error: String(error?.message ?? error)
@@ -1154,6 +1165,8 @@ export class MemoryReflexApp {
       relationRevision: state.relationRevision,
       riskRevision: this.factApi?.lastHealth?.riskRevision ?? state.factApiRiskRevision ?? null,
       backendRevisionUnverified: state.revisionUnverified === true,
+      relationRevisionUnverified: state.relationRevisionUnverified === true,
+      riskRevisionUnverified: state.riskRevisionUnverified === true,
       now: Date.now()
     };
     const selection = select({

@@ -218,7 +218,8 @@
 
 - `core/runtime/app.mjs` 新增 `refreshBackendRevisions`：只在 open need 的候选带 KSC `relationRevision`/`riskRevision` 时运行，强制 `factApi.ensureReady({force:true})`（1 s 下限），更新 state 并写 `fact_api_revision_refresh`；失败写 `fact_api_revision_unverified`，置 `state.revisionUnverified`。
 - `core/select/validity.mjs`：relation/risk revision 改为 `!== null` 比较（risk 0 不再被跳过）；刷新失败时 revision-bearing KSC 事实返回 `revision_unverified`；无 KSC revision 的 Topic 事实不受影响。
-- 测试：`test/unit/validity.test.mjs` 20/20；`test/integration/app.test.mjs` 45/45（强制刷新 revision 1→2、risk 0→3；失败后 fail-closed）；标准 477 / 459 pass + 18 skipped（`docs/evidence/tests-full-20261201bl.txt`），full live 477/477（`tests-full-20261201bm.txt`）。
+- 测试：`test/unit/validity.test.mjs` 20/20；`test/integration/app.test.mjs` 45/45（强制刷新 revision 1→2、risk 0→3；失败后 fail-closed）；标准 478 / 460 pass + 18 skipped（`docs/evidence/tests-full-20261201bn.txt`），full live 478/478（`tests-full-20261201bo.txt`）。
 - 真实 DSH（2026-12-01 04:47Z）`session-3723d72d-5552-412d-9665-034350fda006`：step 2 `fact_api_revision_refresh {relationRevision:1, riskRevision:0}`；旧 Topic 900 被 `knowledge_validity` 以 `ineligible` 丢弃；只注入 300（161 tokens、条件化 marker），块不含 900。证据 `docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json`（5,096 B，SHA256 32120fdd…486a）。
-- 限制：未在真实 DSH 步骤诱发并发 relation/risk 变化；读取到落盘之间的窗口仍存在；v2 服务不暴露 `risk_revision` 时该维度无法校验。D-136。
+- 缺失计数器：事实带 KSC revision 而 health 不返回对应计数器时，降级为 `relation_revision_unverified`/`risk_revision_unverified` 条件化参考；单测 + app 集成覆盖，尚无真实 DSH 样本。
+- 限制：未在真实 DSH 步骤诱发并发 relation/risk 变化；读取到落盘之间的窗口仍存在。D-136。
 

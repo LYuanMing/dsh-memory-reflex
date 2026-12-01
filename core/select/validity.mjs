@@ -50,6 +50,8 @@ function marker(status, reason) {
     if (reason === "high_risk") return "风险标记较高：作为条件化参考，使用前需核验";
     if (reason === "ksc_conditional") return "KSC 资格为条件化：使用前需核验适用条件";
     if (reason === "source_backed_current_only") return "当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态";
+    if (reason === "relation_revision_unverified") return "后端未提供关系版本：取代/依赖关系未核验，作为条件化参考";
+    if (reason === "risk_revision_unverified") return "后端未提供风险版本：风险状态未核验，作为条件化参考";
     return "条件化参考：使用前需核验";
   }
   return null;
@@ -94,6 +96,19 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
   if (runtimeFacts?.backendRevisionUnverified
       && (ksc.relationRevision !== null || ksc.riskRevision !== null)) {
     return { status: "invalid", reason: "revision_unverified", marker: null };
+  }
+  // m31928: a backend that omits the counter cannot confirm the relation/risk
+  // dimension. Keep the fact usable but as an explicitly marked conditional,
+  // instead of skipping the check and calling it current.
+  if (!historical && runtimeFacts?.relationRevisionUnverified && ksc.relationRevision !== null) {
+    return policy.allowConditional
+      ? { status: "conditional", reason: "relation_revision_unverified", marker: marker("conditional", "relation_revision_unverified") }
+      : { status: "invalid", reason: "relation_revision_unverified", marker: null };
+  }
+  if (!historical && runtimeFacts?.riskRevisionUnverified && ksc.riskRevision !== null) {
+    return policy.allowConditional
+      ? { status: "conditional", reason: "risk_revision_unverified", marker: marker("conditional", "risk_revision_unverified") }
+      : { status: "invalid", reason: "risk_revision_unverified", marker: null };
   }
   const expectedRelation = runtimeFacts?.relationRevision ?? null;
   // 0 is a valid revision. Truthiness checks silently skipped risk revision 0.

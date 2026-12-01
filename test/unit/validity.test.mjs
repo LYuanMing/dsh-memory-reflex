@@ -288,3 +288,30 @@ test("a failed backend revision refresh rejects revision-bearing KSC facts", () 
     fact: plain, need, config, runtimeFacts: { backendRevisionUnverified: true }
   }).status, "invalid");
 });
+
+
+test("a missing backend counter degrades revision-bearing facts to conditional", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前 max_concurrent 是多少？" });
+  const relationed = kscFact({ ksc: ksc({ relationRevision: "rel-r1" }) });
+  const risked = kscFact({ id: "F-risk", ksc: ksc({ riskRevision: 0 }) });
+  const relationAssessment = assessKnowledgeValidity({
+    fact: relationed, need, config, runtimeFacts: { relationRevisionUnverified: true }
+  });
+  assert.equal(relationAssessment.status, "conditional");
+  assert.equal(relationAssessment.reason, "relation_revision_unverified");
+  assert.match(relationAssessment.marker, /关系版本/);
+  const riskAssessment = assessKnowledgeValidity({
+    fact: risked, need, config, runtimeFacts: { riskRevisionUnverified: true }
+  });
+  assert.equal(riskAssessment.status, "conditional");
+  assert.equal(riskAssessment.reason, "risk_revision_unverified");
+  // The historical-query path still relies on lifecycle, not the live counter.
+  const historical = assessKnowledgeValidity({
+    fact: relationed,
+    need: makeNeed({ question: "历史上 max_concurrent 曾经是多少？" }),
+    config,
+    runtimeFacts: { relationRevisionUnverified: true }
+  });
+  assert.notEqual(historical.reason, "relation_revision_unverified");
+});

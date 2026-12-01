@@ -908,4 +908,11 @@ test("pre-step revalidation refreshes backend revisions and fails closed on erro
   app.lastRevisionRefreshAt = 0;
   await app.refreshBackendRevisions({ state, open: [need], view });
   assert.equal(state.revisionUnverified, true);
+  // A backend that omits a counter must not be read as "nothing changed".
+  factApi.ensureReady = async () => ({ generation: "gen-3", relationRevision: null, riskRevision: null });
+  app.lastRevisionRefreshAt = 0;
+  await app.refreshBackendRevisions({ state, open: [need], view });
+  assert.equal(state.revisionUnverified, false);
+  assert.equal(state.relationRevisionUnverified, true);
+  assert.equal(state.riskRevisionUnverified, true);
 });

@@ -2091,9 +2091,11 @@
 **验证**：
 - `test/unit/validity.test.mjs` 20/20，新增 “risk revision zero is compared, not skipped as falsy” 与 “a failed backend revision refresh rejects revision-bearing KSC facts”。
 - `test/integration/app.test.mjs` 45/45，新增 “pre-step revalidation refreshes backend revisions and fails closed on error”：强制刷新把 revision 1→2、risk 0→3；模拟失败后 `revisionUnverified=true`。
-- 全量标准 477 tests / 459 pass / 18 skipped（`docs/evidence/tests-full-20261201bl.txt`）；full live 477/477（`docs/evidence/tests-full-20261201bm.txt`）。
+- 全量标准 478 tests / 460 pass / 18 skipped（`docs/evidence/tests-full-20261201bn.txt`）；full live 478/478（`docs/evidence/tests-full-20261201bo.txt`）。
 - 真实 DSH（2026-12-01 04:47Z，`session-3723d72d-5552-412d-9665-034350fda006`）：step 2 `fact_api_revision_refresh {relationRevision:1, riskRevision:0, generation:"gen-0273581a2da4ac940277ab03"}`；旧 Topic 900 被 `knowledge_validity` 以 `ineligible` 丢弃；ledger 只注入 `asrt-ae7693939f9fa04dead1`（`Ollama 服务端 timeout=300 秒。`，161 tokens）；surface 块含条件化 marker、不含 900。证据 `docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json`（5,096 B，SHA256 32120fdd…486a）。
 
-**限制**：没有在真实 DSH 步骤中诱发 relation/risk 并发变化；刷新只覆盖“读取时”的版本，读取后到落盘前的窗口仍可能变化；v2 服务若不暴露 `risk_revision`，该维度无法校验，报告为缺口而不是“无风险”。
+**缺失计数器的处理**：若事实带 KSC `relationRevision`/`riskRevision`、但 health 不返回对应计数器，刷新器置 `relationRevisionUnverified`/`riskRevisionUnverified`，validity 返回 conditional（reason `relation_revision_unverified`/`risk_revision_unverified`），不再静默跳过检查；`allowConditional=false` 时拒绝。新增单测 “a missing backend counter degrades revision-bearing facts to conditional”，集成测试断言 null 计数器会置两个 flag。
+
+**限制**：没有在真实 DSH 步骤中诱发 relation/risk 并发变化；刷新只覆盖“读取时”的版本，读取后到落盘前的窗口仍可能变化；v2 服务不暴露计数器时降级为条件化参考，而不是“无风险”，且该路径只有单测/集成证据。
 
 **证据**：`docs/evidence/tests-full-20261201bl.txt`、`tests-full-20261201bm.txt`；`docs/PRE_STEP_REVALIDATION_REPORT.md` §3/§4/§5。
