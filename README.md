@@ -282,6 +282,7 @@ docs/                      设计文档、能力报告、实现报告、评测�
 - E6 运行时送达（§2.39）：候选按时率 0.426（shadow 0.275）、最终可得率 0.852（shadow 0.875），注入落账 p50 5 ms / p95 8 ms；这些是探针/桌面审计的时序观测，不是受控 A/B，也不能用 1.0 注入按时率代替召回质量。
 - E7 真实模型任务收益（§2.42）：A 0/9、B 5/9（严格可比 6 任务 5/6）、P Proposed+Memory Gain 5/9 且与 B 注入事实相同、D 每次工具后检索 0/9（7 个任务有注入）、C 官方 Auto Recall 0/3；B 的 5 个 success 都注入了期望事实，但 T2 弃权后模型仍幻觉、T4 是 ambiguous 事实，且每任务只跑 1 次、非盲测、4B 模型。D 说明有检索/有注入本身不等于收益。这是 pilot，不是 Task Success 统计结论。
 - P036 Topic 旧事实后继（§2.48）：KSC 关系 committed 后，Fact API `status=current` 仍返回 0，Topic 只返回旧 900；Reflex 通过 `resolve` 拿到 300 successor，把 KSC 生命周期附着到旧 Topic 候选后被 validity gate 以 `stale_lifecycle` 拒绝，只注入 300（161 tokens、条件化 marker）；官方上下文已有 300 时判 `fully_known` 弃权、无 ledger。2-fact 隔离 fixture + stub + mock LLM，不是生产检索质量或 Task Success。
+- Pre-step 强制重查后端 revision（§2.49）：open need 的候选带 KSC relation/risk revision 时，注入前强制 `ensureReady({force:true})`，1 s 下限；失败置 `revisionUnverified`，revision-bearing KSC 事实以 `revision_unverified` 弃权。修复 `riskRevision=0` 被 truthiness 跳过的 bug；测试 477（标准 459 pass + 18 skipped；live 477/477）。这是显式重查 + 失败降级，不是线性一致性保证。
 
 ## 安全
 

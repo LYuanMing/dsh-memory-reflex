@@ -262,3 +262,29 @@ test("a historical question is not downgraded by the source-backed current rule"
   });
   assert.equal(assessKnowledgeValidity({ fact: fixed, need, config }).status, "valid");
 });
+
+
+test("risk revision zero is compared, not skipped as falsy", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "风险状态是什么？" });
+  const fact = kscFact({ ksc: ksc({ riskRevision: 0 }) });
+  assert.equal(assessKnowledgeValidity({
+    fact, need, config, runtimeFacts: { riskRevision: 1 }
+  }).reason, "risk_revision_mismatch");
+  assert.equal(assessKnowledgeValidity({
+    fact, need, config, runtimeFacts: { riskRevision: 0 }
+  }).status, "valid");
+});
+
+test("a failed backend revision refresh rejects revision-bearing KSC facts", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "max_concurrent 的取值是多少？" });
+  const revisioned = kscFact({ ksc: ksc({ relationRevision: "rel-r1", riskRevision: 0 }) });
+  const plain = kscFact({ id: "F-plain", ksc: ksc({}) });
+  assert.equal(assessKnowledgeValidity({
+    fact: revisioned, need, config, runtimeFacts: { backendRevisionUnverified: true }
+  }).reason, "revision_unverified");
+  assert.notEqual(assessKnowledgeValidity({
+    fact: plain, need, config, runtimeFacts: { backendRevisionUnverified: true }
+  }).status, "invalid");
+});

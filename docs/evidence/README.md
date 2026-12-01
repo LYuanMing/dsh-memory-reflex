@@ -1057,3 +1057,12 @@
 - 场景 B `session-ccfc8841-5e81-4b12-9127-e704aae46e8e`：official plugin 已把 300 放入可见上下文；Reflex 将 successor 判为 `fully_known`，abstain `fully_known_context`，无注入、无 ledger。
 - 代码修复：`core/runtime/app.mjs` 的 `resolveTopicSuccessors` 在确认旧事实 stale 后把 KSC 生命周期/取代关系附着到原 Topic 候选（仅改内存候选，不改 Topic 文档），否则 validity gate 只能看到 unknown。回归测试在 `test/integration/app.test.mjs`。
 - 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产 Topic 写入；300 是条件化参考，不是确定当前值。
+
+
+## 100. Pre-step 强制重查 relation/risk revision（2026-12-01）
+
+- 代码：`core/runtime/app.mjs` 的 `refreshBackendRevisions` 只在 open need 的候选带有 KSC `relationRevision` 或 `riskRevision` 时运行，强制 `factApi.ensureReady({force:true})`，1 s 下限；成功写 `fact_api_revision_refresh`，失败写 `fact_api_revision_unverified` 并置 `state.revisionUnverified`。
+- `core/select/validity.mjs`：relation/risk revision 用 `!== null` 比较（修复 `riskRevision=0` 被跳过）；刷新失败时 revision-bearing KSC 事实被 `revision_unverified` 拒绝，无 KSC revision 的 Topic 事实不受影响。
+- 测试：`test/unit/validity.test.mjs` 20/20（含 risk 0、revision_unverified）；`test/integration/app.test.mjs` 45/45（强制刷新 revision 1→2 / risk 0→3；失败后 fail-closed）。
+- 证据：`docs/evidence/tests-full-20261201bl.txt`（标准 477 / 459 pass + 18 skipped，SHA256 02441203…a091）、`docs/evidence/tests-full-20261201bm.txt`（full live 477/477，SHA256 93745ca5…dc）。
+- 限制：没有真实并发变化；读取后到落盘前的窗口仍存在；v2 服务不暴露 `risk_revision` 时该维度无法校验。D-136；`docs/PRE_STEP_REVALIDATION_REPORT.md` §3–§5。

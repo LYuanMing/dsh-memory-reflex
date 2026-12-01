@@ -885,3 +885,27 @@ test("feedback handoff records a persisted injection and a citation without writ
   assert.equal(cited.basis, "output_mentions_fact_identity");
   assert.equal(cited.fact.local_fact_id, "F001");
 });
+
+
+test("pre-step revalidation refreshes backend revisions and fails closed on error", async () => {
+  const need = makeNeed({ id: "need-rev", kind: "knowledge", question: "max_concurrent 是多少？", gap: { type: "parameter" } });
+  const revisioned = makeFact({ id: "F-rev", ksc: { relationRevision: "rel-1", riskRevision: 0 } });
+  const view = { candidates: new Map([[need.id, { facts: [revisioned] }]]) };
+  const state = { sessionId: "session-rev", step: 1, relationRevision: "rel-1", factApiRiskRevision: 0, revisionUnverified: false };
+  let calls = 0;
+  const factApi = {
+    apiVersion: "v2", timeoutMs: 800,
+    ensureReady: async ({ force }) => { calls += 1; assert.equal(force, true); return { generation: "gen-2", relationRevision: 2, riskRevision: 3 }; }
+  };
+  const app = makeApp({ retrieval: { factApi: { enabled: true } } }, { factApi });
+  await app.refreshBackendRevisions({ state, open: [need], view });
+  assert.equal(calls, 1);
+  assert.equal(state.relationRevision, 2);
+  assert.equal(state.factApiRiskRevision, 3);
+  assert.equal(state.revisionUnverified, false);
+  // A failed force read must not preserve a stale "verified" state.
+  factApi.ensureReady = async () => { const e = new Error("health down"); e.code = "fact_api_unavailable"; throw e; };
+  app.lastRevisionRefreshAt = 0;
+  await app.refreshBackendRevisions({ state, open: [need], view });
+  assert.equal(state.revisionUnverified, true);
+});

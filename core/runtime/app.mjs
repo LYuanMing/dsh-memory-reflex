@@ -949,6 +949,44 @@ export class MemoryReflexApp {
       child: child.child, childReason: child.reason, childMode: this.config.multiAgent.childMode
     });
   }
+  /**
+   * m31928: a relation_revision or risk_revision cached in memory is not a
+   * guarantee that the backend has not moved on. Before the final validity
+   * check, force a health read when the candidates carry KSC revisions. If the
+   * read fails, the next validity pass rejects those revision-bearing facts
+   * (revision_unverified) instead of pretending the cached revision still holds.
+   * The 1s floor keeps one pre-step from issuing duplicate health reads.
+   */
+  async refreshBackendRevisions({ state, open, view } = {}) {
+    const fa = this.factApi;
+    if (!fa || fa.apiVersion !== "v2" || typeof fa.ensureReady !== "function") return;
+    if (!this.config.retrieval.factApi.enabled || !open?.length) return;
+    const anyKsc = open.some((need) => this.candidatesFor(view, need.id, state.step)
+      .some((fact) => fact.ksc && (fact.ksc.relationRevision !== null || fact.ksc.riskRevision !== null)));
+    if (!anyKsc) return;
+    const now = Date.now();
+    if (this.lastRevisionRefreshAt && now - this.lastRevisionRefreshAt < 1000) return;
+    try {
+      const health = await fa.ensureReady({ force: true, timeoutMs: Math.min(800, fa.timeoutMs || 800) });
+      const relationRevision = health?.relationRevision ?? null;
+      const riskRevision = health?.riskRevision ?? null;
+      state.relationRevision = relationRevision ?? state.relationRevision;
+      if (riskRevision !== null && riskRevision !== undefined) state.factApiRiskRevision = riskRevision;
+      state.revisionUnverified = false;
+      this.lastRevisionRefreshAt = now;
+      this.loggers.decisions.write("fact_api_revision_refresh", {
+        sessionId: state.sessionId, step: state.step,
+        relationRevision, riskRevision,
+        generation: health?.generation ?? null
+      });
+    } catch (error) {
+      state.revisionUnverified = true;
+      this.loggers.failures.write("fact_api_revision_unverified", {
+        sessionId: state.sessionId, step: state.step,
+        code: error?.code ?? null, error: String(error?.message ?? error)
+      });
+    }
+  }
   async onPreStep(payload, decision) {
     if (decision.kind !== "enter") return decision;
     const state = this.store.ensure(payload.agent?.id ?? "unknown");
@@ -1092,6 +1130,7 @@ export class MemoryReflexApp {
         if (f?.nativeId) injectedNativeIds.add(f.nativeId);
       }
     }
+    await this.refreshBackendRevisions({ state, open, view });
     let contextKnowledge = null;
     if (this.config.context.awareness.enabled) {
       try {
@@ -1114,6 +1153,7 @@ export class MemoryReflexApp {
       sourceRevisions: state.sourceRevisions,
       relationRevision: state.relationRevision,
       riskRevision: this.factApi?.lastHealth?.riskRevision ?? state.factApiRiskRevision ?? null,
+      backendRevisionUnverified: state.revisionUnverified === true,
       now: Date.now()
     };
     const selection = select({

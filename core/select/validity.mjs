@@ -88,12 +88,22 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
   if (expectedSource && ksc.sourceRevision && String(expectedSource) !== String(ksc.sourceRevision)) {
     return { status: "invalid", reason: "source_revision_mismatch", marker: null };
   }
+  // A failed or skipped backend revision refresh must not be treated as a
+  // guarantee. Facts carrying KSC relation/risk revisions are then kept out of
+  // the definite injection path; Topic facts without KSC metadata still pass.
+  if (runtimeFacts?.backendRevisionUnverified
+      && (ksc.relationRevision !== null || ksc.riskRevision !== null)) {
+    return { status: "invalid", reason: "revision_unverified", marker: null };
+  }
   const expectedRelation = runtimeFacts?.relationRevision ?? null;
-  if (expectedRelation && ksc.relationRevision && String(expectedRelation) !== String(ksc.relationRevision)) {
+  // 0 is a valid revision. Truthiness checks silently skipped risk revision 0.
+  if (expectedRelation !== null && ksc.relationRevision !== null
+      && String(expectedRelation) !== String(ksc.relationRevision)) {
     return { status: "invalid", reason: "relation_revision_mismatch", marker: null };
   }
   const expectedRiskRevision = runtimeFacts?.riskRevision ?? null;
-  if (expectedRiskRevision && ksc.riskRevision && String(expectedRiskRevision) !== String(ksc.riskRevision)) {
+  if (expectedRiskRevision !== null && ksc.riskRevision !== null
+      && String(expectedRiskRevision) !== String(ksc.riskRevision)) {
     return { status: "invalid", reason: "risk_revision_mismatch", marker: null, expectedRiskRevision, factRiskRevision: ksc.riskRevision };
   }
 

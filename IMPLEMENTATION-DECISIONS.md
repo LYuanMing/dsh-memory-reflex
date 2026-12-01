@@ -2077,3 +2077,22 @@
 **限制**：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产写；300 仍是条件化参考；不证明生产检索质量或 Task Success。
 
 **证据**：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`（SHA256 cfa56e5b2d86a20496299e2b7412e641129231764d6b16a9e1c2a3db6a018088）；回归测试 `test/integration/app.test.mjs`；测试证据 `docs/evidence/tests-full-20261201bi.txt`。
+**证据**：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`（SHA256 cfa56e5b2d86a20496299e2b7412e641129231764d6b16a9e1c2a3db6a018088）；回归测试 `test/integration/app.test.mjs`；测试证据 `docs/evidence/tests-full-20261201bi.txt`。
+
+## D-136 缓存的后端 revision 不是保证：pre-step 强制刷新增效
+
+**背景**：m31928 指出 `relation_revision` 固定值、`riskRevision=null` 不满足缓存失效契约。此前 `ensureReady()` 默认 60 s TTL，pre-step 用缓存 revision 判定有效性；若后端在这 60 s 内更新关系或风险，旧候选仍会被当作当前有效。另有一个真实 bug：`riskRevision=0` 被 truthiness 检查跳过。
+
+**实现**：
+1. `core/select/validity.mjs`：relation/risk revision 比较改为 `!== null`；新增 `backendRevisionUnverified` 分支，刷新失败时对携带 KSC relation/risk revision 的事实返回 invalid/reason=`revision_unverified`，无 KSC revision 的 Topic 事实不受影响。
+2. `core/runtime/app.mjs` 新增 `refreshBackendRevisions({state,open,view})`：当 open need 的候选携带 KSC revision 时，在最终 validity 检查前调用 `factApi.ensureReady({force:true})`，更新 `state.relationRevision`/`state.factApiRiskRevision` 并写 `fact_api_revision_refresh`；失败写 `fact_api_revision_unverified` 并置 `state.revisionUnverified=true`。1 s 下限避免同一步重复健康请求。
+3. `runtimeFacts.backendRevisionUnverified` 传入 validity gate。该路径是显式重查 + 失败降级，不是线性一致性保证。
+
+**验证**：
+- `test/unit/validity.test.mjs` 20/20，新增 “risk revision zero is compared, not skipped as falsy” 与 “a failed backend revision refresh rejects revision-bearing KSC facts”。
+- `test/integration/app.test.mjs` 45/45，新增 “pre-step revalidation refreshes backend revisions and fails closed on error”：强制刷新把 revision 1→2、risk 0→3；模拟失败后 `revisionUnverified=true`。
+- 全量标准 477 tests / 459 pass / 18 skipped（`docs/evidence/tests-full-20261201bl.txt`）；full live 477/477（`docs/evidence/tests-full-20261201bm.txt`）。
+
+**限制**：没有在真实 DSH 步骤中诱发 relation/risk 并发变化；刷新只覆盖“读取时”的版本，读取后到落盘前的窗口仍可能变化；v2 服务若不暴露 `risk_revision`，该维度无法校验，报告为缺口而不是“无风险”。
+
+**证据**：`docs/evidence/tests-full-20261201bl.txt`、`tests-full-20261201bm.txt`；`docs/PRE_STEP_REVALIDATION_REPORT.md` §3/§4/§5。

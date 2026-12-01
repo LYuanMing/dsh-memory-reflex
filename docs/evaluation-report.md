@@ -1059,3 +1059,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 场景 B（官方插件已把 300 放入可见上下文）：同一 successor 被判 `fully_known`，Reflex abstain `fully_known_context`，无注入、无 ledger。会话 `session-ccfc8841-5e81-4b12-9127-e704aae46e8e`。
 - 证据：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`（36,838 B，SHA256 cfa56e5b…088）。回归测试：`test/integration/app.test.mjs` “a stale Topic candidate gets KSC lifecycle before the validity gate”。
 - 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产 Topic 写；300 仍是条件化参考，不是确定当前值；不证明生产检索质量或 Task Success。
+- 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产 Topic 写入；300 是条件化参考，不是确定当前值；不证明生产检索质量或 Task Success。
+
+## 2.49 缓存的 relation/risk revision 失效重查（2026-12-01）
+
+- 目的：m31928 要求 `relation_revision` 固定值、`riskRevision=null` 不满足缓存失效契约；验证 Reflex 在最终注入前显式重查，而不是把 60 s TTL 缓存当保证。
+- 修复：`app.refreshBackendRevisions` 在 open need 的候选携带 KSC `relationRevision`/`riskRevision` 时强制 `ensureReady({force:true})`，更新 state 并写 `fact_api_revision_refresh`；失败置 `revisionUnverified`，validity gate 对 revision-bearing KSC 事实返回 `revision_unverified`。同时修正 `riskRevision=0` 被 truthiness 跳过的 bug。
+- 测试：validity 20/20（新增 risk 0 与 revision_unverified 两例）；app 集成 45/45（强制刷新 revision 1→2、risk 0→3；失败后 `revisionUnverified=true`）。
+- 全量：标准 477 tests / 459 pass / 18 skipped（`docs/evidence/tests-full-20261201bl.txt`，SHA256 02441203…a091）；full live 477/477（`docs/evidence/tests-full-20261201bm.txt`，SHA256 93745ca5…dc）。
+- 限制：没有在真实 DSH 步骤中诱发并发 relation/risk 变化；这是显式重查 + 失败降级，不是线性一致性；刷新后到落盘前仍有窗口；v2 服务不暴露 `risk_revision` 时该维度无法校验。D-136。
