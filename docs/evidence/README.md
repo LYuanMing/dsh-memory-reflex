@@ -1013,3 +1013,11 @@
 - 脚本 `eval/build-sufficiency-cases.mjs`、`eval/run-sufficiency-eval.mjs`、`eval/lib/sufficiency.mjs`；单测 `test/unit/sufficiency.test.mjs` 2/2。
 - 指标：claim set recall topic5 0.425 / bm25 0.85 / dense 0.925 / hybrid 0.95 / 并集 0.975；entity 0.40 / 0.55 / 0.525 / 0.65 / 0.775；seedOnly claim 0.05、entity 0.35。
 - 限制：引用闭包不是语义证据；required_condition 同 topic 可解析样本 0；案例自动生成、非人审；语料 33 docs 子集；不是 Task Success。
+
+## 95. E8 Memory Evolution：50 步 Registry/KSC 演进（2026-12-01）
+
+- 结果 `eval/results/memory-evolution-20261201.json`（232,067 B，SHA256 3E33984D456FC4A3CD407399B1720FF089E15F4727F2CB4F63B2045D6B62C617）
+- 脚本 `eval/memory-evolution-benchmark.mjs`、`eval/lib/evolution.mjs`；单测 `test/unit/evolution.test.mjs` 2/2。
+- 指标：0 错误；facts 50/50；active 集合与全量重建 10/10；assertion_id 稳定 267/267；冲突 9/9；删除 5/5；publications 36、unchanged 14。
+- 关键发现：index_digest 10/10 不等（retired 墓碑 11→63 vs 全量 0），active 集合相等；不能用 index_digest 比较增量/全量。
+- 限制：合成语料；只测 Registry/KSC 不变量；未跑 Fact API/Reflex active/自动整合/CAS/崩溃恢复；冲突只验证标注不验证裁决。

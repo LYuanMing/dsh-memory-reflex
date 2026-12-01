@@ -1017,3 +1017,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 事实级检索能找回 seed，但不一定带回支撑证据；entity 查询 35% 只返回 seed。Topic5 单独会漏 59% 的充分集。
 - 限制：`见 Fxxx` 不总是语义证据（SUF-015 指向下一轮记录）；required_condition 同 topic 可解析样本为 0；案例自动生成、非人审；语料是子集；claim 查询是 claim-anchored。0.95/0.65 是引用闭包召回，不是严格证据召回，也不是 Task Success。
 - 报告 `docs/E2_RETRIEVAL_BENCHMARK.md` §4.5；D-129；证据 `eval/sufficiency-cases.json`（SHA256 54836a7e…ff82）、`eval/results/sufficiency-20261201.json`（SHA256 6d4cdaf7…d0d2）。
+
+## 2.44 E8 Memory Evolution：50 步 Registry/KSC 演进（2026-12-01）
+
+- 50 步隔离演进（改值/加/删/重命名/移动/重复/冲突/保留/回退/无变更），每步 registry_sync，每 5 步全量重建 + KSC 快照。
+- 结果：0 错误；facts 计数 50/50；active fact 集合与全量重建 10/10 一致；未变更事实 assertion_id 稳定 267/267；同 key 冲突 9/9 confirmed；删除 5/5；最终 corpus complete、pending_evolution 0。
+- **关键发现**：index_digest 10/10 不等，但 active 集合 10/10 相等——增量 Registry 保留 retired 墓碑（累积到 63），全量重建为 0。不能用 index_digest 比较增量/全量；应比较 active 集合，并需要墓碑压缩策略。
+- 限制：合成语料；只测 Registry+KSC 不变量；未跑 Fact API/Reflex active/自动整合/CAS/崩溃恢复；冲突只验证标注不验证裁决；不是 24h Worker 或 14 天 Shadow。
+- 报告 `docs/E8_MEMORY_EVOLUTION_BENCHMARK.md`；D-130；结果 `eval/results/memory-evolution-20261201.json`（SHA256 3e33984d…c617）。

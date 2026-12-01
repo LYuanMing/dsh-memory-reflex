@@ -245,3 +245,9 @@
 - 40 条同 topic 引用闭包案例：claim 查询 set recall topic5 0.425 / hybrid 0.95 / 并集 0.975；entity 查询 0.40 / 0.65 / 0.775。
 - hybrid seed recall 1.00，但 entity 查询 35% 只返回 seed、缺支撑证据；Topic5 单独漏 59%。
 - 限制：`见 Fxxx` 不等于语义证据、required_condition 样本为 0、案例自动生成、非人审、语料子集。报告 `docs/E2_RETRIEVAL_BENCHMARK.md` §4.5；D-129。
+
+### 7.14 E8 Memory Evolution：50 步 Registry/KSC 演进（2026-12-01）
+
+- 50 步隔离演进：0 错误；facts 50/50；active 集合与全量重建 10/10；assertion_id 稳定 267/267；冲突 9/9；删除 5/5。
+- 关键发现：index_digest 10/10 不等而 active 集合相等——增量 Registry 保留 retired 墓碑（63），全量重建 0；需 active digest 与墓碑压缩。
+- 限制：合成语料，只测 Registry/KSC 不变量；未跑 Fact API/Reflex active/自动整合/CAS/崩溃恢复。报告 `docs/E8_MEMORY_EVOLUTION_BENCHMARK.md`；D-130。

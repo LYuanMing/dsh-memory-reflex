@@ -1991,3 +1991,15 @@
 **限制**：`见 Fxxx` 不总是语义证据（SUF-015 指向下一轮记录）；required_condition 同 topic 可解析样本为 0；案例自动生成、非人审；语料是子集；claim 查询含断言原文，属 claim-anchored 检索。因此这是引用闭包召回，不是严格证据召回，也不是 Task Success。
 
 **证据**：`eval/sufficiency-cases.json`（SHA256 54836a7e…ff82）、`eval/results/sufficiency-20261201.json`（SHA256 6d4cdaf7…d0d2）、`docs/E2_RETRIEVAL_BENCHMARK.md` §4.5。
+
+## D-130 E8 演进不变量与墓碑累积
+
+**做法**：50 步隔离演进（改值/加/删/重命名/移动/重复/冲突/保留/回退/无变更），每步 registry_sync，每 5 步全量重建 + KSC 快照。
+
+**结果**：0 错误；facts 计数 50/50；active fact 集合与全量重建 10/10 一致；未变更事实 assertion_id 稳定 267/267；同 key 冲突 9/9 被 KSC 标 confirmed；删除 5/5 正确；最终 corpus_completeness=complete、pending_evolution=0。
+
+**关键发现**：index_digest 10/10 不相等，而 active 集合 10/10 相等。原因是增量 Registry 保留 retired 墓碑（50 步累积到 63），全量重建为 0。结论：不能用 index_digest 比较增量与全量；应比较 active fact 集合/active digest；增量 Registry 需要墓碑压缩策略，否则长期增长。
+
+**限制**：合成语料、只测 Registry+KSC 不变量，未跑 Fact API/Reflex active/自动整合/CAS/崩溃恢复；冲突只验证标注不验证裁决；不是 24h Worker 或 14 天 Shadow。
+
+**证据**：`eval/results/memory-evolution-20261201.json`（SHA256 3e33984d…c617）、`docs/E8_MEMORY_EVOLUTION_BENCHMARK.md`。

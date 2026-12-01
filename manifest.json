@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "204f0e116728b45c3c5364d3c2a7c1d8f37c7828f613fe5cc5e36cd3b334237f",
-      "bytes": 232268
+      "sha256": "fb76f9e7d76b35ede0b699644de04f27664c1583d8defe6902b9f4caa4c5b0d5",
+      "bytes": 233425
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "c3e000affc8666312c59cbe01ff8228b09b7f5b434af8809458f1f8914f2f6e3",
-      "bytes": 124634
+      "sha256": "707feb8a8271701414cf7d6528518d1455ceffbc60430626837a4539643bd084",
+      "bytes": 125704
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "636bbaee65d2e0cbcb5e46a14ad49794a282a02bca30b84e083cd692548dfdd7",
-      "bytes": 27803
+      "sha256": "cbadd358b0acac4183497c9c3d5739bef33fb1cd7e5bd1b0ead05c291d2c36c4",
+      "bytes": 28372
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "a513f0eea4396bfcc0d825a66de0f74b2cb6c5cc55c18a1c6e8fab810c98da10",
-      "bytes": 141500
+      "sha256": "42e9d076d8320ffec41297410427a211e7933c1bb7ff0ebe18bf3b392f6a19c7",
+      "bytes": 142315
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -579,23 +579,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261201ax.txt",
-        "standardSha256": "4622d334f50a00ebdcd0dda57e5136b992d403c94268dad2c12ef72f9c039397",
-        "standardBytes": 34350,
-        "full": "docs/evidence/tests-full-20261201ay.txt",
-        "fullSha256": "0b387d2304568a32d2e19cd2ab79506abfe8d4bb0b9a5efffb8d0650c38e6f39",
-        "fullBytes": 34241,
+        "standard": "docs/evidence/tests-full-20261201az.txt",
+        "standardSha256": "be1526770e277fe3e55d1e466ea88270452afa3d5de87d2ab9ce26810598812a",
+        "standardBytes": 34460,
+        "full": "docs/evidence/tests-full-20261201ba.txt",
+        "fullSha256": "31ac55c4d9787324c9ac8f0cad7ddbb08b33e83b8e2f125d5a0462ef9f70b3c1",
+        "fullBytes": 34367,
         "count": {
-          "tests": 461,
-          "pass": 461,
+          "tests": 463,
+          "pass": 463,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 461,
-          "livePass": 461,
+          "liveTests": 463,
+          "livePass": 463,
           "liveSkipped": 0,
           "standard": {
-            "tests": 461,
-            "pass": 443,
+            "tests": 463,
+            "pass": 445,
             "skipped": 18
           }
         }
@@ -4529,6 +4529,29 @@
           },
           "limitation": "citation closure, not semantic evidence; assistant_curated; subset corpus"
         }
+      },
+      "e8MemoryEvolution": {
+        "report": "docs/E8_MEMORY_EVOLUTION_BENCHMARK.md",
+        "result": "eval/results/memory-evolution-20261201.json",
+        "resultSha256": "3e33984d456fc4a3cd407399b1720ff089e15f4727f2cb4f63b2045d6b62c617",
+        "resultBytes": 232067,
+        "script": "eval/memory-evolution-benchmark.mjs",
+        "lib": "eval/lib/evolution.mjs",
+        "tests": "test/unit/evolution.test.mjs",
+        "summary": {
+          "steps": 50,
+          "errors": 0,
+          "factCountMatches": "50/50",
+          "activeSetMatchesFullRebuild": "10/10",
+          "assertionIdStability": "267/267",
+          "conflictDetection": "9/9",
+          "deletionChecks": "5/5",
+          "publications": 36,
+          "unchanged": 14,
+          "retiredIncremental": 63,
+          "retiredFull": 0,
+          "keyFinding": "index_digest differs because incremental keeps retired tombstones; active fact sets match"
+        }
       }
     },
     "capabilities": [
@@ -4641,7 +4664,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-01T01:15:00.000Z"
+    "updatedAt": "2026-12-01T01:35:00.000Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -4673,6 +4696,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T01:15:00.000Z",
+  "updatedAt": "2026-12-01T01:35:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
