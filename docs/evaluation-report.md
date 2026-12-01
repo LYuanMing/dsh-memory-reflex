@@ -1136,3 +1136,14 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 测试 `test/unit/fact-api-v2.test.mjs` 14/14（新增 3 例）；标准 488 tests / 470 pass + 18 skipped，full live 488/488。证据 `docs/evidence/tests-full-20261201bz.txt`、`tests-full-20261201ca.txt`。
 - 进程级验证：`eval/verify-generation-cache.mjs` 在 1949 上以 ksc3 预热客户端，停服换 ksc2 后同一客户端查询抛出 `fact_api_generation_changed`（expected gen-027…、actual gen-a310…），未返回事实；证据 `docs/evidence/GENERATION-CACHE-REAL-20261201.json`。
 - 限制：响应级守卫，不是服务端 CAS/线性一致；未覆盖服务端不返回代际的旧形状和真实 DSH 会话内同一步切换。
+
+### 2.56 KSC v2 检索的 lifecycle 预过滤缺陷与版本距离绑定（2026-12-01，真实隔离服务）
+
+- 发现：`FactApiClient.searchFacts` 的 v2 路径对非历史查询固定发送 `status=current`。真实 KSC 快照 11,432 assertions 以 unknown/conditional 为主；同一 HTTP 查询 `q=hi_dbg` 不带 status 返回 5 条（首条 lifecycle=unknown），带 `status=current` 返回 0。D-143 之前的 1/41 检索命中因此混合了客户端过滤与后端词项检索。
+- 修复：v2 search 只发 `q`/`limit`/`topic_prefix`；lifecycle 与 eligibility 由 Knowledge Validity Gate 在候选进入选择前判定。`includeHistorical` 不再改变 v2 路由；v1 保持 `status=current`。
+- 真实 1946、gen-d71ec77d…、同一快照、同一 top64、同一生产 select：期望事实进入候选从 1/41 升到 23/41；其中 18 个被正确选中，5 个进入候选但选择漏（V2-P035/P036/P047/P056/P060），18 个仍是后端词项漏召回；检索错误 0。
+- 移除过滤后，59 个负例第一次出现 2 次误注入（REV-003、V2-N061），均选中包含 `@openviking/dsh-memory-plugin 0.5.42、dshmarket 1.84.2 ... D:\DSHarness` 的长句。`versionSupport` 只检查同子句，未检查实体与版本距离。
+- 修复：`core/select/grounding.mjs` 要求版本字面量距离实体起点或终点 ≤24 字符；新增长句其它组件版本拒绝、实体旁版本接受两条用例（grounding 38/38）。修复后两个误注入复测均弃权，59/59 负例在全候选下 0 误注入；REV-005、V2-P051、V2-P057 三个版本正例仍命中；冻结 v2 oracle 1.00（结果哈希与既有 baseline 一致），E3 78/78 未回归。
+- 证据：`eval/results/ksc-search-nofilter-20261201.json`（11,836 B，SHA256 1b603c43…213d）、`ksc-search-nofilter-hits-20261201.json`（7,449 B，9eb9a32d…f4b7）、`ksc-search-nofilter-negatives-final-20261201.json`（14,915 B，0d4d112e…6a1d）、`ksc-search-version-positives-fixed-20261201.json`（2,042 B，d3c5720c…1869）、`selection-v2-20261201-version-proximity.json`（46,486 B，9acd0d93…9d52）；报告 `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md` §3/§3.1/§5；D-144。
+- 测试：标准 490 / 472 pass + 18 skipped（`docs/evidence/tests-full-20261201cc.txt`，36,801 B，SHA256 889df49a…40a0）；full live 490/490（`docs/evidence/tests-full-20261201cd.txt`，36,701 B，c82bad0f…5a37）。
+- 限制：词项检索仍有 18/41 漏召回，5 个选择漏仍在；0/59 是隔离负例集，不是生产误注入率；标签 assistant_curated；不是 Task Success，生产 factApi/Active/Tier2 仍关闭。

@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "kind": "ksc-search-recall-v1",
+  "limit": 64,
+  "factApi": {
+    "baseUrl": "http://127.0.0.1:1946",
+    "apiVersion": "v2",
+    "health": {
+      "apiVersion": "fact-api-v2",
+      "generation": "gen-d71ec77d894471682c7e4dbe",
+      "validated": true,
+      "readOnly": true,
+      "snapshotStatus": "current",
+      "relationRevision": 1,
+      "semanticCheckpoint": "9371af2cf8b19fffdc11ab9e0e1c4290d3c733170f40709991b4c9fbaf139334",
+      "corpusCompleteness": "partial",
+      "assertions": 11432,
+      "riskRevision": 0,
+      "capabilities": {
+        "assertionSearch": true,
+        "currentResolution": true,
+        "history": true,
+        "successor": true,
+        "eligibility": true,
+        "relations": true,
+        "risk": true,
+        "knowledgeValidity": true
+      },
+      "facts": 10429,
+      "topics": 381,
+      "checkedAt": "2026-12-01T08:51:50.640Z"
+    },
+    "statusFilter": "none"
+  },
+  "positives": 23,
+  "negatives": 0,
+  "expectedInCandidates": 23,
+  "expectedAllInCandidates": 23,
+  "correctInjection": 18,
+  "backendRetrievalMiss": 0,
+  "reflexSelectionMiss": 5,
+  "errors": 0,
+  "falseInjection": 0,
+  "rows": [
+    {
+      "id": "REV-005",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 56,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-5e12e3e45126f2f1da74"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P021",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-abb31f69b2601d7c2c38"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P031",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-62127de036b674fa69c2"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P033",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-37353f1c4ffe42ea33c8"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P034",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-b4a60b2e6a806be1cef3"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P035",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 63,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-1a18d59a94f515c6ee24"
+      ],
+      "expectedHit": false
+    },
+    {
+      "id": "V2-P036",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 63,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-16ae905c82d8f562f0dc"
+      ],
+      "expectedHit": false
+    },
+    {
+      "id": "V2-P037",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-59d88ff7f49183470ba4"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P042",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-0be0d5e6f5f13b8a4433"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P044",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-a99903a1ea35eabc597d"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P045",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 63,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-67766d51c7872968ad51"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P046",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-9404684119370f0641e6"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P047",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 63,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-b9e0394b691395372d23"
+      ],
+      "expectedHit": false
+    },
+    {
+      "id": "V2-P049",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-e5b6525a52a21d6f18cc"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P051",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 58,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-302ff33dba78be7636e6"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P052",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 52,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-661a4b8bf17fb818bf9c"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P053",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-b2bef8359d0894a85c63"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P054",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-9977c43b8e9deb733385"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P056",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 63,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-fe6e0d93fd74b343ad1d"
+      ],
+      "expectedHit": false
+    },
+    {
+      "id": "V2-P057",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-5e12e3e45126f2f1da74"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P058",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-d0cd050e1e6e963978f4"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P059",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-fcc745d3295ce1603f24"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P060",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "abstain",
+      "selected": [],
+      "expectedHit": false
+    }
+  ],
+  "generatedAt": "2026-12-01T08:52:11.903Z"
+}

@@ -21,7 +21,7 @@ This does **not** prove task success, production KSC quality, or a production-re
 | Capability | Client method | Route | Real 1943 result |
 |---|---|---|---|
 | Health / generation | `ensureReady()` | `GET /v2/health` | 200, 202 ms |
-| Assertion search | `searchFacts({query,limit})` | `GET /v2/assertions?q=&limit=&topic_prefix=&status=current` | 200, 233 ms, 2 facts for `max_concurrent` |
+| Assertion search | `searchFacts({query,limit})` | `GET /v2/assertions?q=&limit=&topic_prefix=`（不过滤 lifecycle） | 200, 233 ms, 2 facts for `max_concurrent` |
 | Assertion by id | `assertionById(id)` | `GET /v2/assertions/{id}` | 200, 159 ms |
 | Current by knowledge key | `assertionCurrent(key)` | `GET /v2/assertions/current` | 200, 318 ms |
 | History | `assertionHistory(id)` | `GET /v2/assertions/history` | 200, 109 ms, 2 revisions |
@@ -33,6 +33,8 @@ This does **not** prove task success, production KSC quality, or a production-re
 `ensureReady()` enforces `schema_version=fact-api-v2`, `snapshot_status=current`, `registry.ok=true`, `read_only=true`, and an optional pinned `registry_generation`. Health is cached for `healthTtlMs` (default 60 s). The cached capability object exposes `assertionSearch`, `currentResolution`, `history`, `successor`, `eligibility`, `relations`, `risk`, and `knowledgeValidity`.
 
 `assertionToFact()` preserves `assertion_id`, `assertion_revision`, `source_facts`, `lifecycle_status`, `eligibility.status`, `risk`, `supersession`, `knowledge_key`, `registry_generation`, `relation_revision`, and `corpus_completeness` in `fact.ksc`. The validity gate, not the converter, decides usability. Conditional eligibility is kept as `eligibilityStatus="conditional"`; it is not flattened into a boolean and is not treated as a current value.
+
+Search does not send `status=current`. On the real KSC snapshot, unknown/conditional assertions dominate; filtering to current at retrieval made 22 of 23 otherwise-retrievable expected facts invisible before the validity gate could classify them. The client now retrieves all lifecycle states and leaves current/historical/conditional/ineligible decisions to `assessKnowledgeValidity`. This does not treat unknown as current: unknown facts remain `lifecycleStatus="unknown"` and are injected with conditional markers only when the task does not require a confirmed current value.
 
 ## 3. Three Validation Groups
 

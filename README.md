@@ -27,6 +27,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 - Knowledge Validity Gate（`core/select/validity.mjs`）：位于 Necessity、Context Awareness、Memory Gain **之前**；当前问句拒绝 superseded/retired/outdated/expired/ineligible/retracted；历史问句允许旧事实但标“历史记录”；unknown 默认标“当前有效性未记录：条件化参考”，可配弃权；最终注入前 `revalidateGroups` 再核 revision/generation。见 [Knowledge Validity Gate 报告](docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md)。
 - 隔离 Fact API 1945 真实返回 `semantics` 投影（10,429 facts / 381 topics，只读）；KSC live 2/2；真机 Shadow 注入块已带条件化标记（`session-e5182844…`，251 tokens，无真实注入/账本）。
 - **KSC 1.0 v2 隔离联调**：Memory Ops 的 KSC 代码生成快照 `ksc-snapshot-1`（12,257 assertions / 2,049 knowledge keys / 944 relations / 864 risks，generation `gen-d71ec77d894471682c7e4dbe`，`corpus_completeness=partial`），隔离 Fact API v2 端口 1946 只读提供 `/v2/assertions` 等端点；Reflex `apiVersion:"v2"` 通过 `assertionToFact` 消费，强制 scope、snapshot current、generation 匹配；同 prompt A/B Shadow 中 v2 查询 2 条、0 回退错误，但 Topic-only 与 Topic+v2 选中同一事实 `F3feeeb9ea8`、同一 164-token 块（`session-719be38b…` / `session-a03f38c9…`），**该 5-topic 案例不证明 Fact API 独有召回价值**。2026-11-30 更新：`maxTopics=1` 真机 Shadow 会话 `session-302255ea-aa96-4eeb-83ed-adb08645abde` 由 v2 断言 `asrt-3be237853d0e0d3e1808`（F061）补回 Topic Top-1 之外的 `context-notes.md` 事实，173 tokens，conditional；这是首个 v2 独有补回，但仍不是 Task Success。详见 [KSC v2 客户端报告](docs/KSC_V2_CLIENT_INTEGRATION_REPORT.md)。
+- **KSC v2 检索 lifecycle 预过滤修复（2026-12-01）**：v2 `searchFacts` 不再发送 `status=current`，unknown/conditional 断言先进入候选，再由 Knowledge Validity Gate 按任务用途判定。真实隔离 1946 同一快照同 top64：期望事实进入候选 1/41→23/41、正确选中 18/41；59 个负例修复前 2 次误注入，版本距离门修复后 0 次。冻结 v2 oracle 1.00、E3 78/78；标准 490 tests（472 pass + 18 skipped）、full live 490/490。证据 `eval/results/ksc-search-nofilter-*`、`selection-v2-20261201-version-proximity.json`；D-144。
 - **读取预算与来源版本修复**：`find(read_content:true)` 在同一个 HTTP 调用中返回正文，Router 先解析内联正文，不再对 `maxTopics=5` 逐个 read 后被 `httpCallsPerNeed=3` 拒绝；来源 revision 按 `topic|uri` / `fact-api|uri` 分域比较，旧 Registry 快照不会误杀更新的 live topic。证据 `KSC-FACT-API-V2-INLINE-20261130.json`。
 - 真实 lifecycle 标签检查（`eval/validity-real-cases.mjs`）：20/20 superseded 在当前问句被拒、20/20 在历史问句允许；10/10 hypothesis 条件化；10/10 current 有效。结果 `eval/results/validity-real-cases.json`（14,444 B，SHA256 29eb6060…）。
 - 仍缺：Memory Ops KSC 生产部署与版本承诺、生产 lifecycle/跨 Topic 取代样本、checkpoint 差异门禁、反馈写回、统一索引。清单见 [Memory Ops 依赖](docs/MEMORY_OPS_DEPENDENCIES.md)。生产 Active/Tier2 保持关闭。
@@ -152,9 +153,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 470 pass + 18 live-only skipped（488 tests）
-OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 488 tests；Fact API 未启动时 470 pass + 18 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 488/488（需隔离 KSC v2 快照；key 不入库）
+node --test "test/**/*.test.mjs"     # 472 pass + 18 live-only skipped（490 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 490 tests；Fact API 未启动时 472 pass + 18 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 490/490（需隔离 KSC v2 快照；key 不入库）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```

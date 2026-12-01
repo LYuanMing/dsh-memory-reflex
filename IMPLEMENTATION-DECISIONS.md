@@ -2183,3 +2183,23 @@
 - **边界**：这是响应级守卫，不是服务端 CAS 或线性一致保证；服务端未返回 `registry_generation` 的旧形状仍回退健康缓存。
 - **进程级验证**：`eval/verify-generation-cache.mjs` 在 1949 上先以 ksc3（gen-0273581a…，2 条历史事实）预热客户端健康缓存，停服换 ksc2（gen-a310a5a4…）后同一客户端再查询；响应代际与缓存不一致，抛出 `fact_api_generation_changed`（expected gen-027…、actual gen-a310…），未返回事实。证据 `docs/evidence/GENERATION-CACHE-REAL-20261201.json`（778 B，SHA256 11804d84f9d3062daf68c693c6b0d69b150db0c625b5b72aaa184f9dacdb71c2）。
 - **仍未覆盖**：服务端未返回代际的旧形状；真实 DSH 会话内的同一步切换。
+
+## D-144 KSC v2 检索不得按 current 预过滤；版本字面量需靠近实体（2026-12-01，m34213）
+
+**问题 1（检索）**：`FactApiClient.searchFacts` 的 v2 分支对非历史查询硬编码 `status=current`。真实 KSC 快照（gen-d71ec77d…，11,432 assertions）中 unknown/conditional 占多数；HTTP 实测 `q=hi_dbg` 不带 status 返回 5 条（首条 lifecycle=unknown），带 `status=current` 返回 0。旧归因的 1/41 检索命中因此混合了客户端过滤与词项检索，不能全部算后端漏召回。
+
+**修复 1**：v2 search 只发送 `q`、`limit`、`topic_prefix`，不按 lifecycle 过滤；lifecycle/eligibility 交给 Knowledge Validity Gate 在候选进入选择前判定。`includeHistorical` 不再改变 v2 路由（v1 仍保留 `status=current`）。注释与测试明确 unknown/conditional 不能被检索层隐藏。
+
+**问题 2（版本绑定）**：移除过滤后，59 个负例第一次出现 2 个误注入（REV-003、V2-N061），都选中同一长句 `... @openviking/dsh-memory-plugin 0.5.42、dshmarket 1.84.2 ... D:\DSHarness ...`；`versionSupport` 只要求实体与版本在同一子句，没有检查距离，把其它组件的版本当成 DSHarness 的版本。
+
+**修复 2**：`core/select/grounding.mjs` 的 `versionSupport` 要求版本字面量与实体起点或终点的距离 ≤24 字符；长句里远端点名的实体不再借用其它组件的版本。新增“long clause 其它组件版本拒绝”和“实体旁版本接受”用例；`test/unit/grounding.test.mjs` 38/38。
+
+**隔离实测（1946，generation gen-d71ec77d894471682c7e4dbe，同一 top64、同一生产 select）**：
+
+- 修复 1 后：41 个正例中期望事实进入候选 23/41；其中 18 个被正确选中，5 个进入候选但选择漏（V2-P035/P036/P047/P056/P060），18 个仍是后端词项漏召回；检索错误 0。
+- 修复 2 后：59 个负例在候选全非空（59/59）的情况下 0 次误注入（第一次为 2/59）；两个曾误注入的任务复测均弃权。
+- 版本正例 REV-005、V2-P051、V2-P057 在修复 2 后仍全部命中；冻结 v2 oracle 复跑仍为 decision/expected/precision/abstain 1.00（5,111 tokens，结果 SHA256 9acd0d93…9d52）；E3 绑定基准 78/78，未回归。
+
+**证据**：`eval/results/ksc-search-nofilter-20261201.json`（11,836 B，SHA256 1b603c43…213d）、`ksc-search-nofilter-hits-20261201.json`（7,449 B，9eb9a32d…f4b7）、`ksc-search-nofilter-negatives-20261201.json`（14,999 B，c75bbe40…a70f）、`ksc-search-nofilter-negatives-fixed-20261201.json`（1,690 B，f4b79fbd…1a7d）、`ksc-search-nofilter-negatives-final-20261201.json`（14,915 B，0d4d112e…6a1d）、`ksc-search-version-positives-fixed-20261201.json`（2,042 B，d3c5720c…1869）、`selection-v2-20261201-version-proximity.json`（46,486 B，9acd0d93…9d52）。
+
+**限制**：KSC search 仍是词项检索；5 个选择漏与 18 个词项漏召回仍存在；59 个负例 0 误注入不等于真实任务无误注入；标签为 assistant_curated；不是 Task Success，生产 factApi/Active/Tier2 仍关闭。

@@ -104,20 +104,22 @@ test("KSC conditional and ineligible states are preserved for the validity gate"
   assert.equal(ineligible.riskOverlay.level, "block");
 });
 
-test("v2 search uses assertion route and current-status filter", async () => {
+test("v2 search does not hide unknown or conditional assertions at retrieval", async () => {
   let seen = null;
-  const c = client();
+  const c = client({ assertionPayload: { items: [assertion({ lifecycle_status: "unknown", eligibility: { status: "conditional" } })], total: 1 } });
   const original = c.request.bind(c);
   c.request = async (path, opts) => { seen = { path, query: opts?.query }; return original(path, opts); };
   const result = await c.searchFacts({ query: "vlm timeout", limit: 5 });
   assert.equal(result.facts.length, 1);
   assert.equal(seen.path, "/v2/assertions");
-  assert.equal(seen.query.status, "current");
+  assert.equal(seen.query.status, undefined);
   assert.equal(result.facts[0].apiGeneration, generation);
+  assert.equal(result.facts[0].lifecycleStatus, "unknown");
+  assert.equal(result.facts[0].eligibilityStatus, "conditional");
   assert.equal(result.apiVersion, FACT_API_V2_VERSION);
 });
 
-test("v2 historical search omits the current-status filter", async () => {
+test("v2 historical search uses the same unfiltered assertion route", async () => {
   let seen = null;
   const c = client();
   const original = c.request.bind(c);

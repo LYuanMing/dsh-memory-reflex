@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "ksc-search-recall-v1",
+  "limit": 64,
+  "factApi": {
+    "baseUrl": "http://127.0.0.1:1946",
+    "apiVersion": "v2",
+    "health": {
+      "apiVersion": "fact-api-v2",
+      "generation": "gen-d71ec77d894471682c7e4dbe",
+      "validated": true,
+      "readOnly": true,
+      "snapshotStatus": "current",
+      "relationRevision": 1,
+      "semanticCheckpoint": "9371af2cf8b19fffdc11ab9e0e1c4290d3c733170f40709991b4c9fbaf139334",
+      "corpusCompleteness": "partial",
+      "assertions": 11432,
+      "riskRevision": 0,
+      "capabilities": {
+        "assertionSearch": true,
+        "currentResolution": true,
+        "history": true,
+        "successor": true,
+        "eligibility": true,
+        "relations": true,
+        "risk": true,
+        "knowledgeValidity": true
+      },
+      "facts": 10429,
+      "topics": 381,
+      "checkedAt": "2026-12-01T09:19:19.384Z"
+    },
+    "statusFilter": "none"
+  },
+  "positives": 3,
+  "negatives": 0,
+  "expectedInCandidates": 3,
+  "expectedAllInCandidates": 3,
+  "correctInjection": 3,
+  "backendRetrievalMiss": 0,
+  "reflexSelectionMiss": 0,
+  "errors": 0,
+  "falseInjection": 0,
+  "rows": [
+    {
+      "id": "REV-005",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 56,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-5e12e3e45126f2f1da74"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P051",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 58,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-302ff33dba78be7636e6"
+      ],
+      "expectedHit": true
+    },
+    {
+      "id": "V2-P057",
+      "expectedDecision": "inject",
+      "expectedCount": 1,
+      "returned": 64,
+      "expectedInCandidates": 1,
+      "decision": "inject",
+      "selected": [
+        "asrt-5e12e3e45126f2f1da74"
+      ],
+      "expectedHit": true
+    }
+  ],
+  "generatedAt": "2026-12-01T09:19:42.188Z"
+}

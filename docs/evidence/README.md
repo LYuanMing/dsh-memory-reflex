@@ -1118,3 +1118,12 @@
 - 证据：`test/unit/fact-api-v2.test.mjs` 14/14；标准 488 / 470 pass + 18 skipped（`tests-full-20261201bz.txt`，36,569 B，SHA256 25534f6042b8cf233361fa37c2a50c5f3f0fb7df7b29675214878cb416d83f16），full live 488/488（`tests-full-20261201ca.txt`，36,501 B，SHA256 73c676ee3aced17b7ad89084b899d692841c2d4ee6b201a8eaab8c51fc5e1882）。
 - 进程级验证：`eval/verify-generation-cache.mjs` 在 1949 上以 ksc3（gen-027…，2 条历史事实）预热客户端，停服换 ksc2（gen-a310…）后同一客户端查询抛出 `fact_api_generation_changed`，未返回事实；证据 `GENERATION-CACHE-REAL-20261201.json`（778 B，SHA256 11804d84f9d3062daf68c693c6b0d69b150db0c625b5b72aaa184f9dacdb71c2）。
 - 限制：响应级守卫；未覆盖服务端不返回代际的旧形状和真实 DSH 会话内同一步切换。
+
+### 107. KSC v2 检索 lifecycle 预过滤与版本距离绑定（2026-12-01）
+
+- 真实 HTTP：`/v2/assertions?q=hi_dbg&topic_prefix=...` 不带 status 返回 5 条（首条 unknown），带 `status=current` 返回 0。旧客户端 v2 search 固定 `status=current`，unknown/conditional 断言在候选进入 Validity Gate 前被隐藏。
+- 修复 `core/retrieval/fact-api.mjs`：v2 search 只发 q/limit/topic_prefix，不按 lifecycle 过滤；Validity Gate 决定用途。真实 1946 同快照同 top64：期望事实进入候选 1/41→23/41，正确注入 18/41，选择漏 5，后端词项漏 18。
+- 修复 `core/select/grounding.mjs` 的 `versionSupport`：版本字面量须距离实体 ≤24 字符。移除过滤后暴露的 2 个误注入（REV-003、V2-N061）均来自长句内其它组件版本；修复后全 59 负例有候选且 0 误注入。
+- 回归：冻结 v2 oracle 1.00（`selection-v2-20261201-version-proximity.json`，46,486 B，SHA256 9acd0d9356f9b232cf7cb83466d83211e207ea99060ac50d21c53d11a7e59d52）；E3 78/78；grounding 38/38；fact-api-v2 14/14；标准 490 / 472 pass + 18 skipped（`tests-full-20261201cc.txt`，36,801 B，SHA256 889df49a3c4dccd970ca49ceb1ba44d5890f58efe39ad8a4126e0682a5c840a0）；full live 490/490（`tests-full-20261201cd.txt`，36,701 B，SHA256 c82bad0f6284d20b580ac76b4640dab332a4a6c9cde27f8746e8e8a5f5ea5a37）。
+- 结果：`ksc-search-nofilter-20261201.json`（11,836 B，1b603c43ff28bf9d33a3820ef714f235479808f2240586382a3460f14f15213d）、`ksc-search-nofilter-hits-20261201.json`（7,449 B，9eb9a32dcb26bbaaceb4722c100babcbb60ab83d53419468e5db4733abcdf4b7）、`ksc-search-nofilter-negatives-20261201.json`（14,999 B，c75bbe405c1190b631831675a367e2ec3d2e20784098f107d2fe1dbf3fa3a70f）、`ksc-search-nofilter-negatives-final-20261201.json`（14,915 B，0d4d112eaa28260fe61cbbe05a6ac37dcd77c798fa05fc95fe3789e842e36a1d）、`ksc-search-version-positives-fixed-20261201.json`（2,042 B，d3c5720cba4cb9719af18ad4a261ded565dd895a863a8c2f70e020363eba1869）；D-144；报告 `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md`。
+- 限制：词项检索仍漏 18/41；5 个选择漏；0/59 是隔离负例；不是 Task Success，生产 factApi 未切换。

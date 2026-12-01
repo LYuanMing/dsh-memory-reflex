@@ -261,3 +261,13 @@
 - 证据 `test/unit/fact-api-v2.test.mjs` 14/14；标准 488 / 470 pass + 18 skipped（`tests-full-20261201bz.txt`），full live 488/488（`tests-full-20261201ca.txt`）；D-143。
 - 进程级验证：`eval/verify-generation-cache.mjs` 在 1949 上以 ksc3（gen-0273581a…，2 条历史事实）预热客户端健康缓存，停服换 ksc2（gen-a310a5a4…）后同一客户端查询抛出 `fact_api_generation_changed`（expected gen-027…、actual gen-a310…），未返回事实；证据 `docs/evidence/GENERATION-CACHE-REAL-20261201.json`（778 B，SHA256 11804d84f9d3062daf68c693c6b0d69b150db0c625b5b72aaa184f9dacdb71c2）。
 - 限制：响应级守卫，不是服务端 CAS 或线性一致；未覆盖服务端不返回代际的旧形状与真实 DSH 会话内同一步切换。
+
+## KSC v2 检索 lifecycle 预过滤与版本距离绑定（2026-12-01）
+
+- 发现：真实 KSC v2 快照（gen-d71ec77d894471682c7e4dbe，11,432 assertions）中 unknown/conditional 占多数；客户端 `searchFacts` 对非历史查询固定发送 `status=current`，同一 HTTP 查询不带 status 返回 5 条（首条 unknown），带 status 返回 0。旧归因的 1/41 检索命中混合了客户端预过滤。
+- 修复 `core/retrieval/fact-api.mjs`：v2 search 只发 `q`/`limit`/`topic_prefix`；`includeHistorical` 不再改变 v2 路由（v1 保留 `status=current`）；lifecycle/eligibility 由 Knowledge Validity Gate 按任务用途判定。
+- 移除过滤后暴露版本绑定缺陷：59 个负例首轮 2 次误注入（REV-003、V2-N061），均选中含 `@openviking/dsh-memory-plugin 0.5.42、dshmarket 1.84.2 ... D:\DSHarness` 的长句断言 `asrt-83eee6994ebede76d9e9`（nativeId F060）。修复 `core/select/grounding.mjs` 的 `versionSupport`：版本字面量须距离实体起点或终点 ≤24 字符；新增长句其它组件版本拒绝、实体旁版本接受两条用例。
+- 真实隔离服务 1946（registry `_work/joint-registry-3` + KSC `_work/ksc-snapshot-1`；key 仅本地，测试后停止）：同一 generation/快照/top64/生产 select，期望事实进入候选 1/41→23/41，正确选中 18/41，选择漏 5（V2-P035/P036/P047/P056/P060），后端词项漏召回 18；负例 59 修复前 2/59 误注入、修复后 59/59 有候选且 0 误注入；版本正例 REV-005/V2-P051/V2-P057 3/3。
+- 回归：冻结 v2 oracle 1.00（`eval/results/selection-v2-20261201-version-proximity.json`，46,486 B，SHA256 `9acd0d93…9d52`）；E3 78/78；grounding 38/38；fact-api-v2 14/14。标准 490 / 472 pass + 18 skipped（`docs/evidence/tests-full-20261201cc.txt`，36,801 B，SHA256 `889df49a…40a0`），full live 490/490（`tests-full-20261201cd.txt`，36,701 B，`c82bad0f…5a37`）。
+- 证据：`eval/results/ksc-search-nofilter-20261201.json`（11,836 B，`1b603c43…213d`）、`ksc-search-nofilter-hits-20261201.json`（7,449 B，`9eb9a32d…f4b7`）、`ksc-search-nofilter-negatives-20261201.json`（14,999 B，`c75bbe40…a70f`）、`ksc-search-nofilter-negatives-final-20261201.json`（14,915 B，`0d4d112e…6a1d`）、`ksc-search-version-positives-fixed-20261201.json`（2,042 B，`d3c5720c…1869`）；D-144。
+- 限制：词项检索仍漏 18/41；5 个选择漏未解决；0/59 是隔离负例、assistant_curated，不是生产误注入率；不是 Task Success；生产 factApi/Active/Tier2 仍关闭，1946 测试后停止。

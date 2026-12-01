@@ -108,7 +108,8 @@ for (const [index, task] of tasks.entries()) {
     const expectedIn = expected.filter((f) => returned.some((g) => keyOf(g) === keyOf(f)));
     const selectedResult = returned.length ? runSelect(task, returned, "-search") : null;
     const selected = selectedResult?.selected ?? [];
-    const expectedHit = expected.length > 0 && expected.every((f) => selected.includes(f.id));
+    const selectedKeys = new Set(returned.filter((f) => selected.includes(f.id)).map(keyOf));
+    const expectedHit = expected.length > 0 && expected.every((f) => selectedKeys.has(keyOf(f)));
     const expectedKsc = returned.filter((f) => expected.some((e) => keyOf(e) === keyOf(f)));
     const expectedKscHit = expectedKsc.length > 0 && expectedKsc.every((f) => selected.includes(f.id));
     row.search = {

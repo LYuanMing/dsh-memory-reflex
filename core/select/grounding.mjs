@@ -147,7 +147,23 @@ export function attributeTokens(need) {
 function versionSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "version")) continue;
-    if (entityIn(c, entity) && VERSION.test(c)) return true;
+    if (!entityIn(c, entity)) continue;
+    // A long multi-topic clause can mention this entity in a path while the
+    // only version literal belongs to another component. Require the version
+    // literal to be near the entity instead of anywhere in the same clause.
+    const lower = c.toLowerCase();
+    const needle = String(entity ?? "").trim().toLowerCase();
+    const positions = [];
+    let from = 0;
+    while (needle) {
+      const at = lower.indexOf(needle, from);
+      if (at < 0) break;
+      positions.push(at);
+      from = at + needle.length;
+    }
+    for (const match of c.matchAll(new RegExp(VERSION.source, "gi"))) {
+      if (positions.some((at) => Math.min(Math.abs(match.index - at), Math.abs(match.index - (at + needle.length))) <= 24)) return true;
+    }
   }
   return false;
 }

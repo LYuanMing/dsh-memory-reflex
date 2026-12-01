@@ -404,11 +404,13 @@ export class FactApiClient {
     await this.ensureReady({ timeoutMs, signal });
     const generation = this.lastHealth?.generation ?? null;
     if (this.apiVersion === "v2") {
+      // Do not filter by lifecycle at retrieval time. KSC unknown/conditional
+      // assertions are legitimate candidates (and dominate real snapshots);
+      // the validity gate decides whether each one may be used for this task.
+      // Filtering to status=current here made unknown facts unreachable before
+      // the gate could see them.
       const payload = await this.request("/v2/assertions", {
-        query: {
-          q, limit, topic_prefix: scopeUri,
-          ...(includeHistorical ? {} : { status: "current" })
-        },
+        query: { q, limit, topic_prefix: scopeUri },
         timeoutMs, signal
       });
       return this.toFactsV2(payload, { scopeUri, generation });

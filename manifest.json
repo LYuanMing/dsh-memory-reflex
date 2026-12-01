@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "292c6ada698c2340c8430e7d10c906ebf41309b8254dabd9712eae33660ea016",
-      "bytes": 258603
+      "sha256": "b0703de8fabc2e2198151d141c333aaf84fd1b54dc1ab17eea4ef1f19e39a63b",
+      "bytes": 261732
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "9656e0a67e2459dc9aadb5eaba3127eee44e045e11a4a9a0f0b0497c8dbecfdb",
-      "bytes": 142320
+      "sha256": "729fc555ea8a1f8512fdc8b5eaf39aa74fc848353de33704bff7c8db1c434b44",
+      "bytes": 144948
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "efe3c9d6d1e115e614288da85118429aace4a63697df41ecb9658ed2ea909bb1",
-      "bytes": 40327
+      "sha256": "3291a303018120663bfa18e23123dde5ec5c4022750b3885ba8f70b4ee99419e",
+      "bytes": 42924
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "dad829cb2303b900218a412be233c458b29d0c640bc48fee8021adb2614895ec",
-      "bytes": 158585
+      "sha256": "6dafaa23c9d1c3886606645138e715e94be1a14f2f74d0118ac69686e33926d0",
+      "bytes": 160802
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -344,8 +344,8 @@
     },
     "kscV2ClientIntegration": {
       "path": "docs/KSC_V2_CLIENT_INTEGRATION_REPORT.md",
-      "sha256": "f6b816d52acd9a25838b728dfd3d5ae992829c6ab7eb44a762ec9e372f19a28c",
-      "bytes": 9848
+      "sha256": "488722b10495b2a9dc6df6de6065a543bda9a3bccc88944194f7dd3c4b73ce40",
+      "bytes": 10439
     },
     "preStepRevalidation": {
       "path": "docs/PRE_STEP_REVALIDATION_REPORT.md",
@@ -664,8 +664,8 @@
     },
     "kscIdealVsRealAttribution": {
       "path": "docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md",
-      "sha256": "b224415d1e05b774822f6c6ae19adc01a52943ad7297f637d65e00c35b781105",
-      "bytes": 5346
+      "sha256": "07770aa429168212b599331a8bee0af1500d5379d61e576a4f573ad9c6cf5dc9",
+      "bytes": 8753
     },
     "kscAttributionResult": {
       "path": "eval/results/ksc-attribution-20261201.json",
@@ -744,23 +744,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261201bz.txt",
-        "standardSha256": "25534f6042b8cf233361fa37c2a50c5f3f0fb7df7b29675214878cb416d83f16",
-        "standardBytes": 36569,
-        "full": "docs/evidence/tests-full-20261201ca.txt",
-        "fullSha256": "73c676ee3aced17b7ad89084b899d692841c2d4ee6b201a8eaab8c51fc5e1882",
-        "fullBytes": 36501,
+        "standard": "docs/evidence/tests-full-20261201cc.txt",
+        "standardSha256": "889df49a3c4dccd970ca49ceb1ba44d5890f58efe39ad8a4126e0682a5c840a0",
+        "standardBytes": 36801,
+        "full": "docs/evidence/tests-full-20261201cd.txt",
+        "fullSha256": "c82bad0f6284d20b580ac76b4640dab332a4a6c9cde27f8746e8e8a5f5ea5a37",
+        "fullBytes": 36701,
         "count": {
-          "tests": 488,
-          "pass": 488,
+          "tests": 490,
+          "pass": 490,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 488,
-          "livePass": 488,
+          "liveTests": 490,
+          "livePass": 490,
           "liveSkipped": 0,
           "standard": {
-            "tests": 488,
-            "pass": 470,
+            "tests": 490,
+            "pass": 472,
             "skipped": 18
           }
         }
@@ -5273,6 +5273,43 @@
           },
           "passed": true
         }
+      },
+      "kscSearchLifecycleFilter": {
+        "status": "isolated-validated",
+        "buildCommit": null,
+        "description": "KSC v2 search no longer filters lifecycle before the Knowledge Validity Gate; version literals must be within 24 chars of the entity.",
+        "observed": {
+          "beforeExpectedInCandidates": "1/41",
+          "afterExpectedInCandidates": "23/41",
+          "afterCorrectInjections": "18/41",
+          "selectionMisses": [
+            "V2-P035",
+            "V2-P036",
+            "V2-P047",
+            "V2-P056",
+            "V2-P060"
+          ],
+          "backendLexicalMisses": 18,
+          "negativesBeforeFix": "2/59 false injections",
+          "negativesAfterFix": "0/59 with 59/59 candidates",
+          "versionPositives": "3/3",
+          "v2Oracle": "1.00",
+          "e3Binding": "78/78"
+        },
+        "evidence": {
+          "nofilter": "eval/results/ksc-search-nofilter-20261201.json",
+          "hits": "eval/results/ksc-search-nofilter-hits-20261201.json",
+          "negativesBefore": "eval/results/ksc-search-nofilter-negatives-20261201.json",
+          "negativesAfter": "eval/results/ksc-search-nofilter-negatives-final-20261201.json",
+          "versionPositives": "eval/results/ksc-search-version-positives-fixed-20261201.json",
+          "v2Oracle": "eval/results/selection-v2-20261201-version-proximity.json"
+        },
+        "limitations": [
+          "assistant_curated negatives",
+          "isolated KSC snapshot, not production factApi",
+          "not Task Success",
+          "18/41 lexical misses and 5 selection misses remain"
+        ]
       }
     },
     "capabilities": [
@@ -5385,7 +5422,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-01T08:04:07.413Z"
+    "updatedAt": "2026-12-01T09:38:21.873Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -5417,6 +5454,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T08:04:07.413Z",
+  "updatedAt": "2026-12-01T09:38:21.873Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

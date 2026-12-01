@@ -150,6 +150,23 @@ test("grounding returns entity and attribute detail for audit", () => {
   assert.equal(r.entity, "DSHarness");
 });
 
+test("grounding rejects a version that belongs to another component in a long clause", () => {
+  const need = makeNeed({ question: "DSHarness 对应哪个版本？", entities: ["DSHarness"], gap: { type: "version", description: "version" } });
+  const fact = makeFact({
+    statement: "mnemon 插件残留核查结果干净：profiles/desktop/package.json 无 mnemon（现有 @openviking/dsh-memory-plugin 0.5.42、dshmarket 1.84.2 等）、pnpm-lock.yaml 出现 0 次、D:\\DSHarness 各 0 个 mnemon 包。",
+    answersGap: ["version"]
+  });
+  const r = assessGrounding({ need, fact });
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, "attribute_gap_mismatch");
+});
+
+test("grounding accepts a version literal next to the entity", () => {
+  const need = makeNeed({ question: "DSHarness 对应哪个版本？", entities: ["DSHarness"], gap: { type: "version", description: "version" } });
+  const fact = makeFact({ statement: "DSHarness 的版本是 0.2.2-rc.3。", answersGap: ["version"] });
+  assert.equal(assessGrounding({ need, fact }).ok, true);
+});
+
 
 test("premise correction does not turn an unrelated step question into coverage", () => {
   const r = gate({
