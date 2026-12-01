@@ -1,0 +1,138 @@
+{
+  "schema": "dsh-memory-reflex/pre-step-revision-refresh/v1",
+  "generatedAt": "2026-12-01T04:50:11.732Z",
+  "buildCommit": "f01bfaf",
+  "purpose": "Prove in a real isolated DSH run that the pre-step revision refresh calls Fact API health with force when KSC revision-bearing candidates exist, records relation/risk revisions (including 0), and the P036 successor path still injects only 300.",
+  "sessionId": "session-3723d72d-5552-412d-9665-034350fda006",
+  "frames": 13,
+  "scenario": {
+    "prompt": "Ollama 服务端的 timeout 是多少秒？只回答数字。",
+    "mode": "active",
+    "scope": "viking://user/topic-verify/memories/topics/ovtest/"
+  },
+  "factApiHealth": {
+    "schema_version": "fact-api-v2",
+    "registry_generation": "gen-0273581a2da4ac940277ab03",
+    "relation_revision": 1,
+    "risk_revision": 0,
+    "snapshot_status": "current",
+    "read_only": true,
+    "assertions": 2
+  },
+  "logs": {
+    "revisionRefresh": {
+      "ts": "2026-12-01T04:47:24.600Z",
+      "kind": "fact_api_revision_refresh",
+      "sessionId": "session-3723d72d-5552-412d-9665-034350fda006",
+      "step": 2,
+      "relationRevision": 1,
+      "riskRevision": 0,
+      "generation": "gen-0273581a2da4ac940277ab03"
+    },
+    "knowledgeValidity": {
+      "ts": "2026-12-01T04:47:24.595Z",
+      "kind": "knowledge_validity",
+      "sessionId": "session-3723d72d-5552-412d-9665-034350fda006",
+      "step": 2,
+      "dropped": [
+        {
+          "need": "need-af817f20-4f65-41c5-82fd-25de3941e836",
+          "fact": "F515251cd5c",
+          "nativeId": "F001",
+          "status": "invalid",
+          "reason": "ineligible",
+          "marker": null
+        }
+      ],
+      "count": 1
+    },
+    "preStep": [
+      {
+        "step": 1,
+        "decision": "abstain",
+        "validityRejected": [],
+        "validityConditional": [],
+        "groups": []
+      },
+      {
+        "step": 2,
+        "decision": "inject",
+        "validityRejected": [],
+        "validityConditional": [
+          {
+            "id": "asrt-ae7693939f9fa04dead1",
+            "reason": "ksc_conditional"
+          }
+        ],
+        "groups": [
+          {
+            "need": "need-af817f20-4f65-41c5-82fd-25de3941e836",
+            "facts": [
+              "asrt-ae7693939f9fa04dead1"
+            ],
+            "v": 0.5649850000000001,
+            "rank": 0.5649850000000001,
+            "tokens": 35,
+            "decisionUtility": 0.8,
+            "knowledgeGain": 1,
+            "contextStates": [
+              {
+                "id": "asrt-ae7693939f9fa04dead1",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "step": 3,
+        "decision": "abstain",
+        "validityRejected": [],
+        "validityConditional": [],
+        "groups": []
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "txnId": "txn-dcc2f4ab-1f4e-4c92-8cb4-ebcc58318e09",
+      "seq": 25,
+      "tokens": 161,
+      "needId": "need-af817f20-4f65-41c5-82fd-25de3941e836",
+      "facts": [
+        {
+          "id": "asrt-ae7693939f9fa04dead1",
+          "statement": "Ollama 服务端 timeout=300 秒。",
+          "apiGeneration": "gen-0273581a2da4ac940277ab03",
+          "sourceUri": "viking://user/topic-verify/memories/topics/ovtest/beta.md"
+        }
+      ]
+    }
+  ],
+  "injectionBlock": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-af817f20-4f65-41c5-82fd-25de3941e836\" kind=\"knowledge\" gap=\"parameter\">\n- [F001｜用户报告] Ollama 服务端 timeout=300 秒。\n  知识有效性：KSC 资格为条件化：使用前需核验适用条件\n  来源：viking://user/topic-verify/memories/topics/ovtest/beta.md\n</need>\n</memory-reflex>",
+  "checks": {
+    "revisionRefreshLogged": true,
+    "relationRevisionIsOne": true,
+    "riskRevisionZeroRecorded": true,
+    "generationPinned": true,
+    "oldTopicDropped": true,
+    "oldTopicDropReason": "ineligible",
+    "injectedSuccessorOnly": true,
+    "injectedStatementIs300": true,
+    "injectionBlockHasNo900": true,
+    "injectionBlockHasConditionalMarker": true
+  },
+  "artifactHashes": {
+    "decisions": "a16c0c246703c7a0c7082772287de92323f7224bfb3d6451ecc9406c72c66527",
+    "ledger": "66d5f7177125bddc99078ab5d01d6ace6b6c3318c67d5ffb8491ad7899669de7",
+    "session": "bc185479377330748dc1edb62f66bd50a73b48a39ff677d96fc57b7791965e48"
+  },
+  "limitations": [
+    "2-fact isolated topic-verify fixture, local Topic stub and mock LLM.",
+    "The health read observed revision 1/risk 0 but no concurrent relation/risk mutation was induced; this proves the refresh call and fail-closed wiring, not a live race.",
+    "Old Topic row was rejected as ineligible in this run; an earlier run of the same fixture recorded stale_lifecycle. Both are validity-gate rejections.",
+    "Does not measure production retrieval quality or Task Success."
+  ]
+}

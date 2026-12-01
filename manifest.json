@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "956f901d94739c22a71c1dfca7de654beedb7c85acb5bf1947cc50b46316ab48",
-      "bytes": 245347
+      "sha256": "427913d7067a0015d35a2055cee88d5e56bfc7a24bc7d5f887a157ec9b17f9c1",
+      "bytes": 245874
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "6bf68eda560584273b4de26019ad58826a63daf079f87df7dc39e639b2cc0297",
-      "bytes": 133068
+      "sha256": "7d896e66db10d166964a06a0beb8348ddb1190ffd314661bb210db87afb4ad02",
+      "bytes": 133510
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "50a4798c3aeb0bd51f69c14a04b58cfabf927526b5195f01ac6ee3a9f0fb8332",
-      "bytes": 30112
+      "sha256": "ca6d9d4b6798429bd37a3d9baca8329c8714311e37fa9151ea30376ceb5643f2",
+      "bytes": 30511
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "76a42fc162bcb07e56265100df3e44195164c4bce0120ab2cb9afbf6e294e88d",
-      "bytes": 149529
+      "sha256": "bd3bc7954a3e39aad92bfb9c3c715fd0137301ff088fbdf3d2736d9c3df06b36",
+      "bytes": 150100
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -349,8 +349,8 @@
     },
     "preStepRevalidation": {
       "path": "docs/PRE_STEP_REVALIDATION_REPORT.md",
-      "sha256": "4a7175b6593df8be57c6c87de9eef5379fa0d51409de133d1696edcb1d5c962e",
-      "bytes": 6893
+      "sha256": "eb9b6b46c90052d6f564fab9395577ad5240d2be94ecf283b92164d694d01063",
+      "bytes": 7674
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
@@ -616,6 +616,11 @@
       "path": "docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json",
       "sha256": "cfa56e5b2d86a20496299e2b7412e641129231764d6b16a9e1c2a3db6a018088",
       "bytes": 36838
+    },
+    "preStepRevisionRefreshEvidence": {
+      "path": "docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json",
+      "sha256": "32120fddd41b3aa018c1d9b1aa2573cd8f1acac57120a165541b8299d348486a",
+      "bytes": 5096
     }
   },
   "acceptance": {
@@ -4905,11 +4910,37 @@
           }
         },
         "limitations": [
-          "No concurrent relation/risk mutation was induced during a real DSH step.",
+          "A real DSH run proves the forced health call, revision 0 handling, the P036 drop and the conditional injection; it did not induce a concurrent relation/risk mutation.",
           "The window between the health read and the persisted injection remains; this is not linearizable injection.",
           "When a v2 server omits risk_revision, the risk dimension cannot be checked; this gap is reported, not treated as no risk."
         ],
-        "buildCommit": "f01bfaf"
+        "buildCommit": "f01bfaf",
+        "realDsh": {
+          "sessionId": "session-3723d72d-5552-412d-9665-034350fda006",
+          "timestamp": "2026-12-01T04:47:24.600Z",
+          "revisionRefresh": {
+            "relationRevision": 1,
+            "riskRevision": 0,
+            "generation": "gen-0273581a2da4ac940277ab03"
+          },
+          "oldTopicDropped": {
+            "fact": "F515251cd5c",
+            "reason": "ineligible"
+          },
+          "injection": {
+            "fact": "asrt-ae7693939f9fa04dead1",
+            "statement": "Ollama 服务端 timeout=300 秒。",
+            "tokens": 161,
+            "seq": 25,
+            "blockContainsOldValue": false,
+            "conditionalMarker": true
+          },
+          "evidence": {
+            "path": "docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json",
+            "sha256": "32120fddd41b3aa018c1d9b1aa2573cd8f1acac57120a165541b8299d348486a",
+            "bytes": 5096
+          }
+        }
       }
     },
     "capabilities": [
@@ -5054,6 +5085,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T04:45:43.287Z",
+  "updatedAt": "2026-12-01T04:52:34.751Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

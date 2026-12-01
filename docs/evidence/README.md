@@ -1065,4 +1065,5 @@
 - `core/select/validity.mjs`：relation/risk revision 用 `!== null` 比较（修复 `riskRevision=0` 被跳过）；刷新失败时 revision-bearing KSC 事实被 `revision_unverified` 拒绝，无 KSC revision 的 Topic 事实不受影响。
 - 测试：`test/unit/validity.test.mjs` 20/20（含 risk 0、revision_unverified）；`test/integration/app.test.mjs` 45/45（强制刷新 revision 1→2 / risk 0→3；失败后 fail-closed）。
 - 证据：`docs/evidence/tests-full-20261201bl.txt`（标准 477 / 459 pass + 18 skipped，SHA256 02441203…a091）、`docs/evidence/tests-full-20261201bm.txt`（full live 477/477，SHA256 93745ca5…dc）。
-- 限制：没有真实并发变化；读取后到落盘前的窗口仍存在；v2 服务不暴露 `risk_revision` 时该维度无法校验。D-136；`docs/PRE_STEP_REVALIDATION_REPORT.md` §3–§5。
+- 真实 DSH（2026-12-01 04:47Z）`session-3723d72d-5552-412d-9665-034350fda006`：step 2 `fact_api_revision_refresh {relationRevision:1, riskRevision:0, generation:"gen-0273581a2da4ac940277ab03"}`；旧 Topic 900 被 `knowledge_validity` 以 `ineligible` 丢弃；ledger 只注入 `asrt-ae7693939f9fa04dead1`（300 秒，161 tokens）；surface 块含条件化 marker、不含 900。证据 `docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json`（5,096 B，SHA256 32120FDD…486A）。
+- 限制：没有真实并发变化（本次只证明重查发生、revision 0 被记录、fail-closed 接线）；读取后到落盘前的窗口仍存在；v2 服务不暴露 `risk_revision` 时该维度无法校验。D-136；`docs/PRE_STEP_REVALIDATION_REPORT.md` §3–§5。
