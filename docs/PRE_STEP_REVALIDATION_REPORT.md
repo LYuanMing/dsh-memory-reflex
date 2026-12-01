@@ -104,3 +104,4 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 - 现在 `toFactsV2` 绑定响应代际：缓存代际 ≠ 响应代际 → `fact_api_generation_changed`；pinned 代际 ≠ 响应代际 → `fact_api_generation_mismatch`；响应 snapshot 非 current → `fact_api_not_ready`。转换使用响应代际。
 - 失败由 candidate 路径捕获并降级 Topic；pre-step 的强制 health 继续负责清旧候选和更新 `state.factApiGeneration`。这是响应级校验，不是服务端线性一致保证。
 - 验证：`test/unit/fact-api-v2.test.mjs` 14/14；标准 488 / 470 pass + 18 skipped；full live 488/488。
+- 进程级验证：`eval/verify-generation-cache.mjs` 在 1949 上以 ksc3 预热客户端健康缓存，停服换 ksc2 后同一客户端查询抛出 `fact_api_generation_changed`（expected gen-027…、actual gen-a310…），未返回事实。证据 `docs/evidence/GENERATION-CACHE-REAL-20261201.json`。

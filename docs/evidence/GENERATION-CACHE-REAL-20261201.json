@@ -1,0 +1,26 @@
+{
+  "schema": "generation-cache-real-v1",
+  "generatedAt": "2026-12-01T08:02:38.466Z",
+  "port": 1949,
+  "scope": "viking://user/topic-verify/memories/topics/ovtest/",
+  "run": {
+    "generationA": {
+      "health": "gen-0273581a2da4ac940277ab03",
+      "ready": "gen-0273581a2da4ac940277ab03",
+      "facts": 2
+    },
+    "generationB": {
+      "health": "gen-a310a5a4ec66917ef096dbcc",
+      "relationRevision": 1
+    },
+    "cachedHealthGeneration": "gen-0273581a2da4ac940277ab03",
+    "secondSearch": {
+      "threw": true,
+      "code": "fact_api_generation_changed",
+      "expected": "gen-0273581a2da4ac940277ab03",
+      "actual": "gen-a310a5a4ec66917ef096dbcc",
+      "message": "fact api response generation changed after health check"
+    },
+    "passed": true
+  }
+}

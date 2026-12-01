@@ -1134,4 +1134,5 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 发现版本缓存缺陷：健康结果 TTL 缓存期间服务端换代，响应事实会沿用旧 `generation` 标签；pinned `expectedGeneration` 也可能被缓存健康绕过。
 - 修复：`toFactsV2` 校验响应自带的 `registry_generation`/`snapshot_status`，跨代际或非 current 抛出并降级 Topic；转换改用响应代际。
 - 测试 `test/unit/fact-api-v2.test.mjs` 14/14（新增 3 例）；标准 488 tests / 470 pass + 18 skipped，full live 488/488。证据 `docs/evidence/tests-full-20261201bz.txt`、`tests-full-20261201ca.txt`。
-- 限制：响应级守卫，不是服务端 CAS/线性一致；未做进程级“健康缓存旧、响应新”实验；真实 generation 切换仍以 D-138/D-139 为准。
+- 进程级验证：`eval/verify-generation-cache.mjs` 在 1949 上以 ksc3 预热客户端，停服换 ksc2 后同一客户端查询抛出 `fact_api_generation_changed`（expected gen-027…、actual gen-a310…），未返回事实；证据 `docs/evidence/GENERATION-CACHE-REAL-20261201.json`。
+- 限制：响应级守卫，不是服务端 CAS/线性一致；未覆盖服务端不返回代际的旧形状和真实 DSH 会话内同一步切换。

@@ -259,4 +259,5 @@
 - 修复 `core/retrieval/fact-api.mjs`：`toFactsV2` 读取每个 KSC v2 响应的 `registry_generation` 与 `snapshot_status`；缓存代际 ≠ 响应代际抛 `fact_api_generation_changed`，pinned 代际 ≠ 响应代际抛 `fact_api_generation_mismatch`，响应 snapshot 非 current 抛 `fact_api_not_ready`；转换使用响应代际。
 - 失败由候选/resolve 路径捕获并降级 Topic；pre-step 强制 health 继续负责更新 `state.factApiGeneration` 与清旧候选。
 - 证据 `test/unit/fact-api-v2.test.mjs` 14/14；标准 488 / 470 pass + 18 skipped（`tests-full-20261201bz.txt`），full live 488/488（`tests-full-20261201ca.txt`）；D-143。
-- 限制：响应级守卫，不是服务端 CAS 或线性一致；未做进程级“健康缓存旧、响应新”实验。
+- 进程级验证：`eval/verify-generation-cache.mjs` 在 1949 上以 ksc3（gen-0273581a…，2 条历史事实）预热客户端健康缓存，停服换 ksc2（gen-a310a5a4…）后同一客户端查询抛出 `fact_api_generation_changed`（expected gen-027…、actual gen-a310…），未返回事实；证据 `docs/evidence/GENERATION-CACHE-REAL-20261201.json`（778 B，SHA256 11804d84f9d3062daf68c693c6b0d69b150db0c625b5b72aaa184f9dacdb71c2）。
+- 限制：响应级守卫，不是服务端 CAS 或线性一致；未覆盖服务端不返回代际的旧形状与真实 DSH 会话内同一步切换。

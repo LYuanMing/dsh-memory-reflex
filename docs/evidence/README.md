@@ -1116,4 +1116,5 @@
 - 健康检查 TTL 缓存可能落后于服务端 generation；旧实现用缓存代际给响应事实贴标签，pinned generation 也可能误过。
 - 修复 `core/retrieval/fact-api.mjs`：`toFactsV2` 校验响应 `registry_generation`/`snapshot_status`，跨代际抛 `fact_api_generation_changed`，pinned 不符抛 `fact_api_generation_mismatch`，非 current 抛 `fact_api_not_ready`；事实使用响应代际。
 - 证据：`test/unit/fact-api-v2.test.mjs` 14/14；标准 488 / 470 pass + 18 skipped（`tests-full-20261201bz.txt`，36,569 B，SHA256 25534f6042b8cf233361fa37c2a50c5f3f0fb7df7b29675214878cb416d83f16），full live 488/488（`tests-full-20261201ca.txt`，36,501 B，SHA256 73c676ee3aced17b7ad89084b899d692841c2d4ee6b201a8eaab8c51fc5e1882）。
-- 限制：响应级守卫；未做进程级缓存陈旧实验。
+- 进程级验证：`eval/verify-generation-cache.mjs` 在 1949 上以 ksc3（gen-027…，2 条历史事实）预热客户端，停服换 ksc2（gen-a310…）后同一客户端查询抛出 `fact_api_generation_changed`，未返回事实；证据 `GENERATION-CACHE-REAL-20261201.json`（778 B，SHA256 11804d84f9d3062daf68c693c6b0d69b150db0c625b5b72aaa184f9dacdb71c2）。
+- 限制：响应级守卫；未覆盖服务端不返回代际的旧形状和真实 DSH 会话内同一步切换。

@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "6ddcddbb25e018d821ca884dcfa4973806dc6867a6d3fd8109bc599ce842dd01",
-      "bytes": 258163
+      "sha256": "292c6ada698c2340c8430e7d10c906ebf41309b8254dabd9712eae33660ea016",
+      "bytes": 258603
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "97645e8f9531dea0f79cb26bacfb585c7144687e0f3217f00d1d1e3dfbed952a",
-      "bytes": 142045
+      "sha256": "9656e0a67e2459dc9aadb5eaba3127eee44e045e11a4a9a0f0b0497c8dbecfdb",
+      "bytes": 142320
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "b7d37151a160cf9c5a5ad9c9b97a94cd1aa7e800b55d4b28088fde151ec1f786",
-      "bytes": 39843
+      "sha256": "efe3c9d6d1e115e614288da85118429aace4a63697df41ecb9658ed2ea909bb1",
+      "bytes": 40327
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "dfacf081eecbded913d7980a5f9b80e05ec4c30d93b70addf29e78ca363a30ff",
-      "bytes": 158161
+      "sha256": "dad829cb2303b900218a412be233c458b29d0c640bc48fee8021adb2614895ec",
+      "bytes": 158585
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -349,8 +349,8 @@
     },
     "preStepRevalidation": {
       "path": "docs/PRE_STEP_REVALIDATION_REPORT.md",
-      "sha256": "cfe305ed828c657cbc22f9c3ff7307c60c9de5864203e3750dd7842ef42811a9",
-      "bytes": 14141
+      "sha256": "a79499cf23c87632475d447455e861924380137e5fba2a9296093c0d5b3ceb11",
+      "bytes": 14451
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
@@ -686,6 +686,16 @@
       "path": "eval/results/purpose-eligibility-20261201.md",
       "sha256": "e46c23aaaf042a7bef1e0b9706337efbaa875180158625aaa25772c0b4940afe",
       "bytes": 825
+    },
+    "generationCacheEvidence": {
+      "path": "docs/evidence/GENERATION-CACHE-REAL-20261201.json",
+      "sha256": "11804d84f9d3062daf68c693c6b0d69b150db0c625b5b72aaa184f9dacdb71c2",
+      "bytes": 778
+    },
+    "generationCacheProbe": {
+      "path": "eval/verify-generation-cache.mjs",
+      "sha256": "47dafc4dadad4e3098ebc80dbf50291512cbcf31df5da04eccd6b8c89e5d47a4",
+      "bytes": 4112
     }
   },
   "acceptance": {
@@ -5245,9 +5255,24 @@
         },
         "limitations": [
           "response-level guard, not server CAS or linearizability",
-          "no process-level experiment with a warm stale health cache",
-          "real generation switching remains D-138/D-139 evidence"
-        ]
+          "does not cover a server that omits registry_generation",
+          "not tested for a switch inside one real DSH step"
+        ],
+        "realProbe": {
+          "script": "eval/verify-generation-cache.mjs",
+          "port": 1949,
+          "generationA": "gen-0273581a2da4ac940277ab03",
+          "generationB": "gen-a310a5a4ec66917ef096dbcc",
+          "firstSearchFacts": 2,
+          "secondSearchError": "fact_api_generation_changed",
+          "secondSearchReturnedFacts": false,
+          "evidence": {
+            "path": "docs/evidence/GENERATION-CACHE-REAL-20261201.json",
+            "sha256": "11804d84f9d3062daf68c693c6b0d69b150db0c625b5b72aaa184f9dacdb71c2",
+            "bytes": 778
+          },
+          "passed": true
+        }
       }
     },
     "capabilities": [
@@ -5360,7 +5385,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-01T07:58:21.645Z"
+    "updatedAt": "2026-12-01T08:04:07.413Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -5392,6 +5417,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T07:58:21.645Z",
+  "updatedAt": "2026-12-01T08:04:07.413Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

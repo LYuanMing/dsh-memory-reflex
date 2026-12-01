@@ -2180,4 +2180,6 @@
 - **修复**：`toFactsV2` 读取每个 KSC v2 响应自带的 `registry_generation` 与 `snapshot_status`：响应代际与健康缓存不同抛 `fact_api_generation_changed`；与 pinned `expectedGeneration` 不同抛 `fact_api_generation_mismatch`；响应 `snapshot_status` 非 `current` 抛 `fact_api_not_ready`。转换时使用响应代际，不再使用缓存代际。
 - **行为**：异常由 `fetchFactApiCandidates`/resolve 路径捕获，Fact API 降级到 Topic；不把跨代际事实当候选。pre-step 下一次强制 health 会更新 `state.factApiGeneration` 并清旧候选。
 - **测试**：`test/unit/fact-api-v2.test.mjs` 14/14（新增响应代际变化、响应 snapshot 非 current、响应代际与 pinned 不同 3 例）；标准 488 tests / 470 pass + 18 skipped，full live 488/488。
-- **边界**：这是响应级守卫，不是服务端 CAS 或线性一致保证；服务端未返回 `registry_generation` 的旧形状仍回退健康缓存。未在真实 1946 上制造“健康缓存旧、响应新”的进程级实验，顺序由单元测试构造；真实 generation 切换已有 D-138/D-139 证据。
+- **边界**：这是响应级守卫，不是服务端 CAS 或线性一致保证；服务端未返回 `registry_generation` 的旧形状仍回退健康缓存。
+- **进程级验证**：`eval/verify-generation-cache.mjs` 在 1949 上先以 ksc3（gen-0273581a…，2 条历史事实）预热客户端健康缓存，停服换 ksc2（gen-a310a5a4…）后同一客户端再查询；响应代际与缓存不一致，抛出 `fact_api_generation_changed`（expected gen-027…、actual gen-a310…），未返回事实。证据 `docs/evidence/GENERATION-CACHE-REAL-20261201.json`（778 B，SHA256 11804d84f9d3062daf68c693c6b0d69b150db0c625b5b72aaa184f9dacdb71c2）。
+- **仍未覆盖**：服务端未返回代际的旧形状；真实 DSH 会话内的同一步切换。
