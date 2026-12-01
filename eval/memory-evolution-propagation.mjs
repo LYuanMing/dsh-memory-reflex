@@ -25,9 +25,9 @@ if (probe.status !== 0) {
 }
 const report = JSON.parse(probe.stdout.split(/\r?\n/).filter(Boolean).at(-1));
 
-const sync = run(["-m", "memory_ops.registry_sync", "--source", resolve(base, "memories"), "--index", resolve(base, "index"), "--root", resolve(base, "pub"), "--json"]);
+const sync = run(["-m", "memory_ops.registry_sync", "--source", resolve(base, "memories"), "--index", resolve(base, "index"), "--root", resolve(base, "pub"), "--user-space", "topic-verify", "--json"]);
 if (sync.status !== 0) throw new Error("registry_sync failed: " + (sync.stderr || sync.stdout));
-const ksc = run(["-m", "memory_ops.ksc.pipeline", "--registry", resolve(base, "index"), "--topics-dir", resolve(base, "memories"), "--output", resolve(base, "ksc")]);
+const ksc = run(["-m", "memory_ops.ksc.pipeline", "--registry", resolve(base, "index"), "--topics-dir", resolve(base, "memories"), "--output", resolve(base, "ksc"), "--user-space", "topic-verify"]);
 if (ksc.status !== 0) throw new Error("ksc pipeline failed: " + (ksc.stderr || ksc.stdout));
 const assertions = JSON.parse(readFileSync(resolve(base, "ksc/assertions.json"), "utf8"));
 const manifest = JSON.parse(readFileSync(resolve(base, "ksc/manifest.json"), "utf8"));

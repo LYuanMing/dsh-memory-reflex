@@ -1034,10 +1034,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 限制：仅 10 个正例、2 个 tool 错误；本机开发负载；离线重放；不测检索/注入/OTR/Task Success；标签非人审。
 - 报告 `docs/E1_REAL_WORKLOAD_BENCHMARK.md`；D-131；结果 `eval/results/need-real-benchmark-20261201.json`（SHA256 ad807938…3872）。
 
-## 2.46 E8 演进传播：Executor → Registry → KSC（2026-12-01）
+## 2.46 E8 演进传播：Executor → Registry → KSC → Fact API（2026-12-01）
 
 - 隔离 2-topic / 5-fact fixture，三次 Executor 操作（同 topic dedup、跨 topic dedup、同 subject supersede）后重建 Registry + KSC；不连 OpenViking、不调 LLM、不写生产。
-- 5/8 检查通过：操作 completed、不删除事实、三种标记写入、陈旧提案返回 `idempotent_existing`、KSC 识别 `已取代` → `superseded`。
-- 3 个缺口：跨 topic supersede 的 `superseded_by=[]`；`已合并` 断言仍 `current`；无 DUPLICATE 关系。Fact API v2 仍会把重复事实当 current 返回，Reflex 无法跟随跨 topic successor。
-- 限制：5-fact 合成 fixture、手工提案、不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；不是生产语料统计。
-- 报告 `docs/E8_EVOLUTION_PROPAGATION.md`；D-132；结果 `eval/results/memory-evolution-propagation-20261201.json`（SHA256 1f921c82…abc8）。
+- **8/8 检查通过**：操作 completed、不删除事实、三种标记写入、陈旧提案返回 `idempotent_existing`、KSC 识别 `已取代` → `superseded`、建立 successor 链接、`已合并` 断言投影为 `superseded`、建立 SUPERSEDE 关系（3 条）。
+- 修复（D-133）：新增 `memory_ops/ksc/markers.py` 把标记解析成显式 relation hint；`relations.py` 允许 `explicit_marker` 满足 SUPERSEDE 的 `effective_time` guard；pipeline 在 revision 分配前投影；并修 user-space 不一致（`registry_sync`/`ksc.pipeline`/`project_registry` 支持 `--user-space`，此前 `admin` 默认会把隔离 URI 改写）。
+- 隔离 Fact API v2 同一快照：4 条 assertion 中仅 1 条 `current`（canonical beta F002，200 ms），3 条 `superseded`；`status=current` 只返回 canonical，`superseded_by` 可跟随。消费端证据 `docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json`（SHA256 112200cf…6a49）。
+- 限制：5-fact 合成 fixture、手工提案、不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`已合并`→SUPERSEDE 是消费端语义选择，不等于 Consolidator 质量已验证；不是生产语料统计。
+- 报告 `docs/E8_EVOLUTION_PROPAGATION.md`；D-132（缺口）与 D-133（修复）；结果 `eval/results/memory-evolution-propagation-20261201.json`。

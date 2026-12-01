@@ -259,8 +259,9 @@
 - 过程中修正过宽标签（成功读取≠need）并修复 2 个 R13 状态 JSON FP（`{"recorded":true}`）；修复在观察之后，不是盲测。
 - 限制：10 个正例、2 个 tool 错误、本机开发负载、离线重放、非人审。报告 `docs/E1_REAL_WORKLOAD_BENCHMARK.md`；D-131。
 
-### 7.16 E8 演进传播：Executor → Registry → KSC（2026-12-01）
+### 7.16 E8 演进传播：Executor → Registry → KSC → Fact API（2026-12-01）
 
-- 隔离 5-fact fixture，Executor 执行同 topic dedup、跨 topic dedup、同 subject supersede；重建 Registry + KSC 后 5/8 不变量通过。
-- 缺口：跨 topic supersede 无 successor（`superseded_by=[]`）；`已合并` 断言仍 current；无 DUPLICATE 关系。消费端因此无法按关系跟随取代，且会把重复事实当 current。
-- 限制：合成 fixture、手工提案、不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复。报告 `docs/E8_EVOLUTION_PROPAGATION.md`；D-132。
+- 隔离 5-fact fixture，Executor 执行同 topic dedup、跨 topic dedup、同 subject supersede；重建 Registry + KSC 后 **8/8** 不变量通过。
+- 修复（D-133）：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE hint，被标记断言投影为 `superseded`，canonical 目标保持 current；修 user-space 不一致（`--user-space` 贯穿 registry_sync/ksc.pipeline/project_registry）。
+- 消费端：隔离 Fact API v2 同一快照 4 条 assertion 中仅 1 条 current，3 条 superseded，`status=current` 只返回 canonical，`superseded_by` 可跟随；证据 `docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json`。
+- 限制：合成 fixture、手工提案、不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`已合并`→SUPERSEDE 是消费端语义选择，不等于 Consolidator 质量已验证。报告 `docs/E8_EVOLUTION_PROPAGATION.md`；D-132/D-133。

@@ -1,0 +1,898 @@
+{
+  "schemaVersion": 1,
+  "kind": "e8-ksc-markers-factapi",
+  "generatedAt": "2026-12-01T01:57:51.813Z",
+  "labelSource": "deterministic-isolated-probe",
+  "base": "D:/OpenVikingData/dsh-memory-reflex/_work/e8-evolution-propagation",
+  "commands": {
+    "factApi": "python -m memory_ops.fact_api --registry _work/e8-evolution-propagation/index --memories-root _work/e8-evolution-propagation/memories --ksc-registry _work/e8-evolution-propagation/ksc --api-key-file _work/e8-factapi-keys.json --allowed-topic-prefix viking://user/topic-verify/memories/topics/ --port 1948"
+  },
+  "queries": {
+    "current": {
+      "path": "/v2/assertions?q=%E6%8E%A7%E5%88%B6%E5%91%A8%E6%9C%9F&status=current&limit=10",
+      "status": 200,
+      "body": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-83f7ed5818be932b43d4d24f",
+        "relation_revision": 1,
+        "semantic_checkpoint": "19cc634f50c738c28a4ea6a0657501f90284cf8568374327000bd7acf0a0197f",
+        "corpus_completeness": "complete",
+        "generated_at": "2026-12-01T01:55:12.373490+00:00",
+        "evaluated_at": "2026-12-01T01:58:08.382311Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "e8-isolated",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/topic-verify/memories/topics/"
+          ]
+        },
+        "query": {
+          "q": "控制周期",
+          "topic_prefix": null,
+          "knowledge_key": null,
+          "status": [
+            "current"
+          ],
+          "limit": 10,
+          "cursor": null
+        },
+        "items": [
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-492818c058a8ceec8355",
+            "assertion_revision": 1,
+            "atomic_fact_revision": 1,
+            "source_revision": {
+              "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+              "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+              "version": "1"
+            },
+            "source_revisions": [
+              {
+                "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                "version": "1"
+              }
+            ],
+            "knowledge_key": "kk:v1:observation:_unknown:_unknown",
+            "identity_status": "provisional",
+            "assertion_type": "observation",
+            "claim": {
+              "owner": null,
+              "predicate": null,
+              "value": null,
+              "unit": null,
+              "value_kind": "unknown",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "控制周期为 200 ms。"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-deb089bc9dd9245ffe84",
+                "line_end": 10,
+                "line_start": 10,
+                "local_fact_id": "F002",
+                "offset_end": 227,
+                "offset_start": 214,
+                "original_text": "- F002 [观察；用户报告，未独立核验] 控制周期为 200 ms。",
+                "project": "ovtest",
+                "quote": "控制周期为 200 ms。",
+                "quote_sha256": "d0844eb3d863ee2a9885baff7087907caea274a078de00fbf607e451954df4ac",
+                "registry_fact_uid": "fact-deb089bc9dd9245ffe84",
+                "source_revision": {
+                  "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                  "version": "1"
+                },
+                "span_status": "exact",
+                "topic_title": "Beta",
+                "topic_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-f82c6241f6b0ed4fa6ab",
+                "fact_uid": "fact-deb089bc9dd9245ffe84",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/topic-verify/memories/topics/ovtest/beta.md#F002",
+                "parent_evidence_ids": [],
+                "quote": "控制周期为 200 ms。",
+                "quote_sha256": "d0844eb3d863ee2a9885baff7087907caea274a078de00fbf607e451954df4ac",
+                "relation_hint": null,
+                "root_origin_id": "origin-458f07addfe62f449c5c",
+                "source_revision": {
+                  "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                  "version": "1"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "current",
+            "lifecycle_basis": "derived_supported",
+            "evidence_status": "user_reported",
+            "evidence_availability": "available",
+            "conflict_status": "none",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [
+              "asrt-ba98ee52c88b9ed337a2"
+            ],
+            "superseded_by": [],
+            "successor": null,
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "eligible",
+              "use": "current_value",
+              "as_of": null,
+              "conditions_checked": {
+                "shared": {
+                  "label": "shared",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                },
+                "local": {
+                  "label": "local",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                }
+              },
+              "reasons": []
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          }
+        ],
+        "count": 1,
+        "total": null,
+        "offset": 0,
+        "limit": 10,
+        "truncated": false,
+        "next_cursor": null
+      }
+    },
+    "all": {
+      "path": "/v2/assertions?q=%E6%8E%A7%E5%88%B6%E5%91%A8%E6%9C%9F&limit=10",
+      "status": 200,
+      "body": {
+        "schema_version": "fact-api-v2",
+        "registry_generation": "gen-83f7ed5818be932b43d4d24f",
+        "relation_revision": 1,
+        "semantic_checkpoint": "19cc634f50c738c28a4ea6a0657501f90284cf8568374327000bd7acf0a0197f",
+        "corpus_completeness": "complete",
+        "generated_at": "2026-12-01T01:55:12.373490+00:00",
+        "evaluated_at": "2026-12-01T01:58:08.388937Z",
+        "read_only": true,
+        "snapshot_status": "current",
+        "auth": {
+          "name": "e8-isolated",
+          "allow_all": false,
+          "allowed_topic_prefixes": [
+            "viking://user/topic-verify/memories/topics/"
+          ]
+        },
+        "query": {
+          "q": "控制周期",
+          "topic_prefix": null,
+          "knowledge_key": null,
+          "status": null,
+          "limit": 10,
+          "cursor": null
+        },
+        "items": [
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-492818c058a8ceec8355",
+            "assertion_revision": 1,
+            "atomic_fact_revision": 1,
+            "source_revision": {
+              "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+              "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+              "version": "1"
+            },
+            "source_revisions": [
+              {
+                "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                "version": "1"
+              }
+            ],
+            "knowledge_key": "kk:v1:observation:_unknown:_unknown",
+            "identity_status": "provisional",
+            "assertion_type": "observation",
+            "claim": {
+              "owner": null,
+              "predicate": null,
+              "value": null,
+              "unit": null,
+              "value_kind": "unknown",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "控制周期为 200 ms。"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-deb089bc9dd9245ffe84",
+                "line_end": 10,
+                "line_start": 10,
+                "local_fact_id": "F002",
+                "offset_end": 227,
+                "offset_start": 214,
+                "original_text": "- F002 [观察；用户报告，未独立核验] 控制周期为 200 ms。",
+                "project": "ovtest",
+                "quote": "控制周期为 200 ms。",
+                "quote_sha256": "d0844eb3d863ee2a9885baff7087907caea274a078de00fbf607e451954df4ac",
+                "registry_fact_uid": "fact-deb089bc9dd9245ffe84",
+                "source_revision": {
+                  "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                  "version": "1"
+                },
+                "span_status": "exact",
+                "topic_title": "Beta",
+                "topic_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-f82c6241f6b0ed4fa6ab",
+                "fact_uid": "fact-deb089bc9dd9245ffe84",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/topic-verify/memories/topics/ovtest/beta.md#F002",
+                "parent_evidence_ids": [],
+                "quote": "控制周期为 200 ms。",
+                "quote_sha256": "d0844eb3d863ee2a9885baff7087907caea274a078de00fbf607e451954df4ac",
+                "relation_hint": null,
+                "root_origin_id": "origin-458f07addfe62f449c5c",
+                "source_revision": {
+                  "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                  "version": "1"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "current",
+            "lifecycle_basis": "derived_supported",
+            "evidence_status": "user_reported",
+            "evidence_availability": "available",
+            "conflict_status": "none",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [
+              "asrt-ba98ee52c88b9ed337a2"
+            ],
+            "superseded_by": [],
+            "successor": null,
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "eligible",
+              "use": "current_value",
+              "as_of": null,
+              "conditions_checked": {
+                "shared": {
+                  "label": "shared",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                },
+                "local": {
+                  "label": "local",
+                  "expected": [],
+                  "matched": [],
+                  "unknown": [],
+                  "mismatched": []
+                }
+              },
+              "reasons": []
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          },
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-4afb98ac12259d2bd6d4",
+            "assertion_revision": 1,
+            "atomic_fact_revision": 1,
+            "source_revision": {
+              "sha256": "a616ac9ad20bbcf8577019901f8e740742fa2fb9c26fae333a8d3518582c7b36",
+              "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+              "version": "1"
+            },
+            "source_revisions": [
+              {
+                "sha256": "a616ac9ad20bbcf8577019901f8e740742fa2fb9c26fae333a8d3518582c7b36",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                "version": "1"
+              }
+            ],
+            "knowledge_key": "kk:v1:observation:_unknown:_unknown",
+            "identity_status": "provisional",
+            "assertion_type": "observation",
+            "claim": {
+              "owner": null,
+              "predicate": null,
+              "value": null,
+              "unit": null,
+              "value_kind": "unknown",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "控制周期为 137 ms。 [已合并；与 F001 重复]"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-9b3bfe4bb871c921d281",
+                "line_end": 9,
+                "line_start": 9,
+                "local_fact_id": "F002",
+                "offset_end": 224,
+                "offset_start": 195,
+                "original_text": "- F002 [观察；用户报告，未独立核验] 控制周期为 137 ms。 [已合并；与 F001 重复]",
+                "project": "ovtest",
+                "quote": "控制周期为 137 ms。 [已合并；与 F001 重复]",
+                "quote_sha256": "ab4dc9b0b37b53466590eb1abc0758f518d509248bd7ffb753f2d54e0c00a245",
+                "registry_fact_uid": "fact-9b3bfe4bb871c921d281",
+                "source_revision": {
+                  "sha256": "a616ac9ad20bbcf8577019901f8e740742fa2fb9c26fae333a8d3518582c7b36",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                  "version": "1"
+                },
+                "span_status": "exact",
+                "topic_title": "Alpha",
+                "topic_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-7a57ce47eeaa1f848d13",
+                "fact_uid": "fact-9b3bfe4bb871c921d281",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/topic-verify/memories/topics/ovtest/alpha.md#F002",
+                "parent_evidence_ids": [],
+                "quote": "控制周期为 137 ms。 [已合并；与 F001 重复]",
+                "quote_sha256": "ab4dc9b0b37b53466590eb1abc0758f518d509248bd7ffb753f2d54e0c00a245",
+                "relation_hint": null,
+                "root_origin_id": "origin-1af4bfbfbae5e0070ce7",
+                "source_revision": {
+                  "sha256": "a616ac9ad20bbcf8577019901f8e740742fa2fb9c26fae333a8d3518582c7b36",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                  "version": "1"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "superseded",
+            "lifecycle_basis": "relation_inferred",
+            "evidence_status": "user_reported",
+            "evidence_availability": "available",
+            "conflict_status": "none",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [],
+            "superseded_by": [
+              "asrt-ba98ee52c88b9ed337a2"
+            ],
+            "successor": {
+              "assertion_id": "asrt-492818c058a8ceec8355",
+              "assertion_revision": 1,
+              "atomic_fact_revision": 1,
+              "knowledge_key": "kk:v1:observation:_unknown:_unknown",
+              "identity_status": "provisional",
+              "lifecycle_status": "current",
+              "assertion_type": "observation",
+              "claim": {
+                "owner": null,
+                "predicate": null,
+                "value": null,
+                "unit": null,
+                "value_kind": "unknown",
+                "polarity": 1,
+                "prior_value": null,
+                "text": "控制周期为 200 ms。"
+              },
+              "resolution_status": "resolved"
+            },
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "ineligible",
+              "use": "current_value",
+              "as_of": null,
+              "conditions_checked": {},
+              "reasons": [
+                {
+                  "code": "lifecycle_superseded",
+                  "message": ""
+                }
+              ]
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          },
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-4cd8adc5c1fedd85df06",
+            "assertion_revision": 1,
+            "atomic_fact_revision": 1,
+            "source_revision": {
+              "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+              "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+              "version": "1"
+            },
+            "source_revisions": [
+              {
+                "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                "version": "1"
+              }
+            ],
+            "knowledge_key": "kk:v1:observation:_unknown:_unknown",
+            "identity_status": "provisional",
+            "assertion_type": "observation",
+            "claim": {
+              "owner": null,
+              "predicate": null,
+              "value": null,
+              "unit": null,
+              "value_kind": "unknown",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-d64df58de72b1b504c22",
+                "line_end": 9,
+                "line_start": 9,
+                "local_fact_id": "F001",
+                "offset_end": 190,
+                "offset_start": 105,
+                "original_text": "- F001 [观察；用户报告，未独立核验] 控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]",
+                "project": "ovtest",
+                "quote": "控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]",
+                "quote_sha256": "0792f483f993fda21d1cc9d5ad3ef17181d6288418340adb51b844e890985231",
+                "registry_fact_uid": "fact-d64df58de72b1b504c22",
+                "source_revision": {
+                  "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                  "version": "1"
+                },
+                "span_status": "exact",
+                "topic_title": "Beta",
+                "topic_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-c2303ea05f60d1d63161",
+                "fact_uid": "fact-d64df58de72b1b504c22",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/topic-verify/memories/topics/ovtest/beta.md#F001",
+                "parent_evidence_ids": [],
+                "quote": "控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]",
+                "quote_sha256": "0792f483f993fda21d1cc9d5ad3ef17181d6288418340adb51b844e890985231",
+                "relation_hint": null,
+                "root_origin_id": "origin-8b4379bc477f4b7f483f",
+                "source_revision": {
+                  "sha256": "4bcb00cccbb2d04f26f6d93e0fb4e6f00775f978f3679ac2b4eff42a286a42a4",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                  "version": "1"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "superseded",
+            "lifecycle_basis": "relation_inferred",
+            "evidence_status": "user_reported",
+            "evidence_availability": "available",
+            "conflict_status": "none",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [],
+            "superseded_by": [
+              "asrt-ba98ee52c88b9ed337a2"
+            ],
+            "successor": {
+              "assertion_id": "asrt-492818c058a8ceec8355",
+              "assertion_revision": 1,
+              "atomic_fact_revision": 1,
+              "knowledge_key": "kk:v1:observation:_unknown:_unknown",
+              "identity_status": "provisional",
+              "lifecycle_status": "current",
+              "assertion_type": "observation",
+              "claim": {
+                "owner": null,
+                "predicate": null,
+                "value": null,
+                "unit": null,
+                "value_kind": "unknown",
+                "polarity": 1,
+                "prior_value": null,
+                "text": "控制周期为 200 ms。"
+              },
+              "resolution_status": "resolved"
+            },
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "ineligible",
+              "use": "current_value",
+              "as_of": null,
+              "conditions_checked": {},
+              "reasons": [
+                {
+                  "code": "lifecycle_superseded",
+                  "message": ""
+                }
+              ]
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          },
+          {
+            "schema": "ksc-assertion-v1",
+            "assertion_id": "asrt-ba98ee52c88b9ed337a2",
+            "assertion_revision": 1,
+            "atomic_fact_revision": 1,
+            "source_revision": {
+              "sha256": "a616ac9ad20bbcf8577019901f8e740742fa2fb9c26fae333a8d3518582c7b36",
+              "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+              "version": "1"
+            },
+            "source_revisions": [
+              {
+                "sha256": "a616ac9ad20bbcf8577019901f8e740742fa2fb9c26fae333a8d3518582c7b36",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                "version": "1"
+              }
+            ],
+            "knowledge_key": "kk:v1:observation:_unknown:_unknown",
+            "identity_status": "provisional",
+            "assertion_type": "observation",
+            "claim": {
+              "owner": null,
+              "predicate": null,
+              "value": null,
+              "unit": null,
+              "value_kind": "unknown",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "控制周期为 137 ms。 [已取代；由 viking://user/topic-verify/memories/topics/ovtest/beta.md#F002 取代]"
+            },
+            "shared_conditions": {},
+            "local_conditions": {},
+            "exceptions": [],
+            "required_assertions": [],
+            "source_facts": [
+              {
+                "fact_uid": "fact-ab9748cbf2aac6902ba5",
+                "line_end": 8,
+                "line_start": 8,
+                "local_fact_id": "F001",
+                "offset_end": 171,
+                "offset_start": 84,
+                "original_text": "- F001 [观察；用户报告，未独立核验] 控制周期为 137 ms。 [已取代；由 viking://user/topic-verify/memories/topics/ovtest/beta.md#F002 取代]",
+                "project": "ovtest",
+                "quote": "控制周期为 137 ms。 [已取代；由 viking://user/topic-verify/memories/topics/ovtest/beta.md#F002 取代]",
+                "quote_sha256": "8686e2d4edef26a4a91cbc56243a02998daedda07871a6d99415acb5e1013508",
+                "registry_fact_uid": "fact-ab9748cbf2aac6902ba5",
+                "source_revision": {
+                  "sha256": "a616ac9ad20bbcf8577019901f8e740742fa2fb9c26fae333a8d3518582c7b36",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                  "version": "1"
+                },
+                "span_status": "exact",
+                "topic_title": "Alpha",
+                "topic_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "availability": "available",
+                "capture_origin": "topic_markdown",
+                "contradicts": [],
+                "event_id": null,
+                "evidence_id": "ev-9094769f493d0951228e",
+                "fact_uid": "fact-ab9748cbf2aac6902ba5",
+                "observed_at": null,
+                "origin_key": "topic:viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001",
+                "parent_evidence_ids": [],
+                "quote": "控制周期为 137 ms。 [已取代；由 viking://user/topic-verify/memories/topics/ovtest/beta.md#F002 取代]",
+                "quote_sha256": "8686e2d4edef26a4a91cbc56243a02998daedda07871a6d99415acb5e1013508",
+                "relation_hint": null,
+                "root_origin_id": "origin-d27bc2339d32ebeed657",
+                "source_revision": {
+                  "sha256": "a616ac9ad20bbcf8577019901f8e740742fa2fb9c26fae333a8d3518582c7b36",
+                  "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                  "version": "1"
+                },
+                "source_role": "topic_markdown",
+                "source_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                "tool_call_id": null
+              }
+            ],
+            "lifecycle_status": "superseded",
+            "lifecycle_basis": "relation_inferred",
+            "evidence_status": "user_reported",
+            "evidence_availability": "available",
+            "conflict_status": "none",
+            "source_status": "fresh",
+            "execution_status": "not_applicable",
+            "semantic_processing": "projected",
+            "observed_at": null,
+            "recorded_at": null,
+            "valid_from": null,
+            "valid_to": null,
+            "supersedes": [
+              "asrt-4afb98ac12259d2bd6d4",
+              "asrt-4cd8adc5c1fedd85df06"
+            ],
+            "superseded_by": [
+              "asrt-492818c058a8ceec8355"
+            ],
+            "successor": {
+              "assertion_id": "asrt-492818c058a8ceec8355",
+              "assertion_revision": 1,
+              "atomic_fact_revision": 1,
+              "knowledge_key": "kk:v1:observation:_unknown:_unknown",
+              "identity_status": "provisional",
+              "lifecycle_status": "current",
+              "assertion_type": "observation",
+              "claim": {
+                "owner": null,
+                "predicate": null,
+                "value": null,
+                "unit": null,
+                "value_kind": "unknown",
+                "polarity": 1,
+                "prior_value": null,
+                "text": "控制周期为 200 ms。"
+              },
+              "resolution_status": "resolved"
+            },
+            "resolution_status": "resolved",
+            "eligibility": {
+              "status": "ineligible",
+              "use": "current_value",
+              "as_of": null,
+              "conditions_checked": {},
+              "reasons": [
+                {
+                  "code": "lifecycle_superseded",
+                  "message": ""
+                }
+              ]
+            },
+            "risk": {
+              "summary": {
+                "suspected": 0,
+                "confirmed": 0,
+                "committed": 0,
+                "rejected": 0,
+                "expired": 0
+              },
+              "items": [],
+              "blocked_for_current": false
+            },
+            "unresolved": []
+          }
+        ],
+        "count": 4,
+        "total": null,
+        "offset": 0,
+        "limit": 10,
+        "truncated": false,
+        "next_cursor": null
+      }
+    }
+  },
+  "ksc": {
+    "generation": "gen-83f7ed5818be932b43d4d24f",
+    "counts": {
+      "assertions": 5,
+      "evidence_refs": 5,
+      "knowledge_keys": 2,
+      "relations": 3,
+      "risks": 1,
+      "source_facts": 5
+    },
+    "relationCounts": {
+      "SUPERSEDE": 3
+    },
+    "evolutionMarkers": {
+      "marked": 3,
+      "markers": [
+        {
+          "assertion_id": "asrt-ba98ee52c88b9ed337a2",
+          "kind": "supersede",
+          "target_assertion_id": "asrt-492818c058a8ceec8355",
+          "target_fact_id": "F002",
+          "target_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md"
+        },
+        {
+          "assertion_id": "asrt-4afb98ac12259d2bd6d4",
+          "kind": "merge",
+          "target_assertion_id": "asrt-ba98ee52c88b9ed337a2",
+          "target_fact_id": "F001",
+          "target_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md"
+        },
+        {
+          "assertion_id": "asrt-4cd8adc5c1fedd85df06",
+          "kind": "merge",
+          "target_assertion_id": "asrt-ba98ee52c88b9ed337a2",
+          "target_fact_id": "F001",
+          "target_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md"
+        }
+      ],
+      "relations": 3,
+      "schema": "ksc-evolution-markers-v1",
+      "unresolved": []
+    }
+  },
+  "summary": {
+    "currentCount": 1,
+    "currentAssertionIds": [
+      "asrt-492818c058a8ceec8355"
+    ],
+    "allCount": 4,
+    "allLifecycles": [
+      "current",
+      "superseded",
+      "superseded",
+      "superseded"
+    ],
+    "successorLinks": [
+      {
+        "assertionId": "asrt-492818c058a8ceec8355",
+        "supersededBy": [],
+        "supersedes": [
+          "asrt-ba98ee52c88b9ed337a2"
+        ]
+      },
+      {
+        "assertionId": "asrt-4afb98ac12259d2bd6d4",
+        "supersededBy": [
+          "asrt-ba98ee52c88b9ed337a2"
+        ],
+        "supersedes": []
+      },
+      {
+        "assertionId": "asrt-4cd8adc5c1fedd85df06",
+        "supersededBy": [
+          "asrt-ba98ee52c88b9ed337a2"
+        ],
+        "supersedes": []
+      },
+      {
+        "assertionId": "asrt-ba98ee52c88b9ed337a2",
+        "supersededBy": [
+          "asrt-492818c058a8ceec8355"
+        ],
+        "supersedes": [
+          "asrt-4afb98ac12259d2bd6d4",
+          "asrt-4cd8adc5c1fedd85df06"
+        ]
+      }
+    ]
+  },
+  "factApiLog": [
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 1ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/health -> 401 191B 0ms",
+    "[fact-api] 127.0.0.1 GET /v2/assertions -> 200 3909B 2ms",
+    "[fact-api] 127.0.0.1 GET /v2/assertions -> 200 15311B 4ms"
+  ]
+}

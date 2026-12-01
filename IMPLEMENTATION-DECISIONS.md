@@ -2027,3 +2027,20 @@
 **限制**：5-fact 合成 fixture；提案手工构造，不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`idempotent_existing` 不等于并发 CAS；不改生产 Active/Tier2。
 
 **证据**：`eval/results/memory-evolution-propagation-20261201.json`（SHA256 1f921c82…abc8）、`docs/E8_EVOLUTION_PROPAGATION.md`。
+
+
+## D-133 E8 标记关系投影：从原文标记到 KSC successor，fact-api-v2 消费验证
+
+**背景**：D-132 的 5/8 缺口不是“KSC 完全没识别 supersede”，而是没有任何层把 Executor 写进 Topic 的 \`已取代/已合并\` 标记解析成关系。KSC lifecycle 只识别 \`已取代\` 字样，relation 层只消费结构化 hint（\`relation_hints\` / \`supersedes_assertions\`），全仓没有 hint 生产者。
+
+**修复**：
+1. 新增 \`memory_ops/ksc/markers.py\`：解析 \`已取代；由 <uri>#Fxxx 取代\`、\`已合并；与 Fxxx 重复\`、\`已合并；见 <uri>#Fxxx\`；按“同 topic 或显式 URI”解析到目标 assertion；生成显式 SUPERSEDE hint；被标记断言投影为 \`superseded\` + \`explicit_authoritative\`；canonical 目标优先无标记、revision 最小、id 最小；目标缺失写 \`marker_target_missing\`，不猜。
+2. \`ksc/relations.py\`：SUPERSEDE 的 \`effective_time\` guard 允许由 \`explicit_marker\` 满足（标记是权威写入，不是需要另行推断的时间证据）；evidence guard 不变。
+3. \`ksc/pipeline.py\` 在 projection 后、revision 分配前调用 \`apply_evolution_markers\`，manifest 增 \`evolution_markers\` 报告（marked/relations/unresolved/markers）。
+4. 修真实 user-space bug：\`project_registry\` 调 \`common.parse_topic_doc\` 默认 \`admin\`，会把隔离 registry 的 \`topic-verify\` URI 改写成 admin，记录与文档 URI 不匹配。现在 \`registry_sync\`、\`ksc.pipeline\`、\`project_registry\` 均支持 \`--user-space\`，并将值传到 topic 解析。
+
+**结果**：E8 从 5/8 到 8/8。KSC 关系图 3 条 SUPERSEDE；alpha F001（137 ms）→ beta F002（200 ms），alpha F002 与 beta F001 → alpha F001。隔离 Fact API v2 同一快照：4 条 assertion 中仅 1 条 current，3 条 superseded；\`status=current\` 只返回 canonical，\`superseded_by\` 可跟随。消费端证据 \`docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json\`。
+
+**限制**：5-fact 合成 fixture、手工提案；不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；\`已合并\`→SUPERSEDE 是消费端语义选择，不等于 Consolidator 质量已验证；不改生产 Active/Tier2。
+
+**证据**：\`eval/results/memory-evolution-propagation-20261201.json\`、\`docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json\`（SHA256 112200cf…6a49）、\`docs/E8_EVOLUTION_PROPAGATION.md\`；Python 611 tests OK（含 9 条 markers 单测），Node 470 tests 基线。

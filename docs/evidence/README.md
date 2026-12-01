@@ -1031,10 +1031,11 @@
 - 修复：`isStatusOnlyOutput` 阻止 `{"recorded":true}` 触发 R13；状态词加入通用实体过滤。
 - 限制：标签 assistant_curated 非人审；10 个正例、2 个 tool 错误；本机开发负载；离线重放；FP 修复在观察之后，非盲测；不测检索/注入/Task Success。
 
-## 97. E8 演进传播：Executor → Registry → KSC（2026-12-01）
+## 97. E8 演进传播：Executor → Registry → KSC → Fact API（2026-12-01）
 
-- 结果 `eval/results/memory-evolution-propagation-20261201.json`（4,317 B，SHA256 1F921C82C91A5C1C05F30F4CC1BE30F43B602275FF3E21C9FC5616063E2DABC8）
-- 脚本 `eval/memory-evolution-propagation.mjs`、`eval/lib/evolution_propagation.mjs`、`eval/lib/evolution_probe.py`；单测 `test/unit/evolution-propagation.test.mjs` 2/2。
-- 方法：隔离 `_work/e8-evolution-propagation` 5-fact / 2-topic fixture；Executor 执行 `DEDUP_FACT`、`CROSS_TOPIC_DEDUP`、`SUPERSEDE_FACT`；`registry_sync` + `ksc.pipeline` 重建后检查 lifecycle/successor/duplicate；无 OpenViking/LLM/生产写入。
-- 结果：5/8 检查通过；缺口为跨 topic supersede 无 `superseded_by`、`已合并` 断言仍 `current`、无 DUPLICATE 关系。
-- 限制：合成 fixture、手工提案；不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`idempotent_existing` 不等于并发 CAS。
+- 结果 `eval/results/memory-evolution-propagation-20261201.json`（4,852 B，SHA256 87A708F9FB9BE9309B9DC5428750F1E09E104DF73C8E93CCE1E0103A3428E30E）；8/8 检查通过。
+- 消费端证据 `docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json`（34,727 B，SHA256 112200CFA57BE20D90F89EA3AAFF7F94FDA8908CCB8B48381ED5AA97856A6A49）：隔离 Fact API v2 同一快照 4 条 assertion 中仅 1 条 current，3 条 superseded，`status=current` 只返回 canonical，`superseded_by` 可跟随。
+- 脚本 `eval/memory-evolution-propagation.mjs`、`eval/lib/evolution-propagation.mjs`、`eval/lib/evolution_probe.py`；单测 `test/unit/evolution-propagation.test.mjs` 2/2；Python `memory_ops/tests/test_ksc_markers.py` 9/9。
+- 方法：隔离 `_work/e8-evolution-propagation` 5-fact / 2-topic fixture（隔离 user space `topic-verify`）；Executor 执行 `DEDUP_FACT`、`CROSS_TOPIC_DEDUP`、`SUPERSEDE_FACT`；`registry_sync --user-space topic-verify` + `ksc.pipeline --user-space topic-verify` 重建后检查 lifecycle/successor/duplicate；无 OpenViking/LLM/生产写入。
+- 修复（D-133）：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`，canonical 保持 current；`relations.py` 允许 `explicit_marker` 满足 SUPERSEDE 的 `effective_time` guard；修 `--user-space` 未贯穿 topic 投影的 bug。
+- 限制：合成 fixture、手工提案；不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`idempotent_existing` 不等于并发 CAS；`已合并`→SUPERSEDE 是消费端语义选择。

@@ -3,9 +3,15 @@ function lifecycleOf(assertion) {
 }
 
 function relationCount(assertion) {
-  const counts = assertion?.relations?.counts;
+  // KSC stores per-assertion relation ids under derived_relations and the
+  // kind counts under relations_summary; either shape is authoritative here.
+  const derived = assertion?.derived_relations;
+  if (derived) {
+    return (derived.incoming?.length ?? 0) + (derived.outgoing?.length ?? 0);
+  }
+  const counts = assertion?.relations_summary;
   if (!counts) return 0;
-  return Number(counts.incoming ?? 0) + Number(counts.outgoing ?? 0);
+  return Object.values(counts).reduce((sum, value) => sum + Number(value ?? 0), 0);
 }
 
 /**

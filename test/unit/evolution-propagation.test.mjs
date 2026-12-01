@@ -3,7 +3,16 @@ import assert from "node:assert/strict";
 import { summarizeEvolutionPropagation } from "../../eval/lib/evolution-propagation.mjs";
 
 function assertion(text, lifecycle, supersededBy = [], relations = null) {
-  return { claim: { text }, derived_lifecycle: { lifecycle_status: lifecycle, lifecycle_basis: "explicit_authoritative" }, superseded_by: supersededBy, supersedes: [], relations };
+  return {
+    claim: { text },
+    derived_lifecycle: { lifecycle_status: lifecycle, lifecycle_basis: "explicit_authoritative" },
+    superseded_by: supersededBy,
+    supersedes: [],
+    derived_relations: relations
+      ? { incoming: Array.from({ length: relations.counts?.incoming ?? 0 }, (_, i) => "rel-in-" + i), outgoing: Array.from({ length: relations.counts?.outgoing ?? 0 }, (_, i) => "rel-out-" + i) }
+      : null,
+    relations_summary: relations?.counts ?? null
+  };
 }
 
 const report = {
