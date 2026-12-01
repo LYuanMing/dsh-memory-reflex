@@ -71,6 +71,12 @@ D:/OpenVikingData/venv/Scripts/python.exe -m unittest discover -s memory_ops/tes
 消费端验证（需先启动隔离 Fact API 1948 与 mock LLM；完整命令与观测见 `docs/evidence/E8-CONSUMER-REFLEX-20261201.txt`）：
 
 ```powershell
+# 1) 隔离 Fact API v2（key 文件仅本机 _work，不入库）
+'{"tokens":[{"token":"e8token1234567890","name":"e8-isolated","allowed_topic_prefixes":["viking://user/topic-verify/memories/topics/"]}]}' | Set-Content _work/e8-factapi-keys.json
 D:/OpenVikingData/venv/Scripts/python.exe -m memory_ops.fact_api --registry _work/e8-evolution-propagation/index --memories-root _work/e8-evolution-propagation/memories --ksc-registry _work/e8-evolution-propagation/ksc --api-key-file _work/e8-factapi-keys.json --allowed-topic-prefix viking://user/topic-verify/memories/topics/ --port 1948
-# 另一个终端：以 probe/e8-consume 的配置跑 headless DSH，active 模式，prompt「控制周期是多少？只回答数字和单位。」
+# 2) mock LLM（两步：先工具调用，再文本完成）
+$env:MOCK_PORT="18089"; $env:MOCK_MAX_TOOLS="1"; $env:MOCK_TOOL_COMMAND="echo control-cycle-probe"; node probe/mock-llm.mjs
+# 3) headless DSH（probe patch 用 env 读 key，不写入 YAML）
+$env:ELECTRON_RUN_AS_NODE="1"; $env:MOCK_API_KEY="mock"; $env:FACT_API_KEY="e8token1234567890"
+& "D:/DSHarness/DeepSeek Harness.exe" "D:/DSHarness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js" --profile headless --patch probe/reflex-e8-consume.patch.yml --permission-mode danger-full-access --approval-policy never "控制周期是多少？只回答数字和单位。"
 ```
