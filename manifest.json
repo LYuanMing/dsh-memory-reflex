@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "7cfaed5d3a1e01231fd02b0016bfc2003e3888fa890878f954397326d2a48e80",
-      "bytes": 256535
+      "sha256": "6ddcddbb25e018d821ca884dcfa4973806dc6867a6d3fd8109bc599ce842dd01",
+      "bytes": 258163
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "87abba418739cce765692f42311b88f8ba415335ce815a2f10e7a36afeb50ec8",
-      "bytes": 141257
+      "sha256": "97645e8f9531dea0f79cb26bacfb585c7144687e0f3217f00d1d1e3dfbed952a",
+      "bytes": 142045
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "718aa1814a428268e0f43ca0572dc214340a09eec859f2aa0922d521513f833d",
-      "bytes": 38459
+      "sha256": "b7d37151a160cf9c5a5ad9c9b97a94cd1aa7e800b55d4b28088fde151ec1f786",
+      "bytes": 39843
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -203,14 +203,14 @@
       "bytes": 2030
     },
     "testsFullStandard": {
-      "path": "docs/evidence/tests-full-20261201bx.txt",
-      "sha256": "53d778386452bbb7d7f2d8fe2cb047441235e060f2120f00c6bfb8598199aa13",
-      "bytes": 36352
+      "path": "docs/evidence/tests-full-20261201bz.txt",
+      "sha256": "25534f6042b8cf233361fa37c2a50c5f3f0fb7df7b29675214878cb416d83f16",
+      "bytes": 36569
     },
     "testsFullLive": {
-      "path": "docs/evidence/tests-full-20261201by.txt",
-      "sha256": "1ae5728bc4810fe5492fc2396d9d0c4b6cc768c9309c97805c19c1019939c08f",
-      "bytes": 36266
+      "path": "docs/evidence/tests-full-20261201ca.txt",
+      "sha256": "73c676ee3aced17b7ad89084b899d692841c2d4ee6b201a8eaab8c51fc5e1882",
+      "bytes": 36501
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "331f3b823851098e7881caf10db3c4899670af58ef090cb8ceb6a9170eaa56ab",
-      "bytes": 157275
+      "sha256": "dfacf081eecbded913d7980a5f9b80e05ec4c30d93b70addf29e78ca363a30ff",
+      "bytes": 158161
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -349,8 +349,8 @@
     },
     "preStepRevalidation": {
       "path": "docs/PRE_STEP_REVALIDATION_REPORT.md",
-      "sha256": "a1ca9a5c77c523ccd75a571a6593eafeb5fe6e5af12b0ba60f3807bbddd9f7b7",
-      "bytes": 13281
+      "sha256": "cfe305ed828c657cbc22f9c3ff7307c60c9de5864203e3750dd7842ef42811a9",
+      "bytes": 14141
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
@@ -734,23 +734,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261201bx.txt",
-        "standardSha256": "53d778386452bbb7d7f2d8fe2cb047441235e060f2120f00c6bfb8598199aa13",
-        "standardBytes": 36352,
-        "full": "docs/evidence/tests-full-20261201by.txt",
-        "fullSha256": "1ae5728bc4810fe5492fc2396d9d0c4b6cc768c9309c97805c19c1019939c08f",
-        "fullBytes": 36266,
+        "standard": "docs/evidence/tests-full-20261201bz.txt",
+        "standardSha256": "25534f6042b8cf233361fa37c2a50c5f3f0fb7df7b29675214878cb416d83f16",
+        "standardBytes": 36569,
+        "full": "docs/evidence/tests-full-20261201ca.txt",
+        "fullSha256": "73c676ee3aced17b7ad89084b899d692841c2d4ee6b201a8eaab8c51fc5e1882",
+        "fullBytes": 36501,
         "count": {
-          "tests": 485,
-          "pass": 485,
+          "tests": 488,
+          "pass": 488,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 485,
-          "livePass": 485,
+          "liveTests": 488,
+          "livePass": 488,
           "liveSkipped": 0,
           "standard": {
-            "tests": 485,
-            "pass": 467,
+            "tests": 488,
+            "pass": 470,
             "skipped": 18
           }
         }
@@ -5220,6 +5220,34 @@
         "resultSha256": "4b4da7dc6b0cb652b6006434fa8ea662b7a0ca4ab7e90d6154a4baa146d3a526",
         "resultBytes": 11132,
         "tests": "test/unit/validity.test.mjs 22/22"
+      },
+      "versionCacheBinding": {
+        "status": "unit-tested",
+        "fix": "core/retrieval/fact-api.mjs toFactsV2 binds every v2 response to its registry_generation and snapshot_status",
+        "guards": [
+          "fact_api_generation_changed when cached health generation differs from response",
+          "fact_api_generation_mismatch when pinned expectedGeneration differs from response",
+          "fact_api_not_ready when response snapshot_status is not current"
+        ],
+        "tests": "test/unit/fact-api-v2.test.mjs 14/14",
+        "standard": {
+          "tests": 488,
+          "pass": 470,
+          "skipped": 18,
+          "evidence": "docs/evidence/tests-full-20261201bz.txt",
+          "sha256": "25534f6042b8cf233361fa37c2a50c5f3f0fb7df7b29675214878cb416d83f16"
+        },
+        "live": {
+          "tests": 488,
+          "pass": 488,
+          "evidence": "docs/evidence/tests-full-20261201ca.txt",
+          "sha256": "73c676ee3aced17b7ad89084b899d692841c2d4ee6b201a8eaab8c51fc5e1882"
+        },
+        "limitations": [
+          "response-level guard, not server CAS or linearizability",
+          "no process-level experiment with a warm stale health cache",
+          "real generation switching remains D-138/D-139 evidence"
+        ]
       }
     },
     "capabilities": [
@@ -5332,7 +5360,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-01T07:41:13.957Z"
+    "updatedAt": "2026-12-01T07:58:21.645Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -5364,6 +5392,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T07:41:13.957Z",
+  "updatedAt": "2026-12-01T07:58:21.645Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
