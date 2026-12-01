@@ -1,0 +1,166 @@
+{
+  "schema": "injected-history-correction-v1",
+  "generatedAt": "2026-12-01T06:20:28.137Z",
+  "sessionId": "session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103",
+  "auditDir": "D:/OpenVikingData/_work/reflex-correction2",
+  "backend": {
+    "initial": "ksc3 gen-0273581a2da4ac940277ab03 (timeout=300)",
+    "corrected": "p036c-correction gen-2d35088686392786c5bfe4c8 (timeout=500 supersedes 300)"
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "decision": "inject",
+      "reason": [],
+      "facts": [
+        "asrt-ae7693939f9fa04dead1"
+      ],
+      "contextStates": [
+        {
+          "state": "unknown",
+          "reason": "no_context_awareness",
+          "increment": 1
+        }
+      ],
+      "candidates": [
+        "asrt-ae7693939f9fa04dead1"
+      ]
+    },
+    {
+      "turn": 3,
+      "decision": "abstain",
+      "reason": [
+        "already_injected"
+      ],
+      "facts": [],
+      "contextStates": [],
+      "candidates": [
+        "asrt-a8a54ba43b5196ce78f7"
+      ]
+    },
+    {
+      "turn": 5,
+      "decision": "inject",
+      "reason": [],
+      "facts": [
+        "asrt-a8a54ba43b5196ce78f7"
+      ],
+      "contextStates": [
+        {
+          "state": "unknown",
+          "reason": "no_context_awareness",
+          "increment": 1
+        }
+      ],
+      "candidates": [
+        "asrt-a8a54ba43b5196ce78f7"
+      ]
+    },
+    {
+      "turn": 7,
+      "decision": "inject",
+      "reason": [],
+      "facts": [
+        "asrt-a8a54ba43b5196ce78f7"
+      ],
+      "contextStates": [
+        {
+          "state": "evidence_insufficient",
+          "reason": "non_assertion_context:hypothesis",
+          "increment": 0.7
+        }
+      ],
+      "candidates": [
+        "asrt-a8a54ba43b5196ce78f7"
+      ]
+    },
+    {
+      "turn": 8,
+      "decision": "abstain",
+      "reason": [
+        "already_injected"
+      ],
+      "facts": [],
+      "contextStates": [],
+      "candidates": [
+        "asrt-a8a54ba43b5196ce78f7"
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "turn": 1,
+      "step": 2,
+      "seq": 25,
+      "tokens": 161,
+      "facts": [
+        {
+          "id": "asrt-ae7693939f9fa04dead1",
+          "nativeId": "F001",
+          "factUid": "fact-d64df58de72b1b504c22",
+          "statement": "Ollama 服务端 timeout=300 秒。",
+          "generation": "gen-0273581a2da4ac940277ab03"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "step": 2,
+      "seq": 80,
+      "tokens": 161,
+      "facts": [
+        {
+          "id": "asrt-a8a54ba43b5196ce78f7",
+          "nativeId": "F001",
+          "factUid": "fact-690628f464ef248b82ef",
+          "statement": "Ollama 服务端 timeout=500 秒。",
+          "generation": "gen-2d35088686392786c5bfe4c8"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "step": 2,
+      "seq": 98,
+      "tokens": 161,
+      "facts": [
+        {
+          "id": "asrt-a8a54ba43b5196ce78f7",
+          "nativeId": "F001",
+          "factUid": "fact-690628f464ef248b82ef",
+          "statement": "Ollama 服务端 timeout=500 秒。",
+          "generation": "gen-2d35088686392786c5bfe4c8"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "step": 2,
+      "seq": 116,
+      "tokens": 161,
+      "facts": [
+        {
+          "id": "asrt-a8a54ba43b5196ce78f7",
+          "nativeId": "F001",
+          "factUid": "fact-690628f464ef248b82ef",
+          "statement": "Ollama 服务端 timeout=500 秒。",
+          "generation": "gen-2d35088686392786c5bfe4c8"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "initial_300_injected": true,
+    "pre_fix_500_suppressed": true,
+    "factuid_fix_injects_500": true,
+    "recover_statement_fix_suppresses_repeat": true,
+    "no_new_injection_on_turn8": true,
+    "turn8_need_satisfied_by_existing_context": true
+  },
+  "limitations": [
+    "same session across several code revisions; turn3/5/7/8 are not a controlled A/B",
+    "mock LLM and synthetic topic fixture",
+    "context awareness enabled only from turn6",
+    "does not prove correction of already-persisted text; the old 300 block remains in history"
+  ]
+}

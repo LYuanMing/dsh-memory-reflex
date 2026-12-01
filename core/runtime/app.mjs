@@ -1138,6 +1138,8 @@ export class MemoryReflexApp {
     const injectedFactIds = new Set();
     const injectedNativeIds = new Set();
     const knownFactRevisions = new Map();
+    const knownFactUids = new Set();
+    const knownNativeStatements = new Map();
     const injectionRecords = mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     for (const rec of injectionRecords) {
       // A compacted injection is no longer visible in the request: its facts may
@@ -1149,6 +1151,8 @@ export class MemoryReflexApp {
           knownFactRevisions.set(f.id, f.revision ?? null);
         }
         if (f?.nativeId) injectedNativeIds.add(f.nativeId);
+        if (f?.factUid) knownFactUids.add(f.factUid);
+        if (f?.nativeId && f?.statement) knownNativeStatements.set(f.nativeId, f.statement);
       }
     }
     await this.refreshBackendRevisions({ state, open, view });
@@ -1166,6 +1170,8 @@ export class MemoryReflexApp {
       allowedScopes: [this.config.scope.scopeUri, ...(this.config.scope.projects ?? [])].filter(Boolean),
       knownFactIds: injectedFactIds,
       knownNativeIds: injectedNativeIds,
+      knownFactUids,
+      knownNativeStatements,
       knownFactRevisions,
       decisionFrame: state.decisionFrame ?? null,
       contextKnowledge,

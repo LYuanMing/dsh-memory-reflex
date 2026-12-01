@@ -14,7 +14,8 @@
 - 实现：`resolveFactApiSuccessors`、`resolveTopicSuccessors`、`usableSuccessor`、`revalidateGroups`、KSC `successorFor`；旧 Topic 900 只返回时可由 Fact API resolve→current 补回 300。
 - 真机：P036 会话 `session-bd54c814…` 只注入 300（条件化标记、块内无 900）；`session-ccfc8841…` 上下文已有 300 时 `fully_known_context` 弃权、无 ledger；`session-3723d72d…` pre-step 刷新 relation/risk revision。
 - 证据：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`、`PRE-STEP-REVISION-REFRESH-REAL-20261201.json`；D-135、D-136。
-- 状态：**部分验证**。后继链接、generation 边界已验证；risk 确认/撤销、权限变化、已注入历史被纠正仍缺真机样本。
+- 已注入历史纠正（新增）：`session-fc061bd0…` 旧 300 注入后后端纠正为 500；修复前因 nativeId 相同被误判已注入，修复 factUid/statement 身份后 turn5 注入 500，recover 补充 statement 后 turn8 判 already_injected、无重复；6/6 检查。证据 `docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`；D-141。
+- 状态：**部分验证**。后继链接、generation 边界、已注入历史纠正已有真机观测；risk 确认/撤销、权限变化仍缺真机样本。
 
 ## 3. pre-step 版本复核
 
@@ -22,7 +23,7 @@
 - 真机：`session-7ec84ef2…` step1 gen-027、step2 外部换到 gen-a310，`generationChanged:true`、`removedFacts:1`、候选清空、abstain/no_candidates、无注入。
 - 后端限制：同 Topic 内容的 ksc3/ksc2 `relation_revision` 都是 1，但 risk_revision 0→1、generation 不同、committed 才有 successor link；说明不能只信 relation_revision。
 - 证据：`docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`、`BACKEND-VERSION-GUARANTEE-20261201.json`；D-138、D-139、D-140。
-- 状态：**部分验证**。真实 generation 切换已验证；异步跨代际只有 fake 调度器集成测试；真实并发竞态、权限/条件变化、已注入历史纠正仍缺。
+- 状态：**部分验证**。真实 generation 切换与已注入历史纠正已验证；异步跨代际只有 fake 调度器集成测试；真实并发竞态、权限/条件变化仍缺。
 
 ## 4. 认知算法独立开发
 

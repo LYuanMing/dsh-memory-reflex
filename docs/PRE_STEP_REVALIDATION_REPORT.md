@@ -88,3 +88,12 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 异步 onReady 在合并前读取当前 generation，先清旧 fact-api 候选，再丢弃 `apiGeneration` 不匹配的 extra facts，写 `fact_api_stale_candidates_dropped`。新增 app 集成用例：预置 gen-a 候选/fact，回调返回 gen-a，health 已为 gen-b；断言候选清空、state 变 gen-b、日志 dropped=1。app 集成 47/47；标准 480 / 462 pass + 18 skipped，full live 480/480。
 
 - 限制：fake 调度器直接触发 onReady，不是真实网络竞态样本。D-140。
+
+
+### 6.3 已注入历史被纠正与重复抑制（真机，2026-12-01）
+
+旧 300 注入后，后端把同一 knowledge key 纠正为 500。首次尝试时，候选 500 的 nativeId 仍是 F001，旧 `isKnown` 按 nativeId 判定已注入，纠正被丢弃；修复为优先 factUid、nativeId 回退必须比较 statement。修复后同会话 turn5 注入 500；随后从 session surface 恢复注入时只解析 F 编号、statement 为空，又重复注入 500；修复 `recover.mjs` 解析事实行 statement、`persistence.mjs` 保存 factUid/revision 后，turn8 候选 500 判 `already_injected`、`need_satisfied_by_existing_context`，无新 ledger。
+
+- 会话：`session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103`；6/6 检查。
+- 证据：`docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054）；D-141。
+- 限制：同一会话跨多个代码版本，不是受控 A/B；旧 300 文本已持久化，不能撤回；mock LLM、合成 fixture。

@@ -2,6 +2,7 @@ import { necessityGate } from "./necessity.mjs";
 import { validityGate, assessKnowledgeValidity, attachValidity } from "./validity.mjs";
 import { generateGroupCandidates } from "./groups.mjs";
 import { packGroups } from "./pack.mjs";
+import { normalizeStatement } from "../util/hash.mjs";
 
 /**
  * Eight-step selection (doc §10). Returns a decision object; never throws for
@@ -19,7 +20,26 @@ function isKnown(runtimeFacts, fact) {
     // an explicit revision mismatch means the visible statement is stale.
     if (!knownRevision || !fact.revision || knownRevision === fact.revision) return true;
   }
-  return Boolean(fact.nativeId && runtimeFacts.knownNativeIds?.has?.(fact.nativeId));
+  // Native F-numbers are local to a topic and are reused by successive
+  // assertions of the same fact. A KSC fact carries fact_uid, so identity must
+  // be checked at that level first: otherwise a corrected 300 -> 500 successor
+  // would be treated as the already-injected 300 and the correction lost.
+  if (fact.factUid && runtimeFacts.knownFactUids?.has?.(fact.factUid)) return true;
+  // A block recovered from the session surface only exposes its F-number. Match
+  // it against the recovered statement, not just the reused F-number, so a
+  // later corrected value is still injected while the same value is suppressed.
+  if (fact.nativeId && runtimeFacts.knownNativeIds?.has?.(fact.nativeId)) {
+    const knownStatement = runtimeFacts.knownNativeStatements?.get?.(fact.nativeId);
+    if (fact.factUid) {
+      // Without a recovered statement a KSC fact cannot be proven identical;
+      // inject rather than lose a correction.
+      if (!knownStatement || !fact.statement) return false;
+      return normalizeStatement(knownStatement) === normalizeStatement(fact.statement);
+    }
+    if (!knownStatement || !fact.statement) return true;
+    if (normalizeStatement(knownStatement) === normalizeStatement(fact.statement)) return true;
+  }
+  return false;
 }
 
 export function select({ needs, candidatesFor, graph, runtimeFacts, config, logger = null }) {

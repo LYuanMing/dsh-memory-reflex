@@ -18,6 +18,7 @@ test("recovers a plugin block from the session log", () => {
   assert.equal(recovered[0].seq, 12);
   assert.equal(recovered[0].needId, "need-1");
   assert.deepEqual(recovered[0].facts.map((f) => f.nativeId), ["F005"]);
+  assert.equal(recovered[0].facts[0].statement, "合成消息必须跳过。");
   assert.ok(recovered[0].tokens > 0);
   assert.equal(state.injectedSeqs.get("reflex-a"), 12);
 });

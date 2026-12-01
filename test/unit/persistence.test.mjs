@@ -44,3 +44,23 @@ test("stale or missing snapshots are ignored", () => {
   assert.equal(p.load("s2"), null, "snapshot older than ttl is ignored");
   assert.equal(p.load("missing"), null);
 });
+
+test("an injection snapshot keeps the assertion identity", () => {
+  const dir = mkdtempSync("D:/OpenVikingData/_work/test-persist-");
+  const persistence = new SessionPersistence({ dir });
+  const state = {
+    sessionId: "session-persist",
+    epoch: 0,
+    facts: new Map(),
+    injections: new Map([["mem-1", {
+      id: "mem-1", needId: "need-1",
+      facts: [{ id: "asrt-new", nativeId: "F001", factUid: "fact-new", revision: "asrt-new@1", statement: "Ollama timeout=500 秒。" }]
+    }]]),
+    injectedSeqs: new Map([["mem-1", 25]])
+  };
+  persistence.save(state);
+  const snapshot = persistence.load("session-persist");
+  const fact = snapshot.injections[0].facts[0];
+  assert.equal(fact.factUid, "fact-new");
+  assert.equal(fact.revision, "asrt-new@1");
+});

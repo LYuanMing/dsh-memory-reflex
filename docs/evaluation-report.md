@@ -1103,3 +1103,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - `onReady` 合并前按当前 generation 过滤 `origin=fact-api` 的 extra facts，并先清旧候选；日志 `fact_api_stale_candidates_dropped`。
 - 新增 app 集成用例（gen-a 候选 + gen-b health）：候选清空、state 更新、dropped=1。app 集成 47/47；标准 480 / 462 pass + 18 skipped；full live 480/480；证据 `docs/evidence/tests-full-20261201br.txt`、`tests-full-20261201bs.txt`；D-140。
 - 限制：fake 调度器直接调用 onReady，不是真实网络竞态；仍需慢后端/故障注入验证。
+
+
+### 2.52 已注入历史被纠正与重复抑制（真机）
+
+- 会话 `session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103`：turn1 注入 300（seq 25，161 tokens）→ 后端纠正为 500；turn3 候选 500 因 nativeId=F001 被误判 already_injected；turn5 factUid 修复后注入 500（seq 80，161 tokens）；turn7 recover 缺 statement 导致重复注入 500（seq 116）；turn8 recover statement 修复后候选 500 判 `already_injected`、`need_satisfied_by_existing_context`，无新 ledger。
+- 6/6 检查；证据 `docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054）；D-141。标准 483 / 465 pass + 18 skipped，full live 483/483。
+- 限制：同一会话跨多个代码版本，不是受控 A/B；mock LLM、合成 fixture；已持久化旧 300 不能撤回，只保证后续纠正与去重。

@@ -2146,3 +2146,16 @@
 **测试**：新增 `test/integration/app.test.mjs` 用例“async recall drops fact-api results from a previous generation”：预置 gen-a 候选与 fact，异步回调返回 gen-a 事实，当前 health 已为 gen-b；断言 state 更新为 gen-b、候选事实为空、日志 dropped=1/generation=gen-b。app 集成 47/47；全量标准 480 tests / 462 pass / 18 skipped，full live 480/480。
 
 **限制**：用 fake recall 调度器直接触发 onReady，不是真实网络竞态；真实异步跨代际样本仍需慢后端或故障注入。
+
+
+## D-141 已注入历史被纠正与身份匹配（2026-12-01，m31928）
+
+**问题**：旧事实 300 已注入后，后端把同一 knowledge key 纠正为 500。新断言 `asrt-a8a54ba43b5196ce78f7` 的 `local_fact_id` 仍是 F001，与旧注入的 nativeId 相同；旧 `isKnown` 直接按 nativeId 判定 `already_injected`，纠正被错误抑制。修好 factUid 后，跨进程从 session surface 恢复注入时只解析 F 编号、statement 为 null，nativeId 回退无法区分同号不同事实，又会重复注入同一 500。
+
+**修复**：`pipeline.isKnown` 优先 factUid/fact id；有 factUid 时只在 knownFactUids 命中才判已知；nativeId 回退必须用 normalizeStatement 比较（KSC 事实无 statement 时返回 false，宁可注入也不丢纠正）。`app.mjs` 从注入记录构造 knownFactUids 与 nativeId→statement 映射。`persistence.mjs` 保存注入 facts 的 factUid/revision/sourceUri/scopeUri；`recover.mjs` 用 `FACT_LINE_RE` 从块行解析 statement。
+
+**真机**（session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103，同一会话跨代码版本）：turn1 注入 300（seq 25，161 tokens）→ 后端切到 500，turn3 候选 500 被误判 already_injected → turn5 factUid 修复后注入 500（seq 80，161 tokens）→ turn7 recover statement 修复前重复注入 500（seq 116）→ turn8 修复后候选 500 判 already_injected，need_satisfied_by_existing_context，无新 ledger。
+
+**证据/测试**：`docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054），6/6 检查；标准 483 / 465 pass + 18 skipped，full live 483/483。
+
+**限制**：同一会话跨多个代码版本，不是受控 A/B；mock LLM 与合成 topic fixture；已持久化的旧 300 文本不能撤回，只能保证后续纠正与去重；不证明线性一致。

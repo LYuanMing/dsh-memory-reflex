@@ -1088,3 +1088,10 @@
 - 后端版本保证不足：同一 Topic 内容下 ksc3 committed 与 ksc2 confirmed 的 relation_revision 都为 1，但 risk_revision 0→1、generation 不同；ksc3 旧 900 有 superseded_by，ksc2 为空。证据 `docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`（3,020 B，SHA256 89e5502271354116602fc466c433778b0e7bec93f92700f5823d6a2d6ef7818e），D-139。限制：合成 fixture，不是生产变化。
 
 - 异步召回跨 generation：onReady 合并前按当前 generation 丢弃旧 `fact-api` extra facts，并先清旧候选；新增 app 集成用例（gen-a 候选 + gen-b health，候选清空/dropped=1）。app 集成 47/47；标准 480 / 462 pass + 18 skipped（`docs/evidence/tests-full-20261201br.txt`，35,889 B，SHA256 a9469f6d2c2bc58fd734271cc85342dd389ed2d3f4145155cf0166a4a873b430）；full live 480/480（`docs/evidence/tests-full-20261201bs.txt`，35,822 B，SHA256 64e83a097cbd89b73f1075681e300b6a93c10bb60d54cd8d41895e81253b9a7f）。限制：fake 调度器，不是真实网络竞态。D-140。
+
+
+### 103. 已注入历史被纠正（2026-12-01）
+
+- 会话 `session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103`：旧 300 注入后后端纠正为 500；修复前候选 500 因 nativeId F001 被判 already_injected，修复后 turn5 注入 500（seq 80，161 tokens）；recover 缺 statement 又重复注入 turn7，补充 statement 持久化后 turn8 判 already_injected、无新 ledger。
+- 证据：`docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054）；6/6 检查；D-141；标准 483 / 465 pass + 18 skipped（`docs/evidence/tests-full-20261201bt.txt`，36,128 B，SHA256 ecb0e62894e33af56a2cb71c283bf8d1b7100910ddbfc2a045cc7fd5253089f6）；full live 483/483（`tests-full-20261201bu.txt`，36,053 B，SHA256 d16ad8faddaa2ee935ccf750d98569e30ba02cb83b5bc37216d38bbe6eca20be）。
+- 限制：同一会话跨多个代码版本、mock LLM、合成 fixture；不是受控 A/B，也不是 Task Success；旧 300 无法撤回。

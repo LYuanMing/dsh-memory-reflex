@@ -23,7 +23,11 @@ export class SessionPersistence {
     const injections = [...state.injections.values()].slice(-256).map((r) => ({
       id: r.id, needId: r.needId, needIds: r.needIds ?? (r.needId ? [r.needId] : []), messageId: r.messageId ?? null, seq: r.seq ?? null,
       tokens: r.tokens ?? 0, turn: r.turn ?? null, step: r.step ?? null,
-      facts: (r.facts ?? []).map((f) => ({ id: f.id, nativeId: f.nativeId ?? null, statement: f.statement ?? "" })),
+      facts: (r.facts ?? []).map((f) => ({
+        id: f.id, nativeId: f.nativeId ?? null, factUid: f.factUid ?? null,
+        revision: f.revision ?? null, sourceUri: f.sourceUri ?? null, scopeUri: f.scopeUri ?? null,
+        statement: f.statement ?? ""
+      })),
       feedback: r.feedback ?? null
     }));
     const snapshot = {

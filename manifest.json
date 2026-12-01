@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "8aac947215b1467119d1d8e9aeb927ab0df90445436b1c1b738f2ee5bb382b5a",
-      "bytes": 252448
+      "sha256": "a55ed248f4a1b46b426cdf210a8fbb742b131a09da5fd2b40a461c2128fa73de",
+      "bytes": 254345
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "4d0166f9bd02719018859ef1ac64f0813cfcb4911693e9503a84c948850a8ce5",
-      "bytes": 137431
+      "sha256": "7f9fc4504d7afc0d4f8c44feece843d475a2b94554f14e5d15ee386d2a1dc4a0",
+      "bytes": 138339
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "9d1eb3643cac82f37d19ff9e45fea31ffd43a13ce5587205811b9667ee68ab3c",
-      "bytes": 153696
+      "sha256": "d9bcdaddb833340d0eafec0f14820fb11aa668ce8b107f4f1d279c2ac16784a2",
+      "bytes": 154721
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -349,8 +349,8 @@
     },
     "preStepRevalidation": {
       "path": "docs/PRE_STEP_REVALIDATION_REPORT.md",
-      "sha256": "05cdbdc1632bd68824e393c3d58ad1ecb9cec857c50eb8282f390c553afe87c7",
-      "bytes": 12232
+      "sha256": "a1ca9a5c77c523ccd75a571a6593eafeb5fe6e5af12b0ba60f3807bbddd9f7b7",
+      "bytes": 13281
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
@@ -649,8 +649,13 @@
     },
     "m31928ValidationStatus": {
       "path": "docs/M31928_VALIDATION_STATUS.md",
-      "sha256": "0f2cea4da7ce1962a23bc9d2f8dbdd108377f5542c0babdd6677799abc892882",
-      "bytes": 4529
+      "sha256": "43e09883e2f3deccf32fbe3b2f2ba17fd634c5b66cc1cc10e229e6465492155f",
+      "bytes": 4901
+    },
+    "injectedHistoryCorrection": {
+      "path": "docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json",
+      "sha256": "519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054",
+      "bytes": 4048
     }
   },
   "acceptance": {
@@ -699,23 +704,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261201br.txt",
-        "standardSha256": "a9469f6d2c2bc58fd734271cc85342dd389ed2d3f4145155cf0166a4a873b430",
-        "standardBytes": 35889,
-        "full": "docs/evidence/tests-full-20261201bs.txt",
-        "fullSha256": "64e83a097cbd89b73f1075681e300b6a93c10bb60d54cd8d41895e81253b9a7f",
-        "fullBytes": 35822,
+        "standard": "docs/evidence/tests-full-20261201bt.txt",
+        "standardSha256": "ecb0e62894e33af56a2cb71c283bf8d1b7100910ddbfc2a045cc7fd5253089f6",
+        "standardBytes": 36128,
+        "full": "docs/evidence/tests-full-20261201bu.txt",
+        "fullSha256": "d16ad8faddaa2ee935ccf750d98569e30ba02cb83b5bc37216d38bbe6eca20be",
+        "fullBytes": 36053,
         "count": {
-          "tests": 480,
-          "pass": 480,
+          "tests": 483,
+          "pass": 483,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 480,
-          "livePass": 480,
+          "liveTests": 483,
+          "livePass": 483,
           "liveSkipped": 0,
           "standard": {
-            "tests": 480,
-            "pass": 462,
+            "tests": 483,
+            "pass": 465,
             "skipped": 18
           }
         }
@@ -4003,14 +4008,14 @@
         ]
       },
       "testsFullStandard": {
-        "path": "docs/evidence/tests-full-20261201br.txt",
-        "sha256": "a9469f6d2c2bc58fd734271cc85342dd389ed2d3f4145155cf0166a4a873b430",
-        "bytes": 35889
+        "path": "docs/evidence/tests-full-20261201bt.txt",
+        "sha256": "ecb0e62894e33af56a2cb71c283bf8d1b7100910ddbfc2a045cc7fd5253089f6",
+        "bytes": 36128
       },
       "testsFullLive": {
-        "path": "docs/evidence/tests-full-20261201bs.txt",
-        "sha256": "64e83a097cbd89b73f1075681e300b6a93c10bb60d54cd8d41895e81253b9a7f",
-        "bytes": 35822
+        "path": "docs/evidence/tests-full-20261201bu.txt",
+        "sha256": "d16ad8faddaa2ee935ccf750d98569e30ba02cb83b5bc37216d38bbe6eca20be",
+        "bytes": 36053
       },
       "contextPartialCondition": {
         "path": "docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json",
@@ -5069,6 +5074,34 @@
           "isolated Fact API snapshot",
           "not Task Success"
         ]
+      },
+      "injectedHistoryCorrection": {
+        "status": "live-isolated-not-controlled",
+        "date": "2026-12-01",
+        "session": "session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103",
+        "checks": "6/6",
+        "turns": {
+          "turn1": "300 injected seq25",
+          "turn3": "500 wrongly suppressed before factUid fix",
+          "turn5": "500 injected seq80 after factUid fix",
+          "turn7": "500 duplicated before recover statement fix",
+          "turn8": "500 already_injected no new ledger"
+        },
+        "fixes": [
+          "isKnown prefers factUid and compares statements for nativeId fallback",
+          "persistence keeps factUid/revision",
+          "recover parses statement from block lines"
+        ],
+        "evidence": {
+          "path": "docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json",
+          "sha256": "519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054",
+          "bytes": 4048
+        },
+        "limitations": [
+          "same session across code revisions, not a controlled A/B",
+          "mock LLM and synthetic fixture",
+          "an already persisted old value cannot be retracted"
+        ]
       }
     },
     "capabilities": [
@@ -5213,6 +5246,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T06:01:42.920Z",
+  "updatedAt": "2026-12-01T06:28:35.259Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
