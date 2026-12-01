@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "84bcaa5247969fe404a02a348e4693f884279f77edf343933b6798e665972a0d",
-      "bytes": 228888
+      "sha256": "e8b0d3933d946579a7e1ed0b708f6818880b1a8b7ad4f231f8c261ffdb83c13e",
+      "bytes": 229334
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "66176c530775b02cf96b2080c614ec0a26adf5156bf65653ea222f515a5f9e1c",
-      "bytes": 122401
+      "sha256": "99a03c86248f98766b50132da3943782fe45c9a6c9d029a7386d38ec5d810d36",
+      "bytes": 122990
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "e4c600acae756ebb94f5f12a0c076f9f2698e7b255d1329866c98607f006b4f0",
-      "bytes": 26845
+      "sha256": "218a660bcf92603742c5f50a64cc803914380c399f52a021c2f942e14f5a425a",
+      "bytes": 27097
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "1c97daf523ab76c08cf6223e2249d66ecdd8ac8e2cac8fea5524641e32ea10b9",
-      "bytes": 140249
+      "sha256": "973850ab387e1e8433404ee79ab1598f71cd362821b0c4348a3211791d501243",
+      "bytes": 140474
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -249,8 +249,8 @@
     },
     "cognitiveRecallBenchmark": {
       "path": "docs/COGNITIVE_RECALL_BENCHMARK.md",
-      "sha256": "c07cb51eb73d5d498decd9ce4878b77fb573fd6117e5028a5e1daf93c1fe62af",
-      "bytes": 8859
+      "sha256": "d8a73871777b8a55853314f07049df5100f4568f9070d8fb35d007000961c3e5",
+      "bytes": 9007
     },
     "memoryEvolutionBenchmark": {
       "path": "docs/MEMORY_EVOLUTION_BENCHMARK.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "11066cdcd89442bff80f29f865e9d97eeb566083d141244be9febe7995f758b7",
-      "bytes": 6529
+      "sha256": "3d06ba0b66636ec3f7e266e575dd56340dc3524b985c0aad3ed284747ef3adb1",
+      "bytes": 8648
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -499,13 +499,28 @@
     },
     "taskPerformanceRunner": {
       "path": "eval/task-performance.mjs",
-      "sha256": "9ae86261b261c5a0a047fa64bcb22342d431413bb590bad1e20355406e9cf51d",
-      "bytes": 5711
+      "sha256": "e55cdb60b532a9d69b69a9c0313431625fa39141846e4a6b14926018bfbf2e72",
+      "bytes": 6725
     },
     "taskPerformanceSummary": {
       "path": "eval/summarize-task-performance.mjs",
       "sha256": "44db28947dc79f7232450d3ccebe2165fafa7fa141ae307f53e465f25e2e6306",
       "bytes": 3000
+    },
+    "taskPerformanceD": {
+      "path": "eval/results/task-performance-d-20261201.json",
+      "sha256": "0a2941de0c70d24a117e8e0dc58a6d9c69caa242c0f6c71e34820428df1e8881",
+      "bytes": 15458
+    },
+    "taskPerformanceDMd": {
+      "path": "eval/results/task-performance-d-20261201.md",
+      "sha256": "a362ed0e9df20f413832e6871aed3f6d991ae453f585f4ac45bda5baafe1ab40",
+      "bytes": 1208
+    },
+    "dArmProbe": {
+      "path": "probe/indiscriminate-recall.mjs",
+      "sha256": "7dea848e6a31c32b4d0449214cca1781f13fae7aaae3ee5ddd1e4b54e9bf433b",
+      "bytes": 4359
     }
   },
   "acceptance": {
@@ -4419,18 +4434,31 @@
             "wrong": 2,
             "empty": 1,
             "note": "official 0.5.42 autoRecall=true, isolated ovcli config"
+          },
+          "D": {
+            "success": 0,
+            "wrong": 6,
+            "ambiguous": 2,
+            "failureGrounding": 1,
+            "injectedSessions": 7,
+            "p50Ms": 40749,
+            "p95Ms": 57721,
+            "note": "eval-only indiscriminate retrieval after every tool result; raw topic snippets, no need/grounding/gain"
           }
         },
         "strictComparable": {
           "tasks": 6,
           "A": 0,
-          "B": 5
+          "B": 5,
+          "D": 0
         },
         "evidence": {
           "ab": "eval/results/task-performance-ab-20261201.json",
           "abSha256": "a54107c548ead486fd3f5b7ced56daed7410295448d75552373dfa5ef0daf7f4",
           "c": "eval/results/task-performance-c-20261201.json",
-          "cSha256": "42a29a50272a0e624daeafcf2b292a5abc99f08ec11eeabe9c919c754a0c0c7b"
+          "cSha256": "42a29a50272a0e624daeafcf2b292a5abc99f08ec11eeabe9c919c754a0c0c7b",
+          "d": "eval/results/task-performance-d-20261201.json",
+          "dSha256": "0a2941de0c70d24a117e8e0dc58a6d9c69caa242c0f6c71e34820428df1e8881"
         },
         "limitations": [
           "single run per task per arm",
@@ -4553,7 +4581,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-01T00:25:00.000Z"
+    "updatedAt": "2026-12-01T00:16:00.000Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -4585,6 +4613,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T00:25:00.000Z",
+  "updatedAt": "2026-12-01T00:16:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

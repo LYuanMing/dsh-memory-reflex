@@ -1001,7 +1001,7 @@
 ## 93. E7 Task Performance pilot（2026-12-01）
 
 - 9 个真实配置问题（`eval/task-performance-cases.json`），Ollama qwen3.5:4b-32k + 真实 OpenViking 0.5.3 只读；prompt 要求先调用一次 working_directory 再只回答数字。
-- A 无记忆：success 0、wrong 6、ambiguous 2、failure_grounding 1；B Reflex active + FactIndex：success 5、wrong 1、ambiguous 2、failure_grounding 1，6 个会话有注入，5 个 success 均注入期望事实；C 官方 Auto Recall 仅 T1/T5/T7：0 success、2 wrong、1 timeout（200 s）。
+- A 无记忆：success 0、wrong 6、ambiguous 2、failure_grounding 1；B Reflex active + FactIndex：success 5、wrong 1、ambiguous 2、failure_grounding 1，6 个会话有注入，5 个 success 均注入期望事实；D 每次工具后无差别检索：0 success、6 wrong、2 ambiguous、1 failure，7 个任务有注入；C 官方 Auto Recall 仅 T1/T5/T7：0 success、2 wrong、1 timeout（200 s）。
 - B 唯一 wrong 的 T2 无注入（gap_not_covered），属弃权后幻觉；T4 注入同一 ambiguous 事实仍记 ambiguous；T6 两臂都答错，与 grounding miss 一致。
-- 证据：`eval/results/task-performance-ab-20261201.json`（A54107C5…）、`.md`、`eval/results/task-performance-c-20261201.json`（42A29A50…）；报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
+- 证据：`eval/results/task-performance-ab-20261201.json`（A54107C5…）、`.md`、`eval/results/task-performance-c-20261201.json`（42A29A50…）、`eval/results/task-performance-d-20261201.json`（0A2941DE…）、eval-only probe `probe/indiscriminate-recall.mjs`；报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
 - 限制：每任务每臂 1 次、非盲测、4B 模型、assistant 审计；严格可比 6 任务中 B 5/6、A 0/6；未测 token、重复工具、历史利用率；不是生产能力或放行证据。

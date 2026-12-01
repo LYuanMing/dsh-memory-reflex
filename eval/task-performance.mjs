@@ -30,6 +30,14 @@ function patchFor(arm, task) {
     writeFileSync(path, baseB.replace("dir: 'D:/OpenVikingData/_work/reflex-ollama-task'", "dir: '" + dir.replace(/\\/g, "/") + "'"));
     return { path, env: {} };
   }
+  if (arm === "D") {
+    const path = join(work, "d-arm-" + task.id + ".patch.yml");
+    const dir = join(work, "d-arm-" + task.id);
+    mkdirSync(dir, { recursive: true });
+    const block = "\n- insert:\n    - id: d-arm-indiscriminate-recall\n      name: 'D:/OpenVikingData/dsh-memory-reflex/probe/indiscriminate-recall.mjs'\n      config:\n        baseUrl: http://127.0.0.1:1934\n        apiKeyEnv: OPENVIKING_API_KEY\n        scopeUri: 'viking://user/admin/memories/topics/openviking/'\n        maxTopics: 5\n        maxChars: 400\n        timeoutMs: 8000\n        auditDir: '" + dir.replace(/\\/g, "/") + "'\n";
+    writeFileSync(path, baseA.replace(/\s*$/, "\n") + block);
+    return { path, env: {} };
+  }
   const path = join(work, "official-" + task.id + ".patch.yml");
   const block = "\n- insert:\n    - id: openviking-memory-official\n      name: '" + official + "'\n      config:\n        endpoint: http://127.0.0.1:1934\n        apiKey: '" + conf.api_key + "'\n        user: admin\n        account: default\n        autoRecall: true\n        autoCapture: false\n        recallLimit: 5\n        scoreThreshold: 0.35\n";
   writeFileSync(path, baseA.replace(/\s*$/, "\n") + block);
@@ -61,6 +69,10 @@ for (const task of cases) {
     else outcome = norm(answer).includes(expected) ? "success" : (norm(answer).length ? "wrong" : "empty");
     const auditDir = join(work, "reflex-" + task.id);
     let injected = 0, sessionId = null;
+    if (arm === "D" && existsSync(join(work, "d-arm-" + task.id, "d-arm.jsonl"))) {
+      const lines = readFileSync(join(work, "d-arm-" + task.id, "d-arm.jsonl"), "utf8").trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
+      injected = lines.filter((x) => x.kind === "injected").length;
+    }
     if (arm === "B" && existsSync(join(auditDir, "decisions.jsonl"))) {
       const lines = readFileSync(join(auditDir, "decisions.jsonl"), "utf8").trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
       sessionId = lines.find((x) => x.kind === "agent_created")?.agentId ?? null;
