@@ -236,3 +236,11 @@
 - 会话 `session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103`：turn1 注入旧 300（seq 25、161 tokens）；后端把同一 knowledge key 纠正为 500 后，turn3 候选 500 因 nativeId F001 与旧 300 相同被误判 `already_injected`；修复 `isKnown` 优先 factUid/statement 后 turn5 注入 500（seq 80、161 tokens）；recover 缺 statement 导致 turn7 重复注入 500（seq 116）；`recover.mjs` 解析事实行 statement、`persistence.mjs` 保存 factUid/revision 后，turn8 候选 500 判 `already_injected`、`need_satisfied_by_existing_context`，无新 ledger。
 - 证据 `docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 `519fdbf6…c0054`）；6/6 检查；D-141；测试证据 `docs/evidence/tests-full-20261201bt.txt`（483 / 465 pass + 18 skipped）与 `tests-full-20261201bu.txt`（483/483 live）。
 - 限制：同一会话跨多个代码版本，不是受控 A/B；mock LLM 与合成 topic fixture；已持久化的旧 300 文本不能撤回，只保证后续纠正与去重。
+
+## 工具失败阻塞需求同步兜底（2026-12-01）
+
+- 真实回合 `session-f74af6a4-71e6-41e2-86d4-d39454207f21`：用户 need 已有 64 候选，工具结果新建的 blocking recovery need 候选为 0；旧 `anyCandidates` 全局门跳过 bounded sync recall，异步在 turn end 被取消，`no_candidates` 弃权。
+- 修复 `core/runtime/app.mjs`：删除全局门，只对自身无候选的 blocking need 执行 `reserveSync` + 同步 `recallFor`；新增 app 集成回归用例（48/48）。
+- 修复后 `session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594` 的 recovery need 异步结果在决策前 212 ms 到达（181 facts、64 候选），未触发同步分支；真实语料无 grounded COM15 failure_cause，`gap_not_covered` 弃权，无注入无账本。
+- 证据 `docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 `0550f575…d09a`）；D-142；标准 484 / 466 pass + 18 skipped（`docs/evidence/tests-full-20261201bv.txt`），full live 484/484（`tests-full-20261201bw.txt`）。
+- 限制：同步分支只有集成测试证据；延迟后端 200/450/550 ms 仍为异步先到；mock LLM 与固定工具命令，不是 Task Success。
