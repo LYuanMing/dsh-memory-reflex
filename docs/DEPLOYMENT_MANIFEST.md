@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `dffe54b`（2026-12-01：P036 Topic 后继：Topic 只返回旧 900 时由 KSC `resolve→current` 补 300，旧 Topic 候选附着 KSC 生命周期后被 validity gate 以 `stale_lifecycle` 拒绝，只注入 300（161 tokens，条件化 marker）；官方上下文已有 300 时 `fully_known_context` 弃权、无 ledger；隔离 2-fact fixture，9 项检查通过；测试 474（标准 456 pass + 18 skipped；full live 474/474）；前序 `bd46bcf`：E8 消费端验证：Reflex active + Fact API v2 两步会话只注入 canonical 200 ms，8/8 检查；前序 `5de6061`：E8 演进传播修复：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`；`relations.py` 允许 `explicit_marker` 满足 `effective_time` guard；`registry_sync`/`ksc.pipeline`/`project_registry` 支持 `--user-space`。E8 检查 8/8；隔离 Fact API v2 同一快照仅 1 条 current、3 条 superseded。测试 470（标准 452 pass + 18 skipped；full live 470/470）；memory_ops 611 tests OK；前序 `a0cf840`：E8 演进传播 5/8 缺口实验；前序 E1 真实工作负载 `4832b92`（32 会话 30+30 点、10 正例、0 FP/FN） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `f01bfaf`（2026-12-01：pre-step revision 重查：open need 候选带 KSC relation/risk revision 时强制 health、1 s 下限；失败置 revisionUnverified，revision-bearing KSC 事实以 revision_unverified 拒绝；修复 riskRevision=0 被跳过；标准 477 / 459 pass + 18 skipped，full live 477/477；前序 `dffe54b`：P036 Topic 后继：Topic 只返回旧 900 时由 KSC `resolve→current` 补 300，旧 Topic 候选附着 KSC 生命周期后被 validity gate 以 `stale_lifecycle` 拒绝，只注入 300（161 tokens，条件化 marker）；官方上下文已有 300 时 `fully_known_context` 弃权、无 ledger；隔离 2-fact fixture，9 项检查通过；测试 474（标准 456 pass + 18 skipped；full live 474/474）；前序 `bd46bcf`：E8 消费端验证：Reflex active + Fact API v2 两步会话只注入 canonical 200 ms，8/8 检查；前序 `5de6061`：E8 演进传播修复：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`；`relations.py` 允许 `explicit_marker` 满足 `effective_time` guard；`registry_sync`/`ksc.pipeline`/`project_registry` 支持 `--user-space`。E8 检查 8/8；隔离 Fact API v2 同一快照仅 1 条 current、3 条 superseded。测试 470（标准 452 pass + 18 skipped；full live 470/470）；memory_ops 611 tests OK；前序 `a0cf840`：E8 演进传播 5/8 缺口实验；前序 E1 真实工作负载 `4832b92`（32 会话 30+30 点、10 正例、0 FP/FN） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、`ksc/markers.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照 `_backup/memory_ops-20261201T0205-e8markers.zip`（7,923,817 B，SHA256 `B1CF39BA…ECF7`） |
@@ -213,3 +213,11 @@
 - 场景 B `session-ccfc8841-5e81-4b12-9127-e704aae46e8e`：official plugin 已把 300 放入可见上下文；Reflex 判 `fully_known`，abstain `fully_known_context`，无注入、无 ledger。
 - 证据 `docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`（36,838 B，SHA256 `cfa56e5b…088`）；D-135；回归测试 `test/integration/app.test.mjs`；测试证据 `docs/evidence/tests-full-20261201bj.txt`（474 / 456 pass + 18 skipped）与 `tests-full-20261201bk.txt`（474/474 live）。
 - 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产 Topic 写入；300 是条件化参考，不是确定当前值；非生产检索质量或 Task Success。
+
+## Pre-step revision 重查证据（2026-12-01）
+
+- `core/runtime/app.mjs` 新增 `refreshBackendRevisions`：只在 open need 的候选带 KSC `relationRevision`/`riskRevision` 时运行，强制 `factApi.ensureReady({force:true})`（1 s 下限），更新 state 并写 `fact_api_revision_refresh`；失败写 `fact_api_revision_unverified`，置 `state.revisionUnverified`。
+- `core/select/validity.mjs`：relation/risk revision 改为 `!== null` 比较（risk 0 不再被跳过）；刷新失败时 revision-bearing KSC 事实返回 `revision_unverified`；无 KSC revision 的 Topic 事实不受影响。
+- 测试：`test/unit/validity.test.mjs` 20/20；`test/integration/app.test.mjs` 45/45（强制刷新 revision 1→2、risk 0→3；失败后 fail-closed）；标准 477 / 459 pass + 18 skipped（`docs/evidence/tests-full-20261201bl.txt`），full live 477/477（`tests-full-20261201bm.txt`）。
+- 限制：未在真实 DSH 步骤诱发并发 relation/risk 变化；读取到落盘之间的窗口仍存在；v2 服务不暴露 `risk_revision` 时该维度无法校验。D-136。
+
