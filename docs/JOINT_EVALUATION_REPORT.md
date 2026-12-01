@@ -258,3 +258,9 @@
 - 结果：10 正例、0 FP、0 FN，precision/recall 1.00；合成 100 点仍 100/100。
 - 过程中修正过宽标签（成功读取≠need）并修复 2 个 R13 状态 JSON FP（`{"recorded":true}`）；修复在观察之后，不是盲测。
 - 限制：10 个正例、2 个 tool 错误、本机开发负载、离线重放、非人审。报告 `docs/E1_REAL_WORKLOAD_BENCHMARK.md`；D-131。
+
+### 7.16 E8 演进传播：Executor → Registry → KSC（2026-12-01）
+
+- 隔离 5-fact fixture，Executor 执行同 topic dedup、跨 topic dedup、同 subject supersede；重建 Registry + KSC 后 5/8 不变量通过。
+- 缺口：跨 topic supersede 无 successor（`superseded_by=[]`）；`已合并` 断言仍 current；无 DUPLICATE 关系。消费端因此无法按关系跟随取代，且会把重复事实当 current。
+- 限制：合成 fixture、手工提案、不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复。报告 `docs/E8_EVOLUTION_PROPAGATION.md`；D-132。

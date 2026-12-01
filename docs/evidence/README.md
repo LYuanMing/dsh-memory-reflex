@@ -1030,3 +1030,11 @@
 - 指标：60 点（30 user + 30 tool）中 10 正例、0 FP、0 FN；user 8/8、tool 2/2；22 条 user 负例与 28 条成功工具结果未触发。
 - 修复：`isStatusOnlyOutput` 阻止 `{"recorded":true}` 触发 R13；状态词加入通用实体过滤。
 - 限制：标签 assistant_curated 非人审；10 个正例、2 个 tool 错误；本机开发负载；离线重放；FP 修复在观察之后，非盲测；不测检索/注入/Task Success。
+
+## 97. E8 演进传播：Executor → Registry → KSC（2026-12-01）
+
+- 结果 `eval/results/memory-evolution-propagation-20261201.json`（4,317 B，SHA256 1F921C82C91A5C1C05F30F4CC1BE30F43B602275FF3E21C9FC5616063E2DABC8）
+- 脚本 `eval/memory-evolution-propagation.mjs`、`eval/lib/evolution_propagation.mjs`、`eval/lib/evolution_probe.py`；单测 `test/unit/evolution-propagation.test.mjs` 2/2。
+- 方法：隔离 `_work/e8-evolution-propagation` 5-fact / 2-topic fixture；Executor 执行 `DEDUP_FACT`、`CROSS_TOPIC_DEDUP`、`SUPERSEDE_FACT`；`registry_sync` + `ksc.pipeline` 重建后检查 lifecycle/successor/duplicate；无 OpenViking/LLM/生产写入。
+- 结果：5/8 检查通过；缺口为跨 topic supersede 无 `superseded_by`、`已合并` 断言仍 `current`、无 DUPLICATE 关系。
+- 限制：合成 fixture、手工提案；不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`idempotent_existing` 不等于并发 CAS。

@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "4e7ab3e93298a9d808cc9d55d9546c79bb84fb4541d153cc634fedbbde75f93b",
-      "bytes": 234813
+      "sha256": "d9ca116b60b51ec6acd645dae1bed08048c32f5d56440026f85396eb1d176194",
+      "bytes": 236059
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "cd0eea3bdf67bfcb47decec61adbca079f48375b368de214f72e64784b1a3ea8",
-      "bytes": 126722
+      "sha256": "04258d663b6bd1fd45c72c5d4cc437c09334acd75548d71820f5b53c86a06f68",
+      "bytes": 127659
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "230bd6c339bcd172e3aa6f4012fe8e0ab31e54839c24fcbb1b4b240d8e10e61d",
-      "bytes": 28995
+      "sha256": "609e0c61be497a75ff69c194b0d97fcb3d2adafe8be0dace2dfcc2f011b1766f",
+      "bytes": 29582
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "d9de4988c5577fd104e01a4ea0c05068aed3113f14e0c0b94b91f32ef74f60d4",
-      "bytes": 143345
+      "sha256": "19e59cff51a27e6abde4ad663580aaf534368742fa6f7621652e3095328a0af0",
+      "bytes": 144303
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -561,6 +561,36 @@
       "path": "eval/session-ids-e1.txt",
       "sha256": "a8f928b4f16e912eca047ea4552caca46b2c007aabefd6ab1afa9fc231a00392",
       "bytes": 1486
+    },
+    "e8EvolutionPropagationReport": {
+      "path": "docs/E8_EVOLUTION_PROPAGATION.md",
+      "sha256": "38219461f21107d302ec625c5e3f9072cdc7b2dccf2dd0aeebd2ecddb88d9f42",
+      "bytes": 4116
+    },
+    "e8EvolutionPropagationRunner": {
+      "path": "eval/memory-evolution-propagation.mjs",
+      "sha256": "74272825cf4a640863b62eb7e929bc2342b7ac44f13235fde29b3a01e41c7e01",
+      "bytes": 3113
+    },
+    "e8EvolutionPropagationLib": {
+      "path": "eval/lib/evolution-propagation.mjs",
+      "sha256": "c66cc24789fa954e0f995b2db2ef32e4b64b42be9b47203c4394a7d81fa16ec2",
+      "bytes": 3016
+    },
+    "e8EvolutionProbe": {
+      "path": "eval/lib/evolution_probe.py",
+      "sha256": "e82e6783f89de6dc4f9c53c3a9a18e0de06469811b026b857ce4aaa0a655e969",
+      "bytes": 5488
+    },
+    "e8EvolutionPropagationResult": {
+      "path": "eval/results/memory-evolution-propagation-20261201.json",
+      "sha256": "1f921c82c91a5c1c05f30f4cc1be30f43b602275ff3e21c9fc5616063e2dabc8",
+      "bytes": 4317
+    },
+    "e8EvolutionPropagationTest": {
+      "path": "test/unit/evolution-propagation.test.mjs",
+      "sha256": "b1bcabc383d6d1d30b0130cbfee585c3f040a3db3de1657492b8716a940e307c",
+      "bytes": 2899
     }
   },
   "acceptance": {
@@ -609,23 +639,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261201bb.txt",
-        "standardSha256": "6192562056bcaaedc06afb63e28c19b288c686eaaf0100c8f1c6bf505115db03",
-        "standardBytes": 34879,
-        "full": "docs/evidence/tests-full-20261201bc.txt",
-        "fullSha256": "fb0f614e295ef2f47159ffbd9b4e7a186616957407301d461cdf4103ee2775e3",
-        "fullBytes": 34774,
+        "standard": "docs/evidence/tests-full-20261201bd.txt",
+        "standardSha256": "7813f3adebe870da5aa01a0928955ce3d89fe014862846a7a256c42bc9fe1f26",
+        "standardBytes": 35050,
+        "full": "docs/evidence/tests-full-20261201be.txt",
+        "fullSha256": "76dda350ef160fd66e1516fed27d6551b236ee89514642dde5768b349c29e17a",
+        "fullBytes": 34940,
         "count": {
-          "tests": 468,
-          "pass": 468,
+          "tests": 470,
+          "pass": 470,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 468,
-          "livePass": 468,
+          "liveTests": 470,
+          "livePass": 470,
           "liveSkipped": 0,
           "standard": {
-            "tests": 468,
-            "pass": 450,
+            "tests": 470,
+            "pass": 452,
             "skipped": 18
           }
         }
@@ -3913,14 +3943,14 @@
         ]
       },
       "testsFullStandard": {
-        "path": "docs/evidence/tests-full-20261201bb.txt",
-        "sha256": "6192562056bcaaedc06afb63e28c19b288c686eaaf0100c8f1c6bf505115db03",
-        "bytes": 34879
+        "path": "docs/evidence/tests-full-20261201bd.txt",
+        "sha256": "7813f3adebe870da5aa01a0928955ce3d89fe014862846a7a256c42bc9fe1f26",
+        "bytes": 35050
       },
       "testsFullLive": {
-        "path": "docs/evidence/tests-full-20261201bc.txt",
-        "sha256": "fb0f614e295ef2f47159ffbd9b4e7a186616957407301d461cdf4103ee2775e3",
-        "bytes": 34774
+        "path": "docs/evidence/tests-full-20261201be.txt",
+        "sha256": "76dda350ef160fd66e1516fed27d6551b236ee89514642dde5768b349c29e17a",
+        "bytes": 34940
       },
       "contextPartialCondition": {
         "path": "docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json",
@@ -4634,6 +4664,29 @@
           "status words excluded from technical entities"
         ],
         "note": "deterministic sample from 32 real sessions; offline detector replay; not human-reviewed; the FP fix happened after observing the FP, so 1.00 is not an independent blind result; no retrieval/injection/Task Success"
+      },
+      "e8EvolutionPropagation": {
+        "status": "benchmarked",
+        "date": "2026-12-01",
+        "report": "docs/E8_EVOLUTION_PROPAGATION.md",
+        "script": "eval/memory-evolution-propagation.mjs",
+        "probe": "eval/lib/evolution_probe.py",
+        "result": {
+          "path": "eval/results/memory-evolution-propagation-20261201.json",
+          "sha256": "1f921c82c91a5c1c05f30f4cc1be30f43b602275ff3e21c9fc5616063e2dabc8",
+          "bytes": 4317
+        },
+        "checks": {
+          "total": 8,
+          "passed": 5,
+          "failed": 3
+        },
+        "gaps": [
+          "cross-topic supersede has superseded_by=[] (no successor link)",
+          "dedup-marked assertions remain lifecycle=current",
+          "no DUPLICATE relation for dedup markers"
+        ],
+        "note": "isolated 5-fact / 2-topic fixture; Executor DEDUP_FACT, CROSS_TOPIC_DEDUP, SUPERSEDE_FACT then Registry+KSC rebuild; no production write, no OpenViking, no LLM; proposals are hand-built, so automatic discovery/LLM adjudication/CAS/Canary are not validated"
       }
     },
     "capabilities": [
@@ -4746,7 +4799,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-01T01:26:00.475Z"
+    "updatedAt": "2026-12-01T01:38:34.029Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -4778,6 +4831,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T01:26:00.475Z",
+  "updatedAt": "2026-12-01T01:38:34.029Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

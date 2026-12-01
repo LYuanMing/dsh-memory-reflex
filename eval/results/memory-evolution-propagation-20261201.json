@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "kind": "memory-evolution-propagation-v1",
+  "generatedAt": "2026-12-01T01:35:27.242Z",
+  "labelSource": "deterministic-isolated-probe",
+  "base": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\e8-evolution-propagation",
+  "factCountBefore": 3,
+  "operations": [
+    {
+      "name": "same-topic dedup",
+      "operation": "DEDUP_FACT",
+      "status": "completed",
+      "factCountBefore": 3,
+      "factCountAfter": 3
+    },
+    {
+      "name": "cross-topic dedup",
+      "operation": "CROSS_TOPIC_DEDUP",
+      "status": "completed",
+      "factCountBefore": 2,
+      "factCountAfter": 2
+    },
+    {
+      "name": "same-subject supersede",
+      "operation": "SUPERSEDE_FACT",
+      "status": "completed",
+      "factCountBefore": 3,
+      "factCountAfter": 3
+    }
+  ],
+  "staleReuseStatus": "idempotent_existing",
+  "ksc": {
+    "assertions": 5,
+    "generation": "gen-f7c84b0e529fde0bc3dc4256",
+    "assertionCount": 5
+  },
+  "checks": [
+    {
+      "id": "operations_completed",
+      "ok": true,
+      "detail": "same-topic dedup:completed,cross-topic dedup:completed,same-subject supersede:completed"
+    },
+    {
+      "id": "no_fact_deleted",
+      "ok": true,
+      "detail": "3->3,2->2,3->3"
+    },
+    {
+      "id": "marks_present",
+      "ok": true,
+      "detail": "dedup/cross-dedup/supersede markers"
+    },
+    {
+      "id": "stale_proposal_refused",
+      "ok": true,
+      "detail": "stale_reuse_status=idempotent_existing"
+    },
+    {
+      "id": "ksc_supersede_lifecycle",
+      "ok": true,
+      "detail": "superseded"
+    },
+    {
+      "id": "ksc_successor_link",
+      "ok": false,
+      "detail": "superseded_by=[]"
+    },
+    {
+      "id": "ksc_dedup_lifecycle",
+      "ok": false,
+      "detail": "current,current"
+    },
+    {
+      "id": "ksc_duplicate_relation",
+      "ok": false,
+      "detail": "[null,null]"
+    }
+  ],
+  "observations": {
+    "superseded": [
+      {
+        "text": "控制周期为 137 ms。 [已取代；由 viking://user/topic-verify/memories/topics/ovtest/beta.md#F002 取代]",
+        "lifecycle": "superseded",
+        "basis": "explicit_authoritative",
+        "supersededBy": [],
+        "supersedes": [],
+        "relations": null,
+        "relationCount": 0
+      }
+    ],
+    "dedup": [
+      {
+        "text": "控制周期为 137 ms。 [已合并；与 F001 重复]",
+        "lifecycle": "current",
+        "basis": "derived_supported",
+        "supersededBy": [],
+        "supersedes": [],
+        "relations": null,
+        "relationCount": 0
+      },
+      {
+        "text": "控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]",
+        "lifecycle": "current",
+        "basis": "derived_supported",
+        "supersededBy": [],
+        "supersedes": [],
+        "relations": null,
+        "relationCount": 0
+      }
+    ],
+    "allControlCycle": [
+      {
+        "text": "控制周期为 137 ms。 [已取代；由 viking://user/topic-verify/memories/topics/ovtest/beta.md#F002 取代]",
+        "lifecycle": "superseded",
+        "basis": "explicit_authoritative",
+        "supersededBy": [],
+        "supersedes": [],
+        "relations": null,
+        "relationCount": 0
+      },
+      {
+        "text": "控制周期为 137 ms。 [已合并；与 F001 重复]",
+        "lifecycle": "current",
+        "basis": "derived_supported",
+        "supersededBy": [],
+        "supersedes": [],
+        "relations": null,
+        "relationCount": 0
+      },
+      {
+        "text": "控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]",
+        "lifecycle": "current",
+        "basis": "derived_supported",
+        "supersededBy": [],
+        "supersedes": [],
+        "relations": null,
+        "relationCount": 0
+      },
+      {
+        "text": "控制周期为 200 ms。",
+        "lifecycle": "current",
+        "basis": "derived_supported",
+        "supersededBy": [],
+        "supersedes": [],
+        "relations": null,
+        "relationCount": 0
+      }
+    ]
+  },
+  "note": "isolated fixture under _work; no production memory, OpenViking, network or LLM; executes DEDUP_FACT, CROSS_TOPIC_DEDUP and SUPERSEDE_FACT through the Phase 5.5 Executor, then rebuilds Registry + KSC and checks propagation"
+}

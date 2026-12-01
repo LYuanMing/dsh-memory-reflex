@@ -2015,3 +2015,15 @@
 **限制**：标签为 assistant_curated 非人审；仅 10 个正例、2 个 tool 错误；会话是本机开发/诊断负载；离线重放不是真实执行；FP 修复发生在观察到 FP 之后，因此 1.00 不是独立盲测。
 
 **证据**：`eval/results/need-real-benchmark-20261201.json`（SHA256 ad807938…3872）、`eval/session-ids-e1.txt`（a8f928b4…0392）、`docs/E1_REAL_WORKLOAD_BENCHMARK.md`。
+
+## D-132 E8 演进传播：Executor 标记到 KSC 的 5/8 不变量
+
+**做法**：隔离 2-topic / 5-fact fixture，通过 Phase 5.5 Executor 执行 `DEDUP_FACT`、`CROSS_TOPIC_DEDUP`、`SUPERSEDE_FACT`，再重建 Registry + KSC，检查 lifecycle/successor/duplicate 传播；不连 OpenViking、不调 LLM、不写生产。
+
+**通过**：三个操作 completed；不删除事实（3→3、2→2、3→3）；三种标记写入原文；陈旧提案复用返回 `idempotent_existing` 未二次写入；KSC 从 `已取代；由 … 取代` 判出 `lifecycle=superseded`。
+
+**未通过（3 个真实缺口）**：① 跨 topic supersede 的 `superseded_by=[]`，KSC 未把 replacement URI 解析为 successor；② `已合并` 标记后断言仍为 `lifecycle=current`；③ 无 DUPLICATE 关系。因此 Fact API v2 仍会把重复事实当 current 返回，Reflex successor 解析无法跟随跨 topic 取代。
+
+**限制**：5-fact 合成 fixture；提案手工构造，不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`idempotent_existing` 不等于并发 CAS；不改生产 Active/Tier2。
+
+**证据**：`eval/results/memory-evolution-propagation-20261201.json`（SHA256 1f921c82…abc8）、`docs/E8_EVOLUTION_PROPAGATION.md`。

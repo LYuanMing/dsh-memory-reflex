@@ -1033,3 +1033,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 首版把 investigative success 标 need，tool recall 0.2（8 假阴性）；改保守口径后出现 2 个 FP（`{"recorded":true}` 触发 R13）。新增 `isStatusOnlyOutput` 并在 R13 排除，复跑 60/60。该修复在观察 FP 之后完成，不是独立盲测。
 - 限制：仅 10 个正例、2 个 tool 错误；本机开发负载；离线重放；不测检索/注入/OTR/Task Success；标签非人审。
 - 报告 `docs/E1_REAL_WORKLOAD_BENCHMARK.md`；D-131；结果 `eval/results/need-real-benchmark-20261201.json`（SHA256 ad807938…3872）。
+
+## 2.46 E8 演进传播：Executor → Registry → KSC（2026-12-01）
+
+- 隔离 2-topic / 5-fact fixture，三次 Executor 操作（同 topic dedup、跨 topic dedup、同 subject supersede）后重建 Registry + KSC；不连 OpenViking、不调 LLM、不写生产。
+- 5/8 检查通过：操作 completed、不删除事实、三种标记写入、陈旧提案返回 `idempotent_existing`、KSC 识别 `已取代` → `superseded`。
+- 3 个缺口：跨 topic supersede 的 `superseded_by=[]`；`已合并` 断言仍 `current`；无 DUPLICATE 关系。Fact API v2 仍会把重复事实当 current 返回，Reflex 无法跟随跨 topic successor。
+- 限制：5-fact 合成 fixture、手工提案、不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；不是生产语料统计。
+- 报告 `docs/E8_EVOLUTION_PROPAGATION.md`；D-132；结果 `eval/results/memory-evolution-propagation-20261201.json`（SHA256 1f921c82…abc8）。
