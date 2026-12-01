@@ -8,10 +8,10 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `4142128`（2026-12-01：E8 演进传播隔离实验：Executor 三次操作后重建 Registry+KSC，5/8 不变量通过，发现跨 topic successor 缺失、dedup 标记仍 current、无 DUPLICATE 关系；测试 470（标准 452 pass + 18 skipped；full live 470/470）；前序 `d54af77`：文档刷新 E1 真实工作负载状态；前序 `4832b92`：E1 真实工作负载 Need Detection：32 个真实会话 / 8 workspace 抽取 30 user-message + 30 tool-result；10 正例、0 FP、0 FN（user 8/8、tool 2/2），合成 100 点仍 100/100；修复 R13 对 `{"recorded":true}` 状态 JSON 的误触发；标签 assistant_curated、离线重放、非人审；测试 468（标准 450 pass + 18 skipped；full live 468/468）；前序 `6dbeef8`：工具失败 focus 过滤 TypeError/工具信封词（D-128），Shadow 审计 18/40 通用 focus 的直接修复；测试 459（标准 441 pass + 18 skipped；full live 459/459）；前序 `71959da`：E7 增加 P Proposed+Memory Gain 臂，与 B 在 9 任务上结果和注入事实完全相同；前序 `1d0d14d`：E7 增加 D 每次工具后无差别检索臂：9 任务 0/9（7 个任务有注入，原始 topic 片段），说明有检索/有注入本身不等于收益；前序 `b060a01`：刷新 `docs/COGNITIVE_RECALL_BENCHMARK.md` 的 E1–E7 状态；前序 `ece37e5`：E7 Task Performance pilot：9 个真实配置问题，Ollama qwen3.5:4b-32k + 真实 OpenViking 只读；A 无记忆 0/9、B Reflex active 5/9（严格可比 6 任务 5/6）、C 官方 Auto Recall 0/3 且 T5 200s 超时；B 的 5 个 success 均注入期望事实，T2 弃权后模型幻觉、T4 注入同一 ambiguous 事实、T6 两臂都答错；单样本非盲测、4B 模型、assistant 审计，不是统计结论；测试 458；前序 `565ca13`：E2 Fact Retrieval 基准（冻结 782 facts / 100 tasks / 41 正例）：topic5 topic recall 0.439、dense64 @64 0.9756、hybrid64 1.00（bm25 1.00 为关键词泄漏）；当前生产 topics 深度 5/8/14 recall 0.2927/0.3659/0.6341；绑定检索 recall@5 0.9833–1.00 但约 1/3 同属性干扰排在期望前；索引 10.9 MB、build 51.5 s、10 条更新 593 ms；未测 semantic sufficient set/held-out/Task Success；前序 `3c095df`：E1 Need Detection 100 决策点基准（50 正 + 50 负、10 类各 10、30 条真实摘录 + 70 条场景）修复后 100/100，修复输出指令被当约束、imperative check 被当知识问题；24 会话 v9 检测 admitted 28，修复前后不变；测试 458/458 live；前序 `4effd0a`：E6 Runtime Delivery 真实审计日志与多 need `needIds` 记账，Shadow 候选 OTR 0.275、active 0.426，40 次注入 p50 5 ms / p95 8 ms；前序 `99bd9f3` E5 Memory Gain 40/40、`9cfe73c` E4 上下文感知基准 80 条（8 态 × 10）；修复“多键事实只覆盖一键仍判 fully_known”，修复前 70/80、修复后 80/80，KnownSuppressionRate 1.00 / NovelKnowledgeRecall 1.00 / FalseSuppressionRate 0；测试 451/451 live；前序 `234b07f` E3 绑定对抗集 78 条（60 注入 + 18 弃权）78/78 与单位作用域回归修复、`2489652` Shadow 需求审计、`6d8aeba` Shadow 窗口、`816159d` 联合检索复核、`1611cef` T2/T3 修复、`4365223` E1–E7 benchmark 刷新、`1342f2f` 文档收尾、`7a3583b` Task Success 标签审计、`4a721f2` 扩展与 4 个属性/断言修复、`9929f2b` 首批 pilot、`9e6a905` 语义等价上下文抑制、`d0d0322` partial/condition、`83105f5` 旧版本双向处理、`c037120` 冲突标注；`.gitattributes` 固定 LF） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `5de6061`（2026-12-01：E8 演进传播修复：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`；`relations.py` 允许 `explicit_marker` 满足 `effective_time` guard；`registry_sync`/`ksc.pipeline`/`project_registry` 支持 `--user-space`。E8 检查 8/8；隔离 Fact API v2 同一快照仅 1 条 current、3 条 superseded。测试 470（标准 452 pass + 18 skipped；full live 470/470）；memory_ops 611 tests OK；前序 `a0cf840`：E8 演进传播 5/8 缺口实验；前序 E1 真实工作负载 `4832b92`（32 会话 30+30 点、10 正例、0 FP/FN） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
-| memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照见 `_backup/memory_ops-20261129T2245.zip`（113 files / 5,841,869 B，SHA256 `1BE1DD19…`） |
+| memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、`ksc/markers.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照 `_backup/memory_ops-20261201T0205-e8markers.zip`（7,923,817 B，SHA256 `B1CF39BA…ECF7`） |
 | service_manager | 非 git 目录 | 当前文件树 | 无远程备份；PID 复用防护为 2026-11-29 本轮修改 |
 
 工作树：除本轮交付提交外应 clean；`18087` 垃圾文件已移除。
@@ -169,6 +169,13 @@
 - 关键发现：index_digest 10/10 不等而 active 集合相等——增量 Registry 保留 retired 墓碑（50 步累积 63），全量重建 0；不能用 index_digest 比较增量/全量，需要 active digest 与墓碑压缩。
 - 证据 `eval/results/memory-evolution-20261201.json`（232,067 B，SHA256 `3E33984D…C617`）、`docs/E8_MEMORY_EVOLUTION_BENCHMARK.md`；D-130；测试 463（标准 445 pass + 18 skipped；full live 463/463）。
 
+## E8 演进传播证据（2026-12-01）
+
+- 隔离 5-fact / 2-topic fixture，Executor 执行 `DEDUP_FACT`、`CROSS_TOPIC_DEDUP`、`SUPERSEDE_FACT`；`registry_sync --user-space topic-verify` + `ksc.pipeline --user-space topic-verify` 重建后 8/8 检查通过。
+- 修复（D-133）：`memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析成显式 SUPERSEDE hint；被标记断言投影为 `superseded`，canonical 保持 current；`relations.py` 允许 `explicit_marker` 满足 SUPERSEDE 的 `effective_time` guard；修 user-space 未贯穿 topic 投影的 bug。
+- 消费端：隔离 Fact API v2 同一快照 4 条 assertion 中仅 1 条 current，3 条 superseded；`status=current` 只返回 canonical，`superseded_by` 可跟随。
+- 证据 `eval/results/memory-evolution-propagation-20261201.json`（4,852 B，SHA256 `87A708F9…E30E`）、`docs/evidence/E8-KSC-MARKERS-FACTAPI-20261201.json`（34,727 B，SHA256 `112200CF…6A49`）、`docs/E8_EVOLUTION_PROPAGATION.md`；D-132/D-133；Node 470 tests、memory_ops 611 tests。
+- 限制：合成 fixture、手工提案；不验证自动发现/LLM 裁决/CAS/Canary/崩溃恢复；`已合并`→SUPERSEDE 是消费端语义选择，不等于 Consolidator 质量已验证；生产 Active/Tier2 未放行。
 ## E2 Fact Retrieval 基准证据（2026-12-01）
 
 - 冻结快照 `eval/snapshot-v2`（782 facts / 14 topics / 100 tasks / 41 正例）：topic5 topic recall 0.439；dense5/64 recall@5/@64 0.7805/0.9756；bm25 1.00（关键词泄漏）；hybrid5/64 0.9512/1.00；topic5+hybrid64 @64 1.00、候选均值 544.62、p50 101 ms。
