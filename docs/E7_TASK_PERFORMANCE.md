@@ -13,6 +13,7 @@
   - **B Reflex active + FactIndex**：`probe`/patch 同前，audit 目录 `_work/task-performance/reflex-<task>`。
   - **C 官方 Auto Recall**：官方 `@openviking/dsh-memory-plugin@0.5.42`，`autoRecall=true`、`autoCapture=false`，endpoint 1934，使用隔离的 `OPENVIKING_CLI_CONFIG_FILE`（不改生产 `~/.openviking/ovcli.conf`）；只在 T1/T5/T7 三个任务上跑（官方 recall 很慢）。
   - **D 每次工具后无差别检索**：eval-only probe `probe/indiscriminate-recall.mjs`，每次 `tools/result` 后用工具名+结果前 300 字查真实 OpenViking find（top5、read_content），把最多 5 个 topic 的原始片段（每个 400 字）在下一次 pre-step 注入；没有 Need 检测、grounding、Memory Gain 或预算。该 probe 不进入生产。
+  - **P Proposed Reflex + Memory Gain**：与 B 相同，但显式设置 `select.knowledgeWeight: 0.2`（B 使用默认 0），用来观察已知重叠竞争下的增益项；仍走 active + FactIndex。
 - 评分：数值等价（提取答案中的数字与期望比较）；T3/T4 按审计标为 ambiguous，不计 success；T6 是 grounding failure 对照，若答出 1933 记 unexpected_success。
 
 ## 2. A vs B（9 任务）
@@ -22,6 +23,7 @@
 | A 无记忆 | 9 | **0** | 6 | 2 | 1 | 0 | 0 | 35,114 | 146,368 |
 | B Reflex active | 9 | **5** | 1 | 2 | 1 | 0 | 6 | 26,441 | 130,520 |
 | D 每次工具后检索 | 9 | **0** | 6 | 2 | 1 | 0 | 7 | 40,749 | 57,721 |
+| P Proposed + Memory Gain | 9 | **5** | 1 | 2 | 1 | 0 | 6 | 25,992 | 102,855 |
 
 逐任务：
 
@@ -62,19 +64,26 @@
 - 注入内容是 topic 原始片段，不是事实级选择；例如 T1 注入的是 ops-handbook 等片段，没有 Phase 4.2 的 `max_tokens=6000`，模型仍答 1024 或“未明确显示”。
 - 这个臂是 m22514 的 D 基线（每次工具后检索），不是生产模式，也不是“官方+主动检索”；它证明无差别检索没有带来本 pilot 的任务收益。
 
-## 5. 指标解释
+## 5. P Proposed Reflex + Memory Gain（9 任务）
 
-- **Task Success**：A 0/9、B 5/9、D 0/9、C 0/3（C 子集）。
-- **Wrong Decisions**：A 6、B 1（T2，无注入后的幻觉）、D 6；T6 是预期的 grounding failure。
+- P 与 B 在这 9 个任务上的结果与注入事实完全相同：success 5（T1/T5/T7/T8/T9）、wrong 1（T2）、ambiguous 2、failure_grounding 1，6 个会话有注入；T1/T5/T7/T8/T9 注入的 fact id 与 B 逐一相同（Ff9484cc511/F229d0ca2b0/Fcae1c73ada/F457d041cbd/Fe73434b8b8）。
+- 说明本 pilot 没有触发“已知重叠/多组竞争”，`knowledgeWeight: 0.2` 没有改变决策；不能据此评价 Memory Gain 增益项的有效性，只能记录为“本组任务上与 B 等价”。
+- P 的 p95 102,855 ms 高于 B（130,520 ms 其实更高，p50 25,992 vs 26,441），差异主要是模型/运行噪声；单样本不能比较延迟。
+
+## 6. 指标解释
+
+- **Task Success**：A 0/9、B 5/9、P 5/9、D 0/9、C 0/3（C 子集）。
+- **Wrong Decisions**：A 6、B 1（T2，无注入后的幻觉）、P 1（同为 T2）、D 6；T6 是预期的 grounding failure。
 - **必要事实召回**：B 的 5 个 success 均注入了期望事实；T4 注入了同一 ambiguous 事实；T2/T3/T6 未注入。
 - **已知知识抑制**：本 pilot 没有多轮/已知上下文，未测。
 - **按时召回/重复工具/总 token**：未测。DSH 未向 harness 暴露 token usage；耗时只作代理指标。D 的审计显示部分任务模型重复调用 `working_directory`，导致 D 注入 2 次；B/A 未统计重复工具。
 - **历史利用率**：未测（单轮任务）。
 
-## 6. 限制（必须与结果一起读）
+## 7. 限制（必须与结果一起读）
 
 - 每个任务每臂只跑 1 次，模型 4B，温度等未固定；不是盲测、不是人审、不是统计显著。
 - D 是 eval-only probe，注入的是 topic 原始片段而非事实级块；它只代表“无差别检索”这一基线，不代表其他 D 实现。
+- P 与 B 在本 pilot 上没有差异；没有已知重叠/多组竞争样本，不能证明 Memory Gain 增益项有效或无效。
 - 9 个任务中 T3/T4 本身 ambiguous、T6 是 grounding failure 对照，只有 6 个任务可计入 success/wrong 的严格比较；B 在这些任务上是 5/6（T2 wrong），A 是 0/6。
 - C 只有 3 个任务且 1 个超时；不能把 C 的 0/3 当官方插件整体结论。
 - D 在 7/9 任务有注入但 0 success；不能据此说“检索无用”，只能说明本 pilot 的无差别 topic 片段注入没有收益。
@@ -82,15 +91,16 @@
 - 未测 token 成本、重复工具、历史利用率与长任务收益。
 - 生产 Active/Tier2 仍关闭；这不是放行证据。
 
-## 7. 结论
+## 8. 结论
 
-在本 pilot 的 9 个真实配置问题上：无记忆 A 0/9；Reflex active B 5/9（严格可比的 6 个任务中 5/6），且 5 个 success 都注入了期望事实；每次工具后无差别检索 D 0/9（7 个任务有注入）；官方 Auto Recall C 在 3 个任务上 0/3 且明显更慢。结果支持“执行期事实级注入、且只在有覆盖时注入”的方向；无差别检索本身不够。样本太小、非盲测，不能当生产能力或统计结论。
+在本 pilot 的 9 个真实配置问题上：无记忆 A 0/9；Reflex active B 5/9（严格可比的 6 个任务中 5/6），且 5 个 success 都注入了期望事实；Proposed + Memory Gain P 与 B 完全等价（同样 5/9、同样注入事实），本组任务没有触发增益项差异；每次工具后无差别检索 D 0/9（7 个任务有注入）；官方 Auto Recall C 在 3 个任务上 0/3 且明显更慢。结果支持“执行期事实级注入、且只在有覆盖时注入”的方向；无差别检索本身不够。样本太小、非盲测，不能当生产能力或统计结论。
 
-## 8. 证据
+## 9. 证据
 
 - 任务集：`eval/task-performance-cases.json`。
 - A/B 原始：`eval/results/task-performance-ab-20261201.json`；汇总 `eval/results/task-performance-ab-20261201.md`。
 - C 原始：`eval/results/task-performance-c-20261201.json`。
 - D 原始：`eval/results/task-performance-d-20261201.json`；汇总 `.md`；eval-only probe `probe/indiscriminate-recall.mjs`；D 审计 `_work/task-performance/d-arm-<task>/d-arm.jsonl`（本机，未入库）。
+- P 原始：`eval/results/task-performance-p-20261201.json`；汇总 `.md`；审计 `_work/task-performance/proposed-<task>/decisions.jsonl`（本机，未入库）。
 - 运行器：`eval/task-performance.mjs`；汇总器 `eval/summarize-task-performance.mjs`。
 - B 审计：`_work/task-performance/reflex-<task>/decisions.jsonl`（本机，未入库）。

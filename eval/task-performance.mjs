@@ -30,6 +30,15 @@ function patchFor(arm, task) {
     writeFileSync(path, baseB.replace("dir: 'D:/OpenVikingData/_work/reflex-ollama-task'", "dir: '" + dir.replace(/\\/g, "/") + "'"));
     return { path, env: {} };
   }
+  if (arm === "P") {
+    const dir = join(work, "proposed-" + task.id);
+    mkdirSync(dir, { recursive: true });
+    const path = join(work, "proposed-" + task.id + ".patch.yml");
+    const body = baseB.replace("dir: 'D:/OpenVikingData/_work/reflex-ollama-task'", "dir: '" + dir.replace(/\\/g, "/") + "'")
+      + "\n        select:\n          knowledgeWeight: 0.2\n";
+    writeFileSync(path, body);
+    return { path, env: {} };
+  }
   if (arm === "D") {
     const path = join(work, "d-arm-" + task.id + ".patch.yml");
     const dir = join(work, "d-arm-" + task.id);
@@ -69,6 +78,11 @@ for (const task of cases) {
     else outcome = norm(answer).includes(expected) ? "success" : (norm(answer).length ? "wrong" : "empty");
     const auditDir = join(work, "reflex-" + task.id);
     let injected = 0, sessionId = null;
+    if (arm === "P" && existsSync(join(work, "proposed-" + task.id, "decisions.jsonl"))) {
+      const lines = readFileSync(join(work, "proposed-" + task.id, "decisions.jsonl"), "utf8").trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
+      sessionId = lines.find((x) => x.kind === "agent_created")?.agentId ?? null;
+      injected = lines.filter((x) => x.kind === "pre_step_decision" && x.decision === "inject").length;
+    }
     if (arm === "D" && existsSync(join(work, "d-arm-" + task.id, "d-arm.jsonl"))) {
       const lines = readFileSync(join(work, "d-arm-" + task.id, "d-arm.jsonl"), "utf8").trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
       injected = lines.filter((x) => x.kind === "injected").length;

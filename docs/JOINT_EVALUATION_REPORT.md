@@ -231,10 +231,11 @@
 - 索引：10.9 MB、build 51.5 s、load 97 ms、10 条更新 593 ms（embedding 591 ms）、删除 8 ms。
 - 未测 semantic sufficient set（快照无依赖边）、held-out 改写与 Task Success。报告 `docs/E2_RETRIEVAL_BENCHMARK.md`；D-126。
 
-### 7.12 E7 Task Performance：真实模型 A/B/C/D pilot（2026-12-01）
+### 7.12 E7 Task Performance：真实模型 A/B/C/D/P pilot（2026-12-01）
 
 - 9 个真实配置问题，Ollama qwen3.5:4b-32k + 真实 OpenViking 只读。A 无记忆 0 success/6 wrong/2 ambiguous/1 failure；B Reflex active 5 success/1 wrong/2 ambiguous/1 failure，6 个会话有注入，5 个 success 均注入了期望事实；D 每次工具后无差别检索 0 success/6 wrong/2 ambiguous/1 failure，7 个任务有注入。
 - B 唯一 wrong 的 T2 没有注入（gap_not_covered），是弃权后模型幻觉；T4 注入 ambiguous 事实仍记 ambiguous；T6 两臂都答错，与 grounding miss 一致。
 - C 官方 Auto Recall 只跑 T1/T5/T7：0 success、2 wrong、1 timeout（200 s），未把期望事实带进上下文；C 样本仅 3 个，不证明官方插件整体无效。
 - D 证明“每次工具后检索+原始 topic 片段注入”本身没有带来收益；本 pilot 的 B 收益来自事实级选择与克制注入。
-- 限制：单样本、非盲测、4B 模型、assistant 审计；严格可比 6 任务中 B 5/6、A 0/6；未测 token/重复工具/历史利用率。报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
+- P Proposed + Memory Gain（knowledgeWeight 0.2）与 B 在 9 任务上结果和注入事实完全相同，本组任务没有触发增益项差异；不能据此评价 Memory Gain。
+- 限制：单样本、非盲测、4B 模型、assistant 审计；严格可比 6 任务中 B 5/6、A 0/6、D 0/6、P 5/6；未测 token/重复工具/历史利用率。报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。

@@ -15,7 +15,7 @@
 | E4 Context Awareness | 上下文是否已知？ | KnownSuppressionRate、NovelKnowledgeRecall | 80 条基准 80/80；真实 active 八态逐项有单例证据 | Partial（合成标签/无大样本） |
 | E5 Memory Gain | 该不该注入/注入多少？ | 组选择质量、空集正确率、token 租金 | 40 条 8 类基准 40/40（inject 30、abstain 10） | Partial（oracle 候选池） |
 | E6 Runtime Delivery | 是否按时送达？ | On-time Recall Rate、p50/p95 | Shadow 40 need / active 202 need 真实审计；注入落账 p50 5 ms | Partial（非受控 A/B） |
-| E7 Task Performance | 是否改善真实任务？ | Task Success、Wrong Decisions、历史利用率 | 本地 Ollama 9 任务 pilot：A 0/9、B 5/9（严格可比 6 任务 5/6）、D 每次工具后检索 0/9、C 官方 Auto Recall 0/3；非盲测、非人审 | Partial |
+| E7 Task Performance | 是否改善真实任务？ | Task Success、Wrong Decisions、历史利用率 | 本地 Ollama 9 任务 pilot：A 0/9、B 5/9（严格可比 6 任务 5/6）、P Proposed+Memory Gain 5/9 且与 B 相同、D 每次工具后检索 0/9、C 官方 Auto Recall 0/3；非盲测、非人审 | Partial |
 | E8 Memory Evolution | 长期知识是否演进正确？ | 整合/纠正/取代正确性 | Reflex 只做消费侧；Memory Ops 负责 | Out of scope (handoff) |
 
 ## 2. E1 Need Detection
@@ -84,7 +84,7 @@ Shadow 指标已实现：OTR（注入与候选分开口径）、p50/p95、租金
 
 ## 8. E7 Task Performance
 
-2026-12-01 扩展为 9 个真实配置问题的 A/B/C/D pilot（`docs/E7_TASK_PERFORMANCE.md`）：A 无记忆 0/9；B Reflex active + FactIndex 5/9（严格可比 6 任务 5/6），6 个会话有注入，5 个 success 均注入期望事实；D 每次工具后无差别检索 0/9（7 个任务有注入，注入 topic 原始片段），说明有检索/有注入本身不等于收益；C 官方 Auto Recall 只跑 T1/T5/T7，0/3 且 1 次 200 s 超时。B 唯一 wrong 的 T2 无注入（gap_not_covered），属弃权后模型幻觉；T4 注入同一 ambiguous 事实；T6 两臂都答错。每任务每臂 1 次、非盲测、4B 模型、assistant 审计，不是统计 Task Success；仍需 Proposed Reflex+Memory Gain、50 任务与人工判分。
+2026-12-01 扩展为 9 个真实配置问题的 A/B/C/D pilot（`docs/E7_TASK_PERFORMANCE.md`）：A 无记忆 0/9；B Reflex active + FactIndex 5/9（严格可比 6 任务 5/6），6 个会话有注入，5 个 success 均注入期望事实；D 每次工具后无差别检索 0/9（7 个任务有注入，注入 topic 原始片段），说明有检索/有注入本身不等于收益；P Proposed + Memory Gain（knowledgeWeight 0.2）与 B 结果和注入事实完全相同，本组任务未触发增益项差异；C 官方 Auto Recall 只跑 T1/T5/T7，0/3 且 1 次 200 s 超时。B 唯一 wrong 的 T2 无注入（gap_not_covered），属弃权后模型幻觉；T4 注入同一 ambiguous 事实；T6 两臂都答错。每任务每臂 1 次、非盲测、4B 模型、assistant 审计，不是统计 Task Success；仍需 Proposed Reflex+Memory Gain、50 任务与人工判分。
 
 ## 9. E8 与 Memory Ops 的边界
 

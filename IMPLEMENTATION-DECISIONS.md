@@ -1960,10 +1960,10 @@
 **决定**：
 
 - 扩展为 9 个真实配置问题（T1–T9），保留 T3/T4 为 ambiguous、T6 为 grounding failure 对照；T7–T9 取自 v2 快照当前事实（node_limit=50000、profileTokenBudget=4000、max_input_tokens=4096）。
-- A 无记忆、B Reflex active + FactIndex 各跑 9 任务；C 官方 Auto Recall 使用官方 0.5.42、autoRecall=true、autoCapture=false、隔离 `OPENVIKING_CLI_CONFIG_FILE`，不改生产 `~/.openviking/ovcli.conf`，只跑 T1/T5/T7（官方 recall 慢且会超时）。D 用 eval-only probe `probe/indiscriminate-recall.mjs`：每次 tools/result 后查真实 OpenViking find，把最多 5 个 topic 的原始片段（每个 400 字）注入下一次 pre-step，无 Need/grounding/Gain/预算；不进入生产。
+- A 无记忆、B Reflex active + FactIndex 各跑 9 任务；C 官方 Auto Recall 使用官方 0.5.42、autoRecall=true、autoCapture=false、隔离 `OPENVIKING_CLI_CONFIG_FILE`，不改生产 `~/.openviking/ovcli.conf`，只跑 T1/T5/T7（官方 recall 慢且会超时）。D 用 eval-only probe `probe/indiscriminate-recall.mjs`：每次 tools/result 后查真实 OpenViking find，把最多 5 个 topic 的原始片段（每个 400 字）注入下一次 pre-step，无 Need/grounding/Gain/预算；不进入生产。P 在 B 基础上显式设置 `select.knowledgeWeight: 0.2`，用于观察已知重叠竞争下的增益项。
 - 评分：数值等价（提取答案数字与期望比较）；ambiguous 不计 success；failure_grounding 若答出 1933 记 unexpected_success。每任务每臂 1 次，非盲测。
 - 不把 B 的成功归因于“注入必然正确”：T2 是弃权后模型幻觉，T4 注入的是同一 ambiguous 事实；只有 T1/T5/T7/T8/T9 的 success 伴随期望事实注入。
 
-**结果**：A 0/9（6 wrong、2 ambiguous、1 failure）；B 5/9（1 wrong、2 ambiguous、1 failure），6 个会话有注入，5 个 success 均注入期望事实；D 0/9（6 wrong、2 ambiguous、1 failure），7 个任务有注入；C 0/3（2 wrong、1 timeout 200 s）。D 证明无差别检索本身没有带来本 pilot 的收益。
+**结果**：A 0/9（6 wrong、2 ambiguous、1 failure）；B 5/9（1 wrong、2 ambiguous、1 failure），6 个会话有注入，5 个 success 均注入期望事实；D 0/9（6 wrong、2 ambiguous、1 failure），7 个任务有注入；P 5/9（1 wrong、2 ambiguous、1 failure），与 B 结果和注入事实完全相同；C 0/3（2 wrong、1 timeout 200 s）。D 证明无差别检索本身没有带来本 pilot 的收益；P 说明本组任务未触发 Memory Gain 增益项差异。
 
-**限制**：单样本、非盲测、4B 模型、assistant 审计；T3/T4/T6 不是严格 success 比较项，严格可比 6 任务中 B 5/6、A 0/6、D 0/6；未测 token、重复工具、历史利用率；D 是 eval-only topic 片段基线，不代表其他实现；不是统计结论或放行证据。
+**限制**：单样本、非盲测、4B 模型、assistant 审计；T3/T4/T6 不是严格 success 比较项，严格可比 6 任务中 B 5/6、A 0/6、D 0/6、P 5/6；未测 token、重复工具、历史利用率；D 是 eval-only topic 片段基线，P 与 B 等价说明本组无增益项差异；不是统计结论或放行证据。
