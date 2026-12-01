@@ -53,3 +53,12 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 - The forced health read is bounded to one per second and only runs when open needs have revision-bearing KSC candidates. It is not a subscribe/push mechanism: a relation or risk change between the read and the persisted injection is still possible, and the design does not claim linearizable injection.
 - `riskRevision` is only compared when both the fact and the current runtime expose a revision. The isolated 1946 health exposes `risk_revision: 0`; a v2 server that omits the field now degrades the fact to a conditional reference (`risk_revision_unverified`), so the gap is surfaced rather than treated as "no risk".
 - The 1 s floor and the refresh itself are unit/integration-tested; no live concurrent relation/risk mutation was induced during a DSH step in this round.
+
+
+## 6. Registry Generation 切换（2026-12-01，m31928）
+
+`relation_revision`/`risk_revision` 只覆盖关系与风险维度；注册表重建后 generation 会变而计数器可能不变。pre-step 的强制 health 现在同时比较 generation：若 `state.factApiGeneration` 已有旧值且不同，`applyFactApiGeneration` 立即删除旧 `fact-api` facts、候选和图中节点，并写 `fact_api_generation_changed`；本步后续选择只能使用新 generation 的召回或弃权。
+
+- 测试：`test/integration/app.test.mjs` 新增 generation 切换用例（旧候选与 facts 被清除，46/46）。
+- 证据：标准 479 tests / 461 pass + 18 skipped（`docs/evidence/tests-full-20261201bp.txt`，SHA256 2175195f…bf49）；full live 479/479（`docs/evidence/tests-full-20261201bq.txt`，SHA256 193903ab…3454）。
+- 限制：只处理 pre-step 读取时切换；读取后到落盘之间的并发窗口仍存在，不宣称线性一致；没有真实 DSH 竞态样本。

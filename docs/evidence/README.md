@@ -1075,3 +1075,10 @@
 - 注入块含“当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态”。8/8 检查通过。
 - 证据：`docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`（3,833 B，SHA256 f9d4e3cbfdc1afda15d11c2172409a63d40c521b80670735f1065835a289b661）；探针 `probe/reflex-source-current.patch.yml`。
 - 限制：mock LLM、单轮、隔离快照；不是 Task Success。
+
+
+### 102. pre-step Registry Generation 切换（2026-12-01）
+
+- `refreshBackendRevisions` 在强制 health 后比较 `generation`；切换时删除旧 `fact-api` facts/候选/图节点，写 `fact_api_generation_changed`，避免把两个注册表混在一次选择里。
+- 测试：app 集成 46/46（新增 generation 切换用例）；标准 479 / 461 pass + 18 skipped（`docs/evidence/tests-full-20261201bp.txt`，35,817 B，SHA256 2175195fcebff3dad30e383943a811538191f0dc85e4576d645e7c8e5e09bf49）；full live 479/479（`docs/evidence/tests-full-20261201bq.txt`，35,751 B，SHA256 193903ab9dcf8f233705898ff409d38defc0e4db450278a105b0dfe8e5a73454）。
+- 限制：不是读取后到落盘之间的并发证明，也不是线性一致；尚无真实 DSH 竞态样本。D-138。

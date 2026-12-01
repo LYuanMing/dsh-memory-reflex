@@ -1077,3 +1077,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 结果：active 会话 `session-048fcc4b-79ad-40da-93b9-0d519f14692a` 中，Fact API v2 断言 `asrt-3be237853d0e0d3e1808`（F061，lifecycle=current，basis=derived_supported，evidence=unverified）被标为 `validityConditional reason=source_backed_current_only`；decision=inject，192 tokens，seq=25，ledger `txn-53d2860e-7c29-4eae-8265-fcfdc2519649`。注入块含“当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态”。
 - 边界：mock LLM、单轮、单工具步骤、隔离 Fact API 快照；route=abstain，只验证 Fact API 路径。不是 Task Success，也不证明该配置值正确。
 - 证据：`docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`；探针 `probe/reflex-source-current.patch.yml`。
+
+
+## 2.51 pre-step 的 Registry Generation 切换（2026-12-01，m31928）
+
+- 问题：pre-step 只比较 relation/risk revision，后端重建后 generation 变化但计数器不变时，旧 fact-api 候选可能被当作同一注册表继续使用。
+- 修复：`refreshBackendRevisions` 在强制 health 后比较 `health.generation` 与 `state.factApiGeneration`；不同时调用 `applyFactApiGeneration` 清除旧 fact-api facts/候选/图节点，写 `fact_api_generation_changed`。
+- 测试：app 集成 46/46（新增 generation 切换用例：旧候选与 facts 被移除、state 更新到 gen-2）；标准 479 / 461 pass + 18 skipped；full live 479/479。
+- 证据：`docs/evidence/tests-full-20261201bp.txt`、`tests-full-20261201bq.txt`；D-138。
+- 限制：只覆盖 pre-step 读取时切换；读取后到注入落盘前仍有窗口；没有真实 DSH 竞态样本，不宣称线性一致。

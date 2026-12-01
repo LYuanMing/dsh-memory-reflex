@@ -971,6 +971,15 @@ export class MemoryReflexApp {
       const health = await fa.ensureReady({ force: true, timeoutMs: Math.min(800, fa.timeoutMs || 800) });
       const relationRevision = health?.relationRevision ?? null;
       const riskRevision = health?.riskRevision ?? null;
+      // A generation switch is a registry boundary, not a revision bump. Clear
+      // old fact-api candidates before they can be merged into the new registry;
+      // a relation/risk counter alone may stay unchanged across a rebuild.
+      const generation = health?.generation ?? null;
+      let generationChanged = false;
+      if (generation) {
+        const change = this.applyFactApiGeneration(state, view, generation);
+        generationChanged = Boolean(change?.changed);
+      }
       state.relationRevision = relationRevision;
       state.factApiRiskRevision = riskRevision;
       // A missing revision is not revision 0. If the fact carries a KSC
@@ -986,7 +995,8 @@ export class MemoryReflexApp {
         relationRevision, riskRevision,
         relationRevisionUnverified: state.relationRevisionUnverified,
         riskRevisionUnverified: state.riskRevisionUnverified,
-        generation: health?.generation ?? null
+        generation: health?.generation ?? null,
+        generationChanged
       });
     } catch (error) {
       state.revisionUnverified = true;

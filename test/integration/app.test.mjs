@@ -916,3 +916,22 @@ test("pre-step revalidation refreshes backend revisions and fails closed on erro
   assert.equal(state.relationRevisionUnverified, true);
   assert.equal(state.riskRevisionUnverified, true);
 });
+
+test("pre-step revalidation drops old fact-api candidates when the registry generation changes", async () => {
+  const need = makeNeed({ id: "need-gen", kind: "knowledge", question: "max_concurrent 是多少？", gap: { type: "parameter" } });
+  const oldFact = makeFact({ id: "F-old", origin: "fact-api", ksc: { relationRevision: "rel-1", riskRevision: 0, registryGeneration: "gen-1" } });
+  const view = {
+    facts: new Map([[oldFact.id, oldFact]]),
+    candidates: new Map([[need.id, { facts: [oldFact] }]])
+  };
+  const state = { sessionId: "session-gen", step: 1, factApiGeneration: "gen-1", relationRevision: "rel-1", factApiRiskRevision: 0, revisionUnverified: false };
+  const factApi = {
+    apiVersion: "v2", timeoutMs: 800,
+    ensureReady: async () => ({ generation: "gen-2", relationRevision: 1, riskRevision: 0 })
+  };
+  const app = makeApp({ retrieval: { factApi: { enabled: true } } }, { factApi });
+  await app.refreshBackendRevisions({ state, open: [need], view });
+  assert.equal(state.factApiGeneration, "gen-2");
+  assert.equal(view.candidates.has(need.id), false, "old-generation candidates must not survive a registry switch");
+  assert.equal(view.facts.has(oldFact.id), false);
+});

@@ -2109,3 +2109,14 @@
 **真机证据**：隔离 Fact API v2 1950 上 `asrt-3be237853d0e0d3e1808`（current/derived_supported/unverified）在“embedding 的 max_concurrent 当前值是多少？”下被降级，注入块带条件化 marker，ledger seq=25；8/8 检查通过。证据 `docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`。
 
 **限制**：mock LLM、单轮、隔离快照；不是生产 KSC 或 Task Success。
+
+
+## D-138 pre-step 注册表 Generation 切换（2026-12-01，m31928）
+
+**问题**：m31928 指出 `relation_revision` 可能是固定值，`riskRevision=null` 不满足缓存失效契约，并要求覆盖 Registry Generation 切换、异步候选跨代际与 pre-step 前后的后端变化。此前的 pre-step 刷新只更新 relation/risk 计数器，不比较 generation；若后端重建后 generation 变化但计数器不变，旧候选可能继续被当作同一注册表。
+
+**实现**：`app.refreshBackendRevisions` 在强制 health 后读取 `health.generation`；与 `state.factApiGeneration` 不同且已有旧值时调用 `applyFactApiGeneration(state, view, generation)`，清掉旧 `origin=fact-api` 的 facts、候选和图中节点，写 `fact_api_generation_changed`/`fact_api_generation_observed`；本步随后只能弃权或使用新召回。`fact_api_revision_refresh` 增 `generationChanged`。
+
+**测试**：新增 `test/integration/app.test.mjs` 用例“pre-step revalidation drops old fact-api candidates when the registry generation changes”（46/46）；全量标准 479 tests / 461 pass / 18 skipped，full live 479/479。
+
+**限制**：这是 pre-step 的读取时切换处理，仍不提供线性一致性；读取后到注入落盘前的窗口不能保证；没有在真实 DSH 会话中诱发 generation 切换，当前证据是单元/集成级。真实异步候选跨 generation 已有 `fact_api_stale_candidates_dropped` 路径，但同样不是竞态证明。
