@@ -36,7 +36,8 @@
 
 - E7 pilot：9 个配置问题，Ollama qwen3.5:4b-32k + 真实 OpenViking；A 无记忆 0/6 严格可比成功，B Reflex 5/6，D 每次工具后检索 0/6，P 5/6；C 官方 Auto Recall 仅 3 个任务且 0/3。
 - 工具触发自主回忆：真实 pwsh 失败后 `R3 recovery` need 聚焦 COM15，step2 active 注入 F006（seq=25，157 tokens）；无新用户消息。
-- 状态：**pilot，不是统计结论**。单模型、非盲测、assistant 审计；C 样本过小；真实任务收益仍需更大独立集。
+- 工具失败后的调度：真实回合暴露 `anyCandidates` 全局门会跳过 blocking recovery need 的 bounded sync recall（`session-f74af6a4`，recovery 候选 0、弃权 `no_candidates`）；已修复并加 app 集成回归（48/48）。修复后真机 `session-0c11b2cf` 异步在决策前到达（64 候选），`gap_not_covered` 弃权；同步分支仍只有集成测试证据（D-142）。
+- 状态：**pilot，不是统计结论**。单模型、非盲测、assistant 审计；C 样本过小；真实任务收益仍需更大独立集；同步兜底尚未有真机慢后端样本。
 
 ## 6. 报告交付
 

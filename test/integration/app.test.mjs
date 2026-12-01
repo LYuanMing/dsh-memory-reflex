@@ -966,3 +966,40 @@ test("async recall drops fact-api results from a previous generation", async () 
   assert.equal(dropped.dropped, 1);
   assert.equal(dropped.generation, "gen-b");
 });
+
+test("a blocking tool need is synchronously recalled even when another need already has candidates", async () => {
+  let syncCalls = 0;
+  const captured = [];
+  const router = {
+    recall: async ({ sync }) => {
+      if (sync) syncCalls++;
+      return { route: "B", items: [], documents: [{ parsed: { facts: [] } }], errors: [], degraded: false };
+    }
+  };
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig(), {
+    router,
+    recall: { schedule: () => ({ taskId: "task-stub" }), cancelAll() {}, cancelSession() {} },
+    decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) }
+  });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("COM15 固件版本是多少？");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const state = app.store.get("session-test");
+  const userNeed = [...state.needs.values()].find((n) => !n.blocking);
+  assert.ok(userNeed, "the user question must create a non-blocking need");
+  // The user need already has candidates; this must not suppress the blocking
+  // tool need's own bounded sync recall.
+  state.candidates.set(userNeed.id, {
+    facts: [makeFact({ id: "Fuser", nativeId: "F901", statement: "COM15 固件版本是 v1.4。", answersGap: ["version"] })],
+    expiresAtStep: null
+  });
+  await app.onToolResult(
+    { agent, name: "pwsh", callId: "call-sync", arguments: "{}" },
+    { isError: true, content: [{ type: "text", text: "[stderr]\nException: cannot open COM15: access denied" }] }
+  );
+  const blocking = [...state.needs.values()].find((n) => n.blocking);
+  assert.ok(blocking, "the tool error must create a blocking recovery need");
+  assert.equal(app.candidatesFor(app.view(state, "active"), blocking.id, 2).length, 0);
+  await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(syncCalls, 1, "the blocking need must be answered synchronously despite the other need's candidates");
+});

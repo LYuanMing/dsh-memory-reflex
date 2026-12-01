@@ -2159,3 +2159,17 @@
 **证据/测试**：`docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054），6/6 检查；标准 483 / 465 pass + 18 skipped，full live 483/483。
 
 **限制**：同一会话跨多个代码版本，不是受控 A/B；mock LLM 与合成 topic fixture；已持久化的旧 300 文本不能撤回，只能保证后续纠正与去重；不证明线性一致。
+
+## D-142 阻塞工具需求不得被其他需求的候选抑制
+
+**问题**：真实工具失败回合里，用户需求已有 64 条候选，而同一回合由工具结果新建的 blocking recovery need 尚无候选；`app.mjs` 用 `if (!anyCandidates && syncNeeds.length ...)` 作为 bounded synchronous recall 的全局门，`anyCandidates` 只要任意 need 有候选就为真，导致 blocking need 的同步兜底从不执行。首跑 `session-f74af6a4-71e6-41e2-86d4-d39454207f21` step2 的 recovery need `candidateIds=[]`、弃权 `no_candidates`，异步召回在回合结束时被取消。
+
+**修复**：删除 `anyCandidates` 全局判断；仍然先用 fallback 找到尚未同步尝试的 blocking need，然后只对 `syncNeeds` 中自身候选为空的 need 执行 `reserveSync` + `recallFor({sync:true})`。这样别的 need 的候选不会抑制阻塞需求，也不会重复同步已有候选的 need。
+
+**测试**：新增 `test/integration/app.test.mjs` 用例 “a blocking tool need is synchronously recalled even when another need already has candidates”，断言用户 need 已有候选时工具错误的 blocking need 仍触发一次 sync recall；app 集成 48/48。
+
+**真机复跑**：修复后同一 patch/prompt 的 `session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594` step2 中 recovery need 的异步召回在决策前到达（181 facts、134 ms、64 候选），因此本次没有触发 sync 分支；真实 OpenViking 语料没有通过 grounding 的 COM15/access denied failure_cause 事实，`gap_not_covered` 弃权，无注入、无 ledger。延迟后端 200/450/550 ms 的诊断中异步结果仍在决策前到达；再加大延迟也会使 800 ms 的同步预算超时，因此**同步分支目前只有集成测试证据，没有真机慢后端样本**。
+
+**证据**：`docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 0550f5759ea8ab68bd35885b26562bc2f72dd95241e9a4b6b544c9182be1d09a）。标准 484 / 466 pass + 18 skipped，full live 484/484。
+
+**限制**：mock LLM、固定 mock 工具命令、同一 prompt；延迟后端是本地代理诊断，不是生产延迟证据；不得把弃权说成同步路径已真机验证。

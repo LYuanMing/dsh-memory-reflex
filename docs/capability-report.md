@@ -202,3 +202,12 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 官方 Auto Recall 已提供 | Implemented / Tested / Real-Active | 官方 seq 13 与 Reflex 候选同键去重；G13；D-076 |
 
 边界：八态的真实 active 证据分别来自隔离 stub + mock LLM 的受控会话，不是生产语料上的独立八态数据集；compaction 的摘要由 mock 生成，且 follow-up 提问由本轮调查发起；不证明真实摘要器、真实模型或任务收益。
+
+
+## 工具失败后的阻塞需求调度（2026-12-01）
+
+| 能力 | 状态 | 证据 |
+|---|---|---|
+| 阻塞工具需求不被其他需求候选抑制 | Implemented / Tested | `core/runtime/app.mjs` 删除全局 `anyCandidates` 门；app 集成 48/48；真实首跑暴露缺陷，修复后 `session-0c11b2cf` 异步先到 |
+
+边界：同步分支尚无真机慢后端样本；真机复跑因异步先到未触发同步路径；不构成 Task Success 证据。

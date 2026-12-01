@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "tool-sync-fallback-v1",
+  "generatedAt": "2026-12-01T07:01:00Z",
+  "purpose": "Verify that a blocking recovery need admitted by a real tool failure is synchronously recalled even when another need already has candidates.",
+  "before": {
+    "session": "session-f74af6a4-71e6-41e2-86d4-d39454207f21",
+    "prompt": "用 pwsh 执行一次串口诊断，然后根据工具结果说明接下来该做什么。",
+    "toolResult": "[stderr] Write-Error: cannot open COM15: access denied [exit code: 1]",
+    "step2": {
+      "userNeedCandidates": 64,
+      "recoveryNeedCandidates": 0,
+      "abstainReasons": [
+        "gap_not_covered",
+        "no_candidates"
+      ],
+      "syncRecallAttempted": false,
+      "asyncRecall": "cancelled at turn end"
+    },
+    "diagnosis": "app.mjs gated the bounded synchronous fallback on anyCandidates: one candidate belonging to the user need suppressed the blocking recovery need's sync recall."
+  },
+  "fix": {
+    "file": "core/runtime/app.mjs",
+    "change": "Removed the anyCandidates global gate; the sync path now runs when the selected blocking need itself has no candidates.",
+    "regressionTest": "a blocking tool need is synchronously recalled even when another need already has candidates",
+    "testResult": "test/integration/app.test.mjs 48/48"
+  },
+  "after": [
+    {
+      "session": "session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594",
+      "observed": "async recall for the recovery need landed at step 2 before the decision (181 facts, 134 ms, 64 candidates); decision abstain gap_not_covered; sync branch not exercised"
+    },
+    {
+      "session": "session-15ae7d5a-84ce-4dc4-affc-5cdc91a7926d",
+      "observed": "delayed backend 200 ms; async recall landed at step 2 (321 ms); sync branch not exercised"
+    },
+    {
+      "session": "session-a97c9c76-9873-4150-933e-bd0de5c7afbf",
+      "observed": "delayed backend 450 ms; async recall landed 187 ms before the decision (598 ms); sync branch not exercised"
+    },
+    {
+      "session": "session-c68425a4-cc07-488b-930b-22fc31a23f4f",
+      "observed": "delayed backend 550 ms; async recall landed 156 ms before the decision (682 ms); sync branch not exercised"
+    }
+  ],
+  "delayedBackend": {
+    "proxy": "_work/delay-proxy.mjs forwards to 127.0.0.1:1934 with a fixed delay",
+    "note": "Increasing the delay enough to make the async result late would also make the bounded 800 ms synchronous call late; these probes did not produce a live sync-path sample."
+  },
+  "checks": {
+    "blockingNeedAdmitted": true,
+    "oldGateCouldSuppressSync": true,
+    "regressionTestPasses": true,
+    "noFalseInjection": true,
+    "liveSyncPathExercised": false
+  },
+  "limitations": [
+    "The synchronous branch is covered by an integration test, not by a live slow-backend sample.",
+    "Mock LLM and a fixed mock tool command; the OpenViking data is the real read-only corpus.",
+    "No injection happened in the post-fix sessions because the real corpus has no failure_cause fact grounded for COM15/access denied; abstention is the K=0 gate, not proof that the sync path ran.",
+    "The delayed-backend probes used a local proxy and are diagnostics, not production latency evidence."
+  ]
+}

@@ -271,3 +271,11 @@
 - Fact API 全量查询 4 条（1 current、3 superseded），旧断言的 `superseded_by` 指向 canonical；`status=current` 只返回 canonical。
 - 对照：关闭 Fact API 的同 prompt 会话两步均 `abstain/no_candidates`，无注入无账本；本案例原生 Topic 路径对隔离命名空间 403，结论限于 Fact API 路径。
 - 证据 `docs/evidence/E8-CONSUMER-REFLEX-20261201.json`（8/8 检查，SHA256 c34975aa…3251）；限制：5-fact 合成 fixture、mock LLM、非 Task Success。
+
+### 7.18 工具失败后的阻塞需求同步兜底（2026-12-01）
+
+- 真实工具失败回合 `session-f74af6a4-71e6-41e2-86d4-d39454207f21`：用户 need 已有 64 候选，同一回合由工具结果新建的 blocking recovery need 候选为 0；旧 `anyCandidates` 全局门跳过 bounded sync recall，异步在 turn end 被取消，`no_candidates` 弃权。
+- 修复 `core/runtime/app.mjs`：只对自身无候选的 blocking need 执行同步兜底；新增 app 集成回归用例（48/48）。
+- 修复后 `session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594` 的异步结果在决策前到达（181 facts、64 候选），`gap_not_covered` 弃权；同步分支未在真机触发。
+- 证据 `docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 0550f575…d09a）；D-142；标准 484 / 466 pass + 18 skipped，full live 484/484。
+- 限制：同步分支只有集成测试；延迟后端 200/450/550 ms 仍为异步先到；mock LLM、固定工具命令。

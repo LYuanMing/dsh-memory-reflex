@@ -1095,3 +1095,11 @@
 - 会话 `session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103`：旧 300 注入后后端纠正为 500；修复前候选 500 因 nativeId F001 被判 already_injected，修复后 turn5 注入 500（seq 80，161 tokens）；recover 缺 statement 又重复注入 turn7，补充 statement 持久化后 turn8 判 already_injected、无新 ledger。
 - 证据：`docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054）；6/6 检查；D-141；标准 483 / 465 pass + 18 skipped（`docs/evidence/tests-full-20261201bt.txt`，36,128 B，SHA256 ecb0e62894e33af56a2cb71c283bf8d1b7100910ddbfc2a045cc7fd5253089f6）；full live 483/483（`tests-full-20261201bu.txt`，36,053 B，SHA256 d16ad8faddaa2ee935ccf750d98569e30ba02cb83b5bc37216d38bbe6eca20be）。
 - 限制：同一会话跨多个代码版本、mock LLM、合成 fixture；不是受控 A/B，也不是 Task Success；旧 300 无法撤回。
+
+### 104. 工具失败后的阻塞需求同步兜底（2026-12-01）
+
+- 首跑 `session-f74af6a4-71e6-41e2-86d4-d39454207f21`：用户 need 64 候选、blocking recovery need 0 候选；`anyCandidates` 全局门抑制同步召回，异步结果被 turn end 取消，弃权 `no_candidates`。
+- 修复 `core/runtime/app.mjs`，只对自身无候选的 blocking need 做 bounded sync recall；新增 app 集成回归用例（48/48）。
+- 修复后 `session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594` 异步在决策前到达，`gap_not_covered` 弃权；未真机触发同步分支。
+- 证据：`docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 0550f5759ea8ab68bd35885b26562bc2f72dd95241e9a4b6b544c9182be1d09a）；D-142；标准 484 / 466 pass + 18 skipped（`tests-full-20261201bv.txt`，36,242 B，SHA256 b1b41665c4810df546d6ab581eb7647a11271fbecb1ff7128d74c7b448f0936b）；full live 484/484（`tests-full-20261201bw.txt`，36,185 B，SHA256 60d69545a9b180a215bcaf05005eacfe776a0346e66d792cd2c8b447d8ebba5a）。
+- 限制：同步分支只有集成测试；延迟后端诊断没有产生真机同步样本；mock LLM。

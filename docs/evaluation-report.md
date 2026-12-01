@@ -1110,3 +1110,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 会话 `session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103`：turn1 注入 300（seq 25，161 tokens）→ 后端纠正为 500；turn3 候选 500 因 nativeId=F001 被误判 already_injected；turn5 factUid 修复后注入 500（seq 80，161 tokens）；turn7 recover 缺 statement 导致重复注入 500（seq 116）；turn8 recover statement 修复后候选 500 判 `already_injected`、`need_satisfied_by_existing_context`，无新 ledger。
 - 6/6 检查；证据 `docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054）；D-141。标准 483 / 465 pass + 18 skipped，full live 483/483。
 - 限制：同一会话跨多个代码版本，不是受控 A/B；mock LLM、合成 fixture；已持久化旧 300 不能撤回，只保证后续纠正与去重。
+
+### 2.53 工具失败后的阻塞需求同步兜底（真机缺陷 + 回归测试）
+
+- 真实工具失败回合 `session-f74af6a4-71e6-41e2-86d4-d39454207f21`：step2 用户 need 有 64 候选，工具结果新建的 blocking recovery need 候选为 0；旧 `anyCandidates` 全局门使 bounded synchronous recall 未执行，异步召回在回合结束时取消，弃权 `no_candidates`。
+- 修复：`core/runtime/app.mjs` 删除全局门，只对自身无候选的 blocking need 执行同步召回；新增 app 集成回归用例（app 48/48）。
+- 修复后 `session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594` 的 recovery need 异步结果在决策前 212 ms 到达（181 facts、64 候选），未触发同步分支；真实语料对 COM15/access denied 无 grounded failure_cause，最终 `gap_not_covered` 弃权，无注入、无 ledger。
+- 证据 `docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 0550f5759ea8ab68bd35885b26562bc2f72dd95241e9a4b6b544c9182be1d09a）；D-142；标准 484 / 466 pass + 18 skipped，full live 484/484。
+- 限制：同步分支只有集成测试证据；延迟后端 200/450/550 ms 仍未让异步迟到，而再延迟会使 800 ms 同步预算超时；mock LLM 与固定工具命令，不是 Task Success。

@@ -1101,7 +1101,6 @@ export class MemoryReflexApp {
       project: this.config.scope.project,
       contextWindow: this.budget.contextWindow
     })));
-    const anyCandidates = open.some((n) => this.candidatesFor(view, n.id, state.step).length > 0);
     if (syncNeeds.length === 0) {
       // A blocking need admitted by a tool result was prefetched asynchronously
       // (D-006); if that prefetch has not landed by this decision, the bounded
@@ -1110,8 +1109,13 @@ export class MemoryReflexApp {
         && this.candidatesFor(view, n.id, state.step).length === 0);
       if (fallback) syncNeeds.push(fallback);
     }
-    if (!anyCandidates && syncNeeds.length && this.config.retrieval.route !== "abstain") {
-      const need = syncNeeds[0];
+    // Do not let a candidate belonging to another need suppress the blocking
+    // need's bounded sync recall. In a real tool-error turn the user need can
+    // have 64 candidates while the recovery need has none; the old
+    // "any candidate anywhere" guard then skipped sync and the turn ended with
+    // a blocking need unanswered.
+    const need = syncNeeds.find((n) => this.candidatesFor(view, n.id, state.step).length === 0);
+    if (need && this.config.retrieval.route !== "abstain") {
       if (state.syncTurnExhausted) {
         this.loggers.decisions.write("sync_turn_suppressed", { need: need.id, turn: payload.turn, why: "budget_exhausted" });
       } else {

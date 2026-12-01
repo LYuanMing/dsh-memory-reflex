@@ -131,3 +131,13 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 | 真实 active 证据 | `docs/evidence/CONTEXT-COMPACTION-VISIBILITY-20261201.json` | 首轮注入 seq 25 → compactRegion(11,30) → 恢复同一 session 后 turn 6 step 2 分类 visibility_unknown，注入 seq 111 / 180 tokens / txn-f8986d72... |
 
 边界：stub 后端、mock 摘要与 mock LLM；follow-up 提问由本轮调查发起；第二次压缩立即覆盖新注入，证据是 step2 决策与账本行；不证明真实摘要器、真实模型或任务收益。
+
+## 工具失败阻塞需求同步兜底（2026-12-01）
+
+| 模块 | 文件 | 状态 |
+|---|---|---|
+| 同步兜底门 | `core/runtime/app.mjs` | 修复：删除 `anyCandidates` 全局门，只对自身无候选的 blocking need 执行 `reserveSync` + 同步 `recallFor` |
+| 回归测试 | `test/integration/app.test.mjs` | 新增用例，app 集成 48/48 |
+| 真机观测 | `_work/reflex-tool-real` | 首跑 recovery need 0 候选、`no_candidates`；修复后 `session-0c11b2cf` 异步先到、`gap_not_covered` 弃权 |
+
+边界：同步分支目前只有集成测试证据；延迟后端 200/450/550 ms 仍未让异步迟到；mock LLM 与固定工具命令，不证明任务收益。
