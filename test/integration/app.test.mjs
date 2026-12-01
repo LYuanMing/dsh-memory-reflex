@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { MemoryReflexApp } from "../../core/runtime/app.mjs";
+import { validityGate } from "../../core/select/validity.mjs";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -49,6 +50,47 @@ test("a fact already asserted in the visible context is not injected again", asy
   const pre = decisions.find((r) => r.kind === "pre_step_decision");
   if (pre) assert.ok(["abstain", "already_injected", "fully_known_context"].some((x) => JSON.stringify(pre).includes(x)));
   delete agent.session;
+});
+
+test("a stale Topic candidate gets KSC lifecycle before the validity gate", async () => {
+  const scopeUri = "viking://user/topic-verify/memories/topics/ovtest/";
+  const oldTopic = makeFact({
+    id: "F-topic-old", nativeId: "F001", statement: "Ollama 服务端 timeout=900 秒。",
+    entities: ["Ollama", "服务端"], answersGap: ["parameter"],
+    sourceUri: scopeUri + "alpha.md", scopeUri
+  });
+  const successor = makeFact({
+    id: "asrt-new", nativeId: "F001", statement: "Ollama 服务端 timeout=300 秒。",
+    entities: ["Ollama", "服务端"], answersGap: ["parameter"],
+    sourceUri: scopeUri + "beta.md", scopeUri, revision: "asrt-new@1",
+    lifecycleStatus: "unknown", eligibilityStatus: "conditional"
+  });
+  const fakeApi = {
+    apiVersion: "v2",
+    lastHealth: { generation: "gen-test", relationRevision: 1, corpusCompleteness: "complete" },
+    resolve: async () => ({ facts: [{ ...oldTopic, lifecycleStatus: "superseded", ksc: {
+      knowledgeKey: "kk:test:timeout", assertionId: "asrt-old", assertionRevision: "1",
+      lifecycle: { status: "superseded" }, supersession: { supersededBy: ["asrt-new"], supersedes: [] }
+    } }] }),
+    assertionCurrent: async () => ({ items: [{ assertion_id: "asrt-new" }] }),
+    toFactsV2: () => ({ facts: [successor] })
+  };
+  const app = makeApp({}, { factApi: fakeApi });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  const need = makeNeed({
+    id: "need-p036", kind: "knowledge", question: "Ollama 服务端的 timeout 是多少秒？",
+    gap: { type: "parameter", description: "timeout 取值", resolved: false },
+    entities: ["Ollama", "服务端"], scopeUri, blocking: false
+  });
+  const out = await app.resolveTopicSuccessors({ state, need, facts: [oldTopic], scopeUri });
+  assert.equal(out.length, 1);
+  assert.match(out[0].statement, /300/);
+  assert.equal(oldTopic.lifecycleStatus, "superseded");
+  assert.deepEqual(oldTopic.ksc.supersession.supersededBy, ["asrt-new"]);
+  const gate = validityGate({ facts: [oldTopic], need, config: app.config, runtimeFacts: {} });
+  assert.equal(gate.ok, false);
+  assert.equal(gate.rejected[0].reason, "stale_lifecycle");
 });
 
 test("tool failure focuses on the device rather than the error class", async () => {

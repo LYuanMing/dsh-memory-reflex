@@ -516,6 +516,20 @@ export class MemoryReflexApp {
     }
   }
   /**
+   * A successor may be returned before Memory Ops commits the relation. In that
+   * case it is not "current": it is explicitly conditional (eligibility
+   * status=conditional) or unknown. Conditional is allowed; definite is not.
+   * Ineligible/retracted/unavailable successors are never used.
+   */
+  usableSuccessor(fact) {
+    const lifecycle = String(fact?.lifecycleStatus ?? "").toLowerCase();
+    if (lifecycle === "current" || lifecycle === "active" || lifecycle === "validated") return true;
+    const eligibility = String(fact?.eligibilityStatus ?? "").toLowerCase();
+    const resolution = String(fact?.ksc?.resolutionStatus ?? "").toLowerCase();
+    if (eligibility !== "conditional") return false;
+    return !["retracted", "invalid", "not_found", "stale_snapshot", "unavailable"].includes(resolution);
+  }
+  /**
    * A current query may only recall an old fact whose successor is available.
    * Resolve at most two knowledge keys per need through the read-only KSC
    * current route; the result still runs through the same validity gate.
@@ -537,12 +551,98 @@ export class MemoryReflexApp {
         const payload = await this.factApi.assertionCurrent(key, { timeoutMs, signal });
         const converted = this.factApi.toFactsV2(payload, { scopeUri: scopeUri ?? this.config.scope.scopeUri, generation: this.factApi.lastHealth?.generation ?? null });
         for (const fact of converted.facts) {
-          const lifecycle = String(fact.lifecycleStatus ?? "").toLowerCase();
-          if (lifecycle === "current" || lifecycle === "active" || lifecycle === "validated") out.push(fact);
+          if (this.usableSuccessor(fact)) out.push(fact);
         }
       } catch (error) {
         this.loggers.failures.write("fact_api_successor_failed", {
           sessionId: state.sessionId, need: need.id, key, error: String(error?.message ?? error), fallback: "old_fact_rejected"
+        });
+      }
+    }
+    return out;
+  }
+  /**
+   * Topic recall can return a stale fact while Fact API search returns nothing
+   * (the query may name the old value). Resolve up to two Topic facts by URI
+   * and local id, then follow the KSC successor. The old candidate is kept and
+   * still goes through the validity gate; this path never fabricates a current
+   * fact or bypasses scope/revision checks.
+   */
+  async resolveTopicSuccessors({ state, need, facts = [], scopeUri = null, timeoutMs = null, signal = null }) {
+    if (!this.factApi || this.factApi.apiVersion !== "v2") return [];
+    if (this.config.retrieval.factApi.resolveTopicSuccessors === false) return [];
+    const candidates = facts
+      .filter((fact) => fact.origin !== "fact-api" && fact.sourceUri && fact.nativeId)
+      .slice(0, 2);
+    if (!candidates.length) return [];
+    const cfg = this.config.retrieval.factApi;
+    const effectiveTimeout = Math.min(cfg.timeoutMs, timeoutMs ?? cfg.timeoutMs);
+    const effectiveScope = scopeUri ?? this.config.scope.scopeUri;
+    const out = [];
+    const seen = new Set();
+    for (const candidate of candidates) {
+      try {
+        const resolved = await this.factApi.resolve(candidate.sourceUri, candidate.nativeId, {
+          timeoutMs: effectiveTimeout, signal, scopeUri: effectiveScope
+        });
+        const old = resolved?.facts?.[0] ?? null;
+        if (!old) {
+          this.loggers.decisions.write("fact_api_topic_resolve_unresolved", {
+            sessionId: state.sessionId, need: need.id, topicUri: candidate.sourceUri, localFactId: candidate.nativeId
+          });
+          continue;
+        }
+        const lifecycle = String(old.lifecycleStatus ?? "").toLowerCase();
+        const stale = ["superseded", "outdated", "retired", "historical", "expired"].includes(lifecycle)
+          || (old.ksc?.supersession?.supersededBy?.length ?? 0) > 0;
+        if (!stale) {
+          this.loggers.decisions.write("fact_api_topic_resolve_current", {
+            sessionId: state.sessionId, need: need.id, topicUri: candidate.sourceUri, localFactId: candidate.nativeId,
+            assertionId: old.id, lifecycle
+          });
+          continue;
+        }
+        // The Topic row predates KSC and therefore carries no lifecycle. The
+        // resolve response proves it is stale; attach that provenance to the
+        // candidate so the validity gate can reject it instead of treating an
+        // old topic line as merely "unknown". This mutates the candidate only,
+        // never the authoritative Topic document.
+        candidate.ksc = old.ksc ?? null;
+        candidate.lifecycleStatus = old.lifecycleStatus ?? candidate.lifecycleStatus ?? null;
+        candidate.lifecycleBasis = old.lifecycleBasis ?? candidate.lifecycleBasis ?? null;
+        candidate.eligibilityStatus = old.eligibilityStatus ?? candidate.eligibilityStatus ?? null;
+        candidate.riskOverlay = old.riskOverlay ?? candidate.riskOverlay ?? null;
+        candidate.factUid = old.factUid ?? candidate.factUid ?? null;
+        const key = old.ksc?.knowledgeKey ?? null;
+        if (!key) {
+          this.loggers.decisions.write("fact_api_topic_successor_unkeyed", {
+            sessionId: state.sessionId, need: need.id, assertionId: old.id, lifecycle
+          });
+          continue;
+        }
+        const payload = await this.factApi.assertionCurrent(key, { timeoutMs: effectiveTimeout, signal });
+        const converted = this.factApi.toFactsV2(payload, {
+          scopeUri: effectiveScope, generation: this.factApi.lastHealth?.generation ?? null
+        });
+        const current = (converted.facts ?? []).filter((fact) => this.usableSuccessor(fact));
+        if (!current.length) {
+          this.loggers.decisions.write("fact_api_topic_successor_unavailable", {
+            sessionId: state.sessionId, need: need.id, assertionId: old.id, knowledgeKey: key
+          });
+          continue;
+        }
+        for (const fact of current.slice(0, 1)) {
+          if (!seen.has(fact.id)) { seen.add(fact.id); out.push(fact); }
+        }
+        this.loggers.decisions.write("fact_api_topic_successor_resolved", {
+          sessionId: state.sessionId, need: need.id, topicUri: candidate.sourceUri, localFactId: candidate.nativeId,
+          knowledgeKey: key, oldAssertionId: old.id, oldLifecycle: lifecycle,
+          currentAssertionIds: current.map((fact) => fact.id)
+        });
+      } catch (error) {
+        this.loggers.failures.write("fact_api_topic_successor_failed", {
+          sessionId: state.sessionId, need: need.id, topicUri: candidate.sourceUri, localFactId: candidate.nativeId,
+          error: String(error?.message ?? error), fallback: "keep_old_candidate_for_validity_gate"
         });
       }
     }
@@ -643,6 +743,16 @@ export class MemoryReflexApp {
     if (factApiGeneration) this.applyFactApiGeneration(state, view, factApiGeneration);
     if (apiFacts.length) {
       facts = mergeRanked(facts, apiFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
+    } else if (this.factApi?.apiVersion === "v2" && this.config.retrieval.factApi.resolveTopicSuccessors !== false) {
+      // Only Topic/FactIndex candidates exist. Follow KSC successors for at
+      // most two of them so an old Topic value is not the only candidate.
+      const resolvedSuccessors = await this.resolveTopicSuccessors({
+        state, need, facts, timeoutMs: sync ? this.config.budgets.syncBudgetMs : null
+      });
+      if (resolvedSuccessors.length) {
+        this.recordFactApiRevisions(state, resolvedSuccessors);
+        facts = mergeRanked(facts, resolvedSuccessors, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
+      }
     }
     this.indexFacts(view, facts);
     const existing = view.candidates.get(need.id)?.facts ?? [];
@@ -710,11 +820,7 @@ export class MemoryReflexApp {
         ({ query, signal }) => this.fetchFactIndexCandidates({ state, need, query, signal }),
         ({ query, signal, timeoutMs }) => this.fetchFactApiCandidates({ state, need, query, signal, timeoutMs })
       ],
-      onReady: ({ facts, extraFacts = [], result, durationMs }) => {
-        this.loggers.decisions.write("async_recall_ready", {
-          sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
-          facts: facts.length, durationMs: durationMs ?? null, route: result?.route ?? null
-        });
+      onReady: async ({ facts, extraFacts = [], result, durationMs }) => {
         if (result?.errors?.length || result?.degraded) {
           this.loggers.failures.write("async_recall_result", {
             needId: need.id, route: result.route, items: result.items.length,
@@ -738,6 +844,26 @@ export class MemoryReflexApp {
           });
         }
         const rankedFacts = [...factsFromDocuments(result?.documents ?? [], { need, decisionFrame: state.decisionFrame, config: this.config }), ...freshExtra];
+        // The async path previously stopped at Topic/FactIndex/FactApi. A query
+        // that names the old value can return only the old Topic fact while the
+        // Fact API search is empty; follow its successor here too.
+        let successors = 0;
+        if (!freshExtra.some((fact) => fact?.origin === "fact-api")) {
+          const resolvedSuccessors = await this.resolveTopicSuccessors({
+            state, need, facts: rankedFacts, timeoutMs: this.config.openviking.timeoutMs
+          });
+          if (resolvedSuccessors.length) {
+            this.recordFactApiRevisions(state, resolvedSuccessors);
+            for (const fact of resolvedSuccessors) {
+              if (!rankedFacts.some((existing) => existing.id === fact.id)) rankedFacts.push(fact);
+            }
+            successors = resolvedSuccessors.length;
+          }
+        }
+        this.loggers.decisions.write("async_recall_ready", {
+          sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
+          facts: rankedFacts.length, successors, durationMs: durationMs ?? null, route: result?.route ?? null
+        });
         this.indexFacts(view, rankedFacts);
         const existing = view.candidates.get(need.id)?.facts ?? [];
         const merged = mergeRanked(existing, rankedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });

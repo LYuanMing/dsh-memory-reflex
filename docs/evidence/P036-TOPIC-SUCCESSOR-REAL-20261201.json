@@ -1,0 +1,1060 @@
+{
+  "schema": "memory-reflex-p036-topic-successor-v1",
+  "generatedAt": "2026-12-01T04:10:42.020Z",
+  "scenario": "Topic recall returns only the old 900 fact; Fact API search with status=current returns 0; the read-only KSC resolve/current path supplies the 300 successor. Then the same question is asked when the official plugin has already placed 300 in visible context.",
+  "fixture": {
+    "note": "Isolated topic-verify user space; no production OpenViking write.",
+    "oldFactUri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001",
+    "newFactUri": "viking://user/topic-verify/memories/topics/ovtest/beta.md#F001",
+    "topicStubText": "Ollama 服务端 timeout=900 秒。",
+    "officialContextText": "<openviking-context source=profile>...Ollama 服务端 timeout=300 秒。</openviking-context>"
+  },
+  "ksc": {
+    "snapshotDir": "D:/OpenVikingData/dsh-memory-reflex/_work/p036b-successor/ksc3",
+    "generation": "gen-0273581a2da4ac940277ab03",
+    "commit": {
+      "authoritative": true,
+      "authority": "isolated_eval",
+      "requested": true,
+      "summary": {
+        "committed": 1,
+        "skipped": 0
+      }
+    },
+    "authorityGate": {
+      "authoritative_commit": true,
+      "authority": "isolated_eval",
+      "derived_snapshot_is_not_authoritative": true
+    },
+    "relationStatusCounts": {
+      "committed": 1
+    },
+    "assertions": [
+      {
+        "assertionId": "asrt-1dd8b2cc55008fad08ca",
+        "lifecycle": "superseded",
+        "supersededBy": [
+          "asrt-ae7693939f9fa04dead1"
+        ],
+        "supersedes": [],
+        "claimText": "timeout=900 秒"
+      },
+      {
+        "assertionId": "asrt-ae7693939f9fa04dead1",
+        "lifecycle": "unknown",
+        "supersededBy": [],
+        "supersedes": [
+          "asrt-1dd8b2cc55008fad08ca"
+        ],
+        "claimText": "timeout=300 秒"
+      }
+    ],
+    "relations": [
+      {
+        "relationId": "rel-7633944433dde7bb1e23",
+        "status": "committed",
+        "authority": "isolated_eval"
+      }
+    ]
+  },
+  "api": {
+    "health": {
+      "schema_version": "fact-api-v2",
+      "registry_generation": "gen-0273581a2da4ac940277ab03",
+      "relation_revision": 1,
+      "semantic_checkpoint": "0a5cb755baf605502578e665bd85ad8305e7ae35104d7e1474732bb1b463574c",
+      "corpus_completeness": "complete",
+      "generated_at": "2026-12-01T03:48:04.824795+00:00",
+      "evaluated_at": "2026-12-01T04:10:41.968041Z",
+      "read_only": true,
+      "snapshot_status": "current",
+      "auth": {
+        "name": "p036b-isolated",
+        "allow_all": false,
+        "allowed_topic_prefixes": [
+          "viking://user/topic-verify/memories/topics/"
+        ]
+      },
+      "status": "ok",
+      "service": {
+        "name": "dsh-memory-reflex-fact-api",
+        "host": "127.0.0.1",
+        "port": 1949,
+        "read_only": true
+      },
+      "registry": {
+        "ok": true,
+        "generation": "gen-0273581a2da4ac940277ab03",
+        "parent_generation": "",
+        "stale": false,
+        "problems": [],
+        "path": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\p036b-successor\\ksc3",
+        "read_only": true,
+        "schema_version": "ksc-registry-v1",
+        "relation_revision": 1,
+        "risk_revision": 0,
+        "riskRevision": 0,
+        "corpus_completeness": "complete",
+        "counts": {
+          "assertions": 2,
+          "assertion_revisions": 2,
+          "source_facts": 2,
+          "facts": 2,
+          "knowledge_keys": 1,
+          "relations": 1,
+          "risks": 0,
+          "evidence": 2,
+          "lineage": 2,
+          "topics": 2
+        },
+        "facts": 2,
+        "assertions": 2,
+        "source_facts": 2,
+        "pointer_root": null
+      },
+      "risk_revision": 0,
+      "riskRevision": 0,
+      "counts": {
+        "assertions": 2,
+        "assertion_revisions": 2,
+        "source_facts": 2,
+        "facts": 2,
+        "knowledge_keys": 1,
+        "relations": 1,
+        "risks": 0,
+        "evidence": 2,
+        "lineage": 2,
+        "topics": 2
+      },
+      "facts": 2,
+      "assertions": 2,
+      "source_facts": 2,
+      "pending_evolution_count": 0
+    },
+    "current": {
+      "schema_version": "fact-api-v2",
+      "registry_generation": "gen-0273581a2da4ac940277ab03",
+      "relation_revision": 1,
+      "semantic_checkpoint": "0a5cb755baf605502578e665bd85ad8305e7ae35104d7e1474732bb1b463574c",
+      "corpus_completeness": "complete",
+      "generated_at": "2026-12-01T03:48:04.824795+00:00",
+      "evaluated_at": "2026-12-01T04:10:41.980735Z",
+      "read_only": true,
+      "snapshot_status": "current",
+      "auth": {
+        "name": "p036b-isolated",
+        "allow_all": false,
+        "allowed_topic_prefixes": [
+          "viking://user/topic-verify/memories/topics/"
+        ]
+      },
+      "query": {
+        "knowledge_key": "kk:v1:configuration:_unknown:timeout",
+        "conditions": null,
+        "as_of": "2026-12-01T04:10:41.978106Z"
+      },
+      "knowledge_key": "kk:v1:configuration:_unknown:timeout",
+      "items": [
+        {
+          "schema": "ksc-assertion-v1",
+          "assertion_id": "asrt-ae7693939f9fa04dead1",
+          "assertion_revision": 1,
+          "atomic_fact_revision": 1,
+          "source_revision": {
+            "sha256": "41204bd03d3d55b6c094cff7ae58d08211f16c5a34e6437dbaaa239f9f4de731",
+            "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+            "version": "1"
+          },
+          "source_revisions": [
+            {
+              "sha256": "41204bd03d3d55b6c094cff7ae58d08211f16c5a34e6437dbaaa239f9f4de731",
+              "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+              "version": "1"
+            }
+          ],
+          "knowledge_key": "kk:v1:configuration:_unknown:timeout",
+          "identity_status": "provisional",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "timeout",
+            "value": 300,
+            "unit": "秒",
+            "value_kind": "duration",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "timeout=300 秒"
+          },
+          "shared_conditions": {},
+          "local_conditions": {},
+          "exceptions": [],
+          "required_assertions": [],
+          "source_facts": [
+            {
+              "fact_uid": "fact-d64df58de72b1b504c22",
+              "line_end": 9,
+              "line_start": 9,
+              "local_fact_id": "F001",
+              "offset_end": 129,
+              "offset_start": 116,
+              "original_text": "- F001 [观察；用户报告，未独立核验] Ollama 服务端 timeout=300 秒。",
+              "project": "ovtest",
+              "quote": "timeout=300 秒",
+              "quote_sha256": "06019d1d8c290f31e48cde309f7876b509c0f3a6f4050c5c0a5e7287d7ed58e0",
+              "registry_fact_uid": "fact-d64df58de72b1b504c22",
+              "source_revision": {
+                "sha256": "41204bd03d3d55b6c094cff7ae58d08211f16c5a34e6437dbaaa239f9f4de731",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                "version": "1"
+              },
+              "span_status": "exact",
+              "topic_title": "Beta",
+              "topic_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md"
+            }
+          ],
+          "evidence_refs": [
+            {
+              "availability": "available",
+              "capture_origin": "topic_markdown",
+              "contradicts": [],
+              "event_id": null,
+              "evidence_id": "ev-00698fe5f683856ce91f",
+              "fact_uid": "fact-d64df58de72b1b504c22",
+              "observed_at": null,
+              "origin_key": "topic:viking://user/topic-verify/memories/topics/ovtest/beta.md#F001",
+              "parent_evidence_ids": [],
+              "quote": "timeout=300 秒",
+              "quote_sha256": "06019d1d8c290f31e48cde309f7876b509c0f3a6f4050c5c0a5e7287d7ed58e0",
+              "relation_hint": null,
+              "root_origin_id": "origin-8b4379bc477f4b7f483f",
+              "source_revision": {
+                "sha256": "41204bd03d3d55b6c094cff7ae58d08211f16c5a34e6437dbaaa239f9f4de731",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+                "version": "1"
+              },
+              "source_role": "topic_markdown",
+              "source_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+              "tool_call_id": null
+            }
+          ],
+          "lifecycle_status": "unknown",
+          "lifecycle_basis": "unknown_not_recorded",
+          "evidence_status": "user_reported",
+          "evidence_availability": "available",
+          "conflict_status": "none",
+          "source_status": "fresh",
+          "execution_status": "not_applicable",
+          "semantic_processing": "projected",
+          "observed_at": null,
+          "recorded_at": null,
+          "valid_from": null,
+          "valid_to": null,
+          "supersedes": [
+            "asrt-1dd8b2cc55008fad08ca"
+          ],
+          "superseded_by": [],
+          "successor": null,
+          "resolution_status": "registry_incomplete",
+          "eligibility": {
+            "status": "conditional",
+            "use": "current_value",
+            "as_of": "2026-12-01T04:10:41.978106Z",
+            "conditions_checked": {
+              "shared": {
+                "label": "shared",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              },
+              "local": {
+                "label": "local",
+                "expected": [],
+                "matched": [],
+                "unknown": [],
+                "mismatched": []
+              }
+            },
+            "reasons": [
+              {
+                "code": "lifecycle_unknown",
+                "message": ""
+              }
+            ]
+          },
+          "risk": {
+            "summary": {
+              "suspected": 0,
+              "confirmed": 0,
+              "committed": 0,
+              "rejected": 0,
+              "expired": 0
+            },
+            "items": [],
+            "blocked_for_current": false
+          },
+          "unresolved": []
+        }
+      ],
+      "count": 1,
+      "resolution_status": "registry_incomplete",
+      "truncated": false,
+      "eligibility": {
+        "status": "conditional",
+        "use": "current_value",
+        "as_of": "2026-12-01T04:10:41.978106Z",
+        "conditions_checked": {
+          "shared": {
+            "label": "shared",
+            "expected": [],
+            "matched": [],
+            "unknown": [],
+            "mismatched": []
+          },
+          "local": {
+            "label": "local",
+            "expected": [],
+            "matched": [],
+            "unknown": [],
+            "mismatched": []
+          }
+        },
+        "reasons": [
+          {
+            "code": "lifecycle_unknown",
+            "message": ""
+          }
+        ]
+      },
+      "successor": null
+    },
+    "resolve": {
+      "schema_version": "fact-api-v2",
+      "registry_generation": "gen-0273581a2da4ac940277ab03",
+      "relation_revision": 1,
+      "semantic_checkpoint": "0a5cb755baf605502578e665bd85ad8305e7ae35104d7e1474732bb1b463574c",
+      "corpus_completeness": "complete",
+      "generated_at": "2026-12-01T03:48:04.824795+00:00",
+      "evaluated_at": "2026-12-01T04:10:41.986586Z",
+      "read_only": true,
+      "snapshot_status": "current",
+      "auth": {
+        "name": "p036b-isolated",
+        "allow_all": false,
+        "allowed_topic_prefixes": [
+          "viking://user/topic-verify/memories/topics/"
+        ]
+      },
+      "query": {
+        "topic_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "local_fact_id": "F001"
+      },
+      "items": [
+        {
+          "schema": "ksc-assertion-v1",
+          "assertion_id": "asrt-1dd8b2cc55008fad08ca",
+          "assertion_revision": 1,
+          "atomic_fact_revision": 1,
+          "source_revision": {
+            "sha256": "ed3e9bc8023f562dcbfc6b237471ca43d65e64b9b596d085f79cb574ee363863",
+            "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+            "version": "1"
+          },
+          "source_revisions": [
+            {
+              "sha256": "ed3e9bc8023f562dcbfc6b237471ca43d65e64b9b596d085f79cb574ee363863",
+              "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+              "version": "1"
+            }
+          ],
+          "knowledge_key": "kk:v1:configuration:_unknown:timeout",
+          "identity_status": "provisional",
+          "assertion_type": "configuration",
+          "claim": {
+            "owner": null,
+            "predicate": "timeout",
+            "value": 900,
+            "unit": "秒",
+            "value_kind": "duration",
+            "polarity": 1,
+            "prior_value": null,
+            "text": "timeout=900 秒"
+          },
+          "shared_conditions": {},
+          "local_conditions": {},
+          "exceptions": [],
+          "required_assertions": [],
+          "source_facts": [
+            {
+              "fact_uid": "fact-ab9748cbf2aac6902ba5",
+              "line_end": 8,
+              "line_start": 8,
+              "local_fact_id": "F001",
+              "offset_end": 108,
+              "offset_start": 95,
+              "original_text": "- F001 [观察；用户报告，未独立核验] Ollama 服务端 timeout=900 秒。 [已取代；由 viking://user/topic-verify/memories/topics/ovtest/beta.md#F001 取代]",
+              "project": "ovtest",
+              "quote": "timeout=900 秒",
+              "quote_sha256": "8be38c8c09ed0d775089073bb1db52377db716aeaffa43085d1d3bbaf8b05341",
+              "registry_fact_uid": "fact-ab9748cbf2aac6902ba5",
+              "source_revision": {
+                "sha256": "ed3e9bc8023f562dcbfc6b237471ca43d65e64b9b596d085f79cb574ee363863",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                "version": "1"
+              },
+              "span_status": "exact",
+              "topic_title": "Alpha",
+              "topic_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md"
+            }
+          ],
+          "evidence_refs": [
+            {
+              "availability": "available",
+              "capture_origin": "topic_markdown",
+              "contradicts": [],
+              "event_id": null,
+              "evidence_id": "ev-5b6cbe46902870cde270",
+              "fact_uid": "fact-ab9748cbf2aac6902ba5",
+              "observed_at": null,
+              "origin_key": "topic:viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001",
+              "parent_evidence_ids": [],
+              "quote": "timeout=900 秒",
+              "quote_sha256": "8be38c8c09ed0d775089073bb1db52377db716aeaffa43085d1d3bbaf8b05341",
+              "relation_hint": null,
+              "root_origin_id": "origin-d27bc2339d32ebeed657",
+              "source_revision": {
+                "sha256": "ed3e9bc8023f562dcbfc6b237471ca43d65e64b9b596d085f79cb574ee363863",
+                "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+                "version": "1"
+              },
+              "source_role": "topic_markdown",
+              "source_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+              "tool_call_id": null
+            }
+          ],
+          "lifecycle_status": "superseded",
+          "lifecycle_basis": "relation_inferred",
+          "evidence_status": "user_reported",
+          "evidence_availability": "available",
+          "conflict_status": "none",
+          "source_status": "fresh",
+          "execution_status": "not_applicable",
+          "semantic_processing": "projected",
+          "observed_at": null,
+          "recorded_at": null,
+          "valid_from": null,
+          "valid_to": null,
+          "supersedes": [],
+          "superseded_by": [
+            "asrt-ae7693939f9fa04dead1"
+          ],
+          "successor": {
+            "assertion_id": "asrt-ae7693939f9fa04dead1",
+            "assertion_revision": 1,
+            "atomic_fact_revision": 1,
+            "knowledge_key": "kk:v1:configuration:_unknown:timeout",
+            "identity_status": "provisional",
+            "lifecycle_status": "unknown",
+            "assertion_type": "configuration",
+            "claim": {
+              "owner": null,
+              "predicate": "timeout",
+              "value": 300,
+              "unit": "秒",
+              "value_kind": "duration",
+              "polarity": 1,
+              "prior_value": null,
+              "text": "timeout=300 秒"
+            },
+            "resolution_status": "resolved"
+          },
+          "resolution_status": "resolved",
+          "eligibility": {
+            "status": "ineligible",
+            "use": "current_value",
+            "as_of": null,
+            "conditions_checked": {},
+            "reasons": [
+              {
+                "code": "lifecycle_superseded",
+                "message": ""
+              }
+            ]
+          },
+          "risk": {
+            "summary": {
+              "suspected": 0,
+              "confirmed": 0,
+              "committed": 0,
+              "rejected": 0,
+              "expired": 0
+            },
+            "items": [],
+            "blocked_for_current": false
+          },
+          "unresolved": []
+        }
+      ],
+      "count": 1,
+      "total": 1,
+      "resolution_status": "resolved",
+      "resolution_basis": "latest_assertion_revision_per_assertion_id",
+      "truncated": false
+    }
+  },
+  "scenarioA": {
+    "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+    "prompt": "Ollama 服务端的 timeout 是多少秒？只回答数字。",
+    "auditDir": "D:/OpenVikingData/_work/reflex-p036b",
+    "factApiSearchReturned": 0,
+    "decisions": [
+      {
+        "ts": "2026-12-01T03:56:47.137Z",
+        "kind": "pre_step_decision",
+        "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+        "turn": 1,
+        "step": 1,
+        "mode": "active",
+        "decisionFrame": {
+          "decisionKey": "df-8c6cb01ce3fb",
+          "objective": "Ollama 服务端的 timeout 是多少秒？",
+          "pendingDecision": "回答或推进：Ollama 服务端的 timeout 是多少秒？",
+          "decisionConfidence": 0.65,
+          "status": "uncertain",
+          "known": 0,
+          "required": 1,
+          "missing": 1,
+          "entities": 2,
+          "observations": 1,
+          "updatedAtStep": 1
+        },
+        "needs": [
+          {
+            "id": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "question": "Ollama 服务端的 timeout 是多少秒？",
+            "blocking": false,
+            "decisionId": "df-8c6cb01ce3fb",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout"
+          }
+        ],
+        "candidates": [
+          {
+            "need": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+            "candidateIds": []
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "context": null,
+        "abstained": [
+          {
+            "need": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+            "reason": "no_candidates"
+          }
+        ],
+        "rejected": [],
+        "attempt": "no_selection",
+        "validityRejected": [],
+        "validityConditional": []
+      },
+      {
+        "ts": "2026-12-01T03:56:47.187Z",
+        "kind": "fact_api_query",
+        "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+        "need": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+        "scopeUri": "viking://user/topic-verify/memories/topics/ovtest/",
+        "returned": 0,
+        "refused": [],
+        "total": 0,
+        "truncated": false,
+        "apiVersion": "fact-api-v2",
+        "relationRevision": 1,
+        "corpusCompleteness": "complete",
+        "generation": "gen-0273581a2da4ac940277ab03"
+      },
+      {
+        "ts": "2026-12-01T03:56:47.272Z",
+        "kind": "fact_api_topic_successor_resolved",
+        "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+        "need": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+        "topicUri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "localFactId": "F001",
+        "knowledgeKey": "kk:v1:configuration:_unknown:timeout",
+        "oldAssertionId": "asrt-1dd8b2cc55008fad08ca",
+        "oldLifecycle": "superseded",
+        "currentAssertionIds": [
+          "asrt-ae7693939f9fa04dead1"
+        ]
+      },
+      {
+        "ts": "2026-12-01T03:56:47.273Z",
+        "kind": "async_recall_ready",
+        "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+        "needId": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+        "stepAtReady": 1,
+        "facts": 2,
+        "successors": 1,
+        "durationMs": 51,
+        "route": "B"
+      },
+      {
+        "ts": "2026-12-01T03:56:48.182Z",
+        "kind": "knowledge_validity",
+        "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+        "step": 2,
+        "dropped": [
+          {
+            "need": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+            "fact": "F515251cd5c",
+            "nativeId": "F001",
+            "status": "invalid",
+            "reason": "ineligible",
+            "marker": null
+          }
+        ],
+        "count": 1
+      },
+      {
+        "ts": "2026-12-01T03:56:48.185Z",
+        "kind": "pre_step_decision",
+        "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+        "turn": 1,
+        "step": 2,
+        "mode": "active",
+        "decisionFrame": {
+          "decisionKey": "df-7c17031dc2d7",
+          "objective": "Ollama 服务端的 timeout 是多少秒？",
+          "pendingDecision": "解释 pwsh 的新观察并选择下一步",
+          "decisionConfidence": 0.5,
+          "status": "uncertain",
+          "known": 0,
+          "required": 1,
+          "missing": 1,
+          "entities": 6,
+          "observations": 2,
+          "updatedAtStep": 2
+        },
+        "needs": [
+          {
+            "id": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "question": "Ollama 服务端的 timeout 是多少秒？",
+            "blocking": false,
+            "decisionId": "df-8c6cb01ce3fb",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout"
+          }
+        ],
+        "candidates": [
+          {
+            "need": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+            "candidateIds": [
+              "asrt-ae7693939f9fa04dead1"
+            ]
+          }
+        ],
+        "decision": "inject",
+        "groups": [
+          {
+            "need": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+            "facts": [
+              "asrt-ae7693939f9fa04dead1"
+            ],
+            "v": 0.5649850000000001,
+            "rank": 0.5649850000000001,
+            "tokens": 35,
+            "decisionUtility": 0.8,
+            "knowledgeGain": 1,
+            "contextStates": [
+              {
+                "id": "asrt-ae7693939f9fa04dead1",
+                "state": "unknown",
+                "increment": 1,
+                "reason": "no_context_awareness"
+              }
+            ]
+          }
+        ],
+        "context": null,
+        "abstained": [],
+        "rejected": [],
+        "attempt": "inject",
+        "validityRejected": [],
+        "validityConditional": [
+          {
+            "id": "asrt-ae7693939f9fa04dead1",
+            "reason": "ksc_conditional"
+          }
+        ]
+      },
+      {
+        "ts": "2026-12-01T03:56:49.127Z",
+        "kind": "pre_step_decision",
+        "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+        "turn": 1,
+        "step": 3,
+        "mode": "active",
+        "decisionFrame": {
+          "decisionKey": "df-7c17031dc2d7",
+          "objective": "Ollama 服务端的 timeout 是多少秒？",
+          "pendingDecision": "解释 pwsh 的新观察并选择下一步",
+          "decisionConfidence": 0.5,
+          "status": "unknown",
+          "known": 1,
+          "required": 0,
+          "missing": 0,
+          "entities": 6,
+          "observations": 3,
+          "updatedAtStep": 3
+        },
+        "needs": [],
+        "candidates": [],
+        "decision": "abstain",
+        "groups": [],
+        "context": null,
+        "abstained": [],
+        "rejected": [],
+        "attempt": "no_selection",
+        "validityRejected": [],
+        "validityConditional": []
+      }
+    ],
+    "ledger": [
+      {
+        "ts": "2026-12-01T03:56:48.190Z",
+        "kind": "injection_committed",
+        "txnId": "txn-770671a5-cf8e-4d74-be79-d14ddb73a437",
+        "sessionId": "session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932",
+        "needId": "need-bb460046-03bf-4965-b5b1-7a45176180af",
+        "needIds": [
+          "need-bb460046-03bf-4965-b5b1-7a45176180af"
+        ],
+        "messageId": "reflex-862041a5-dd19-48b0-8d49-4cd3936e4fe2",
+        "seq": 25,
+        "tokens": 161,
+        "estimated": true,
+        "facts": [
+          {
+            "id": "asrt-ae7693939f9fa04dead1",
+            "nativeId": "F001",
+            "factUid": "fact-d64df58de72b1b504c22",
+            "statement": "Ollama 服务端 timeout=300 秒。",
+            "evidenceLevel": "reported",
+            "evidenceStatus": "user_reported",
+            "assertionType": "assertion",
+            "sourceUri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+            "scopeUri": "viking://user/topic-verify/memories/topics/ovtest/",
+            "revision": "asrt-ae7693939f9fa04dead1@1",
+            "docRevision": "41204bd03d3d55b6c094cff7ae58d08211f16c5a34e6437dbaaa239f9f4de731",
+            "apiGeneration": "gen-0273581a2da4ac940277ab03",
+            "entities": [
+              "Ollama",
+              "服务端"
+            ],
+            "conditions": [],
+            "exceptions": []
+          }
+        ],
+        "turn": 1,
+        "step": 2,
+        "at": "2026-12-01T03:56:48.190Z"
+      }
+    ],
+    "injectedSeq": 25,
+    "injectedMessageText": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-bb460046-03bf-4965-b5b1-7a45176180af\" kind=\"knowledge\" gap=\"parameter\">\n- [F001｜用户报告] Ollama 服务端 timeout=300 秒。\n  知识有效性：KSC 资格为条件化：使用前需核验适用条件\n  来源：viking://user/topic-verify/memories/topics/ovtest/beta.md\n</need>\n</memory-reflex>",
+    "checks": {
+      "oldValueOnlyFromTopic": true,
+      "successorResolved": true,
+      "oldCandidateRejectedByValidity": true,
+      "injectedStatementIs300": true,
+      "injectionContainsNo900": true
+    }
+  },
+  "scenarioB": {
+    "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+    "prompt": "Ollama 服务端的 timeout 是多少秒？只回答数字。",
+    "auditDir": "D:/OpenVikingData/_work/reflex-p036-known3",
+    "officialContextSeq": 13,
+    "officialContextText": "<openviking-context source=\"profile\">\n<user-profile uri=\"viking://user/topic-verify/memories/profile.md\">\n# p036-official\n\n## Facts\n- F001 [观察；用户报告，未独立核验] Ollama 服务端 timeout=300 秒。\n</user-profile>\n</openviking-context>",
+    "successorResolved": true,
+    "decisions": [
+      {
+        "ts": "2026-12-01T04:05:58.958Z",
+        "kind": "context_awareness",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "units": 1,
+        "visible": 1,
+        "summaries": 0,
+        "unknown": 0,
+        "embeddingAvailable": false,
+        "embeddingError": null
+      },
+      {
+        "ts": "2026-12-01T04:05:58.963Z",
+        "kind": "pre_step_decision",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "turn": 1,
+        "step": 1,
+        "mode": "active",
+        "decisionFrame": {
+          "decisionKey": "df-a0fa0f931496",
+          "objective": "Ollama 服务端的 timeout 是多少秒？",
+          "pendingDecision": "回答或推进：Ollama 服务端的 timeout 是多少秒？",
+          "decisionConfidence": 0.65,
+          "status": "uncertain",
+          "known": 0,
+          "required": 1,
+          "missing": 1,
+          "entities": 2,
+          "observations": 1,
+          "updatedAtStep": 1
+        },
+        "needs": [
+          {
+            "id": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "question": "Ollama 服务端的 timeout 是多少秒？",
+            "blocking": false,
+            "decisionId": "df-a0fa0f931496",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout"
+          }
+        ],
+        "candidates": [
+          {
+            "need": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+            "candidateIds": []
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "context": {
+          "units": 1,
+          "visible": 1,
+          "summaries": 0,
+          "unknown": 0,
+          "embeddingAvailable": false,
+          "embeddingError": null
+        },
+        "abstained": [
+          {
+            "need": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+            "reason": "no_candidates"
+          }
+        ],
+        "rejected": [],
+        "attempt": "no_selection",
+        "validityRejected": [],
+        "validityConditional": []
+      },
+      {
+        "ts": "2026-12-01T04:05:59.148Z",
+        "kind": "fact_api_topic_successor_resolved",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "need": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+        "topicUri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "localFactId": "F001",
+        "knowledgeKey": "kk:v1:configuration:_unknown:timeout",
+        "oldAssertionId": "asrt-1dd8b2cc55008fad08ca",
+        "oldLifecycle": "superseded",
+        "currentAssertionIds": [
+          "asrt-ae7693939f9fa04dead1"
+        ]
+      },
+      {
+        "ts": "2026-12-01T04:05:59.149Z",
+        "kind": "async_recall_ready",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "needId": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+        "stepAtReady": 1,
+        "facts": 2,
+        "successors": 1,
+        "durationMs": 72,
+        "route": "B"
+      },
+      {
+        "ts": "2026-12-01T04:06:00.077Z",
+        "kind": "knowledge_validity",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "step": 2,
+        "dropped": [
+          {
+            "need": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+            "fact": "F515251cd5c",
+            "nativeId": "F001",
+            "status": "invalid",
+            "reason": "ineligible",
+            "marker": null
+          }
+        ],
+        "count": 1
+      },
+      {
+        "ts": "2026-12-01T04:06:00.078Z",
+        "kind": "context_awareness",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "units": 6,
+        "visible": 6,
+        "summaries": 0,
+        "unknown": 0,
+        "embeddingAvailable": false,
+        "embeddingError": null
+      },
+      {
+        "ts": "2026-12-01T04:06:00.085Z",
+        "kind": "need_satisfied_by_existing_context",
+        "need": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf"
+      },
+      {
+        "ts": "2026-12-01T04:06:00.086Z",
+        "kind": "pre_step_decision",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "turn": 1,
+        "step": 2,
+        "mode": "active",
+        "decisionFrame": {
+          "decisionKey": "df-fac772336974",
+          "objective": "Ollama 服务端的 timeout 是多少秒？",
+          "pendingDecision": "解释 pwsh 的新观察并选择下一步",
+          "decisionConfidence": 0.5,
+          "status": "uncertain",
+          "known": 0,
+          "required": 1,
+          "missing": 1,
+          "entities": 6,
+          "observations": 2,
+          "updatedAtStep": 2
+        },
+        "needs": [
+          {
+            "id": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "question": "Ollama 服务端的 timeout 是多少秒？",
+            "blocking": false,
+            "decisionId": "df-a0fa0f931496",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout"
+          }
+        ],
+        "candidates": [
+          {
+            "need": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+            "candidateIds": [
+              "asrt-ae7693939f9fa04dead1"
+            ]
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "context": {
+          "units": 6,
+          "visible": 6,
+          "summaries": 0,
+          "unknown": 0,
+          "embeddingAvailable": false,
+          "embeddingError": null
+        },
+        "abstained": [
+          {
+            "need": "need-89c26d64-bfc3-453c-88a7-7db8314e0aaf",
+            "reason": "fully_known_context",
+            "rejected": [
+              {
+                "seedIds": [
+                  "asrt-ae7693939f9fa04dead1"
+                ],
+                "reason": "fully_known_context",
+                "contextStates": [
+                  "fully_known"
+                ]
+              }
+            ]
+          }
+        ],
+        "rejected": [],
+        "attempt": "no_selection",
+        "validityRejected": [],
+        "validityConditional": []
+      },
+      {
+        "ts": "2026-12-01T04:06:01.177Z",
+        "kind": "context_awareness",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "units": 7,
+        "visible": 7,
+        "summaries": 0,
+        "unknown": 0,
+        "embeddingAvailable": false,
+        "embeddingError": null
+      },
+      {
+        "ts": "2026-12-01T04:06:01.178Z",
+        "kind": "pre_step_decision",
+        "sessionId": "session-ccfc8841-5e81-4b12-9127-e704aae46e8e",
+        "turn": 1,
+        "step": 3,
+        "mode": "active",
+        "decisionFrame": {
+          "decisionKey": "df-fac772336974",
+          "objective": "Ollama 服务端的 timeout 是多少秒？",
+          "pendingDecision": "解释 pwsh 的新观察并选择下一步",
+          "decisionConfidence": 0.5,
+          "status": "unknown",
+          "known": 0,
+          "required": 0,
+          "missing": 0,
+          "entities": 6,
+          "observations": 3,
+          "updatedAtStep": 3
+        },
+        "needs": [],
+        "candidates": [],
+        "decision": "abstain",
+        "groups": [],
+        "context": {
+          "units": 7,
+          "visible": 7,
+          "summaries": 0,
+          "unknown": 0,
+          "embeddingAvailable": false,
+          "embeddingError": null
+        },
+        "abstained": [],
+        "rejected": [],
+        "attempt": "no_selection",
+        "validityRejected": [],
+        "validityConditional": []
+      }
+    ],
+    "ledger": [],
+    "injectedSeq": null,
+    "checks": {
+      "contextHas300": true,
+      "decisionAbstainedFullyKnown": true,
+      "noNewInjection": true,
+      "noLedgerEntries": true
+    }
+  },
+  "limitations": [
+    "Topic backend is a local stub (18102), not production OpenViking; production cannot host topic-verify fixtures.",
+    "KSC fixture is 2 facts in an isolated topic-verify namespace, not production corpus.",
+    "The committed relation used the pipeline's isolated_eval authority, explicitly non-production and non-authoritative for Topic writes.",
+    "The successor assertion is lifecycle=unknown / eligibility=conditional; it is injected with a conditional marker, not as a definite current value.",
+    "Mock LLM and one prompt per scenario; this proves the recall/validity pipeline, not Task Success."
+  ],
+  "artifactHashes": {
+    "decisionsA": "d22578ad4501e3479f69c982ea8914bfee001ef90a55acccc299f9d4e27bcda3",
+    "ledgerA": "ed8b740214c31a57b5288fbfcafa40cf0de0a0ec7d0f0f4014420447a91127b4",
+    "decisionsB": "034c9e71fb24b388737b7d15d35031c2768731bcd7e080316c0f7cea88a64bcc",
+    "kscManifest": "edf4f8e0d37042c67e0ed31d229b3ba51413727469fc9216ea80149746dc38ef",
+    "kscAssertions": "e6ca6c1fea494e2032ce8d10d9bbc53991bdd567ff4ce9942d96f15fa9c2546c",
+    "sessionA": "1d089fb6613edf2a7b30da3e23b0f8aecbe1f402e6cec738986c73d1f4006759",
+    "sessionB": "7575127321e288544a98750c442196f5786d2df912d5ed439a68899bb8d9ca60"
+  }
+}

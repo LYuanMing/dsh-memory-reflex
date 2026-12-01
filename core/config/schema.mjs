@@ -79,7 +79,12 @@ export const DEFAULT_CONFIG = Object.freeze({
       expectedGeneration: "",
       requireValidated: true,
       requireReadOnly: true,
-      healthTtlMs: 60000
+      healthTtlMs: 60000,
+      // When Topic recall returns only an old fact and Fact API search returns
+      // nothing, resolve that Topic fact against KSC and follow its successor.
+      // This is bounded (2 facts per need) and degrades to the old candidate,
+      // which the validity gate will then reject.
+      resolveTopicSuccessors: true
     }
   },
   context: {
@@ -417,7 +422,8 @@ export function normalizeConfig(user = {}) {
     throw new ConfigError("retrieval.factApi.requireCurrentSnapshot must be boolean", {});
   }
   if (typeof factApi.allowStale !== "boolean" || typeof factApi.requireFresh !== "boolean" || typeof factApi.allowRemote !== "boolean"
-    || typeof factApi.requireValidated !== "boolean" || typeof factApi.requireReadOnly !== "boolean") {
+    || typeof factApi.requireValidated !== "boolean" || typeof factApi.requireReadOnly !== "boolean"
+    || typeof factApi.resolveTopicSuccessors !== "boolean") {
     throw new ConfigError("retrieval.factApi flags must be boolean", {});
   }
   if (factApi.expectedGeneration !== null && factApi.expectedGeneration !== undefined && typeof factApi.expectedGeneration !== "string") {

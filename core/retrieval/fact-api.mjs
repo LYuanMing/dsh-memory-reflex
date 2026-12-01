@@ -422,12 +422,12 @@ export class FactApiClient {
     });
     return this.toFacts(payload, { scopeUri, generation });
   }
-  async resolve(topicUri, localFactId, { timeoutMs, signal } = {}) {
+  async resolve(topicUri, localFactId, { timeoutMs, signal, scopeUri = null } = {}) {
     await this.ensureReady({ timeoutMs, signal });
     const generation = this.lastHealth?.generation ?? null;
     if (this.apiVersion === "v2") {
       const payload = await this.request("/v2/assertions/resolve", { query: { topic_uri: topicUri, local_fact_id: localFactId }, timeoutMs, signal });
-      return this.toFactsV2(payload, { generation });
+      return this.toFactsV2(payload, { generation, ...(scopeUri ? { scopeUri } : {}) });
     }
     const payload = await this.request("/v1/facts/resolve", { query: { topic_uri: topicUri, local_fact_id: localFactId }, timeoutMs, signal });
     return this.toFacts(payload);

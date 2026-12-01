@@ -121,7 +121,7 @@ test("the injection block carries the validity marker", () => {
 
 test("source and relation revision mismatches invalidate a cached candidate", () => {
   const config = makeConfig();
-  const need = makeNeed({ question: "当前配置是什么？" });
+  const need = makeNeed({ question: "max_concurrent 的取值是多少？" });
   const fact = kscFact({ ksc: ksc({ sourceRevision: "doc-r1", relationRevision: "rel-r1" }) });
   const sourceMismatch = assessKnowledgeValidity({
     fact, need, config,
@@ -142,7 +142,7 @@ test("source and relation revision mismatches invalidate a cached candidate", ()
 
 test("source revisions are compared only within the same retrieval origin", () => {
   const config = makeConfig();
-  const need = makeNeed({ question: "当前配置是什么？" });
+  const need = makeNeed({ question: "max_concurrent 的取值是多少？" });
   const topic = kscFact({ origin: undefined, ksc: ksc({ sourceRevision: "live-r1" }) });
   const factApi = kscFact({ id: "asrt-1", origin: "fact-api", ksc: ksc({ sourceRevision: "registry-r1" }) });
   const uri = topic.sourceUri;
@@ -158,7 +158,7 @@ test("source revisions are compared only within the same retrieval origin", () =
 
 test("risk revision mismatch invalidates a cached candidate", () => {
   const config = makeConfig();
-  const need = makeNeed({ question: "当前风险状态是什么？" });
+  const need = makeNeed({ question: "风险状态是什么？" });
   const fact = kscFact({ ksc: ksc({ riskRevision: "risk-r1" }) });
   assert.equal(assessKnowledgeValidity({
     fact, need, config, runtimeFacts: { riskRevision: "risk-r2" }
@@ -228,4 +228,37 @@ test("a newer fact corrects older visible context instead of being dropped", () 
   const dropped = revalidateGroups({ groups: [{ need, facts: [older] }], needsById: new Map([[need.id, need]]), config, runtimeFacts: contextNewer });
   assert.equal(dropped.groups.length, 0);
   assert.equal(dropped.dropped[0].reason, "context_outdated");
+});
+
+test("a source-backed current is conditional for a current-state question", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前实际生效的 timeout 是多少？" });
+  const derived = kscFact({
+    statement: "timeout：300",
+    ksc: ksc({ lifecycle: { status: "current", basis: "derived_supported" }, evidenceLevel: "reported" })
+  });
+  const current = assessKnowledgeValidity({ fact: derived, need, config });
+  assert.equal(current.status, "conditional");
+  assert.equal(current.reason, "source_backed_current_only");
+  assert.match(current.marker, /仅有来源支持/);
+});
+
+test("an explicit authoritative current stays valid for a current-state question", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前实际生效的 timeout 是多少？" });
+  const explicit = kscFact({
+    statement: "timeout：300",
+    ksc: ksc({ lifecycle: { status: "current", basis: "explicit_authoritative" } })
+  });
+  assert.equal(assessKnowledgeValidity({ fact: explicit, need, config }).status, "valid");
+});
+
+test("a historical question is not downgraded by the source-backed current rule", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "历史上生效的 timeout 曾经是多少？" });
+  const fixed = kscFact({
+    statement: "timeout：300",
+    ksc: ksc({ lifecycle: { status: "current", basis: "derived_supported" }, evidenceLevel: "reported" })
+  });
+  assert.equal(assessKnowledgeValidity({ fact: fixed, need, config }).status, "valid");
 });

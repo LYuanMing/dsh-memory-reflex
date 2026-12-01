@@ -1048,3 +1048,12 @@
 - 对照（Fact API 关闭）`session-3229d73a-c0a8-4532-823b-7de7050cc3ba` 两步均 `abstain/no_candidates`，无注入无账本。原生 Topic 路径对隔离 `topic-verify` 命名空间返回 403，结论限于 Fact API 路径。
 - 8/8 检查：`fact_api_v2_ready`、`current_query_returns_only_canonical`、`all_query_exposes_superseded_with_successor`、`reflex_query_returned_one`、`candidate_pool_canonical_only`、`injected_statement_is_current`、`injection_block_contains_no_old_value`、`topic_only_control_abstains`。
 - 限制：5-fact 合成 fixture、mock LLM、两步会话、隔离命名空间；不是 Task Success/人审；生产 Active/Tier2 仍关闭。
+
+## 99. P036：Topic 只返回旧事实时的后继解析与已知抑制（2026-12-01）
+
+- 证据 `docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`（36,838 B，SHA256 CFA56E5B2D86A20496299E2B7412E641129231764D6B16A9E1C2A3DB6A018088）。
+- 隔离 fixture `_work/p036b-successor`：alpha F001=`timeout=900 秒`、beta F001=`timeout=300 秒`；真实 Executor 执行 SUPERSEDE；KSC 以 `ksc.pipeline --commit-authority isolated_eval` 构建（2 facts / 1 committed relation）。旧断言 `asrt-1dd8b2cc…`=superseded、`superseded_by=[asrt-ae769…]`；新断言=unknown/conditional。
+- 场景 A `session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932`：Topic 只返回 900；`/v2/assertions?status=current` 返回 0；`resolve` 得到旧断言 superseded，`current` 得到 300 successor。Reflex 把 resolved KSC 生命周期附着到原 Topic 候选后，validity gate 以 `stale_lifecycle` 拒绝旧行；step2 只注入 300（seq 25、161 tokens、条件化 marker），surface 块不含 900。
+- 场景 B `session-ccfc8841-5e81-4b12-9127-e704aae46e8e`：official plugin 已把 300 放入可见上下文；Reflex 将 successor 判为 `fully_known`，abstain `fully_known_context`，无注入、无 ledger。
+- 代码修复：`core/runtime/app.mjs` 的 `resolveTopicSuccessors` 在确认旧事实 stale 后把 KSC 生命周期/取代关系附着到原 Topic 候选（仅改内存候选，不改 Topic 文档），否则 validity gate 只能看到 unknown。回归测试在 `test/integration/app.test.mjs`。
+- 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产 Topic 写入；300 是条件化参考，不是确定当前值。

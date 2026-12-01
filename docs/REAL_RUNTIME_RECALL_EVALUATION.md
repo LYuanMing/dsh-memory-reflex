@@ -75,3 +75,21 @@ The v2 case had no new user input between the need and the injection, and no act
 - The v2 corpus was `partial`; the selected assertion was conditional (weak evidence), not a verified current value.
 - On-time recall is measured against the next pre-step, not against a real model's latency budget.
 - The earlier 14-day Shadow window and 100-task human review remain separate blockers; this report does not change the production release state.
+
+## 5. Topic-only stale fact -> KSC successor (2026-12-01, isolated)
+
+This case closes the gap left by the earlier v2 runs: Fact API lexical search returned **0** current assertions, so the only recall source was the Topic path. The Topic row was the stale 900 value. The read-only KSC resolve/current chain supplied the 300 successor; the validity gate then removed the old Topic row.
+
+| Step | Observation |
+|---|---|
+| Topic recall | local stub returns one topic with only `Ollama 服务端 timeout=900 秒。` |
+| Fact API search | `status=current` returns 0; no candidate from search |
+| `resolve` by source URI + native id | old assertion `asrt-1dd8b2cc…`, lifecycle `superseded`, `superseded_by=[asrt-ae769…]` |
+| `current` by knowledge key | new assertion `asrt-ae769…`, lifecycle `unknown`, eligibility `conditional`, resolution `registry_incomplete` |
+| candidate pool | old Topic fact is annotated with the resolved KSC lifecycle and rejected (`stale_lifecycle`); only the 300 successor remains |
+| injection | seq 25, 161 estimated tokens, statement `Ollama 服务端 timeout=300 秒。`, marker «KSC 资格为条件化：使用前需核验适用条件»; no 900 in the block |
+| known-context control | official plugin already placed 300 in visible context; Reflex classified the successor `fully_known`, abstained `fully_known_context`, wrote no ledger entry |
+
+Sessions: `session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932` (successor injection) and `session-ccfc8841-5e81-4b12-9127-e704aae46e8e` (known suppression). Evidence: `docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`. The KSC snapshot was committed with the pipeline's explicit `isolated_eval` authority; that authority is evaluation-only and is not a production Topic write. The 300 row stays `unknown/conditional`, not a definite current value.
+
+**Limit**: isolated topic-verify fixture (2 facts), local Topic stub, mock LLM, one prompt per scenario. This proves the recall/validity/suppression pipeline, not production retrieval quality or Task Success.

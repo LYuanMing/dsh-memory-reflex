@@ -1050,3 +1050,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 对照：关闭 Fact API 的同 prompt 会话 `session-3229d73a-c0a8-4532-823b-7de7050cc3ba` 两步均 `abstain/no_candidates`，无注入无账本。该案例中原生 Topic 路径对隔离 `topic-verify` 命名空间返回 403，所以结论限于 Fact API 路径，不外推生产 Topic 召回。
 - 8/8 机器检查通过；证据 `docs/evidence/E8-CONSUMER-REFLEX-20261201.json`（43,356 B，SHA256 c34975aac26660157d81c02bf8c24cd3a666a17da43433c74d65bf5eac183251）。
 - 限制：5-fact 合成 fixture、mock LLM、两步会话、隔离命名空间；不是 Task Success，也不是人审。
+
+## 2.48 Topic-only 旧事实的后继解析与已知抑制（2026-12-01，隔离真机）
+
+- 目的：补上“Fact API `status=current` 返回 0，只有 Topic 旧事实”的路径；这是 P036 要求的实际 Recall pipeline，而不是直接调用 `search` 看返回值。
+- fixture：隔离 `topic-verify/ovtest`，alpha F001=`timeout=900 秒`，beta F001=`timeout=300 秒`；Executor 执行 SUPERSEDE，KSC 以 `--commit-authority isolated_eval` 构建（2 facts / 1 committed relation；旧断言 `superseded_by=[asrt-ae769…]`；新断言 `unknown/conditional`）。
+- 场景 A（Topic 旧事实 + API current 为空）：`resolve` 得到旧断言 superseded，`current` 得到 300 successor；Reflex 把 KSC 生命周期附着到原 Topic 候选，validity gate 以 `stale_lifecycle` 拒绝 900；step2 只注入 300（seq 25、161 tokens、条件化 marker），注入块不含 900。会话 `session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932`。
+- 场景 B（官方插件已把 300 放入可见上下文）：同一 successor 被判 `fully_known`，Reflex abstain `fully_known_context`，无注入、无 ledger。会话 `session-ccfc8841-5e81-4b12-9127-e704aae46e8e`。
+- 证据：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`（36,838 B，SHA256 cfa56e5b…088）。回归测试：`test/integration/app.test.mjs` “a stale Topic candidate gets KSC lifecycle before the validity gate”。
+- 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产 Topic 写；300 仍是条件化参考，不是确定当前值；不证明生产检索质量或 Task Success。

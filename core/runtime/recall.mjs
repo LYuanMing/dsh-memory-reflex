@@ -80,7 +80,7 @@ export class RecallScheduler {
         const extraFacts = (extraResults ?? []).flatMap((entry) => Array.isArray(entry) ? entry : (entry?.facts ?? []));
         const allFacts = mergeFacts([...facts], extraFacts);
         const durationMs = Date.now() - startedAt;
-        if (onReady) onReady({ need, facts: allFacts, extraFacts, result, mode, reason, durationMs });
+        if (onReady) await onReady({ need, facts: allFacts, extraFacts, result, mode, reason, durationMs });
         this.logger?.("recall_ready", { task: taskId, need: need.id, route: result.route, facts: allFacts.length, extraFacts: extraFacts.length, errors: result.errors.length, mode, durationMs });
         return { ok: true, facts, result };
       } catch (error) {

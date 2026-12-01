@@ -7,6 +7,14 @@ const OLD_LIFECYCLES = new Set(["historical", "outdated", "superseded", "retired
 const HARD_INVALID_LIFECYCLES = new Set(["invalid", "revoked"]);
 const HARD_INVALID_RESOLUTIONS = new Set(["retracted", "invalid"]);
 const WEAK_EVIDENCE = new Set(["unverified", "assumption", "inference"]);
+// A "current" row can still be only derived from a source record. For questions
+// that ask about the live configuration, that is not enough to inject a
+// definite value: the source may be an old observation that no one has
+// superseded yet. This list is deliberately about the question's semantics, not
+// about a keyword match on a particular fixture.
+const CURRENT_STATE_QUERY = /(?:当前|现在|目前|实际|运行时|生效|最新)[^。！？；，,\n]{0,24}(?:多少|什么|值|状态|配置|设置|默认|取值|等于|为|是)/;
+const EXPLICIT_BASIS = new Set(["explicit_authoritative"]);
+const STRONG_CURRENT_EVIDENCE = new Set(["verified", "static", "decision"]);
 
 export function isHistoricalQuery(question) {
   return HISTORICAL_QUERY.test(String(question ?? ""));
@@ -23,6 +31,17 @@ function policyOf(config) {
   };
 }
 
+export function isCurrentStateQuery(question) {
+  return CURRENT_STATE_QUERY.test(String(question ?? ""));
+}
+
+function isSourceBackedCurrent(ksc) {
+  const basis = String(ksc?.lifecycle?.basis ?? "").toLowerCase();
+  if (EXPLICIT_BASIS.has(basis)) return false;
+  const evidence = String(ksc?.evidenceLevel ?? "").toLowerCase();
+  return !STRONG_CURRENT_EVIDENCE.has(evidence);
+}
+
 function marker(status, reason) {
   if (status === "historical") return "历史记录：不是当前有效知识，仅用于历史查询";
   if (status === "conditional") {
@@ -30,6 +49,7 @@ function marker(status, reason) {
     if (reason === "evidence_not_current") return "证据等级不足：作为条件化参考，使用前需核验";
     if (reason === "high_risk") return "风险标记较高：作为条件化参考，使用前需核验";
     if (reason === "ksc_conditional") return "KSC 资格为条件化：使用前需核验适用条件";
+    if (reason === "source_backed_current_only") return "当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态";
     return "条件化参考：使用前需核验";
   }
   return null;
@@ -106,6 +126,12 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
   }
 
   if (CURRENT_LIFECYCLES.has(lifecycle)) {
+    const currentStateQuestion = !historical && isCurrentStateQuery(need?.question ?? "");
+    if (currentStateQuestion && isSourceBackedCurrent(ksc)) {
+      return policy.allowConditional
+        ? { status: "conditional", reason: "source_backed_current_only", marker: marker("conditional", "source_backed_current_only") }
+        : { status: "invalid", reason: "source_backed_current_only", marker: null };
+    }
     if (WEAK_EVIDENCE.has(String(ksc.evidenceLevel ?? ""))) {
       return policy.allowConditional
         ? { status: "conditional", reason: "evidence_not_current", marker: marker("conditional", "evidence_not_current") }

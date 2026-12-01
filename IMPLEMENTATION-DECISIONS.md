@@ -2060,3 +2060,20 @@
 **限制**：5-fact 合成 fixture、mock LLM、两步会话、隔离 `topic-verify` 命名空间；原生 Topic 路径对该命名空间返回 HTTP 403，因此本案例只证明 Fact API 路径的消费正确性，不外推为生产 Topic 召回质量；不是 Task Success 或人审。
 
 **证据**：`docs/evidence/E8-CONSUMER-REFLEX-20261201.json`（8/8 检查，SHA256 c34975aac26660157d81c02bf8c24cd3a666a17da43433c74d65bf5eac183251）、同名 `.txt`、`docs/E8_EVOLUTION_PROPAGATION.md` §3.1。
+
+## D-135 Topic 旧事实的健康性附着与 P036 后继消费
+
+**背景**：D-134 只覆盖 Fact API 返回 canonical 的场景。m31928 要求验证 P036 的 Topic 路径：KSC 关系已 committed、Fact API `status=current` 为空、Topic 只返回旧 900，Reflex 必须自主解析 300 并拒绝 900。
+
+**实现**：
+1. 隔离 `_work/p036b-successor`：alpha F001=`timeout=900 秒`、beta F001=`timeout=300 秒`，真实 Executor 执行 `SUPERSEDE_FACT`；`ksc.pipeline --commit-authority isolated_eval` 生成 `ksc3`，manifest `authority_gate.authoritative_commit=true`、`relation_status_counts={"committed":1}`，旧断言 `superseded_by=[asrt-ae769…]`。
+2. `core/runtime/app.mjs` 的 `resolveTopicSuccessors` 在识别旧候选为 stale 后，把 `ksc`/`lifecycleStatus`/`lifecycleBasis`/`eligibilityStatus`/`riskOverlay`/`factUid` 附着到原 Topic candidate 上。此前旧候选没有 KSC 生命周期，validity gate 只能判 unknown/conditional，反而因候选更短而胜出。
+3. 同步/异步召回都在候选合并前执行该解析；`usableSuccessor` 允许 lifecycle unknown + eligibility conditional，但不称其为确定当前值。
+
+**真机结果**：
+- 场景 A `session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932`：Fact API search returned=0；`resolve` 旧断言 superseded、`current` 300；候选池只含 300；`knowledge_validity` 拒绝旧候选 reason=stale_lifecycle；注入 seq 25、161 tokens，块含「知识有效性：KSC 资格为条件化」且不含 900；ledger 1 条。
+- 场景 B `session-ccfc8841-5e81-4b12-9127-e704aae46e8e`：official plugin 的 seq 13 已含 300；Reflex 判 `fully_known`，abstain `fully_known_context`，无注入、无 ledger。
+
+**限制**：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产写；300 仍是条件化参考；不证明生产检索质量或 Task Success。
+
+**证据**：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`（SHA256 cfa56e5b2d86a20496299e2b7412e641129231764d6b16a9e1c2a3db6a018088）；回归测试 `test/integration/app.test.mjs`；测试证据 `docs/evidence/tests-full-20261201bi.txt`。

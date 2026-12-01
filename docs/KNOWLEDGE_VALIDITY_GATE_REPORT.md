@@ -189,3 +189,13 @@ pre-step
 - v1 缺失 lifecycle 时默认 `unknown`，不再冒充 `current`；v1 缺 validity 能力时记录 `fact_api_v1_degraded`。
 - pre-step 最终复核检查 assertion/source/registry/relation/risk revision、scope、适用性、上下文已知与条件；组级失败整组拒绝。
 - 真机 C 只观察到 `validityConditional`，没有诱发并发 generation/relation 变化；因此 pre-step 重验是单测/集成级证据，不是真实竞态证据。详见 `docs/PRE_STEP_REVALIDATION_REPORT.md`。
+
+## 9. Topic-only 旧事实与已提交 successor（2026-12-01）
+
+此前 validity 报告缺少一个真实路径：KSC 关系为 **committed** 时，Topic 只返回旧事实、Fact API `status=current` 返回 0，Reflex 需要先解析 successor，再让 validity gate 拒绝旧候选。
+
+- 隔离 fixture `_work/p036b-successor`：`alpha.md` 的 F001 为 `timeout=900 秒`，`beta.md` 的 F001 为 `timeout=300 秒`；经真实 Executor 执行 `SUPERSEDE_FACT`，再以 `ksc.pipeline --commit-authority isolated_eval` 构建 `ksc3`。manifest 记录 `authority_gate.authoritative_commit=true`、`authority=isolated_eval`、`relation_status_counts={"committed":1}`；旧断言 `superseded_by=[asrt-ae769…]`，新断言 `unknown/conditional`。
+- Reflex active：Fact API 1949 的 `resolve` 返回旧断言 superseded；`current` 返回 300 条件化 successor。`resolveTopicSuccessors` 现在把 resolved 的 KSC 生命周期/取代关系附着到原 Topic 候选上，old 候选被 `validityGate` 以 `stale_lifecycle` 拒绝；最终只注入 300，块内含条件化 marker，不含 900（`session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932`，seq 25，161 tokens）。
+- 对照组：official plugin 先把 300 放入可见上下文，Reflex 将 successor 判为 `fully_known`，abstain `fully_known_context`，无注入、无 ledger（`session-ccfc8841-5e81-4b12-9127-e704aae46e8e`）。
+- 证据：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`；回归测试 `test/integration/app.test.mjs` 的 “a stale Topic candidate gets KSC lifecycle before the validity gate”。
+- 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 不是生产权威；300 仍是条件化参考，不是确定当前值。
