@@ -59,6 +59,36 @@
 
 **来源**：`eval/results/binding-retrieval-20261201.json`（50,134 B，SHA256 cb64fe56…）、`eval/run-binding-retrieval-eval.mjs`。
 
+## 4.5 语义充分集检索（dependency/citation closure）
+
+E2 原先缺“语义充分事实集”指标：v2 快照没有 dependency 边，expected 是单事实。本轮从真实生产 topics 抽取可解析的引用闭包补测：
+
+- 423 个真实 topic 中 11,279 条事实，`见 Fxxx` / `见 Fxxx–Fyyy` 形式的 `supporting_evidence` 引用 59 条，其中 58 条能在同一 topic 内解析到被引用事实；取前 40 条作为案例（`eval/sufficiency-cases.json`）。
+- 每个案例的“充分集”= seed 事实 + 被引用事实。检索必须同时返回两者才算 `setHit`；只返回 seed 记 `seedOnly`（有断言、无支撑证据）。
+- 两种查询：`claim` 用去掉引用后的断言句 + “的依据是什么？”（claim-anchored，接近“给定结论找证据”）；`entity` 只用抽取的实体 + “的依据是什么？”（更接近用户问句，信息更少）。
+- 语料：40 个案例 topic + 每个项目 2 个干扰 topic，共 33 docs / 1,963 facts（不是全量 11,279）；FactIndex 用 BGE-M3 + BM25 + RRF，检索 top64；topic 路径用真实 OpenViking `find`（项目 scope、top5）。
+- 这不是 Task Success，也不是人审：案例由引用关系自动生成，labelSource=assistant_curated。
+
+| 查询 | 模式 | seed recall | evidence recall | **set recall** | seedOnly | evidence MRR | p50 ms |
+|---|---|---|---|---|---|---|---|
+| claim | topic5 | 0.425 | 0.425 | 0.425 | 0 | 0.425 | 67 |
+| claim | bm25@64 | 1.00 | 0.85 | 0.85 | 0.15 | 0.331 | 1 |
+| claim | dense@64 | 1.00 | 0.925 | 0.925 | 0.075 | 0.326 | 59 |
+| claim | hybrid@64 | 1.00 | 0.95 | **0.95** | 0.05 | 0.342 | 5 |
+| claim | topic5+hybrid64 | 1.00 | 0.975 | **0.975** | 0 | 0.975 | 72 |
+| entity | topic5 | 0.40 | 0.40 | 0.40 | 0 | 0.40 | 56 |
+| entity | bm25@64 | 1.00 | 0.55 | 0.55 | 0.45 | 0.152 | 0 |
+| entity | dense@64 | 0.975 | 0.525 | 0.525 | 0.45 | 0.115 | 50 |
+| entity | hybrid@64 | 1.00 | 0.65 | **0.65** | 0.35 | 0.163 | 4 |
+| entity | topic5+hybrid64 | 1.00 | 0.775 | **0.775** | 0 | 0.775 | 61 |
+
+- **事实级检索能找回 seed，但不一定带回支撑证据**：claim 查询 hybrid set recall 0.95，仍有 2/40 只返回 seed；entity 查询只有 0.65，14/40 缺支撑。
+- Topic5 单独只有 0.4125（claim）/0.40（entity）的充分集召回；hybrid 补到 0.95/0.65，两者并集 0.975/0.775。
+- 生产选择器对 `supporting_evidence` 缺失只标 `complete=false`（不整组拒绝），所以缺证据不会让注入失败，但会让注入块缺少依据；如果是 `required_condition` 缺失则整组拒绝。本轮只覆盖 `supporting_evidence`，required_condition 样本不足（56 条 `required_condition` 中同 topic 可解析的为 0）。
+- 两个 miss 暴露引用关系不总是“证据”：SUF-015 的 `见 F023` 指向的是下一轮记录，不是支撑；SUF-005 的引用事实在另一段叙述。因此 0.95/0.65 是**引用闭包召回**，不是严格语义证据召回；不能把 `见 Fxxx` 自动当充分集真值。
+
+**来源**：`eval/sufficiency-cases.json`（58,210 B，SHA256 54836a7e…ff82）、`eval/results/sufficiency-20261201.json`（125,646 B，SHA256 6d4cdaf7…d0d2）、`eval/build-sufficiency-cases.mjs`、`eval/run-sufficiency-eval.mjs`、`eval/lib/sufficiency.mjs`；测试 `test/unit/sufficiency.test.mjs` 2/2。
+
 ## 5. 索引成本与更新成本
 
 | 指标 | 值 |
@@ -79,7 +109,7 @@
 
 ## 6. 未完成项（诚实声明）
 
-- **没有计算 semantic sufficient fact set recall**：冻结快照的 782 条事实没有 dependency 边（`requires`/`relations` 全为空），v2 tasks 也只有单事实 acceptable 集；强行把 expected 当 sufficient 集只是重复 recall@k，没有信息量。因此 `retrieval-sufficiency-20261201.json` 只作为口径检查保留（sufficient set 平均 1.0），不作为 E2 结论。要测语义充分集，需要带依赖/条件标注的新快照。
+- **语义充分集只覆盖 citation 闭包**：40 条案例来自 `见 Fxxx` 引用，不是人审的 required_condition 充分集；required_condition 同 topic 可解析样本为 0。0.95/0.65 是引用闭包召回，不是严格证据召回，且语料是 33 docs 子集。
 - **没有 held-out 改写集**：v2 问句是机器模板，BM25 1.00 有泄漏；跨语言/同义改写召回未测。
 - **没有真实 Agent 任务收益**：E2 只测检索/选择，不测 Task Success。
 - Topic 深度复测使用当前生产 topics，与冻结快照的 topic5 0.439 不可直接相减；差异主要来自快照漂移。
@@ -90,6 +120,7 @@
 2. 提高 topic 深度能补回一部分（14 层 0.6341），但正文成本约 2.8×；因此 Topic+Fact 混合路径是必要的，而不是把 topic 深度当唯一手段。
 3. 检索不是全部：绑定压力测试中约 1/3 的同属性干扰排在期望前，选择层的 grounding/owner/单位/版本/条件仍是必要环节。
 4. BM25 的 1.00 不能当生产能力；索引更新成本可接受，但生产应复用统一 Registry/Fact API，不另建生产索引。
+5. 语义充分集：claim 查询 hybrid set recall 0.95、entity 查询 0.65；Topic5 仅 0.41/0.40。事实级检索能补回 topic 遗漏，但“带回支撑证据”仍是缺口（entity 查询 35% 只返回 seed），且 `见 Fxxx` 不等于语义证据。
 
 ## 8. 证据
 
@@ -98,4 +129,5 @@
 - Topic 深度：`eval/results/topic-depth-20261201.json`。
 - 绑定检索：`eval/results/binding-retrieval-20261201.json`。
 - 索引成本：`eval/results/fact-index-update-cost-20261201.json`。
-- 脚本：`eval/run-topic-depth-eval.mjs`、`eval/run-binding-retrieval-eval.mjs`、`eval/measure-index-update.mjs`、`eval/analyze-retrieval-sufficiency.mjs`。
+- 语义充分集：`eval/sufficiency-cases.json`、`eval/results/sufficiency-20261201.json`。
+- 脚本：`eval/run-topic-depth-eval.mjs`、`eval/run-binding-retrieval-eval.mjs`、`eval/measure-index-update.mjs`、`eval/analyze-retrieval-sufficiency.mjs`、`eval/build-sufficiency-cases.mjs`、`eval/run-sufficiency-eval.mjs`。

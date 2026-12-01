@@ -1,0 +1,895 @@
+{
+  "schemaVersion": 1,
+  "kind": "sufficiency-cases-v1",
+  "scopeUri": "viking://user/admin/memories/topics/",
+  "generatedAt": "2026-12-01T00:42:15.651Z",
+  "topics": 423,
+  "candidateCases": 58,
+  "cases": [
+    {
+      "caseId": "SUF-001",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-battery-free/experiment-data.md",
+      "topicRel": "6tisch-battery-free/experiment-data.md",
+      "queryClaim": "曾断言 PERF3_MAX_TX_CELLS 是\"无效开关\"，2026-10-13 自行更正的依据是什么？",
+      "queryEntity": "PERF3_MAX_TX_CELLS project 的依据是什么？",
+      "seed": {
+        "id": "F239ed642f5",
+        "nativeId": "F029",
+        "statement": "曾断言 PERF3_MAX_TX_CELLS 是\"无效开关\"，2026-10-13 自行更正（见 F021）。 \"project\": \"6tisch-battery-free\", \"topic\": \"experiment-data\", \"version\": 1"
+      },
+      "evidence": [
+        {
+          "id": "F6c3768e722",
+          "nativeId": "F021",
+          "statement": "不能说 PERF3_MAX_TX_CELLS 是\"无效开关\"（曾如此断言，2026-10-13 自行更正）；正确表述：cap 只作用于\"协商\"cell，够不到两张共享 cell —— 必要但不充分；要真正单上行机会，改动点是 `sixtop.c:670-687`。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-002",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-battery-free/firmware-and-flash.md",
+      "topicRel": "6tisch-battery-free/firmware-and-flash.md",
+      "queryClaim": "perf3 归因教训（2026-10-03）：现象是真的——n_tx 中途冻结、d_busy 无限增长、n_sent_done 恒等于 n_tx-1（即真有一次的依据是什么？",
+      "queryEntity": "perf3 n_tx 的依据是什么？",
+      "seed": {
+        "id": "F4ae6ba151d",
+        "nativeId": "F045",
+        "statement": "perf3 归因教训（2026-10-03）：现象是真的——n_tx 中途冻结、d_busy 无限增长、n_sent_done 恒等于 n_tx-1（即真有一次在飞包未完成）、冻结后 iphc_rx 继续 +2827 说明节点健康；据此判定 OpenWSN 的 sock_senddone_internal 有缺陷（它忽略传进来的 msg，改用 openqueue_getPacketByComponent(COMPONENT_UDP) 扫队列找\"第一个 owner==UDP 的包\"，认错包或 pkt==NULL 时静默丢回调），并改了它；但对照实验推翻了结论（见 F011）→ 冻结是间歇性的（时序/竞争相关），不是确定性缺陷，那段代码在能跑通的轮里从未触发，不是必要条件；改动造成明确退化：改后 n_tx=0 完全不发包（d_fail=0，包全挡在 d_nosync/d_nocell 上）；已回滚（md5 7972ee42，diff 验证干净，重编译烧录后 exit=0）。"
+      },
+      "evidence": [
+        {
+          "id": "Ffd716c91c8",
+          "nativeId": "F011",
+          "statement": "对照实验 ctrl_l8_orig：同一原始固件、同一参数（λ=8/P=53µW）再跑一轮，n_sent_done == n_tx（ratio 1.00）、全程不冻结、exit=0。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-003",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-battery-free/power-and-performance.md",
+      "topicRel": "6tisch-battery-free/power-and-performance.md",
+      "queryClaim": "现在仍站得住的只有：不同 f 分支间吞吐差异量级显著的依据是什么？",
+      "queryEntity": "仍站得住 的依据是什么？",
+      "seed": {
+        "id": "F75174002dd",
+        "nativeId": "F031",
+        "statement": "现在仍站得住的只有：不同 f 分支间吞吐差异量级显著（见 F003）。"
+      },
+      "evidence": [
+        {
+          "id": "F841e1d34cf",
+          "nativeId": "F003",
+          "statement": "不同 f 分支间吞吐差异量级显著：f=2 → 0.07/min，f=3 → 1.67~3.67/min。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-004",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-battery-free/power-and-performance.md",
+      "topicRel": "6tisch-battery-free/power-and-performance.md",
+      "queryClaim": "图(a) 纵轴不用单 cell delivered/单 cell 平均 throughput，改为按 ACT_TX_PER_SF 归一（理由、F011）的依据是什么？",
+      "queryEntity": "delivered throughput 的依据是什么？",
+      "seed": {
+        "id": "Fee1ba81cc3",
+        "nativeId": "F033",
+        "statement": "图(a) 纵轴不用单 cell delivered/单 cell 平均 throughput，改为按 ACT_TX_PER_SF 归一（理由见 F010、F011）。"
+      },
+      "evidence": [
+        {
+          "id": "Ff206c39045",
+          "nativeId": "F010",
+          "statement": "DUT 实际每个 slotframe 排 3 条 TX-capable cell（act_tx_per_sf=3，全部 on-ladder 格用 _cell_slots_probe.py 实测；= 1 协商 dedicated + slot0 TXRX minimal + slot53 MSF auto，两者共享）。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-005",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-parallel-join/join-queue-figure-g02m.md",
+      "topicRel": "6tisch-parallel-join/join-queue-figure-g02m.md",
+      "queryClaim": "瓶颈不是 JRS 回程丢包，而是大部分人从头到尾没被应答过一次的依据是什么？",
+      "queryEntity": "JRS 瓶颈不 的依据是什么？",
+      "seed": {
+        "id": "Fae00e73522",
+        "nativeId": "F026",
+        "statement": "瓶颈不是 JRS 回程丢包，而是大部分人从头到尾没被应答过一次（见 F023）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "F59226b21c0",
+          "nativeId": "F023",
+          "statement": "seed 301 / n=1000：999 个 pledge 中只有 394 个在整个窗口内收到过至少一个 JOIN_RESPONSE，且这 394 个最后都入网；剩下 605 个在「失败 → 重扫 → 再失败」里耗满一小时。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-006",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-parallel-join/paper-draft-fm-sync.md",
+      "topicRel": "6tisch-parallel-join/paper-draft-fm-sync.md",
+      "queryClaim": "用户 2026-11-22 提出 `fig_g02_msf_bottleneck` 图无法好好分析「为什么 fully meshed join 慢」，要求给出建的依据是什么？",
+      "queryEntity": "fig_g02_msf_bottleneck fully 的依据是什么？",
+      "seed": {
+        "id": "F4626448234",
+        "nativeId": "F048",
+        "statement": "用户 2026-11-22 提出 `fig_g02_msf_bottleneck` 图无法好好分析「为什么 fully meshed join 慢」，要求给出建议；建议已给出（见 F049–F053）。来源不可用"
+      },
+      "evidence": [
+        {
+          "id": "F514ff5d1b0",
+          "nativeId": "F049",
+          "statement": "G02 解释不了 FM 慢的根因：G02 面板 (a) 统计共享槽（slot 0）idle/EB/其他/并发四类占比、(b) 统计失败后恢复时间，但 FM 加入握手走 6P 专用信道（channel_offset 2，单播给根），共享槽只承载 EB/DIO 引导面，故 G02 没有任何面板采样根节点 secjoin/6P 控制面容量这一真正瓶颈；面板 (b) retry 99.8%/恢复 1773 s 只是症状。来源不可用"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-007",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-parallel-join/random-topology-archive.md",
+      "topicRel": "6tisch-parallel-join/random-topology-archive.md",
+      "queryClaim": "早期归档用硬链接实现，与用户「不要用链接、要放到另一硬盘保存」的要求冲突的依据是什么？",
+      "queryEntity": "project tisch-parallel-join 的依据是什么？",
+      "seed": {
+        "id": "F93fa78dfe6",
+        "nativeId": "F005",
+        "statement": "早期归档用硬链接实现，与用户「不要用链接、要放到另一硬盘保存」的要求冲突；2026-11-25 已改为实体归档（见 F016），该问题已解决。来源不可用 \"project\": \"6tisch-parallel-join\", \"topic\": \"random-topology-archive\", \"source_extraction_id\": \"19e8a683d3be423c961172d3ed077f75\", \"version\": 3, \"memory_type\": \"topics\""
+      },
+      "evidence": [
+        {
+          "id": "Fa1ff42a5fa",
+          "nativeId": "F016",
+          "statement": "2026-11-25 实体归档建成于 `C:\\Users\\LYM\\6TiSCH_archive\\random_topology_archive\\`：7261 个文件 / 78.75 GiB（84.56 GB），C 盘构建后剩余 85.1 GB；全部为实体文件、无硬链接（`fsutil hardlink list` 每个文件只列自身），可整目录搬盘。来源不可用"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-008",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-parallel-join/simulator.md",
+      "topicRel": "6tisch-parallel-join/simulator.md",
+      "queryClaim": "「不盲等」已实现并跑过 n300 对照的依据是什么？",
+      "queryEntity": "n300 TSCH 的依据是什么？",
+      "seed": {
+        "id": "F0dc4ff4ced",
+        "nativeId": "F049",
+        "statement": "「不盲等」已实现并跑过 n300 对照（见 F052–F056）；实现方式：TSCH 在 `MERGE_INTO_REQUEST` 重传耗尽 `packet_dropped(reason='retries_exhausted')` 时回调 `join_fsm.on_merge_request_tx_failed()`，FSM 取消 `merge_resp_listen` 与 `merge_request_retry` 定时器、立即走超时后逻辑并保留 `merge_resp_pending` 清理、加 0–1 SF 抖动、默认开可关。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "Ffa2c0b6c0b",
+          "nativeId": "F052",
+          "statement": "n300/h1k3 四臂对照（baseline 原树 / repl 副本两开关全关 / ctl 只开不盲等 / ack 只发 ACK+不盲等 / acknr 只发 ACK 不盲等关）形成完成时刻中位数：baseline 224.8 s、ctl 324.0 s、ack 286.0 s（4 种子）、acknr 311.9 s；配对中位差 ctl +52.9（3/5 变慢）、ack +10.1（2/4 变慢）、acknr +75.6（4/5 变慢）。`secjoin.failed` 中位数 baseline 1771 → ctl 2837 → ack 2378 → acknr 2299。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-009",
+      "topicUri": "viking://user/admin/memories/topics/6tisch-parallel-join/slot-group-reservation-lifecycle.md",
+      "topicRel": "6tisch-parallel-join/slot-group-reservation-lifecycle.md",
+      "queryClaim": "释放语义：入网/合并走 `demote_join_cell` 删信元 + `_release_orphan_main_net_reservation`，`ret的依据是什么？",
+      "queryEntity": "demote_join_cell release_orphan_main_net_reservation 的依据是什么？",
+      "seed": {
+        "id": "F5764f80a89",
+        "nativeId": "F026",
+        "statement": "释放语义：入网/合并走 `demote_join_cell` 删信元 + `_release_orphan_main_net_reservation`，`retain_child=confirmed`；未确认则 `unregister` 并同步 `child_count`（容量释放），已确认则保留计数与 RPL 关系（`tsch.py:1489-1544`、`fsm.py:3918-3940`）；子树叶子走 `_release_negotiated_child_group`，释放 + demote（`fsm.py:4579-4603`）。仅预算路径的“信元被移除”不成立（见 F024）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "F518dd33d54",
+          "nativeId": "F024",
+          "statement": "预算路径与设计文字不符（单节点引擎探针确认）：`fsm.py:7846-7849` 在 `budget<=0` 当拍即 `_release_group`，不等空闲阈值；`_release_group`（`fsm.py:7602-7618`）只弹 ledger、把组置 free，不删信元；随后 TSCH 孤儿回收因 `_reservation_at_slot` 返回 `None` 直接 `continue`（`tsch.py:1615-1618`），信元与 `_promoted_cells` 条目留在原地。探针结果：`AFTER_SWEEP free=True cell=True promoted=True entry=None`；ASN 推后 100 个时隙帧调 `_reclaim_orphan_join_cells` 仍 `cell=True promoted=True`。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-010",
+      "topicUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+      "topicRel": "openviking/context-notes.md",
+      "queryClaim": "用户新生成 key：`oc_sk_98e7e3c75300_4GrrurtKxtzGiKCDbQCz4nbrLB-kEAt-`（2026-11-27），明文写在的依据是什么？",
+      "queryEntity": "oc_sk_98e7e3c75300_4GrrurtKxtzGiKCDbQCz4nbrLB-kEAt- OpenVikingData 的依据是什么？",
+      "seed": {
+        "id": "F9309aabaa4",
+        "nativeId": "F049",
+        "statement": "用户新生成 key：`oc_sk_98e7e3c75300_4GrrurtKxtzGiKCDbQCz4nbrLB-kEAt-`（2026-11-27），明文写在 `D:\\OpenVikingData\\ov.conf`（仅本机可读）；该 key 于 2026-11-28 因订阅额度耗尽被替换，旧值保留在 `_api_key_previous`（见 F146–F150）。"
+      },
+      "evidence": [
+        {
+          "id": "F4adb1ee382",
+          "nativeId": "F146",
+          "statement": "2026-11-28 用户要求注释 VLM 原 api key 并换成 `oc_sk_6ec4784fc76f_3KrKXMkiYXTqnzq89sI3Aw7uVQtc-r0U`（同为 opencode-go，换另一个账号），并说明后续额度用完可切回。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-011",
+      "topicUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+      "topicRel": "openviking/context-notes.md",
+      "queryClaim": "目录级摘要补齐方式曾待用户选择（手写 fallback vs VLM 生成）的依据是什么？",
+      "queryEntity": "fallback VLM 的依据是什么？",
+      "seed": {
+        "id": "F894e644fae",
+        "nativeId": "F139",
+        "statement": "目录级摘要补齐方式曾待用户选择（手写 fallback vs VLM 生成）；用户已批准采用 VLM 生成，见 F140。"
+      },
+      "evidence": [
+        {
+          "id": "F0812c3de13",
+          "nativeId": "F140",
+          "statement": "2026-11-28 补齐 7 个专题目录的目录级摘要：对每个目录各发一次 `POST /api/v1/content/reindex`（`mode=semantic_and_vectors`、`force=true`、`recursive=false`），由 `SemanticTreeExecutor`（`generation_trigger=reindex`）用 VLM 生成 `.abstract.md` 与 `.overview.md`，未改 `embedding_template`、未 reindex 子页。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-012",
+      "topicUri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+      "topicRel": "openviking/context-notes.md",
+      "queryClaim": "是否补抽这 19,300 条曾待用户决定的依据是什么？",
+      "queryEntity": "补抽这 条曾待用户决定 的依据是什么？",
+      "seed": {
+        "id": "F4eb9c0c586",
+        "nativeId": "F156",
+        "statement": "是否补抽这 19,300 条曾待用户决定；用户随后指示“失败的任务重新提交一下”，助手按内容哈希覆盖度核对后重放 32 个归档（见 F157–F159）。"
+      },
+      "evidence": [
+        {
+          "id": "F42d5f321b7",
+          "nativeId": "F157",
+          "statement": "2026-11-29 失败任务重提前的覆盖度核对：按消息内容哈希与各会话已 `done` 的归档比对（重放会重分配 id，不能用 id 核对），33 个失败归档、54,529 条消息中 31,028 条确实未进过任何已完成归档，其余是被 11-27 那轮重跑覆盖过的副本。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-013",
+      "topicUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+      "topicRel": "openviking/dsh-plugin-config.md",
+      "queryClaim": "重启 DSH 后需再跑 doctor 与捕获/提交观测，确认 8000 阈值与 30000 ms 超时真正落到进程的依据是什么？",
+      "queryEntity": "DSH doctor 的依据是什么？",
+      "seed": {
+        "id": "Fa35edd7b86",
+        "nativeId": "F027",
+        "statement": "重启 DSH 后需再跑 doctor 与捕获/提交观测，确认 8000 阈值与 30000 ms 超时真正落到进程。（部分进展：重启后 timeoutMs=30000 与 skipSubagentSessions 已由间接现象确认；commitTokenThreshold 8000 与 20000 仍无法区分，见 F034）"
+      },
+      "evidence": [
+        {
+          "id": "F99cd1566c3",
+          "nativeId": "F034",
+          "statement": "捕获状态：提交后实时 `messages.jsonl` 清理并重新累积到 26 条，最后一条 18:37:13；`pending_tokens=6406`（< 8000，尚未触发下一次提交；旧默认 20000 也是同样表现，需等下一次检查才能区分阈值是 8000 还是 20000）。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-014",
+      "topicUri": "viking://user/admin/memories/topics/openviking/dsh-runtime-and-mcp.md",
+      "topicRel": "openviking/dsh-runtime-and-mcp.md",
+      "queryClaim": "「stdio 型 MCP 挂载成 tools:0」的 2026-09 结论已被推翻的依据是什么？",
+      "queryEntity": "stdio MCP 的依据是什么？",
+      "seed": {
+        "id": "F739e704307",
+        "nativeId": "F065",
+        "statement": "「stdio 型 MCP 挂载成 tools:0」的 2026-09 结论已被推翻（见 F052）。"
+      },
+      "evidence": [
+        {
+          "id": "F2eef3ce11a",
+          "nativeId": "F052",
+          "statement": "「stdio 型 MCP 挂载成 tools:0」是 2026-09 的结论（认为是宿主 stdio 管道问题），已被推翻：a-share、cn-funds 两个 stdio Server 都是 `mounted: true`、工具数 4 / 24，工作正常。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-015",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/acceptance-audit-r4627a.md",
+      "topicRel": "sparklink-eval/acceptance-audit-r4627a.md",
+      "queryClaim": "第 103 轮（R4627A）验收完成，目标 `goal-8848fae6` 已标记 complete，本轮起不再自动续跑的依据是什么？",
+      "queryEntity": "R4627A goal-8848fae6 的依据是什么？",
+      "seed": {
+        "id": "Fb5bacafd17",
+        "nativeId": "F001",
+        "statement": "第 103 轮（R4627A）验收完成，目标 `goal-8848fae6` 已标记 complete，本轮起不再自动续跑；当时没有做任何提交，HEAD 仍是 `e3e1de85`，478 项改动仅 staged。后续已在第 104 轮提交（见 F016）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "Fa33551882e",
+          "nativeId": "F016",
+          "statement": "第 104 轮（2026-11-28 06:00–06:16 会话）用户断电再上电后要求先复核代码并提交一版：复核范围 478 个已暂存文件、74,737 行新增；提交 `7219bb71` `rf: single-event SLE TX/RX acceptance, own profile decoded on air`（478 文件），提交后工作区干净。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-016",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/agents-md-navigation-and-rules.md",
+      "topicRel": "sparklink-eval/agents-md-navigation-and-rules.md",
+      "queryClaim": "旧导航称板 A=COM20 / 板 B=COM15，已被 F006（板 A=COM6 / 板 B=COM5）取代的依据是什么？",
+      "queryEntity": "COM20 COM15 的依据是什么？",
+      "seed": {
+        "id": "F2e795249a4",
+        "nativeId": "F054",
+        "statement": "旧导航称板 A=COM20 / 板 B=COM15（见 F049），已被 F006（板 A=COM6 / 板 B=COM5）取代；2026-11-09 11:2x 实测 COM15/COM20 均不在设备列表（F048）只是当时台架未接，不构成端口映射依据。 \"project\": \"sparklink-eval\", \"topic\": \"agents-md-navigation-and-rules\", \"source_extraction_id\": \"39d0740f73cb4a00a54a99275df31699\", \"version\": 36, \"memory_type\": \"topics\""
+      },
+      "evidence": [
+        {
+          "id": "Ff36764cd5f",
+          "nativeId": "F049",
+          "statement": "旧导航（2026-11-09 核对前）把项目根写成 `E:\\Project\\SparkLink\\Dev`、把台账写成 `hi282x\\PHASE3_SED_NOTES.md`，并称板 A=COM20 / 板 B=COM15；这些均已被 F002/F003/F006 取代。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-017",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/blank-image-vendor-tx-four-step-gap.md",
+      "topicRel": "sparklink-eval/blank-image-vendor-tx-four-step-gap.md",
+      "queryClaim": "§23「0x5940024C 是只在射频活动期间走动的时基」已 REFUTED的依据是什么？",
+      "queryEntity": "x5940024C REFUTED 的依据是什么？",
+      "seed": {
+        "id": "F8751914544",
+        "nativeId": "F020",
+        "statement": "§23「0x5940024C 是只在射频活动期间走动的时基」已 REFUTED（见 F009）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "Fef17a9285b",
+          "nativeId": "F009",
+          "statement": "§23「0x5940024C 是只在射频活动期间走动的时基」被 R3738A 推翻：真发 39 s 里它恒为 0x1CEC；0x24C 唯一一次写入发生在 `start tx` 之前 1.2 s，数值等于 TXPD 描述符基址（`txpd0=00001CEC`）⇒ 它是描述符/指针镜像，写一次就不动。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-018",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/blank-image-vendor-tx-four-step-gap.md",
+      "topicRel": "sparklink-eval/blank-image-vendor-tx-four-step-gap.md",
+      "queryClaim": "§25.3「空白镜像缺的是厂商四步调用」已执行并 REFUTED的依据是什么？",
+      "queryEntity": "REFUTED project 的依据是什么？",
+      "seed": {
+        "id": "F7fc009e039",
+        "nativeId": "F021",
+        "statement": "§25.3「空白镜像缺的是厂商四步调用」已执行并 REFUTED（见 F014）。来源不可用。 \"project\": \"sparklink-eval\", \"topic\": \"blank-image-vendor-tx-four-step-gap\", \"source_extraction_id\": \"a908e71f183247e8bf77ceda8badb79d\", \"version\": 1, \"memory_type\": \"topics\""
+      },
+      "evidence": [
+        {
+          "id": "F1a911f1334",
+          "nativeId": "F014",
+          "statement": "§25.3「空白镜像缺的是厂商四步调用」被 R3739A 推翻：调用链完整成功，电流从头到尾停在底噪；`rc=0` 只表示请求被接受，不代表射频上膛。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-019",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/bsp-rf-header-audit-and-init-stages.md",
+      "topicRel": "sparklink-eval/bsp-rf-header-audit-and-init-stages.md",
+      "queryClaim": "验证：`-march=rv32imfc -mabi=ilp32f -Os -std=c99 -Wall -Wextra -Werror -fsyntax-onl的依据是什么？",
+      "queryEntity": "march rv32imfc 的依据是什么？",
+      "seed": {
+        "id": "Ff9c6aab228",
+        "nativeId": "F011",
+        "statement": "验证：`-march=rv32imfc -mabi=ilp32f -Os -std=c99 -Wall -Wextra -Werror -fsyntax-only` RC=0 无警告；编译器用 `_bak20261113` 里那套 riscv32-musl-gcc（本 checkout 没有 hi282x）；所有结构体偏移断言在编译期生效。注意：`-fsyntax-only` 不报 `-Wunused-function`，见 F014。来源不可用。 \"project\": \"sparklink-eval\", \"topic\": \"bsp-rf-header-audit-and-init-stages\", \"source_extraction_id\": \"a25be709f4274fdaa658a75673db73d0\", \"version\": 3, \"memory_type\": \"topics\""
+      },
+      "evidence": [
+        {
+          "id": "Ff32beea4a2",
+          "nativeId": "F014",
+          "statement": "编译假绿教训：`-fsyntax-only` 不生成代码，永不报 `-Wunused-function`，此前「RC=0」是假绿；改真正 `-c -o` 后复现三个未引用 static（`st_em_ready`/`st_clock_policy`/`st_ready`），处理为加 `BS_RF_MAYBE_UNUSED` 标注并注明属 bootstrap 之后的尾巴，不造假调用路径；`blank/tmp/chk_rf.bat` 已改为产出 .o。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-020",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/command-table-fsm-node-and-key-space.md",
+      "topicRel": "sparklink-eval/command-table-fsm-node-and-key-space.md",
+      "queryClaim": "R3786A 严格连续扫描（≥4 条、`key<0x100000`、函数在 `.text`）得到 97 张表 / 1061 条目的依据是什么？",
+      "queryEntity": "R3786A x100000 的依据是什么？",
+      "seed": {
+        "id": "F76d59c5d51",
+        "nativeId": "F013",
+        "statement": "R3786A 严格连续扫描（≥4 条、`key<0x100000`、函数在 `.text`）得到 97 张表 / 1061 条目；当时按高 16 位分类为 `0x1` 24 键 / `0x4` 2 键 / `0x6` 9 键 / `0xb` 28 键（该分类后被 R3787A/R3791A/R3792A 推翻，见 F016/F019/F022）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "Fe5988e99ec",
+          "nativeId": "F016",
+          "statement": "R3786A 方法教训（§62.3）：不加“≥4 条连续”约束时每个处理函数都会多出 `0xf` 和一个 `0x3xxxx` 形态的假键（来自相邻结构字段），第一版“96 个 ROM 处理函数全部入表”即由此而来。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-021",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/command-table-fsm-node-and-key-space.md",
+      "topicRel": "sparklink-eval/command-table-fsm-node-and-key-space.md",
+      "queryClaim": "前缀语义已由 R3792A 定为协议域标签，且计时器比较器 `0x15d90` 无任何代码读高 16 位的依据是什么？",
+      "queryEntity": "R3792A x15d90 的依据是什么？",
+      "seed": {
+        "id": "F94ab9feed5",
+        "nativeId": "F030",
+        "statement": "前缀语义已由 R3792A 定为协议域标签（见 F023/F027），且计时器比较器 `0x15d90` 无任何代码读高 16 位（见 F023）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "F0a58d059df",
+          "nativeId": "F023",
+          "statement": "R3792A（提交 `580dd96b`、`9b7e8064`）§68 结论：前缀 = 协议域标签，335 行按处理函数名族分组严格对应——`0x1` 43 行 GLE(SLE) HCI 命令入口（`lm_gle_hci` 11、`lm_gle_adv` 8、`gle_hci_gle` 6、`lm_gle_acb` 5、`lm_gle_scan`/`lm_gle_initiate` 各 3）；`0x4` 54 行 BLE 链路层 LL/ACL（`lm_ble_llcp` 26、`lm_ble_acl` 25、`lm_ble_feats/phy/priv` 3）；`0x6` 55 行 GLE 链路层 LLCP/ACB（`lm_gle_llcp` 37、`lm_gle_acb` 16、`lm_gle_feats/priv` 2）；`0xB` 183 行事件与状态机任务（`lm_gle_*` 81、`lm_ble_*` 50、`evt_task_gle_*` 30、`evt_task_ble_*` 17、`*_msg_*`/`evt_task_chnl_scan_*` 5）。三个命令域零跨协议行（43/43、54/54、55/55）。计时器比较器 `0x15d90` 只做 `lw 4(a0)/lw 4(a1)` 比键、`lw 8` 比消息、`lw 12` 比截止时间，没有任何代码读高 16 位。完整四元组 `(A, prefix, opcode, handler)`：A 定接口/过程、prefix 定域、opcode 定消息；A=0x19 同时有 `0x4`（LLCP 命令）与 `0xB`（其完成事件）。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-022",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/command-table-param-usage-classification.md",
+      "topicRel": "sparklink-eval/command-table-param-usage-classification.md",
+      "queryClaim": "R3799A（§71）值域传播（derived 集合）把未知压到 5 条：观测 468，分类成功 463（98.9%）的依据是什么？",
+      "queryEntity": "R3799A derived 的依据是什么？",
+      "seed": {
+        "id": "Fd8cf3c00a7",
+        "nativeId": "F007",
+        "statement": "R3799A（§71）值域传播（derived 集合）把未知压到 5 条：观测 468，分类成功 463（98.9%）。该 468 条后被 R3804A 修正为 418 条（见 F013）。三处新机制：① `addi/add/sub/and/or/xor/slli/andi…` 只要源在 derived 集合就传播（例 `lhu a1,22(a0); addi a5,a1,-27; uxth a5; bgeui a5,225` 判为比较）；② 调用时清空 a0–a7/t0–t6/ra；③ 不在第一个 `ret` 停下，记“见过 ret”继续扫到函数末尾。结果：`call` 211（含日志 37）、`store` 129、`ret` 87、`cmp` 36、未知 5。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "F5acea7977a",
+          "nativeId": "F013",
+          "statement": "R3804A（§71 更正，提交 `c65fef6e`/`373c7c54`/`0827196a`）发现 R3799A 追踪器有别名污染：`jal`/`jalr` 之后未把 a0..a7/t*/ra 从「a0 别名集合」剔除，于是 `jal get_desc; mv s1,a0; lhu x,62(s1)` 被记成「a0+62 的读」，而 s1 实为被调函数返回值。两个实例：`lm_gle_scanning_hci_set_scan_enable_act` @0x90150e6c（记成 a0+62 → 实为 desc+62）、`lm_gle_adv_standby_hci_set_param_act` @0x9015243e（记成 a0+21 → store@37，实为 desc+37）。修法：调用后只保留 s0..s11。结果行级观测 468 → 418，分域 0xb 81→60、0x1 132→109；新证据表 `blank/evidence/r3804_fields.tsv`（418 条，含 `bodyoff` 列）。来源不可用。 \"project\": \"sparklink-eval\", \"topic\": \"command-table-param-usage-classification\", \"source_extraction_id\": \"525df8dc173c4f76a48b3cc3cfb26f5a\", \"version\": 3, \"memory_type\": \"topics\""
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-023",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/command-table-param-usage-classification.md",
+      "topicRel": "sparklink-eval/command-table-param-usage-classification.md",
+      "queryClaim": "四个无名 ROM 被调函数 `0x22ec8 / 0x22e42 / 0x236f2 / 0x293b6` 已由 R3790A 定性，不再是待解项的依据是什么？",
+      "queryEntity": "ROM x22ec8 的依据是什么？",
+      "seed": {
+        "id": "F788d48d17f",
+        "nativeId": "F012",
+        "statement": "四个无名 ROM 被调函数 `0x22ec8 / 0x22e42 / 0x236f2 / 0x293b6` 已由 R3790A 定性（见 F004），不再是待解项。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "F86c9299cad",
+          "nativeId": "F004",
+          "statement": "R3790A（提交 `7f5c15ec`/`e117410c`）§66 四个无名被调函数定性（均有真实 `jal` 调用，非编译器合并尾块）：`0x22e42`/`0x236f2`/`0x293b6` 指令 `orshf a5,a4,a5,sll,8; ret`，入参 a4=低字节、a5=高字节，返回 a5 ⇒ 两字节拼 LE u16 的三份副本；`0x22ec8` 指令 `mv a2,s4; mv a1,s1; mv a0,s5; ret` ⇒ 从调用者 s 寄存器为下一个 call 装参数。调用点实证：`0x236a4 lbu a4,21(s0); 0x236a6 lbu a5,22(s0); 0x236a8 jal ra,0x236f2; 0x236aa sh a5,156(s2)`；`0x22e90 jal ra,0x22ec8` 紧跟 `0x22e92 jal ra,0x2269a`，而 `0x2269a` 以 `push {ra,s0-s7},-96` 开场并读 a0/a1/a2。因此 §65 里 24 次 `call` 其实是 `store`，另 8 次 `call` 经参数搬运后进下一个函数；§65.1 改为 `call 84 / store 116 / cmp 6`，合计仍 206。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-024",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/es-rx-window-admission.md",
+      "topicRel": "sparklink-eval/es-rx-window-admission.md",
+      "queryClaim": "R4560A 假设“~2.0 s 发布常量就是 `+0x64`/`+0x24` 这对接收窗口”已被 R4563A 部分推翻：`+0x24` 不移动该常量，但 `的依据是什么？",
+      "queryEntity": "R4560A x64 的依据是什么？",
+      "seed": {
+        "id": "F1652385b51",
+        "nativeId": "F116",
+        "statement": "R4560A 假设“~2.0 s 发布常量就是 `+0x64`/`+0x24` 这对接收窗口”已被 R4563A 部分推翻：`+0x24` 不移动该常量（见 F124），但 `+0x14` 决定听多久（见 F123）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "F43a77ebcc9",
+          "nativeId": "F124",
+          "statement": "R4563A：`+0x24` 不移动这个常量（三个值实测）；2.05 s（`+0x14 & 0x3FFF = 0x3FFF`）是这个字允许的上限。来源不可用。"
+        },
+        {
+          "id": "F265af45df9",
+          "nativeId": "F123",
+          "statement": "R4563A：`+0x14` 决定听多久（`0x80F0` → 92 ms，`0xBFFF` → 2.03 s）。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-025",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/es-rx-window-admission.md",
+      "topicRel": "sparklink-eval/es-rx-window-admission.md",
+      "queryClaim": "R4558A 结论“13 ms 是真实短板、放大到 1.64 s 仍一帧不落”已被 R4559A 撤销：那一臂根本没有听 1.64 s的依据是什么？",
+      "queryEntity": "R4558A R4559A 的依据是什么？",
+      "seed": {
+        "id": "Feba8e764b8",
+        "nativeId": "F111",
+        "statement": "R4558A 结论“13 ms 是真实短板、放大到 1.64 s 仍一帧不落”已被 R4559A 撤销：那一臂根本没有听 1.64 s（见 F113）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "Fcb2479b36d",
+          "nativeId": "F113",
+          "statement": "R4559A（第 35 轮）两臂除窗口字外完全相同：`r4559a_13ms.fwpkg`（`52A5D42D…`，SED +0x14=0x8083，请求 131 slot = 13 ms，try=84）发布时刻 t=2042 ms；`r4559a_raw.fwpkg`（`F17F35FB…`，+0x14=0xBFFF，16383 slot = 1.64 s，try=89）t=2028 ms ⇒ 125 倍窗口差异只让发布时刻移动 14 ms。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-026",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/es-rx-window-admission.md",
+      "topicRel": "sparklink-eval/es-rx-window-admission.md",
+      "queryClaim": "R4558A 遗留开放问题“引擎是否真的认可 bit15 原始字”已由 R4559A 回答：不认可，窗口字不改变记录出现时刻的依据是什么？",
+      "queryEntity": "R4558A bit15 的依据是什么？",
+      "seed": {
+        "id": "F0bc858b88a",
+        "nativeId": "F112",
+        "statement": "R4558A 遗留开放问题“引擎是否真的认可 bit15 原始字”已由 R4559A 回答：不认可，窗口字不改变记录出现时刻（见 F113）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "Fcb2479b36d",
+          "nativeId": "F113",
+          "statement": "R4559A（第 35 轮）两臂除窗口字外完全相同：`r4559a_13ms.fwpkg`（`52A5D42D…`，SED +0x14=0x8083，请求 131 slot = 13 ms，try=84）发布时刻 t=2042 ms；`r4559a_raw.fwpkg`（`F17F35FB…`，+0x14=0xBFFF，16383 slot = 1.64 s，try=89）t=2028 ms ⇒ 125 倍窗口差异只让发布时刻移动 14 ms。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-027",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/es-rx-window-admission.md",
+      "topicRel": "sparklink-eval/es-rx-window-admission.md",
+      "queryClaim": "R3505A 提出的判别方向：同一 boot 内比较 A 在发 vs A 真静默时 B 的事件数——若静默仍有事件则事件由引擎自身定时器产生，若完全无事件则事件的依据是什么？",
+      "queryEntity": "R3505A 提出 的依据是什么？",
+      "seed": {
+        "id": "F4f6533518d",
+        "nativeId": "F048",
+        "statement": "R3505A 提出的判别方向：同一 boot 内比较 A 在发 vs A 真静默时 B 的事件数——若静默仍有事件则事件由引擎自身定时器产生，若完全无事件则事件确由帧触发。该设计因无法用软件造出静默而作废（见 F049）。"
+      },
+      "evidence": [
+        {
+          "id": "F346771a2ef",
+          "nativeId": "F049",
+          "statement": "R3506A 硬件事实：J-Link 把板 A 核 halt 住并保持（不发 `g`），2 s 后 `0x59411CF4` 仍从 `0x7D08004C` 走到 `0xB608004C`（delta=0x39，57 步 ≈ 28.5 帧/s），halt 时 pc=0x00043C7C（ROM 区）⇒ 发射泵不需要 CPU 参与，halt/复位/重烧窗口期内 A 都在发，无法用软件造出“静默”，只有断电才能停（板 A 无独立断电）。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-028",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/es-rx-window-admission.md",
+      "topicRel": "sparklink-eval/es-rx-window-admission.md",
+      "queryClaim": "R4565A 下一步“逐字段读出 `es_init_elt_by_param` @ `0x1B6A0` 与 `es_create_elt_and_cpy_wit的依据是什么？",
+      "queryEntity": "R4565A es_init_elt_by_param 的依据是什么？",
+      "seed": {
+        "id": "Fb7bdb96261",
+        "nativeId": "F137",
+        "statement": "R4565A 下一步“逐字段读出 `es_init_elt_by_param` @ `0x1B6A0` 与 `es_create_elt_and_cpy_without_hdr` @ `0x1B66C`”已由 R4566A 完成（见 F138–F143）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "F0d5bff7add",
+          "nativeId": "F138",
+          "statement": "R4566A（第 42 轮）：`es_*` 一族不在客户端 ELF 里，而在 ROM 镜像 `…/hi282x/application/samples/custom/port/romdump/rom_r391.elf`（正是驱动注释早已引用的 `0x1ABF6` 所在 ROM）；客户端 ELF 段从 `0x40000` 与 `0x9011_xxxx` 起，故 `0x1B6A0` 在那里解析成无关字节（`-D` 回退把一段路径字符串当指令）。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-029",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/es-rx-window-admission.md",
+      "topicRel": "sparklink-eval/es-rx-window-admission.md",
+      "queryClaim": "全局 RX 准入的判别顺序：① `bs21e_rf_rx_window_push(word0)` 是否就是“提交给 RF”的动作（已排除，）的依据是什么？",
+      "queryEntity": "bs21e_rf_rx_window_push word0 的依据是什么？",
+      "seed": {
+        "id": "Fc8bd94cd53",
+        "nativeId": "F033",
+        "statement": "全局 RX 准入的判别顺序：① `bs21e_rf_rx_window_push(word0)` 是否就是“提交给 RF”的动作（已排除，见 F020）；② 对比 `bs21e_gle_rx_*` 厂商路径在状态上的差别；③ 在 `0081/0` 瞬间读 `0x59412BB4+260*b` 的 w0/w1 与 GLE RX 计数器；④ 加 ready-list/sched_count 打印确认合规 retime 是否真的排空；⑤ 查 `rx_gate` 位、`rx_arm` 寄存器、GLE RX 计数器。"
+      },
+      "evidence": [
+        {
+          "id": "Fe7f14c4ed1",
+          "nativeId": "F020",
+          "statement": "`bs21e_rf_rx_window_push(word0)` 名字像接收入口，实际是 TX 环推送 + 门铃 `0x59400200`，只被 `bs21e_rf_tx_schedule` 用，不是接收准入动作。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-030",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/es-rx-window-admission.md",
+      "topicRel": "sparklink-eval/es-rx-window-admission.md",
+      "queryClaim": "“元素启动延迟 L≈250 计”模型撤回的依据是什么？",
+      "queryEntity": "元素启动延迟 模型撤回 的依据是什么？",
+      "seed": {
+        "id": "F74eaf9acbb",
+        "nativeId": "F036",
+        "statement": "“元素启动延迟 L≈250 计”模型撤回（见 F028）。"
+      },
+      "evidence": [
+        {
+          "id": "F38cc22f3ea",
+          "nativeId": "F028",
+          "statement": "元素启动延迟 L ≈ 230–256 计（R3477A 拟合，`UNK-R3476A-01`），真正在听的只是 `[due+L, due+span]`；该模型已被 R3479A（span 600 本该 ~79%，实测 0/10）当场撤回。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-031",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/gle-vendor-command-check-function-constraints.md",
+      "topicRel": "sparklink-eval/gle-vendor-command-check-function-constraints.md",
+      "queryClaim": "14 个 check 可再往下跟一层（`check_en_and_rate`、`check_phy`、`check_acb_start_intv`）补全约束的依据是什么？",
+      "queryEntity": "check check_en_and_rate 的依据是什么？",
+      "seed": {
+        "id": "F5d7e04cf2f",
+        "nativeId": "F013",
+        "statement": "14 个 check 可再往下跟一层（`check_en_and_rate`、`check_phy`、`check_acb_start_intv`）补全约束。来源：§220。Round 54 已跟完 4 个二层 helper（见 F006），其余待补。"
+      },
+      "evidence": [
+        {
+          "id": "Fe91ebdba31",
+          "nativeId": "F006",
+          "statement": "Round 54（§221）二层结构：12 个一阶 check 里有 4 个会再往下调一层——`lm_gle_initiate_off_check_params` → `check_con_params` @`0x901522A0`；`lm_gle_adv_set_param_check` → `check_acb_start_intv` @`0x901527E4`；同上 → `check_phy` → `check_msc_phy_pilot` @`0x90152784`；`lm_gle_hci_set_acb_low_latency_check_param` → `evt_task_gle_acb_low_latency_check_en_and_rate` @`0x90137E88`。来源：§221。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-032",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+      "topicRel": "sparklink-eval/hi2821-burn-and-bench.md",
+      "queryClaim": "板 B 上电后 UART 115200 8N1 的启动序列与 marker 出现位置的依据是什么？",
+      "queryEntity": "UART marker 的依据是什么？",
+      "seed": {
+        "id": "F7ce1d09279",
+        "nativeId": "F101",
+        "statement": "板 B 上电后 UART 115200 8N1 的启动序列与 marker 出现位置见 F008。"
+      },
+      "evidence": [
+        {
+          "id": "F2458933ed5",
+          "nativeId": "F008",
+          "statement": "板 B 上电后 UART（115200 8N1）：Flashboot → `Jump to app!` → 约 7.5 s 处出现新镜像独有 marker（TX demo 为 `start tx` / `R1890A vendor tx started`）。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-033",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+      "topicRel": "sparklink-eval/hi2821-burn-and-bench.md",
+      "queryClaim": "已确认的语法部分：工具目录必须 `BurnTool_2821`的依据是什么？",
+      "queryEntity": "BurnTool_2821 COM15 的依据是什么？",
+      "seed": {
+        "id": "Ff2f4d7b2f5",
+        "nativeId": "F111",
+        "statement": "已确认的语法部分：工具目录必须 `BurnTool_2821`；`-com:` 传数字索引不能写 COM15；文件参数是 `-bin:`（`.fwpkg` 自动解包）；`-signalbaud:750000`；必须加 `-3x` 和 `-console`（BS21 时代结论，见 F014/F019 的后续翻案）。"
+      },
+      "evidence": [
+        {
+          "id": "Fb31dc43d39",
+          "nativeId": "F014",
+          "statement": "BS21 可用命令：`BurnTool.exe -com:15 -bin:E:/.../bs21_all.fwpkg -signalbaud:750000 -3x -onlyburn:application_sign.bin -reset -console`，输出 `All images burn successfully`。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-034",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+      "topicRel": "sparklink-eval/hi2821-burn-and-bench.md",
+      "queryClaim": "早期把 `-3x` 当成必需参数并写进文档，实测是错的（BS21E 翻案，）的依据是什么？",
+      "queryEntity": "BS21E 早期把 `-3 ` 当成必需参数 的依据是什么？",
+      "seed": {
+        "id": "F30dc8f27c6",
+        "nativeId": "F121",
+        "statement": "早期把 `-3x` 当成必需参数并写进文档，实测是错的（BS21E 翻案，见 F019）。"
+      },
+      "evidence": [
+        {
+          "id": "Fcea17ad5f6",
+          "nativeId": "F019",
+          "statement": "BS21E 烧录成功命令为 `start /wait BurnTool.exe -com:18 -bin:<bs21e_all.fwpkg> -signalbaud:750000`，不含 `-3x` 也不含 `-console`；加 `-3x` 反而一直连不上、只循环 `Connecting, please reset device...`。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-035",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+      "topicRel": "sparklink-eval/hi2821-burn-and-bench.md",
+      "queryClaim": "早期误判 `Connecting, please reset device...` 需要人工复位的依据是什么？",
+      "queryEntity": "Connecting please 的依据是什么？",
+      "seed": {
+        "id": "Fb2ba3a5ebe",
+        "nativeId": "F122",
+        "statement": "早期误判 `Connecting, please reset device...` 需要人工复位（见 F069）。 \"project\": \"sparklink-eval\", \"topic\": \"hi2821-burn-and-bench\", \"source_extraction_id\": \"1efd37ff33ba47d592a90e5c8793974b\", \"version\": 2, \"memory_type\": \"topics\""
+      },
+      "evidence": [
+        {
+          "id": "F527555fe76",
+          "nativeId": "F069",
+          "statement": "`Connecting, please reset device...` 出现在成功流程里，不代表需要人工复位（GUI 走同样流程，`log.txt` 里 StartBurnSsb 0..3 循环）；真正失败标志是 `Wait connect success flag overtime`。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-036",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-hardware-platform.md",
+      "topicRel": "sparklink-eval/hi2821-hardware-platform.md",
+      "queryClaim": "冻结定律与空口时长模型/F007的依据是什么？",
+      "queryEntity": "F007 R3451A 的依据是什么？",
+      "seed": {
+        "id": "Fc3ba12ab87",
+        "nativeId": "F136",
+        "statement": "冻结定律与空口时长模型见 F006/F007；rate=0/1/2 同几何下只发 1 帧后冻结（R3451A 系列）。"
+      },
+      "evidence": [
+        {
+          "id": "Febff1c6e7e",
+          "nativeId": "F006",
+          "statement": "冻结定律：`T_air(L) > units×125 µs` 就只发 1 帧，计数器停在 `0x0100004C`，楔死到本次 boot 结束。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-037",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/r3183a-p6-txpd-witness-audit.md",
+      "topicRel": "sparklink-eval/r3183a-p6-txpd-witness-audit.md",
+      "queryClaim": "P5 的“`mr_r466_build()` 只在 n<3 调用 ⇒ SELF 臂 n≥3 后 word2 单调”解读已撤回的依据是什么？",
+      "queryEntity": "mr_r466_build SELF 的依据是什么？",
+      "seed": {
+        "id": "F4b31d23597",
+        "nativeId": "F025",
+        "statement": "P5 的“`mr_r466_build()` 只在 n<3 调用 ⇒ SELF 臂 n≥3 后 word2 单调”解读已撤回（见 F017）。来源不可用。 \"project\": \"sparklink-eval\", \"topic\": \"r3183a-p6-txpd-witness-audit\", \"source_extraction_id\": \"106afbcd51564d6a8485522b4744088e\", \"version\": 1, \"memory_type\": \"topics\""
+      },
+      "evidence": [
+        {
+          "id": "F9c5e08acaf",
+          "nativeId": "F017",
+          "statement": "撤回 P5 的“tx2 单调”断言：`bs21e_rf_tx_desc_build()` 每次把 TXPD[8] 的 7 个字整字回写（`bs21e_rf.c:444`，模板 word2=`0x3108004C` 在 `:309`），`bs21e_rf_tx_desc_build_slot()` 同样（`:5937`），`bs21e_rf_tx_ring_push()` 在 `:1079/:1082` 调 `build_slot(8)/(9)` ⇒ 每投递一次 word2 就被打回 0x31；42 次采样恒 `0x3108004C` 能否说明引擎没步进，取决于 r463 打印点（`part_011.c:7810`，函数 `em_customize_ext()` 起于 `:7366`）在同一 slot 事件里排在厂商 FSM 的 desc_build/push 之前还是之后——目前未定。台账记 `R3183A_P5_TX2_MONOTONE_AFTER_N3=RETRACTED`、`R3183A_P5_TX2_SAMPLING_GEOMETRY=UNDECIDED`。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-038",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/r3184a-gle-rx-ring-and-fsm-audit.md",
+      "topicRel": "sparklink-eval/r3184a-gle-rx-ring-and-fsm-audit.md",
+      "queryClaim": "上一轮用 `r3183a_full.dis` 地址却标成 R3184A 命名空间，已按纪律撤回并用 R3184A ELF 重做全部地址的依据是什么？",
+      "queryEntity": "r3183a_full.dis R3184A 的依据是什么？",
+      "seed": {
+        "id": "F1c3686403c",
+        "nativeId": "F027",
+        "statement": "上一轮用 `r3183a_full.dis` 地址却标成 R3184A 命名空间，已按纪律撤回并用 R3184A ELF 重做全部地址（见 F002）。 \"project\": \"sparklink-eval\", \"topic\": \"r3184a-gle-rx-ring-and-fsm-audit\", \"source_extraction_id\": \"2a46c37060e243bb950bc4225566b705\", \"version\": 1, \"memory_type\": \"topics\""
+      },
+      "evidence": [
+        {
+          "id": "F8eedb6d3f9",
+          "nativeId": "F002",
+          "statement": "地址命名空间纪律：R3183A 与 R3184A 反汇编布局不同（如 `fsm_event_func_external` 在 R3183A 为 0x90155B88、R3184A 为 0x90155AC6），不得混用；R3184A 反汇编产物为 `output/_t/r3184a_full.dis`（168,798 行）。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-039",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/r4403a-txpd-ctrl-words-and-setregs-wedge.md",
+      "topicRel": "sparklink-eval/r4403a-txpd-ctrl-words-and-setregs-wedge.md",
+      "queryClaim": "R4403A 臂 2 曾判为“不是阴性：写本身把已布防的前端卡死，或 bench 入口返回后落到 ROM idle”的依据是什么？",
+      "queryEntity": "R4403A bench 的依据是什么？",
+      "seed": {
+        "id": "F2c05ae4f71",
+        "nativeId": "F008",
+        "statement": "R4403A 臂 2 曾判为“不是阴性：写本身把已布防的前端卡死，或 bench 入口返回后落到 ROM idle”；R4404A 已撤回该结论（见 F010）。来源不可用。"
+      },
+      "evidence": [
+        {
+          "id": "F94a0a4aa03",
+          "nativeId": "F010",
+          "statement": "R4404A 撤回 F008：臂 2 的停住实为 `BS_REG32(addr, value)` 无赋值导致读未映射地址触发总线故障，一个字节都没写；该实验记为未测，不是阴性。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    },
+    {
+      "caseId": "SUF-040",
+      "topicUri": "viking://user/admin/memories/topics/sparklink-eval/r4491a-context-graph.md",
+      "topicRel": "sparklink-eval/r4491a-context-graph.md",
+      "queryClaim": "首版「18 条未解析计算调用」的统计已由 F004 更正为「17 条已命名 + 1 条真未解析」，续一后为 17 + 2的依据是什么？",
+      "queryEntity": "F004 project 的依据是什么？",
+      "seed": {
+        "id": "Fd76303e092",
+        "nativeId": "F011",
+        "statement": "首版「18 条未解析计算调用」的统计已由 F004 更正为「17 条已命名 + 1 条真未解析」，续一后为 17 + 2（见 F007）。来源不可用。 \"project\": \"sparklink-eval\", \"topic\": \"r4491a-context-graph\", \"source_extraction_id\": \"3039662e67a947abb67ea7b7c1196f89\", \"version\": 2, \"memory_type\": \"topics\""
+      },
+      "evidence": [
+        {
+          "id": "F8cd002e9fd",
+          "nativeId": "F007",
+          "statement": "R4491A 续一新的未解析项：计算调用从 1 条变 2 条——`0x21416 jalr a4`（目标来自运行期 RAM 表 `0x4142C`）与 `0x48A96 jalr a5`（code-5 起始回调，经节点函数指针调用，本轮新发现）；其余 17 条计算调用在 listing 里都有 `# 目标` 注解，归类为「已命名」，不冒充已验证行为。产物：`context_graph.txt` 6,143 B `839cad8f…`、`context_graph.json` 6,912 B `fa3a667f…`、`selftest.txt` 82 B `198ff6f9…`、工具 9,796 B `8d5dc170…`；`--selftest` 18 行 0 锚点问题；证据 README 重写、CONTEXT_GRAPH.md 补四行与两条未解析、STATUS.md 与 BLOCKERS.md B8 同步；证据审计 0 矛盾 0 缺失；默认交付物逐字节不变；`git add -A` 1,221 项未 commit；目标 active（87/256）。来源不可用。"
+        }
+      ],
+      "labelSource": "assistant_curated",
+      "rubric": "sufficiency-v1",
+      "note": "seed cites evidence with 见 Fxxx in the same topic; a sufficient retrieval must return both"
+    }
+  ]
+}

@@ -1005,3 +1005,11 @@
 - B 唯一 wrong 的 T2 无注入（gap_not_covered），属弃权后幻觉；T4 注入同一 ambiguous 事实仍记 ambiguous；T6 两臂都答错，与 grounding miss 一致。
 - 证据：`eval/results/task-performance-ab-20261201.json`（A54107C5…）、`.md`、`eval/results/task-performance-c-20261201.json`（42A29A50…）、`eval/results/task-performance-d-20261201.json`（0A2941DE…）、`eval/results/task-performance-p-20261201.json`（6A663B20…）、eval-only probe `probe/indiscriminate-recall.mjs`；报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
 - 限制：每任务每臂 1 次、非盲测、4B 模型、assistant 审计；严格可比 6 任务中 B 5/6、A 0/6；未测 token、重复工具、历史利用率；不是生产能力或放行证据。
+
+## 94. E2 语义充分集：引用闭包检索（2026-12-01）
+
+- 案例 `eval/sufficiency-cases.json`（58,210 B，SHA256 54836A7EFBD650D68E23924C9A6FA90525C88D7630CFB33A4C53BD6F6CB4FF82）
+- 结果 `eval/results/sufficiency-20261201.json`（125,646 B，SHA256 6D4CDAF7B766B9505D2342993783D941BA11B98C6AD3B5975EF2E2077B1FD0D2）
+- 脚本 `eval/build-sufficiency-cases.mjs`、`eval/run-sufficiency-eval.mjs`、`eval/lib/sufficiency.mjs`；单测 `test/unit/sufficiency.test.mjs` 2/2。
+- 指标：claim set recall topic5 0.425 / bm25 0.85 / dense 0.925 / hybrid 0.95 / 并集 0.975；entity 0.40 / 0.55 / 0.525 / 0.65 / 0.775；seedOnly claim 0.05、entity 0.35。
+- 限制：引用闭包不是语义证据；required_condition 同 topic 可解析样本 0；案例自动生成、非人审；语料 33 docs 子集；不是 Task Success。

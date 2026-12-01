@@ -1979,3 +1979,15 @@
 - 这只改变 R3 工具失败 need 的 focus 选择，不改变 K=0/grounding/预算；真实效果需桌面重启后新 Shadow 验证，本轮只有单测与离线审计动机。
 
 **测试**：`test/unit/tool-focus.test.mjs` 4/4（新增 TypeError + code 用例）；全量标准 459（441 pass + 18 skipped），full live 459/459；证据 `docs/evidence/tests-full-20261201av.txt`、`aw.txt`。
+
+## D-129 E2 语义充分集用引用闭包补测
+
+**背景**：E2 此前只有单事实 recall@k，v2 快照没有 dependency 边，无法回答“检索是否带回支撑事实”。m22514 要求 E2 增加语义充分事实集召回。
+
+**做法**：从真实生产 topics 的 `见 Fxxx` 引用生成 40 条同 topic 案例（seed + 被引用事实 = 充分集）；语料为 40 个案例 topic + 每项目 2 个干扰 topic（33 docs / 1,963 facts）；FactIndex BGE-M3+BM25+RRF top64；topic 路径真实 OpenViking find top5；两种查询 claim（断言句）与 entity（仅实体）。
+
+**结果**：claim set recall：topic5 0.425、hybrid 0.95、topic5+hybrid 0.975；entity：topic5 0.40、hybrid 0.65、并集 0.775。hybrid 的 seed recall 1.00，但 entity 查询 35% 只返回 seed、不带支撑证据；topic5 单独会漏 59% 的充分集。
+
+**限制**：`见 Fxxx` 不总是语义证据（SUF-015 指向下一轮记录）；required_condition 同 topic 可解析样本为 0；案例自动生成、非人审；语料是子集；claim 查询含断言原文，属 claim-anchored 检索。因此这是引用闭包召回，不是严格证据召回，也不是 Task Success。
+
+**证据**：`eval/sufficiency-cases.json`（SHA256 54836a7e…ff82）、`eval/results/sufficiency-20261201.json`（SHA256 6d4cdaf7…d0d2）、`docs/E2_RETRIEVAL_BENCHMARK.md` §4.5。

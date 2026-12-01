@@ -1006,3 +1006,14 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - P Proposed Reflex + Memory Gain（显式 `select.knowledgeWeight: 0.2`）与 B 在 9 任务上结果和注入事实完全相同（success 5、wrong 1、ambiguous 2、failure 1；5 个 success 的 fact id 与 B 逐一相同）。本组任务没有触发已知重叠/多组竞争，不能据此评价增益项。
 - 限制：每任务每臂 1 次、非盲测、4B 模型；T3/T4 本身 ambiguous、T6 是 grounding failure 对照，严格可比的 6 个任务中 B 为 5/6、A 为 0/6；未测 token 成本、重复工具、历史利用率；标签为 assistant 审计，不是人审。不是生产能力或放行证据。
 - 证据：`eval/results/task-performance-ab-20261201.json`（A54107C5…）、`task-performance-ab-20261201.md`、`task-performance-c-20261201.json`（42A29A50…）、`task-performance-d-20261201.json`（0A2941DE…）、`task-performance-p-20261201.json`（6A663B20…）；报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
+
+## 2.43 E2 语义充分集：引用闭包检索（2026-12-01）
+
+E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用补测“检索是否带回支撑事实”：
+
+- 40 条案例（58 条可解析引用闭包中取前 40），充分集 = seed + 被引用事实；语料 33 docs / 1,963 facts；FactIndex BGE-M3+BM25+RRF top64；topic 路径真实 OpenViking find top5；两种查询 claim / entity。
+- **claim 查询**：topic5 set recall 0.425；hybrid@64 **0.95**；topic5+hybrid **0.975**；seedOnly 0.05。
+- **entity 查询**：topic5 0.40；hybrid@64 **0.65**；并集 **0.775**；seedOnly 0.35。
+- 事实级检索能找回 seed，但不一定带回支撑证据；entity 查询 35% 只返回 seed。Topic5 单独会漏 59% 的充分集。
+- 限制：`见 Fxxx` 不总是语义证据（SUF-015 指向下一轮记录）；required_condition 同 topic 可解析样本为 0；案例自动生成、非人审；语料是子集；claim 查询是 claim-anchored。0.95/0.65 是引用闭包召回，不是严格证据召回，也不是 Task Success。
+- 报告 `docs/E2_RETRIEVAL_BENCHMARK.md` §4.5；D-129；证据 `eval/sufficiency-cases.json`（SHA256 54836a7e…ff82）、`eval/results/sufficiency-20261201.json`（SHA256 6d4cdaf7…d0d2）。

@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e0fda45bc25197f427bfdb68412802597312d02d99e4811270e63fecbef4c8be",
-      "bytes": 230890
+      "sha256": "204f0e116728b45c3c5364d3c2a7c1d8f37c7828f613fe5cc5e36cd3b334237f",
+      "bytes": 232268
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "a8a82d0e72c25bca74d7fd31395b5ed7c3c47c8655d969d0811a630f58c867c6",
-      "bytes": 123359
+      "sha256": "c3e000affc8666312c59cbe01ff8228b09b7f5b434af8809458f1f8914f2f6e3",
+      "bytes": 124634
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "39b62d64583f2279575c7b6f468a41787848c781ceb05eeed198c0822c7d82fc",
-      "bytes": 27299
+      "sha256": "636bbaee65d2e0cbcb5e46a14ad49794a282a02bca30b84e083cd692548dfdd7",
+      "bytes": 27803
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "008c1a44f7e496f5324d5a8e696c7a752612750d0472d79e2f77844661234cb6",
-      "bytes": 140661
+      "sha256": "a513f0eea4396bfcc0d825a66de0f74b2cb6c5cc55c18a1c6e8fab810c98da10",
+      "bytes": 141500
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -449,8 +449,8 @@
     },
     "e2RetrievalReport": {
       "path": "docs/E2_RETRIEVAL_BENCHMARK.md",
-      "sha256": "78aa653319bcf4baf63d3cf916c6d4201ec928c40b1aad181dcc445789a78fb7",
-      "bytes": 7859
+      "sha256": "a0262dda2865897a0b936ff5629c024ba81bbbfe3f4fc0a76b77895b2dc4e764",
+      "bytes": 11444
     },
     "e2TopicDepth": {
       "path": "eval/results/topic-depth-20261201.json",
@@ -579,22 +579,23 @@
         "sessions": 1
       },
       "tests": {
-        "full": "docs/evidence/tests-full-20261201av.txt",
-        "live": "docs/evidence/tests-full-20261201av.txt",
-        "standard": "docs/evidence/tests-full-20261201aw.txt",
-        "fullSha256": "26a96985b189e48b1928a72ed279b5ff033a5a99c1ec3f1a8fc0739c24d6b7db",
-        "standardSha256": "38e111a11a8b83f68ed193c70c305df16ca8723424a05c8d2ce979e0a7c117e0",
+        "standard": "docs/evidence/tests-full-20261201ax.txt",
+        "standardSha256": "4622d334f50a00ebdcd0dda57e5136b992d403c94268dad2c12ef72f9c039397",
+        "standardBytes": 34350,
+        "full": "docs/evidence/tests-full-20261201ay.txt",
+        "fullSha256": "0b387d2304568a32d2e19cd2ab79506abfe8d4bb0b9a5efffb8d0650c38e6f39",
+        "fullBytes": 34241,
         "count": {
-          "tests": 459,
-          "pass": 459,
+          "tests": 461,
+          "pass": 461,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 459,
-          "livePass": 459,
+          "liveTests": 461,
+          "livePass": 461,
           "liveSkipped": 0,
           "standard": {
-            "tests": 459,
-            "pass": 441,
+            "tests": 461,
+            "pass": 443,
             "skipped": 18
           }
         }
@@ -4492,6 +4493,42 @@
           "no token accounting",
           "not production evidence"
         ]
+      },
+      "e2Sufficiency": {
+        "report": "docs/E2_RETRIEVAL_BENCHMARK.md",
+        "section": "4.5",
+        "cases": "eval/sufficiency-cases.json",
+        "casesSha256": "54836a7efbd650d68e23924c9a6fa90525c88d7630cfb33a4c53bd6f6cb4ff82",
+        "casesBytes": 58210,
+        "result": "eval/results/sufficiency-20261201.json",
+        "resultSha256": "6d4cdaf7b766b9505d2342993783d941ba11b98c6ad3b5975ef2e2077b1fd0d2",
+        "resultBytes": 125646,
+        "scripts": [
+          "eval/build-sufficiency-cases.mjs",
+          "eval/run-sufficiency-eval.mjs",
+          "eval/lib/sufficiency.mjs"
+        ],
+        "tests": "test/unit/sufficiency.test.mjs",
+        "summary": {
+          "cases": 40,
+          "queryKinds": [
+            "claim",
+            "entity"
+          ],
+          "claim": {
+            "topic5": 0.425,
+            "hybrid": 0.95,
+            "union": 0.975,
+            "seedOnly": 0.05
+          },
+          "entity": {
+            "topic5": 0.4,
+            "hybrid": 0.65,
+            "union": 0.775,
+            "seedOnly": 0.35
+          },
+          "limitation": "citation closure, not semantic evidence; assistant_curated; subset corpus"
+        }
       }
     },
     "capabilities": [
@@ -4604,7 +4641,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-01T00:45:00.000Z"
+    "updatedAt": "2026-12-01T01:10:00.000Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -4636,6 +4673,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T00:45:00.000Z",
+  "updatedAt": "2026-12-01T01:10:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

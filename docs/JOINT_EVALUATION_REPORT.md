@@ -239,3 +239,9 @@
 - D 证明“每次工具后检索+原始 topic 片段注入”本身没有带来收益；本 pilot 的 B 收益来自事实级选择与克制注入。
 - P Proposed + Memory Gain（knowledgeWeight 0.2）与 B 在 9 任务上结果和注入事实完全相同，本组任务没有触发增益项差异；不能据此评价 Memory Gain。
 - 限制：单样本、非盲测、4B 模型、assistant 审计；严格可比 6 任务中 B 5/6、A 0/6、D 0/6、P 5/6；未测 token/重复工具/历史利用率。报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
+
+### 7.13 E2 语义充分集：引用闭包检索（2026-12-01）
+
+- 40 条同 topic 引用闭包案例：claim 查询 set recall topic5 0.425 / hybrid 0.95 / 并集 0.975；entity 查询 0.40 / 0.65 / 0.775。
+- hybrid seed recall 1.00，但 entity 查询 35% 只返回 seed、缺支撑证据；Topic5 单独漏 59%。
+- 限制：`见 Fxxx` 不等于语义证据、required_condition 样本为 0、案例自动生成、非人审、语料子集。报告 `docs/E2_RETRIEVAL_BENCHMARK.md` §4.5；D-129。
