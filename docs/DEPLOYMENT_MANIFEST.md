@@ -8,7 +8,7 @@
 
 | 仓库 | 分支 | HEAD | 远端 |
 |---|---|---|---|
-| dsh-memory-reflex | `joint/m14964-integration` | `bd46bcf`（2026-12-01：E8 消费端验证：Reflex active + Fact API v2 两步会话只注入 canonical 200 ms，8/8 检查；前序 `5de6061`：E8 演进传播修复：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`；`relations.py` 允许 `explicit_marker` 满足 `effective_time` guard；`registry_sync`/`ksc.pipeline`/`project_registry` 支持 `--user-space`。E8 检查 8/8；隔离 Fact API v2 同一快照仅 1 条 current、3 条 superseded。测试 470（标准 452 pass + 18 skipped；full live 470/470）；memory_ops 611 tests OK；前序 `a0cf840`：E8 演进传播 5/8 缺口实验；前序 E1 真实工作负载 `4832b92`（32 会话 30+30 点、10 正例、0 FP/FN） | origin 同分支 |
+| dsh-memory-reflex | `joint/m14964-integration` | `dffe54b`（2026-12-01：P036 Topic 后继：Topic 只返回旧 900 时由 KSC `resolve→current` 补 300，旧 Topic 候选附着 KSC 生命周期后被 validity gate 以 `stale_lifecycle` 拒绝，只注入 300（161 tokens，条件化 marker）；官方上下文已有 300 时 `fully_known_context` 弃权、无 ledger；隔离 2-fact fixture，9 项检查通过；测试 474（标准 456 pass + 18 skipped；full live 474/474）；前序 `bd46bcf`：E8 消费端验证：Reflex active + Fact API v2 两步会话只注入 canonical 200 ms，8/8 检查；前序 `5de6061`：E8 演进传播修复：新增 `memory_ops/ksc/markers.py` 把 `已取代/已合并` 标记解析为显式 SUPERSEDE relation hint，被标记断言投影为 `superseded`；`relations.py` 允许 `explicit_marker` 满足 `effective_time` guard；`registry_sync`/`ksc.pipeline`/`project_registry` 支持 `--user-space`。E8 检查 8/8；隔离 Fact API v2 同一快照仅 1 条 current、3 条 superseded。测试 470（标准 452 pass + 18 skipped；full live 470/470）；memory_ops 611 tests OK；前序 `a0cf840`：E8 演进传播 5/8 缺口实验；前序 E1 真实工作负载 `4832b92`（32 会话 30+30 点、10 正例、0 FP/FN） | origin 同分支 |
 | dsh-memory-reflex | `main` | `02438783a13018f79b2ea25f4295b60b746ea780` | origin/main |
 | dsh-memory-reflex | `research/m14558-fact-hybrid` | `ed916a6feaa26016bf020dba00320072dfeba8f4` | origin 同分支 |
 | memory_ops | 非 git 目录 | 当前文件树（含 `--watch-current`、`registry_sync.py`、`ksc/markers.py`、孤儿 part 清理、`memory_stack.py` 生命周期控制器） | **无远程备份**；快照 `_backup/memory_ops-20261201T0205-e8markers.zip`（7,923,817 B，SHA256 `B1CF39BA…ECF7`） |
@@ -205,3 +205,11 @@
 - 严格可比 6 任务（排除 T3/T4/T6）：B 5/6、A 0/6、D 0/6、P 5/6。限制：每任务每臂 1 次、非盲测、4B 模型、assistant 审计；未测 token、重复工具、历史利用率；D 是 eval-only topic 片段基线；不是统计结论或放行证据。
 - 证据 `docs/E7_TASK_PERFORMANCE.md`、`eval/results/task-performance-ab-20261201.json`（A54107C5…）、`task-performance-c-20261201.json`（42A29A50…）、`task-performance-d-20261201.json`（0A2941DE…）、`task-performance-p-20261201.json`（6A663B20…）、eval-only probe `probe/indiscriminate-recall.mjs`；D-127；测试 458（标准 440 pass + 18 skipped；full live 458/458）。
 - 生产 Active/Tier2 未放行。
+
+## P036 Topic 后继证据（2026-12-01）
+
+- 隔离 fixture `_work/p036b-successor`（user space `topic-verify`）：alpha F001=`timeout=900 秒`、beta F001=`timeout=300 秒`；真实 Executor 执行 SUPERSEDE，`ksc.pipeline --commit-authority isolated_eval` 生成 `ksc3`（2 facts / 1 committed relation）；旧断言 `superseded_by=[asrt-ae769…]`，新断言 unknown/conditional。
+- 场景 A `session-bd54c814-c5ca-4e59-86b7-9e3eda8ae932`：Topic 只返回 900；Fact API `status=current` 返回 0；`resolve` 旧断言 superseded、`current` 300。Reflex 把 resolved KSC 生命周期附着到原 Topic 候选后，validity gate 以 `stale_lifecycle` 拒绝 900；step2 只注入 300（seq 25、161 tokens、条件化 marker），surface 块不含 900。
+- 场景 B `session-ccfc8841-5e81-4b12-9127-e704aae46e8e`：official plugin 已把 300 放入可见上下文；Reflex 判 `fully_known`，abstain `fully_known_context`，无注入、无 ledger。
+- 证据 `docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`（36,838 B，SHA256 `cfa56e5b…088`）；D-135；回归测试 `test/integration/app.test.mjs`；测试证据 `docs/evidence/tests-full-20261201bj.txt`（474 / 456 pass + 18 skipped）与 `tests-full-20261201bk.txt`（474/474 live）。
+- 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 是评估专用 commit authority，不是生产 Topic 写入；300 是条件化参考，不是确定当前值；非生产检索质量或 Task Success。
