@@ -2135,3 +2135,14 @@
 **限制**：5-fact / 2-topic 合成 fixture、同一 registry index、两个 KSC 快照；不证明所有后端版本变化都可见；不消除读取后到落盘之间的非线性一致窗口。
 
 **证据**：`docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`（3,020 B，SHA256 89e5502271354116602fc466c433778b0e7bec93f92700f5823d6a2d6ef7818e）。
+
+
+## D-140 异步召回跨 generation 丢弃（2026-12-01，m31928）
+
+**问题**：异步召回在返回时，`factApi.lastHealth.generation` 可能已经切换；若只按到达顺序合并，旧 generation 的 fact-api 事实会混进新注册表的候选集。
+
+**实现**：`onReady` 合并前读取当前 generation，先调用 `applyFactApiGeneration` 清旧候选，再过滤 `origin=fact-api` 且 `apiGeneration` 与当前 generation 不同的事实，写 `fact_api_stale_candidates_dropped`。
+
+**测试**：新增 `test/integration/app.test.mjs` 用例“async recall drops fact-api results from a previous generation”：预置 gen-a 候选与 fact，异步回调返回 gen-a 事实，当前 health 已为 gen-b；断言 state 更新为 gen-b、候选事实为空、日志 dropped=1/generation=gen-b。app 集成 47/47；全量标准 480 tests / 462 pass / 18 skipped，full live 480/480。
+
+**限制**：用 fake recall 调度器直接触发 onReady，不是真实网络竞态；真实异步跨代际样本仍需慢后端或故障注入。

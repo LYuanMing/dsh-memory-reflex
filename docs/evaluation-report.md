@@ -1097,3 +1097,9 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 ### 2.51.2 后端版本保证不足的实测
 - 同一 P036 Topic 内容，ksc3（committed）与 ksc2（confirmed 未 committed）的 `relation_revision` 都是 1；`risk_revision` 0→1，`generation` 不同。ksc3 旧 900 的 `superseded_by` 指向 300，ksc2 为空；两快照 `current` 都返回 300（unknown/conditional/registry_incomplete）。
 - 结论：固定 relation_revision 不能证明关系语义未变；Reflex 用 generation 作为边界（D-138），D-139。证据 `docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`（3,020 B，SHA256 89e5502271354116602fc466c433778b0e7bec93f92700f5823d6a2d6ef7818e）。
+
+
+### 2.51.3 异步召回跨 generation 丢弃
+- `onReady` 合并前按当前 generation 过滤 `origin=fact-api` 的 extra facts，并先清旧候选；日志 `fact_api_stale_candidates_dropped`。
+- 新增 app 集成用例（gen-a 候选 + gen-b health）：候选清空、state 更新、dropped=1。app 集成 47/47；标准 480 / 462 pass + 18 skipped；full live 480/480；证据 `docs/evidence/tests-full-20261201br.txt`、`tests-full-20261201bs.txt`；D-140。
+- 限制：fake 调度器直接调用 onReady，不是真实网络竞态；仍需慢后端/故障注入验证。

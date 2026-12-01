@@ -935,3 +935,34 @@ test("pre-step revalidation drops old fact-api candidates when the registry gene
   assert.equal(view.candidates.has(need.id), false, "old-generation candidates must not survive a registry switch");
   assert.equal(view.facts.has(oldFact.id), false);
 });
+
+
+test("async recall drops fact-api results from a previous generation", async () => {
+  const need = makeNeed({ id: "need-async-gen", kind: "knowledge", question: "max_concurrent 是多少？", gap: { type: "parameter" } });
+  const oldFact = makeFact({ id: "fact-old-gen", origin: "fact-api", apiGeneration: "gen-a", statement: "max_concurrent=2。" });
+  const app = makeApp({}, { factApi: { apiVersion: "v2", lastHealth: { generation: "gen-a", relationRevision: 1 } } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  state.factApiGeneration = "gen-a";
+  const view = app.view(state, "active");
+  view.candidates.set(need.id, { needId: need.id, facts: [oldFact] });
+  let scheduled = null;
+  app.recall = { schedule: (opts) => { scheduled = opts; return { id: "task-async" }; }, cancelAll: () => {} };
+  app.scheduleRecall({ state, need, mode: "active", reason: "stimulus" });
+  assert.ok(scheduled, "a recall task must be scheduled");
+  app.factApi.lastHealth.generation = "gen-b";
+  await scheduled.onReady({
+    facts: [], extraFacts: [oldFact],
+    result: { route: "B", items: [], documents: [], errors: [], degraded: false },
+    durationMs: 5
+  });
+  assert.equal(state.factApiGeneration, "gen-b");
+  const remaining = view.candidates.get(need.id)?.facts ?? [];
+  assert.equal(remaining.length, 0, "old-generation async candidates must not survive");
+  const decisions = readFileSync(join(app.config.audit.dir, "decisions.jsonl"), "utf8")
+    .trim().split("\n").map((line) => JSON.parse(line));
+  const dropped = decisions.find((r) => r.kind === "fact_api_stale_candidates_dropped");
+  assert.ok(dropped, "a dropped generation result must be logged");
+  assert.equal(dropped.dropped, 1);
+  assert.equal(dropped.generation, "gen-b");
+});

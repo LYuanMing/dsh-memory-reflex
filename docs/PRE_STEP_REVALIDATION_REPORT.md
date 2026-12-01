@@ -81,3 +81,10 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 
 - 证据：`docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`（3,020 B，SHA256 89e5502271354116602fc466c433778b0e7bec93f92700f5823d6a2d6ef7818e），8/8 结构检查。
 - 限制：合成 fixture，同一 registry index；不证明所有版本变化可见，也不消除非线性一致窗口。
+
+
+### 6.2 异步召回跨 generation（集成测试）
+
+异步 onReady 在合并前读取当前 generation，先清旧 fact-api 候选，再丢弃 `apiGeneration` 不匹配的 extra facts，写 `fact_api_stale_candidates_dropped`。新增 app 集成用例：预置 gen-a 候选/fact，回调返回 gen-a，health 已为 gen-b；断言候选清空、state 变 gen-b、日志 dropped=1。app 集成 47/47；标准 480 / 462 pass + 18 skipped，full live 480/480。
+
+- 限制：fake 调度器直接触发 onReady，不是真实网络竞态样本。D-140。
