@@ -162,6 +162,13 @@
 - hybrid seed recall 1.00，但 entity 查询 35% 只返回 seed、缺支撑证据；Topic5 单独漏约 59%。
 - 证据 `eval/sufficiency-cases.json`（58,210 B，SHA256 `54836A7E…`）、`eval/results/sufficiency-20261201.json`（125,646 B，SHA256 `6D4CDAF7…`）、`docs/E2_RETRIEVAL_BENCHMARK.md` §4.5；D-129；测试 461（标准 443 pass + 18 skipped；full live 461/461）。
 
+## E8 Memory Evolution 证据（2026-12-01）
+
+- 50 步隔离演进（改值/加/删/重命名/移动/重复/冲突/保留/回退/无变更），每步 registry_sync，每 5 步全量重建 + KSC 快照。
+- 结果：0 错误；facts 50/50；active fact 集合与全量重建 10/10；未变更事实 assertion_id 稳定 267/267；同 key 冲突 9/9 confirmed；删除 5/5；最终 corpus complete、pending_evolution 0。
+- 关键发现：index_digest 10/10 不等而 active 集合相等——增量 Registry 保留 retired 墓碑（50 步累积 63），全量重建 0；不能用 index_digest 比较增量/全量，需要 active digest 与墓碑压缩。
+- 证据 `eval/results/memory-evolution-20261201.json`（232,067 B，SHA256 `3E33984D…C617`）、`docs/E8_MEMORY_EVOLUTION_BENCHMARK.md`；D-130；测试 463（标准 445 pass + 18 skipped；full live 463/463）。
+
 ## E2 Fact Retrieval 基准证据（2026-12-01）
 
 - 冻结快照 `eval/snapshot-v2`（782 facts / 14 topics / 100 tasks / 41 正例）：topic5 topic recall 0.439；dense5/64 recall@5/@64 0.7805/0.9756；bm25 1.00（关键词泄漏）；hybrid5/64 0.9512/1.00；topic5+hybrid64 @64 1.00、候选均值 544.62、p50 101 ms。
