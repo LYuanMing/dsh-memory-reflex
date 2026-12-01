@@ -156,6 +156,12 @@
 - 证据 `eval/need-cases.json`、`eval/results/need-benchmark.json`、`eval/results/workload-replay-need-e1-v9.json` 与 `workload-replay-need-before-e1-v9.json`；测试 458（标准 440 pass + 18 skipped；full live 458/458）；D-125。
 - 限制：70% 合成场景、assistant_curated、修复后回归基准；不是真实负载流行率、不是人审、不是 Task Success；生产 Active/Tier2 未放行。
 
+## E2 语义充分集证据（2026-12-01）
+
+- 40 条同 topic 引用闭包案例（seed + `见 Fxxx` 被引用事实）；claim 查询 set recall：topic5 0.425、bm25 0.85、dense 0.925、hybrid 0.95、并集 0.975；entity 查询：0.40 / 0.55 / 0.525 / 0.65 / 0.775。
+- hybrid seed recall 1.00，但 entity 查询 35% 只返回 seed、缺支撑证据；Topic5 单独漏约 59%。
+- 证据 `eval/sufficiency-cases.json`（58,210 B，SHA256 `54836A7E…`）、`eval/results/sufficiency-20261201.json`（125,646 B，SHA256 `6D4CDAF7…`）、`docs/E2_RETRIEVAL_BENCHMARK.md` §4.5；D-129；测试 461（标准 443 pass + 18 skipped；full live 461/461）。
+
 ## E2 Fact Retrieval 基准证据（2026-12-01）
 
 - 冻结快照 `eval/snapshot-v2`（782 facts / 14 topics / 100 tasks / 41 正例）：topic5 topic recall 0.439；dense5/64 recall@5/@64 0.7805/0.9756；bm25 1.00（关键词泄漏）；hybrid5/64 0.9512/1.00；topic5+hybrid64 @64 1.00、候选均值 544.62、p50 101 ms。
