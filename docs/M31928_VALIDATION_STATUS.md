@@ -1,0 +1,46 @@
+# m31928 验证状态对照
+
+生成时间：2026-12-01。目的：把 m31928 的六项要求映射到已提交的实现、真机证据与未完成项，避免用单一测试数量替代验证。
+
+## 1. 不信任裸 current
+
+- 实现：`core/select/validity.mjs` 区分 lifecycle、basis、证据等级、用途 eligibility；source-backed current 在当前状态问句中降为 conditional（`source_backed_current_only`），`ineligible` 硬拒，`conditional` 保留条件化标记。
+- 真机：`session-048fcc4b…` 从隔离 KSC v2 取到 85 条 source-backed current 中的一条（F061，`max_concurrent=2`），注入块写“当前值仅有来源支持……作为条件化参考”，没有写成确定当前值；8/8 检查。
+- 证据：`docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`；D-137。
+- 状态：**已真机验证（有限）**。仍不是确定性值；未验证所有 weak-evidence 类型。
+
+## 2. 实际有效性门禁与后继解析
+
+- 实现：`resolveFactApiSuccessors`、`resolveTopicSuccessors`、`usableSuccessor`、`revalidateGroups`、KSC `successorFor`；旧 Topic 900 只返回时可由 Fact API resolve→current 补回 300。
+- 真机：P036 会话 `session-bd54c814…` 只注入 300（条件化标记、块内无 900）；`session-ccfc8841…` 上下文已有 300 时 `fully_known_context` 弃权、无 ledger；`session-3723d72d…` pre-step 刷新 relation/risk revision。
+- 证据：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`、`PRE-STEP-REVISION-REFRESH-REAL-20261201.json`；D-135、D-136。
+- 状态：**部分验证**。后继链接、generation 边界已验证；risk 确认/撤销、权限变化、已注入历史被纠正仍缺真机样本。
+
+## 3. pre-step 版本复核
+
+- 实现：`refreshBackendRevisions` 强制 health，比较 relation/risk revision 与 generation；缺失计数器降级为 conditional；generation 切换清旧 `fact-api` 候选；异步 onReady 按 `apiGeneration` 丢弃旧结果。
+- 真机：`session-7ec84ef2…` step1 gen-027、step2 外部换到 gen-a310，`generationChanged:true`、`removedFacts:1`、候选清空、abstain/no_candidates、无注入。
+- 后端限制：同 Topic 内容的 ksc3/ksc2 `relation_revision` 都是 1，但 risk_revision 0→1、generation 不同、committed 才有 successor link；说明不能只信 relation_revision。
+- 证据：`docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`、`BACKEND-VERSION-GUARANTEE-20261201.json`；D-138、D-139、D-140。
+- 状态：**部分验证**。真实 generation 切换已验证；异步跨代际只有 fake 调度器集成测试；真实并发竞态、权限/条件变化、已注入历史纠正仍缺。
+
+## 4. 认知算法独立开发
+
+- E1 Need Detection：合成 100 点 100/100；真实 60 点 10 正例 0 FP/0 FN（assistant_curated）。
+- E2 Fact Retrieval：topic5 recall 0.2927（真实生产语料）/0.439（冻结快照）；dense/hybrid@64 0.9756/1.00；绑定压力测试 hybrid recall@5 0.9833。
+- E3 绑定：78/78；E4 上下文八态：80/80；E5 Memory Gain：40/40；E6 Runtime Delivery：shadow 40 needs candidate OTR 0.275/eventually 0.875；active 202 needs 0.426/0.852；E8 演进：50 步 0 错误、8/8 传播检查。
+- 状态：**机制与合成集已验证**；标签为 assistant_curated，不是人审，也不是 Task Success。
+
+## 5. 真实 DSH 任务
+
+- E7 pilot：9 个配置问题，Ollama qwen3.5:4b-32k + 真实 OpenViking；A 无记忆 0/6 严格可比成功，B Reflex 5/6，D 每次工具后检索 0/6，P 5/6；C 官方 Auto Recall 仅 3 个任务且 0/3。
+- 工具触发自主回忆：真实 pwsh 失败后 `R3 recovery` need 聚焦 COM15，step2 active 注入 F006（seq=25，157 tokens）；无新用户消息。
+- 状态：**pilot，不是统计结论**。单模型、非盲测、assistant 审计；C 样本过小；真实任务收益仍需更大独立集。
+
+## 6. 报告交付
+
+已有：`KSC_V2_CLIENT_INTEGRATION_REPORT.md`、`KNOWLEDGE_VALIDITY_GATE_REPORT.md`、`PRE_STEP_REVALIDATION_REPORT.md`、`CONTEXT_AWARENESS_EVALUATION.md`、`MEMORY_GAIN_EVALUATION.md`、`REAL_RUNTIME_RECALL_EVALUATION.md`、`BACKEND_CLIENT_ATTRIBUTION_MATRIX.md`，以及 E1–E8 基准报告、`E7_TASK_PERFORMANCE.md`、`TASK_SUCCESS_PILOT_REPORT.md`。
+
+## 发布状态
+
+`release-check` 仍 `{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`。生产 Active/Tier2/Admin Strict/Executor/Canary 保持关闭；14 天 Shadow、100 条 human_review、coverage 复核前不放行。
