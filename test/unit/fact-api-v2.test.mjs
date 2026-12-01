@@ -171,3 +171,23 @@ test("v1 records without lifecycle stay unknown and do not claim validity", () =
   assert.equal(converted.fact.riskOverlay, null);
   assert.equal(converted.fact.riskRevision, null);
 });
+
+test("v2 rejects facts from a newer generation than the cached health", async () => {
+  const c = client({ assertionPayload: { items: [assertion()], total: 1, registry_generation: "gen-newer", snapshot_status: "current" } });
+  await assert.rejects(() => c.searchFacts({ query: "vlm timeout" }), (error) =>
+    error.details?.code === "fact_api_generation_changed" &&
+    error.details?.expected === generation &&
+    error.details?.actual === "gen-newer");
+});
+
+test("v2 rejects a response whose snapshot is no longer current", async () => {
+  const c = client({ assertionPayload: { items: [assertion()], total: 1, registry_generation: generation, snapshot_status: "stale" } });
+  await assert.rejects(() => c.searchFacts({ query: "vlm timeout" }), (error) =>
+    error.details?.code === "fact_api_not_ready" && /snapshot_stale/.test(error.details?.reason));
+});
+
+test("v2 binds converted facts to the response generation, not just the cached health", () => {
+  const c = new FactApiClient({ baseUrl: "http://127.0.0.1:1940", scopeUri: scope, apiKey: "k-test", apiVersion: "v2", expectedGeneration: generation });
+  assert.throws(() => c.toFactsV2({ items: [assertion()], registry_generation: "gen-other", snapshot_status: "current" }),
+    (error) => error.details?.code === "fact_api_generation_mismatch" && error.details?.actual === "gen-other");
+});

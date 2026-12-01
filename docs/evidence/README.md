@@ -1110,3 +1110,10 @@
 - 37 条精确断言全为 unknown/conditional，35 条按条件化参考注入；目的化矩阵 32/32；修复 `kscFromFact` 未投影局部 `eligibilityStatus` 的缺陷（ineligible 曾被当 valid）。
 - 证据：`eval/results/ksc-attribution-20261201.json`（336,154 B，SHA256 db71f73e69671aa10648009b0bb6b14b79a1628c7972565050dd609003c675f5）、`eval/results/purpose-eligibility-20261201.json`（11,132 B，SHA256 4b4da7dc6b0cb652b6006434fa8ea662b7a0ca4ab7e90d6154a4baa146d3a526）；报告 `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md`；标准 485 / 467 pass + 18 skipped（`tests-full-20261201bx.txt`，36,352 B，SHA256 53d778386452bbb7d7f2d8fe2cb047441235e060f2120f00c6bfb8598199aa13），full live 485/485（`tests-full-20261201by.txt`，36,266 B，SHA256 1ae5728bc4810fe5492fc2396d9d0c4b6cc768c9309c97805c19c1019939c08f）。
 - 限制：assistant_curated 标签；KSC corpus partial；精确解析为 oracle 身份路径；词项检索；不是 Task Success，生产 factApi 未切换。
+
+### 106. KSC v2 响应代际绑定（2026-12-01）
+
+- 健康检查 TTL 缓存可能落后于服务端 generation；旧实现用缓存代际给响应事实贴标签，pinned generation 也可能误过。
+- 修复 `core/retrieval/fact-api.mjs`：`toFactsV2` 校验响应 `registry_generation`/`snapshot_status`，跨代际抛 `fact_api_generation_changed`，pinned 不符抛 `fact_api_generation_mismatch`，非 current 抛 `fact_api_not_ready`；事实使用响应代际。
+- 证据：`test/unit/fact-api-v2.test.mjs` 14/14；标准 488 / 470 pass + 18 skipped（`tests-full-20261201bz.txt`，36,569 B，SHA256 25534f6042b8cf233361fa37c2a50c5f3f0fb7df7b29675214878cb416d83f16），full live 488/488（`tests-full-20261201ca.txt`，36,501 B，SHA256 73c676ee3aced17b7ad89084b899d692841c2d4ee6b201a8eaab8c51fc5e1882）。
+- 限制：响应级守卫；未做进程级缓存陈旧实验。

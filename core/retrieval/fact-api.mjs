@@ -489,6 +489,33 @@ export class FactApiClient {
   }
   toFactsV2(payload, { scopeUri = this.scopeUri, generation = this.lastHealth?.generation ?? null } = {}) {
     const items = Array.isArray(payload?.items) ? payload.items : payload?.assertion ? [payload.assertion] : [];
+    // Every KSC v2 response carries the generation and snapshot status that produced
+    // it. A warm health cache must never relabel facts from a newer generation as
+    // fresh: that would let pre-step revalidation compare the wrong versions.
+    const responseGeneration = String(payload?.registry_generation ?? "").trim() || null;
+    if (responseGeneration && generation && responseGeneration !== generation) {
+      throw new RetrievalError("fact api response generation changed after health check", {
+        code: "fact_api_generation_changed",
+        expected: generation,
+        actual: responseGeneration
+      });
+    }
+    const boundGeneration = responseGeneration ?? generation;
+    if (this.expectedGeneration && boundGeneration && boundGeneration !== this.expectedGeneration) {
+      throw new RetrievalError("fact api response generation does not match the pinned generation", {
+        code: "fact_api_generation_mismatch",
+        expected: this.expectedGeneration,
+        actual: boundGeneration
+      });
+    }
+    const responseSnapshot = String(payload?.snapshot_status ?? "").trim() || null;
+    if (responseSnapshot && responseSnapshot !== "current") {
+      throw new RetrievalError("fact api response is not from a current snapshot", {
+        code: "fact_api_not_ready",
+        reason: "snapshot_" + responseSnapshot,
+        generation: boundGeneration
+      });
+    }
     const relationRevision = payload?.relation_revision ?? this.lastHealth?.relationRevision ?? null;
     const semanticCheckpoint = payload?.semantic_checkpoint ?? this.lastHealth?.semanticCheckpoint ?? null;
     const corpusCompleteness = payload?.corpus_completeness ?? this.lastHealth?.corpusCompleteness ?? null;
@@ -496,7 +523,7 @@ export class FactApiClient {
     const refused = [];
     const seen = new Set();
     for (const item of items) {
-      const converted = assertionToFact(item, { scopeUri, generation, relationRevision, semanticCheckpoint, corpusCompleteness });
+      const converted = assertionToFact(item, { scopeUri, generation: boundGeneration, relationRevision, semanticCheckpoint, corpusCompleteness });
       if (!converted.ok) {
         refused.push({ reason: converted.reason, uri: converted.uri ?? item?.source_facts?.[0]?.topic_uri ?? null, assertionId: converted.assertionId ?? item?.assertion_id ?? null });
         continue;

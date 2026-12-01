@@ -2173,3 +2173,11 @@
 **证据**：`docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 0550f5759ea8ab68bd35885b26562bc2f72dd95241e9a4b6b544c9182be1d09a）。标准 484 / 466 pass + 18 skipped，full live 484/484。
 
 **限制**：mock LLM、固定 mock 工具命令、同一 prompt；延迟后端是本地代理诊断，不是生产延迟证据；不得把弃权说成同步路径已真机验证。
+
+## D-143 KSC v2 响应代际必须绑定，而非沿用健康缓存
+
+- **问题**：`FactApiClient.ensureReady` 的健康结果有 `healthTtlMs` 缓存；`searchFacts`/resolve/current 从缓存读取 `generation` 并给事实贴标签。服务端更换 generation 后，TTL 内的请求会拿到新代际断言却标成旧代际；`expectedGeneration` 固定时也可能误过 readiness。pre-step 强制 health 最终能清除，但候选标签已经是错的，版本比较不可信。
+- **修复**：`toFactsV2` 读取每个 KSC v2 响应自带的 `registry_generation` 与 `snapshot_status`：响应代际与健康缓存不同抛 `fact_api_generation_changed`；与 pinned `expectedGeneration` 不同抛 `fact_api_generation_mismatch`；响应 `snapshot_status` 非 `current` 抛 `fact_api_not_ready`。转换时使用响应代际，不再使用缓存代际。
+- **行为**：异常由 `fetchFactApiCandidates`/resolve 路径捕获，Fact API 降级到 Topic；不把跨代际事实当候选。pre-step 下一次强制 health 会更新 `state.factApiGeneration` 并清旧候选。
+- **测试**：`test/unit/fact-api-v2.test.mjs` 14/14（新增响应代际变化、响应 snapshot 非 current、响应代际与 pinned 不同 3 例）；标准 488 tests / 470 pass + 18 skipped，full live 488/488。
+- **边界**：这是响应级守卫，不是服务端 CAS 或线性一致保证；服务端未返回 `registry_generation` 的旧形状仍回退健康缓存。未在真实 1946 上制造“健康缓存旧、响应新”的进程级实验，顺序由单元测试构造；真实 generation 切换已有 D-138/D-139 证据。

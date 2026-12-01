@@ -97,3 +97,10 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 - 会话：`session-fc061bd0-fdc5-4d27-8ace-9ed4c3aa1103`；6/6 检查。
 - 证据：`docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json`（4,048 B，SHA256 519fdbf680e4e5e40820f536aaaf7abe69dad288094af6df38ed32e846bc0054）；D-141。
 - 限制：同一会话跨多个代码版本，不是受控 A/B；旧 300 文本已持久化，不能撤回；mock LLM、合成 fixture。
+
+## 7. 响应代际绑定（D-143）
+
+- 健康检查有 60 s 缓存，但 KSC v2 的每个响应都带 `registry_generation`/`snapshot_status`。旧实现只信缓存健康结果，服务端在 TTL 内换代时会把新代际事实标成旧代际，或让 pinned generation 错误通过。
+- 现在 `toFactsV2` 绑定响应代际：缓存代际 ≠ 响应代际 → `fact_api_generation_changed`；pinned 代际 ≠ 响应代际 → `fact_api_generation_mismatch`；响应 snapshot 非 current → `fact_api_not_ready`。转换使用响应代际。
+- 失败由 candidate 路径捕获并降级 Topic；pre-step 的强制 health 继续负责清旧候选和更新 `state.factApiGeneration`。这是响应级校验，不是服务端线性一致保证。
+- 验证：`test/unit/fact-api-v2.test.mjs` 14/14；标准 488 / 470 pass + 18 skipped；full live 488/488。

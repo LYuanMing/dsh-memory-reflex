@@ -1128,3 +1128,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 目的化资格矩阵 32/32；修复 `core/ksc/contract.mjs` 未投影局部 fact `eligibilityStatus` 的缺陷（ineligible 曾被当 valid）。
 - 证据 `eval/results/ksc-attribution-20261201.json`（336,154 B，SHA256 db71f73e…675f5）、`eval/results/purpose-eligibility-20261201.json`（11,132 B，4b4da7dc…a526）；报告 `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md`；标准 485 / 467 pass + 18 skipped，full live 485/485。
 - 限制：标签 assistant_curated；KSC 快照 corpus partial；精确解析是 oracle 身份路径；真实检索是词项检索；不是 Task Success，生产 factApi 未切换。
+
+### 2.55 KSC v2 响应代际绑定（2026-12-01）
+
+- 发现版本缓存缺陷：健康结果 TTL 缓存期间服务端换代，响应事实会沿用旧 `generation` 标签；pinned `expectedGeneration` 也可能被缓存健康绕过。
+- 修复：`toFactsV2` 校验响应自带的 `registry_generation`/`snapshot_status`，跨代际或非 current 抛出并降级 Topic；转换改用响应代际。
+- 测试 `test/unit/fact-api-v2.test.mjs` 14/14（新增 3 例）；标准 488 tests / 470 pass + 18 skipped，full live 488/488。证据 `docs/evidence/tests-full-20261201bz.txt`、`tests-full-20261201ca.txt`。
+- 限制：响应级守卫，不是服务端 CAS/线性一致；未做进程级“健康缓存旧、响应新”实验；真实 generation 切换仍以 D-138/D-139 为准。
