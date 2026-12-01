@@ -1,8 +1,8 @@
 # Shadow metrics
 
-- generatedAt: 2026-11-30T21:28:07.308Z
-- window: 1.43 days, 6652 decisions, 27 session(s)
-- first/last: 2026-11-29T11:12:31.032Z / 2026-11-30T21:28:03.407Z
+- generatedAt: 2026-12-01T00:30:08.229Z
+- window: 1.55 days, 7533 decisions, 27 session(s)
+- first/last: 2026-11-29T11:12:31.032Z / 2026-12-01T00:30:06.849Z
 
 | stimulus | needs admitted | needs injected | on-time rate |
 |---|---|---|---|
@@ -18,4 +18,4 @@
 - answered by a decision (inject or coverage-backed abstain): 0.875 (35/40)
 - latency p50/p95: 181 / 753.2 ms over 102 recalls
 - committed: 0 injections, 0 tokens, rent estimate 0
-- abstain reasons: {"no_candidates":18901,"gap_not_covered":6895}
+- abstain reasons: {"gap_not_covered":8611,"no_candidates":20709}

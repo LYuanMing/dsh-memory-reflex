@@ -1967,3 +1967,15 @@
 **结果**：A 0/9（6 wrong、2 ambiguous、1 failure）；B 5/9（1 wrong、2 ambiguous、1 failure），6 个会话有注入，5 个 success 均注入期望事实；D 0/9（6 wrong、2 ambiguous、1 failure），7 个任务有注入；P 5/9（1 wrong、2 ambiguous、1 failure），与 B 结果和注入事实完全相同；C 0/3（2 wrong、1 timeout 200 s）。D 证明无差别检索本身没有带来本 pilot 的收益；P 说明本组任务未触发 Memory Gain 增益项差异。
 
 **限制**：单样本、非盲测、4B 模型、assistant 审计；T3/T4/T6 不是严格 success 比较项，严格可比 6 任务中 B 5/6、A 0/6、D 0/6、P 5/6；未测 token、重复工具、历史利用率；D 是 eval-only topic 片段基线，P 与 B 等价说明本组无增益项差异；不是统计结论或放行证据。
+
+## D-128 工具失败 focus 过滤错误类名与工具信封词
+
+**背景**：桌面 Shadow 1.55 天窗口的 40 条 need 中 18 条 focus 是通用词（`code`、`TypeError`、`danger-full-access` 等），来自 `run_code` 失败文本。旧 `pickErrorFocusEntities` 只过滤 `Write-Error` 这类带连字符的错误类名，不识别 `TypeError`/`ValueError` 等 PascalCase，也不过滤工具名片段。
+
+**决定**：
+
+- `ERROR_MARKER_ENTITY` 扩展为同时匹配 `(^|[-_.])(error|exception|warning|fatal|failed|failure)$` 与 `PascalCaseError/Exception/Warning`。
+- 新增 `GENERIC_SUBJECT`（code/run/tool/command/script/eval/function/undefined/null/true/false/sandbox/access/denied/permission/timeout/failed/failure/error/exception/warning/fatal），`pickErrorFocusEntities` 过滤这些词；全部被过滤时回退原列表（保持旧行为）。
+- 这只改变 R3 工具失败 need 的 focus 选择，不改变 K=0/grounding/预算；真实效果需桌面重启后新 Shadow 验证，本轮只有单测与离线审计动机。
+
+**测试**：`test/unit/tool-focus.test.mjs` 4/4（新增 TypeError + code 用例）；全量标准 459（441 pass + 18 skipped），full live 459/459；证据 `docs/evidence/tests-full-20261201av.txt`、`aw.txt`。
