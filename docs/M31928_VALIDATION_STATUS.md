@@ -46,3 +46,10 @@
 ## 发布状态
 
 `release-check` 仍 `{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`。生产 Active/Tier2/Admin Strict/Executor/Canary 保持关闭；14 天 Shadow、100 条 human_review、coverage 复核前不放行。
+
+## 7. 理想 vs 真实知识后端归因（2026-12-01）
+
+- 理想冻结事实 41/41；KSC 精确解析 37/41 可解析、35/37 注入命中；4 个 404 属后端语料/Generation 不完整，2 个 `non_assertion_fact` 属 KSC 断言分类错误。
+- KSC 真实检索 top64 仅 1/41 正例命中，40 个后端检索漏召回、0 个 Reflex 选择漏召回；59 个负例 0 误注入，但 52 个空候选弃权不能算 Reflex 正确。
+- 37 条精确断言全为 unknown/conditional；35 条按条件化参考注入，未当 current；目的化资格矩阵 32/32；修复局部 fact `eligibilityStatus` 投影缺陷。
+- 结论：真实 KSC 路径当前主要受后端检索/语义投影限制；Reflex 独立缺陷已修复。生产 Fact API 仍未切换 v2，Active/Tier2 关闭。

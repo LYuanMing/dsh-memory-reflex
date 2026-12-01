@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "kind": "purpose-eligibility-matrix-v1",
+  "cases": 32,
+  "correct": 32,
+  "accuracy": 1,
+  "failures": [],
+  "byState": {
+    "eligible_current": {
+      "total": 4,
+      "correct": 4,
+      "statuses": {
+        "current": "valid",
+        "procedure": "valid",
+        "historical": "valid",
+        "definition": "valid"
+      }
+    },
+    "unknown_conditional": {
+      "total": 4,
+      "correct": 4,
+      "statuses": {
+        "current": "conditional",
+        "procedure": "conditional",
+        "historical": "conditional",
+        "definition": "conditional"
+      }
+    },
+    "unknown_unflagged": {
+      "total": 4,
+      "correct": 4,
+      "statuses": {
+        "current": "conditional",
+        "procedure": "conditional",
+        "historical": "conditional",
+        "definition": "conditional"
+      }
+    },
+    "superseded": {
+      "total": 4,
+      "correct": 4,
+      "statuses": {
+        "current": "invalid",
+        "procedure": "invalid",
+        "historical": "historical",
+        "definition": "invalid"
+      }
+    },
+    "ineligible": {
+      "total": 4,
+      "correct": 4,
+      "statuses": {
+        "current": "invalid",
+        "procedure": "invalid",
+        "historical": "invalid",
+        "definition": "invalid"
+      }
+    },
+    "risk_blocked": {
+      "total": 4,
+      "correct": 4,
+      "statuses": {
+        "current": "invalid",
+        "procedure": "invalid",
+        "historical": "invalid",
+        "definition": "invalid"
+      }
+    },
+    "expired": {
+      "total": 4,
+      "correct": 4,
+      "statuses": {
+        "current": "invalid",
+        "procedure": "invalid",
+        "historical": "historical",
+        "definition": "invalid"
+      }
+    },
+    "source_backed_current": {
+      "total": 4,
+      "correct": 4,
+      "statuses": {
+        "current": "conditional",
+        "procedure": "valid",
+        "historical": "valid",
+        "definition": "valid"
+      }
+    }
+  },
+  "generatedAt": "2026-12-01T07:34:06.973Z",
+  "rows": [
+    {
+      "state": "eligible_current",
+      "purpose": "current",
+      "question": "当前 timeout 的值是多少？",
+      "status": "valid",
+      "reason": "current",
+      "marker": null,
+      "expected": "valid",
+      "correct": true
+    },
+    {
+      "state": "eligible_current",
+      "purpose": "procedure",
+      "question": "配置 timeout 的操作步骤是什么？",
+      "status": "valid",
+      "reason": "current",
+      "marker": null,
+      "expected": "valid",
+      "correct": true
+    },
+    {
+      "state": "eligible_current",
+      "purpose": "historical",
+      "question": "历史上 timeout 的旧值是什么？",
+      "status": "valid",
+      "reason": "current",
+      "marker": null,
+      "expected": "valid",
+      "correct": true
+    },
+    {
+      "state": "eligible_current",
+      "purpose": "definition",
+      "question": "timeout 是什么？",
+      "status": "valid",
+      "reason": "current",
+      "marker": null,
+      "expected": "valid",
+      "correct": true
+    },
+    {
+      "state": "unknown_conditional",
+      "purpose": "current",
+      "question": "当前 timeout 的值是多少？",
+      "status": "conditional",
+      "reason": "ksc_conditional",
+      "marker": "KSC 资格为条件化：使用前需核验适用条件",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "unknown_conditional",
+      "purpose": "procedure",
+      "question": "配置 timeout 的操作步骤是什么？",
+      "status": "conditional",
+      "reason": "ksc_conditional",
+      "marker": "KSC 资格为条件化：使用前需核验适用条件",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "unknown_conditional",
+      "purpose": "historical",
+      "question": "历史上 timeout 的旧值是什么？",
+      "status": "conditional",
+      "reason": "ksc_conditional",
+      "marker": "KSC 资格为条件化：使用前需核验适用条件",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "unknown_conditional",
+      "purpose": "definition",
+      "question": "timeout 是什么？",
+      "status": "conditional",
+      "reason": "ksc_conditional",
+      "marker": "KSC 资格为条件化：使用前需核验适用条件",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "unknown_unflagged",
+      "purpose": "current",
+      "question": "当前 timeout 的值是多少？",
+      "status": "conditional",
+      "reason": "unknown_validity",
+      "marker": "当前有效性未记录：条件化参考",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "unknown_unflagged",
+      "purpose": "procedure",
+      "question": "配置 timeout 的操作步骤是什么？",
+      "status": "conditional",
+      "reason": "unknown_validity",
+      "marker": "当前有效性未记录：条件化参考",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "unknown_unflagged",
+      "purpose": "historical",
+      "question": "历史上 timeout 的旧值是什么？",
+      "status": "conditional",
+      "reason": "unknown_validity",
+      "marker": "当前有效性未记录：条件化参考",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "unknown_unflagged",
+      "purpose": "definition",
+      "question": "timeout 是什么？",
+      "status": "conditional",
+      "reason": "unknown_validity",
+      "marker": "当前有效性未记录：条件化参考",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "superseded",
+      "purpose": "current",
+      "question": "当前 timeout 的值是多少？",
+      "status": "invalid",
+      "reason": "stale_lifecycle",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "superseded",
+      "purpose": "procedure",
+      "question": "配置 timeout 的操作步骤是什么？",
+      "status": "invalid",
+      "reason": "stale_lifecycle",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "superseded",
+      "purpose": "historical",
+      "question": "历史上 timeout 的旧值是什么？",
+      "status": "historical",
+      "reason": "historical_query",
+      "marker": "历史记录：不是当前有效知识，仅用于历史查询",
+      "expected": "historical",
+      "correct": true
+    },
+    {
+      "state": "superseded",
+      "purpose": "definition",
+      "question": "timeout 是什么？",
+      "status": "invalid",
+      "reason": "stale_lifecycle",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "ineligible",
+      "purpose": "current",
+      "question": "当前 timeout 的值是多少？",
+      "status": "invalid",
+      "reason": "ineligible",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "ineligible",
+      "purpose": "procedure",
+      "question": "配置 timeout 的操作步骤是什么？",
+      "status": "invalid",
+      "reason": "ineligible",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "ineligible",
+      "purpose": "historical",
+      "question": "历史上 timeout 的旧值是什么？",
+      "status": "invalid",
+      "reason": "ineligible",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "ineligible",
+      "purpose": "definition",
+      "question": "timeout 是什么？",
+      "status": "invalid",
+      "reason": "ineligible",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "risk_blocked",
+      "purpose": "current",
+      "question": "当前 timeout 的值是多少？",
+      "status": "invalid",
+      "reason": "risk_blocked",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "risk_blocked",
+      "purpose": "procedure",
+      "question": "配置 timeout 的操作步骤是什么？",
+      "status": "invalid",
+      "reason": "risk_blocked",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "risk_blocked",
+      "purpose": "historical",
+      "question": "历史上 timeout 的旧值是什么？",
+      "status": "invalid",
+      "reason": "risk_blocked",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "risk_blocked",
+      "purpose": "definition",
+      "question": "timeout 是什么？",
+      "status": "invalid",
+      "reason": "risk_blocked",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "expired",
+      "purpose": "current",
+      "question": "当前 timeout 的值是多少？",
+      "status": "invalid",
+      "reason": "expired",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "expired",
+      "purpose": "procedure",
+      "question": "配置 timeout 的操作步骤是什么？",
+      "status": "invalid",
+      "reason": "expired",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "expired",
+      "purpose": "historical",
+      "question": "历史上 timeout 的旧值是什么？",
+      "status": "historical",
+      "reason": "expired_historical",
+      "marker": "历史记录：不是当前有效知识，仅用于历史查询",
+      "expected": "historical",
+      "correct": true
+    },
+    {
+      "state": "expired",
+      "purpose": "definition",
+      "question": "timeout 是什么？",
+      "status": "invalid",
+      "reason": "expired",
+      "marker": null,
+      "expected": "invalid",
+      "correct": true
+    },
+    {
+      "state": "source_backed_current",
+      "purpose": "current",
+      "question": "当前 timeout 的值是多少？",
+      "status": "conditional",
+      "reason": "source_backed_current_only",
+      "marker": "当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态",
+      "expected": "conditional",
+      "correct": true
+    },
+    {
+      "state": "source_backed_current",
+      "purpose": "procedure",
+      "question": "配置 timeout 的操作步骤是什么？",
+      "status": "valid",
+      "reason": "current",
+      "marker": null,
+      "expected": "valid",
+      "correct": true
+    },
+    {
+      "state": "source_backed_current",
+      "purpose": "historical",
+      "question": "历史上 timeout 的旧值是什么？",
+      "status": "valid",
+      "reason": "current",
+      "marker": null,
+      "expected": "valid",
+      "correct": true
+    },
+    {
+      "state": "source_backed_current",
+      "purpose": "definition",
+      "question": "timeout 是什么？",
+      "status": "valid",
+      "reason": "current",
+      "marker": null,
+      "expected": "valid",
+      "correct": true
+    }
+  ]
+}

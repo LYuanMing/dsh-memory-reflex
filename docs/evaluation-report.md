@@ -1118,3 +1118,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 修复后 `session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594` 的 recovery need 异步结果在决策前 212 ms 到达（181 facts、64 候选），未触发同步分支；真实语料对 COM15/access denied 无 grounded failure_cause，最终 `gap_not_covered` 弃权，无注入、无 ledger。
 - 证据 `docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 0550f5759ea8ab68bd35885b26562bc2f72dd95241e9a4b6b544c9182be1d09a）；D-142；标准 484 / 466 pass + 18 skipped，full live 484/484。
 - 限制：同步分支只有集成测试证据；延迟后端 200/450/550 ms 仍未让异步迟到，而再延迟会使 800 ms 同步预算超时；mock LLM 与固定工具命令，不是 Task Success。
+
+### 2.54 理想冻结事实 vs 真实 KSC v2 后端（2026-12-01）
+
+- 100 个 v2 任务（41 正 / 59 负），真实只读 OpenViking Topic 语料 + 隔离 KSC v2 Fact API（generation gen-d71ec77d894471682c7e4dbe，11,432 assertions，corpus partial，read_only）。
+- 理想冻结事实：41/41 注入且命中期望事实。KSC 精确解析：37/41 可解析，35/37 注入命中，4 个 404（后端语料/Generation 不完整），2 个 `non_assertion_fact`（KSC 把决策事实分类为 hypothesis）。
+- KSC 真实检索 top64：41 个正例中仅 1 个期望事实进入候选，1 个正确注入；40 个是后端检索漏召回，Reflex 选择漏召回 0。59 个负例 0 误注入，但 52 个弃权发生在候选为空时，不能计为 Reflex 正确弃权。
+- 37 条精确断言全是 unknown/conditional（unknown 36、current 1；conditional 36、eligible 1；conditions_unknown 25、registry_incomplete 11、resolved 1）；35 条在非当前问句下按条件化参考注入，未升为 current 确定值。
+- 目的化资格矩阵 32/32；修复 `core/ksc/contract.mjs` 未投影局部 fact `eligibilityStatus` 的缺陷（ineligible 曾被当 valid）。
+- 证据 `eval/results/ksc-attribution-20261201.json`（336,154 B，SHA256 db71f73e…675f5）、`eval/results/purpose-eligibility-20261201.json`（11,132 B，4b4da7dc…a526）；报告 `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md`；标准 485 / 467 pass + 18 skipped，full live 485/485。
+- 限制：标签 assistant_curated；KSC 快照 corpus partial；精确解析是 oracle 身份路径；真实检索是词项检索；不是 Task Success，生产 factApi 未切换。

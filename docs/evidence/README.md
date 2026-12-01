@@ -1103,3 +1103,10 @@
 - 修复后 `session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594` 异步在决策前到达，`gap_not_covered` 弃权；未真机触发同步分支。
 - 证据：`docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 0550f5759ea8ab68bd35885b26562bc2f72dd95241e9a4b6b544c9182be1d09a）；D-142；标准 484 / 466 pass + 18 skipped（`tests-full-20261201bv.txt`，36,242 B，SHA256 b1b41665c4810df546d6ab581eb7647a11271fbecb1ff7128d74c7b448f0936b）；full live 484/484（`tests-full-20261201bw.txt`，36,185 B，SHA256 60d69545a9b180a215bcaf05005eacfe776a0346e66d792cd2c8b447d8ebba5a）。
 - 限制：同步分支只有集成测试；延迟后端诊断没有产生真机同步样本；mock LLM。
+
+### 105. 理想冻结事实 vs 真实 KSC v2 后端（2026-12-01）
+
+- 100 个 v2 任务：理想冻结事实 41/41；KSC 精确解析 37/41 可解析、35/37 注入命中、4 个 404、2 个 hypothesis grounding 拒绝；KSC 真实检索 top64 仅 1/41 期望事实进入候选、1 个正确注入、40 个后端漏召回、Reflex 选择漏召回 0；负例 0 误注入，但 52/59 弃权发生在后端空候选。
+- 37 条精确断言全为 unknown/conditional，35 条按条件化参考注入；目的化矩阵 32/32；修复 `kscFromFact` 未投影局部 `eligibilityStatus` 的缺陷（ineligible 曾被当 valid）。
+- 证据：`eval/results/ksc-attribution-20261201.json`（336,154 B，SHA256 db71f73e69671aa10648009b0bb6b14b79a1628c7972565050dd609003c675f5）、`eval/results/purpose-eligibility-20261201.json`（11,132 B，SHA256 4b4da7dc6b0cb652b6006434fa8ea662b7a0ca4ab7e90d6154a4baa146d3a526）；报告 `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md`；标准 485 / 467 pass + 18 skipped（`tests-full-20261201bx.txt`，36,352 B，SHA256 53d778386452bbb7d7f2d8fe2cb047441235e060f2120f00c6bfb8598199aa13），full live 485/485（`tests-full-20261201by.txt`，36,266 B，SHA256 1ae5728bc4810fe5492fc2396d9d0c4b6cc768c9309c97805c19c1019939c08f）。
+- 限制：assistant_curated 标签；KSC corpus partial；精确解析为 oracle 身份路径；词项检索；不是 Task Success，生产 factApi 未切换。

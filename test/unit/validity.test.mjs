@@ -315,3 +315,18 @@ test("a missing backend counter degrades revision-bearing facts to conditional",
   });
   assert.notEqual(historical.reason, "relation_revision_unverified");
 });
+
+
+test("a local fact with eligibilityStatus ineligible is rejected without a ksc object", () => {
+  const config = makeConfig();
+  const need = makeNeed({ question: "当前 max_concurrent 是多少？" });
+  const fact = {
+    id: "F-ineligible", statement: "max_concurrent 为 2。",
+    sourceUri: "viking://user/admin/memories/topics/openviking/local.md",
+    scopeUri: "viking://user/admin/memories/topics/openviking/",
+    lifecycleStatus: "current", eligibilityStatus: "ineligible", evidenceLevel: "verified"
+  };
+  const result = assessKnowledgeValidity({ fact, need, config });
+  assert.equal(result.status, "invalid");
+  assert.equal(result.reason, "ineligible");
+});

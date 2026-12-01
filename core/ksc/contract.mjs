@@ -171,6 +171,7 @@ export function kscFromFact(fact) {
     },
     resolutionStatus: fact.resolutionStatus ?? "unknown",
     eligibility: fact.eligibility ?? null,
+    eligibilityStatus: fact.eligibilityStatus ?? null,
     riskOverlay: fact.riskOverlay ?? null,
     supersession: { supersededBy: fact.supersededBy ?? [], supersedes: fact.supersedes ?? [] },
     registryGeneration: fact.registryGeneration ?? fact.apiGeneration ?? null,

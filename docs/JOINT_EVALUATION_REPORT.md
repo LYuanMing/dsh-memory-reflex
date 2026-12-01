@@ -279,3 +279,11 @@
 - 修复后 `session-0c11b2cf-7bd1-4d67-8d3d-825a3d34c594` 的异步结果在决策前到达（181 facts、64 候选），`gap_not_covered` 弃权；同步分支未在真机触发。
 - 证据 `docs/evidence/TOOL-SYNC-FALLBACK-20261201.json`（3,217 B，SHA256 0550f575…d09a）；D-142；标准 484 / 466 pass + 18 skipped，full live 484/484。
 - 限制：同步分支只有集成测试；延迟后端 200/450/550 ms 仍为异步先到；mock LLM、固定工具命令。
+
+### 7.19 理想冻结事实 vs 真实 KSC v2 后端（2026-12-01）
+
+- 理想冻结事实 41/41；KSC 精确解析 37/41 可解析、35/37 注入命中；4 个 404（后端语料/Generation 不完整），2 个 `non_assertion_fact`（KSC 把决策事实分类为 hypothesis）。
+- KSC 真实检索 top64：仅 1/41 正例期望事实进入候选，1 个正确注入，40 个后端检索漏召回，Reflex 选择漏召回 0；负例 0 误注入，但 52/59 弃权发生在后端空候选，不能算 Reflex 正确。
+- 37 条精确断言全为 unknown/conditional，35 条按条件化参考注入；目的化资格矩阵 32/32；修复局部 fact `eligibilityStatus` 未投影（ineligible 曾被当 valid）。
+- 证据 `eval/results/ksc-attribution-20261201.json`、`eval/results/purpose-eligibility-20261201.json`；报告 `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md`；标准 485 / 467 pass + 18 skipped，full live 485/485。
+- 限制：assistant_curated；KSC corpus partial；oracle 精确解析；词项检索；不是 Task Success，生产 factApi 未切换。

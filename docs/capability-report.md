@@ -211,3 +211,15 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 阻塞工具需求不被其他需求候选抑制 | Implemented / Tested | `core/runtime/app.mjs` 删除全局 `anyCandidates` 门；app 集成 48/48；真实首跑暴露缺陷，修复后 `session-0c11b2cf` 异步先到 |
 
 边界：同步分支尚无真机慢后端样本；真机复跑因异步先到未触发同步路径；不构成 Task Success 证据。
+
+
+## 理想事实 vs 真实 KSC v2 后端（2026-12-01）
+
+| 能力 | 状态 | 证据 |
+|---|---|---|
+| 理想冻结事实上的 Reflex 选择 | Tested / Isolated | 41/41 注入且命中；既有 E1–E7 报告 |
+| KSC 精确解析上的资格与选择 | Tested / Isolated | 37/41 可解析、35/37 命中；4 个 404、2 个 hypothesis 拒绝 |
+| KSC 真实检索 | Tested / Isolated（negative） | top64 1/41 命中；40 个后端漏召回、0 个 Reflex 选择漏召回 |
+| 目的化知识资格 | Tested | 32/32 矩阵；修复局部 `eligibilityStatus` 投影缺陷 |
+
+边界：真实 KSC 检索仍是词项检索、corpus partial；精确解析是 oracle 身份路径；标签 assistant_curated，不是人审或 Task Success；生产 factApi 未切换。

@@ -141,3 +141,14 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 | 真机观测 | `_work/reflex-tool-real` | 首跑 recovery need 0 候选、`no_candidates`；修复后 `session-0c11b2cf` 异步先到、`gap_not_covered` 弃权 |
 
 边界：同步分支目前只有集成测试证据；延迟后端 200/450/550 ms 仍未让异步迟到；mock LLM 与固定工具命令，不证明任务收益。
+
+## 理想 vs 真实 KSC 后端归因（2026-12-01）
+
+| 模块 | 文件 | 状态 |
+|---|---|---|
+| KSC 精确/检索/理想三路径归因 | `eval/run-ksc-attribution.mjs` | 100 任务：理想 41/41；精确 37/41 可解析、35/37 命中；真实检索 1/41 命中、40 后端漏召回 |
+| 用途化资格矩阵 | `eval/run-purpose-eligibility.mjs` | 8 状态 × 4 用途 = 32/32 |
+| 局部 fact 资格投影 | `core/ksc/contract.mjs` | 修复 `kscFromFact` 未传 `eligibilityStatus`，ineligible 曾被当 valid；validity 单测 22/22 |
+| 报告 | `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md` | 理想/精确/检索分开报告；52/59 负例空候选弃权不计为 Reflex 正确率 |
+
+边界：assistant_curated 标签；KSC corpus partial；精确解析为 oracle 身份路径；词项检索；不是 Task Success。

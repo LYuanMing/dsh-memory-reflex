@@ -29,3 +29,16 @@ The dominant limitation is backend retrieval quality: the v2 assertion index doe
 Production `factApi` remains disabled; no 1941 switch, no Active, no Tier2.
 
 - relation_revision 固定但语义变化（D-139）：同一 Topic 内容的 ksc3/ksc2 都 relation_revision=1；ksc3 旧 900 有 superseded_by=[300]，ksc2 为空；risk_revision 0→1、generation 不同。Reflex 以 generation 为边界（D-138），不能只信 relation_revision。证据 `docs/evidence/BACKEND-VERSION-GUARANTEE-20261201.json`。
+
+
+## 2026-12-01 理想 vs 真实后端归因运行
+
+| 观察 | 后端 | 客户端/Reflex | 归因 | 证据 |
+|---|---|---|---|---|
+| 真实 `/v2/assertions` top64 仅 1/41 正例带回期望事实 | 词项索引不覆盖原 Topic 正文 | 请求合法；1 条候选被正确注入 | backend（primary） | `eval/results/ksc-attribution-20261201.json` |
+| 4/41 正例按 `sourceUri+nativeId` 解析 404 | KSC 快照缺 `legacy-events-20261127.md`/`context-notes.md` 的 local fact，corpus_completeness=partial | 无客户端异常 | backend（data） | 同上 |
+| 2/41 精确断言 `assertion_type=hypothesis` 被 grounding 拒绝 | KSC 把决策事实分类为 hypothesis | `non_assertion_fact` 是保守门禁，不是选择错误 | backend（semantic projection） | V2-P056/P060 |
+| 37 条精确断言全是 unknown/conditional，35 条在非当前问句下可注入 | KSC 生命周期/资格未完成 | 未把 unknown 当 current；无 invalid | both（expected） | `purpose-eligibility-20261201.json` |
+| 59 个负例 52 个因后端空结果弃权 | 检索为空 | 弃权不能算 Reflex 正确率 | backend（primary） | 同上 |
+
+结论：真实 KSC 路径的检索损失远大于 Reflex 选择损失；Reflex 的独立缺陷是局部 fact 的 `eligibilityStatus` 未投影，已修复。生产 `factApi` 仍未切换。
