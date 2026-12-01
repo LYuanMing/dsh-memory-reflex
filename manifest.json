@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "06e434120948c546c5c6a2adbab306581ff7ff674cf7bc3fe73de3ae82a96a52",
-      "bytes": 249025
+      "sha256": "166dffc0348d5fe619e52f6e11adc4687415329b97e4ee3fa3c7858260f06246",
+      "bytes": 249727
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "c962789ea45da39d6ff2b5361443af9a036eda8244d1220e3ecda4f5046cf528",
-      "bytes": 135554
+      "sha256": "8b2b83cc41b250422814b9d30e0e57458b05b14caf8c8bd1bd0c44fbe8b68c4d",
+      "bytes": 136217
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "474f39b9ca7114605396b2b53c3fe851216ad858ac1c34ffe92046d50438580c",
-      "bytes": 152095
+      "sha256": "945abc3adfc89cf19d4e8ea2690882ad3ab580acddb8a49d31e5d2148a79fa68",
+      "bytes": 152663
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -349,8 +349,8 @@
     },
     "preStepRevalidation": {
       "path": "docs/PRE_STEP_REVALIDATION_REPORT.md",
-      "sha256": "bcb4b17ed16ba82710525e0faf668f43cb51353e419b57ec442a928fb19c314e",
-      "bytes": 9260
+      "sha256": "0e4e67c9e5524f4694363c4e9a50f63e2f0034112224b3b208fa2076a91796c0",
+      "bytes": 10691
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
@@ -631,6 +631,16 @@
       "path": "probe/reflex-source-current.patch.yml",
       "sha256": "81a7e9b201f2a8a82a3ee022174ad2d3c0355ba2360c566de04b89862bee3d90",
       "bytes": 1824
+    },
+    "generationSwitchProbe": {
+      "path": "probe/reflex-generation-switch.patch.yml",
+      "sha256": "80cb887bf56b01463e17a32003932ad63614cf59bfc759567be56ac7bb1e2f45",
+      "bytes": 1514
+    },
+    "preStepGenerationSwitch": {
+      "path": "docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json",
+      "sha256": "63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214",
+      "bytes": 3348
     }
   },
   "acceptance": {
@@ -4976,6 +4986,19 @@
               "bytes": 35751
             }
           }
+        },
+        "liveGenerationSwitch": {
+          "session": "session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4",
+          "generationA": "gen-0273581a2da4ac940277ab03",
+          "generationB": "gen-a310a5a4ec66917ef096dbcc",
+          "generationChanged": true,
+          "removedFacts": 1,
+          "candidatesCleared": true,
+          "decision": "abstain/no_candidates",
+          "checks": "8/8",
+          "evidence": "docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json",
+          "probe": "probe/reflex-generation-switch.patch.yml",
+          "limits": "mock LLM; external job swap; not Task Success; no linearizable guarantee"
         }
       },
       "sourceBackedCurrent": {
@@ -5147,6 +5170,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T05:33:43.369Z",
+  "updatedAt": "2026-12-01T05:45:04.360Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -1082,3 +1082,5 @@
 - `refreshBackendRevisions` 在强制 health 后比较 `generation`；切换时删除旧 `fact-api` facts/候选/图节点，写 `fact_api_generation_changed`，避免把两个注册表混在一次选择里。
 - 测试：app 集成 46/46（新增 generation 切换用例）；标准 479 / 461 pass + 18 skipped（`docs/evidence/tests-full-20261201bp.txt`，35,817 B，SHA256 2175195fcebff3dad30e383943a811538191f0dc85e4576d645e7c8e5e09bf49）；full live 479/479（`docs/evidence/tests-full-20261201bq.txt`，35,751 B，SHA256 193903ab9dcf8f233705898ff409d38defc0e4db450278a105b0dfe8e5a73454）。
 - 限制：不是读取后到落盘之间的并发证明，也不是线性一致；尚无真实 DSH 竞态样本。D-138。
+
+- 真实 DSH 观测：session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4，step1 gen-027…（2 候选）→ 外部 job 在工具 sleep 中换到 ksc2 → step2 generationChanged:true、removedFacts:1、候选清空、abstain/no_candidates、无注入；8/8 检查。证据 `docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`（3,348 B，SHA256 63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214）；探针 `probe/reflex-generation-switch.patch.yml`。限制：mock LLM、外部 job 交换、单会话、非 Task Success、非线性一致证明。

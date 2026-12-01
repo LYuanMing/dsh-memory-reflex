@@ -2120,3 +2120,5 @@
 **测试**：新增 `test/integration/app.test.mjs` 用例“pre-step revalidation drops old fact-api candidates when the registry generation changes”（46/46）；全量标准 479 tests / 461 pass / 18 skipped，full live 479/479。
 
 **限制**：这是 pre-step 的读取时切换处理，仍不提供线性一致性；读取后到注入落盘前的窗口不能保证；没有在真实 DSH 会话中诱发 generation 切换，当前证据是单元/集成级。真实异步候选跨 generation 已有 `fact_api_stale_candidates_dropped` 路径，但同样不是竞态证明。
+
+**真实 DSH 观测（补充）**：`session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4`，step1 generation gen-027…（2 候选）；模型工具 `pwsh Start-Sleep -Seconds 25` 期间外部 PowerShell job 把 1949 从 ksc3 换到 ksc2；step2 记录 `fact_api_generation_changed {removedFacts:1}`、`generationChanged:true`，候选清空，abstain/no_candidates，无注入。8/8 检查通过；证据 `docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`（3,348 B，SHA256 63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214）；探针 `probe/reflex-generation-switch.patch.yml`。仍是单会话、mock LLM、外部 job 交换，不是 Task Success，也不证明线性一致。

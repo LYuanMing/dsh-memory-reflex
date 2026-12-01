@@ -1,0 +1,53 @@
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- insert:
+    - id: llm-pi-ai
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          mock:
+            api: openai-completions
+            baseURL: http://127.0.0.1:18100/v1
+            apiKeyEnv: MOCK_API_KEY
+            models:
+              - id: mock-agent
+                name: Mock Agent
+                contextWindow: 131072
+                maxTokens: 8192
+                reasoningEfforts: false
+- id: agent-default-model
+  config:
+    provider: mock
+    model: mock-agent
+- insert:
+    - id: dsh-memory-reflex
+      name: 'D:/OpenVikingData/dsh-memory-reflex/index.mjs'
+      config:
+        mode: active
+        scope:
+          space: topic-verify
+          project: ovtest
+          scopeUri: 'viking://user/topic-verify/memories/topics/ovtest/'
+        retrieval:
+          route: find
+          maxTopics: 5
+          factApi:
+            enabled: true
+            apiVersion: v2
+            baseUrl: http://127.0.0.1:1949
+            apiKey: p036btoken1234567890
+            timeoutMs: 3000
+            maxFacts: 40
+            requireValidated: true
+            requireReadOnly: true
+            requireCurrentSnapshot: true
+            resolveTopicSuccessors: true
+            healthTtlMs: 60000
+        openviking:
+          baseUrl: http://127.0.0.1:18101
+          apiKey: stub
+          timeoutMs: 4000
+        audit:
+          dir: 'D:/OpenVikingData/_work/reflex-generation-switch'

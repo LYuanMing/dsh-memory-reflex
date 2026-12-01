@@ -1086,3 +1086,9 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 测试：app 集成 46/46（新增 generation 切换用例：旧候选与 facts 被移除、state 更新到 gen-2）；标准 479 / 461 pass + 18 skipped；full live 479/479。
 - 证据：`docs/evidence/tests-full-20261201bp.txt`、`tests-full-20261201bq.txt`；D-138。
 - 限制：只覆盖 pre-step 读取时切换；读取后到注入落盘前仍有窗口；没有真实 DSH 竞态样本，不宣称线性一致。
+
+
+### 2.51.1 真实 DSH generation 切换观测
+- 会话 `session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4`：step1 generation gen-027…（ksc3，2 候选）→ 工具 sleep 期间外部 job 把 1949 切到 ksc2（gen-a310…）→ step2 `fact_api_generation_changed removedFacts:1`、`generationChanged:true`、候选清空、abstain/no_candidates、无注入。
+- 证据 `docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`（3,348 B，SHA256 63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214）；8/8 检查。
+- 限制：mock LLM、外部 job 交换、单会话；fail-closed 观测，不是 Task Success，也不是线性一致证明。

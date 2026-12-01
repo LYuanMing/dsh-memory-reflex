@@ -1,0 +1,127 @@
+{
+  "schema": "pre-step-generation-switch-v1",
+  "generatedAt": "2026-12-01T05:44:03.095Z",
+  "sessionId": "session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4",
+  "auditDir": "D:/OpenVikingData/_work/reflex-gen-switch2",
+  "fixture": "D:/OpenVikingData/dsh-memory-reflex/_work/p036b-successor",
+  "generationA": "gen-0273581a2da4ac940277ab03",
+  "generationB": "gen-a310a5a4ec66917ef096dbcc",
+  "factApiA": {
+    "registry": "ksc3",
+    "relation_revision": 1,
+    "risk_revision": 0,
+    "note": "committed explicit evolution marker"
+  },
+  "factApiB": {
+    "registry": "ksc2",
+    "relation_revision": 1,
+    "risk_revision": 1,
+    "note": "derived snapshot, different generation"
+  },
+  "tool": {
+    "name": "pwsh",
+    "command": "Start-Sleep -Seconds 25",
+    "result": "(no output)"
+  },
+  "refresh": [
+    {
+      "step": 1,
+      "generation": "gen-0273581a2da4ac940277ab03",
+      "generationChanged": false,
+      "relationRevision": 1,
+      "riskRevision": 0
+    },
+    {
+      "step": 2,
+      "generation": "gen-a310a5a4ec66917ef096dbcc",
+      "generationChanged": true,
+      "relationRevision": 1,
+      "riskRevision": 1
+    }
+  ],
+  "generationChanged": [
+    {
+      "previous": "gen-0273581a2da4ac940277ab03",
+      "generation": "gen-a310a5a4ec66917ef096dbcc",
+      "removedFacts": 1
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "decision": "abstain",
+      "candidates": [
+        {
+          "need": "need-3d3ce5b5-1a60-423d-9373-6b1a3c0ecf79",
+          "candidateIds": [
+            "asrt-ae7693939f9fa04dead1"
+          ]
+        },
+        {
+          "need": "need-d3587ab7-97c1-4c7c-908c-6d70a2f18db7",
+          "candidateIds": [
+            "F515251cd5c",
+            "asrt-ae7693939f9fa04dead1"
+          ]
+        }
+      ],
+      "abstained": [
+        {
+          "need": "need-3d3ce5b5-1a60-423d-9373-6b1a3c0ecf79",
+          "reason": "gap_not_covered"
+        },
+        {
+          "need": "need-d3587ab7-97c1-4c7c-908c-6d70a2f18db7",
+          "reason": "gap_not_covered"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "decision": "abstain",
+      "candidates": [
+        {
+          "need": "need-3d3ce5b5-1a60-423d-9373-6b1a3c0ecf79",
+          "candidateIds": []
+        },
+        {
+          "need": "need-d3587ab7-97c1-4c7c-908c-6d70a2f18db7",
+          "candidateIds": []
+        }
+      ],
+      "abstained": [
+        {
+          "need": "need-3d3ce5b5-1a60-423d-9373-6b1a3c0ecf79",
+          "reason": "no_candidates"
+        },
+        {
+          "need": "need-d3587ab7-97c1-4c7c-908c-6d70a2f18db7",
+          "reason": "no_candidates"
+        }
+      ]
+    }
+  ],
+  "toolObserved": [
+    {
+      "step": 1,
+      "isError": false,
+      "head": "(no output)"
+    }
+  ],
+  "checks": {
+    "step1_observed_generation_A": true,
+    "step2_observed_generation_B": true,
+    "generation_change_logged": true,
+    "old_candidate_removed": true,
+    "step1_had_candidates": true,
+    "step2_candidates_cleared": true,
+    "step2_abstained_no_candidates": true,
+    "no_injection": true
+  },
+  "limitations": [
+    "single mock-LLM session",
+    "tool command only sleeps; backends swapped by an external PowerShell job",
+    "question is a why-question; this is a fail-closed observation, not Task Success",
+    "does not prove linearizability; only pre-step generation comparison"
+  ]
+}

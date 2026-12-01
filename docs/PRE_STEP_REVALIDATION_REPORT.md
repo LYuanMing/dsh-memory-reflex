@@ -62,3 +62,12 @@ The live Topic and the Fact API registry can hold different revisions for the sa
 - 测试：`test/integration/app.test.mjs` 新增 generation 切换用例（旧候选与 facts 被清除，46/46）。
 - 证据：标准 479 tests / 461 pass + 18 skipped（`docs/evidence/tests-full-20261201bp.txt`，SHA256 2175195f…bf49）；full live 479/479（`docs/evidence/tests-full-20261201bq.txt`，SHA256 193903ab…3454）。
 - 限制：只处理 pre-step 读取时切换；读取后到落盘之间的并发窗口仍存在，不宣称线性一致；没有真实 DSH 竞态样本。
+
+
+### 6.1 真实 DSH generation 切换（session-7ec84ef2）
+
+2026-12-01 用隔离 P036 fixture 做真实 headless DSH active 会话 `session-7ec84ef2-e348-4ad5-b8f5-026e183ab9f4`：Fact API A 先服务 `ksc3`（generation gen-027…），step1 pre-step 记录 generation A、2 个候选；模型调用一次 `pwsh` 工具（`Start-Sleep -Seconds 25`），外部 PowerShell job 在工具执行期间核验命令行后停止 A 并用同一 1949 端口启动 `ksc2`（generation gen-a310…）。step2 pre-step 的强制 health 看到 generation 变化，记录 `fact_api_generation_changed {previous: gen-027…, generation: gen-a310…, removedFacts: 1}`，`fact_api_revision_refresh` 的 `generationChanged:true`，两个 need 的候选都清空，decision=abstain/no_candidates，无注入、无 ledger。
+
+- 8/8 机器检查：step1 观察到 A、step2 观察到 B、记录切换、移除旧候选、step1 有候选、step2 候选清空、step2 no_candidates 弃权、无注入。
+- 证据：`docs/evidence/PRE-STEP-GENERATION-SWITCH-REAL-20261201.json`（3,348 B，SHA256 63f739f6a59fd7e0d7057ad61ccbb854f6c88585c5e1efa1c2196cd5cad6d214）；探针 `probe/reflex-generation-switch.patch.yml`。
+- 限制：单会话、mock LLM、工具只是 sleep，后端由外部 job 交换；这是 fail-closed 观测，不是 Task Success；不证明线性一致，只证明 pre-step 读取时能识别 generation 边界并清旧候选。
