@@ -1,0 +1,55 @@
+# Reproduce the source-backed-current validity check (isolated, active).
+# Prerequisites:
+#   1. Fact API v2 on 1950 over an isolated KSC snapshot, FACT_API_KEY exported.
+#   2. Mock LLM on 18089: MOCK_PORT=18089 MOCK_MAX_TOOLS=1
+#      MOCK_TOOL_COMMAND='Write-Output probing; Start-Sleep -Milliseconds 1500'.
+#   3. Prompt: embedding 的 max_concurrent 当前值是多少？只回答数字。
+# expectedGeneration is the isolated snapshot generation; update it for a rebuild.
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- insert:
+    - id: llm-pi-ai
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          mock:
+            api: openai-completions
+            baseURL: http://127.0.0.1:18089/v1
+            apiKeyEnv: MOCK_API_KEY
+            models:
+              - id: mock-agent
+                name: Mock Agent
+                contextWindow: 131072
+                maxTokens: 8192
+                reasoningEfforts: false
+- id: agent-default-model
+  config:
+    provider: mock
+    model: mock-agent
+- insert:
+    - id: dsh-memory-reflex
+      name: 'D:/OpenVikingData/dsh-memory-reflex/index.mjs'
+      config:
+        mode: active
+        scope:
+          space: admin
+          project: openviking
+        retrieval:
+          route: abstain
+          maxTopics: 2
+          factApi:
+            enabled: true
+            baseUrl: http://127.0.0.1:1950
+            apiVersion: v2
+            expectedGeneration: gen-b80ea15824c5a742e64ac8b6
+            apiKeyEnv: FACT_API_KEY
+            timeoutMs: 5000
+            maxFacts: 40
+        openviking:
+          baseUrl: http://127.0.0.1:1934
+          apiKeyEnv: OPENVIKING_API_KEY
+          timeoutMs: 8000
+        audit:
+          dir: 'D:/OpenVikingData/dsh-memory-reflex/_work/reflex-source-current'

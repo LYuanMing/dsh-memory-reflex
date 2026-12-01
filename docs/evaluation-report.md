@@ -1070,3 +1070,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 真实 DSH（04:47Z，`session-3723d72d-5552-412d-9665-034350fda006`）：step 2 `fact_api_revision_refresh {relationRevision:1, riskRevision:0}`；旧 Topic 900 被 `knowledge_validity` 以 `ineligible` 丢弃；只注入 300（161 tokens，条件化 marker），块不含 900。证据 `docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json`（5,096 B，SHA256 32120FDD…486A）。
 - 缺失计数器：事实带 KSC revision 而 health 不返回对应计数器时，降级为 `relation_revision_unverified`/`risk_revision_unverified` 条件化参考（单测 + app 集成覆盖，尚未取得真实 DSH 样本）。
 - 限制：这次真机只证明重查调用、revision 0 记录与旧候选拒绝，没有诱发并发 relation/risk 变化；这是显式重查 + 失败降级，不是线性一致性；刷新后到落盘前仍有窗口。D-136。
+
+## 2.50 Source-backed current 的真实降级（2026-12-01，m31928）
+
+- 目标：验证“当前值”问句不能把 source-backed current 当确定值注入。
+- 结果：active 会话 `session-048fcc4b-79ad-40da-93b9-0d519f14692a` 中，Fact API v2 断言 `asrt-3be237853d0e0d3e1808`（F061，lifecycle=current，basis=derived_supported，evidence=unverified）被标为 `validityConditional reason=source_backed_current_only`；decision=inject，192 tokens，seq=25，ledger `txn-53d2860e-7c29-4eae-8265-fcfdc2519649`。注入块含“当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态”。
+- 边界：mock LLM、单轮、单工具步骤、隔离 Fact API 快照；route=abstain，只验证 Fact API 路径。不是 Task Success，也不证明该配置值正确。
+- 证据：`docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`；探针 `probe/reflex-source-current.patch.yml`。

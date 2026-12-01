@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "c43f2205338c937382edb736f81cadd8ea17f38083b2c3f87cb31bdd81c3ae9a",
-      "bytes": 246396
+      "sha256": "4c4d42ffe60aa7955abf371823a75d699793eafa36107aeb2a8d16dbda5defdc",
+      "bytes": 247522
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "8b83f8276f3e24e63b2f28e60f66af8cf69ad74049118cfca5daac4ee3a8f7e4",
-      "bytes": 133684
+      "sha256": "19bfbcdb89e2842a925b1af8c8a6826637a7c47dbb3e6ebe57dd720718f8a3f0",
+      "bytes": 134643
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "e7b5ec2821d124c70200e2627d52e918f428ffed8b16dda5e4a2ae47a18634af",
-      "bytes": 150344
+      "sha256": "cc487c12579eca7ca71fec1cb90f3e6caa941395a5c03cd7b0badd4ac349f798",
+      "bytes": 151309
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -239,8 +239,8 @@
     },
     "knowledgeValidityGate": {
       "path": "docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md",
-      "sha256": "9e7cebf9ce7ed2e028233c7f93936142b00369233a8241a1161f05699e4b8110",
-      "bytes": 15397
+      "sha256": "bba896eedd6d47714207dc2a452677cc6d299a218d00d951426de73e582e13a4",
+      "bytes": 17459
     },
     "memoryOpsDependencies": {
       "path": "docs/MEMORY_OPS_DEPENDENCIES.md",
@@ -621,6 +621,16 @@
       "path": "docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json",
       "sha256": "32120fddd41b3aa018c1d9b1aa2573cd8f1acac57120a165541b8299d348486a",
       "bytes": 5096
+    },
+    "sourceBackedCurrentEvidence": {
+      "path": "docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json",
+      "sha256": "f9d4e3cbfdc1afda15d11c2172409a63d40c521b80670735f1065835a289b661",
+      "bytes": 3833
+    },
+    "sourceBackedCurrentProbe": {
+      "path": "probe/reflex-source-current.patch.yml",
+      "sha256": "81a7e9b201f2a8a82a3ee022174ad2d3c0355ba2360c566de04b89862bee3d90",
+      "bytes": 1824
     }
   },
   "acceptance": {
@@ -4950,6 +4960,32 @@
           "evidence": "unit validity 21/21 + app integration 45/45",
           "live": "none yet"
         }
+      },
+      "sourceBackedCurrent": {
+        "status": "live-isolated",
+        "checks": "8/8",
+        "session": "session-048fcc4b-79ad-40da-93b9-0d519f14692a",
+        "fact": "asrt-3be237853d0e0d3e1808",
+        "reason": "source_backed_current_only",
+        "seq": 25,
+        "tokens": 192,
+        "ledger": "txn-53d2860e-7c29-4eae-8265-fcfdc2519649",
+        "generation": "gen-b80ea15824c5a742e64ac8b6",
+        "evidence": {
+          "path": "docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json",
+          "sha256": "f9d4e3cbfdc1afda15d11c2172409a63d40c521b80670735f1065835a289b661",
+          "bytes": 3833
+        },
+        "probe": {
+          "path": "probe/reflex-source-current.patch.yml",
+          "sha256": "81a7e9b201f2a8a82a3ee022174ad2d3c0355ba2360c566de04b89862bee3d90",
+          "bytes": 1824
+        },
+        "limitations": [
+          "mock LLM, one turn, one tool step",
+          "isolated Fact API snapshot",
+          "not Task Success"
+        ]
       }
     },
     "capabilities": [
@@ -5094,6 +5130,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-01T05:01:55.416Z",
+  "updatedAt": "2026-12-01T05:24:01.676Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

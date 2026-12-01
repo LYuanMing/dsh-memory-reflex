@@ -1068,3 +1068,10 @@
 - 真实 DSH（2026-12-01 04:47Z）`session-3723d72d-5552-412d-9665-034350fda006`：step 2 `fact_api_revision_refresh {relationRevision:1, riskRevision:0, generation:"gen-0273581a2da4ac940277ab03"}`；旧 Topic 900 被 `knowledge_validity` 以 `ineligible` 丢弃；ledger 只注入 `asrt-ae7693939f9fa04dead1`（300 秒，161 tokens）；surface 块含条件化 marker、不含 900。证据 `docs/evidence/PRE-STEP-REVISION-REFRESH-REAL-20261201.json`（5,096 B，SHA256 32120FDD…486A）。
 - 缺失计数器：如果事实带 KSC revision 但 health 不返回对应计数器，validity 降级为 `relation_revision_unverified` / `risk_revision_unverified` 条件化参考，已由单测与集成测试覆盖（app 集成断言 null 计数器置 flag）；尚无该路径的真实 DSH 证据。
 - 限制：没有真实并发变化（本次只证明重查发生、revision 0 被记录、fail-closed 接线）；读取后到落盘前的窗口仍存在。D-136；`docs/PRE_STEP_REVALIDATION_REPORT.md` §3–§5。
+
+### 101. Source-backed current 的真实降级（2026-12-01）
+
+- 会话 `session-048fcc4b-79ad-40da-93b9-0d519f14692a`：隔离 Fact API v2 1950（generation `gen-b80ea15824c5a742e64ac8b6`，relation_revision 1，risk_revision 0）；断言 `asrt-3be237853d0e0d3e1808`（F061，current/derived_supported/unverified）在“embedding 的 max_concurrent 当前值是多少？”下被降级为 `conditional/source_backed_current_only`，decision=inject，seq=25，192 tokens，ledger `txn-53d2860e-7c29-4eae-8265-fcfdc2519649`。
+- 注入块含“当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态”。8/8 检查通过。
+- 证据：`docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`（3,833 B，SHA256 f9d4e3cbfdc1afda15d11c2172409a63d40c521b80670735f1065835a289b661）；探针 `probe/reflex-source-current.patch.yml`。
+- 限制：mock LLM、单轮、隔离快照；不是 Task Success。

@@ -1,0 +1,92 @@
+{
+  "kind": "source-backed-current-live",
+  "date": "2026-12-01",
+  "buildCommit": "d7a1eca",
+  "sessionId": "session-048fcc4b-79ad-40da-93b9-0d519f14692a",
+  "prompt": "embedding 的 max_concurrent 当前值是多少？只回答数字。",
+  "mode": "active",
+  "model": "mock-agent (mock LLM 18089)",
+  "backend": {
+    "factApi": "http://127.0.0.1:1950",
+    "apiVersion": "fact-api-v2",
+    "generation": "gen-b80ea15824c5a742e64ac8b6",
+    "relationRevision": 1,
+    "riskRevision": 0,
+    "snapshotStatus": "current",
+    "corpusCompleteness": "partial",
+    "registry": "D:/OpenVikingData/_work/joint-registry-2",
+    "ksc": "D:/OpenVikingData/_work/ksc-impl/snapshot-20261130T1725Z"
+  },
+  "need": {
+    "id": "need-c6a4032b-ef29-4073-a5b3-a21449f2ffdf",
+    "kind": "knowledge",
+    "gap": "parameter",
+    "question": "embedding 的 max_concurrent 当前值是多少？",
+    "blocking": false,
+    "decisionId": "df-d50522308bb3",
+    "focus": "max_concurrent",
+    "requiredAttribute": "max_concurrent"
+  },
+  "factApiQuery": {
+    "ts": "2026-12-01T05:19:36.278Z",
+    "kind": "fact_api_query",
+    "sessionId": "session-048fcc4b-79ad-40da-93b9-0d519f14692a",
+    "need": "need-c6a4032b-ef29-4073-a5b3-a21449f2ffdf",
+    "scopeUri": "viking://user/admin/memories/topics/openviking/",
+    "returned": 3,
+    "refused": [],
+    "total": 3,
+    "truncated": true,
+    "apiVersion": "fact-api-v2",
+    "relationRevision": 1,
+    "corpusCompleteness": "partial",
+    "generation": "gen-b80ea15824c5a742e64ac8b6"
+  },
+  "selectedFact": {
+    "id": "asrt-3be237853d0e0d3e1808",
+    "nativeId": "F061",
+    "lifecycleStatus": "current",
+    "lifecycleBasis": "derived_supported",
+    "evidenceStatus": "unverified",
+    "eligibility": "eligible",
+    "resolutionStatus": "resolved",
+    "statement": "embedding 仍为本地 bge-m3-8k，max_concurrent=2 不变。"
+  },
+  "validityConditional": [
+    {
+      "id": "asrt-3be237853d0e0d3e1808",
+      "reason": "source_backed_current_only"
+    }
+  ],
+  "decision": "inject",
+  "ledger": {
+    "txnId": "txn-53d2860e-7c29-4eae-8265-fcfdc2519649",
+    "seq": 25,
+    "tokens": 192,
+    "messageId": "reflex-0c57fe2c-b424-4903-b618-8a463c5e1d72"
+  },
+  "injectionBlock": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-c6a4032b-ef29-4073-a5b3-a21449f2ffdf\" kind=\"knowledge\" gap=\"parameter\">\n- [F061｜未验证] embedding 仍为本地 `bge-m3-8k`，`max_concurrent=2` 不变。\n  知识有效性：当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态\n  来源：viking://user/admin/memories/topics/openviking/context-notes.md\n</need>\n</memory-reflex>",
+  "checks": {
+    "active_session_ran": true,
+    "fact_api_v2_ready": true,
+    "candidate_is_current_source_backed": true,
+    "decision_is_inject": true,
+    "injection_marker_present": true,
+    "injection_committed": true,
+    "statement_present": true,
+    "no_definite_claim": true
+  },
+  "checksPassed": 8,
+  "checksTotal": 8,
+  "hashes": {
+    "decisionsJsonlSha256": "b9429c7ee6529c8c7f8fc9da93a652afedd0be23e314d7b9b3007f8a4cf35512",
+    "ledgerJsonlSha256": "5c8d86019848551a5611fa1f8a7063db63a25b2c935ea1fd80d13e73910628df",
+    "injectionBlockSha256": "bfbda0fa39de9e11eb4e65d8cd3aca0ec09cf7f591bebe77340b0a983f25549d"
+  },
+  "limitations": [
+    "mock LLM, single turn and one tool step",
+    "isolated Fact API reads a snapshot; live Topic corpus is newer, so source_status can be stale",
+    "the selected row is an embedding configuration value with weak evidence; this proves the gate, not factual correctness of the value",
+    "production Active/Tier2 remain closed"
+  ]
+}

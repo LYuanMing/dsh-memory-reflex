@@ -2099,3 +2099,13 @@
 **限制**：没有在真实 DSH 步骤中诱发 relation/risk 并发变化；刷新只覆盖“读取时”的版本，读取后到落盘前的窗口仍可能变化；v2 服务不暴露计数器时降级为条件化参考，而不是“无风险”，且该路径只有单测/集成证据。
 
 **证据**：`docs/evidence/tests-full-20261201bl.txt`、`tests-full-20261201bm.txt`；`docs/PRE_STEP_REVALIDATION_REPORT.md` §3/§4/§5。
+
+## D-137 Source-backed current 降级（2026-12-01，m31928）
+
+**背景**：m31928 要求“当前状态”任务不能仅凭 source-backed current 通过确定值注入。Memory Ops policy 已撤销 source-backed active default，但真实 KSC 快照仍有 `current + derived_supported + unverified` 行。
+
+**实现**：`core/select/validity.mjs` 的 `CURRENT_LIFECYCLES` 分支先判断 `isCurrentStateQuery`；当 `isSourceBackedCurrent(ksc)` 为真（basis 不是 `explicit_authoritative`，且 evidenceLevel 不在 `verified/static/decision`）时返回 `conditional/source_backed_current_only` 并加“当前值仅有来源支持”marker；`allowConditional=false` 时 invalid；历史问句不降级。
+
+**真机证据**：隔离 Fact API v2 1950 上 `asrt-3be237853d0e0d3e1808`（current/derived_supported/unverified）在“embedding 的 max_concurrent 当前值是多少？”下被降级，注入块带条件化 marker，ledger seq=25；8/8 检查通过。证据 `docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`。
+
+**限制**：mock LLM、单轮、隔离快照；不是生产 KSC 或 Task Success。

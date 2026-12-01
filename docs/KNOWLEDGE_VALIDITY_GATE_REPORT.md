@@ -199,3 +199,14 @@ pre-step
 - 对照组：official plugin 先把 300 放入可见上下文，Reflex 将 successor 判为 `fully_known`，abstain `fully_known_context`，无注入、无 ledger（`session-ccfc8841-5e81-4b12-9127-e704aae46e8e`）。
 - 证据：`docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json`；回归测试 `test/integration/app.test.mjs` 的 “a stale Topic candidate gets KSC lifecycle before the validity gate”。
 - 限制：2-fact 隔离 fixture、local Topic stub、mock LLM；`isolated_eval` 不是生产权威；300 仍是条件化参考，不是确定当前值。
+## 10. Source-backed current 真机样本（2026-12-01）
+
+m31928 要求验证“当前状态”问句不能仅凭 source-backed current 直接以确定值注入。Memory Ops 的 policy 已撤销 source-backed active default（`lifecycle.py` 注释 `SOURCE_BACKED_ACTIVE_DEFAULT_REVOKED = True`），但真实 KSC 快照中仍有 `lifecycle_status=current`、`lifecycle_basis=derived_supported`、`evidence_status=unverified/user_reported` 的断言。Reflex 的 gate 对这类行在“当前值”问句下降级为 `conditional`。
+
+- 后端：隔离 Fact API v2 `127.0.0.1:1950`，registry `_work/joint-registry-2`，KSC `_work/ksc-impl/snapshot-20261130T1725Z`，generation `gen-b80ea15824c5a742e64ac8b6`，relation_revision 1，risk_revision 0，snapshot current。
+- 会话：active，mock LLM，route=abstain（只测 Fact API 路径），scope `viking://user/admin/memories/topics/openviking/`，prompt“embedding 的 max_concurrent 当前值是多少？只回答数字。”，`session-048fcc4b-79ad-40da-93b9-0d519f14692a`。
+- 候选 `asrt-3be237853d0e0d3e1808`（F061）：lifecycle current、basis derived_supported、evidence unverified、eligibility eligible；`validityConditional=[{reason:"source_backed_current_only"}]`，decision=inject，192 estimated tokens。
+- 注入块（seq 25）含“知识有效性：当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态”，没有把它写成确定当前值；ledger 已提交 `txn-53d2860e-7c29-4eae-8265-fcfdc2519649`。
+- 8/8 检查通过：active session、v2 ready、候选为 current source-backed、decision inject、marker 存在、ledger seq=25、statement 存在、无确定值措辞。
+- 证据：`docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`；可复现探针 `probe/reflex-source-current.patch.yml`。
+- 限制：mock LLM、单轮、单工具步骤、隔离快照；该行本身是 weak evidence 的 embedding 配置值，本样本只证明 gate 行为，不证明该值正确，也不是生产 Task Success。
