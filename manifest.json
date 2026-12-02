@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "cb3fa29409efaf72c45c8780685c6e327f8721eb9c7de24ad6aebac4ebc3f66d",
-      "bytes": 272103
+      "sha256": "4a20fe2810020fa334b741dae4a7176d562511f107b960b1e79f9a2349671e93",
+      "bytes": 273311
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "6e91469b5c8d04dddc50398462686bc49452fb314f1c441af09b77316dbfad32",
-      "bytes": 151264
+      "sha256": "bb850f9cf3d61218e97f43f39ffe4fb8268a54b25456565d641d17a8bb530915",
+      "bytes": 152380
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "eddb82bc97ef3e5c55bef5f9595bd14954cf34a66f966850dbc7b0b94311ee70",
-      "bytes": 48484
+      "sha256": "753df709a6d9c532cd333d22d13f1d1078233af3dc86b0a4badafd2567a2d804",
+      "bytes": 49813
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "979f663b8bcd8a693df754549623b0218f03e8f6475e43e71e89a2f08c334c49",
-      "bytes": 166061
+      "sha256": "dc4598276f916936e9e306d6ebeaf13f82d24c17874cc3bf206029f2816c8df2",
+      "bytes": 167784
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -239,8 +239,8 @@
     },
     "knowledgeValidityGate": {
       "path": "docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md",
-      "sha256": "bba896eedd6d47714207dc2a452677cc6d299a218d00d951426de73e582e13a4",
-      "bytes": 17459
+      "sha256": "0dfbe877e348360dc27af6e005960a5b1094ff14d46883c0076822d5205949dd",
+      "bytes": 20576
     },
     "memoryOpsDependencies": {
       "path": "docs/MEMORY_OPS_DEPENDENCIES.md",
@@ -649,8 +649,8 @@
     },
     "m31928ValidationStatus": {
       "path": "docs/M31928_VALIDATION_STATUS.md",
-      "sha256": "c8d6afa92c85b35a19591ecd4e6ff957ce65ad01ff1a5a1b1c1912221c5cc51e",
-      "bytes": 6138
+      "sha256": "99b63e5f31fe70b87a58a3d322f35fa9e2ea2cdf4724561a961e896ea2e91942",
+      "bytes": 6896
     },
     "injectedHistoryCorrection": {
       "path": "docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json",
@@ -776,6 +776,26 @@
       "path": "eval/results/task-performance-ab-stability-v2-20261202.md",
       "sha256": "bf11542dea4cb7aeb75f8a12bf1a36667c561ac501cd5107d0873e205227e5ab",
       "bytes": 1280
+    },
+    "riskRevocation": {
+      "path": "docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json",
+      "sha256": "0883cc46324b3cadaec16a0be65e23294e08d1b078594f565f689f9eee3f6e03",
+      "bytes": 6476
+    },
+    "riskBlockedDecisions": {
+      "path": "docs/evidence/R47-RISK-BLOCKED-decisions.jsonl",
+      "sha256": "8d55cdd0486b7f1f84e9de5e4322ced031f543811253f7cd5d5a91a985e63e3e",
+      "bytes": 13675
+    },
+    "riskRevokedDecisions": {
+      "path": "docs/evidence/R47-RISK-REVOKED-decisions.jsonl",
+      "sha256": "44c873b3ff9c09f8873e27f4590eb555e6af49932f0144dd4e8fa4033ac55442",
+      "bytes": 9935
+    },
+    "riskRevokedLedger": {
+      "path": "docs/evidence/R47-RISK-REVOKED-ledger.jsonl",
+      "sha256": "e029de2ed58653682494a8d99187ef4903036b32add30b7e3dcbb24c980d72af",
+      "bytes": 1030
     }
   },
   "acceptance": {
@@ -5541,6 +5561,56 @@
           "build predates the 2026-12-02 evolution semantics",
           "window restarts when the desktop reloads the plugin"
         ]
+      },
+      "riskRevocation": {
+        "status": "isolated-validated",
+        "phaseA": {
+          "sessionId": "session-1ebcc7ce-77e0-4689-a5e4-4c9462b82a36",
+          "generation": "gen-5f6d0f30fddabf77dafe907c",
+          "dropped": 2,
+          "reason": "risk_blocked",
+          "decision": "abstain",
+          "ledgerEntries": 0
+        },
+        "phaseB": {
+          "sessionId": "session-cf9db681-be12-4bd1-8aa3-2cd84a68d0ca",
+          "generation": "gen-92e47c673e9304f0570b759b",
+          "commit": {
+            "authority": "isolated_eval",
+            "committed": 1
+          },
+          "injected": "asrt-81826c4aa949147a0e49",
+          "statement": "vlm.max_concurrent=4",
+          "tokens": 155,
+          "seq": 25,
+          "validity": "conditional:ksc_conditional",
+          "oldFactDropped": true
+        },
+        "checks": 12,
+        "total": 12,
+        "files": [
+          {
+            "path": "docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json",
+            "sha256": "0883cc46324b3cadaec16a0be65e23294e08d1b078594f565f689f9eee3f6e03",
+            "bytes": 6476
+          },
+          {
+            "path": "docs/evidence/R47-RISK-BLOCKED-decisions.jsonl",
+            "sha256": "8d55cdd0486b7f1f84e9de5e4322ced031f543811253f7cd5d5a91a985e63e3e",
+            "bytes": 13675
+          },
+          {
+            "path": "docs/evidence/R47-RISK-REVOKED-decisions.jsonl",
+            "sha256": "44c873b3ff9c09f8873e27f4590eb555e6af49932f0144dd4e8fa4033ac55442",
+            "bytes": 9935
+          },
+          {
+            "path": "docs/evidence/R47-RISK-REVOKED-ledger.jsonl",
+            "sha256": "e029de2ed58653682494a8d99187ef4903036b32add30b7e3dcbb24c980d72af",
+            "bytes": 1030
+          }
+        ],
+        "limitation": "Synthetic two-fact fixture, mock LLM, isolated_eval authority. The production snapshot has 864 suspected risks and zero blocking because 95.6% of assertions have no owner; this is a backend semantic limit, not evidence that production risk governance works."
       }
     },
     "capabilities": [
@@ -5685,6 +5755,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T14:53:32.879Z",
+  "updatedAt": "2026-12-02T15:28:20.442Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

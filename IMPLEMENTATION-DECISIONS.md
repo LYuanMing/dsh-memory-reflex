@@ -2290,3 +2290,15 @@
 - t0 运行 B p50/p95 29,787/64,652 ms；A p50/p95 52,677/240,095 ms（含 2 次 240 s 超时）。
 
 **边界**：单次复跑、9 任务、一个 4B 模型；temperature 0 只降低采样方差，不保证跨硬件/跨 Ollama 版本确定；B 的 9/9 只说明该臂在这组任务上判定稳定，不是统计显著性，也不改变“pilot、非盲测、assistant 审计”的定性。
+
+## D-150 风险确认与撤销的成对真机验证（2026-12-02）
+
+**背景**：m31928 要求 risk 确认/撤销证据；此前只有单元测试。
+
+**事实**：真实快照 12,257 断言中 risks 864 条全 `suspected`、blocking 0；95.6% 断言 owner=NULL，`relations.infer_relations` 以 `missing_identity_tokens` 跳过，无 confirmed CONTRADICT。dotted key（`vlm.max_concurrent=2/4`）才能解析 identity 并产生 confirmed conflict/risk。
+
+**做法**：隔离 fixture 两条冲突事实 → Fact API 1953 → active 会话（risk 阶段）；真实 Executor `SUPERSEDE_FACT` + `ksc.pipeline --commit-authority isolated_eval` → gen-92e4（committed=1、risks 0、conflict none）→ Fact API 1954 → active 会话（撤销阶段）。`eval/risk-revocation-evidence.mjs` 汇总 12 项检查。
+
+**结果**：确认阶段两条 `risk_blocked` 丢弃、abstain、无账本；撤销阶段 canonical `asrt-81826c4aa949147a0e49`（=4）注入 155 tokens/seq 25、conditional，旧 `=2` 未注入，块内不含旧值。12/12。
+
+**边界**：合成 2-fact、mock LLM、`isolated_eval` 非生产权威；不能据此宣称生产风险治理可用；权限/条件运行时变化仍未覆盖。

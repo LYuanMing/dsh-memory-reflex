@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "kind": "risk-revocation-evidence-v1",
+  "capturedAt": "2026-12-02T15:19:01.921Z",
+  "phaseA": {
+    "sessionId": "session-1ebcc7ce-77e0-4689-a5e4-4c9462b82a36",
+    "generation": "gen-5f6d0f30fddabf77dafe907c",
+    "factApiQuery": {
+      "ts": "2026-12-02T15:10:28.946Z",
+      "kind": "fact_api_query",
+      "sessionId": "session-1ebcc7ce-77e0-4689-a5e4-4c9462b82a36",
+      "need": "need-f705470d-e316-4f1a-a40c-bb84fdd69410",
+      "scopeUri": "viking://user/topic-verify/memories/topics/ovtest/",
+      "returned": 2,
+      "refused": [],
+      "total": 2,
+      "truncated": false,
+      "apiVersion": "fact-api-v2",
+      "relationRevision": 1,
+      "corpusCompleteness": "complete",
+      "generation": "gen-5f6d0f30fddabf77dafe907c"
+    },
+    "decision": {
+      "decision": "abstain",
+      "candidates": [
+        {
+          "need": "need-f705470d-e316-4f1a-a40c-bb84fdd69410",
+          "candidateIds": []
+        }
+      ],
+      "abstained": [
+        {
+          "need": "need-f705470d-e316-4f1a-a40c-bb84fdd69410",
+          "reason": "no_candidates"
+        }
+      ]
+    },
+    "validityDropped": [
+      {
+        "need": "need-f705470d-e316-4f1a-a40c-bb84fdd69410",
+        "fact": "asrt-4ab02422ca8ef9d4629f",
+        "nativeId": "F001",
+        "status": "invalid",
+        "reason": "risk_blocked",
+        "marker": null
+      },
+      {
+        "need": "need-f705470d-e316-4f1a-a40c-bb84fdd69410",
+        "fact": "asrt-81826c4aa949147a0e49",
+        "nativeId": "F001",
+        "status": "invalid",
+        "reason": "risk_blocked",
+        "marker": null
+      }
+    ],
+    "ledgerEntries": 0,
+    "riskBlocked": [
+      {
+        "id": "asrt-4ab02422ca8ef9d4629f",
+        "lifecycle": "unknown",
+        "conflict": "confirmed",
+        "blocked": true,
+        "risks": [
+          {
+            "type": "unresolved_conflict",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "id": "asrt-81826c4aa949147a0e49",
+        "lifecycle": "unknown",
+        "conflict": "confirmed",
+        "blocked": true,
+        "risks": [
+          {
+            "type": "unresolved_conflict",
+            "status": "confirmed"
+          }
+        ]
+      }
+    ]
+  },
+  "phaseB": {
+    "sessionId": "session-cf9db681-be12-4bd1-8aa3-2cd84a68d0ca",
+    "generation": "gen-92e47c673e9304f0570b759b",
+    "commit": {
+      "authoritative": true,
+      "authority": "isolated_eval",
+      "requested": true,
+      "summary": {
+        "committed": 1,
+        "skipped": 0
+      }
+    },
+    "decision": {
+      "decision": "inject",
+      "groups": [
+        {
+          "need": "need-f38272a4-f736-46f5-839d-403c3cc2c04f",
+          "facts": [
+            "asrt-81826c4aa949147a0e49"
+          ],
+          "v": 0.5767150000000001,
+          "rank": 0.5767150000000001,
+          "tokens": 29,
+          "decisionUtility": 0.8,
+          "knowledgeGain": 1,
+          "contextStates": [
+            {
+              "id": "asrt-81826c4aa949147a0e49",
+              "state": "unknown",
+              "increment": 1,
+              "reason": "no_context_awareness"
+            }
+          ]
+        }
+      ],
+      "conditional": [
+        {
+          "id": "asrt-81826c4aa949147a0e49",
+          "reason": "ksc_conditional"
+        }
+      ]
+    },
+    "validityDropped": [
+      {
+        "need": "need-f38272a4-f736-46f5-839d-403c3cc2c04f",
+        "fact": "asrt-4ab02422ca8ef9d4629f",
+        "nativeId": "F001",
+        "status": "invalid",
+        "reason": "ineligible",
+        "marker": null
+      }
+    ],
+    "ledger": {
+      "ts": "2026-12-02T15:12:47.212Z",
+      "kind": "injection_committed",
+      "txnId": "txn-7c3fbad5-1dd7-4d9d-b8c2-6dd38da38054",
+      "sessionId": "session-cf9db681-be12-4bd1-8aa3-2cd84a68d0ca",
+      "needId": "need-f38272a4-f736-46f5-839d-403c3cc2c04f",
+      "needIds": [
+        "need-f38272a4-f736-46f5-839d-403c3cc2c04f"
+      ],
+      "messageId": "reflex-3b91be8b-eeb0-4ba0-9a93-0a3bdf3a3bda",
+      "seq": 25,
+      "tokens": 155,
+      "estimated": true,
+      "facts": [
+        {
+          "id": "asrt-81826c4aa949147a0e49",
+          "nativeId": "F001",
+          "factUid": "fact-d64df58de72b1b504c22",
+          "statement": "vlm.max_concurrent=4",
+          "evidenceLevel": "reported",
+          "evidenceStatus": "user_reported",
+          "assertionType": "assertion",
+          "sourceUri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+          "scopeUri": "viking://user/topic-verify/memories/topics/ovtest/",
+          "revision": "asrt-81826c4aa949147a0e49@1",
+          "docRevision": "07b288f51c4f6ff0be66e1703aeae54b334df2c58c7470aa8d10fc1a61667e00",
+          "apiGeneration": "gen-92e47c673e9304f0570b759b",
+          "entities": [
+            "vlm.max_concurrent",
+            "vlm"
+          ],
+          "conditions": [],
+          "exceptions": []
+        }
+      ],
+      "turn": 1,
+      "step": 2,
+      "at": "2026-12-02T15:12:47.212Z"
+    },
+    "injectionBlock": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-f38272a4-f736-46f5-839d-403c3cc2c04f\" kind=\"knowledge\" gap=\"parameter\">\n- [F001｜用户报告] vlm.max_concurrent=4\n  知识有效性：KSC 资格为条件化：使用前需核验适用条件\n  来源：viking://user/topic-verify/memories/topics/ovtest/beta.md\n</need>\n</memory-reflex>",
+    "riskBlocked": [
+      {
+        "id": "asrt-4ab02422ca8ef9d4629f",
+        "lifecycle": "superseded",
+        "conflict": "none",
+        "blocked": false,
+        "risks": []
+      },
+      {
+        "id": "asrt-81826c4aa949147a0e49",
+        "lifecycle": "unknown",
+        "conflict": "none",
+        "blocked": false,
+        "risks": []
+      }
+    ]
+  },
+  "checks": {
+    "backend_blocks_conflicting_assertions": true,
+    "reflex_drops_both_risk_blocked": true,
+    "no_injection_under_blocked_risk": true,
+    "revocation_committed": true,
+    "conflict_resolved_after_revocation": true,
+    "no_blocking_risk_after_revocation": true,
+    "canonical_injected_after_revocation": true,
+    "old_fact_not_injected": true,
+    "ledger_records_one_injection": true,
+    "injection_block_contains_current_value": true,
+    "injection_block_omits_old_value": true,
+    "generations_differ": true
+  },
+  "passed": 12,
+  "total": 12
+}

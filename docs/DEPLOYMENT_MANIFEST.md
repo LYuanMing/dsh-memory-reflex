@@ -290,3 +290,11 @@
 - 真实后端复测（1946，gen-d71ec77d894471682c7e4dbe，top64）：候选 23/41、正确注入 18/41、选择漏 5、后端词项漏召回 18、负例误注入 0/59，与 D-144 的 2026-12-01 结果逐项相同；理想 oracle 仍 1.00。
 - 测试：标准 498 / 480 pass + 18 skipped（`docs/evidence/tests-full-20261202a.txt`，37,449 B，SHA256 e1bc5514a00150cbcbf8189f721243df28c0e0feb40f32e97fa62013ee9c8117）；full live 498/498（`docs/evidence/tests-full-20261202b.txt`，37,359 B，SHA256 c91f832fdfed01c36f2d1fad0b000fca674c39c3d96e731dd6d36041b4b79f90）。
 - 边界：Memory Ops 关系裁决未独立验收；等价判断不覆盖跨语言改写；78 条 superseded 只有标记型证据且替代断言未解析；生产 Active/Tier2/Fact API 配置未切换。
+
+## 风险确认与撤销的成对真机证据（2026-12-02）
+
+- 构建：`eval/risk-revocation-evidence.mjs` 汇总两阶段审计、fixture KSC 与注入块；`eval/lib/risk_revoke_probe.py` 在隔离命名空间经真实 Executor 执行 `SUPERSEDE_FACT`。
+- 确认阶段：隔离 fixture `_work/r47-risk4`（`vlm.max_concurrent=2/4`，dotted key）→ KSC conflict confirmed、2 条 confirmed risk、Fact API `blocked_for_current=true`；active 会话 `session-1ebcc7ce-77e0-4689-a5e4-4c9462b82a36` 以 `risk_blocked` 丢弃两条、abstain、无账本。
+- 撤销阶段：`tx-evo-ae85be01526477ba` + `ksc.pipeline --commit-authority isolated_eval` → gen-92e4…（committed=1、risks 0、conflict none）；会话 `session-cf9db681-be12-4bd1-8aa3-2cd84a68d0ca` 注入 canonical `asrt-81826c4aa949147a0e49`（=4，155 tokens，seq 25，conditional），旧 `=2` 未注入，注入块不含旧值。
+- 12/12 检查；证据 `docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`（6,476 B，SHA256 `0883cc46…f6e03`），审计两份 decisions 与一份 ledger。D-150。
+- 限制：2-fact 合成 fixture、mock LLM、`isolated_eval` 非生产权威；真实快照 864 条 risks 全 suspected、blocking 0（95.6% owner=NULL），不能据此宣称生产风险治理可用；权限/条件运行时变化仍未覆盖。

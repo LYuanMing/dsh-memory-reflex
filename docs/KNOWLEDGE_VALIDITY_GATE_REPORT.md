@@ -210,3 +210,19 @@ m31928 要求验证“当前状态”问句不能仅凭 source-backed current �
 - 8/8 检查通过：active session、v2 ready、候选为 current source-backed、decision inject、marker 存在、ledger seq=25、statement 存在、无确定值措辞。
 - 证据：`docs/evidence/SOURCE-BACKED-CURRENT-REAL-20261201.json`；可复现探针 `probe/reflex-source-current.patch.yml`。
 - 限制：mock LLM、单轮、单工具步骤、隔离快照；该行本身是 weak evidence 的 embedding 配置值，本样本只证明 gate 行为，不证明该值正确，也不是生产 Task Success。
+
+## 11. 风险确认与撤销真机（2026-12-02）
+
+m31928 item ③ 要求覆盖“风险确认/撤销”。Reflex 的 hard gate 只看 `ksc.riskOverlay.level === "block"`（`core/select/validity.mjs`），而 Fact API 只在 `risk.blocked_for_current === true` 时给出 block（`core/retrieval/fact-api.mjs`）。上一轮只有单元测试，这一轮补了真实隔离后端 + 真实 DSH 会话的成对证据。
+
+**后端前提（真实快照负结果）**：`_work/ksc-snapshot-1` 的 12,257 条断言里 risks 864 条全部是 `suspected`（stale_as_current 710、fact_loss 78、unresolved_conflict 67 等），**blocking 0 条**。原因是 95.6% 的断言 owner 为 NULL，identity 无法解析，`relations.infer_relations` 以 `missing_identity_tokens` 跳过，因此没有 confirmed CONTRADICT，也就没有 confirmed risk。生产语料目前无法产生 blocking risk，这是后端语义限制，不是 Reflex gate 未生效。
+
+**确认阶段**：隔离 fixture `_work/r47-risk4` 用 dotted key 写两条同 key 事实 `vlm.max_concurrent=2`（alpha）与 `=4`（beta）；KSC 解析出 owner=vlm、identity=resolved、conflict=confirmed、risks 2 条 `unresolved_conflict/confirmed`，Fact API 对两条都返回 `blocked_for_current=true`。会话 `session-1ebcc7ce-77e0-4689-a5e4-4c9462b82a36`（active、mock LLM、Fact API 1953）：step 2 `knowledge_validity` 丢弃 2 条，`reason=risk_blocked`，decision=abstain/no_candidates，无 injection-ledger。
+
+**撤销阶段**：经真实 Executor 执行 `SUPERSEDE_FACT`（`tx-evo-ae85be01526477ba`，completed），alpha 写入 `已取代；由 …/beta.md#F001 取代`；`registry_sync` + `ksc.pipeline --commit-authority isolated_eval` 得到 `gen-92e47c673e9304f0570b759b`：commit committed=1、conflict=none、risks 0、alpha superseded（successor=beta）。会话 `session-cf9db681-be12-4bd1-8aa3-2cd84a68d0ca`（active、Fact API 1954）：alpha 以 `ineligible` 被丢弃，canonical beta `asrt-81826c4aa949147a0e49` 注入（valence conditional / `ksc_conditional`），seq 25、155 tokens、ledger `txn-7c3fbad5-1dd7-4d9d-b8c2-6dd38da38054`；注入块含 `vlm.max_concurrent=4`，不含 `=2`。
+
+**检查**：`eval/risk-revocation-evidence.mjs` 输出 12/12：后端确认 blocking、Reflex 丢弃两条、无注入、撤销已提交、冲突清零、无 blocking risk、canonical 注入、旧事实未注入、账本一条、块含新值、块无旧值、两阶段 generation 不同。
+
+**证据**：`docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`（6,476 B，SHA256 `0883cc46…f6e03`）；审计 `R47-RISK-BLOCKED-decisions.jsonl`（13,675 B，`8d55cdd0…e3e`）、`R47-RISK-REVOKED-decisions.jsonl`（9,935 B，`44c873b3…5442`）、`R47-RISK-REVOKED-ledger.jsonl`（1,030 B，`e029de2e…d72af`）。
+
+**限制**：2-fact 合成 fixture、mock LLM、`isolated_eval` 是隔离权威不是生产权威；只有 dotted key 能产生 identity，普通中文句式仍 owner=NULL；本样本证明 gate 对后端 blocking/撤销的反应，不证明生产语料能自动产生可确认冲突，也不是 Task Success。

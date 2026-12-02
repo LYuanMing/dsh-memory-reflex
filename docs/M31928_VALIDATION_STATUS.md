@@ -53,3 +53,9 @@
 - KSC 真实检索 top64 仅 1/41 正例命中，40 个后端检索漏召回、0 个 Reflex 选择漏召回；59 个负例 0 误注入，但 52 个空候选弃权不能算 Reflex 正确。
 - 37 条精确断言全为 unknown/conditional；35 条按条件化参考注入，未当 current；目的化资格矩阵 32/32；修复局部 fact `eligibilityStatus` 投影缺陷。
 - 结论：真实 KSC 路径当前主要受后端检索/语义投影限制；Reflex 独立缺陷已修复。生产 Fact API 仍未切换 v2，Active/Tier2 关闭。
+
+## 8. 风险确认/撤销（2026-12-02 补齐）
+
+- 已完成：真实隔离后端 + 真实 DSH active 的成对样本。确认阶段两条冲突断言都被 `risk_blocked` 丢弃并弃权、无注入；经真实 Executor SUPERSEDE 并以 `isolated_eval` 提交后，canonical `vlm.max_concurrent=4` 注入（155 tokens、seq 25、条件化），旧 `=2` 未注入。
+- 12/12 检查；证据 `docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md` §11、`docs/evaluation-report.md` §2.60。
+- 仍缺：权限/条件在运行时变化、生产语料产生 confirmed risk（当前 864 条 risks 全 suspected、blocking 0，因 95.6% owner=NULL）；不能把隔离样本当生产风险治理已验收。

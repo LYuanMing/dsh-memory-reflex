@@ -1160,3 +1160,12 @@
 - 复跑：Ollama `qwen3.5:4b-32k-t0`（temperature 0、num_ctx 32768），同 9 任务 A/B；逐行比较 18 行，outcome agreement 0.8889。B 9/9 一致（0 flip，答案文本 5/9 相同），A 7/9（T2、T5 因 240 s 超时由 wrong 变 empty）。
 - 文件：`task-performance-ab-t0-20261202.json`（32,164 B，948dc33c…3708）、`task-performance-ab-stability-v2-20261202.json`（10,007 B，10dff4e9…7eee）、`.md`（1,280 B，bf11542d…e5ab）。测试 `test/unit/answer-match.test.mjs` 5/5、`test/unit/compare-task-runs.test.mjs` 4/4。
 - 限制：单次复跑、9 任务、4B 模型；temperature 0 不等于跨环境确定；不改变 pilot/非盲测/assistant 审计定性，不是放行证据。D-148、D-149；evaluation §2.59；报告 `docs/E7_TASK_PERFORMANCE.md` §10。
+
+### 112. 风险确认与撤销的成对真机样本（2026-12-02）
+
+- 真实快照 `_work/ksc-snapshot-1`（12,257 断言）的 864 条 risks 全部 `suspected`、blocking 0：95.6% 断言 owner=NULL → identity 未解析 → 无 effective CONTRADICT → 无 confirmed risk。Reflex gate 本身正常，是后端语义限制。
+- 确认阶段：隔离 fixture `_work/r47-risk4` 用 dotted key `vlm.max_concurrent=2/4` 产生 conflict confirmed + 2 条 confirmed risk；会话 `session-1ebcc7ce-77e0-4689-a5e4-4c9462b82a36` 的 `knowledge_validity` 丢弃两条（`risk_blocked`）、abstain、无账本。
+- 撤销阶段：真实 Executor `SUPERSEDE_FACT`（`tx-evo-ae85be01526477ba`）→ `registry_sync` + `ksc.pipeline --commit-authority isolated_eval`（gen-92e4…，committed=1、risks 0、conflict none）；会话 `session-cf9db681-be12-4bd1-8aa3-2cd84a68d0ca` 注入 canonical `asrt-81826c4aa949147a0e49`（=4，155 tokens、seq 25、conditional），旧 `=2` 未注入。
+- 汇总 `docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`（6,476 B，SHA256 `0883cc46324b3cadaec16a0be65e23294e08d1b078594f565f689f9eee3f6e03`），12/12 检查。
+- 审计：`R47-RISK-BLOCKED-decisions.jsonl`（13,675 B，`8d55cdd0486b7f1f84e9de5e4322ced031f543811253f7cd5d5a91a985e63e3e`）、`R47-RISK-REVOKED-decisions.jsonl`（9,935 B，`44c873b3ff9c09f8873e27f4590eb555e6af49932f0144dd4e8fa4033ac55442`）、`R47-RISK-REVOKED-ledger.jsonl`（1,030 B，`e029de2ed58653682494a8d99187ef4903036b32add30b7e3dcbb24c980d72af`）。
+- 限制：2-fact 合成 fixture、mock LLM、`isolated_eval` 非生产权威；权限/条件运行时变化仍未覆盖；不是 Task Success。D-150；validity 报告 §11；evaluation §2.60。

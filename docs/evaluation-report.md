@@ -1174,3 +1174,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - **重评**：五臂只有 B 与 P 的 T5（wrong→success）变化，A/C/D 0 行；表 2 计数不变，但 JSON/md/manifest 现在一致（`task-performance-*-regraded.json`）。
 - **复跑**：`qwen3.5:4b-32k-t0`（temperature 0、num_ctx 32768），同 9 任务 A/B 各再跑一次，逐行比较（18 行，outcome agreement **0.8889**）：B **9/9** outcome 相同、答案文本只有 5/9 相同；A 7/9，2 个 flip 都是 240 s 超时→空答案。B 两次判定与注入任务集合（6 个）完全一致，说明“B 5/9”不是单次采样偶然；但答案措辞不稳定，不能拿文本复核代替判定。
 - **边界**：单次复跑、9 任务、4B 模型；temperature 0 不等于跨环境确定性；pilot/非盲测/assistant 审计的定性不变，不构成生产放行证据。D-148、D-149；`eval/results/task-performance-ab-stability-v2-20261202.json`。
+
+### 2.60 风险确认与撤销的成对真机样本（2026-12-02）
+
+- 真实快照 `_work/ksc-snapshot-1` 的 864 条 risks 全部 `suspected`、blocking 0：95.6% 断言 owner=NULL → identity 未解析 → 无 CONTRADICT → 无 confirmed risk。这是后端语义限制，Reflex 无法凭空产生 blocking。
+- 用 dotted key 的隔离 fixture 才能触发：`vlm.max_concurrent=2/4` → conflict confirmed、2 条 confirmed risk、Fact API `blocked_for_current=true`。确认阶段 active 会话丢弃两条（`risk_blocked`）并弃权、无账本。
+- 经真实 Executor SUPERSEDE + `--commit-authority isolated_eval` 撤销后（committed=1、risks 0、conflict none），canonical `=4` 被注入（155 tokens、seq 25、conditional），旧 `=2` 未注入，注入块不含旧值。
+- 12/12 检查；证据 `docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`（6,476 B，SHA256 `0883cc46324b3cadaec16a0be65e23294e08d1b078594f565f689f9eee3f6e03`）。D-150。
+- 限制：合成 fixture、mock LLM、隔离权威；`isolated_eval` 不能当生产提交；生产语料仍无法产生 blocking risk。
