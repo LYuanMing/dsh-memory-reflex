@@ -2432,3 +2432,19 @@
 **限制**：生产 topics 中的污染文件仍存在，Reflex 没有删除生产记忆的授权；清理需 Memory Ops/运维侧或用户授权。新增模式只覆盖评测产物命名，不识别任意自生成内容。
 
 **证据**：docs/evidence/tests-full-20261203k.txt（38,831 B，40362ED827841810E0528A74EF897B847088DE60CF44E425AE930D11DBD40F35）、tests-full-20261203l.txt（38,710 B，1B8E1D70574E25CDDFB9AE6751E86BF92349FB39EDE9219A9A61A5A898846333）。
+
+## D-161 可选源逐源预算与 mergeRanked 的 fact-api 配额（2026-12-03）
+
+**问题**：FactIndex + Fact API v2 组合臂首跑 7/8；H6 在 step 2 无候选。旧 `core/runtime/recall.mjs` 把全部 extraSources 包进一个 `Promise.all`，再用单一 500 ms 预算 `Promise.race`。Fact API 搜索 3 s 超时，导致已经返回的 FactIndex 结果一起被丢弃；同时 `mergeRanked` 只按全局排名截断 64 条，v2 unknown 断言可在词面得分上把基路径事实挤出候选。
+
+**改动**：
+- `core/runtime/recall.mjs`：每个 extra source 独立预算；源可声明 `budgetMs`；迟到只丢自己并写 `recall_extra_late {source, budgetMs}`，不再影响同批其它源。
+- `core/config/schema.mjs`：`retrieval.factIndex.budgetMs` 默认 1500 ms（本地派生索引属于基路径），`retrieval.factApi.extraBudgetMs` 默认 500 ms；均校验 [0, 10000]。
+- `core/retrieval/rank.mjs`：`mergeRanked` 对 `origin="fact-api"` 的候选保留 25% 配额（`extraQuota` 可覆盖），基路径候选优先占用其余槽位；基池不足时才用可选源填满。
+- 测试：recall 7/7（慢源不拖累快源）、rank 8/8（可选源不挤占基路径/基池不足仍填满）。
+
+**结果**：组合臂复跑 8/8，8 次注入、1,770 tokens，p50/p95 34,311/66,812 ms；注入均来自 `topics/openviking/dsh-plugin-config.md`。FactIndex 0 次迟到；Fact API v2 在 1946 上实测 879–1,132 ms，8/8 任务迟到，`fact_api_query` 0 次，无 v2 断言进入候选。
+
+**结论**：逐源预算修复了“可选源拖垮基路径”的真实缺陷；组合配置不再降级。但本轮没有测到 v2 的召回增益。要测增益需把 budget 提到约 1.2 s（接受发布延迟）或改成渐进发布（base 先发布、extras 后合并），两者都未做。
+
+**限制**：8 条 held-out、单模型、assistant 审计；mergeRanked 配额只由单测覆盖，本轮未触发（v2 全迟到）；不构成 Task Success 或生产放行证据。

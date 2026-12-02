@@ -1236,3 +1236,10 @@
 - 评测自生成 topic `topics/openviking/task-performance-e7.md`（12,789 B）列出 held-out H1–H4 期望值，是 B-v2 三条成功注入的来源。
 - `eval/lib/corpus-filter.mjs` 新增 `/task-performance-(?:e7|heldout)/` 与 `/(?:need|context|memory-gain|binding)-benchmark/`；新增 `test/unit/corpus-filter.test.mjs` 2 条。过滤器只影响评测，不删除生产 topic。
 - 测试 519/519 live；证据 `docs/evidence/tests-full-20261203k.txt`（标准）、`tests-full-20261203l.txt`（live）。D-160；evaluation §2.69；隔离报告 §8。
+
+## 122. FactIndex + Fact API v2 组合臂（2026-12-03）
+
+- 8 条 held-out 任务，组合启用 FactIndex 与 Fact API v2（隔离 1946）。首跑 7/8：H6 无候选；根因是单一 `Promise.all` 预算在 Fact API 3 s 超时时丢弃已完成的 FactIndex 结果。
+- 修复逐源预算（fact-index 1500 ms、fact-api 500 ms）与 `mergeRanked` 的 fact-api 25% 配额后复跑 **8/8**，8 次注入、1,770 tokens、p50/p95 34,311/66,812 ms；注入事实全部来自 `topics/openviking/dsh-plugin-config.md`。
+- 关键负结果：v2 搜索实测 879–1,132 ms，8/8 任务 `recall_extra_late fact-api`，`fact_api_query` 0 次，0 条 v2 断言进入候选；本结果只证明组合配置不拖累基路径，不证明 v2 召回增益（FactIndex 0 次迟到）。
+- 证据 `docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`（4,305 B，SHA256 `3769417ce68e60e25281e188ccc0312e66115e509960e5b41ea55d5369b8ffe7`）、结果 `eval/results/task-performance-heldout-factindex-v2-20261203.json`（SHA256 `28fe360c300cef3a23849c77133b0df941fbc5fe8d1dc6810d37936981f438dc`）；测试 523（标准 505 pass + 18 skipped、live 523/523）证据 `tests-full-20261203s.txt`（39,127 B，`f978e9e8…3df4`）、`tests-full-20261203v.txt`（39,031 B，`ee294256…5e61`）；D-161；evaluation §2.70。

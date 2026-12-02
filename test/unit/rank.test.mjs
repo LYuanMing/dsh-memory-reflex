@@ -71,3 +71,25 @@ test("factRanking=false preserves arrival order for the ablation", () => {
   const docs = [{ parsed: { facts: [first, second] } }];
   assert.deepEqual(factsFromDocuments(docs, { need, decisionFrame: null, config: abl }).map((f) => f.id), ["F001", "F002"]);
 });
+test("optional fact-api candidates cannot crowd the base path out of the cap", () => {
+  const base = [
+    makeFact({ id: "Fbase", statement: "COM15 的波特率上限是 115200。", answersGap: ["parameter"], entities: ["COM15"] }),
+    ...Array.from({ length: 59 }, (_, i) => makeFact({
+      id: "Fprimary" + i, statement: "COM15 的波特率上限是 115200（基线 " + i + "）。", answersGap: ["parameter"], entities: ["COM15"]
+    }))
+  ];
+  const extras = Array.from({ length: 40 }, (_, i) => makeFact({
+    id: "Fapi" + i, origin: "fact-api",
+    statement: "COM15 的波特率上限是 115200（断言 " + i + "）。", answersGap: ["parameter"], entities: ["COM15"]
+  }));
+  const merged = mergeRanked(base, extras, { max: 64, need, decisionFrame: null, config });
+  assert.ok(merged.some((f) => f.id === "Fbase"));
+  assert.equal(merged.filter((f) => f.origin === "fact-api").length, 16);
+});
+
+test("a short base pool still admits optional candidates into free slots", () => {
+  const base = [makeFact({ id: "Fbase", statement: "COM15 已释放。", answersGap: ["condition"], entities: ["COM15"] })];
+  const extras = Array.from({ length: 3 }, (_, i) => makeFact({ id: "Fapi" + i, origin: "fact-api", statement: "COM15 的波特率上限是 115200（" + i + "）。" }));
+  const merged = mergeRanked(base, extras, { max: 64, need, decisionFrame: null, config });
+  assert.equal(merged.length, 4);
+});

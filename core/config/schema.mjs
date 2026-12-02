@@ -47,6 +47,9 @@ export const DEFAULT_CONFIG = Object.freeze({
       mode: "hybrid", // dense | bm25 | hybrid
       statePath: "state/fact-index.json",
       maxFacts: 4000,
+      // The local derived index is part of the base recall path, so it gets a
+      // larger slice than the external Fact API before being considered late.
+      budgetMs: 1500,
       pruneExpired: true,
       verifyReadback: false,
       embedding: {
@@ -80,6 +83,10 @@ export const DEFAULT_CONFIG = Object.freeze({
       requireValidated: true,
       requireReadOnly: true,
       healthTtlMs: 60000,
+      // Optional enrichment must not delay the base Topic/FactIndex result: the
+      // scheduler waits at most this long for extra sources, then publishes the
+      // base candidates and drops late enrichment (logged as recall_extra_late).
+      extraBudgetMs: 500,
       // When Topic recall returns only an old fact and Fact API search returns
       // nothing, resolve that Topic fact against KSC and follow its successor.
       // This is bounded (2 facts per need) and degrades to the old candidate,
@@ -436,12 +443,18 @@ export function normalizeConfig(user = {}) {
   if (!Number.isInteger(factApi.healthTtlMs) || factApi.healthTtlMs < 0 || factApi.healthTtlMs > 600000) {
     throw new ConfigError("retrieval.factApi.healthTtlMs must be an integer in [0, 600000]", { value: factApi.healthTtlMs });
   }
+  if (!Number.isInteger(factApi.extraBudgetMs) || factApi.extraBudgetMs < 0 || factApi.extraBudgetMs > 10000) {
+    throw new ConfigError("retrieval.factApi.extraBudgetMs must be an integer in [0, 10000]", { value: factApi.extraBudgetMs });
+  }
   if (factApi.baseUrl) {
     let host = "";
     try { host = new URL(factApi.baseUrl).hostname; } catch { throw new ConfigError("retrieval.factApi.baseUrl must be a URL", { value: factApi.baseUrl }); }
     if (!factApi.allowRemote && !["127.0.0.1", "localhost", "::1"].includes(host)) {
       throw new ConfigError("retrieval.factApi.baseUrl must be loopback unless allowRemote=true", { value: host });
     }
+  }
+  if (!Number.isInteger(cfg.retrieval.factIndex.budgetMs) || cfg.retrieval.factIndex.budgetMs < 0 || cfg.retrieval.factIndex.budgetMs > 10000) {
+    throw new ConfigError("retrieval.factIndex.budgetMs must be an integer within [0, 10000]", { value: cfg.retrieval.factIndex.budgetMs });
   }
   if (!["ollama", "openai"].includes(cfg.retrieval.factIndex.embedding.provider)) {
     throw new ConfigError("retrieval.factIndex.embedding.provider must be ollama|openai", {});

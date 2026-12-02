@@ -326,3 +326,9 @@
 - 同一 8 条 held-out，B 臂只启用 Fact API v2（关 FactIndex）：3/8 成功、5/8 wrong，p50/p95 60,986/112,490 ms。
 - H1–H3 的唯一注入事实来自评测自生成 topic `task-performance-e7.md`（列出期望值），H4–H8 无注入；3/8 是污染而非权威召回。
 - 对照 FactIndex B 8/8、官方 C 1/8、D 0/8。结论：KSC v2 不是候选召回引擎，FactIndex 仍是工作路径。证据 `task-performance-heldout-factapi-v2-20261203.json`；D-159。
+
+### 7.23 FactIndex + Fact API v2 组合臂：8/8，但 v2 全部迟到（2026-12-03）
+
+- 组合臂首跑 7/8：H6 失败，因为单一时限的 `Promise.all` 在 Fact API 3 s 超时时把已完成的 FactIndex 结果一并丢弃。
+- 修复逐源预算（fact-index 1500 ms、fact-api 500 ms）后 8/8，8 次注入、1,770 tokens，p50/p95 34,311/66,812 ms；注入均来自权威 `dsh-plugin-config.md`。
+- 但 v2 搜索在 1946 上耗时 879–1,132 ms，8/8 任务 `recall_extra_late fact-api`，0 条 v2 断言进入候选。本结果证明“组合配置不拖累基路径”，不证明 v2 的召回增益；FactIndex 是实际工作路径。证据 `TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`；D-161。

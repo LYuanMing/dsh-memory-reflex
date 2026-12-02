@@ -816,8 +816,8 @@ export class MemoryReflexApp {
     const scheduled = this.recall.schedule({
       state, need, mode, reason,
       extraSources: [
-        ({ query, signal }) => this.fetchFactIndexCandidates({ state, need, query, signal }),
-        ({ query, signal, timeoutMs }) => this.fetchFactApiCandidates({ state, need, query, signal, timeoutMs })
+        { name: "fact-index", budgetMs: this.config.retrieval.factIndex.budgetMs, run: ({ query, signal }) => this.fetchFactIndexCandidates({ state, need, query, signal }) },
+        { name: "fact-api", run: ({ query, signal, timeoutMs }) => this.fetchFactApiCandidates({ state, need, query, signal, timeoutMs }) }
       ],
       onReady: async ({ facts, extraFacts = [], result, durationMs }) => {
         if (result?.errors?.length || result?.degraded) {

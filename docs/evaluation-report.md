@@ -1255,3 +1255,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 解读：8 个任务的答案事实都在模型下一次请求前落账；候选 OTR 低来自每个会话里 `working_directory` 工具失败新建的 recovery/constraint need（迟到或从未就绪），不是答案注入迟到。注入 OTR 1.0 是“候选已存在后按时送达”的条件指标，不是召回成功率。
 - 限制：同一 8 条 held-out 任务、仅 B 臂、真实 Ollama qwen3.5:4b-32k、非受控 A/B；不含 Shadow 窗口；不测事实正确性或 Task Success。
 - 证据 `eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，SHA256 `24BC4C1A0E1719A36E25B835DCBB260A82F3F3756E8866AE53070D7F974FAB75`）；D-157。
+
+### 2.70 FactIndex + Fact API v2 组合臂与可选源预算（2026-12-03）
+
+- 目的：m34213 的双路召回——FactIndex（BGE-M3+BM25+RRF）与 Fact API v2 同时启用——是否保持 held-out 任务成功率，还是让可选后端挤占/拖慢基路径。
+- 首跑 8 条 held-out：7/8；H6 失败。审计：Fact API v2 搜索 3 s 超时；旧调度用 `Promise.all([router.recall, extraPromise])` + 单一 500 ms 预算，Fact API 慢就把已完成的 FactIndex 结果一起丢掉，H6 在 step 2 前没有候选。
+- 修复（未改变架构）：`core/runtime/recall.mjs` 改为逐源预算，慢源只丢自己并记 `recall_extra_late {source}`；`core/config/schema.mjs` 增 `retrieval.factIndex.budgetMs`（默认 1500 ms）与 `retrieval.factApi.extraBudgetMs`（默认 500 ms）；`core/retrieval/rank.mjs` 的 `mergeRanked` 对 `origin=fact-api` 候选加 25% 配额，防止可选事实把基路径挤出 64 候选上限（单测覆盖，本轮未实际触发，因为 v2 全部迟到）。
+- 复跑 8 条：**8/8 success**，每任务 1 次注入（共 8 次、1,770 tokens），p50/p95 34,311/66,812 ms；注入事实全部来自 `topics/openviking/dsh-plugin-config.md`，无评测自生成 topic。
+- 关键限制：隔离 1946 的 v2 搜索实测 879–1,132 ms，超过 500 ms 可选预算，8/8 任务都 `recall_extra_late source=fact-api`，`fact_api_query` 0 次，没有任何 v2 断言进入候选。因此本臂测到的是“组合配置下的 FactIndex 基路径 + v2 不拖累”，不是“v2 补回事实”的收益；FactIndex 0 次迟到。
+- 证据 `docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`（4,305 B，SHA256 `3769417ce68e60e25281e188ccc0312e66115e509960e5b41ea55d5369b8ffe7`）与 `eval/results/task-performance-heldout-factindex-v2-20261203.json`（SHA256 `28fe360c300cef3a23849c77133b0df941fbc5fe8d1dc6810d37936981f438dc`）；D-161。

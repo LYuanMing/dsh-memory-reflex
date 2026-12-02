@@ -178,3 +178,12 @@
 - 结论：当前 KSC v2 是身份/生命周期/资格后端，不是候选召回引擎；在真实快照上它的词项检索与 unknown 断言无法把配置事实带回。FactIndex 仍是工作召回路径；两者不是可互换的“二选一”。
 - 限制：8 条任务、单模型、assistant_curated；B-v2 只关 FactIndex、未做 B-v2+FactIndex 组合；“3/8 来自污染”是逐条 ledger 审计，不是统计归因。
 - 证据：`eval/results/task-performance-heldout-factapi-v2-20261203.json`（14,030 B，SHA256 `200f5ab6…92bfb`）；审计目录 `_work/task-performance/reflex-H*-factapiv2`；脚本 `eval/task-performance.mjs`（新增 EVAL_TP_B_PATCH / EVAL_TP_RUN_TAG）；D-159。
+
+## 12. 组合臂：FactIndex + Fact API v2（2026-12-03）
+
+- 目的：同时启用工作路径 FactIndex 与可选 Fact API v2，检验双路召回是否保持任务成功率，以及可选源是否会拖慢或挤占基路径。
+- 首跑 7/8；H6 在 step 2 无候选。审计显示 Fact API 3 s 超时触发单一 `Promise.all` 预算，把已经完成的 FactIndex 结果一并丢弃。
+- 修复：`core/runtime/recall.mjs` 逐源预算（慢源只丢自己，写 `recall_extra_late {source}`）；`retrieval.factIndex.budgetMs` 默认 1500 ms、`retrieval.factApi.extraBudgetMs` 默认 500 ms；`mergeRanked` 给 `origin=fact-api` 的候选 25% 配额（本轮未触发）。
+- 复跑：**8/8 success**、8 次注入、1,770 tokens、p50/p95 34,311/66,812 ms；所有注入事实来自 `topics/openviking/dsh-plugin-config.md`。
+- 限制（关键）：隔离 1946 的 v2 搜索耗时 879–1,132 ms，超过 500 ms 预算，8/8 任务 v2 全部迟到，`fact_api_query` 0 次，无 v2 断言进入候选；因此这是“组合配置不拖累 FactIndex 基路径”，不是 v2 召回增益。要测后者需提高预算并接受最多约 1.2 s 的发布延迟，或改造为渐进发布；两者都未做。
+- 证据：`docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`（SHA256 `3769417c…8ffe7`）；D-161。

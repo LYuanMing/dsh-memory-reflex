@@ -1,0 +1,154 @@
+{
+  "schema": "task-performance-combined-arm-v1",
+  "generatedAt": "2026-12-02T21:18:28.864Z",
+  "purpose": "Run the FactIndex+Fact API v2 dual-path arm on 8 held-out configuration tasks.",
+  "build": "working tree after per-source extra budgets and mergeRanked extra quota",
+  "run": {
+    "file": "eval/results/task-performance-heldout-factindex-v2-20261203.json",
+    "sha256": "28fe360c300cef3a23849c77133b0df941fbc5fe8d1dc6810d37936981f438dc",
+    "tasks": 8,
+    "success": 8,
+    "injections": 8,
+    "tokens": 1770,
+    "p50Ms": 34311,
+    "p95Ms": 66812
+  },
+  "late": {
+    "factApi": 8,
+    "factIndex": 0
+  },
+  "tasks": [
+    {
+      "task": "H1",
+      "outcome": "success",
+      "answer": "110000",
+      "expected": "110000",
+      "durationMs": 42302,
+      "injected": 1,
+      "fact": [
+        {
+          "id": "F41849f5df6",
+          "nativeId": "F004",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ]
+    },
+    {
+      "task": "H2",
+      "outcome": "success",
+      "answer": "60000",
+      "expected": "60000",
+      "durationMs": 34031,
+      "injected": 1,
+      "fact": [
+        {
+          "id": "F41849f5df6",
+          "nativeId": "F004",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ]
+    },
+    {
+      "task": "H3",
+      "outcome": "success",
+      "answer": "120000",
+      "expected": "120000",
+      "durationMs": 34311,
+      "injected": 1,
+      "fact": [
+        {
+          "id": "F3e8b92eae4",
+          "nativeId": "F016",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ]
+    },
+    {
+      "task": "H4",
+      "outcome": "success",
+      "answer": "100000",
+      "expected": "100000",
+      "durationMs": 66812,
+      "injected": 1,
+      "fact": [
+        {
+          "id": "F54971e3e0d",
+          "nativeId": "F020",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ]
+    },
+    {
+      "task": "H5",
+      "outcome": "success",
+      "answer": "50000",
+      "expected": "50000",
+      "durationMs": 29610,
+      "injected": 1,
+      "fact": [
+        {
+          "id": "F54971e3e0d",
+          "nativeId": "F020",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ]
+    },
+    {
+      "task": "H6",
+      "outcome": "success",
+      "answer": "6000",
+      "expected": "6000",
+      "durationMs": 48734,
+      "injected": 1,
+      "fact": [
+        {
+          "id": "F54971e3e0d",
+          "nativeId": "F020",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ]
+    },
+    {
+      "task": "H7",
+      "outcome": "success",
+      "answer": "3",
+      "expected": "3",
+      "durationMs": 33886,
+      "injected": 1,
+      "fact": [
+        {
+          "id": "F54971e3e0d",
+          "nativeId": "F020",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ]
+    },
+    {
+      "task": "H8",
+      "outcome": "success",
+      "answer": "30000",
+      "expected": "30000",
+      "durationMs": 33639,
+      "injected": 1,
+      "fact": [
+        {
+          "id": "F3e8b92eae4",
+          "nativeId": "F016",
+          "sourceUri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "all_eight_success": true,
+    "one_injection_each": true,
+    "authoritative_sources": true,
+    "no_eval_topic_selected": true,
+    "fact_api_did_not_contribute": true
+  },
+  "limitations": [
+    "The Fact API v2 search took 879-1132 ms on the isolated 1946 service while the optional budget was 500 ms, so it was late on all 8 tasks and contributed no candidate. This run therefore measures the base FactIndex path under the combined configuration, not a v2-assisted success.",
+    "FactIndex remained the working retrieval source; the mergeRanked extra quota is covered by unit tests but was not exercised by this run because v2 facts never arrived in time.",
+    "Single run per task, qwen3.5:4b-32k, assistant-audited outcomes; not a statistical Task Success result."
+  ]
+}

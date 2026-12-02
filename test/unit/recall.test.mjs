@@ -40,6 +40,53 @@ test("async recall times out without calling onReady", async () => {
   assert.equal(ready, 0);
 });
 
+test("a slow optional source is dropped instead of delaying the base result", async () => {
+  const config = makeConfig({ openviking: { timeoutMs: 1000 } });
+  const kinds = [];
+  const router = {
+    recall: async () => ({ documents: [{ parsed: { facts: [{ id: "base", statement: "base" }] } }], route: "B", errors: [] })
+  };
+  const s = new RecallScheduler({ config, router, logger: (kind) => kinds.push(kind) });
+  const seen = [];
+  const { promise } = s.schedule({
+    state: state("s-extra"), need: need("n-extra"), mode: "active",
+    extraSources: [() => new Promise((resolve) => setTimeout(() => resolve([{ id: "late" }]), 200))],
+    extraBudgetMs: 50,
+    onReady: ({ facts }) => seen.push(facts.map((f) => f.id))
+  });
+  const out = await promise;
+  assert.equal(out.ok, true);
+  assert.deepEqual(seen, [["base"]]);
+  assert.ok(kinds.includes("recall_extra_late"));
+  await new Promise((r) => setTimeout(r, 230));
+  assert.deepEqual(seen, [["base"]]);
+});
+
+test("a slow optional source does not discard a fast sibling source", async () => {
+  const config = makeConfig({ openviking: { timeoutMs: 1000 } });
+  const kinds = [];
+  const router = {
+    recall: async () => ({ documents: [{ parsed: { facts: [{ id: "base", statement: "base" }] } }], route: "B", errors: [] })
+  };
+  const s = new RecallScheduler({ config, router, logger: (kind, payload) => kinds.push({ kind, payload }) });
+  const seen = [];
+  const { promise } = s.schedule({
+    state: state("s-fast"), need: need("n-fast"), mode: "active",
+    extraSources: [
+      { name: "fact-index", run: async () => [{ id: "fast" }] },
+      { name: "fact-api", run: () => new Promise((resolve) => setTimeout(() => resolve([{ id: "late" }]), 200)) }
+    ],
+    extraBudgetMs: 50,
+    onReady: ({ extraFacts }) => seen.push(extraFacts.map((f) => f.id))
+  });
+  const out = await promise;
+  assert.equal(out.ok, true);
+  assert.deepEqual(seen, [["fast"]]);
+  assert.ok(kinds.some((entry) => entry.kind === "recall_extra_late" && entry.payload.source === "fact-api"));
+  await new Promise((r) => setTimeout(r, 230));
+  assert.deepEqual(seen, [["fast"]]);
+});
+
 test("cancelSession only cancels matching sessions", async () => {
   const config = makeConfig();
   const router = {

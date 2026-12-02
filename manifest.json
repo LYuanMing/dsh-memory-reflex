@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "ef0f4b54ebf47aedd4b7375fabd041a63a23b3249a418e08cd84618ebcf64de6",
-      "bytes": 288791
+      "sha256": "864743172def1ddb4fc5a75f7d7ced47d401969f9ff032add26822c9c914f45f",
+      "bytes": 290797
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "4dfa8688db5e2a6112919dc8b8f46a0be4915ecf29ef5aec52a79355fda682d7",
-      "bytes": 163500
+      "sha256": "a9e88e312b7594bcd2fe44a8e433d646729575b57c559da54efd5342e488f7cc",
+      "bytes": 165414
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "2ea9ceb146a280619b28071474f884aa6ddfe5bb819f04ec5a3050c5611802a1",
-      "bytes": 37866
+      "sha256": "59536ac89f0b4b42b0e645002d03e8237a4cd97e76d469dfc668e7e1496534f2",
+      "bytes": 38591
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "46bd181a18b70cf1d4c520973d5b2589750df938a283c79e4607081637dfc065",
-      "bytes": 59986
+      "sha256": "64bfba979dd664f9821052967e7ae1c24883f3ce573c769f9c54502b98b3df20",
+      "bytes": 60989
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "bc0ead14b8508c0b268c9207c8dcfb66b9134239717c6acf174e84513bd48d10",
-      "bytes": 176801
+      "sha256": "88a7e78fe12af60fd1175c810b87513780892e6d379cdab95881464f105478a8",
+      "bytes": 178123
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "1fc8d4e88a70f9fb3a54cdd203d9d7b36c22c85f8f46e6320c044e25f1fd37ca",
-      "bytes": 19261
+      "sha256": "4415feb2eac1f82ace3e0d43a6bc49e92f5580e47dd490b84a9a993aac417700",
+      "bytes": 20597
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -891,6 +891,16 @@
       "path": "eval/results/binding-end-to-end-item-pool.json",
       "sha256": "ed39e7f8dcd21661f020890aa981dc13b23a94b17c1caa93895f8cf933c815c8",
       "bytes": 50431
+    },
+    "taskPerformanceFactIndexV2": {
+      "path": "docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json",
+      "sha256": "3769417ce68e60e25281e188ccc0312e66115e509960e5b41ea55d5369b8ffe7",
+      "bytes": 4305
+    },
+    "taskPerformanceFactIndexV2Result": {
+      "path": "eval/results/task-performance-heldout-factindex-v2-20261203.json",
+      "sha256": "28fe360c300cef3a23849c77133b0df941fbc5fe8d1dc6810d37936981f438dc",
+      "bytes": 14026
     }
   },
   "acceptance": {
@@ -939,23 +949,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203k.txt",
-        "standardSha256": "40362ed827841810e0528a74ef897b847088de60cf44e425ae930d11dbd40f35",
-        "standardBytes": 38831,
-        "full": "docs/evidence/tests-full-20261203l.txt",
-        "fullSha256": "1b8e1d70574e25cddfb9ae6751e86bf92349fb39ede9219a9a61a5a898846333",
-        "fullBytes": 38710,
+        "standard": "docs/evidence/tests-full-20261203s.txt",
+        "standardSha256": "82e69c02306a2f92cccd2fd7825ae89bf55f0ecd425cdd1dd8dd54302e288ffe",
+        "standardBytes": 39132,
+        "full": "docs/evidence/tests-full-20261203v.txt",
+        "fullSha256": "d757c04503c32fbed59e331e2a49c7510495f1708e2b86447e1be33340e442f2",
+        "fullBytes": 39036,
         "count": {
-          "tests": 519,
-          "pass": 519,
+          "tests": 523,
+          "pass": 523,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 519,
-          "livePass": 519,
+          "liveTests": 523,
+          "livePass": 523,
           "liveSkipped": 0,
           "standard": {
-            "tests": 519,
-            "pass": 501,
+            "tests": 523,
+            "pass": 505,
             "skipped": 18
           }
         }
@@ -5030,6 +5040,32 @@
             "FactIndex disabled only; B-v2+FactIndex not measured",
             "per-row ledger audit, not statistical attribution"
           ]
+        },
+        "combinedArm": {
+          "status": "isolated-run-not-degraded",
+          "date": "2026-12-03",
+          "tasks": 8,
+          "success": 8,
+          "injections": 8,
+          "tokens": 1770,
+          "p50Ms": 34311,
+          "p95Ms": 66812,
+          "late": {
+            "factApi": 8,
+            "factIndex": 0
+          },
+          "v2Candidates": 0,
+          "evidence": {
+            "report": "docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json",
+            "reportSha256": "3769417ce68e60e25281e188ccc0312e66115e509960e5b41ea55d5369b8ffe7",
+            "result": "eval/results/task-performance-heldout-factindex-v2-20261203.json",
+            "resultSha256": "28fe360c300cef3a23849c77133b0df941fbc5fe8d1dc6810d37936981f438dc"
+          },
+          "limitations": [
+            "Fact API v2 search took 879-1132 ms on 1946 versus a 500 ms optional budget, so it was late on all eight tasks and contributed no candidate.",
+            "This run proves the combined configuration does not degrade the FactIndex base path, not that v2 adds recall.",
+            "Single run per task, qwen3.5:4b-32k, assistant-audited."
+          ]
         }
       },
       "e2Sufficiency": {
@@ -6210,6 +6246,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T20:33:21.009Z",
+  "updatedAt": "2026-12-02T21:25:12.571Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

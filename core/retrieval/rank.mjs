@@ -100,7 +100,9 @@ export function rankFacts({ facts = [], need, decisionFrame = null, config = nul
     .sort((a, b) => b.score - a.score || a.fact.statement.length - b.fact.statement.length);
 }
 
-export function mergeRanked(target, facts, { max = 64, need, decisionFrame = null, config = null } = {}) {
+export function mergeRanked(target, facts, {
+  max = 64, need, decisionFrame = null, config = null, extraOrigin = "fact-api", extraQuota = null
+} = {}) {
   const seen = new Set();
   const pool = [];
   for (const f of [...(target ?? []), ...(facts ?? [])]) {
@@ -109,8 +111,34 @@ export function mergeRanked(target, facts, { max = 64, need, decisionFrame = nul
     pool.push(f);
   }
   if (config?.retrieval?.factRanking === false) return pool.slice(0, max);
+  const extras = pool.filter((f) => f.origin === extraOrigin);
+  const primary = pool.filter((f) => f.origin !== extraOrigin);
   const ranked = rankFacts({ facts: pool, need, decisionFrame, config });
-  return ranked.slice(0, max).map((r) => r.fact);
+  // An optional source must not crowd the base path out of the candidate cap.
+  // Keep a quota for primary facts before admitting optional-origin ones.
+  if (!extras.length || !primary.length || !extraOrigin) return ranked.slice(0, max).map((r) => r.fact);
+  const quota = Math.max(1, Math.floor(max / 4));
+  const extraSlots = Math.min(extras.length, Math.max(0, Math.min(quota, extraQuota ?? quota)));
+  const primarySlots = Math.max(0, max - extraSlots);
+  const primaryRanked = primary.length > max
+    ? rankFacts({ facts: primary, need, decisionFrame, config })
+    : ranked.filter((r) => r.fact.origin !== extraOrigin);
+  const extraRanked = ranked.filter((r) => r.fact.origin === extraOrigin);
+  const picked = [...primaryRanked.slice(0, primarySlots)];
+  const pickedIds = new Set(picked.map((r) => r.fact.id));
+  for (const row of extraRanked) {
+    if (picked.length >= max) break;
+    if (pickedIds.has(row.fact.id)) continue;
+    picked.push(row);
+    pickedIds.add(row.fact.id);
+  }
+  for (const row of primaryRanked) {
+    if (picked.length >= max) break;
+    if (pickedIds.has(row.fact.id)) continue;
+    picked.push(row);
+    pickedIds.add(row.fact.id);
+  }
+  return picked.slice(0, max).map((r) => r.fact);
 }
 
 /** Per-topic ranked cap: maxFactsPerTopic is now enforced after ranking, not by slice(0,N). */

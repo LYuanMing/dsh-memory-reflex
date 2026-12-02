@@ -375,3 +375,11 @@
 - 发现 task-performance-e7.md（12,789 B）列出 held-out H1–H4 期望值，是 B-v2 三条成功注入的来源。
 - eval/lib/corpus-filter.mjs 默认排除新增 /task-performance-(?:e7|heldout)/ 与 /(?:need|context|memory-gain|binding)-benchmark/；新增 2 条单测。过滤器只在评测 harness 生效，不删除生产 topic。
 - 测试 519（标准 501 pass + 18 skipped；live 519/519）；D-160；evaluation §2.69；隔离报告 §8。
+
+## FactIndex + Fact API v2 组合臂与可选源预算（2026-12-03）
+
+- `core/runtime/recall.mjs` 改为逐源预算：慢的可选源只丢自己（`recall_extra_late {source}`），不再用单一 `Promise.all` 拖垮已完成的 FactIndex。
+- 新配置 `retrieval.factIndex.budgetMs` 默认 1500 ms、`retrieval.factApi.extraBudgetMs` 默认 500 ms；`mergeRanked` 给 `origin=fact-api` 候选 25% 配额（`extraQuota`），防止可选事实挤出基路径候选。
+- 8 条 held-out 组合臂复跑 8/8、8 次注入、1,770 tokens、p50/p95 34,311/66,812 ms；注入事实来自 `topics/openviking/dsh-plugin-config.md`。
+- 负结果：隔离 1946 的 v2 搜索 879–1,132 ms，超过 500 ms 预算，8/8 任务迟到、0 条 v2 断言进入候选；本臂只证明“不拖累基路径”，未证明 v2 召回增益。
+- 测试 523（标准 505 pass + 18 skipped；live 523/523）；D-161；evaluation §2.70；证据 `docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`。

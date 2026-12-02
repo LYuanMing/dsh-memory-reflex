@@ -33,7 +33,7 @@ export class RecallScheduler {
     }
     return this.perSession.get(sessionId);
   }
-  schedule({ state, need, mode, reason = "async", onReady = null, extraSources = [] }) {
+  schedule({ state, need, mode, reason = "async", onReady = null, extraSources = [], extraBudgetMs = null }) {
     const taskId = state.nextId("task");
     const sessionSem = this.semaphore(state.sessionId);
     const controller = new AbortController();
@@ -53,11 +53,39 @@ export class RecallScheduler {
           }, this.config.openviking.timeoutMs);
         });
         const query = buildQuery(need, { decisionFrame: state.decisionFrame });
-        const extraPromise = Promise.all(extraSources.map(async (source) => {
-          try { return await source({ query, signal: controller.signal, timeoutMs: this.config.openviking.timeoutMs }); }
-          catch (error) { this.logger?.("recall_extra_source_failed", { task: taskId, need: need.id, error: String(error?.message ?? error) }); return []; }
+        // Optional sources are budgeted independently: a slow Fact API must not
+        // discard an already-arrived FactIndex result, and neither may hold the
+        // base Topic result past this step.
+        const defaultBudget = Math.max(0, Number(extraBudgetMs ?? this.config.retrieval?.factApi?.extraBudgetMs ?? 500));
+        const sources = extraSources.map((source) => {
+          if (typeof source === "function") return { name: source.name || "extra", run: source };
+          return { ...source, budgetMs: Math.max(0, Number(source.budgetMs ?? defaultBudget)) };
+        });
+        const LATE = Symbol("late");
+        const extraPromise = Promise.all(sources.map(async ({ name, run, budgetMs }) => {
+          const budget = budgetMs ?? defaultBudget;
+          let sourceTimer = null;
+          try {
+            const pending = Promise.resolve()
+              .then(() => run({ query, signal: controller.signal, timeoutMs: this.config.openviking.timeoutMs }))
+              .catch((error) => {
+                this.logger?.("recall_extra_source_failed", { task: taskId, need: need.id, source: name, error: String(error?.message ?? error) });
+                return [];
+              });
+            const bounded = await Promise.race([
+              pending,
+              new Promise((resolve) => { sourceTimer = setTimeout(() => resolve(LATE), budget); })
+            ]);
+            if (bounded === LATE) {
+              this.logger?.("recall_extra_late", { task: taskId, need: need.id, source: name, budgetMs: budget });
+              return [];
+            }
+            return bounded;
+          } finally {
+            if (sourceTimer) clearTimeout(sourceTimer);
+          }
         }));
-        const [result, extraResults] = await Promise.race([
+        const [result, extraResultsRaw] = await Promise.race([
           Promise.all([
             this.router.recall({
               query,
@@ -71,6 +99,7 @@ export class RecallScheduler {
           ]),
           timeout
         ]);
+        const extraResults = extraResultsRaw ?? [];
         if (controller.signal.aborted) {
           this.logger?.("recall_cancelled", { task: taskId, need: need.id });
           return { ok: false, cancelled: true };
