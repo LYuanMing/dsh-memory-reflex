@@ -409,3 +409,4 @@
 - `revalidateGroups` 优先 `need.effectiveScopeUris`，没有时才回退会话级 `allowedScopes`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
 - 验证：validity 71/71；全量标准 525（507 pass + 18 skipped；`docs/evidence/tests-full-20261203aa.txt`）；full live 525/525（`tests-full-20261203ab.txt`）；8 项目 scope 矩阵 SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
 - **限制**：没有真实宿主权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。
+- 提交：`4f8bdad`（2026-12-03）。
