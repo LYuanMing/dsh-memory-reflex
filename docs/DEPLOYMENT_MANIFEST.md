@@ -388,5 +388,5 @@
 
 - `RecallScheduler` 新增 `progressive`/`onPartial`：base Topic 先发布，FactIndex 到达合并，Fact API 最后合并；app 的 partial 阶段跳过 successor 解析，避免第二次 Fact API 调用阻塞首次发布。
 - 8 条 held-out（可选预算 4 s、v2 超时 10 s）：8/8 success、1,770 tokens、p50/p95 35,110/49,950 ms；16 次 partial 发布 97–308 ms。
-- v2 仍 8/8 `fact_api_failed`、0 次 query、0 条 asrt 候选；直接客户端 0.8–1.3 s，属 DSH 并发路径的后端超时。
+- v2 仍 8/8 `fact_api_failed`、0 次 query、0 条 asrt 候选；直接请求短查询 0.1–1.3 s、H6 长查询 5.1–6.3 s，属长查询检索成本接近 8 s 上限。
 - 测试 524（标准 506 pass + 18 skipped；live 524/524）；D-162；evaluation §2.71；证据 `docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`。

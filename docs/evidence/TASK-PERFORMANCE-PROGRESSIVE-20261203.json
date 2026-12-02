@@ -184,7 +184,7 @@
     "no_fact_api_query_completed": true
   },
   "limitations": [
-    "All eight tasks still hit fact_api_failed (client timeout, effective 8 s cap) and 0 fact_api_query completed; v2 contributed no candidate. Direct FactApiClient search on 1946 returns in 0.8-1.3 s, so the timeout is specific to the DSH concurrent run and needs backend investigation.",
+    "All eight tasks still hit fact_api_failed (client timeout, effective 8 s cap) and 0 fact_api_query completed; v2 contributed no candidate. Direct requests to 1946 return short queries in 0.1-1.3 s but the long H6 buildQuery in 5.1-6.3 s, close to the 8 s cap; the timeout comes from long-query lexical scan cost (concurrency may amplify), not from selection.",
     "Progressive publish proves base candidates became available before the optional source; it does not prove v2 recall gain.",
     "Single run, qwen3.5:4b-32k, assistant-audited."
   ]

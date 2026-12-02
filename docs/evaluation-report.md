@@ -1270,6 +1270,6 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 目的：前一节把可选预算压到 500 ms 才避免拖慢；本节改为“基路径先发布、可选源到达后增量合并”，再给 v2 4 s 预算，检验任务成功是否仍保持。
 - 实现：`core/runtime/recall.mjs` 新增 `progressive`/`onPartial`。base Topic 结果一返回就调用 `onPartial`；每个 extra source 到达时再单独 `onPartial` 合并；全部结束后 `onReady` 做最终合并。`core/runtime/app.mjs` 的 `publishReady` 在 partial 阶段跳过 successor 解析（该解析会再次访问 Fact API），只索引/合并候选。
 - 结果：8/8 success、8 次注入、1,770 tokens、p50/p95 **35,110/49,950 ms**；16 次 partial 发布全部在 **97–308 ms** 完成（每任务 2 次：Topic 约 100 ms、FactIndex 约 200–300 ms），慢的 v2 不再阻塞首次发布。
-- 关键负结果：即使 `factApi.timeoutMs` 提到 10 s、可选预算 4 s，8/8 任务仍 `fact_api_failed`（客户端有效上限 8 s），`fact_api_query` 0 次、0 条 asrt 候选。直接 `FactApiClient.searchFacts` 对 1946 只需 0.8–1.3 s，说明超时出现在 DSH 并发执行路径，是后端并发/排队问题，不是 Reflex 选择算法；本轮未继续追后端。
+- 关键负结果：即使 `factApi.timeoutMs` 提到 10 s、可选预算 4 s，8/8 任务仍 `fact_api_failed`（客户端有效上限 8 s），`fact_api_query` 0 次、0 条 asrt 候选。直接请求 1946：短查询 0.1–1.3 s，但 H6 这类长 `buildQuery` 查询实测 **5.1–6.3 s**，已接近 8 s 上限；因此超时主要来自长查询的词项检索成本（并发可能放大），不是 Reflex 选择算法。本轮未继续优化后端检索。
 - 限制：本结果证明渐进发布能把基路径从可选源延迟中解耦，不证明 v2 召回增益；单次运行、单模型、assistant 审计。
 - 证据 `docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`（4,617 B，SHA256 `9fafc3f117f505890be26279257997935f0886f4345859a8cd1c5eab8c045650`）与结果 `eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json`（SHA256 `fd257dd0862c899b5b84f34bb46d1bace901984597138cc589c1d751f5168bdc`）；D-162。

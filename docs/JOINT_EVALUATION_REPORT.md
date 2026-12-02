@@ -336,5 +336,5 @@
 ### 7.24 渐进发布解耦可选源延迟（2026-12-03）
 
 - 基路径（Topic ~100 ms、FactIndex ~200–300 ms）通过 `onPartial` 先发布，可选 Fact API 到达后再增量合并；16 次 partial 发布 97–308 ms，8/8 success、p50/p95 35,110/49,950 ms。
-- 即使把 v2 客户端超时提到 10 s、可选预算 4 s，8/8 任务仍 `fact_api_failed`，0 次 query、0 条 asrt 候选；直接客户端 0.8–1.3 s，属 DSH 并发路径的后端超时，不是选择算法。
-- 结论：渐进发布解决“可选源拖慢基路径”，但 v2 在该隔离服务上的并发可用性仍未解决；FactIndex 是实际召回路径。证据 `TASK-PERFORMANCE-PROGRESSIVE-20261203.json`；D-162。
+- 即使把 v2 客户端超时提到 10 s、可选预算 4 s，8/8 任务仍 `fact_api_failed`，0 次 query、0 条 asrt 候选；直接请求短查询 0.1–1.3 s、H6 长查询 5.1–6.3 s，属长查询检索成本接近 8 s 上限，不是选择算法。
+- 结论：渐进发布解决“可选源拖慢基路径”，但 v2 在该隔离服务上的长查询耗时（5.1–6.3 s）仍使其超时；FactIndex 是实际召回路径。证据 `TASK-PERFORMANCE-PROGRESSIVE-20261203.json`；D-162。

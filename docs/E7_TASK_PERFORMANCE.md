@@ -193,5 +193,5 @@
 - 目的：不靠压低可选预算，而是让 base Topic 立即可用、FactIndex 到达即合并、v2 最后合并，检验提高 v2 预算后是否仍保持 8/8。
 - 实现：`RecallScheduler.schedule` 新增 `progressive`/`onPartial`；每个来源独立 `onPartial`；app 的 `publishReady` 在 partial 阶段跳过慢的 successor 解析。
 - 结果：8/8 success，p50/p95 35,110/49,950 ms；16 次 partial 发布 97–308 ms（Topic ~100 ms、FactIndex ~200–300 ms），v2 不再阻塞首次候选发布。
-- 负结果：v2 仍 8/8 `fact_api_failed`（4 s 可选预算、客户端 8 s 上限），0 次 query、0 条 asrt 候选；直接客户端 0.8–1.3 s，说明是 DSH 并发路径下的后端超时。
+- 负结果：v2 仍 8/8 `fact_api_failed`（4 s 可选预算、客户端 8 s 上限），0 次 query、0 条 asrt 候选；直接请求短查询 0.1–1.3 s、H6 长查询 5.1–6.3 s，说明是长查询检索成本接近上限，不是选择算法。
 - 证据：`docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`（SHA256 `9fafc3f1…5650`）；D-162。

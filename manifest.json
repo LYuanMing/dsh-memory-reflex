@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "8db699ffc31ce264ab261c629c5f8f52c81eca62dbb1e6b42125c0aa9cc42fdb",
-      "bytes": 292742
+      "sha256": "b5648dc833cb81a4aaae2acbecc1f18f76a5b6bb52d5f7d72dbf34e17ab6a71e",
+      "bytes": 292989
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "92a06b4c9288555ce79e82f2c6550b73a9d1c230e86fce75879be5504557249b",
-      "bytes": 167203
+      "sha256": "bb873c1f917cb890ac571a5556d4271d5db0832b460d3163f8d8383737b3a6aa",
+      "bytes": 167278
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "4f6275ecd52c5fbbf0302041486d4ebd4d66678c0943fb28862a6c84077ea88b",
-      "bytes": 39301
+      "sha256": "adc749539293ed274e4f7a5157b9203dab4c296ecc65525a047353a4c8d8ecc6",
+      "bytes": 39360
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "dc2f3c0a1b4176275c8f03f9993960a0f4e092245472c30c9a2d992d91f49faa",
-      "bytes": 61699
+      "sha256": "eb00046b376b71575a7a1bd5977e20ff0ab76f73d49a8267ac7ed1644762ac29",
+      "bytes": 61738
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "752421463a4d3dc52fbac59143c504e5caa6cff793278c5250e83add280a51b8",
-      "bytes": 179285
+      "sha256": "b56408dd54a9d41b1044c09fe05eea36395913ba1ef82e4e657f3f2e55fc7b8f",
+      "bytes": 179324
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "cdb505772db5359e1989111377f90b5c29de3cced84bc75740472d7d3534f4a7",
-      "bytes": 21508
+      "sha256": "ae213923b6602f28604ed3616a51442623e089f196887e8cb23c3ff522cb90e4",
+      "bytes": 21560
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -904,8 +904,8 @@
     },
     "taskPerformanceProgressive": {
       "path": "docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json",
-      "sha256": "9fafc3f117f505890be26279257997935f0886f4345859a8cd1c5eab8c045650",
-      "bytes": 4617
+      "sha256": "413c9ba49f9e1c668cb4a912f63fda84e80d2d175390ac05776b0461afdbab70",
+      "bytes": 4693
     },
     "taskPerformanceProgressiveResult": {
       "path": "eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json",
@@ -5102,9 +5102,17 @@
             "asrtCandidates": 0,
             "budgetMs": 4000,
             "clientTimeoutMs": 10000,
-            "directClientMs": [
-              823,
-              1272
+            "shortQueryMs": [
+              100,
+              1300
+            ],
+            "longQueryMs": [
+              5100,
+              6300
+            ],
+            "longQueryChars": [
+              140,
+              155
             ]
           },
           "evidence": {
@@ -5115,8 +5123,8 @@
             "probe": "probe/reflex-factindex-v2.patch.yml"
           },
           "limitations": [
-            "V2 still failed all eight tasks (client timeout under DSH concurrency); no v2 candidate was selected, so this run does not show a dual-path recall gain.",
-            "Direct FactApiClient search on 1946 took 0.8-1.3 s, so the concurrent path, not selection, is the open issue.",
+            "V2 still failed all eight tasks (client timeout under the 8 s cap); no v2 candidate was selected, so this run does not show a dual-path recall gain.",
+            "Short direct queries return in 0.1-1.3 s, but the long H6 buildQuery takes 5.1-6.3 s, close to the cap; the timeout is long-query lexical scan cost, not selection.",
             "Single run, qwen3.5:4b-32k, assistant-audited."
           ]
         }
@@ -6299,6 +6307,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T21:50:35.314Z",
+  "updatedAt": "2026-12-02T22:00:09.822Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
