@@ -87,6 +87,31 @@ test("a slow optional source does not discard a fast sibling source", async () =
   assert.deepEqual(seen, [["fast"]]);
 });
 
+test("progressive mode publishes the base result before optional sources arrive", async () => {
+  const config = makeConfig({ openviking: { timeoutMs: 1000 } });
+  const router = {
+    recall: async () => ({ documents: [{ parsed: { facts: [{ id: "base", statement: "base" }] } }], route: "B", errors: [] })
+  };
+  const s = new RecallScheduler({ config, router });
+  const events = [];
+  const { promise } = s.schedule({
+    state: state("s-progressive"), need: need("n-progressive"), mode: "active",
+    progressive: true,
+    extraSources: [{ name: "slow", budgetMs: 200, run: () => new Promise((resolve) => setTimeout(() => resolve([{ id: "extra" }]), 60)) }],
+    extraBudgetMs: 200,
+    onPartial: ({ facts, partial }) => events.push({ phase: "partial", ids: facts.map((f) => f.id), partial, at: Date.now() }),
+    onReady: ({ facts, partial }) => events.push({ phase: "ready", ids: facts.map((f) => f.id), partial, at: Date.now() })
+  });
+  const out = await promise;
+  assert.equal(out.ok, true);
+  assert.equal(events.length, 3);
+  assert.deepEqual(events[0], { phase: "partial", ids: ["base"], partial: true, at: events[0].at });
+  assert.deepEqual(events[1], { phase: "partial", ids: ["extra"], partial: true, at: events[1].at });
+  assert.equal(events[2].phase, "ready");
+  assert.deepEqual(events[2].ids, ["base", "extra"]);
+  assert.ok(events[0].at <= events[1].at && events[1].at <= events[2].at);
+});
+
 test("cancelSession only cancels matching sessions", async () => {
   const config = makeConfig();
   const router = {

@@ -813,13 +813,7 @@ export class MemoryReflexApp {
     meta.lastStep = state.step;
     meta.evidenceVersion = state.evidenceVersion;
     state.recallMeta.set(need.id, meta);
-    const scheduled = this.recall.schedule({
-      state, need, mode, reason,
-      extraSources: [
-        { name: "fact-index", budgetMs: this.config.retrieval.factIndex.budgetMs, run: ({ query, signal }) => this.fetchFactIndexCandidates({ state, need, query, signal }) },
-        { name: "fact-api", run: ({ query, signal, timeoutMs }) => this.fetchFactApiCandidates({ state, need, query, signal, timeoutMs }) }
-      ],
-      onReady: async ({ facts, extraFacts = [], result, durationMs }) => {
+    const publishReady = async ({ facts, extraFacts = [], result, durationMs, partial = false }) => {
         if (result?.errors?.length || result?.degraded) {
           this.loggers.failures.write("async_recall_result", {
             needId: need.id, route: result.route, items: result.items.length,
@@ -847,7 +841,7 @@ export class MemoryReflexApp {
         // that names the old value can return only the old Topic fact while the
         // Fact API search is empty; follow its successor here too.
         let successors = 0;
-        if (!freshExtra.some((fact) => fact?.origin === "fact-api")) {
+        if (!partial && !freshExtra.some((fact) => fact?.origin === "fact-api")) {
           const resolvedSuccessors = await this.resolveTopicSuccessors({
             state, need, facts: rankedFacts, timeoutMs: this.config.openviking.timeoutMs
           });
@@ -859,9 +853,9 @@ export class MemoryReflexApp {
             successors = resolvedSuccessors.length;
           }
         }
-        this.loggers.decisions.write("async_recall_ready", {
+        this.loggers.decisions.write(partial ? "async_recall_partial" : "async_recall_ready", {
           sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
-          facts: rankedFacts.length, successors, durationMs: durationMs ?? null, route: result?.route ?? null
+          facts: rankedFacts.length, successors, partial, durationMs: durationMs ?? null, route: result?.route ?? null
         });
         this.indexFacts(view, rankedFacts);
         const existing = view.candidates.get(need.id)?.facts ?? [];
@@ -871,7 +865,15 @@ export class MemoryReflexApp {
           needId: need.id, facts: merged, readyAt: Date.now(), createdAtStep: state.step,
           expiresAtStep: state.step + this.config.injection.pendingTtlSteps + 2, route: "async"
         });
-      }
+    };
+    const scheduled = this.recall.schedule({
+      state, need, mode, reason, progressive: true,
+      extraSources: [
+        { name: "fact-index", budgetMs: this.config.retrieval.factIndex.budgetMs, run: ({ query, signal }) => this.fetchFactIndexCandidates({ state, need, query, signal }) },
+        { name: "fact-api", run: ({ query, signal, timeoutMs }) => this.fetchFactApiCandidates({ state, need, query, signal, timeoutMs }) }
+      ],
+      onPartial: async (payload) => publishReady({ ...payload, partial: true }),
+      onReady: async (payload) => publishReady({ ...payload, partial: false })
     });
     if (scheduled?.promise?.then) {
       scheduled.promise.then((r) => {

@@ -332,3 +332,9 @@
 - 组合臂首跑 7/8：H6 失败，因为单一时限的 `Promise.all` 在 Fact API 3 s 超时时把已完成的 FactIndex 结果一并丢弃。
 - 修复逐源预算（fact-index 1500 ms、fact-api 500 ms）后 8/8，8 次注入、1,770 tokens，p50/p95 34,311/66,812 ms；注入均来自权威 `dsh-plugin-config.md`。
 - 但 v2 搜索在 1946 上耗时 879–1,132 ms，8/8 任务 `recall_extra_late fact-api`，0 条 v2 断言进入候选。本结果证明“组合配置不拖累基路径”，不证明 v2 的召回增益；FactIndex 是实际工作路径。证据 `TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`；D-161。
+
+### 7.24 渐进发布解耦可选源延迟（2026-12-03）
+
+- 基路径（Topic ~100 ms、FactIndex ~200–300 ms）通过 `onPartial` 先发布，可选 Fact API 到达后再增量合并；16 次 partial 发布 97–308 ms，8/8 success、p50/p95 35,110/49,950 ms。
+- 即使把 v2 客户端超时提到 10 s、可选预算 4 s，8/8 任务仍 `fact_api_failed`，0 次 query、0 条 asrt 候选；直接客户端 0.8–1.3 s，属 DSH 并发路径的后端超时，不是选择算法。
+- 结论：渐进发布解决“可选源拖慢基路径”，但 v2 在该隔离服务上的并发可用性仍未解决；FactIndex 是实际召回路径。证据 `TASK-PERFORMANCE-PROGRESSIVE-20261203.json`；D-162。

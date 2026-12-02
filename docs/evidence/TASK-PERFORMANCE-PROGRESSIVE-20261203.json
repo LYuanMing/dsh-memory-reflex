@@ -1,0 +1,191 @@
+{
+  "schema": "task-performance-progressive-v1",
+  "generatedAt": "2026-12-02T21:48:37.130Z",
+  "purpose": "Publish the base Topic and FactIndex candidates before a slow optional Fact API source; test whether the combined arm keeps task success when the optional budget is raised to 4 s.",
+  "build": "working tree with progressive publish (round 58)",
+  "run": {
+    "file": "eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json",
+    "sha256": "fd257dd0862c899b5b84f34bb46d1bace901984597138cc589c1d751f5168bdc",
+    "tasks": 8,
+    "success": 8,
+    "injections": 8,
+    "tokens": 1770,
+    "p50Ms": 35110,
+    "p95Ms": 49950,
+    "partialPublishes": 16
+  },
+  "rows": [
+    {
+      "task": "H1",
+      "outcome": "success",
+      "answer": "110000",
+      "durationMs": 49950,
+      "partials": [
+        {
+          "facts": 64,
+          "durationMs": 140
+        },
+        {
+          "facts": 162,
+          "durationMs": 308
+        }
+      ],
+      "factApiFailed": 1,
+      "factApiLate": 1,
+      "factApiQueries": 0,
+      "asrtCandidates": 0
+    },
+    {
+      "task": "H2",
+      "outcome": "success",
+      "answer": "60000",
+      "durationMs": 30164,
+      "partials": [
+        {
+          "facts": 64,
+          "durationMs": 136
+        },
+        {
+          "facts": 83,
+          "durationMs": 210
+        }
+      ],
+      "factApiFailed": 1,
+      "factApiLate": 1,
+      "factApiQueries": 0,
+      "asrtCandidates": 0
+    },
+    {
+      "task": "H3",
+      "outcome": "success",
+      "answer": "120000",
+      "durationMs": 35110,
+      "partials": [
+        {
+          "facts": 64,
+          "durationMs": 173
+        },
+        {
+          "facts": 163,
+          "durationMs": 281
+        }
+      ],
+      "factApiFailed": 1,
+      "factApiLate": 1,
+      "factApiQueries": 0,
+      "asrtCandidates": 0
+    },
+    {
+      "task": "H4",
+      "outcome": "success",
+      "answer": "100000",
+      "durationMs": 41530,
+      "partials": [
+        {
+          "facts": 64,
+          "durationMs": 128
+        },
+        {
+          "facts": 91,
+          "durationMs": 195
+        }
+      ],
+      "factApiFailed": 1,
+      "factApiLate": 1,
+      "factApiQueries": 0,
+      "asrtCandidates": 0
+    },
+    {
+      "task": "H5",
+      "outcome": "success",
+      "answer": "50000",
+      "durationMs": 35497,
+      "partials": [
+        {
+          "facts": 64,
+          "durationMs": 172
+        },
+        {
+          "facts": 126,
+          "durationMs": 241
+        }
+      ],
+      "factApiFailed": 1,
+      "factApiLate": 1,
+      "factApiQueries": 0,
+      "asrtCandidates": 0
+    },
+    {
+      "task": "H6",
+      "outcome": "success",
+      "answer": "6000",
+      "durationMs": 18092,
+      "partials": [
+        {
+          "facts": 64,
+          "durationMs": 97
+        },
+        {
+          "facts": 219,
+          "durationMs": 205
+        }
+      ],
+      "factApiFailed": 1,
+      "factApiLate": 0,
+      "factApiQueries": 0,
+      "asrtCandidates": 0
+    },
+    {
+      "task": "H7",
+      "outcome": "success",
+      "answer": "根据 memory 中的记录，`recallDedupTurns` 的当前生效值是 **3**（默认值为5）。",
+      "durationMs": 21801,
+      "partials": [
+        {
+          "facts": 64,
+          "durationMs": 101
+        },
+        {
+          "facts": 186,
+          "durationMs": 196
+        }
+      ],
+      "factApiFailed": 1,
+      "factApiLate": 0,
+      "factApiQueries": 0,
+      "asrtCandidates": 0
+    },
+    {
+      "task": "H8",
+      "outcome": "success",
+      "answer": "30000",
+      "durationMs": 24485,
+      "partials": [
+        {
+          "facts": 64,
+          "durationMs": 106
+        },
+        {
+          "facts": 104,
+          "durationMs": 159
+        }
+      ],
+      "factApiFailed": 1,
+      "factApiLate": 0,
+      "factApiQueries": 0,
+      "asrtCandidates": 0
+    }
+  ],
+  "checks": {
+    "all_success": true,
+    "base_published_before_optional_source": true,
+    "fact_index_published_early": true,
+    "fact_api_did_not_contribute": true,
+    "no_fact_api_query_completed": true
+  },
+  "limitations": [
+    "All eight tasks still hit fact_api_failed (client timeout, effective 8 s cap) and 0 fact_api_query completed; v2 contributed no candidate. Direct FactApiClient search on 1946 returns in 0.8-1.3 s, so the timeout is specific to the DSH concurrent run and needs backend investigation.",
+    "Progressive publish proves base candidates became available before the optional source; it does not prove v2 recall gain.",
+    "Single run, qwen3.5:4b-32k, assistant-audited."
+  ]
+}

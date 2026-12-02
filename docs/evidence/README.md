@@ -1243,3 +1243,10 @@
 - 修复逐源预算（fact-index 1500 ms、fact-api 500 ms）与 `mergeRanked` 的 fact-api 25% 配额后复跑 **8/8**，8 次注入、1,770 tokens、p50/p95 34,311/66,812 ms；注入事实全部来自 `topics/openviking/dsh-plugin-config.md`。
 - 关键负结果：v2 搜索实测 879–1,132 ms，8/8 任务 `recall_extra_late fact-api`，`fact_api_query` 0 次，0 条 v2 断言进入候选；本结果只证明组合配置不拖累基路径，不证明 v2 召回增益（FactIndex 0 次迟到）。
 - 证据 `docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`（4,305 B，SHA256 `3769417ce68e60e25281e188ccc0312e66115e509960e5b41ea55d5369b8ffe7`）、结果 `eval/results/task-performance-heldout-factindex-v2-20261203.json`（SHA256 `28fe360c300cef3a23849c77133b0df941fbc5fe8d1dc6810d37936981f438dc`）；测试 523（标准 505 pass + 18 skipped、live 523/523）证据 `tests-full-20261203s.txt`（39,127 B，`f978e9e8…3df4`）、`tests-full-20261203v.txt`（39,031 B，`ee294256…5e61`）；D-161；evaluation §2.70。
+
+## 123. 渐进发布与可选源延迟解耦（2026-12-03）
+
+- `RecallScheduler` 新增 `progressive`/`onPartial`：base Topic 先发布，FactIndex 到达再合并，Fact API 最后合并；app 的 partial 阶段跳过 successor 解析。
+- 8 条 held-out：8/8 success、8 次注入、1,770 tokens、p50/p95 35,110/49,950 ms；16 次 partial 发布全部 97–308 ms（Topic ~100 ms、FactIndex ~200–300 ms）。
+- 负结果：v2 客户端超时提到 10 s、预算 4 s 后，8/8 仍 `fact_api_failed`，0 次 query、0 条 asrt 候选；直接客户端 0.8–1.3 s，超时只出现在 DSH 并发路径。
+- 证据 `docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`（4,617 B，SHA256 `9fafc3f117f505890be26279257997935f0886f4345859a8cd1c5eab8c045650`）、结果 `eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json`（SHA256 `fd257dd0862c899b5b84f34bb46d1bace901984597138cc589c1d751f5168bdc`）；测试 524（标准 506 pass + 18 skipped、live 524/524）证据 `tests-full-20261203s2.txt`（39,224 B，`cc90c89d…fae7`）、`tests-full-20261203v2.txt`（39,128 B，`18f3a442…e942`）；D-162；evaluation §2.71。

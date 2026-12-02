@@ -2445,6 +2445,21 @@
 
 **结果**：组合臂复跑 8/8，8 次注入、1,770 tokens，p50/p95 34,311/66,812 ms；注入均来自 `topics/openviking/dsh-plugin-config.md`。FactIndex 0 次迟到；Fact API v2 在 1946 上实测 879–1,132 ms，8/8 任务迟到，`fact_api_query` 0 次，无 v2 断言进入候选。
 
-**结论**：逐源预算修复了“可选源拖垮基路径”的真实缺陷；组合配置不再降级。但本轮没有测到 v2 的召回增益。要测增益需把 budget 提到约 1.2 s（接受发布延迟）或改成渐进发布（base 先发布、extras 后合并），两者都未做。
+**结论**：逐源预算修复了“可选源拖垮基路径”的真实缺陷；组合配置不再降级。但本轮没有测到 v2 的召回增益。要测增益需把 budget 提到约 1.2 s（接受发布延迟）或改成渐进发布（base 先发布、extras 后合并）；渐进发布见 D-162。
 
 **限制**：8 条 held-out、单模型、assistant 审计；mergeRanked 配额只由单测覆盖，本轮未触发（v2 全迟到）；不构成 Task Success 或生产放行证据。
+
+## D-162 渐进发布：基路径先发布、可选源后合并（2026-12-03）
+
+**问题**：D-161 的逐源预算避免了可选源拖垮整批，但最终发布仍要等最慢的可选源。若把 Fact API 预算提高到其真实延迟（约 1.2 s），首个候选发布被推迟，H6 这类只有两步的任务会在 step 2 前拿不到候选。
+
+**改动**：
+- `core/runtime/recall.mjs`：新增 `progressive` 与 `onPartial`。base `router.recall` 返回即调用 `onPartial`（Topic 候选）；每个 extra source 独立到达时再调用一次 `onPartial`（FactIndex、Fact API 各自合并）；全部结束后 `onReady` 做最终合并。
+- `core/runtime/app.mjs`：抽出 `publishReady`；`partial=true` 时跳过 `resolveTopicSuccessors`（该路径会再次访问 Fact API，不能在首次发布时阻塞），仍做 generation 检查、索引、`mergeRanked` 与候选写入；日志区分 `async_recall_partial` 与 `async_recall_ready`。
+- 单测：recall 8/8，新增“progressive 先 base 后 extra”的顺序断言（partial base → partial extra → ready 合并）。
+
+**结果**：8 条 held-out、可选预算 4 s、v2 客户端超时 10 s：**8/8 success**、8 次注入、1,770 tokens、p50/p95 35,110/49,950 ms；16 次 partial 发布全部 97–308 ms（Topic ~100 ms、FactIndex ~200–300 ms）。
+
+**负结果**：v2 仍 8/8 `fact_api_failed`（有效上限 8 s），`fact_api_query` 0 次、0 条 asrt 候选。直接 `FactApiClient.searchFacts` 对 1946 仅 0.8–1.3 s，说明超时只出现在 DSH 并发执行路径；这是隔离 Fact API 的并发/排队问题，未继续追后端。渐进发布解决“可选源延迟拖慢基路径”，不解决“v2 在该服务上不可用”。
+
+**限制**：单次运行、单模型、assistant 审计；partial 阶段注入的仍是 Topic/FactIndex 候选，v2 没有参与，不能宣称双路召回收益；生产 Active/Tier2 仍未放行。

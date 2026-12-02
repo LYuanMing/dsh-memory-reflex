@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "864743172def1ddb4fc5a75f7d7ced47d401969f9ff032add26822c9c914f45f",
-      "bytes": 290797
+      "sha256": "8db699ffc31ce264ab261c629c5f8f52c81eca62dbb1e6b42125c0aa9cc42fdb",
+      "bytes": 292742
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "a9e88e312b7594bcd2fe44a8e433d646729575b57c559da54efd5342e488f7cc",
-      "bytes": 165414
+      "sha256": "92a06b4c9288555ce79e82f2c6550b73a9d1c230e86fce75879be5504557249b",
+      "bytes": 167203
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "59536ac89f0b4b42b0e645002d03e8237a4cd97e76d469dfc668e7e1496534f2",
-      "bytes": 38591
+      "sha256": "4f6275ecd52c5fbbf0302041486d4ebd4d66678c0943fb28862a6c84077ea88b",
+      "bytes": 39301
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "64bfba979dd664f9821052967e7ae1c24883f3ce573c769f9c54502b98b3df20",
-      "bytes": 60989
+      "sha256": "dc2f3c0a1b4176275c8f03f9993960a0f4e092245472c30c9a2d992d91f49faa",
+      "bytes": 61699
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "88a7e78fe12af60fd1175c810b87513780892e6d379cdab95881464f105478a8",
-      "bytes": 178123
+      "sha256": "752421463a4d3dc52fbac59143c504e5caa6cff793278c5250e83add280a51b8",
+      "bytes": 179285
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "4415feb2eac1f82ace3e0d43a6bc49e92f5580e47dd490b84a9a993aac417700",
-      "bytes": 20597
+      "sha256": "cdb505772db5359e1989111377f90b5c29de3cced84bc75740472d7d3534f4a7",
+      "bytes": 21508
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -901,6 +901,21 @@
       "path": "eval/results/task-performance-heldout-factindex-v2-20261203.json",
       "sha256": "28fe360c300cef3a23849c77133b0df941fbc5fe8d1dc6810d37936981f438dc",
       "bytes": 14026
+    },
+    "taskPerformanceProgressive": {
+      "path": "docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json",
+      "sha256": "9fafc3f117f505890be26279257997935f0886f4345859a8cd1c5eab8c045650",
+      "bytes": 4617
+    },
+    "taskPerformanceProgressiveResult": {
+      "path": "eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json",
+      "sha256": "fd257dd0862c899b5b84f34bb46d1bace901984597138cc589c1d751f5168bdc",
+      "bytes": 13665
+    },
+    "taskPerformanceProgressiveProbe": {
+      "path": "probe/reflex-factindex-v2.patch.yml",
+      "sha256": "d3250ce6f839a6e87e5b768b41e02e2968263fd3c37118dee19bfbbb505519da",
+      "bytes": 2690
     }
   },
   "acceptance": {
@@ -949,23 +964,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203s.txt",
-        "standardSha256": "82e69c02306a2f92cccd2fd7825ae89bf55f0ecd425cdd1dd8dd54302e288ffe",
-        "standardBytes": 39132,
-        "full": "docs/evidence/tests-full-20261203v.txt",
-        "fullSha256": "d757c04503c32fbed59e331e2a49c7510495f1708e2b86447e1be33340e442f2",
-        "fullBytes": 39036,
+        "standard": "docs/evidence/tests-full-20261203s2.txt",
+        "standardSha256": "cc90c89d0d71754afc9f2538d00f5adf198cf45bd0b47308605cd71d5a79fae7",
+        "standardBytes": 39224,
+        "full": "docs/evidence/tests-full-20261203v2.txt",
+        "fullSha256": "18f3a442849c93ccb378cb79c8553a7d8f1291a37c09ea02d8f7501d6b82e942",
+        "fullBytes": 39128,
         "count": {
-          "tests": 523,
-          "pass": 523,
+          "tests": 524,
+          "pass": 524,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 523,
-          "livePass": 523,
+          "liveTests": 524,
+          "livePass": 524,
           "liveSkipped": 0,
           "standard": {
-            "tests": 523,
-            "pass": 505,
+            "tests": 524,
+            "pass": 506,
             "skipped": 18
           }
         }
@@ -5066,6 +5081,44 @@
             "This run proves the combined configuration does not degrade the FactIndex base path, not that v2 adds recall.",
             "Single run per task, qwen3.5:4b-32k, assistant-audited."
           ]
+        },
+        "progressiveArm": {
+          "status": "isolated-run-base-not-degraded",
+          "date": "2026-12-03",
+          "tasks": 8,
+          "success": 8,
+          "injections": 8,
+          "tokens": 1770,
+          "p50Ms": 35110,
+          "p95Ms": 49950,
+          "partialPublishes": 16,
+          "partialMs": {
+            "min": 97,
+            "max": 308
+          },
+          "factApi": {
+            "queries": 0,
+            "failed": 8,
+            "asrtCandidates": 0,
+            "budgetMs": 4000,
+            "clientTimeoutMs": 10000,
+            "directClientMs": [
+              823,
+              1272
+            ]
+          },
+          "evidence": {
+            "report": "docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json",
+            "reportSha256": "9fafc3f117f505890be26279257997935f0886f4345859a8cd1c5eab8c045650",
+            "result": "eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json",
+            "resultSha256": "fd257dd0862c899b5b84f34bb46d1bace901984597138cc589c1d751f5168bdc",
+            "probe": "probe/reflex-factindex-v2.patch.yml"
+          },
+          "limitations": [
+            "V2 still failed all eight tasks (client timeout under DSH concurrency); no v2 candidate was selected, so this run does not show a dual-path recall gain.",
+            "Direct FactApiClient search on 1946 took 0.8-1.3 s, so the concurrent path, not selection, is the open issue.",
+            "Single run, qwen3.5:4b-32k, assistant-audited."
+          ]
         }
       },
       "e2Sufficiency": {
@@ -6246,6 +6299,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T21:25:12.571Z",
+  "updatedAt": "2026-12-02T21:50:35.314Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

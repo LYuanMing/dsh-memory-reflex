@@ -383,3 +383,10 @@
 - 8 条 held-out 组合臂复跑 8/8、8 次注入、1,770 tokens、p50/p95 34,311/66,812 ms；注入事实来自 `topics/openviking/dsh-plugin-config.md`。
 - 负结果：隔离 1946 的 v2 搜索 879–1,132 ms，超过 500 ms 预算，8/8 任务迟到、0 条 v2 断言进入候选；本臂只证明“不拖累基路径”，未证明 v2 召回增益。
 - 测试 523（标准 505 pass + 18 skipped；live 523/523）；D-161；evaluation §2.70；证据 `docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`。
+
+## 渐进发布（2026-12-03）
+
+- `RecallScheduler` 新增 `progressive`/`onPartial`：base Topic 先发布，FactIndex 到达合并，Fact API 最后合并；app 的 partial 阶段跳过 successor 解析，避免第二次 Fact API 调用阻塞首次发布。
+- 8 条 held-out（可选预算 4 s、v2 超时 10 s）：8/8 success、1,770 tokens、p50/p95 35,110/49,950 ms；16 次 partial 发布 97–308 ms。
+- v2 仍 8/8 `fact_api_failed`、0 次 query、0 条 asrt 候选；直接客户端 0.8–1.3 s，属 DSH 并发路径的后端超时。
+- 测试 524（标准 506 pass + 18 skipped；live 524/524）；D-162；evaluation §2.71；证据 `docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`。

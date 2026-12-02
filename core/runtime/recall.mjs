@@ -33,7 +33,7 @@ export class RecallScheduler {
     }
     return this.perSession.get(sessionId);
   }
-  schedule({ state, need, mode, reason = "async", onReady = null, extraSources = [], extraBudgetMs = null }) {
+  schedule({ state, need, mode, reason = "async", onReady = null, onPartial = null, progressive = false, extraSources = [], extraBudgetMs = null }) {
     const taskId = state.nextId("task");
     const sessionSem = this.semaphore(state.sessionId);
     const controller = new AbortController();
@@ -80,25 +80,41 @@ export class RecallScheduler {
               this.logger?.("recall_extra_late", { task: taskId, need: need.id, source: name, budgetMs: budget });
               return [];
             }
+            if (progressive && onPartial) {
+              const facts = Array.isArray(bounded) ? bounded : (bounded?.facts ?? []);
+              if (facts.length) {
+                await onPartial({
+                  need, facts, extraFacts: facts, source: name,
+                  result: { route: null, items: [], documents: [], errors: [] },
+                  mode, reason, durationMs: Date.now() - startedAt, partial: true
+                });
+              }
+            }
             return bounded;
           } finally {
             if (sourceTimer) clearTimeout(sourceTimer);
           }
         }));
-        const [result, extraResultsRaw] = await Promise.race([
-          Promise.all([
-            this.router.recall({
-              query,
-              sessionId: state.sessionId,
-              needId: need.id,
-              sync: false,
-              timeoutMs: this.config.openviking.timeoutMs,
-              signal: controller.signal
-            }),
-            extraPromise
-          ]),
+        const result = await Promise.race([
+          this.router.recall({
+            query,
+            sessionId: state.sessionId,
+            needId: need.id,
+            sync: false,
+            timeoutMs: this.config.openviking.timeoutMs,
+            signal: controller.signal
+          }),
           timeout
         ]);
+        // Progressive mode publishes the base Topic result first; optional
+        // sources merge into the candidate pool when they arrive, without
+        // holding the first publish (and the next model step) behind them.
+        if (progressive && onPartial) {
+          const baseFacts = [];
+          for (const doc of result.documents) baseFacts.push(...doc.parsed.facts);
+          await onPartial({ need, facts: baseFacts, extraFacts: [], result, mode, reason, durationMs: Date.now() - startedAt, partial: true });
+        }
+        const extraResultsRaw = await Promise.race([extraPromise, timeout]);
         const extraResults = extraResultsRaw ?? [];
         if (controller.signal.aborted) {
           this.logger?.("recall_cancelled", { task: taskId, need: need.id });

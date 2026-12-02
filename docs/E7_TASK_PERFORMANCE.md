@@ -187,3 +187,11 @@
 - 复跑：**8/8 success**、8 次注入、1,770 tokens、p50/p95 34,311/66,812 ms；所有注入事实来自 `topics/openviking/dsh-plugin-config.md`。
 - 限制（关键）：隔离 1946 的 v2 搜索耗时 879–1,132 ms，超过 500 ms 预算，8/8 任务 v2 全部迟到，`fact_api_query` 0 次，无 v2 断言进入候选；因此这是“组合配置不拖累 FactIndex 基路径”，不是 v2 召回增益。要测后者需提高预算并接受最多约 1.2 s 的发布延迟，或改造为渐进发布；两者都未做。
 - 证据：`docs/evidence/TASK-PERFORMANCE-HELDOUT-FACTINDEX-V2-20261203.json`（SHA256 `3769417c…8ffe7`）；D-161。
+
+## 13. 渐进发布：基路径先发布、可选源后合并（2026-12-03）
+
+- 目的：不靠压低可选预算，而是让 base Topic 立即可用、FactIndex 到达即合并、v2 最后合并，检验提高 v2 预算后是否仍保持 8/8。
+- 实现：`RecallScheduler.schedule` 新增 `progressive`/`onPartial`；每个来源独立 `onPartial`；app 的 `publishReady` 在 partial 阶段跳过慢的 successor 解析。
+- 结果：8/8 success，p50/p95 35,110/49,950 ms；16 次 partial 发布 97–308 ms（Topic ~100 ms、FactIndex ~200–300 ms），v2 不再阻塞首次候选发布。
+- 负结果：v2 仍 8/8 `fact_api_failed`（4 s 可选预算、客户端 8 s 上限），0 次 query、0 条 asrt 候选；直接客户端 0.8–1.3 s，说明是 DSH 并发路径下的后端超时。
+- 证据：`docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`（SHA256 `9fafc3f1…5650`）；D-162。
