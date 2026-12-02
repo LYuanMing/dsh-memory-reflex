@@ -338,3 +338,9 @@
 - 基路径（Topic ~100 ms、FactIndex ~200–300 ms）通过 `onPartial` 先发布，可选 Fact API 到达后再增量合并；16 次 partial 发布 97–308 ms，8/8 success、p50/p95 35,110/49,950 ms。
 - 即使把 v2 客户端超时提到 10 s、可选预算 4 s，8/8 任务仍 `fact_api_failed`，0 次 query、0 条 asrt 候选；直接请求短查询 0.1–1.3 s、H6 长查询 5.1–6.3 s，属长查询检索成本接近 8 s 上限，不是选择算法。
 - 结论：渐进发布解决“可选源拖慢基路径”，但 v2 在该隔离服务上的长查询耗时（5.1–6.3 s）仍使其超时；FactIndex 是实际召回路径。证据 `TASK-PERFORMANCE-PROGRESSIVE-20261203.json`；D-162。
+
+### 7.25 Fact API v2 结果上限 10 后的 held-out（2026-12-03）
+
+- 直接探测：`/v2/assertions` 同一长查询 limit=40 为 9,164 ms、10 为 1,958 ms、3 为 845 ms、1 为 526 ms；默认 40 条是 8 s 超时的直接原因之一。
+- 修改 `retrieval.factApi.maxFacts` 40→10、`timeoutMs` 1200→8000；复跑 8 条 held-out **8/8 success**，8/8 `fact_api_query returned=10`、0 次失败，v2 partial 4.2–5.7 s。
+- 限制：8 条注入全部是 base Topic 事实，0 条 `asrt-` 被选中；只证明 v2 在预算内可用，不证明召回增益。证据 `V2-LIMIT10-HELDOUT-20261203.json`；D-163。

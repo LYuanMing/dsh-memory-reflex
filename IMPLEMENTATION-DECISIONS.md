@@ -2463,3 +2463,13 @@
 **负结果**：v2 仍 8/8 `fact_api_failed`（有效上限 8 s），`fact_api_query` 0 次、0 条 asrt 候选。直接请求 1946：短查询 0.1–1.3 s，H6 这类长 `buildQuery` 查询 5.1–6.3 s，已接近 8 s 上限；因此超时主要是长查询的词项检索成本（并发可能放大），不是 DSH 并发本身，也不是选择算法。渐进发布解决“可选源延迟拖慢基路径”，不解决“v2 长查询在该服务上过慢”。初次归因写成“DSH 并发路径”，随后用直连长/短查询对比修正为长查询检索成本；更正保留在此，避免把未证实的并发假设当成结论。
 
 **限制**：单次运行、单模型、assistant 审计；partial 阶段注入的仍是 Topic/FactIndex 候选，v2 没有参与，不能宣称双路召回收益；生产 Active/Tier2 仍未放行。
+
+## D-163 Fact API v2 结果上限按序列化成本收紧
+
+**问题**：D-162 中 8/8 v2 任务超时。直接探测 `GET /v2/assertions` 发现耗时随返回断言数增长：同一长查询 limit=40 为 9,164 ms、10 为 1,958 ms、3 为 845 ms、1 为 526 ms；默认 `maxFacts: 40` 让 v2 在 8 s 上限内几乎必然失败。
+
+**修改**：`retrieval.factApi` 默认 `maxFacts` 40→10、`timeoutMs` 1200→8000。依据是 v2 在联合架构中承担资格/后继/少量补充，不承担批量候选召回（D-104/D-159）。
+
+**结果**：8 条 held-out 复跑 **8/8 success**；8/8 任务 `fact_api_query returned=10`、0 次 `fact_api_failed`，v2 partial 4.2–5.7 s，总耗时 15–36 s。
+
+**限制**：8 条注入仍全部是 base Topic 事实（`F41849f5df6`/`F3e8b92eae4`/`F54971e3e0d`），0 条 `asrt-` 被选中；只证明 v2 在预算内可用且不拖累基路径，不证明召回增益。结果 `eval/results/task-performance-heldout-v2-limit10.json`（SHA256 `36030d1f…a695`）；证据 `docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`。

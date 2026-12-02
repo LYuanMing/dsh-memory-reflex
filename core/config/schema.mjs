@@ -71,8 +71,11 @@ export const DEFAULT_CONFIG = Object.freeze({
       baseUrl: "http://127.0.0.1:1940",
       apiKeyEnv: "FACT_API_KEY",
       apiKey: "",
-      timeoutMs: 1200,
-      maxFacts: 40,
+      // The v2 assertion search serializes whole assertions: 40 results took
+      // 5-9 s on the 11k-assertion snapshot, 10 results 2-6 s. The default is
+      // sized for the validity/successor role, not bulk candidate recall.
+      timeoutMs: 8000,
+      maxFacts: 10,
       allowStale: false,
       requireFresh: true,
       allowRemote: false,

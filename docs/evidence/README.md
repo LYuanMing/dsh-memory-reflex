@@ -1250,3 +1250,10 @@
 - 8 条 held-out：8/8 success、8 次注入、1,770 tokens、p50/p95 35,110/49,950 ms；16 次 partial 发布全部 97–308 ms（Topic ~100 ms、FactIndex ~200–300 ms）。
 - 负结果：v2 客户端超时提到 10 s、预算 4 s 后，8/8 仍 `fact_api_failed`，0 次 query、0 条 asrt 候选；直接请求短查询 0.1–1.3 s、H6 长查询 5.1–6.3 s，属长查询检索成本接近 8 s 上限。
 - 证据 `docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`（4,617 B，SHA256 `9fafc3f117f505890be26279257997935f0886f4345859a8cd1c5eab8c045650`）、结果 `eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json`（SHA256 `fd257dd0862c899b5b84f34bb46d1bace901984597138cc589c1d751f5168bdc`）；测试 524（标准 506 pass + 18 skipped、live 524/524）证据 `tests-full-20261203s2.txt`（39,224 B，`cc90c89d…fae7`）、`tests-full-20261203v2.txt`（39,128 B，`18f3a442…e942`）；D-162；evaluation §2.71。
+
+## 124. Fact API v2 结果上限 10（2026-12-03）
+
+- 直接探测 `GET /v2/assertions`：同一长查询 limit=40 为 9,164 ms、10 为 1,958 ms、3 为 845 ms、1 为 526 ms；默认 40 条能在 8 s 客户端上限内超时。
+- 修改 `retrieval.factApi.maxFacts` 40→10、`timeoutMs` 1200→8000；v2 只承担资格/后继/少量补充。
+- 8 条 held-out 复跑 **8/8 success**，8/8 `fact_api_query returned=10`、0 次 `fact_api_failed`，v2 partial 4.2–5.7 s，总耗时 15–36 s。
+- 限制：8 条注入仍全部是 base Topic 事实，0 条 `asrt-` 被选中；不证明 v2 召回增益。证据 `docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`（3,547 B，SHA256 `5bb3ba4ba2e172a013b43c248580ec5718f0ea5e0f2a1196a5936899f0127a83`）、结果 `eval/results/task-performance-heldout-v2-limit10.json`（13,710 B，SHA256 `36030d1fa84e207016072a9e1482259ef6cd9c1d30e15d97b0c15c31e620a695`）；测试 524（标准 506 pass + 18 skipped、live 524/524）证据 `docs/evidence/tests-full-20261203w.txt`（38,208 B，SHA256 `05e4e884…65bf`）、`tests-full-20261203x.txt`（38,077 B，`2e0a7266…0b8a`）；D-163；evaluation §2.72。

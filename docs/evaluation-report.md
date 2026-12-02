@@ -1272,4 +1272,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 结果：8/8 success、8 次注入、1,770 tokens、p50/p95 **35,110/49,950 ms**；16 次 partial 发布全部在 **97–308 ms** 完成（每任务 2 次：Topic 约 100 ms、FactIndex 约 200–300 ms），慢的 v2 不再阻塞首次发布。
 - 关键负结果：即使 `factApi.timeoutMs` 提到 10 s、可选预算 4 s，8/8 任务仍 `fact_api_failed`（客户端有效上限 8 s），`fact_api_query` 0 次、0 条 asrt 候选。直接请求 1946：短查询 0.1–1.3 s，但 H6 这类长 `buildQuery` 查询实测 **5.1–6.3 s**，已接近 8 s 上限；因此超时主要来自长查询的词项检索成本（并发可能放大），不是 Reflex 选择算法。本轮未继续优化后端检索。
 - 限制：本结果证明渐进发布能把基路径从可选源延迟中解耦，不证明 v2 召回增益；单次运行、单模型、assistant 审计。
+
+### 2.72 Fact API v2 结果上限与 held-out 复跑（2026-12-03）
+
+- 直接探测：同一长查询 `GET /v2/assertions` 的耗时随返回断言数增长，limit=40 为 9,164 ms、10 为 1,958 ms、3 为 845 ms、1 为 526 ms；默认 `maxFacts: 40` 足以在 8 s 客户端上限内超时。
+- 修改：`retrieval.factApi.maxFacts` 默认 40→10、`timeoutMs` 1200→8000。v2 只承担资格/后继/少量补充，不承担批量候选召回。
+- 复跑 8 条 held-out（B 臂：Reflex active + FactIndex hybrid + v2）：**8/8 success**；8/8 任务 `fact_api_query returned=10`、0 次 `fact_api_failed`；v2 partial 4.2–5.7 s，总耗时 15–36 s。
+- 关键限制：8 条注入仍全部是 base Topic 事实（`F41849f5df6`/`F3e8b92eae4`/`F54971e3e0d`），**0 条 `asrt-` 事实被选中**；本实验不证明 v2 召回增益。
+- 结果 `eval/results/task-performance-heldout-v2-limit10.json`（SHA256 `36030d1f…a695`）；证据 `docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`；D-163。
 - 证据 `docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`（4,617 B，SHA256 `9fafc3f117f505890be26279257997935f0886f4345859a8cd1c5eab8c045650`）与结果 `eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json`（SHA256 `fd257dd0862c899b5b84f34bb46d1bace901984597138cc589c1d751f5168bdc`）；D-162。

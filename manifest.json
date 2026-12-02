@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "b5648dc833cb81a4aaae2acbecc1f18f76a5b6bb52d5f7d72dbf34e17ab6a71e",
-      "bytes": 292989
+      "sha256": "9229f6279bfb26ccbdd8526b05dba7ab56d18a6cfc897fee42df81712960cf87",
+      "bytes": 294059
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "bb873c1f917cb890ac571a5556d4271d5db0832b460d3163f8d8383737b3a6aa",
-      "bytes": 167278
+      "sha256": "ad9b3ba09085a8eb1b0d74cf6a23d81b6598c3889474d12e815870755728c8fa",
+      "bytes": 168287
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "adc749539293ed274e4f7a5157b9203dab4c296ecc65525a047353a4c8d8ecc6",
-      "bytes": 39360
+      "sha256": "2cf9bb6b9a7ca24165d783d16e8e7a732da96f40690225d18da63d789407f5c0",
+      "bytes": 39983
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "eb00046b376b71575a7a1bd5977e20ff0ab76f73d49a8267ac7ed1644762ac29",
-      "bytes": 61738
+      "sha256": "4ba7748633f9fec43781d4b7612ae886d5c00ddfbdcccae63c11da45299a2d0e",
+      "bytes": 62397
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "b56408dd54a9d41b1044c09fe05eea36395913ba1ef82e4e657f3f2e55fc7b8f",
-      "bytes": 179324
+      "sha256": "9a9a2012a8e8f49da65a01cdd3b271c4c5894c9cbc92aa6b84b20155977238a4",
+      "bytes": 180476
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "ae213923b6602f28604ed3616a51442623e089f196887e8cb23c3ff522cb90e4",
-      "bytes": 21560
+      "sha256": "e2c9c2adc5ef8e298333e96e63726e990bf3d9a2a1b49a20ea338baa71da9174",
+      "bytes": 22690
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -499,8 +499,8 @@
     },
     "taskPerformanceRunner": {
       "path": "eval/task-performance.mjs",
-      "sha256": "5eb20e4bd6a5032e21ff3edb788a556c15f12e66c6202bf61652ead2dc710c18",
-      "bytes": 8614
+      "sha256": "c505fbf1ab94f7af13eb3f756bf9cfd31d09214c39762fa0a698ab4e755c1e0b",
+      "bytes": 8623
     },
     "taskPerformanceSummary": {
       "path": "eval/summarize-task-performance.mjs",
@@ -916,6 +916,21 @@
       "path": "probe/reflex-factindex-v2.patch.yml",
       "sha256": "d3250ce6f839a6e87e5b768b41e02e2968263fd3c37118dee19bfbbb505519da",
       "bytes": 2690
+    },
+    "v2Limit10Evidence": {
+      "path": "docs/evidence/V2-LIMIT10-HELDOUT-20261203.json",
+      "sha256": "5bb3ba4ba2e172a013b43c248580ec5718f0ea5e0f2a1196a5936899f0127a83",
+      "bytes": 3547
+    },
+    "v2Limit10Result": {
+      "path": "eval/results/task-performance-heldout-v2-limit10.json",
+      "sha256": "36030d1fa84e207016072a9e1482259ef6cd9c1d30e15d97b0c15c31e620a695",
+      "bytes": 13710
+    },
+    "v2Limit10Probe": {
+      "path": "probe/reflex-factindex-v2-limit10.patch.yml",
+      "sha256": "3241c0c712d1670aef4b0e25851dbd529f898883c49a5a8b30a44c42e4c8b3d0",
+      "bytes": 2694
     }
   },
   "acceptance": {
@@ -964,12 +979,12 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203s2.txt",
-        "standardSha256": "cc90c89d0d71754afc9f2538d00f5adf198cf45bd0b47308605cd71d5a79fae7",
-        "standardBytes": 39224,
-        "full": "docs/evidence/tests-full-20261203v2.txt",
-        "fullSha256": "18f3a442849c93ccb378cb79c8553a7d8f1291a37c09ea02d8f7501d6b82e942",
-        "fullBytes": 39128,
+        "standard": "docs/evidence/tests-full-20261203w.txt",
+        "standardSha256": "05e4e88490ac4be7076c7b72dbb02f36f454072f92fc6307c8c1942548bf65bf",
+        "standardBytes": 39277,
+        "full": "docs/evidence/tests-full-20261203x.txt",
+        "fullSha256": "2e0a7266fa821df2013071b5ad2b8589165f18f23fd3d380133a0d9f8cbc0b8a",
+        "fullBytes": 39146,
         "count": {
           "tests": 524,
           "pass": 524,
@@ -6163,6 +6178,37 @@
           "bytes": 14968
         },
         "note": "8 answer-bearing injections all land before the next model request; candidate OTR is pulled down by per-session working_directory recovery needs; not recall quality or Task Success"
+      },
+      "v2Limit10": {
+        "status": "isolated-run-base-not-degraded",
+        "date": "2026-12-03",
+        "tasks": 8,
+        "success": 8,
+        "factApiQueries": 8,
+        "factApiFailed": 0,
+        "returnedPerTask": 10,
+        "queryPartialMs": [
+          4198,
+          5691
+        ],
+        "v2FactsSelected": 0,
+        "baseFactsSelected": 8,
+        "defaults": {
+          "maxFacts": 10,
+          "timeoutMs": 8000
+        },
+        "evidence": {
+          "report": "docs/evidence/V2-LIMIT10-HELDOUT-20261203.json",
+          "reportSha256": "5bb3ba4ba2e172a013b43c248580ec5718f0ea5e0f2a1196a5936899f0127a83",
+          "result": "eval/results/task-performance-heldout-v2-limit10.json",
+          "resultSha256": "36030d1fa84e207016072a9e1482259ef6cd9c1d30e15d97b0c15c31e620a695",
+          "probe": "probe/reflex-factindex-v2-limit10.patch.yml"
+        },
+        "limitations": [
+          "All eight injected facts are base Topic facts; no asrt assertion was selected, so this does not show a recall gain.",
+          "Single run, qwen3.5:4b-32k, assistant-audited.",
+          "The v2 assertion search is lexical and serializes whole assertions; 4-6 s per query is backend cost."
+        ]
       }
     },
     "capabilities": [
@@ -6307,6 +6353,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T22:00:09.822Z",
+  "updatedAt": "2026-12-02T22:22:14.359Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

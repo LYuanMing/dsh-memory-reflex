@@ -91,7 +91,7 @@ for (const task of cases) {
     const expected = norm(task.expected);
     const graded = gradeOutcome(task.status, answer, task.expected);
     const outcome = graded.outcome;
-    const auditDir = join(work, "reflex-" + task.id);
+    const auditDir = join(work, "reflex-" + task.id + runTag);
     let injected = 0, sessionId = null;
     if (arm === "P" && existsSync(join(work, "proposed-" + task.id, "decisions.jsonl"))) {
       const lines = readFileSync(join(work, "proposed-" + task.id, "decisions.jsonl"), "utf8").trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);

@@ -195,3 +195,11 @@
 - 结果：8/8 success，p50/p95 35,110/49,950 ms；16 次 partial 发布 97–308 ms（Topic ~100 ms、FactIndex ~200–300 ms），v2 不再阻塞首次候选发布。
 - 负结果：v2 仍 8/8 `fact_api_failed`（4 s 可选预算、客户端 8 s 上限），0 次 query、0 条 asrt 候选；直接请求短查询 0.1–1.3 s、H6 长查询 5.1–6.3 s，说明是长查询检索成本接近上限，不是选择算法。
 - 证据：`docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`（SHA256 `9fafc3f1…5650`）；D-162。
+
+## 14. Fact API v2 结果上限 10（2026-12-03）
+
+- 诊断：`GET /v2/assertions` 的耗时随返回断言数增长——同一长查询 limit=40 为 9,164 ms、10 为 1,958 ms、3 为 845 ms、1 为 526 ms。默认 `maxFacts: 40` 是 v2 在 8 s 上限内失败的直接原因之一。
+- 修改：`retrieval.factApi` 默认 `maxFacts` 40→10、`timeoutMs` 1200→8000（v2 只为资格/后继/少量补充，不承担批量候选召回）。
+- 复跑 8 条 held-out：**8/8 success**，8/8 任务 `fact_api_query returned=10`、0 次 `fact_api_failed`，v2 partial 4.2–5.7 s；总耗时 15–36 s。
+- 关键限制：8 条注入仍全部是 base Topic 事实（`F41849f5df6`/`F3e8b92eae4`/`F54971e3e0d`），**0 条 asrt 被选中**——本实验只证明“v2 在预算内可用、不拖累基路径”，不证明 v2 召回增益。
+- 证据：`docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`；结果 `eval/results/task-performance-heldout-v2-limit10.json`（SHA256 `36030d1f…a695`）；测试 524（标准 506 pass + 18 skipped、live 524/524）证据 `tests-full-20261203w.txt`/`tests-full-20261203x.txt`；D-163。

@@ -1,0 +1,114 @@
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- insert:
+    - id: llm-pi-ai
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          ollama:
+            api: openai-completions
+            baseURL: http://127.0.0.1:11434/v1
+            apiKeyEnv: OLLAMA_API_KEY
+            models:
+              - id: qwen3.5:4b-32k
+                name: Qwen 3.5 4B (Ollama)
+                contextWindow: 32768
+                maxTokens: 2048
+                reasoningEfforts: false
+- id: agent-default-model
+  config:
+    provider: ollama
+    model: qwen3.5:4b-32k
+- id: rea-mcp
+  disabled: true
+- id: skill
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: commands
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: subagent
+  disabled: true
+- id: agent-team
+  disabled: true
+- id: workflow-ptc
+  disabled: true
+- id: ptc-runtime
+  disabled: true
+- id: goal
+  disabled: true
+- id: goal-round-driver
+  disabled: true
+- id: plan-mode
+  disabled: true
+- id: mcp-resources
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-bash
+  disabled: true
+- insert:
+    - id: dsh-memory-reflex
+      name: 'D:/OpenVikingData/dsh-memory-reflex/index.mjs'
+      config:
+        mode: active
+        scope:
+          project: openviking
+        retrieval:
+          route: find
+          maxTopics: 5
+          factApi:
+            enabled: true
+            apiVersion: v2
+            baseUrl: http://127.0.0.1:1946
+            apiKeyEnv: FACT_API_KEY
+            timeoutMs: 10000
+            extraBudgetMs: 10000
+            maxFacts: 10
+            expectedGeneration: gen-d71ec77d894471682c7e4dbe
+            requireCurrentSnapshot: true
+          factIndex:
+            enabled: true
+            mode: hybrid
+            statePath: 'D:/OpenVikingData/dsh-memory-reflex/_work/ollama-fact-index.json'
+            maxFacts: 4000
+            embedding:
+              provider: ollama
+              baseUrl: http://127.0.0.1:11434
+              model: bge-m3:latest
+              dimension: 1024
+              timeoutMs: 30000
+        openviking:
+          baseUrl: http://127.0.0.1:1934
+          apiKeyEnv: OPENVIKING_API_KEY
+          timeoutMs: 8000
+        audit:
+          dir: 'D:/OpenVikingData/_work/reflex-ollama-task'
+
+

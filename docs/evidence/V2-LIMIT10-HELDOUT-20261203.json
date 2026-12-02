@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "experiment": "v2-limit10-heldout",
+  "date": "2026-12-03",
+  "purpose": "Test whether capping Fact API v2 search results at 10 keeps the assertion search inside its budget without degrading the base FactIndex arm on the eight held-out tasks.",
+  "run": {
+    "cases": "eval/task-performance-heldout.json",
+    "arm": "B (Reflex active + FactIndex hybrid + Fact API v2)",
+    "patch": "probe/reflex-factindex-v2-limit10.patch.yml",
+    "model": "qwen3.5:4b-32k",
+    "backend": "isolated Fact API v2 127.0.0.1:1946, registry joint-registry-3, KSC ksc-snapshot-1, generation gen-d71ec77d894471682c7e4dbe",
+    "result": "eval/results/task-performance-heldout-v2-limit10.json",
+    "resultBytes": 13710,
+    "resultSha256": "36030d1fa84e207016072a9e1482259ef6cd9c1d30e15d97b0c15c31e620a695"
+  },
+  "tasks": [
+    {
+      "task": "H1",
+      "session": "session-0750ed8f-add3-4938-a4ce-7d30ae5e379b",
+      "returned": 10,
+      "queryPartialMs": 4238,
+      "injected": [
+        "F41849f5df6"
+      ]
+    },
+    {
+      "task": "H2",
+      "session": "session-b82538d3-223e-49e8-9fb7-72846db5773d",
+      "returned": 10,
+      "queryPartialMs": 4504,
+      "injected": [
+        "F41849f5df6"
+      ]
+    },
+    {
+      "task": "H3",
+      "session": "session-cd68b043-4556-4d7e-8e64-b340dadf4e9d",
+      "returned": 10,
+      "queryPartialMs": 4242,
+      "injected": [
+        "F3e8b92eae4"
+      ]
+    },
+    {
+      "task": "H4",
+      "session": "session-29ae9bb1-6ba8-48a8-b65b-9add81c9a69f",
+      "returned": 10,
+      "queryPartialMs": 5691,
+      "injected": [
+        "F54971e3e0d"
+      ]
+    },
+    {
+      "task": "H5",
+      "session": "session-1000abb1-6d25-4611-ba4d-68c8ec0302fd",
+      "returned": 10,
+      "queryPartialMs": 4198,
+      "injected": [
+        "F54971e3e0d"
+      ]
+    },
+    {
+      "task": "H6",
+      "session": "session-fbe0d6ff-b637-4a53-abed-a3cc9ddb9f9b",
+      "returned": 10,
+      "queryPartialMs": 4241,
+      "injected": [
+        "F54971e3e0d"
+      ]
+    },
+    {
+      "task": "H7",
+      "session": "session-7872ee87-34ac-426e-af75-d47933598109",
+      "returned": 10,
+      "queryPartialMs": 4314,
+      "injected": [
+        "F54971e3e0d"
+      ]
+    },
+    {
+      "task": "H8",
+      "session": "session-0a14a44f-20b3-480b-951a-eb89e5f36e58",
+      "returned": 10,
+      "queryPartialMs": 4379,
+      "injected": [
+        "F3e8b92eae4"
+      ]
+    }
+  ],
+  "checks": {
+    "allTasksSucceeded": true,
+    "factApiQueried": 8,
+    "factApiFailed": 0,
+    "returnedPerTask": 10,
+    "truncated": true,
+    "v2FactSelected": 0,
+    "baseFactsSelected": 8
+  },
+  "latencyProbe": {
+    "endpoint": "GET /v2/assertions?q=<H6 buildQuery>&limit=N",
+    "limits": {
+      "1": 526,
+      "3": 845,
+      "10": 1958,
+      "40": 9164
+    },
+    "note": "Latency scales with the number of serialized assertions; the same long query took 5.1-6.3 s at limit 40 in an earlier probe."
+  },
+  "defaultsChanged": {
+    "factApi": {
+      "timeoutMs": 8000,
+      "maxFacts": 10
+    }
+  },
+  "limitations": [
+    "8 held-out tasks, single run, qwen3.5:4b-32k; not a statistical comparison.",
+    "All eight injected facts are base Topic facts; v2 returned ten assertions per task but none was selected, so this run does not show a recall gain.",
+    "The assertion search is still lexical term counting and serializes whole assertions; 4-6 s per query is a backend cost, not a Reflex choice.",
+    "Latency probe is a direct HTTP measurement against the isolated 1946 service."
+  ]
+}
