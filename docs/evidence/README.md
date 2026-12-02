@@ -1138,3 +1138,10 @@
 - 真实后端复测：期望事实进入候选 23/41、正确注入 18/41、选择漏 5、后端漏召回 18、负例误注入 0/59，与 2026-12-01 逐项相同；`ksc-search-evolution-20261202-pos.json`（11,818 B，37676680…b4b3f）、`-neg.json`（14,915 B，f7f33856…fbf1a）。
 - 测试：标准 498 / 480 pass + 18 skipped（`tests-full-20261202a.txt`，37,449 B，e1bc5514…8117），full live 498/498（`tests-full-20261202b.txt`，37,359 B，c91f832f…9f90）；D-145；报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`。
 - 限制：Memory Ops 关系未验收；不覆盖跨语言改写；不是 Task Success，生产 factApi/Active/Tier2 未切换。
+
+### 109. E7 官方 Auto Recall 臂补齐到 9 任务（2026-12-02）
+
+- 此前 C 臂只跑 T1/T5/T7；本轮补 T2/T3/T4/T6/T8/T9，合并为 `task-performance-c-20261202.json`（4,617 B，ab1bc5d0…2b3e）。
+- 9 任务结果：success 0、wrong 5、ambiguous 2、failure_grounding 1、timeout 1；p50/p95 106,164/200,050 ms；严格可比 6 任务 0/6。
+- 官方 recall 未把期望事实带进上下文；T6 与 Reflex 的 grounding miss 同源；T5 超 200 s。
+- 边界：单次、非盲测、4B、assistant 审计；不证明官方插件整体无效；仍是 pilot。报告 `docs/E7_TASK_PERFORMANCE.md`；D-146。

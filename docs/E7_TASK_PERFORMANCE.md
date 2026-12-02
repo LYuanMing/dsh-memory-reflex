@@ -46,17 +46,25 @@
 - A 0/9：无记忆时模型主要靠猜或复述目录；T9 甚至输出了 tool_calls JSON。
 - D 0/9：每次工具后确实检索并注入了原始 topic 片段（7 个任务有注入，部分任务因模型重复调用工具而注入 2 次），但没有一次 success；注入的片段与问题属性不对齐，模型仍答错。这说明“有检索/有注入”本身不等于任务收益，Need/grounding/Gain 的克制是必要的。
 
-## 3. C 官方 Auto Recall（T1/T5/T7 子集）
+## 3. C 官方 Auto Recall（9 任务，2026-12-02 补齐）
 
 | task | 期望 | C 答案 | C 结果 | 耗时 |
 |---|---|---|---|---|
 | T1 | 6000 | 0 | wrong | 80,882 ms |
+| T2 | 300 | 未找到 timeout 记录 | wrong | 106,164 ms |
+| T3 | ambiguous（owner 错误） | 10000 | ambiguous | 141,657 ms |
+| T4 | ambiguous（5.0/30.0 并存） | 30 | ambiguous | 144,048 ms |
 | T5 | 0.0 | （空） | empty / timeout | 200,050 ms（200 s 上限） |
+| T6 | 8080 | 9248 | failure_grounding | 56,179 ms |
 | T7 | 50000 | 100 | wrong | 47,229 ms |
+| T8 | 4000 | 10000000 | wrong | 110,944 ms |
+| T9 | 4096 | 未找到 max_input_tokens | wrong | 65,243 ms |
 
-- C 0/3 success；官方 Auto Recall 在这三个域配置问题上没有把期望事实带进模型上下文，且 T5 超过 200 s 上限。
-- 原因未进一步归因：官方 recall 使用 profile/peer scope、query expansion 与去重策略，和 Reflex 的 topic/fact 路径不同；本次只证明“官方 Auto Recall 单臂在这 3 个任务上不够”，不证明官方插件整体无效。
-- C 只跑了 3 个任务，样本更小；不能与 A/B 的 9 任务直接做统计比较。
+- C **0/9 success**（wrong 5、ambiguous 2、failure_grounding 1、empty/timeout 1），p50/p95 106,164/200,050 ms。
+- 分两批跑（2026-12-01 三个 + 2026-12-02 六个），同一 prompt 模板、同一模型、同一 1934 只读后端；合并结果 `eval/results/task-performance-c-20261202.json`，来源写在 `mergedFrom`。
+- 官方 Auto Recall 在这 9 个域配置问题上都没有把期望事实带进模型上下文；T6 的 grounding failure 与 Reflex 的 `gap_not_covered` 同源（“健康检查端口”不在事实字面里），T5 超过 200 s 上限。
+- 原因未进一步归因：官方 recall 使用 profile/peer scope、query expansion 与去重策略，和 Reflex 的 topic/fact 路径不同；本次只证明“官方 Auto Recall 单臂在这 9 个任务上不够”，不证明官方插件整体无效。
+- 每任务一次，未做显著性检验；A/B/D/P 同样。
 
 ## 4. D 每次工具后检索（9 任务）
 
@@ -85,7 +93,7 @@
 - D 是 eval-only probe，注入的是 topic 原始片段而非事实级块；它只代表“无差别检索”这一基线，不代表其他 D 实现。
 - P 与 B 在本 pilot 上没有差异；没有已知重叠/多组竞争样本，不能证明 Memory Gain 增益项有效或无效。
 - 9 个任务中 T3/T4 本身 ambiguous、T6 是 grounding failure 对照，只有 6 个任务可计入 success/wrong 的严格比较；B 在这些任务上是 5/6（T2 wrong），A 是 0/6。
-- C 只有 3 个任务且 1 个超时；不能把 C 的 0/3 当官方插件整体结论。
+- C 是 9 个任务、1 个超时（T5 200 s）；0/9 只能说明该臂在这组任务上不够，不能当官方插件整体结论。
 - D 在 7/9 任务有注入但 0 success；不能据此说“检索无用”，只能说明本 pilot 的无差别 topic 片段注入没有收益。
 - 任务与期望由 assistant 审计/整理（T1/T5/T2 有历史审计，T7–T9 取自 v2 快照当前事实），不是独立标注。
 - 未测 token 成本、重复工具、历史利用率与长任务收益。
@@ -93,13 +101,13 @@
 
 ## 8. 结论
 
-在本 pilot 的 9 个真实配置问题上：无记忆 A 0/9；Reflex active B 5/9（严格可比的 6 个任务中 5/6），且 5 个 success 都注入了期望事实；Proposed + Memory Gain P 与 B 完全等价（同样 5/9、同样注入事实），本组任务没有触发增益项差异；每次工具后无差别检索 D 0/9（7 个任务有注入）；官方 Auto Recall C 在 3 个任务上 0/3 且明显更慢。结果支持“执行期事实级注入、且只在有覆盖时注入”的方向；无差别检索本身不够。样本太小、非盲测，不能当生产能力或统计结论。
+在本 pilot 的 9 个真实配置问题上：无记忆 A 0/9；Reflex active B 5/9（严格可比的 6 个任务中 5/6），且 5 个 success 都注入了期望事实；Proposed + Memory Gain P 与 B 完全等价（同样 5/9、同样注入事实），本组任务没有触发增益项差异；每次工具后无差别检索 D 0/9（7 个任务有注入）；官方 Auto Recall C 在 9 个任务上 0/9（wrong 5 / ambiguous 2 / failure_grounding 1 / timeout 1），明显更慢。结果支持“执行期事实级注入、且只在有覆盖时注入”的方向；无差别检索本身不够。样本太小、非盲测，不能当生产能力或统计结论。
 
 ## 9. 证据
 
 - 任务集：`eval/task-performance-cases.json`。
 - A/B 原始：`eval/results/task-performance-ab-20261201.json`；汇总 `eval/results/task-performance-ab-20261201.md`。
-- C 原始：`eval/results/task-performance-c-20261201.json`。
+- C 原始：`eval/results/task-performance-c-20261202.json`（9 任务合并；来源 `task-performance-c-20261201.json` + `task-performance-c-20261202-rest.json`）。
 - D 原始：`eval/results/task-performance-d-20261201.json`；汇总 `.md`；eval-only probe `probe/indiscriminate-recall.mjs`；D 审计 `_work/task-performance/d-arm-<task>/d-arm.jsonl`（本机，未入库）。
 - P 原始：`eval/results/task-performance-p-20261201.json`；汇总 `.md`；审计 `_work/task-performance/proposed-<task>/decisions.jsonl`（本机，未入库）。
 - 运行器：`eval/task-performance.mjs`；汇总器 `eval/summarize-task-performance.mjs`。

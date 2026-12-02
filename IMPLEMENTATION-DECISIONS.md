@@ -2232,3 +2232,17 @@
 修复：`classifyEvolution` 在“旧生命周期且无任何 supersededBy”时返回 `successor_unresolved`（`lifecycle_superseded_without_successor`）：记录本身声明不是当前值、替代不可见，当前问句 invalid、历史问句 historical。关系提案（`supersededBy` 存在但 basis 未提交）仍为 `pending_evolution`。
 
 复测：E3 78/78（inject 60 / abstain 18 / distractor 0）、E4 80/80、受控矩阵 14/14、真实快照普查不变（valid 68 / conditional 11,914 / invalid 275，朴素策略多删 73）；`test/unit/evolution.test.mjs` 与 `validity.test.mjs` 合计 32/32。
+
+## D-146 E7 官方 Auto Recall 臂补齐到 9 任务（2026-12-02，m31928/m35279）
+
+**动机**：E7 pilot 的 C 臂（官方 `@openviking/dsh-memory-plugin@0.5.42`，`autoRecall=true`、`autoCapture=false`，隔离 `OPENVIKING_CLI_CONFIG_FILE`）此前只跑 T1/T5/T7，样本 3 个，不能与 A/B/D/P 的 9 任务同表比较。
+
+**做法**：同一 `eval/task-performance.mjs`、同一 prompt 模板、同一 `qwen3.5:4b-32k`、同一 1934 只读后端，补跑 T2/T3/T4/T6/T8/T9，合并为 `eval/results/task-performance-c-20261202.json`（`mergedFrom` 记录两批来源）。未改任何阈值或插件配置。
+
+**结果（9 任务）**：success **0**、wrong 5、ambiguous 2、failure_grounding 1、empty/timeout 1（T5 200 s 上限）；p50/p95 106,164/200,050 ms。严格可比的 6 个任务中 C 为 0/6。逐任务：T1 wrong(0)、T2 wrong(未找到)、T3 ambiguous(10000)、T4 ambiguous(30)、T5 timeout、T6 failure_grounding(9248)、T7 wrong(100)、T8 wrong(10000000)、T9 wrong(未找到)。
+
+**观察**：官方 Auto Recall 在 9 个域配置问题上都没有把期望事实带进模型上下文；T6 的表现（答 9248，既非期望 8080，也不是 Refle 的弃权）与 Reflex 的 `gap_not_covered` 同源——问题属性“健康检查端口”不在事实字面里。T5 超时说明该臂在冷启动/大 recall 下延迟不可控。
+
+**边界**：每任务 1 次、非盲测、4B 模型、assistant 审计任务集；C 的 0/9 不证明官方插件整体无效（其 scope/query expansion/去重策略与 Reflex 不同，且官方插件同时承担 capture 职责）；不测 token 成本；仍是 pilot。
+
+**证据**：`eval/results/task-performance-c-20261202.json`（4,617 B，SHA256 ab1bc5d0b9e8ac9624240dee9dc68d2d5509bdac27827ed810ec9cd2546f2b3e）、`.md`（237 B，402d063562001a58c54243308c17896825d9d5bb265373942f36bc64b0856ede）；报告 `docs/E7_TASK_PERFORMANCE.md` §3/§7/§8；manifest `acceptance.evidence.taskPerformance.arms.C`。

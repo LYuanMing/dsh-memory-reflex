@@ -1001,11 +1001,11 @@ core/observability/metrics.mjs 与 tools/metrics.mjs 可从 decisions.jsonl / in
 - 9 个真实配置问题（T1–T9，`eval/task-performance-cases.json`），本地 Ollama `qwen3.5:4b-32k`，真实 OpenViking 0.5.3 只读；统一 prompt 要求先调用一次 `working_directory` 再只回答数字。
 - A 无记忆 vs B Reflex active + FactIndex（9 任务）：A success 0、wrong 6、ambiguous 2、failure_grounding 1；B success **5**、wrong 1、ambiguous 2、failure_grounding 1；B 有注入的会话 6 个，p50/p95 26,441/130,520 ms，A 35,114/146,368 ms。D 每次工具后无差别检索：0 success、6 wrong、2 ambiguous、1 failure，7 个任务有注入，p50/p95 40,749/57,721 ms。
 - B 的 5 个 success（T1/T5/T7/T8/T9）都注入了期望事实；唯一 wrong 的 T2 没有注入（gap_not_covered），是模型弃权后自行幻觉“5 秒”，不是错误注入；T4 注入了同一 ambiguous 事实（5.0/30.0），仍按审计记 ambiguous；T6 两臂都无注入且答错，与 E2 的 grounding miss 一致。
-- C 官方 Auto Recall（官方 0.5.42，autoRecall=true、autoCapture=false，隔离 `OPENVIKING_CLI_CONFIG_FILE`，只跑 T1/T5/T7）：success 0、wrong 2、empty/timeout 1（T5 200 s 上限）；官方 recall 在这 3 个域配置问题上没有把期望事实带进上下文。C 样本只有 3 个，不能与 A/B 的 9 任务做统计比较，也不证明官方插件整体无效。
+- C 官方 Auto Recall（官方 0.5.42，autoRecall=true、autoCapture=false，隔离 `OPENVIKING_CLI_CONFIG_FILE`，2026-12-02 补齐到 9 任务）：**success 0/9**（wrong 5、ambiguous 2、failure_grounding 1、empty/timeout 1），p50/p95 106,164/200,050 ms；官方 recall 在这 9 个域配置问题上都没有把期望事实带进上下文（T6 与 Reflex 的 grounding miss 同源），T5 超过 200 s 上限。仍不证明官方插件整体无效。
 - D 用 eval-only probe `probe/indiscriminate-recall.mjs`：每次 `tools/result` 后查真实 OpenViking find，把最多 5 个 topic 的原始片段（每个 400 字）注入下一次 pre-step，没有 Need/grounding/Gain/预算；7/9 任务有注入，但 0 success。说明“有检索/有注入”本身不等于任务收益，本 pilot 的收益来自事实级选择而不是无差别片段。
 - P Proposed Reflex + Memory Gain（显式 `select.knowledgeWeight: 0.2`）与 B 在 9 任务上结果和注入事实完全相同（success 5、wrong 1、ambiguous 2、failure 1；5 个 success 的 fact id 与 B 逐一相同）。本组任务没有触发已知重叠/多组竞争，不能据此评价增益项。
 - 限制：每任务每臂 1 次、非盲测、4B 模型；T3/T4 本身 ambiguous、T6 是 grounding failure 对照，严格可比的 6 个任务中 B 为 5/6、A 为 0/6；未测 token 成本、重复工具、历史利用率；标签为 assistant 审计，不是人审。不是生产能力或放行证据。
-- 证据：`eval/results/task-performance-ab-20261201.json`（A54107C5…）、`task-performance-ab-20261201.md`、`task-performance-c-20261201.json`（42A29A50…）、`task-performance-d-20261201.json`（0A2941DE…）、`task-performance-p-20261201.json`（6A663B20…）；报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
+- 证据：`eval/results/task-performance-ab-20261201.json`（A54107C5…）、`task-performance-ab-20261201.md`、`task-performance-c-20261202.json`（9 任务合并，来源 `task-performance-c-20261201.json` + `task-performance-c-20261202-rest.json`）、`task-performance-d-20261201.json`（0A2941DE…）、`task-performance-p-20261201.json`（6A663B20…）；报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
 
 ## 2.43 E2 语义充分集：引用闭包检索（2026-12-01）
 

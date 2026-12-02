@@ -235,7 +235,7 @@
 
 - 9 个真实配置问题，Ollama qwen3.5:4b-32k + 真实 OpenViking 只读。A 无记忆 0 success/6 wrong/2 ambiguous/1 failure；B Reflex active 5 success/1 wrong/2 ambiguous/1 failure，6 个会话有注入，5 个 success 均注入了期望事实；D 每次工具后无差别检索 0 success/6 wrong/2 ambiguous/1 failure，7 个任务有注入。
 - B 唯一 wrong 的 T2 没有注入（gap_not_covered），是弃权后模型幻觉；T4 注入 ambiguous 事实仍记 ambiguous；T6 两臂都答错，与 grounding miss 一致。
-- C 官方 Auto Recall 只跑 T1/T5/T7：0 success、2 wrong、1 timeout（200 s），未把期望事实带进上下文；C 样本仅 3 个，不证明官方插件整体无效。
+- C 官方 Auto Recall 已补齐到 9 任务（2026-12-02）：0/9 success（wrong 5、ambiguous 2、failure_grounding 1、timeout 1，p50/p95 106,164/200,050 ms），未把期望事实带进上下文；仍不证明官方插件整体无效。
 - D 证明“每次工具后检索+原始 topic 片段注入”本身没有带来收益；本 pilot 的 B 收益来自事实级选择与克制注入。
 - P Proposed + Memory Gain（knowledgeWeight 0.2）与 B 在 9 任务上结果和注入事实完全相同，本组任务没有触发增益项差异；不能据此评价 Memory Gain。
 - 限制：单样本、非盲测、4B 模型、assistant 审计；严格可比 6 任务中 B 5/6、A 0/6、D 0/6、P 5/6；未测 token/重复工具/历史利用率。报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
