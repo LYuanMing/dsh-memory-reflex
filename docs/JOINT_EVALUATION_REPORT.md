@@ -293,5 +293,5 @@
 - Validity Gate 区分知识失效 / 表达整合 / 证据升级 / 未决冲突：只有可验证 basis 的“不同值取代”判失效；`proposed`/`confirmed_not_committed`/`derived_supported` 只产生 `pending_evolution`（conditional + marker）；`conflict_status=suspected` 给 `unresolved_conflict`；同值重述/更强证据仍 valid 并标注。
 - 真实快照 `_work/ksc-snapshot-1`：944 条关系（641 CONTRADICT + 303 COEXIST）全部 proposed、0 committed；gate 普查 valid 68 / conditional 11,914 / invalid 275；朴素“有关系或旧生命周期即丢弃”会丢弃 348 条，其中 73 条被误删。
 - 受控矩阵 14/14；真实 KSC 检索 top64 复测：候选 23/41、正确注入 18/41、选择漏 5、后端漏召回 18、负例误注入 0/59，与 D-144 的 2026-12-01 逐项相同；理想 oracle 仍 1.00。
-- 证据 `eval/results/evolution-semantics-20261202.json`、`ksc-search-evolution-20261202-{pos,neg}.json`；报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`；D-145；标准 497 / 479 pass + 18 skipped，full live 497/497。
+- 证据 `eval/results/evolution-semantics-20261202.json`、`ksc-search-evolution-20261202-{pos,neg}.json`；报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`；D-145；标准 498 / 480 pass + 18 skipped，full live 498/498。
 - 限制：Memory Ops 关系裁决未独立验收；不覆盖跨语言改写；78 条 successor_unresolved 来自标记型取代且替代未解析；不是 Task Success，生产 factApi/Active/Tier2 未切换。

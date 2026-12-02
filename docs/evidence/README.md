@@ -1133,8 +1133,8 @@
 - 真实 KSC 快照 `_work/ksc-snapshot-1`：12,257 assertions；944 条关系（641 CONTRADICT + 303 COEXIST）**全部 proposed、0 committed**；lifecycle_status unknown 11,897 / historical 197 / current 85 / superseded 78；conflict_status suspected 162。
 - 新增 `core/select/evolution.mjs`：`classifyEvolution` 区分 `knowledge_invalidation` / `expression_consolidation` / `evidence_upgrade` / `unresolved_conflict` / `pending_evolution` / `successor_unresolved`；只有 basis ∈ 显式权威集合才判失效；`sameKnowledge` 用规范化文本或“数值集合 + 共享属性词”。
 - `core/select/validity.mjs`：失效 → invalid/superseded（历史 historical）；提案与未决冲突 → conditional + marker；整合/证据升级 → valid + annotation（注入块“知识演进：…”）；`successor_unresolved` → invalid（历史 historical）。`core/runtime/app.mjs` 维护 `state.successorsByKey`，generation 变化时清空。
-- 受控矩阵 14/14（`eval/results/evolution-semantics-20261202.json`，8,061 B，SHA256 2eb468be4eeb8c44b191100d58a5ae1f1ed5d4cf03476a722ebf9083f00c4438）。
+- 受控矩阵 14/14（`eval/results/evolution-semantics-20261202.json`，8,061 B，SHA256 2b6517f5814454b037045aaf9e353530aefe441af7790668ade15c5678be6ec4）。首版把“记录自称 superseded、无 supersededBy”判 conditional，E3 由 78/78 降到 75/78（distractorHit 3）；加入 `successor_unresolved/lifecycle_superseded_without_successor` 规则后 E3 恢复 78/78、E4 80/80。
 - 真实普查：gate valid 68 / conditional 11,914 / invalid 275；朴素“关系或旧生命周期即丢弃”丢弃 348，其中 73 条被误删。
 - 真实后端复测：期望事实进入候选 23/41、正确注入 18/41、选择漏 5、后端漏召回 18、负例误注入 0/59，与 2026-12-01 逐项相同；`ksc-search-evolution-20261202-pos.json`（11,818 B，37676680…b4b3f）、`-neg.json`（14,915 B，f7f33856…fbf1a）。
-- 测试：标准 497 / 479 pass + 18 skipped（`tests-full-20261202a.txt`，37,381 B，a93081c7…bb74），full live 497/497（`tests-full-20261202b.txt`，37,312 B，bcc34855…e203）；D-145；报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`。
+- 测试：标准 498 / 480 pass + 18 skipped（`tests-full-20261202a.txt`，37,449 B，e1bc5514…8117），full live 498/498（`tests-full-20261202b.txt`，37,359 B，c91f832f…9f90）；D-145；报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`。
 - 限制：Memory Ops 关系未验收；不覆盖跨语言改写；不是 Task Success，生产 factApi/Active/Tier2 未切换。

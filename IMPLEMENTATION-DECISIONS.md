@@ -2224,3 +2224,11 @@
 **测试**：`test/unit/evolution.test.mjs` 9/9；`test/unit/validity.test.mjs` 22/22；`test/integration/app.test.mjs` P036 用例改为 authoritative basis + `successorsByKey` → invalid/superseded，无 successor → invalid/successor_unresolved。标准 497 tests / 479 pass / 18 skipped / 0 fail。
 
 **限制**：Memory Ops 关系裁决仍未独立验收，本决策只是不信任未提交提案，不代表已提交关系一定正确；`sameKnowledge` 不覆盖跨语言改写；受控矩阵是 assistant_curated；真实普查只统计分类与 gate 状态，不测任务收益；未验证未来 REFINE/DUPLICATE 被投影为 committed 后的行为。报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`。
+
+### 补充：E3 回归与生命周期规则（2026-12-02）
+
+首版实现把“记录自身 lifecycle 已写 superseded、但没有任何 supersededBy 关系”的断言判为 `pending_evolution`（conditional），E3 绑定基准中 3 条 `stale_abstain` 用例被注入：78/78 → 75/78，distractorHit 3，inject 63、abstain 15。
+
+修复：`classifyEvolution` 在“旧生命周期且无任何 supersededBy”时返回 `successor_unresolved`（`lifecycle_superseded_without_successor`）：记录本身声明不是当前值、替代不可见，当前问句 invalid、历史问句 historical。关系提案（`supersededBy` 存在但 basis 未提交）仍为 `pending_evolution`。
+
+复测：E3 78/78（inject 60 / abstain 18 / distractor 0）、E4 80/80、受控矩阵 14/14、真实快照普查不变（valid 68 / conditional 11,914 / invalid 275，朴素策略多删 73）；`test/unit/evolution.test.mjs` 与 `validity.test.mjs` 合计 32/32。

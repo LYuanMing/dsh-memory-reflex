@@ -26,6 +26,7 @@ m35279 要求 Validity Gate 区分四件事，不能把后端返回的关系本�
 - 只有 basis 属于 `explicit_authoritative / relation_inferred / authoritative_transaction / isolated_authoritative_transaction / isolated_eval` 才视为可验证；其余（`confirmed_not_committed`、`derived_supported`、`unknown_not_recorded` 等）只产生 `pending_evolution`。
 - `sameKnowledge(a,b)` 先规范化文本相等；否则要求数值集合相同且共享属性/组件词，避免把“900→300”误判成等价。
 - `conflictStatus=suspected/unresolved` 产生 `unresolved_conflict`，两侧都保留。
+- 记录自身的生命周期已写 `superseded/retired/outdated`、且没有任何 `supersededBy` 关系时，判 `successor_unresolved`：记录本身声明“不是当前值”，替代又不可见，因此当前问句不可用、历史问句保留。这与“SUPERSEDE 关系提案”不同——后者是关系主张，可能出错，只降为 conditional。
 
 `core/select/validity.mjs` 接线：
 
@@ -48,9 +49,12 @@ m35279 要求 Validity Gate 区分四件事，不能把后端返回的关系本�
 | 未提交 SUPERSEDE 提案 | conditional / pending_evolution | historical |
 | 已提交但替代不可读 | invalid / successor_unresolved | historical |
 | 未确认冲突提案 | conditional / unresolved_conflict | conditional |
+| 生命周期自称 superseded、无替代关系 | invalid / successor_unresolved | historical |
 | 无演进信号 | valid | valid |
 
 **14/14 符合预期**。关键点：只有“已提交且值不同”才失效；“提案”和“未确认冲突”都保留为带标记的条件化参考。
+
+首版实现对“生命周期自称 superseded、但没有任何 supersededBy 关系”的断言返回 `pending_evolution`（conditional），导致 E3 绑定基准的 3 条 `stale_abstain` 用例被注入（78/78 → 75/78，distractorHit 3）。加入上表最后一行规则后 E3 恢复 78/78（inject 60 / abstain 18 / distractor 0），E4 仍 80/80。这次回归说明“不信任关系提案”与“不把记录自称已被取代的旧值当当前值”是两条不同的规则，不能合并。
 
 ## 4. 真实 KSC 快照普查（真实知识后端）
 
@@ -72,7 +76,7 @@ m35279 要求 Validity Gate 区分四件事，不能把后端返回的关系本�
 
 两组对照保持分开：
 
-- 理想冻结事实（`eval/snapshot-v2` oracle）：不受本次改动影响，仍 41/41 注入、命中，冻结 v2 oracle 1.00。
+- 理想冻结事实（`eval/snapshot-v2` oracle）：本次改动后重跑 41 正例 + 59 负例，仍是 41 次正确注入 / 59 次正确弃权 / 0 failure，输出文件与 D-144 的 `selection-v2-20261201-version-proximity.json` **逐字节相同**（46,486 B，SHA256 9acd0d9356f9b232cf7cb83466d83211e207ea99060ac50d21c53d11a7e59d52），可确认理想路径未回归。
 - 真实 KSC 检索 top64：本次 gate 改动后在同一快照（gen-d71ec77d894471682c7e4dbe）重跑 41 正例与 59 负例：期望事实进入候选 23/41、正确注入 18/41、选择漏 5、后端词项漏召回 18、错误 0；59 个负例 0 次误注入。与 D-144 的 2026-12-01 结果逐项相同，说明四类语义处置没有改变真实后端的可注入集合。
 - 结果：`eval/results/ksc-search-evolution-20261202-pos.json`（11,818 B，SHA256 376766803bdfd14eba118e316b38c3fc36190495bbcc760a27985ebb335b4b3f）、`eval/results/ksc-search-evolution-20261202-neg.json`（14,915 B，SHA256 f7f33856462630f9317a0fc65b3ba8171c3accad90b68b14b608f552851fbf1a）。
 - 这是真实后端路径，不与理想路径合并成单一准确率；23/41 中的 18 个后端漏召回不是 Validity Gate 造成的。

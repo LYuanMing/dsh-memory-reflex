@@ -43,10 +43,29 @@ test("a different value in a committed replacement is an invalidation", () => {
 
 test("an uncommitted proposal keeps the old fact usable", () => {
   const successor = fact({ id: "ast-new", statement: "Ollama 服务端 timeout=300 秒" });
-  const proposed = fact({ ksc: { lifecycle: { status: "superseded", basis: "confirmed_not_committed" } } });
+  const proposed = fact({
+    ksc: {
+      lifecycle: { status: "superseded", basis: "confirmed_not_committed" },
+      supersession: { supersededBy: ["ast-old"] }
+    }
+  });
   const result = classifyEvolution({ fact: proposed, successor });
   assert.equal(result.kind, "pending_evolution");
   assert.match(evolutionMarker(result.kind), /尚未提交/);
+});
+
+test("a superseded lifecycle without a named successor is not current", () => {
+  const bare = fact({
+    lifecycleStatus: "superseded",
+    ksc: { lifecycle: { status: "superseded", basis: "unknown_not_recorded" }, supersession: { supersededBy: [] } }
+  });
+  const result = classifyEvolution({ fact: bare, successor: null });
+  assert.equal(result.kind, "successor_unresolved");
+  assert.equal(result.reason, "lifecycle_superseded_without_successor");
+  const current = assessKnowledgeValidity({ fact: bare, need: makeNeed({ question: "当前 timeout 是多少？" }), config: makeConfig() });
+  assert.equal(current.status, "invalid");
+  const past = assessKnowledgeValidity({ fact: bare, need: makeNeed({ question: "以前的 timeout 是多少？" }), config: makeConfig() });
+  assert.equal(past.status, "historical");
 });
 
 test("an authoritative replacement that cannot be fetched is never current", () => {
@@ -89,7 +108,12 @@ test("the validity gate exposes consolidation as valid with an annotation", () =
 test("the validity gate keeps an uncommitted replacement conditional", () => {
   const config = makeConfig();
   const need = makeNeed({ question: "Ollama 的 timeout 是多少？" });
-  const proposed = fact({ ksc: { lifecycle: { status: "superseded", basis: "confirmed_not_committed" } } });
+  const proposed = fact({
+    ksc: {
+      lifecycle: { status: "superseded", basis: "confirmed_not_committed" },
+      supersession: { supersededBy: ["ast-old"] }
+    }
+  });
   const assessment = assessKnowledgeValidity({ fact: proposed, need, config });
   assert.equal(assessment.status, "conditional");
   assert.equal(assessment.reason, "pending_evolution");

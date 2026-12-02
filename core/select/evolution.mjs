@@ -113,6 +113,15 @@ export function classifyEvolution({ fact, successor = null, historical = false }
     return out("unresolved_conflict", "unresolved_conflict_proposal");
   }
 
+  // A fact whose own lifecycle says superseded/retired — with no relation that
+  // named a successor — is declared non-current by the record itself. We do not
+  // present it as a conditional current value; the old value stays available
+  // for historical questions only. This is different from a SUPERSEDE proposal,
+  // which is a relation claim and may be wrong.
+  if (OLD_LIFECYCLES.has(status) && !supersededBy.length) {
+    return out("successor_unresolved", "lifecycle_superseded_without_successor");
+  }
+
   // Lifecycle statuses that came from an uncommitted proposal are still only
   // proposals. Memory Ops has not passed independent acceptance for them yet.
   if (!AUTHORITATIVE_BASES.has(basis)) {
