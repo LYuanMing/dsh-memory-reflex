@@ -361,3 +361,11 @@
 - 新增单测 test/unit/conflict-values.test.mjs（3）与 format 用例（1）。
 - 证据：eval/results/binding-end-to-end.json（70,147 B，38aa3e4d…4e8e）、binding-end-to-end-item-pool.json（50,431 B，ed39e7f8…15c8）；D-158；evaluation §2.67。
 - 构建提交：`355343a`；分支 joint/m14964-integration。生产 Active/Tier2 仍关闭。
+
+## E7 后端交叉：FactIndex vs KSC v2-only（2026-12-03）
+
+- 同一 8 条 held-out 任务、同一 prompt/模型，B 臂只启用 Fact API v2（factIndex.enabled=false，隔离 1946，generation gen-d71ec77d…）。
+- 结果 B-v2 3/8 success、5/8 wrong，p50/p95 60,986/112,490 ms；H1–H3 的唯一注入事实来自评测自生成 topic task-performance-e7.md（列出 H1–H4 期望值），H4–H8 ledger 0 条。
+- 结论：3/8 是评测污染，0/8 来自权威事实；KSC v2 是身份/生命周期/资格后端，不是候选召回引擎。对照 FactIndex B 8/8、C 1/8、D 0/8。
+- 证据：eval/results/task-performance-heldout-factapi-v2-20261203.json（14,030 B，200f5ab6…92bfb）；D-159；evaluation §2.68。
+- 构建提交：下一轮代码提交；分支 joint/m14964-integration。生产 Active/Tier2 仍关闭。

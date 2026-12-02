@@ -16,7 +16,9 @@ const only = process.env.EVAL_TP_TASKS ? new Set(process.env.EVAL_TP_TASKS.split
 const timeoutMs = Number(process.env.EVAL_TP_TIMEOUT_MS ?? 240000);
 const conf = JSON.parse(readFileSync(join(homedir(), ".openviking", "ovcli.conf"), "utf8"));
 const baseA = readFileSync(join(root, "_work", "ollama-no-reflex.patch.yml"), "utf8");
-const baseB = readFileSync(join(root, "_work", "ollama-reflex-factindex.patch.yml"), "utf8");
+const baseBPath = process.env.EVAL_TP_B_PATCH ? resolve(root, process.env.EVAL_TP_B_PATCH) : join(root, "_work", "ollama-reflex-factindex.patch.yml");
+const baseB = readFileSync(baseBPath, "utf8");
+const runTag = process.env.EVAL_TP_RUN_TAG ? "-" + String(process.env.EVAL_TP_RUN_TAG).replace(/[^a-zA-Z0-9-]/g, "-") : "";
 const official = process.env.OPENVIKING_OFFICIAL_PLUGIN ?? "file:///D:/OpenVikingData/_work/g03/node_modules/@openviking/dsh-memory-plugin/index.mjs";
 const modelOverride = process.env.EVAL_TP_MODEL ? String(process.env.EVAL_TP_MODEL).trim() : null;
 const modelNameOverride = process.env.EVAL_TP_MODEL_NAME ? String(process.env.EVAL_TP_MODEL_NAME).trim() : modelOverride;
@@ -39,9 +41,9 @@ function patchFor(arm, task) {
     return { path, env: {} };
   }
   if (arm === "B") {
-    const dir = join(work, "reflex-" + task.id);
+    const dir = join(work, "reflex-" + task.id + runTag);
     mkdirSync(dir, { recursive: true });
-    const path = join(work, "reflex-" + task.id + ".patch.yml");
+    const path = join(work, "reflex-" + task.id + runTag + ".patch.yml");
     writeFileSync(path, applyModel(baseB.replace("dir: 'D:/OpenVikingData/_work/reflex-ollama-task'", "dir: '" + dir.replace(/\\/g, "/") + "'")));
     return { path, env: {} };
   }

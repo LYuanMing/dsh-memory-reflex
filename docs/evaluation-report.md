@@ -1231,6 +1231,15 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 严格正确仍 32/78：标注是透明化，不修复“选到哪个值”；item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。
 - 证据 `eval/results/binding-end-to-end.json`（70,147 B，`38aa3e4d…4e8e`）与 `-item-pool.json`（50,431 B，`ed39e7f8…15c8`）；D-158；绑定报告 §8。
 
+### 2.68 E7 后端交叉：FactIndex 8/8 vs KSC v2-only 3/8（2026-12-03）
+
+- 同一 8 条 held-out 任务、同一 prompt/模型，B 臂只启用 Fact API v2（factIndex.enabled=false，隔离 1946）。
+- 结果 B-v2 3/8（H1–H3 成功），p50/p95 60,986/112,490 ms；H4–H8 全部 wrong 且 ledger 0 条。
+- 逐条审计：H1–H3 唯一注入事实来自评测自生成 topic `task-performance-e7.md`（列出 H1–H4 期望值），不是权威配置事实；因此 3/8 是评测污染，0/8 来自权威事实。
+- 对照：B（FactIndex）8/8、注入 8/8 且与期望一致；D 0/8；C 1/8。结论：KSC v2 是身份/生命周期/资格后端，不是候选召回引擎；FactIndex 仍是工作召回路径。
+- 限制：8 条任务、单模型、assistant_curated；未测 B-v2+FactIndex 组合。
+- 证据 `eval/results/task-performance-heldout-factapi-v2-20261203.json`（14,030 B，`200f5ab6…92bfb`）；D-159；E7 报告 §11。
+
 ### 2.66 E6 运行时送达：held-out 8 任务的答案注入全部按时（2026-12-03）
 
 - 复用第 52 轮 held-out B 臂的 8 个真实审计目录（`_work/task-performance/reflex-H1`…`H8`），只读 decisions/ledger，按 `eval/lib/delivery-metrics.mjs` 口径重算。

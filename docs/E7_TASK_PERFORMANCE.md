@@ -168,3 +168,13 @@
 - **五臂补充（2026-12-03 晚）**：A 0/8、B 8/8、C（官方 @openviking/dsh-memory-plugin 0.5.42，autoRecall=true、autoCapture=false）1/8（5 次 240 s 超时、2 次答错，p50 240,044 ms、p95 240,087 ms）、D（每次工具结果后注入 5 条原始 topic 片段）0/8（8/8 注入，答案多为 500/100 等旧值或明确不知道，p50/p95 33,619/70,514 ms）、P（B + knowledgeWeight 0.2）8/8（8/8 注入，p50/p95 17,872/43,694 ms）。C 唯一成功是 H7；D 与 B 注入量相近却全错，说明“有注入”不等于有帮助，选择性事实注入才是本组差异来源。
 - 证据：`eval/results/task-performance-heldout-20261203.json`（28,864 B，SHA256 `749d4c8a…71c01`）、`.md`（1,935 B，`5267a4f7…f295c`）、用例 `eval/task-performance-heldout.json`（2,099 B，`ae78d819…42273`）；修复前对照 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）；H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7…b82cd`）；测试 `docs/evidence/tests-full-20261203g.txt`、`tests-full-20261203h.txt`。
 - 限制：8 条任务、一个 4B 模型、assistant_curated 标签；held-out 只是“写规则时没用过”，不是盲测或人审；H1–H4 的修复是在看到首轮失败后做的，属于 before/after 而非随机对照；不能外推生产质量。
+
+## 11. 后端交叉：FactIndex 8/8 vs KSC v2-only 3/8（2026-12-03）
+
+- 目的：把同一 8 条 held-out 任务的 B 臂从“实验 FactIndex（BGE-M3+BM25+RRF，覆盖生产 topics）”换成“只启用 Fact API v2（隔离 1946，registry joint-registry-3 + ksc-snapshot-1）”，测真实 KSC 后端对任务成功率的影响。factIndex.enabled=false；其余配置、prompt、模型 qwen3.5:4b-32k 不变。
+- 结果：**B-v2 3/8 success、5/8 wrong、0 ambiguous**；p50/p95 60,986/112,490 ms。H1–H3 成功（110000/60000/120000），H4–H8 错（1000/4096/4096/0/目录字符串）。
+- 关键：H1–H3 唯一注入的事实来自 **评测自生成的 topic** `task-performance-e7.md`（内容列出 H1–H4 的期望值），不是权威配置事实；H4–H8 没有任何注入（ledger 0 条），模型只能猜。也就是说 3/8 的成功来自评测污染，0/8 来自权威事实。
+- 对照：同一任务 B（FactIndex）8/8、8/8 注入且事实与期望一致；D（每次工具后注入原始片段）0/8；C（官方 Auto Recall）1/8。
+- 结论：当前 KSC v2 是身份/生命周期/资格后端，不是候选召回引擎；在真实快照上它的词项检索与 unknown 断言无法把配置事实带回。FactIndex 仍是工作召回路径；两者不是可互换的“二选一”。
+- 限制：8 条任务、单模型、assistant_curated；B-v2 只关 FactIndex、未做 B-v2+FactIndex 组合；“3/8 来自污染”是逐条 ledger 审计，不是统计归因。
+- 证据：`eval/results/task-performance-heldout-factapi-v2-20261203.json`（14,030 B，SHA256 `200f5ab6…92bfb`）；审计目录 `_work/task-performance/reflex-H*-factapiv2`；脚本 `eval/task-performance.mjs`（新增 EVAL_TP_B_PATCH / EVAL_TP_RUN_TAG）；D-159。

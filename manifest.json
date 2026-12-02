@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "53a769d3d148dd3a9592547c01f53f6eec5133ac2a329c0fd40d5aff8c9bd397",
-      "bytes": 285827
+      "sha256": "f40ae16a4d6172ff409f288a1e2c032fa64a9a659b2bb9e4a8c1b7961a914a7b",
+      "bytes": 287452
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "c62462b8b504096b5133bc92e30790a399f4a00a59fec95d6407a4efd8b0a691",
-      "bytes": 161712
+      "sha256": "1e939979585f252561449fd0258600665153e0e582eb84e98f7c56143cda03b6",
+      "bytes": 162664
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "c0240bf41ddbb360d9f8c66496f0900db1f1d24fcd039403040c995b159eec06",
-      "bytes": 37304
+      "sha256": "2ea9ceb146a280619b28071474f884aa6ddfe5bb819f04ec5a3050c5611802a1",
+      "bytes": 37866
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "af34c523b8b6d496c9a3242125fd588847b033db60e75ce809170bd4b46e9b50",
-      "bytes": 58597
+      "sha256": "3b27a1e7b1def4bc38182a37c5138bd12a57dd117643dbd23fd0ed8423292396",
+      "bytes": 59441
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "da4ffbed4c3a28d5c8d498d4382be987c98dbe8f11eea442751bf8bf3cd817d6",
-      "bytes": 175430
+      "sha256": "658cd70a2b5ad80909a41305edc0ef05f7a7dd0208538058a7dca5c348a80c88",
+      "bytes": 176185
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "cdf81cb9f8d0d4f96efc8c9891dad1c2ae7337a9f1d4909f22f016dc169628e8",
-      "bytes": 17480
+      "sha256": "1fc8d4e88a70f9fb3a54cdd203d9d7b36c22c85f8f46e6320c044e25f1fd37ca",
+      "bytes": 19261
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -499,8 +499,8 @@
     },
     "taskPerformanceRunner": {
       "path": "eval/task-performance.mjs",
-      "sha256": "e566b9ba9f711e4e30f74f844d467b9b71fa77b6d4f9545c35c8cd9d6c5ebb37",
-      "bytes": 8368
+      "sha256": "5eb20e4bd6a5032e21ff3edb788a556c15f12e66c6202bf61652ead2dc710c18",
+      "bytes": 8614
     },
     "taskPerformanceSummary": {
       "path": "eval/summarize-task-performance.mjs",
@@ -4952,6 +4952,84 @@
             "4B model",
             "temperature 0 does not guarantee cross-environment determinism"
           ]
+        },
+        "backendV2": {
+          "status": "heldout-isolated",
+          "date": "2026-12-03",
+          "arms": [
+            "B-v2"
+          ],
+          "config": {
+            "factIndex": false,
+            "factApi": {
+              "apiVersion": "v2",
+              "baseUrl": "http://127.0.0.1:1946",
+              "generation": "gen-d71ec77d894471682c7e4dbe"
+            },
+            "model": "qwen3.5:4b-32k"
+          },
+          "tasks": 8,
+          "success": 3,
+          "wrong": 5,
+          "ambiguous": 0,
+          "injectedTasksWithLedger": 3,
+          "p50Ms": 60986,
+          "p95Ms": 112490,
+          "rows": [
+            {
+              "task": "H1",
+              "outcome": "success",
+              "injected": "task-performance-e7.md"
+            },
+            {
+              "task": "H2",
+              "outcome": "success",
+              "injected": "task-performance-e7.md"
+            },
+            {
+              "task": "H3",
+              "outcome": "success",
+              "injected": "task-performance-e7.md"
+            },
+            {
+              "task": "H4",
+              "outcome": "wrong",
+              "injected": null
+            },
+            {
+              "task": "H5",
+              "outcome": "wrong",
+              "injected": null
+            },
+            {
+              "task": "H6",
+              "outcome": "wrong",
+              "injected": null
+            },
+            {
+              "task": "H7",
+              "outcome": "wrong",
+              "injected": null
+            },
+            {
+              "task": "H8",
+              "outcome": "wrong",
+              "injected": null
+            }
+          ],
+          "finding": "all three successes were injected from the evaluation-generated topic task-performance-e7.md; no authoritative fact was recalled. KSC v2 is an identity/lifecycle/eligibility backend, not a candidate retrieval engine; FactIndex remains the working recall path.",
+          "evidence": {
+            "path": "eval/results/task-performance-heldout-factapi-v2-20261203.json",
+            "sha256": "200f5ab67d712a7dbd60a5527af163563662ac355b1c1529d9ffd0ae86f92bfb",
+            "bytes": 14030
+          },
+          "limitations": [
+            "8 tasks",
+            "single 4B model",
+            "assistant_curated labels",
+            "FactIndex disabled only; B-v2+FactIndex not measured",
+            "per-row ledger audit, not statistical attribution"
+          ]
         }
       },
       "e2Sufficiency": {
@@ -6132,6 +6210,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T20:09:05.230Z",
+  "updatedAt": "2026-12-02T20:28:44.837Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

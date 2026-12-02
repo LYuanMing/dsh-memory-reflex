@@ -2406,3 +2406,17 @@
 **限制**：只覆盖数值绑定属性；不同实体/属性的边界仍靠 grounding 与 owner；标注会增加注入 token，极端预算下可能触发整组拒绝；未在生产语料验证，也未做人审或 Task Success。
 
 **证据**：eval/results/binding-end-to-end.json（70,147 B，38AA3E4D04E8595876CC91945AF598618252EE958DC6FB40F9D9D5C860C14E8E）、binding-end-to-end-item-pool.json（50,431 B，ED39E7F8DCD21661F020890AA981DC13B23A94B17C1CAA93895F8CF933C815C8）。
+
+## D-159 E7 后端交叉：FactIndex 与 KSC v2-only（2026-12-03）
+
+**问题**：E7 的 B 臂此前一直用实验 FactIndex（BGE-M3+BM25+RRF）。m34213 要求把“理想/实验检索”和“真实 KSC 后端”分开测量，否则无法判断 Fact API v2 是否真的能替代或补足召回。
+
+**做法**：同一 8 条 held-out 任务、同一 prompt/模型，B 臂 patch 只启用 Fact API v2（factIndex.enabled=false，隔离 1946，registry joint-registry-3 + ksc-snapshot-1，expectedGeneration gen-d71ec77d…）；runner 新增 EVAL_TP_B_PATCH 与 EVAL_TP_RUN_TAG，避免覆盖已提交的 B 审计目录。
+
+**结果**：B-v2 3/8 success、5/8 wrong、0 ambiguous，p50/p95 60,986/112,490 ms。H1–H3 成功（110000/60000/120000），H4–H8 错（1000/4096/4096/0/目录字符串）。逐条 ledger：H1–H3 唯一注入事实来自评测自生成 topic task-performance-e7.md（列出 H1–H4 的期望值），H4–H8 ledger 0 条。
+
+**结论**：3/8 的成功来自评测污染，0/8 来自权威配置事实；KSC v2 在真实快照上是身份/生命周期/资格后端，不是候选召回引擎。FactIndex 仍是当前工作召回路径；两者不是可互换的二选一。对照同任务 B（FactIndex）8/8、C 1/8、D 0/8。
+
+**限制**：8 条任务、单模型、assistant_curated；只关 FactIndex，未测 B-v2+FactIndex 组合；“3/8 来自污染”是逐条审计，不是统计归因；未做人审或受控 A/B。
+
+**证据**：eval/results/task-performance-heldout-factapi-v2-20261203.json（14,030 B，200F5AB67D712A7DBD60A5527AF163563662AC355B1C1529D9FFD0AE86F92BFB）。

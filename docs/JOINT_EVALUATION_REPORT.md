@@ -320,3 +320,9 @@
 - `crossCandidateConflicts` 只比较问题询问属性的数值绑定；选中事实与其它已 grounding 候选冲突时，在注入块标注另一个取值，不否决、不改选择。
 - E3 corpus 78 例中 33 例标注；`same_entity_diff_attribute` 8/8、`version_current_vs_old` 7/8、`current_vs_recommended` 6/6；严格正确仍 32/78，说明标注只提升透明度，不修复取值选择。
 - item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。证据 `binding-end-to-end.json`（70,147 B，38aa3e4d…4e8e）；D-158。
+
+### 7.22 E7 后端交叉：FactIndex 8/8 vs KSC v2-only 3/8（2026-12-03）
+
+- 同一 8 条 held-out，B 臂只启用 Fact API v2（关 FactIndex）：3/8 成功、5/8 wrong，p50/p95 60,986/112,490 ms。
+- H1–H3 的唯一注入事实来自评测自生成 topic `task-performance-e7.md`（列出期望值），H4–H8 无注入；3/8 是污染而非权威召回。
+- 对照 FactIndex B 8/8、官方 C 1/8、D 0/8。结论：KSC v2 不是候选召回引擎，FactIndex 仍是工作路径。证据 `task-performance-heldout-factapi-v2-20261203.json`；D-159。

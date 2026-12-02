@@ -1223,3 +1223,10 @@
 - `crossCandidateConflicts` 只对问题询问的属性比较数值绑定；选中事实与其它已 grounding 候选同属性不同值时，组的 `valueConflicts` 在注入块输出“同一属性…已注入其中一个，另一个未注入，请核对来源与适用条件”。不否决、不改选择。
 - E3 corpus 78 例中 33 例标注：`same_entity_diff_attribute` 8/8（`timeout: S16-B=207 vs S9-A=100`）、`version_current_vs_old` 7/8、`current_vs_recommended` 6/6、`same_name_diff_entity` 1/8。
 - 严格正确仍 32/78；item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。结果 `binding-end-to-end.json`（70,147 B，`38aa3e4d…4e8e`）、`-item-pool.json`（50,431 B，`ed39e7f8…15c8`）。D-158；evaluation §2.67。
+
+## 120. E7 后端交叉：FactIndex vs KSC v2-only（2026-12-03）
+
+- 同一 8 条 held-out 任务，B 臂只启用 Fact API v2（factIndex.enabled=false，隔离 1946）：3/8 成功、5/8 wrong，p50/p95 60,986/112,490 ms。
+- H1–H3 的唯一注入事实来自评测自生成 topic `task-performance-e7.md`（列出 H1–H4 期望值），H4–H8 ledger 0 条；3/8 是评测污染，0/8 来自权威事实。
+- 对照：FactIndex B 8/8、官方 Auto Recall C 1/8、D 0/8。结论：KSC v2 是身份/生命周期/资格后端，不是候选召回引擎；FactIndex 仍是工作召回路径。
+- 结果 `eval/results/task-performance-heldout-factapi-v2-20261203.json`（14,030 B，`200f5ab6…92bfb`）；D-159；evaluation §2.68；E7 报告 §11。
