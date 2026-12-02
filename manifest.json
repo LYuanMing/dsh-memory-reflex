@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "6cc18b0e83e754c7addb2a27a16a858f8ece72047ccc5f889778809d2b624e2d",
-      "bytes": 299616
+      "sha256": "689fef0548c95690d1e061457ba4c0fa01349b185b21958e38085186c9d985fd",
+      "bytes": 301428
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "06c7819dd2b7ef47c2cd9a2c1bc23468db23e1c86c2defc6e1e53eb13c063880",
-      "bytes": 171832
+      "sha256": "ca2a1e8972d49c69b9b38203167741dfb07ea4d6dd0723c057ff889ddf18e20a",
+      "bytes": 172572
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "7b9b29e4079e50a8c6954e236e326a0dba885e81fe7a1691fa9c183db9a5a2f5",
-      "bytes": 40579
+      "sha256": "ab4b56513dad1cc57e717de9e8e78e654e20ab7b4d36009ccf8aab4f925d59fd",
+      "bytes": 41136
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "b5919d775e6b6787ee08b26b2cf07c310112ade4bf3f953d44c776e695556ea4",
-      "bytes": 65837
+      "sha256": "fd276093f949af587d857713ba7be837df400868d67c5ab79e34ea3fd89ed689",
+      "bytes": 66672
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "bd73d0b35a6092fe318d527cc9e2cb118dfbd0cde74a2b6ece8b72f1325fde5a",
-      "bytes": 184135
+      "sha256": "53d0804a9b899d77ea2c9e9539ba0c12303372e7b0c1f93402033a952552b107",
+      "bytes": 185074
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -239,8 +239,8 @@
     },
     "knowledgeValidityGate": {
       "path": "docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md",
-      "sha256": "cf1e2575288bde2d5b00b42b3ffd5c822fb01b32480c3920a8ff3c58d2d4807e",
-      "bytes": 23350
+      "sha256": "36ffe07957bfb477424068a339eb87914537c43ee24bab3ae1af3665359f5a77",
+      "bytes": 25057
     },
     "memoryOpsDependencies": {
       "path": "docs/MEMORY_OPS_DEPENDENCIES.md",
@@ -971,6 +971,16 @@
       "path": "test/unit/evolution-auto.test.mjs",
       "sha256": "a2510f611b56587478f777751f73d8171b9658e668cd477e4986278aa7b95328",
       "bytes": 2532
+    },
+    "scopeRevocationEvidence": {
+      "path": "docs/evidence/SCOPE-REVOCATION-REAL-20261203.json",
+      "sha256": "2040ac4b2a3ebd88a534d9c6bb39f289239a4e8d41cd0f23e3ef73407a2993d0",
+      "bytes": 4397
+    },
+    "scopeRevocationProbe": {
+      "path": "probe/reflex-scope-revocation.patch.yml",
+      "sha256": "b2ff9c22757fa3c3feda3ac67850c77c10559d4d0edaf18982cb66810e0e2353",
+      "bytes": 1145
     }
   },
   "acceptance": {
@@ -1019,17 +1029,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203ag.txt",
-        "standardSha256": "b9fa31b02337a78766bcc25ce0bd29d1848e1035b82d47023df01d1aa5874280",
-        "standardBytes": 39650,
-        "full": "docs/evidence/tests-full-20261203ah.txt",
-        "fullSha256": "ac37456d0c05d7cad444867267d1a1c1fca5494d8930fe928226533e8d5e7388",
-        "fullBytes": 39528,
+        "standard": "docs/evidence/tests-full-20261203ai.txt",
+        "standardSha256": "f96b1db99a24097df162a4b1d17694ba421bd2bafdfbf3d05be1b6ba23480ace",
+        "standardBytes": 39971,
+        "full": "docs/evidence/tests-full-20261203aj.txt",
+        "fullSha256": "7615f331a9735702ba1fc0e5a45e910c1824358c06eec2fa742a5595f98640f6",
+        "fullBytes": 39851,
         "count": {
-          "tests": 529,
-          "standardPass": 511,
+          "tests": 533,
+          "standardPass": 515,
           "skipped": 18,
-          "livePass": 529
+          "livePass": 533
         }
       },
       "childIsolation": {
@@ -6369,6 +6379,32 @@
         ],
         "report": "docs/E8_AUTO_CONSOLIDATION_REPORT.md",
         "buildCommit": "532515f"
+      },
+      "scopeRevocation": {
+        "status": "live-isolated",
+        "baseProject": "openviking",
+        "allowlist": [
+          "sparklink-eval"
+        ],
+        "llm": "mock",
+        "backend": "real OpenViking 0.5.3 read-only",
+        "controlSession": "session-7e6e56a1-9d6e-4b74-bda3-ade2b0d21e62",
+        "revocationSession": "session-ef4915f7-29f7-4546-8637-15c91c4449f5",
+        "checks": {
+          "passed": 7,
+          "total": 7
+        },
+        "result": {
+          "path": "docs/evidence/SCOPE-REVOCATION-REAL-20261203.json",
+          "sha256": "2040ac4b2a3ebd88a534d9c6bb39f289239a4e8d41cd0f23e3ef73407a2993d0",
+          "bytes": 4397
+        },
+        "limitations": [
+          "explicit user phrase in one message, not a host ACL or mid-turn change",
+          "mock LLM; no Task Success",
+          "two projects and one query; no injection because no fact covers the question",
+          "open needs are not restored across turns, so cross-turn revocation is not demonstrated"
+        ]
       }
     },
     "capabilities": [
@@ -6481,7 +6517,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-02T23:39:17.766Z"
+    "updatedAt": "2026-12-02T23:59:05.286Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -6513,6 +6549,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T23:39:17.766Z",
+  "updatedAt": "2026-12-02T23:59:05.286Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

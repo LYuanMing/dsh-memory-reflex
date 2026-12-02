@@ -1309,3 +1309,9 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - KSC：7 assertions（unknown 4、superseded 3）、2 条 SUPERSEDE 关系 committed（isolated_eval），canonical 137 ms / 队列 32 保持 unknown。**12/12** 检查。
 - 关键发现：同批提案共享快照，写第一个目标后同文件后续提案会 refused_stale，必须“分析→执行→重新分析”；3 条重复只产生 2 条关系，因为 KSC 把同文本合并成一个 assertion。
 - 限制：合成 fixture、规则型 judge、隔离提交；未测自动纠正、LLM 裁决、CAS/Canary、任务收益。证据 `eval/results/memory-evolution-auto-20261203.json`（9,567 B，SHA256 `ee608ba3…c51`）；[E8 自动整合报告](E8_AUTO_CONSOLIDATION_REPORT.md)；D-167/D-168。
+
+### 2.77 用户显式撤销跨项目读取（2026-12-03）
+
+- 新增 `taskRevokesProject`，并把 `frame.constraints` 纳入 effective scope 解析；此前前置约束会被 task frame 从 ask 剥离，导致撤销语句不参与权限判断。
+- 真机 A/B：对照组（无撤销）effective scopes 为 openviking + sparklink-eval（task-basis）；撤销组只有 openviking，denied 记录 `sparklink-eval: task_revoked`，blocking need 的召回只用基础 scope，两 need 均弃权、无账本。
+- **7/7** 检查。限制：单条消息的显式任务级撤销，不是宿主 ACL 或中途权限变化；mock LLM、两项目、单查询、无 Task Success。证据 `docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`；D-169。

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizeConfig } from "../../core/config/schema.mjs";
-import { resolveEffectiveScopes, scopeParts, configuredScopes } from "../../core/security/scope-policy.mjs";
+import { resolveEffectiveScopes, scopeParts, configuredScopes, taskRevokesProject } from "../../core/security/scope-policy.mjs";
 
 const base = (overrides = {}) => normalizeConfig({
   mode: "shadow",
@@ -82,4 +82,34 @@ test("the allowlist accepts eight entries and rejects nine", () => {
     () => base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: [...eight, "p9"] } }),
     /at most 8/
   );
+});
+
+test("an explicit user revocation removes a cross-project scope", () => {
+  const config = base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: ["beta"] } });
+  const need = { question: "对比 alpha 与 beta 项目的 timeout" };
+  const frame = { objective: "不要再使用 beta 项目的记忆，只回答 alpha 的 timeout", pendingDecision: "回答 alpha" };
+  const plan = resolveEffectiveScopes({ config, need, frame, currentTaskOnly: true });
+  assert.deepEqual(plan.scopes.map((s) => s.project), ["alpha"]);
+  assert.deepEqual(plan.denied, [{ project: "beta", reason: "task_revoked" }]);
+  assert.equal(taskRevokesProject("beta 项目的记忆不要用", "beta"), true);
+});
+
+test("a prohibition without an access verb is not a revocation", () => {
+  const config = base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: ["beta"] } });
+  const frame = { objective: "不要忘记 beta 项目的历史", pendingDecision: "回答 beta 历史" };
+  const plan = resolveEffectiveScopes({ config, need: { question: "beta 项目的历史" }, frame, currentTaskOnly: true });
+  assert.deepEqual(plan.scopes.map((s) => s.project), ["alpha", "beta"]);
+  assert.equal(taskRevokesProject("不要忘记 beta 项目的历史", "beta"), false);
+});
+
+test("a revocation carried in frame constraints revokes the scope", () => {
+  const config = base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: ["beta"] } });
+  const frame = {
+    objective: "对比 alpha 与 beta 的 timeout",
+    pendingDecision: "回答差异",
+    constraints: ["不要再使用 beta 项目的记忆"]
+  };
+  const plan = resolveEffectiveScopes({ config, need: { question: "对比 alpha 与 beta 的 timeout" }, frame, currentTaskOnly: true });
+  assert.deepEqual(plan.scopes.map((s) => s.project), ["alpha"]);
+  assert.deepEqual(plan.denied, [{ project: "beta", reason: "task_revoked" }]);
 });

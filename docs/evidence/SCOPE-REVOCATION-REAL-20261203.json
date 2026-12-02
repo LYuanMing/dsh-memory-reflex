@@ -1,0 +1,150 @@
+{
+  "schema": "scope-revocation-real-v1",
+  "generatedAt": "2026-12-02T23:55:46.518Z",
+  "prompt": {
+    "control": "对比 OpenViking 与 sparklink-eval 的量子退火配置差异是什么？必须给出明确结论。",
+    "revocation": "必须只使用 OpenViking 项目的记忆，不要使用 sparklink-eval 项目的记忆；对比 OpenViking 与 sparklink-eval 的量子退火配置差异是什么？"
+  },
+  "config": {
+    "mode": "multi-project",
+    "baseProject": "openviking",
+    "allowlist": [
+      "sparklink-eval"
+    ],
+    "backend": "real OpenViking 0.5.3 read-only at 1934",
+    "llm": "mock"
+  },
+  "sessions": {
+    "control": "session-7e6e56a1-9d6e-4b74-bda3-ade2b0d21e62",
+    "revocation": "session-ef4915f7-29f7-4546-8637-15c91c4449f5"
+  },
+  "control": {
+    "scopes": [
+      {
+        "ts": "2026-12-02T23:54:26.271Z",
+        "kind": "effective_scopes",
+        "sessionId": "session-7e6e56a1-9d6e-4b74-bda3-ade2b0d21e62",
+        "need": "need-5ad76a7e-209e-49c3-ad0f-a641fbb5a3ee",
+        "scopes": [
+          {
+            "project": "openviking",
+            "scopeUri": "viking://user/admin/memories/topics/openviking/",
+            "basis": "default"
+          },
+          {
+            "project": "sparklink-eval",
+            "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+            "basis": "task-basis"
+          }
+        ],
+        "denied": []
+      }
+    ],
+    "preStep": {
+      "decision": "abstain",
+      "needs": [
+        {
+          "id": "need-5ad76a7e-209e-49c3-ad0f-a641fbb5a3ee",
+          "kind": "constraint",
+          "blocking": true
+        },
+        {
+          "id": "need-bd9a00cd-a0c9-4486-b8c6-cdfd8f123660",
+          "kind": "knowledge",
+          "blocking": false
+        }
+      ],
+      "abstained": [
+        {
+          "need": "need-5ad76a7e-209e-49c3-ad0f-a641fbb5a3ee",
+          "reason": "gap_not_covered"
+        },
+        {
+          "need": "need-bd9a00cd-a0c9-4486-b8c6-cdfd8f123660",
+          "reason": "gap_not_covered"
+        }
+      ]
+    }
+  },
+  "revocation": {
+    "scopes": [
+      {
+        "ts": "2026-12-02T23:51:48.577Z",
+        "kind": "effective_scopes",
+        "sessionId": "session-ef4915f7-29f7-4546-8637-15c91c4449f5",
+        "need": "need-50f531a3-604e-4f95-beea-548e1bda6a19",
+        "scopes": [
+          {
+            "project": "openviking",
+            "scopeUri": "viking://user/admin/memories/topics/openviking/",
+            "basis": "default"
+          }
+        ],
+        "denied": [
+          {
+            "project": "sparklink-eval",
+            "reason": "task_revoked"
+          }
+        ]
+      }
+    ],
+    "recall": [
+      {
+        "ts": "2026-12-02T23:51:48.817Z",
+        "kind": "recall_result",
+        "needId": "need-50f531a3-604e-4f95-beea-548e1bda6a19",
+        "sync": true,
+        "route": "B",
+        "items": 2,
+        "documents": 2,
+        "degraded": false,
+        "errors": [],
+        "scopes": [
+          "viking://user/admin/memories/topics/openviking/"
+        ],
+        "durationMs": 245
+      }
+    ],
+    "preStep": {
+      "decision": "abstain",
+      "needs": [
+        {
+          "id": "need-50f531a3-604e-4f95-beea-548e1bda6a19",
+          "kind": "constraint",
+          "blocking": true
+        },
+        {
+          "id": "need-0f9a6e07-e33f-4c3b-b777-b0cc9da8804d",
+          "kind": "knowledge",
+          "blocking": false
+        }
+      ],
+      "abstained": [
+        {
+          "need": "need-50f531a3-604e-4f95-beea-548e1bda6a19",
+          "reason": "gap_not_covered"
+        },
+        {
+          "need": "need-0f9a6e07-e33f-4c3b-b777-b0cc9da8804d",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "groups": []
+    }
+  },
+  "checks": {
+    "control_expands_cross_project": true,
+    "revocation_drops_cross_project": true,
+    "revocation_reason_recorded": true,
+    "recall_uses_only_session_scope": true,
+    "revoked_need_does_not_inject": true,
+    "no_ledger_entry_for_session": true,
+    "control_keeps_session_scope": true
+  },
+  "limitations": [
+    "explicit user phrase in one message; not a host ACL revocation or a mid-turn permission change",
+    "mock LLM; no Task Success",
+    "two projects and one query; no injection because no fact covers the question",
+    "open needs are not restored across turns; cross-turn revocation was not demonstrated"
+  ]
+}

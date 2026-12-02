@@ -1013,6 +1013,33 @@ test("a blocking tool need is synchronously recalled even when another need alre
   assert.equal(syncCalls, 1, "the blocking need must be answered synchronously despite the other need's candidates");
 });
 
+test("pre-step revokes a cross-project scope on an explicit user prohibition", async () => {
+  const captured = [];
+  const config = makeConfig({ scope: {
+    project: "test-project", mode: "multi-project", allowCrossProject: true, projects: ["other"]
+  } });
+  const app = new MemoryReflexApp({ get: () => null }, config, {
+    router: fakeRouter(),
+    decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) }
+  });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  const base = config.scope.scopeUri;
+  const other = "viking://user/admin/memories/topics/other/";
+  state.needs.set("need-revoke", makeNeed({
+    id: "need-revoke", kind: "knowledge", blocking: false,
+    question: "对比 OpenViking 与 other 项目的历史", entities: ["OpenViking", "other"],
+    gap: { type: "parameter", description: "默认值", resolved: false },
+    effectiveScopeUris: [base, other]
+  }));
+  const user = msg("不要再使用 other 项目的记忆，只回答 OpenViking 的默认值");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const changed = captured.find((row) => row.kind === "need_scope_changed" && row.fields.needId === "need-revoke");
+  assert.ok(changed, "the revoked scope must be logged");
+  assert.deepEqual(changed.fields.effective, [base]);
+  assert.ok(changed.fields.denied.some((d) => d.project === "other" && d.reason === "task_revoked"));
+});
+
 test("pre-step narrows an open need's effective scope when the task no longer names the project", async () => {
   const captured = [];
   const config = makeConfig({ scope: {

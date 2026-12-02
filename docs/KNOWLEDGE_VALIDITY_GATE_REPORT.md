@@ -244,3 +244,14 @@ m31928 item ③ 要求覆盖“风险确认/撤销”。Reflex 的 hard gate 只
 - 测试：validity 71/71 子集通过，新增「need 的窄 scope 撤销跨项目事实」；全量标准 527（509 pass + 18 skipped）、full live 527/527。
 - 回归：8 项目 scope 矩阵重跑，SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
 - 限制：**没有真实宿主权限撤销事件**，只有单元/集成证据；没有跨项目 active 真机样本，不能宣称运行时权限变化已验收。D-165。
+
+## 14. 用户显式撤销跨项目读取（2026-12-03）
+
+- 实现 `taskRevokesProject(text, project)`：识别「不要/不再/禁止/不能/不允许/别/停止 + 使用/访问/读取/引用/调用/查询/看/用 + 项目名」以及后置「项目名…记忆不要用」。
+- `resolveEffectiveScopes` 现在把 `frame.constraints` 纳入文本；此前只看 objective/pendingDecision，而 task frame 已把前置约束从 ask 中剥离，导致「不要再使用 X」永远到不了 scope 解析。
+- 真机 A/B（真实 OpenViking 0.5.3 只读 1934、mock LLM、multi-project base=openviking、allowlist=sparklink-eval）：
+  - 对照 `session-7e6e56a1-9d6e-4b74-bda3-ade2b0d21e62`：effective scopes 为 openviking（default）+ sparklink-eval（task-basis），denied 空。
+  - 撤销 `session-ef4915f7-29f7-4546-8637-15c91c4449f5`：effective scopes 只有 openviking，denied=[sparklink-eval: task_revoked]；blocking constraint need 的 `recall_result.scopes` 只有 `.../openviking/`；两个 need 均 `abstain/gap_not_covered`，无 ledger。
+- **7/7** 检查：对照扩展跨项目、撤销移除、原因记录、召回只用会话 scope、撤销后不注入、无账本、对照保留基础 scope。
+- 证据：`docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`（4,397 B，SHA256 `2040ac4b2a3ebd88a534d9c6bb39f289239a4e8d41cd0f23e3ef73407a2993d0`）。
+- 限制：这是**单条用户消息里的显式任务级撤销**，不是宿主 ACL 撤销或会话中途权限变化；两项目、单查询、无注入（没有事实覆盖问题），mock LLM，不是 Task Success。跨轮恢复撤销也未证明：open need 不随快照恢复，resume 后 pre-step 重建新 need。D-169。

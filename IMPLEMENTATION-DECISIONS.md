@@ -2525,3 +2525,21 @@
 自动整合的 `conditions_preserved` 初版正则写成 `F003 \[.*温度 25°C.*已合并`，要求温度在“已合并”之前；实际标记在事实头部（`F003 [观察；已合并；…] 温度 25°C…`），会导致条件事实已被合并仍判通过。
 
 改为 `F003 \[[^\]]*已合并[^\]]*\].*温度 25°C`（s 标志），并新增“合并条件事实必须失败”的回归用例。
+
+## D-169 用户显式撤销跨项目读取
+
+**问题**：`resolveEffectiveScopes` 只看 need.question、frame.objective、frame.pendingDecision。任务的显式约束（“不要再使用 X 项目的记忆”）被 `extractTaskFrame` 从 ask 中剥离，只留在 `frame.constraints`，因此跨项目 scope 仍会按“对比”扩展。
+
+**修改**：
+- `core/security/scope-policy.mjs` 新增 `taskRevokesProject`，识别前置（不要/不再/禁止/不能/不允许/别/停止 + 使用/访问/读取/引用/调用/查询/看/用 + 项目名）与后置（项目名…记忆不要用）。
+- `resolveEffectiveScopes` 把 `frame.constraints` 加入文本；撤销的 allowlist 项目记 `denied: task_revoked`，不加入 scopes。
+- 默认基础 scope 不因撤销语句移除；只影响跨项目候选。
+
+**真机 A/B**（真实 OpenViking 0.5.3 只读 1934、mock LLM、base=openviking、allowlist=sparklink-eval）：
+- 对照 `session-7e6e56a1-9d6e-4b74-bda3-ade2b0d21e62`：scopes=[openviking(default), sparklink-eval(task-basis)]。
+- 撤销 `session-ef4915f7-29f7-4546-8637-15c91c4449f5`：scopes=[openviking]，denied=[sparklink-eval:task_revoked]；blocking constraint need 的 `recall_result.scopes` 只有基础 scope；两个 need 均 `abstain/gap_not_covered`，无 ledger。7/7 检查。
+
+**证据**：`docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`（4,397 B，SHA256 `2040ac4b2a3ebd88a534d9c6bb39f289239a4e8d41cd0f23e3ef73407a2993d0`）；validity 报告 §14；评价报告 §2.77。
+
+**限制**：单条消息里的显式任务级撤销；不是宿主 ACL 撤销、不是中途权限变化。跨轮恢复撤销未证明：open need 不随快照恢复，resume 后 pre-step 重建新 need，旧 need 的 scope 不复存在。mock LLM、两项目、单查询、无 Task Success。
+

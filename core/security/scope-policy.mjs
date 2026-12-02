@@ -40,6 +40,30 @@ function containsProject(text, project) {
   return at;
 }
 
+const ACCESS_VERB = "(?:使用|访问|读取|引用|调用|查询|查|看|用)";
+const REVOKE_BEFORE = new RegExp("(?:不要|不再|禁止|不能|不允许|别|停止)(?:再)?\\s*" + ACCESS_VERB + "\\s*$");
+const REVOKE_AFTER = new RegExp("^(?:[^\\n。；;]{0,12}?)(?:的)?(?:记忆|资料|内容|数据)?\\s*(?:不要|禁止|不能|不允许|别)(?:再)?\\s*" + ACCESS_VERB);
+
+/**
+ * A user can revoke a cross-project read in the current task
+ * ("不要再使用 beta 项目的记忆", "beta 的记忆不要用"). This is an explicit
+ * task-level permission signal, not a host ACL change; only cross-project
+ * candidates are affected, and the default session scope is never removed.
+ */
+export function taskRevokesProject(text, project) {
+  if (!text || !project) return false;
+  const lower = String(text).toLowerCase();
+  const p = String(project).toLowerCase();
+  let at = lower.indexOf(p);
+  while (at >= 0) {
+    const before = lower.slice(Math.max(0, at - 24), at);
+    const after = lower.slice(at + p.length, at + p.length + 28);
+    if (REVOKE_BEFORE.test(before) || REVOKE_AFTER.test(after)) return true;
+    at = lower.indexOf(p, at + p.length);
+  }
+  return false;
+}
+
 export function hasTaskBasis(text, at = -1) {
   if (!text) return false;
   const lower = String(text).toLowerCase();
@@ -63,9 +87,10 @@ export function resolveEffectiveScopes({ config, need = null, frame = null, curr
   // cross-project read. An open need's original question is historical task
   // text; if it is included, a permission granted two turns ago can never be
   // revoked just because the user moved on.
+  const constraints = (frame?.constraints ?? []).filter(Boolean).map(String);
   const texts = (currentTaskOnly
-    ? [frame?.objective, frame?.pendingDecision]
-    : [need?.question, need?.structure?.goal, frame?.objective, frame?.pendingDecision]
+    ? [frame?.objective, frame?.pendingDecision, ...constraints]
+    : [need?.question, need?.structure?.goal, frame?.objective, frame?.pendingDecision, ...constraints]
   ).filter(Boolean).map(String);
   const explicit = need?.scopeProject ?? need?.structure?.scopeProject ?? null;
   const out = [base];
@@ -75,6 +100,10 @@ export function resolveEffectiveScopes({ config, need = null, frame = null, curr
     const at = texts.map((t) => containsProject(t, candidate.project)).find((i) => i >= 0) ?? -1;
     const mentioned = explicit ? explicit === candidate.project : at >= 0;
     if (!mentioned) continue;
+    if (taskRevokesProject(texts.join(" "), candidate.project)) {
+      denied.push({ project: candidate.project, reason: "task_revoked" });
+      continue;
+    }
     const basis = explicit ? "explicit" : hasTaskBasis(texts.join(" "), at) ? "task-basis" : "";
     if (config.scope.crossProjectBasisRequired !== false && !basis) {
       denied.push({ project: candidate.project, reason: "task_basis_required" });

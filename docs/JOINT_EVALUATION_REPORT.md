@@ -350,3 +350,9 @@
 - Consolidator 自动发现 3 个重复，Executor 迭代执行：3 completed / 1 refused_stale / 5 noop；第 1 轮同文件第二个提案 stale，第 2 轮重新分析后完成，第 3 轮 no_progress。
 - 事实不删除；条件事实 25°C 与 -20°C 保持独立；KSC 7 assertions、2 条 committed SUPERSEDE。12/12 检查。
 - 限制：规则型 judge、2-topic 合成 fixture、isolated_eval 提交；不是生产整合质量或 Task Success。证据 `eval/results/memory-evolution-auto-20261203.json`；D-167。
+
+### 7.27 用户显式撤销跨项目读取（2026-12-03）
+
+- `taskRevokesProject` 识别前置/后置撤销语句，`resolveEffectiveScopes` 纳入 `frame.constraints`；真机对照扩展 openviking + sparklink-eval，撤销组只保留 openviking 并记录 `task_revoked`。
+- 撤销组 blocking need 的召回只读基础 scope，两 need 均弃权、无账本；7/7 检查。
+- 限制：单消息任务级撤销，不是宿主 ACL、中途权限变化或 Task Success；mock LLM。证据 `docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`；D-169。

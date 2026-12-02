@@ -425,3 +425,11 @@
 - 提交：`532515f`；后续 `6a57a07` 只把 `probe/reflex-factindex-v2-limit10.patch.yml` 规范为 LF 并更新哈希，不改变 E8 代码或结果。
 - 结果 `eval/results/memory-evolution-auto-20261203.json`（9,567 B，SHA256 `ee608ba3abf168bc159d8401f0d1790d3fec41aba5431241f7095a1c8edb4c51`）；报告 `docs/E8_AUTO_CONSOLIDATION_REPORT.md`；D-167/D-168。
 - 限制：合成 fixture、规则型 judge、isolated_eval 提交不是生产授权；未测自动纠正、LLM 裁决、CAS/Canary、Task Success。生产 Active/Tier2/Executor/Canary 仍关闭。
+
+## 用户显式撤销跨项目读取（2026-12-03）
+
+- `core/security/scope-policy.mjs` 新增 `taskRevokesProject`；`resolveEffectiveScopes` 纳入 `frame.constraints`，前置「不要使用 X 项目的记忆」不再因 task frame 剥离 ask 而丢失。
+- 真机 A/B：对照 `session-7e6e56a1-…` 扩展 openviking + sparklink-eval；撤销 `session-ef4915f7-…` 只保留 openviking、denied `task_revoked`，blocking need 只召回基础 scope，两 need 弃权、无 ledger。7/7 检查。
+- 证据 `docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`（4,397 B，SHA256 `2040ac4b…93d0`）；探针 `probe/reflex-scope-revocation.patch.yml`；D-169。
+- 限制：单条消息任务级撤销，不是宿主 ACL 或中途权限变化；mock LLM、两项目、单查询；跨轮撤销因 open need 不恢复而未证明。
+
