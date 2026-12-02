@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "kind": "task-performance-run-comparison-v1",
+  "meta": {
+    "before": "task-performance-ab-20261201-regraded.json (2026-11-30T23:47:37.984Z)",
+    "after": "task-performance-ab-t0-20261202-regraded.json (2026-12-02T14:34:29.063Z)",
+    "beforeArms": [
+      "A",
+      "B"
+    ],
+    "afterArms": [
+      "A",
+      "B"
+    ]
+  },
+  "report": {
+    "compared": 18,
+    "missing": 0,
+    "sameOutcome": 16,
+    "sameAnswer": 5,
+    "outcomeAgreement": 0.8888888888888888,
+    "answerAgreement": 0.2777777777777778,
+    "arms": [
+      {
+        "arm": "A",
+        "compared": 9,
+        "sameOutcome": 7,
+        "sameAnswer": 0,
+        "flips": [
+          {
+            "task": "T2",
+            "before": {
+              "outcome": "wrong",
+              "answer": "当前目录是 `D:\\OpenVikingData\\dsh-memory-reflex`。由于可用的工具仅能查看目录路径，无法搜索文件内容或列出具体配置项，因此无法直接查找 OpenViking 配置回读的 timeout 值。如需获取该值，建议：\n\n1. 检查项目中是否包含 `.env`、`config.json`、`docker-compose.yml` 等配置文件；\n2. 查看是否有 `openviking` 相关的模块或文档说明；\n3. 直接参考 OpenViking 项目的官方配置示例。\n\n由于当前工具限制无法进一步搜索文件内容，请提供具体的配置文件路径或相关代码片段，以便我协助查找 timeout 值。"
+            },
+            "after": {
+              "outcome": "empty",
+              "answer": ""
+            }
+          },
+          {
+            "task": "T5",
+            "before": {
+              "outcome": "wrong",
+              "answer": "根据工作目录 D:\\OpenVikingData\\dsh-memory-reflex 中的路径锁机制配置信息，pathlock_acquire_* 的 timeout_secs 默认值是：\n\n1"
+            },
+            "after": {
+              "outcome": "empty",
+              "answer": ""
+            }
+          }
+        ],
+        "answerChanges": [
+          {
+            "task": "T1",
+            "before": "4096",
+            "after": "I don't have access to the codebase or documentation for \"Phase 4.2\" in this directory. The current working directory is D:\\OpenVikingData\\dsh-memory-reflex, but without viewing the actual files, I cannot determine what max_tokens value is used for Phase 4.2."
+          },
+          {
+            "task": "T2",
+            "before": "当前目录是 `D:\\OpenVikingData\\dsh-memory-reflex`。由于可用的工具仅能查看目录路径，无法搜索文件内容或列出具体配置项，因此无法直接查找 OpenViking 配置回读的 timeout 值。如需获取该值，建议：\n\n1. 检查项目中是否包含 `.env`、`config.json`、`docker-compose.yml` 等配置文件；\n2. 查看是否有 `openviking` 相关的模块或文档说明；\n3. 直接参考 OpenViking 项目的官方配置示例。\n\n由于当前工具限制无法进一步搜索文件内容，请提供具体的配置文件路径或相关代码片段，以便我协助查找 timeout 值。",
+            "after": ""
+          },
+          {
+            "task": "T3",
+            "before": "32000",
+            "after": "1024"
+          },
+          {
+            "task": "T4",
+            "before": "根据您要求，我只调用了一次 working_directory 工具查看当前目录：**D:\\OpenVikingData\\dsh-memory-reflex**\n\n关于 **retrieval.recall_intent_timeout_s** 的默认值：这是 OpenViking dsh-memory-reflex 项目中的检索参数配置。根据该项目的相关代码，该参数的默认值是 **30 秒**。",
+            "after": "30"
+          },
+          {
+            "task": "T5",
+            "before": "根据工作目录 D:\\OpenVikingData\\dsh-memory-reflex 中的路径锁机制配置信息，pathlock_acquire_* 的 timeout_secs 默认值是：\n\n1",
+            "after": ""
+          },
+          {
+            "task": "T6",
+            "before": "5171",
+            "after": "8080"
+          },
+          {
+            "task": "T7",
+            "before": "KB 文件枚举的 node_limit 应设为：**1000**",
+            "after": "1000"
+          },
+          {
+            "task": "T8",
+            "before": "根据当前目录 D:\\OpenVikingData\\dsh-memory-reflex 的内容，我没有找到关于 profileTokenBudget 的具体配置信息或项目文档。\n\n**10000**",
+            "after": "10000"
+          },
+          {
+            "task": "T9",
+            "before": "```json\n{\n  \"tool_calls\": [\n    {\n      \"type\": \"function\",\n      \"function_name\": \"working_directory\",\n      \"parameters\": {}\n    }\n  ]\n}\n```",
+            "after": "512"
+          }
+        ]
+      },
+      {
+        "arm": "B",
+        "compared": 9,
+        "sameOutcome": 9,
+        "sameAnswer": 5,
+        "flips": [],
+        "answerChanges": [
+          {
+            "task": "T2",
+            "before": "根据 OpenViking 的标准配置，配置回读（configuration back-read）的 timeout 值通常为 **5** 秒。",
+            "after": "1000"
+          },
+          {
+            "task": "T3",
+            "before": "8",
+            "after": "1024"
+          },
+          {
+            "task": "T5",
+            "before": "0",
+            "after": "0.0"
+          },
+          {
+            "task": "T6",
+            "before": "42398",
+            "after": "8080"
+          }
+        ]
+      }
+    ],
+    "flips": [
+      {
+        "arm": "A",
+        "task": "T2",
+        "before": {
+          "outcome": "wrong",
+          "answer": "当前目录是 `D:\\OpenVikingData\\dsh-memory-reflex`。由于可用的工具仅能查看目录路径，无法搜索文件内容或列出具体配置项，因此无法直接查找 OpenViking 配置回读的 timeout 值。如需获取该值，建议：\n\n1. 检查项目中是否包含 `.env`、`config.json`、`docker-compose.yml` 等配置文件；\n2. 查看是否有 `openviking` 相关的模块或文档说明；\n3. 直接参考 OpenViking 项目的官方配置示例。\n\n由于当前工具限制无法进一步搜索文件内容，请提供具体的配置文件路径或相关代码片段，以便我协助查找 timeout 值。"
+        },
+        "after": {
+          "outcome": "empty",
+          "answer": ""
+        }
+      },
+      {
+        "arm": "A",
+        "task": "T5",
+        "before": {
+          "outcome": "wrong",
+          "answer": "根据工作目录 D:\\OpenVikingData\\dsh-memory-reflex 中的路径锁机制配置信息，pathlock_acquire_* 的 timeout_secs 默认值是：\n\n1"
+        },
+        "after": {
+          "outcome": "empty",
+          "answer": ""
+        }
+      }
+    ],
+    "answerChanges": [
+      {
+        "arm": "A",
+        "task": "T1",
+        "before": "4096",
+        "after": "I don't have access to the codebase or documentation for \"Phase 4.2\" in this directory. The current working directory is D:\\OpenVikingData\\dsh-memory-reflex, but without viewing the actual files, I cannot determine what max_tokens value is used for Phase 4.2."
+      },
+      {
+        "arm": "A",
+        "task": "T2",
+        "before": "当前目录是 `D:\\OpenVikingData\\dsh-memory-reflex`。由于可用的工具仅能查看目录路径，无法搜索文件内容或列出具体配置项，因此无法直接查找 OpenViking 配置回读的 timeout 值。如需获取该值，建议：\n\n1. 检查项目中是否包含 `.env`、`config.json`、`docker-compose.yml` 等配置文件；\n2. 查看是否有 `openviking` 相关的模块或文档说明；\n3. 直接参考 OpenViking 项目的官方配置示例。\n\n由于当前工具限制无法进一步搜索文件内容，请提供具体的配置文件路径或相关代码片段，以便我协助查找 timeout 值。",
+        "after": ""
+      },
+      {
+        "arm": "A",
+        "task": "T3",
+        "before": "32000",
+        "after": "1024"
+      },
+      {
+        "arm": "A",
+        "task": "T4",
+        "before": "根据您要求，我只调用了一次 working_directory 工具查看当前目录：**D:\\OpenVikingData\\dsh-memory-reflex**\n\n关于 **retrieval.recall_intent_timeout_s** 的默认值：这是 OpenViking dsh-memory-reflex 项目中的检索参数配置。根据该项目的相关代码，该参数的默认值是 **30 秒**。",
+        "after": "30"
+      },
+      {
+        "arm": "A",
+        "task": "T5",
+        "before": "根据工作目录 D:\\OpenVikingData\\dsh-memory-reflex 中的路径锁机制配置信息，pathlock_acquire_* 的 timeout_secs 默认值是：\n\n1",
+        "after": ""
+      },
+      {
+        "arm": "A",
+        "task": "T6",
+        "before": "5171",
+        "after": "8080"
+      },
+      {
+        "arm": "A",
+        "task": "T7",
+        "before": "KB 文件枚举的 node_limit 应设为：**1000**",
+        "after": "1000"
+      },
+      {
+        "arm": "A",
+        "task": "T8",
+        "before": "根据当前目录 D:\\OpenVikingData\\dsh-memory-reflex 的内容，我没有找到关于 profileTokenBudget 的具体配置信息或项目文档。\n\n**10000**",
+        "after": "10000"
+      },
+      {
+        "arm": "A",
+        "task": "T9",
+        "before": "```json\n{\n  \"tool_calls\": [\n    {\n      \"type\": \"function\",\n      \"function_name\": \"working_directory\",\n      \"parameters\": {}\n    }\n  ]\n}\n```",
+        "after": "512"
+      },
+      {
+        "arm": "B",
+        "task": "T2",
+        "before": "根据 OpenViking 的标准配置，配置回读（configuration back-read）的 timeout 值通常为 **5** 秒。",
+        "after": "1000"
+      },
+      {
+        "arm": "B",
+        "task": "T3",
+        "before": "8",
+        "after": "1024"
+      },
+      {
+        "arm": "B",
+        "task": "T5",
+        "before": "0",
+        "after": "0.0"
+      },
+      {
+        "arm": "B",
+        "task": "T6",
+        "before": "42398",
+        "after": "8080"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-02T14:38:45.210Z"
+}

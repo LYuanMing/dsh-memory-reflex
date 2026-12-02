@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync, openSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
+import { gradeOutcome, GRADER_ID } from "./lib/answer-match.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const work = join(root, "_work", "task-performance");
@@ -14,6 +15,12 @@ const conf = JSON.parse(readFileSync(join(homedir(), ".openviking", "ovcli.conf"
 const baseA = readFileSync(join(root, "_work", "ollama-no-reflex.patch.yml"), "utf8");
 const baseB = readFileSync(join(root, "_work", "ollama-reflex-factindex.patch.yml"), "utf8");
 const official = process.env.OPENVIKING_OFFICIAL_PLUGIN ?? "file:///D:/OpenVikingData/_work/g03/node_modules/@openviking/dsh-memory-plugin/index.mjs";
+const modelOverride = process.env.EVAL_TP_MODEL ? String(process.env.EVAL_TP_MODEL).trim() : null;
+const modelNameOverride = process.env.EVAL_TP_MODEL_NAME ? String(process.env.EVAL_TP_MODEL_NAME).trim() : modelOverride;
+function applyModel(text) {
+  if (!modelOverride) return text;
+  return String(text).replaceAll("qwen3.5:4b-32k", modelOverride).replaceAll("Qwen 3.5 4B (Ollama)", modelNameOverride ?? modelOverride);
+}
 
 function ovcliFile() {
   const path = join(work, "ovcli-c.json");
@@ -22,12 +29,17 @@ function ovcliFile() {
   return path;
 }
 function patchFor(arm, task) {
-  if (arm === "A") return { path: join(root, "_work", "ollama-no-reflex.patch.yml"), env: {} };
+  if (arm === "A") {
+    if (!modelOverride) return { path: join(root, "_work", "ollama-no-reflex.patch.yml"), env: {} };
+    const path = join(work, "a-" + task.id + ".patch.yml");
+    writeFileSync(path, applyModel(baseA));
+    return { path, env: {} };
+  }
   if (arm === "B") {
     const dir = join(work, "reflex-" + task.id);
     mkdirSync(dir, { recursive: true });
     const path = join(work, "reflex-" + task.id + ".patch.yml");
-    writeFileSync(path, baseB.replace("dir: 'D:/OpenVikingData/_work/reflex-ollama-task'", "dir: '" + dir.replace(/\\/g, "/") + "'"));
+    writeFileSync(path, applyModel(baseB.replace("dir: 'D:/OpenVikingData/_work/reflex-ollama-task'", "dir: '" + dir.replace(/\\/g, "/") + "'")));
     return { path, env: {} };
   }
   if (arm === "P") {
@@ -36,7 +48,7 @@ function patchFor(arm, task) {
     const path = join(work, "proposed-" + task.id + ".patch.yml");
     const body = baseB.replace("dir: 'D:/OpenVikingData/_work/reflex-ollama-task'", "dir: '" + dir.replace(/\\/g, "/") + "'")
       + "\n        select:\n          knowledgeWeight: 0.2\n";
-    writeFileSync(path, body);
+    writeFileSync(path, applyModel(body));
     return { path, env: {} };
   }
   if (arm === "D") {
@@ -44,12 +56,12 @@ function patchFor(arm, task) {
     const dir = join(work, "d-arm-" + task.id);
     mkdirSync(dir, { recursive: true });
     const block = "\n- insert:\n    - id: d-arm-indiscriminate-recall\n      name: 'D:/OpenVikingData/dsh-memory-reflex/probe/indiscriminate-recall.mjs'\n      config:\n        baseUrl: http://127.0.0.1:1934\n        apiKeyEnv: OPENVIKING_API_KEY\n        scopeUri: 'viking://user/admin/memories/topics/openviking/'\n        maxTopics: 5\n        maxChars: 400\n        timeoutMs: 8000\n        auditDir: '" + dir.replace(/\\/g, "/") + "'\n";
-    writeFileSync(path, baseA.replace(/\s*$/, "\n") + block);
+    writeFileSync(path, applyModel(baseA.replace(/\s*$/, "\n") + block));
     return { path, env: {} };
   }
   const path = join(work, "official-" + task.id + ".patch.yml");
   const block = "\n- insert:\n    - id: openviking-memory-official\n      name: '" + official + "'\n      config:\n        endpoint: http://127.0.0.1:1934\n        apiKey: '" + conf.api_key + "'\n        user: admin\n        account: default\n        autoRecall: true\n        autoCapture: false\n        recallLimit: 5\n        scoreThreshold: 0.35\n";
-  writeFileSync(path, baseA.replace(/\s*$/, "\n") + block);
+  writeFileSync(path, applyModel(baseA.replace(/\s*$/, "\n") + block));
   return { path, env: { OPENVIKING_CLI_CONFIG_FILE: ovcliFile() } };
 }
 function norm(s) { return String(s ?? "").toLowerCase().replace(/[\s，,。；;：:（）()\[\]"'`]/g, ""); }
@@ -72,10 +84,8 @@ for (const task of cases) {
     const durationMs = Date.now() - started;
     const answer = readFileSync(outPath, "utf8").trim();
     const expected = norm(task.expected);
-    let outcome;
-    if (task.status === "ambiguous") outcome = "ambiguous";
-    else if (task.status === "failure_grounding") outcome = norm(answer).includes(expected) ? "unexpected_success" : "failure_grounding";
-    else outcome = norm(answer).includes(expected) ? "success" : (norm(answer).length ? "wrong" : "empty");
+    const graded = gradeOutcome(task.status, answer, task.expected);
+    const outcome = graded.outcome;
     const auditDir = join(work, "reflex-" + task.id);
     let injected = 0, sessionId = null;
     if (arm === "P" && existsSync(join(work, "proposed-" + task.id, "decisions.jsonl"))) {
@@ -92,11 +102,11 @@ for (const task of cases) {
       sessionId = lines.find((x) => x.kind === "agent_created")?.agentId ?? null;
       injected = lines.filter((x) => x.kind === "pre_step_decision" && x.decision === "inject").length;
     }
-    results.push({ task: task.id, arm, status: r.status, signal: r.signal, durationMs, answer, expected: task.expected, outcome, injected, sessionId, question: task.question, patch: path, stderr: readFileSync(errPath, "utf8").slice(-800) });
+    results.push({ task: task.id, arm, status: r.status, signal: r.signal, durationMs, answer, expected: task.expected, outcome, matchRule: graded.rule, injected, sessionId, question: task.question, patch: path, stderr: readFileSync(errPath, "utf8").slice(-800) });
     console.log(arm, task.id, "status", r.status, "outcome", outcome, "answer", JSON.stringify(answer.slice(0, 80)), "ms", durationMs);
   }
 }
-const out = { schemaVersion: 1, kind: "task-performance-run-v1", arms, timeoutMs, results, generatedAt: new Date().toISOString() };
+const out = { schemaVersion: 1, kind: "task-performance-run-v1", grader: GRADER_ID, arms, timeoutMs, model: modelOverride ?? "qwen3.5:4b-32k", results, generatedAt: new Date().toISOString() };
 const outPath = join(root, "eval", "results", process.env.EVAL_TP_OUT ?? "task-performance-20261201.json");
 writeFileSync(outPath, JSON.stringify(out, null, 2));
 console.log(JSON.stringify({ outPath, summary: arms.map((arm) => ({ arm, ...results.filter((r) => r.arm === arm).reduce((acc, r) => { acc[r.outcome] = (acc[r.outcome] ?? 0) + 1; return acc; }, {}) })) }, null, 2));

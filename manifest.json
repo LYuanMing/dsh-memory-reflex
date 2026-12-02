@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e3354fd0753ee11a9d3f865a62994f134b25a8b125a9b4fc1c741635be74a988",
-      "bytes": 268860
+      "sha256": "cb3fa29409efaf72c45c8780685c6e327f8721eb9c7de24ad6aebac4ebc3f66d",
+      "bytes": 272103
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "f178a749d6dbaadad91ff6dd88066caf1936bc45388a7328c2e1c073c96925df",
-      "bytes": 149914
+      "sha256": "6e91469b5c8d04dddc50398462686bc49452fb314f1c441af09b77316dbfad32",
+      "bytes": 151264
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "8c0b96980e550de6b7c3bd24d58dfc2c6f9c41cb1f26a83f964768a8474728da",
-      "bytes": 34380
+      "sha256": "eb3f71541bb7f49185209d4e78f48cf000c7a203f9cfa0d97100c315039b08d8",
+      "bytes": 34712
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -203,14 +203,14 @@
       "bytes": 2030
     },
     "testsFullStandard": {
-      "path": "docs/evidence/tests-full-20261202a.txt",
-      "sha256": "e1bc5514a00150cbcbf8189f721243df28c0e0feb40f32e97fa62013ee9c8117",
-      "bytes": 37449
+      "path": "docs/evidence/tests-full-20261202c.txt",
+      "sha256": "11a78e3ee43418938d154ea73520bacf33c09b7358854a51f1638777ca8880c6",
+      "bytes": 37916
     },
     "testsFullLive": {
-      "path": "docs/evidence/tests-full-20261202b.txt",
-      "sha256": "c91f832fdfed01c36f2d1fad0b000fca674c39c3d96e731dd6d36041b4b79f90",
-      "bytes": 37359
+      "path": "docs/evidence/tests-full-20261202d.txt",
+      "sha256": "6ab9dca7e7d5dd7b3a69f74ab3639d6bcd2d7f60af5b61be8b10df6b03a11d0a",
+      "bytes": 37898
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "df3b7f5755c409c111066756779e7e60f98922593c37417c110b45a536f8e5b2",
-      "bytes": 164363
+      "sha256": "979f663b8bcd8a693df754549623b0218f03e8f6475e43e71e89a2f08c334c49",
+      "bytes": 166061
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "24481aed0a4b8e6f7f8c85c824c8a3631c5ed00ca16768531754386cb9d2cbe4",
-      "bytes": 11103
+      "sha256": "9b1c89d0ab308b1ae22e63ef92c043bd95417432b19d0743c18c40113b9d3756",
+      "bytes": 13894
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -499,13 +499,13 @@
     },
     "taskPerformanceRunner": {
       "path": "eval/task-performance.mjs",
-      "sha256": "9ff4735cbc2e65ef372ea7e4f1a5160683cce2430e5269184c1577e6c88f15ba",
-      "bytes": 7592
+      "sha256": "908dbfae55b6f0a8a02e8c960ce919cd9175e54f7dea2ff4da58bb46794097f5",
+      "bytes": 8161
     },
     "taskPerformanceSummary": {
       "path": "eval/summarize-task-performance.mjs",
-      "sha256": "44db28947dc79f7232450d3ccebe2165fafa7fa141ae307f53e465f25e2e6306",
-      "bytes": 3000
+      "sha256": "6e91c7d20642fbccb723d1fb7c4979fed9c1c6513b3320b37a43a7fd309c42e2",
+      "bytes": 2698
     },
     "taskPerformanceD": {
       "path": "eval/results/task-performance-d-20261201.json",
@@ -706,6 +706,76 @@
       "path": "eval/results/evolution-semantics-20261202.json",
       "sha256": "2b6517f5814454b037045aaf9e353530aefe441af7790668ade15c5678be6ec4",
       "bytes": 8061
+    },
+    "answerMatch": {
+      "path": "eval/lib/answer-match.mjs",
+      "sha256": "8fa41f58dac5778039a8eb7381d807d3586d8cf7d7566d94c400836becba9274",
+      "bytes": 1901
+    },
+    "compareTaskRuns": {
+      "path": "eval/lib/compare-task-runs.mjs",
+      "sha256": "ffb264643e87bca7a73e7d932d99ae1f86365f79824a5492208a7035d6828bae",
+      "bytes": 3422
+    },
+    "regradeTaskPerformance": {
+      "path": "eval/regrade-task-performance.mjs",
+      "sha256": "eadf9b401d5275fc64b07851896510e9032e8165651399d4e28ce76773e816bf",
+      "bytes": 1752
+    },
+    "compareTaskPerformanceRuns": {
+      "path": "eval/compare-task-performance-runs.mjs",
+      "sha256": "e466a6c49517253bd831dd9b7e1d9391d240ef47490af723807b31f1f4cc7397",
+      "bytes": 1380
+    },
+    "taskPerformanceAbRegraded": {
+      "path": "eval/results/task-performance-ab-20261201-regraded.json",
+      "sha256": "a16a570c735f2c5d81c04a54c9b35e42f202d62c2d2c03b4cf619a26708b44d4",
+      "bytes": 31186
+    },
+    "taskPerformanceAbRegradedMd": {
+      "path": "eval/results/task-performance-ab-20261201-regraded.md",
+      "sha256": "b345ef726c03e3918349a9050a5c98248cb7a3ab07f058425d6045c6bd41f7ad",
+      "bytes": 2213
+    },
+    "taskPerformanceAbT0": {
+      "path": "eval/results/task-performance-ab-t0-20261202.json",
+      "sha256": "948dc33cd9371da1a12e57426ba5d48fe8d4896bd645c4ce7b8c794c0c343708",
+      "bytes": 32164
+    },
+    "taskPerformanceAbT0Regraded": {
+      "path": "eval/results/task-performance-ab-t0-20261202-regraded.json",
+      "sha256": "8966355b49ceb449dca8f4787569c1d37a6966199b6a3feb62e5d8563eef3d62",
+      "bytes": 33511
+    },
+    "taskPerformanceAbT0RegradedMd": {
+      "path": "eval/results/task-performance-ab-t0-20261202-regraded.md",
+      "sha256": "35fad1f59fca4e0ade81a79458a826e2991f7c0a02d37ba5b90d106c52053cd7",
+      "bytes": 1674
+    },
+    "taskPerformancePRegraded": {
+      "path": "eval/results/task-performance-p-20261201-regraded.json",
+      "sha256": "02cace78226fd0c1a5e60c716f90672ea8f22200a07bf48a5f92667f537948f9",
+      "bytes": 17025
+    },
+    "taskPerformanceCkRegraded": {
+      "path": "eval/results/task-performance-c-20261202-regraded.json",
+      "sha256": "da7efa953b191ff0152fff2da63ef08b97441029738ee687d59a2271ff9240cc",
+      "bytes": 5379
+    },
+    "taskPerformanceDkRegraded": {
+      "path": "eval/results/task-performance-d-20261201-regraded.json",
+      "sha256": "e34eb1e2e0723738b60fe204fa62bfa1049a6a18f01b4333adeb2cc32850eb1d",
+      "bytes": 16221
+    },
+    "taskPerformanceStability": {
+      "path": "eval/results/task-performance-ab-stability-v2-20261202.json",
+      "sha256": "10dff4e96d19e7be0db9f07ec2251a4dc87db0c10e8f40fcb218f789337d77ee",
+      "bytes": 10007
+    },
+    "taskPerformanceStabilityMd": {
+      "path": "eval/results/task-performance-ab-stability-v2-20261202.md",
+      "sha256": "bf11542dea4cb7aeb75f8a12bf1a36667c561ac501cd5107d0873e205227e5ab",
+      "bytes": 1280
     }
   },
   "acceptance": {
@@ -754,23 +824,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261202a.txt",
-        "standardSha256": "e1bc5514a00150cbcbf8189f721243df28c0e0feb40f32e97fa62013ee9c8117",
-        "standardBytes": 37449,
-        "full": "docs/evidence/tests-full-20261202b.txt",
-        "fullSha256": "c91f832fdfed01c36f2d1fad0b000fca674c39c3d96e731dd6d36041b4b79f90",
-        "fullBytes": 37359,
+        "standard": "docs/evidence/tests-full-20261202c.txt",
+        "standardSha256": "11a78e3ee43418938d154ea73520bacf33c09b7358854a51f1638777ca8880c6",
+        "standardBytes": 37916,
+        "full": "docs/evidence/tests-full-20261202d.txt",
+        "fullSha256": "6ab9dca7e7d5dd7b3a69f74ab3639d6bcd2d7f60af5b61be8b10df6b03a11d0a",
+        "fullBytes": 37898,
         "count": {
-          "tests": 498,
-          "pass": 498,
+          "tests": 507,
+          "pass": 507,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 498,
-          "livePass": 498,
+          "liveTests": 507,
+          "livePass": 507,
           "liveSkipped": 0,
           "standard": {
-            "tests": 498,
-            "pass": 480,
+            "tests": 507,
+            "pass": 489,
             "skipped": 18
           }
         }
@@ -4058,14 +4128,14 @@
         ]
       },
       "testsFullStandard": {
-        "path": "docs/evidence/tests-full-20261201bv.txt",
-        "sha256": "b1b41665c4810df546d6ab581eb7647a11271fbecb1ff7128d74c7b448f0936b",
-        "bytes": 36242
+        "path": "docs/evidence/tests-full-20261202c.txt",
+        "sha256": "11a78e3ee43418938d154ea73520bacf33c09b7358854a51f1638777ca8880c6",
+        "bytes": 37916
       },
       "testsFullLive": {
-        "path": "docs/evidence/tests-full-20261201bw.txt",
-        "sha256": "60d69545a9b180a215bcaf05005eacfe776a0346e66d792cd2c8b447d8ebba5a",
-        "bytes": 36185
+        "path": "docs/evidence/tests-full-20261202d.txt",
+        "sha256": "6ab9dca7e7d5dd7b3a69f74ab3639d6bcd2d7f60af5b61be8b10df6b03a11d0a",
+        "bytes": 37898
       },
       "contextPartialCondition": {
         "path": "docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json",
@@ -4680,7 +4750,94 @@
           "no token accounting",
           "not production evidence"
         ],
-        "updatedAt": "2026-12-02T14:04:15.027Z"
+        "updatedAt": "2026-12-02T14:51:49.794Z",
+        "grader": "answer-match-v2",
+        "regraded": {
+          "note": "numeric equivalence moved into the runner; only T5 for B and P changed",
+          "files": {
+            "ab": {
+              "path": "eval/results/task-performance-ab-20261201-regraded.json",
+              "sha256": "a16a570c735f2c5d81c04a54c9b35e42f202d62c2d2c03b4cf619a26708b44d4"
+            },
+            "abMd": {
+              "path": "eval/results/task-performance-ab-20261201-regraded.md",
+              "sha256": "b345ef726c03e3918349a9050a5c98248cb7a3ab07f058425d6045c6bd41f7ad"
+            },
+            "p": {
+              "path": "eval/results/task-performance-p-20261201-regraded.json",
+              "sha256": "02cace78226fd0c1a5e60c716f90672ea8f22200a07bf48a5f92667f537948f9"
+            },
+            "c": {
+              "path": "eval/results/task-performance-c-20261202-regraded.json",
+              "sha256": "da7efa953b191ff0152fff2da63ef08b97441029738ee687d59a2271ff9240cc"
+            },
+            "d": {
+              "path": "eval/results/task-performance-d-20261201-regraded.json",
+              "sha256": "e34eb1e2e0723738b60fe204fa62bfa1049a6a18f01b4333adeb2cc32850eb1d"
+            }
+          },
+          "changes": [
+            {
+              "arm": "B",
+              "task": "T5",
+              "from": "wrong",
+              "to": "success"
+            },
+            {
+              "arm": "P",
+              "task": "T5",
+              "from": "wrong",
+              "to": "success"
+            }
+          ]
+        },
+        "stability": {
+          "status": "single-rerun",
+          "model": "qwen3.5:4b-32k-t0",
+          "temperature": 0,
+          "rows": 18,
+          "outcomeAgreement": 0.8888888888888888,
+          "arms": {
+            "A": {
+              "compared": 9,
+              "sameOutcome": 7,
+              "sameAnswer": 0,
+              "flips": [
+                "T2",
+                "T5"
+              ],
+              "flipCause": "240s timeout produced an empty answer"
+            },
+            "B": {
+              "compared": 9,
+              "sameOutcome": 9,
+              "sameAnswer": 5,
+              "flips": []
+            }
+          },
+          "allT0": {
+            "path": "eval/results/task-performance-ab-t0-20261202.json",
+            "sha256": "948dc33cd9371da1a12e57426ba5d48fe8d4896bd645c4ce7b8c794c0c343708"
+          },
+          "allT0Regraded": {
+            "path": "eval/results/task-performance-ab-t0-20261202-regraded.json",
+            "sha256": "8966355b49ceb449dca8f4787569c1d37a6966199b6a3feb62e5d8563eef3d62"
+          },
+          "report": {
+            "path": "eval/results/task-performance-ab-stability-v2-20261202.json",
+            "sha256": "10dff4e96d19e7be0db9f07ec2251a4dc87db0c10e8f40fcb218f789337d77ee"
+          },
+          "reportMd": {
+            "path": "eval/results/task-performance-ab-stability-v2-20261202.md",
+            "sha256": "bf11542dea4cb7aeb75f8a12bf1a36667c561ac501cd5107d0873e205227e5ab"
+          },
+          "limitations": [
+            "single rerun",
+            "9 tasks",
+            "4B model",
+            "temperature 0 does not guarantee cross-environment determinism"
+          ]
+        }
       },
       "e2Sufficiency": {
         "report": "docs/E2_RETRIEVAL_BENCHMARK.md",
@@ -5528,6 +5685,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T14:11:22.107Z",
+  "updatedAt": "2026-12-02T14:51:49.795Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

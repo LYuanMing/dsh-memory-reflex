@@ -7,15 +7,10 @@ const outPath = input.replace(/\.json$/, ".md");
 const data = JSON.parse(readFileSync(input, "utf8"));
 const results = data.results ?? [];
 const percentile = (values, p) => { if (!values.length) return null; const s = [...values].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.max(0, Math.ceil((p / 100) * s.length) - 1))]; };
-const numeric = (v) => { const m = String(v ?? "").replace(/,/g, "").match(/-?\d+(?:\.\d+)?/g); return m ? m.map(Number) : []; };
 for (const r of results) {
-  const expected = numeric(r.expected);
-  if (!expected.length) continue;
-  const seen = numeric(r.answer);
-  const hit = expected.some((e) => seen.some((v) => Math.abs(v - e) < 1e-9));
-  if (!hit) continue;
-  if (r.outcome === "wrong" || r.outcome === "empty") r.outcome = "success";
-  else if (r.outcome === "failure_grounding") r.outcome = "unexpected_success";
+  if (r.outcome === "wrong" || r.outcome === "empty") {
+    if (r.matchRule === undefined) throw new Error("ungraded row " + r.task + "/" + r.arm + ": regrade the run before summarizing");
+  }
 }
 const arms = [...new Set(results.map((r) => r.arm))];
 const summary = arms.map((arm) => {

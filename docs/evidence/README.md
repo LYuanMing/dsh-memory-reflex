@@ -1151,3 +1151,12 @@
 - 门禁窗口改为 `since 2026-12-02T09:31:22Z`、`codeVersion 0a97b3c`（桌面进程 17:31:22 启动）：0.19/14 天、387 次 shadow pre-step、4 个 session，排除切点前 15,982 条。
 - 同窗送达（`eval/results/runtime-delivery-pinned-20261202.json`，11,999 B，SHA256 84adfae9f9bea5b60818b7eba08e69b46c741f1c0076e823013394ffe7c9618c）：16 条 admitted、候选按时 14（OTR 0.875）、从未 2；blocking 9（7 按时）、non-blocking 7（全按时）；注入 0。
 - 构建不含 2026-12-02 晚间的演进语义；桌面重启后需重新切窗口。D-147；evaluation §2.58。
+
+### 111. E7 评分器 v2 与复跑稳定性（2026-12-02）
+
+- 旧 runner 用字符串包含，B/P 的 T5 答案 `0` 对期望 `0.0` 判 wrong；summarizer 私下改判 success，造成 JSON/md 分叉。
+- 新增 `eval/lib/answer-match.mjs`（`answer-match-v2`）：文本包含 + 数值等价（`0`=`0.0`、`3,000`=`3000`），`ambiguous`/`failure_grounding` 保留协议标签；runner 与 `eval/regrade-task-performance.mjs` 共用，summarizer 遇未重评行抛错。
+- 重评五臂：仅 B/P 的 T5 各 1 行 wrong→success；A/C/D 0 行。产物 `task-performance-ab-20261201-regraded.json`（31,186 B，a16a570c…b44d4）、`-ab-t0-20261202-regraded.json`（33,511 B，8966355b…3d62）、`-p-20261201-regraded.json`（17,025 B，02cace78…48f9）、`-c-20261202-regraded.json`（5,379 B，da7efa95…40cc）、`-d-20261201-regraded.json`（16,221 B，e34eb1e2…eb1d）及同名 `.md`。
+- 复跑：Ollama `qwen3.5:4b-32k-t0`（temperature 0、num_ctx 32768），同 9 任务 A/B；逐行比较 18 行，outcome agreement 0.8889。B 9/9 一致（0 flip，答案文本 5/9 相同），A 7/9（T2、T5 因 240 s 超时由 wrong 变 empty）。
+- 文件：`task-performance-ab-t0-20261202.json`（32,164 B，948dc33c…3708）、`task-performance-ab-stability-v2-20261202.json`（10,007 B，10dff4e9…7eee）、`.md`（1,280 B，bf11542d…e5ab）。测试 `test/unit/answer-match.test.mjs` 5/5、`test/unit/compare-task-runs.test.mjs` 4/4。
+- 限制：单次复跑、9 任务、4B 模型；temperature 0 不等于跨环境确定；不改变 pilot/非盲测/assistant 审计定性，不是放行证据。D-148、D-149；evaluation §2.59；报告 `docs/E7_TASK_PERFORMANCE.md` §10。

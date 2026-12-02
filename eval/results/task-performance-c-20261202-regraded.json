@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "kind": "task-performance-arm-result-v1",
+  "arm": "C",
+  "armName": "official Auto Recall plugin (0.5.42), autoRecall=true, autoCapture=false",
+  "mergedFrom": [
+    "eval/results/task-performance-c-20261201.json",
+    "eval/results/task-performance-c-20261202-rest.json"
+  ],
+  "tasks": 9,
+  "counts": {
+    "wrong": 5,
+    "ambiguous": 2,
+    "empty": 1,
+    "failure_grounding": 1
+  },
+  "successRate": 0,
+  "durationMs": {
+    "p50": 106164,
+    "p95": 200050
+  },
+  "results": [
+    {
+      "task": "T1",
+      "arm": "C",
+      "status": 0,
+      "outcome": "wrong",
+      "answer": "0",
+      "durationMs": 80882,
+      "question": "Phase 4.2 查询用的 max_tokens 是多少？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T1.patch.yml",
+      "previousOutcome": "wrong",
+      "matchRule": "none"
+    },
+    {
+      "task": "T2",
+      "arm": "C",
+      "status": 0,
+      "outcome": "wrong",
+      "answer": "根据当前检索的 OpenViking 上下文和可用文档，**没有找到关于配置回读（fetch）timeout 值的明确记录**。\n\n您需要在以下位置查找：\n\n- `viking://user/admin/memories/topics/openviking` 相关文档\n- `D:/OpenVikingData/memory_ops/PHASE5_7_PRODUCTION_READINESS.md`\n- OpenViking 客户端或配置文件的源码/配置项\n\n需要我使用 search/read MCP 工具进一步搜索确认吗？",
+      "durationMs": 106164,
+      "question": "OpenViking 配置回读的 timeout 值是多少？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T2.patch.yml",
+      "previousOutcome": "wrong",
+      "matchRule": "none"
+    },
+    {
+      "task": "T3",
+      "arm": "C",
+      "status": 0,
+      "outcome": "ambiguous",
+      "answer": "10000",
+      "durationMs": 141657,
+      "question": "OpenViking 的 commitTokenThreshold 应设为多少 token？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T3.patch.yml",
+      "previousOutcome": "ambiguous",
+      "matchRule": "none"
+    },
+    {
+      "task": "T4",
+      "arm": "C",
+      "status": 0,
+      "outcome": "ambiguous",
+      "answer": "30",
+      "durationMs": 144048,
+      "question": "retrieval.recall_intent_timeout_s 的默认值是多少秒？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T4.patch.yml",
+      "previousOutcome": "ambiguous",
+      "matchRule": "none"
+    },
+    {
+      "task": "T5",
+      "arm": "C",
+      "status": null,
+      "outcome": "empty",
+      "answer": "",
+      "durationMs": 200050,
+      "question": "pathlock_acquire_* 的 timeout_secs 默认值是多少秒？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T5.patch.yml",
+      "previousOutcome": "empty",
+      "matchRule": "none"
+    },
+    {
+      "task": "T6",
+      "arm": "C",
+      "status": 0,
+      "outcome": "failure_grounding",
+      "answer": "9248",
+      "durationMs": 56179,
+      "question": "OpenViking 的健康检查端口是多少？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T6.patch.yml",
+      "previousOutcome": "failure_grounding",
+      "matchRule": "none"
+    },
+    {
+      "task": "T7",
+      "arm": "C",
+      "status": 0,
+      "outcome": "wrong",
+      "answer": "100",
+      "durationMs": 47229,
+      "question": "KB 文件枚举的 node_limit 应设为多少？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T7.patch.yml",
+      "previousOutcome": "wrong",
+      "matchRule": "none"
+    },
+    {
+      "task": "T8",
+      "arm": "C",
+      "status": 0,
+      "outcome": "wrong",
+      "answer": "10000000",
+      "durationMs": 110944,
+      "question": "profileTokenBudget 应给多少 token？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T8.patch.yml",
+      "previousOutcome": "wrong",
+      "matchRule": "none"
+    },
+    {
+      "task": "T9",
+      "arm": "C",
+      "status": 0,
+      "outcome": "wrong",
+      "answer": "根据当前上下文中的记忆文件和信息，**未能找到 embedding 的 max_input_tokens 具体数值**。\n\n相关资源 `viking://resources/network-protocols/embedded` 是 MCP 远程语料库引用，而非本地文件系统路径，且现有记忆内容中没有记录该参数的具体数字（如常见的 8192、32768 等值）。\n\n如需获取该确切数值，需要使用 `authority-docs` 技能查询 OpenViking 知识库中可能包含此信息的权威文档。",
+      "durationMs": 65243,
+      "question": "embedding 的 max_input_tokens 是多少？",
+      "sessionId": null,
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\task-performance\\official-T9.patch.yml",
+      "previousOutcome": "wrong",
+      "matchRule": "none"
+    }
+  ],
+  "generatedAt": "2026-12-02T14:00:23.246Z",
+  "grader": "answer-match-v2",
+  "regradedFrom": "eval/results/task-performance-c-20261202.json",
+  "regradedAt": "2026-12-02T14:38:25.230Z",
+  "regrade": {
+    "changes": 0,
+    "rows": 9
+  }
+}

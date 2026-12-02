@@ -239,6 +239,7 @@
 - D 证明“每次工具后检索+原始 topic 片段注入”本身没有带来收益；本 pilot 的 B 收益来自事实级选择与克制注入。
 - P Proposed + Memory Gain（knowledgeWeight 0.2）与 B 在 9 任务上结果和注入事实完全相同，本组任务没有触发增益项差异；不能据此评价 Memory Gain。
 - 限制：单样本、非盲测、4B 模型、assistant 审计；严格可比 6 任务中 B 5/6、A 0/6、D 0/6、P 5/6；未测 token/重复工具/历史利用率。报告 `docs/E7_TASK_PERFORMANCE.md`；D-127。
+- 评分器 v2 与复跑（2026-12-02）：数值等价移入 runner（`answer-match-v2`），重评五臂只改 B/P 的 T5；temperature 0 复跑 A/B 18 行，B **9/9** outcome 一致（答案文本 5/9）、A 7/9（2 次 240 s 超时）。这说明 B 的 5/9 不是单次采样偶然，但答案文本不稳定。D-148、D-149。
 
 ### 7.13 E2 语义充分集：引用闭包检索（2026-12-01）
 

@@ -2256,3 +2256,37 @@
 **结果**：0.19/14 天；387 次 shadow pre-step；4 个 session；first 2026-12-02T09:32:22.884Z、last 14:07:09.857Z；排除切点前 15,982 条。发布检查仍 blocked。
 
 **边界**：该窗口的构建不含 2026-12-02 晚间的演进语义（`352f8cd`）与后续提交，桌面需重启才会加载；不能用代码或时间戳补足时长；窗口只是“运行时长的观测”，不是质量证明。
+
+## D-148 E7 评分器 v2：数值等价在 runner 内完成，重评五臂（2026-12-02）
+
+**问题**：`eval/task-performance.mjs` 用字符串包含判定（`answer.includes(expected)`），B/P 的 T5 答案 `0` 对期望 `0.0` 判 wrong；`eval/summarize-task-performance.mjs` 事后把“数值命中”的行改判 success。于是同一份运行在 JSON 里是 wrong、在 md 里是 success，manifest 与报告引用哪一种取决于读哪个文件。
+
+**做法**：新增 `eval/lib/answer-match.mjs`（`GRADER_ID = "answer-match-v2"`）：
+
+- `numbersIn` 去千分位后提取数字；`matchAnswer` 先文本包含，再数值等价（`0`=`0.0`、`3,000`=`3000`）。
+- `gradeOutcome` 保留协议标签：`ambiguous` 恒 ambiguous；`failure_grounding` 任务答对只记 `unexpected_success`。
+- runner 与 `eval/regrade-task-performance.mjs` 共用该函数，结果行记录 `matchRule` 与 `grader`；summarizer 删除私下改判，遇到缺 `matchRule` 的旧行直接抛错。
+
+**重评**：对已有五份结果重评，仅 B 与 P 的 T5（wrong→success）各 1 行变化，A/C/D 0 行；`task-performance-ab|p|c|d-*-regraded.json` 与同名 `.md` 成为引用口径。旧文件保留，不改写历史。
+
+**边界**：数值等价只处理同值不同写法，不做单位换算（`0` 秒 vs `0` 毫秒仍同值同判）；`ambiguous`/`failure_grounding` 是协议标签，不是模型输出；此修复不改变任何臂的 success 计数，只消除 JSON/md 分叉。
+
+## D-149 E7 复跑稳定性：B 臂判定 9/9 一致，答案文本仅 5/9（2026-12-02）
+
+**动机**：E7 每任务只跑 1 次，未量化 run-to-run 方差；“B 5/9”可能只是单次采样。
+
+**做法**：建 Ollama `qwen3.5:4b-32k-t0`（`FROM qwen3.5:4b-32k`、`PARAMETER temperature 0`、`num_ctx 32768`）；runner 新增 `EVAL_TP_MODEL` / `EVAL_TP_MODEL_NAME`，在生成 patch 时替换模型 id。同 9 任务、同 prompt、同真实 OpenViking、同 A/B 两臂复跑，得 `eval/results/task-performance-ab-t0-20261202.json`，再用 grader v2 重评；新增 `eval/compare-task-performance-runs.mjs` 做逐行比较。
+
+**结果**（18 行，outcome agreement 0.8889）：
+
+| 臂 | outcome 一致 | 答案文本一致 | flips |
+|---|---|---|---|
+| A | 7/9 | 0/9 | T2、T5：wrong → empty（240 s 超时） |
+| B | **9/9** | 5/9 | 无 |
+
+- B 两次判定完全相同：T1/T5/T7/T8/T9 success、T2 wrong、T3/T4 ambiguous、T6 failure_grounding；注入任务也同为 6 个（T1/T4/T5/T7/T8/T9）。因此“B 5/9”不是单次采样偶然。
+- B 的答案文本只有 5/9 相同（T2、T3、T4、T8 文本变化），说明答案稳定性低于判定稳定性，不能用字符串复核代替 outcome。
+- A 的 2 个 flip 是延迟上限造成的空答案（`status=null`），不是知识行为差异；A 两次都是 0 success。
+- t0 运行 B p50/p95 29,787/64,652 ms；A p50/p95 52,677/240,095 ms（含 2 次 240 s 超时）。
+
+**边界**：单次复跑、9 任务、一个 4B 模型；temperature 0 只降低采样方差，不保证跨硬件/跨 Ollama 版本确定；B 的 9/9 只说明该臂在这组任务上判定稳定，不是统计显著性，也不改变“pilot、非盲测、assistant 审计”的定性。

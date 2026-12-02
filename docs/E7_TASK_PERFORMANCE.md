@@ -14,7 +14,7 @@
   - **C 官方 Auto Recall**：官方 `@openviking/dsh-memory-plugin@0.5.42`，`autoRecall=true`、`autoCapture=false`，endpoint 1934，使用隔离的 `OPENVIKING_CLI_CONFIG_FILE`（不改生产 `~/.openviking/ovcli.conf`）；只在 T1/T5/T7 三个任务上跑（官方 recall 很慢）。
   - **D 每次工具后无差别检索**：eval-only probe `probe/indiscriminate-recall.mjs`，每次 `tools/result` 后用工具名+结果前 300 字查真实 OpenViking find（top5、read_content），把最多 5 个 topic 的原始片段（每个 400 字）在下一次 pre-step 注入；没有 Need 检测、grounding、Memory Gain 或预算。该 probe 不进入生产。
   - **P Proposed Reflex + Memory Gain**：与 B 相同，但显式设置 `select.knowledgeWeight: 0.2`（B 使用默认 0），用来观察已知重叠竞争下的增益项；仍走 active + FactIndex。
-- 评分：数值等价（提取答案中的数字与期望比较）；T3/T4 按审计标为 ambiguous，不计 success；T6 是 grounding failure 对照，若答出 1933 记 unexpected_success。
+- 评分：`eval/lib/answer-match.mjs`（grader `answer-match-v2`）：先做文本包含，再做数值等价（`0` 与 `0.0`、千分位同值）；T3/T4 按审计标为 ambiguous，不计 success；T6 是 grounding failure 对照，若答出 1933 记 unexpected_success。2026-12-02 之前 runner 只有字符串包含，数值改判藏在 summarizer 里，见 §10。
 
 ## 2. A vs B（9 任务）
 
@@ -112,3 +112,36 @@
 - P 原始：`eval/results/task-performance-p-20261201.json`；汇总 `.md`；审计 `_work/task-performance/proposed-<task>/decisions.jsonl`（本机，未入库）。
 - 运行器：`eval/task-performance.mjs`；汇总器 `eval/summarize-task-performance.mjs`。
 - B 审计：`_work/task-performance/reflex-<task>/decisions.jsonl`（本机，未入库）。
+- 评分器：`eval/lib/answer-match.mjs`（`answer-match-v2`）；重评工具 `eval/regrade-task-performance.mjs`；五臂重评结果 `eval/results/task-performance-*-regraded.json` 与同名 `.md`。
+
+## 10. 可复现性检查与评分器 v2（2026-12-02）
+
+### 10.1 评分器缺陷与修复
+
+旧 `eval/task-performance.mjs` 用字符串包含判定（`answer.includes(expected)`），所以 B/P 的 T5 答案 `0` 对期望 `0.0` 被判 wrong；`eval/summarize-task-performance.mjs` 事后偷偷把数值命中的行改判 success，于是 JSON 与 md 长期不一致，同一份运行能给出两种计数。
+
+新增 `eval/lib/answer-match.mjs`：
+
+- `numbersIn` 去掉千分位后提取数字；`matchAnswer` 先文本包含，再数值等价（`0` = `0.0`，`3,000` = `3000`）。
+- `gradeOutcome` 保留协议标签：`ambiguous` 恒为 ambiguous，`failure_grounding` 任务答对只记 `unexpected_success`。
+- runner 与 `eval/regrade-task-performance.mjs` 共用同一函数；summarizer 不再改判，遇到未重评行（缺 `matchRule`）直接抛错。
+
+重评五臂：只有 B 与 P 的 T5（wrong→success）各 1 行变化，A/C/D 0 行。表 2 的 success 计数不变（旧 md 已被 summarizer 改判过），但 JSON、md、manifest 现在一致。
+
+### 10.2 复跑（temperature 0）
+
+- 模型：`qwen3.5:4b-32k-t0`（`FROM qwen3.5:4b-32k`，`PARAMETER temperature 0`，`num_ctx 32768`）；runner 新增 `EVAL_TP_MODEL` / `EVAL_TP_MODEL_NAME` 覆盖生成 patch 中的模型 id。
+- 同 9 任务、同 prompt、同真实 OpenViking、同 A/B 两臂，输出 `eval/results/task-performance-ab-t0-20261202.json`（重评后 `-regraded.json`）。
+
+| 臂 | 两次运行 outcome 一致 | 答案文本一致 | flips | 本次 p50/p95 ms |
+|---|---|---|---|---|
+| A 无记忆 | 7/9 | 0/9 | T2、T5：wrong → empty（240 s 超时） | 52,677 / 240,095 |
+| B Reflex active | **9/9** | 5/9 | 无 | 29,787 / 64,652 |
+
+- B 两次运行的判定完全相同：T1/T5/T7/T8/T9 success、T2 wrong、T3/T4 ambiguous、T6 failure_grounding；注入任务也同为 6 个（T1/T4/T5/T7/T8/T9）。
+- 但 B 的答案文本只有 5/9 相同，说明“答对”稳定、措辞不稳定，不能拿答案字符串做二次判定。
+- A 的 2 个差异是延迟上限造成的空答案，不是知识行为翻转；A 在两种采样下都是 0 success。
+
+### 10.3 限制
+
+单次复跑、9 个任务、一个 4B 模型；temperature 0 只降低采样方差，不保证跨硬件/跨 Ollama 版本确定；结论只支持“B 臂在这组任务上判定稳定”，不能外推统计显著性或生产质量。

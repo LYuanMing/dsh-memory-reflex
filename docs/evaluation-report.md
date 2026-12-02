@@ -1167,3 +1167,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 该窗口对应的代码仍**不含** 2026-12-02 晚间的演进语义与生命周期规则（`352f8cd`/`0a97b3c` 之后），因此它只能评估那一版构建；要让新规则进入窗口，必须重启桌面加载新插件。不能用代码或时间戳补足 14 天。
 - 同一窗口的送达观测（`eval/runtime-delivery.mjs --since 2026-12-02T09:31:22Z`）：16 条 admitted need，候选按时 14 条（candidate OTR **0.875**，最终可得同为 0.875），从未可得 2 条；blocking 9 条（7 按时，走同步召回，延迟记 0 因为同步发生在决策前）、non-blocking 7 条全部按时；注入 0 条（shadow）。样本 16 条，不能当召回质量结论。
 - 发布检查仍 `{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`。
+
+### 2.59 E7 评分器 v2 与复跑稳定性（2026-12-02）
+
+- **评分器缺陷**：runner 只用字符串包含（`0` 不匹配 `0.0`），summarizer 事后偷偷改判，导致 JSON 与 md 分叉。新增 `eval/lib/answer-match.mjs`（`answer-match-v2`）：先文本包含，再数值等价（千分位、`0`/`0.0`），保留 `ambiguous`/`failure_grounding` 协议标签；runner 与 `eval/regrade-task-performance.mjs` 共用，summarizer 不再改判。
+- **重评**：五臂只有 B 与 P 的 T5（wrong→success）变化，A/C/D 0 行；表 2 计数不变，但 JSON/md/manifest 现在一致（`task-performance-*-regraded.json`）。
+- **复跑**：`qwen3.5:4b-32k-t0`（temperature 0、num_ctx 32768），同 9 任务 A/B 各再跑一次，逐行比较（18 行，outcome agreement **0.8889**）：B **9/9** outcome 相同、答案文本只有 5/9 相同；A 7/9，2 个 flip 都是 240 s 超时→空答案。B 两次判定与注入任务集合（6 个）完全一致，说明“B 5/9”不是单次采样偶然；但答案措辞不稳定，不能拿文本复核代替判定。
+- **边界**：单次复跑、9 任务、4B 模型；temperature 0 不等于跨环境确定性；pilot/非盲测/assistant 审计的定性不变，不构成生产放行证据。D-148、D-149；`eval/results/task-performance-ab-stability-v2-20261202.json`。
