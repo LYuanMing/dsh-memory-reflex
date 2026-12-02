@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "b4ead3765f59b1c5948df41bd3848a449d23185986135bca2edab8b59b3d0a52",
-      "bytes": 296241
+      "sha256": "b16414c3e6e9db3f330838bcc9a82f9c98c1f614a097e47cf8873966f9df8698",
+      "bytes": 297523
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "ea767c6c99f0c3756434e4050ac2f3615fad4f513f0e56ac980c8ac302db49ed",
-      "bytes": 169766
+      "sha256": "7256cac277ee6699459343a40de09352d5f1a5305062c84212ed49286279d863",
+      "bytes": 170583
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "e2dc0fb1d3df0f913149f13ee78ab1cb5f273d4c23e8a94e5a6dee110e6f44eb",
-      "bytes": 63781
+      "sha256": "dd98e5dd71372efdeef0c2c8f118bcdeb0d953bdfea290bf52b591470e2b7600",
+      "bytes": 64394
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "8042581a6cc8e369a2a559067687124494ba7fde3d75354d053bb8601fef42a8",
-      "bytes": 182139
+      "sha256": "8d60ce62540c9d143cabe94021e66e5cc329b64ba6c98e65cc2d5b580bba4879",
+      "bytes": 183088
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -359,8 +359,8 @@
     },
     "realRuntimeRecallEvaluation": {
       "path": "docs/REAL_RUNTIME_RECALL_EVALUATION.md",
-      "sha256": "587719015e0ed66c96245c4333b3129cef9677148540629bd0c99b9337a1417e",
-      "bytes": 10820
+      "sha256": "77704fac22fd65ca798d51f39ec1cccf1f9670bbf80bdf2b4d7ccaebe0a9d662",
+      "bytes": 11987
     },
     "backendClientAttribution": {
       "path": "docs/BACKEND_CLIENT_ATTRIBUTION_MATRIX.md",
@@ -936,6 +936,11 @@
       "path": "docs/evidence/V2-ATTRIBUTION-H6-20261203.json",
       "sha256": "bae709e4a5b8ebb24fb1f5bddaf91bd05dc802231389ab0215c8300ccb74a3dc",
       "bytes": 3793
+    },
+    "toolTriggeredFullChain": {
+      "path": "docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json",
+      "sha256": "7ebf569ac3f311b886a94237c337f268801debbd9f175e08d7b7a1b1259c7c6e",
+      "bytes": 7436
     }
   },
   "acceptance": {
@@ -6256,6 +6261,36 @@
           "standard": "docs/evidence/tests-full-20261203ac.txt",
           "live": "docs/evidence/tests-full-20261203ad.txt"
         }
+      },
+      "toolTriggeredFullChain": {
+        "status": "live-isolated-validated",
+        "build": "771ffe9",
+        "session": "session-b0178b26-dbba-4db2-a106-c3abfe75d7e9",
+        "backend": "frozen ov-stub 18102 (7 facts)",
+        "llm": "mock-llm 18088",
+        "need": {
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "focus": "COM15",
+          "blocking": true
+        },
+        "candidates": 7,
+        "rankingTop": "Fc631569c41",
+        "rankingScore": 0.951,
+        "tokens": 180,
+        "injectionSeq": 25,
+        "checks": "13/13",
+        "evidence": [
+          "docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json",
+          "/D:/OpenVikingData/_work/r61b-tool-chain/decisions.jsonl",
+          "/D:/OpenVikingData/_work/r61b-tool-chain/injection-ledger.jsonl"
+        ],
+        "limitations": [
+          "mock LLM final answer is done, not Task Success",
+          "frozen stub backend, not real corpus",
+          "single tool failure and single need",
+          "no human review"
+        ]
       }
     },
     "capabilities": [
@@ -6400,6 +6435,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T22:56:30.315Z",
+  "updatedAt": "2026-12-02T23:08:28.062Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

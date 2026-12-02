@@ -1,0 +1,233 @@
+{
+  "schema": "reflex-tool-triggered-full-chain-v1",
+  "generatedAt": "2026-12-02T23:06:00.245Z",
+  "build": {
+    "repo": "dsh-memory-reflex",
+    "branch": "joint/m14964-integration",
+    "commit": "771ffe91912ea252f8453b9b63b88f48c87937d1"
+  },
+  "environment": {
+    "dsh": "0.2.2-rc.3",
+    "mode": "active",
+    "llm": "mock-llm 18088 (MOCK_MAX_TOOLS=1)",
+    "backend": "frozen ov-stub 18102 (7 facts, F006 COM15)",
+    "productionOpenVikingTouched": false
+  },
+  "session": "session-b0178b26-dbba-4db2-a106-c3abfe75d7e9",
+  "prompt": "先执行命令打开 COM15，失败后解释原因。",
+  "tool": {
+    "name": "pwsh",
+    "command": "Write-Error \"cannot open COM15: access denied\"; exit 1",
+    "output": "[stderr]\nWrite-Error: cannot open COM15: access denied\r\n[exit code: 1]",
+    "isError": true
+  },
+  "chain": {
+    "before": {
+      "needs": 0,
+      "decision": "abstain",
+      "frame": {
+        "decisionKey": "df-8614a1d65690",
+        "objective": "先执行命令打开 COM15，失败后解释原因。",
+        "pendingDecision": "回答或推进：先执行命令打开 COM15，失败后解释原因。",
+        "decisionConfidence": 0.65,
+        "status": "unknown",
+        "known": 0,
+        "required": 0,
+        "missing": 0,
+        "entities": 3,
+        "observations": 1,
+        "updatedAtStep": 1
+      }
+    },
+    "tool_result": {
+      "observedAt": "2026-12-02T23:04:17.765Z",
+      "text": "[stderr]\nWrite-Error: cannot open COM15: access denied\r\n[exit code: 1]"
+    },
+    "need": {
+      "id": "need-185f5602-05f2-49b3-bcff-55beb6516a6b",
+      "kind": "recovery",
+      "gap": "failure_cause",
+      "focus": "COM15",
+      "blocking": true,
+      "stimulus": "tool-result"
+    },
+    "recall": {
+      "facts": 7,
+      "route": "B",
+      "durationMs": 35,
+      "candidateIds": [
+        "Fc631569c41",
+        "Fe596fddc88",
+        "Fcdc1c4bd53",
+        "F97db464ca2",
+        "Ff52fd1e0aa",
+        "Fce0d28447f",
+        "F343274549d"
+      ]
+    },
+    "ranking": {
+      "candidates": 7,
+      "top": [
+        {
+          "id": "Fc631569c41",
+          "score": 0.951014,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.226,
+            "decision": 0.071,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.45,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Fe596fddc88",
+          "score": 0.232308,
+          "components": {
+            "entity": 0,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.115,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Fcdc1c4bd53",
+          "score": 0.08979,
+          "components": {
+            "entity": 0,
+            "attribute": 0,
+            "gap": 0,
+            "relatedGap": 0,
+            "grounded": 0,
+            "lexical": 0.118,
+            "decision": 0.071,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": false,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        }
+      ]
+    },
+    "selection": {
+      "decision": "inject",
+      "group": {
+        "need": "need-185f5602-05f2-49b3-bcff-55beb6516a6b",
+        "facts": [
+          "Fc631569c41"
+        ],
+        "tokens": 59,
+        "decisionUtility": 1
+      },
+      "reason": []
+    },
+    "transaction": {
+      "prepared": {
+        "ts": "2026-12-02T23:04:17.823Z",
+        "kind": "txn_prepared",
+        "txn": "txn-4d25fc96-3a1c-4332-bff2-54ab2fda02ef",
+        "messageId": "reflex-64077c59-3c3b-4bf9-9377-bd07d83e112c",
+        "tokens": 180
+      },
+      "persisted": {
+        "ts": "2026-12-02T23:04:17.829Z",
+        "kind": "txn_persisted",
+        "txn": "txn-4d25fc96-3a1c-4332-bff2-54ab2fda02ef",
+        "messageId": "reflex-64077c59-3c3b-4bf9-9377-bd07d83e112c",
+        "seq": 25
+      }
+    },
+    "injection": {
+      "seq": 25,
+      "messageId": "reflex-64077c59-3c3b-4bf9-9377-bd07d83e112c",
+      "text": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-185f5602-05f2-49b3-bcff-55beb6516a6b\" kind=\"recovery\" gap=\"failure_cause\">\n- [F006｜结论] COM15 打开失败的常见原因是串口被另一个进程占用，先释放占用再重试。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/openviking/stub-topic.md\n</need>\n</memory-reflex>"
+    },
+    "ledger": [
+      {
+        "ts": "2026-12-02T23:04:17.829Z",
+        "kind": "injection_committed",
+        "txnId": "txn-4d25fc96-3a1c-4332-bff2-54ab2fda02ef",
+        "sessionId": "session-b0178b26-dbba-4db2-a106-c3abfe75d7e9",
+        "needId": "need-185f5602-05f2-49b3-bcff-55beb6516a6b",
+        "needIds": [
+          "need-185f5602-05f2-49b3-bcff-55beb6516a6b"
+        ],
+        "messageId": "reflex-64077c59-3c3b-4bf9-9377-bd07d83e112c",
+        "seq": 25,
+        "tokens": 180,
+        "estimated": true,
+        "facts": [
+          {
+            "id": "Fc631569c41",
+            "nativeId": "F006",
+            "factUid": null,
+            "statement": "COM15 打开失败的常见原因是串口被另一个进程占用，先释放占用再重试。",
+            "evidenceLevel": "conclusion",
+            "evidenceStatus": "conclusion",
+            "assertionType": "assertion",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/stub-topic.md",
+            "scopeUri": "viking://user/admin/memories/topics/openviking/",
+            "revision": "59dbec1932f6d35623b0ba3d5da3ca5689528e02",
+            "docRevision": "2247b9596f30b635246153cb350b28e67d36987c",
+            "apiGeneration": null,
+            "entities": [
+              "COM15",
+              "打开失败",
+              "常见原因",
+              "串口被另",
+              "进程占用",
+              "先释放占用再重试"
+            ],
+            "conditions": [],
+            "exceptions": []
+          }
+        ],
+        "turn": 1,
+        "step": 2,
+        "at": "2026-12-02T23:04:17.829Z"
+      }
+    ]
+  },
+  "checks": {
+    "tool_failure_observed": true,
+    "recovery_need_admitted": true,
+    "candidates_retrieved": true,
+    "ranking_grounded": true,
+    "selected_one_fact": true,
+    "transaction_prepared": true,
+    "transaction_persisted": true,
+    "injection_block_has_cause": true,
+    "injection_block_has_validity_marker": true,
+    "injection_source_is_stub_topic": true,
+    "no_memory_tool_call": true,
+    "one_user_message": true,
+    "ledger_records_injection": true
+  },
+  "limitations": [
+    "mock LLM; final answer is 'done', not a measured task outcome",
+    "frozen stub backend, not real OpenViking corpus",
+    "single tool failure and single need",
+    "no human review"
+  ]
+}

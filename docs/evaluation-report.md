@@ -1295,3 +1295,9 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 修改：`revalidateGroups` 优先 `need.effectiveScopeUris`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
 - 验证：validity 71/71；全量标准 526（508 pass + 18 skipped）、full live 526/526；8 项目 scope 矩阵 SHA256 不变（`626858f0…674b`，0 越界、0 错误）。
 - 限制：没有真实权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。
+
+### 2.75 工具触发的执行期自主回忆完整链路（2026-12-03）
+
+- 当前构建 `771ffe9` + active + mock LLM + 冻结 7-fact stub：一条用户消息触发真实 `pwsh` 失败，detector 建立 blocking `recovery/failure_cause` need（focus COM15）；异步召回 7 facts/35 ms；`Fc631569c41` 排序 0.951（grounded/gap 均为 1）；选择 1 条；事务 180 tokens，pre-step 注入并落盘 seq 25。
+- 注入块含失败原因、条件化有效性标记与来源；无 memory 工具调用，仅一条用户消息。**13/13** 检查。
+- 限制：mock LLM 最终只答 done，不是 Task Success；stub 非真实语料；单工具失败、单 need。证据 `docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json`；D-166；[REAL_RUNTIME_RECALL_EVALUATION](REAL_RUNTIME_RECALL_EVALUATION.md) §8。

@@ -410,3 +410,9 @@
 - 验证：validity 71/71；全量标准 526（508 pass + 18 skipped；`docs/evidence/tests-full-20261203ac.txt`）；full live 526/526（`tests-full-20261203ad.txt`）；8 项目 scope 矩阵 SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
 - **限制**：没有真实宿主权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。
 - 提交：`4f8bdad`（2026-12-03）；随后增补 app 层 `need_scope_changed` 集成测试，测试 526（508 pass + 18 skipped；full live 526/526）。
+
+## 工具触发执行期自主回忆完整链路（2026-12-03）
+
+- 构建 `771ffe9`、active、mock LLM、冻结 7-fact stub：一条用户消息触发真实 `pwsh` COM15 失败，完整记录 need、7 条候选、排序（首条 `Fc631569c41` 0.951）、选择 1 条、事务 180 tokens、注入 seq 25。
+- 注入块含原因、条件化有效性标记与来源；无 memory 工具调用、仅一条用户消息；13/13 检查。
+- 证据 `docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json`；限制：mock LLM 只答 done、stub 非真实语料、单 need。D-166；REAL_RUNTIME_RECALL_EVALUATION §8。

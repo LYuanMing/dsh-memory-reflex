@@ -2493,3 +2493,15 @@
 **验证**：`validity` 新增“need 的窄 scope 在 pre-step 撤销跨项目事实”，71/71 子集通过；全量标准 526（508 pass + 18 skipped）、full live 526/526；8 项目 scope 矩阵重跑 SHA256 不变（`626858f0…674b`，outOfScope 0、errors 0）。
 
 **限制**：没有真实宿主“权限撤销”事件可触发，当前只有单元/集成证据；`need_scope_changed` 依赖任务文本/DecisionFrame 变化，跨项目 active 真机样本仍缺。
+
+## D-166 工具触发的执行期自主回忆完整链路
+
+**目的**：m31928 ⑤ 要记录“无新用户输入、无主动记忆工具调用”时从工具失败到注入的完整决策链，而不是只报注入次数。
+
+**运行**：当前构建 `771ffe9`、active、mock LLM、冻结 7-fact stub（18102），一条用户消息触发真实 `pwsh` 失败；stub 含 `F006`「COM15 打开失败的常见原因是串口被另一个进程占用」。
+
+**链路**：`tool_result_observed`（isError、COM15）→ `need_admitted`（recovery/failure_cause、focus COM15、blocking）→ 异步召回 7 facts/35 ms → `fact_ranking` 首条 `Fc631569c41` 0.951（grounded=1、gap=1）→ 选择 1 条 → `txn_prepared` 180 tokens → `pre_step_decision` inject → `txn_persisted` seq 25；注入块含原因、条件和来源，无 memory 工具调用、仅一条用户消息。13/13 机器检查。
+
+**证据**：`docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json`（7,436 B，SHA256 `7ebf569a…c6e6`）；审计 `_work/r61b-tool-chain/decisions.jsonl`（10,596 B，`7aba4a74…6837`）、ledger（1,099 B，`80bdda51…bc9c`）。
+
+**限制**：mock LLM 最终只答 done，不是任务成功率；冻结 stub 不是真实语料；单工具失败、单 need；无人审。
