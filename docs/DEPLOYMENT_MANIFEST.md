@@ -326,7 +326,7 @@
 - 回归：E3 78/78、E4 80/80、E5 40/40；标准 513（495 pass + 18 skipped，`docs/evidence/tests-full-20261203g.txt`），full live 513/513（`tests-full-20261203h.txt`）。
 - 证据：`eval/results/task-performance-heldout-20261203.json`（28,864 B，SHA256 `749d4c8a…71c01`）；修复前 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）；H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7…b82cd`）。D-153。
 - 限制：8 条任务、一个 4B 模型、assistant_curated；held-out 仅表示写规则时未使用，不是盲测/人审；H1–H4 修复在首轮失败后发生，是 before/after 不是随机对照；不是生产 Task Success。生产 Active/Tier2 仍关闭。
-- 四臂补充（2026-12-03 晚）：D 臂（每次工具结果后注入 5 条原始 topic 片段）0/8，8/8 注入，p50/p95 33,619/70,514 ms；P 臂（B + `select.knowledgeWeight 0.2`）8/8，8/8 注入，p50/p95 17,872/43,694 ms。D 与 B 注入量相近但全错。
+- 五臂补充（2026-12-03 晚）：C 臂（官方 @openviking/dsh-memory-plugin 0.5.42，autoRecall=true）1/8（H7，5 次 240 s 超时、2 次答错，p50 240,044 ms）；D 臂（每次工具结果后注入 5 条原始 topic 片段）0/8（8/8 注入，p50/p95 33,619/70,514 ms）；P 臂（B + `select.knowledgeWeight 0.2`）8/8（p50/p95 17,872/43,694 ms）。D 与 B 注入量相近但全错。
 - 构建提交：`f10e2e4`（8 条合并）→ `2b42792`（JOINT 记录）→ `3320831`（D/P 四臂）；分支 joint/m14964-integration。
 
 ## 跨领域负控制复测（2026-12-03）

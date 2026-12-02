@@ -6,6 +6,7 @@ Eight held-out config questions written after the E7 suite; not used to tune sel
 |---|---|---|---|---|---|---|---|---|---|
 | A | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 130266 | 175915 |
 | B | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 23886 | 42320 |
+| C | 8 | 1 | 2 | 5 | 0 | 0 | 0 | 240044 | 240087 |
 | D | 8 | 0 | 8 | 0 | 0 | 0 | 8 | 33619 | 70514 |
 | P | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 17872 | 43694 |
 
@@ -45,6 +46,14 @@ Eight held-out config questions written after the E7 suite; not used to tune sel
 | H6 | D | wrong | "0" | 6000 | 33619 | 1 |
 | H7 | D | wrong | "1" | 3 | 24637 | 1 |
 | H8 | D | wrong | "10000" | 30000 | 58274 | 1 |
+| H1 | C | empty | "" | 110000 | 240056 | 0 |
+| H2 | C | wrong | "我无法通过当前工具集查找 captureTimeoutMs 的具体值。这个配置项通常存在于浏览器自动化脚本（如 consult_chatgpt.py）中，但无法" | 60000 | 88550 | 0 |
+| H3 | C | empty | "" | 120000 | 240087 | 0 |
+| H4 | C | empty | "" | 100000 | 240044 | 0 |
+| H5 | C | wrong | "I cannot answer this question based on the available information. The variable \"" | 50000 | 158601 | 0 |
+| H6 | C | empty | "" | 6000 | 240051 | 0 |
+| H7 | C | success | "3" | 3 | 166301 | 0 |
+| H8 | C | empty | "" | 30000 | 240065 | 0 |
 
 Pre-fix B control on H1-H4: 0/4 success, 0 injected sessions.
 

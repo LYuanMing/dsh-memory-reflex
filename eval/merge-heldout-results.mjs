@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const files = {
@@ -6,20 +6,24 @@ const files = {
   b1: "eval/results/task-performance-heldout-b-fixed-20261203.json",
   a2: "eval/results/task-performance-heldout2-ab-20261203.json",
   p: "eval/results/task-performance-heldout-p-20261203.json",
-  d: "eval/results/task-performance-heldout-d-20261203.json"
+  d: "eval/results/task-performance-heldout-d-20261203.json",
+  c: "eval/results/task-performance-heldout-c-20261203.json"
 };
 const load = (p) => JSON.parse(readFileSync(resolve(root, p), "utf8"));
 const a1 = load(files.a1), b1 = load(files.b1), a2 = load(files.a2);
 const p = load(files.p), d = load(files.d);
+const c = existsSync(resolve(root, files.c)) ? load(files.c) : { results: [] };
 const rows = [
   ...a1.results.filter((r) => r.arm === "A"),
   ...b1.results.filter((r) => r.arm === "B"),
   ...a2.results,
   ...p.results,
-  ...d.results
+  ...d.results,
+  ...c.results.filter((r) => r.arm === "C")
 ];
 const percentile = (values, q) => { if (!values.length) return null; const s = [...values].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.ceil((q / 100) * s.length) - 1))]; };
-const summary = ["A", "B", "D", "P"].map((arm) => {
+const arms = ["A", "B", "C", "D", "P"];
+const summary = arms.map((arm) => {
   const rs = rows.filter((r) => r.arm === arm);
   const count = (o) => rs.filter((r) => r.outcome === o).length;
   return {
@@ -32,11 +36,11 @@ const summary = ["A", "B", "D", "P"].map((arm) => {
 });
 const prefixB = a1.results.filter((r) => r.arm === "B");
 const merged = {
-  schemaVersion: 2, kind: "task-performance-heldout-v2", grader: "answer-match-v2", model: "qwen3.5:4b-32k",
+  schemaVersion: 3, kind: "task-performance-heldout-v3", grader: "answer-match-v2", model: "qwen3.5:4b-32k",
   cases: "eval/task-performance-heldout.json", labelSource: "assistant_curated",
-  note: "Eight held-out config questions written after the E7 suite. A/B from the earlier runs (B after the current-effective-value grounding fix); D injects raw topic excerpts after every tool result; P is B plus select.knowledgeWeight 0.2. D and P ran on 2026-12-03 after the B fix.",
+  note: "Eight held-out config questions written after the E7 suite. A/B from the earlier runs (B after the current-effective-value grounding fix). C is the official @openviking/dsh-memory-plugin 0.5.42 with autoRecall=true, autoCapture=false. D injects raw topic excerpts after every tool result; P is B plus select.knowledgeWeight 0.2.",
   prefixB: { path: files.a1, success: prefixB.filter((r) => r.outcome === "success").length, tasks: prefixB.length, injectedSessions: prefixB.filter((r) => (r.injected ?? 0) > 0).length },
-  sources: { a1: files.a1, b1: files.b1, a2: files.a2, d: files.d, p: files.p },
+  sources: { a1: files.a1, b1: files.b1, a2: files.a2, c: files.c, d: files.d, p: files.p },
   summary, results: rows, generatedAt: new Date().toISOString()
 };
 const out = resolve(root, "eval/results/task-performance-heldout-20261203.json");

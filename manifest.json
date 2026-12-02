@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "071f94520153c430fdf7f627c9d31d2fbc454cacaff9bd909ae21411ba6fe6da",
-      "bytes": 280923
+      "sha256": "bc65fd809bfee84704c76fd954d766d73281566a918ce8911ba61419023e74ec",
+      "bytes": 280955
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "3ceeab20d5d39b310037802d7604676ebb3ccdc0d100aa4ebe72b95ed7c624ac",
-      "bytes": 158454
+      "sha256": "ca9ff43a9b1714ff0d9e25c2572811923dedc9ec2f96dd6b3c3a88c086d6f98a",
+      "bytes": 158643
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "7645c948b81992872f6a7afb046f988b4927c13514ae393c198031fb794da4da",
-      "bytes": 35651
+      "sha256": "d0cdd04194419fa4ad9aa1953016fbf71a5642ac47421b3b542948703dfa24dc",
+      "bytes": 35646
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "352b5a3dca8275dfd0c97f536b26d23f73876d378dcc714010e90df900cd4a4a",
-      "bytes": 55561
+      "sha256": "7ca1674fe9663674e63af7d8d1987d35f4607f6fe6e0ac0b5bbdac793633eb28",
+      "bytes": 55692
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "39c77b246f72864beefd6b0058ea0e22126ea17b940834ee04687b8fb3c404e9",
-      "bytes": 173361
+      "sha256": "01b321482fbc34d829093e6e77b8d5db8ea3d95c5c4baae2e3c9e3d2331b5981",
+      "bytes": 173379
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "ff179da26e5359a5ec2c51fa8d7d5925d8d8b3eba4920aef80e3bb06b5e7613b",
-      "bytes": 17213
+      "sha256": "cdf81cb9f8d0d4f96efc8c9891dad1c2ae7337a9f1d4909f22f016dc169628e8",
+      "bytes": 17480
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -819,13 +819,13 @@
     },
     "taskPerformanceHeldout": {
       "path": "eval/results/task-performance-heldout-20261203.json",
-      "sha256": "5844dade03a5cf47a064b88edddaf2176736fe5f00f57c77b033e7d91f7ecc47",
-      "bytes": 58820
+      "sha256": "22e49399fe90f7e66776235cb9eb3351d1327e1b16f21c8d42cc759d08cb2d37",
+      "bytes": 72092
     },
     "taskPerformanceHeldoutMd": {
       "path": "eval/results/task-performance-heldout-20261203.md",
-      "sha256": "799893bc44b15aaa38b78a15940497998c13458160e7d96ba5968c020fbb6e96",
-      "bytes": 2934
+      "sha256": "16b5f75e60841be48aa8bbb5ff2d583a148ebbad6aa95517ef42aebe6f461dc5",
+      "bytes": 3593
     },
     "taskPerformanceHeldoutCases": {
       "path": "eval/task-performance-heldout.json",
@@ -876,6 +876,11 @@
       "path": "eval/results/cross-corpus-6tisch-prod-top14-20261203.json",
       "sha256": "23e39583511a7244e5f5c97b0e20a8dc2dfcceeb4725f85fcbb16be91949010a",
       "bytes": 634
+    },
+    "taskPerformanceHeldoutC": {
+      "path": "eval/results/task-performance-heldout-c-20261203.json",
+      "sha256": "cc827f81bfb5765dd0bfdc49f83ff197d80159633ba41cb780587599cbe36abe",
+      "bytes": 13140
     }
   },
   "acceptance": {
@@ -5806,6 +5811,14 @@
             "injectedSessions": 8,
             "p50Ms": 17872,
             "p95Ms": 43694
+          },
+          "C": {
+            "success": 1,
+            "wrong": 2,
+            "empty": 5,
+            "injectedSessions": 0,
+            "p50Ms": 240044,
+            "p95Ms": 240087
           }
         },
         "preFixB": {
@@ -5826,7 +5839,8 @@
           "fixedB": "eval/results/task-performance-heldout-b-fixed-20261203.json",
           "heldout2": "eval/results/task-performance-heldout2-ab-20261203.json",
           "p": "eval/results/task-performance-heldout-p-20261203.json",
-          "d": "eval/results/task-performance-heldout-d-20261203.json"
+          "d": "eval/results/task-performance-heldout-d-20261203.json",
+          "c": "eval/results/task-performance-heldout-c-20261203.json"
         },
         "limitations": [
           "eight config questions, one 4B model, assistant_curated labels",
@@ -5834,7 +5848,7 @@
           "the H1-H4 fix followed the first failure, so that part is a before/after comparison",
           "not production Task Success"
         ],
-        "note": "D injects raw topic excerpts after every tool result and answers 0/8 despite 8/8 injections; P adds knowledgeWeight 0.2 to B and matches B. Selection, not injection volume, drives the difference."
+        "note": "C is the official 0.5.42 plugin with autoRecall=true and autoCapture=false: 1/8 (H7), five 240 s timeouts. D injects raw topic excerpts after every tool result and answers 0/8 despite 8/8 injections; P adds knowledgeWeight 0.2 to B and matches B. Selection, not injection volume, drives the difference."
       },
       "crossCorpusControl": {
         "status": "isolated-validated",
@@ -6005,6 +6019,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T19:18:10.276Z",
+  "updatedAt": "2026-12-02T19:20:47.777Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
