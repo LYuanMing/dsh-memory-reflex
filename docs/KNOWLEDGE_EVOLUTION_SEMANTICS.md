@@ -81,7 +81,11 @@ m35279 要求 Validity Gate 区分四件事，不能把后端返回的关系本�
 - 结果：`eval/results/ksc-search-evolution-20261202-pos.json`（11,818 B，SHA256 376766803bdfd14eba118e316b38c3fc36190495bbcc760a27985ebb335b4b3f）、`eval/results/ksc-search-evolution-20261202-neg.json`（14,915 B，SHA256 f7f33856462630f9317a0fc65b3ba8171c3accad90b68b14b608f552851fbf1a）。
 - 这是真实后端路径，不与理想路径合并成单一准确率；23/41 中的 18 个后端漏召回不是 Validity Gate 造成的。
 
-## 6. 限制
+## 6. 回归检查
+
+改动后重跑既有基准（离线、同一冻结数据）：E1 Need Detection 100/100（tp 50 / tn 50 / fp 0 / fn 0）、E3 绑定 78/78（inject 60 / abstain 18 / distractor 0）、E4 上下文 80/80（stateAccuracy 1.00、KnownSuppression 1.00、NovelRecall 1.00、FalseSuppression 0）、E5 Memory Gain 40/40（1,274 tokens）、冻结 v2 oracle 41 注入 / 59 弃权且输出与 D-144 逐字节相同。上述都是机制基准，不是人审或 Task Success。
+
+## 7. 限制
 
 - Memory Ops 的关系裁决仍未独立验收；本实现只是**不信任未提交提案**，不代表已提交关系一定正确。
 - 78 条 `successor_unresolved` 来自标记型显式取代（`已取代；由 … 取代`），替代断言未随候选解析；gate 对当前问句 fail-closed，历史问句保留。
