@@ -320,6 +320,8 @@
 
 ## E7 独立 held-out 配置问题与“当前生效值”修复（2026-12-03）
 
+- 构建提交 `2cee3ef`；本轮证据与测试文件随该提交入库。
+
 - 构建：`core/select/grounding.mjs` 的 `cleanAttribute` 剥离「当前/实际/生效/有效」值限定词，剥离为空时回退 `structure.requiredAttribute`；通用「当前值/生效值」要求事实存在值绑定。`eval/task-performance.mjs` 支持 `EVAL_TP_CASES` 指定独立用例文件；新增 `eval/task-performance-heldout.json`、`eval/merge-heldout-results.mjs`。
 - held-out 4 条：H1 recallCompressTimeoutMs=110000、H2 captureTimeoutMs=60000、H3 recallTimeoutMs=120000、H4 captureToolMaxChars=100000；期望值来自 F004/F016/F020。
 - 首轮 B 0/4、0 注入；H1 的期望事实 F004 已是候选第 1，仍被 `gap_not_covered` 拒绝（「当前生效值」被当属性名）。修复后 B 4/4、4/4 注入期望事实；A 0/4。B p50/p95 23,454/42,320 ms，A 150,359/175,915 ms。
