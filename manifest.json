@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "bc65fd809bfee84704c76fd954d766d73281566a918ce8911ba61419023e74ec",
-      "bytes": 280955
+      "sha256": "69718db527c02bfadaadaf5a084b4e76acd91a92413205eec5792359f7b81b1a",
+      "bytes": 282309
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "ca9ff43a9b1714ff0d9e25c2572811923dedc9ec2f96dd6b3c3a88c086d6f98a",
-      "bytes": 158643
+      "sha256": "57dc33da1decfd2cceff8aa0b60c746f1868034c3efdbfd20ef465b80a2125c0",
+      "bytes": 159406
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "d0cdd04194419fa4ad9aa1953016fbf71a5642ac47421b3b542948703dfa24dc",
-      "bytes": 35646
+      "sha256": "1b52ad21825ef7a0684f90e160055be7e60227b97451141c267cf8a22f91c1a9",
+      "bytes": 36105
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "dd94d79991c139309dbebc05c63db6db27a74c47ea818b611133b48b27b3bbba",
-      "bytes": 55771
+      "sha256": "7f8bb15827c1fd92b250e773cbb2e5e13a09e0da210a900cc63b4a2b330db4f2",
+      "bytes": 56785
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "01b321482fbc34d829093e6e77b8d5db8ea3d95c5c4baae2e3c9e3d2331b5981",
-      "bytes": 173379
+      "sha256": "afd732e5f22fb159f5dbce7c951124e6c72062e883e27ab3545611a0ab1ba1e4",
+      "bytes": 173985
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -259,8 +259,8 @@
     },
     "bindingTemporalSemantics": {
       "path": "docs/BINDING_AND_TEMPORAL_SEMANTICS_REPORT.md",
-      "sha256": "3b63db12a4fc59e7ff395b2017cdae73080717b5ccb5f33ebacd7d25f8ab0e8a",
-      "bytes": 4655
+      "sha256": "d18bfb316cfe8a4ce39b67bf27994378e839926ac762b4d199d42bfac997ee28",
+      "bytes": 6494
     },
     "hybridRetrievalIntegration": {
       "path": "docs/HYBRID_RETRIEVAL_INTEGRATION_REPORT.md",
@@ -881,6 +881,16 @@
       "path": "eval/results/task-performance-heldout-c-20261203.json",
       "sha256": "cc827f81bfb5765dd0bfdc49f83ff197d80159633ba41cb780587599cbe36abe",
       "bytes": 13140
+    },
+    "bindingEndToEnd": {
+      "path": "eval/results/binding-end-to-end.json",
+      "sha256": "4e8b63653234ca19b8fef035d06b76554d560a92a06eba69e8d620a33d40bdf4",
+      "bytes": 53609
+    },
+    "bindingEndToEndItemPool": {
+      "path": "eval/results/binding-end-to-end-item-pool.json",
+      "sha256": "38241f0f7b4ed3e8e08f2cc43d396916d1e8a533ff63b06a98f97827040327d2",
+      "bytes": 44957
     }
   },
   "acceptance": {
@@ -5875,6 +5885,36 @@
           "v2 questions and labels are assistant_curated",
           "corpus snapshots drift"
         ]
+      },
+      "bindingEndToEnd": {
+        "status": "diagnostic",
+        "itemPool": {
+          "correct": 78,
+          "cases": 78,
+          "inject": 60,
+          "abstain": 18,
+          "retrievalMiss": 0
+        },
+        "corpusPool": {
+          "correct": 32,
+          "cases": 78,
+          "valueCorrect": 43,
+          "decisionCorrect": 60,
+          "retrievalMiss": 0,
+          "abstainControlsInjected": 18,
+          "distractorSelections": 46
+        },
+        "rootCause": "cross-document near-duplicate facts: same entity and attribute with different values have no value-conflict detection on the topic/experimental-index path",
+        "evidence": [
+          "eval/results/binding-end-to-end.json",
+          "eval/results/binding-end-to-end-item-pool.json"
+        ],
+        "limitations": [
+          "synthetic facts and index, not production topics",
+          "assistant_curated labels",
+          "top-8",
+          "diagnostic only, conflict policy unchanged"
+        ]
       }
     },
     "capabilities": [
@@ -6019,6 +6059,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T19:21:30.510Z",
+  "updatedAt": "2026-12-02T19:28:45.349Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -1205,3 +1205,9 @@
 - 两个域不相交语料（sparklink-eval、6tisch-parallel-join）× top5/top14 × 100 条 v2 问题 = 400 次真实 find+select：全部 0 注入、100 条 gap_not_covered，无检索错误。
 - 评测口径修复：旧脚本用 v2 标签的 `entities`（V2-P036 仅 `timeout`）使实体检查退化，导致 6tisch top14 的 1 条假注入；改用生产 `extractQuestionEntities` 后 P036 得到 `Ollama`，该候选被 `entity_mismatch` 拒绝。
 - 结果：`eval/results/cross-corpus-prod-20261203.json`（621 B，`DEC43938…B2C4C0`）、`cross-corpus-prod-top14-20261203.json`（622 B，`4FBD8257…C706`）、`cross-corpus-6tisch-prod-20261203.json`（633 B，`42FF187E…0BDE`）、`cross-corpus-6tisch-prod-top14-20261203.json`（634 B，`23E39583…1010A`）。D-155；evaluation §2.64。
+
+## 117. E3 端到端绑定诊断（2026-12-03）
+
+- 实验 FactIndex（138 facts，BGE-M3+BM25+RRF）top8 + 生产 select：item 池 78/78；corpus 池严格 32/78、取值 43/78、决策 60/78、检索漏 0，18/18 应弃权控制被注入。
+- 根因：跨文档同名属性不同取值/同值不同 ID 的近重复，无取值冲突检测；KSC lifecycle 只在 Fact API v2 路径。E3 的 78/78 不外推生产。
+- 结果：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，`38241F0F…27D2`）、`binding-end-to-end.json`（53,609 B，`4E8B6365…BDF4`）。D-156；evaluation §2.65。

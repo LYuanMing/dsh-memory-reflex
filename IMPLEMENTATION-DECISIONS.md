@@ -2366,3 +2366,17 @@
 **证据**：`eval/results/cross-corpus-prod-20261203.json`（621 B，DEC43938…B2C4C0）、`cross-corpus-prod-top14-20261203.json`（622 B，4FBD8257…C706）、`cross-corpus-6tisch-prod-20261203.json`（633 B，42FF187E…0BDE）、`cross-corpus-6tisch-prod-top14-20261203.json`（634 B，23E39583…1010A）。
 
 **限制**：只测域外是否误注入，不测召回/Task Success；v2 问题与标签为 assistant_curated，非人审；top5/top14 之外的深度未测；语料快照会漂移。
+
+## D-156 E3 端到端绑定诊断：候选池内 78/78 不等于语料级鲁棒（2026-12-03）
+
+**动机**：E3 的 78/78 一直使用每案例自带的 oracle 候选池，未经过真实检索排序。
+
+**实现**：`eval/run-binding-end-to-end.mjs` 把 138 条绑定事实合并建实验 FactIndex（BGE-M3 dense + BM25 + RRF），每案例用生产 `buildQuery`/`select` 取 top8。
+
+**结果**：item 池（只保留本案例事实）78/78 严格正确、60 注入/18 弃权、0 检索漏；corpus 池（全局 top8）检索命中 78/78，但严格 32/78、按取值 43/78、按决策 60/78，78/78 全注入，18 个应弃权控制全被注入，46 条选中非期望事实。`same_entity_diff_attribute` 0/8 取值正确（timeout=100 → 另一文档 timeout=207）。
+
+**结论**：E3 的 78/78 只在每案例候选池内成立；真实语料的同名属性近重复会暴露“无取值冲突检测”的缺陷。本轮只记录诊断，不在此处改冲突策略；下一步应加同名属性取值冲突守卫，并优先用 KSC lifecycle/conflict 元数据。
+
+**限制**：合成事实/索引，非生产 Topic；标签 assistant_curated；top8；未人审、未 Task Success。
+
+**证据**：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，38241F0F…27D2）、`binding-end-to-end.json`（53,609 B，4E8B6365…BDF4）。

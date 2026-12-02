@@ -1217,3 +1217,9 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 先修了一个评测缺陷：旧脚本直接使用 v2 标签里的 `entities`（V2-P036 只有 `timeout`），实体检查退化为“事实含 timeout”，使 6tisch top14 出现 1 条假注入（F005，supervisor `timeout=90`）。改用与生产同款的 `extractQuestionEntities` 后，P036 提取出 `Ollama`，同一候选被 `entity_mismatch` 拒绝；四组复跑 0/400。旧结果保留为“评测口径错误”的证据，不再作为 1/100 假阳性率引用。
 - 含义：在域不相交语料上，K=0 + grounding 未产生注入，支持“宁弃权不注入”的精度优先；但不衡量召回，也不证明真实任务收益；v2 标签为 assistant_curated，非人审。
 - 证据：`eval/results/cross-corpus-prod-20261203.json`（621 B，DEC43938…B2C4C0）、`cross-corpus-prod-top14-20261203.json`（622 B，4FBD8257…C706）、`cross-corpus-6tisch-prod-20261203.json`（633 B，42FF187E…0BDE）、`cross-corpus-6tisch-prod-top14-20261203.json`（634 B，23E39583…1010A）。
+
+### 2.65 E3 端到端绑定诊断：候选池内 78/78，corpus 级近重复下 43/78（2026-12-03）
+
+- 用 138 条绑定事实建实验 FactIndex（BGE-M3+BM25+RRF），每案例 top8：item 候选池 78/78 严格正确；corpus 候选池严格 32/78、取值正确 43/78、决策正确 60/78，检索漏 0。
+- corpus 级 78/78 全部注入（18 个应弃权控制全注入），46 条选中非期望事实；`same_entity_diff_attribute` 取值正确 0/8（timeout=100 被替换为另一文档的 timeout=207）。根因是跨文档同名属性冲突无检测/标注，选择器静默保留一个。
+- 结论：78/78 只在“每案例候选池内”成立；不能外推生产鲁棒性。证据 `eval/results/binding-end-to-end{,-item-pool}.json`；D-156。

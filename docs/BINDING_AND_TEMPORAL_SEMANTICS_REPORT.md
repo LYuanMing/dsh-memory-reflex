@@ -80,3 +80,13 @@ P047 选中事实的自动否定标记为 true（文本含“不变”）。语�
 - `eval/results/coverage-comparison-clean2.json`
 - `core/facts/semantics.mjs`
 - `docs/evidence/HYBRID-FACT-INDEX-20261130.json`（P055 另见混合检索报告）
+
+## 7. E3 端到端：检索排序下的绑定诊断（2026-12-03）
+
+- 方法：把 78 条绑定案例的 138 条事实合并为同一事实池，建 BGE-M3 dense + BM25 + RRF 的 FactIndex（benchmark 索引，不是生产索引），每个案例用生产 `buildQuery`/`select`，取 top8。两种候选池：`item` 只保留该案例自己的事实（测排序影响），`corpus` 用全局 top8（测跨文档近重复）。
+- item 池：**78/78 严格正确**，60 注入 / 18 弃权，0 检索漏，0 非期望事实。说明检索排序在预期候选池内不会破坏选择。
+- corpus 池：检索命中 78/78（0 漏召回），但严格 32/78、按取值正确 43/78、按决策正确 60/78；78/78 全部注入（18 个应弃权控制全被注入），46 条选中非期望事实。`same_entity_diff_attribute` 取值正确 0/8（例：问 timeout=100，选中另一文档 timeout=207）。
+- 根因：跨文档的同名属性不同取值、同值不同 ID 的近重复事实；选择器没有取值冲突检测/标注，按种子顺序静默保留一个；应弃权的控制也能被其他文档的事实满足。KSC 的 lifecycle/conflict 元数据只存在于 Fact API v2 路径，Topic-only 与实验索引路径没有。
+- 结论：E3 的 78/78 是“每案例候选池内”的结果，corpus 级近重复会破坏它；不能外推为生产鲁棒性。下一步需要同名属性取值冲突守卫（标注或弃权），并在真实语料上用 KSC 元数据验证。
+- 证据：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，38241F0F…27D2）、`binding-end-to-end.json`（53,609 B，4E8B6365…BDF4）；脚本 `eval/run-binding-end-to-end.mjs`。D-156。
+- 限制：benchmark 事实与索引均为合成，不是生产 Topic/检索；标签 assistant_curated；top8；未做人审或任务收益。

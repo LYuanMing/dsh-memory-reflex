@@ -335,3 +335,12 @@
 - 两个域不相交语料（sparklink-eval、6tisch-parallel-join）× top5/top14 × 100 条问题 = 400 次真实 find+select：0 注入、全部 gap_not_covered、0 检索错误。
 - 证据：`eval/results/cross-corpus-{prod,prod-top14,6tisch-prod,6tisch-prod-top14}-20261203.json`；D-155；evaluation §2.64。
 - 限制：只证明域外不注入，不证明召回或任务收益；标签 assistant_curated。生产 Active/Tier2 仍关闭。
+
+## E3 端到端绑定诊断（2026-12-03）
+
+- 新增 `eval/run-binding-end-to-end.mjs`：138 条绑定事实建实验 FactIndex（BGE-M3+BM25+RRF），每案例 top8 后跑生产 `select`。
+- item 候选池（只保留本案例事实）：78/78 严格正确、60 注入/18 弃权、0 检索漏。
+- corpus 候选池（全局 top8）：检索命中 78/78，但严格 32/78、按取值 43/78、按决策 60/78；18/18 应弃权控制被注入；`same_entity_diff_attribute` 取值正确 0/8（timeout=100 被另一文档 timeout=207 替换）。
+- 结论：E3 的 78/78 只在每案例候选池内成立；跨文档同名属性近重复暴露“无取值冲突检测”。本轮只诊断，不改冲突策略。
+- 证据：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，38241F0F…27D2）、`binding-end-to-end.json`（53,609 B，4E8B6365…BDF4）；D-156；evaluation §2.65。
+- 限制：合成事实/索引、assistant_curated、top8，非生产 Topic/索引。生产 Active/Tier2 仍关闭。

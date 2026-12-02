@@ -303,3 +303,8 @@
 - 100 条 v2 记忆插件问题打到 sparklink-eval 与 6tisch-parallel-join 两个不相交语料，top5/top14 共 400 次真实 find+select：**0 注入**、全部以 gap_not_covered 弃权，无检索错误。
 - 旧脚本使用数据集 `entities`（P036 仅 timeout）导致实体检查退化，6tisch top14 出现 1 条假注入；改用生产 `extractQuestionEntities` 后同一候选被 entity_mismatch 拒绝。
 - 这只证明域外不注入，不证明召回或任务收益；v2 标签为 assistant_curated。证据 `eval/results/cross-corpus-{prod,6tisch-prod,prod-top14,6tisch-prod-top14}-20261203.json`；D-155。
+
+### 7.19 E3 端到端绑定诊断（2026-12-03）
+
+- item 候选池 78/78；corpus 候选池（跨案例近重复）严格 32/78、取值 43/78、决策 60/78，检索漏 0；18/18 应弃权控制被注入。
+- 根因：同名属性不同取值/同值不同 ID 的跨文档近重复，选择器无取值冲突检测；KSC lifecycle 元数据只在 Fact API v2 路径。E3 的 78/78 不外推生产。证据 `eval/results/binding-end-to-end*.json`；D-156。
