@@ -152,3 +152,8 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 | 报告 | `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md` | 理想/精确/检索分开报告；52/59 负例空候选弃权不计为 Reflex 正确率 |
 
 边界：assistant_curated 标签；KSC corpus partial；精确解析为 oracle 身份路径；词项检索；不是 Task Success。
+| 演进四类语义分类 | `core/select/evolution.mjs` | `classifyEvolution`：失效/整合/证据升级/未决冲突/提案/替代不可读；只有显式权威 basis 判失效 |
+| 演进处置接线 | `core/select/validity.mjs`、`core/inject/format.mjs` | 失效 fail-closed、提案与冲突 conditional+marker、整合/升级 valid+annotation |
+| 替代断言缓存 | `core/runtime/app.mjs`、`core/state/store.mjs` | `state.successorsByKey` 按 knowledge key 保存，随 `runtimeFacts` 传入，generation 变化清空 |
+| 演进语义评测 | `eval/run-evolution-semantics.mjs` | 受控矩阵 14/14；真实快照普查 valid 68/conditional 11,914/invalid 275；朴素策略多删 73 条 |
+| 报告 | `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md` | 四类语义表、实现、矩阵、真实普查、两组对照、限制 |

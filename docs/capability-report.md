@@ -223,3 +223,13 @@ G01/G02/G03/G05/G10 任一未通过 → 阻塞 active；其余失败只允许声
 | 目的化知识资格 | Tested | 32/32 矩阵；修复局部 `eligibilityStatus` 投影缺陷 |
 
 边界：真实 KSC 检索仍是词项检索、corpus partial；精确解析是 oracle 身份路径；标签 assistant_curated，不是人审或 Task Success；生产 factApi 未切换。
+
+## 知识演进四类语义（2026-12-02）
+
+| 能力 | 状态 | 证据 |
+|---|---|---|
+| 失效 / 整合 / 证据升级 / 未决冲突的分类 | Implemented / Tested / Isolated | `core/select/evolution.mjs`；受控矩阵 14/14 |
+| 不信任未提交关系提案 | Implemented / Tested | 真实快照 944 条关系全 proposed、0 committed；朴素策略会多删 73 条 |
+| 真实后端未回归 | Tested / Isolated | top64 候选 23/41、注入 18/41、误注入 0/59，与 D-144 逐项相同 |
+
+边界：Memory Ops 关系裁决仍未独立验收；等价判断不覆盖跨语言改写；真实快照的 78 条 superseded 只有标记型证据且替代未解析；不是 Task Success，生产 Active/Tier2/factApi 未切换。

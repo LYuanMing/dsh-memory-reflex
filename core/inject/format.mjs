@@ -32,6 +32,7 @@ export function formatInjection({ groups, config, messageId }) {
         lines.push(`- [${f.nativeId ?? f.id}｜${label}] ${f.statement}`);
       }
       if (f.knowledgeValidity?.marker) lines.push(`  知识有效性：${f.knowledgeValidity.marker}`);
+      if (f.knowledgeValidity?.annotation) lines.push(`  知识演进：${f.knowledgeValidity.annotation}`);
       const stateNote = (g.contextStates ?? []).find((s) => (s.id ?? s.factId) === f.id);
       if (stateNote?.state === "partially_known") {
         lines.push("  注：当前上下文仅部分提及该事实；以下为完整事实，请补全缺失部分。");

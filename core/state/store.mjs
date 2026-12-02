@@ -21,6 +21,10 @@ export class AgentState {
     this.evidenceVersion = 0;
     this.assertionRevisions = new Map();
     this.sourceRevisions = new Map();
+    // knowledge key -> resolved replacement fact. Used by the validity gate to
+    // compare an old assertion with its committed successor instead of treating
+    // every evolution signal as an invalidation.
+    this.successorsByKey = new Map();
     this.relationRevision = null;
     this.taskFrame = null;
     this.decisionFrame = null;

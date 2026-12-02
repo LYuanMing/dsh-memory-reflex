@@ -1,9 +1,9 @@
 import { kscFromFact } from "../ksc/contract.mjs";
 import { checkApplicability } from "./applicability.mjs";
+import { classifyEvolution, evolutionMarker } from "./evolution.mjs";
 
 const HISTORICAL_QUERY = /历史|以前|曾经|过去|旧版本|当时的|最初|原来|旧值|沿革|演变|曾经是|以前是/;
 const CURRENT_LIFECYCLES = new Set(["current", "active", "validated"]);
-const OLD_LIFECYCLES = new Set(["historical", "outdated", "superseded", "retired", "expired"]);
 const HARD_INVALID_LIFECYCLES = new Set(["invalid", "revoked"]);
 const HARD_INVALID_RESOLUTIONS = new Set(["retracted", "invalid"]);
 const WEAK_EVIDENCE = new Set(["unverified", "assumption", "inference"]);
@@ -52,6 +52,8 @@ function marker(status, reason) {
     if (reason === "source_backed_current_only") return "当前值仅有来源支持（无显式权威/强证据）：作为条件化参考，使用前需核验实际状态";
     if (reason === "relation_revision_unverified") return "后端未提供关系版本：取代/依赖关系未核验，作为条件化参考";
     if (reason === "risk_revision_unverified") return "后端未提供风险版本：风险状态未核验，作为条件化参考";
+    if (reason === "pending_evolution") return evolutionMarker("pending_evolution");
+    if (reason === "unresolved_conflict") return evolutionMarker("unresolved_conflict");
     return "条件化参考：使用前需核验";
   }
   return null;
@@ -70,6 +72,14 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
   const ksc = kscFromFact(fact);
   const historical = policy.historicalQueryAllowance && isHistoricalQuery(need?.question ?? "");
   const lifecycle = String(ksc.lifecycle?.status ?? "unknown").toLowerCase();
+  // A replacement proposal is not an invalidation. Resolve the successor when the
+  // caller already fetched it, then let classifyEvolution decide between a real
+  // correction, an equivalent restatement, an evidence upgrade and a proposal
+  // that Memory Ops has not committed.
+  const successor = ksc.knowledgeKey && runtimeFacts?.successorsByKey?.get
+    ? runtimeFacts.successorsByKey.get(ksc.knowledgeKey) ?? null
+    : null;
+  const evolution = classifyEvolution({ fact, successor, historical });
 
   if (ksc.eligibility === false || ksc.eligibilityStatus === "ineligible") return { status: "invalid", reason: "ineligible", marker: null };
   if (HARD_INVALID_LIFECYCLES.has(lifecycle)) return { status: "invalid", reason: "lifecycle_invalid", marker: null };
@@ -129,13 +139,36 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
       : { status: "invalid", reason: "expired", marker: null };
   }
 
-  if (OLD_LIFECYCLES.has(lifecycle)) {
-    if (!historical) return { status: "invalid", reason: "stale_lifecycle", marker: null };
-    return { status: "historical", reason: "historical_query", marker: marker("historical", "historical_query") };
+  if (lifecycle === "historical") {
+    return historical
+      ? { status: "historical", reason: "historical_query", marker: marker("historical", "historical_query"), evolution }
+      : { status: "invalid", reason: "stale_lifecycle", marker: null, evolution };
   }
-  if (ksc.supersession?.supersededBy?.length) {
-    if (!historical) return { status: "invalid", reason: "superseded", marker: null, supersededBy: ksc.supersession.supersededBy };
-    return { status: "historical", reason: "superseded_historical", marker: marker("historical", "superseded_historical") };
+  if (evolution.kind === "knowledge_invalidation") {
+    if (!historical) return { status: "invalid", reason: "superseded", marker: null, supersededBy: evolution.supersededBy, evolution };
+    return { status: "historical", reason: "superseded_historical", marker: marker("historical", "superseded_historical"), evolution };
+  }
+  // Uncommitted proposals, unavailable successors and unconfirmed conflicts keep
+  // the fact visible, but never as a definite current value. They are not
+  // grounds to drop knowledge that is still true.
+  // A committed replacement whose new assertion cannot be read is still a
+  // known-replaced value: it must not be presented as current, and it must not
+  // masquerade as "unverified current" either.
+  if (evolution.kind === "successor_unresolved") {
+    return historical
+      ? { status: "historical", reason: "superseded_historical", marker: marker("historical", "superseded_historical"), evolution }
+      : { status: "invalid", reason: "successor_unresolved", marker: null, evolution };
+  }
+  // Uncommitted proposals and unconfirmed conflicts keep the fact visible, but
+  // never as a definite current value. They are not grounds to drop knowledge
+  // that Memory Ops has not actually replaced.
+  if (evolution.kind === "pending_evolution" || evolution.kind === "unresolved_conflict") {
+    if (historical && ["superseded", "retired", "outdated"].includes(String(evolution.lifecycleStatus ?? ""))) {
+      return { status: "historical", reason: "historical_query", marker: marker("historical", "historical_query"), evolution };
+    }
+    return policy.allowConditional
+      ? { status: "conditional", reason: evolution.kind, marker: marker("conditional", evolution.kind), evolution }
+      : { status: "invalid", reason: evolution.kind, marker: null, evolution };
   }
 
   if (ksc.riskOverlay?.level && ["high", "critical"].includes(ksc.riskOverlay.level)) {
@@ -150,6 +183,11 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
       : { status: "invalid", reason: "ksc_conditional", marker: null };
   }
 
+  // The value did not change: the record was restated or its evidence was
+  // upgraded. The knowledge is still true, so it is usable, with a note.
+  if (evolution.kind === "expression_consolidation" || evolution.kind === "evidence_upgrade") {
+    return { status: "valid", reason: evolution.kind, marker: null, evolution, annotation: evolutionMarker(evolution.kind) };
+  }
   if (CURRENT_LIFECYCLES.has(lifecycle)) {
     const currentStateQuestion = !historical && isCurrentStateQuery(need?.question ?? "");
     if (currentStateQuestion && isSourceBackedCurrent(ksc)) {
@@ -162,7 +200,11 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
         ? { status: "conditional", reason: "evidence_not_current", marker: marker("conditional", "evidence_not_current") }
         : { status: "invalid", reason: "evidence_not_current", marker: null };
     }
-    return { status: "valid", reason: "current", marker: null };
+    return {
+      status: "valid", reason: "current", marker: null, evolution,
+      annotation: evolution.kind === "expression_consolidation" || evolution.kind === "evidence_upgrade"
+        ? evolutionMarker(evolution.kind) : null
+    };
   }
 
   // Unknown lifecycles are not silently promoted to current. The default
@@ -170,8 +212,8 @@ export function assessKnowledgeValidity({ fact, need, config, now = Date.now(), 
   // profile can abstain. Both outcomes are deliberate, never "current".
   if (policy.unknownPolicy === "abstain") return { status: "invalid", reason: "unknown_validity", marker: null };
   return policy.allowConditional
-    ? { status: "conditional", reason: "unknown_validity", marker: marker("conditional", "unknown_validity") }
-    : { status: "invalid", reason: "unknown_validity", marker: null };
+    ? { status: "conditional", reason: "unknown_validity", marker: marker("conditional", "unknown_validity"), evolution }
+    : { status: "invalid", reason: "unknown_validity", marker: null, evolution };
 }
 
 export function attachValidity(fact, assessment) {

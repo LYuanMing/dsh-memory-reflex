@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "kind": "evolution-semantics-evaluation-v1",
+  "controlled": {
+    "cases": 14,
+    "correct": 14,
+    "failures": [],
+    "rows": [
+      {
+        "name": "committed_supersede_new_value",
+        "purpose": "current",
+        "status": "invalid",
+        "reason": "superseded",
+        "evolution": "knowledge_invalidation",
+        "expected": "invalid",
+        "correct": true,
+        "note": "A committed correction with a different value: old is not current."
+      },
+      {
+        "name": "committed_supersede_new_value",
+        "purpose": "historical",
+        "status": "historical",
+        "reason": "superseded_historical",
+        "evolution": "knowledge_invalidation",
+        "expected": "historical",
+        "correct": true,
+        "note": "A committed correction with a different value: old is not current."
+      },
+      {
+        "name": "committed_supersede_same_value",
+        "purpose": "current",
+        "status": "valid",
+        "reason": "expression_consolidation",
+        "evolution": "expression_consolidation",
+        "expected": "valid",
+        "correct": true,
+        "note": "REFINE-style restatement: same knowledge, usable."
+      },
+      {
+        "name": "committed_supersede_same_value",
+        "purpose": "historical",
+        "status": "valid",
+        "reason": "expression_consolidation",
+        "evolution": "expression_consolidation",
+        "expected": "valid",
+        "correct": true,
+        "note": "REFINE-style restatement: same knowledge, usable."
+      },
+      {
+        "name": "evidence_upgrade_same_value",
+        "purpose": "current",
+        "status": "valid",
+        "reason": "evidence_upgrade",
+        "evolution": "evidence_upgrade",
+        "expected": "valid",
+        "correct": true,
+        "note": "Same value, stronger evidence: an upgrade, not an invalidation."
+      },
+      {
+        "name": "evidence_upgrade_same_value",
+        "purpose": "historical",
+        "status": "valid",
+        "reason": "evidence_upgrade",
+        "evolution": "evidence_upgrade",
+        "expected": "valid",
+        "correct": true,
+        "note": "Same value, stronger evidence: an upgrade, not an invalidation."
+      },
+      {
+        "name": "proposed_supersede",
+        "purpose": "current",
+        "status": "conditional",
+        "reason": "pending_evolution",
+        "evolution": "pending_evolution",
+        "expected": "conditional",
+        "correct": true,
+        "note": "Memory Ops has not committed the relation; the old fact stays usable and marked."
+      },
+      {
+        "name": "proposed_supersede",
+        "purpose": "historical",
+        "status": "historical",
+        "reason": "historical_query",
+        "evolution": "pending_evolution",
+        "expected": "historical",
+        "correct": true,
+        "note": "Memory Ops has not committed the relation; the old fact stays usable and marked."
+      },
+      {
+        "name": "committed_supersede_successor_unavailable",
+        "purpose": "current",
+        "status": "invalid",
+        "reason": "successor_unresolved",
+        "evolution": "successor_unresolved",
+        "expected": "invalid",
+        "correct": true,
+        "note": "Known replaced, replacement not readable: never present the old value."
+      },
+      {
+        "name": "committed_supersede_successor_unavailable",
+        "purpose": "historical",
+        "status": "historical",
+        "reason": "superseded_historical",
+        "evolution": "successor_unresolved",
+        "expected": "historical",
+        "correct": true,
+        "note": "Known replaced, replacement not readable: never present the old value."
+      },
+      {
+        "name": "suspected_conflict",
+        "purpose": "current",
+        "status": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict",
+        "expected": "conditional",
+        "correct": true,
+        "note": "An unconfirmed conflict proposal: keep both, mark the conflict."
+      },
+      {
+        "name": "suspected_conflict",
+        "purpose": "historical",
+        "status": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict",
+        "expected": "conditional",
+        "correct": true,
+        "note": "An unconfirmed conflict proposal: keep both, mark the conflict."
+      },
+      {
+        "name": "no_evolution_signal",
+        "purpose": "current",
+        "status": "valid",
+        "reason": "current",
+        "evolution": "none",
+        "expected": "valid",
+        "correct": true,
+        "note": "No relation: unchanged behaviour."
+      },
+      {
+        "name": "no_evolution_signal",
+        "purpose": "historical",
+        "status": "valid",
+        "reason": "current",
+        "evolution": "none",
+        "expected": "valid",
+        "correct": true,
+        "note": "No relation: unchanged behaviour."
+      }
+    ]
+  },
+  "real": {
+    "available": true,
+    "snapshot": "D:/OpenVikingData/_work/ksc-snapshot-1",
+    "assertions": 12257,
+    "relations": 944,
+    "relationStatus": {
+      "COEXIST:proposed": 303,
+      "CONTRADICT:proposed": 641
+    },
+    "evolutionKinds": {
+      "none": 12017,
+      "unresolved_conflict": 162,
+      "successor_unresolved": 78
+    },
+    "samples": {
+      "none": "asrt-b43824916035a9b33126",
+      "unresolved_conflict": "asrt-e1efa2af2c9f113b0590",
+      "successor_unresolved": "asrt-f8fbbc68f3cbc9fdbcb7"
+    },
+    "gateStatuses": {
+      "conditional": 11914,
+      "invalid": 275,
+      "valid": 68
+    },
+    "naivePolicyDropped": 348,
+    "gateInvalid": 275,
+    "naiveOnlyDropped": 73,
+    "naiveOnlySamples": [
+      {
+        "assertionId": "asrt-e1efa2af2c9f113b0590",
+        "lifecycle": "unknown",
+        "basis": "unknown_not_recorded",
+        "conflict": "suspected",
+        "gate": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict"
+      },
+      {
+        "assertionId": "asrt-44caa664f42c9bded1e4",
+        "lifecycle": "unknown",
+        "basis": "unknown_not_recorded",
+        "conflict": "suspected",
+        "gate": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict"
+      },
+      {
+        "assertionId": "asrt-6a929b5f624053bc15ba",
+        "lifecycle": "unknown",
+        "basis": "unknown_not_recorded",
+        "conflict": "suspected",
+        "gate": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict"
+      },
+      {
+        "assertionId": "asrt-f040948fc75bd46dcd52",
+        "lifecycle": "current",
+        "basis": "derived_supported",
+        "conflict": "suspected",
+        "gate": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict"
+      },
+      {
+        "assertionId": "asrt-77272b57ee6228d084b5",
+        "lifecycle": "current",
+        "basis": "derived_supported",
+        "conflict": "unknown",
+        "gate": "valid",
+        "reason": "current",
+        "evolution": "none"
+      },
+      {
+        "assertionId": "asrt-47a6b93ade0e65036bd3",
+        "lifecycle": "unknown",
+        "basis": "unknown_not_recorded",
+        "conflict": "suspected",
+        "gate": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict"
+      },
+      {
+        "assertionId": "asrt-50046a03fa08b176bb9b",
+        "lifecycle": "unknown",
+        "basis": "unknown_not_recorded",
+        "conflict": "suspected",
+        "gate": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict"
+      },
+      {
+        "assertionId": "asrt-afe0d0c64b4d24dfb746",
+        "lifecycle": "current",
+        "basis": "derived_supported",
+        "conflict": "suspected",
+        "gate": "conditional",
+        "reason": "unresolved_conflict",
+        "evolution": "unresolved_conflict"
+      }
+    ],
+    "contradictedAssertions": 70
+  },
+  "generatedAt": "2026-12-02T12:56:11.309Z"
+}

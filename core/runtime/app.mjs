@@ -311,6 +311,8 @@ export class MemoryReflexApp {
       }
     }
     const unique = [...new Set(removed)];
+    // Successors belong to the registry that served them.
+    state.successorsByKey?.clear?.();
     for (const id of unique) this.graphFor(state, this.mode).removeFact(id);
     if (state.shadowView) for (const id of unique) this.graphFor(state, "shadow").removeFact(id);
     this.loggers.decisions.write("fact_api_generation_changed", {
@@ -551,7 +553,10 @@ export class MemoryReflexApp {
         const payload = await this.factApi.assertionCurrent(key, { timeoutMs, signal });
         const converted = this.factApi.toFactsV2(payload, { scopeUri: scopeUri ?? this.config.scope.scopeUri, generation: this.factApi.lastHealth?.generation ?? null });
         for (const fact of converted.facts) {
-          if (this.usableSuccessor(fact)) out.push(fact);
+          if (this.usableSuccessor(fact)) {
+            out.push(fact);
+            state.successorsByKey.set(key, fact);
+          }
         }
       } catch (error) {
         this.loggers.failures.write("fact_api_successor_failed", {
@@ -632,6 +637,7 @@ export class MemoryReflexApp {
           continue;
         }
         for (const fact of current.slice(0, 1)) {
+          state.successorsByKey.set(key, fact);
           if (!seen.has(fact.id)) { seen.add(fact.id); out.push(fact); }
         }
         this.loggers.decisions.write("fact_api_topic_successor_resolved", {
@@ -1183,6 +1189,7 @@ export class MemoryReflexApp {
       assertionRevisions: state.assertionRevisions,
       sourceRevisions: state.sourceRevisions,
       relationRevision: state.relationRevision,
+      successorsByKey: state.successorsByKey ?? null,
       riskRevision: this.factApi?.lastHealth?.riskRevision ?? state.factApiRiskRevision ?? null,
       backendRevisionUnverified: state.revisionUnverified === true,
       relationRevisionUnverified: state.relationRevisionUnverified === true,

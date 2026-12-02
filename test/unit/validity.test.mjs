@@ -24,24 +24,40 @@ function ksc(overrides = {}) {
   };
 }
 
-test("current knowledge is valid; superseded and retired knowledge are not current", () => {
+test("a committed replacement invalidates, an uncommitted proposal only marks", () => {
   const config = makeConfig();
   const need = makeNeed({ question: "Ollama 的 parallel_slots 是多少？" });
   const current = kscFact({ ksc: ksc() });
   assert.equal(assessKnowledgeValidity({ fact: current, need, config }).status, "valid");
-  const superseded = kscFact({ ksc: ksc({ supersession: { supersededBy: ["uid-2"] } }) });
-  assert.equal(assessKnowledgeValidity({ fact: superseded, need, config }).reason, "superseded");
-  const retired = kscFact({ lifecycleStatus: "retired", ksc: ksc({ lifecycle: { status: "retired" } }) });
-  assert.equal(assessKnowledgeValidity({ fact: retired, need, config }).reason, "stale_lifecycle");
+
+  const successor = makeFact({ id: "ast-2", statement: "Ollama 服务端 parallel_slots=4" });
+  const committed = kscFact({
+    ksc: ksc({ lifecycle: { status: "superseded", basis: "explicit_authoritative" }, supersession: { supersededBy: ["ast-2"] } })
+  });
+  const runtimeFacts = { successorsByKey: new Map([["ollama.parallel_slots", successor]]) };
+  const replaced = assessKnowledgeValidity({ fact: committed, need, config, runtimeFacts });
+  assert.equal(replaced.status, "invalid");
+  assert.equal(replaced.reason, "superseded");
+  assert.equal(replaced.evolution.kind, "knowledge_invalidation");
+
+  // Same lifecycle status without a recorded basis: the backend has not shown a
+  // committed relation, so the fact stays usable as a marked reference.
+  const proposed = kscFact({ ksc: ksc({ lifecycle: { status: "superseded" }, supersession: { supersededBy: ["ast-2"] } }) });
+  const pending = assessKnowledgeValidity({ fact: proposed, need, config });
+  assert.equal(pending.status, "conditional");
+  assert.equal(pending.reason, "pending_evolution");
+  assert.match(pending.marker, /演进提案/);
 });
 
 test("a historical question may use old knowledge, a current question may not", () => {
   const config = makeConfig();
-  const fact = kscFact({ lifecycleStatus: "superseded", ksc: ksc({ lifecycle: { status: "superseded" }, supersession: { supersededBy: ["uid-2"] } }) });
+  const fact = kscFact({ lifecycleStatus: "superseded", ksc: ksc({ lifecycle: { status: "superseded", basis: "explicit_authoritative" }, supersession: { supersededBy: ["uid-2"] } }) });
+  const successor = makeFact({ id: "uid-2", statement: "Ollama 服务端 parallel_slots=4" });
+  const runtimeFacts = { successorsByKey: new Map([["ollama.parallel_slots", successor]]) };
   const currentNeed = makeNeed({ question: "现在 Ollama 的 parallel_slots 是多少？" });
   const historicalNeed = makeNeed({ question: "历史上 Ollama 的 parallel_slots 曾经是多少？" });
-  assert.equal(assessKnowledgeValidity({ fact, need: currentNeed, config }).status, "invalid");
-  const historical = assessKnowledgeValidity({ fact, need: historicalNeed, config });
+  assert.equal(assessKnowledgeValidity({ fact, need: currentNeed, config, runtimeFacts }).status, "invalid");
+  const historical = assessKnowledgeValidity({ fact, need: historicalNeed, config, runtimeFacts });
   assert.equal(historical.status, "historical");
   assert.match(historical.marker, /历史记录/);
   assert.equal(isHistoricalQuery("旧版本配置是什么"), true);
@@ -88,12 +104,17 @@ test("validityGate keeps valid/conditional facts and reports rejected ones", () 
   const config = makeConfig();
   const need = makeNeed({ question: "当前配置是什么？" });
   const valid = kscFact({ id: "F-valid", ksc: ksc() });
-  const invalid = kscFact({ id: "F-invalid", ksc: ksc({ lifecycle: { status: "retired" } }) });
-  const gate = validityGate({ facts: [valid, invalid], need, config });
+  const invalid = kscFact({
+    id: "F-invalid",
+    ksc: ksc({ lifecycle: { status: "retired", basis: "explicit_authoritative" }, supersession: { supersededBy: ["ast-9"] } })
+  });
+  const successor = makeFact({ id: "ast-9", statement: "Ollama 服务端 parallel_slots=8" });
+  const runtimeFacts = { successorsByKey: new Map([["ollama.parallel_slots", successor]]) };
+  const gate = validityGate({ facts: [valid, invalid], need, config, runtimeFacts });
   assert.equal(gate.ok, true);
   assert.deepEqual(gate.usable.map((f) => f.id), ["F-valid"]);
   assert.equal(gate.rejected.length, 1);
-  assert.equal(gate.rejected[0].reason, "stale_lifecycle");
+  assert.equal(gate.rejected[0].reason, "superseded");
 });
 
 test("the final revalidation drops a group whose fact became invalid", () => {

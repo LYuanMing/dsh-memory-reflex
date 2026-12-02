@@ -2203,3 +2203,24 @@
 **证据**：`eval/results/ksc-search-nofilter-20261201.json`（11,836 B，SHA256 1b603c43…213d）、`ksc-search-nofilter-hits-20261201.json`（7,449 B，9eb9a32d…f4b7）、`ksc-search-nofilter-negatives-20261201.json`（14,999 B，c75bbe40…a70f）、`ksc-search-nofilter-negatives-fixed-20261201.json`（1,690 B，f4b79fbd…1a7d）、`ksc-search-nofilter-negatives-final-20261201.json`（14,915 B，0d4d112e…6a1d）、`ksc-search-version-positives-fixed-20261201.json`（2,042 B，d3c5720c…1869）、`selection-v2-20261201-version-proximity.json`（46,486 B，9acd0d93…9d52）。
 
 **限制**：KSC search 仍是词项检索；5 个选择漏与 18 个词项漏召回仍存在；59 个负例 0 误注入不等于真实任务无误注入；标签为 assistant_curated；不是 Task Success，生产 factApi/Active/Tier2 仍关闭。
+
+## D-145 演进信号按四类语义处置，不以提案关系否决旧知识（2026-12-02，m35279）
+
+**背景**：m35279 要求 Knowledge Validity Gate 区分知识失效、表达整合、证据升级、未决冲突；不得因为后端返回 REFINE 或 SUPERSEDE 就认定旧知识不可用。真实 KSC 快照 `_work/ksc-snapshot-1` 的 944 条关系全部是 `proposed`（641 CONTRADICT + 303 COEXIST），0 条 committed；此前 `validity.mjs` 对任何 `supersededBy` 和 `OLD_LIFECYCLES` 直接硬拒，把未提交提案当成失效依据。
+
+**实现**：新增 `core/select/evolution.mjs`，`classifyEvolution({fact,successor,historical})` 输出 `none|knowledge_invalidation|expression_consolidation|evidence_upgrade|unresolved_conflict|pending_evolution|successor_unresolved`：
+
+- 只有 basis ∈ {`explicit_authoritative`,`relation_inferred`,`authoritative_transaction`,`isolated_authoritative_transaction`,`isolated_eval`} 视为可验证；`confirmed_not_committed`/`derived_supported`/`unknown_not_recorded` 只产生 `pending_evolution`。
+- `sameKnowledge` 用规范化文本相等，或“数值集合相同 + 共享属性/组件词”；900→300 不会误判为等价。
+- `conflictStatus=suspected/unresolved` → `unresolved_conflict`，两侧都保留。
+- 已提交但替代断言不可读 → `successor_unresolved`，当前问句 fail-closed。
+
+`validity.mjs` 处置：`knowledge_invalidation`→invalid/superseded（历史 historical）；`pending_evolution`/`unresolved_conflict`→conditional + 明确 marker（`allowConditional=false` 时 invalid）；整合/升级→valid + `annotation`，注入块写“知识演进：…”；`successor_unresolved`→invalid（历史 historical）。`app.mjs` 把解析到的替代断言按 knowledge key 存入 `state.successorsByKey`，随 `runtimeFacts` 传入，fact-api generation 变化时清空。
+
+**受控矩阵**：`eval/run-evolution-semantics.mjs` 7 场景 × 当前/历史 = 14/14（`eval/results/evolution-semantics-20261202.json`）。
+
+**真实快照普查**：12,017 none / 162 unresolved_conflict / 78 successor_unresolved；生产 gate valid 68、conditional 11,914、invalid 275；朴素“任何关系或旧生命周期即丢弃”会丢弃 348 条，其中 73 条 gate 判定可用（被朴素策略误删），样本已记录。
+
+**测试**：`test/unit/evolution.test.mjs` 9/9；`test/unit/validity.test.mjs` 22/22；`test/integration/app.test.mjs` P036 用例改为 authoritative basis + `successorsByKey` → invalid/superseded，无 successor → invalid/successor_unresolved。标准 497 tests / 479 pass / 18 skipped / 0 fail。
+
+**限制**：Memory Ops 关系裁决仍未独立验收，本决策只是不信任未提交提案，不代表已提交关系一定正确；`sameKnowledge` 不覆盖跨语言改写；受控矩阵是 assistant_curated；真实普查只统计分类与 gate 状态，不测任务收益；未验证未来 REFINE/DUPLICATE 被投影为 committed 后的行为。报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`。

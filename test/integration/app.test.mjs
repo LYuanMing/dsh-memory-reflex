@@ -70,7 +70,7 @@ test("a stale Topic candidate gets KSC lifecycle before the validity gate", asyn
     lastHealth: { generation: "gen-test", relationRevision: 1, corpusCompleteness: "complete" },
     resolve: async () => ({ facts: [{ ...oldTopic, lifecycleStatus: "superseded", ksc: {
       knowledgeKey: "kk:test:timeout", assertionId: "asrt-old", assertionRevision: "1",
-      lifecycle: { status: "superseded" }, supersession: { supersededBy: ["asrt-new"], supersedes: [] }
+      lifecycle: { status: "superseded", basis: "explicit_authoritative" }, supersession: { supersededBy: ["asrt-new"], supersedes: [] }
     } }] }),
     assertionCurrent: async () => ({ items: [{ assertion_id: "asrt-new" }] }),
     toFactsV2: () => ({ facts: [successor] })
@@ -88,9 +88,18 @@ test("a stale Topic candidate gets KSC lifecycle before the validity gate", asyn
   assert.match(out[0].statement, /300/);
   assert.equal(oldTopic.lifecycleStatus, "superseded");
   assert.deepEqual(oldTopic.ksc.supersession.supersededBy, ["asrt-new"]);
-  const gate = validityGate({ facts: [oldTopic], need, config: app.config, runtimeFacts: {} });
+  const gate = validityGate({
+    facts: [oldTopic], need, config: app.config,
+    runtimeFacts: { successorsByKey: new Map([["kk:test:timeout", successor]]) }
+  });
   assert.equal(gate.ok, false);
-  assert.equal(gate.rejected[0].reason, "stale_lifecycle");
+  assert.equal(gate.rejected[0].reason, "superseded");
+  // A committed replacement whose successor cannot be read is a known-replaced
+  // value. It must not be presented as current, and it must not masquerade as
+  // merely "unverified current" either.
+  const unresolved = validityGate({ facts: [oldTopic], need, config: app.config, runtimeFacts: {} });
+  assert.equal(unresolved.ok, false);
+  assert.equal(unresolved.rejected[0].reason, "successor_unresolved");
 });
 
 test("tool failure focuses on the device rather than the error class", async () => {

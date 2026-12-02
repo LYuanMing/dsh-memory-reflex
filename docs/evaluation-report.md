@@ -1147,3 +1147,14 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 证据：`eval/results/ksc-search-nofilter-20261201.json`（11,836 B，SHA256 1b603c43…213d）、`ksc-search-nofilter-hits-20261201.json`（7,449 B，9eb9a32d…f4b7）、`ksc-search-nofilter-negatives-final-20261201.json`（14,915 B，0d4d112e…6a1d）、`ksc-search-version-positives-fixed-20261201.json`（2,042 B，d3c5720c…1869）、`selection-v2-20261201-version-proximity.json`（46,486 B，9acd0d93…9d52）；报告 `docs/KSC_IDEAL_VS_REAL_ATTRIBUTION.md` §3/§3.1/§5；D-144。
 - 测试：标准 490 / 472 pass + 18 skipped（`docs/evidence/tests-full-20261201cc.txt`，36,801 B，SHA256 889df49a…40a0）；full live 490/490（`docs/evidence/tests-full-20261201cd.txt`，36,701 B，c82bad0f…5a37）。
 - 限制：词项检索仍有 18/41 漏召回，5 个选择漏仍在；0/59 是隔离负例集，不是生产误注入率；标签 assistant_curated；不是 Task Success，生产 factApi/Active/Tier2 仍关闭。
+
+### 2.57 知识演进四类语义：失效 / 整合 / 证据升级 / 未决冲突（2026-12-02，隔离真机 + 真实快照普查）
+
+- 背景：m35279 要求 Validity Gate 区分四类演进信号，不能因为后端返回 REFINE/SUPERSEDE 就认定旧知识不可用。真实 KSC 快照 `_work/ksc-snapshot-1` 的 944 条关系（641 CONTRADICT + 303 COEXIST）全部是 `proposed`，0 条 committed；旧实现对 `supersededBy` 与旧生命周期一律硬拒。
+- 实现：`core/select/evolution.mjs` 的 `classifyEvolution` 只在 basis 属于显式权威集合时才判 `knowledge_invalidation`；`confirmed_not_committed`/`derived_supported`/`unknown_not_recorded` 只产生 `pending_evolution`；`sameKnowledge` 要求规范化文本相等或“数值集合相同 + 共享属性词”；`conflictStatus=suspected` 产生 `unresolved_conflict`。`validity.mjs` 对失效 fail-closed（当前问句 invalid，历史问句 historical）、对提案与未决冲突给 conditional + marker、对整合与证据升级给 valid + annotation；`app.mjs` 维护 `state.successorsByKey` 并随 `runtimeFacts` 传入。
+- 受控矩阵（正确知识后端）：7 场景 × 当前/历史 = **14/14**，包括“已提交 + 不同值”失效、“同值重述”仍有效、“同值 + 更强证据”仍有效、“未提交提案”conditional、“已提交但替代不可读”invalid/successor_unresolved、“未确认冲突”conditional。
+- 真实快照普查：12,017 none / 162 unresolved_conflict / 78 successor_unresolved；生产 gate valid 68、conditional 11,914、invalid 275。朴素“任何关系或旧生命周期即丢弃”会丢弃 348 条，其中 **73 条** gate 判定可用（被朴素策略误删）。
+- 两组对照：真实 KSC 检索 top64 复跑，期望事实进入候选 23/41、正确注入 18/41、选择漏 5、后端漏召回 18、负例误注入 0/59，与 D-144 的 2026-12-01 结果逐项相同；理想 oracle 仍 1.00。说明本次语义处置未回归，也不改变后端词项漏召回。
+- 结果：`eval/results/evolution-semantics-20261202.json`（8,061 B，SHA256 2eb468be4eeb8c44b191100d58a5ae1f1ed5d4cf03476a722ebf9083f00c4438）、`ksc-search-evolution-20261202-pos.json`（11,818 B，37676680…b4b3f）、`ksc-search-evolution-20261202-neg.json`（14,915 B，f7f33856…fbf1a）；报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`；D-145。
+- 测试：标准 497 / 479 pass + 18 skipped（`docs/evidence/tests-full-20261202a.txt`，37,381 B，SHA256 a93081c77b5b0acc56d99f4f7d0b4a4e355458529a19060d5a38ffd1a2aebb74），full live 497/497（`tests-full-20261202b.txt`，37,312 B，bcc3485534a53ce1f679738c9dad6ae3c8220ef3cd0ab72043bdc855243ee203）。
+- 限制：Memory Ops 关系裁决未独立验收，本实现只是不信任未提交提案；`sameKnowledge` 不覆盖跨语言改写；78 条 successor_unresolved 来自标记型取代且替代未随候选解析；受控矩阵 assistant_curated；不测任务收益，生产 Active/Tier2/factApi 未切换。

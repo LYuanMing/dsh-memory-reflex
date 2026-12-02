@@ -272,3 +272,11 @@
 - 证据：`eval/results/ksc-search-nofilter-20261201.json`（11,836 B，`1b603c43…213d`）、`ksc-search-nofilter-hits-20261201.json`（7,449 B，`9eb9a32d…f4b7`）、`ksc-search-nofilter-negatives-20261201.json`（14,999 B，`c75bbe40…a70f`）、`ksc-search-nofilter-negatives-final-20261201.json`（14,915 B，`0d4d112e…6a1d`）、`ksc-search-version-positives-fixed-20261201.json`（2,042 B，`d3c5720c…1869`）；D-144。
 - 限制：词项检索仍漏 18/41；5 个选择漏未解决；0/59 是隔离负例、assistant_curated，不是生产误注入率；不是 Task Success；生产 factApi/Active/Tier2 仍关闭，1946 测试后停止。
 - 构建提交 `f5dd240`；本轮证据与测试文件随该提交入库。
+## 知识演进四类语义与 Validity Gate 处置（2026-12-02）
+
+- 构建：`core/select/evolution.mjs` 新增 `classifyEvolution`；`core/select/validity.mjs` 按失效/提案/未决冲突/整合/证据升级分别处置；`core/runtime/app.mjs` 维护 `state.successorsByKey`（generation 变化清空）；`core/inject/format.mjs` 输出“知识演进：…”标注。决策 D-145。
+- 受控矩阵 14/14（`eval/results/evolution-semantics-20261202.json`，8,061 B，SHA256 2eb468be4eeb8c44b191100d58a5ae1f1ed5d4cf03476a722ebf9083f00c4438）。
+- 真实快照普查：944 条关系全部 `proposed`、0 committed；12,017 none / 162 unresolved_conflict / 78 successor_unresolved；gate valid 68 / conditional 11,914 / invalid 275；朴素“有关系或旧生命周期即丢弃”会丢弃 348 条，其中 73 条被误删。
+- 真实后端复测（1946，gen-d71ec77d894471682c7e4dbe，top64）：候选 23/41、正确注入 18/41、选择漏 5、后端词项漏召回 18、负例误注入 0/59，与 D-144 的 2026-12-01 结果逐项相同；理想 oracle 仍 1.00。
+- 测试：标准 497 / 479 pass + 18 skipped（`docs/evidence/tests-full-20261202a.txt`，37,381 B，SHA256 a93081c77b5b0acc56d99f4f7d0b4a4e355458529a19060d5a38ffd1a2aebb74）；full live 497/497（`docs/evidence/tests-full-20261202b.txt`，37,312 B，SHA256 bcc3485534a53ce1f679738c9dad6ae3c8220ef3cd0ab72043bdc855243ee203）。
+- 边界：Memory Ops 关系裁决未独立验收；等价判断不覆盖跨语言改写；78 条 superseded 只有标记型证据且替代断言未解析；生产 Active/Tier2/Fact API 配置未切换。
