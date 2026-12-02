@@ -147,3 +147,21 @@ Defaults: shadow dir `D:/OpenVikingData/_work/reflex-shadow-window/audit`, since
 
 Test evidence (this build) is recorded in `docs/evidence/tests-full-20261201aq.txt` (standard) and
 `docs/evidence/tests-full-20261201ar.txt` (full live).
+
+## 2026-12-03 held-out 复测
+
+第 52 轮 held-out B 臂的 8 个真实审计目录（`_work/task-performance/reflex-H1`…`H8`）按同一口径重算：
+
+| 指标 | 值 |
+|---|---|
+| admitted needs | 70 |
+| 候选按时 / 迟到 / 从未 | 21 / 44 / 5 |
+| candidate OTR / 最终可得 | 0.30 / 0.9286 |
+| 注入决策 / 注入 / 缺失 | 8 / 8 / 0 |
+| 注入按时 / 注入 OTR | 8 / 1.0 |
+| 注入延迟 p50 / p95 | 5 ms / 10 ms |
+| 候选延迟 p50 / p95 | 18,136 ms / 555,607 ms |
+
+分类：knowledge 33 条 admitted / 8 注入；recovery 26 / 0；constraint 7 / 0；counterevidence 4 / 0。blocking 34 / 0，non-blocking 36 / 8。
+
+解读：8 个答案事实全部在下一次模型请求前落账；候选 OTR 低来自每会话 `working_directory` 失败新建的 recovery/constraint need。限制：仅 B 臂、同一 8 条任务、非受控 A/B；注入 OTR 是候选已存在后的条件指标。证据 `eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，SHA256 `24BC4C1A0E1719A36E25B835DCBB260A82F3F3756E8866AE53070D7F974FAB75`）；D-157。

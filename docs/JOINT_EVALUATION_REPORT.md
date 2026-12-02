@@ -308,3 +308,9 @@
 
 - item 候选池 78/78；corpus 候选池（跨案例近重复）严格 32/78、取值 43/78、决策 60/78，检索漏 0；18/18 应弃权控制被注入。
 - 根因：同名属性不同取值/同值不同 ID 的跨文档近重复，选择器无取值冲突检测；KSC lifecycle 元数据只在 Fact API v2 路径。E3 的 78/78 不外推生产。证据 `eval/results/binding-end-to-end*.json`；D-156。
+
+### 7.20 E6 held-out 送达（2026-12-03）
+
+- 第 52 轮 held-out B 臂 8 个审计目录：70 条 admitted need，候选 OTR 0.30（最终可得 0.9286）；8 次注入全部按时（OTR 1.0，p50/p95 5/10 ms），缺失 0。
+- 低候选 OTR 由每会话 `working_directory` 失败产生的 recovery/constraint need 造成；8 个答案事实均在下一次模型请求前落账。
+- 限制：仅 B 臂、同一 8 条任务、真实 Ollama、非受控；注入 OTR 是候选已存在后的条件指标。证据 `eval/results/runtime-delivery-heldout-20261203.json`；D-157。

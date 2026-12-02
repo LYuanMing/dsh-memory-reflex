@@ -2380,3 +2380,17 @@
 **限制**：合成事实/索引，非生产 Topic；标签 assistant_curated；top8；未人审、未 Task Success。
 
 **证据**：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，38241F0F…27D2）、`binding-end-to-end.json`（53,609 B，4E8B6365…BDF4）。
+
+## D-157 E6 held-out 送达口径与结果（2026-12-03）
+
+**问题**：E6 此前只有 Shadow 与 5 个 active 探针目录的时序观测，未按 held-out 任务集单独统计；而 E7 held-out 已有 8 个真实 B 臂会话，可直接复用审计日志。
+
+**做法**：`node eval/runtime-delivery.mjs --active-dir _work/task-performance/reflex-H1 … --active-dir …/H8 --out eval/results/runtime-delivery-heldout-20261203.json`；只读 decisions/ledger，沿用 `eval/lib/delivery-metrics.mjs` 的口径（候选按时=首次 pre-step 决策已有候选；注入按时=ledger 落账不晚于注入决策后的首个 assistant usage）。
+
+**结果**：70 条 admitted need，按时 21 / 迟到 44 / 从未 5；candidate OTR 0.30（最终可得 0.9286）；注入决策 8、注入 8、缺失 0、按时 8，**injection OTR 1.0**，注入延迟 p50/p95 5/10 ms；候选延迟 p50/p95 18,136/555,607 ms。knowledge 33 admitted/8 注入，recovery 26/0，constraint 7/0，counterevidence 4/0；blocking 34/0，non-blocking 36/8。
+
+**结论**：held-out 8 个任务的答案事实都在下一次模型请求前送达；低候选 OTR 由每会话 `working_directory` 失败新建的 recovery/constraint need 造成，不是答案注入迟到。injection OTR 1.0 是候选已存在后的条件送达率，不是召回成功率。
+
+**限制**：仅 B 臂、同一 8 条任务、真实 Ollama qwen3.5:4b-32k、非受控 A/B；不含 Shadow 窗口；不测事实正确性/Task Success。
+
+**证据**：`eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，24BC4C1A0E1719A36E25B835DCBB260A82F3F3756E8866AE53070D7F974FAB75）。

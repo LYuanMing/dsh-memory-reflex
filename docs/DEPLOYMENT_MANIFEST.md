@@ -345,3 +345,11 @@
 - 证据：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，38241F0F…27D2）、`binding-end-to-end.json`（53,609 B，4E8B6365…BDF4）；D-156；evaluation §2.65。
 - 限制：合成事实/索引、assistant_curated、top8，非生产 Topic/索引。生产 Active/Tier2 仍关闭。
 - 构建提交：`ae93ad0`；分支 joint/m14964-integration。
+
+## E6 held-out 送达（2026-12-03）
+
+- 复用第 52 轮 held-out B 臂 8 个审计目录（`_work/task-performance/reflex-H1`…`H8`），只读 decisions/ledger。
+- 总计 70 条 admitted need：候选按时 21 / 迟到 44 / 从未 5（OTR 0.30、最终可得 0.9286）；8 次注入全部按时（OTR 1.0），缺失 0，注入延迟 p50/p95 5/10 ms。
+- 低候选 OTR 来自每会话 `working_directory` 工具失败产生的 recovery/constraint need；8 个答案事实都在下一次模型请求前落账。
+- 证据：`eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，24BC4C1A…FAB75）；D-157；evaluation §2.66。
+- 构建提交：`f403269`（代码基线）与 `d54d50c`（文档）；分支 joint/m14964-integration。生产 Active/Tier2 仍关闭。

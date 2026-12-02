@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "69718db527c02bfadaadaf5a084b4e76acd91a92413205eec5792359f7b81b1a",
-      "bytes": 282309
+      "sha256": "9a76e4617a0ba51a55b590f91f2dd75fbcb85c4b0de54dcde5cda1fcfd56e4f0",
+      "bytes": 283952
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "57dc33da1decfd2cceff8aa0b60c746f1868034c3efdbfd20ef465b80a2125c0",
-      "bytes": 159406
+      "sha256": "d912d122d5a8c50514511fcb2d67623342d0fa2b92df6544ca6036eb76bb0c8b",
+      "bytes": 160804
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "1b52ad21825ef7a0684f90e160055be7e60227b97451141c267cf8a22f91c1a9",
-      "bytes": 36105
+      "sha256": "a77a25aa772b533778ad27a696d327666c642123b468d185bc60ac785041c428",
+      "bytes": 36684
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "efcd66dd03e04de95162a9f08909561b9cc6bdf3cf6dffef6e9d7454924bcd66",
-      "bytes": 56849
+      "sha256": "474162be7d5cc4d18ea891a6f5934534d16067d43431021b83045106226a6615",
+      "bytes": 57634
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "afd732e5f22fb159f5dbce7c951124e6c72062e883e27ab3545611a0ab1ba1e4",
-      "bytes": 173985
+      "sha256": "077ca61ba365421ee4d209725b26f99b1c4e80176b5c5a04bf4217b10d87062f",
+      "bytes": 174604
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -419,8 +419,8 @@
     },
     "runtimeDelivery": {
       "path": "docs/RUNTIME_DELIVERY_REPORT.md",
-      "sha256": "c9408cdcb829817910c5bb011a4fc61a8d1d54b044e933b5943f279a8b218fb1",
-      "bytes": 8470
+      "sha256": "df83b81a683b47a66f92eb5dcfad8050aebd96f880079152b11bb21d3a2090df",
+      "bytes": 9540
     },
     "needBenchmarkCases": {
       "path": "eval/need-cases.json",
@@ -5915,6 +5915,62 @@
           "top-8",
           "diagnostic only, conflict policy unchanged"
         ]
+      },
+      "runtimeDeliveryHeldout": {
+        "status": "isolated-observed",
+        "date": "2026-12-03",
+        "script": "eval/runtime-delivery.mjs",
+        "runner": "eval/lib/delivery-metrics.mjs",
+        "window": {
+          "arm": "B (Reflex active + FactIndex)",
+          "tasks": "held-out H1-H8",
+          "dirs": "_work/task-performance/reflex-H1..H8"
+        },
+        "observed": {
+          "admitted": 70,
+          "onTime": 21,
+          "late": 44,
+          "never": 5,
+          "candidateOTR": 0.3,
+          "candidateEventuallyOTR": 0.9286,
+          "injectionDecisions": 8,
+          "injections": 8,
+          "missingInjections": 0,
+          "injectionOnTime": 8,
+          "injectionOTR": 1,
+          "injectionLatencyMs": {
+            "p50": 5,
+            "p95": 10
+          },
+          "candidateLatencyMs": {
+            "p50": 18136,
+            "p95": 555607
+          }
+        },
+        "byKind": {
+          "knowledge": {
+            "admitted": 33,
+            "injected": 8
+          },
+          "recovery": {
+            "admitted": 26,
+            "injected": 0
+          },
+          "constraint": {
+            "admitted": 7,
+            "injected": 0
+          },
+          "counterevidence": {
+            "admitted": 4,
+            "injected": 0
+          }
+        },
+        "evidence": {
+          "json": "eval/results/runtime-delivery-heldout-20261203.json",
+          "sha256": "24bc4c1a0e1719a36e25b835dcbb260a82f3f3756e8866ae53070d7f974fab75",
+          "bytes": 14968
+        },
+        "note": "8 answer-bearing injections all land before the next model request; candidate OTR is pulled down by per-session working_directory recovery needs; not recall quality or Task Success"
       }
     },
     "capabilities": [
@@ -6059,6 +6115,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T19:29:23.772Z",
+  "updatedAt": "2026-12-02T19:46:19.783Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

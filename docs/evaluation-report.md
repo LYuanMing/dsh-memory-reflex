@@ -1223,3 +1223,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 用 138 条绑定事实建实验 FactIndex（BGE-M3+BM25+RRF），每案例 top8：item 候选池 78/78 严格正确；corpus 候选池严格 32/78、取值正确 43/78、决策正确 60/78，检索漏 0。
 - corpus 级 78/78 全部注入（18 个应弃权控制全注入），46 条选中非期望事实；`same_entity_diff_attribute` 取值正确 0/8（timeout=100 被替换为另一文档的 timeout=207）。根因是跨文档同名属性冲突无检测/标注，选择器静默保留一个。
 - 结论：78/78 只在“每案例候选池内”成立；不能外推生产鲁棒性。证据 `eval/results/binding-end-to-end{,-item-pool}.json`；D-156。
+
+### 2.66 E6 运行时送达：held-out 8 任务的答案注入全部按时（2026-12-03）
+
+- 复用第 52 轮 held-out B 臂的 8 个真实审计目录（`_work/task-performance/reflex-H1`…`H8`），只读 decisions/ledger，按 `eval/lib/delivery-metrics.mjs` 口径重算。
+- 总计 70 条 admitted need：按时 21、迟到 44、从未 5；候选 OTR 0.30，最终可得率 0.9286。**注入决策 8、注入 8、缺失 0、按时 8，注入 OTR 1.0**；注入落账延迟 p50 5 ms / p95 10 ms，候选延迟 p50 18,136 ms / p95 555,607 ms。
+- 分类：knowledge 33 条 admitted / 8 次注入；recovery 26 / 0；constraint 7 / 0；counterevidence 4 / 0。blocking 34 条 admitted / 0 注入，non-blocking 36 条 / 8 注入。
+- 解读：8 个任务的答案事实都在模型下一次请求前落账；候选 OTR 低来自每个会话里 `working_directory` 工具失败新建的 recovery/constraint need（迟到或从未就绪），不是答案注入迟到。注入 OTR 1.0 是“候选已存在后按时送达”的条件指标，不是召回成功率。
+- 限制：同一 8 条 held-out 任务、仅 B 臂、真实 Ollama qwen3.5:4b-32k、非受控 A/B；不含 Shadow 窗口；不测事实正确性或 Task Success。
+- 证据 `eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，SHA256 `24BC4C1A0E1719A36E25B835DCBB260A82F3F3756E8866AE53070D7F974FAB75`）；D-157。

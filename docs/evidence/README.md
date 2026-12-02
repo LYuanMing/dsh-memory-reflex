@@ -1211,3 +1211,9 @@
 - 实验 FactIndex（138 facts，BGE-M3+BM25+RRF）top8 + 生产 select：item 池 78/78；corpus 池严格 32/78、取值 43/78、决策 60/78、检索漏 0，18/18 应弃权控制被注入。
 - 根因：跨文档同名属性不同取值/同值不同 ID 的近重复，无取值冲突检测；KSC lifecycle 只在 Fact API v2 路径。E3 的 78/78 不外推生产。
 - 结果：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，`38241F0F…27D2`）、`binding-end-to-end.json`（53,609 B，`4E8B6365…BDF4`）。D-156；evaluation §2.65。
+
+## 118. E6 held-out 送达（2026-12-03）
+
+- 只读第 52 轮 held-out B 臂 8 个审计目录（`_work/task-performance/reflex-H1`…`H8`）：70 条 admitted need，候选按时 21 / 迟到 44 / 从未 5（OTR 0.30、最终可得 0.9286）；8 次注入全部按时（OTR 1.0，p50/p95 5/10 ms），缺失 0。
+- 低候选 OTR 来自每会话 `working_directory` 工具失败产生的 recovery/constraint need；8 个答案事实均在下一次模型请求前落账。
+- 结果：`eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，`24BC4C1A…FAB75`）。D-157；evaluation §2.66；JOINT §7.20。
