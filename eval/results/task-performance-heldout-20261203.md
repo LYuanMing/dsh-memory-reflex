@@ -6,6 +6,8 @@ Eight held-out config questions written after the E7 suite; not used to tune sel
 |---|---|---|---|---|---|---|---|---|---|
 | A | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 130266 | 175915 |
 | B | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 23886 | 42320 |
+| D | 8 | 0 | 8 | 0 | 0 | 0 | 8 | 33619 | 70514 |
+| P | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 17872 | 43694 |
 
 ## Per task
 
@@ -27,6 +29,22 @@ Eight held-out config questions written after the E7 suite; not used to tune sel
 | H7 | B | success | "3" | 3 | 25934 | 1 |
 | H8 | A | wrong | "D:\\OpenVikingData\\dsh-memory-reflex" | 30000 | 74351 | 0 |
 | H8 | B | success | "30000" | 30000 | 23886 | 1 |
+| H1 | P | success | "110000" | 110000 | 17872 | 1 |
+| H2 | P | success | "60000" | 60000 | 17032 | 1 |
+| H3 | P | success | "120000" | 120000 | 23922 | 1 |
+| H4 | P | success | "100000" | 100000 | 24327 | 1 |
+| H5 | P | success | "50000" | 50000 | 17178 | 1 |
+| H6 | P | success | "6000" | 6000 | 17791 | 1 |
+| H7 | P | success | "3" | 3 | 19518 | 1 |
+| H8 | P | success | "30000" | 30000 | 43694 | 1 |
+| H1 | D | wrong | "500" | 110000 | 70514 | 2 |
+| H2 | D | wrong | "没有关于 captureTimeoutMs 的当前值信息。" | 60000 | 37976 | 1 |
+| H3 | D | wrong | "500" | 120000 | 58586 | 2 |
+| H4 | D | wrong | "没有明确的信息说明 captureToolMaxChars 的当前生效值是多少。" | 100000 | 30738 | 1 |
+| H5 | D | wrong | "100" | 50000 | 31936 | 1 |
+| H6 | D | wrong | "0" | 6000 | 33619 | 1 |
+| H7 | D | wrong | "1" | 3 | 24637 | 1 |
+| H8 | D | wrong | "10000" | 30000 | 58274 | 1 |
 
 Pre-fix B control on H1-H4: 0/4 success, 0 injected sessions.
 

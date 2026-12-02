@@ -2349,6 +2349,8 @@
 
 **结果**：H1–H8 共 8 条，B 臂 8/8 成功（110000/60000/120000/100000/50000/6000/3/30000），8/8 注入期望事实（H5–H8 仍是 F020/F016 的正确键值，多键事实未串值）；A 臂 0/8。E3 78/78、E4 80/80、E5 40/40。标准 513（495 pass + 18 skipped），full live 513/513。
 
-**证据**：`eval/results/task-performance-heldout-20261203.json`（28,864 B，SHA256 `749d4c8a…71c01`）；修复前 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）；H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7…b82cd`）；测试 `docs/evidence/tests-full-20261203g.txt`（`992784a7…51b5`，标准）、`tests-full-20261203h.txt`（`105d0101…2714`，live）。
+**四臂补充（2026-12-03 晚）**：A 0/8、B 8/8、D 0/8（8/8 注入原始 topic 片段，答案 500/100/不知道，p50 33,619 ms）、P 8/8（8/8 注入，knowledgeWeight 0.2，p50 17,872 ms）；D 与 B 注入量相近但全错，说明注入本身不产生收益。
+
+**证据**：`eval/results/task-performance-heldout-20261203.json`（重算后见 manifest）；修复前 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）；H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7…b82cd`）；测试 `docs/evidence/tests-full-20261203g.txt`（`992784a7…51b5`，标准）、`tests-full-20261203h.txt`（`105d0101…2714`，live）。
 
 **限制**：8 条任务、一个 4B 模型、assistant_curated 标签；held-out 仅表示写规则时未使用，不是盲测或人审；H1–H4 的修复在看到首轮失败后进行，是 before/after，不是随机对照；不能据此宣称生产 Task Success。

@@ -4,17 +4,22 @@ const root = resolve(import.meta.dirname, "..");
 const files = {
   a1: "eval/results/task-performance-heldout-ab-20261203.json",
   b1: "eval/results/task-performance-heldout-b-fixed-20261203.json",
-  a2: "eval/results/task-performance-heldout2-ab-20261203.json"
+  a2: "eval/results/task-performance-heldout2-ab-20261203.json",
+  p: "eval/results/task-performance-heldout-p-20261203.json",
+  d: "eval/results/task-performance-heldout-d-20261203.json"
 };
 const load = (p) => JSON.parse(readFileSync(resolve(root, p), "utf8"));
 const a1 = load(files.a1), b1 = load(files.b1), a2 = load(files.a2);
+const p = load(files.p), d = load(files.d);
 const rows = [
   ...a1.results.filter((r) => r.arm === "A"),
   ...b1.results.filter((r) => r.arm === "B"),
-  ...a2.results
+  ...a2.results,
+  ...p.results,
+  ...d.results
 ];
-const percentile = (values, p) => { if (!values.length) return null; const s = [...values].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.ceil((p / 100) * s.length) - 1))]; };
-const summary = ["A", "B"].map((arm) => {
+const percentile = (values, q) => { if (!values.length) return null; const s = [...values].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.ceil((q / 100) * s.length) - 1))]; };
+const summary = ["A", "B", "D", "P"].map((arm) => {
   const rs = rows.filter((r) => r.arm === arm);
   const count = (o) => rs.filter((r) => r.outcome === o).length;
   return {
@@ -27,11 +32,11 @@ const summary = ["A", "B"].map((arm) => {
 });
 const prefixB = a1.results.filter((r) => r.arm === "B");
 const merged = {
-  schemaVersion: 1, kind: "task-performance-heldout-v1", grader: "answer-match-v2", model: "qwen3.5:4b-32k",
+  schemaVersion: 2, kind: "task-performance-heldout-v2", grader: "answer-match-v2", model: "qwen3.5:4b-32k",
   cases: "eval/task-performance-heldout.json", labelSource: "assistant_curated",
-  note: "Eight held-out config questions written after the E7 suite. A from the first runs; B from the run after the current-effective-value grounding fix (H1-H4) or the post-fix build (H5-H8). The pre-fix B run answered 0/4 with no injection.",
+  note: "Eight held-out config questions written after the E7 suite. A/B from the earlier runs (B after the current-effective-value grounding fix); D injects raw topic excerpts after every tool result; P is B plus select.knowledgeWeight 0.2. D and P ran on 2026-12-03 after the B fix.",
   prefixB: { path: files.a1, success: prefixB.filter((r) => r.outcome === "success").length, tasks: prefixB.length, injectedSessions: prefixB.filter((r) => (r.injected ?? 0) > 0).length },
-  sources: { a1: files.a1, b1: files.b1, a2: files.a2 },
+  sources: { a1: files.a1, b1: files.b1, a2: files.a2, d: files.d, p: files.p },
   summary, results: rows, generatedAt: new Date().toISOString()
 };
 const out = resolve(root, "eval/results/task-performance-heldout-20261203.json");
