@@ -1240,6 +1240,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 限制：8 条任务、单模型、assistant_curated；未测 B-v2+FactIndex 组合。
 - 证据 `eval/results/task-performance-heldout-factapi-v2-20261203.json`（14,030 B，`200f5ab6…92bfb`）；D-159；E7 报告 §11。
 
+### 2.69 评测污染过滤器扩展到 task-performance/benchmark topics（2026-12-03）
+
+- 发现评测自生成 topic `topics/openviking/task-performance-e7.md`（12,789 B，2026-12-03 02:48），内容列出 held-out H1–H4 的期望值；它正是 §2.68 中 B-v2 三条成功注入的来源。
+- `eval/lib/corpus-filter.mjs` 默认排除新增 `/task-performance-(?:e7|heldout)/` 与 `/(?:need|context|memory-gain|binding)-benchmark/`，并新增 2 条单测。过滤器只影响评测，不删除/改写生产 topic。
+- 这不改变 §2.68 的结论：即使排除该 topic，v2-only 仍是 0/8 权威事实召回；污染只是解释了 3/8 的来源。
+- 测试 519（标准 501 pass + 18 skipped，live 519/519）；证据 `docs/evidence/tests-full-20261203k.txt`、`tests-full-20261203l.txt`。D-160；隔离报告 §8。
+
 ### 2.66 E6 运行时送达：held-out 8 任务的答案注入全部按时（2026-12-03）
 
 - 复用第 52 轮 held-out B 臂的 8 个真实审计目录（`_work/task-performance/reflex-H1`…`H8`），只读 decisions/ledger，按 `eval/lib/delivery-metrics.mjs` 口径重算。

@@ -87,3 +87,11 @@ clean3 真实 100 任务中：118 次排除发生，唯一被排除的 topic 只
 - `eval/freeze-snapshot.mjs`
 - `test/unit/freeze-snapshot.test.mjs`
 - `docs/evaluation-report.md` §2.5/§2.24
+
+## 8. 2026-12-03：task-performance-e7.md 与 KSC v2 交叉
+
+- 真实 topics 下又发现一个评测自生成 topic：`topics/openviking/task-performance-e7.md`（12,789 B，mtime 2026-12-03 02:48），内容列出 held-out H1–H4 的期望值。
+- KSC v2-only 的 E7 交叉（D-159）中，H1–H3 唯一注入的事实就来自该 topic；H4–H8 无注入。3/8 的成功因此是评测污染，不是权威配置事实召回。
+- 修复：`eval/lib/corpus-filter.mjs` 的默认排除模式新增 `/task-performance-(?:e7|heldout)/` 与 `/(?:need|context|memory-gain|binding)-benchmark/`，新增 `test/unit/corpus-filter.test.mjs`（2 条）。该过滤器只影响评测 harness，不删除、不改写生产 topic。
+- 限制：生产 topics 中的污染文件仍在；本仓库没有删除生产记忆的授权。隔离需要 Memory Ops/运维侧清理或迁出，不能由 Reflex 自行处理。
+- 证据：`eval/results/task-performance-heldout-factapi-v2-20261203.json`（14,030 B，200f5ab6…92bfb）；D-159/D-160；evaluation §2.68/§2.69。

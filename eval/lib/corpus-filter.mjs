@@ -8,7 +8,9 @@ const DEFAULT_PATTERNS = [
   /coverage-comparison/i,
   /coverage-review/i,
   /review-score/i,
-  /answers\.(?:human|external|coverage)/i
+  /answers\.(?:human|external|coverage)/i,
+  /task-performance-(?:e7|heldout)/i,
+  /(?:need|context|memory-gain|binding)-benchmark/i
 ];
 
 export function evalTopicPatterns(env = process.env) {

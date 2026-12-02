@@ -2420,3 +2420,15 @@
 **限制**：8 条任务、单模型、assistant_curated；只关 FactIndex，未测 B-v2+FactIndex 组合；“3/8 来自污染”是逐条审计，不是统计归因；未做人审或受控 A/B。
 
 **证据**：eval/results/task-performance-heldout-factapi-v2-20261203.json（14,030 B，200F5AB67D712A7DBD60A5527AF163563662AC355B1C1529D9FFD0AE86F92BFB）。
+
+## D-160 评测污染过滤器扩展到 task-performance/benchmark topics（2026-12-03）
+
+**问题**：D-159 的 KSC v2-only 交叉里，H1–H3 的唯一注入事实来自生产 topics 下的评测自生成文件 task-performance-e7.md（12,789 B，列出 H1–H4 期望值）；旧的 corpus-filter 默认模式没有覆盖它。
+
+**做法**：eval/lib/corpus-filter.mjs 默认排除新增 /task-performance-(?:e7|heldout)/ 与 /(?:need|context|memory-gain|binding)-benchmark/；新增 test/unit/corpus-filter.test.mjs（2 条：排除评测 topic、保留普通项目 topic）。过滤器只在评测 harness 内生效，不删除、不改写生产 topic。
+
+**结果**：测试 519（标准 501 pass + 18 skipped；full live 519/519，串行）；D-159 的结论不变——排除污染 topic 后 v2-only 仍是 0/8 权威事实召回，3/8 全部来自污染。
+
+**限制**：生产 topics 中的污染文件仍存在，Reflex 没有删除生产记忆的授权；清理需 Memory Ops/运维侧或用户授权。新增模式只覆盖评测产物命名，不识别任意自生成内容。
+
+**证据**：docs/evidence/tests-full-20261203k.txt（38,831 B，40362ED827841810E0528A74EF897B847088DE60CF44E425AE930D11DBD40F35）、tests-full-20261203l.txt（38,710 B，1B8E1D70574E25CDDFB9AE6751E86BF92349FB39EDE9219A9A61A5A898846333）。

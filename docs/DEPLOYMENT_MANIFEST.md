@@ -369,3 +369,9 @@
 - 结论：3/8 是评测污染，0/8 来自权威事实；KSC v2 是身份/生命周期/资格后端，不是候选召回引擎。对照 FactIndex B 8/8、C 1/8、D 0/8。
 - 证据：eval/results/task-performance-heldout-factapi-v2-20261203.json（14,030 B，200f5ab6…92bfb）；D-159；evaluation §2.68。
 - 构建提交：下一轮代码提交；分支 joint/m14964-integration。生产 Active/Tier2 仍关闭。
+
+## 评测污染过滤器扩展（2026-12-03）
+
+- 发现 task-performance-e7.md（12,789 B）列出 held-out H1–H4 期望值，是 B-v2 三条成功注入的来源。
+- eval/lib/corpus-filter.mjs 默认排除新增 /task-performance-(?:e7|heldout)/ 与 /(?:need|context|memory-gain|binding)-benchmark/；新增 2 条单测。过滤器只在评测 harness 生效，不删除生产 topic。
+- 测试 519（标准 501 pass + 18 skipped；live 519/519）；D-160；evaluation §2.69；隔离报告 §8。

@@ -1230,3 +1230,9 @@
 - H1–H3 的唯一注入事实来自评测自生成 topic `task-performance-e7.md`（列出 H1–H4 期望值），H4–H8 ledger 0 条；3/8 是评测污染，0/8 来自权威事实。
 - 对照：FactIndex B 8/8、官方 Auto Recall C 1/8、D 0/8。结论：KSC v2 是身份/生命周期/资格后端，不是候选召回引擎；FactIndex 仍是工作召回路径。
 - 结果 `eval/results/task-performance-heldout-factapi-v2-20261203.json`（14,030 B，`200f5ab6…92bfb`）；D-159；evaluation §2.68；E7 报告 §11。
+
+## 121. 评测污染过滤器扩展（2026-12-03）
+
+- 评测自生成 topic `topics/openviking/task-performance-e7.md`（12,789 B）列出 held-out H1–H4 期望值，是 B-v2 三条成功注入的来源。
+- `eval/lib/corpus-filter.mjs` 新增 `/task-performance-(?:e7|heldout)/` 与 `/(?:need|context|memory-gain|binding)-benchmark/`；新增 `test/unit/corpus-filter.test.mjs` 2 条。过滤器只影响评测，不删除生产 topic。
+- 测试 519/519 live；证据 `docs/evidence/tests-full-20261203k.txt`（标准）、`tests-full-20261203l.txt`（live）。D-160；evaluation §2.69；隔离报告 §8。
