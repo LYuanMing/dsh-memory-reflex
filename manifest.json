@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "4a20fe2810020fa334b741dae4a7176d562511f107b960b1e79f9a2349671e93",
-      "bytes": 273311
+      "sha256": "4f2436060406d1c4a5f8deee4fab2f38de3da7968a375b4bf2b61c365bb67d8c",
+      "bytes": 274639
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "bb850f9cf3d61218e97f43f39ffe4fb8268a54b25456565d641d17a8bb530915",
-      "bytes": 152380
+      "sha256": "4b7e263feb35fdefb43e7648a8d85e38f6385b3046d20365d409e25b628435b9",
+      "bytes": 153637
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "753df709a6d9c532cd333d22d13f1d1078233af3dc86b0a4badafd2567a2d804",
-      "bytes": 49813
+      "sha256": "7cb047675fdbdd65950d57df218f91dea0653d6c8e12cdf7d3c733a79c4528f8",
+      "bytes": 51111
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "dc4598276f916936e9e306d6ebeaf13f82d24c17874cc3bf206029f2816c8df2",
-      "bytes": 167784
+      "sha256": "9cfd5473b92bdf0e2ae7ef14bdc59114ebd26c71a7f2002cf603ccfae78ffee2",
+      "bytes": 169131
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -249,8 +249,8 @@
     },
     "cognitiveRecallBenchmark": {
       "path": "docs/COGNITIVE_RECALL_BENCHMARK.md",
-      "sha256": "9db72edf99764f0b496f9a59e1aacd3adbe33925c8dba9f7fc35b9479cdb5f15",
-      "bytes": 9850
+      "sha256": "34572cd10f83231094e20b2d6aa0999ff0c933d338acfb933f48887ddb14fd53",
+      "bytes": 10278
     },
     "memoryEvolutionBenchmark": {
       "path": "docs/MEMORY_EVOLUTION_BENCHMARK.md",
@@ -534,8 +534,8 @@
     },
     "e1RealWorkloadReport": {
       "path": "docs/E1_REAL_WORKLOAD_BENCHMARK.md",
-      "sha256": "80946a454005f810f55e570b94c670026f43938ac4d28c4962c2086447283937",
-      "bytes": 4382
+      "sha256": "d00a8adb2f7d14fbec244e1307b2a054cec7d905c98dbf6c882da792a4c4d05d",
+      "bytes": 7004
     },
     "e1NeedLabels": {
       "path": "eval/lib/need-labels.mjs",
@@ -544,13 +544,13 @@
     },
     "e1NeedRealBenchmark": {
       "path": "eval/run-need-real-benchmark.mjs",
-      "sha256": "0b88dc5e13a4a8bbbeeb962602ac3af89a978185ed486c5f3adac07572056497",
-      "bytes": 6764
+      "sha256": "3f94d6fceaf7a4da927c329ffac3fbc2541ef4eacdeada7ffe1b5490ac9bfc6a",
+      "bytes": 9038
     },
     "e1FreezeSessions": {
       "path": "eval/freeze-e1-sessions.mjs",
-      "sha256": "fcfe44ad94fedf1e435f212e7c9f11ac20fa00fd159ccd033dc4ccb0adba6f3d",
-      "bytes": 543
+      "sha256": "4ae0977ed077ea3351243345a35a15573cd8132195b4805ba6fa16b5ebdabdfe",
+      "bytes": 874
     },
     "e1NeedRealResult": {
       "path": "eval/results/need-real-benchmark-20261201.json",
@@ -796,6 +796,16 @@
       "path": "docs/evidence/R47-RISK-REVOKED-ledger.jsonl",
       "sha256": "e029de2ed58653682494a8d99187ef4903036b32add30b7e3dcbb24c980d72af",
       "bytes": 1030
+    },
+    "e1RealWorkload64Sessions": {
+      "path": "eval/session-ids-e1-64.txt",
+      "sha256": "85f63c850f0ac4a4bf19047986ea0036bbbd896bfc63be4bb54394e0f8a17e5d",
+      "bytes": 2473
+    },
+    "e1RealWorkload64Result": {
+      "path": "eval/results/need-real-benchmark-64-20261202.json",
+      "sha256": "edd5449cd679ebed05933aa8409ea898c4a4e12c2e6894e08b595d3ca677458e",
+      "bytes": 58724
     }
   },
   "acceptance": {
@@ -844,12 +854,12 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261202c.txt",
-        "standardSha256": "11a78e3ee43418938d154ea73520bacf33c09b7358854a51f1638777ca8880c6",
-        "standardBytes": 37916,
-        "full": "docs/evidence/tests-full-20261202d.txt",
-        "fullSha256": "6ab9dca7e7d5dd7b3a69f74ab3639d6bcd2d7f60af5b61be8b10df6b03a11d0a",
-        "fullBytes": 37898,
+        "standard": "docs/evidence/tests-full-20261203a.txt",
+        "standardSha256": "13fa1f0589c6593e583cd64e8254e110461405fa89b2410bf5f099cb6b083416",
+        "standardBytes": 37923,
+        "full": "docs/evidence/tests-full-20261203b.txt",
+        "fullSha256": "2e5b9752c5730cc9145135b322103b05fad4726d2b766e2cbf76a04936335e4d",
+        "fullBytes": 37847,
         "count": {
           "tests": 507,
           "pass": 507,
@@ -5611,6 +5621,59 @@
           }
         ],
         "limitation": "Synthetic two-fact fixture, mock LLM, isolated_eval authority. The production snapshot has 864 suspected risks and zero blocking because 95.6% of assertions have no owner; this is a backend semantic limit, not evidence that production risk governance works."
+      },
+      "e1RealWorkloadExpanded": {
+        "status": "partial",
+        "sample": {
+          "sessions": 53,
+          "workspaces": 7,
+          "points": 106,
+          "userMessages": 46,
+          "toolResults": 60,
+          "positives": 11
+        },
+        "firstPass": {
+          "precision": 0.75,
+          "recall": 0.818,
+          "falsePositives": 3,
+          "falseNegatives": 2,
+          "causes": [
+            "R13 on successful file/JSON dumps",
+            "runner entity filters diverged from production",
+            "open-need cap applied without the injection loop"
+          ]
+        },
+        "fixed": {
+          "precision": 1,
+          "recall": 0.9091,
+          "tp": 10,
+          "fp": 0,
+          "fn": 1,
+          "suppressed": {
+            "duplicate_failure": 1
+          }
+        },
+        "dedupeAdjusted": {
+          "points": 105,
+          "precision": 1,
+          "recall": 1
+        },
+        "changes": [
+          "need.successfulToolObservation=false (R13)",
+          "isIdentifierLike shared from core/need/signals.mjs",
+          "E1 no longer applies maxOpen/needThrottlePerTurn"
+        ],
+        "result": {
+          "path": "eval/results/need-real-benchmark-64-20261202.json",
+          "sha256": "edd5449cd679ebed05933aa8409ea898c4a4e12c2e6894e08b595d3ca677458e",
+          "bytes": 58724
+        },
+        "sessions": {
+          "path": "eval/session-ids-e1-64.txt",
+          "sha256": "85f63c850f0ac4a4bf19047986ea0036bbbd896bfc63be4bb54394e0f8a17e5d",
+          "bytes": 2473
+        },
+        "limitations": "Local development workload; rubric labels are assistant_curated, not human review; 11 positives; detection only, not retrieval or task success."
       }
     },
     "capabilities": [
@@ -5755,6 +5818,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T15:28:20.442Z",
+  "updatedAt": "2026-12-02T16:42:21.264Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -212,8 +212,15 @@ test("requiredAttribute keeps a concrete key but not an entity code", () => {
   assert.notEqual(coded.structure.requiredAttribute, "COM15");
 });
 
-test("a status-only JSON acknowledgement is not a knowledge need", () => {
-  const det = new NeedDetector({ config: makeConfig() });
+test("a successful tool observation is not a need unless R13 is enabled", () => {
+  // Real-workload sessions showed R13 firing on ordinary file/JSON dumps and
+  // filling the open-need cap; it is off by default.
+  const off = new NeedDetector({ config: makeConfig() });
+  const offState = state();
+  const skipped = off.detectAndAdmit({ type: "tool-result", tool: "run_code", text: "profileTokenBudget=4000 applies to the desktop profile.", successNovelty: true, investigative: true }, offState);
+  assert.equal(skipped.length, 0);
+
+  const det = new NeedDetector({ config: makeConfig({ need: { successfulToolObservation: true } }) });
   const st = state();
   const none = det.detectAndAdmit({ type: "tool-result", tool: "run_code", text: '{"recorded":true}', successNovelty: true, investigative: true }, st);
   assert.equal(none.length, 0);

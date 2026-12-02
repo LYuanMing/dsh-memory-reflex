@@ -9,7 +9,7 @@
 
 | 层 | 问题 | 主要指标 | 当前数据 | 状态 |
 |---|---|---|---|---|
-| E1 Need Detection | 是否存在真实知识缺口？ | Precision/Recall（按决策点） | 合成 100 决策点 100/100；真实 32 会话 60 点（30 user + 30 tool）10 正例、0 FP、0 FN（修复后）；assistant_curated | Partial（小样本/非人审/离线重放） |
+| E1 Need Detection | 是否存在真实知识缺口？ | Precision/Recall（按决策点） | 合成 100 决策点 100/100；真实 53 会话 106 点（46 user + 60 tool）11 正例，原始 1.00/0.909（1 个 duplicate_failure），去重调整 1.00/1.00；assistant_curated | Partial（正例少/非人审/离线重放） |
 | E2 Fact Retrieval | 能否找到必要事实？ | Recall@5/@64、MRR、延迟、索引成本 | v2 冻结快照六模式；真实 Topic 深度 5/8/14；绑定检索 60 案例；索引成本 | Partial（无 semantic sufficient set） |
 | E3 Fact Correctness | 事实是否正确/适用？ | 答案级正确率、可接受集合、证据/版本正确 | 78 条绑定对抗集 78/78（oracle 候选池）；P035/P036/P047 案例 | Partial（非真实检索/人审） |
 | E4 Context Awareness | 上下文是否已知？ | KnownSuppressionRate、NovelKnowledgeRecall | 80 条基准 80/80；真实 active 八态逐项有单例证据 | Partial（合成标签/无大样本） |
@@ -23,7 +23,8 @@
 已知测量：
 
 - 100 决策点基准（`eval/need-cases.json`，50 正 + 50 负、10 类各 10，30 条真实会话摘录 + 70 条场景，assistant_curated）：首轮 precision 0.9245 / recall 0.98，修复输出指令误判与 imperative 误判后 100/100；24 会话 v9 重放修复前后 admitted 均 28。
-- 真实工作负载基准（2026-12-01，`eval/run-need-real-benchmark.mjs`）：32 个真实会话 / 8 workspace，按 sha1 抽取 30 user-message + 30 tool-result，规则标签 `real-need-rubric-v1`；10 正例（user 8、tool 2 真实错误）、0 FP、0 FN；合成 100 点仍 100/100。过程中把过宽的 investigative-success 标签改为只认错误，并修复 `{"recorded":true}` 触发 R13 的 FP（`isStatusOnlyOutput`）。仅 10 个正例、2 个 tool 错误、本机开发负载、离线重放、非人审；FP 修复在观察之后，不是盲测。见 `docs/E1_REAL_WORKLOAD_BENCHMARK.md`；D-131。
+- 真实工作负载基准（2026-12-01，`eval/run-need-real-benchmark.mjs`）：32 个真实会话 / 8 workspace，按 sha1 抽取 30 user-message + 30 tool-result，规则标签 `real-need-rubric-v1`；10 正例（user 8、tool 2 真实错误）、0 FP、0 FN；合成 100 点仍 100/100。
+- 扩展复跑（2026-12-03）：53 会话（`eval/session-ids-e1-64.txt`）、106 点；首轮 0.75/0.818 暴露 R13 在成功文件转储上的 2 个 FP 与 harness 实体过滤偏差，修复后原始 106 点 1.00/0.909、去重调整 105 点 1.00/1.00；R13 改为 `need.successfulToolObservation=false`（TP=0/FP=2）。见 `docs/E1_REAL_WORKLOAD_BENCHMARK.md` §11、D-151。过程中把过宽的 investigative-success 标签改为只认错误，并修复 `{"recorded":true}` 触发 R13 的 FP（`isStatusOnlyOutput`）。仅 10 个正例、2 个 tool 错误、本机开发负载、离线重放、非人审；FP 修复在观察之后，不是盲测。见 `docs/E1_REAL_WORKLOAD_BENCHMARK.md`；D-131。
 - 32 会话重放：75 needs（R2 16、R12 12、R7 11、R1 12、R3 14、R4 10），3 次注入。
 - 桌面 Shadow：窗口内 pre-step 次数、need_admitted 可按工具/用户来源拆分。
 

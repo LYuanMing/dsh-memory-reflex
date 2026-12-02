@@ -1182,3 +1182,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 经真实 Executor SUPERSEDE + `--commit-authority isolated_eval` 撤销后（committed=1、risks 0、conflict none），canonical `=4` 被注入（155 tokens、seq 25、conditional），旧 `=2` 未注入，注入块不含旧值。
 - 12/12 检查；证据 `docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`（6,476 B，SHA256 `0883cc46324b3cadaec16a0be65e23294e08d1b078594f565f689f9eee3f6e03`）。D-150。
 - 限制：合成 fixture、mock LLM、隔离权威；`isolated_eval` 不能当生产提交；生产语料仍无法产生 blocking risk。
+
+### 2.61 真实工作负载 E1 扩到 53 个会话（2026-12-03）
+
+- 样本从 32 会话扩到 53 会话（`eval/session-ids-e1-64.txt`，2,473 B，SHA256 `85f63c85…7e5d`），实际 46 会话 / 106 点（46 user + 60 tool）。
+- 首轮 precision 0.75 / recall 0.818：3 FP 中 2 个是 R13 把成功文件/JSON 转储当知识缺口，另一个是 harness 未复刻生产实体过滤；2 FN 是错误 focus 与 open-need cap。
+- 修复：`isIdentifierLike` 提到 `core/need/signals.mjs` 共用，runner 复刻 `pickErrorFocusEntities`/`toolQuestion`/扩展名过滤；`need.successfulToolObservation` 默认 false（R13 在 53 会话中 TP=0、FP=2 且挤掉真实 recovery need）；E1 不再套用生产 `maxOpen`/`throttle`（检测与准入调度分离）。
+- 最终：原始 106 点 precision 1.00 / recall 0.909（1 个 duplicate_failure 被有意去重）；去重调整 105 点 1.00 / 1.00。合成 E1 仍 100/100。
+- 证据 `eval/results/need-real-benchmark-64-20261202.json`（58,724 B，`edd5449c…7458e`）；报告 `docs/E1_REAL_WORKLOAD_BENCHMARK.md` §11；D-151。测试 507（489 pass + 18 skipped）/ live 507。
+- 限制：本机开发负载、规则标签非人审、正例仅 11 个；不测检索/注入/OTR/Task Success。

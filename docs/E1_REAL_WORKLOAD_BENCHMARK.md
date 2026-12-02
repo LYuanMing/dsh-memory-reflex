@@ -52,3 +52,25 @@ $env:EVAL_SESSION_IDS_FILE="eval/session-ids-e1.txt"; node eval/run-need-real-be
 node eval/run-need-benchmark.mjs   # 合成 100 点回归，仍 100/100
 node --test test/unit/need-labels.test.mjs test/unit/detector.test.mjs
 ```
+
+## 11. 53 个真实会话的扩展复跑（2026-12-03）
+
+32 会话版本的 60 个点全部正确，但样本正例只有 10 个，不能说明“真实工作负载下稳定”。把冻结样本扩到 `eval/session-ids-e1-64.txt`（53 个会话 / 7 workspace，15 KB–8 MB），按同一 `real-need-rubric-v1` 取 60 user + 60 tool，实际得到 46 个会话、106 个点（46 user / 60 tool）。
+
+**第一次结果：precision 0.75 / recall 0.818**（3 FP、2 FN）。逐条归因后发现两类问题，都不是“规则又坏了”：
+
+1. **harness 与生产不一致**：runner 的 `newEntities` 没有 `isIdentifierLike` 与文件扩展名过滤，文件/JSON 转储里的 `NO_VENDOR_PLAN.md`、`T001` 被当成新实体；错误实体走 `extractEntities` 而不是生产的 `pickErrorFocusEntities`，真实错误因 focus 被过滤而无法准入。把 `isIdentifierLike` 提到 `core/need/signals.mjs` 共用，runner 复刻生产的实体过滤、`toolQuestion` 与错误 focus。
+2. **R13 在真实负载上净负**：对齐后仍有 2 个 FP，都是成功的文件/JSON 转储触发 R13（`knowledge/condition`），且占满 open-need 配额，把同会话的真实错误挡成 `cap`。53 个会话里 R13 的 TP 为 0。改为 `need.successfulToolObservation` 默认 **false**（保留开关，D-151），E1 的 FP 归零。
+
+**第二次结果：precision 1.00 / recall 0.909**（10 TP、0 FP、1 FN、95 TN）。唯一 FN 是同一工具在 2 步内的第二个语法错误，被 `duplicate_failure` 去重——这是产品有意的失败去重，不是检测漏判。基准现在把 `suppressed` 单独记账：
+
+| 口径 | 点数 | TP | FP | FN | precision | recall |
+|---|---|---|---|---|---|---|
+| 原始标签 | 106 | 10 | 0 | 1 | 1.00 | 0.909 |
+| 去重调整（排除 1 个 duplicate_failure） | 105 | 10 | 0 | 0 | 1.00 | 1.00 |
+
+同时修掉一个基准保真度缺陷：E1 不跑注入闭环，need 永远不会 satisfied；若沿用生产的 `maxOpen=4`/`needThrottlePerTurn=4`，这些生命周期缺失会被记成检测 FN（本样本中确有 3 条 R3 以 `cap` 被拒）。E1 现在把两个准入上限放到极大，准入调度改由 E6/Shadow 度量。
+
+**回归**：合成 E1 仍 100/100；标准 507 tests（489 pass + 18 skipped）；full live 507/507（首次并行启动时 Fact API 1946 出现一次 `/v2/health` 超时，重跑通过）。
+
+**限制**：53 个会话仍来自本机开发负载；标签是 `assistant_curated` 规则生成，不是人审；正例 11 个（10 + 1 去重），recall 的置信区间很宽；不对检索/注入/OTR/Task Success 下结论。

@@ -18,6 +18,17 @@ const ENTITY_ACTION = new Set([
 const PARAM_WORDS = new Set(["默认值","默认","上限","下限","阈值","参数","配置","版本","步骤","流程","限制","原因","问题","方法","情况","时候","地方","东西","已知限制","已知问题"]);
 const CJK_PARTICLES = /(?:的|了|是|在|和|与|或|及|并|而|但|就|都|也|很|要|会|能|可以|如何|怎么|什么|多少|哪些|是否|目前|现在|然后|因此|所以|但是|并且|以及|对于|通过|进行|需要|必须|应该|可能|已经|没有|一个|这个|那个|我们|你们|他们|其中|同时)/g;
 
+const GENERIC_ERROR_WORDS = new Set(["stderr", "stdout", "exception", "error", "errors", "failed", "failure", "cannot", "could", "open", "access", "denied", "timeout", "exit", "code", "command", "probe", "traceback", "warning"]);
+
+export function isIdentifierLike(entity) {
+  const s = String(entity ?? "");
+  if (s.length < 2) return false;
+  if (GENERIC_ERROR_WORDS.has(s.toLowerCase())) return false;
+  // Identifiers, paths, ports, versions and CJK nouns are usable subjects; a bare
+  // English verb or adjective is not.
+  return /[0-9]/.test(s) || /[\/._-]/.test(s) || /[A-Z].*[A-Z]/.test(s) || /[\u4e00-\u9fff]/.test(s);
+}
+
 function cleanEnglish(token) {
   return token.replace(/[),.;:!?]+$/g, "").replace(/^[(]+/g, "");
 }

@@ -710,9 +710,9 @@ test("R11 detects a value contradiction with a visible injected fact", async () 
   assert.ok(hit, "a changed value for the same setting is a counterevidence need");
 });
 
-test("R13 only fires for a novel successful observation in an investigative task", async () => {
+test("R13 only fires for a novel successful observation when explicitly enabled", async () => {
   const captured = [];
-  const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  const app = makeApp({ need: { successfulToolObservation: true } }, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
   await app.onAgentCreated(agent, "startup");
   const state = app.store.get("session-test");
   state.taskFrame = { question: "分析 OpenViking 配置限制" };

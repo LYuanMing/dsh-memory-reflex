@@ -155,7 +155,11 @@ export const DEFAULT_CONFIG = Object.freeze({
     // A tool completion is not new evidence. Bound supplemental re-queries per
     // open need and require either a new observation or a backoff interval.
     supplementMaxAttempts: 3,
-    supplementBackoffSteps: 2
+    supplementBackoffSteps: 2,
+    // R13 (a successful tool output that reveals a new identifier) fired on
+    // ordinary file/JSON dumps in real sessions and displaced a real recovery
+    // need through the open-need cap. Keep it available, but off by default.
+    successfulToolObservation: false
   },
   select: {
     minGapConfidence: 0.55,
@@ -473,6 +477,9 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isInteger(cfg.need.supplementBackoffSteps) || cfg.need.supplementBackoffSteps < 0 || cfg.need.supplementBackoffSteps > 20) {
     throw new ConfigError("need.supplementBackoffSteps must be an integer within [0, 20]", { value: cfg.need.supplementBackoffSteps });
+  }
+  if (typeof cfg.need.successfulToolObservation !== "boolean") {
+    throw new ConfigError("need.successfulToolObservation must be a boolean", { value: cfg.need.successfulToolObservation });
   }
   if (!Number.isInteger(cfg.decision.maxObservations) || cfg.decision.maxObservations < 1 || cfg.decision.maxObservations > 8) {
     throw new ConfigError("decision.maxObservations must be an integer within [1, 8]", { value: cfg.decision.maxObservations });

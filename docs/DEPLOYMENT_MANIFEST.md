@@ -298,3 +298,12 @@
 - 撤销阶段：`tx-evo-ae85be01526477ba` + `ksc.pipeline --commit-authority isolated_eval` → gen-92e4…（committed=1、risks 0、conflict none）；会话 `session-cf9db681-be12-4bd1-8aa3-2cd84a68d0ca` 注入 canonical `asrt-81826c4aa949147a0e49`（=4，155 tokens，seq 25，conditional），旧 `=2` 未注入，注入块不含旧值。
 - 12/12 检查；证据 `docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`（6,476 B，SHA256 `0883cc46…f6e03`），审计两份 decisions 与一份 ledger。D-150。
 - 限制：2-fact 合成 fixture、mock LLM、`isolated_eval` 非生产权威；真实快照 864 条 risks 全 suspected、blocking 0（95.6% owner=NULL），不能据此宣称生产风险治理可用；权限/条件运行时变化仍未覆盖。
+
+## E1 真实负载扩展与检测/准入分离（2026-12-03）
+
+- 样本：`eval/session-ids-e1-64.txt`（53 会话 / 7 workspace）；实际 46 会话、106 点（46 user + 60 tool）。
+- 首轮 0.75/0.818：R13 在成功文件/JSON 转储上 2 个 FP 并占满 open-need 配额；runner 未复刻生产的实体过滤；E1 套用 `maxOpen`/`throttle` 造成 3 条 `cap` 假阴性。
+- 修复：`need.successfulToolObservation` 默认 false（R13 保留开关）；`isIdentifierLike` 移入 `core/need/signals.mjs` 共用；runner 复刻 `pickErrorFocusEntities`/`toolQuestion`/扩展名过滤；E1 放开 `maxOpen` 与 `needThrottlePerTurn`，准入调度交给 E6/Shadow。
+- 结果：原始 106 点 precision 1.00 / recall 0.909（1 个 duplicate_failure）；去重调整 105 点 1.00/1.00；合成 E1 100/100。标准 507（489 pass + 18 skipped）、full live 507/507（首次并行启动 Fact API 超时一次，重跑通过）。
+- 证据：`eval/results/need-real-benchmark-64-20261202.json`（58,724 B，SHA256 `edd5449c…7458e`）；测试 `docs/evidence/tests-full-20261203a.txt`（38,438 B，`3bbbfd51…f84e`）、`tests-full-20261203b.txt`（38,362 B，`96625c70…e950`）。D-151。
+- 限制：本机开发负载、规则标签非人审、11 个正例；不是 Task Success。

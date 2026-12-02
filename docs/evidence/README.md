@@ -1169,3 +1169,13 @@
 - 汇总 `docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`（6,476 B，SHA256 `0883cc46324b3cadaec16a0be65e23294e08d1b078594f565f689f9eee3f6e03`），12/12 检查。
 - 审计：`R47-RISK-BLOCKED-decisions.jsonl`（13,675 B，`8d55cdd0486b7f1f84e9de5e4322ced031f543811253f7cd5d5a91a985e63e3e`）、`R47-RISK-REVOKED-decisions.jsonl`（9,935 B，`44c873b3ff9c09f8873e27f4590eb555e6af49932f0144dd4e8fa4033ac55442`）、`R47-RISK-REVOKED-ledger.jsonl`（1,030 B，`e029de2ed58653682494a8d99187ef4903036b32add30b7e3dcbb24c980d72af`）。
 - 限制：2-fact 合成 fixture、mock LLM、`isolated_eval` 非生产权威；权限/条件运行时变化仍未覆盖；不是 Task Success。D-150；validity 报告 §11；evaluation §2.60。
+
+### 113. E1 真实工作负载扩展到 53 个会话（2026-12-03）
+
+- 冻结样本 `eval/session-ids-e1-64.txt`（2,473 B，SHA256 `85f63c850f0ac4a4bf19047986ea0036bbbd896bfc63be4bb54394e0f8a17e5d`）：53 会话 / 7 workspace；实际 46 会话、106 点（46 user + 60 tool）。
+- 首轮 0.75/0.818 的三个原因：R13 把成功文件/JSON 转储当知识缺口（2 FP）、runner 未复刻生产的实体过滤（1 FP）、错误 focus 与 open-need cap（2 FN）。
+- 修复：`isIdentifierLike` 移到 `core/need/signals.mjs` 共用；`need.successfulToolObservation` 默认 false（53 会话中 R13 TP=0/FP=2）；E1 把 `maxOpen`/`needThrottlePerTurn` 放开，准入调度不在本基准度量。
+- 最终：原始 106 点 1.00/0.909（唯一 FN 是 duplicate_failure 去重）；去重调整 105 点 1.00/1.00；合成 E1 100/100。
+- 结果 `eval/results/need-real-benchmark-64-20261202.json`（58,724 B，SHA256 `edd5449cd679ebed05933aa8409ea898c4a4e12c2e6894e08b595d3ca677458e`）。
+- 测试证据 `docs/evidence/tests-full-20261203a.txt`（38,438 B，`3bbbfd51…f84e`，标准 507/489 pass+18 skipped）、`tests-full-20261203b.txt`（38,362 B，`96625c70…e950`，full live 507/507）。
+- 限制：本机开发负载、规则标签非人审、11 个正例；不是 Task Success。D-151；报告 §11；evaluation §2.61。

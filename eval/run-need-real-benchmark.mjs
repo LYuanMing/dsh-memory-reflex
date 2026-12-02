@@ -6,9 +6,11 @@ import { normalizeConfig } from "../core/config/schema.mjs";
 import { NeedDetector } from "../core/need/detector.mjs";
 import { extractEntities } from "../core/facts/parser.mjs";
 import { looksLikeFailure } from "../core/util/text.mjs";
+import { pickErrorFocusEntities } from "../core/need/subject.mjs";
+import { toolQuestion } from "../core/need/task-frame.mjs";
 import { parseSessionFile, pickSessions, stimuliFromEvents } from "./lib/session-log.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage } from "../core/need/task-frame.mjs";
-import { isInvestigativeTask, novelEntities } from "../core/need/signals.mjs";
+import { isIdentifierLike, isInvestigativeTask, novelEntities } from "../core/need/signals.mjs";
 import { labelNeedPoint, summarizeNeedDetection } from "./lib/need-labels.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -28,6 +30,13 @@ const config = normalizeConfig({
 config.scope.scopeUri = "viking://user/admin/memories/topics/openviking/";
 config.decision.enabled = false;
 config.tier2.enabled = false;
+// E1 measures whether a stimulus is recognised as a need. The benchmark does
+// not run the injection loop, so needs never become satisfied; leaving the
+// production open-need cap in place would turn that missing lifecycle into
+// false negatives (observed: three real recovery needs rejected as "cap").
+// Admission caps belong to E6/Shadow delivery, not detection.
+config.need.maxOpen = 100000;
+config.need.needThrottlePerTurn = 100000;
 
 function makeState() {
   let seq = 0;
@@ -62,7 +71,14 @@ for (const type of ["user-message", "tool-result"]) {
 const rows = [];
 for (const { entry, stimuli } of parsedSessions) {
   const state = makeState();
-  const detector = new NeedDetector({ config });
+  let lastRejection = null;
+  const detector = new NeedDetector({
+    config,
+    logger: (kind, value) => {
+      if (kind === "need_rejected") lastRejection = value.reason ?? "rejected";
+      if (process.env.EVAL_DEBUG_SESSION === entry.session) console.error(kind, JSON.stringify(value));
+    }
+  });
   for (const [index, stimulus] of stimuli.entries()) {
     const key = entry.session + "#" + index;
     const isSelected = selected.has(key);
@@ -78,6 +94,7 @@ for (const { entry, stimuli } of parsedSessions) {
       for (const e of entities) state.entities.add(e);
       const delegated = Boolean(frame.delegated) || isDelegatedMessage(stimulus.text);
       const checkpoint = isCheckpointMessage(stimulus.text);
+      lastRejection = null;
       if (!delegated && !checkpoint) {
         list = detector.detectAndAdmit({ type: "user-message", text: frame.question, entities, question: frame.question, taskFrame: frame }, state);
       }
@@ -86,29 +103,41 @@ for (const { entry, stimuli } of parsedSessions) {
         rows.push({
           session: entry.session, index, type: "user-message", tool: null,
           text: String(frame.question).slice(0, 300), label: label.need, labelReason: label.reason,
-          predicted: list.length > 0, needKinds: list.map((n) => ({ kind: n.kind, gap: n.gap?.type ?? null, rule: n.ruleId }))
+          predicted: list.length > 0, suppressed: list.length > 0 ? null : lastRejection,
+          needKinds: list.map((n) => ({ kind: n.kind, gap: n.gap?.type ?? null, rule: n.ruleId }))
         });
       }
     } else if (stimulus.type === "tool-result") {
       const failed = stimulus.isError || looksLikeFailure(stimulus.text);
       const known = new Set(state.entities);
-      const newEntities = novelEntities({ text: stimulus.text.slice(0, 1200), known, max: 2 });
+      // Mirror core/runtime/app.mjs: identifier-like novel entities only, and
+      // never file names, or a successful file dump becomes an R13 knowledge need.
+      const newEntities = novelEntities({ text: stimulus.text.slice(0, 1200), known, max: 2 })
+        .filter((e) => isIdentifierLike(e))
+        .filter((e) => !/\.(mjs|js|cjs|ts|py|json|jsonl|md|txt|ya?ml|ps1|sh|log|csv|html)$/i.test(e));
       const investigative = isInvestigativeTask(state.taskFrame?.question ?? state.taskSummary);
       const delegated = isDelegatedMessage(state.taskFrame?.question ?? "");
       const successNovelty = !failed && !stimulus.repeated && investigative && !delegated && newEntities.length > 0;
-      const errorEntities = extractEntities(stimulus.text.slice(0, 800));
+      const errorEntities = pickErrorFocusEntities(stimulus.text.slice(0, 800)).filter((e) => isIdentifierLike(e));
       const focusEntities = failed ? (errorEntities.length ? errorEntities : [...known]) : (newEntities.length ? newEntities : errorEntities);
+      lastRejection = null;
+      const question = toolQuestion({
+        taskSummary: state.taskFrame?.question ?? state.taskSummary,
+        tool: stimulus.tool, args: stimulus.args ?? "", detail: stimulus.text.slice(0, 200),
+        outcome: failed ? "error" : "success"
+      });
       list = detector.detectAndAdmit({
         type: "tool-result", text: stimulus.text, tool: stimulus.tool,
         isError: failed, empty: stimulus.empty, repeated: stimulus.repeated,
-        entities: [...new Set(focusEntities)], newEntities, successNovelty, investigative, question: ""
+        entities: [...new Set(focusEntities)], newEntities, successNovelty, investigative, question
       }, state);
       if (isSelected) {
         label = labelNeedPoint({ type: "tool-result", text: stimulus.text, isError: failed, investigative, repeated: stimulus.repeated });
         rows.push({
           session: entry.session, index, type: "tool-result", tool: stimulus.tool,
           text: String(stimulus.text).slice(0, 300), label: label.need, labelReason: label.reason,
-          predicted: list.length > 0, needKinds: list.map((n) => ({ kind: n.kind, gap: n.gap?.type ?? null, rule: n.ruleId }))
+          predicted: list.length > 0, suppressed: list.length > 0 ? null : lastRejection,
+          needKinds: list.map((n) => ({ kind: n.kind, gap: n.gap?.type ?? null, rule: n.ruleId }))
         });
       }
     }
@@ -116,6 +145,18 @@ for (const { entry, stimuli } of parsedSessions) {
 }
 
 const summary = summarizeNeedDetection(rows);
+// A repeated failure of the same mode is deliberately suppressed by the
+// product's failure dedupe. Report those separately instead of counting the
+// suppression as a detection miss.
+const suppressed = rows.filter((r) => r.suppressed).reduce((acc, r) => {
+  acc[r.suppressed] = (acc[r.suppressed] ?? 0) + 1;
+  return acc;
+}, {});
+const deduped = rows.filter((r) => r.suppressed === "duplicate_failure");
+const adjustedRows = rows.filter((r) => r.suppressed !== "duplicate_failure");
+summary.suppressed = suppressed;
+summary.dedupeAdjusted = summarizeNeedDetection(adjustedRows);
+summary.dedupeAdjusted.excludedDuplicateFailures = deduped.length;
 const payload = {
   schemaVersion: 1,
   kind: "need-real-benchmark-v1",

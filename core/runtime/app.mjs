@@ -26,7 +26,7 @@ import { bigramContainment, detectHedge, looksLikeFailure, normalizeSpace } from
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities, extractQuestionEntities } from "../facts/parser.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
-import { conflictsWithInjected, isInvestigativeTask, novelEntities, resultSignature } from "../need/signals.mjs";
+import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, novelEntities, resultSignature } from "../need/signals.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
@@ -43,7 +43,7 @@ import { resolveEffectiveScopes } from "../security/scope-policy.mjs";
 import { pickErrorFocusEntities } from "../need/subject.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
-const GENERIC_ERROR_WORDS = new Set(["stderr", "stdout", "exception", "error", "errors", "failed", "failure", "cannot", "could", "open", "access", "denied", "timeout", "exit", "code", "command", "probe", "traceback", "warning"]);
+
 function toolIntentText(args) {
   try {
     const parsed = typeof args === "string" ? JSON.parse(args) : args;
@@ -55,14 +55,7 @@ function toolIntentText(args) {
   return "";
 }
 
-function isIdentifierLike(entity) {
-  const s = String(entity ?? "");
-  if (s.length < 2) return false;
-  if (GENERIC_ERROR_WORDS.has(s.toLowerCase())) return false;
-  // Identifiers, paths, ports, versions and CJK nouns are usable subjects; a bare
-  // English verb or adjective is not.
-  return /[0-9]/.test(s) || /[\/._-]/.test(s) || /[A-Z].*[A-Z]/.test(s) || /[\u4e00-\u9fff]/.test(s);
-}
+
 import { cognitiveContext, noteToolResult, noteToolStart, noteUserText, rememberTopicUris, summarizeContext } from "../need/context.mjs";
 
 export function isRealUserMessage(message) {

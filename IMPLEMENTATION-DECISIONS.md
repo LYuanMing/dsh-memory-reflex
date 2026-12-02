@@ -2302,3 +2302,15 @@
 **结果**：确认阶段两条 `risk_blocked` 丢弃、abstain、无账本；撤销阶段 canonical `asrt-81826c4aa949147a0e49`（=4）注入 155 tokens/seq 25、conditional，旧 `=2` 未注入，块内不含旧值。12/12。
 
 **边界**：合成 2-fact、mock LLM、`isolated_eval` 非生产权威；不能据此宣称生产风险治理可用；权限/条件运行时变化仍未覆盖。
+
+## D-151 E1 真实负载扩展、R13 默认关闭与检测/准入分离（2026-12-03）
+
+**背景**：E1 此前只在 32 会话 / 60 点上为 1.00；扩到 53 会话后首轮 precision 0.75 / recall 0.818。
+
+**根因**：① runner 的实体过滤与生产不一致（未过滤文件名、错误 focus 用 extractEntities）；② R13 在成功文件/JSON 转储上误触发，53 会话中 TP=0、FP=2，并通过 open-need cap 挤掉真实 recovery need；③ E1 不跑注入闭环，need 永不 satisfied，沿用生产 `maxOpen`/`throttle` 会把生命周期缺失记成 FN；④ 重复失败去重被记成 FN。
+
+**改动**：`isIdentifierLike` 移入 `core/need/signals.mjs` 由 app 与 runner 共用；runner 复刻 `pickErrorFocusEntities`/`toolQuestion`/扩展名过滤；新增 `need.successfulToolObservation=false`（R13 开关，保留能力）；E1 把 `need.maxOpen` 与 `needThrottlePerTurn` 设为极大；结果新增 `summary.suppressed` 与 `summary.dedupeAdjusted`。
+
+**结果**：106 点原始 1.00/0.909（1 个 duplicate_failure）；去重调整 105 点 1.00/1.00；合成 E1 100/100；标准 507（489+18）、live 507/507。
+
+**边界**：53 会话本机开发负载、规则标签非人审、11 正例；E1 只测检测，不测检索/注入/OTR/Task Success；准入 cap 由 E6/Shadow 度量。

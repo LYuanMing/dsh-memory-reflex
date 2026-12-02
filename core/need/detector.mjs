@@ -123,6 +123,7 @@ export class NeedDetector {
   detect(stimulus, st) {
     const drafts = [];
     for (const rule of RULES) {
+      if (rule.id === "R13" && this.config?.need?.successfulToolObservation !== true) continue;
       let hit = false;
       try { hit = rule.test(stimulus); } catch { hit = false; }
       if (!hit) continue;
