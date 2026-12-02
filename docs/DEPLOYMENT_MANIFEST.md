@@ -360,4 +360,4 @@
 - E3 corpus 78 例中 33 例标注（same_entity_diff_attribute 8/8、version_current_vs_old 7/8、current_vs_recommended 6/6）；严格正确仍 32/78，item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。
 - 新增单测 test/unit/conflict-values.test.mjs（3）与 format 用例（1）。
 - 证据：eval/results/binding-end-to-end.json（70,147 B，38aa3e4d…4e8e）、binding-end-to-end-item-pool.json（50,431 B，ed39e7f8…15c8）；D-158；evaluation §2.67。
-- 构建提交：本轮代码提交；分支 joint/m14964-integration。生产 Active/Tier2 仍关闭。
+- 构建提交：`355343a`；分支 joint/m14964-integration。生产 Active/Tier2 仍关闭。
