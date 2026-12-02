@@ -320,11 +320,9 @@
 
 ## E7 独立 held-out 配置问题与“当前生效值”修复（2026-12-03）
 
-- 构建提交 `2cee3ef`；本轮证据与测试文件随该提交入库。
-
 - 构建：`core/select/grounding.mjs` 的 `cleanAttribute` 剥离「当前/实际/生效/有效」值限定词，剥离为空时回退 `structure.requiredAttribute`；通用「当前值/生效值」要求事实存在值绑定。`eval/task-performance.mjs` 支持 `EVAL_TP_CASES` 指定独立用例文件；新增 `eval/task-performance-heldout.json`、`eval/merge-heldout-results.mjs`。
-- held-out 4 条：H1 recallCompressTimeoutMs=110000、H2 captureTimeoutMs=60000、H3 recallTimeoutMs=120000、H4 captureToolMaxChars=100000；期望值来自 F004/F016/F020。
-- 首轮 B 0/4、0 注入；H1 的期望事实 F004 已是候选第 1，仍被 `gap_not_covered` 拒绝（「当前生效值」被当属性名）。修复后 B 4/4、4/4 注入期望事实；A 0/4。B p50/p95 23,454/42,320 ms，A 150,359/175,915 ms。
+- held-out 8 条：H1 recallCompressTimeoutMs=110000、H2 captureTimeoutMs=60000、H3 recallTimeoutMs=120000、H4 captureToolMaxChars=100000、H5 captureMaxLength=50000、H6 recallMaxTokens=6000、H7 recallDedupTurns=3、H8 timeoutMs=30000；期望值来自 F004/F016/F020。
+- 首轮 H1–H4：B 0/4、0 注入；H1 的期望事实 F004 已是候选第 1，仍被 `gap_not_covered` 拒绝（「当前生效值」被当属性名）。修复后 H1–H8 B 8/8、8/8 注入期望事实；A 0/8。B p50/p95 23,886/42,320 ms，A 130,266/175,915 ms。
 - 回归：E3 78/78、E4 80/80、E5 40/40；标准 513（495 pass + 18 skipped，`docs/evidence/tests-full-20261203g.txt`），full live 513/513（`tests-full-20261203h.txt`）。
-- 证据：`eval/results/task-performance-heldout-20261203.json`（15,520 B，SHA256 `a7b409b4…94a64`）；修复前 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）。D-153。
-- 限制：4 条任务、一个 4B 模型、assistant_curated；held-out 仅表示写规则时未使用，不是盲测/人审；修复在首轮失败后发生，是 before/after 不是随机对照；不是生产 Task Success。生产 Active/Tier2 仍关闭。
+- 证据：`eval/results/task-performance-heldout-20261203.json`（28,864 B，SHA256 `749d4c8a…71c01`）；修复前 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）；H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7…b82cd`）。D-153。
+- 限制：8 条任务、一个 4B 模型、assistant_curated；held-out 仅表示写规则时未使用，不是盲测/人审；H1–H4 修复在首轮失败后发生，是 before/after 不是随机对照；不是生产 Task Success。生产 Active/Tier2 仍关闭。

@@ -1,11 +1,11 @@
 # E7 held-out task performance (2026-12-03)
 
-Held-out config questions written after the E7 suite; not used to tune selection.
+Eight held-out config questions written after the E7 suite; not used to tune selection.
 
 | arm | tasks | success | wrong | empty | ambiguous | failure_grounding | injected sessions | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
-| A | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 150359 | 175915 |
-| B | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 23454 | 42320 |
+| A | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 130266 | 175915 |
+| B | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 23886 | 42320 |
 
 ## Per task
 
@@ -19,7 +19,15 @@ Held-out config questions written after the E7 suite; not used to tune selection
 | H2 | B | success | "60000" | 60000 | 23454 | 1 |
 | H3 | B | success | "120000" | 120000 | 15584 | 1 |
 | H4 | B | success | "100000" | 100000 | 25079 | 1 |
+| H5 | A | wrong | "25" | 50000 | 39614 | 0 |
+| H5 | B | success | "50000" | 50000 | 30249 | 1 |
+| H6 | A | wrong | "我没有找到 recallMaxTokens 的当前生效值。只提供了目录信息，无法获取模型配置参数。建议通过读取配置文件或查看项目文档来获取该数值。" | 6000 | 153057 | 0 |
+| H6 | B | success | "6000" | 6000 | 19859 | 1 |
+| H7 | A | wrong | "I cannot determine the exact value of recallDedupTurns without accessing the act" | 3 | 130266 | 0 |
+| H7 | B | success | "3" | 3 | 25934 | 1 |
+| H8 | A | wrong | "D:\\OpenVikingData\\dsh-memory-reflex" | 30000 | 74351 | 0 |
+| H8 | B | success | "30000" | 30000 | 23886 | 1 |
 
-Pre-fix B control: 0/4 success, 0 injected sessions.
+Pre-fix B control on H1-H4: 0/4 success, 0 injected sessions.
 
-Label note: assistant_curated, 4 tasks, one model; a pilot, not a blind or human-reviewed benchmark.
+Label note: assistant_curated, 8 tasks, one model; a pilot, not a blind or human-reviewed benchmark.

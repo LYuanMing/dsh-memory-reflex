@@ -1202,9 +1202,9 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 
 ### 2.63 E7 独立 held-out 配置问题与“当前生效值”修复（2026-12-03）
 
-- 新增 4 条 held-out 配置问题（`eval/task-performance-heldout.json`），期望值来自 F004/F016/F020，写于 E7 开发之后。
-- 首轮 B 臂 0/4、0 注入；H1 审计显示期望事实 F004 已是候选第 1 条，但 `gap_not_covered`：`cleanAttribute` 把「当前生效值」当属性名。
+- 新增 8 条 held-out 配置问题（`eval/task-performance-heldout.json`），期望值来自 F004/F016/F020，写于 E7 开发之后。
+- 首轮（H1–H4）B 臂 0/4、0 注入；H1 审计显示期望事实 F004 已是候选第 1 条，但 `gap_not_covered`：`cleanAttribute` 把「当前生效值」当属性名。
 - 修复 `core/select/grounding.mjs`：剥离「当前/实际/生效/有效」值限定词，回退 `requiredAttribute`；通用「当前值/生效值」要求事实有值绑定。
-- 修复后 B 4/4（110000/60000/120000/100000，均注入期望事实），A 0/4；B p50/p95 23,454/42,320 ms，A 150,359/175,915 ms。E3 78/78、E4 80/80、E5 40/40 未回归。
-- 证据 `eval/results/task-performance-heldout-20261203.json`（15,520 B，`a7b409b4…94a64`）；修复前对照 `task-performance-heldout-ab-20261203.json`（0/4）。测试 513（495 pass + 18 skipped）/ live 513。D-153。
-- 限制：4 条、单模型、assistant_curated；held-out 不是盲测/人审；修复在失败后发生，是 before/after 不是随机对照。
+- 修复后 B 臂 8/8（110000/60000/120000/100000/50000/6000/3/30000，均注入期望事实，多键事实未串值），A 0/8；B p50/p95 23,886/42,320 ms，A 130,266/175,915 ms。E3 78/78、E4 80/80、E5 40/40 未回归。
+- 证据 `eval/results/task-performance-heldout-20261203.json`（28,864 B，`749d4c8a…71c01`）；修复前对照 `task-performance-heldout-ab-20261203.json`（0/4）、H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7…b82cd`）。测试 513（495 pass + 18 skipped）/ live 513。D-153。
+- 限制：8 条、单模型、assistant_curated；held-out 不是盲测/人审；修复在失败后发生，是 before/after 不是随机对照。

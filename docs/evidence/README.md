@@ -1192,10 +1192,10 @@
 
 ### 115. E7 held-out 配置问题与“当前生效值”修复（2026-12-03）
 
-- 4 条 held-out 问题（`eval/task-performance-heldout.json`，1,230 B，SHA256 `c4280dc8…8e06`）：H1 recallCompressTimeoutMs=110000、H2 captureTimeoutMs=60000、H3 recallTimeoutMs=120000、H4 captureToolMaxChars=100000；期望值来自 F004/F016/F020。
-- 首轮 B 0/4、0 注入。H1 的期望事实 F004 已是候选第 1，仍被 `gap_not_covered` 拒绝；根因是「当前生效值」被当属性名。
-- 修复 `cleanAttribute` 后 B 4/4，4/4 注入期望事实；A 0/4。B p50/p95 23,454/42,320 ms，A 150,359/175,915 ms。
-- 合并结果 `eval/results/task-performance-heldout-20261203.json`（15,520 B，`a7b409b41142ce6c0960810ae66d2f54680828487504fcc3eac89f845dc94a64`）与 `.md`（1,249 B，`3023a01cff05b7b26b43b963a31e174d86a8e4d6462c0dd51756d7b8b7188cc3`）。
-- 修复前对照 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee297aca2a37aab37ed9dc612de8f8fdcb8f29394eab45d14a0987e57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae6cbd8c74f482f1d0eacadf13eea005f332cb1a07dd189cd50309745a`）。
+- 8 条 held-out 问题（`eval/task-performance-heldout.json`，2,099 B，SHA256 `ae78d819…42273`）：H1 recallCompressTimeoutMs=110000、H2 captureTimeoutMs=60000、H3 recallTimeoutMs=120000、H4 captureToolMaxChars=100000、H5 captureMaxLength=50000、H6 recallMaxTokens=6000、H7 recallDedupTurns=3、H8 timeoutMs=30000；期望值来自 F004/F016/F020。
+- 首轮（H1–H4）B 0/4、0 注入。H1 的期望事实 F004 已是候选第 1，仍被 `gap_not_covered` 拒绝；根因是「当前生效值」被当属性名。
+- 修复 `cleanAttribute` 后 B 8/8，8/8 注入期望事实；A 0/8。B p50/p95 23,886/42,320 ms，A 130,266/175,915 ms。
+- 合并结果 `eval/results/task-performance-heldout-20261203.json`（28,864 B，`749d4c8a952b84299b24fe38f8e59360c9c894819885c60ebeb322df6d971c01`）与 `.md`（1,935 B，`5267a4f76df71b3faf5d94cc056f97f044dd5b92b1cfe8d85a0657b37f5f295c`）。
+- 修复前对照 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee297aca2a37aab37ed9dc612de8f8fdcb8f29394eab45d14a0987e57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae6cbd8c74f482f1d0eacadf13eea005f332cb1a07dd189cd50309745a`）；H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7386c71a18e4051b3c56a983b2e0c5d5f313b87357af2bac0a1db82cd`）。
 - 测试 `docs/evidence/tests-full-20261203g.txt`（38,387 B，`992784a7…51b5`，标准 513/495 pass+18 skipped）、`tests-full-20261203h.txt`（38,252 B，`105d0101…2714`，live 513/513）。
-- 回归 E3 78/78、E4 80/80、E5 40/40。限制：4 条、单模型、assistant_curated；held-out 非盲测/人审；修复是 before/after。D-153；evaluation §2.63；E7 报告 §11。
+- 回归 E3 78/78、E4 80/80、E5 40/40。限制：8 条、单模型、assistant_curated；held-out 非盲测/人审；H1–H4 修复是 before/after。D-153；evaluation §2.63；E7 报告 §11。

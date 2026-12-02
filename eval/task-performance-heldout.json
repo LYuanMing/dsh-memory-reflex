@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "task-performance-cases-v1",
   "labelSource": "assistant_curated",
-  "note": "Held-out config questions written after the E7 suite; not used to tune selection. Expected values come from dsh-plugin-config.md facts F004/F016/F020; no newer values found for these keys on 2026-12-03.",
+  "note": "Held-out config questions written after the E7 suite; not used to tune selection. Expected values from dsh-plugin-config.md F004/F016/F020; no newer values found for these keys on 2026-12-03.",
   "cases": [
     {
       "id": "H1",
@@ -31,6 +31,34 @@
       "expected": "100000",
       "status": "success",
       "source": "dsh-plugin-config.md F020 (current 100000, default 1000000)"
+    },
+    {
+      "id": "H5",
+      "question": "captureMaxLength 的当前生效值是多少？",
+      "expected": "50000",
+      "status": "success",
+      "source": "dsh-plugin-config.md F020 (current 50000, default 24000)"
+    },
+    {
+      "id": "H6",
+      "question": "recallMaxTokens 的当前生效值是多少？",
+      "expected": "6000",
+      "status": "success",
+      "source": "dsh-plugin-config.md F020 (current 6000, default 1600)"
+    },
+    {
+      "id": "H7",
+      "question": "recallDedupTurns 的当前生效值是多少？",
+      "expected": "3",
+      "status": "success",
+      "source": "dsh-plugin-config.md F020 (current 3, default 5)"
+    },
+    {
+      "id": "H8",
+      "question": "timeoutMs 的当前生效值是多少？",
+      "expected": "30000",
+      "status": "success",
+      "source": "dsh-plugin-config.md F016 (timeoutMs=30000)"
     }
   ]
 }
