@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "d48f9f3f00373c0ead25d2341e5ddfac70ddbafda5e7294014fbb22cb6be99cf",
-      "bytes": 45537
+      "sha256": "23a26eecca9a374ae5f4d6f541ac2bbd81b2db75e5dba5da9b18f968a5aea434",
+      "bytes": 46107
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -5329,10 +5329,10 @@
           "gateCensus": "valid 68 / conditional 11,914 / invalid 275 of 12,257 assertions",
           "naivePolicyDrops": 348,
           "naiveOnlyDrops": 73,
-          "controlledMatrix": "14/14 after the bare-superseded rule; E3 78/78, E4 80/80",
+          "controlledMatrix": "14/14; E4 80/80; E3 78/78 after the bare-superseded rule",
           "realBackendAfter": "23/41 candidates, 18/41 injections, 5 selection misses, 18 backend misses, 0/59 false injections",
           "comparedTo": "identical to D-144 (2026-12-01)",
-          "e3Regression": "E3 dropped to 75/78 before lifecycle_superseded_without_successor, restored to 78/78"
+          "e3Regression": "E3 fell to 75/78 (distractorHit 3) before lifecycle_superseded_without_successor; restored to 78/78"
         },
         "evidence": {
           "matrix": "eval/results/evolution-semantics-20261202.json",
@@ -5489,6 +5489,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T13:39:21.008Z",
+  "updatedAt": "2026-12-02T13:40:10.853Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
