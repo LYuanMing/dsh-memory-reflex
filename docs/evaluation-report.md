@@ -1165,4 +1165,5 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 之前的门禁窗口用 `codeVersion 4ecc01b`（2026-11-29 的构建），但桌面进程已多次重启：当前 `DeepSeek Harness` 主进程启动于 2026-12-02 17:31:22（本地），对应 HEAD `0a97b3c`；此后本仓库又提交了演进语义等变更，桌面尚未加载。窗口若继续按 4ecc01b 累计，会把 11-29 到 12-02 的多个构建混在一起。
 - 重切：`--since 2026-12-02T09:31:22.000Z --version 0a97b3c`，结果 **0.19/14 天**（387 次 shadow pre-step、4 个 session，first 2026-12-02T09:32:22Z，last 14:07:09Z，排除切点前 15,982 条）。
 - 该窗口对应的代码仍**不含** 2026-12-02 晚间的演进语义与生命周期规则（`352f8cd`/`0a97b3c` 之后），因此它只能评估那一版构建；要让新规则进入窗口，必须重启桌面加载新插件。不能用代码或时间戳补足 14 天。
+- 同一窗口的送达观测（`eval/runtime-delivery.mjs --since 2026-12-02T09:31:22Z`）：16 条 admitted need，候选按时 14 条（candidate OTR **0.875**，最终可得同为 0.875），从未可得 2 条；blocking 9 条（7 按时，走同步召回，延迟记 0 因为同步发生在决策前）、non-blocking 7 条全部按时；注入 0 条（shadow）。样本 16 条，不能当召回质量结论。
 - 发布检查仍 `{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`。

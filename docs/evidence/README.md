@@ -1145,3 +1145,9 @@
 - 9 任务结果：success 0、wrong 5、ambiguous 2、failure_grounding 1、timeout 1；p50/p95 106,164/200,050 ms；严格可比 6 任务 0/6。
 - 官方 recall 未把期望事实带进上下文；T6 与 Reflex 的 grounding miss 同源；T5 超 200 s。
 - 边界：单次、非盲测、4B、assistant 审计；不证明官方插件整体无效；仍是 pilot。报告 `docs/E7_TASK_PERFORMANCE.md`；D-146。
+
+### 110. Shadow 窗口按运行构建重切与同窗送达（2026-12-02）
+
+- 门禁窗口改为 `since 2026-12-02T09:31:22Z`、`codeVersion 0a97b3c`（桌面进程 17:31:22 启动）：0.19/14 天、387 次 shadow pre-step、4 个 session，排除切点前 15,982 条。
+- 同窗送达（`eval/results/runtime-delivery-pinned-20261202.json`，11,999 B，SHA256 84adfae9f9bea5b60818b7eba08e69b46c741f1c0076e823013394ffe7c9618c）：16 条 admitted、候选按时 14（OTR 0.875）、从未 2；blocking 9（7 按时）、non-blocking 7（全按时）；注入 0。
+- 构建不含 2026-12-02 晚间的演进语义；桌面重启后需重新切窗口。D-147；evaluation §2.58。

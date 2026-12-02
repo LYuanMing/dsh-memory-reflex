@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "kind": "runtime-delivery-v1",
+  "generatedAt": "2026-12-02T14:09:44.276Z",
+  "since": "2026-12-02T09:31:22.000Z",
+  "note": "Real DSH runtime audit logs. Candidate on-time = a candidate existed at the need's first pre-step decision; late = first appeared at a later step; never = no candidate before the need disappeared. Injection on-time = ledger persisted before the next assistant_usage of the same step.",
+  "shadow": {
+    "dir": "D:/OpenVikingData/_work/reflex-shadow-window/audit",
+    "since": "2026-12-02T09:31:22.000Z",
+    "events": 789,
+    "summary": {
+      "admitted": 16,
+      "onTime": 14,
+      "late": 0,
+      "never": 2,
+      "candidateOTR": 0.875,
+      "candidateEventuallyOTR": 0.875,
+      "injectionDecisions": 0,
+      "injections": 0,
+      "missingInjections": 0,
+      "injectionOnTime": 0,
+      "injectionOTR": null,
+      "candidateLatencyMs": {
+        "p50": 0,
+        "p95": 0,
+        "samples": 14
+      },
+      "injectionLatencyMs": {
+        "p50": null,
+        "p95": null,
+        "samples": 0
+      },
+      "byKind": {
+        "recovery": {
+          "admitted": 7,
+          "onTime": 5,
+          "late": 0,
+          "never": 2,
+          "injectDecisions": 0,
+          "injected": 0
+        },
+        "constraint": {
+          "admitted": 2,
+          "onTime": 2,
+          "late": 0,
+          "never": 0,
+          "injectDecisions": 0,
+          "injected": 0
+        },
+        "knowledge": {
+          "admitted": 6,
+          "onTime": 6,
+          "late": 0,
+          "never": 0,
+          "injectDecisions": 0,
+          "injected": 0
+        },
+        "counterevidence": {
+          "admitted": 1,
+          "onTime": 1,
+          "late": 0,
+          "never": 0,
+          "injectDecisions": 0,
+          "injected": 0
+        }
+      },
+      "byBlocking": {
+        "blocking": {
+          "admitted": 9,
+          "onTime": 7,
+          "late": 0,
+          "never": 2,
+          "injectDecisions": 0,
+          "injected": 0
+        },
+        "nonBlocking": {
+          "admitted": 7,
+          "onTime": 7,
+          "late": 0,
+          "never": 0,
+          "injectDecisions": 0,
+          "injected": 0
+        }
+      }
+    }
+  },
+  "active": [
+    {
+      "dir": "D:/OpenVikingData/_work/reflex-live-active",
+      "events": 154,
+      "ledger": 5,
+      "summary": {
+        "admitted": 27,
+        "onTime": 2,
+        "late": 10,
+        "never": 15,
+        "candidateOTR": 0.0741,
+        "candidateEventuallyOTR": 0.4444,
+        "injectionDecisions": 6,
+        "injections": 6,
+        "missingInjections": 0,
+        "injectionOnTime": 6,
+        "injectionOTR": 1,
+        "candidateLatencyMs": {
+          "p50": 478,
+          "p95": 1463,
+          "samples": 12
+        },
+        "injectionLatencyMs": {
+          "p50": 6,
+          "p95": 14,
+          "samples": 6
+        },
+        "byKind": {
+          "constraint": {
+            "admitted": 3,
+            "onTime": 1,
+            "late": 0,
+            "never": 2,
+            "injectDecisions": 1,
+            "injected": 1
+          },
+          "knowledge": {
+            "admitted": 17,
+            "onTime": 1,
+            "late": 9,
+            "never": 7,
+            "injectDecisions": 5,
+            "injected": 5
+          },
+          "recovery": {
+            "admitted": 7,
+            "onTime": 0,
+            "late": 1,
+            "never": 6,
+            "injectDecisions": 0,
+            "injected": 0
+          }
+        },
+        "byBlocking": {
+          "blocking": {
+            "admitted": 10,
+            "onTime": 1,
+            "late": 1,
+            "never": 8,
+            "injectDecisions": 1,
+            "injected": 1
+          },
+          "nonBlocking": {
+            "admitted": 17,
+            "onTime": 1,
+            "late": 9,
+            "never": 7,
+            "injectDecisions": 5,
+            "injected": 5
+          }
+        }
+      }
+    },
+    {
+      "dir": "D:/OpenVikingData/_work/reflex-tool-positive",
+      "events": 28,
+      "ledger": 1,
+      "summary": {
+        "admitted": 5,
+        "onTime": 5,
+        "late": 0,
+        "never": 0,
+        "candidateOTR": 1,
+        "candidateEventuallyOTR": 1,
+        "injectionDecisions": 1,
+        "injections": 1,
+        "missingInjections": 0,
+        "injectionOnTime": 1,
+        "injectionOTR": 1,
+        "candidateLatencyMs": {
+          "p50": 49,
+          "p95": 55,
+          "samples": 5
+        },
+        "injectionLatencyMs": {
+          "p50": 5,
+          "p95": 5,
+          "samples": 1
+        },
+        "byKind": {
+          "recovery": {
+            "admitted": 2,
+            "onTime": 2,
+            "late": 0,
+            "never": 0,
+            "injectDecisions": 1,
+            "injected": 1
+          },
+          "counterevidence": {
+            "admitted": 3,
+            "onTime": 3,
+            "late": 0,
+            "never": 0,
+            "injectDecisions": 0,
+            "injected": 0
+          }
+        },
+        "byBlocking": {
+          "blocking": {
+            "admitted": 4,
+            "onTime": 4,
+            "late": 0,
+            "never": 0,
+            "injectDecisions": 1,
+            "injected": 1
+          },
+          "nonBlocking": {
+            "admitted": 1,
+            "onTime": 1,
+            "late": 0,
+            "never": 0,
+            "injectDecisions": 0,
+            "injected": 0
+          }
+        }
+      }
+    },
+    {
+      "dir": "D:/OpenVikingData/_work/reflex-ollama-task",
+      "events": 590,
+      "ledger": 16,
+      "summary": {
+        "admitted": 69,
+        "onTime": 34,
+        "late": 28,
+        "never": 7,
+        "candidateOTR": 0.4928,
+        "candidateEventuallyOTR": 0.8986,
+        "injectionDecisions": 16,
+        "injections": 16,
+        "missingInjections": 0,
+        "injectionOnTime": 16,
+        "injectionOTR": 1,
+        "candidateLatencyMs": {
+          "p50": 523,
+          "p95": 9676,
+          "samples": 62
+        },
+        "injectionLatencyMs": {
+          "p50": 4,
+          "p95": 6,
+          "samples": 16
+        },
+        "byKind": {
+          "knowledge": {
+            "admitted": 37,
+            "onTime": 15,
+            "late": 18,
+            "never": 4,
+            "injectDecisions": 16,
+            "injected": 16
+          },
+          "recovery": {
+            "admitted": 12,
+            "onTime": 2,
+            "late": 7,
+            "never": 3,
+            "injectDecisions": 0,
+            "injected": 0
+          },
+          "counterevidence": {
+            "admitted": 3,
+            "onTime": 0,
+            "late": 3,
+            "never": 0,
+            "injectDecisions": 0,
+            "injected": 0
+          },
+          "constraint": {
+            "admitted": 17,
+            "onTime": 17,
+            "late": 0,
+            "never": 0,
+            "injectDecisions": 0,
+            "injected": 0
+          }
+        },
+        "byBlocking": {
+          "blocking": {
+            "admitted": 32,
+            "onTime": 19,
+            "late": 10,
+            "never": 3,
+            "injectDecisions": 0,
+            "injected": 0
+          },
+          "nonBlocking": {
+            "admitted": 37,
+            "onTime": 15,
+            "late": 18,
+            "never": 4,
+            "injectDecisions": 16,
+            "injected": 16
+          }
+        }
+      }
+    },
+    {
+      "dir": "D:/OpenVikingData/_work/reflex-context-state",
+      "events": 83,
+      "ledger": 5,
+      "summary": {
+        "admitted": 6,
+        "onTime": 0,
+        "late": 6,
+        "never": 0,
+        "candidateOTR": 0,
+        "candidateEventuallyOTR": 1,
+        "injectionDecisions": 5,
+        "injections": 5,
+        "missingInjections": 0,
+        "injectionOnTime": 5,
+        "injectionOTR": 1,
+        "candidateLatencyMs": {
+          "p50": 977,
+          "p95": 1259,
+          "samples": 6
+        },
+        "injectionLatencyMs": {
+          "p50": 8,
+          "p95": 8,
+          "samples": 5
+        },
+        "byKind": {
+          "knowledge": {
+            "admitted": 6,
+            "onTime": 0,
+            "late": 6,
+            "never": 0,
+            "injectDecisions": 5,
+            "injected": 5
+          }
+        },
+        "byBlocking": {
+          "blocking": {
+            "admitted": 0,
+            "onTime": 0,
+            "late": 0,
+            "never": 0,
+            "injectDecisions": 0,
+            "injected": 0
+          },
+          "nonBlocking": {
+            "admitted": 6,
+            "onTime": 0,
+            "late": 6,
+            "never": 0,
+            "injectDecisions": 5,
+            "injected": 5
+          }
+        }
+      }
+    },
+    {
+      "dir": "D:/OpenVikingData/_work/reflex-compact-awareness",
+      "events": 299,
+      "ledger": 12,
+      "summary": {
+        "admitted": 55,
+        "onTime": 34,
+        "late": 18,
+        "never": 3,
+        "candidateOTR": 0.6182,
+        "candidateEventuallyOTR": 0.9455,
+        "injectionDecisions": 12,
+        "injections": 12,
+        "missingInjections": 0,
+        "injectionOnTime": 12,
+        "injectionOTR": 1,
+        "candidateLatencyMs": {
+          "p50": 52,
+          "p95": 1726,
+          "samples": 52
+        },
+        "injectionLatencyMs": {
+          "p50": 6,
+          "p95": 7,
+          "samples": 12
+        },
+        "byKind": {
+          "recovery": {
+            "admitted": 29,
+            "onTime": 24,
+            "late": 5,
+            "never": 0,
+            "injectDecisions": 11,
+            "injected": 11
+          },
+          "counterevidence": {
+            "admitted": 21,
+            "onTime": 10,
+            "late": 11,
+            "never": 0,
+            "injectDecisions": 0,
+            "injected": 0
+          },
+          "knowledge": {
+            "admitted": 5,
+            "onTime": 0,
+            "late": 2,
+            "never": 3,
+            "injectDecisions": 1,
+            "injected": 1
+          }
+        },
+        "byBlocking": {
+          "blocking": {
+            "admitted": 36,
+            "onTime": 25,
+            "late": 11,
+            "never": 0,
+            "injectDecisions": 11,
+            "injected": 11
+          },
+          "nonBlocking": {
+            "admitted": 19,
+            "onTime": 9,
+            "late": 7,
+            "never": 3,
+            "injectDecisions": 1,
+            "injected": 1
+          }
+        }
+      }
+    }
+  ],
+  "totals": {
+    "admitted": 178,
+    "onTime": 89,
+    "late": 62,
+    "never": 27,
+    "candidateOTR": 0.5,
+    "candidateEventuallyOTR": 0.8483,
+    "injectionDecisions": 40,
+    "injections": 40,
+    "missingInjections": 0,
+    "injectionOnTime": 40,
+    "injectionOTR": 1,
+    "candidateLatencyMs": {
+      "p50": 442,
+      "p95": 7621,
+      "samples": 151
+    },
+    "injectionLatencyMs": {
+      "p50": 5,
+      "p95": 8,
+      "samples": 40
+    },
+    "byKind": {
+      "recovery": {
+        "admitted": 57,
+        "onTime": 33,
+        "late": 13,
+        "never": 11,
+        "injectDecisions": 12,
+        "injected": 12
+      },
+      "constraint": {
+        "admitted": 22,
+        "onTime": 20,
+        "late": 0,
+        "never": 2,
+        "injectDecisions": 1,
+        "injected": 1
+      },
+      "knowledge": {
+        "admitted": 71,
+        "onTime": 22,
+        "late": 35,
+        "never": 14,
+        "injectDecisions": 27,
+        "injected": 27
+      },
+      "counterevidence": {
+        "admitted": 28,
+        "onTime": 14,
+        "late": 14,
+        "never": 0,
+        "injectDecisions": 0,
+        "injected": 0
+      }
+    },
+    "byBlocking": {
+      "blocking": {
+        "admitted": 91,
+        "onTime": 56,
+        "late": 22,
+        "never": 13,
+        "injectDecisions": 13,
+        "injected": 13
+      },
+      "nonBlocking": {
+        "admitted": 87,
+        "onTime": 33,
+        "late": 40,
+        "never": 14,
+        "injectDecisions": 27,
+        "injected": 27
+      }
+    }
+  }
+}

@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "51e8745b66ccb053e5a813608d1446489dc4a0fd8787202e71b8fb5ea531406c",
-      "bytes": 149497
+      "sha256": "f178a749d6dbaadad91ff6dd88066caf1936bc45388a7328c2e1c073c96925df",
+      "bytes": 149914
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "010ca78c92e0741bc3d929c3743d12dca13a1cec16343571bbf5f8e023c57a70",
-      "bytes": 163682
+      "sha256": "df3b7f5755c409c111066756779e7e60f98922593c37417c110b45a536f8e5b2",
+      "bytes": 164363
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -5358,6 +5358,32 @@
           "78 successor_unresolved come from marker-based supersession with unresolved successors",
           "assistant_curated matrix; not Task Success; production factApi/Active/Tier2 unchanged"
         ]
+      },
+      "runtimeDeliveryPinned": {
+        "status": "isolated-observed",
+        "window": {
+          "since": "2026-12-02T09:31:22.000Z",
+          "codeVersion": "0a97b3c"
+        },
+        "observed": {
+          "admitted": 16,
+          "onTime": 14,
+          "never": 2,
+          "candidateOTR": 0.875,
+          "candidateEventuallyOTR": 0.875,
+          "injections": 0
+        },
+        "evidence": {
+          "json": "eval/results/runtime-delivery-pinned-20261202.json",
+          "sha256": "84adfae9f9bea5b60818b7eba08e69b46c741f1c0076e823013394ffe7c9618c",
+          "bytes": 11999
+        },
+        "limitations": [
+          "16 admitted needs only",
+          "shadow mode (no injections)",
+          "build predates the 2026-12-02 evolution semantics",
+          "window restarts when the desktop reloads the plugin"
+        ]
       }
     },
     "capabilities": [
@@ -5502,6 +5528,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T14:08:31.394Z",
+  "updatedAt": "2026-12-02T14:11:22.107Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
