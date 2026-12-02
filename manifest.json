@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "4f2436060406d1c4a5f8deee4fab2f38de3da7968a375b4bf2b61c365bb67d8c",
-      "bytes": 274639
+      "sha256": "450bba08cfa229d06032eea7fb40214c42ad3f2f3751d3b27d01348026d1fef8",
+      "bytes": 276752
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "4b7e263feb35fdefb43e7648a8d85e38f6385b3046d20365d409e25b628435b9",
-      "bytes": 153637
+      "sha256": "efd0ef8c88dcc752ee61ccffbfd2e8361ece0cabda12cac914bd4bba38d30d65",
+      "bytes": 155344
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "7cb047675fdbdd65950d57df218f91dea0653d6c8e12cdf7d3c733a79c4528f8",
-      "bytes": 51111
+      "sha256": "8a52c3617154767ca64ec2950d3753f39969d5e507dc801cf63a8cdbd5ce904d",
+      "bytes": 52481
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "9cfd5473b92bdf0e2ae7ef14bdc59114ebd26c71a7f2002cf603ccfae78ffee2",
-      "bytes": 169131
+      "sha256": "0efb3a7514b567ae33260dc5d61fcb7db94a04adecc6484e8e0fb88b9f3eda8b",
+      "bytes": 170512
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -239,8 +239,8 @@
     },
     "knowledgeValidityGate": {
       "path": "docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md",
-      "sha256": "0dfbe877e348360dc27af6e005960a5b1094ff14d46883c0076822d5205949dd",
-      "bytes": 20576
+      "sha256": "3b2a52160470c95874fce4821454c1d89df36a40af6864c766bb38b6c736a103",
+      "bytes": 22236
     },
     "memoryOpsDependencies": {
       "path": "docs/MEMORY_OPS_DEPENDENCIES.md",
@@ -649,8 +649,8 @@
     },
     "m31928ValidationStatus": {
       "path": "docs/M31928_VALIDATION_STATUS.md",
-      "sha256": "99b63e5f31fe70b87a58a3d322f35fa9e2ea2cdf4724561a961e896ea2e91942",
-      "bytes": 6896
+      "sha256": "407edecea3f6047e8ef22c4e573f450ca5bf34a4acf848f1ee53d5f20348c803",
+      "bytes": 7784
     },
     "injectedHistoryCorrection": {
       "path": "docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json",
@@ -806,6 +806,16 @@
       "path": "eval/results/need-real-benchmark-64-20261202.json",
       "sha256": "edd5449cd679ebed05933aa8409ea898c4a4e12c2e6894e08b595d3ca677458e",
       "bytes": 58724
+    },
+    "conditionRevocation": {
+      "path": "docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json",
+      "sha256": "d80f8fb5d85921aed4597aed519bad2d8c9e7042122cfe5379933f76c39c506c",
+      "bytes": 1876
+    },
+    "conditionRevokedDecisions": {
+      "path": "docs/evidence/CONDITION-REVOKED-decisions.jsonl",
+      "sha256": "acf8da91e5d0500d9bb1a675aa7442531c9b3c264c6eddb3c10205e2dd0fa826",
+      "bytes": 10551
     }
   },
   "acceptance": {
@@ -854,23 +864,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203a.txt",
-        "standardSha256": "13fa1f0589c6593e583cd64e8254e110461405fa89b2410bf5f099cb6b083416",
-        "standardBytes": 37923,
-        "full": "docs/evidence/tests-full-20261203b.txt",
-        "fullSha256": "2e5b9752c5730cc9145135b322103b05fad4726d2b766e2cbf76a04936335e4d",
-        "fullBytes": 37847,
+        "standard": "docs/evidence/tests-full-20261203c.txt",
+        "standardSha256": "0f290a3fb158122682385f88823572d0a95d9061e80335c5af08c781be5e1183",
+        "standardBytes": 38296,
+        "full": "docs/evidence/tests-full-20261203f.txt",
+        "fullSha256": "241bdf05457e1dc6d43a6aabcbfdd4153a98eaadf627a63cb5514384f1d5a643",
+        "fullBytes": 38191,
         "count": {
-          "tests": 507,
-          "pass": 507,
+          "tests": 512,
+          "pass": 512,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 507,
-          "livePass": 507,
+          "liveTests": 512,
+          "livePass": 512,
           "liveSkipped": 0,
           "standard": {
-            "tests": 507,
-            "pass": 489,
+            "tests": 512,
+            "pass": 494,
             "skipped": 18
           }
         }
@@ -5674,6 +5684,34 @@
           "bytes": 2473
         },
         "limitations": "Local development workload; rubric labels are assistant_curated, not human review; 11 positives; detection only, not retrieval or task success."
+      },
+      "conditionRevocation": {
+        "status": "isolated-validated",
+        "checks": 10,
+        "sessionId": "session-3669e8e9-e650-458f-baf3-2d8047e7c933",
+        "prompt": "我们当前没有启用 VLM，OpenViking 的 max_concurrent 默认值是多少？只回答数字。",
+        "factId": "Fcdc1c4bd53",
+        "condition": "启用 VLM",
+        "decision": "abstain",
+        "reason": "not_applicable",
+        "detail": "condition_negated",
+        "ledgerEntries": 0,
+        "preparedTransactions": 0,
+        "counterExample": {
+          "sessionId": "session-993da716-2c3c-4b8d-8a8a-3b46b9c8b3f0",
+          "injectedTokens": 168,
+          "note": "condition not parsed before the fix"
+        },
+        "evidence": {
+          "summary": "docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json",
+          "decisions": "docs/evidence/CONDITION-REVOKED-decisions.jsonl"
+        },
+        "limitations": [
+          "stub backend with one fact and a mock LLM",
+          "only a task that explicitly negates a known condition",
+          "permission revocation and mid-session condition changes remain unverified",
+          "not Task Success"
+        ]
       }
     },
     "capabilities": [
@@ -5818,6 +5856,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T16:42:21.264Z",
+  "updatedAt": "2026-12-02T17:25:46.052Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

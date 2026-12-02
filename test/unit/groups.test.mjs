@@ -182,3 +182,30 @@ test("a group whose facts are all outdated is rejected as outdated_context", () 
   assert.equal(out.groups.length, 0);
   assert.ok(out.rejected.some((r) => r.reason === "outdated_context"), JSON.stringify(out.rejected));
 });
+
+test("a fact whose condition the task negates is not injected", () => {
+  const fact = makeFact({
+    id: "F203",
+    statement: "OpenViking 的 max_concurrent：2（默认值）。",
+    conditions: ["启用 VLM"],
+    answersGap: ["parameter"],
+    entities: ["OpenViking", "max_concurrent"]
+  });
+  const vlmNeed = makeNeed({
+    id: "need-vlm", question: "我们当前没有启用 VLM，OpenViking 的 max_concurrent 默认值是多少？",
+    entities: ["OpenViking", "max_concurrent"], gap: { type: "parameter", description: "max_concurrent" }
+  });
+  const g = new FactGraph();
+  g.addFact(fact);
+  const out = generateGroupCandidates({
+    need: vlmNeed,
+    covered: [{ fact, confidence: 0.9, method: "grounded:parameter" }],
+    graph: g,
+    runtimeFacts: { platform: process.platform, scopeUri: cfg.scope.scopeUri, taskText: vlmNeed.question },
+    config: cfg, claimed: new Set(), gapCoverage: 0.9
+  });
+  assert.equal(out.groups.length, 0);
+  const rejected = out.rejected.find((r) => r.reason === "not_applicable");
+  assert.ok(rejected);
+  assert.ok(rejected.details.some((d) => d.reason === "condition_negated"), JSON.stringify(rejected));
+});

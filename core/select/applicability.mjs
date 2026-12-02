@@ -1,4 +1,30 @@
 const PLATFORM_WORDS = { win32: /windows|win32|win10|win11/i, linux: /linux|ubuntu|debian/i, darwin: /macos|darwin|osx/i };
+const HYPOTHETICAL = /(如果|若|假如|假设|是否|会不会|吗[？?]?)/;
+
+function conditionSubjects(condition) {
+  const text = String(condition ?? "");
+  const tokens = text.match(/[A-Za-z][A-Za-z0-9_.-]{1,}|\d+\.\d+/g) ?? [];
+  return [...new Set(tokens)].filter((t) => t.length >= 2).slice(0, 3);
+}
+
+/**
+ * A condition is revoked when the current task states, as fact, that its
+ * subject is not in use. Only explicit current-state negation counts; a
+ * hypothetical ("如果没有启用 VLM") or a question keeps the condition.
+ */
+export function conditionRevoked(condition, taskText) {
+  const task = String(taskText ?? "");
+  if (!task || HYPOTHETICAL.test(task)) return false;
+  for (const subject of conditionSubjects(condition)) {
+    const re = new RegExp(subject.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    for (const match of task.matchAll(re)) {
+      const before = task.slice(Math.max(0, match.index - 10), match.index);
+      const direct = new RegExp("(?:没有|没|未|不|不再|关闭|禁用|停用|关掉)\\s*(?:启用|使用|开启|打开|考虑|涉及)?\\s*$");
+      if (direct.test(before)) return true;
+    }
+  }
+  return false;
+}
 
 export function checkApplicability({ facts, runtimeFacts = {}, config }) {
   const risk = [];
@@ -18,6 +44,9 @@ export function checkApplicability({ facts, runtimeFacts = {}, config }) {
       }
       if (fact.scopeUri && runtimeFacts.scopeUri && fact.scopeUri !== runtimeFacts.scopeUri) {
         rejected = "scope_mismatch";
+      }
+      if (!rejected && conditionRevoked(text, runtimeFacts.taskText)) {
+        rejected = "condition_negated";
       }
     }
     if (rejected) {

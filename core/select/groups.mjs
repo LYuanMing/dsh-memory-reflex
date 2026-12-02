@@ -70,7 +70,7 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     const unclaimedFacts = closure.facts.filter((f) => !claimed.has(f.id + ":" + (f.revision ?? "")) && !isKnown(runtimeFacts, f));
     if (!unclaimedFacts.length) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "already_selected" }); continue; }
     const app = checkApplicability({ facts: unclaimedFacts, runtimeFacts, config });
-    if (!app.ok) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "not_applicable", details: app.reasons ?? [] }); continue; }
+    if (!app.ok) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "not_applicable", details: app.risk ?? [] }); continue; }
     const merged = resolveConflict({ facts: app.facts, config });
     const verdicts = new Map();
     for (const fact of merged.facts) verdicts.set(fact.id, verdictFor(runtimeFacts, fact, need));

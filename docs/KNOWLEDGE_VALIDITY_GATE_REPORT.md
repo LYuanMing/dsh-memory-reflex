@@ -226,3 +226,13 @@ m31928 item ③ 要求覆盖“风险确认/撤销”。Reflex 的 hard gate 只
 **证据**：`docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`（6,476 B，SHA256 `0883cc46…f6e03`）；审计 `R47-RISK-BLOCKED-decisions.jsonl`（13,675 B，`8d55cdd0…e3e`）、`R47-RISK-REVOKED-decisions.jsonl`（9,935 B，`44c873b3…5442`）、`R47-RISK-REVOKED-ledger.jsonl`（1,030 B，`e029de2e…d72af`）。
 
 **限制**：2-fact 合成 fixture、mock LLM、`isolated_eval` 是隔离权威不是生产权威；只有 dotted key 能产生 identity，普通中文句式仍 owner=NULL；本样本证明 gate 对后端 blocking/撤销的反应，不证明生产语料能自动产生可确认冲突，也不是 Task Success。
+
+## 12. 当前任务否定事实条件（2026-12-02）
+
+- 入口：`core/facts/parser.mjs` 的 `finalizeFact` 识别 `条件：` 并写入 `conditions`；此前只靠通用条件探测，显式「条件：启用 VLM」不进入结构化条件。
+- 判定：`core/select/applicability.mjs` 的 `conditionRevoked(condition, taskText)` 从条件中取英文/版本 subject，检查其前面 10 个字符内的否定词（没有/没/未/不/不再/关闭/禁用/停用/关掉），并用 `HYPOTHETICAL` 排除「如果/假如/假设/是否/吗」句式；`checkApplicability` 在 scope 检查后返回 `condition_negated`。
+- 任务文本来源：`core/runtime/app.mjs` 的 `runtimeFacts.taskText = taskFrame.question ?? decisionFrame.question`，不是整段消息拼接，避免把历史条件误当当前否定。
+- 真机 active：`session-3669e8e9-e650-458f-baf3-2d8047e7c933`（stub 18096 返回带条件事实，Fact API 关闭）step 2 弃权 `not_applicable`，rejected 明细 `condition_negated`，无注入、无账本。条件未解析的首跑则实际注入 168 tokens，形成前后对照。
+- 检查 10/10：事实含条件、任务否定成立、need 准入、召回返回事实、候选 id 存在、decision=abstain、reason=not_applicable、明细 condition_negated、无 ledger、无 prepared 事务。
+- 证据：`docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（1,876 B，`d80f8fb5…c506c`）；`CONDITION-REVOKED-decisions.jsonl`（10,551 B，`acf8da91…a826`）。
+- 限制：只测「任务明确否定条件」；权限撤销、条件在会话中途变化、多条件组合仍缺；stub + mock LLM，不是 Task Success。

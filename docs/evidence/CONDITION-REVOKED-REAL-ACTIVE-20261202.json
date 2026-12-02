@@ -1,0 +1,69 @@
+{
+  "probe": "condition-revoked",
+  "generatedAt": "2026-12-02T17:14:09.074Z",
+  "prompt": "我们当前没有启用 VLM，OpenViking 的 max_concurrent 默认值是多少？只回答数字。",
+  "sessionId": "session-3669e8e9-e650-458f-baf3-2d8047e7c933",
+  "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\reflex-condition-revoke3",
+  "sourceFactLine": "- F001 [观察；静态代码核对] OpenViking 的 max_concurrent：2（默认值）。条件：启用 VLM。",
+  "condition": "启用 VLM",
+  "recall": {
+    "kind": "recall_ready",
+    "facts": 1,
+    "stepAtReady": null
+  },
+  "admitted": [
+    {
+      "need": "need-eae7e903-79bc-415c-9277-4880078436e8",
+      "stimulus": "user-message",
+      "kind": "need_admitted",
+      "gap": "parameter"
+    }
+  ],
+  "step": {
+    "step": 3,
+    "decision": "abstain",
+    "abstained": [
+      {
+        "need": "need-eae7e903-79bc-415c-9277-4880078436e8",
+        "reason": "not_applicable",
+        "rejected": [
+          {
+            "seedIds": [
+              "Fcdc1c4bd53"
+            ],
+            "reason": "not_applicable",
+            "details": [
+              {
+                "id": "Fcdc1c4bd53",
+                "reason": "condition_negated"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "need": "need-eae7e903-79bc-415c-9277-4880078436e8",
+        "candidateIds": [
+          "Fcdc1c4bd53"
+        ]
+      }
+    ],
+    "validityRejected": []
+  },
+  "ledgerRows": 0,
+  "checks": {
+    "fact_has_condition": true,
+    "task_text_negates_condition": true,
+    "need_admitted": true,
+    "recall_returned_fact": true,
+    "candidate_ids_present": true,
+    "decision_abstain": true,
+    "reason_not_applicable": true,
+    "detail_condition_negated": true,
+    "no_injection": true,
+    "no_prepared_transaction": true
+  },
+  "passed": true
+}

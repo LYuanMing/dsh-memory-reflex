@@ -59,3 +59,11 @@
 - 已完成：真实隔离后端 + 真实 DSH active 的成对样本。确认阶段两条冲突断言都被 `risk_blocked` 丢弃并弃权、无注入；经真实 Executor SUPERSEDE 并以 `isolated_eval` 提交后，canonical `vlm.max_concurrent=4` 注入（155 tokens、seq 25、条件化），旧 `=2` 未注入。
 - 12/12 检查；证据 `docs/evidence/RISK-REVOCATION-REAL-ACTIVE-20261202.json`；报告 `docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md` §11、`docs/evaluation-report.md` §2.60。
 - 仍缺：权限/条件在运行时变化、生产语料产生 confirmed risk（当前 864 条 risks 全 suspected、blocking 0，因 95.6% owner=NULL）；不能把隔离样本当生产风险治理已验收。
+
+## 9. 条件被当前任务否定（2026-12-02）
+
+- 要求 ③ 的「条件变化」取得真实执行证据：事实带显式条件「启用 VLM」，用户当前任务说「我们当前没有启用 VLM」。
+- 修复：parser 抽取 `条件：`；applicability 增加 `conditionRevoked`；runtime 传 `taskText`；groups 暴露 `condition_negated` 明细。
+- 真机：`session-3669e8e9-e650-458f-baf3-2d8047e7c933` step 2 弃权 `not_applicable`、明细 `condition_negated`、无注入无账本；条件未解析的首跑实际注入 168 tokens，作为反证。
+- 证据：`docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（10/10 检查）、`CONDITION-REVOKED-decisions.jsonl`；validity 报告 §12、evaluation §2.62、D-152。
+- 仍缺：权限撤销、条件在会话中途变化（本轮只覆盖“当前任务否定”）；stub + mock，不是 Task Success。

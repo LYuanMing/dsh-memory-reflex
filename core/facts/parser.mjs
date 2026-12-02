@@ -190,7 +190,11 @@ function finalizeFact(f, meta) {
   const statement = normalizeSpace([f.statement, ...f.continuation].join(" "));
   const conditions = [];
   const exceptions = [];
-  if (detectCondition(statement)) conditions.push("原文含条件/前提，见 statement 与证据");
+  // An explicit "条件：…" carries the actual condition text, which the
+  // applicability check needs to decide whether the task still satisfies it.
+  const explicitCondition = statement.match(/条件\s*[：:]\s*([^。；;]+)/);
+  if (explicitCondition) conditions.push(explicitCondition[1].trim());
+  else if (detectCondition(statement)) conditions.push("原文含条件/前提，见 statement 与证据");
   if (detectException(statement)) exceptions.push("原文含例外，见 statement 与证据");
   const identity = factIdentity({
     nativeId: f.nativeId,

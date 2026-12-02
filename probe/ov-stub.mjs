@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { writeFileSync, appendFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 // Stub OpenViking endpoint for the official-plugin <-> Reflex coexistence probe.
@@ -12,7 +12,9 @@ writeFileSync(out, "");
 
 const scope = "viking://user/admin/memories/topics/openviking/";
 const topicUri = scope + "stub-topic.md";
-const abstract = [
+const abstract = process.env.OV_STUB_ABSTRACT_FILE
+  ? readFileSync(process.env.OV_STUB_ABSTRACT_FILE, "utf8")
+  : [
   "# stub-topic",
   "",
   "## Facts",

@@ -1,0 +1,45 @@
+# Reproduce a condition being revoked by the current task (isolated, active).
+# Prerequisites:
+#   1. Topic stub on 18096: OV_STUB_ABSTRACT_FILE=_work/condition-facts.md node probe/ov-stub.mjs _work/ov-stub-condition/requests.jsonl 18096
+#   2. Mock LLM on 18095: MOCK_PORT=18095 MOCK_MAX_TOOLS=2
+#   3. Prompt: 我们当前没有启用 VLM，OpenViking 的 max_concurrent 默认值是多少？只回答数字。
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- insert:
+    - id: llm-pi-ai
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          mock:
+            api: openai-completions
+            baseURL: http://127.0.0.1:18095/v1
+            apiKeyEnv: MOCK_API_KEY
+            models:
+              - id: mock-agent
+                name: Mock Agent
+                contextWindow: 131072
+                maxTokens: 8192
+                reasoningEfforts: false
+- id: agent-default-model
+  config:
+    provider: mock
+    model: mock-agent
+- insert:
+    - id: dsh-memory-reflex
+      name: 'D:/OpenVikingData/dsh-memory-reflex/index.mjs'
+      config:
+        mode: active
+        scope:
+          space: admin
+          project: openviking
+        retrieval:
+          route: find
+          maxTopics: 2
+        openviking:
+          baseUrl: http://127.0.0.1:18096
+          apiKeyEnv: OPENVIKING_API_KEY
+          timeoutMs: 3000
+        audit:
+          dir: 'D:/OpenVikingData/dsh-memory-reflex/_work/reflex-condition-revoke3'

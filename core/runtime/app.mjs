@@ -1187,6 +1187,9 @@ export class MemoryReflexApp {
       backendRevisionUnverified: state.revisionUnverified === true,
       relationRevisionUnverified: state.relationRevisionUnverified === true,
       riskRevisionUnverified: state.riskRevisionUnverified === true,
+      // The current user request, used to revoke a fact whose stated condition
+      // the task explicitly negates ("we are not running VLM").
+      taskText: state.taskFrame?.question ?? state.decisionFrame?.question ?? "",
       now: Date.now()
     };
     const selection = select({

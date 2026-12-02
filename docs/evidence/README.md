@@ -1179,3 +1179,13 @@
 - 结果 `eval/results/need-real-benchmark-64-20261202.json`（58,724 B，SHA256 `edd5449cd679ebed05933aa8409ea898c4a4e12c2e6894e08b595d3ca677458e`）。
 - 测试证据 `docs/evidence/tests-full-20261203a.txt`（38,438 B，`3bbbfd51…f84e`，标准 507/489 pass+18 skipped）、`tests-full-20261203b.txt`（38,362 B，`96625c70…e950`，full live 507/507）。
 - 限制：本机开发负载、规则标签非人审、11 个正例；不是 Task Success。D-151；报告 §11；evaluation §2.61。
+
+### 114. 当前任务否定事实条件（2026-12-02）
+
+- 事实：`- F001 [观察；静态代码核对] OpenViking 的 max_concurrent：2（默认值）。条件：启用 VLM。`；stub 18096 返回该 abstract，mock LLM 18095。
+- 首跑 conditions 未解析，`session-993da716…` 实际注入 `Fcdc1c4bd53` 168 tokens，证明「条件未生效」时的行为。
+- 修复后 `session-3669e8e9-e650-458f-baf3-2d8047e7c933` step 2：decision=abstain、reason=not_applicable、rejected details=[{id:Fcdc1c4bd53, reason:condition_negated}]，无 injection-ledger、无 `txn_prepared`。
+- 汇总 `docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（1,876 B，SHA256 `d80f8fb5d85921aed4597aed519bad2d8c9e7042122cfe5379933f76c39c506c`），10/10 检查。
+- 审计 `CONDITION-REVOKED-decisions.jsonl`（10,551 B，`acf8da91e5d0500d9bb1a675aa7442531c9b3c264c6eddb3c10205e2dd0fa826`）。
+- 测试 `docs/evidence/tests-full-20261203c.txt`（38,296 B，`0f290a3f…e1183`，标准 512/494 pass+18 skipped）、`tests-full-20261203f.txt`（38,191 B，`241bdf05…5a643`，full live 512/512，串行执行；并行时 v1 live 超时是测试争用，不是产品回归）。
+- 限制：stub 单事实、mock LLM、中文否定模板；只覆盖当前任务否定条件，不覆盖权限撤销/中途变化；不是 Task Success。D-152；validity §12；evaluation §2.62。

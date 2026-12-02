@@ -2314,3 +2314,22 @@
 **结果**：106 点原始 1.00/0.909（1 个 duplicate_failure）；去重调整 105 点 1.00/1.00；合成 E1 100/100；标准 507（489+18）、live 507/507。
 
 **边界**：53 会话本机开发负载、规则标签非人审、11 正例；E1 只测检测，不测检索/注入/OTR/Task Success；准入 cap 由 E6/Shadow 度量。
+
+## D-152 显式条件抽取与“当前任务否定条件”门禁（2026-12-03）
+
+**背景**：m31928 item ③ 要求补“权限/条件变化”。既有 `checkApplicability` 只做平台/版本/scope/条件冲突，事实的 `conditions` 又多为空；带「条件：启用 VLM」的事实仍会被注入。
+
+**根因**：`core/facts/parser.mjs` 的 `finalizeFact` 只用通用条件探测，显式「条件：」文本留在 statement 里，`conditions` 为空，门禁无输入。
+
+**改动**：
+- parser 新增 `/条件\s*[：:]\s*([^。；;]+)/`，把显式条件写入 `conditions`；无显式标记才回退旧探测。
+- `core/select/applicability.mjs` 新增 `conditionRevoked(condition, taskText)`：取条件里的英文/版本 subject，检查 subject 前 10 字符的否定词；`HYPOTHETICAL` 排除假设/疑问句；`checkApplicability` 在 scope 后返回 `condition_negated`。
+- `core/runtime/app.mjs` 的 `runtimeFacts.taskText` 取当前任务问句（不是历史消息）。
+- `core/select/groups.mjs` 把 `app.risk` 放进 rejected details，弃权原因可审计。
+- 测试：`test/unit/applicability.test.mjs` 4/4；`test/unit/groups.test.mjs` 13/13（新增条件否定不注入）。
+
+**真机**：active + stub 18096 + mock 18095，prompt「我们当前没有启用 VLM，OpenViking 的 max_concurrent 默认值是多少？只回答数字。」`session-3669e8e9-e650-458f-baf3-2d8047e7c933` step 2 召回 `Fcdc1c4bd53` 后弃权 `not_applicable`，明细 `condition_negated`，无 ledger/txn。反证：条件未解析的首跑注入 168 tokens。
+
+**证据**：`docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（10/10 checks，1,876 B，SHA256 `d80f8fb5…c506c`）；`CONDITION-REVOKED-decisions.jsonl`（10,551 B，`acf8da91…a826`）。测试 512（494 pass + 18 skipped），full live 512/512（串行；并行争用导致 v1 live 超时，已用 `--test-concurrency=1` 排除）。
+
+**限制**：只覆盖“当前任务明确否定条件”；权限撤销、条件在会话中途变化、多条件组合仍未验证；stub + mock LLM；不是 Task Success。

@@ -307,3 +307,11 @@
 - 结果：原始 106 点 precision 1.00 / recall 0.909（1 个 duplicate_failure）；去重调整 105 点 1.00/1.00；合成 E1 100/100。标准 507（489 pass + 18 skipped）、full live 507/507（首次并行启动 Fact API 超时一次，重跑通过）。
 - 证据：`eval/results/need-real-benchmark-64-20261202.json`（58,724 B，SHA256 `edd5449c…7458e`）；测试 `docs/evidence/tests-full-20261203a.txt`（38,438 B，`3bbbfd51…f84e`）、`tests-full-20261203b.txt`（38,362 B，`96625c70…e950`）。D-151。
 - 限制：本机开发负载、规则标签非人审、11 个正例；不是 Task Success。
+
+## 当前任务否定事实条件（2026-12-02）
+
+- 构建：`core/facts/parser.mjs` 抽取显式 `条件：`；`core/select/applicability.mjs` 新增 `conditionRevoked` 并在 `checkApplicability` 返回 `condition_negated`；`core/runtime/app.mjs` 传 `taskText`；`core/select/groups.mjs` 暴露明细。
+- 真机：stub 18096 返回 `- F001 [观察；静态代码核对] OpenViking 的 max_concurrent：2（默认值）。条件：启用 VLM。`，mock LLM 18095，active；`session-3669e8e9-e650-458f-baf3-2d8047e7c933` step 2 召回 `Fcdc1c4bd53` 后弃权 `not_applicable`、明细 `condition_negated`，无 injection-ledger、无 `txn_prepared`。反证：条件未解析的首跑 `session-993da716…` 注入 168 tokens。
+- 10/10 检查；证据 `docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（1,876 B，SHA256 `d80f8fb5…c506c`）与 `CONDITION-REVOKED-decisions.jsonl`（10,551 B，`acf8da91…a826`）。D-152。
+- 测试：标准 512（494 pass + 18 skipped，`docs/evidence/tests-full-20261203c.txt`），full live 512/512（`tests-full-20261203f.txt`，`--test-concurrency=1`；并行时 v1 live 15s 超时是测试争用，不是产品回归）。
+- 限制：stub 单事实、mock LLM、中文否定模板；只覆盖当前任务否定条件，不覆盖权限撤销/中途变化；不是 Task Success。生产 Active/Tier2 仍关闭。
