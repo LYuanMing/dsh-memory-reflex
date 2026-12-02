@@ -1199,3 +1199,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 真机（active、mock LLM、stub topic）：`session-3669e8e9-e650-458f-baf3-2d8047e7c933` step 2 召回到 `Fcdc1c4bd53`，decision=abstain、reason=not_applicable、rejected details=[{id:Fcdc1c4bd53, reason:condition_negated}]；无 injection-ledger、无 `txn_prepared`。对照：conditions 未解析的首跑 `session-993da716…` 实际注入 168 tokens，证明门禁确实在起作用而不是巧合弃权。
 - 10/10 检查；证据 `docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（1,876 B，SHA256 `d80f8fb5d85921aed4597aed519bad2d8c9e7042122cfe5379933f76c39c506c`）、审计 `CONDITION-REVOKED-decisions.jsonl`（10,551 B，`acf8da91e5d0500d9bb1a675aa7442531c9b3c264c6eddb3c10205e2dd0fa826`）。测试 512（494 pass + 18 skipped）/ live 512。
 - 限制：单条 stub 事实、mock LLM、中文否定模板；只覆盖「任务明确否定条件」，不覆盖权限撤销或条件在会话中途变化；不是 Task Success。D-152；validity 报告 §12。
+
+### 2.63 E7 独立 held-out 配置问题与“当前生效值”修复（2026-12-03）
+
+- 新增 4 条 held-out 配置问题（`eval/task-performance-heldout.json`），期望值来自 F004/F016/F020，写于 E7 开发之后。
+- 首轮 B 臂 0/4、0 注入；H1 审计显示期望事实 F004 已是候选第 1 条，但 `gap_not_covered`：`cleanAttribute` 把「当前生效值」当属性名。
+- 修复 `core/select/grounding.mjs`：剥离「当前/实际/生效/有效」值限定词，回退 `requiredAttribute`；通用「当前值/生效值」要求事实有值绑定。
+- 修复后 B 4/4（110000/60000/120000/100000，均注入期望事实），A 0/4；B p50/p95 23,454/42,320 ms，A 150,359/175,915 ms。E3 78/78、E4 80/80、E5 40/40 未回归。
+- 证据 `eval/results/task-performance-heldout-20261203.json`（15,520 B，`a7b409b4…94a64`）；修复前对照 `task-performance-heldout-ab-20261203.json`（0/4）。测试 513（495 pass + 18 skipped）/ live 513。D-153。
+- 限制：4 条、单模型、assistant_curated；held-out 不是盲测/人审；修复在失败后发生，是 before/after 不是随机对照。

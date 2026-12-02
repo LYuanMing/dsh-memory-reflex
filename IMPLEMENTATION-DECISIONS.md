@@ -2333,3 +2333,22 @@
 **证据**：`docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（10/10 checks，1,876 B，SHA256 `d80f8fb5…c506c`）；`CONDITION-REVOKED-decisions.jsonl`（10,551 B，`acf8da91…a826`）。测试 512（494 pass + 18 skipped），full live 512/512（串行；并行争用导致 v1 live 超时，已用 `--test-concurrency=1` 排除）。
 
 **限制**：只覆盖“当前任务明确否定条件”；权限撤销、条件在会话中途变化、多条件组合仍未验证；stub + mock LLM；不是 Task Success。
+
+## D-153 “当前生效值”限定词导致 grounding 误拒，以及 held-out E7 复测（2026-12-03）
+
+**背景**：E7 的 9 条任务已固定，为检验结论是否只在这组任务上成立，另写 4 条配置问题（H1–H4），期望值取 `dsh-plugin-config.md` F004/F016/F020，并确认没有更新值。
+
+**首轮**：B 臂 0/4、4 个会话 0 注入。H1 审计：期望事实 F004 已在候选池且排第 1，却以 `gap_not_covered` 弃权。
+
+**根因**：`core/select/grounding.mjs` 的 `cleanAttribute` 只去掉尾部的「值/默认/当前」，对「当前生效值」剥离「值」后留下「当前生效」，被当作属性名；事实只写 `recallCompressTimeoutMs=110000`，字面不含该短语，于是不匹配。`requiredAttribute` 明明是正确的键名，却没有被使用。
+
+**修复**：
+- `cleanAttribute` 增加剥离「当前/目前/实际/现在 + 生效/有效」；剥离为空时回退 `structure.requiredAttribute`。
+- 单 token 的「当前值/实际值/生效值/有效值」加入通用值问题过滤器，要求事实里有实际绑定而不是要求字面出现该词。
+- 新增 grounding 回归测试「a current-effective-value question grounds a key=value fact」。
+
+**结果**：B 臂 4/4 成功（110000/60000/120000/100000），4/4 注入期望事实；A 臂仍 0/4。E3 78/78、E4 80/80、E5 40/40。标准 513（495 pass + 18 skipped），full live 513/513。
+
+**证据**：`eval/results/task-performance-heldout-20261203.json`（15,520 B，SHA256 `a7b409b4…94a64`）；修复前 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）；测试 `docs/evidence/tests-full-20261203g.txt`（`992784a7…51b5`，标准）、`tests-full-20261203h.txt`（`105d0101…2714`，live）。
+
+**限制**：4 条任务、一个 4B 模型、assistant_curated 标签；held-out 仅表示写规则时未使用，不是盲测或人审；修复在看到首轮失败后进行，是 before/after，不是随机对照；不能据此宣称生产 Task Success。

@@ -1189,3 +1189,13 @@
 - 审计 `CONDITION-REVOKED-decisions.jsonl`（10,551 B，`acf8da91e5d0500d9bb1a675aa7442531c9b3c264c6eddb3c10205e2dd0fa826`）。
 - 测试 `docs/evidence/tests-full-20261203c.txt`（38,296 B，`0f290a3f…e1183`，标准 512/494 pass+18 skipped）、`tests-full-20261203f.txt`（38,191 B，`241bdf05…5a643`，full live 512/512，串行执行；并行时 v1 live 超时是测试争用，不是产品回归）。
 - 限制：stub 单事实、mock LLM、中文否定模板；只覆盖当前任务否定条件，不覆盖权限撤销/中途变化；不是 Task Success。D-152；validity §12；evaluation §2.62。
+
+### 115. E7 held-out 配置问题与“当前生效值”修复（2026-12-03）
+
+- 4 条 held-out 问题（`eval/task-performance-heldout.json`，1,230 B，SHA256 `c4280dc8…8e06`）：H1 recallCompressTimeoutMs=110000、H2 captureTimeoutMs=60000、H3 recallTimeoutMs=120000、H4 captureToolMaxChars=100000；期望值来自 F004/F016/F020。
+- 首轮 B 0/4、0 注入。H1 的期望事实 F004 已是候选第 1，仍被 `gap_not_covered` 拒绝；根因是「当前生效值」被当属性名。
+- 修复 `cleanAttribute` 后 B 4/4，4/4 注入期望事实；A 0/4。B p50/p95 23,454/42,320 ms，A 150,359/175,915 ms。
+- 合并结果 `eval/results/task-performance-heldout-20261203.json`（15,520 B，`a7b409b41142ce6c0960810ae66d2f54680828487504fcc3eac89f845dc94a64`）与 `.md`（1,249 B，`3023a01cff05b7b26b43b963a31e174d86a8e4d6462c0dd51756d7b8b7188cc3`）。
+- 修复前对照 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee297aca2a37aab37ed9dc612de8f8fdcb8f29394eab45d14a0987e57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae6cbd8c74f482f1d0eacadf13eea005f332cb1a07dd189cd50309745a`）。
+- 测试 `docs/evidence/tests-full-20261203g.txt`（38,387 B，`992784a7…51b5`，标准 513/495 pass+18 skipped）、`tests-full-20261203h.txt`（38,252 B，`105d0101…2714`，live 513/513）。
+- 回归 E3 78/78、E4 80/80、E5 40/40。限制：4 条、单模型、assistant_curated；held-out 非盲测/人审；修复是 before/after。D-153；evaluation §2.63；E7 报告 §11。

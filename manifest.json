@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "450bba08cfa229d06032eea7fb40214c42ad3f2f3751d3b27d01348026d1fef8",
-      "bytes": 276752
+      "sha256": "cc26e887a15c5af816f9240d48b838328fdf6198a42a941b9b439a1cd83061bf",
+      "bytes": 278887
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "efd0ef8c88dcc752ee61ccffbfd2e8361ece0cabda12cac914bd4bba38d30d65",
-      "bytes": 155344
+      "sha256": "c2127cd8931aa7514df3eb8e58ef96e265bebcbc60663c46e8daa65e0d0d2bfa",
+      "bytes": 156482
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "2dd469eebeb135b1c09e16a7628dfc80c404cb29c649226549f6aa42fa6ed376",
-      "bytes": 52558
+      "sha256": "7f93f9967af28219552f161c091f352b954366ed7281459d838b2c4e7a0fca24",
+      "bytes": 54203
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "0efb3a7514b567ae33260dc5d61fcb7db94a04adecc6484e8e0fb88b9f3eda8b",
-      "bytes": 170512
+      "sha256": "151a328ad8a59c6a5b16cf989b57a73752d6709aee566a232daf3ac2b98b6236",
+      "bytes": 172063
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "9b1c89d0ab308b1ae22e63ef92c043bd95417432b19d0743c18c40113b9d3756",
-      "bytes": 13894
+      "sha256": "03ced7afe43f20fa8c383e790c171641c5593e09dcaad8d6ff70b76efe338edc",
+      "bytes": 16238
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -499,8 +499,8 @@
     },
     "taskPerformanceRunner": {
       "path": "eval/task-performance.mjs",
-      "sha256": "908dbfae55b6f0a8a02e8c960ce919cd9175e54f7dea2ff4da58bb46794097f5",
-      "bytes": 8161
+      "sha256": "e566b9ba9f711e4e30f74f844d467b9b71fa77b6d4f9545c35c8cd9d6c5ebb37",
+      "bytes": 8368
     },
     "taskPerformanceSummary": {
       "path": "eval/summarize-task-performance.mjs",
@@ -816,6 +816,31 @@
       "path": "docs/evidence/CONDITION-REVOKED-decisions.jsonl",
       "sha256": "acf8da91e5d0500d9bb1a675aa7442531c9b3c264c6eddb3c10205e2dd0fa826",
       "bytes": 10551
+    },
+    "taskPerformanceHeldout": {
+      "path": "eval/results/task-performance-heldout-20261203.json",
+      "sha256": "a7b409b41142ce6c0960810ae66d2f54680828487504fcc3eac89f845dc94a64",
+      "bytes": 15520
+    },
+    "taskPerformanceHeldoutMd": {
+      "path": "eval/results/task-performance-heldout-20261203.md",
+      "sha256": "3023a01cff05b7b26b43b963a31e174d86a8e4d6462c0dd51756d7b8b7188cc3",
+      "bytes": 1249
+    },
+    "taskPerformanceHeldoutCases": {
+      "path": "eval/task-performance-heldout.json",
+      "sha256": "c4280dc84d91a3c3f30a69365571f5658fedb9af6f4b4c34a950525bb8df8e06",
+      "bytes": 1230
+    },
+    "taskPerformanceHeldoutPrefix": {
+      "path": "eval/results/task-performance-heldout-ab-20261203.json",
+      "sha256": "13117ee297aca2a37aab37ed9dc612de8f8fdcb8f29394eab45d14a0987e57cb",
+      "bytes": 14931
+    },
+    "taskPerformanceHeldoutFixedB": {
+      "path": "eval/results/task-performance-heldout-b-fixed-20261203.json",
+      "sha256": "e11936ae6cbd8c74f482f1d0eacadf13eea005f332cb1a07dd189cd50309745a",
+      "bytes": 6583
     }
   },
   "acceptance": {
@@ -864,23 +889,23 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203c.txt",
-        "standardSha256": "0f290a3fb158122682385f88823572d0a95d9061e80335c5af08c781be5e1183",
-        "standardBytes": 38296,
-        "full": "docs/evidence/tests-full-20261203f.txt",
-        "fullSha256": "241bdf05457e1dc6d43a6aabcbfdd4153a98eaadf627a63cb5514384f1d5a643",
-        "fullBytes": 38191,
+        "standard": "docs/evidence/tests-full-20261203g.txt",
+        "standardSha256": "992784a7c4135bab4d885206cff7a6dc4c744a9b28dc730ea08e37781ae051b5",
+        "standardBytes": 38387,
+        "full": "docs/evidence/tests-full-20261203h.txt",
+        "fullSha256": "105d01014d8d646651e438fbf49f55df27cbd69c3af5a37fd3c52c4534ce2714",
+        "fullBytes": 38252,
         "count": {
-          "tests": 512,
-          "pass": 512,
+          "tests": 513,
+          "pass": 513,
           "fail": 0,
           "skipped": 0,
-          "liveTests": 512,
-          "livePass": 512,
+          "liveTests": 513,
+          "livePass": 513,
           "liveSkipped": 0,
           "standard": {
-            "tests": 512,
-            "pass": 494,
+            "tests": 513,
+            "pass": 495,
             "skipped": 18
           }
         }
@@ -5712,6 +5737,50 @@
           "permission revocation and mid-session condition changes remain unverified",
           "not Task Success"
         ]
+      },
+      "taskPerformanceHeldout": {
+        "status": "pilot",
+        "cases": 4,
+        "labelSource": "assistant_curated",
+        "model": "qwen3.5:4b-32k",
+        "arms": {
+          "A": {
+            "success": 0,
+            "wrong": 4,
+            "injectedSessions": 0,
+            "p50Ms": 150359,
+            "p95Ms": 175915
+          },
+          "B": {
+            "success": 4,
+            "wrong": 0,
+            "injectedSessions": 4,
+            "p50Ms": 23454,
+            "p95Ms": 42320
+          }
+        },
+        "preFixB": {
+          "success": 0,
+          "tasks": 4,
+          "injectedSessions": 0
+        },
+        "fix": "cleanAttribute strips 当前/实际/生效/有效 value qualifiers and falls back to structure.requiredAttribute",
+        "regressions": {
+          "binding": "78/78",
+          "context": "80/80",
+          "memoryGain": "40/40"
+        },
+        "evidence": {
+          "result": "eval/results/task-performance-heldout-20261203.json",
+          "prefix": "eval/results/task-performance-heldout-ab-20261203.json",
+          "fixedB": "eval/results/task-performance-heldout-b-fixed-20261203.json"
+        },
+        "limitations": [
+          "four config questions, one 4B model, assistant_curated labels",
+          "held-out means not used while writing the rule, not blind or human-reviewed",
+          "the fix followed the first failure, so this is a before/after comparison",
+          "not production Task Success"
+        ]
       }
     },
     "capabilities": [
@@ -5856,6 +5925,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T17:27:54.818Z",
+  "updatedAt": "2026-12-02T18:05:11.034Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

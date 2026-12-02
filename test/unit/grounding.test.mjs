@@ -497,3 +497,20 @@ test("a coordinated attribute question grounds facts for either attribute", () =
     assert.equal(r.ok, true, statement + " -> " + r.reason);
   }
 });
+
+test("a current-effective-value question grounds a key=value fact", () => {
+  const need = makeNeed({
+    question: "recallCompressTimeoutMs 的当前生效值是多少？",
+    entities: ["recallCompressTimeoutMs"],
+    gap: { type: "parameter", description: "parameter" },
+    structure: { focus: "recallCompressTimeoutMs", requiredAttribute: "recallCompressTimeoutMs", conditions: [], goal: "recallCompressTimeoutMs 的当前生效值是多少？" }
+  });
+  assert.deepEqual(attributeTokens(need), ["recallCompressTimeoutMs"]);
+  const fact = makeFact({
+    statement: "配置解析链路回读 24 键全部命中，派生值 captureTimeoutMs=60000、recallCompressTimeoutMs=110000。",
+    answersGap: ["parameter"],
+    entities: ["recallCompressTimeoutMs"]
+  });
+  const r = assessGrounding({ need, fact });
+  assert.equal(r.ok, true, r.reason);
+});

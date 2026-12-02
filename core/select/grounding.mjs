@@ -92,6 +92,10 @@ function cleanAttribute(raw) {
     .replace(/\s*(?:分别|各自)\s*$/g, "")
     .replace(/\s*(?:的)?\s*(?:取值|数值|参数值|值)\s*$/g, "")
     .replace(/\s*(?:默认|当前|目前)\s*$/g, "")
+    // "当前生效值" / "实际生效值": 生效/有效 qualify the value, they do not name
+    // an attribute. Without this the whole phrase becomes an unmatchable token
+    // and a fact that clearly states recallCompressTimeoutMs=110000 is rejected.
+    .replace(/\s*(?:当前|目前|实际|现在)?\s*(?:生效|有效)\s*$/g, "")
     .replace(/\s*(?:应|应该|应当|需要|必须|可|可以)?\s*(?:设为|设置为|调整为|改为|改到|降到|调到|减少到|增加到|降低到|提高到|调低|提高|降低|减少|增加|调整|设|取)\s*(?:到|为|成)?\s*$/g, "")
     .trim();
 }
@@ -193,7 +197,7 @@ function parameterSupport(need, fact, entity) {
   // that "默认值是多少" does not demand the literal word 默认值.
   const tokens = allTokens.length > 1
     ? allTokens.filter((t) => !/^(取值或限制|取值|限制|参数|多少)$/.test(t))
-    : allTokens.filter((t) => !/^(取值或限制|取值|限制|参数|多少|默认值|默认|上限|下限|最大值|最小值|阈值|范围)$/.test(t));
+    : allTokens.filter((t) => !/^(取值或限制|取值|限制|参数|多少|默认值|默认|上限|下限|最大值|最小值|阈值|范围|当前值|实际值|生效值|有效值)$/.test(t));
   const actualUnit = unitForEntity(fact.statement, entity) ?? tokens.map((t) => unitForEntity(fact.statement, t)).find(Boolean) ?? null;
   if (wantedUnit && actualUnit && wantedUnit !== actualUnit) return false;
   const limitMarker = /(上限|下限|默认|最大|最小|阈值|范围|不超过|至少|最多|限制)/;

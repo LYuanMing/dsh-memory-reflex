@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "task-performance-cases-v1",
+  "labelSource": "assistant_curated",
+  "note": "Held-out config questions written after the E7 suite; not used to tune selection. Expected values come from dsh-plugin-config.md facts F004/F016/F020; no newer values found for these keys on 2026-12-03.",
+  "cases": [
+    {
+      "id": "H1",
+      "question": "recallCompressTimeoutMs 的当前生效值是多少？",
+      "expected": "110000",
+      "status": "success",
+      "source": "dsh-plugin-config.md F004 (captureTimeoutMs=60000, recallCompressTimeoutMs=110000)"
+    },
+    {
+      "id": "H2",
+      "question": "captureTimeoutMs 的当前生效值是多少？",
+      "expected": "60000",
+      "status": "success",
+      "source": "dsh-plugin-config.md F004"
+    },
+    {
+      "id": "H3",
+      "question": "recallTimeoutMs 的当前生效值是多少？",
+      "expected": "120000",
+      "status": "success",
+      "source": "dsh-plugin-config.md F016"
+    },
+    {
+      "id": "H4",
+      "question": "captureToolMaxChars 的当前生效值是多少？",
+      "expected": "100000",
+      "status": "success",
+      "source": "dsh-plugin-config.md F020 (current 100000, default 1000000)"
+    }
+  ]
+}

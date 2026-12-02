@@ -7,7 +7,10 @@ import { gradeOutcome, GRADER_ID } from "./lib/answer-match.mjs";
 const root = resolve(import.meta.dirname, "..");
 const work = join(root, "_work", "task-performance");
 mkdirSync(work, { recursive: true });
-const cases = JSON.parse(readFileSync(join(root, "eval", "task-performance-cases.json"), "utf8")).cases;
+// A separate cases file keeps a held-out set from being folded into the suite
+// that guided development.
+const casesPath = process.env.EVAL_TP_CASES ? resolve(root, process.env.EVAL_TP_CASES) : join(root, "eval", "task-performance-cases.json");
+const cases = JSON.parse(readFileSync(casesPath, "utf8")).cases;
 const arms = String(process.env.EVAL_TP_ARMS ?? "A,B,C").split(",").map((s) => s.trim()).filter(Boolean);
 const only = process.env.EVAL_TP_TASKS ? new Set(process.env.EVAL_TP_TASKS.split(",")) : null;
 const timeoutMs = Number(process.env.EVAL_TP_TIMEOUT_MS ?? 240000);

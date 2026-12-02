@@ -145,3 +145,21 @@
 ### 10.3 限制
 
 单次复跑、9 个任务、一个 4B 模型；temperature 0 只降低采样方差，不保证跨硬件/跨 Ollama 版本确定；结论只支持“B 臂在这组任务上判定稳定”，不能外推统计显著性或生产质量。
+
+## 11. 独立 held-out 配置问题（2026-12-03）
+
+为检验 E7 结论不是只在 9 条开发任务上成立，事后另写 4 条配置问题（`eval/task-performance-heldout.json`），未参与选择规则调参；期望值来自 `dsh-plugin-config.md` 的 F004/F016/F020，并确认这些键没有更新的取值。
+
+| 任务 | 问题 | 期望 | A（无记忆） | B（Reflex active） | B 注入事实 |
+|---|---|---|---|---|---|
+| H1 | recallCompressTimeoutMs 的当前生效值 | 110000 | 1000（错） | 110000 | F004 |
+| H2 | captureTimeoutMs 的当前生效值 | 60000 | 未给出数值（错） | 60000 | F004 |
+| H3 | recallTimeoutMs 的当前生效值 | 120000 | 5000（错） | 120000 | F016 |
+| H4 | captureToolMaxChars 的当前生效值 | 100000 | 拒答/追问（错） | 100000 | F020 |
+
+- **修复前**：B 臂 0/4，且 4 个会话都没有注入。H1 的审计显示期望事实 `F41849f5df6`（F004）已经是候选第 1 条，却被 `gap_not_covered` 拒绝：问题里的「当前生效值」被当成属性名，事实只写 `recallCompressTimeoutMs=110000`，字面不含「当前生效值」。
+- **修复**：`core/select/grounding.mjs` 的 `cleanAttribute` 去掉「当前/实际/生效/有效」这类值限定词，退回 `structure.requiredAttribute`；单 token 的「当前值/实际值/生效值/有效值」也按通用值问题处理（要求事实里有实际绑定）。
+- **修复后**：B 4/4 成功、4/4 会话有注入、注入事实与期望一致；A 仍 0/4。B p50/p95 23,454/42,320 ms，A 150,359/175,915 ms。
+- 回归：E3 78/78、E4 80/80、E5 40/40；标准 513（495 pass + 18 skipped）、full live 513/513。
+- 证据：`eval/results/task-performance-heldout-20261203.json`（15,520 B，SHA256 `a7b409b4…94a64`）、`.md`（1,249 B，`3023a01c…88cc3`）；修复前对照 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）；测试 `docs/evidence/tests-full-20261203g.txt`、`tests-full-20261203h.txt`。
+- 限制：4 条任务、一个 4B 模型、assistant_curated 标签；held-out 只是“写规则时没用过”，不是盲测或人审；修复是在看到首轮失败后做的，属于 before/after 而非随机对照；不能外推生产质量。
