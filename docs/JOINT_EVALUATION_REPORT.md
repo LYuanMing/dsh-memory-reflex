@@ -104,6 +104,7 @@
 | human_review ≥20 | **blocked** | 独立 100 条复核为 0 条人工；20 条旧复核为 external_llm_review |
 | coverage-quality | **block** | D-099 的绑定/时效修复重建 raw 与 40 条样本，P035/P036/P047/P055 变化；旧 LYM 39/40 复核只对应旧 raw（27 yes / 12 uncertain / 0 no，0 分歧），当前 pending-review，需 4 条 delta 复核；门禁校验 rawSha256；GPT 的 external_llm_review 不计入；D-097/D-099 |
 | Task Success | pilot（n=6，标签审计 + 修复后复跑） | 本地 Ollama qwen3.5:4b-32k：A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3/T4）、failure 1/6（T6）；T2 已注入当前值 300，T3 不再注入 DSH 事实但仍无正确答案；非盲测、非人审，不解除门禁 |
+| Task Success（E7 held-out） | pilot（n=8，assistant_curated，非盲测） | A 0/8；B 8/8，8/8 注入期望事实（H1–H8 配置键）；H1–H4 修复前 B 0/4；p50/p95 B 23.9/42.3 s vs A 130.3/175.9 s；D-153 |
 | 100 条全量人审 | 未完成 | 80 条待填 |
 | 真实多步轨迹 | pilot 5 条 | 2 注入/3 弃权，非生产样本 |
 
