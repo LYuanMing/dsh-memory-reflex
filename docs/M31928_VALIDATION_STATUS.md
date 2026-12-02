@@ -71,5 +71,5 @@
 ## 10. 按 need 有效 scope 的 pre-step 复核（2026-12-03）
 
 - 实现：`revalidateGroups` 优先 `need.effectiveScopeUris`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
-- 验证：validity 71/71；全量标准 525（507 pass + 18 skipped）、full live 525/525；8 项目 scope 矩阵 SHA256 不变。
+- 验证：validity 71/71；全量标准 526（508 pass + 18 skipped）、full live 526/526；8 项目 scope 矩阵 SHA256 不变。
 - 状态：**单元/集成验证**。没有真实宿主权限撤销事件，不能宣称运行时权限变化已有真机证据。D-165；validity 报告 §13。

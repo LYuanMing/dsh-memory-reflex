@@ -1012,3 +1012,31 @@ test("a blocking tool need is synchronously recalled even when another need alre
   await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [] });
   assert.equal(syncCalls, 1, "the blocking need must be answered synchronously despite the other need's candidates");
 });
+
+test("pre-step narrows an open need's effective scope when the task no longer names the project", async () => {
+  const captured = [];
+  const config = makeConfig({ scope: {
+    project: "test-project", mode: "multi-project", allowCrossProject: true, projects: ["other"]
+  } });
+  const app = new MemoryReflexApp({ get: () => null }, config, {
+    router: fakeRouter(),
+    decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) }
+  });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  const base = config.scope.scopeUri;
+  const other = "viking://user/admin/memories/topics/other/";
+  const need = makeNeed({
+    id: "need-scope", kind: "knowledge", blocking: false,
+    question: "OpenViking 的默认值是多少？", entities: ["OpenViking"],
+    gap: { type: "parameter", description: "默认值", resolved: false },
+    effectiveScopeUris: [base, other]
+  });
+  state.needs.set(need.id, need);
+  const user = msg("OpenViking 的默认值是多少？");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const changed = captured.find((row) => row.kind === "need_scope_changed" && row.fields.needId === "need-scope");
+  assert.ok(changed, "the narrowed scope must be logged");
+  assert.deepEqual(changed.fields.previous, [base, other]);
+  assert.deepEqual(changed.fields.effective, [base]);
+});

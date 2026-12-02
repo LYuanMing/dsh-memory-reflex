@@ -1268,6 +1268,6 @@
 ## 126. pre-step 按 need 有效 scope 复核（2026-12-03）
 
 - `revalidateGroups` 优先 `need.effectiveScopeUris`，没有时才回退会话级 `allowedScopes`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
-- 验证：validity 71/71；全量标准 525（507 pass + 18 skipped，`docs/evidence/tests-full-20261203aa.txt`，38,263 B，SHA256 `68c4808addda032b59110ba1375f476866482b9fe2ef94c9f89cde8a57451a43`）；full live 525/525（`tests-full-20261203ab.txt`，38,152 B，`1ec265ac510604920ad3a4c3d84567249c1c566a34c168454600d8a620a22879`）。
+- 验证：validity 71/71；全量标准 526（508 pass + 18 skipped，`docs/evidence/tests-full-20261203ac.txt`，38,368 B，SHA256 `a20b4ffcf1e220351b5d21d9f5addb4904f077cc456f2a41010514c616d7ebf5`）；full live 526/526（`tests-full-20261203ad.txt`，38,250 B，`abb3bf6c44b294ee80afe15ee0b7889b2fa5899e23417eaccedd42a3d3b6ac90`）。
 - 回归：8 项目 scope 矩阵 SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
 - 限制：没有真实宿主权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。

@@ -1293,5 +1293,5 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 
 - 问题：pre-step 只用会话级 allowlist，need 的跨项目 scope 在 recall 后即使收窄，注入前仍可能放行旧项目候选。
 - 修改：`revalidateGroups` 优先 `need.effectiveScopeUris`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
-- 验证：validity 71/71；全量标准 525（507 pass + 18 skipped）、full live 525/525；8 项目 scope 矩阵 SHA256 不变（`626858f0…674b`，0 越界、0 错误）。
+- 验证：validity 71/71；全量标准 526（508 pass + 18 skipped）、full live 526/526；8 项目 scope 矩阵 SHA256 不变（`626858f0…674b`，0 越界、0 错误）。
 - 限制：没有真实权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。
