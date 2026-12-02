@@ -84,6 +84,15 @@ function childSessionInfo(agent) {
   return { child: false, reason: null };
 }
 
+function originCounts(facts) {
+  const out = {};
+  for (const fact of facts ?? []) {
+    const key = fact?.origin === "fact-api" ? "fact-api" : "topic";
+    out[key] = (out[key] ?? 0) + 1;
+  }
+  return out;
+}
+
 export class MemoryReflexApp {
   constructor(ctx, userConfig = {}, deps = {}) {
     this.ctx = ctx;
@@ -669,7 +678,15 @@ export class MemoryReflexApp {
         apiVersion: this.factApi.lastHealth?.apiVersion ?? null,
         relationRevision: this.factApi.lastHealth?.relationRevision ?? null,
         corpusCompleteness: this.factApi.lastHealth?.corpusCompleteness ?? null,
-        generation: this.factApi.lastHealth?.generation ?? null
+        generation: this.factApi.lastHealth?.generation ?? null,
+        // Record which assertions came back, not just how many: without the
+        // identities an audit cannot tell whether v2 supplied a candidate or
+        // whether a base Topic fact won selection.
+        facts: apiResult.facts.slice(0, 10).map((f) => ({
+          id: f.id, nativeId: f.nativeId ?? null, uri: f.sourceUri ?? null,
+          lifecycle: f.lifecycleStatus ?? null, eligibility: f.eligibilityStatus ?? null,
+          origin: f.origin ?? null
+        }))
       });
       const resolved = await this.resolveFactApiSuccessors({ state, need, facts: apiResult.facts, scopeUri, timeoutMs: effectiveTimeout, signal });
       if (resolved.length) {
@@ -1250,7 +1267,11 @@ export class MemoryReflexApp {
       sessionId: state.sessionId, turn: payload.turn, step: payload.step, mode,
       decisionFrame: summarizeDecisionFrame(state.decisionFrame),
       needs: open.map((n) => ({ id: n.id, kind: n.kind, gap: n.gap.type, question: n.question, blocking: n.blocking, decisionId: n.decision?.id ?? null, focus: n.structure?.focus ?? null, requiredAttribute: n.structure?.requiredAttribute ?? null })),
-      candidates: open.map((n) => ({ need: n.id, candidateIds: this.candidatesFor(view, n.id, state.step).map((f) => f.id) })),
+      candidates: open.map((n) => {
+        const facts = this.candidatesFor(view, n.id, state.step);
+        return { need: n.id, candidateIds: facts.map((f) => f.id), candidateOrigins: originCounts(facts) };
+      }),
+      selectedOrigins: originCounts(selection.groups.flatMap((g) => g.facts ?? [])),
       decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, rank: g.score.rank ?? g.score.v, tokens: g.score.tokens, decisionUtility: g.score.components?.decisionUtility ?? null, knowledgeGain: g.score.knowledgeGain ?? null, contextStates: g.contextStates ?? [] })),
       context: contextKnowledge ? contextKnowledge.summary() : null,
       abstained: selection.abstained, rejected: selection.rejected, attempt: attempt.reason,

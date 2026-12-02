@@ -1257,3 +1257,10 @@
 - 修改 `retrieval.factApi.maxFacts` 40→10、`timeoutMs` 1200→8000；v2 只承担资格/后继/少量补充。
 - 8 条 held-out 复跑 **8/8 success**，8/8 `fact_api_query returned=10`、0 次 `fact_api_failed`，v2 partial 4.2–5.7 s，总耗时 15–36 s。
 - 限制：8 条注入仍全部是 base Topic 事实，0 条 `asrt-` 被选中；不证明 v2 召回增益。证据 `docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`（3,547 B，SHA256 `5bb3ba4ba2e172a013b43c248580ec5718f0ea5e0f2a1196a5936899f0127a83`）、结果 `eval/results/task-performance-heldout-v2-limit10.json`（13,710 B，SHA256 `36030d1fa84e207016072a9e1482259ef6cd9c1d30e15d97b0c15c31e620a695`）；测试 524（标准 506 pass + 18 skipped、live 524/524）证据 `docs/evidence/tests-full-20261203w.txt`（38,208 B，SHA256 `05e4e884…65bf`）、`tests-full-20261203x.txt`（38,077 B，`2e0a7266…0b8a`）；D-163；evaluation §2.72。
+
+## 125. Fact API v2 候选身份与来源归因（2026-12-03）
+
+- `fact_api_query` 记录最多 10 条返回断言的 id/nativeId/uri/lifecycle/eligibility/origin；`pre_step_decision` 记录每个 need 的 `candidateOrigins` 与整体 `selectedOrigins`。
+- H6 真机（`session-63812142-3917-4a07-8dc1-03be95ad4b09`）：v2 返回 10 条，全部 unknown/conditional；候选 54 topic + 10 fact-api；选中 1 条 topic，v2 选中 0。
+- 污染：v2 候选中含 `coverage-external-review.md` 的 `asrt-f85571a7da473a307319`，未获胜。
+- 证据 `docs/evidence/V2-ATTRIBUTION-H6-20261203.json`；测试 524（标准 506 pass + 18 skipped、live 524/524）证据 `tests-full-20261203y.txt`（38,188 B，`57940d2c…e404`）、`tests-full-20261203z.txt`（38,066 B，`e0d92997…5f48`）；D-164；evaluation §2.73。

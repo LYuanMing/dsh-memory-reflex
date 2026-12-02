@@ -203,3 +203,10 @@
 - 复跑 8 条 held-out：**8/8 success**，8/8 任务 `fact_api_query returned=10`、0 次 `fact_api_failed`，v2 partial 4.2–5.7 s；总耗时 15–36 s。
 - 关键限制：8 条注入仍全部是 base Topic 事实（`F41849f5df6`/`F3e8b92eae4`/`F54971e3e0d`），**0 条 asrt 被选中**——本实验只证明“v2 在预算内可用、不拖累基路径”，不证明 v2 召回增益。
 - 证据：`docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`；结果 `eval/results/task-performance-heldout-v2-limit10.json`（SHA256 `36030d1f…a695`）；测试 524（标准 506 pass + 18 skipped、live 524/524）证据 `tests-full-20261203w.txt`/`tests-full-20261203x.txt`；D-163。
+
+## 15. v2 候选身份与来源归因（2026-12-03）
+
+- `fact_api_query` 现在记录最多 10 条返回断言的 id/nativeId/uri/lifecycle/eligibility/origin；`pre_step_decision` 记录 `candidateOrigins` 与 `selectedOrigins`。
+- H6 真机：v2 返回 10 条（全部 unknown/conditional），候选 54 topic + 10 fact-api，**选中 1 条 topic、v2 选中 0**。
+- 污染观察：v2 候选中出现 `coverage-external-review.md`（评测自生成 topic）的断言；虽未获胜，但说明 v2 候选池在 limit 10 下仍可能携带评测内容。
+- 证据：`docs/evidence/V2-ATTRIBUTION-H6-20261203.json`；D-164。

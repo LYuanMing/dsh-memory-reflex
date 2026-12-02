@@ -2473,3 +2473,13 @@
 **结果**：8 条 held-out 复跑 **8/8 success**；8/8 任务 `fact_api_query returned=10`、0 次 `fact_api_failed`，v2 partial 4.2–5.7 s，总耗时 15–36 s。
 
 **限制**：8 条注入仍全部是 base Topic 事实（`F41849f5df6`/`F3e8b92eae4`/`F54971e3e0d`），0 条 `asrt-` 被选中；只证明 v2 在预算内可用且不拖累基路径，不证明召回增益。结果 `eval/results/task-performance-heldout-v2-limit10.json`（SHA256 `36030d1f…a695`）；证据 `docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`。
+
+## D-164 v2 候选身份与来源归因日志
+
+**问题**：`fact_api_query` 只记录返回条数，无法回答“v2 返回了哪些断言、是否进入候选、是否被选中”，也无法审计 v2 候选是否夹带评测自生成 topic。
+
+**修改**：`fact_api_query` 增 `facts`（最多 10 条：id/nativeId/uri/lifecycle/eligibility/origin）；`pre_step_decision` 的每个 need 增 `candidateOrigins`，并增整体 `selectedOrigins`。`originCounts` 只区分 `fact-api` 与 `topic`，不推断其他来源。
+
+**真机 H6**（session `session-63812142-3917-4a07-8dc1-03be95ad4b09`）：v2 返回 10 条，全部 lifecycle=unknown、eligibility=conditional；候选 54 topic + 10 fact-api；**选中 1 条 topic，v2 选中 0**；v2 候选中包含 `coverage-external-review.md`（评测自生成 topic）的断言 `asrt-f85571a7da473a307319`，说明 v2 候选池在 limit 10 下仍会携带评测污染，但本例未获胜。
+
+**限制**：单任务、单模型；只记录候选身份，不改变选择；评测 topic 未获授权删除，生产 Reflex 不做 eval 过滤。

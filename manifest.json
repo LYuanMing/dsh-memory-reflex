@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "9229f6279bfb26ccbdd8526b05dba7ab56d18a6cfc897fee42df81712960cf87",
-      "bytes": 294059
+      "sha256": "6bc3e865e2ac63dd0d3fc7485eeaa107697b1ee7cf8f7fa4ba05a04b2e3afc5c",
+      "bytes": 295155
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "ad9b3ba09085a8eb1b0d74cf6a23d81b6598c3889474d12e815870755728c8fa",
-      "bytes": 168287
+      "sha256": "8e00de7631c737054a60307a8fcb7c99c7214a27c3a6bc7cab3ccee7b3f82802",
+      "bytes": 169081
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "4ba7748633f9fec43781d4b7612ae886d5c00ddfbdcccae63c11da45299a2d0e",
-      "bytes": 62397
+      "sha256": "3632cd9db0c9d7e6079250f669abc766701a4b1f27beddf8e6f3d8149328c9b1",
+      "bytes": 62966
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "9a9a2012a8e8f49da65a01cdd3b271c4c5894c9cbc92aa6b84b20155977238a4",
-      "bytes": 180476
+      "sha256": "d40d268eebaa6ddec24e087ff84e34a43277c1620b2ec67a538a0d48d5bd5c72",
+      "bytes": 181301
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -474,8 +474,8 @@
     },
     "taskPerformanceReport": {
       "path": "docs/E7_TASK_PERFORMANCE.md",
-      "sha256": "e2c9c2adc5ef8e298333e96e63726e990bf3d9a2a1b49a20ea338baa71da9174",
-      "bytes": 22690
+      "sha256": "b02e83754e1108b43de155c018bacd24a79a7d0376a545e319cb937206c2c2aa",
+      "bytes": 23319
     },
     "taskPerformanceCases": {
       "path": "eval/task-performance-cases.json",
@@ -931,6 +931,11 @@
       "path": "probe/reflex-factindex-v2-limit10.patch.yml",
       "sha256": "3241c0c712d1670aef4b0e25851dbd529f898883c49a5a8b30a44c42e4c8b3d0",
       "bytes": 2694
+    },
+    "v2AttributionEvidence": {
+      "path": "docs/evidence/V2-ATTRIBUTION-H6-20261203.json",
+      "sha256": "bae709e4a5b8ebb24fb1f5bddaf91bd05dc802231389ab0215c8300ccb74a3dc",
+      "bytes": 3793
     }
   },
   "acceptance": {
@@ -979,12 +984,12 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203w.txt",
-        "standardSha256": "05e4e88490ac4be7076c7b72dbb02f36f454072f92fc6307c8c1942548bf65bf",
-        "standardBytes": 39277,
-        "full": "docs/evidence/tests-full-20261203x.txt",
-        "fullSha256": "2e0a7266fa821df2013071b5ad2b8589165f18f23fd3d380133a0d9f8cbc0b8a",
-        "fullBytes": 39146,
+        "standard": "docs/evidence/tests-full-20261203y.txt",
+        "standardSha256": "57940d2cd5f1c101dac2ffc97a5f0f17c72144cf54f0f73b7c3ddc1b4498e404",
+        "standardBytes": 39257,
+        "full": "docs/evidence/tests-full-20261203z.txt",
+        "fullSha256": "e0d929977c21199bd053701768d6f0e49ff872479a8c7e2b38a03939fb0f5f48",
+        "fullBytes": 39135,
         "count": {
           "tests": 524,
           "pass": 524,
@@ -6209,6 +6214,30 @@
           "Single run, qwen3.5:4b-32k, assistant-audited.",
           "The v2 assertion search is lexical and serializes whole assertions; 4-6 s per query is backend cost."
         ]
+      },
+      "v2Attribution": {
+        "status": "isolated-observed",
+        "date": "2026-12-03",
+        "task": "H6",
+        "session": "session-63812142-3917-4a07-8dc1-03be95ad4b09",
+        "returned": 10,
+        "candidateOrigins": {
+          "topic": 54,
+          "fact-api": 10
+        },
+        "selectedOrigins": {
+          "topic": 1
+        },
+        "v2Selected": 0,
+        "contaminationCandidate": "viking://user/admin/memories/topics/openviking/coverage-external-review.md",
+        "evidence": {
+          "report": "docs/evidence/V2-ATTRIBUTION-H6-20261203.json",
+          "reportSha256": "bae709e4a5b8ebb24fb1f5bddaf91bd05dc802231389ab0215c8300ccb74a3dc"
+        },
+        "limitations": [
+          "Single task and model; logging only, no selection change.",
+          "The evaluation topic is still present in production; production Reflex does not filter it."
+        ]
       }
     },
     "capabilities": [
@@ -6353,6 +6382,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T22:22:14.359Z",
+  "updatedAt": "2026-12-02T22:37:29.539Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

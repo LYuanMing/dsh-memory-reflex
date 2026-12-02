@@ -397,3 +397,9 @@
 - `retrieval.factApi.maxFacts` 40→10、`timeoutMs` 1200→8000；v2 只承担资格/后继/少量补充。
 - 8 条 held-out：8/8 success、8/8 `fact_api_query returned=10`、0 次失败、v2 partial 4.2–5.7 s；但 8 条注入仍全是 base Topic 事实、0 条 `asrt-` 被选中。
 - D-163；evaluation §2.72；证据 `docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`；结果 `eval/results/task-performance-heldout-v2-limit10.json`。
+
+## Fact API v2 候选归因（2026-12-03）
+
+- `fact_api_query` 记录最多 10 条返回断言的 id/nativeId/uri/lifecycle/eligibility/origin；`pre_step_decision` 记录 `candidateOrigins`/`selectedOrigins`。
+- H6 真机：v2 返回 10 条（全 unknown/conditional），候选 54 topic + 10 fact-api，选中 1 条 topic、v2 选中 0；候选中含 `coverage-external-review.md` 的评测自生成断言，未获胜。
+- D-164；evaluation §2.73；证据 `docs/evidence/V2-ATTRIBUTION-H6-20261203.json`；测试 524（506 pass + 18 skipped；live 524/524）。

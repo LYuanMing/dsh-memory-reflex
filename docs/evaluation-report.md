@@ -1281,3 +1281,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 关键限制：8 条注入仍全部是 base Topic 事实（`F41849f5df6`/`F3e8b92eae4`/`F54971e3e0d`），**0 条 `asrt-` 事实被选中**；本实验不证明 v2 召回增益。
 - 结果 `eval/results/task-performance-heldout-v2-limit10.json`（SHA256 `36030d1f…a695`）；证据 `docs/evidence/V2-LIMIT10-HELDOUT-20261203.json`；D-163。
 - 证据 `docs/evidence/TASK-PERFORMANCE-PROGRESSIVE-20261203.json`（4,617 B，SHA256 `9fafc3f117f505890be26279257997935f0886f4345859a8cd1c5eab8c045650`）与结果 `eval/results/task-performance-heldout-factindex-v2-progressive-20261203.json`（SHA256 `fd257dd0862c899b5b84f34bb46d1bace901984597138cc589c1d751f5168bdc`）；D-162。
+
+### 2.73 v2 候选身份与来源归因（2026-12-03）
+
+- `fact_api_query` 新增最多 10 条返回断言的身份（id/nativeId/uri/lifecycle/eligibility/origin）；`pre_step_decision` 新增 `candidateOrigins` 与 `selectedOrigins`。
+- H6 真机（`session-63812142-3917-4a07-8dc1-03be95ad4b09`）：v2 返回 10 条，全部 lifecycle=unknown、eligibility=conditional；候选 54 topic + 10 fact-api，选中 1 条 topic、v2 选中 0。
+- 污染：v2 候选中包含 `coverage-external-review.md`（评测自生成 topic）的 `asrt-f85571a7da473a307319`，但未获胜。
+- 限制：单任务、单模型；只记录身份，不改变选择；生产 Reflex 不做 eval 过滤，评测污染仍需在评测侧排除。证据 `docs/evidence/V2-ATTRIBUTION-H6-20261203.json`；D-164。

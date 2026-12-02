@@ -5,7 +5,7 @@ import { makeConfig, makeFact } from "../helpers.mjs";
 
 const agent = { id: "session-fact-api" };
 const msg = (text) => ({ id: "m-" + Math.random(), role: "user", source: { kind: "user" }, content: [{ type: "text", text }] });
-const fact = makeFact({ id: "F777", nativeId: "F007", statement: "固件 v1.4 需要串口 COM15。", answersGap: ["version", "condition"], entities: ["COM15", "v1.4"] });
+const fact = makeFact({ id: "F777", nativeId: "F007", origin: "fact-api", statement: "固件 v1.4 需要串口 COM15。", answersGap: ["version", "condition"], entities: ["COM15", "v1.4"] });
 
 function records() { return []; }
 function makeApp(factApi) {
@@ -29,7 +29,12 @@ test("fact api candidates can enter the pool when topic recall returns nothing",
   assert.ok(calls >= 1);
   assert.equal(d.messages.length, 2, JSON.stringify(d.messages));
   const decisions = app.testLogs.decisions.records ?? [];
-  assert.ok(decisions.some((r) => r.kind === "fact_api_query" && r.returned === 1));
+  const query = decisions.find((r) => r.kind === "fact_api_query" && r.returned === 1);
+  assert.ok(query);
+  assert.deepEqual(query.facts.map((f) => f.id), ["F777"]);
+  const decision = decisions.find((r) => r.kind === "pre_step_decision");
+  assert.deepEqual(decision.selectedOrigins, { "fact-api": 1 });
+  assert.deepEqual(decision.candidates.find((c) => c.candidateOrigins["fact-api"] >= 1).candidateOrigins, { "fact-api": 1 });
 });
 
 test("fact api failure falls back to topic recall without breaking the step", async () => {

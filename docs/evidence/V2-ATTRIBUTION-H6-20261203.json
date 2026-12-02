@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "experiment": "v2-candidate-attribution-h6",
+  "date": "2026-12-03",
+  "purpose": "Record the identities and origins of Fact API v2 candidates and whether any won selection, now that fact_api_query logs returned assertions.",
+  "run": {
+    "task": "H6 (recallMaxTokens current value)",
+    "arm": "B (Reflex active + FactIndex hybrid + Fact API v2 maxFacts 10)",
+    "session": "session-63812142-3917-4a07-8dc1-03be95ad4b09",
+    "patch": "probe/reflex-factindex-v2-limit10.patch.yml",
+    "backend": "isolated Fact API v2 127.0.0.1:1946, generation gen-d71ec77d894471682c7e4dbe",
+    "queryMs": 3678
+  },
+  "result": {
+    "returned": 10,
+    "candidateOrigins": {
+      "topic": 54,
+      "fact-api": 10
+    },
+    "selectedOrigins": {
+      "topic": 1
+    },
+    "selected": [
+      "F54971e3e0d"
+    ],
+    "v2Selected": 0
+  },
+  "returnedFacts": [
+    {
+      "id": "asrt-c7ad650dad1303423810",
+      "uri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-c10738490ea46a03ad19",
+      "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-a781f01b8d452da9cbad",
+      "uri": "viking://user/admin/memories/topics/openviking/memory-ops-implementation-audit.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-c35cd47c50972e1af413",
+      "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-f85571a7da473a307319",
+      "uri": "viking://user/admin/memories/topics/openviking/coverage-external-review.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-657e45de68d94a789a79",
+      "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-40414850ba9fea0a052c",
+      "uri": "viking://user/admin/memories/topics/openviking/dsh-plugin-config.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-d1eeb6da8094d071c112",
+      "uri": "viking://user/admin/memories/topics/openviking/context-notes.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-045a544b394544863d2e",
+      "uri": "viking://user/admin/memories/topics/openviking/memory-consistency-observability.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    },
+    {
+      "id": "asrt-7112f3dc49b2bf7985b6",
+      "uri": "viking://user/admin/memories/topics/openviking/memory-type-ownership.md",
+      "lifecycle": "unknown",
+      "eligibility": "conditional"
+    }
+  ],
+  "findings": [
+    "All ten v2 candidates are lifecycle=unknown / eligibility=conditional; none is a bare current assertion.",
+    "One candidate comes from coverage-external-review.md, an evaluation-generated topic; v2 candidate pools therefore carry evaluation contamination even at limit 10, although it did not win selection.",
+    "The injected fact is a base Topic fact (F54971e3e0d). v2 contributed candidates but no selected fact, consistent with D-163."
+  ],
+  "limitations": [
+    "One H6 run, single model, assistant-audited; not a quality comparison.",
+    "The backend generation is the isolated snapshot; production Fact API is not enabled.",
+    "The evaluation topic remains in the production corpus because deletion was not authorized; corpus-filter is applied only in evaluation scripts."
+  ]
+}
