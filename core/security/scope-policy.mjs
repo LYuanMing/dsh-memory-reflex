@@ -53,13 +53,20 @@ export function hasTaskBasis(text, at = -1) {
  * (c) a configured project name that appears in the task text near a task-basis
  * word, and (d) an explicit cap. Unknown projects never expand to the corpus.
  */
-export function resolveEffectiveScopes({ config, need = null, frame = null }) {
+export function resolveEffectiveScopes({ config, need = null, frame = null, currentTaskOnly = false }) {
   const base = { project: config.scope.project, scopeUri: config.scope.scopeUri, source: "session", basis: "default" };
   const denied = [];
   if (config.scope.mode !== "multi-project" || !config.scope.allowCrossProject) {
     return { scopes: [base], denied, multiProject: false };
   }
-  const texts = [need?.question, need?.structure?.goal, frame?.objective, frame?.pendingDecision].filter(Boolean).map(String);
+  // Pre-step revalidation asks whether the *current* task still justifies a
+  // cross-project read. An open need's original question is historical task
+  // text; if it is included, a permission granted two turns ago can never be
+  // revoked just because the user moved on.
+  const texts = (currentTaskOnly
+    ? [frame?.objective, frame?.pendingDecision]
+    : [need?.question, need?.structure?.goal, frame?.objective, frame?.pendingDecision]
+  ).filter(Boolean).map(String);
   const explicit = need?.scopeProject ?? need?.structure?.scopeProject ?? null;
   const out = [base];
   const cap = Math.max(1, Number(config.scope.maxCrossProjectScopes ?? 2));

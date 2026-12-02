@@ -63,6 +63,17 @@ test("project names match on ASCII boundaries, not prefixes", () => {
   }
 });
 
+test("pre-step current-task scope ignores an old need question", () => {
+  const config = base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: ["beta"] } });
+  const need = { question: "对比 alpha 与 beta 项目的历史" };
+  const frame = { objective: "alpha 的默认值是多少？", pendingDecision: "回答 alpha" };
+  const normal = resolveEffectiveScopes({ config, need, frame });
+  assert.deepEqual(normal.scopes.map((s) => s.project), ["alpha", "beta"]);
+  const current = resolveEffectiveScopes({ config, need, frame, currentTaskOnly: true });
+  assert.deepEqual(current.scopes.map((s) => s.project), ["alpha"]);
+  assert.equal(current.denied.length, 0);
+});
+
 test("the allowlist accepts eight entries and rejects nine", () => {
   const eight = Array.from({ length: 8 }, (_, i) => "p" + (i + 1));
   const ok = base({ scope: { project: "alpha", mode: "multi-project", allowCrossProject: true, projects: eight } });

@@ -1028,7 +1028,7 @@ test("pre-step narrows an open need's effective scope when the task no longer na
   const other = "viking://user/admin/memories/topics/other/";
   const need = makeNeed({
     id: "need-scope", kind: "knowledge", blocking: false,
-    question: "OpenViking 的默认值是多少？", entities: ["OpenViking"],
+    question: "对比 OpenViking 与 other 项目的历史", entities: ["OpenViking", "other"],
     gap: { type: "parameter", description: "默认值", resolved: false },
     effectiveScopeUris: [base, other]
   });

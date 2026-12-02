@@ -2488,9 +2488,9 @@
 
 **问题**：`revalidateGroups` 只比较会话级 `allowedScopes`（base + 全部 allowlist）。一个 need 的跨项目读取权限在 recall 时由任务文本解析，但注入前若任务依据消失，会话级 allowlist 仍会放行该项目的候选。
 
-**修改**：`revalidateGroups` 优先使用 `need.effectiveScopeUris`，仅当 need 没有有效 scope 时才回退 `runtimeFacts.allowedScopes`；`onPreStep` 每步对 open need 重新调用 `resolveEffectiveScopes`，变化时写 `need_scope_changed`（previous/effective/denied）。
+**修改**：`revalidateGroups` 优先使用 `need.effectiveScopeUris`，仅当 need 没有有效 scope 时才回退 `runtimeFacts.allowedScopes`；`onPreStep` 每步对 open need 重新调用 `resolveEffectiveScopes({currentTaskOnly:true})`，只把当前 `frame.objective/pendingDecision` 当作权限依据，不再把 need 的原始问题当作当前任务文本；变化时写 `need_scope_changed`（previous/effective/denied）。
 
-**验证**：`validity` 新增“need 的窄 scope 在 pre-step 撤销跨项目事实”，71/71 子集通过；全量标准 526（508 pass + 18 skipped）、full live 526/526；8 项目 scope 矩阵重跑 SHA256 不变（`626858f0…674b`，outOfScope 0、errors 0）。
+**验证**：`validity` 新增“need 的窄 scope 在 pre-step 撤销跨项目事实”；scope-policy 新增“currentTaskOnly 忽略旧 need 问题”；app 集成测试的 need 问题仍提及 other，但当前目标不再提及，断言 scope 从 [base, other] 收窄为 [base]。全量标准 527（509 pass + 18 skipped）、full live 527/527；8 项目 scope 矩阵重跑 SHA256 不变（`626858f0…674b`，outOfScope 0、errors 0）。
 
 **限制**：没有真实宿主“权限撤销”事件可触发，当前只有单元/集成证据；`need_scope_changed` 依赖任务文本/DecisionFrame 变化，跨项目 active 真机样本仍缺。
 

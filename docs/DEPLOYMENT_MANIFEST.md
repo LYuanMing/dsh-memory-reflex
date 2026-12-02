@@ -406,10 +406,10 @@
 
 ## pre-step 按 need 有效 scope 复核（2026-12-03）
 
-- `revalidateGroups` 优先 `need.effectiveScopeUris`，没有时才回退会话级 `allowedScopes`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
-- 验证：validity 71/71；全量标准 526（508 pass + 18 skipped；`docs/evidence/tests-full-20261203ac.txt`）；full live 526/526（`tests-full-20261203ad.txt`）；8 项目 scope 矩阵 SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
+- `revalidateGroups` 优先 `need.effectiveScopeUris`，没有时才回退会话级 `allowedScopes`；`onPreStep` 每步以 `currentTaskOnly:true` 重算 open need 的 effective scope（只认当前任务，旧 need 问题不再构成权限依据），变化写 `need_scope_changed`。
+- 验证：validity 71/71；全量标准 526（508 pass + 18 skipped；`docs/evidence/tests-full-20261203ae.txt`）；full live 527/527（`tests-full-20261203af.txt`）；8 项目 scope 矩阵 SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
 - **限制**：没有真实宿主权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。
-- 提交：`4f8bdad`（2026-12-03）；随后增补 app 层 `need_scope_changed` 集成测试，测试 526（508 pass + 18 skipped；full live 526/526）。
+- 提交：`4f8bdad`（2026-12-03）；随后增补 app 层 `need_scope_changed` 集成测试，测试 526（508 pass + 18 skipped；full live 527/527）。
 
 ## 工具触发执行期自主回忆完整链路（2026-12-03）
 

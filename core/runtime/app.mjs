@@ -1119,7 +1119,7 @@ export class MemoryReflexApp {
     // text. A cross-project permission granted on an earlier turn must not
     // survive into a turn whose task no longer names that project.
     for (const need of open) {
-      const plan = resolveEffectiveScopes({ config: this.config, need, frame: state.decisionFrame });
+      const plan = resolveEffectiveScopes({ config: this.config, need, frame: state.decisionFrame, currentTaskOnly: true });
       const next = plan.scopes.map((scope) => scope.scopeUri);
       const previous = need.effectiveScopeUris ?? null;
       if (next.length) need.effectiveScopeUris = next;
