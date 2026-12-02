@@ -1209,3 +1209,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 证据 `eval/results/task-performance-heldout-20261203.json`（28,864 B，`749d4c8a…71c01`）；修复前对照 `task-performance-heldout-ab-20261203.json`（0/4）、H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7…b82cd`）。测试 513（495 pass + 18 skipped）/ live 513。D-153。
 - 限制：8 条、单模型、assistant_curated；held-out 不是盲测/人审；修复在失败后发生，是 before/after 不是随机对照。
 - **四臂补充（2026-12-03 晚）**：A 0/8、B 8/8、D（每次工具结果后注入 5 条原始 topic 片段）0/8（8/8 注入，答案多为 500/100 等旧值或明确不知道，p50/p95 33,619/70,514 ms）、P（B + knowledgeWeight 0.2）8/8（8/8 注入，p50/p95 17,872/43,694 ms）；D 与 B 注入量相近却全错，说明“有注入”不等于有帮助，选择性事实注入才是本组差异来源。
+
+### 2.64 跨领域负控制复测：0/400 注入（2026-12-03）
+
+- 目的：把 v2 的 100 条 DSH/OpenViking 记忆插件问题原样打到两个域不相交的语料（sparklink-eval 固件、6tisch-parallel-join 协议/运维），top5 与 top14 各跑一遍，共 4 组 ×100。
+- 结果：4 组全部 `injected=0`、`abstained.gap_not_covered=100`，无检索错误。
+- 先修了一个评测缺陷：旧脚本直接使用 v2 标签里的 `entities`（V2-P036 只有 `timeout`），实体检查退化为“事实含 timeout”，使 6tisch top14 出现 1 条假注入（F005，supervisor `timeout=90`）。改用与生产同款的 `extractQuestionEntities` 后，P036 提取出 `Ollama`，同一候选被 `entity_mismatch` 拒绝；四组复跑 0/400。旧结果保留为“评测口径错误”的证据，不再作为 1/100 假阳性率引用。
+- 含义：在域不相交语料上，K=0 + grounding 未产生注入，支持“宁弃权不注入”的精度优先；但不衡量召回，也不证明真实任务收益；v2 标签为 assistant_curated，非人审。
+- 证据：`eval/results/cross-corpus-prod-20261203.json`（621 B，DEC43938…B2C4C0）、`cross-corpus-prod-top14-20261203.json`（622 B，4FBD8257…C706）、`cross-corpus-6tisch-prod-20261203.json`（633 B，42FF187E…0BDE）、`cross-corpus-6tisch-prod-top14-20261203.json`（634 B，23E39583…1010A）。

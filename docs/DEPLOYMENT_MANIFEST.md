@@ -328,3 +328,10 @@
 - 限制：8 条任务、一个 4B 模型、assistant_curated；held-out 仅表示写规则时未使用，不是盲测/人审；H1–H4 修复在首轮失败后发生，是 before/after 不是随机对照；不是生产 Task Success。生产 Active/Tier2 仍关闭。
 - 四臂补充（2026-12-03 晚）：D 臂（每次工具结果后注入 5 条原始 topic 片段）0/8，8/8 注入，p50/p95 33,619/70,514 ms；P 臂（B + `select.knowledgeWeight 0.2`）8/8，8/8 注入，p50/p95 17,872/43,694 ms。D 与 B 注入量相近但全错。
 - 构建提交：`f10e2e4`（8 条合并）→ `2b42792`（JOINT 记录）→ `3320831`（D/P 四臂）；分支 joint/m14964-integration。
+
+## 跨领域负控制复测（2026-12-03）
+
+- 修复 `eval/cross-corpus-control.mjs` 的实体口径：改用生产 `extractQuestionEntities`，不再用 v2 标签 `entities`；旧口径让 P036 只剩 `timeout`，6tisch top14 出现 1 条 `timeout=90` 的假注入。
+- 两个域不相交语料（sparklink-eval、6tisch-parallel-join）× top5/top14 × 100 条问题 = 400 次真实 find+select：0 注入、全部 gap_not_covered、0 检索错误。
+- 证据：`eval/results/cross-corpus-{prod,prod-top14,6tisch-prod,6tisch-prod-top14}-20261203.json`；D-155；evaluation §2.64。
+- 限制：只证明域外不注入，不证明召回或任务收益；标签 assistant_curated。生产 Active/Tier2 仍关闭。

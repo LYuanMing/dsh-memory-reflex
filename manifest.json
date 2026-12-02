@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e6debbdd27be1257c0f7e7da139b79890d71e0477fd088181910ef7466efeaa5",
-      "bytes": 279381
+      "sha256": "071f94520153c430fdf7f627c9d31d2fbc454cacaff9bd909ae21411ba6fe6da",
+      "bytes": 280923
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "18c3abb0bf9cbfd96345fe9a88f2ced115c4392ad105895b126dbdc52d55e6dd",
-      "bytes": 157065
+      "sha256": "3ceeab20d5d39b310037802d7604676ebb3ccdc0d100aa4ebe72b95ed7c624ac",
+      "bytes": 158454
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "fead8c52648fd06d3edaa04f6d99be7655b54a2a0df44b03a0776e8773d4481e",
-      "bytes": 34978
+      "sha256": "7645c948b81992872f6a7afb046f988b4927c13514ae393c198031fb794da4da",
+      "bytes": 35651
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "797debfb588900060f20c7074ba407f0ade1f961c34d4defceb103dfbd5e61eb",
-      "bytes": 54843
+      "sha256": "352b5a3dca8275dfd0c97f536b26d23f73876d378dcc714010e90df900cd4a4a",
+      "bytes": 55561
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "f69a7021d65aefbf1eb98b6ed33057a70cb4d6381e82e4e8ca66f337fde0f2c7",
-      "bytes": 172505
+      "sha256": "39c77b246f72864beefd6b0058ea0e22126ea17b940834ee04687b8fb3c404e9",
+      "bytes": 173361
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -856,6 +856,26 @@
       "path": "eval/results/task-performance-heldout-d-20261203.json",
       "sha256": "407440b9bc8e3052e3d09b1a0974cb4f17b1492cf9a6b81151fab6073ccf29e9",
       "bytes": 15417
+    },
+    "crossCorpus0": {
+      "path": "eval/results/cross-corpus-prod-20261203.json",
+      "sha256": "dec43938b2c49c9af27eb14e7f807d18cc600eb5d61bbdc052ff1f7748b2c4c0",
+      "bytes": 621
+    },
+    "crossCorpus1": {
+      "path": "eval/results/cross-corpus-prod-top14-20261203.json",
+      "sha256": "4fbd825768ebf4624ba6ebfc774aea05e8b5c8fdccfc34b460a9ee4feb2dc706",
+      "bytes": 622
+    },
+    "crossCorpus2": {
+      "path": "eval/results/cross-corpus-6tisch-prod-20261203.json",
+      "sha256": "42ff187ee7ca8f83999c047b8b5ac4f944248480ebb5ade8a5f21a268f800bde",
+      "bytes": 633
+    },
+    "crossCorpus3": {
+      "path": "eval/results/cross-corpus-6tisch-prod-top14-20261203.json",
+      "sha256": "23e39583511a7244e5f5c97b0e20a8dc2dfcceeb4725f85fcbb16be91949010a",
+      "bytes": 634
     }
   },
   "acceptance": {
@@ -5815,6 +5835,32 @@
           "not production Task Success"
         ],
         "note": "D injects raw topic excerpts after every tool result and answers 0/8 despite 8/8 injections; P adds knowledgeWeight 0.2 to B and matches B. Selection, not injection volume, drives the difference."
+      },
+      "crossCorpusControl": {
+        "status": "isolated-validated",
+        "corpora": [
+          "sparklink-eval",
+          "6tisch-parallel-join"
+        ],
+        "depths": [
+          5,
+          14
+        ],
+        "tasksPerRun": 100,
+        "runs": 4,
+        "injections": 0,
+        "harnessFix": "use extractQuestionEntities instead of dataset entities; V2-P036 previously reduced to timeout, which admitted a 6tisch timeout=90 fact",
+        "evidence": [
+          "eval/results/cross-corpus-prod-20261203.json",
+          "eval/results/cross-corpus-prod-top14-20261203.json",
+          "eval/results/cross-corpus-6tisch-prod-20261203.json",
+          "eval/results/cross-corpus-6tisch-prod-top14-20261203.json"
+        ],
+        "limitations": [
+          "measures false injection only, not recall or task success",
+          "v2 questions and labels are assistant_curated",
+          "corpus snapshots drift"
+        ]
       }
     },
     "capabilities": [
@@ -5959,6 +6005,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T18:43:52.821Z",
+  "updatedAt": "2026-12-02T19:18:10.276Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

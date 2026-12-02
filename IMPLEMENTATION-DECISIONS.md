@@ -2354,3 +2354,15 @@
 **证据**：`eval/results/task-performance-heldout-20261203.json`（重算后见 manifest）；修复前 `task-performance-heldout-ab-20261203.json`（14,931 B，`13117ee2…57cb`）；修复后 B `task-performance-heldout-b-fixed-20261203.json`（6,583 B，`e11936ae…745a`）；H5–H8 原始运行 `task-performance-heldout2-ab-20261203.json`（13,593 B，`12ad41d7…b82cd`）；测试 `docs/evidence/tests-full-20261203g.txt`（`992784a7…51b5`，标准）、`tests-full-20261203h.txt`（`105d0101…2714`，live）。
 
 **限制**：8 条任务、一个 4B 模型、assistant_curated 标签；held-out 仅表示写规则时未使用，不是盲测或人审；H1–H4 的修复在看到首轮失败后进行，是 before/after，不是随机对照；不能据此宣称生产 Task Success。
+
+## D-155 跨领域负控制的实体口径修复与 0/400 复测（2026-12-03）
+
+**问题**：旧的 `eval/cross-corpus-control.mjs` 直接用 v2 任务标签里的 `entities`（V2-P036 只有 `timeout`），而不是生产 pre-step 的 `extractQuestionEntities`。这使实体检查退化为“事实里是否出现该属性名”，于是 6tisch-parallel-join 语料 top14 出现 1 条假注入：F005 讲 supervisor 的 `timeout=90`，与“Ollama 请求超时”无关。
+
+**修复**：脚本改用 `extractQuestionEntities(task.question)`，与生产同源，并在结果中记录 `entitySource`。复现：P036 生产提取为 `["Ollama", "请求超时，  应设为"]`，同一 F005 被 `assessGrounding` 以 `entity_mismatch`（entity=Ollama）拒绝。
+
+**复测**：sparklink-eval 与 6tisch-parallel-join × top5/top14 × 100 条 v2 问题，共 400 次真实 find+select，全部 `injected=0`、`gap_not_covered=100`，0 检索错误。旧结果保留但标注为口径错误的证据，不再引用为 1/100 假阳性率。
+
+**证据**：`eval/results/cross-corpus-prod-20261203.json`（621 B，DEC43938…B2C4C0）、`cross-corpus-prod-top14-20261203.json`（622 B，4FBD8257…C706）、`cross-corpus-6tisch-prod-20261203.json`（633 B，42FF187E…0BDE）、`cross-corpus-6tisch-prod-top14-20261203.json`（634 B，23E39583…1010A）。
+
+**限制**：只测域外是否误注入，不测召回/Task Success；v2 问题与标签为 assistant_curated，非人审；top5/top14 之外的深度未测；语料快照会漂移。

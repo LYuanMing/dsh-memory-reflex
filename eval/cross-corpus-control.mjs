@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { normalizeConfig } from "../core/config/schema.mjs";
 import { createNeed } from "../core/need/model.mjs";
 import { buildQuery } from "../core/need/query.mjs";
-import { extractEntities, parseTopicsDocument } from "../core/facts/parser.mjs";
+import { extractEntities, extractQuestionEntities, parseTopicsDocument } from "../core/facts/parser.mjs";
 import { FactGraph } from "../core/graph/index.mjs";
 import { select } from "../core/select/pipeline.mjs";
 import { OpenVikingClient } from "../core/retrieval/client.mjs";
@@ -33,7 +33,9 @@ let injected = 0;
 const samples = [];
 const reasons = {};
 for (const task of tasks) {
-  const entities = Array.isArray(task.entities) && task.entities.length ? task.entities : extractEntities(task.question).slice(0, 8);
+  // Use the same entity extraction as the live pre-step, not the dataset label
+  // (V2-P036 labels only "timeout", which makes the entity check vacuous).
+  const entities = extractQuestionEntities ? extractQuestionEntities(task.question) : extractEntities(task.question).slice(0, 8);
   const need = createNeed({ id: "c-" + task.id, kind: task.needKind, question: task.question, entities, gap: { type: task.gapType, description: task.gapType }, blocking: true, step: 1, scopeUri: scope });
   let payload = null;
   try { payload = await client.find(buildQuery(need), { targetUri: scope, limit: maxTopics, readContent: true, timeoutMs: 15000 }); } catch { reasons.retrieval_error = (reasons.retrieval_error || 0) + 1; continue; }
@@ -62,7 +64,8 @@ const summary = {
   generatedAt: new Date().toISOString(),
   kind: "cross-corpus-negative-control",
   scope, project, maxTopics, tasks: tasks.length,
-  note: "v2 questions are about the OpenViking/DSH memory plugin; the sparklink corpus is disjoint firmware knowledge. Every injection is a domain-shift false-positive candidate for manual inspection.",
+  note: "v2 questions are about the OpenViking/DSH memory plugin; the corpus is disjoint firmware/protocol knowledge. Entities come from the production extractor, not the dataset label. Every injection is a domain-shift false-positive candidate for manual inspection.",
+  entitySource: "extractQuestionEntities",
   injected, abstained: reasons, samples
 };
 mkdirSync(join(root, "eval", "results"), { recursive: true });

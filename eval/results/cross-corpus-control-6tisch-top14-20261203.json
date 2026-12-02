@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-02T19:09:51.060Z",
+  "kind": "cross-corpus-negative-control",
+  "scope": "viking://user/admin/memories/topics/6tisch-parallel-join/",
+  "project": "6tisch-parallel-join",
+  "maxTopics": 14,
+  "tasks": 100,
+  "note": "v2 questions are about the OpenViking/DSH memory plugin; the sparklink corpus is disjoint firmware knowledge. Every injection is a domain-shift false-positive candidate for manual inspection.",
+  "injected": 1,
+  "abstained": {
+    "gap_not_covered": 99
+  },
+  "samples": [
+    {
+      "task": "V2-P036",
+      "question": "Ollama 请求超时，timeout 应设为多少秒？",
+      "facts": [
+        {
+          "id": "F005",
+          "statement": "supervisor 心跳停更根因：`pipeline_alive()` 用 `subprocess.run(powershell ...)` 加管道取 WMI 进程表，WMI 查询挂起时孙进程握着管道写端，`timeout=90` 杀掉子进程后读管道仍永久阻塞，整轮循环冻死。来"
+        }
+      ]
+    }
+  ]
+}

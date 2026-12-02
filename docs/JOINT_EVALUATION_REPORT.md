@@ -297,3 +297,9 @@
 - 受控矩阵 14/14；真实 KSC 检索 top64 复测：候选 23/41、正确注入 18/41、选择漏 5、后端漏召回 18、负例误注入 0/59，与 D-144 的 2026-12-01 逐项相同；理想 oracle 仍 1.00。
 - 证据 `eval/results/evolution-semantics-20261202.json`、`ksc-search-evolution-20261202-{pos,neg}.json`；报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`；D-145；标准 498 / 480 pass + 18 skipped，full live 498/498。
 - 限制：Memory Ops 关系裁决未独立验收；不覆盖跨语言改写；78 条 successor_unresolved 来自标记型取代且替代未解析；不是 Task Success，生产 factApi/Active/Tier2 未切换。
+
+### 7.18 跨领域负控制（2026-12-03）
+
+- 100 条 v2 记忆插件问题打到 sparklink-eval 与 6tisch-parallel-join 两个不相交语料，top5/top14 共 400 次真实 find+select：**0 注入**、全部以 gap_not_covered 弃权，无检索错误。
+- 旧脚本使用数据集 `entities`（P036 仅 timeout）导致实体检查退化，6tisch top14 出现 1 条假注入；改用生产 `extractQuestionEntities` 后同一候选被 entity_mismatch 拒绝。
+- 这只证明域外不注入，不证明召回或任务收益；v2 标签为 assistant_curated。证据 `eval/results/cross-corpus-{prod,6tisch-prod,prod-top14,6tisch-prod-top14}-20261203.json`；D-155。
