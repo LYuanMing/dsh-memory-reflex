@@ -1288,3 +1288,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - H6 真机（`session-63812142-3917-4a07-8dc1-03be95ad4b09`）：v2 返回 10 条，全部 lifecycle=unknown、eligibility=conditional；候选 54 topic + 10 fact-api，选中 1 条 topic、v2 选中 0。
 - 污染：v2 候选中包含 `coverage-external-review.md`（评测自生成 topic）的 `asrt-f85571a7da473a307319`，但未获胜。
 - 限制：单任务、单模型；只记录身份，不改变选择；生产 Reflex 不做 eval 过滤，评测污染仍需在评测侧排除。证据 `docs/evidence/V2-ATTRIBUTION-H6-20261203.json`；D-164。
+
+### 2.74 pre-step 按 need 有效 scope 复核（2026-12-03）
+
+- 问题：pre-step 只用会话级 allowlist，need 的跨项目 scope 在 recall 后即使收窄，注入前仍可能放行旧项目候选。
+- 修改：`revalidateGroups` 优先 `need.effectiveScopeUris`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
+- 验证：validity 71/71；全量标准 525（507 pass + 18 skipped）、full live 525/525；8 项目 scope 矩阵 SHA256 不变（`626858f0…674b`，0 越界、0 错误）。
+- 限制：没有真实权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。

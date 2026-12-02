@@ -210,6 +210,23 @@ test("pre-step revalidation drops context-known, revoked-scope and inapplicable 
   assert.deepEqual(reasons, ["context_fully_known", "platform_mismatch:win32", "scope_revoked"]);
 });
 
+test("a need's narrowed effective scopes revoke a cross-project fact at pre-step", () => {
+  const config = makeConfig();
+  const need = makeNeed({ id: "n-scope", question: "另一个项目的最新配置是什么？" });
+  const fact = kscFact({ id: "F-cross", ksc: ksc({}) });
+  fact.scopeUri = "viking://user/admin/memories/topics/other-project/";
+  need.effectiveScopeUris = ["viking://user/admin/memories/topics/main-project/"];
+  const result = revalidateGroups({
+    groups: [{ need, facts: [fact] }],
+    needsById: new Map([[need.id, need]]), config,
+    // The session-wide allowlist still includes other-project; only the need's
+    // own effective scope was narrowed.
+    runtimeFacts: { allowedScopes: ["viking://user/admin/memories/topics/main-project/", fact.scopeUri] }
+  });
+  assert.equal(result.groups.length, 0);
+  assert.deepEqual(result.dropped.map((d) => d.reason), ["scope_revoked"]);
+});
+
 test("a conflicted context fact is kept and annotated by default", () => {
   const config = makeConfig();
   const need = makeNeed({ question: "max_concurrent 默认值是多少？" });

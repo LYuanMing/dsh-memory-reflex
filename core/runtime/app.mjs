@@ -1115,6 +1115,21 @@ export class MemoryReflexApp {
     this.refreshDecisionFrame(state, stimuli.at(-1) ?? null, view);
     trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
     const open = [...view.needs.values()].filter((n) => n.status === "open");
+    // Recompute the effective scope of every open need from the current task
+    // text. A cross-project permission granted on an earlier turn must not
+    // survive into a turn whose task no longer names that project.
+    for (const need of open) {
+      const plan = resolveEffectiveScopes({ config: this.config, need, frame: state.decisionFrame });
+      const next = plan.scopes.map((scope) => scope.scopeUri);
+      const previous = need.effectiveScopeUris ?? null;
+      if (next.length) need.effectiveScopeUris = next;
+      if (previous && previous.join("|") !== next.join("|")) {
+        this.loggers.decisions.write("need_scope_changed", {
+          sessionId: state.sessionId, needId: need.id, turn: payload.turn, step: payload.step,
+          previous, effective: next, denied: plan.denied
+        });
+      }
+    }
     this.loggers.decisions.write("cognitive_context", summarizeContext(cognitiveContext(state, {
       project: this.config.scope.project,
       contextWindow: this.budget.contextWindow

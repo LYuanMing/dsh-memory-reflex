@@ -2483,3 +2483,13 @@
 **真机 H6**（session `session-63812142-3917-4a07-8dc1-03be95ad4b09`）：v2 返回 10 条，全部 lifecycle=unknown、eligibility=conditional；候选 54 topic + 10 fact-api；**选中 1 条 topic，v2 选中 0**；v2 候选中包含 `coverage-external-review.md`（评测自生成 topic）的断言 `asrt-f85571a7da473a307319`，说明 v2 候选池在 limit 10 下仍会携带评测污染，但本例未获胜。
 
 **限制**：单任务、单模型；只记录候选身份，不改变选择；评测 topic 未获授权删除，生产 Reflex 不做 eval 过滤。
+
+## D-165 pre-step 按 need 的有效 scope 复核权限
+
+**问题**：`revalidateGroups` 只比较会话级 `allowedScopes`（base + 全部 allowlist）。一个 need 的跨项目读取权限在 recall 时由任务文本解析，但注入前若任务依据消失，会话级 allowlist 仍会放行该项目的候选。
+
+**修改**：`revalidateGroups` 优先使用 `need.effectiveScopeUris`，仅当 need 没有有效 scope 时才回退 `runtimeFacts.allowedScopes`；`onPreStep` 每步对 open need 重新调用 `resolveEffectiveScopes`，变化时写 `need_scope_changed`（previous/effective/denied）。
+
+**验证**：`validity` 新增“need 的窄 scope 在 pre-step 撤销跨项目事实”，71/71 子集通过；全量标准 525（507 pass + 18 skipped）、full live 525/525；8 项目 scope 矩阵重跑 SHA256 不变（`626858f0…674b`，outOfScope 0、errors 0）。
+
+**限制**：没有真实宿主“权限撤销”事件可触发，当前只有单元/集成证据；`need_scope_changed` 依赖任务文本/DecisionFrame 变化，跨项目 active 真机样本仍缺。

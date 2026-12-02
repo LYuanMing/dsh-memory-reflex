@@ -67,3 +67,9 @@
 - 真机：`session-3669e8e9-e650-458f-baf3-2d8047e7c933` step 2 弃权 `not_applicable`、明细 `condition_negated`、无注入无账本；条件未解析的首跑实际注入 168 tokens，作为反证。
 - 证据：`docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（10/10 检查）、`CONDITION-REVOKED-decisions.jsonl`；validity 报告 §12、evaluation §2.62、D-152。
 - 仍缺：权限撤销、条件在会话中途变化（本轮只覆盖“当前任务否定”）；stub + mock，不是 Task Success。
+
+## 10. 按 need 有效 scope 的 pre-step 复核（2026-12-03）
+
+- 实现：`revalidateGroups` 优先 `need.effectiveScopeUris`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
+- 验证：validity 71/71；全量标准 525（507 pass + 18 skipped）、full live 525/525；8 项目 scope 矩阵 SHA256 不变。
+- 状态：**单元/集成验证**。没有真实宿主权限撤销事件，不能宣称运行时权限变化已有真机证据。D-165；validity 报告 §13。

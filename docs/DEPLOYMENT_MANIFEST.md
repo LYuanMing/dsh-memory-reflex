@@ -403,3 +403,9 @@
 - `fact_api_query` 记录最多 10 条返回断言的 id/nativeId/uri/lifecycle/eligibility/origin；`pre_step_decision` 记录 `candidateOrigins`/`selectedOrigins`。
 - H6 真机：v2 返回 10 条（全 unknown/conditional），候选 54 topic + 10 fact-api，选中 1 条 topic、v2 选中 0；候选中含 `coverage-external-review.md` 的评测自生成断言，未获胜。
 - D-164；evaluation §2.73；证据 `docs/evidence/V2-ATTRIBUTION-H6-20261203.json`；测试 524（506 pass + 18 skipped；live 524/524）。
+
+## pre-step 按 need 有效 scope 复核（2026-12-03）
+
+- `revalidateGroups` 优先 `need.effectiveScopeUris`，没有时才回退会话级 `allowedScopes`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
+- 验证：validity 71/71；全量标准 525（507 pass + 18 skipped；`docs/evidence/tests-full-20261203aa.txt`）；full live 525/525（`tests-full-20261203ab.txt`）；8 项目 scope 矩阵 SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
+- **限制**：没有真实宿主权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。

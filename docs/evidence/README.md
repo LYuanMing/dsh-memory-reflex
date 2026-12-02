@@ -1264,3 +1264,10 @@
 - H6 真机（`session-63812142-3917-4a07-8dc1-03be95ad4b09`）：v2 返回 10 条，全部 unknown/conditional；候选 54 topic + 10 fact-api；选中 1 条 topic，v2 选中 0。
 - 污染：v2 候选中含 `coverage-external-review.md` 的 `asrt-f85571a7da473a307319`，未获胜。
 - 证据 `docs/evidence/V2-ATTRIBUTION-H6-20261203.json`；测试 524（标准 506 pass + 18 skipped、live 524/524）证据 `tests-full-20261203y.txt`（38,188 B，`57940d2c…e404`）、`tests-full-20261203z.txt`（38,066 B，`e0d92997…5f48`）；D-164；evaluation §2.73。
+
+## 126. pre-step 按 need 有效 scope 复核（2026-12-03）
+
+- `revalidateGroups` 优先 `need.effectiveScopeUris`，没有时才回退会话级 `allowedScopes`；`onPreStep` 每步重算 open need 的 effective scope，变化写 `need_scope_changed`。
+- 验证：validity 71/71；全量标准 525（507 pass + 18 skipped，`docs/evidence/tests-full-20261203aa.txt`，38,263 B，SHA256 `68c4808addda032b59110ba1375f476866482b9fe2ef94c9f89cde8a57451a43`）；full live 525/525（`tests-full-20261203ab.txt`，38,152 B，`1ec265ac510604920ad3a4c3d84567249c1c566a34c168454600d8a620a22879`）。
+- 回归：8 项目 scope 矩阵 SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
+- 限制：没有真实宿主权限撤销事件，只有单元/集成证据；跨项目 active 真机样本仍缺。D-165；validity 报告 §13。

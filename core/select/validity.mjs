@@ -258,7 +258,12 @@ export function revalidateGroups({ groups = [], needsById = new Map(), config, n
     const conflicts = [];
     const outdated = [];
     for (const fact of group.facts ?? []) {
-      const allowedScopes = Array.isArray(runtimeFacts?.allowedScopes) ? runtimeFacts.allowedScopes : null;
+      // The need's own effective scopes win over the session-wide allowlist.
+      // A cross-project scope can be revoked when the task basis disappears
+      // between recall and injection; the global list would still admit it.
+      const needScopes = Array.isArray(need?.effectiveScopeUris) && need.effectiveScopeUris.length
+        ? need.effectiveScopeUris : null;
+      const allowedScopes = needScopes ?? (Array.isArray(runtimeFacts?.allowedScopes) ? runtimeFacts.allowedScopes : null);
       if (allowedScopes && fact.scopeUri && !allowedScopes.includes(fact.scopeUri)) {
         dropped.push({ group: group.need?.id ?? null, fact: fact.id, reason: "scope_revoked" });
         continue;

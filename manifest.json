@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "6bc3e865e2ac63dd0d3fc7485eeaa107697b1ee7cf8f7fa4ba05a04b2e3afc5c",
-      "bytes": 295155
+      "sha256": "ccb2ec45a39a32dee8740e3d7709df7501dc9aebeecdda018870e82f3bdb6055",
+      "bytes": 296241
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "8e00de7631c737054a60307a8fcb7c99c7214a27c3a6bc7cab3ccee7b3f82802",
-      "bytes": 169081
+      "sha256": "76613dd348e585319d9da0d0338a4ca874deae479194fa137a1ba70942f71cc7",
+      "bytes": 169766
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "3632cd9db0c9d7e6079250f669abc766701a4b1f27beddf8e6f3d8149328c9b1",
-      "bytes": 62966
+      "sha256": "20e1a3a928c8604561153413b3c2181159c6de1b13528d9e66b9fdd2effe070e",
+      "bytes": 63624
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -203,14 +203,14 @@
       "bytes": 2030
     },
     "testsFullStandard": {
-      "path": "docs/evidence/tests-full-20261203k.txt",
-      "sha256": "40362ed827841810e0528a74ef897b847088de60cf44e425ae930d11dbd40f35",
-      "bytes": 38831
+      "path": "docs/evidence/tests-full-20261203aa.txt",
+      "sha256": "68c4808addda032b59110ba1375f476866482b9fe2ef94c9f89cde8a57451a43",
+      "bytes": 39334
     },
     "testsFullLive": {
-      "path": "docs/evidence/tests-full-20261203l.txt",
-      "sha256": "1b8e1d70574e25cddfb9ae6751e86bf92349fb39ede9219a9a61a5a898846333",
-      "bytes": 38710
+      "path": "docs/evidence/tests-full-20261203ab.txt",
+      "sha256": "1ec265ac510604920ad3a4c3d84567249c1c566a34c168454600d8a620a22879",
+      "bytes": 39223
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "d40d268eebaa6ddec24e087ff84e34a43277c1620b2ec67a538a0d48d5bd5c72",
-      "bytes": 181301
+      "sha256": "e2037292b03d2c67b0226adc4d85e84c5375da03ed848d70dddb4f4daa0fb453",
+      "bytes": 182139
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -239,8 +239,8 @@
     },
     "knowledgeValidityGate": {
       "path": "docs/KNOWLEDGE_VALIDITY_GATE_REPORT.md",
-      "sha256": "3b2a52160470c95874fce4821454c1d89df36a40af6864c766bb38b6c736a103",
-      "bytes": 22236
+      "sha256": "9f1f2d5c7986156173d8ae4dd0cd8bd9719474d5537f665318bca918804300dc",
+      "bytes": 23217
     },
     "memoryOpsDependencies": {
       "path": "docs/MEMORY_OPS_DEPENDENCIES.md",
@@ -649,8 +649,8 @@
     },
     "m31928ValidationStatus": {
       "path": "docs/M31928_VALIDATION_STATUS.md",
-      "sha256": "407edecea3f6047e8ef22c4e573f450ca5bf34a4acf848f1ee53d5f20348c803",
-      "bytes": 7784
+      "sha256": "37d416ce2684be6ba17762d5bf10cf1fdfc4f9ad59919ced19525bce29f7167f",
+      "bytes": 8302
     },
     "injectedHistoryCorrection": {
       "path": "docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json",
@@ -984,25 +984,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203y.txt",
-        "standardSha256": "57940d2cd5f1c101dac2ffc97a5f0f17c72144cf54f0f73b7c3ddc1b4498e404",
-        "standardBytes": 39257,
-        "full": "docs/evidence/tests-full-20261203z.txt",
-        "fullSha256": "e0d929977c21199bd053701768d6f0e49ff872479a8c7e2b38a03939fb0f5f48",
-        "fullBytes": 39135,
+        "standard": "docs/evidence/tests-full-20261203aa.txt",
+        "standardSha256": "68c4808addda032b59110ba1375f476866482b9fe2ef94c9f89cde8a57451a43",
+        "standardBytes": 39334,
+        "full": "docs/evidence/tests-full-20261203ab.txt",
+        "fullSha256": "1ec265ac510604920ad3a4c3d84567249c1c566a34c168454600d8a620a22879",
+        "fullBytes": 39223,
         "count": {
-          "tests": 524,
-          "pass": 524,
-          "fail": 0,
-          "skipped": 0,
-          "liveTests": 524,
-          "livePass": 524,
-          "liveSkipped": 0,
-          "standard": {
-            "tests": 524,
-            "pass": 506,
-            "skipped": 18
-          }
+          "tests": 525,
+          "standardPass": 507,
+          "skipped": 18,
+          "livePass": 525
         }
       },
       "childIsolation": {
@@ -6238,6 +6230,32 @@
           "Single task and model; logging only, no selection change.",
           "The evaluation topic is still present in production; production Reflex does not filter it."
         ]
+      },
+      "scopeRevalidation": {
+        "status": "unit-and-integration-only",
+        "decision": "D-165",
+        "change": "revalidateGroups prefers need.effectiveScopeUris; onPreStep recomputes effective scopes and logs need_scope_changed",
+        "tests": {
+          "unit": "test/unit/validity.test.mjs",
+          "integration": "test/integration/app.test.mjs",
+          "subset": "71/71",
+          "standard": 525,
+          "live": 525
+        },
+        "regression": {
+          "matrix": "eval/results/multi-project-matrix.json",
+          "sha256": "626858f03691bc3f466acf44cd6e5fc55871a250222df1811e430817b81f674b",
+          "outOfScope": 0,
+          "errors": 0
+        },
+        "limitations": [
+          "no real host permission-revocation event",
+          "no cross-project active runtime sample"
+        ],
+        "evidence": {
+          "standard": "docs/evidence/tests-full-20261203aa.txt",
+          "live": "docs/evidence/tests-full-20261203ab.txt"
+        }
       }
     },
     "capabilities": [
@@ -6382,6 +6400,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T22:37:29.539Z",
+  "updatedAt": "2026-12-02T22:49:20.026Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -236,3 +236,11 @@ m31928 item ③ 要求覆盖“风险确认/撤销”。Reflex 的 hard gate 只
 - 检查 10/10：事实含条件、任务否定成立、need 准入、召回返回事实、候选 id 存在、decision=abstain、reason=not_applicable、明细 condition_negated、无 ledger、无 prepared 事务。
 - 证据：`docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json`（1,876 B，`d80f8fb5…c506c`）；`CONDITION-REVOKED-decisions.jsonl`（10,551 B，`acf8da91…a826`）。
 - 限制：只测「任务明确否定条件」；权限撤销、条件在会话中途变化、多条件组合仍缺；stub + mock LLM，不是 Task Success。
+
+## 13. pre-step 按 need 有效 scope 复核（2026-12-03）
+
+- 问题：`revalidateGroups` 原先只看会话级 `allowedScopes`（base + 全部 allowlist）。need 在 recall 时已把跨项目读取收窄到 `effectiveScopeUris`，但注入前即使任务依据消失，会话级 allowlist 仍会放行该项目的候选。
+- 修改：`revalidateGroups` 优先用 `need.effectiveScopeUris`，没有时才回退 `runtimeFacts.allowedScopes`；`onPreStep` 每步重新解析 open need 的 effective scope，变化写 `need_scope_changed`。
+- 测试：validity 71/71 子集通过，新增「need 的窄 scope 撤销跨项目事实」；全量标准 525（507 pass + 18 skipped）、full live 525/525。
+- 回归：8 项目 scope 矩阵重跑，SHA256 `626858f0…674b` 不变，outOfScope 0、errors 0。
+- 限制：**没有真实宿主权限撤销事件**，只有单元/集成证据；没有跨项目 active 真机样本，不能宣称运行时权限变化已验收。D-165。
