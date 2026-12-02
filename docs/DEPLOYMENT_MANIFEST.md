@@ -344,3 +344,4 @@
 - 结论：E3 的 78/78 只在每案例候选池内成立；跨文档同名属性近重复暴露“无取值冲突检测”。本轮只诊断，不改冲突策略。
 - 证据：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，38241F0F…27D2）、`binding-end-to-end.json`（53,609 B，4E8B6365…BDF4）；D-156；evaluation §2.65。
 - 限制：合成事实/索引、assistant_curated、top8，非生产 Topic/索引。生产 Active/Tier2 仍关闭。
+- 构建提交：`ae93ad0`；分支 joint/m14964-integration。
