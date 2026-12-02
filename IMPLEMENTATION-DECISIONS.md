@@ -2246,3 +2246,13 @@
 **边界**：每任务 1 次、非盲测、4B 模型、assistant 审计任务集；C 的 0/9 不证明官方插件整体无效（其 scope/query expansion/去重策略与 Reflex 不同，且官方插件同时承担 capture 职责）；不测 token 成本；仍是 pilot。
 
 **证据**：`eval/results/task-performance-c-20261202.json`（4,617 B，SHA256 ab1bc5d0b9e8ac9624240dee9dc68d2d5509bdac27827ed810ec9cd2546f2b3e）、`.md`（237 B，402d063562001a58c54243308c17896825d9d5bb265373942f36bc64b0856ede）；报告 `docs/E7_TASK_PERFORMANCE.md` §3/§7/§8；manifest `acceptance.evidence.taskPerformance.arms.C`。
+
+## D-147 Shadow 门禁窗口按当前桌面构建重切（2026-12-02）
+
+**问题**：`tools/release-check.mjs` 从 `eval/review/shadow-window.json` 读窗口；该文件自 2026-11-29 起固定 `since=2026-11-29T11:12:08Z`、`codeVersion=4ecc01b`。但桌面进程在 12-01 13:01、12-01 22:35、12-02 17:31 多次重启，每次加载的是当时的仓库 HEAD；把 11-29 到 12-02 的决策全部算作 4ecc01b，违反了“不同代码版本不混算”。
+
+**做法**：按最新桌面主进程启动时间（2026-12-02 17:31:22 本地 = 09:31:22Z）与当时 HEAD（`0a97b3c`）重切窗口：`node tools/shadow-window.mjs <audit> eval/review/shadow-window.json --since 2026-12-02T09:31:22.000Z --version 0a97b3c`。
+
+**结果**：0.19/14 天；387 次 shadow pre-step；4 个 session；first 2026-12-02T09:32:22.884Z、last 14:07:09.857Z；排除切点前 15,982 条。发布检查仍 blocked。
+
+**边界**：该窗口的构建不含 2026-12-02 晚间的演进语义（`352f8cd`）与后续提交，桌面需重启才会加载；不能用代码或时间戳补足时长；窗口只是“运行时长的观测”，不是质量证明。

@@ -100,7 +100,7 @@
 | memory_ops 测试 | 214 tests OK（含 registry_publish 6、watch-current 3、registry_sync 5） | `tests-memoryops-20261129edges.txt` |
 | Tier2 本地模型（隔离） | 未参与生产 | qwen3.5:4b：20 任务 coverage 0.90/gap 0.95；50 任务实评 44 条 coverage 0.6364/gap 0.9773；p95 5.4/8.6s > 1.5s cap；`tier2.enabled=false` 不变；D-096 |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
-| Shadow ≥14 天 | **blocked** | 重启后新窗口 0.18 天（截至 15:28Z，since 2026-11-29T11:12:08Z，codeVersion 4ecc01b）；需真实时间 |
+| Shadow ≥14 天 | **blocked** | 窗口按当前运行构建重切：since 2026-12-02T09:31:22Z（桌面进程 17:31 启动）、codeVersion `0a97b3c`，0.19/14 天（387 次 shadow pre-step、4 个 session，排除切点前 15,982 条）；需真实时间 |
 | human_review ≥20 | **blocked** | 独立 100 条复核为 0 条人工；20 条旧复核为 external_llm_review |
 | coverage-quality | **block** | D-099 的绑定/时效修复重建 raw 与 40 条样本，P035/P036/P047/P055 变化；旧 LYM 39/40 复核只对应旧 raw（27 yes / 12 uncertain / 0 no，0 分歧），当前 pending-review，需 4 条 delta 复核；门禁校验 rawSha256；GPT 的 external_llm_review 不计入；D-097/D-099 |
 | Task Success | pilot（n=6，标签审计 + 修复后复跑） | 本地 Ollama qwen3.5:4b-32k：A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3/T4）、failure 1/6（T6）；T2 已注入当前值 300，T3 不再注入 DSH 事实但仍无正确答案；非盲测、非人审，不解除门禁 |

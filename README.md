@@ -220,7 +220,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.18/14 天）、`human-review`（独立 100 条复核仍没有任何 `human_review` 标签数据）。`coverage-quality` 未通过：`coverage-comparison.json` 为 `pending-review`（samples=100 / samplesReviewed=0）；旧 39/40 human 答案对应旧 raw，4 条变更样本需用 `coverage-delta-form.html` 增量复核后再合并计分，门禁同时校验 rawSha256；GPT 的 `external_llm_review` 不计入。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.19/14 天，按当前运行构建 `0a97b3c` 自 2026-12-02T09:31:22Z 重切）、`human-review`（独立 100 条复核仍没有任何 `human_review` 标签数据）。`coverage-quality` 未通过：`coverage-comparison.json` 为 `pending-review`（samples=100 / samplesReviewed=0）；旧 39/40 human 答案对应旧 raw，4 条变更样本需用 `coverage-delta-form.html` 增量复核后再合并计分，门禁同时校验 rawSha256；GPT 的 `external_llm_review` 不计入。
 
 Windows PowerShell：
 

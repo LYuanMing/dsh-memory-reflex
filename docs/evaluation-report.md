@@ -1159,3 +1159,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 结果：`eval/results/evolution-semantics-20261202.json`（8,061 B，SHA256 2b6517f5814454b037045aaf9e353530aefe441af7790668ade15c5678be6ec4）、`ksc-search-evolution-20261202-pos.json`（11,818 B，37676680…b4b3f）、`ksc-search-evolution-20261202-neg.json`（14,915 B，f7f33856…fbf1a）；报告 `docs/KNOWLEDGE_EVOLUTION_SEMANTICS.md`；D-145。
 - 测试：标准 498 / 480 pass + 18 skipped（`docs/evidence/tests-full-20261202a.txt`，37,449 B，SHA256 e1bc5514a00150cbcbf8189f721243df28c0e0feb40f32e97fa62013ee9c8117），full live 498/498（`tests-full-20261202b.txt`，37,359 B，c91f832fdfed01c36f2d1fad0b000fca674c39c3d96e731dd6d36041b4b79f90）。
 - 限制：Memory Ops 关系裁决未独立验收，本实现只是不信任未提交提案；`sameKnowledge` 不覆盖跨语言改写；78 条 successor_unresolved 来自标记型取代且替代未随候选解析；受控矩阵 assistant_curated；不测任务收益，生产 Active/Tier2/factApi 未切换。
+
+### 2.58 Shadow 窗口按当前运行构建重切（2026-12-02）
+
+- 之前的门禁窗口用 `codeVersion 4ecc01b`（2026-11-29 的构建），但桌面进程已多次重启：当前 `DeepSeek Harness` 主进程启动于 2026-12-02 17:31:22（本地），对应 HEAD `0a97b3c`；此后本仓库又提交了演进语义等变更，桌面尚未加载。窗口若继续按 4ecc01b 累计，会把 11-29 到 12-02 的多个构建混在一起。
+- 重切：`--since 2026-12-02T09:31:22.000Z --version 0a97b3c`，结果 **0.19/14 天**（387 次 shadow pre-step、4 个 session，first 2026-12-02T09:32:22Z，last 14:07:09Z，排除切点前 15,982 条）。
+- 该窗口对应的代码仍**不含** 2026-12-02 晚间的演进语义与生命周期规则（`352f8cd`/`0a97b3c` 之后），因此它只能评估那一版构建；要让新规则进入窗口，必须重启桌面加载新插件。不能用代码或时间戳补足 14 天。
+- 发布检查仍 `{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`。
