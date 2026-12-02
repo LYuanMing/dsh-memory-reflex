@@ -1301,3 +1301,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 当前构建 `771ffe9` + active + mock LLM + 冻结 7-fact stub：一条用户消息触发真实 `pwsh` 失败，detector 建立 blocking `recovery/failure_cause` need（focus COM15）；异步召回 7 facts/35 ms；`Fc631569c41` 排序 0.951（grounded/gap 均为 1）；选择 1 条；事务 180 tokens，pre-step 注入并落盘 seq 25。
 - 注入块含失败原因、条件化有效性标记与来源；无 memory 工具调用，仅一条用户消息。**13/13** 检查。
 - 限制：mock LLM 最终只答 done，不是 Task Success；stub 非真实语料；单工具失败、单 need。证据 `docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json`；D-166；[REAL_RUNTIME_RECALL_EVALUATION](REAL_RUNTIME_RECALL_EVALUATION.md) §8。
+
+### 2.76 E8 自动整合：迭代收敛与条件保留（2026-12-03）
+
+- Memory Ops 自动 `Consolidator` + `DeterministicJudge` 在 2-topic / 7-fact 隔离 fixture 上发现 3 个重复提案；经 Validator/Executor 迭代 3 轮收敛：3 completed（全部 CROSS_TOPIC_DEDUP）/ 1 refused_stale / 5 noop。
+- 事实数 alpha 4→4、beta 3→3，只追加「已合并」标记；25°C 与 -20°C 条件事实未合并，KSC 中无 successor。
+- KSC：7 assertions（unknown 4、superseded 3）、2 条 SUPERSEDE 关系 committed（isolated_eval），canonical 137 ms / 队列 32 保持 unknown。**12/12** 检查。
+- 关键发现：同批提案共享快照，写第一个目标后同文件后续提案会 refused_stale，必须“分析→执行→重新分析”；3 条重复只产生 2 条关系，因为 KSC 把同文本合并成一个 assertion。
+- 限制：合成 fixture、规则型 judge、隔离提交；未测自动纠正、LLM 裁决、CAS/Canary、任务收益。证据 `eval/results/memory-evolution-auto-20261203.json`（9,567 B，SHA256 `ee608ba3…c51`）；[E8 自动整合报告](E8_AUTO_CONSOLIDATION_REPORT.md)；D-167/D-168。

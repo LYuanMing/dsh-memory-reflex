@@ -1,0 +1,270 @@
+{
+  "schema": "e8-auto-consolidation-v1",
+  "generatedAt": "2026-12-02T23:26:27.250Z",
+  "fixture": "D:/OpenVikingData/_work/e8-auto (isolated viking://user/topic-verify)",
+  "rounds": [
+    {
+      "round": 1,
+      "proposals": 3,
+      "stop": "executed",
+      "executed": [
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "alpha.md",
+          "status": "completed"
+        },
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "beta.md",
+          "status": "completed"
+        },
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "beta.md",
+          "status": "refused_stale"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "proposals": 3,
+      "stop": "executed",
+      "executed": [
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "alpha.md",
+          "status": "noop"
+        },
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "beta.md",
+          "status": "noop"
+        },
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "beta.md",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "proposals": 3,
+      "stop": "no_progress",
+      "executed": [
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "alpha.md",
+          "status": "noop"
+        },
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "beta.md",
+          "status": "noop"
+        },
+        {
+          "operation": "CROSS_TOPIC_DEDUP",
+          "target": "beta.md",
+          "status": "noop"
+        }
+      ]
+    }
+  ],
+  "factCounts": {
+    "before": {
+      "alpha.md": 4,
+      "beta.md": 3
+    },
+    "after": {
+      "alpha.md": 4,
+      "beta.md": 3
+    }
+  },
+  "statusCounts": {
+    "completed": 3,
+    "refused_stale": 1,
+    "noop": 5
+  },
+  "completed": [
+    {
+      "round": 1,
+      "operation": "CROSS_TOPIC_DEDUP",
+      "target_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+      "proposed_change": {
+        "scope": "cross_topic",
+        "canonical_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "canonical_fact": "F001",
+        "duplicate_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "duplicate_fact": "F002",
+        "action": "keep_canonical_and_add_cross_reference",
+        "canonical_fact_uid": "fact-ab9748cbf2aac6902ba5",
+        "duplicate_fact_uid": "fact-9b3bfe4bb871c921d281",
+        "semantic_sha256": "11c51d63c021e5ae7eab5f3b44cae9090d94867f8a9fe23fba89284f407fb542",
+        "semantic_signature": {
+          "version": "p57-semantic-v1",
+          "payload": {
+            "v": "p57-semantic-v1",
+            "subject": "控制周期",
+            "predicate": "为 137 ms。",
+            "value": [
+              "137"
+            ],
+            "unit": [
+              "ms"
+            ],
+            "conditions": {},
+            "condition_status": "none",
+            "evidence_level": "observation:reported",
+            "polarity": 0,
+            "scope": "unspecified"
+          },
+          "unknown": [],
+          "semantic_sha256": "11c51d63c021e5ae7eab5f3b44cae9090d94867f8a9fe23fba89284f407fb542"
+        },
+        "conditions": {},
+        "condition_signature": [],
+        "condition_status": "none",
+        "evidence_level": "observation:reported",
+        "merge_basis": "semantic_signature_exact",
+        "duplicate_semantic_sha256": "11c51d63c021e5ae7eab5f3b44cae9090d94867f8a9fe23fba89284f407fb542"
+      },
+      "confidence": 0.85,
+      "validation_valid": true,
+      "status": "completed",
+      "tx_id": "tx-evo-28bf4f462221734f"
+    },
+    {
+      "round": 1,
+      "operation": "CROSS_TOPIC_DEDUP",
+      "target_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+      "proposed_change": {
+        "scope": "cross_topic",
+        "canonical_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "canonical_fact": "F004",
+        "duplicate_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+        "duplicate_fact": "F003",
+        "action": "keep_canonical_and_add_cross_reference",
+        "canonical_fact_uid": "fact-8fbd4df85ee12db382cd",
+        "duplicate_fact_uid": "fact-40e628f692176c681940",
+        "semantic_sha256": "dae30d6fa09c2fc0847877752e1b79a65d01f4518862eeb2bead6e2917262421",
+        "semantic_signature": {
+          "version": "p57-semantic-v1",
+          "payload": {
+            "v": "p57-semantic-v1",
+            "subject": "队列长度",
+            "predicate": "为 32。",
+            "value": [],
+            "unit": [],
+            "conditions": {},
+            "condition_status": "none",
+            "evidence_level": "observation:reported",
+            "polarity": 0,
+            "scope": "unspecified"
+          },
+          "unknown": [],
+          "semantic_sha256": "dae30d6fa09c2fc0847877752e1b79a65d01f4518862eeb2bead6e2917262421"
+        },
+        "conditions": {},
+        "condition_signature": [],
+        "condition_status": "none",
+        "evidence_level": "observation:reported",
+        "merge_basis": "semantic_signature_exact",
+        "duplicate_semantic_sha256": "dae30d6fa09c2fc0847877752e1b79a65d01f4518862eeb2bead6e2917262421"
+      },
+      "confidence": 0.85,
+      "validation_valid": true,
+      "status": "completed",
+      "tx_id": "tx-evo-9f09bfa4fb8ff54c"
+    },
+    {
+      "round": 2,
+      "operation": "CROSS_TOPIC_DEDUP",
+      "target_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+      "proposed_change": {
+        "scope": "cross_topic",
+        "canonical_uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "canonical_fact": "F001",
+        "duplicate_uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+        "duplicate_fact": "F001",
+        "action": "keep_canonical_and_add_cross_reference",
+        "canonical_fact_uid": "fact-ab9748cbf2aac6902ba5",
+        "duplicate_fact_uid": "fact-d64df58de72b1b504c22",
+        "semantic_sha256": "11c51d63c021e5ae7eab5f3b44cae9090d94867f8a9fe23fba89284f407fb542",
+        "semantic_signature": {
+          "version": "p57-semantic-v1",
+          "payload": {
+            "v": "p57-semantic-v1",
+            "subject": "控制周期",
+            "predicate": "为 137 ms。",
+            "value": [
+              "137"
+            ],
+            "unit": [
+              "ms"
+            ],
+            "conditions": {},
+            "condition_status": "none",
+            "evidence_level": "observation:reported",
+            "polarity": 0,
+            "scope": "unspecified"
+          },
+          "unknown": [],
+          "semantic_sha256": "11c51d63c021e5ae7eab5f3b44cae9090d94867f8a9fe23fba89284f407fb542"
+        },
+        "conditions": {},
+        "condition_signature": [],
+        "condition_status": "none",
+        "evidence_level": "observation:reported",
+        "merge_basis": "semantic_signature_exact",
+        "duplicate_semantic_sha256": "11c51d63c021e5ae7eab5f3b44cae9090d94867f8a9fe23fba89284f407fb542"
+      },
+      "confidence": 0.85,
+      "validation_valid": true,
+      "status": "completed",
+      "tx_id": "tx-evo-b0b0cf9758382f05"
+    }
+  ],
+  "ksc": {
+    "assertions": 7,
+    "lifecycles": {
+      "unknown": 4,
+      "superseded": 3
+    },
+    "supersedeRelations": 2,
+    "committedRelations": 2,
+    "corpusCompleteness": null,
+    "commit": {
+      "authoritative": true,
+      "authority": "isolated_eval",
+      "requested": true,
+      "summary": {
+        "committed": 2,
+        "skipped": 0
+      }
+    }
+  },
+  "checks": {
+    "converged_and_stopped": true,
+    "no_fact_deleted": true,
+    "duplicate_work_completed": true,
+    "stale_proposals_retried": true,
+    "noop_proposals_stop_loop": true,
+    "conditions_preserved": true,
+    "canonical_stays_current": true,
+    "duplicate_marked_superseded": true,
+    "queue_canonical_current": true,
+    "queue_duplicate_superseded": true,
+    "condition_assertions_not_related": true,
+    "supersede_relations_committed": true
+  },
+  "limitations": [
+    "synthetic 2-topic fixture; not production corpus",
+    "DeterministicJudge, max_llm_pairs=0; automatic consolidation is rule-only",
+    "executor was authorized as isolated_eval for KSC commit; this is not a production write approval",
+    "no Task Success or human review"
+  ],
+  "finalTexts": {
+    "alpha.md": "# Alpha 调度机制\n\nSchema-Version: topic-v1\nProject: ovtest\n话题边界：测试用话题。状态：active。\n\n## 观察与证据\n\n- F001 [观察；用户报告，未独立核验] 控制周期为 137 ms。\n- F002 [观察；用户报告，未独立核验] 控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]\n- F003 [观察；用户报告，未独立核验] 温度 25°C 时唤醒耗时 460 µs。\n- F004 [观察；用户报告，未独立核验] 队列长度为 32。\n",
+    "beta.md": "# Beta 时钟同步\n\nSchema-Version: topic-v1\nProject: ovtest\nRelated: ovtest/alpha\n\n## 观察与证据\n\n- F001 [观察；用户报告，未独立核验] 控制周期为 137 ms。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001]\n- F002 [观察；用户报告，未独立核验] 温度 -20°C 时唤醒耗时 980 µs。\n- F003 [观察；用户报告，未独立核验] 队列长度为 32。 [已合并；见 viking://user/topic-verify/memories/topics/ovtest/alpha.md#F004]\n"
+  }
+}

@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "73a1aad1a33d578aef82ad5f41f71164adf656597e5fb4949a365df4ff2d265c",
-      "bytes": 297845
+      "sha256": "6cc18b0e83e754c7addb2a27a16a858f8ece72047ccc5f889778809d2b624e2d",
+      "bytes": 299616
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "eaca670b4f1c6418ae8165b4e36110bd398fe79ad9e2b2cfb4034967c8729f3f",
-      "bytes": 170676
+      "sha256": "06c7819dd2b7ef47c2cd9a2c1bc23468db23e1c86c2defc6e1e53eb13c063880",
+      "bytes": 171832
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "2cf9bb6b9a7ca24165d783d16e8e7a732da96f40690225d18da63d789407f5c0",
-      "bytes": 39983
+      "sha256": "7b9b29e4079e50a8c6954e236e326a0dba885e81fe7a1691fa9c183db9a5a2f5",
+      "bytes": 40579
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "514a096b02bfc43c78e2440d1df966d3f5633d0cb4c9dd6fb593b7c6eb244ff3",
-      "bytes": 64487
+      "sha256": "f832c3d9e64f77578bd9620584e23efb9aef45275d61d3965c46d7b3a19462a7",
+      "bytes": 65307
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "2d8d4b81dca2deb5d6221c4cd6fbf11c0616e6210fdd3bdbde7aeabd040785a4",
-      "bytes": 183178
+      "sha256": "bd73d0b35a6092fe318d527cc9e2cb118dfbd0cde74a2b6ece8b72f1325fde5a",
+      "bytes": 184135
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -941,6 +941,36 @@
       "path": "docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json",
       "sha256": "7ebf569ac3f311b886a94237c337f268801debbd9f175e08d7b7a1b1259c7c6e",
       "bytes": 7436
+    },
+    "e8AutoConsolidationReport": {
+      "path": "docs/E8_AUTO_CONSOLIDATION_REPORT.md",
+      "sha256": "77628274324752cdf85ab86bc7bd48cd22b6ddd1beb2eefee605be2aa8284917",
+      "bytes": 5225
+    },
+    "e8AutoConsolidationResult": {
+      "path": "eval/results/memory-evolution-auto-20261203.json",
+      "sha256": "ee608ba3abf168bc159d8401f0d1790d3fec41aba5431241f7095a1c8edb4c51",
+      "bytes": 9567
+    },
+    "e8AutoConsolidationLib": {
+      "path": "eval/lib/evolution-auto.mjs",
+      "sha256": "9870d5f0152fc9af1af7238b81c27313fda52a6aadc5b4f421853b0053cfeca7",
+      "bytes": 2893
+    },
+    "e8AutoConsolidationProbe": {
+      "path": "eval/lib/evolution_auto_probe.py",
+      "sha256": "96cde7680d8db56ce6ad4a98a5e20689d3e5baa48cb67af8fc4b0afe630d0221",
+      "bytes": 5687
+    },
+    "e8AutoConsolidationRunner": {
+      "path": "eval/memory-evolution-auto.mjs",
+      "sha256": "b1d328bf1fb6b73a7967f6f10278bb7ccb11134889d1e7e0463b10964e0be62b",
+      "bytes": 3368
+    },
+    "e8AutoConsolidationTest": {
+      "path": "test/unit/evolution-auto.test.mjs",
+      "sha256": "a2510f611b56587478f777751f73d8171b9658e668cd477e4986278aa7b95328",
+      "bytes": 2532
     }
   },
   "acceptance": {
@@ -989,17 +1019,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203ae.txt",
-        "standardSha256": "6a10836a452022cbb157b83dc6811ab001eaa51af5a7f31e98999c68b7c9a744",
-        "standardBytes": 39500,
-        "full": "docs/evidence/tests-full-20261203af.txt",
-        "fullSha256": "939de617a4681b318fbc63b5ef7d0bb54e98efb95a5a03a5f6edaf8f37eba3b7",
-        "fullBytes": 39384,
+        "standard": "docs/evidence/tests-full-20261203ag.txt",
+        "standardSha256": "b9fa31b02337a78766bcc25ce0bd29d1848e1035b82d47023df01d1aa5874280",
+        "standardBytes": 39650,
+        "full": "docs/evidence/tests-full-20261203ah.txt",
+        "fullSha256": "ac37456d0c05d7cad444867267d1a1c1fca5494d8930fe928226533e8d5e7388",
+        "fullBytes": 39528,
         "count": {
-          "tests": 527,
-          "standardPass": 509,
+          "tests": 529,
+          "standardPass": 511,
           "skipped": 18,
-          "livePass": 527
+          "livePass": 529
         }
       },
       "childIsolation": {
@@ -6291,6 +6321,53 @@
           "single tool failure and single need",
           "no human review"
         ]
+      },
+      "e8AutoConsolidation": {
+        "status": "isolated-validated",
+        "fixture": "_work/e8-auto (viking://user/topic-verify/memories/topics/ovtest/)",
+        "result": {
+          "path": "eval/results/memory-evolution-auto-20261203.json",
+          "sha256": "ee608ba3abf168bc159d8401f0d1790d3fec41aba5431241f7095a1c8edb4c51",
+          "bytes": 9567
+        },
+        "checks": {
+          "passed": 12,
+          "total": 12
+        },
+        "rounds": {
+          "total": 3,
+          "completed": 3,
+          "refusedStale": 1,
+          "noop": 5
+        },
+        "facts": {
+          "before": {
+            "alpha.md": 4,
+            "beta.md": 3
+          },
+          "after": {
+            "alpha.md": 4,
+            "beta.md": 3
+          }
+        },
+        "ksc": {
+          "assertions": 7,
+          "unknown": 4,
+          "superseded": 3,
+          "committedSupersedeRelations": 2,
+          "commitAuthority": "isolated_eval"
+        },
+        "fixes": [
+          "conditions_preserved must match the merge marker before the condition text",
+          "batch proposals that share a snapshot can go stale; re-analyze until no completed"
+        ],
+        "limitations": [
+          "synthetic 2-topic / 7-fact fixture, not production corpus",
+          "DeterministicJudge and max_llm_pairs=0: rule-only consolidation",
+          "isolated_eval commit is not a production write approval",
+          "no automatic correction, CAS/Canary, crash recovery or Task Success"
+        ],
+        "report": "docs/E8_AUTO_CONSOLIDATION_REPORT.md"
       }
     },
     "capabilities": [
@@ -6403,7 +6480,7 @@
       "tier2": false,
       "note": "D-028: coverageMode stays inferred and tier2 stays false; release gate checks coverage-quality evidence, not the mode name"
     },
-    "updatedAt": "2026-12-01T09:41:50.400Z"
+    "updatedAt": "2026-12-02T23:33:38.025Z"
   },
   "implementationConstraints": [
     "D-001",
@@ -6435,6 +6512,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-02T23:18:50.274Z",
+  "updatedAt": "2026-12-02T23:33:38.025Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -2505,3 +2505,23 @@
 **证据**：`docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json`（7,436 B，SHA256 `7ebf569a…c6e6`）；审计 `_work/r61b-tool-chain/decisions.jsonl`（10,596 B，`7aba4a74…6837`）、ledger（1,099 B，`80bdda51…bc9c`）。
 
 **限制**：mock LLM 最终只答 done，不是任务成功率；冻结 stub 不是真实语料；单工具失败、单 need；无人审。
+
+## D-167 E8 自动整合：迭代收敛与条件保留
+
+**目的**：把 E8 从手工提案扩展到 Memory Ops 自动 Consolidator。
+
+**方法**：隔离 `_work/e8-auto`（topic-verify/ovtest），alpha 4 facts、beta 3 facts；Consolidator + DeterministicJudge → ProposalValidator → Executor；每轮重建环境，最多 5 轮；`registry_sync --user-space topic-verify` + `ksc.pipeline --commit-authority isolated_eval`。
+
+**结果**：3 轮收敛，3 completed（全部 CROSS_TOPIC_DEDUP）/ 1 refused_stale / 5 noop；事实 4/3 不变；25°C 与 -20°C 条件事实未合并；KSC 7 assertions（unknown 4、superseded 3）、2 条 committed SUPERSEDE；12/12 检查。
+
+**关键点**：同批提案共享快照，写第一个目标后同文件后续提案会 refused_stale，必须重新分析；alpha F002 与 beta F001 同文本被 KSC 合并为一个 assertion，故 3 条重复只产生 2 条关系。
+
+**证据**：`docs/E8_AUTO_CONSOLIDATION_REPORT.md`；`eval/results/memory-evolution-auto-20261203.json`（9,567 B，SHA256 `ee608ba3abf168bc159d8401f0d1790d3fec41aba5431241f7095a1c8edb4c51`）；`test/unit/evolution-auto.test.mjs` 2/2。
+
+**限制**：合成 2-topic fixture；规则型 judge；isolated_eval 提交不是生产授权；未测自动纠正、LLM 裁决、CAS/Canary、任务收益。
+
+## D-168 条件保留检查的顺序缺陷
+
+自动整合的 `conditions_preserved` 初版正则写成 `F003 \[.*温度 25°C.*已合并`，要求温度在“已合并”之前；实际标记在事实头部（`F003 [观察；已合并；…] 温度 25°C…`），会导致条件事实已被合并仍判通过。
+
+改为 `F003 \[[^\]]*已合并[^\]]*\].*温度 25°C`（s 标志），并新增“合并条件事实必须失败”的回归用例。

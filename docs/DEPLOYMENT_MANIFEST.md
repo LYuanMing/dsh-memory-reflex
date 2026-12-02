@@ -416,3 +416,10 @@
 - 构建 `771ffe9`、active、mock LLM、冻结 7-fact stub：一条用户消息触发真实 `pwsh` COM15 失败，完整记录 need、7 条候选、排序（首条 `Fc631569c41` 0.951）、选择 1 条、事务 180 tokens、注入 seq 25。
 - 注入块含原因、条件化有效性标记与来源；无 memory 工具调用、仅一条用户消息；13/13 检查。
 - 证据 `docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json`；限制：mock LLM 只答 done、stub 非真实语料、单 need。D-166；REAL_RUNTIME_RECALL_EVALUATION §8。
+
+## E8 自动整合（2026-12-03）
+
+- 隔离 `_work/e8-auto`（topic-verify/ovtest）：Memory Ops 自动 Consolidator 发现 3 个重复，Executor 迭代 3 轮；3 completed / 1 refused_stale / 5 noop。
+- 事实 alpha 4→4、beta 3→3，不删除；25°C 与 -20°C 条件事实未合并；KSC 7 assertions（unknown 4 / superseded 3）、2 条 committed SUPERSEDE（isolated_eval）。12/12 检查。
+- 结果 `eval/results/memory-evolution-auto-20261203.json`（9,567 B，SHA256 `ee608ba3abf168bc159d8401f0d1790d3fec41aba5431241f7095a1c8edb4c51`）；报告 `docs/E8_AUTO_CONSOLIDATION_REPORT.md`；D-167/D-168。
+- 限制：合成 fixture、规则型 judge、isolated_eval 提交不是生产授权；未测自动纠正、LLM 裁决、CAS/Canary、Task Success。生产 Active/Tier2/Executor/Canary 仍关闭。

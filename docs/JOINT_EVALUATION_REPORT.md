@@ -344,3 +344,9 @@
 - 直接探测：`/v2/assertions` 同一长查询 limit=40 为 9,164 ms、10 为 1,958 ms、3 为 845 ms、1 为 526 ms；默认 40 条是 8 s 超时的直接原因之一。
 - 修改 `retrieval.factApi.maxFacts` 40→10、`timeoutMs` 1200→8000；复跑 8 条 held-out **8/8 success**，8/8 `fact_api_query returned=10`、0 次失败，v2 partial 4.2–5.7 s。
 - 限制：8 条注入全部是 base Topic 事实，0 条 `asrt-` 被选中；只证明 v2 在预算内可用，不证明召回增益。证据 `V2-LIMIT10-HELDOUT-20261203.json`；D-163。
+
+### 7.26 E8 自动整合：3 轮收敛、条件保留（2026-12-03）
+
+- Consolidator 自动发现 3 个重复，Executor 迭代执行：3 completed / 1 refused_stale / 5 noop；第 1 轮同文件第二个提案 stale，第 2 轮重新分析后完成，第 3 轮 no_progress。
+- 事实不删除；条件事实 25°C 与 -20°C 保持独立；KSC 7 assertions、2 条 committed SUPERSEDE。12/12 检查。
+- 限制：规则型 judge、2-topic 合成 fixture、isolated_eval 提交；不是生产整合质量或 Task Success。证据 `eval/results/memory-evolution-auto-20261203.json`；D-167。

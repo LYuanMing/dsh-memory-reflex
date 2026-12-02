@@ -1278,3 +1278,11 @@
 - 注入块含失败原因、条件化有效性标记、来源；无 memory 工具调用、仅一条用户消息；13/13 机器检查。
 - 证据 `docs/evidence/TOOL-TRIGGERED-FULL-CHAIN-20261203.json`（7,436 B，SHA256 `7ebf569ac3f311b886a94237c337f268801debbd9f175e08d7b7a1b1259c7c6e`）；审计 `_work/r61b-tool-chain/decisions.jsonl`（10,596 B，SHA256 `7aba4a742f78d329b064705d1e0b087e0f973ebdb1c39498f90b355b5e166837`）。
 - 限制：mock LLM 只答 done，不是 Task Success；stub 非真实语料；单工具失败、单 need。D-166。
+
+## 128. E8 自动整合：Consolidator → Executor → Registry → KSC（2026-12-03）
+
+- 隔离 `_work/e8-auto`（topic-verify/ovtest）：alpha 4 facts / beta 3 facts；自动 Consolidator + DeterministicJudge 发现 3 个重复，Executor 迭代 3 轮。
+- 3 completed（CROSS_TOPIC_DEDUP）/ 1 refused_stale / 5 noop；事实 alpha 4→4、beta 3→3；25°C 与 -20°C 条件事实未合并。
+- KSC 7 assertions（unknown 4、superseded 3）、2 条 SUPERSEDE committed（isolated_eval）；canonical 137 ms 与队列 32 保持 unknown。12/12 检查。
+- 结果 `eval/results/memory-evolution-auto-20261203.json`（9,567 B，SHA256 `ee608ba3abf168bc159d8401f0d1790d3fec41aba5431241f7095a1c8edb4c51`）；报告 [E8_AUTO_CONSOLIDATION_REPORT](../E8_AUTO_CONSOLIDATION_REPORT.md)；D-167/D-168。
+- 限制：合成 fixture、规则型 judge、`isolated_eval` 提交不是生产授权；未测自动纠正、LLM 裁决、CAS/Canary、任务收益。
