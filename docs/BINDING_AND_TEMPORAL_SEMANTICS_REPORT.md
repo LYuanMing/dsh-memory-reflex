@@ -90,3 +90,12 @@ P047 选中事实的自动否定标记为 true（文本含“不变”）。语�
 - 结论：E3 的 78/78 是“每案例候选池内”的结果，corpus 级近重复会破坏它；不能外推为生产鲁棒性。下一步需要同名属性取值冲突守卫（标注或弃权），并在真实语料上用 KSC 元数据验证。
 - 证据：`eval/results/binding-end-to-end-item-pool.json`（44,957 B，38241F0F…27D2）、`binding-end-to-end.json`（53,609 B，4E8B6365…BDF4）；脚本 `eval/run-binding-end-to-end.mjs`。D-156。
 - 限制：benchmark 事实与索引均为合成，不是生产 Topic/检索；标签 assistant_curated；top8；未做人审或任务收益。
+
+## 8. 同名属性取值冲突的候选级标注（2026-12-03）
+
+- 组内去重层看不到未入选的候选，因此冲突守卫必须放在候选级：`core/select/conflict.mjs` 新增 `crossCandidateConflicts`，只对问题实际询问的属性（`attributeTokens(need)`）比较数值绑定，选中的事实与其它已 grounding 候选同属性不同值时，把冲突挂到组的 `valueConflicts`，由注入块输出“同一属性在候选事实中存在不同取值（…）；已注入其中一个，另一个未注入，请核对来源与适用条件”。
+- 不否决、不改选择：标注是透明化，不是裁决；E3 corpus 的严格正确仍 32/78，说明“选到哪个值”没有被修复。
+- 覆盖：corpus 池 78 例中 33 例出现标注；`same_entity_diff_attribute` 8/8 全部标注（例：`timeout: S16-B=207 vs S9-A=100`），`version_current_vs_old` 7/8，`current_vs_recommended` 6/6，`same_name_diff_entity` 仅 1/8（不同实体不应大量标注）。
+- 回归：item 池仍 78/78、60 注入/18 弃权；E4 80/80、E5 40/40、v2 oracle 1.00（5,111 tokens）均未变。
+- 证据：`eval/results/binding-end-to-end.json`（70,147 B，SHA256 `38aa3e4d…4e8e`，含 `valueConflictAnnotated=33`）、`binding-end-to-end-item-pool.json`（50,431 B，`ed39e7f8…15c8`）；D-158。
+- 限制：标注只覆盖带数值绑定的属性；同实体不同属性/不同实体的边界仍靠 grounding；标注会增加注入 token，极端预算下可能触发整组拒绝；仍未验证生产语料。

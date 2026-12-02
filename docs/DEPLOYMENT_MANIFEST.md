@@ -353,3 +353,11 @@
 - 低候选 OTR 来自每会话 `working_directory` 工具失败产生的 recovery/constraint need；8 个答案事实都在下一次模型请求前落账。
 - 证据：`eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，24BC4C1A…FAB75）；D-157；evaluation §2.66。
 - 构建提交：`f403269`（代码基线）与 `d54d50c`（文档）；分支 joint/m14964-integration。生产 Active/Tier2 仍关闭。
+
+## 同名属性取值冲突的候选级标注（2026-12-03）
+
+- core/select/conflict.mjs 新增 crossCandidateConflicts：只对问题询问的属性比较数值绑定，选中事实与其它已 grounding 候选冲突时挂到组的 valueConflicts，由注入块标注“已注入其中一个，另一个未注入，请核对来源与适用条件”。不否决、不改选择。
+- E3 corpus 78 例中 33 例标注（same_entity_diff_attribute 8/8、version_current_vs_old 7/8、current_vs_recommended 6/6）；严格正确仍 32/78，item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。
+- 新增单测 test/unit/conflict-values.test.mjs（3）与 format 用例（1）。
+- 证据：eval/results/binding-end-to-end.json（70,147 B，38aa3e4d…4e8e）、binding-end-to-end-item-pool.json（50,431 B，ed39e7f8…15c8）；D-158；evaluation §2.67。
+- 构建提交：本轮代码提交；分支 joint/m14964-integration。生产 Active/Tier2 仍关闭。

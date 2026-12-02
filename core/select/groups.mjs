@@ -1,6 +1,6 @@
 import { closeDependencies } from "./dependency.mjs";
 import { checkApplicability } from "./applicability.mjs";
-import { resolveConflict } from "./conflict.mjs";
+import { resolveConflict, crossCandidateConflicts } from "./conflict.mjs";
 import { scoreGroup } from "./value.mjs";
 import { assessBinding } from "./binding.mjs";
 
@@ -28,7 +28,7 @@ function verdictFor(runtimeFacts, fact, need) {
  * number. This module enumerates a small number of seed groups, closes each
  * group's dependencies, and lets the caller compare V and marginal knowledge.
  */
-export function generateGroupCandidates({ need, covered, graph, runtimeFacts, config, claimed, gapCoverage = 1, isKnown = () => false }) {
+export function generateGroupCandidates({ need, covered, graph, runtimeFacts, config, claimed, gapCoverage = 1, isKnown = () => false, attributeHints = [] }) {
   const gen = config.select.groupGeneration ?? {};
   const enabled = gen.enabled !== false;
   const maxSeeds = enabled ? (gen.maxSeeds ?? 4) : (config.select.seedCap ?? 1);
@@ -120,8 +120,14 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       decisionUtility, knowledgeGain
     });
     const rank = score.v + (config.select.knowledgeWeight ?? 0) * knowledgeGain;
+    const valueConflicts = crossCandidateConflicts({
+      chosen: freshFacts,
+      covered: (covered ?? []).map((c) => c.fact ?? c),
+      attributeHints,
+      isKnown: (f) => isKnown(runtimeFacts, f)
+    });
     groups.push({
-      need, facts: freshFacts, closureFacts: merged.facts, knownFacts, knownDependencies,
+      need, facts: freshFacts, closureFacts: merged.facts, knownFacts, knownDependencies, valueConflicts,
       score: { ...score, rank }, contradictions: merged.contradictions, dropped: merged.dropped,
       recovery: Boolean(need.recoveryOf), incomplete, missingOptional: closure.missingOptional,
       contextStates: freshFacts.map((f) => ({ id: f.id, ...verdicts.get(f.id) })),

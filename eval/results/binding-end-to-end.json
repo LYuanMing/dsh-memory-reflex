@@ -5,6 +5,7 @@
   "labelSource": "assistant_curated",
   "limit": 8,
   "mode": "hybrid",
+  "pool": "corpus",
   "facts": 138,
   "vectors": 138,
   "summary": {
@@ -16,7 +17,8 @@
     "distractorHit": 46,
     "retrievedExpected": 78,
     "retrievalMiss": 0,
-    "selectionMiss": 28
+    "selectionMiss": 28,
+    "valueConflictAnnotated": 33
   },
   "byCategory": {
     "same_name_diff_entity": {
@@ -25,7 +27,8 @@
       "inject": 8,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 0
+      "selectionMiss": 0,
+      "valueConflictAnnotated": 1
     },
     "same_entity_diff_attribute": {
       "cases": 8,
@@ -33,7 +36,8 @@
       "inject": 8,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 8
+      "selectionMiss": 8,
+      "valueConflictAnnotated": 8
     },
     "unit_mismatch": {
       "cases": 6,
@@ -41,7 +45,8 @@
       "inject": 6,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 0
+      "selectionMiss": 0,
+      "valueConflictAnnotated": 1
     },
     "version_current_vs_old": {
       "cases": 8,
@@ -49,7 +54,8 @@
       "inject": 8,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 4
+      "selectionMiss": 4,
+      "valueConflictAnnotated": 7
     },
     "current_vs_recommended": {
       "cases": 6,
@@ -57,7 +63,8 @@
       "inject": 6,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 6
+      "selectionMiss": 6,
+      "valueConflictAnnotated": 6
     },
     "config_vs_physical_capability": {
       "cases": 6,
@@ -81,7 +88,8 @@
       "inject": 6,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 4
+      "selectionMiss": 4,
+      "valueConflictAnnotated": 3
     },
     "negation_hypothesis": {
       "cases": 6,
@@ -89,7 +97,8 @@
       "inject": 6,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 2
+      "selectionMiss": 2,
+      "valueConflictAnnotated": 2
     },
     "owner_abstain": {
       "cases": 3,
@@ -121,7 +130,8 @@
       "inject": 3,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 0
+      "selectionMiss": 0,
+      "valueConflictAnnotated": 2
     },
     "meta_hypothesis_abstain": {
       "cases": 6,
@@ -129,7 +139,8 @@
       "inject": 6,
       "abstain": 0,
       "retrievalMiss": 0,
-      "selectionMiss": 0
+      "selectionMiss": 0,
+      "valueConflictAnnotated": 3
     }
   },
   "rows": [
@@ -161,6 +172,8 @@
       "candidatesExpected": [
         "S1-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -193,6 +206,23 @@
       "candidatesExpected": [
         "S2-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S2-A",
+          "chosenValue": "2",
+          "otherId": "S43-B",
+          "otherValue": "10"
+        },
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S2-A",
+          "chosenValue": "2",
+          "otherId": "S67-A",
+          "otherValue": "10"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -225,6 +255,8 @@
       "candidatesExpected": [
         "S3-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -257,6 +289,8 @@
       "candidatesExpected": [
         "S4-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -289,6 +323,8 @@
       "candidatesExpected": [
         "S5-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -321,6 +357,8 @@
       "candidatesExpected": [
         "S6-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -353,6 +391,8 @@
       "candidatesExpected": [
         "S7-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -385,6 +425,8 @@
       "candidatesExpected": [
         "S8-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -417,6 +459,16 @@
       "candidatesExpected": [
         "S9-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S16-B",
+          "chosenValue": "207",
+          "otherId": "S9-A",
+          "otherValue": "100"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -449,6 +501,23 @@
       "candidatesExpected": [
         "S10-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S3-B",
+          "chosenValue": "10",
+          "otherId": "S10-A",
+          "otherValue": "101"
+        },
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S3-B",
+          "chosenValue": "10",
+          "otherId": "S9-B",
+          "otherValue": "200"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -481,6 +550,16 @@
       "candidatesExpected": [
         "S11-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "recallmaxtokens",
+          "chosenId": "S10-B",
+          "chosenValue": "201",
+          "otherId": "S11-A",
+          "otherValue": "102"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -513,6 +592,16 @@
       "candidatesExpected": [
         "S12-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "capturemaxlength",
+          "chosenId": "S11-B",
+          "chosenValue": "202",
+          "otherId": "S12-A",
+          "otherValue": "103"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -545,6 +634,16 @@
       "candidatesExpected": [
         "S13-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "batch_size",
+          "chosenId": "S12-B",
+          "chosenValue": "203",
+          "otherId": "S13-A",
+          "otherValue": "104"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -577,6 +676,16 @@
       "candidatesExpected": [
         "S14-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S13-B",
+          "chosenValue": "204",
+          "otherId": "S14-A",
+          "otherValue": "105"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -609,6 +718,16 @@
       "candidatesExpected": [
         "S15-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "scorethreshold",
+          "chosenId": "S14-B",
+          "chosenValue": "205",
+          "otherId": "S15-A",
+          "otherValue": "106"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -641,6 +760,16 @@
       "candidatesExpected": [
         "S16-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "topk",
+          "chosenId": "S15-B",
+          "chosenValue": "206",
+          "otherId": "S16-A",
+          "otherValue": "107"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -673,6 +802,8 @@
       "candidatesExpected": [
         "S17-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -705,6 +836,8 @@
       "candidatesExpected": [
         "S18-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -737,6 +870,8 @@
       "candidatesExpected": [
         "S19-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -769,6 +904,16 @@
       "candidatesExpected": [
         "S20-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "ratio",
+          "chosenId": "S20-A",
+          "chosenValue": "80",
+          "otherId": "S20-B",
+          "otherValue": "0.8"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -801,6 +946,8 @@
       "candidatesExpected": [
         "S21-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -833,6 +980,8 @@
       "candidatesExpected": [
         "S22-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -865,6 +1014,23 @@
       "candidatesExpected": [
         "S23-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S32-A",
+          "otherValue": "3"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S35-A",
+          "otherValue": "3"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -897,6 +1063,23 @@
       "candidatesExpected": [
         "S24-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S31-A",
+          "otherValue": "2"
+        },
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S34-A",
+          "otherValue": "2"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -929,6 +1112,23 @@
       "candidatesExpected": [
         "S25-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-A",
+          "chosenValue": "302",
+          "otherId": "S33-A",
+          "otherValue": "4"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-A",
+          "chosenValue": "302",
+          "otherId": "S36-A",
+          "otherValue": "4"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -961,6 +1161,8 @@
       "candidatesExpected": [
         "S26-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -993,6 +1195,23 @@
       "candidatesExpected": [
         "S27-B"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-B",
+          "chosenValue": "900",
+          "otherId": "S23-A",
+          "otherValue": "300"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-B",
+          "chosenValue": "900",
+          "otherId": "S27-A",
+          "otherValue": "300"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1025,6 +1244,23 @@
       "candidatesExpected": [
         "S28-B"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-B",
+          "chosenValue": "901",
+          "otherId": "S24-A",
+          "otherValue": "301"
+        },
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-B",
+          "chosenValue": "901",
+          "otherId": "S28-A",
+          "otherValue": "301"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1057,6 +1293,23 @@
       "candidatesExpected": [
         "S29-B"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-B",
+          "chosenValue": "902",
+          "otherId": "S25-A",
+          "otherValue": "302"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-B",
+          "chosenValue": "902",
+          "otherId": "S29-A",
+          "otherValue": "302"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1089,6 +1342,23 @@
       "candidatesExpected": [
         "S30-B"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "batch_size",
+          "chosenId": "S26-B",
+          "chosenValue": "903",
+          "otherId": "S26-A",
+          "otherValue": "303"
+        },
+        {
+          "attribute": "batch_size",
+          "chosenId": "S26-B",
+          "chosenValue": "903",
+          "otherId": "S30-A",
+          "otherValue": "303"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1121,6 +1391,23 @@
       "candidatesExpected": [
         "S31-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S31-A",
+          "otherValue": "2"
+        },
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S34-A",
+          "otherValue": "2"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1153,6 +1440,23 @@
       "candidatesExpected": [
         "S32-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S32-A",
+          "otherValue": "3"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S35-A",
+          "otherValue": "3"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1185,6 +1489,23 @@
       "candidatesExpected": [
         "S33-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-A",
+          "chosenValue": "302",
+          "otherId": "S33-A",
+          "otherValue": "4"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-A",
+          "chosenValue": "302",
+          "otherId": "S36-A",
+          "otherValue": "4"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1217,6 +1538,16 @@
       "candidatesExpected": [
         "S34-B"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S31-B",
+          "chosenValue": "8",
+          "otherId": "S24-A",
+          "otherValue": "301"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1249,6 +1580,23 @@
       "candidatesExpected": [
         "S35-B"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S32-B",
+          "chosenValue": "9",
+          "otherId": "S23-A",
+          "otherValue": "300"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S32-B",
+          "chosenValue": "9",
+          "otherId": "S27-A",
+          "otherValue": "300"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1281,6 +1629,23 @@
       "candidatesExpected": [
         "S36-B"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S33-B",
+          "chosenValue": "10",
+          "otherId": "S25-A",
+          "otherValue": "302"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S33-B",
+          "chosenValue": "10",
+          "otherId": "S29-A",
+          "otherValue": "302"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1313,6 +1678,8 @@
       "candidatesExpected": [
         "S37-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1345,6 +1712,8 @@
       "candidatesExpected": [
         "S38-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1377,6 +1746,8 @@
       "candidatesExpected": [
         "S39-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1409,6 +1780,8 @@
       "candidatesExpected": [
         "S40-B"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1441,6 +1814,8 @@
       "candidatesExpected": [
         "S41-B"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1473,6 +1848,8 @@
       "candidatesExpected": [
         "S42-B"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1505,6 +1882,8 @@
       "candidatesExpected": [
         "S43-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1537,6 +1916,8 @@
       "candidatesExpected": [
         "S44-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1569,6 +1950,8 @@
       "candidatesExpected": [
         "S45-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1601,6 +1984,8 @@
       "candidatesExpected": [
         "S46-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1633,6 +2018,8 @@
       "candidatesExpected": [
         "S47-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1665,6 +2052,8 @@
       "candidatesExpected": [
         "S48-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1697,6 +2086,16 @@
       "candidatesExpected": [
         "S49-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S31-A",
+          "otherValue": "2"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1729,6 +2128,23 @@
       "candidatesExpected": [
         "S50-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S32-A",
+          "otherValue": "3"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S35-A",
+          "otherValue": "3"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1761,6 +2177,23 @@
       "candidatesExpected": [
         "S51-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-A",
+          "chosenValue": "302",
+          "otherId": "S33-A",
+          "otherValue": "4"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-A",
+          "chosenValue": "302",
+          "otherId": "S36-A",
+          "otherValue": "4"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1793,6 +2226,8 @@
       "candidatesExpected": [
         "S52-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1825,6 +2260,8 @@
       "candidatesExpected": [
         "S53-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1857,6 +2294,8 @@
       "candidatesExpected": [
         "S54-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1889,6 +2328,8 @@
       "candidatesExpected": [
         "S55-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1921,6 +2362,37 @@
       "candidatesExpected": [
         "S56-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S32-B",
+          "chosenValue": "9",
+          "otherId": "S44-B",
+          "otherValue": "11"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S32-B",
+          "chosenValue": "9",
+          "otherId": "S68-A",
+          "otherValue": "11"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S32-B",
+          "chosenValue": "9",
+          "otherId": "S23-A",
+          "otherValue": "300"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S32-B",
+          "chosenValue": "9",
+          "otherId": "S27-A",
+          "otherValue": "300"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1953,6 +2425,37 @@
       "candidatesExpected": [
         "S57-A"
       ],
+      "valueConflicts": [
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S33-B",
+          "chosenValue": "10",
+          "otherId": "S25-A",
+          "otherValue": "302"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S33-B",
+          "chosenValue": "10",
+          "otherId": "S45-B",
+          "otherValue": "12"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S33-B",
+          "chosenValue": "10",
+          "otherId": "S29-A",
+          "otherValue": "302"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S33-B",
+          "chosenValue": "10",
+          "otherId": "S69-A",
+          "otherValue": "12"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -1985,6 +2488,8 @@
       "candidatesExpected": [
         "S58-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2017,6 +2522,8 @@
       "candidatesExpected": [
         "S59-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2049,6 +2556,8 @@
       "candidatesExpected": [
         "S60-A"
       ],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2077,6 +2586,8 @@
         "S38-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2105,6 +2616,8 @@
         "S40-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2133,6 +2646,8 @@
         "S42-B"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2161,6 +2676,8 @@
         "S40-B"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2189,6 +2706,8 @@
         "S62-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2217,6 +2736,8 @@
         "S40-B"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2245,6 +2766,8 @@
         "S28-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2273,6 +2796,8 @@
         "S45-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2301,6 +2826,8 @@
         "S14-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2329,6 +2856,23 @@
         "S23-B"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S32-A",
+          "otherValue": "3"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S35-A",
+          "otherValue": "3"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2357,6 +2901,23 @@
         "S34-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S31-A",
+          "otherValue": "2"
+        },
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S34-A",
+          "otherValue": "2"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2385,6 +2946,8 @@
         "S74-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2413,6 +2976,23 @@
         "S73-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-A",
+          "chosenValue": "302",
+          "otherId": "S33-A",
+          "otherValue": "4"
+        },
+        {
+          "attribute": "max_tokens",
+          "chosenId": "S25-A",
+          "chosenValue": "302",
+          "otherId": "S36-A",
+          "otherValue": "4"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2441,6 +3021,8 @@
         "S74-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2469,6 +3051,8 @@
         "S48-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2497,6 +3081,23 @@
         "S34-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S31-A",
+          "otherValue": "2"
+        },
+        {
+          "attribute": "max_concurrent",
+          "chosenId": "S24-A",
+          "chosenValue": "301",
+          "otherId": "S34-A",
+          "otherValue": "2"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2525,6 +3126,23 @@
         "S23-B"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S32-A",
+          "otherValue": "3"
+        },
+        {
+          "attribute": "timeout",
+          "chosenId": "S23-A",
+          "chosenValue": "300",
+          "otherId": "S35-A",
+          "otherValue": "3"
+        }
+      ],
+      "valueConflictAnnotated": true,
       "retrieved": true,
       "reasons": [],
       "rejected": []
@@ -2553,10 +3171,12 @@
         "S74-A"
       ],
       "candidatesExpected": [],
+      "valueConflicts": [],
+      "valueConflictAnnotated": false,
       "retrieved": true,
       "reasons": [],
       "rejected": []
     }
   ],
-  "generatedAt": "2026-12-02T19:24:15.782Z"
+  "generatedAt": "2026-12-02T19:59:22.616Z"
 }

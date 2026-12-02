@@ -3,6 +3,7 @@ import { validityGate, assessKnowledgeValidity, attachValidity } from "./validit
 import { generateGroupCandidates } from "./groups.mjs";
 import { packGroups } from "./pack.mjs";
 import { normalizeStatement } from "../util/hash.mjs";
+import { attributeTokens } from "./grounding.mjs";
 
 /**
  * Eight-step selection (doc §10). Returns a decision object; never throws for
@@ -72,7 +73,8 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     if (!unclaimed.length) { abstained.push({ need: need.id, reason: "already_selected" }); continue; }
     const generated = generateGroupCandidates({
       need, covered: unclaimed, graph, runtimeFacts, config, claimed,
-      gapCoverage: gate.maxConfidence, isKnown
+      gapCoverage: gate.maxConfidence, isKnown,
+      attributeHints: attributeTokens(need)
     });
     // Dependency closure may pull in graph nodes that were not in the initial
     // candidate list; they must pass the same gate before the group can be used.

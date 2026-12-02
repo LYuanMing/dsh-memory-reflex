@@ -56,6 +56,10 @@ export function formatInjection({ groups, config, messageId }) {
     if (g.contradictions?.length) {
       lines.push(`  注：组内存在相互矛盾的事实（${g.contradictions.map((c) => c.a + "↔" + c.b).join(", ")}），已并列保留。`);
     }
+    if (g.valueConflicts?.length) {
+      const detail = g.valueConflicts.map((c) => `${c.attribute}: ${c.chosenId}=${c.chosenValue} vs ${c.otherId}=${c.otherValue}`).join(", ");
+      lines.push(`  注：同一属性在候选事实中存在不同取值（${detail}）；已注入其中一个，另一个未注入，请核对来源与适用条件。`);
+    }
     if (g.contextOutdated?.length) {
       const detail = g.contextOutdated.map((c) => [c.factId, c.unitVersion, c.factVersion].filter(Boolean).join(":")).join(", ");
       lines.push(`  注：当前上下文含较旧版本/旧值（${detail}）；以下事实为较新版本，请核对来源与时间。`);

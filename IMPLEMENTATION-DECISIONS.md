@@ -2394,3 +2394,15 @@
 **限制**：仅 B 臂、同一 8 条任务、真实 Ollama qwen3.5:4b-32k、非受控 A/B；不含 Shadow 窗口；不测事实正确性/Task Success。
 
 **证据**：`eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，24BC4C1A0E1719A36E25B835DCBB260A82F3F3756E8866AE53070D7F974FAB75）。
+
+## D-158 同名属性取值冲突在候选级标注（2026-12-03）
+
+**问题**：E3 corpus 诊断显示，同一属性在不同文档有不同取值时，选择器静默保留一个（timeout=100 被 207 替换），注入块看不出还有另一个合法候选。组内 resolveConflict 只能看到被选中的种子/依赖，看不到落选候选，因此在那里加冲突检测无效（D-156 后一次失败尝试已撤回）。
+
+**做法**：core/select/conflict.mjs 新增 crossCandidateConflicts({chosen, covered, attributeHints})：只对问题实际询问的属性（attributeTokens(need)）比较 attr=value / attr: value / attr 为 value 的数值绑定；选中事实与其它已 grounding、非已知候选同属性不同值时，输出 {attribute, chosenId, chosenValue, otherId, otherValue}，挂在组的 valueConflicts；core/inject/format.mjs 输出“同一属性在候选事实中存在不同取值…已注入其中一个，另一个未注入，请核对来源与适用条件”。groups 接收 attributeHints，pipeline 传入 attributeTokens(need)。
+
+**结果**：E3 corpus 78 例中 33 例标注；same_entity_diff_attribute 8/8、version_current_vs_old 7/8、current_vs_recommended 6/6、same_name_diff_entity 1/8；严格正确仍 32/78（标注不改变取值选择），item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00（5,111 tokens）均未回归。
+
+**限制**：只覆盖数值绑定属性；不同实体/属性的边界仍靠 grounding 与 owner；标注会增加注入 token，极端预算下可能触发整组拒绝；未在生产语料验证，也未做人审或 Task Success。
+
+**证据**：eval/results/binding-end-to-end.json（70,147 B，38AA3E4D04E8595876CC91945AF598618252EE958DC6FB40F9D9D5C860C14E8E）、binding-end-to-end-item-pool.json（50,431 B，ED39E7F8DCD21661F020890AA981DC13B23A94B17C1CAA93895F8CF933C815C8）。

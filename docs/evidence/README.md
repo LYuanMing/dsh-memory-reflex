@@ -1217,3 +1217,9 @@
 - 只读第 52 轮 held-out B 臂 8 个审计目录（`_work/task-performance/reflex-H1`…`H8`）：70 条 admitted need，候选按时 21 / 迟到 44 / 从未 5（OTR 0.30、最终可得 0.9286）；8 次注入全部按时（OTR 1.0，p50/p95 5/10 ms），缺失 0。
 - 低候选 OTR 来自每会话 `working_directory` 工具失败产生的 recovery/constraint need；8 个答案事实均在下一次模型请求前落账。
 - 结果：`eval/results/runtime-delivery-heldout-20261203.json`（14,968 B，`24BC4C1A…FAB75`）。D-157；evaluation §2.66；JOINT §7.20。
+
+## 119. 同名属性取值冲突的候选级标注（2026-12-03）
+
+- `crossCandidateConflicts` 只对问题询问的属性比较数值绑定；选中事实与其它已 grounding 候选同属性不同值时，组的 `valueConflicts` 在注入块输出“同一属性…已注入其中一个，另一个未注入，请核对来源与适用条件”。不否决、不改选择。
+- E3 corpus 78 例中 33 例标注：`same_entity_diff_attribute` 8/8（`timeout: S16-B=207 vs S9-A=100`）、`version_current_vs_old` 7/8、`current_vs_recommended` 6/6、`same_name_diff_entity` 1/8。
+- 严格正确仍 32/78；item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。结果 `binding-end-to-end.json`（70,147 B，`38aa3e4d…4e8e`）、`-item-pool.json`（50,431 B，`ed39e7f8…15c8`）。D-158；evaluation §2.67。

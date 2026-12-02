@@ -50,6 +50,7 @@ for (const item of payload.items) {
     runtimeFacts: { platform: process.platform, scopeUri: scope, knownFactIds: new Set(), allowedScopes: [scope] }, config,
   });
   const selected = [...new Set(result.groups.flatMap((group) => group.facts.map((fact) => fact.id)))];
+  const valueConflicts = result.groups.flatMap((group) => group.valueConflicts ?? []);
   const expectedHit = item.expectedFactIds.every((id) => selected.includes(id));
   const distractorHit = selected.some((id) => !item.expectedFactIds.includes(id));
   const candidatesExpected = item.expectedFactIds.filter((id) => candidates.some((f) => f.id === id));
@@ -61,6 +62,7 @@ for (const item of payload.items) {
     id: item.id, category: item.category, question: item.question, decision, expectedDecision: item.expectedDecision,
     expectedFactIds: item.expectedFactIds, selected, expectedHit, distractorHit, correct,
     candidates: candidates.map((f) => f.id), candidatesExpected,
+    valueConflicts, valueConflictAnnotated: valueConflicts.length > 0,
     retrieved: candidatesExpected.length === item.expectedFactIds.length,
     reasons: result.abstained.map((a) => a.reason),
     rejected: result.rejected.map((r) => ({ reason: r.reason, facts: (r.facts ?? []).map((f) => f.id) })),
@@ -73,6 +75,7 @@ for (const row of rows) {
   c.cases++;
   if (row.correct) c.correct++;
   if (row.decision === "inject") c.inject++; else c.abstain++;
+  if (row.valueConflictAnnotated) c.valueConflictAnnotated = (c.valueConflictAnnotated ?? 0) + 1;
   if (!row.retrieved) c.retrievalMiss++;
   else if (!row.correct && row.expectedDecision === "inject") c.selectionMiss++;
 }
@@ -86,6 +89,7 @@ const summary = {
   retrievedExpected: rows.filter((r) => r.retrieved).length,
   retrievalMiss: rows.filter((r) => !r.retrieved).length,
   selectionMiss: rows.filter((r) => r.retrieved && !r.correct && r.expectedDecision === "inject").length,
+  valueConflictAnnotated: rows.filter((r) => r.valueConflictAnnotated).length,
 };
 const out = { schemaVersion: 1, kind: "binding-end-to-end", scope, labelSource: payload.labelSource ?? "assistant_curated", limit, mode: dense, pool: process.env.BINDING_E2E_POOL === "item" ? "item" : "corpus", facts: all.size, vectors: vectors.embedded, summary, byCategory, rows, generatedAt: new Date().toISOString() };
 const jsonPath = path.join(root, "eval/results", outName);

@@ -60,6 +60,22 @@ test("a context conflict is annotated, not silently dropped", () => {
   assert.match(out.text, /F001:4:max_concurrent/);
 });
 
+test("a same-attribute candidate conflict is surfaced with both values", () => {
+  const config = makeConfig();
+  const out = formatInjection({
+    groups: [{
+      need: makeNeed(), facts: [makeFact()], contradictions: [],
+      valueConflicts: [{ attribute: "timeout", chosenId: "F001", chosenValue: "207", otherId: "F009", otherValue: "100" }]
+    }],
+    config,
+    messageId: "reflex-vc"
+  });
+  assert.equal(out.ok, true);
+  assert.match(out.text, /同一属性在候选事实中存在不同取值/);
+  assert.match(out.text, /timeout: F001=207 vs F009=100/);
+  assert.match(out.text, /另一个未注入/);
+});
+
 test("an older context version is called out when injecting the newer fact", () => {
   const config = makeConfig();
   const out = formatInjection({

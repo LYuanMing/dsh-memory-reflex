@@ -13,6 +13,7 @@ Top-8 retrieval over 138 benchmark facts (hybrid), then the production selector.
 | retrievedExpected | 78 |
 | retrievalMiss | 0 |
 | selectionMiss | 28 |
+| valueConflictAnnotated | 33 |
 
 | category | cases | correct | inject | abstain | retrieval miss | selection miss |
 |---|---|---|---|---|---|---|

@@ -314,3 +314,9 @@
 - 第 52 轮 held-out B 臂 8 个审计目录：70 条 admitted need，候选 OTR 0.30（最终可得 0.9286）；8 次注入全部按时（OTR 1.0，p50/p95 5/10 ms），缺失 0。
 - 低候选 OTR 由每会话 `working_directory` 失败产生的 recovery/constraint need 造成；8 个答案事实均在下一次模型请求前落账。
 - 限制：仅 B 臂、同一 8 条任务、真实 Ollama、非受控；注入 OTR 是候选已存在后的条件指标。证据 `eval/results/runtime-delivery-heldout-20261203.json`；D-157。
+
+### 7.21 同名属性取值冲突的候选级标注（2026-12-03）
+
+- `crossCandidateConflicts` 只比较问题询问属性的数值绑定；选中事实与其它已 grounding 候选冲突时，在注入块标注另一个取值，不否决、不改选择。
+- E3 corpus 78 例中 33 例标注；`same_entity_diff_attribute` 8/8、`version_current_vs_old` 7/8、`current_vs_recommended` 6/6；严格正确仍 32/78，说明标注只提升透明度，不修复取值选择。
+- item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。证据 `binding-end-to-end.json`（70,147 B，38aa3e4d…4e8e）；D-158。
