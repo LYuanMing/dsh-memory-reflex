@@ -8,8 +8,8 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Implementation build under test | `227237d` (R14 default-parameter need, T7 confounded negative) | `git show -s 227237d`; HEAD is the later docs-record commit, working tree clean |
-| Tests | 567 tests / 549 pass + 18 skipped; full live 567/567 | `docs/evidence/tests-full-20261204e.txt`, `f.txt` |
+| Implementation build under test | `983ebfd` (T9/T8 known-rule and output-format guards) | `git show -s 983ebfd`; working tree clean |
+| Tests | 569 tests / 551 pass + 18 skipped; full live 569/569 | `docs/evidence/tests-full-20261204h.txt`, `i.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -65,9 +65,10 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 
 ## 4. What the current evidence actually says
 
-- **E1**: the strict detector found 24/25 real positives and produced one false positive on the frozen 36-point holdout (precision 0.960, recall 1.000). The default-safe mode misses all four successful-unknown-object cases. This is a detector result only; retrieval and injection are excluded.
+- **E1**: the strict detector found 24/24 real positives and produced one false positive among the 12 negatives on the frozen 36-point holdout (precision 0.960, recall 1.000, accuracy 0.9722). The default-safe mode misses all four successful-unknown-object cases. This is a detector result only; retrieval and injection are excluded.
 - **E3**: item-pool binding remains 78/78. The mixed corpus is 72/78; all six failures are yes/no negation or modality questions, not retrieval, unit, owner, condition or lifecycle failures. The 31 unresolved-conflict cases are annotated, not silently resolved.
 - **E7**: the strongest real-model result is the 8-task held-out set with `B` (Reflex + FactIndex) at 8/8. The v2-only arm was 3/8, and the combined FactIndex + v2 arm was 8/8 but selected only base Topic facts; that arm does not prove v2 retrieval gain. All E7 runs use a 4B local model, one run per task, and assistant-curated gold answers. The execution-time autonomy pilot is mixed: two negative cases then one positive tool-failure case after the FactIndex quota and port-held grounding fixes (session-eb5bbdc1; 176 tokens, F006, 9/9 checks), plus two success-observation cases that inject the same F006 (session-2fbc54da and session-0f83e7b3; 176 tokens, seq 22; the second user message does not contain COM15). A same-prompt A/B/C in the same report shows A answering only 'access denied', B adding the remembered port-held condition, and the official Auto Recall arm timing out after 7/6 steps without a final answer; it is one task per arm, not a success rate.
+- **Delivery timing**: T4 request capture shows P put F009 in the first model request (4 messages) and the model ran `diag --read-only`; D had no F009 in its first request, ran plain `diag`, and received F009 only after the tool result. This explains the repeated P 3/3 vs D 0/3 result as pre-action vs post-action delivery. T9/T8 are specificity controls: before the fix P admitted one false-positive constraint need and retrieved 23 candidates on each; after the `已知：` and `不要添加…` guards, P admitted 0 needs and injected nothing while still passing.
 - **E8**: automatic consolidation converges in three rounds with 12/12 checks, but the five-fact fixture is synthetic. Automatic correction of ordinary prose stops at the conservation gate (`identity_ambiguous`, `not_composite`, `whole_claim_scope`); that is a real boundary, not a Reflex selection failure.
 - **KSC v2 / validity**: real v2 responses are consumed and gated, but the real corpus is mostly `unknown` lifecycle and has no blocking risks; most lifecycle semantics are therefore exercised with isolated fixtures, not production knowledge.
 
