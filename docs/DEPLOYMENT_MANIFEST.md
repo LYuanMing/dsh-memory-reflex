@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`caf4a74`（2026-12-03，时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`b78b757`（2026-12-03，真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -528,3 +528,13 @@
 - 证据 `eval/results/context-semantic-evaluation.json`（8,525 B，SHA256 `7e80acc1…16b8`）；报告 `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`；evaluation §2.89；D-183。
 - 全量标准 557 tests / 539 pass / 18 skipped（`docs/evidence/tests-full-20261203ax.txt`）；full live 557/557（`docs/evidence/tests-full-20261203ay.txt`）。live 首次 4 个超时发生在旧 1946 进程，核验命令行后重启同一隔离服务，单文件与全量均通过。
 - 生产边界未变：Active/Tier2/Admin Strict/Executor/Canary 未部署；不改 OpenViking 生产 Schema/Embedding/索引与官方 0.5.42。
+
+
+## 真实决策六臂与 T4/T10 修复证据（2026-12-03）
+
+- 构建 `b78b757`；前序 `caf4a74`/`7234de3` 为时长单位等价与部署记录。
+- T4 grader 改为优先读 `files.success.readOnly`；T10 允许“flash 的 timeout 参数必须为 300 秒”的模态属性绑定，F014 成为唯一 grounded 参数事实。
+- 对齐 T2/T4/T10：A 0/3；B/C/D/R/P 各 2/3。**P 没有超过其他记忆臂**。T9 已知 safe-mode 下 A/R/P 均成功，P ledger 0。
+- T2/T1 首跑 P 成功未复现：T2 对齐复跑 P 超时且只有 D 成功；T1 A/P/R 全超时。T7 仍是无注入超时负结果。
+- 汇总 `eval/results/decision-benchmark-multarm-20261203.json`（8,015 B，SHA256 `0b02a7d5…ee8a`，suite `bb931805…02df`）；证据 `docs/evidence/DECISION-MULTIARM-20261203.json`（2,903 B，SHA256 `f8499822…5fd1`）。
+- 限制：每格一次、4B t0、非盲测；B/C 注入整份 23 条 profile；不是 Task Success 率。
