@@ -1359,3 +1359,12 @@
 - 模型回答通用原因，未声称 `port_held('COM99')`。
 - 证据 `docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json`（1,725 B，SHA256 `db082b25…6a77`）；8/8 检查；D-179；evaluation §2.84。
 - 限制：单会话单任务、4B 模型、非盲测；不是模型正确弃权的证明。
+
+
+## 137. E7 已知知识精确抑制与改写边界（2026-12-03）
+
+- 当前用户消息的声明句现在进入 Context Awareness，问句/指令剔除；事实值尾部反引号不再造成假冲突。
+- 精确复述：`session-624e0773-5d99-46eb-ae58-79dd08ed1e28`，R3 need 判 `fully_known_context`，无注入、无账本。
+- 中文改写：`session-2eed0a67-4b89-4d5f-90c2-714ea2c9f304`，判 `partially_known`（knowledgeGain 0.35），注入 211 framed tokens。
+- 证据 `docs/evidence/E7-KNOWN-CONTEXT-20261203.json`（2,509 B，SHA256 `6c9101c4…383d1`）；D-180；evaluation §2.85。
+- 限制：每臂一次、单任务、4B 模型、非盲测；改写等价仍未解决。

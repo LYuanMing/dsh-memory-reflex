@@ -34,7 +34,7 @@ import { FeedbackHandoff } from "../feedback/handoff.mjs";
 import { sha256 } from "../util/hash.mjs";
 import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
 import { recoverSurfaceInjections } from "../state/recover.mjs";
-import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, mergeContextUnits } from "../context/awareness.mjs";
+import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, declarativeUserText, mergeContextUnits } from "../context/awareness.mjs";
 import { BgeEmbeddingClient } from "../retrieval/embedding.mjs";
 import { makeFactIndexFromConfig } from "../retrieval/fact-index.mjs";
 import { FactApiClient } from "../retrieval/fact-api.mjs";
@@ -365,11 +365,21 @@ export class MemoryReflexApp {
     const taskQuestions = new Set([state.taskSummary, ...(open ?? []).map((n) => n.question)]
       .map((q) => normalizeSpace(String(q ?? "")))
       .filter(Boolean));
+    const currentUserText = new Map();
+    for (const m of payload.messages ?? []) {
+      if (m?.id && currentUserIds.has(m.id)) {
+        const raw = Array.isArray(m.content) ? m.content.map((part) => part?.text ?? "").join("\n") : String(m.content ?? m.text ?? "");
+        currentUserText.set(m.id, declarativeUserText(raw, taskQuestions));
+      }
+    }
     const units = mergeContextUnits(
       contextUnitsFromLog(payload.agent?.session?.log ?? []),
       contextUnitsFromMessages(payload.messages ?? [])
-    ).filter((u) => !currentUserIds.has(u.messageId))
-      .filter((u) => !(u.kind === "user" && taskQuestions.has(normalizeSpace(u.text))));
+    ).flatMap((u) => {
+      if (!currentUserIds.has(u.messageId)) return [u];
+      const text = currentUserText.get(u.messageId);
+      return text ? [{ ...u, text, assertionType: undefined }] : [];
+    }).filter((u) => !(u.kind === "user" && taskQuestions.has(normalizeSpace(u.text))));
     const ctx = new ContextKnowledge({
       units, embedder: cfg.useEmbeddings ? this.contextEmbedder : null,
       maxUnits: cfg.maxUnits, candidateLimit: cfg.maxCandidates

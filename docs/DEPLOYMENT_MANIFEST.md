@@ -481,3 +481,11 @@
 - 会话 `session-32a08e76-996d-44fc-baad-50754d702df4`；R13 blocking need（focus COM99、gap failure_cause）；64 条候选含 COM15 的 F006，但两个 need 均 `gap_not_covered` 弃权；无注入、无账本。
 - 模型回答通用原因，未声称 `port_held('COM99')`。这是“候选含相近事实也不误注入”的对照，不是模型正确弃权的证明。
 - 证据 `docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json`（1,725 B，SHA256 `db082b25…6a77`）；D-179；标准 546 / 528 pass + 18 skipped，full live 546/546（`tests-full-20261203aq/ar.txt`）。
+
+
+## E7 已知知识抑制与改写边界（2026-12-03）
+
+- 代码：`core/context/awareness.mjs` 新增 `declarativeUserText`，保留用户消息中的声明句、剔除问句/指令/shell 片段；pair 值剥离尾部反引号。`core/runtime/app.mjs` 的 `buildContextKnowledge` 不再整条丢弃当前用户消息。
+- 精确复述 `session-624e0773-5d99-46eb-ae58-79dd08ed1e28`：R3 recovery need 判 `fully_known_context`，无注入、无账本。
+- 中文改写 `session-2eed0a67-4b89-4d5f-90c2-714ea2c9f304`：判 `partially_known`、knowledgeGain 0.35，注入 211 framed tokens。
+- 证据 `docs/evidence/E7-KNOWN-CONTEXT-20261203.json`（2,509 B，SHA256 `6c9101c4…383d1`）；D-180；standard 549 / 531 pass + 18 skipped（`tests-full-20261203as.txt`），full live 549/549（`tests-full-20261203at.txt`）。

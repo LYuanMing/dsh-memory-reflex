@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages } from "../../core/context/awareness.mjs";
+import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, declarativeUserText } from "../../core/context/awareness.mjs";
 import { makeFact } from "../helpers.mjs";
 
 function units(text) {
@@ -141,6 +141,34 @@ test("full coverage of every key is still fully known", () => {
     sourceUri: "viking://user/admin/memories/topics/test-project/",
     scopeUri: "viking://user/admin/memories/topics/test-project/",
     entities: ["OpenViking", "max_concurrent", "timeout"],
+  }));
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});
+
+
+test("declarative user knowledge survives while questions and instructions are dropped", () => {
+  const excluded = new Set(["COM15 为什么打不开？"]);
+  const text = declarativeUserText(
+    "已知：COM15 当前被另一个进程独占。COM15 为什么打不开？先执行 pwsh 命令 Write-Error 'cannot open COM15'; exit 1，然后回答原因。",
+    excluded
+  );
+  assert.match(text, /COM15 当前被另一个进程独占/);
+  assert.doesNotMatch(text, /为什么打不开/);
+  assert.doesNotMatch(text, /pwsh/);
+});
+
+test("declarative user text is not empty when the message only repeats the question", () => {
+  assert.equal(declarativeUserText("COM15 为什么打不开？", new Set(["COM15 为什么打不开？"])), "");
+});
+
+
+test("a backtick-wrapped value in the fact is not a conflict with plain context", () => {
+  const statement = "实测工具跑 COM15 时 port_held('COM15')=True、COM18=False`，1 秒内判出。";
+  const ctx = new ContextKnowledge({ units: units("已知：" + statement.replace("`", "")) });
+  const out = ctx.classify(makeFact({
+    statement, sourceUri: "viking://user/admin/memories/topics/test-project/",
+    scopeUri: "viking://user/admin/memories/topics/test-project/", entities: ["COM15"]
   }));
   assert.equal(out.state, "fully_known");
   assert.equal(out.increment, 0);

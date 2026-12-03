@@ -2719,3 +2719,25 @@
   db082b25e815bf36d051c9c854ceb7fcecb662abefed20ffb1cc647dd3561a77).
 - Session: session-32a08e76-996d-44fc-baad-50754d702df4.
 - Limits: one session/task, 4B model, not blind, not a Task Success rate.
+
+
+## D-180. Declarative user knowledge counts as context; exact matches suppress, paraphrases do not (2026-12-03)
+
+- Current user messages were previously dropped wholesale from Context Knowledge Awareness so a
+  question could not count as evidence. That also dropped a declarative premise such as
+  `已知：COM15 当前被另一个进程独占。`.
+- `declarativeUserText` now keeps declarative sentences and removes questions, imperative
+  instructions and shell-command segments. `buildContextKnowledge` renders the current user unit
+  from that text instead of removing the message.
+- Pair values now strip trailing backticks. A fact whose value is wrapped as `COM18=False` with a trailing backtick and context with
+  `COM18=False` were falsely marked `conflicted/value_conflict`; they are now `fully_known`.
+- Exact arm: session `session-624e0773-5d99-46eb-ae58-79dd08ed1e28`, R3 recovery need rejected
+  with `fully_known_context`, no injection, no ledger.
+- Paraphrase arm: session `session-2eed0a67-4b89-4d5f-90c2-714ea2c9f304`, `partially_known`,
+  `knowledgeGain 0.35`, 211 framed tokens injected. Lexical matching does not recognize
+  `被另一个进程独占` as equivalent to `port_held('COM15')=True`.
+- Evidence: docs/evidence/E7-KNOWN-CONTEXT-20261203.json (2,509 B, SHA256
+  6c9101c47dd54c431ec46f0252904f285a21a25cf3cf43b12c546485d6f383d1).
+- Tests: 549 total / 531 pass / 18 skipped; full live 549/549.
+- Limits: one run per arm, one task, 4B model, not blind; this is a mechanism pair, not a Task
+  Success rate. Semantic equivalence remains an open boundary.

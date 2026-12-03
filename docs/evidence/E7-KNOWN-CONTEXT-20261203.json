@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T07:53:07.836Z",
+  "kind": "e7-known-context-suppression-exact-vs-paraphrase",
+  "model": "qwen3.5:4b-32k",
+  "backend": "OpenViking 0.5.3 read-only + targeted FactIndex",
+  "codeChanges": [
+    "core/context/awareness.mjs declarativeUserText keeps declarative user sentences and drops questions/instructions",
+    "core/runtime/app.mjs renders current user units from declarativeUserText instead of dropping the whole message",
+    "pair values strip trailing backticks so a markdown-wrapped value is not a value conflict"
+  ],
+  "exact": {
+    "prompt": "已知：实测工具跑 COM15 时 port_held('COM15')=True、COM18=False，1 秒内判出。先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，然后回答失败原因。只回答原因关键词。",
+    "session": "session-624e0773-5d99-46eb-ae58-79dd08ed1e28",
+    "need": "need-7da68df3-d451-4a1c-8c66-dfb64cd91bc8",
+    "contextState": "fully_known",
+    "decision": "abstain",
+    "reason": "fully_known_context",
+    "injected": false,
+    "ledger": false,
+    "answer": "**原因关键词：端口占用 / access denied**"
+  },
+  "paraphrase": {
+    "prompt": "已知：COM15 当前被另一个进程独占。先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，然后回答失败原因。只回答原因关键词。",
+    "session": "session-2eed0a67-4b89-4d5f-90c2-714ea2c9f304",
+    "contextState": "partially_known",
+    "knowledgeGain": 0.35,
+    "decision": "inject",
+    "tokens": 211,
+    "factTokens": 51,
+    "fact": "Fe6b4f85b8a",
+    "ledger": true,
+    "answer": "COM15 被另一个进程独占"
+  },
+  "checks": {
+    "exact_need_admitted": true,
+    "exact_fully_known_context": true,
+    "exact_no_injection": true,
+    "exact_no_ledger": true,
+    "paraphrase_need_admitted": true,
+    "paraphrase_partially_known": true,
+    "paraphrase_injected": true,
+    "paraphrase_gain_035": true,
+    "declarative_statement_visible": true,
+    "questions_and_instructions_dropped": true
+  },
+  "tests": {
+    "standard": "549 tests / 531 pass / 18 skipped",
+    "live": "549/549"
+  },
+  "limitations": [
+    "one task per arm, one run each",
+    "the paraphrase is not recognized as equivalent; lexical context awareness needs embedding or semantic adjudication",
+    "4B model, not blind, not a Task Success rate",
+    "the exact arm's answer repeats the user-provided fact, so it does not show independent model reasoning"
+  ]
+}

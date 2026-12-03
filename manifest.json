@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e25fe4537c97546750bfd3ea9efcedb0fa568511b90afd67e62b9e9bf00c3af4",
-      "bytes": 316391
+      "sha256": "3dca7994395eaaf8e85c1a12cc60e2365b8434c90770e4d055ffab6c2845289f",
+      "bytes": 317975
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "6d36c9e77ddb8974edaaefda7a2815c1ef49908da2b01db0a4aaa1ae28b1afd8",
-      "bytes": 179852
+      "sha256": "13af17d46f57e20b913846f5cbaad1c53198f55a7143379b04ebd70e86eaed5b",
+      "bytes": 180841
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "615f53a151c5c019e7d46b605c5cffac8a7e3b939f94ff61a022ab27e5616924",
-      "bytes": 72872
+      "sha256": "0310ac36478bf7da5c3946659067bacafdb11de4aa88209506c5939266690ff7",
+      "bytes": 73700
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "f084e8e136cb244c8ac03d12ec0254b206a4b1afa9cbdaea2e32e8350df229a1",
-      "bytes": 191200
+      "sha256": "32bcb6771a8dc6f887e40398d76e64767bb6a72ca16fbaf668132033afae020f",
+      "bytes": 191893
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,13 +1034,13 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "9845642725a80e9e533597aa7e05ba91c904332558d3cf9e227e595861bb3b3e",
-      "bytes": 9133
+      "sha256": "0a965237918db913cd2b05944b0d13741a73bb0cc0b0eae05ccbb9edbb3f6ff8",
+      "bytes": 9186
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-      "sha256": "ff11ca9ea50a4024f2942ae6d86c3595ed880612805a818d302e128395ae2b2e",
-      "bytes": 14782
+      "sha256": "3fc932176fb20cf61b4913ea0c1c35e8b34cb5d02c9015617766f530c7714750",
+      "bytes": 16293
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
@@ -1081,6 +1081,11 @@
       "path": "docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json",
       "sha256": "db082b25e815bf36d051c9c854ceb7fcecb662abefed20ffb1cc647dd3561a77",
       "bytes": 1725
+    },
+    "e7KnownContext": {
+      "path": "docs/evidence/E7-KNOWN-CONTEXT-20261203.json",
+      "sha256": "6c9101c47dd54c431ec46f0252904f285a21a25cf3cf43b12c546485d6f383d1",
+      "bytes": 2509
     }
   },
   "acceptance": {
@@ -1129,17 +1134,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203aq.txt",
-        "standardSha256": "5a5774c565fb48c582303a744ec1672c5887008fedac69bdfb8c93b98a03bf17",
-        "standardBytes": 40960,
-        "full": "docs/evidence/tests-full-20261203ar.txt",
-        "fullSha256": "b0ffe3c124c2a9a63595e27f306e3266684a3734430a21fe512d7529286c9242",
-        "fullBytes": 40874,
+        "standard": "docs/evidence/tests-full-20261203as.txt",
+        "standardSha256": "4c131cb100be14879318415d50c2ae53019b470ea4c118c429761447c6309cb2",
+        "standardBytes": 41254,
+        "full": "docs/evidence/tests-full-20261203at.txt",
+        "fullSha256": "377208a54294049dc1af03cc92c535db7ae2caa6db72eb37fa82dc33ef6a2b3c",
+        "fullBytes": 41158,
         "count": {
-          "tests": 546,
-          "standardPass": 528,
+          "tests": 549,
+          "standardPass": 531,
           "skipped": 18,
-          "livePass": 546
+          "livePass": 549
         }
       },
       "childIsolation": {
@@ -6801,6 +6806,40 @@
             "bytes": 1725
           },
           "note": "nearby COM15 fact was in the pool and was not injected"
+        },
+        "knownContext": {
+          "status": "exact-suppressed-paraphrase-injected",
+          "exact": {
+            "session": "session-624e0773-5d99-46eb-ae58-79dd08ed1e28",
+            "decision": "abstain",
+            "reason": "fully_known_context",
+            "ledger": false
+          },
+          "paraphrase": {
+            "session": "session-2eed0a67-4b89-4d5f-90c2-714ea2c9f304",
+            "state": "partially_known",
+            "knowledgeGain": 0.35,
+            "tokens": 211
+          },
+          "evidence": {
+            "path": "docs/evidence/E7-KNOWN-CONTEXT-20261203.json",
+            "sha256": "6c9101c47dd54c431ec46f0252904f285a21a25cf3cf43b12c546485d6f383d1",
+            "bytes": 2509
+          },
+          "fixes": [
+            "declarativeUserText",
+            "backtick normalization"
+          ],
+          "note": "exact known knowledge is suppressed; a Chinese paraphrase is still injected"
+        }
+      },
+      "knowledgeContextSuppression": {
+        "exact": "fully_known_context",
+        "paraphrase": "partially_known",
+        "evidence": {
+          "path": "docs/evidence/E7-KNOWN-CONTEXT-20261203.json",
+          "sha256": "6c9101c47dd54c431ec46f0252904f285a21a25cf3cf43b12c546485d6f383d1",
+          "bytes": 2509
         }
       }
     },

@@ -11,6 +11,25 @@ const CN_KEY = /([\u4e00-\u9fff]{2,12})\s*(?:为|是|设为|设置为|默认)\s*
 const COND = /(如果|若|当|仅当|前提|只有[^。；]{0,60}才|unless|if|when)/i;
 const EVIDENCE = /(已验证|实测|静态代码核对|配置|观察|结论|证据[:：]|来源[:：])/;
 
+const INSTRUCTION_START = /^(先|请先|然后|再|请|只|务必|必须|不要|注意|执行|运行|调用|回答|输出|返回|使用)/;
+const INSTRUCTION_VERB = /(执行|运行|调用|回答|输出|返回|使用|读取|检查)/;
+const COMMAND_START = /^(exit\b|cd\b|echo\b|Start-Process\b|Get-|Set-|Write-|Remove-|New-|Invoke-|pwsh\b|powershell\b|node\b|python\b)/i;
+
+export function declarativeUserText(text, excluded = new Set()) {
+  const segments = String(text ?? "").split(/(?<=[。！？!?；;\n])/).map((s) => s.trim()).filter(Boolean);
+  const kept = [];
+  for (const segment of segments) {
+    if (/[?？]/.test(segment)) continue;
+    const normalized = normalizeSpace(segment);
+    if (!normalized) continue;
+    if (excluded.has(normalized)) continue;
+    if (COMMAND_START.test(normalized)) continue;
+    if (INSTRUCTION_START.test(normalized) && INSTRUCTION_VERB.test(normalized)) continue;
+    kept.push(normalized);
+  }
+  return kept.join(" ");
+}
+
 export function contextUnitsFromMessages(messages, { sourceKind = "user", seqBase = 0, visibility = "visible" } = {}) {
   const units = [];
   for (let i = 0; i < (messages ?? []).length; i++) {
@@ -91,7 +110,7 @@ function pairs(text) {
       const key = m[1].toLowerCase();
       const value = m[2]
         .replace(/[（(][^）)]*[）)]\s*$/, "")
-        .replace(/["'\)\]）】]+$/g, "")
+        .replace(/[`\"'\)\]）】]+$/g, "")
         .replace(/(默认值|默认|可选|建议)$/, "");
       if (key.length < 2 || !value) continue;
       if (!out.has(key)) out.set(key, new Set());

@@ -1373,3 +1373,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 模型给出通用原因列表，未声称 `port_held('COM99')`。这是“候选含相近事实也不误注入”的对照，不是模型正确弃权的证明。
 - 证据 `docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json`（1,725 B，SHA256 `db082b25…6a77`），8/8 检查；D-179。
 - 限制：单会话单任务、4B 模型、非盲测；模型的通用答案来自自身知识。
+
+
+### 2.85 已知知识精确命中抑制、改写仍注入（2026-12-03）
+
+- 修复前，当前用户消息被整体排除在 Context Awareness 之外；声明式前提（“已知：COM15 当前被另一个进程独占”）也被丢弃。现在保留声明句、去掉问句和指令，并修复事实值尾部反引号导致的假冲突。
+- 精确复述：会话 `session-624e0773-5d99-46eb-ae58-79dd08ed1e28`，R3 recovery need 判 `fully_known_context`，无注入、无账本。
+- 中文改写：会话 `session-2eed0a67-4b89-4d5f-90c2-714ea2c9f304`，判 `partially_known`（knowledgeGain 0.35），注入 211 framed tokens，写账本。
+- 结论：精确已知能抑制；词面改写不能识别为等价，这是当前 lexical Context Awareness 的边界，不是已解决能力。
+- 证据 `docs/evidence/E7-KNOWN-CONTEXT-20261203.json`（2,509 B，SHA256 `6c9101c4…383d1`）；D-180。
+- 限制：每臂一次、单任务、4B 模型、非盲测；不是 Task Success。

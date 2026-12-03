@@ -196,6 +196,28 @@ This is a no-false-injection control: the retrieval layer still returned F006, a
 gap checks rejected it because it is about COM15, not COM99. It is not evidence that the model
 knows when to stop: the answer is a generic list, not an abstention.
 
+### 3.10 The same fact in the user message is suppressed; a paraphrase is not
+
+Two active runs use a context-awareness-enabled build and the same failing COM15 command, but
+the user message states the reason first.
+
+- Exact wording: the message contains the candidate fact itself
+  (`实测工具跑 COM15 时 port_held('COM15')=True、COM18=False`). Session
+  `session-624e0773-5d99-46eb-ae58-79dd08ed1e28`. The R3 recovery need is rejected with
+  `fully_known_context`; no injection and no ledger. Answer: "端口占用 / access denied".
+- Paraphrase: the message says `COM15 当前被另一个进程独占`, which means the same thing but
+  shares only the entity and the idea of occupancy. Session
+  `session-2eed0a67-4b89-4d5f-90c2-714ea2c9f304`. The fact is `partially_known` with
+  `knowledgeGain 0.35`; Reflex injects it (211 framed tokens, 51 fact tokens) and writes the
+  ledger. Answer: "COM15 被另一个进程独占".
+
+This pair shows both the mechanism and its boundary. Exact known knowledge is suppressed. A
+Chinese paraphrase is not recognized as equivalent by the lexical pair matcher, so the fact is
+injected again. The fix behind the exact arm has two parts: current user messages are no longer
+dropped wholesale (declarative sentences are kept, questions and instructions are removed), and a
+markdown backtick at the end of a value no longer makes that value look different from the same
+value in plain context.
+
 ## 4. Code change from this pilot
 
 core/runtime/app.mjs now marks FactIndex facts with origin="fact-index" and merges them with a
@@ -251,6 +273,7 @@ and "knowledge present but unused" separately.
 | docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json | 3,709 | 819295ca...fecdb |
 | docs/evidence/E7-EXECUTION-REPEAT-20261203.json | 1,951 | 4cfa7eec...e538 |
 | docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json | 1,725 | db082b25...6a77 |
+| docs/evidence/E7-KNOWN-CONTEXT-20261203.json | 2,509 | 6c9101c4...383d1 |
 | _work/reflex-exec-spark-fi/decisions.jsonl | runtime | not frozen |
 | _work/reflex-exec-spark-cause/decisions.jsonl | runtime | not frozen |
 | _work/reflex-exec-spark-quota/decisions.jsonl | runtime | not frozen |
