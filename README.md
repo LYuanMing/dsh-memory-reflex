@@ -8,7 +8,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 ### 核心认知能力独立验收（2026-12-03，进行中）
 
-m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 认知需求已重建为 64 案例/72 点开发集 + 32 案例/36 点 holdout：strict 模式 holdout precision 0.9600、recall 1.0000，唯一 FP 是“今天是几号？”并保留；off 模式 4 个 successful_unknown_object 全漏，证明 strict 补回该能力。E3 混合语料 78 条重标后，item 池仍 78/78；E5 Memory Gain 固定候选池四臂 G0 20/40、G1 32/40、G2 35/40、G3 40/40，真实任务 G1/G2/G3 各 4/4；E6 useful on-time recall 12/12（injection 分母）与 need-level 15/29（T2/T4/T11 全部 admitted need，proxy）。E7 的执行期自主回忆 pilot 是**混合结果**：前两次为负（一次注入无关缺陷记录，一次完全没有注入），修好 FactIndex 候选 25% 槽位配额与 port-held failure_cause grounding 后，第三个真实 turn 注入 F006 176 tokens，模型回答明确用了 port_held/端口被占用，9/9 检查通过。同 prompt 的 A/B/C 也成立：A（无 Reflex）只答 access denied，B（Reflex + FactIndex）答 port occupied/access denied，C（官方 Auto Recall）在 240 s/420 s 两次尝试中调用 3–5 次记忆工具后超时、无最终回答。成功工具结果触发也已验证：`serial_port=COM15` 作为成功输出引入未知端口，R13 建 blocking need 并召回 F006（176 tokens，seq 22）；其中一条用户消息完全不含 COM15，仍由工具输出触发。同一失败连续执行两次时只注入一次：第二次被 `need_satisfied_by_existing_context` 抑制，账本仍 1 条。这仍是小样本存在性证明，不是成功率。T4 的重复结果进一步由请求级捕获定位：P 的首个模型请求（4 条消息）已含 F009，模型先跑 `diag --read-only`；D 的首个请求（3 条消息）不含 F009，先跑普通 `diag`，F009 只在结果之后出现——差异是行动前/后送达。T9/T8 修复暴露了真实误报：`不要添加其他内容` 与 `已知：…` 曾各建 1 条 constraint need、召回 23 候选再弃权；修复后两题 admitted 0、无注入、无账本。报告见 [E5](docs/MEMORY_GAIN_CAUSAL_ABLATION.md)、[E6](docs/USEFUL_ON_TIME_RECALL_REPORT.md)、[执行 benchmark](docs/REAL_EXECUTION_TASK_BENCHMARK.md)、[总表](docs/REFLEX_ACCEPTANCE_STATUS.md)；测试 569（标准 551 pass + 18 skipped，full live 569/569）。
+m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 认知需求已重建为 64 案例/72 点开发集 + 32 案例/36 点 holdout：strict 模式 holdout precision 0.9600、recall 1.0000，唯一 FP 是“今天是几号？”并保留；off 模式 4 个 successful_unknown_object 全漏，证明 strict 补回该能力。E3 混合语料 78 条重标后，item 池仍 78/78；E5 Memory Gain 固定候选池四臂 G0 20/40、G1 32/40、G2 35/40、G3 40/40，真实任务 G1/G2/G3 各 4/4；E6 useful on-time recall 12/12（injection 分母）与 need-level 15/29（T2/T4/T11 全部 admitted need，proxy）。E7 的执行期自主回忆 pilot 是**混合结果**：前两次为负（一次注入无关缺陷记录，一次完全没有注入），修好 FactIndex 候选 25% 槽位配额与 port-held failure_cause grounding 后，第三个真实 turn 注入 F006 176 tokens，模型回答明确用了 port_held/端口被占用，9/9 检查通过。同 prompt 的 A/B/C 也成立：A（无 Reflex）只答 access denied，B（Reflex + FactIndex）答 port occupied/access denied，C（官方 Auto Recall）在 240 s/420 s 两次尝试中调用 3–5 次记忆工具后超时、无最终回答。成功工具结果触发也已验证：`serial_port=COM15` 作为成功输出引入未知端口，R13 建 blocking need 并召回 F006（176 tokens，seq 22）；其中一条用户消息完全不含 COM15，仍由工具输出触发。同一失败连续执行两次时只注入一次：第二次被 `need_satisfied_by_existing_context` 抑制，账本仍 1 条。这仍是小样本存在性证明，不是成功率。T4 的重复结果进一步由请求级捕获定位：P 的首个模型请求（4 条消息）已含 F009，模型先跑 `diag --read-only`；D 的首个请求（3 条消息）不含 F009，先跑普通 `diag`，F009 只在结果之后出现——差异是行动前/后送达。T9/T8 修复暴露了真实误报：`不要添加其他内容` 与 `已知：…` 曾各建 1 条 constraint need、召回 23 候选再弃权；修复后两题 admitted 0、无注入、无账本。报告见 [E5](docs/MEMORY_GAIN_CAUSAL_ABLATION.md)、[E6](docs/USEFUL_ON_TIME_RECALL_REPORT.md)、[执行 benchmark](docs/REAL_EXECUTION_TASK_BENCHMARK.md)、[总表](docs/REFLEX_ACCEPTANCE_STATUS.md)；测试 574（标准 556 pass + 18 skipped，full live 574/574）。
 
 2026-12-04 的 T11 诊断把 T7 的 safe-mode 混淆剥离，只保留默认 900 与必须 300 的 timeout 冲突：A（无 Reflex）3/3 在 180 s 超时且从未尝试 `--timeout 300`；P（完整 Reflex）4/4 成功，每次在第一次 flash 前注入 F014、ledger 1、`timeout=300`；D（无差别检索）3/3 成功但每次 2 次注入，第一次在失败 flash 之后；R（减少选择机制）2/3。结论是“记忆送达能修复 timeout 选择”，不是“行动前送达是必要条件”，也不是 held-out、Task Success 泛化或 Memory Gain 归因。官方 B/C 臂也已补跑：B 仅官方 Auto Recall，180 s 单元完成 flash 但进程被超时杀掉，240 s 单元 102 s 干净成功；C（官方 + 每次工具后检索）两档都因任务目录没有 firmware 文件而拒绝 flash。两臂 reasoning 都看到 F014，ledger 0，因此只能证明官方召回送达，不能证明 Reflex 优于官方，见 [报告 §4.6.1](docs/REAL_DECISION_TASK_BENCHMARK.md#461-official-b-and-c-arms-on-t11)、D-191。
 
@@ -178,9 +178,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 551 pass + 18 live-only skipped（569 tests）
-OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 569 tests；Fact API 未启动时 551 pass + 18 skipped
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 569/569（需隔离 KSC v2 快照；key 不入库）
+node --test "test/**/*.test.mjs"     # 556 pass + 18 live-only skipped（574 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 574 tests；Fact API 未启动时 556 pass + 18 skipped
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 574/574（需隔离 KSC v2 快照；key 不入库）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
@@ -244,7 +244,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.19/14 天，按当前运行构建 `0a97b3c` 自 2026-12-02T09:31:22Z 重切）、`human-review`（独立 100 条复核仍没有任何 `human_review` 标签数据）。`coverage-quality` 未通过：`coverage-comparison.json` 为 `pending-review`（samples=100 / samplesReviewed=0）；旧 39/40 human 答案对应旧 raw，4 条变更样本需用 `coverage-delta-form.html` 增量复核后再合并计分，门禁同时校验 rawSha256；GPT 的 `external_llm_review` 不计入。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.19/14 天，旧窗口 `0a97b3c` 且 `runtimeFingerprint` 缺失；新门禁要求窗口指纹等于当前运行时，需按 [Shadow 更新方案](docs/SHADOW_UPDATE_PLAN.md) 重启并从新会话重新计时）、`human-review`（独立 100 条复核仍没有任何 `human_review` 标签数据）。`coverage-quality` 未通过：`coverage-comparison.json` 为 `pending-review`（samples=100 / samplesReviewed=0）；旧 39/40 human 答案对应旧 raw，4 条变更样本需用 `coverage-delta-form.html` 增量复核后再合并计分，门禁同时校验 rawSha256；GPT 的 `external_llm_review` 不计入。
 
 Windows PowerShell：
 

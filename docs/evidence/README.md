@@ -1525,4 +1525,4 @@
 - 修复前 P 在 T9（prompt 已给 safe-mode 规则）与 T8（复制文件）各建立 1 条 `constraint/condition` need、召回 23 候选，再 `gap_not_covered` 弃权；ledger 0 但属误报空转。
 - 修复：`不要添加…` 归入输出格式指令；`已知：…` 子句作为已提供上下文剥离，后续问句/动作仍可建立 need。
 - 修复后 P 两题 admitted 0、无注入、无账本；T9 32,056 ms、T8 26,771 ms 均成功。A 也成功，属特异性控制，不是收益。
-- 证据：`docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64e499d3177ccc4839aaf67e588efc812477d7a2b640db96cf7264a750`）；结果 `eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；D-195；报告 §4.3/§4.7；evaluation §2.99；测试 `tests-full-20261204h.txt`、`tests-full-20261204i.txt`。
+- 证据：`docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64e499d3177ccc4839aaf67e588efc812477d7a2b640db96cf7264a750`）；结果 `eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；D-195；报告 §4.3/§4.7；evaluation §2.99；测试 `tests-full-20261204j.txt`、`tests-full-20261204k.txt`。

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const rows = [
-  { ts: "2026-11-27T00:00:00.000Z", kind: "agent_created", sessionId: "s1" },
+  { ts: "2026-11-27T00:00:00.000Z", kind: "agent_created", sessionId: "s1", build: { fingerprint: "sha256:build-a", version: "0.1.0", files: 2 } },
   { ts: "2026-11-27T00:00:01.000Z", kind: "shadow_decision", sessionId: "s1", tokens: 10 },
   { ts: "2026-11-29T00:00:00.000Z", kind: "shadow_decision", sessionId: "s2", tokens: 20 },
   { ts: "2026-11-29T00:00:01.000Z", kind: "pre_step_decision", sessionId: "s2" },
@@ -22,6 +22,8 @@ test("shadow window counts decisions, sessions and elapsed days", () => {
   assert.equal(summary.observationDays, 2.5);
   assert.equal(summary.firstAt, "2026-11-27T00:00:01.000Z");
   assert.equal(summary.lastAt, "2026-11-29T12:00:00.000Z");
+  assert.equal(summary.runtimeFingerprint, "sha256:build-a");
+  assert.deepEqual(summary.pluginVersions, ["0.1.0"]);
 });
 
 test("shadow window ignores malformed rows and empty logs", () => {
@@ -44,6 +46,19 @@ test("since excludes decisions from earlier code versions", () => {
   assert.equal(summary.since, "2026-11-29T00:00:00.000Z");
   assert.equal(summary.excludedBefore, 1);
   assert.equal(summary.codeVersion, "5d442e3");
+  // The build stamp came before the since cutoff, so it belongs to another window.
+  assert.equal(summary.runtimeFingerprint, null);
+  assert.deepEqual(summary.runtimeFingerprints, []);
+});
+
+test("two runtime builds in one window are ambiguous", () => {
+  const summary = summarizeShadowWindow([
+    ...rows.map((row) => JSON.stringify(row)),
+    JSON.stringify({ ts: "2026-11-29T14:00:00.000Z", kind: "agent_created", build: { fingerprint: "sha256:build-b", version: "0.2.0" } })
+  ]);
+  assert.equal(summary.runtimeFingerprint, null);
+  assert.deepEqual(summary.runtimeFingerprints, ["sha256:build-a", "sha256:build-b"]);
+  assert.deepEqual(summary.pluginVersions, ["0.1.0", "0.2.0"]);
 });
 
 test("an invalid since timestamp is rejected", () => {

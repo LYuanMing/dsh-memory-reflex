@@ -2901,6 +2901,16 @@
 - **问题**：T9 prompt 明确“已知：BX-7 rev 1 ... 必须使用 --safe-mode”，T8 是复制文件并“不要添加其他内容”。P 在两题各建立 1 条 `constraint/condition` need、召回 23 条候选后 `gap_not_covered` 弃权；ledger 为 0 但这是误报后的空转，不是 Context Awareness 抑制。
 - **修改**：`core/need/detector.mjs` 的 CONSTRAINT 负向前瞻加入 `添加`，使 `不要添加…` 归为输出格式；新增 `stripKnownClauses`，只剥离 `已知：` 起始到句末的子句，R2 在该文本上匹配，后面的问句/动作仍走 R1/R14。
 - **结果**：修复后 T9/T8 的 P 均 admitted 0、无注入、无账本，任务仍成功（32,056 ms / 26,771 ms）。A 也成功，所以这是特异性控制，不是 Task Success 收益。
-- **回归**：detector 27/27；E1 合成 100/100；全量标准 569（551 pass + 18 skipped，`docs/evidence/tests-full-20261204h.txt`）；full live 569/569（`docs/evidence/tests-full-20261204i.txt`）。
+- **回归**：detector 27/27；E1 合成 100/100；全量标准 574（556 pass + 18 skipped，`docs/evidence/tests-full-20261204j.txt`）；full live 574/574（`docs/evidence/tests-full-20261204k.txt`）。
 - **证据**：`docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64e499d3177ccc4839aaf67e588efc812477d7a2b640db96cf7264a750`）；`eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；报告 §4.3/§4.7；evaluation §2.99。
 - **限制**：每臂每题 1 次；4B t0、无 seed；只测显式 `已知：`，不测语义等价或部分已知；lp 改的是检测层，不是 Context Awareness 分类器。
+
+## D-196：Shadow 窗口绑定运行时指纹（2026-12-04）
+
+- **问题**：release-check 只检查 `observationDays>=14`，不检查窗口属于哪个构建；旧窗口 `0a97b3c` 在 HEAD 已前进后仍可通过天数门禁。Git HEAD 也不能当运行时身份，因为 docs/tests 提交会移动 HEAD 却不改变插件行为。
+- **实现**：新增 `core/runtime/build.mjs`，对 `index.mjs`、`package.json`、`core/**/*.mjs` 计算 `sha256:` 指纹；`MemoryReflexApp` 把它写入每条 `agent_created.build`。`tools/shadow-window.mjs` 收集窗口内的 build，只有唯一指纹时输出 `runtimeFingerprint`；多个构建则输出 null 与 `runtimeFingerprints`。`release-check` 要求窗口指纹等于当前 `runtimeBuild().fingerprint`。
+- **当前状态**：旧窗口 0.19 天、`0a97b3c`、无指纹，门禁 detail 为 `fingerprint=missing current=sha256:2b6485…`；这是诚实 block。桌面仍加载旧代码，按 `docs/SHADOW_UPDATE_PLAN.md` 重启后才开始有效 14 天。
+- **窗口规则**：docs/tests/evidence 改动不重置；任何 `core/**/*.mjs`、`index.mjs`、`package.json` 改动都会重置，必须重启并重新计时。14 天仍只是最短时间，不替代 100 条 human_review 与 coverage 复核。
+- **测试**：`test/unit/build.test.mjs`（指纹稳定、docs 不改指纹、runtime 改动改指纹）、`test/unit/shadow-window.test.mjs`（单一/多构建、since 排除旧构建）、`test/unit/release.test.mjs`（14 天但指纹不符/缺失仍 block）。全量 574（556 pass + 18 skipped），full live 574/574。
+- **证据**：`docs/SHADOW_UPDATE_PLAN.md`；`eval/review/shadow-window.json`；`docs/evidence/release-check.json`；测试 `docs/evidence/tests-full-20261204j.txt`、`k.txt`。
+- **限制**：重启未授权、未执行；指纹只覆盖插件运行时代码，不覆盖 DSH/Node/OpenViking/官方插件版本；窗口内若只替换依赖，fingerprint 不变。

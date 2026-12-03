@@ -617,5 +617,12 @@
 - 修复前 P 在 T9（prompt 已给 safe-mode 规则）与 T8（复制文件）各建立 1 条 `constraint/condition` need、召回 23 候选，再 `gap_not_covered` 弃权；ledger 0 但属误报空转。
 - 修复：`不要添加…` 归入输出格式指令；`已知：…` 子句作为已提供上下文剥离，后续问句/动作仍可建立 need。
 - 修复后 P 两题 admitted 0、无注入、无账本；T9 32,056 ms、T8 26,771 ms 均成功。A 也成功，属特异性控制，不是收益。
-- 回归：detector 27/27、E1 合成 100/100、标准 569（551 pass + 18 skipped）、full live 569/569。
+- 回归：detector 27/27、E1 合成 100/100、标准 574（556 pass + 18 skipped）、full live 574/574。
 - 证据 `docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64…a750`）；结果 `eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；D-195；报告 §4.3/§4.7；evaluation §2.99。
+
+### Shadow 运行时指纹与重启方案（2026-12-04，未授权重启）
+
+- 新增 `core/runtime/build.mjs`：对 `index.mjs`、`package.json`、`core/**/*.mjs` 计算 `sha256:` 指纹；`MemoryReflexApp` 写入每条 `agent_created.build`。
+- `tools/shadow-window.mjs` 只在窗口只有一个构建时输出 `runtimeFingerprint`；`tools/release-check.mjs` 要求窗口指纹等于当前运行时指纹。旧窗口 `0a97b3c` 无指纹，detail 为 `fingerprint=missing current=sha256:2b6485…`，继续 block。
+- docs/tests/evidence 改动不重置窗口；运行时代码改动会重置。重启步骤、归档命令与回滚见 `docs/SHADOW_UPDATE_PLAN.md`；当前未授权、未重启，14 天尚未开始。
+- 测试 574（556 pass + 18 skipped），full live 574/574；证据 `docs/evidence/tests-full-20261204j.txt`、`k.txt`；D-196。

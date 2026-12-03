@@ -21,7 +21,8 @@ const good = {
   documentHashes: { d: { sha256: "abc", bytes: 3 } },
   testSummary: { tests: 10, pass: 10, fail: 0, skipped: 0 },
   humanReview: { labelSource: "human_review", reviewer: "evan", reviewed: 20, missing: [], malformed: [] },
-  shadow: { observationDays: 14, decisions: 12 },
+  shadow: { observationDays: 14, decisions: 12, runtimeFingerprint: "sha256:current" },
+  currentRuntimeFingerprint: "sha256:current",
   coverageRawSha256: "abc",
   coverageComparison: { status: "reviewed", labelSource: "human_review", reviewer: "evan", samples: 40, disagreements: 12, disagreementsReviewed: 12, rawSha256: "abc" }
 };
@@ -30,6 +31,27 @@ test("release passes only when every gate has evidence", () => {
   const r = evaluateRelease(good);
   assert.equal(r.ok, true);
   assert.deepEqual(r.checks.filter((c) => !c.ok), []);
+});
+
+test("a 14-day window from another runtime build is blocked", () => {
+  const stale = evaluateRelease({
+    ...good,
+    shadow: { observationDays: 14, decisions: 12, runtimeFingerprint: "sha256:old" }
+  });
+  assert.equal(stale.ok, false);
+  const check = stale.checks.find((c) => c.id === "shadow-window");
+  assert.equal(check.ok, false);
+  assert.ok(check.detail.includes("sha256:old"));
+  assert.ok(check.detail.includes("sha256:current"));
+});
+
+test("a 14-day window without a runtime fingerprint is blocked", () => {
+  const missing = evaluateRelease({
+    ...good,
+    shadow: { observationDays: 14, decisions: 12 }
+  });
+  assert.equal(missing.ok, false);
+  assert.ok(missing.checks.find((c) => c.id === "shadow-window").detail.includes("fingerprint=missing"));
 });
 
 test("external model review, short shadow window and unverified coverage quality block release", () => {

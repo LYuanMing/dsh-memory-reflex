@@ -1510,5 +1510,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - T9 prompt 已明确给出“BX-7 rev 1 ... 必须使用 --safe-mode”，T8 是复制文件的无关任务。修复前 P 仍各建立 1 条 `constraint/condition` need、召回 23 条候选，然后 `gap_not_covered` 弃权；虽然 ledger 0，但这不是知识感知抑制，而是误报后的空转。
 - 修复两处通用规则：`不要添加…` 归入输出格式指令（不再当领域约束）；`已知：…` 子句视为用户已提供上下文，只剥离该子句，其后的问句/动作仍可建立 need。
 - 修复后 P 在 T9/T8 均 admitted 0、无注入、无账本，任务分别 32,056 ms / 26,771 ms 成功；A 两题也成功（0/0 ledger）。这两题是特异性控制，不证明 Reflex 带来收益。
-- 回归：detector 27/27；E1 合成 100/100；全量标准 569（551 pass + 18 skipped），full live 569/569。
-- 证据 `docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64…a750`）；结果 `eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；D-195；报告 §4.3、§4.7；测试 `docs/evidence/tests-full-20261204h.txt`、`tests-full-20261204i.txt`。
+- 回归：detector 27/27；E1 合成 100/100；全量标准 574（556 pass + 18 skipped），full live 574/574。
+- 证据 `docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64…a750`）；结果 `eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；D-195；报告 §4.3、§4.7；测试 `docs/evidence/tests-full-20261204j.txt`、`tests-full-20261204k.txt`。
+
+### 2.100 Shadow 窗口绑定运行时指纹（2026-12-04）
+
+- 旧门禁只检查 14 天，不检查窗口来自哪个构建；窗口 JSON 只有手工 `codeVersion=0a97b3c`，无法证明它对应 HEAD。
+- 新增 `core/runtime/build.mjs`：对 `index.mjs`、`package.json`、`core/**/*.mjs` 计算 `sha256:` 指纹，写入每条 `agent_created.build`；`tools/shadow-window.mjs` 收集窗口内的唯一指纹。
+- `release-check` 现在要求窗口 `runtimeFingerprint` 等于当前运行时指纹。旧窗口 detail：`days=0.19 ... fingerprint=missing current=sha256:2b6485…`，仍然 block；这是版本不一致，不是 14 天不足的单一原因。
+- docs/tests/evidence 改动不重置窗口；运行时代码改动会重置。重启方案见 `docs/SHADOW_UPDATE_PLAN.md`，未授权、未执行。
+- 测试 574（556 pass + 18 skipped），full live 574/574；证据 `docs/evidence/tests-full-20261204j.txt`、`k.txt`；D-196。

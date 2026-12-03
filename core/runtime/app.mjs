@@ -14,6 +14,7 @@ import { InjectionTransactions } from "../inject/transaction.mjs";
 import { InjectionLedger } from "../inject/ledger.mjs";
 import { InjectionController } from "../inject/controller.mjs";
 import { RecallScheduler } from "./recall.mjs";
+import { runtimeBuild } from "./build.mjs";
 import { factsFromDocuments, mergeRanked, rankFacts } from "../retrieval/rank.mjs";
 import { summarizeDecisionFrame, updateDecisionFrame } from "../need/decision-frame.mjs";
 import { probeProvisional } from "../need/provisional.mjs";
@@ -100,6 +101,9 @@ export class MemoryReflexApp {
     if (!deps.config && cfg.policy?.enabled) cfg = applyPolicy(cfg, loadPolicy(cfg.policy.path));
     this.config = cfg;
     this.mode = this.config.mode;
+    // Stamped on every agent_created row so a Shadow window can be tied to the
+    // exact runtime files that produced it, not to a Git ref that docs move.
+    this.build = deps.build ?? runtimeBuild();
     this.redactor = deps.redactor ?? new Redactor(this.config.redaction.patterns, this.config.redaction.enabled);
     const auditDir = this.config.audit.dir;
     const mk = (name) => new JsonlLogger(`${auditDir}/${name}`, { redactor: this.redactor });
@@ -974,6 +978,7 @@ export class MemoryReflexApp {
     this.probeContextWindow(agent);
     this.loggers.decisions.write("agent_created", {
       agentId: state.agentId, source: source ?? null, mode: this.mode,
+      build: this.build,
       child: child.child, childReason: child.reason, childMode: this.config.multiAgent.childMode
     });
   }

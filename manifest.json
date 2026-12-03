@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "aaf59a559407260026366eda9ac0ec6c43f9e60d20f17135ac82ef9b962ac84d",
-      "bytes": 341963
+      "sha256": "fe152530c138669710bf8f28f7b0c18ed69de6c9b34d9ef5a031af75c506eea7",
+      "bytes": 343914
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "36286c252ff8f3557000bf3f43f221afa9f2af49c3714e60ebde84fa37a4367d",
-      "bytes": 197336
+      "sha256": "05338e49e6674c282660e514d6fb378fc6cde22efa452dd5fc64770112c0a16a",
+      "bytes": 198283
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "214ac3b53e3e77640cd2c9b615cc98712d441cee6b606b72690d38d3cd2aed7b",
-      "bytes": 90813
+      "sha256": "5a1d38ec9cbf4f8008550765b2a41448502feae181e12f72199d36567d4cb4e2",
+      "bytes": 91666
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,7 +219,7 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "1c508dea88a15e6015b2e086281e6ffd2519fe29c4c4bbb8dc1e8108634063ca",
+      "sha256": "f41426c8a8afb96fd4b1e5dfccf072d429a50343649228fdd3221c34a57fe1be",
       "bytes": 209368
     },
     "coverageExternalReview": {
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "5e177c43026e4c30c20218248a9839f7ee439a17bbbb75c5fc37d8bbbedeb3a8",
-      "bytes": 23155
+      "sha256": "b002e02bc9047b861bd207f6b02e2250d29666596cedd2d546db57d9cdfc967a",
+      "bytes": 23526
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1361,6 +1361,21 @@
       "path": "docs/evidence/tests-full-20261204i.txt",
       "sha256": "2fd60a2069555dbecfc6581af2a40e737888e72ed8f68fdb156df74c675a3878",
       "bytes": 42607
+    },
+    "shadowUpdatePlan": {
+      "path": "docs/SHADOW_UPDATE_PLAN.md",
+      "sha256": "08a71caaa9fdf23eea5ee4e09d0c43778df3804ed8fec2788cf835a482694f08",
+      "bytes": 4884
+    },
+    "testsStandardBuildStamp": {
+      "path": "docs/evidence/tests-full-20261204j.txt",
+      "sha256": "6f36dcb6d71b09becfb365ce81f73abfb8a4b879f3fb300807c82b8dd870a273",
+      "bytes": 43074
+    },
+    "testsLiveBuildStamp": {
+      "path": "docs/evidence/tests-full-20261204k.txt",
+      "sha256": "06d434b5dbd4d33738e9cf0a0c3d0f3efa17edff4e7238b46ab25a1bce5035bf",
+      "bytes": 42993
     }
   },
   "acceptance": {
@@ -2374,20 +2389,22 @@
         "note": "strict mode diagnostic; default remains inferred; machine labels overstate semantic necessity"
       },
       "shadowWindow": {
-        "status": "insufficient",
+        "status": "insufficient-version-mismatch",
         "module": "tools/shadow-window.mjs",
         "output": "eval/review/shadow-window.json",
         "tests": "test/unit/shadow-window.test.mjs",
-        "observationDays": 1.43,
-        "decisions": 6652,
-        "sessions": 27,
-        "firstAt": "2026-11-29T11:12:31.146Z",
-        "lastAt": "2026-11-30T21:27:56.108Z",
-        "note": "elapsed time from shadow_decision plus shadow-mode pre_step_decision rows; 1.43 of 14 days; third window after machine reboot; 40 admitted needs, 0 injections, candidate OTR 35/40, async latency p50/p95 181/753ms; includes the agent's own diagnostic sessions",
-        "generatedAt": "2026-11-30T21:28:06.721Z",
-        "excludedBefore": 3955,
-        "source": "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage",
-        "codeVersion": "4ecc01b"
+        "observationDays": 0.19,
+        "decisions": 387,
+        "sessions": 4,
+        "firstAt": "2026-12-02T09:32:22.884Z",
+        "lastAt": "2026-12-02T14:07:09.857Z",
+        "codeVersion": "0a97b3c",
+        "runtimeFingerprint": null,
+        "currentRuntimeFingerprint": "sha256:2b6485bf13a56d77d59044af2e139a0eedc9157b88f08a3d31a9eb9b65f31d93",
+        "note": "old window on 0a97b3c has no runtime fingerprint; it cannot count as 14-day evidence for the current runtime; restart plan in docs/SHADOW_UPDATE_PLAN.md",
+        "excludedBefore": 15982,
+        "generatedAt": "2026-12-02T14:07:17.073Z",
+        "source": "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage"
       },
       "tier2": {
         "status": "wired-disabled",
@@ -7851,8 +7868,10 @@
         "regression": {
           "detector": "27/27",
           "e1Synthetic": "100/100",
-          "standard": "569 (551 pass + 18 skipped)",
-          "live": "569/569"
+          "standard": "574 (556 pass + 18 skipped)",
+          "live": "574/574",
+          "testsStandard": "docs/evidence/tests-full-20261204j.txt",
+          "testsLive": "docs/evidence/tests-full-20261204k.txt"
         },
         "evidence": {
           "path": "docs/evidence/DECISION-T9-T8-20261204.json",
@@ -7865,6 +7884,15 @@
           "A also passes both tasks",
           "explicit 已知： only, not semantic equivalence"
         ]
+      },
+      "shadowFingerprintGate": {
+        "status": "implemented",
+        "gate": "shadow-window",
+        "requires": "window.runtimeFingerprint === current runtimeBuild().fingerprint",
+        "evidence": "docs/SHADOW_UPDATE_PLAN.md",
+        "plan": "docs/SHADOW_UPDATE_PLAN.md",
+        "tests": "test/unit/build.test.mjs, test/unit/shadow-window.test.mjs, test/unit/release.test.mjs",
+        "note": "Git HEAD is not a runtime identity; docs-only edits do not reset the window, runtime edits do"
       }
     },
     "capabilities": [
@@ -8009,20 +8037,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T21:39:39.895Z",
+  "updatedAt": "2026-12-03T22:09:11.220Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204h.txt",
-    "standardSha256": "5c6ccc943cd9a601e0f85bf9b039b0af13cdae06eddc84840c30fa76225eede2",
-    "standardBytes": 42689,
+    "standard": "docs/evidence/tests-full-20261204j.txt",
+    "standardSha256": "6f36dcb6d71b09becfb365ce81f73abfb8a4b879f3fb300807c82b8dd870a273",
+    "standardBytes": 43074,
     "count": {
-      "tests": 569,
-      "standardPass": 551,
+      "tests": 574,
+      "standardPass": 556,
       "skipped": 18,
-      "livePass": 569
+      "livePass": 574
     },
-    "full": "docs/evidence/tests-full-20261204i.txt",
-    "fullSha256": "2fd60a2069555dbecfc6581af2a40e737888e72ed8f68fdb156df74c675a3878",
-    "fullBytes": 42607
+    "full": "docs/evidence/tests-full-20261204k.txt",
+    "fullSha256": "06d434b5dbd4d33738e9cf0a0c3d0f3efa17edff4e7238b46ab25a1bce5035bf",
+    "fullBytes": 42993
   }
 }

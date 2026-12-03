@@ -10,6 +10,7 @@ export function summarizeShadowWindow(lines, { since = null, version = null } = 
   const cutoff = since == null ? null : Date.parse(since);
   if (cutoff != null && Number.isNaN(cutoff)) throw new Error("invalid since timestamp: " + since);
   const decisions = [];
+  const builds = [];
   for (const line of lines) {
     const text = String(line).trim();
     if (!text) continue;
@@ -18,6 +19,9 @@ export function summarizeShadowWindow(lines, { since = null, version = null } = 
       entry = JSON.parse(text);
     } catch {
       continue;
+    }
+    if (entry.kind === "agent_created" && entry.build?.fingerprint) {
+      if (cutoff == null || Date.parse(entry.ts) >= cutoff) builds.push(entry.build);
     }
     // A shadow observation is any shadow-mode pre-step decision, not only the
     // subset where the algorithm would have injected. Counting only
@@ -40,6 +44,8 @@ export function summarizeShadowWindow(lines, { since = null, version = null } = 
   const lastAt = observed.at(-1)?.at ?? null;
   const spanMs = firstAt && lastAt ? Math.max(0, Date.parse(lastAt) - Date.parse(firstAt)) : 0;
   const sessions = new Set(observed.map((entry) => entry.sessionId).filter(Boolean));
+  const runtimeFingerprints = [...new Set(builds.map((build) => build.fingerprint))];
+  const pluginVersions = [...new Set(builds.map((build) => build.version).filter(Boolean))];
   return {
     observationDays: Number((spanMs / 86400000).toFixed(2)),
     decisions: observed.length,
@@ -48,6 +54,9 @@ export function summarizeShadowWindow(lines, { since = null, version = null } = 
     lastAt,
     since: cutoff == null ? null : new Date(cutoff).toISOString(),
     codeVersion: version ?? null,
+    runtimeFingerprint: runtimeFingerprints.length === 1 ? runtimeFingerprints[0] : null,
+    runtimeFingerprints,
+    pluginVersions,
     excludedBefore,
     generatedAt: new Date().toISOString(),
     source: "shadow_decision rows plus shadow-mode pre_step_decision rows; days are elapsed time, not calendar coverage"

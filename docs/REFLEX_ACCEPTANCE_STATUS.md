@@ -9,7 +9,8 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 | Item | Value | How verified |
 |---|---|---|
 | Implementation build under test | `983ebfd` (T9/T8 known-rule and output-format guards) | `git show -s 983ebfd`; working tree clean |
-| Tests | 569 tests / 551 pass + 18 skipped; full live 569/569 | `docs/evidence/tests-full-20261204h.txt`, `i.txt` |
+| Runtime fingerprint | `sha256:2b6485bf13a56d77d59044af2e139a0eedc9157b88f08a3d31a9eb9b65f31d93` (before the shadow-plan docs) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
+| Tests | 574 tests / 556 pass + 18 skipped; full live 574/574 | `docs/evidence/tests-full-20261204j.txt`, `k.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -76,7 +77,7 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 
 | Gate | Current | Required |
 |---|---|---|
-| Shadow window | 0.19 / 14 days, build `0a97b3c`, desktop not restarted | 14 days on the current build, restart first |
+| Shadow window | 0.19 / 14 days, build `0a97b3c`, `runtimeFingerprint` missing, desktop not restarted | 14 days on the current runtime fingerprint; see [SHADOW_UPDATE_PLAN.md](SHADOW_UPDATE_PLAN.md) and authorize a restart first |
 | Human review | 0 for E1–E8 | independent human labels, kept separate from `external_llm_review` and `assistant_curated` |
 | Coverage quality | pending after the raw rebuild | reviewed with human labels and disagreement review |
 | Task Success generalization | one 4B model, small samples | larger sample, independent tasks, real model(s) |
@@ -87,6 +88,7 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 | Report | Status |
 |---|---|
 | `docs/REAL_COGNITIVE_NEED_EVALUATION.md` | written this round |
+| `docs/SHADOW_UPDATE_PLAN.md` | written; restart not authorized |
 | `docs/MIXED_CORPUS_FACT_VALIDITY_EVALUATION.md` | written this round |
 | `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | written (G0/G1/G2/G3 fixed-pool + 4-task pilot) |
 | `docs/USEFUL_ON_TIME_RECALL_REPORT.md` | written (12 injected cases; full denominator open) |
@@ -190,4 +192,4 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - Before the fix, T9 (prompt already states the safe-mode rule) and T8 (copy a file, no memory needed) each made P admit one `constraint/condition` need and retrieve 23 candidates, then abstain. Ledger was 0, but this was a false positive, not knowledge-aware suppression.
 - Two general detector changes: `不要添加…` is now an output-format instruction, not a domain constraint; an explicit `已知：` clause is stripped as supplied context while any following question/action can still create a need.
 - After the fix P admitted 0 needs and injected nothing on both tasks; T9 passed in 32,056 ms and T8 in 26,771 ms. A also passed both, so these are specificity controls, not benefit evidence.
-- Regression: detector 27/27, E1 synthetic 100/100, full standard 569 (551 pass + 18 skipped), full live 569/569. Evidence: `docs/evidence/DECISION-T9-T8-20261204.json` (3,166 B, SHA256 `fbbe8a64…a750`); D-195.
+- Regression: detector 27/27, E1 synthetic 100/100, full standard 574 (556 pass + 18 skipped), full live 574/574. Evidence: `docs/evidence/DECISION-T9-T8-20261204.json` (3,166 B, SHA256 `fbbe8a64…a750`); D-195.

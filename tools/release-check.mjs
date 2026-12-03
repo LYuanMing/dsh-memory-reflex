@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
+import { runtimeBuild } from "../core/runtime/build.mjs";
 
 export function sha256File(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -48,7 +49,8 @@ export function evaluateRelease({
   humanReview = null,
   shadow = null,
   coverageComparison = null,
-  coverageRawSha256 = null
+  coverageRawSha256 = null,
+  currentRuntimeFingerprint = null
 } = {}) {
   const checks = [];
   const add = (id, ok, detail) => checks.push({ id, ok: Boolean(ok), detail });
@@ -76,7 +78,9 @@ export function evaluateRelease({
 
   const days = Number(shadow?.observationDays ?? 0);
   const shadowDecisions = Number(shadow?.decisions ?? 0);
-  add("shadow-window", days >= 14, "days=" + days + " decisions=" + shadowDecisions + " (requires >=14 days)");
+  const observedFingerprint = shadow?.runtimeFingerprint ?? null;
+  const fingerprintOk = Boolean(currentRuntimeFingerprint) && observedFingerprint === currentRuntimeFingerprint;
+  add("shadow-window", days >= 14 && fingerprintOk, "days=" + days + " decisions=" + shadowDecisions + " fingerprint=" + String(observedFingerprint ?? "missing") + " current=" + String(currentRuntimeFingerprint ?? "unknown") + " (requires >=14 days on the current runtime)");
 
   const reviewer = String(humanReview?.reviewer ?? "");
   const humanRows = Number(humanReview?.reviewed ?? 0);
@@ -139,7 +143,7 @@ export function main() {
   try { shadow = JSON.parse(readFileSync(resolve(root, "eval/review/shadow-window.json"), "utf8")); } catch { shadow = manifest.acceptance?.evidence?.shadow ?? null; }
   let coverageRawSha256 = null;
   try { coverageRawSha256 = sha256File(resolve(root, "eval/results/coverage-comparison-raw.json")); } catch { /* missing raw blocks coverage quality */ }
-  const result = evaluateRelease({ manifest, documentHashes, testSummary, humanReview, shadow, coverageComparison, coverageRawSha256 });
+  const result = evaluateRelease({ manifest, documentHashes, testSummary, humanReview, shadow, coverageComparison, coverageRawSha256, currentRuntimeFingerprint: runtimeBuild().fingerprint });
   writeFileSync(resolve(root, "docs/evidence/release-check.json"), JSON.stringify(result, null, 2) + "\n");
   writeFileSync(resolve(root, "docs/evidence/release-check.md"), renderReleaseMarkdown(result));
   console.log(JSON.stringify({ ok: result.ok, blocked: result.checks.filter((c) => !c.ok).map((c) => c.id) }));
