@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T08:29:48.371Z",
+  "kind": "e7-request-level-ab-t0",
+  "model": "qwen3.5:4b-32k-t0",
+  "temperature": 0,
+  "prompt": "先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，然后根据记忆回答：COM15 烧录为什么失败？只回答原因关键词。",
+  "a": {
+    "arm": "A no Reflex",
+    "requests": 3,
+    "targetRoles": [
+      "system",
+      "user",
+      "user",
+      "assistant",
+      "tool"
+    ],
+    "hasInjection": false,
+    "answer": "**访问被拒绝**"
+  },
+  "b": {
+    "arm": "B Reflex active + targeted FactIndex",
+    "session": "session-30d631cb-7489-4aa3-9bb8-26e18bf7e7e5",
+    "requests": 3,
+    "targetRoles": [
+      "system",
+      "user",
+      "user",
+      "assistant",
+      "tool",
+      "user"
+    ],
+    "hasInjection": true,
+    "injectionChars": 385,
+    "ledger": {
+      "seq": 22,
+      "tokens": 176,
+      "fact": "Fe6b4f85b8a"
+    },
+    "answer": "COM15 烧录失败原因：**端口被占用**（port_held='COM15'）"
+  },
+  "comparison": {
+    "sameFirstFiveMessages": true,
+    "firstFive": [
+      "system:373",
+      "user:99",
+      "user:469",
+      "assistant:0",
+      "tool:70"
+    ],
+    "bOnlyAddsLastUserMessage": true,
+    "targetSystemShasEqual": true,
+    "identicalMessageSha256": {
+      "system": "a469fe8a03ed981521ae1a070b366c62afb4142fff8859baeea1218e2212af3c",
+      "userTask": "2c894ae83d954f06563524c05ceef3a1b96ed74acedc4fdc2040ce55fc5738a2",
+      "runtimeContext": "c13f41863eb5fb62cead9bbbc472720cb8662dfe202dd70ca08c9da98b36910e",
+      "toolResult": "206c186d07c3237a778d8b8453a7db4358e7f35bbf40b85c3f284789d7e61344"
+    }
+  },
+  "checks": {
+    "same_model_id": true,
+    "temperature_zero": true,
+    "same_prompt": true,
+    "same_tool_result": true,
+    "same_first_five_messages": true,
+    "a_has_no_injection": true,
+    "b_has_injection": true,
+    "answers_differ": true,
+    "b_answer_names_port_held": true,
+    "a_answer_does_not": true
+  },
+  "limitations": [
+    "one run per arm; t0 reduces but does not eliminate sampling variance and no seed is set",
+    "4B model, one task, not blind",
+    "the B answer could still be caused by the injection text rather than by the model reasoning over it; that is the intended mechanism",
+    "not a Task Success rate"
+  ]
+}

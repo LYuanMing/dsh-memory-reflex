@@ -2759,3 +2759,22 @@
   ae6430e0d300e5cd2573c24baf6dbdcd96bea8a463f8bd74a09d521db2351c3e).
 - Limits: one task, one run; proxy logs requests but not token use; 176 is an estimate; 4B model;
   not blind; not a Task Success rate.
+
+
+## D-182. Request-level A/B: only the Reflex block differs (2026-12-03)
+
+- Both arms use `qwen3.5:4b-32k-t0`, the same prompt and the same failing COM15 pwsh command,
+  through `probe/ollama-capture-proxy.mjs`.
+- A (no Reflex): target request has system, user task, runtime context, empty assistant tool call,
+  tool result; answer "访问被拒绝".
+- B (Reflex active + targeted FactIndex): same five messages byte-for-byte, plus a sixth user
+  message containing the Reflex block (385 chars, F006). Ledger seq 22 / 176 estimated tokens.
+  Answer "端口被占用 (port_held='COM15')".
+- This is the strongest same-model pair so far: the only request difference is the injected block.
+  It remains one run per arm; t0 reduces but does not eliminate sampling variance and no seed is
+  set. The B answer may repeat the injected phrase; that is the mechanism, not independent
+  reasoning.
+- Evidence: docs/evidence/E7-REQUEST-AB-T0-20261203.json (2,343 B, SHA256
+  962d43dc3cb803e33105f51151333aee2589b31be45741c17fac61b4d5af0af9), plus the A and B JSONL
+  request logs.
+- Limits: 4B model, one task, not blind, not a Task Success rate.

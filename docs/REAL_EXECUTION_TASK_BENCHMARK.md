@@ -238,6 +238,25 @@ This closes the request-level gap for one run: the injected block is not only in
 surface, it is in the message list sent to the target model. It still does not prove attention or
 causal use; the answer could be produced from the tool error alone.
 
+### 3.12 Request-level A/B at temperature 0
+
+The same capture proxy is used for a no-Reflex A arm and a Reflex B arm, both on
+`qwen3.5:4b-32k-t0` with the same task and tool.
+
+| Arm | Requests | Target messages | Injection | Answer |
+|---|---:|---|---|---|
+| A no Reflex | 3 | system, user, user, assistant, tool | no | `访问被拒绝` |
+| B Reflex | 3 | system, user, user, assistant, tool, user | 385 chars, F006 | `端口被占用 (port_held='COM15')` |
+
+The first five messages are byte-identical (system, task, runtime context, empty assistant tool
+call, tool result). B only appends the Reflex block as a sixth user message. The answers differ.
+This is the strongest same-model delivery/behavior pair so far: the only request difference is the
+injected block.
+
+It is still one run per arm. Temperature 0 reduces but does not remove sampling variance and no
+seed is set. The B answer may simply repeat the injected phrase; that is the mechanism under test,
+not independent reasoning.
+
 ## 4. Code change from this pilot
 
 core/runtime/app.mjs now marks FactIndex facts with origin="fact-index" and merges them with a
@@ -296,6 +315,9 @@ and "knowledge present but unused" separately.
 | docs/evidence/E7-KNOWN-CONTEXT-20261203.json | 2,509 | 6c9101c4...383d1 |
 | docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json | 2,142 | 8696cc5f...6917e |
 | docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.jsonl | 4,304 | ae6430e0...51c3e |
+| docs/evidence/E7-REQUEST-AB-T0-20261203.json | 2,343 | 962d43dc...af9 |
+| docs/evidence/E7-REQUEST-AB-T0-A-20261203.jsonl | 3,705 | 03c3775b...694d |
+| docs/evidence/E7-REQUEST-AB-T0-B-20261203.jsonl | 4,319 | edb80295...f64f |
 | _work/reflex-exec-spark-fi/decisions.jsonl | runtime | not frozen |
 | _work/reflex-exec-spark-cause/decisions.jsonl | runtime | not frozen |
 | _work/reflex-exec-spark-quota/decisions.jsonl | runtime | not frozen |

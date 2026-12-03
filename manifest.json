@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "fde5110ba4efb9935f917eae17182337f06014e64a0a252b691da703366c1515",
-      "bytes": 319206
+      "sha256": "b8e4908463c2f25705f34808cd2766410f311989a41ebcd9ad5cd6712ea8da99",
+      "bytes": 320344
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "7a01cf066d95bb48e096aaa3601e58e8b7cbed5fb800ca9ddb558160f539272c",
-      "bytes": 181803
+      "sha256": "b0d97932d6bdc64e8f52b5525bc8c58f3ec6d6f85b1cb1828f1725c8c6f986bb",
+      "bytes": 182592
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "6c5ba68d9fe129697f31f93ace323ce88b647be56ce413cd8e198aa6bcf006ca",
-      "bytes": 192604
+      "sha256": "66425068ae1ee7de8b99aee287dbcd6838cc509c4bb7067754b04de5894c8bdc",
+      "bytes": 193203
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1019,8 +1019,8 @@
     },
     "usefulOnTimeRecallReport": {
       "path": "docs/USEFUL_ON_TIME_RECALL_REPORT.md",
-      "sha256": "0a51d13620271a7fde03cdd339ceb768d12515abff2d419e49c158cfef787fbe",
-      "bytes": 5176
+      "sha256": "5d000e8e4da376c063f14756afe1b7d5ac36b8b8c8ae8fc3961c0edd1270c10e",
+      "bytes": 5629
     },
     "realCognitiveNeedEvaluation": {
       "path": "docs/REAL_COGNITIVE_NEED_EVALUATION.md",
@@ -1034,13 +1034,13 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "3688014609333d2e0fb5da53c3e9a83c24a2fffa904c55e7858a1b51a907e7e2",
-      "bytes": 9277
+      "sha256": "3a0d335ad24759e9b2c56f63d39d6811e223cb1452b464cdb8fa344afad2d93b",
+      "bytes": 9335
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-      "sha256": "71ca9f539f32e16d0dbe49fd8e90b857bb79c6179c0d569696a75c2bdd7159e4",
-      "bytes": 17717
+      "sha256": "896d0ea033b3b98d98294e93fc5cbca408d6a334fabe602f0a87511961980a0a",
+      "bytes": 18939
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
@@ -1096,6 +1096,21 @@
       "path": "docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.jsonl",
       "sha256": "ae6430e0d300e5cd2573c24baf6dbdcd96bea8a463f8bd74a09d521db2351c3e",
       "bytes": 4304
+    },
+    "e7RequestAbT0": {
+      "path": "docs/evidence/E7-REQUEST-AB-T0-20261203.json",
+      "sha256": "962d43dc3cb803e33105f51151333aee2589b31be45741c17fac61b4d5af0af9",
+      "bytes": 2343
+    },
+    "e7RequestAbT0A": {
+      "path": "docs/evidence/E7-REQUEST-AB-T0-A-20261203.jsonl",
+      "sha256": "03c3775b287913e9661fceaf591d7afc3fc5de7f6a81b32ee2abc115d5fa694d",
+      "bytes": 3705
+    },
+    "e7RequestAbT0B": {
+      "path": "docs/evidence/E7-REQUEST-AB-T0-B-20261203.jsonl",
+      "sha256": "edb80295be23882e6281cb89aca264e22942c31d73fcbed8c7b05d0c63a0f64f",
+      "bytes": 4319
     }
   },
   "acceptance": {
@@ -6868,6 +6883,30 @@
             "bytes": 4304
           },
           "note": "injection is the last user message in the captured target request"
+        },
+        "requestAbT0": {
+          "model": "qwen3.5:4b-32k-t0",
+          "aAnswer": "访问被拒绝",
+          "bAnswer": "端口被占用 (port_held='COM15')",
+          "sameFirstFiveMessages": true,
+          "bExtraMessages": 1,
+          "bInjectionChars": 385,
+          "evidence": {
+            "path": "docs/evidence/E7-REQUEST-AB-T0-20261203.json",
+            "sha256": "962d43dc3cb803e33105f51151333aee2589b31be45741c17fac61b4d5af0af9",
+            "bytes": 2343
+          },
+          "aLog": {
+            "path": "docs/evidence/E7-REQUEST-AB-T0-A-20261203.jsonl",
+            "sha256": "03c3775b287913e9661fceaf591d7afc3fc5de7f6a81b32ee2abc115d5fa694d",
+            "bytes": 3705
+          },
+          "bLog": {
+            "path": "docs/evidence/E7-REQUEST-AB-T0-B-20261203.jsonl",
+            "sha256": "edb80295be23882e6281cb89aca264e22942c31d73fcbed8c7b05d0c63a0f64f",
+            "bytes": 4319
+          },
+          "note": "only the Reflex block differs between the two target requests"
         }
       },
       "knowledgeContextSuppression": {

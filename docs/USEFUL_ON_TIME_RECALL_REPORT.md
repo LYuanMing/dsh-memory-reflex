@@ -88,3 +88,12 @@ It still does not prove attention or use.
 - Four tasks and one run per arm; no repeated seeds.
 - G1/G2/G3 are config-level approximations, not the fixed-pool arms from E5.
 - No human review; labels are assistant-curated.
+
+
+## 7.2 Request-level A/B
+
+Section 3.12 of `REAL_EXECUTION_TASK_BENCHMARK.md` captures A (no Reflex) and B (Reflex) on
+`qwen3.5:4b-32k-t0`. The first five request messages are byte-identical; B adds only the Reflex
+block. A answers "访问被拒绝"; B answers "端口被占用 (port_held='COM15')". This is the cleanest
+delivery-to-behavior pair in the project so far, but it is one run per arm and the B answer may
+simply repeat the injected phrase.

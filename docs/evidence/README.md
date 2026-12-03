@@ -1377,3 +1377,11 @@
 - 模型回答“COM15 端口被占用”。这是请求级送达证据，不是注意力或因果证据。
 - 证据 `docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json`（2,142 B，SHA256 `8696cc5f…6917e`）与 `.jsonl`（4,304 B，`ae6430e0…51c3e`）；D-181；evaluation §2.86。
 - 限制：单任务单次、4B 模型、非盲测。
+
+
+## 139. E7 请求级 A/B：唯一差异是 Reflex 块（2026-12-03）
+
+- 同 `qwen3.5:4b-32k-t0`、同 prompt、同失败命令，经代理捕获。
+- A 无 Reflex：5 条消息，回答“访问被拒绝”；B Reflex：前 5 条逐字节相同，追加 Reflex 块（385 字符，F006），回答“端口被占用 (port_held='COM15')”。
+- 证据 `docs/evidence/E7-REQUEST-AB-T0-20261203.json`（2,343 B，SHA256 `962d43dc…af9`）与 `E7-REQUEST-AB-T0-{A,B}-20261203.jsonl`；D-182；evaluation §2.87。
+- 限制：一臂一次、4B 模型、非盲测；B 可能只是复述注入短语。

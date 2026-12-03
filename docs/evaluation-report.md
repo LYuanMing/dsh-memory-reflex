@@ -1393,3 +1393,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 模型回答“COM15 端口被占用”。这证明注入进入目标模型消息列表，不证明模型注意力或因果使用。
 - 证据 `docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json`（2,142 B，SHA256 `8696cc5f…6917e`）与 `.jsonl`（4,304 B，`ae6430e0…51c3e`）；D-181。
 - 限制：单任务单次、4B 模型、非盲测；176 是估算，不是模型 tokenizer 计数。
+
+
+### 2.87 请求级 A/B：唯一差异是 Reflex 块（2026-12-03）
+
+- 同模型 `qwen3.5:4b-32k-t0`、同 prompt、同 pwsh 失败命令，均经捕获代理。
+- A 无 Reflex：目标请求 5 条消息（system、user、runtime context、空 assistant 工具调用、tool 结果），回答“访问被拒绝”。
+- B Reflex：前 5 条消息逐字节相同，仅追加第 6 条 user 的 Reflex 块（385 字符，F006），回答“端口被占用 (port_held='COM15')”。
+- 这是目前最强的同模型请求级对照：唯一请求差异是注入块。仍是一臂一次；t0 降低但不消除采样方差，未设 seed；B 可能只是复述注入短语。
+- 证据 `docs/evidence/E7-REQUEST-AB-T0-20261203.json`（2,343 B，SHA256 `962d43dc…af9`）与 A/B JSONL；D-182。
