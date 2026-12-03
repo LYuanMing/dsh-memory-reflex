@@ -1,6 +1,6 @@
 # Real decision task benchmark (pilot)
 
-Status: **partial; two repeated positives (T2, T4), still not a Memory Gain-specific benefit**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3: delivering F001 before the first flash changes the outcome, but D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4, repeated three times, P and R passed 3/3 while D failed 3/3: P/R inject F009 before the first `diag`, D only after it. This is a **pre-action targeted-delivery** result; P does not beat R and is slower. T1/T7 remain unstable or negative.
+Status: **partial; two repeated positives (T2, T4), still not a Memory Gain-specific benefit**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3: delivering F001 before the first flash changes the outcome, but D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4, repeated three times, P and R passed 3/3 while D failed 3/3: P/R inject F009 before the first `diag`, D only after it. This is a **pre-action targeted-delivery** result; P does not beat R and is slower. T1/T7 remain unstable or negative. **Caveat: this is a development suite, not a held-out suite.** Grounding/focus fixes were made after observing T2/T4/T10 failures; the repeats are post-fix and cannot be counted as independent validation. A new frozen suite is needed before any generalization claim.
 
 ## 1. Fixed baseline
 
@@ -127,7 +127,7 @@ Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d
 ## 6. What this does not prove
 
 - That P is better than B/C/D/R. On repeated T2, P ties D at 3/3 while using fewer injections; on repeated T4, P ties R at 3/3 and is slower.
-- A task-success rate, or that P generalizes to other tasks/models. T2/T4 are repeated, but T10/T9/T1 and B/C are one run per cell; 4B model; no seed; no blind grading.
+- A task-success rate, held-out generalization, or that P generalizes to other tasks/models. T2/T4 are repeated post-fix, but T10/T9/T1 and B/C are one run per cell; the suite was iterated during development; 4B model; no seed; no blind grading.
 - That T1 is reproducible; it is not. T2 is now repeated 3/3 for P and D, but that repeats delivery, not a Reflex-specific advantage.
 - That the model causally used the injected fact rather than guessing from the prompt or server error. Request-level A/B evidence exists separately for one COM15 task, not for these tasks.
 - That T6 is valid; it is not. T7 remains a negative. T4/T10 are one task each per class.

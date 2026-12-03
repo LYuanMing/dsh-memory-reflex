@@ -120,3 +120,17 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - A synthetic label set is not independent quality.
 - No capability is marked `Production` while Active/Tier2 are disabled.
 - When the desktop is restarted and the Shadow window is re-cut, this table must be updated with the new build hash and window start.
+
+
+## 9. m42356 verdict（2026-12-03）
+
+- **真实决策套件**：11 个任务覆盖 8 类；T2/T4 各重复 3 次。T2：P/D 3/3、A/R 0/3；T4：P/R 3/3、D 0/3。两次重复都指向**送达时机/定向选择**，不是 Memory Gain；P 未超过 D（T2）或 R（T4），且在 T4 更慢。
+- **开发套件，不是 held-out**：T2/T4/T10 的 grounding/focus 修复是在观察到失败后做的；重复是修复后结果，不能算独立验证。真正独立验证需要新冻结套件，本轮未完成。
+- **负结果**：T1 在对齐复跑中 A/P/R 全超时；T7 A/P 均超时且 P 无注入，F014 未被召回。不得用首跑 T1 成功当稳定收益。
+- **Controls**：T3/T5/T8 A/P 均成功、ledger 0；T9 已知 safe-mode 下 A/R/P 成功，P ledger 0。说明无记忆也能完成，且已知知识可抑制。
+- **Context semantic**：20 开发 + 6 held-out：state 0.95、decision 0.95、known suppression 0.90、novel recall 1.00、false suppression 0；否定/旧标签 held-out 6/6。仍是 assistant 标签与词面/窄守卫，不是人审。
+- **Memory Gain**：G0 20/40、G1 32/40、G2 35/40、G3 40/40；G3 与 G1/G2 不同，但固定合成池 + 4 题真实 pilot，不能证明真实任务泛化。
+- **Request-level UOTR**：12/12 已注入样本 useful 且 on-time；请求捕获证明 B 比 A 多 Reflex 块。分母仍是 injection，不是全部 need，因此 partial。
+- **生产**：Active/Tier2/Admin Strict/Executor/Canary 仍未授权；桌面仍加载旧构建，14 天 Shadow 不能从当前代码累计。
+
+结论：Reflex 的“何时送、送哪条、是否已知道”在开发任务上有可重复行为差异；**没有证明 Memory Gain 的独立任务收益，也没有 held-out 泛化**。生产门禁保持 blocked。
