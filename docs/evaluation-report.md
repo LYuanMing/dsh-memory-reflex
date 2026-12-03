@@ -1345,3 +1345,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - C 官方 0.5.42 Auto Recall（autoCapture=false）：官方 recall 在 seq 13 注入 3,396 字符的 profile/可用记忆清单，不含 COM15、port_held 或 access denied。两次尝试分别 7 步、6 步，模型调用 mcp__openviking__find/search/grep/read 3–5 次，均在 240 s / 420 s 上限被杀，无最终回答。
 - 8/8 检查；证据 `docs/evidence/E7-EXECUTION-ABC-20261203.json`（2,928 B，SHA256 `b3033b53…c1ceba`）。D-176。
 - 限制：单任务、每臂一次；C 是超时负结果，不是官方插件整体质量结论；只说明用户消息钩子处的官方 recall 覆盖不到工具执行后才出现的失败，模型自行搜索记忆也未闭环。
+
+
+### 2.82 成功工具结果引入未知对象后触发同步回忆（2026-12-03）
+
+- S1：`serial_port=COM15` 作为成功工具输出；R13 以 focus=COM15、gap=failure_cause 建立 blocking need，FactIndex 召回 F006（`port_held('COM15')=True`，176 tokens，seq 22），模型答“端口被占用”。
+- S2：用户消息不含 COM15；`Get-Content port.txt` 返回 `serial_port=COM15`，同一 need 与 F006 注入（176 tokens，seq 22），回答包含“设备被占用（其他程序独占）”。
+- 首次尝试暴露真实 bug：`onToolResult` 使用 `isStatusOnlyOutput` 但未 import，首个成功 binding 触发 `ReferenceError`；已补 import 与集成回归测试。
+- 代码：R13 从任务目标推断 gap；generic binding 用标识符值作 focus；新增 `need.successObservationBlocking`（默认 false），本次两跑为 true，使同步召回赶在模型请求前。
+- 证据 `docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json`（3,709 B，SHA256 `819295ca…0fecdb`）；12/12 检查；D-177。
+- 限制：两次单任务；S1 的命令文本含 COM15，S2 不含；S2 回答是包含占用条件的通用列表；非盲测，不是 Task Success 率。

@@ -246,3 +246,42 @@ test("a successful tool observation is not a need unless R13 is enabled", () => 
   assert.equal(investigative.length, 1);
   assert.equal(investigative[0].ruleId, "R13");
 });
+
+
+test("a successful generic binding focuses its identifier and the task gap", () => {
+  const det = new NeedDetector({ config: makeConfig({ need: { successfulToolObservation: "all" } }) });
+  const st = state({
+    decisionFrame: {
+      objective: "请检查这个端口为什么可能打不开？",
+      entities: [],
+      constraints: [],
+      decisionKey: "df-test"
+    }
+  });
+  const [need] = det.detectAndAdmit({
+    type: "tool-result",
+    tool: "pwsh",
+    text: "serial_port=COM15",
+    successNovelty: true,
+    successBinding: true,
+    bindings: [{ key: "serial_port", value: "COM15", statement: "serial_port=COM15" }],
+    entities: ["serial_port", "COM15"],
+    investigative: true,
+    question: "请检查这个端口为什么可能打不开？"
+  }, st);
+  assert.equal(need.ruleId, "R13");
+  assert.equal(need.structure.focus, "COM15");
+  assert.equal(need.gap.type, "failure_cause");
+});
+
+
+test("a success-observation need can be blocking when configured", () => {
+  const det = new NeedDetector({ config: makeConfig({ need: { successfulToolObservation: "all", successObservationBlocking: true } }) });
+  const st = state({ decisionFrame: { objective: "请检查这个端口为什么可能打不开？", entities: [], constraints: [], decisionKey: "df-test" } });
+  const [need] = det.detectAndAdmit({
+    type: "tool-result", tool: "pwsh", text: "serial_port=COM15", successNovelty: true, successBinding: true,
+    bindings: [{ key: "serial_port", value: "COM15" }], entities: ["serial_port", "COM15"], investigative: true
+  }, st);
+  assert.equal(need.ruleId, "R13");
+  assert.equal(need.blocking, true);
+});

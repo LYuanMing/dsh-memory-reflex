@@ -26,7 +26,7 @@ import { bigramContainment, detectHedge, looksLikeFailure, normalizeSpace } from
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities, extractQuestionEntities } from "../facts/parser.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
-import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, novelEntities, resultSignature, successBindings, successDisclosure } from "../need/signals.mjs";
+import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, isStatusOnlyOutput, novelEntities, resultSignature, successBindings, successDisclosure } from "../need/signals.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";

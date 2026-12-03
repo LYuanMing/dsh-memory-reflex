@@ -172,7 +172,11 @@ export const DEFAULT_CONFIG = Object.freeze({
     // Accepted values: false/"off", true/"all" (legacy), "strict".
     // "strict" is the audited alternative: only an investigative, non-delegated
     // success that reveals a new identifier can create a knowledge need.
-    successfulToolObservation: "off"
+    successfulToolObservation: "off",
+    // Experimental: a successful observation with a concrete binding can be
+    // required for the next decision, so recall synchronously instead of
+    // letting the async candidate arrive after the model request.
+    successObservationBlocking: false
   },
   select: {
     minGapConfidence: 0.55,
@@ -499,6 +503,9 @@ export function normalizeConfig(user = {}) {
   }
   if (![false, true, "off", "strict", "all"].includes(cfg.need.successfulToolObservation)) {
     throw new ConfigError("need.successfulToolObservation must be false/true or off/strict/all", { value: cfg.need.successfulToolObservation });
+  }
+  if (typeof cfg.need.successObservationBlocking !== "boolean") {
+    throw new ConfigError("need.successObservationBlocking must be a boolean", { value: cfg.need.successObservationBlocking });
   }
   if (!Number.isInteger(cfg.decision.maxObservations) || cfg.decision.maxObservations < 1 || cfg.decision.maxObservations > 8) {
     throw new ConfigError("decision.maxObservations must be an integer within [1, 8]", { value: cfg.decision.maxObservations });

@@ -724,6 +724,20 @@ test("R13 only fires for a novel successful observation when explicitly enabled"
   assert.ok(captured.some((e) => e.kind === "need_admitted" && e.fields.ruleId === "R13"));
 });
 
+test("a successful binding is admitted after the status guard runs", async () => {
+  const captured = [];
+  const app = makeApp({ need: { successfulToolObservation: "all" } }, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  state.taskFrame = { question: "请检查这个端口为什么可能打不开？" };
+  state.taskSummary = "请检查这个端口为什么可能打不开？";
+  await app.onToolResult(
+    { agent, name: "pwsh", callId: "c1", arguments: "{}" },
+    { isError: false, content: [{ type: "text", text: "serial_port=COM15" }] }
+  );
+  assert.ok(captured.some((e) => e.kind === "need_admitted" && e.fields.ruleId === "R13"));
+});
+
 test("a delegated checkpoint is suppressed instead of becoming a task", async () => {
   const captured = [];
   const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });

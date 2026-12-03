@@ -124,6 +124,41 @@ in general. It shows that at the user-message hook the official recall block did
 failure that only appeared after the tool ran, and the model's own memory-tool loop did not
 recover it. This is still one task and one run per arm.
 
+### 3.7 A successful tool output that introduces an unknown object
+
+The task: run a successful command that reveals a port, then explain why that port may not open.
+The original user message does not need to contain the port.
+
+- S1: prompt names `serial_port=COM15` in the command. The tool result is successful
+  (`isError=false`) with binding `serial_port=COM15`. R13 admits a blocking need with focus
+  `COM15` and gap `failure_cause`. The FactIndex path injects F006 (176 tokens, seq 22):
+  `port_held('COM15')=True`. Answer: `COM15 端口打不开的原因关键词：端口被占用`.
+- S2: the command is `Get-Content D:/OpenVikingData/_work/port.txt`; the file contains
+  `serial_port=COM15`. The original user message contains no COM15. The successful tool output
+  introduces it, R13 fires with the same focus/gap, and the same F006 is injected (176 tokens,
+  seq 22). Answer includes `设备被占用（其他程序独占）`.
+- Both sessions are `session-2fbc54da-7922-446f-9b3d-37e65fb277a6` and
+  `session-0f83e7b3-baa6-471e-9e61-89bbd3e28249`.
+
+The first attempt exposed a real bug: `isStatusOnlyOutput` was used in `onToolResult` but not
+imported, so the first successful binding crashed the plugin with
+`ReferenceError: isStatusOnlyOutput is not defined`. The import and a regression test were added.
+
+Code changes:
+- `inferQuestionGap` recognizes `为什么…打不开/开不了` as `failure_cause`.
+- R13 focus uses the identifier value for generic slots such as `serial_port=COM15`, not the
+  slot name.
+- `need.successObservationBlocking` (default false) can make a success-binding need blocking so
+  the recall runs synchronously before the model request. It was true for these runs.
+
+Evidence: docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json
+(3,709 B, SHA256 819295ca86cca3f142a3524c3d99abab63ab6fbe14a37f90ea005811850fecdb).
+12/12 checks.
+
+Limits: two runs, one task each; S1 names COM15 in the command, S2 does not; S2's answer is a
+generic list that includes the occupied condition rather than citing `port_held`; not blind and
+not a Task Success rate.
+
 ## 4. Code change from this pilot
 
 core/runtime/app.mjs now marks FactIndex facts with origin="fact-index" and merges them with a

@@ -1329,3 +1329,17 @@
 - C 会话 `session-fbc3b23d-898a-4585-b81e-e108dcccdf7d`、`session-046b75a8-9547-42f1-8d97-97bb1e9a54d6`；240 s / 420 s 上限被杀。
 - 证据 `docs/evidence/E7-EXECUTION-ABC-20261203.json`（2,928 B，SHA256 `b3033b53…c1ceba`）；D-176；evaluation §2.81。
 - 限制：单任务、每臂一次；C 是超时负结果，不评判官方插件整体质量。
+
+
+## 134. E7 成功工具结果引入未知对象的同步回忆（2026-12-03）
+
+`serial_port=COM15` 作为成功工具输出（S1 命令直接给出；S2 从 port.txt 读出，用户消息不含 COM15）。R13 以 focus=COM15、gap=failure_cause 建立 blocking need，FactIndex 召回 F006 `port_held('COM15')=True`，176 tokens，seq 22。
+
+| Run | Session | 用户消息含 COM15 | 回答 |
+|---|---|---|---|
+| S1 | `session-2fbc54da-7922-446f-9b3d-37e65fb277a6` | 是 | 端口被占用 |
+| S2 | `session-0f83e7b3-baa6-471e-9e61-89bbd3e28249` | 否 | 包含“设备被占用（其他程序独占）” |
+
+- 首次尝试暴露 `isStatusOnlyOutput` 未 import 的真实崩溃；已修复并加集成回归测试。
+- 证据 `docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json`（3,709 B，SHA256 `819295ca…0fecdb`）；D-177；evaluation §2.82。
+- 限制：两次单任务，S2 回答是通用列表，非盲测。

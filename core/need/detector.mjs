@@ -54,7 +54,7 @@ export function inferQuestionGap(text) {
   if (/(版本|哪个版本|version|v\d+\.\d+)/i.test(s)) return "version";
   if (/(操作步骤|步骤|流程|怎么操作|如何操作)/.test(s)) return "step";
   if (/(在什么条件下|什么条件|哪些.*条件|条件.*哪些|前置条件|前提条件|前提|条件是什么|何时)/.test(s)) return "condition";
-  if (/(失败的原因|失败原因|根因|为什么.*失败|为什么.*(?:无法|不能)|为何.*(?:无法|不能)|报错原因)/.test(s)) return "failure_cause";
+  if (/(失败的原因|失败原因|根因|为什么.*失败|为什么.*(?:无法|不能|打不开|开不了|报错)|为何.*(?:无法|不能|打不开)|报错原因)/.test(s)) return "failure_cause";
   if (/(反例|失败记录|失败情形|未验证)/.test(s)) return "counterexample";
   if (/(取值|上限|下限|阈值|参数|默认值|默认|配置|多少)/.test(s)) return "parameter";
   return "definition";
@@ -156,8 +156,14 @@ export class NeedDetector {
       const technicalAttribute = afterDe && asciiEntities.includes(afterDe)
         ? afterDe
         : asciiEntities.find((entity) => /[_0-9.]/.test(entity) || String(entity).length >= 12) ?? null;
-      const bindingKey = rule.id === "R13" ? (stimulus.bindings?.[0]?.key ?? stimulus.disclosure?.key) : null;
-      const focus = bindingKey ?? (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
+      const binding = rule.id === "R13" ? stimulus.bindings?.[0] ?? null : null;
+      const bindingKey = binding?.key ?? (rule.id === "R13" ? stimulus.disclosure?.key : null);
+      // A successful command often reports a generic slot, e.g. serial_port=COM15.
+      // The identifier is the subject, not the slot name, so prefer the value.
+      const bindingFocus = binding && /^(?:serial_?port|port|device|build_?stamp|stamp)$/i.test(binding.key) && /^[A-Za-z0-9_.:-]{3,}$/.test(binding.value)
+        ? binding.value
+        : null;
+      const focus = bindingFocus ?? bindingKey ?? (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
       const structure = {
         focus,
         requiredAttribute: questionAttributeKey(question) ?? gapType,
@@ -172,7 +178,7 @@ export class NeedDetector {
         question,
         entities,
         gap: { type: gapType, description: stimulus.gapDescription ?? text.slice(0, 120) },
-        blocking: rule.blocking,
+        blocking: rule.blocking || (rule.id === "R13" && this.config?.need?.successObservationBlocking === true && stimulus.successBinding === true),
         confidence: stimulus.confidence ?? (rule.blocking ? 0.8 : 0.6),
         ruleId: rule.id,
         epoch: st.epoch,

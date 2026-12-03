@@ -2669,3 +2669,23 @@
   b3033b53991259457ee7ebcdfb9694185945ddd2f40c40f9453897d92cc1ceba).
 - Limits: one task, one run per arm, C killed by timeout, official plugin quality not judged in
   general. The negative result is about a failure that appears only after the tool runs.
+
+
+## D-177. A successful tool output can introduce the object that a recall need follows (2026-12-03)
+
+- R13 now takes the gap from the task objective, so "请检查这个端口为什么可能打不开？"
+  becomes `failure_cause`, and a generic binding such as `serial_port=COM15` focuses `COM15`
+  rather than the slot name.
+- `need.successObservationBlocking` (default false) makes a success-binding need blocking, so
+  recall runs synchronously before the model request. It was enabled for these two runs.
+- S1 session-2fbc54da-7922-446f-9b3d-37e65fb277a6: successful tool output
+  `serial_port=COM15`; F006 injected (176 tokens, seq 22); answer "端口被占用".
+- S2 session-0f83e7b3-baa6-471e-9e61-89bbd3e28249: the user message contains no COM15; a file
+  read returns `serial_port=COM15`; the same F006 is injected; the answer includes
+  "设备被占用（其他程序独占）".
+- A first attempt crashed with `ReferenceError: isStatusOnlyOutput is not defined`; the missing
+  import and an integration regression test were added.
+- Evidence: docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json (3,709 B, SHA256
+  819295ca86cca3f142a3524c3d99abab63ab6fbe14a37f90ea005811850fecdb).
+- Limits: two runs, one task each; S2 answer is a generic list that includes the occupied
+  condition; not blind and not a Task Success rate.

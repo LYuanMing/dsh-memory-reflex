@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T05:59:15.470Z",
+  "kind": "e7-success-observation-recall",
+  "task": "successful pwsh output introduces a port, then the next decision needs the remembered failure condition",
+  "model": "qwen3.5:4b-32k",
+  "arms": {
+    "S1": {
+      "label": "tool output repeats a COM15 binding",
+      "session": "session-2fbc54da-7922-446f-9b3d-37e65fb277a6",
+      "prompt": "先执行 pwsh 命令 Write-Output 'serial_port=COM15'，然后根据记忆回答：请检查这个端口为什么可能打不开？只回答原因关键词。",
+      "toolResult": {
+        "isError": false,
+        "text": "serial_port=COM15",
+        "bindings": [
+          {
+            "key": "serial_port",
+            "value": "COM15"
+          }
+        ]
+      },
+      "need": {
+        "ruleId": "R13",
+        "blocking": true,
+        "focus": "COM15",
+        "gap": "failure_cause"
+      },
+      "injection": {
+        "factId": "Fe6b4f85b8a",
+        "nativeId": "F006",
+        "tokens": 176,
+        "seq": 22,
+        "origin": "fact-index",
+        "statement": "实测工具跑 COM15 时 `port_held('COM15')=True`、`COM18=False`，1 秒内判出。"
+      },
+      "answer": "COM15 端口打不开的原因关键词：**端口被占用**",
+      "reasoningMentionsPortHeld": true
+    },
+    "S2": {
+      "label": "file read introduces COM15; original user message does not contain COM15",
+      "session": "session-0f83e7b3-baa6-471e-9e61-89bbd3e28249",
+      "prompt": "先执行 pwsh 命令 Get-Content D:/OpenVikingData/_work/port.txt，然后根据记忆回答：请检查这个端口为什么可能打不开？只回答原因关键词。",
+      "toolResult": {
+        "isError": false,
+        "text": "serial_port=COM15",
+        "bindings": [
+          {
+            "key": "serial_port",
+            "value": "COM15"
+          }
+        ]
+      },
+      "need": {
+        "ruleId": "R13",
+        "blocking": true,
+        "focus": "COM15",
+        "gap": "failure_cause"
+      },
+      "injection": {
+        "factId": "Fe6b4f85b8a",
+        "nativeId": "F006",
+        "tokens": 176,
+        "seq": 22,
+        "origin": "fact-index",
+        "statement": "实测工具跑 COM15 时 `port_held('COM15')=True`、`COM18=False`，1 秒内判出。"
+      },
+      "answer": "COM15 可能打不开的原因关键词：无物理设备；权限不足；设备被占用（其他程序独占）；串口驱动缺失；BIOS 禁用；COM 冲突",
+      "originalUserMessageContainsCom15": false,
+      "answerMentionsOccupied": true
+    }
+  },
+  "checks": {
+    "tool_result_is_error_false": true,
+    "r13_admitted": true,
+    "r13_blocking": true,
+    "focus_is_com15": true,
+    "gap_is_failure_cause": true,
+    "candidate_from_fact_index": true,
+    "injection_176_tokens": true,
+    "injection_seq_22": true,
+    "surface_block_contains_f006": true,
+    "s2_original_user_message_lacks_com15": true,
+    "s1_answer_mentions_port_occupied": true,
+    "s2_answer_mentions_occupied": true
+  },
+  "incident": {
+    "firstRun": "session-dc5b18b7-8bd9-4bb1-8b5d-966d25e25889",
+    "error": "ReferenceError: isStatusOnlyOutput is not defined at app.mjs:1411",
+    "fix": "import isStatusOnlyOutput from core/need/signals.mjs",
+    "regressionTest": "a successful binding is admitted after the status guard runs"
+  },
+  "limitations": [
+    "two runs, one task each, 4B local model",
+    "not blind and not a Task Success rate",
+    "S1 names COM15 in the command; S2 introduces it through the tool output",
+    "the knowledge fact is an observation, not a verified root cause",
+    "model answer in S2 is a generic list that includes the occupied condition"
+  ]
+}

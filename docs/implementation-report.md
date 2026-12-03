@@ -8,7 +8,7 @@
 | 模块组 | 状态 | 实现位置 | 测试/证据 |
 |---|---|---|---|
 | 运行时装配与事件 | **已实现** | `index.mjs`、`core/runtime/app.mjs` | 8 事件探针 `G01-G02-events.jsonl`；app 集成 37 用例 |
-| 感知与刺激检测 | **已实现** | `core/need/detector.mjs`、`core/need/model.mjs`、`core/need/task-frame.mjs`、`core/need/signals.mjs` | `detector.test.mjs`、`task-frame.test.mjs` 4、`signals.test.mjs` 3；R5/R4/R11/R13/R9 事件→Need 集成用例 |
+| 感知与刺激检测 | **已实现** | `core/need/detector.mjs`、`core/need/model.mjs`、`core/need/task-frame.mjs`、`core/need/signals.mjs` | `detector.test.mjs`、`task-frame.test.mjs` 4、`signals.test.mjs` 3；R5/R4/R11/R13/R9 事件→Need 集成用例；R13 的 generic binding（`serial_port=COM15`）取标识符值作 focus，`need.successObservationBlocking` 可让成功观察在模型请求前同步召回 |
 | 认知状态与 Need | **已实现** | `core/need/context.mjs`、`core/need/detector.mjs`、`core/need/model.mjs`、`core/need/query.mjs` | 12 字段 CognitiveContext 投影、每步审计、快照恢复；五类 Need、去抖、maxOpen、R1–R12；`context.test.mjs` 4 |
 | 检索适配器 A/B/C/D | **已实现（C 需显式授权）** | `core/retrieval/client.mjs`、`router.mjs` | live 4/4；项目限定 find+read；`retrieval.route='global'` + `allowGlobalOverfetch=true` 才走 C，且与 `isolation.strict` 冲突时 ConfigError；默认 D 弃权 |
 | 事实解析/抽取/验证 | **已实现** | `core/facts/{identity,parser,verify,extract}.mjs` | parser 4、verify 6、extract 2；真实 104 事实解析 |

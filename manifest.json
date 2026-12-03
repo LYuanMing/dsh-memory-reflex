@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "d1c5c5109190fc2015c30b5f8aa84ed7b450739ea4316ea34586b57acaa4f77d",
-      "bytes": 313186
+      "sha256": "0c76f80b97c807598528ee44e447ffd8061cc695751456bfe614061e0d220735",
+      "bytes": 314526
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -64,13 +64,13 @@
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "06634ecf75a213baad0ae436e54297a78848e4da31274834cba2809174dcd3d6",
-      "bytes": 26265
+      "sha256": "5300c0233e81ebfa53d658e0a988d2cc23140bef0ab2de5a0462d80e191c6070",
+      "bytes": 26425
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "6c6e438c3f0d485d79cc7836a8037b447fda7f350ef116f3a58160798ec9e152",
-      "bytes": 177086
+      "sha256": "24953d469e1b35b52f79924a8039e1e40f4ea235b68bb0cef8636a5732470a85",
+      "bytes": 178283
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "f84b699646386aae51db7ea5041ddf93ce39bd050021e76b52aa6bd6991abf26",
-      "bytes": 188996
+      "sha256": "8e1d0dceb568bf38df069c5c3c5c3afee2906c35866bfe8a9853aae527dde500",
+      "bytes": 189924
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,13 +1034,13 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "b8772ed9218dcdab166ce2efd2c4ba64ba88a40ee63742777f990b1b7cdd80f2",
-      "bytes": 8862
+      "sha256": "d044d8527c505136688d63e0f802ea709c47bdf3ebb549b8e9a22cbcd2f84fb8",
+      "bytes": 9082
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-      "sha256": "75a95b14ec6bf7867002c66c13df1a5c2fbc30c4bba74f72f32e96f6376a94d9",
-      "bytes": 10125
+      "sha256": "6e51a18fce20ae36a864753552cf7a4afc9a0747b4297907239af2531af33cbe",
+      "bytes": 12214
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
@@ -1066,6 +1066,11 @@
       "path": "docs/evidence/E7-EXECUTION-ABC-20261203.json",
       "sha256": "b3033b53991259457ee7ebcdfb9694185945ddd2f40c40f9453897d92cc1ceba",
       "bytes": 2928
+    },
+    "e7ExecutionSuccessObject": {
+      "path": "docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json",
+      "sha256": "819295ca86cca3f142a3524c3d99abab63ab6fbe14a37f90ea005811850fecdb",
+      "bytes": 3709
     }
   },
   "acceptance": {
@@ -1114,17 +1119,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203an.txt",
-        "standardSha256": "0c6f91a2abdaf7679e1ef132b1b3f2449eacf8af748001749c0304c69ed36c23",
-        "standardBytes": 40725,
-        "full": "docs/evidence/tests-full-20261203ao.txt",
-        "fullSha256": "73538645edddd3738b801b108d522393831284ae0b06087ca49c14b1a129c9d9",
-        "fullBytes": 40599,
+        "standard": "docs/evidence/tests-full-20261203aq.txt",
+        "standardSha256": "5a5774c565fb48c582303a744ec1672c5887008fedac69bdfb8c93b98a03bf17",
+        "standardBytes": 40960,
+        "full": "docs/evidence/tests-full-20261203ar.txt",
+        "fullSha256": "b0ffe3c124c2a9a63595e27f306e3266684a3734430a21fe512d7529286c9242",
+        "fullBytes": 40874,
         "count": {
-          "tests": 543,
-          "standardPass": 525,
+          "tests": 546,
+          "standardPass": 528,
           "skipped": 18,
-          "livePass": 543
+          "livePass": 546
         }
       },
       "childIsolation": {
@@ -6675,11 +6680,11 @@
         "note": "proxy: injection statement contains the expected value and ledger precedes the next assistant usage; not proof the model used it."
       },
       "realExecutionAutonomy": {
-        "status": "mixed-pilot-with-abc",
+        "status": "mixed-pilot-with-abc-and-success",
         "report": {
           "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-          "sha256": "75a95b14ec6bf7867002c66c13df1a5c2fbc30c4bba74f72f32e96f6376a94d9",
-          "bytes": 10125
+          "sha256": "6e51a18fce20ae36a864753552cf7a4afc9a0747b4297907239af2531af33cbe",
+          "bytes": 12214
         },
         "positive": {
           "session": "session-eb5bbdc1-0fb2-44e6-a951-c738c24a593e",
@@ -6743,6 +6748,22 @@
           "path": "docs/evidence/E7-EXECUTION-ABC-20261203.json",
           "sha256": "b3033b53991259457ee7ebcdfb9694185945ddd2f40c40f9453897d92cc1ceba",
           "bytes": 2928
+        },
+        "successObject": {
+          "status": "two-positive-runs",
+          "s1": "session-2fbc54da-7922-446f-9b3d-37e65fb277a6",
+          "s2": "session-0f83e7b3-baa6-471e-9e61-89bbd3e28249",
+          "fact": "F006",
+          "tokens": 176,
+          "seq": 22,
+          "s2UserMessageContainsCom15": false,
+          "checks": "12/12",
+          "evidence": {
+            "path": "docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json",
+            "sha256": "819295ca86cca3f142a3524c3d99abab63ab6fbe14a37f90ea005811850fecdb",
+            "bytes": 3709
+          },
+          "limitations": "two runs, one task each; S2 answer is a generic list; not a success rate"
         }
       }
     },
