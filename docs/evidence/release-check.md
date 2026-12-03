@@ -1,15 +1,15 @@
 # Release check
 
 - result: **BLOCKED**
-- generatedAt: 2026-12-03T22:27:40.299Z
+- generatedAt: 2026-12-03T22:52:26.382Z
 
 | check | result | detail |
 |---|---|---|
-| documents | pass | 270 verified |
+| documents | pass | 274 verified |
 | tests | pass | {"tests":567,"pass":567,"fail":0,"skipped":0} |
 | gates | pass | G01-G10 pass |
 | capabilities | pass | 19/19 full |
-| shadow-window | **block** | days=0.19 decisions=387 fingerprint=missing current=sha256:2b6485bf13a56d77d59044af2e139a0eedc9157b88f08a3d31a9eb9b65f31d93 (requires >=14 days on the current runtime) |
+| shadow-window | **block** | days=0.19 decisions=387 fingerprint=missing current=sha256:9b86abfff4a6ea83315c0c2d11745baf3c3322d81ed3fcc8af55f3b99f3a1cbc (requires >=14 days on the current runtime) |
 | human-review | **block** | no labelSource=human_review score found (external_llm_review does not count) |
 | coverage-quality | **block** | status=pending-review labelSource=unknown samples=100 disagreements=0 disagreementsReviewed=0 samplesReviewed=0 rawSha256=missing (requires a human-reviewed coverage comparison that matches the current raw) |
 

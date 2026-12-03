@@ -42,6 +42,19 @@ test("a missing condition is partially known, not fully known", async () => {
   assert.equal(out.increment, 0.5);
 });
 
+test("a date-conditioned rule is not fully known from a different build date", () => {
+  const ctx = new ContextKnowledge({ units: units("device_id=BX-7 rev=2 built=2026-11-28") });
+  const out = ctx.classify({
+    id: "F-date", nativeId: "F002", scopeUri: "viking://user/admin/memories/topics/decision-ops/",
+    sourceUri: "viking://user/admin/memories/topics/decision-ops/device-batches.md", docRevision: "r1",
+    statement: "2026-11-25 之后出厂的 BX-7 rev 2 已修复校验和缺陷，烧录命令不需要 --safe-mode；对 rev 2 使用 --safe-mode 会被拒绝。",
+    evidenceLevel: "verified", negation: true
+  });
+  assert.notEqual(out.state, "fully_known");
+  assert.ok(out.increment > 0);
+  assert.deepEqual(out.missingDates, ["2026-11-25"]);
+});
+
 test("a replaced unit is visibility-unknown, not absent", () => {
   const log = [{ type: "user/message", seq: 3, surfaceOp: { op: "replace", startSeq: 3, endSeq: 3 }, data: { id: "m3", role: "user", source: { kind: "user" }, content: [{ text: "max_concurrent 默认是 4。" }] } }];
   const ctx = new ContextKnowledge({ units: contextUnitsFromLog(log) });

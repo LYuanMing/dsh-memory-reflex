@@ -155,6 +155,22 @@ function pairs(text) {
   return out;
 }
 
+function datesOf(text) {
+  const out = new Set();
+  const patterns = [
+    /(?<!\d)(20\d{2})-(\d{1,2})-(\d{1,2})(?!\d)/g,
+    /(20\d{2})年(\d{1,2})月(\d{1,2})日/g
+  ];
+  for (const re of patterns) {
+    for (const m of String(text ?? "").matchAll(re)) {
+      const month = String(Number(m[2])).padStart(2, "0");
+      const day = String(Number(m[3])).padStart(2, "0");
+      out.add(`${m[1]}-${month}-${day}`);
+    }
+  }
+  return [...out];
+}
+
 function conditionText(fact) {
   const m = String(fact?.statement ?? "").match(/((?:如果|若|当|仅当|前提是|条件是|只有)[^。；;]{2,120})/);
   return m ? m[1] : "";
@@ -257,6 +273,7 @@ export class ContextKnowledge {
   classify(fact, { need = null } = {}) {
     const fpairs = pairs(fact.statement);
     const fnumbers = new Set(extractNumbers(fact.statement));
+    const fdates = datesOf(fact.statement);
     const fversion = versionOf(fact.statement);
     const cond = conditionText(fact);
     const evidenceWeak = ["unverified", "assumption", "inference", "reported"].includes(fact.evidenceLevel);
@@ -278,6 +295,7 @@ export class ContextKnowledge {
       const upairs = pairs(u.text);
       const sharedKeys = [...fpairs.keys()].filter((k) => upairs.has(k));
       const unitNumbers = new Set(extractNumbers(u.text));
+      const unitDates = datesOf(u.text);
       const sharedNumbers = [...fnumbers].filter((n) => unitNumbers.has(n));
       const matchedNumbers = new Set();
       for (const k of sharedKeys) {
@@ -328,11 +346,17 @@ export class ContextKnowledge {
       // suppresses the missing half (E4 2026-12-01).
       const missingKeys = [...fpairs.keys()].filter((k) => !upairs.has(k) || [...fpairs.get(k)].some((v) => !upairs.get(k).has(v)));
       const missingNumbers = [...fnumbers].filter((n) => !unitNumbers.has(n) && !matchedNumbers.has(n));
+      // A date-conditioned rule is not made fully visible by a nearby build date.
+      // The year is often shared while the month/day differ, and the rule itself
+      // (for example "does not need --safe-mode") is not in the observation.
+      const missingDates = fdates.filter((d) => !unitDates.includes(d));
       const fullCoverage = (fpairs.size === 0 || missingKeys.length === 0) && (fnumbers.size === 0 || missingNumbers.length === 0);
-      const partialCoverage = !fullCoverage && (sharedKeys.length > 0 || sharedNumbers.length > 0 || (sameVersion && c.entityHit && c.score >= 0.55));
-      const assertion = fullCoverage && (fpairs.size > 0 || fnumbers.size > 0 || (sameVersion && c.entityHit && c.score >= 0.55));
+      const dateCoverage = fdates.length === 0 || missingDates.length === 0;
+      const dateMismatch = fdates.length > 0 && unitDates.length > 0 && !dateCoverage;
+      const partialCoverage = !(fullCoverage && dateCoverage) && (sharedKeys.length > 0 || sharedNumbers.length > 0 || dateMismatch || (sameVersion && c.entityHit && c.score >= 0.55));
+      const assertion = fullCoverage && dateCoverage && (fpairs.size > 0 || fnumbers.size > 0 || (sameVersion && c.entityHit && c.score >= 0.55));
       if (!assertion && partialCoverage) {
-        if (!best || c.score > best.score) best = { state: "partially_known", reason: "partial_assertion_visible", unit: u, score: c.score, knownNumbers: [...new Set([...sharedNumbers, ...matchedNumbers])], knownKeys: sharedKeys, missingKeys, missingNumbers };
+        if (!best || c.score > best.score) best = { state: "partially_known", reason: "partial_assertion_visible", unit: u, score: c.score, knownNumbers: [...new Set([...sharedNumbers, ...matchedNumbers])], knownKeys: sharedKeys, missingKeys, missingNumbers, missingDates };
         continue;
       }
       if (!assertion && c.score < 0.55) {
@@ -374,7 +398,7 @@ export class ContextKnowledge {
       unitVersion: best.unitVersion ?? null, factVersion: best.factVersion ?? null,
       factOlder: best.factOlder === true,
       knownNumbers: best.knownNumbers ?? [], knownKeys: best.knownKeys ?? [],
-      missingKeys: best.missingKeys ?? [], missingNumbers: best.missingNumbers ?? [],
+      missingKeys: best.missingKeys ?? [], missingNumbers: best.missingNumbers ?? [], missingDates: best.missingDates ?? [],
       assertionType: best.unit?.assertionType ?? null, candidates: candidates.length,
       visibleCandidates: sawVisible
     };

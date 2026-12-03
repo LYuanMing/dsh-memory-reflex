@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "b1a9c54638328f34196eb9a21fb5e52ee0fdd1144f1506aa8fd21a54de8102d0",
-      "bytes": 345080
+      "sha256": "2fa970aa9082824554a4b8eedf0cad0991729351a9313794a083dd831472d13a",
+      "bytes": 346987
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "04119385f278a5abe72e6119afe03da4e96e338186f4e8b7a7f052690c0ece13",
-      "bytes": 199219
+      "sha256": "a6c55aaa56c358aff6c580add4801f986ffa611ba2d1ed7613c434ba15d50520",
+      "bytes": 200473
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "e11b1974cd8a67ef48020a5e1360c49ad2f4044bf309f0ee16b89f0f93cd1453",
-      "bytes": 92136
+      "sha256": "380474be77811f7ac3eeb88ca58c9ecbdfabbe8f76d727834830e31473a3162c",
+      "bytes": 92085
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "b499a8354fdfda5ff21f6ed408185ebbc351434f615fefbad9cbec8ffc383185",
-      "bytes": 210707
+      "sha256": "8dada410b1da759e9023a0d4c2427f7087943c1cacad218658ebe5e9eabb72f4",
+      "bytes": 211476
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "862fd0fd97240520dcd74333ee0cc6b1e5bac8769b7330379024bd76d3539810",
-      "bytes": 23748
+      "sha256": "0ac35718677c32496cabf489a4b83ebb4d27c76494580c9e33a8ea215de65812",
+      "bytes": 23936
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "a3a429fbd110e7df2f1b811cf0dfdecd5544ab0dcc5292c0913e16ce52ca1e18",
-      "bytes": 23386
+      "sha256": "4f89e8f189af943aa8b176f04471085b79fe44767bb3b4dfb104e5dd59c4347f",
+      "bytes": 24224
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1364,8 +1364,8 @@
     },
     "shadowUpdatePlan": {
       "path": "docs/SHADOW_UPDATE_PLAN.md",
-      "sha256": "a05ee4baacc69d056091f12122fc4893a4a25ebd939dbfdb4ce7845ae081c87e",
-      "bytes": 4963
+      "sha256": "4debed3ec8381a16732e5b1d1eb7205b2d894724f265e00018d6682ec78e1100",
+      "bytes": 5049
     },
     "testsStandardBuildStamp": {
       "path": "docs/evidence/tests-full-20261204j.txt",
@@ -1386,6 +1386,31 @@
       "path": "eval/results/decision-t5-ap-20261204.json",
       "sha256": "9d727862333043568a50ea63d3b677b87ddddae987c3abc1991d4b603819219e",
       "bytes": 5887
+    },
+    "decisionT3DateGuard": {
+      "path": "docs/evidence/DECISION-T3-DATE-GUARD-20261204.json",
+      "sha256": "1d89707b8e2b562156c053d37a31d9749e370c4c1f0d125850aea445f9d07922",
+      "bytes": 1527
+    },
+    "decisionT3DateGuardResult": {
+      "path": "eval/results/decision-t3-p-datefix-20261204.json",
+      "sha256": "763ac28f2c52535ed9d20008254fa2d4b9b816e9f3edc96ade0cf258d66a83a4",
+      "bytes": 3655
+    },
+    "testsStandardDateGuard": {
+      "path": "docs/evidence/tests-full-20261204l.txt",
+      "sha256": "ce330a0dd573bbb6be977ebc67b32d6c4786e2083b9c1d39a109c4cb6a0946ba",
+      "bytes": 43149
+    },
+    "testsLiveDateGuard": {
+      "path": "docs/evidence/tests-full-20261204m.txt",
+      "sha256": "8bfc3dd95f46d452501903e9a5be073eb56cc78b3ce53288582d077608bb7464",
+      "bytes": 43039
+    },
+    "decisionT3ApResult": {
+      "path": "eval/results/decision-t3-ap-20261204.json",
+      "sha256": "a1b86124f641f99ba26f9337ebfcee04749810a3cf9e3d42dbef42d2fbc54b01",
+      "bytes": 6042
     }
   },
   "acceptance": {
@@ -2410,7 +2435,7 @@
         "lastAt": "2026-12-02T14:07:09.857Z",
         "codeVersion": "0a97b3c",
         "runtimeFingerprint": null,
-        "currentRuntimeFingerprint": "sha256:2b6485bf13a56d77d59044af2e139a0eedc9157b88f08a3d31a9eb9b65f31d93",
+        "currentRuntimeFingerprint": "sha256:9b86abfff4a6ea83315c0c2d11745baf3c3322d81ed3fcc8af55f3b99f3a1cbc",
         "note": "old window on 0a97b3c has no runtime fingerprint; it cannot count as 14-day evidence for the current runtime; restart plan in docs/SHADOW_UPDATE_PLAN.md",
         "excludedBefore": 15982,
         "generatedAt": "2026-12-02T14:07:17.073Z",
@@ -7935,6 +7960,40 @@
           "synthetic CLI",
           "the error text itself suggests --safe"
         ]
+      },
+      "t3DateGuard": {
+        "status": "isolated-active-date-guard",
+        "date": "2026-12-04",
+        "task": "T3",
+        "className": "observation_conflicts_history",
+        "before": {
+          "decision": "abstain",
+          "reason": "fully_known_context",
+          "injected": 0,
+          "durationMs": 105466,
+          "session": "session-af46f266-62fd-4903-a5d9-ded4d230ddb6"
+        },
+        "after": {
+          "decision": "inject",
+          "durationMs": 51137,
+          "injected": 1,
+          "ledger": 1,
+          "tokens": 229,
+          "seq": 22,
+          "factId": "F5f1e07b005",
+          "nativeId": "F002",
+          "contextState": "partially_known",
+          "missingDates": [
+            "2026-11-25"
+          ],
+          "session": "session-4a099efc-6b24-4c54-99f4-35556ed74fdd"
+        },
+        "aAlsoPassed": true,
+        "evidence": "docs/evidence/DECISION-T3-DATE-GUARD-20261204.json",
+        "result": "eval/results/decision-t3-p-datefix-20261204.json",
+        "decision": "D-198",
+        "verdict": "fixes a false suppression; not a clean A/B because bare flash is valid on rev 2",
+        "runtimeFingerprint": "sha256:9b86abfff4a6ea83315c0c2d11745baf3c3322d81ed3fcc8af55f3b99f3a1cbc"
       }
     },
     "capabilities": [
@@ -8079,20 +8138,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T22:27:22.072Z",
+  "updatedAt": "2026-12-03T22:53:43.959Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204j.txt",
-    "standardSha256": "6f36dcb6d71b09becfb365ce81f73abfb8a4b879f3fb300807c82b8dd870a273",
-    "standardBytes": 43074,
+    "standard": "docs/evidence/tests-full-20261204l.txt",
+    "standardSha256": "ce330a0dd573bbb6be977ebc67b32d6c4786e2083b9c1d39a109c4cb6a0946ba",
+    "standardBytes": 43149,
     "count": {
-      "tests": 574,
-      "standardPass": 556,
+      "tests": 575,
+      "standardPass": 557,
       "skipped": 18,
-      "livePass": 574
+      "livePass": 575
     },
-    "full": "docs/evidence/tests-full-20261204k.txt",
-    "fullSha256": "06d434b5dbd4d33738e9cf0a0c3d0f3efa17edff4e7238b46ab25a1bce5035bf",
-    "fullBytes": 42993
+    "full": "docs/evidence/tests-full-20261204m.txt",
+    "fullSha256": "8bfc3dd95f46d452501903e9a5be073eb56cc78b3ce53288582d077608bb7464",
+    "fullBytes": 43039
   }
 }

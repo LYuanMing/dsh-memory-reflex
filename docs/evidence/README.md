@@ -1540,3 +1540,10 @@
 - P 的 R13 `knowledge/step` need 有 23 条候选，含 F010，但 F010 的 gap 是 `procedure`，被 `gap_not_covered` 拒绝；两臂都因裸 `erase` 错误提示而选 `--safe`。
 - 结论：T5 不是记忆判别任务；同时记录 `step`/`procedure` gap 映射缺口，不针对样本加规则。
 - 证据 `docs/evidence/DECISION-T5-AP-20261204.json`（1,390 B，SHA256 `01f141a2…0729`）；结果 `eval/results/decision-t5-ap-20261204.json`；D-197。
+
+## 160. T3 日期条件与已知抑制误判（2026-12-04）
+
+- 修复前 P 把 F002 判为 `fully_known` 并抑制；上下文只有 `device_id=BX-7 rev=2 built=2026-11-28`，规则与 `2026-11-25` 阈值不可见。
+- 修复：`ContextKnowledge` 对事实日期做覆盖检查；不同日期不再算完整已知，改判 `partially_known` 并记录 `missingDates`。
+- 修复后 P 注入 F002，229 tokens、seq 22，块内写明 rev 2 不需要 `--safe-mode`；A 也通过，因此 T3 不是干净收益对照。
+- 证据 `docs/evidence/DECISION-T3-DATE-GUARD-20261204.json`（1,527 B，SHA256 `1d89707b…7922`）；结果 `eval/results/decision-t3-p-datefix-20261204.json`；D-198；awareness 25/25；全量 575（557 pass + 18 skipped），full live 575/575。

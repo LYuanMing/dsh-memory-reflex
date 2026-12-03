@@ -8,9 +8,9 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Implementation build under test | `00e99fe` (adds runtime fingerprint to Shadow gate; T9/T8 guards from `983ebfd`) | `git show -s 00e99fe`; working tree clean |
-| Runtime fingerprint | `sha256:2b6485bf13a56d77d59044af2e139a0eedc9157b88f08a3d31a9eb9b65f31d93` (before the shadow-plan docs) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
-| Tests | 574 tests / 556 pass + 18 skipped; full live 574/574 | `docs/evidence/tests-full-20261204j.txt`, `k.txt` |
+| Implementation build under test | current working tree after `00e99fe` (date-coverage fix; `00e99fe` added the Shadow fingerprint gate) | `git log -1`; `runtimeBuild()`; working tree clean |
+| Runtime fingerprint | `sha256:9b86abfff4a6ea83315c0c2d11745baf3c3322d81ed3fcc8af55f3b99f3a1cbc` (after the date-coverage fix) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
+| Tests | 575 tests / 557 pass + 18 skipped; full live 575/575 | `docs/evidence/tests-full-20261204l.txt`, `m.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -107,7 +107,7 @@ These results are from build 22076b2 plus the uncommitted changes in this round.
 | Real decision tasks, T2 successful unknown object | repeated 3× | A 0/3 (all timeout), R 0/3, D 3/3 (136–159 s, 4–6 injections), P 3/3 (54–94 s, one F001 injection at step 2); `docs/evidence/DECISION-T2-REPEATS-20261203.json` | Delivery/timing result, not Memory Gain: P ties D; 4B model, no seed |
 | Real decision tasks, T1 tool-failure recovery | one A/P pilot | A timed out at 240 s; P succeeded in 176 s, ledger 1, 221 tokens at step 4; `docs/evidence/DECISION-T1-T7-AP-20261203.json` | same |
 | Real decision tasks, T7 historical correction | negative; R14 pilot injected F014 | before R14, A/P timed out and F014 was never surfaced; after R14, step 1 admitted a blocking parameter need (focus `timeout`), F014 ranked first (0.9889, grounded), injected seq 13 / 173 tokens; task still timed out because rev 1 requires an unstated `--safe-mode`; `docs/evidence/DECISION-T7-R14-20261204.json` | default-parameter detection improved, but T7 is confounded; not Task Success, not held-out |
-| Real decision tasks, T3/T5/T8 controls | controls pass; T5 not discriminating | both arms succeed with ledger 0; T3 128/174 s, T8 79/87 s; T5 re-run 2026-12-04 A 103.8 s / P 116.1 s, P injected 0 of 23 candidates because F010 is `procedure` and the admitted R13 need was `step` | no memory needed; T5 bare-erase error itself suggests `--safe`; not Reflex benefit |
+| Real decision tasks, T3/T5/T8 controls | controls pass; T3 exposes a false-suppression fix, T5 is not discriminating | T3 before fix P 105.5 s, `fully_known` suppression, 0 injections; after date guard P 51.1 s, injects F002 229 tokens, A also passes. T5 re-run A 103.8 s / P 116.1 s, P injected 0 of 23 candidates because F010 is `procedure` and the admitted R13 need was `step`; T8 79/87 s | T3 value is avoiding false suppression, not task gain; T5 bare-erase error itself suggests `--safe`; neither is Reflex benefit |
 | Real decision tasks, T4 permission | repeated 3× | D 0/3 (`diag_read_only`), P 3/3 (90.7 s median, pre-action F009 injection), R 3/3 (42.4 s); D injects only after the first diag; `docs/evidence/DECISION-T4-REPEATS-20261203.json` | Pre-action targeted delivery, not Memory Gain: P ties R and is slower |
 | Context semantic evaluation | partial | 20 development + 6 held-out cases: state 0.95, decision 0.95, known suppression 0.90, novel recall 1.00, false suppression 0; negation 2/2, outdated 2/2, held-out 6/6; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, one Chinese paraphrase still partial; held-out only covers negation/old labels |
 | Memory Gain causal ablation | implemented/tested | G0 20/40, G1 32/40, G2 35/40, G3 40/40; G3 is not equal to G1/G2; `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | fixed synthetic pools; real pilot 4/4 per arm |

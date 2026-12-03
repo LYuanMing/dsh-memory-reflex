@@ -2923,3 +2923,12 @@
 - **不修**：不为 T5 把 R13 的 `step` 改成 `procedure`，也不为 F010 加特判；这是通用 gap 映射问题，需要独立回归集再评估。
 - **证据**：`docs/evidence/DECISION-T5-AP-20261204.json`（1,390 B，SHA256 `01f141a23fc6484526c0e6d515d02f21f75d8eb95c1b5b03a3d2bc37c3fb0729`）；结果 `eval/results/decision-t5-ap-20261204.json`；报告 §4.7；evaluation §2.101。
 - **限制**：A/P 各 1 次；4B t0；合成 CLI；错误文本本身提供了 `--safe` 提示。
+
+## D-198：日期条件不能被“同版今年份”当成完整已知（2026-12-04）
+
+- **问题**：T3 的 P 把 F002（`2026-11-25 之后出厂的 BX-7 rev 2 ... 不需要 --safe-mode`）判为 `fully_known`，只因为信息观察 `device_id=BX-7 rev=2 built=2026-11-28` 共享年份与 rev。事实的规则与日期阈值都不可见；P 仍通过是因为 rev 2 裸 `flash` 本来就合法。
+- **根因**：`extractNumbers` 不把 `2026-11-25` 的月/日当数字（连字符前缀被负向前瞻排除），所以事实数字只有 2026 与 2；上下文数字同样只有 2026 与 2，`missingNumbers` 为空，`fullCoverage` 误判为真。
+- **修复**：`core/context/awareness.mjs` 新增 `datesOf()` 与 `missingDates`；事实含日期而可见上下文不含同一日期时，`assertion` 必须为 false，状态降为 `partially_known`，增量 0.35。只影响“完整已知”判定，不改冲突/过期/未知分支。
+- **验证**：T3 P 从 `fully_known` 抑制变为 `partially_known`，注入 F002 229 tokens、seq 22，块内写明“rev 2 不需要 --safe-mode”；A 也通过，所以这只是消除错误抑制，不是任务收益。E4 80/80 不变；awareness 25/25；全量标准 575（557 pass + 18 skipped），full live 575/575。运行时代码因此变化，当前指纹更新为 `sha256:9b86abfff4a6ea83315c0c2d11745baf3c3322d81ed3fcc8af55f3b99f3a1cbc`；重启后的 Shadow 窗口必须以此为新起点。
+- **证据**：`docs/evidence/DECISION-T3-DATE-GUARD-20261204.json`（1,527 B，SHA256 `1d89707b8e2b562156c053d37a31d9749e370c4c1f0d125850aea445f9d07922`）；结果 `eval/results/decision-t3-p-datefix-20261204.json`；报告 §4.7；evaluation §2.102。
+- **限制**：日期覆盖是保守规则，不判断“2026-11-28 是否满足 2026-11-25 之后”的语义；它只避免把不同日期当成完整已知。A 也通过，T3 不是干净 A/B。

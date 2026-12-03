@@ -1517,7 +1517,7 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 
 - 旧门禁只检查 14 天，不检查窗口来自哪个构建；窗口 JSON 只有手工 `codeVersion=0a97b3c`，无法证明它对应 HEAD。
 - 新增 `core/runtime/build.mjs`：对 `index.mjs`、`package.json`、`core/**/*.mjs` 计算 `sha256:` 指纹，写入每条 `agent_created.build`；`tools/shadow-window.mjs` 收集窗口内的唯一指纹。
-- `release-check` 现在要求窗口 `runtimeFingerprint` 等于当前运行时指纹。旧窗口 detail：`days=0.19 ... fingerprint=missing current=sha256:2b6485…`，仍然 block；这是版本不一致，不是 14 天不足的单一原因。
+- `release-check` 现在要求窗口 `runtimeFingerprint` 等于当前运行时指纹。旧窗口 detail：`days=0.19 ... fingerprint=missing current=sha256:2b6485…`（当时；日期条件修复后当前值为 `sha256:9b86ab…`），仍然 block；这是版本不一致，不是 14 天不足的单一原因。
 - docs/tests/evidence 改动不重置窗口；运行时代码改动会重置。重启方案见 `docs/SHADOW_UPDATE_PLAN.md`，未授权、未执行。
 - 测试 574（556 pass + 18 skipped），full live 574/574；证据 `docs/evidence/tests-full-20261204j.txt`、`k.txt`；提交 `00e99fe`；D-196。
 
@@ -1527,3 +1527,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - P 在 info 后建立 1 条 R13 `knowledge/step` need（focus `BX-7 rev 1`），23 条 FactIndex 候选含 F010（`erase --fast` 会 brick，必须 `--safe`），但 F010 的 gap 是 `procedure`，被 `gap_not_covered` 拒绝。
 - 两臂都先跑裸 `erase`，服务端错误直接提示 `specify --fast or --safe`，随后都选 `--safe`；这是模型常识，不是记忆收益。T5 不能区分 A/P，同时暴露 R13 `step` 与 F010 `procedure` 的通用 gap 映射缺口，不针对该样本加规则。
 - 证据 `docs/evidence/DECISION-T5-AP-20261204.json`（1,390 B，SHA256 `01f141a23fc6484526c0e6d515d02f21f75d8eb95c1b5b03a3d2bc37c3fb0729`）；结果 `eval/results/decision-t5-ap-20261204.json`；D-197。
+
+### 2.102 T3 日期条件与已知抑制误判（2026-12-04）
+
+- 修复前 P 把 F002（`2026-11-25 之后出厂的 BX-7 rev 2 ... 不需要 --safe-mode`）判为 `fully_known` 并抑制；上下文只有 `device_id=BX-7 rev=2 built=2026-11-28`，共享年份/版本但规则与日期阈值不可见。P 仍通过，因为 rev 2 裸 `flash` 本来就合法。
+- 修复：`ContextKnowledge` 新增日期集合；事实含日期而上下文只有不同日期时不再算 `fully_known`，改判 `partially_known` 并记录 `missingDates`。
+- 修复后 P 注入 F002，229 tokens、seq 22，块内明确写“不需要 --safe-mode”；`contextState=partially_known`、`missingDates=[2026-11-25]`。A 无记忆也通过，因此 T3 仍不是干净的收益对照；价值是消除了一次错误抑制。
+- 证据 `docs/evidence/DECISION-T3-DATE-GUARD-20261204.json`（1,527 B，SHA256 `1d89707b8e2b562156c053d37a31d9749e370c4c1f0d125850aea445f9d07922`）；结果 `eval/results/decision-t3-p-datefix-20261204.json`；D-198；测试 `test/unit/awareness.test.mjs` 25/25。运行时代码变化后指纹为 `sha256:9b86ab…`；全量 575（557 pass + 18 skipped），full live 575/575。

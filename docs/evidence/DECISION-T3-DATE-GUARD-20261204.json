@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "experiment": "decision-t3-date-aware-known-suppression",
+  "date": "2026-12-04",
+  "task": "T3",
+  "className": "observation_conflicts_history",
+  "result": {
+    "path": "eval/results/decision-t3-p-datefix-20261204.json",
+    "sha256": "763ac28f2c52535ed9d20008254fa2d4b9b816e9f3edc96ade0cf258d66a83a4",
+    "bytes": 3655
+  },
+  "before": {
+    "session": "session-af46f266-62fd-4903-a5d9-ded4d230ddb6",
+    "decision": "abstain",
+    "reason": "fully_known_context",
+    "injected": 0,
+    "durationMs": 105466
+  },
+  "after": {
+    "session": "session-4a099efc-6b24-4c54-99f4-35556ed74fdd",
+    "decision": "inject",
+    "durationMs": 51137,
+    "ledger": 1,
+    "tokens": 229,
+    "seq": 22,
+    "factId": "F5f1e07b005",
+    "nativeId": "F002",
+    "contextState": "partially_known",
+    "missingDates": [
+      "2026-11-25"
+    ]
+  },
+  "checks": {
+    "beforeFalselyFullyKnown": true,
+    "afterPartialKnown": true,
+    "afterInjectedOne": true,
+    "injectionBlockHasRule": true,
+    "injectionBlockHasConditionalMarker": true,
+    "firstFlashSafe": false,
+    "safeMode": false,
+    "ledgerOne": true,
+    "aAlsoPassed": true
+  },
+  "verdict": "date guard fixes a false suppression; T3 still not a memory discriminator because bare flash is valid on rev 2",
+  "limitations": [
+    "A also passed without memory",
+    "P one run",
+    "4B temperature-0",
+    "synthetic CLI; date guard is conservative and classifies the rule as partially known rather than resolving the date threshold"
+  ]
+}
