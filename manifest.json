@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "813a56919556acc1b6262e6cc0ea7b2ab1d2f9255b0d3780f1a062a6dca149ae",
-      "bytes": 305214
+      "sha256": "81447a45ece903c98c4f5aaecd48b3626e17ea44fcf428473024d2f4b3bac52f",
+      "bytes": 306872
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "c4e50d2c00e43aec5c8563676d9c5045c61e5840a9cb775c96f7d2e46b6bc549",
-      "bytes": 174726
+      "sha256": "a72efd90feb91939597da216eef539a3fcd100804d328d2adf00ab10424579e6",
+      "bytes": 175931
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -99,13 +99,13 @@
     },
     "memoryEvolution": {
       "path": "docs/MEMORY_EVOLUTION_REPORT.md",
-      "sha256": "caa8e79ac83bd7b2c7dfb5c39afa8e5f5161477598b85815efbbb4a3fe8620a8",
-      "bytes": 7521
+      "sha256": "9d852d20c70dc3c7822b82539e0570b7c01e4793d9d0a66b5547758d46123d6a",
+      "bytes": 9791
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "6347ad78558cd7e96e43902c332f4fcb51fd8c2287b8f97194c551d253b352c0",
-      "bytes": 42460
+      "sha256": "0b29e476df7b2befe796dc145bdb08014106ced941b3b7b62d36ad9b53a9e6d5",
+      "bytes": 43216
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "dd1ea29550e26626172d213cea8c119dae9348fe28d5cc35a0913f5ad0df9303",
-      "bytes": 68486
+      "sha256": "695feb6e968c0b8fcd2f0958d998eed03311780ffe26fdf36ac18d204601e440",
+      "bytes": 70043
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "86f6ac689d7f59c12c26a67ad97c1092b4582138dea7198e0d880d3bf177d4b3",
-      "bytes": 187052
+      "sha256": "28f45171f982712e1dae3a82c0c85a57c31e95295fd33018c2418be21513348e",
+      "bytes": 188122
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -649,8 +649,8 @@
     },
     "m31928ValidationStatus": {
       "path": "docs/M31928_VALIDATION_STATUS.md",
-      "sha256": "3d26b9ecf364c409f0a6045e97df3e0ed5c50ce4c582e8c8fdde9d1ddbb22842",
-      "bytes": 8543
+      "sha256": "2da7ec2e5613451814263b1795fdc5da5bf3cc15613fd0565fb00d858054ac85",
+      "bytes": 10856
     },
     "injectedHistoryCorrection": {
       "path": "docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json",
@@ -996,6 +996,21 @@
       "path": "eval/analyze-binding-corpus-ambiguity.mjs",
       "sha256": "51cd1600492c855943d8c5fc457280466c6a00d59359e867948f94a84acf362a",
       "bytes": 4997
+    },
+    "e8CorrectionBoundary": {
+      "path": "docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json",
+      "sha256": "baef3d756fb44dfc18bc0c7e098e1985b702def4ed12793d30a658dbbdd4a928",
+      "bytes": 3177
+    },
+    "e8CorrectionProbe": {
+      "path": "eval/lib/e8_correction_probe.py",
+      "sha256": "abf5680c81e5265885b8ccf4e16ae9cf4d7ad220ce1d6d81b2cbe2c5d0aae3d1",
+      "bytes": 4865
+    },
+    "e8CorrectionRunner": {
+      "path": "eval/e8-correction-boundary.mjs",
+      "sha256": "715a31172683709d6e6ba081e2c679012ff1f0e61fcfdc0e81d1fa76f461b2d8",
+      "bytes": 5098
     }
   },
   "acceptance": {
@@ -6498,6 +6513,55 @@
           "multi-key and prose facts are not attributed",
           "labels are assistant_curated, not human or blind review"
         ]
+      },
+      "e8CorrectionBoundary": {
+        "status": "boundary-observed-not-operational",
+        "date": "2026-12-03",
+        "fixture": "_work/e8-correction-boundary (viking://user/topic-verify/memories/topics/ovtest/)",
+        "auditor": {
+          "findings": 1,
+          "type": "STALE_FACT",
+          "confidence": 0.72,
+          "proposal": "SUPERSEDE_FACT",
+          "replacement": "beta.md#F001"
+        },
+        "corrector": {
+          "genericOperation": "FLAG_CONFLICT",
+          "requiresHumanConfirmation": true,
+          "autoSupersede": false,
+          "forcedClassificationDecision": "CONSERVATION_NOT_CONSERVED",
+          "forcedClassificationProposals": 0,
+          "conservationIssues": [
+            "identity_ambiguous",
+            "affected_claim_unchanged",
+            "not_composite",
+            "whole_claim_scope"
+          ]
+        },
+        "checks": {
+          "passed": 11,
+          "total": 11,
+          "failed": []
+        },
+        "filesUnchanged": true,
+        "evidence": {
+          "path": "docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json",
+          "sha256": "baef3d756fb44dfc18bc0c7e098e1985b702def4ed12793d30a658dbbdd4a928",
+          "bytes": 3177
+        },
+        "scripts": [
+          "eval/e8-correction-boundary.mjs",
+          "eval/lib/e8_correction_probe.py"
+        ],
+        "decision": "D-172",
+        "conclusion": "Automatic consolidation is isolated-validated; automatic correction of generic prose is not operational because the fact cannot be projected into an atomic conserved claim. The corrector only asks for human confirmation; no heuristic bypass was added.",
+        "limitations": [
+          "synthetic 2-topic / 1 fact pair, DeterministicJudge",
+          "forced classification is an evaluation injection, not an audited production decision",
+          "no proposal executed; registry/KSC/Fact API propagation not exercised",
+          "structured atomic claims may conserve but were not tested",
+          "no production write or behaviour change"
+        ]
       }
     },
     "capabilities": [
@@ -6642,6 +6706,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T00:41:23.877Z",
+  "updatedAt": "2026-12-03T00:55:49.237Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

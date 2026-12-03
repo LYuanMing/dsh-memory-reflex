@@ -1,6 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
+**最新构建**：`8fb76af`（2026-12-03，E8 自动纠正边界）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -445,3 +446,11 @@
 - corpus 池严格 32/78 经键级审计确认不能当作选择准确率：19 条可严格解析的单键事实中，8 条 `same_entity_diff_attribute` 的 owner+attribute 键在合并语料中有多个取值（timeout 100/207、max_concurrent 10/101/200 等）。8/8 选中同键不同值兄弟事实并带冲突标注，0/8 选中期望值；期望值只是 item 池任意保留的一个。
 - 同批 8 条 `same_name_diff_entity` 键单值、8/8 正确；3 条 `current_vs_recommended` 键单值、0/3 正确，是真实模态选择问题。E3 绑定指标仍以 item 池 78/78 为准。
 - 结果 `eval/results/binding-corpus-ambiguity.json`（16,260 B，SHA256 `2d90a399428ab3bac7e2f164ec0360b37380233066c812b56e2b5b3f6a955bd2`）；脚本 `eval/analyze-binding-corpus-ambiguity.mjs`；D-171。
+
+## E8 自动纠正边界（2026-12-03）
+
+- 隔离 fixture `_work/e8-correction-boundary`（`viking://user/topic-verify/memories/topics/ovtest/`）：alpha 与 beta 同条件、同 owner+attribute，旧 `Ollama 服务端 timeout 为 900 s`、新 `300 s`。
+- Auditor 检出 1 条 STALE_FACT（confidence 0.72，proposal SUPERSEDE_FACT，replacement beta#F001）。Corrector 对通用提案只出 **FLAG_CONFLICT**（`requires_human_confirmation=true`、`auto_supersede=false`）；注入审计分类 `partial_expected=true` 后仍无提案，conservation gate 返回 **CONSERVATION_NOT_CONSERVED**，issues=`identity_ambiguous / affected_claim_unchanged / not_composite / whole_claim_scope`。未写任何记忆文件。
+- 判定：自动整合（`532515f`）已在隔离 fixture 成立；**自动纠正对通用散文尚不可操作**，阻塞在 claim identity/classification，不是 Reflex 选择。11/11 检查。
+- 证据 `docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`（3,177 B，SHA256 `baef3d756fb44dfc18bc0c7e098e1985b702def4ed12793d30a658dbbdd4a928`）；脚本 `eval/e8-correction-boundary.mjs`、`eval/lib/e8_correction_probe.py`；D-172。
+- 限制：合成 2-topic / 1 对事实、DeterministicJudge；强制分类是评测注入，不是生产审计；未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，未测。生产 Active/Tier2/Executor/Canary 仍关闭。
