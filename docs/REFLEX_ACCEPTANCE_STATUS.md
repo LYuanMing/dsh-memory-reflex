@@ -8,7 +8,7 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Implementation build under test | `5ebc516` + uncommitted R14 default-parameter change (commit hash recorded in `docs/DEPLOYMENT_MANIFEST.md`) | working tree at the time of this run |
+| Implementation build under test | `227237d` (R14 default-parameter need, T7 confounded negative) | `git log -1`; working tree clean after commit |
 | Tests | 567 tests / 549 pass + 18 skipped; full live 567/567 | `docs/evidence/tests-full-20261204e.txt`, `f.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |

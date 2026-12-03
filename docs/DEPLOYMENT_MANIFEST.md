@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`5ebc516`（2026-12-04，注入以 DSH 上下文注入卡片显示：`injection.form=notice`、`source.summary`，真机 session-90b7e006 seq 25；564 tests / 546 pass + 18 skipped，full live 564/564；前序 `ebaecb6`，m42356 验收结论：T2/T4 重复证明送达时机，不是 Memory Gain；开发套件非 held-out；T1/T7 负结果；生产仍 blocked；前序 `4414e2b`，T4 三次重复 D 0/3、P/R 3/3；前序 `9a4f37c`，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`227237d`（2026-12-04，R14 默认参数需求：T7 第一次 flash 前注入 F014，但任务仍因未声明 safe-mode 超时；567 tests / 549 pass + 18 skipped，full live 567/567；前序 `5ebc516`，注入以 DSH 上下文注入卡片显示：`injection.form=notice`、`source.summary`，真机 session-90b7e006 seq 25；564 tests / 546 pass + 18 skipped，full live 564/564；前序 `ebaecb6`，m42356 验收结论：T2/T4 重复证明送达时机，不是 Memory Gain；开发套件非 held-out；T1/T7 负结果；生产仍 blocked；前序 `4414e2b`，T4 三次重复 D 0/3、P/R 3/3；前序 `9a4f37c`，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -567,7 +567,7 @@
 
 ## T7 默认参数需求：R14 检测与 safe-mode 混淆（2026-12-04）
 
-- 构建：`5ebc516` 之后的未提交 R14 开发改动（提交后补记）。
+- 构建：`227237d`（R14 默认参数需求）。
 - 新增 R14：`使用/用/按/采用 + 默认/缺省 + 已知参数词` 生成 blocking `knowledge`/`parameter` need，focus 为 timeout/batch/max_concurrent/max_retries/max_tokens；`defaultParameter` 只对该 need 跳过词面相关性下限，grounding 仍是硬门。
 - 同一 T7（suite `bb931805…02df`、index `de02fe81…a2c1`）的 rerun：step 1 准入 R14 need，F014 排名第一（0.9889，grounded=1，lexical 0.167），注入 seq 13 / 173 estimated tokens，账本 1 条。
 - T7 仍失败（240 s 超时）：rev 1 要求 `--safe-mode`，prompt 与 timeout 事实都未声明该条件；`verification failed` 后模型转向 CLI 语法。该任务是受污染的单因历史更正任务，不是 Task Success。
