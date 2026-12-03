@@ -115,6 +115,19 @@ function canonicalKey(key) {
   return aliases[k.replace(/(?:是|为|默认|的)$/,"")] ?? k.replace(/(?:是|为|默认|的)$/,"");
 }
 
+const QUANTITY = /^\s*(-?\d+(?:\.\d+)?)\s*(ms|毫秒|s|sec|secs|second|seconds|秒|min|mins|minute|minutes|分钟|h|hr|hrs|hour|hours|小时)\s*$/i;
+function canonicalQuantity(value) {
+  const m = String(value ?? "").match(QUANTITY);
+  if (!m) return value;
+  const n = Number(m[1]);
+  const u = m[2].toLowerCase();
+  let seconds = n;
+  if (["ms", "毫秒"].includes(u)) seconds = n / 1000;
+  else if (["min", "mins", "minute", "minutes", "分钟"].includes(u)) seconds = n * 60;
+  else if (["h", "hr", "hrs", "hour", "hours", "小时"].includes(u)) seconds = n * 3600;
+  return String(Number(seconds.toFixed(6))) + "s";
+}
+
 function pairs(text) {
   const out = new Map();
   for (const re of [CONFIG_KEY, CN_KEY]) {
@@ -126,6 +139,12 @@ function pairs(text) {
         .replace(/(默认值|默认|可选|建议)$/, "")
         .replace(/[.。]+$/g, "");
       value = value.replace(/^(\d+(?:\.\d+)?)k$/i, (_, n) => String(Number(n) * 1000));
+      if (/^\d+(?:\.\d+)?$/.test(value)) {
+        const rest = String(text ?? "").slice(m.index + m[0].length);
+        const unit = rest.match(/^\s*(milliseconds?|msecs?|ms|毫秒|秒|seconds?|secs?|s|分钟|minutes?|mins?|min|小时|hours?|hrs?|hr|h)(?![A-Za-z])/i);
+        if (unit) value += unit[1];
+      }
+      value = canonicalQuantity(value);
       if (key.length < 2 || !value) continue;
       if (!out.has(key)) out.set(key, new Set());
       out.get(key).add(value.toLowerCase());
@@ -245,7 +264,14 @@ export class ContextKnowledge {
       const sharedKeys = [...fpairs.keys()].filter((k) => upairs.has(k));
       const unitNumbers = new Set(extractNumbers(u.text));
       const sharedNumbers = [...fnumbers].filter((n) => unitNumbers.has(n));
-      const conflict = sharedKeys.some((k) => { const fv = [...fpairs.get(k)]; const uv = [...upairs.get(k)]; return !fv.some((v) => uv.includes(v)); }) || (sharedKeys.length > 0 && fnumbers.size > 0 && unitNumbers.size > 0 && sharedNumbers.length === 0);
+      const matchedNumbers = new Set();
+      for (const k of sharedKeys) {
+        const fv = [...fpairs.get(k)];
+        const uv = [...upairs.get(k)];
+        if (!fv.some((v) => uv.includes(v))) continue;
+        for (const v of [...fv, ...uv]) { const n = Number(String(v).match(/^-?\d+(?:\.\d+)?/)?.[0]); if (Number.isFinite(n)) matchedNumbers.add(String(n)); }
+      }
+      const conflict = sharedKeys.some((k) => { const fv = [...fpairs.get(k)]; const uv = [...upairs.get(k)]; return !fv.some((v) => uv.includes(v)); }) || (sharedKeys.length > 0 && fnumbers.size > 0 && unitNumbers.size > 0 && sharedNumbers.length === 0 && matchedNumbers.size === 0);
       const uversion = versionOf(u.text);
       const sameVersion = Boolean(fversion && uversion && compareVersion(fversion, uversion) === 0);
       const versionOlder = fversion && uversion ? compareVersion(uversion, fversion) < 0 : false;
@@ -272,12 +298,12 @@ export class ContextKnowledge {
       // is partially known; treating any shared number as complete knowledge
       // suppresses the missing half (E4 2026-12-01).
       const missingKeys = [...fpairs.keys()].filter((k) => !upairs.has(k) || [...fpairs.get(k)].some((v) => !upairs.get(k).has(v)));
-      const missingNumbers = [...fnumbers].filter((n) => !unitNumbers.has(n));
+      const missingNumbers = [...fnumbers].filter((n) => !unitNumbers.has(n) && !matchedNumbers.has(n));
       const fullCoverage = (fpairs.size === 0 || missingKeys.length === 0) && (fnumbers.size === 0 || missingNumbers.length === 0);
       const partialCoverage = !fullCoverage && (sharedKeys.length > 0 || sharedNumbers.length > 0 || (sameVersion && c.entityHit && c.score >= 0.55));
       const assertion = fullCoverage && (fpairs.size > 0 || fnumbers.size > 0 || (sameVersion && c.entityHit && c.score >= 0.55));
       if (!assertion && partialCoverage) {
-        if (!best || c.score > best.score) best = { state: "partially_known", reason: "partial_assertion_visible", unit: u, score: c.score, knownNumbers: sharedNumbers, knownKeys: sharedKeys, missingKeys, missingNumbers };
+        if (!best || c.score > best.score) best = { state: "partially_known", reason: "partial_assertion_visible", unit: u, score: c.score, knownNumbers: [...new Set([...sharedNumbers, ...matchedNumbers])], knownKeys: sharedKeys, missingKeys, missingNumbers };
         continue;
       }
       if (!assertion && c.score < 0.55) {
@@ -297,7 +323,7 @@ export class ContextKnowledge {
         continue;
       }
       const state = assertion ? "fully_known" : "partially_known";
-      if (!best || c.score > best.score) best = { state, reason: assertion ? "same_assertion_visible" : "partial_assertion_visible", unit: u, score: c.score, knownNumbers: sharedNumbers, knownKeys: sharedKeys };
+      if (!best || c.score > best.score) best = { state, reason: assertion ? "same_assertion_visible" : "partial_assertion_visible", unit: u, score: c.score, knownNumbers: [...new Set([...sharedNumbers, ...matchedNumbers])], knownKeys: sharedKeys };
     }
     if (!best) {
       if (sawUnknownVisibility) return { state: "visibility_unknown", increment: 1, reason: "context_visibility_unknown", factId: fact.id, candidates: candidates.length };
@@ -350,3 +376,4 @@ export async function analyzeContext({ messages = [], log = null, injectionSourc
   await ctx.prepare();
   return ctx;
 }
+

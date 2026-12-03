@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "kind": "context-semantic-evaluation-v1",
-  "generatedAt": "2026-12-03T11:22:13.710Z",
+  "generatedAt": "2026-12-03T13:14:19.485Z",
   "dataset": "eval/context-semantic-eval.mjs",
   "labelSource": "assistant_curated",
   "summary": {
     "cases": 20,
-    "stateAccuracy": 0.7,
-    "decisionAccuracy": 0.85,
-    "knownSuppressionRate": 0.7,
+    "stateAccuracy": 0.8,
+    "decisionAccuracy": 0.95,
+    "knownSuppressionRate": 0.9,
     "novelKnowledgeRecall": 1,
     "falseSuppressionRate": 0,
     "byCategory": {
@@ -34,8 +34,8 @@
       },
       "unit_equivalent": {
         "total": 2,
-        "stateCorrect": 0,
-        "decisionCorrect": 0
+        "stateCorrect": 2,
+        "decisionCorrect": 2
       },
       "condition_missing": {
         "total": 2,
@@ -174,12 +174,12 @@
       "category": "unit_equivalent",
       "expectedState": "fully_known",
       "expected": "suppress",
-      "state": "partially_known",
-      "increment": 0.35,
-      "reason": "partial_assertion_visible",
-      "suppressed": false,
-      "correctState": false,
-      "correctDecision": false,
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
       "similarity": 0.9523809523809523
     },
     {
@@ -187,12 +187,12 @@
       "category": "unit_equivalent",
       "expectedState": "fully_known",
       "expected": "suppress",
-      "state": "conflicted",
-      "increment": 1,
-      "reason": "value_conflict",
-      "suppressed": false,
-      "correctState": false,
-      "correctDecision": false,
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
       "similarity": 0.8571428571428571
     },
     {

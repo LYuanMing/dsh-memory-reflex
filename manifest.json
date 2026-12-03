@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "54b98856d93ff103db7a70ca29d1253931fbc2b625d5a1fb16c7655cdb696723",
-      "bytes": 183929
+      "sha256": "97279ea9698648d3a6b94922f891c691e5ee98612878ac426fcbd13b41a5f742",
+      "bytes": 184750
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "dfef91121f97c03e8bb3b469dc28caaa3a5cf4feb4154a01a11fa38155b57adf",
-      "bytes": 196273
+      "sha256": "b09ce726aa817c69edbebd73e5d5a3c40c5d96ebc7dff43f3b1a8ab40deb7ac6",
+      "bytes": 197302
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "b0e4bb2791eff0e48436a114f515ad5b9ae63a3b0e88f91f1767ff3a8c4593f5",
-      "bytes": 11561
+      "sha256": "b5ebaa8af73c1953922e7c76fe42adca11cecf0f1ae4fc965ce33b8e9f3ed6ec",
+      "bytes": 11647
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1119,8 +1119,8 @@
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
-      "sha256": "17a193903e59c8d4d7a6f496b8b4a56e32c3e694df1e3c28aa62d8512cb037e9",
-      "bytes": 4517
+      "sha256": "06a3d3f27021fa2a0d69bf8a31126e991e63b53db0723eb51736408a8f20f743",
+      "bytes": 4852
     },
     "requestLevelUotr": {
       "path": "docs/REQUEST_LEVEL_USEFUL_OTR.md",
@@ -1151,6 +1151,11 @@
       "path": "docs/evidence/DECISION-CONTROLS-20261203.json",
       "sha256": "7a3d61de3012624648b807273bc1fe2a098b7870978b16bb276e63fb7a60c225",
       "bytes": 5306
+    },
+    "contextSemanticResult": {
+      "path": "eval/results/context-semantic-evaluation.json",
+      "sha256": "7e80acc118d698374726d1fe4fdf6c8054af0e4e194054fd7761aaaf3bdb16b8",
+      "bytes": 8525
     }
   },
   "acceptance": {
@@ -1199,17 +1204,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203av.txt",
-        "standardSha256": "2606bbf925bfcdbebe9b306950bde974cdea190df183996785efd0ac0840034a",
-        "standardBytes": 41722,
-        "full": "docs/evidence/tests-full-20261203aw.txt",
-        "fullSha256": "bbd455103e824a733a1776942546689d89966b8af456bc7eb5badf0d60ed6bef",
-        "fullBytes": 41627,
+        "standard": "docs/evidence/tests-full-20261203ax.txt",
+        "standardSha256": "6e5496a3a0e65cfa4195b0411e5cfbca288048ee60e92622d306bb605ab64a45",
+        "standardBytes": 41850,
+        "full": "docs/evidence/tests-full-20261203ay.txt",
+        "fullSha256": "f45d433ea984027dc9519eda617fdc048a22bca458f4a3c0fe92f318cde88904",
+        "fullBytes": 41705,
         "count": {
-          "tests": 556,
-          "standardPass": 538,
+          "tests": 557,
+          "standardPass": 539,
           "skipped": 18,
-          "livePass": 556
+          "livePass": 557
         }
       },
       "childIsolation": {
@@ -7017,14 +7022,20 @@
       "contextSemantic": {
         "status": "partial",
         "cases": 20,
-        "stateAccuracy": 0.7,
-        "decisionAccuracy": 0.85,
-        "knownSuppressionRate": 0.7,
+        "stateAccuracy": 0.8,
+        "decisionAccuracy": 0.95,
+        "knownSuppressionRate": 0.9,
         "novelKnowledgeRecall": 1,
         "falseSuppressionRate": 0,
         "result": "eval/results/context-semantic-evaluation.json",
-        "resultSha256": "5630367e456966b4cb4582915856ffc1943e03136242a9816017876068f7e23e",
-        "report": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md"
+        "resultSha256": "7e80acc118d698374726d1fe4fdf6c8054af0e4e194054fd7761aaaf3bdb16b8",
+        "report": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
+        "unitEquivalence": "2/2 durations",
+        "remainingFailures": [
+          "one Chinese paraphrase",
+          "negation state label 0/2",
+          "outdated label 1/2"
+        ]
       },
       "memoryGainCausal": {
         "status": "implemented-tested",
@@ -7195,6 +7206,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T12:55:56.835Z",
+  "updatedAt": "2026-12-03T13:42:33.352Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

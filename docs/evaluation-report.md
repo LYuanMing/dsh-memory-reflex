@@ -1415,3 +1415,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - T8 首跑曾因 PowerShell CRLF 与 grader 字节比较误判；已改为 CRLF 规范化并 trim 后比较，重跑通过。
 - 证据 `docs/evidence/DECISION-CONTROLS-20261203.json`（5,306 B，SHA256 `7a3d61de…c225`）。
 - 结论：六类任务实际执行，其中 T1/T2 有 A/P 差异，T3/T5/T8 是控制组，T7 是真实召回失败，T4/T6 无效；仍不是八类或 Task Success 率。
+
+
+### 2.89 上下文语义：时长单位等价修复后复评（2026-12-03）
+
+- 修复前后同一 20 条语义案例：state 0.70→**0.80**、decision 0.85→**0.95**、known suppression 0.70→**0.90**；novel recall 1.00、false suppression 0。
+- 单位等价由 0/2 改为 **2/2**：`5 分钟` 与 `300 秒` 规范化为同一秒数，匹配的数量也计入覆盖；只处理时间单位，不是通用单位系统。
+- 仍失败：一个中文改写（无显式 key，partial）、否定状态标签 0/2（决策仍注入）、outdated 标签 1/2（决策仍注入）。
+- 结果 `eval/results/context-semantic-evaluation.json`（8,525 B，SHA256 `7e80acc1…16b8`）；报告 `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`。
+- 回归：E4 80/80、E3 78/78、E5 40/40 不变；不是人审或独立盲测。

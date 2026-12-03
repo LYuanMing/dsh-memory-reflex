@@ -1423,3 +1423,13 @@
 
 - 首跑 A/P 均被误判失败：PowerShell 写入 CRLF，grader 按字节比较 LF 的输入。
 - `eval/run-decision-benchmark.mjs` 的 `answerFrom` 改为 CRLF 规范化并 trim 后比较；重跑 A/P 均成功、ledger 0。
+
+
+## 145. 上下文时长单位等价与语义复评（2026-12-03）
+
+- `core/context/awareness.mjs` 把 ms/秒/分钟/小时规范化为秒；同 key 同值但单位不同不再判冲突，匹配的数量计入覆盖。
+- 20 条语义案例由 state 0.70 / decision 0.85 / known suppression 0.70 变为 **0.80 / 0.95 / 0.90**；unit equivalence 2/2；novel recall 1.00、false suppression 0。
+- 剩余：一个中文改写 partial，否定状态标签 0/2、outdated 标签 1/2 仍不正确。
+- 结果 `eval/results/context-semantic-evaluation.json`（8,525 B，SHA256 `7e80acc1…16b8`）。
+- 全量标准 557 tests / 539 pass / 18 skipped（`docs/evidence/tests-full-20261203ax.txt`，SHA256 `6e5496a3…a45`）；full live 557/557（`docs/evidence/tests-full-20261203ay.txt`，SHA256 `f45d433e…8904`）。
+- 说明：full live 首次 4 个 Fact API 超时发生在旧 1946 进程（health 343–409 ms、内存 926 MB）；按命令行核验后重启同一隔离服务，单独和全量均通过。不是代码回归。

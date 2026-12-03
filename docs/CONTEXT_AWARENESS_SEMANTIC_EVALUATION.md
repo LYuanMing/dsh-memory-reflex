@@ -10,16 +10,16 @@ Status: **partial**. The eight-state implementation is unchanged in shape; this 
 - Classifier: production `ContextKnowledge.classify` (no Tier2, no embeddings).
 - Expected: `fully_known` suppresses; condition/conflict/outdated/visibility/partial inject.
 - Label source: assistant_curated, not human review.
-- Result: `eval/results/context-semantic-evaluation.json`, SHA256 `5630367e456966b4cb4582915856ffc1943e03136242a9816017876068f7e23e`, 8,532 B.
+- Result: `eval/results/context-semantic-evaluation.json`, SHA256 `7e80acc118d698374726d1fe4fdf6c8054af0e4e194054fd7761aaaf3bdb16b8`, 8,525 B.
 
 ## 2. Result
 
 | Metric | Value |
 | --- | --- |
 | Cases | 20 |
-| State accuracy | 0.70 |
-| Decision accuracy | 0.85 |
-| Known suppression rate | 0.70 |
+| State accuracy | 0.80 |
+| Decision accuracy | 0.95 |
+| Known suppression rate | 0.90 |
 | Novel knowledge recall | 1.00 |
 | False suppression rate | 0.00 |
 
@@ -29,7 +29,7 @@ Status: **partial**. The eight-state implementation is unchanged in shape; this 
 | zh_paraphrase | 2 | 1 | 1 |
 | en_paraphrase | 2 | 2 | 2 |
 | multi_message | 2 | 2 | 2 |
-| unit_equivalent | 2 | 0 | 0 |
+| unit_equivalent | 2 | 2 | 2 |
 | condition_missing | 2 | 2 | 2 |
 | negation | 2 | 0 | 2 |
 | outdated | 2 | 1 | 2 |
@@ -45,24 +45,25 @@ The first run of these cases was worse: Chinese and English paraphrases, multi-m
 3. **Adjacent user messages**: two consecutive visible user units are also considered as one joined unit, so "OpenViking 的 max_concurrent" + "为 2。" is complete.
 4. **Equal-score preference**: when two units have the same score, the longer text is considered first, so a joined unit is not shadowed by a fragment.
 5. **Value cleanup**: trailing periods and repeated modifiers are stripped before comparison.
+6. **Duration units**: a numeric value followed by milliseconds, seconds, minutes, or hours is normalized to seconds, so "5 分钟" and "300 秒" are the same quantity. The matched quantity also counts as covered when deciding full knowledge.
 
 These are generic normalizations, not per-case answers. They do not add a semantic model.
 
 ## 4. Remaining failures
 
-- **Unit equivalence 0/2**: "6k" was converted to 6000, but "5 分钟" versus "300 秒" is still a conflict; the value parser does not yet normalize time units. This is a real gap.
 - **One Chinese paraphrase**: "OpenViking 最多允许 2 个并发请求。" has the right meaning but no explicit key; it remains partially known. The alias layer does not parse this construction.
 - **Negation state 0/2**: "不是 2，而是 4" is treated as `partially_known` rather than `conflicted`, although the decision is still to inject. The state label is wrong; the safety decision is right.
 - **Outdated state 1/2**: "旧版本" is still `conflicted` rather than `outdated`; the decision to inject is right.
 - **No false suppression**: all novel cases injected, so the errors are over-injection/state labels, not silent loss.
+- Unit equivalence is now 2/2 after duration normalization; this is a narrow parser, not general unit semantics.
 
 ## 5. What this proves
 
 - Exact known context is suppressed (2/2).
 - Condition-missing, conflict, and compaction visibility are recognized (6/6).
 - Multi-message coverage works after the join (2/2).
-- Chinese/English paraphrase is only partially handled (1/2 each); unit equivalence is not handled.
-- Known suppression is 0.70, not 1.00. This is below what a "semantic awareness" claim would require.
+- Chinese paraphrase is only partially handled (1/2); English paraphrase is 2/2; unit equivalence is 2/2 for durations.
+- Known suppression is 0.90, not 1.00. This is still below what a general "semantic awareness" claim would require.
 
 ## 6. Limits
 
@@ -73,4 +74,4 @@ These are generic normalizations, not per-case answers. They do not add a semant
 
 ## 7. Verdict
 
-Context awareness remains **partial**. It is safe in the tested conflict/condition/compaction cases and does not falsely suppress novel facts, but it cannot yet be described as general semantic knowledge awareness. Unit normalization and paraphrase parsing are the next concrete gaps.
+Context awareness remains **partial**. It is safe in the tested conflict/condition/compaction cases and does not falsely suppress novel facts; duration equivalence is now handled. It cannot yet be described as general semantic knowledge awareness: one Chinese paraphrase, the negation state label, and one outdated label remain wrong. General paraphrase parsing and a semantic model are the next concrete gaps.

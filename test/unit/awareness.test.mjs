@@ -14,6 +14,13 @@ test("an identical visible assertion is fully known with zero increment", async 
   assert.equal(out.increment, 0);
 });
 
+test("equivalent durations are fully known across units", async () => {
+  const ctx = new ContextKnowledge({ units: units("timeout 默认是 5 分钟。") });
+  const out = ctx.classify(makeFact({ statement: "timeout 默认是 300 秒。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});
+
 test("a different value for the same key is a conflict, not knowledge", async () => {
   const ctx = new ContextKnowledge({ units: units("max_concurrent 默认是 4。") });
   const out = ctx.classify(makeFact({ statement: "max_concurrent 默认是 8。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));

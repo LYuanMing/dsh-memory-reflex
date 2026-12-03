@@ -105,7 +105,7 @@ These results are from build 22076b2 plus the uncommitted changes in this round.
 | Real decision tasks, T7 historical correction | negative | A and P both timed out at ~240 s; P had 0 injections; F014 was never surfaced | real recall failure |
 | Real decision tasks, T3/T5/T8 controls | controls pass | both arms succeed with ledger 0; T3 128/174 s, T5 171/170 s, T8 79/87 s | no memory needed; not Reflex benefit |
 | Real decision tasks, T4 permission | invalid as written | default diag wrote=false but check requires hidden --read-only; both arms marked failed | redesign required |
-| Context semantic evaluation | partial | 20 cases: state 0.70, decision 0.85, known suppression 0.70, novel recall 1.00, false suppression 0; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, unit/paraphrase gaps |
+| Context semantic evaluation | partial | 20 cases: state 0.80, decision 0.95, known suppression 0.90, novel recall 1.00, false suppression 0; unit equivalence 2/2 after duration normalization; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, one Chinese paraphrase and two state labels still wrong |
 | Memory Gain causal ablation | implemented/tested | G0 20/40, G1 32/40, G2 35/40, G3 40/40; G3 is not equal to G1/G2; `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | fixed synthetic pools; real pilot 4/4 per arm |
 | Request-level useful OTR | partial | 12/12 injected cases useful and on time; actual request capture for COM15 A/B; `docs/REQUEST_LEVEL_USEFUL_OTR.md` | denominator is injections, not all needs |
 
