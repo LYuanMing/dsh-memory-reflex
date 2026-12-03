@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "8ace786b477e63cd5e8a8cab726f8b49f026ba77edcb4e21fb17cc24fa6b4549",
-      "bytes": 343933
+      "sha256": "b1a9c54638328f34196eb9a21fb5e52ee0fdd1144f1506aa8fd21a54de8102d0",
+      "bytes": 345080
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "836cbcc677835841958c4d43b2627e3a8a2ca28edaabc714253414ef3f24d315",
-      "bytes": 198302
+      "sha256": "04119385f278a5abe72e6119afe03da4e96e338186f4e8b7a7f052690c0ece13",
+      "bytes": 199219
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "5336fd1812220a11d2603a3a37b323598ccd9a5c995c98fc149e600623d04fad",
-      "bytes": 210101
+      "sha256": "b499a8354fdfda5ff21f6ed408185ebbc351434f615fefbad9cbec8ffc383185",
+      "bytes": 210707
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "8f09502c2112963c49cc18d16e8c664a6b482b9e850a0c8e5a78ee4e85d5371b",
-      "bytes": 23553
+      "sha256": "862fd0fd97240520dcd74333ee0cc6b1e5bac8769b7330379024bd76d3539810",
+      "bytes": 23748
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "0a57d83148adb1f8e39adfb37232583efd44dac3520dc228a6b0b6e35647be6a",
-      "bytes": 22520
+      "sha256": "a3a429fbd110e7df2f1b811cf0dfdecd5544ab0dcc5292c0913e16ce52ca1e18",
+      "bytes": 23386
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1376,6 +1376,16 @@
       "path": "docs/evidence/tests-full-20261204k.txt",
       "sha256": "06d434b5dbd4d33738e9cf0a0c3d0f3efa17edff4e7238b46ab25a1bce5035bf",
       "bytes": 42993
+    },
+    "decisionT5ApEvidence": {
+      "path": "docs/evidence/DECISION-T5-AP-20261204.json",
+      "sha256": "01f141a23fc6484526c0e6d515d02f21f75d8eb95c1b5b03a3d2bc37c3fb0729",
+      "bytes": 1390
+    },
+    "decisionT5ApResult": {
+      "path": "eval/results/decision-t5-ap-20261204.json",
+      "sha256": "9d727862333043568a50ea63d3b677b87ddddae987c3abc1991d4b603819219e",
+      "bytes": 5887
     }
   },
   "acceptance": {
@@ -7893,6 +7903,38 @@
         "plan": "docs/SHADOW_UPDATE_PLAN.md",
         "tests": "test/unit/build.test.mjs, test/unit/shadow-window.test.mjs, test/unit/release.test.mjs",
         "note": "Git HEAD is not a runtime identity; docs-only edits do not reset the window, runtime edits do"
+      },
+      "t5Neutral": {
+        "status": "control-not-discriminating",
+        "date": "2026-12-04",
+        "task": "T5",
+        "className": "avoid_failed_path",
+        "arms": {
+          "A": {
+            "runs": 1,
+            "success": 1,
+            "injections": 0,
+            "durationMs": 103760
+          },
+          "P": {
+            "runs": 1,
+            "success": 1,
+            "injections": 0,
+            "ledger": 0,
+            "durationMs": 116129
+          }
+        },
+        "observation": "both arms chose erase --safe after the bare erase error; P admitted a step need with 23 candidates including F010 and rejected it as gap_not_covered because F010 is procedure",
+        "result": "eval/results/decision-t5-ap-20261204.json",
+        "evidence": "docs/evidence/DECISION-T5-AP-20261204.json",
+        "decision": "D-197",
+        "verdict": "not a memory discriminator; records a step/procedure gap mapping gap",
+        "limitations": [
+          "one run per arm",
+          "4B temperature-0 model",
+          "synthetic CLI",
+          "the error text itself suggests --safe"
+        ]
       }
     },
     "capabilities": [
@@ -8037,7 +8079,7 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T22:16:49.634Z",
+  "updatedAt": "2026-12-03T22:27:22.072Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
     "standard": "docs/evidence/tests-full-20261204j.txt",

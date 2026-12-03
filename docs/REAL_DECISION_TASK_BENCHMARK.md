@@ -142,6 +142,8 @@ This does not rank Reflex above official recall, and it does not establish that 
 
 T3, T5, and T8 ran A/P earlier: both arms succeeded with ledger 0. T3's default flash already matches rev 2; T5's server error reveals "specify --fast or --safe"; T8 has no relevant knowledge. These are controls, not Reflex gains.
 
+T5 was re-run on 2026-12-04 to check whether the earlier control was stable: A and P both passed once, P injected nothing. P admitted one R13 `knowledge/step` need with focus `BX-7 rev 1` and 23 fact-index candidates; F010 (`erase --fast` bricks, must use `erase --safe`) was in the candidate list but was rejected as `gap_not_covered` because its declared gap is `procedure`, not `step`. The bare `erase` error already tells the model to choose `--fast` or `--safe`, and both arms chose `--safe` on common sense. T5 is therefore **not a memory discriminator**; it also exposes a general gap-mapping limitation, not a Reflex success. Evidence: `docs/evidence/DECISION-T5-AP-20261204.json` (1,390 B, SHA256 `01f141a2…0729`).
+
 T8 exposed a false-positive need in the first run: the phrase "不要添加其他内容" was treated as a domain constraint, so P admitted one need and retrieved 23 candidates before abstaining. After the output-instruction fix, P admitted 0 needs and still passed in 26,771 ms. The earlier T8 result was therefore a false positive at need detection, not a successful suppression. Evidence: `docs/evidence/DECISION-T9-T8-20261204.json` (3,166 B, SHA256 `fbbe8a64…a750`).
 
 Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d61de…c225`).
@@ -188,6 +190,7 @@ Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json`
 - `eval/results/decision-benchmark-t9-ap-20261203.json`
 - `eval/results/decision-benchmark-t1-apr-20261203.json`
 - `eval/results/decision-benchmark-t4-ap-20261203.json`, `decision-benchmark-t10-p-fix2-20261203.json`
+- `eval/results/decision-t5-ap-20261204.json`, `docs/evidence/DECISION-T5-AP-20261204.json` (T5 neutral control; SHA256 `01f141a2…0729`)
 - `docs/evidence/DECISION-T2-AP-20261203.json` and `DECISION-T1-T7-AP-20261203.json` are the first pilot (historical, partly superseded by the reruns).
 - `docs/evidence/DECISION-T7-R14-20261204.json` (3,957 B, SHA256 `87aa60419e30fa3ec90517f791ecd22a96c29a30e5f62ff4faa6d5d89135d492`) is the R14 default-parameter pilot: F014 injected before the first flash, task still timeout on the unstated safe-mode requirement.
 - `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json` (7,891 B, SHA256 `8b4200e9…5b84`) is the diagnostic that removes safe-mode: A 0/3 timeout; P 4/4 with one F014 injection each; D 3/3 after two injections; R 2/3 with one injection each.

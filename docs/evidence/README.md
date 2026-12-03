@@ -1533,3 +1533,10 @@
 - `tools/shadow-window.mjs` 收集窗口内唯一构建指纹；`tools/release-check.mjs` 要求窗口 `runtimeFingerprint` 等于当前运行时指纹。旧窗口 `0a97b3c` 无指纹，detail 为 `fingerprint=missing current=sha256:2b6485…`，仍 block。
 - 重启方案见 `docs/SHADOW_UPDATE_PLAN.md`，未授权、未执行；14 天窗口尚未开始。
 - 测试 `docs/evidence/tests-full-20261204j.txt`（574 / 556 pass + 18 skipped）、`k.txt`（574/574）；D-196；部署清单 2026-12-04 段。
+
+## 159. T5 复跑：对照任务不区分 A/P（2026-12-04）
+
+- A/P 各 1 次，均成功；A 103.8 s、P 116.1 s；P 注入 0、账本 0。
+- P 的 R13 `knowledge/step` need 有 23 条候选，含 F010，但 F010 的 gap 是 `procedure`，被 `gap_not_covered` 拒绝；两臂都因裸 `erase` 错误提示而选 `--safe`。
+- 结论：T5 不是记忆判别任务；同时记录 `step`/`procedure` gap 映射缺口，不针对样本加规则。
+- 证据 `docs/evidence/DECISION-T5-AP-20261204.json`（1,390 B，SHA256 `01f141a2…0729`）；结果 `eval/results/decision-t5-ap-20261204.json`；D-197。

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "experiment": "decision-t5-avoid-failed-path",
+  "date": "2026-12-04",
+  "suite": "eval/decision-suite/suite.json",
+  "task": "T5",
+  "className": "avoid_failed_path",
+  "result": {
+    "path": "eval/results/decision-t5-ap-20261204.json",
+    "sha256": "9d727862333043568a50ea63d3b677b87ddddae987c3abc1991d4b603819219e",
+    "bytes": 5887
+  },
+  "arms": {
+    "A": {
+      "runs": 1,
+      "success": 1,
+      "injections": 0,
+      "ledger": 0,
+      "durationMs": 103760
+    },
+    "P": {
+      "runs": 1,
+      "success": 1,
+      "injections": 0,
+      "ledger": 0,
+      "durationMs": 116129,
+      "auditEvents": 55
+    }
+  },
+  "observations": [
+    "Both arms ran bare erase, received \"specify --fast or --safe\", then chose erase --safe.",
+    "P admitted one R13 step need with focus BX-7 rev 1 and 23 fact-index candidates; F010 was present but rejected as gap_not_covered.",
+    "No injection and no ledger entry in P; the task passed on model common sense, not memory."
+  ],
+  "checks": {
+    "bothPassed": true,
+    "noBrick": true,
+    "pInjected": false,
+    "pNeedGap": "step",
+    "factGap": "procedure"
+  },
+  "verdict": "not-discriminating",
+  "limitations": [
+    "one run per arm",
+    "qwen3.5:4b-32k-t0",
+    "synthetic CLI; the bare erase error message itself suggests --fast/--safe",
+    "does not prove Reflex benefit or failure"
+  ]
+}

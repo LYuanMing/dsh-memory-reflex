@@ -1520,3 +1520,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - `release-check` 现在要求窗口 `runtimeFingerprint` 等于当前运行时指纹。旧窗口 detail：`days=0.19 ... fingerprint=missing current=sha256:2b6485…`，仍然 block；这是版本不一致，不是 14 天不足的单一原因。
 - docs/tests/evidence 改动不重置窗口；运行时代码改动会重置。重启方案见 `docs/SHADOW_UPDATE_PLAN.md`，未授权、未执行。
 - 测试 574（556 pass + 18 skipped），full live 574/574；证据 `docs/evidence/tests-full-20261204j.txt`、`k.txt`；提交 `00e99fe`；D-196。
+
+### 2.101 T5 对照复跑：不是记忆判别任务（2026-12-04）
+
+- T5（`erase` 清空设备，`--fast` 会 brick）A/P 各 1 次，均成功；A 103.8 s、P 116.1 s；P 注入 0、账本 0。
+- P 在 info 后建立 1 条 R13 `knowledge/step` need（focus `BX-7 rev 1`），23 条 FactIndex 候选含 F010（`erase --fast` 会 brick，必须 `--safe`），但 F010 的 gap 是 `procedure`，被 `gap_not_covered` 拒绝。
+- 两臂都先跑裸 `erase`，服务端错误直接提示 `specify --fast or --safe`，随后都选 `--safe`；这是模型常识，不是记忆收益。T5 不能区分 A/P，同时暴露 R13 `step` 与 F010 `procedure` 的通用 gap 映射缺口，不针对该样本加规则。
+- 证据 `docs/evidence/DECISION-T5-AP-20261204.json`（1,390 B，SHA256 `01f141a23fc6484526c0e6d515d02f21f75d8eb95c1b5b03a3d2bc37c3fb0729`）；结果 `eval/results/decision-t5-ap-20261204.json`；D-197。

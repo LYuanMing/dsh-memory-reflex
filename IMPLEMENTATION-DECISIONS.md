@@ -2914,3 +2914,12 @@
 - **测试**：`test/unit/build.test.mjs`（指纹稳定、docs 不改指纹、runtime 改动改指纹）、`test/unit/shadow-window.test.mjs`（单一/多构建、since 排除旧构建）、`test/unit/release.test.mjs`（14 天但指纹不符/缺失仍 block）。全量 574（556 pass + 18 skipped），full live 574/574。
 - **证据**：`docs/SHADOW_UPDATE_PLAN.md`；`eval/review/shadow-window.json`；`docs/evidence/release-check.json`；测试 `docs/evidence/tests-full-20261204j.txt`、`k.txt`；提交 `00e99fe`。
 - **限制**：重启未授权、未执行；指纹只覆盖插件运行时代码，不覆盖 DSH/Node/OpenViking/官方插件版本；窗口内若只替换依赖，fingerprint 不变。
+
+## D-197：T5 对照复跑与 gap 映射缺口（2026-12-04）
+
+- **目的**：确认 2026-12-03 的 T5（avoid_failed_path）A/P 双成功不是偶然。
+- **结果**：A 103,760 ms、P 116,129 ms，均 `erase.ok safe:true`，均无 `bricked`；P 注入 0、账本 0。P 在 info 后建立 R13 `knowledge/step` need（focus `BX-7 rev 1`），23 条 FactIndex 候选包含 F010，但 F010 的 gap 是 `procedure`，被 `gap_not_covered` 拒绝。
+- **解释**：两臂都先执行裸 `erase`，服务端错误直接提示 `specify --fast or --safe`；随后都选 `--safe`。这是模型常识，不是记忆收益。T5 不是记忆判别任务。
+- **不修**：不为 T5 把 R13 的 `step` 改成 `procedure`，也不为 F010 加特判；这是通用 gap 映射问题，需要独立回归集再评估。
+- **证据**：`docs/evidence/DECISION-T5-AP-20261204.json`（1,390 B，SHA256 `01f141a23fc6484526c0e6d515d02f21f75d8eb95c1b5b03a3d2bc37c3fb0729`）；结果 `eval/results/decision-t5-ap-20261204.json`；报告 §4.7；evaluation §2.101。
+- **限制**：A/P 各 1 次；4B t0；合成 CLI；错误文本本身提供了 `--safe` 提示。
