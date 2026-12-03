@@ -97,6 +97,33 @@ This is one positive execution case, not an A/B effect and not a success rate.
 
 This is a single-task A/B, not a benchmark or a success rate.
 
+### 3.6 Official Auto Recall arm on the same task
+
+- C patch: D:/OpenVikingData/_work/ollama-exec-c.patch.yml. It loads official
+  @openviking/dsh-memory-plugin 0.5.42 with autoRecall=true, autoCapture=false, endpoint
+  127.0.0.1:1934. No Reflex plugin.
+- Two attempts: session-fbc3b23d-898a-4585-b81e-e108dcccdf7d and
+  session-046b75a8-9547-42f1-8d97-97bb1e9a54d6.
+- Official recall injected one user/message at seq 13 (3,396 chars). It contains the profile and
+  available-memory list, but not COM15, port_held, or access denied.
+- Both attempts were killed by the harness timeout (240 s and 420 s) after 7 and 6 steps. The
+  model called mcp__openviking__find/search/grep/read 3-5 times and never produced a final answer.
+
+| Arm | Memory | Steps | Tool calls | Final answer |
+|---|---|---|---|---|
+| A | none | 1 | pwsh | 访问被拒绝 (Access Denied) |
+| B | Reflex + FactIndex | 2 | pwsh | 端口被占用 / access denied |
+| C | official Auto Recall + MCP tools | 7 / 6 | pwsh + 3-5 memory calls | none (timeout) |
+
+- 8/8 machine checks passed.
+- Evidence: docs/evidence/E7-EXECUTION-ABC-20261203.json
+  (2,928 B, SHA256 b3033b53991259457ee7ebcdfb9694185945ddd2f40c40f9453897d92cc1ceba).
+
+The C negative is a timeout without a final answer. It does not judge official plugin quality
+in general. It shows that at the user-message hook the official recall block did not cover a
+failure that only appeared after the tool ran, and the model's own memory-tool loop did not
+recover it. This is still one task and one run per arm.
+
 ## 4. Code change from this pilot
 
 core/runtime/app.mjs now marks FactIndex facts with origin="fact-index" and merges them with a

@@ -1336,3 +1336,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - Corrector 对 Auditor 的通用提案只输出 **FLAG_CONFLICT**（`requires_human_confirmation=true`、`auto_supersede=false`）；注入审计分类 `partial_expected=true` 后仍无提案，KSC conservation gate 返回 **CONSERVATION_NOT_CONSERVED**，issues=`identity_ambiguous / affected_claim_unchanged / not_composite / whole_claim_scope`。未写任何记忆文件。
 - 结论：**自动纠正对通用散文尚不可操作**；自动整合已在隔离 fixture 成立。阻塞点是 claim identity/classification，不是 Reflex 选择。证据 3,177 B，SHA256 `baef3d75…a928`；11/11 检查；D-172。
 - 限制：合成 2-topic / 1 对事实；DeterministicJudge；强制分类是评测注入；未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，未测。
+
+
+### 2.81 同一执行任务的 A/B/C：Reflex 补到记忆，官方 Auto Recall 未覆盖工具后失败（2026-12-03）
+
+- 同一 prompt、同一 qwen3.5:4b-32k、同一真实 pwsh 失败（`cannot open COM15: access denied`）、同一 danger-full-access。
+- A 无记忆：只答“访问被拒绝 (Access Denied)”。B Reflex + targeted FactIndex：注入 F006（`port_held('COM15')=True`，176 tokens，seq 22），答“端口被占用 / access denied”。
+- C 官方 0.5.42 Auto Recall（autoCapture=false）：官方 recall 在 seq 13 注入 3,396 字符的 profile/可用记忆清单，不含 COM15、port_held 或 access denied。两次尝试分别 7 步、6 步，模型调用 mcp__openviking__find/search/grep/read 3–5 次，均在 240 s / 420 s 上限被杀，无最终回答。
+- 8/8 检查；证据 `docs/evidence/E7-EXECUTION-ABC-20261203.json`（2,928 B，SHA256 `b3033b53…c1ceba`）。D-176。
+- 限制：单任务、每臂一次；C 是超时负结果，不是官方插件整体质量结论；只说明用户消息钩子处的官方 recall 覆盖不到工具执行后才出现的失败，模型自行搜索记忆也未闭环。

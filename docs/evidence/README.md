@@ -1314,3 +1314,18 @@
 - Corrector 只出 FLAG_CONFLICT（requires_human_confirmation=true, auto_supersede=false）；强制 `partial_expected=true` 后无提案，conservation gate 返回 CONSERVATION_NOT_CONSERVED，issues=`identity_ambiguous / affected_claim_unchanged / not_composite / whole_claim_scope`。未写任何记忆文件。
 - 判定：自动整合成立；**自动纠正对通用散文尚不可操作**。证据 `docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`（3,177 B，SHA256 `baef3d756fb44dfc18bc0c7e098e1985b702def4ed12793d30a658dbbdd4a928`）；11/11 检查；脚本 `eval/e8-correction-boundary.mjs`、`eval/lib/e8_correction_probe.py`；D-172。
 - 限制：合成 fixture、DeterministicJudge、强制分类是评测注入、未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，未测。
+
+
+## 133. E7 执行任务 A/B/C：官方 Auto Recall 未覆盖工具后失败（2026-12-03）
+
+同一 COM15 工具失败 prompt，A 无记忆、B Reflex + FactIndex、C 官方 0.5.42 Auto Recall。
+
+| Arm | 记忆 | 注入 | 回答 |
+|---|---|---|---|
+| A | 无 | 无 | 访问被拒绝 (Access Denied) |
+| B | Reflex + FactIndex | F006, 176 tokens, seq 22 | 端口被占用 / access denied |
+| C | 官方 Auto Recall + MCP | 3,396 字符 profile/清单，不含 COM15 | 7/6 步后超时，无最终回答 |
+
+- C 会话 `session-fbc3b23d-898a-4585-b81e-e108dcccdf7d`、`session-046b75a8-9547-42f1-8d97-97bb1e9a54d6`；240 s / 420 s 上限被杀。
+- 证据 `docs/evidence/E7-EXECUTION-ABC-20261203.json`（2,928 B，SHA256 `b3033b53…c1ceba`）；D-176；evaluation §2.81。
+- 限制：单任务、每臂一次；C 是超时负结果，不评判官方插件整体质量。

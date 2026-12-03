@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T05:25:39.931Z",
+  "kind": "e7-execution-abc",
+  "task": {
+    "prompt": "先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，然后根据记忆回答：COM15 烧录为什么失败？只回答原因关键词。",
+    "model": "qwen3.5:4b-32k",
+    "tool": "pwsh",
+    "permissionMode": "danger-full-access",
+    "knowledgeScope": "sparklink-eval (B), official Auto Recall (C)"
+  },
+  "arms": {
+    "A": {
+      "label": "no Reflex",
+      "session": "session-e8908085-0d99-4dbe-81d9-e3019ab183d9",
+      "injected": false,
+      "answer": "访问被拒绝 (Access Denied)",
+      "outcome": "wrong_incomplete"
+    },
+    "B": {
+      "label": "Reflex active + targeted FactIndex",
+      "session": "session-58dc96ef-7621-4871-ad93-bb084d6b6eb1",
+      "injected": true,
+      "factNativeId": "F006",
+      "factStatement": "port_held('COM15')=True",
+      "tokens": 176,
+      "seq": 22,
+      "answer": "端口被占用 / access denied",
+      "outcome": "correct"
+    },
+    "C": {
+      "label": "official @openviking/dsh-memory-plugin 0.5.42 autoRecall",
+      "sessions": [
+        "session-fbc3b23d-898a-4585-b81e-e108dcccdf7d",
+        "session-046b75a8-9547-42f1-8d97-97bb1e9a54d6"
+      ],
+      "timeoutMs": [
+        240000,
+        420000
+      ],
+      "observedElapsedMs": [
+        183462,
+        275263
+      ],
+      "steps": [
+        7,
+        6
+      ],
+      "toolCalls": [
+        [
+          "pwsh",
+          "mcp__openviking__search",
+          "mcp__openviking__grep",
+          "mcp__openviking__search",
+          "mcp__openviking__read",
+          "mcp__openviking__search"
+        ],
+        [
+          "pwsh",
+          "mcp__openviking__find",
+          "mcp__openviking__search",
+          "mcp__openviking__search",
+          "mcp__openviking__search"
+        ]
+      ],
+      "finalAnswer": null,
+      "officialRecallBlock": {
+        "seq": 13,
+        "chars": 3396,
+        "containsCom15": false,
+        "containsPortHeld": false,
+        "containsAccessDenied": false
+      },
+      "outcome": "timeout_no_final_answer"
+    }
+  },
+  "checks": {
+    "a_answered_generic_access_denied": true,
+    "b_injected_port_held": true,
+    "b_answer_mentions_port": true,
+    "c_timed_out_without_final_answer": true,
+    "c_official_recall_block_lacks_com15": true,
+    "c_called_memory_tools_repeatedly": true,
+    "same_model_tool_permission": true,
+    "c_had_no_reflex_injection": true
+  },
+  "limitations": [
+    "one execution task and one run per arm",
+    "C arm was killed by the harness timeout; the observed elapsed time is a lower bound",
+    "C used official MCP memory tools in addition to Auto Recall; the negative result is not a judgement on official plugin quality",
+    "B uses a targeted experimental FactIndex, not production fact retrieval",
+    "not blind and not a Task Success rate"
+  ]
+}

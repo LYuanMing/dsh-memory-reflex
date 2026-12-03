@@ -2653,3 +2653,19 @@
   SHA256 a92290e9a4f0c86bb3c46288d11f356c8dc553603cd3b34e0aca45b0a434fdd2).
 - Limits: n=1, no C/D/P arms, not blind, assistant-built failure prompt. This is an
   existence proof of a behavioural difference, not a Task Success rate.
+
+
+## D-176. Official Auto Recall arm times out on the same execution task (2026-12-03)
+
+- C arm: official @openviking/dsh-memory-plugin 0.5.42, autoRecall=true, autoCapture=false,
+  endpoint 127.0.0.1:1934, no Reflex. Two attempts, both killed by the harness timeout (240 s
+  and 420 s) after 7 and 6 steps.
+- The official recall block (seq 13, 3,396 chars) contains profile and available-memory lists,
+  but no COM15, port_held, or access denied.
+- The model called mcp__openviking__find/search/grep/read 3-5 times and never produced a final
+  answer. A (no memory) answered only "访问被拒绝 (Access Denied)"; B (Reflex + FactIndex)
+  injected F006 (176 tokens, seq 22) and answered "端口被占用 / access denied".
+- Evidence: docs/evidence/E7-EXECUTION-ABC-20261203.json (2,928 B, SHA256
+  b3033b53991259457ee7ebcdfb9694185945ddd2f40c40f9453897d92cc1ceba).
+- Limits: one task, one run per arm, C killed by timeout, official plugin quality not judged in
+  general. The negative result is about a failure that appears only after the tool runs.
