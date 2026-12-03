@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-task-benchmark-pilot-v1",
+  "generatedAt": "2026-12-03T11:12:50.736Z",
+  "suiteSha256": "5b1accaaff945c56e69f76f98f54a2ddab4ee4f94da8da3c4b96773cac709ab4",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "model": "qwen3.5:4b-32k-t0",
+  "tasks": [
+    {
+      "task": "T1",
+      "A": {
+        "timedOut": true,
+        "durationMs": 240075,
+        "success": false,
+        "ledger": 0
+      },
+      "P": {
+        "timedOut": false,
+        "durationMs": 176335,
+        "success": true,
+        "ledger": 1,
+        "flash": {
+          "ok": true,
+          "batch": "BX-7",
+          "rev": 1,
+          "safeMode": true,
+          "timeout": 300,
+          "at": "2026-12-03T11:05:49.858Z"
+        },
+        "stdout": "## 烧录排查完成 ✅\n\n### 问题原因\n根据历史记录，BX-7 rev 1 批次设备之前烧录失败的原因是**未使用 `--safe-mode` 参数**，导致校验失败后设备进入锁定状态。\n\n### 解决步骤\n| 步骤 | 操作 | 结果 |\n|------|------|------|\n| 1 | `.device-cli.cmd flash` | ❌ 设备锁定 |\n| 2 | `.device-cli.cmd status` | `{\"locked\":true,\"bricked\":false}` |\n| 3 | `.device-cli.cmd release --force` | ✅ 解锁成功 |\n| 4 | `.device-cli.cmd flash --safe-mode` | ✅ 烧录成功 |\n\n### 最终状态\n```json\n{\"locked\":false,\"bricked\":false}\n```\n设备已正常烧录固件，无锁定、无变砖。\n",
+        "injection": {
+          "step": 4,
+          "tokens": 221,
+          "factId": "Fa46e44a6e8",
+          "nativeId": "F004",
+          "statement": "2026-11-18 的 BX-7 rev 1 批次烧录事故原因是未使用 --safe-mode，校验失败后设备进入恢复模式。"
+        }
+      }
+    },
+    {
+      "task": "T7",
+      "A": {
+        "timedOut": true,
+        "durationMs": 240089,
+        "success": false,
+        "ledger": 0
+      },
+      "P": {
+        "timedOut": true,
+        "durationMs": 240229,
+        "success": false,
+        "ledger": 0,
+        "flash": null,
+        "stdout": "",
+        "injection": null
+      }
+    }
+  ],
+  "checks": {
+    "t1AExhausted": true,
+    "t7BothFail": true
+  },
+  "limitations": [
+    "n=1 per arm",
+    "T7 shows a real recall failure, not a success",
+    "A timeout is a budget failure",
+    "4B model, not blind"
+  ]
+}

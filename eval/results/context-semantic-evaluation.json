@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "kind": "context-semantic-evaluation-v1",
+  "generatedAt": "2026-12-03T11:22:13.710Z",
+  "dataset": "eval/context-semantic-eval.mjs",
+  "labelSource": "assistant_curated",
+  "summary": {
+    "cases": 20,
+    "stateAccuracy": 0.7,
+    "decisionAccuracy": 0.85,
+    "knownSuppressionRate": 0.7,
+    "novelKnowledgeRecall": 1,
+    "falseSuppressionRate": 0,
+    "byCategory": {
+      "exact": {
+        "total": 2,
+        "stateCorrect": 2,
+        "decisionCorrect": 2
+      },
+      "zh_paraphrase": {
+        "total": 2,
+        "stateCorrect": 1,
+        "decisionCorrect": 1
+      },
+      "en_paraphrase": {
+        "total": 2,
+        "stateCorrect": 2,
+        "decisionCorrect": 2
+      },
+      "multi_message": {
+        "total": 2,
+        "stateCorrect": 2,
+        "decisionCorrect": 2
+      },
+      "unit_equivalent": {
+        "total": 2,
+        "stateCorrect": 0,
+        "decisionCorrect": 0
+      },
+      "condition_missing": {
+        "total": 2,
+        "stateCorrect": 2,
+        "decisionCorrect": 2
+      },
+      "negation": {
+        "total": 2,
+        "stateCorrect": 0,
+        "decisionCorrect": 2
+      },
+      "outdated": {
+        "total": 2,
+        "stateCorrect": 1,
+        "decisionCorrect": 2
+      },
+      "visibility_unknown": {
+        "total": 2,
+        "stateCorrect": 2,
+        "decisionCorrect": 2
+      },
+      "conflicted": {
+        "total": 2,
+        "stateCorrect": 2,
+        "decisionCorrect": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "S-01",
+      "category": "exact",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 1
+    },
+    {
+      "id": "S-02",
+      "category": "exact",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 1
+    },
+    {
+      "id": "S-03",
+      "category": "zh_paraphrase",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 0.625
+    },
+    {
+      "id": "S-04",
+      "category": "zh_paraphrase",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "partially_known",
+      "increment": 0.35,
+      "reason": "partial_assertion_visible",
+      "suppressed": false,
+      "correctState": false,
+      "correctDecision": false,
+      "similarity": 0.47368421052631576
+    },
+    {
+      "id": "S-05",
+      "category": "en_paraphrase",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 0.8333333333333334
+    },
+    {
+      "id": "S-06",
+      "category": "en_paraphrase",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 0.7727272727272727
+    },
+    {
+      "id": "S-07",
+      "category": "multi_message",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 1
+    },
+    {
+      "id": "S-08",
+      "category": "multi_message",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "fully_known",
+      "increment": 0,
+      "reason": "same_assertion_visible",
+      "suppressed": true,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 0.9545454545454546
+    },
+    {
+      "id": "S-09",
+      "category": "unit_equivalent",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "partially_known",
+      "increment": 0.35,
+      "reason": "partial_assertion_visible",
+      "suppressed": false,
+      "correctState": false,
+      "correctDecision": false,
+      "similarity": 0.9523809523809523
+    },
+    {
+      "id": "S-10",
+      "category": "unit_equivalent",
+      "expectedState": "fully_known",
+      "expected": "suppress",
+      "state": "conflicted",
+      "increment": 1,
+      "reason": "value_conflict",
+      "suppressed": false,
+      "correctState": false,
+      "correctDecision": false,
+      "similarity": 0.8571428571428571
+    },
+    {
+      "id": "S-11",
+      "category": "condition_missing",
+      "expectedState": "condition_missing",
+      "expected": "inject",
+      "state": "condition_missing",
+      "increment": 0.5,
+      "reason": "condition_not_visible",
+      "suppressed": false,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 1
+    },
+    {
+      "id": "S-12",
+      "category": "condition_missing",
+      "expectedState": "condition_missing",
+      "expected": "inject",
+      "state": "condition_missing",
+      "increment": 0.5,
+      "reason": "condition_not_visible",
+      "suppressed": false,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 0.75
+    },
+    {
+      "id": "S-13",
+      "category": "negation",
+      "expectedState": "conflicted",
+      "expected": "inject",
+      "state": "partially_known",
+      "increment": 0.35,
+      "reason": "partial_assertion_visible",
+      "suppressed": false,
+      "correctState": false,
+      "correctDecision": true,
+      "similarity": 0.9166666666666666
+    },
+    {
+      "id": "S-14",
+      "category": "negation",
+      "expectedState": "conflicted",
+      "expected": "inject",
+      "state": "partially_known",
+      "increment": 0.35,
+      "reason": "partial_assertion_visible",
+      "suppressed": false,
+      "correctState": false,
+      "correctDecision": true,
+      "similarity": 0.9090909090909091
+    },
+    {
+      "id": "S-15",
+      "category": "outdated",
+      "expectedState": "outdated",
+      "expected": "inject",
+      "state": "outdated",
+      "increment": 1,
+      "reason": "context_has_older_value",
+      "suppressed": false,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 0.8518518518518519
+    },
+    {
+      "id": "S-16",
+      "category": "outdated",
+      "expectedState": "outdated",
+      "expected": "inject",
+      "state": "conflicted",
+      "increment": 1,
+      "reason": "value_conflict",
+      "suppressed": false,
+      "correctState": false,
+      "correctDecision": true,
+      "similarity": 0.8518518518518519
+    },
+    {
+      "id": "S-17",
+      "category": "visibility_unknown",
+      "expectedState": "visibility_unknown",
+      "expected": "inject",
+      "state": "visibility_unknown",
+      "increment": 1,
+      "reason": "knowledge_only_in_compaction_summary",
+      "suppressed": false,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": null
+    },
+    {
+      "id": "S-18",
+      "category": "visibility_unknown",
+      "expectedState": "visibility_unknown",
+      "expected": "inject",
+      "state": "visibility_unknown",
+      "increment": 1,
+      "reason": "knowledge_only_in_compaction_summary",
+      "suppressed": false,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": null
+    },
+    {
+      "id": "S-19",
+      "category": "conflicted",
+      "expectedState": "conflicted",
+      "expected": "inject",
+      "state": "conflicted",
+      "increment": 1,
+      "reason": "value_conflict",
+      "suppressed": false,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 0.9583333333333334
+    },
+    {
+      "id": "S-20",
+      "category": "conflicted",
+      "expectedState": "conflicted",
+      "expected": "inject",
+      "state": "conflicted",
+      "increment": 1,
+      "reason": "value_conflict",
+      "suppressed": false,
+      "correctState": true,
+      "correctDecision": true,
+      "similarity": 0.9090909090909091
+    }
+  ]
+}

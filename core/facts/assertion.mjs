@@ -87,5 +87,5 @@ export function compareVersion(a, b) {
 }
 
 export function extractNumbers(text) {
-  return [...String(text ?? "").matchAll(/(?<![A-Za-z0-9_.-])\d+(?:\.\d+)?(?![A-Za-z0-9_.-])/g)].map((m) => m[0]);
+  return [...String(text ?? "").matchAll(/(?<![A-Za-z0-9_.-])\d+(?:\.\d+)?(?![A-Za-z0-9_-]|\.\d)/g)].map((m) => m[0]);
 }

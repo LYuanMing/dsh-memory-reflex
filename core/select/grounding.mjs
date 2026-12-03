@@ -237,11 +237,20 @@ function parameterSupport(need, fact, entity) {
 }
 
 function stepSupport(need, fact, entity) {
+  const task = String(need?.question ?? "");
+  const taskFlash = /(?:\bflash\b|刷|烧录)/i.test(task);
+  const taskErase = /(?:\berase\b|清空)/i.test(task);
+  const entityAnywhere = entityIn(fact.statement, entity);
+  const labeledProcedure = fact.answersGap?.includes("procedure");
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "step")) continue;
-    if (!entityIn(c, entity)) continue;
+    if (!entityIn(c, entity) && !(labeledProcedure && entityAnywhere)) continue;
     if (quoteWrapped(c)) continue;
+    // flash and erase are different operations even when both are on BX-7.
+    if (taskFlash && /(?:\berase\b|清空)/i.test(c) && !/(?:\bflash\b|刷|烧录)/i.test(c)) continue;
+    if (taskErase && /(?:\bflash\b|刷|烧录)/i.test(c) && !/(?:\berase\b|清空)/i.test(c)) continue;
     if (SEQ.test(c)) return true;
+    if (fact.answersGap?.includes("procedure") && /(?:--[a-z][a-z-]*|必须|应当|需要|不要)/i.test(c)) return true;
   }
   return false;
 }

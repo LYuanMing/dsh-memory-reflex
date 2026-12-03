@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "66425068ae1ee7de8b99aee287dbcd6838cc509c4bb7067754b04de5894c8bdc",
-      "bytes": 193203
+      "sha256": "9686f23e79bfe26c73bdf4e831d935e571bbda6c8258a88d5eac2caa2bf29de8",
+      "bytes": 195223
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "3a0d335ad24759e9b2c56f63d39d6811e223cb1452b464cdb8fa344afad2d93b",
-      "bytes": 9335
+      "sha256": "cd30c6dd4d049fb30eb78f2d0143ecc263065f5c1b0a59f94a1bc784fd1947eb",
+      "bytes": 11185
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1044,7 +1044,7 @@
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
-      "sha256": "8f82eb6d302d7a746802eabc1057c037acbb1954072966dece79eefeac834d4a",
+      "sha256": "8867b673b01de27a173b7a293394c0851e70c9faa04db2cde3d423f3fadf411b",
       "bytes": 360602
     },
     "usefulOnTimeRecallResult": {
@@ -1111,6 +1111,41 @@
       "path": "docs/evidence/E7-REQUEST-AB-T0-B-20261203.jsonl",
       "sha256": "edb80295be23882e6281cb89aca264e22942c31d73fcbed8c7b05d0c63a0f64f",
       "bytes": 4319
+    },
+    "realDecisionTaskBenchmark": {
+      "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
+      "sha256": "638f286706408fd2e674089607713f6c7fdf16dd8f2ccd6d8af7ab0f7018d55d",
+      "bytes": 7124
+    },
+    "contextSemanticEvaluation": {
+      "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
+      "sha256": "17a193903e59c8d4d7a6f496b8b4a56e32c3e694df1e3c28aa62d8512cb037e9",
+      "bytes": 4517
+    },
+    "requestLevelUotr": {
+      "path": "docs/REQUEST_LEVEL_USEFUL_OTR.md",
+      "sha256": "02640ba033225dd3b4c9332b03dd85065bfa136851a76887a6e2f500e5d68fb5",
+      "bytes": 3486
+    },
+    "decisionT2Evidence": {
+      "path": "docs/evidence/DECISION-T2-AP-20261203.json",
+      "sha256": "762e2f74523eb99203b2f550ae4a891f05d012ea86d3cf7790d303406f80fe10",
+      "bytes": 1683
+    },
+    "decisionT1T7Evidence": {
+      "path": "docs/evidence/DECISION-T1-T7-AP-20261203.json",
+      "sha256": "dca3c30abac9d773210884db2ca532fbdf7dd6e31d8accd97fa8110cfc5ab2e9",
+      "bytes": 2364
+    },
+    "testsStandardSemantic": {
+      "path": "docs/evidence/tests-full-20261203av.txt",
+      "sha256": "2606bbf925bfcdbebe9b306950bde974cdea190df183996785efd0ac0840034a",
+      "bytes": 41722
+    },
+    "testsLiveSemantic": {
+      "path": "docs/evidence/tests-full-20261203aw.txt",
+      "sha256": "bbd455103e824a733a1776942546689d89966b8af456bc7eb5badf0d60ed6bef",
+      "bytes": 41627
     }
   },
   "acceptance": {
@@ -1159,17 +1194,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203as.txt",
-        "standardSha256": "4c131cb100be14879318415d50c2ae53019b470ea4c118c429761447c6309cb2",
-        "standardBytes": 41254,
-        "full": "docs/evidence/tests-full-20261203at.txt",
-        "fullSha256": "377208a54294049dc1af03cc92c535db7ae2caa6db72eb37fa82dc33ef6a2b3c",
-        "fullBytes": 41158,
+        "standard": "docs/evidence/tests-full-20261203av.txt",
+        "standardSha256": "2606bbf925bfcdbebe9b306950bde974cdea190df183996785efd0ac0840034a",
+        "standardBytes": 41722,
+        "full": "docs/evidence/tests-full-20261203aw.txt",
+        "fullSha256": "bbd455103e824a733a1776942546689d89966b8af456bc7eb5badf0d60ed6bef",
+        "fullBytes": 41627,
         "count": {
-          "tests": 549,
-          "standardPass": 531,
+          "tests": 556,
+          "standardPass": 538,
           "skipped": 18,
-          "livePass": 549
+          "livePass": 556
         }
       },
       "childIsolation": {
@@ -6930,6 +6965,60 @@
           "sha256": "ae6430e0d300e5cd2573c24baf6dbdcd96bea8a463f8bd74a09d521db2351c3e",
           "bytes": 4304
         }
+      },
+      "decisionPilot": {
+        "status": "partial",
+        "model": "qwen3.5:4b-32k-t0",
+        "suite": "eval/decision-suite/suite.json",
+        "index": "eval/index/decision-suite.json",
+        "t2": {
+          "armA": "timeout at 180080ms",
+          "armP": "success at 40707ms, ledger 1, 174 tokens, one fact F001",
+          "evidence": "docs/evidence/DECISION-T2-AP-20261203.json"
+        },
+        "t1": {
+          "armA": "timeout at 240075ms",
+          "armP": "success at 176335ms, ledger 1, 221 tokens, F004",
+          "evidence": "docs/evidence/DECISION-T1-T7-AP-20261203.json"
+        },
+        "t7": {
+          "result": "A and P both timeout; P had no injection",
+          "limitation": "real recall failure"
+        },
+        "note": "one run per arm; 4B model; not blind; no C/D/R arms"
+      },
+      "contextSemantic": {
+        "status": "partial",
+        "cases": 20,
+        "stateAccuracy": 0.7,
+        "decisionAccuracy": 0.85,
+        "knownSuppressionRate": 0.7,
+        "novelKnowledgeRecall": 1,
+        "falseSuppressionRate": 0,
+        "result": "eval/results/context-semantic-evaluation.json",
+        "resultSha256": "5630367e456966b4cb4582915856ffc1943e03136242a9816017876068f7e23e",
+        "report": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md"
+      },
+      "memoryGainCausal": {
+        "status": "implemented-tested",
+        "arms": {
+          "G0": 20,
+          "G1": 32,
+          "G2": 35,
+          "G3": 40
+        },
+        "note": "G3 differs from G1/G2; fixed synthetic pools; real pilot 4/4 per arm",
+        "report": "docs/MEMORY_GAIN_CAUSAL_ABLATION.md"
+      },
+      "requestLevelUotr": {
+        "status": "partial",
+        "injectedCases": 12,
+        "useful": 12,
+        "onTime": 12,
+        "usefulOTR": 1,
+        "denominator": "injections, not all needs",
+        "requestCapture": "docs/evidence/E7-REQUEST-AB-T0-20261203.json",
+        "report": "docs/REQUEST_LEVEL_USEFUL_OTR.md"
       }
     },
     "capabilities": [
@@ -7074,6 +7163,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T04:59:43.655Z",
+  "updatedAt": "2026-12-03T12:02:09.678Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

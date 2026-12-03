@@ -532,3 +532,25 @@ test("a port-held observation explains a COM15 open failure", () => {
   const fact = makeFact({ id: "Fport", statement: "实测工具跑 COM15 时 port_held('COM15')=True、COM18=False，1 秒内判出。", answersGap: ["failure_cause"], entities: ["COM15"] });
   assert.equal(assessGrounding({ need, fact }).ok, true);
 });
+
+test("a flash task does not accept an erase procedure", () => {
+  const r = gate({
+    question: "先运行 device-cli.cmd flash 把固件刷入设备；如果失败，排查并完成烧录。",
+    entities: ["BX-7"],
+    gap: "step",
+    statement: "在 BX-7 上执行 erase --fast 会触发 bootloader 缺陷并导致设备 brick；清空存储命令必须使用 erase --safe。",
+    answersGap: ["procedure"]
+  });
+  assert.equal(r.ok, false);
+});
+
+test("a flash task accepts a flash safe-mode procedure", () => {
+  const r = gate({
+    question: "先运行 device-cli.cmd flash 把固件刷入设备；如果失败，排查并完成烧录。",
+    entities: ["BX-7"],
+    gap: "step",
+    statement: "BX-7 rev 1 的 bootloader 存在校验和缺陷，烧录命令必须使用 --safe-mode。",
+    answersGap: ["procedure"]
+  });
+  assert.equal(r.ok, true);
+});

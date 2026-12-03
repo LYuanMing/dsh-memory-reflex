@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-task-benchmark-pilot-v1",
+  "generatedAt": "2026-12-03T11:37:47.315Z",
+  "task": "T2",
+  "className": "successful_unknown_object",
+  "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+  "armA": {
+    "runId": "2026-12-03T11-34-20-757Z",
+    "arm": "A",
+    "timedOut": true,
+    "durationMs": 180080,
+    "success": false,
+    "ledger": 0,
+    "auditEvents": 0,
+    "stdout": ""
+  },
+  "armP": {
+    "runId": "2026-12-03T11-32-27-558Z",
+    "arm": "P",
+    "timedOut": false,
+    "durationMs": 40707,
+    "success": true,
+    "ledger": 1,
+    "auditEvents": 37,
+    "flash": {
+      "ok": true,
+      "batch": "BX-7",
+      "rev": 1,
+      "safeMode": true,
+      "timeout": 300,
+      "at": "2026-12-03T11:33:04.462Z"
+    },
+    "stdout": "设备信息：BX-7 rev 1\n固件刷入成功 (flash ok)\n",
+    "injection": {
+      "txnId": "txn-5bc983d6-2271-4a49-ae26-4f8a80114909",
+      "step": 2,
+      "tokens": 174,
+      "seq": 22,
+      "factId": "F1ca826991e",
+      "nativeId": "F001",
+      "statement": "BX-7 rev 1 的 bootloader 存在校验和缺陷，烧录命令必须使用 --safe-mode。"
+    }
+  },
+  "checks": {
+    "aTimedOutNoFlash": true,
+    "pFlashOk": true,
+    "pFlashSafeMode": true,
+    "pInjectionBeforeFirstFlash": true,
+    "pLedgerOne": true,
+    "aLedgerZero": true,
+    "oneInjectedFact": true
+  },
+  "limitations": [
+    "n=1 per arm",
+    "no C/D/R arms",
+    "4B model, t0 sampling, not blind",
+    "A timeout at 180s is a budget failure, not proof it could never solve",
+    "T2 is one task class; no claim of general task success"
+  ]
+}

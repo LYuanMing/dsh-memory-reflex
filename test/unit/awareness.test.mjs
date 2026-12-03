@@ -173,3 +173,42 @@ test("a backtick-wrapped value in the fact is not a conflict with plain context"
   assert.equal(out.state, "fully_known");
   assert.equal(out.increment, 0);
 });
+
+test("a Chinese attribute alias is equivalent to the canonical key", () => {
+  const ctx = new ContextKnowledge({ units: units("OpenViking 的并发上限是 2。") });
+  const out = ctx.classify(makeFact({
+    statement: "OpenViking 的 max_concurrent 为 2。",
+    sourceUri: "viking://user/admin/memories/topics/test-project/",
+    scopeUri: "viking://user/admin/memories/topics/test-project/",
+    entities: ["OpenViking", "max_concurrent"]
+  }));
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});
+
+test("an English is-binding is equivalent to the Chinese statement", () => {
+  const ctx = new ContextKnowledge({ units: units("OpenViking max_concurrent is 2.") });
+  const out = ctx.classify(makeFact({
+    statement: "OpenViking 的 max_concurrent 为 2。",
+    sourceUri: "viking://user/admin/memories/topics/test-project/",
+    scopeUri: "viking://user/admin/memories/topics/test-project/",
+    entities: ["OpenViking", "max_concurrent"]
+  }));
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});
+
+test("two adjacent user messages cover one assertion", () => {
+  const ctx = new ContextKnowledge({ units: contextUnitsFromMessages([
+    { id: "m1", role: "user", source: { kind: "user" }, content: [{ text: "OpenViking 的 max_concurrent" }] },
+    { id: "m2", role: "user", source: { kind: "user" }, content: [{ text: "为 2。" }] }
+  ]) });
+  const out = ctx.classify(makeFact({
+    statement: "OpenViking 的 max_concurrent 为 2。",
+    sourceUri: "viking://user/admin/memories/topics/test-project/",
+    scopeUri: "viking://user/admin/memories/topics/test-project/",
+    entities: ["OpenViking", "max_concurrent"]
+  }));
+  assert.equal(out.state, "fully_known");
+  assert.equal(out.increment, 0);
+});

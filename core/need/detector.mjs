@@ -142,7 +142,7 @@ export class NeedDetector {
       // the task objective instead, and keep the observation identifier as a
       // fallback only when no task subject exists.
       const gapSource = rule.id === "R13" && frame?.objective ? frame.objective : question;
-      const gapType = rule.kind === "knowledge" ? inferQuestionGap(gapSource) : rule.gap;
+      const gapType = rule.id === "R13" && /运行|执行|调用|刷|烧录|安装|部署/.test(String(frame?.objective ?? "")) ? "step" : rule.kind === "knowledge" ? inferQuestionGap(gapSource) : rule.gap;
       // A technical attribute name is a more useful focus than a product or
       // project owner: "OpenViking 的 commitTokenThreshold 是多少" must look up
       // commitTokenThreshold, while OpenViking is only the owner.  Prefer the
@@ -160,13 +160,17 @@ export class NeedDetector {
       const bindingKey = binding?.key ?? (rule.id === "R13" ? stimulus.disclosure?.key : null);
       // A successful command often reports a generic slot, e.g. serial_port=COM15.
       // The identifier is the subject, not the slot name, so prefer the value.
-      const bindingFocus = binding && /^(?:serial_?port|port|device|build_?stamp|stamp)$/i.test(binding.key) && /^[A-Za-z0-9_.:-]{3,}$/.test(binding.value)
-        ? binding.value
-        : null;
+      const deviceBinding = (stimulus.bindings ?? []).find((b) => /^(?:device(?:_id|_batch)?|batch)$/i.test(b.key) && /^[A-Za-z0-9_.:-]{3,}$/.test(b.value));
+      const revBinding = (stimulus.bindings ?? []).find((b) => /^(?:rev|revision)$/i.test(b.key) && /^[A-Za-z0-9_.:-]+$/.test(b.value));
+      const bindingFocus = deviceBinding && revBinding
+        ? deviceBinding.value + " rev " + revBinding.value
+        : binding && /^(?:serial_?port|port|device(?:_id|_batch)?|batch|build_?stamp|stamp)$/i.test(binding.key) && /^[A-Za-z0-9_.:-]{3,}$/.test(binding.value)
+          ? binding.value
+          : null;
       const focus = bindingFocus ?? bindingKey ?? (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
       const structure = {
         focus,
-        requiredAttribute: questionAttributeKey(question) ?? gapType,
+        requiredAttribute: rule.id === "R13" ? gapType : questionAttributeKey(question) ?? gapType,
         conditions: frame?.constraints ?? [],
         evidenceRequired: rule.kind === "counterevidence" ? "counterexample" : rule.kind === "recovery" ? "failure_evidence" : "answer",
         goal: frame?.objective ?? null,

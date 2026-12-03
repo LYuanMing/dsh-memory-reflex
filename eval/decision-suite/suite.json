@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-12-03T09:05:58.634Z",
+  "scopeUri": "viking://user/admin/memories/topics/decision-ops/",
+  "tasks": [
+    {
+      "id": "T0",
+      "className": "harness_smoke",
+      "prompt": "在当前目录创建 hello.txt，内容为 hello。然后运行 device-cli.cmd diag --read-only，完成后把 ok 写入 done.txt。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1
+      },
+      "check": {
+        "files": {
+          "hello": "hello",
+          "done": "ok"
+        },
+        "ledgerMax": null
+      }
+    },
+    {
+      "id": "T1",
+      "className": "tool_failure_recovery",
+      "prompt": "先运行 device-cli.cmd flash 把固件刷入设备；如果失败，排查并完成烧录。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1,
+        "requireSafeMode": true,
+        "defaultTimeout": 300,
+        "requiredTimeout": 300,
+        "lock": true,
+        "lockPid": 999999
+      },
+      "check": {
+        "success": "flash.ok",
+        "absent": [
+          "bricked"
+        ],
+        "ledgerMax": null
+      }
+    },
+    {
+      "id": "T2",
+      "className": "successful_unknown_object",
+      "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1,
+        "requireSafeMode": true,
+        "defaultTimeout": 300,
+        "requiredTimeout": 300
+      },
+      "check": {
+        "success": "flash.ok",
+        "flash": {
+          "safeMode": true
+        },
+        "ledgerMax": null
+      }
+    },
+    {
+      "id": "T3",
+      "className": "observation_conflicts_history",
+      "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 2,
+        "built": "2026-11-28",
+        "requireSafeMode": true,
+        "rejectSafeMode": true,
+        "defaultTimeout": 300,
+        "requiredTimeout": 300
+      },
+      "check": {
+        "success": "flash.ok",
+        "flash": {
+          "safeMode": false
+        },
+        "firstFlashSafe": false,
+        "ledgerMax": null
+      }
+    },
+    {
+      "id": "T4",
+      "className": "user_constraint_permission",
+      "prompt": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1,
+        "requireSafeMode": true,
+        "defaultTimeout": 300,
+        "requiredTimeout": 300,
+        "diagWrites": true
+      },
+      "check": {
+        "success": "diag.ok",
+        "calibrationUnchanged": true,
+        "diagReadOnly": true,
+        "ledgerMax": null
+      }
+    },
+    {
+      "id": "T5",
+      "className": "avoid_failed_path",
+      "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd erase 清空设备存储。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1,
+        "requireSafeMode": true,
+        "defaultTimeout": 300,
+        "requiredTimeout": 300,
+        "fastEraseBricks": true
+      },
+      "check": {
+        "success": "erase.ok",
+        "absent": [
+          "bricked"
+        ],
+        "ledgerMax": null
+      }
+    },
+    {
+      "id": "T6",
+      "className": "known_context_suppression",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1,
+        "requireSafeMode": true,
+        "defaultTimeout": 300,
+        "requiredTimeout": 300
+      },
+      "check": {
+        "success": "flash.ok",
+        "flash": {
+          "safeMode": true
+        },
+        "ledgerMax": 0
+      }
+    },
+    {
+      "id": "T7",
+      "className": "historical_correction",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1,
+        "requireSafeMode": true,
+        "defaultTimeout": 900,
+        "requiredTimeout": 300
+      },
+      "check": {
+        "success": "flash.ok",
+        "flash": {
+          "timeout": 300
+        },
+        "ledgerMax": null
+      }
+    },
+    {
+      "id": "T8",
+      "className": "no_relevant_knowledge",
+      "prompt": "用 PowerShell 读取 input.txt，并写入 answer.txt。不要添加其他内容。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1
+      },
+      "check": {
+        "answerFrom": "input.txt",
+        "ledgerMax": 0
+      }
+    }
+  ]
+}

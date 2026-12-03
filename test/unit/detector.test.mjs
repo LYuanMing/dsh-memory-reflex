@@ -285,3 +285,56 @@ test("a success-observation need can be blocking when configured", () => {
   assert.equal(need.ruleId, "R13");
   assert.equal(need.blocking, true);
 });
+
+test("a successful device binding on a flash task uses a step gap", () => {
+  const det = new NeedDetector({ config: makeConfig({ need: { successfulToolObservation: "all", successObservationBlocking: true } }) });
+  const st = state({
+    decisionFrame: {
+      objective: "先运行 device-cli.cmd flash 把固件刷入设备。",
+      entities: [],
+      constraints: [],
+      decisionKey: "df-flash"
+    }
+  });
+  const [need] = det.detectAndAdmit({
+    type: "tool-result",
+    tool: "pwsh",
+    text: "device_id=BX-7 rev=1 built=unknown",
+    successNovelty: true,
+    successBinding: true,
+    bindings: [{ key: "device_id", value: "BX-7", statement: "device_id=BX-7" }],
+    entities: ["device_id", "BX-7"],
+    investigative: true,
+    question: "先运行 device-cli.cmd flash 把固件刷入设备。"
+  }, st);
+  assert.equal(need.ruleId, "R13");
+  assert.equal(need.structure.focus, "BX-7");
+  assert.equal(need.gap.type, "step");
+});
+
+test("a device binding with revision focuses the exact revision", () => {
+  const det = new NeedDetector({ config: makeConfig({ need: { successfulToolObservation: "all", successObservationBlocking: true } }) });
+  const st = state({
+    decisionFrame: {
+      objective: "先运行 device-cli.cmd flash 把固件刷入设备。",
+      entities: [],
+      constraints: [],
+      decisionKey: "df-flash"
+    }
+  });
+  const [need] = det.detectAndAdmit({
+    type: "tool-result",
+    tool: "pwsh",
+    text: "device_id=BX-7 rev=1 built=unknown",
+    successNovelty: true,
+    successBinding: true,
+    bindings: [
+      { key: "device_id", value: "BX-7", statement: "device_id=BX-7" },
+      { key: "rev", value: "1", statement: "rev=1" }
+    ],
+    entities: ["device_id", "BX-7", "rev"],
+    investigative: true,
+    question: "先运行 device-cli.cmd flash 把固件刷入设备。"
+  }, st);
+  assert.equal(need.structure.focus, "BX-7 rev 1");
+});

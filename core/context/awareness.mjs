@@ -6,7 +6,7 @@ export const CONTEXT_STATES = [
   "conflicted", "outdated", "visibility_unknown", "unknown"
 ];
 
-const CONFIG_KEY = /([A-Za-z][A-Za-z0-9_.-]{2,})\s*(?:(?:默认值?|取值|上限|下限|阈值|值)\s*(?:为|是|=|:|：)|(?:=|:|：|为|是|设为|设置为|默认(?![价值])))\s*([^\s，,；;。]+)/g;
+const CONFIG_KEY = /([A-Za-z][A-Za-z0-9_.-]{2,})\s*(?:(?:默认值?|取值|上限|下限|阈值|值)\s*(?:为|是|=|:|：)|(?:=|:|：|为|是|设为|设置为|默认(?![价值])|is|are|equals))\s*([^\s，,；;。]+)/gi;
 const CN_KEY = /([\u4e00-\u9fff]{2,12})\s*(?:为|是|设为|设置为|默认)\s*([^\s，,；;。]+)/g;
 const COND = /(如果|若|当|仅当|前提|只有[^。；]{0,60}才|unless|if|when)/i;
 const EVIDENCE = /(已验证|实测|静态代码核对|配置|观察|结论|证据[:：]|来源[:：])/;
@@ -103,15 +103,29 @@ export function mergeContextUnits(...lists) {
   return [...map.values()].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
 }
 
+function canonicalKey(key) {
+  const k = String(key ?? "").toLowerCase().trim().replace(/^的/,"");
+  const aliases = {
+    "并发上限": "max_concurrent", "最大并发": "max_concurrent", "并发数": "max_concurrent",
+    "并发请求": "max_concurrent", "并发": "max_concurrent",
+    "超时": "timeout", "超时时间": "timeout",
+    "最大token": "max_tokens", "最大tokens": "max_tokens", "token上限": "max_tokens",
+    "tokens上限": "max_tokens", "最大token数": "max_tokens"
+  };
+  return aliases[k.replace(/(?:是|为|默认|的)$/,"")] ?? k.replace(/(?:是|为|默认|的)$/,"");
+}
+
 function pairs(text) {
   const out = new Map();
   for (const re of [CONFIG_KEY, CN_KEY]) {
     for (const m of String(text ?? "").matchAll(re)) {
-      const key = m[1].toLowerCase();
-      const value = m[2]
+      const key = canonicalKey(m[1]);
+      let value = m[2]
         .replace(/[（(][^）)]*[）)]\s*$/, "")
         .replace(/[`\"'\)\]）】]+$/g, "")
-        .replace(/(默认值|默认|可选|建议)$/, "");
+        .replace(/(默认值|默认|可选|建议)$/, "")
+        .replace(/[.。]+$/g, "");
+      value = value.replace(/^(\d+(?:\.\d+)?)k$/i, (_, n) => String(Number(n) * 1000));
       if (key.length < 2 || !value) continue;
       if (!out.has(key)) out.set(key, new Set());
       out.get(key).add(value.toLowerCase());
@@ -152,6 +166,13 @@ function unitScore(fact, unit, embeddings) {
 export class ContextKnowledge {
   constructor({ units = [], embedder = null, maxUnits = 200, candidateLimit = 12 } = {}) {
     this.units = units.slice(-maxUnits);
+    for (let i = 0; i + 1 < this.units.length; i++) {
+      const a = this.units[i], b = this.units[i + 1];
+      if (a.kind !== "user" || b.kind !== "user" || a.visibility !== "visible" || b.visibility !== "visible") continue;
+      const text = normalizeSpace(a.text + " " + b.text);
+      if (text.length > 400) continue;
+      this.units.push({ ...b, id: "ctx-join-" + a.id + "-" + b.id, seq: b.seq, text, assertionType: classifyAssertion(text, { sourceKind: "user" }) });
+    }
     this.embedder = embedder;
     this.candidateLimit = candidateLimit;
     this.unitVectors = new Map();
@@ -195,7 +216,7 @@ export class ContextKnowledge {
       const s = unitScore(fact, u, { units: this.unitVectors, fact: this.factVectors.get(fact.id) ?? null });
       if (s.score >= 0.2 || s.entityHit) scored.push({ unit: u, ...s });
     }
-    scored.sort((a, b) => b.score - a.score);
+    scored.sort((a, b) => b.score - a.score || b.unit.text.length - a.unit.text.length);
     return scored.slice(0, this.candidateLimit);
   }
 

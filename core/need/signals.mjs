@@ -201,7 +201,7 @@ export function successBindings({ text, entities = [], max = 2 } = {}) {
     const key = match[1];
     const value = match[2].replace(/[.)]+$/, "");
     if (!value || value.length > 80) continue;
-    const technical = wanted.has(key) || key.includes("_") || key.length >= 12;
+    const technical = wanted.has(key) || key.includes("_") || key.length >= 12 || /^(rev|revision|version)$/i.test(key);
     if (!technical) continue;
     if (/^https?$/i.test(key)) continue;
     const statement = match[0].replace(/\s+/g, " ").trim();

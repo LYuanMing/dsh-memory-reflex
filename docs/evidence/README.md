@@ -1385,3 +1385,26 @@
 - A 无 Reflex：5 条消息，回答“访问被拒绝”；B Reflex：前 5 条逐字节相同，追加 Reflex 块（385 字符，F006），回答“端口被占用 (port_held='COM15')”。
 - 证据 `docs/evidence/E7-REQUEST-AB-T0-20261203.json`（2,343 B，SHA256 `962d43dc…af9`）与 `E7-REQUEST-AB-T0-{A,B}-20261203.jsonl`；D-182；evaluation §2.87。
 - 限制：一臂一次、4B 模型、非盲测；B 可能只是复述注入短语。
+
+
+## 140. 真实决策任务 pilot：T2 成功未知对象（2026-12-03）
+
+- 套件 `eval/decision-suite/suite.json`，23 条冻结事实、4 个 topic；索引 `eval/index/decision-suite.json`（23 facts / 23 vectors / 4 topics，SHA256 `de02fe81…a2c1`）。
+- 任务 T2：先 `info` 再 `flash`；help 不显示 `--safe-mode`。
+- A 无记忆：180,080 ms 超时，无 flash；P 完整 Reflex：40,707 ms 成功，ledger 1，seq 22，174 tokens，只注入 F001（`BX-7 rev 1 ... 必须使用 --safe-mode`）。
+- 证据 `docs/evidence/DECISION-T2-AP-20261203.json`（1,683 B，SHA256 `762e2f74…fe10`）。
+- 限制：每臂一次、4B 模型、非盲测；A 超时是预算失败；不证明注意力或通用任务收益。
+
+## 141. 真实决策任务 pilot：T1 恢复与 T7 历史纠正（2026-12-03）
+
+- T1：A 240,075 ms 超时；P 176,335 ms 成功，ledger 1，221 tokens，注入 F004；P 执行 `release --force` 与 `flash --safe-mode`。
+- T7：A 240,089 ms 超时；P 240,229 ms 超时，ledger 0，无注入；F014（timeout=300）未被召回。
+- 证据 `docs/evidence/DECISION-T1-T7-AP-20261203.json`（2,364 B，SHA256 `dca3c30a…b2e9`）。
+- 限制：每臂一次；T7 是真实召回失败，不是成功；4B 模型。
+
+## 142. 上下文语义评估与测试基线（2026-12-03）
+
+- 20 条语义案例（精确、中文改写、英文改写、多消息、单位、条件、否定、历史、压缩、冲突）：state 0.70、decision 0.85、known suppression 0.70、novel recall 1.00、false suppression 0。
+- 剩余失败：单位等价 0/2、一个中文改写、否定状态标签；决策仍为注入。
+- 结果 `eval/results/context-semantic-evaluation.json`（8,532 B，SHA256 `5630367e…e23e`）；报告 `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`。
+- 测试：标准 556（538 pass + 18 skipped），full live 556/556；证据 `docs/evidence/tests-full-20261203av.txt`（41,722 B，`2606bbf9…034a`）与 `tests-full-20261203aw.txt`（41,627 B，`bbd45510…6bef`）。

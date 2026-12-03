@@ -8,7 +8,7 @@ Status as of 2026-12-03. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Git HEAD | `d29aa49` (`Refresh the release-check evidence`) | `git log -1`; working tree dirty for this round |
+| Git HEAD | `22076b2` at the start of this round; semantic/decision changes are uncommitted | `git log -1`; working tree dirty |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -86,12 +86,29 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 |---|---|
 | `docs/REAL_COGNITIVE_NEED_EVALUATION.md` | written this round |
 | `docs/MIXED_CORPUS_FACT_VALIDITY_EVALUATION.md` | written this round |
-| `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | not written |
-| `docs/USEFUL_ON_TIME_RECALL_REPORT.md` | not written |
-| `docs/REAL_EXECUTION_TASK_BENCHMARK.md` | not written |
+| `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | written (G0/G1/G2/G3 fixed-pool + 4-task pilot) |
+| `docs/USEFUL_ON_TIME_RECALL_REPORT.md` | written (12 injected cases; full denominator open) |
+| `docs/REAL_EXECUTION_TASK_BENCHMARK.md` | written (execution pilot, one positive A/B) |
 | `docs/REFLEX_ACCEPTANCE_STATUS.md` | this file |
 
 Earlier reports (`KSC_V2_CLIENT_INTEGRATION_REPORT.md`, `KNOWLEDGE_VALIDITY_GATE_REPORT.md`, `PRE_STEP_REVALIDATION_REPORT.md`, `CONTEXT_AWARENESS_EVALUATION.md`, `MEMORY_GAIN_EVALUATION.md`, `REAL_RUNTIME_RECALL_EVALUATION.md`, `BACKEND_CLIENT_ATTRIBUTION_MATRIX.md`) remain valid for their recorded builds. They are not silently promoted to the current build.
+
+
+## 8. 2026-12-03 addendum: decision and semantic checks
+
+These results are from build 22076b2 plus the uncommitted changes in this round. They are not a production acceptance.
+
+| Capability | Status | Evidence | Limit |
+|---|---|---|---|
+| Real decision tasks, T2 successful unknown object | one A/P pilot | A timed out at 180 s; P succeeded in 41 s, ledger 1, 174 tokens, exactly one fact (F001), injection at step 2 before first flash; `docs/evidence/DECISION-T2-AP-20261203.json` | n=1, 4B model, non-blind, A timeout is a budget failure |
+| Real decision tasks, T1 tool-failure recovery | one A/P pilot | A timed out at 240 s; P succeeded in 176 s, ledger 1, 221 tokens at step 4; `docs/evidence/DECISION-T1-T7-AP-20261203.json` | same |
+| Real decision tasks, T7 historical correction | negative | A and P both timed out at ~240 s; P had 0 injections; F014 was never surfaced | real recall failure |
+| Context semantic evaluation | partial | 20 cases: state 0.70, decision 0.85, known suppression 0.70, novel recall 1.00, false suppression 0; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, unit/paraphrase gaps |
+| Memory Gain causal ablation | implemented/tested | G0 20/40, G1 32/40, G2 35/40, G3 40/40; G3 is not equal to G1/G2; `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | fixed synthetic pools; real pilot 4/4 per arm |
+| Request-level useful OTR | partial | 12/12 injected cases useful and on time; actual request capture for COM15 A/B; `docs/REQUEST_LEVEL_USEFUL_OTR.md` | denominator is injections, not all needs |
+
+The three new reports are written but not yet committed when this addendum was added. The desktop build is still older than 22076b2; Shadow still cannot count this code.
+
 
 ## 7. Rules for reading this file
 
