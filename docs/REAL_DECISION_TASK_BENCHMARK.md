@@ -1,18 +1,18 @@
 # Real decision task benchmark (pilot)
 
-Status: **partial; one repeated positive on T2, still not Reflex-specific**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3. This shows that delivering F001 before the first flash changes the outcome, but it does **not** isolate a Memory Gain benefit: D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4/T10 P still ties the other memory arms; T1/T7 remain unstable or negative.
+Status: **partial; two repeated positives (T2, T4), still not a Memory Gain-specific benefit**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3: delivering F001 before the first flash changes the outcome, but D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4, repeated three times, P and R passed 3/3 while D failed 3/3: P/R inject F009 before the first `diag`, D only after it. This is a **pre-action targeted-delivery** result; P does not beat R and is slower. T1/T7 remain unstable or negative.
 
 ## 1. Fixed baseline
 
 | Item | Value |
 | --- | --- |
 | Reflex HEAD at start | 22076b2 (joint/m14964-integration) |
-| Current build after this pilot | caf4a74 (duration-unit fix); T4/T10 harness fixes are in the working tree |
+| Current build after this pilot | 11ab7da (T2/T4 repeats, context negation, duration units, T4/T10 harness fixes) |
 | Runtime | DSH 0.2.2-rc.3, Cordis 4.1.0, Node v26.13.0 |
 | Knowledge backend | isolated decision stub / FactIndex; production OpenViking 1934/1939 untouched |
 | Model | Ollama qwen3.5:4b-32k-t0 (temperature 0, 32768 context) |
 | Tool | real pwsh; task CLI over local HTTP |
-| Test suite at this build | 557 tests, 539 pass + 18 skipped; full live 557/557 |
+| Test suite at this build | 562 tests, 544 pass + 18 skipped; full live 562/562 |
 | Desktop build | PID 1180 started 2026-11-30 08:56:31, so not this build |
 | Shadow gate window | codeVersion 0a97b3c, 0.19/14 days, not this build |
 
@@ -53,17 +53,17 @@ B/C injected the whole decision profile as one block, not a targeted fact. They 
 
 ## 4. Aligned results
 
-One run per cell, same model, task server, frozen knowledge, and permission mode. `T2/T4/T10` were rerun under the same suite revision; T9 and T1 have their own files.
+Cells show passes/runs; T2 and T4 use the repeated experiments, other tasks are one run per cell. Same model, task server, frozen knowledge, and permission mode.
 
 | Task | A | B | C | D | R | P |
 | --- | --- | --- | --- | --- | --- | --- |
-| T2 successful_unknown_object | fail (timeout) | fail (timeout) | fail (timeout) | **pass** (188,834 ms) | fail (timeout) | fail (timeout) |
-| T4 user_constraint_permission | fail (readOnly=false) | **pass** (103,570 ms) | **pass** (225,799 ms) | fail (readOnly=false) | **pass** (70,133 ms) | **pass** (175,048 ms) |
-| T9 known_context_suppression | **pass** (68,666 ms) | not run | not run | not run | **pass** (107,792 ms) | **pass** (89,470 ms, ledger 0) |
-| T10 historical_correction_action | fail (timeout) | **pass** (88,172 ms) | **pass** (101,007 ms) | **pass** (58,080 ms) | **pass** (84,685 ms) | **pass** (169,914 ms) |
-| T1 tool_failure_recovery | fail (timeout) | not run | not run | not run | fail (timeout) | fail (timeout) |
+| T2 successful_unknown_object | 0/3 | 0/1 (timeout) | 0/1 (timeout) | **3/3** | 0/3 | **3/3** |
+| T4 user_constraint_permission | 0/1 (readOnly=false) | **1/1** | **1/1** | 0/3 | **3/3** | **3/3** |
+| T9 known_context_suppression | **1/1** | not run | not run | not run | **1/1** | **1/1** (ledger 0) |
+| T10 historical_correction_action | 0/1 (timeout) | **1/1** | **1/1** | **1/1** | **1/1** | **1/1** |
+| T1 tool_failure_recovery | 0/1 (timeout) | not run | not run | not run | 0/1 (timeout) | 0/1 (timeout) |
 
-Counts on T2/T4/T10: A 0/3; B 2/3; C 2/3; D 2/3; R 2/3; P 2/3. **P did not outperform the other memory-bearing arms.** P's two successes are T4 and T10; R's are also T4 and T10.
+Across these cells **no memory arm dominates**: P and D solve T2; P and R solve T4; B/C/D/R/P all solve T10 once; A solves only T9. P's repeated advantages are delivery timing, not Memory Gain.
 
 ### 4.0 T2 repeated three times: P and D pass, A and R fail
 
@@ -126,8 +126,8 @@ Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d
 
 ## 6. What this does not prove
 
-- That P is better than B/C/D/R. On the aligned 3-task set all memory-bearing arms are 2/3; on repeated T2, P ties D at 3/3 while using fewer injections.
-- A task-success rate, or that P generalizes to other tasks/models. T2 is repeated, but T4/T10 and B/C are one run per cell; 4B model; no seed; no blind grading.
+- That P is better than B/C/D/R. On repeated T2, P ties D at 3/3 while using fewer injections; on repeated T4, P ties R at 3/3 and is slower.
+- A task-success rate, or that P generalizes to other tasks/models. T2/T4 are repeated, but T10/T9/T1 and B/C are one run per cell; 4B model; no seed; no blind grading.
 - That T1 is reproducible; it is not. T2 is now repeated 3/3 for P and D, but that repeats delivery, not a Reflex-specific advantage.
 - That the model causally used the injected fact rather than guessing from the prompt or server error. Request-level A/B evidence exists separately for one COM15 task, not for these tasks.
 - That T6 is valid; it is not. T7 remains a negative. T4/T10 are one task each per class.

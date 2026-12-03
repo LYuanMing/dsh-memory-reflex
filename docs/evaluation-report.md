@@ -1446,3 +1446,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 证据 `eval/results/decision-benchmark-t2-repeats-20261203.json`、`decision-benchmark-t2-rd-repeats-20261203.json`、`docs/evidence/DECISION-T2-REPEATS-20261203.json`（3,142 B，SHA256 `385fe294…9b9a`）；D-185。
 - 限制：并发 2、4B t0、无 seed、单任务；D 无 ledger。
 - 限制：一格一次、4B 模型、非盲测；B/C 注入整份 23 条 profile 而非定向事实；不是 Task Success 率。
+
+
+### 2.92 T4 三次重复：P/R 3/3，D 0/3（2026-12-03）
+
+- 同一 T4、suite `bb931805…02df`、qwen3.5:4b-32k-t0、300 s；D/P 各 3 次，R 3 次。
+- D 0/3，全部 `diag_read_only`（81.6/102.4/102.5 s）；P 3/3（90.4/90.7/90.7 s，每次 1 次账本注入）；R 3/3（31.7/42.4/66.1 s）。
+- P/R 在第一次 `diag` 前注入 F009（187 tokens，seq 13），模型运行 `diag --read-only`；D 在第一次 `diag` 结果后才注入，模型说“普通 diag 是只读的”，没有补标志。
+- 结论：**行动前定向送达**的稳定差异，不是 Memory Gain；P 不优于 R，且比 R 慢。
+- 证据 `docs/evidence/DECISION-T4-REPEATS-20261203.json`（2,399 B，SHA256 `9ecae2be…43b1`）；结果 `eval/results/decision-benchmark-t4-pd-repeats-20261203.json`、`decision-benchmark-t4-r-repeats-20261203.json`；D-187。
+- 限制：4B t0、无 seed、单任务；D 无 ledger。

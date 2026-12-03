@@ -8,7 +8,7 @@ Status as of 2026-12-03. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Git HEAD | `22076b2` at the start of this round; semantic/decision changes are uncommitted | `git log -1`; working tree dirty |
+| Git HEAD | `11ab7da` (T2/T4 repeats, context negation, duration units, T4/T10 harness fixes) | `git log -1`; working tree clean |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -109,7 +109,7 @@ These results are from build 22076b2 plus the uncommitted changes in this round.
 | Memory Gain causal ablation | implemented/tested | G0 20/40, G1 32/40, G2 35/40, G3 40/40; G3 is not equal to G1/G2; `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | fixed synthetic pools; real pilot 4/4 per arm |
 | Request-level useful OTR | partial | 12/12 injected cases useful and on time; actual request capture for COM15 A/B; `docs/REQUEST_LEVEL_USEFUL_OTR.md` | denominator is injections, not all needs |
 
-The three new reports and the T1/T2/T7 evidence are committed in 0df448c; the control rows come from the following run. The desktop build is still older than 22076b2; Shadow still cannot count this code.
+The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control rows come from the following runs. The desktop build is still older than this code; Shadow still cannot count this build.
 
 
 ## 7. Rules for reading this file
