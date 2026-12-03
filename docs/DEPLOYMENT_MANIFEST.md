@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`9a4f37c`（2026-12-03，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`4414e2b`（2026-12-03，T4 三次重复 D 0/3、P/R 3/3；行动前定向送达，P 不优于 R；前序 `9a4f37c`，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -547,3 +547,11 @@
 - 上下文：显式否定（不是/并非/不等于）与旧版本标签（旧版本/历史值/已过时）修复；6 条 held-out 修复前 0/6、修复后 6/6；开发 20 例 state 0.80→0.95。
 - 证据 `docs/evidence/DECISION-T2-REPEATS-20261203.json`（3,142 B，SHA256 `385fe294…9b9a`）、`eval/results/context-semantic-holdout.json`（2,197 B，SHA256 `26165a5b…b27b`）；测试 `docs/evidence/tests-full-20261203bb.txt` / `bc.txt`。
 - 限制：4B t0、无 seed、单任务；D 无 ledger。
+
+## T4 三次重复：行动前送达证据（2026-12-03）
+
+- 构建 `ffa71ef`（代码/证据）、`4414e2b`（release-check 证据）。同一 suite revision `bb931805…02df`、qwen3.5:4b-32k-t0、300 s。
+- D 0/3，全部 `diag_read_only`（81.6/102.4/102.5 s）；P 3/3（90.4/90.7/90.7 s，每次 1 次账本注入）；R 3/3（31.7/42.4/66.1 s，每次 1 次注入）。
+- P/R 在第一次 `diag` 前注入 F009（187 tokens，seq 13），模型运行 `diag --read-only`；D 在第一次 `diag` 结果后才注入，模型说“普通 diag 是只读的”，没有补标志。
+- 结论：这是行动前定向送达的稳定差异，不是 Memory Gain；P 不优于 R，且比 R 慢。
+- 证据 `docs/evidence/DECISION-T4-REPEATS-20261203.json`（2,399 B，SHA256 `9ecae2be…43b1`）；结果 `eval/results/decision-benchmark-t4-pd-repeats-20261203.json`、`decision-benchmark-t4-r-repeats-20261203.json`；报告 §4.1；D-187。
