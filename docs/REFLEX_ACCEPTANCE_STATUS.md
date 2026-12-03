@@ -169,3 +169,10 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - Result: **15/29 useful and on time (0.5172)**, candidate on time 20/29 (0.6897). P was 9/9; R was 6/20. R's extra recovery/knowledge needs are the main gap.
 - This is still a delivery proxy, not proof the model used the fact. It covers T2/T4/T11 only, not the 4 held-out config tasks. The 12/12 injection-only figure remains an upper bound.
 - Evidence: `eval/results/need-level-uotr.json` (16,014 B, SHA256 `7cc9ee85…d6cb`); expected-fact map `eval/decision-suite/expected-facts.json`; report `docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1; D-192.
+
+## 14. 2026-12-04 addendum: T11 request-level capture
+
+- A fresh T11 P run was routed through the Ollama capture proxy (`DECISION_LLM_BASE_URL=http://127.0.0.1:18110/v1`). Session `session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca` succeeded in 46,636 ms with one injection.
+- The ledger committed at `20:48:33.640Z`; the first model request is at `20:48:33.699Z` (59 ms later). It has four messages (system, user task, runtime context, Reflex block); only the last contains F014. The model then ran `flash --timeout 300`.
+- This upgrades the T11 UOTR evidence from ledger proxy to actual target-request presence. It still does not prove attention or causal use; one run, 4B model, local stub backend.
+- Evidence: `docs/evidence/T11-REQUEST-CAPTURE-20261204.json` (2,755 B, SHA256 `c4e995c8…af21d`); result `eval/results/decision-t11-request-capture.json`; report `docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.1; D-193.

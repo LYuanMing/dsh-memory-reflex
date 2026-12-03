@@ -1507,3 +1507,9 @@
 - 旧 12/12 的分母是 injection。新增 `eval/need-level-uotr.mjs`，对 T2/T4/T11 的 29 个 admitted need 检查候选按时、选中与账本落盘；结果 **15/29 useful 且按时（0.5172）**，候选按时 20/29。P 9/9，R 6/20。
 - 仍是送达代理，不证明模型使用；只覆盖 T2/T4/T11，不含 4 条 held-out 配置任务。
 - 证据：`eval/results/need-level-uotr.json`（16,014 B，SHA256 `7cc9ee8513f3f1f9a928fe5959ec8c8f1a9f242c5846aadfeb609dd7d718d6cb`）；`eval/decision-suite/expected-facts.json`；`eval/need-level-uotr.mjs`；D-192；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1；evaluation §2.96。
+
+## 155. T11 请求捕获：F014 在首次模型请求内（2026-12-04）
+
+- T11 P 经 Ollama 捕获代理；`session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca`，46,636 ms，1 次注入。账本 20:48:33.640Z，首次请求 20:48:33.699Z（+59 ms）。请求四条消息，只有最后一条 Reflex 块含 F014；随后 `flash --timeout 300` 成功。
+- 证明目标请求实际包含 F014，不证明注意力或因果使用；单次、4B、stub 后端。
+- 证据：`docs/evidence/T11-REQUEST-CAPTURE-20261204.json`（2,755 B，SHA256 `c4e995c85a946c53a9d5827c585ab008d3dbbf3e51210d3e7da2ce68705af21d`）；结果 `eval/results/decision-t11-request-capture.json`；D-193；报告 §3.1；evaluation §2.97。

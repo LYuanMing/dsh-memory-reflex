@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "c5bd00e65ac8a12190d0329b2cec29d2bca24c33778dd086eb2ca1a64c2a391a",
-      "bytes": 337534
+      "sha256": "662186f5f2c20f49fe261c26e30255cc012f3e72e6d1487db8e510f538524a44",
+      "bytes": 338590
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "70693352cc4a9ea866b83f042b7c57ac5e37c59cd3a68e39da984ad57e61e1c9",
-      "bytes": 194271
+      "sha256": "cad1753f06c35142c60ffbe46a00c5a53c3ac48c9ebe81ffa5a995046fb6d156",
+      "bytes": 195130
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "6355b379dd2ac4c40afc10819d6ec7c737815cbb1583be7cabcc25bd39299e79",
-      "bytes": 88344
+      "sha256": "a91724dd49261767353aef94405537bc2c8db9b3b16cd532459e71fed74a9ba6",
+      "bytes": 89146
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "59769d78a31a9b99ba144eae0372587346121a3ec15bb37cee7a0cdf50274ff1",
-      "bytes": 206905
+      "sha256": "f5e02888e133515097247e281986bb9dd2725a3ae4d0f0944dcf2d4f7ebc7326",
+      "bytes": 207612
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "698d331c37368535ac3eeca165ad99db75cde3fee9b9ea6460b0c3431b8ac952",
-      "bytes": 19789
+      "sha256": "93b97e220c223e90523188000ede3126d0fb80f4f4f617ce589a91c1a279a125",
+      "bytes": 20700
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1124,8 +1124,8 @@
     },
     "requestLevelUotr": {
       "path": "docs/REQUEST_LEVEL_USEFUL_OTR.md",
-      "sha256": "385da5d5d47d9eae22a72960f96cdbcafda43ef5ad1d7eab95d261f81ce0680e",
-      "bytes": 5597
+      "sha256": "af06c71c09235307bc71df2c1e4e6d2cf7e73cf1c62344eef6a4a689f80bd708",
+      "bytes": 6530
     },
     "decisionT2Evidence": {
       "path": "docs/evidence/DECISION-T2-AP-20261203.json",
@@ -1311,6 +1311,16 @@
       "path": "eval/decision-suite/expected-facts.json",
       "sha256": "248cb98549258ce4da71f1ba14fa291b31e90e4ad2b321dc8a7f0a3005cb916d",
       "bytes": 418
+    },
+    "t11RequestCaptureEvidence": {
+      "path": "docs/evidence/T11-REQUEST-CAPTURE-20261204.json",
+      "sha256": "c4e995c85a946c53a9d5827c585ab008d3dbbf3e51210d3e7da2ce68705af21d",
+      "bytes": 2755
+    },
+    "t11RequestCaptureResult": {
+      "path": "eval/results/decision-t11-request-capture.json",
+      "sha256": "9683b27b59c9c3f7b5c1240cedbe4e23160c30a7937d209b36e708f70ea4846b",
+      "bytes": 3239
     }
   },
   "acceptance": {
@@ -7681,6 +7691,38 @@
           "sha256": "7cc9ee8513f3f1f9a928fe5959ec8c8f1a9f242c5846aadfeb609dd7d718d6cb",
           "bytes": 16014
         }
+      },
+      "t11RequestCapture": {
+        "status": "request-level-delivery-proof",
+        "task": "T11",
+        "arm": "P",
+        "session": "session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca",
+        "runId": "2026-12-03T20-48-30-942Z",
+        "ledgerAt": "2026-12-03T20:48:33.640Z",
+        "firstRequestAt": "2026-12-03T20:48:33.699Z",
+        "millisecondsAfterLedger": 59,
+        "firstRequestMessages": 4,
+        "onlyLastMessageHasF014": true,
+        "flash": {
+          "timeout": 300,
+          "safeMode": false
+        },
+        "result": {
+          "path": "eval/results/decision-t11-request-capture.json",
+          "sha256": "9683b27b59c9c3f7b5c1240cedbe4e23160c30a7937d209b36e708f70ea4846b",
+          "bytes": 3239
+        },
+        "evidence": {
+          "path": "docs/evidence/T11-REQUEST-CAPTURE-20261204.json",
+          "sha256": "c4e995c85a946c53a9d5827c585ab008d3dbbf3e51210d3e7da2ce68705af21d",
+          "bytes": 2755
+        },
+        "limitations": [
+          "single run",
+          "4B temperature-0 model, no seed",
+          "capture records messages, not attention or causal use",
+          "local stub backend, not production OpenViking"
+        ]
       }
     },
     "capabilities": [
@@ -7825,7 +7867,7 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T20:43:55.478Z",
+  "updatedAt": "2026-12-03T20:54:45.301Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
     "standard": "docs/evidence/tests-full-20261204g.txt",

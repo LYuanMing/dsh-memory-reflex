@@ -1491,3 +1491,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 结果：29 个 admitted need，候选按时 20 个（0.6897），useful 且按时 **15 个（0.5172）**。P 为 9/9；R 为 6/20，主要差在 R 额外产生的 recovery/knowledge need 没有选中期望事实。
 - 这是送达代理，不是模型使用证明；只覆盖 T2/T4/T11，不含 4 条 held-out 配置任务；12/12 仅保留为 injection 分母上界。
 - 证据 `eval/results/need-level-uotr.json`（16,014 B，SHA256 `7cc9ee85…d6cb`）；映射 `eval/decision-suite/expected-facts.json`；脚本 `eval/need-level-uotr.mjs`；D-192；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1。
+
+### 2.97 T11 请求捕获：F014 在首次模型请求内（2026-12-04）
+
+- 新增 `DECISION_LLM_BASE_URL` 覆盖，T11 P 经 Ollama 捕获代理运行；`session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca`，46,636 ms，1 次注入。
+- 账本 `20:48:33.640Z`；首次模型请求 `20:48:33.699Z`，相差 59 ms。请求四条消息（system、user 任务、runtime context、Reflex 块），**只有最后一条含 F014**；随后模型执行 `flash --timeout 300`，任务成功。
+- 这把 T11 的 UOTR 证据从账本代理升级为“目标请求实际包含事实”。仍不证明注意力或因果使用；单次、4B、stub 后端。
+- 证据 `docs/evidence/T11-REQUEST-CAPTURE-20261204.json`（2,755 B，SHA256 `c4e995c8…af21d`）；结果 `eval/results/decision-t11-request-capture.json`；D-193；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.1。

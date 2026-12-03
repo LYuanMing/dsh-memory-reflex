@@ -36,6 +36,12 @@ The stronger evidence is the target-request capture in `docs/evidence/E7-REQUEST
 
 This shows the block was in the actual model request, not just in the session log. It still does not prove attention or causal use; the model could repeat the injected phrase.
 
+### 3.1 T11 request capture: the expected fact is in the target request
+
+A second capture on the T11 P run (`session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca`, 46,636 ms, one injection) is stronger for the request-level claim: the first model request already contains the Reflex block with F014. The ledger committed at `2026-12-03T20:48:33.640Z`; the first request is at `2026-12-03T20:48:33.699Z`, 59 ms later. The request has four messages (system, user task, runtime context, Reflex block); only the last contains F014. The model then called `device-cli.cmd flash --timeout 300` and the task succeeded.
+
+This proves the expected fact was in the target request before the first tool action. It does not prove attention or causal use. Evidence: `docs/evidence/T11-REQUEST-CAPTURE-20261204.json` (2,755 B, SHA256 `c4e995c8…af21d`); result `eval/results/decision-t11-request-capture.json`; capture `_work/t11-capture/requests.jsonl`.
+
 ## 4. Denominator problem
 
 The 12/12 above divides by injections, not by all external-knowledge needs. A true request-level UOTR needs:

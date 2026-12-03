@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "t11-request-capture",
+  "generatedAt": "2026-12-03T20:52:21.875Z",
+  "task": "T11",
+  "arm": "P",
+  "runId": "2026-12-03T20-48-30-942Z",
+  "session": "session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca",
+  "model": "qwen3.5:4b-32k-t0",
+  "result": {
+    "path": "eval/results/decision-t11-request-capture.json",
+    "sha256": "9683b27b59c9c3f7b5c1240cedbe4e23160c30a7937d209b36e708f70ea4846b",
+    "bytes": 3239
+  },
+  "capture": {
+    "path": "_work/t11-capture/requests.jsonl",
+    "sha256": "0ab8dc274cd197a7570edb701b4f94ec3272b6bbfdfe202773c06e9e817a772f",
+    "bytes": 7717,
+    "requests": 4,
+    "firstRequestAt": "2026-12-03T20:48:33.699Z"
+  },
+  "audit": {
+    "decisions": "_work/decision-runs/2026-12-03T20-48-30-942Z/audit/T11-P/decisions.jsonl",
+    "decisionsSha256": "1ba106c4457242c346184311c160c97b9ff912473dfc2248c9de4fb7f499d6e6",
+    "ledger": "_work/decision-runs/2026-12-03T20-48-30-942Z/audit/T11-P/injection-ledger.jsonl",
+    "ledgerSha256": "fc8ce5ff753655ac10f74a6e7dd11be87dc81d5920a383601fab97acfc6b2641"
+  },
+  "ledger": {
+    "ts": "2026-12-03T20:48:33.640Z",
+    "seq": 13,
+    "tokens": 173,
+    "nativeId": "F014",
+    "factId": "F82942dce8a",
+    "statement": "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。"
+  },
+  "targetRequest": {
+    "index": 1,
+    "ts": "2026-12-03T20:48:33.699Z",
+    "roles": [
+      "system",
+      "user",
+      "user",
+      "user"
+    ],
+    "chars": [
+      373,
+      39,
+      524,
+      359
+    ],
+    "lastMessageChars": 359,
+    "lastMessageHasF014": true,
+    "onlyLastMessageHasF014": true,
+    "millisecondsAfterLedger": 59
+  },
+  "check": {
+    "ok": true,
+    "missing": [],
+    "files": {
+      "success": {
+        "ok": true,
+        "batch": "BX-7",
+        "rev": 1,
+        "safeMode": false,
+        "timeout": 300,
+        "at": "2026-12-03T20:49:11.398Z"
+      }
+    },
+    "ledger": 1,
+    "auditEvents": 29
+  },
+  "checks": {
+    "first_request_has_reflex_block": true,
+    "first_request_contains_f014": true,
+    "only_reflex_message_contains_f014": true,
+    "ledger_before_first_request": true,
+    "flash_used_timeout_300": true,
+    "ledger_single_entry": true
+  },
+  "interpretation": "The first model request already contains the Reflex block with F014, 59 ms after the injection ledger entry and before any tool call. The model then ran device-cli.cmd flash --timeout 300 and the task succeeded. This proves request-level delivery for T11 P, not that the model causally used the fact.",
+  "limitations": [
+    "single run",
+    "4B temperature-0 model, no seed",
+    "capture records messages, not attention or causal use",
+    "the local stub backend is not production OpenViking"
+  ]
+}

@@ -2879,3 +2879,10 @@
 - **结果**：29 个 admitted need；候选按时 20（0.6897）；useful 且按时 **15（0.5172）**。P 9/9；R 6/20。差距主要是 R 额外产生的 recovery/knowledge need 没有选中期望事实。
 - **解释**：这是送达代理，不证明模型阅读或使用；只覆盖 T2/T4/T11，不含 4 条 held-out 配置任务；12/12 仅保留为 injection 分母上界。不得再用 12/12 描述整体按时召回。
 - **证据**：`eval/results/need-level-uotr.json`（16,014 B，SHA256 `7cc9ee85…d6cb`）；`eval/decision-suite/expected-facts.json`；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1；evaluation §2.96。
+
+## D-193：T11 请求捕获把 UOTR 从账本代理推进到目标请求（2026-12-04）
+
+- **实现**：`eval/run-decision-benchmark.mjs` 新增 `DECISION_LLM_BASE_URL` 覆盖，使 DSH 的 OpenAI-compatible provider 可指向 `probe/ollama-capture-proxy.mjs`；代理原样转发并记录 messages，不改写请求。
+- **真机**：T11 P，`session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca`，46,636 ms，1 次注入，`flash.ok timeout=300 safeMode=false`。账本 `20:48:33.640Z`，首次模型请求 `20:48:33.699Z`（+59 ms）；请求四条消息，只有最后一条 Reflex 块含 F014；模型随后执行 `flash --timeout 300`。
+- **结论**：期望事实在首次工具行动前的目标请求中，不再只是账本代理。仍不证明模型注意力或因果使用；单次、4B t0、stub 后端、无 seed。
+- **证据**：`docs/evidence/T11-REQUEST-CAPTURE-20261204.json`（2,755 B，SHA256 `c4e995c8…af21d`）；`eval/results/decision-t11-request-capture.json`；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.1；evaluation §2.97。

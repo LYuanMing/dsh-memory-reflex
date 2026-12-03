@@ -21,6 +21,7 @@ mkdirSync(runsRoot,{recursive:true});
 const runIndexPath=join(runsRoot,"decision-suite.index.json");
 copyFileSync(join(root,"eval","index","decision-suite.json"),runIndexPath);
 const model=process.env.DECISION_MODEL??"qwen3.5:4b-32k-t0";
+const llmBaseUrl=process.env.DECISION_LLM_BASE_URL??"http://127.0.0.1:11434/v1";
 const sha=(b)=>createHash("sha256").update(b).digest("hex");
 function basePatch(modelName){return `- id: llm-deepseek
   disabled: true
@@ -33,7 +34,7 @@ function basePatch(modelName){return `- id: llm-deepseek
         providers:
           ollama:
             api: openai-completions
-            baseURL: http://127.0.0.1:11434/v1
+            baseURL: ${llmBaseUrl}
             apiKeyEnv: OLLAMA_API_KEY
             models:
               - id: ${modelName}

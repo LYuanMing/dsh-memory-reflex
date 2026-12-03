@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`9409066`（2026-12-04，请求级 UOTR 改用全部 admitted need 做分母：T2/T4/T11 29 个 need 中 15 个 useful 且按时（0.5172），候选按时 20/29；旧 12/12 只保留为 injection 分母上界；仍是送达代理，不含 4 条 held-out 配置任务；567 tests / 549 pass + 18 skipped；前序 `ffa99e0`，T11 官方 B/C 臂）。
+**最新构建**：`9409066` + T11 请求捕获（待提交）：T11 P 经捕获代理，账本后 59 ms 的首次模型请求已含 F014，模型随后 `flash --timeout 300`；把 UOTR 从账本代理推进到目标请求，仍不证明因果使用；567 tests / 549 pass + 18 skipped；前序 `9409066`，need-level UOTR 15/29）。
 **前序构建**：`227237d`（2026-12-04，R14 默认参数需求：T7 第一次 flash 前注入 F014，但任务仍因未声明 safe-mode 超时；567 tests / 549 pass + 18 skipped，full live 567/567；前序 `5ebc516`，注入以 DSH 上下文注入卡片显示：`injection.form=notice`、`source.summary`，真机 session-90b7e006 seq 25；564 tests / 546 pass + 18 skipped，full live 564/564；前序 `ebaecb6`，m42356 验收结论：T2/T4 重复证明送达时机，不是 Memory Gain；开发套件非 held-out；T1/T7 负结果；生产仍 blocked；前序 `4414e2b`，T4 三次重复 D 0/3、P/R 3/3；前序 `9a4f37c`，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
@@ -597,3 +597,10 @@
 - 结果：候选按时 20/29（0.6897），useful 且按时 **15/29（0.5172）**。P 9/9；R 6/20，差在 R 额外产生的 recovery/knowledge need。
 - 这是送达代理，不证明模型使用；只覆盖 T2/T4/T11，不含 4 条 held-out 配置任务；12/12 仅保留为 injection 分母上界。
 - 证据 `eval/results/need-level-uotr.json`（16,014 B，SHA256 `7cc9ee85…d6cb`）；`eval/decision-suite/expected-facts.json`；`eval/need-level-uotr.mjs`；D-192；报告 §4.1；evaluation §2.96。
+
+### T11 请求捕获：F014 在首次模型请求内（2026-12-04）
+
+- `eval/run-decision-benchmark.mjs` 新增 `DECISION_LLM_BASE_URL` 覆盖；T11 P 经 `probe/ollama-capture-proxy.mjs` 运行。
+- `session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca`，46,636 ms，1 次注入，`flash.ok timeout=300 safeMode=false`。账本 `20:48:33.640Z`，首次模型请求 `20:48:33.699Z`（+59 ms）；请求四条消息，只有最后一条 Reflex 块含 F014；模型随后执行 `flash --timeout 300`。
+- 结论：期望事实在首次工具行动前的目标请求中；不证明注意力或因果使用，单次、4B t0、stub 后端。
+- 证据 `docs/evidence/T11-REQUEST-CAPTURE-20261204.json`（2,755 B，SHA256 `c4e995c8…af21d`）；结果 `eval/results/decision-t11-request-capture.json`；D-193；报告 §3.1；evaluation §2.97。
