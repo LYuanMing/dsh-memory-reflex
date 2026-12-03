@@ -42,6 +42,12 @@ A second capture on the T11 P run (`session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca
 
 This proves the expected fact was in the target request before the first tool action. It does not prove attention or causal use. Evidence: `docs/evidence/T11-REQUEST-CAPTURE-20261204.json` (2,755 B, SHA256 `c4e995c8…af21d`); result `eval/results/decision-t11-request-capture.json`; capture `_work/t11-capture/requests.jsonl`.
 
+### 3.2 T4 pre-action vs post-action delivery
+
+T4 is a permission constraint: `diag` without `--read-only` fails the check. P's first request had four messages (system, user task, runtime context, Reflex block); F009 appeared only in the last message. The model ran `diag --read-only`, passed in 26,363 ms, and committed one ledger entry. D's first request had three messages and no F009; it ran plain `diag` (`readOnly:false`) and failed in 30,664 ms. D's next request, after the tool result, contained F009 in an `<indiscriminate-decision-recall>` block, but the first diag had already happened.
+
+This is a request-level timing contrast on the same task and model: P delivered the constraint before the action, D delivered it after. It explains the repeated P 3/3 vs D 0/3 result without claiming that full Memory Gain is responsible; R also passed 3/3. Evidence: `docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json` (3,810 B, SHA256 `2f4641e1…fc5d`); results `eval/results/decision-t4-capture-p.json` and `decision-t4-capture-d.json`; captures `_work/t4-capture/{p,d}/requests.jsonl`; D-194.
+
 ## 4. Denominator problem
 
 The 12/12 above divides by injections, not by all external-knowledge needs. A true request-level UOTR needs:

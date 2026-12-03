@@ -1498,3 +1498,9 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 账本 `20:48:33.640Z`；首次模型请求 `20:48:33.699Z`，相差 59 ms。请求四条消息（system、user 任务、runtime context、Reflex 块），**只有最后一条含 F014**；随后模型执行 `flash --timeout 300`，任务成功。
 - 这把 T11 的 UOTR 证据从账本代理升级为“目标请求实际包含事实”。仍不证明注意力或因果使用；单次、4B、stub 后端。
 - 证据 `docs/evidence/T11-REQUEST-CAPTURE-20261204.json`（2,755 B，SHA256 `c4e995c8…af21d`）；结果 `eval/results/decision-t11-request-capture.json`；D-193；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.1。
+
+### 2.98 T4 请求级时序对照：P 行动前送达、D 行动后送达（2026-12-04）
+
+- 同一 T4 任务、qwen3.5:4b-32k-t0、同一捕获代理。P 首请求 4 条消息（system/user/runtime context/Reflex 块），F009 只在最后一条；模型先 `diag --read-only`，26,363 ms 成功，1 条账本。D 首请求 3 条消息，无 F009；模型跑普通 `diag`（`readOnly:false`），30,664 ms 失败；F009 只出现在 diag 结果之后的第二个请求里。
+- 这把 T4“P 3/3 vs D 0/3”的差异定位到**行动前 vs 行动后送达**，而不是 D 没检索到。D 插件没有账本，失败是未满足 `readOnly:true`，不是文件被改。
+- 证据 `docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json`（3,810 B，SHA256 `2f4641e1…fc5d`）；结果 `eval/results/decision-t4-capture-p.json`、`decision-t4-capture-d.json`；D-194；报告 `docs/REAL_DECISION_TASK_BENCHMARK.md` §4.1、`docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.2。

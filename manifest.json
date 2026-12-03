@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "662186f5f2c20f49fe261c26e30255cc012f3e72e6d1487db8e510f538524a44",
-      "bytes": 338590
+      "sha256": "746872a0707c1249fd6c01faf639b3b0de98d279c4ef61669f5bbfe6ff440bab",
+      "bytes": 340411
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "cad1753f06c35142c60ffbe46a00c5a53c3ac48c9ebe81ffa5a995046fb6d156",
-      "bytes": 195130
+      "sha256": "901356c8e75fddce5deb8116c36432d98bf65674053b588ee188901e35559b6d",
+      "bytes": 196098
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "d21bafe426d44fbaf980a4ad5118ccbd7e9ae8cb019b97e4831df7479b6b810b",
-      "bytes": 89120
+      "sha256": "ea5894cb1a78b8152cd1fb12c92ae3cfb2ad3dfdf6886479af80ca63e03242c6",
+      "bytes": 89884
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "f5e02888e133515097247e281986bb9dd2725a3ae4d0f0944dcf2d4f7ebc7326",
-      "bytes": 207612
+      "sha256": "f8c849974859169df15148ad7b810318b90155dc0435dc6a581daecc569966a1",
+      "bytes": 208428
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "93b97e220c223e90523188000ede3126d0fb80f4f4f617ce589a91c1a279a125",
-      "bytes": 20700
+      "sha256": "fa9f302b944bbc4643aaac5ceb8950dfc381e1cdb18a6840f1f43b6eb045ca6b",
+      "bytes": 21598
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "c041ff0a713b1b951ad3bed3003f5b37f422b4b230868a61f3ebd32597b12770",
-      "bytes": 20841
+      "sha256": "239aab258599766dc49d7afdfb454b7d8d28a7e40253cea0c0bd98adfeac19c4",
+      "bytes": 21613
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1124,8 +1124,8 @@
     },
     "requestLevelUotr": {
       "path": "docs/REQUEST_LEVEL_USEFUL_OTR.md",
-      "sha256": "af06c71c09235307bc71df2c1e4e6d2cf7e73cf1c62344eef6a4a689f80bd708",
-      "bytes": 6530
+      "sha256": "da83e8cecfc0d33d2f652e1ba4addf587f5cd54b80fac9d4bd9da5904753c50b",
+      "bytes": 7634
     },
     "decisionT2Evidence": {
       "path": "docs/evidence/DECISION-T2-AP-20261203.json",
@@ -1321,6 +1321,21 @@
       "path": "eval/results/decision-t11-request-capture.json",
       "sha256": "9683b27b59c9c3f7b5c1240cedbe4e23160c30a7937d209b36e708f70ea4846b",
       "bytes": 3239
+    },
+    "t4PreactionCaptureEvidence": {
+      "path": "docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json",
+      "sha256": "2f4641e17c2f7bf4d28ba8680c1edffdd8b4e1ad535578fb067ab2e0fd13fc5d",
+      "bytes": 3810
+    },
+    "decisionT4CaptureP": {
+      "path": "eval/results/decision-t4-capture-p.json",
+      "sha256": "2c72950f456066acf3afc43e7075e09d40f123d4229a0413b6a222634a68cff8",
+      "bytes": 2908
+    },
+    "decisionT4CaptureD": {
+      "path": "eval/results/decision-t4-capture-d.json",
+      "sha256": "45a3c9422a357936bb9b38c4b653d7cdaf3ed40719449a0d11747550eeaaeae3",
+      "bytes": 3257
     }
   },
   "acceptance": {
@@ -7723,6 +7738,51 @@
           "capture records messages, not attention or causal use",
           "local stub backend, not production OpenViking"
         ]
+      },
+      "t4PreactionCapture": {
+        "status": "request-level-timing-proof",
+        "task": "T4",
+        "model": "qwen3.5:4b-32k-t0",
+        "P": {
+          "runId": "2026-12-03T20-59-34-906Z",
+          "durationMs": 26363,
+          "success": true,
+          "firstRequestMessages": 4,
+          "onlyReflexMessageHasF009": true,
+          "ledger": 1
+        },
+        "D": {
+          "runId": "2026-12-03T21-02-22-135Z",
+          "durationMs": 30664,
+          "success": false,
+          "firstRequestMessages": 3,
+          "firstRequestHasF009": false,
+          "f009OnlyInSecondRequest": true,
+          "ledger": 0
+        },
+        "evidence": {
+          "path": "docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json",
+          "sha256": "2f4641e17c2f7bf4d28ba8680c1edffdd8b4e1ad535578fb067ab2e0fd13fc5d",
+          "bytes": 3810
+        },
+        "resultP": {
+          "path": "eval/results/decision-t4-capture-p.json",
+          "sha256": "2c72950f456066acf3afc43e7075e09d40f123d4229a0413b6a222634a68cff8",
+          "bytes": 2908
+        },
+        "resultD": {
+          "path": "eval/results/decision-t4-capture-d.json",
+          "sha256": "45a3c9422a357936bb9b38c4b653d7cdaf3ed40719449a0d11747550eeaaeae3",
+          "bytes": 3257
+        },
+        "interpretation": "P delivered F009 before the first diag; D delivered it only after the first diag result. This explains the repeated P 3/3 vs D 0/3 result without isolating Memory Gain.",
+        "limitations": [
+          "one run per arm",
+          "4B temperature-0 model, no seed",
+          "D has no Reflex ledger",
+          "capture records messages, not attention",
+          "T4 success requires readOnly=true"
+        ]
       }
     },
     "capabilities": [
@@ -7867,7 +7927,7 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T20:56:58.541Z",
+  "updatedAt": "2026-12-03T21:12:36.416Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
     "standard": "docs/evidence/tests-full-20261204g.txt",

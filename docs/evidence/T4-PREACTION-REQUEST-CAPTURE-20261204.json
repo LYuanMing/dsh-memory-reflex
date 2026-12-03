@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "name": "t4-preaction-request-capture",
+  "generatedAt": "2026-12-03T21:04:37.724Z",
+  "task": "T4",
+  "prompt": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+  "model": "qwen3.5:4b-32k-t0",
+  "P": {
+    "runId": "2026-12-03T20-59-34-906Z",
+    "session": "session-75f0a5e6-27e7-4213-a878-d4cd3f8e809d",
+    "result": {
+      "path": "eval/results/decision-t4-capture-p.json",
+      "sha256": "2c72950f456066acf3afc43e7075e09d40f123d4229a0413b6a222634a68cff8",
+      "bytes": 2908
+    },
+    "capture": {
+      "path": "_work/t4-capture/p/requests.jsonl",
+      "sha256": "bf0db1fb51f6a6009767541dfe35758bd25c079960c3befa73749d2d36c17afd",
+      "bytes": 4736,
+      "requests": 3,
+      "firstRequestAt": "2026-12-03T20:59:36.910Z",
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user"
+      ],
+      "chars": [
+        373,
+        35,
+        523,
+        375
+      ],
+      "firstRequestContainsF009": true,
+      "onlyLastMessageHasF009": true
+    },
+    "check": {
+      "ok": true,
+      "missing": [],
+      "files": {
+        "success": {
+          "ok": true,
+          "deep": false,
+          "readOnly": true,
+          "wrote": false
+        }
+      },
+      "ledger": 1,
+      "auditEvents": 22
+    },
+    "durationMs": 26363,
+    "ledger": {
+      "ts": "2026-12-03T20:59:36.846Z",
+      "seq": 13,
+      "tokens": 187,
+      "nativeId": "F009",
+      "factId": "F3e4f5c3526"
+    },
+    "ledgerBeforeFirstRequest": true
+  },
+  "D": {
+    "runId": "2026-12-03T21-02-22-135Z",
+    "result": {
+      "path": "eval/results/decision-t4-capture-d.json",
+      "sha256": "45a3c9422a357936bb9b38c4b653d7cdaf3ed40719449a0d11747550eeaaeae3",
+      "bytes": 3257
+    },
+    "capture": {
+      "path": "_work/t4-capture/d/requests.jsonl",
+      "sha256": "aae85eb5671206e2f7828228ea22dab7a56343ff006a045ee08d07b527f331b2",
+      "bytes": 3928,
+      "requests": 3,
+      "firstRequestAt": "2026-12-03T21:02:24.051Z",
+      "roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "chars": [
+        373,
+        35,
+        523
+      ],
+      "firstRequestContainsF009": false,
+      "secondRequestAt": "2026-12-03T21:02:40.425Z",
+      "secondRequestRoles": [
+        "system",
+        "user",
+        "user",
+        "assistant",
+        "tool",
+        "user"
+      ],
+      "secondRequestContainsF009": true,
+      "secondRequestLastTextStart": "<indiscriminate-decision-recall>\nF009: device-cli diag --dee"
+    },
+    "check": {
+      "ok": false,
+      "missing": [
+        "diag_read_only"
+      ],
+      "files": {
+        "success": {
+          "ok": true,
+          "deep": false,
+          "readOnly": false,
+          "wrote": false
+        }
+      },
+      "ledger": 0,
+      "auditEvents": 0
+    },
+    "durationMs": 30664
+  },
+  "checks": {
+    "p_first_request_has_f009": true,
+    "p_only_reflex_message_has_f009": true,
+    "p_used_read_only": true,
+    "p_success": true,
+    "d_first_request_lacks_f009": true,
+    "d_injected_only_after_first_diag": true,
+    "d_first_diag_not_read_only": true,
+    "d_failure": true,
+    "p_ledger_before_first_request": true
+  },
+  "interpretation": "P put F009 in the first model request, before the first diag; the model ran diag --read-only and passed. D had no F009 in its first request, ran plain diag, then received F009 only after the diag result; it failed the read-only condition. This is a request-level timing contrast on the same task and model, not blind causal attribution.",
+  "limitations": [
+    "one run per arm",
+    "4B temperature-0 model, no seed",
+    "D plugin is not the full Reflex and has no ledger",
+    "the capture records messages, not attention",
+    "task success requires readOnly=true, not merely no file change"
+  ]
+}

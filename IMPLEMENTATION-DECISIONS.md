@@ -2886,3 +2886,12 @@
 - **真机**：T11 P，`session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca`，46,636 ms，1 次注入，`flash.ok timeout=300 safeMode=false`。账本 `20:48:33.640Z`，首次模型请求 `20:48:33.699Z`（+59 ms）；请求四条消息，只有最后一条 Reflex 块含 F014；模型随后执行 `flash --timeout 300`。
 - **结论**：期望事实在首次工具行动前的目标请求中，不再只是账本代理。仍不证明模型注意力或因果使用；单次、4B t0、stub 后端、无 seed。
 - **证据**：`docs/evidence/T11-REQUEST-CAPTURE-20261204.json`（2,755 B，SHA256 `c4e995c8…af21d`）；`eval/results/decision-t11-request-capture.json`；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.1；evaluation §2.97。
+
+## D-194：T4 请求级时序证明行动前送达与行动后送达的差异（2026-12-04）
+
+- **目的**：T4 重复实验显示 P 3/3 成功、D 0/3 失败，但此前只有审计级“注入发生在第几步”的证据。本轮用同一任务、同一模型、同一捕获代理，比较首个模型请求是否含 F009。
+- **P**：runId `2026-12-03T20-59-34-906Z`；26,363 ms；`diag.ok deep=false readOnly=true wrote=false`，账本 1 条。首个请求 `20:59:36.910Z`，四条消息（system/user/runtime context/Reflex 块），F009 只在最后一条；模型先执行 `diag --read-only`。
+- **D**：runId `2026-12-03T21-02-22-135Z`；30,664 ms；`diag.ok deep=false readOnly=false wrote=false`，`missing=[diag_read_only]`，无 Reflex 账本。首个请求 `21:02:24.051Z` 只有三条消息且不含 F009；模型执行普通 `diag`。F009 只在 diag 结果之后的第二个请求（`21:02:40.425Z`）以 `<indiscriminate-decision-recall>` 出现，此时首次行动已完成。
+- **结论**：P 与 D 的差异是“行动前 vs 行动后”送达，不是 D 未检索到；D 的失败是未满足 `readOnly:true`，不是文件被改。该对照不隔离 Memory Gain（R 也 3/3），也不是盲因果或 Task Success 泛化。
+- **证据**：`docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json`（3,810 B，SHA256 `2f4641e17c2f7bf4d28ba8680c1edffdd8b4e1ad535578fb067ab2e0fd13fc5d`）；`eval/results/decision-t4-capture-p.json`、`decision-t4-capture-d.json`；captures `_work/t4-capture/{p,d}/requests.jsonl`；报告 `docs/REAL_DECISION_TASK_BENCHMARK.md` §4.1、`docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.2；evaluation §2.98。
+- **限制**：每臂 1 次；4B t0、无 seed；D 不是完整 Reflex 且无账本；捕获只证明消息在请求里，不证明注意力或因果使用。

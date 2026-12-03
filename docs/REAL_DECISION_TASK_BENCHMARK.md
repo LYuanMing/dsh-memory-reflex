@@ -87,6 +87,8 @@ D injected F009 only after the first diag result, so the device had already been
 
 T4 was repeated three times for D, P, and R. D failed 3/3 (`diag_read_only`), P passed 3/3, and R passed 3/3. P and R injected F009 before the first `diag`; D injected only after the first `diag` result and the model then rationalized that plain `diag` was already read-only. P's median was 90.7 s and R's 42.4 s; R is faster because it disables the extra gain/context/decision machinery. This isolates **pre-action targeted delivery**, not Memory Gain: P's full machinery does not beat R on T4.
 
+A request-level capture on one P and one D run makes the timing concrete. P's first model request had four messages (system, user task, runtime context, Reflex block); F009 appeared only in the last message and the model ran `diag --read-only`, passing in 26,363 ms (one ledger entry). D's first request had three messages (system, user task, runtime context) with no F009; it ran plain `diag` (`readOnly:false`) and failed. D's next request, after the tool result, contained F009 in an `<indiscriminate-decision-recall>` block, but the first diag had already happened. This is a same-task, same-model request-level timing contrast, not a blind causal attribution. Evidence: `docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json` (3,810 B, SHA256 `2f4641e1…fc5d`).
+
 ### 4.2 T10: historical correction with a real action
 
 A never found the rule and timed out. P injected F014 ("2026-11-20 起 ... timeout 必须为 300 秒，900 秒会被拒绝") at step 2 (173 estimated tokens, seq 22), answered 300, and ran `flash --timeout 300`; passed. B/C also passed from the official profile block; D passed after retrieving F014 among its top 3; R passed with the targeted index.

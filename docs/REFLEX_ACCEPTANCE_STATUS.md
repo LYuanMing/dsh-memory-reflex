@@ -176,3 +176,10 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - The ledger committed at `20:48:33.640Z`; the first model request is at `20:48:33.699Z` (59 ms later). It has four messages (system, user task, runtime context, Reflex block); only the last contains F014. The model then ran `flash --timeout 300`.
 - This upgrades the T11 UOTR evidence from ledger proxy to actual target-request presence. It still does not prove attention or causal use; one run, 4B model, local stub backend.
 - Evidence: `docs/evidence/T11-REQUEST-CAPTURE-20261204.json` (2,755 B, SHA256 `c4e995c8…af21d`); result `eval/results/decision-t11-request-capture.json`; report `docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.1; D-193.
+
+## 15. 2026-12-04 addendum: T4 pre-action request contrast
+
+- Same T4 task and model (`qwen3.5:4b-32k-t0`) through the capture proxy. P's first request had four messages and F009 only in the Reflex block; it ran `diag --read-only` and passed in 26,363 ms (one ledger entry).
+- D's first request had three messages and no F009; it ran plain `diag` (`readOnly:false`) and failed in 30,664 ms. D's second request, after the tool result, contained F009 in an `<indiscriminate-decision-recall>` block — too late for the first action.
+- This explains P 3/3 vs D 0/3 as pre-action vs post-action delivery, not a difference in whether retrieval happened. It does not isolate Memory Gain; R also passed 3/3.
+- Evidence: `docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json` (3,810 B, SHA256 `2f4641e1…fc5d`); results `eval/results/decision-t4-capture-p.json`, `decision-t4-capture-d.json`; D-194.

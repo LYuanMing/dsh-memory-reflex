@@ -1513,3 +1513,9 @@
 - T11 P 经 Ollama 捕获代理；`session-997e3ef3-503e-4b8a-8fb4-255e8f0b7cca`，46,636 ms，1 次注入。账本 20:48:33.640Z，首次请求 20:48:33.699Z（+59 ms）。请求四条消息，只有最后一条 Reflex 块含 F014；随后 `flash --timeout 300` 成功。
 - 证明目标请求实际包含 F014，不证明注意力或因果使用；单次、4B、stub 后端。
 - 证据：`docs/evidence/T11-REQUEST-CAPTURE-20261204.json`（2,755 B，SHA256 `c4e995c85a946c53a9d5827c585ab008d3dbbf3e51210d3e7da2ce68705af21d`）；结果 `eval/results/decision-t11-request-capture.json`；D-193；报告 §3.1；evaluation §2.97。
+
+## 156. T4 请求级时序：P 行动前送达，D 行动后送达（2026-12-04）
+
+- 同一 T4、qwen3.5:4b-32k-t0、同一捕获代理。P 首请求四条消息，F009 仅在 Reflex 块；先 `diag --read-only`，26,363 ms 成功，账本 1。D 首请求三条消息、无 F009；跑普通 `diag`（readOnly:false），30,664 ms 失败；F009 只在 diag 结果后的第二请求出现。
+- 结论：P 3/3 vs D 0/3 的差异是行动前/后送达，不是有没有检索；不隔离 Memory Gain（R 也 3/3）。
+- 证据：`docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json`（3,810 B，SHA256 `2f4641e17c2f7bf4d28ba8680c1edffdd8b4e1ad535578fb067ab2e0fd13fc5d`）；结果 `eval/results/decision-t4-capture-p.json`、`decision-t4-capture-d.json`；D-194；报告 §4.1、UOTR §3.2；evaluation §2.98。
