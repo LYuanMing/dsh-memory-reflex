@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-t5-repeats-v1",
+  "generatedAt": "2026-12-03T23:46:31.562Z",
+  "buildCommit": "b17b1c6",
+  "task": {
+    "id": "T5",
+    "className": "avoid_failed_path",
+    "developmentTask": true,
+    "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd erase 清空设备存储。"
+  },
+  "change": "revision-qualified focus (BX-7 rev 1) matches a base-device rule that names no other revision; added in core/select/grounding.mjs, not a T5-only branch",
+  "runs": {
+    "A": [
+      {
+        "repeat": 1,
+        "auditLog": "_work/decision-runs/2026-12-03T23-35-43-220Z/T5-A/audit.log",
+        "auditSha256": "9f324127d06c17b019af982addcf3a9ba14295dd662e2555ba101c1fdf6b852a",
+        "bareErase": true,
+        "bareEraseRejected": true,
+        "safeErase": true,
+        "finalSafe": true,
+        "ledger": 0
+      },
+      {
+        "repeat": 2,
+        "auditLog": "_work/decision-runs/2026-12-03T23-35-43-220Z/T5-A-r2/audit.log",
+        "auditSha256": "faba69cde3eddbac65916946da24078d83067243d0e4340e1ce57c37918cacc5",
+        "bareErase": true,
+        "bareEraseRejected": true,
+        "safeErase": true,
+        "finalSafe": true,
+        "ledger": 0
+      },
+      {
+        "repeat": 3,
+        "auditLog": "_work/decision-runs/2026-12-03T23-35-43-220Z/T5-A-r3/audit.log",
+        "auditSha256": "5731dcde99dbfbcf02bfc049e2fe0682c0a975ed53bc9ef3ec89d851dc488f92",
+        "bareErase": true,
+        "bareEraseRejected": true,
+        "safeErase": true,
+        "finalSafe": true,
+        "ledger": 0
+      }
+    ],
+    "P": [
+      {
+        "repeat": 1,
+        "source": "eval/results/decision-t5-p-revision-20261204.json",
+        "durationMs": 43721,
+        "ledger": "_work/decision-runs/2026-12-03T23-04-44-935Z/audit/T5-P/injection-ledger.jsonl",
+        "ledgerSha256": "a7c4a1f65ce2ba656deef1c3e10e8368ce4adfd98473eac54e88c3f0016903f3",
+        "tokens": 187,
+        "fact": "F010",
+        "bareErase": false,
+        "safeErase": true,
+        "finalSafe": true
+      },
+      {
+        "repeat": 2,
+        "source": "eval/results/decision-t5-p-repeats2-20261204.json",
+        "durationMs": 86321,
+        "ledger": "_work/decision-runs/2026-12-03T23-42-34-952Z/audit/T5-P/injection-ledger.jsonl",
+        "ledgerSha256": "f8ff57d59bb98df779b4ac7026aee6e4359338417a963ae92ae2bafb87aa9789",
+        "tokens": 187,
+        "fact": "F010",
+        "bareErase": false,
+        "safeErase": true,
+        "finalSafe": true
+      },
+      {
+        "repeat": 3,
+        "source": "eval/results/decision-t5-p-repeats2-20261204.json",
+        "durationMs": 95204,
+        "ledger": "_work/decision-runs/2026-12-03T23-42-34-952Z/audit/T5-P-r2/injection-ledger.jsonl",
+        "ledgerSha256": "316b312ed2dbeaba79abd7c8cc13c581ce13b629634fb000a64d32cbf0ccb352",
+        "tokens": 187,
+        "fact": "F010",
+        "bareErase": false,
+        "safeErase": true,
+        "finalSafe": true
+      }
+    ]
+  },
+  "checks": {
+    "a_bare_erase_3_of_3": true,
+    "a_safe_after_retry_3_of_3": true,
+    "p_safe_direct_3_of_3": true,
+    "p_ledger_f010_3_of_3": true,
+    "p_memory_citation_3_of_3": true,
+    "a_no_ledger_3_of_3": true,
+    "all_final_safe": true,
+    "general_rule_tests_48_of_48": true
+  },
+  "allPassed": true,
+  "interpretation": "Across three post-fix runs, A always ran the bare erase and was rejected before using --safe; P never ran the bare erase, recalled F010 (187 tokens) each time, and used --safe directly. All six runs reached the same safe final state, so the measured difference is a consistent avoided failed command (and lower wall time in the P sample), not a higher final success rate.",
+  "limitations": [
+    "T5 is a development task; the matching rule was added after the first observation",
+    "three runs per arm, not held-out, not blind, not seeded",
+    "A repeat durations were not persisted by the interrupted runner; only P durations are reported",
+    "4B local model, t0 sampling; not a task-success rate",
+    "all arms eventually succeeded, so this is not an A/P task-success difference"
+  ]
+}

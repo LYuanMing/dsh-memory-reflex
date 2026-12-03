@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "417c2146b0b755389a2450c63f2471eeecb4e1e60b23076d9a4c0a1db7f306f7",
-      "bytes": 348919
+      "sha256": "a84a7b286374799b3909f6f7def097865e9f65eaf522fe146423ffa6622279cf",
+      "bytes": 350283
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "352a8cc056c4cb36b3c0cac3b955bd4d49bf3823e143051819a2bd5524318f08",
-      "bytes": 201727
+      "sha256": "861f0412f8124972aab6f4e0ae550944f628084f591ca32ef9e012439df25554",
+      "bytes": 202067
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "0f7d08ac510b2a2efa6554a27a3e686dcda93a23c2e7c6290d5f60828ffe2fed",
-      "bytes": 93294
+      "sha256": "4698ecfa05f5d833a367a94754323b2338d390f02ec7e2d462da055f9119c713",
+      "bytes": 93685
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "7aa7c8a2d26183f54530eceae86aca11fe6a160bd9fd955006c1b33609c3621f",
-      "bytes": 212275
+      "sha256": "8368330dfe11d921ee661514c40545b4101a94a59e574259a5d5fde8f4c9c5ed",
+      "bytes": 212627
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "3ecb177b35869ce7f5f1d48b5f020ef6eea98367b114c0ca019cd440eefe488d",
-      "bytes": 24258
+      "sha256": "75098d448116aff432e76d7cdeb20763997123e8f2789ac0192387c0eabb0557",
+      "bytes": 24317
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "fa3f6fff88a1690ecdb6f59540890b43b0d7cc7b6bf7f543fb95419ccef32c26",
-      "bytes": 25285
+      "sha256": "a6cd8cd8d69a73536ac17a17de0bc6f0caa2dd28096840ec924d79786105a35c",
+      "bytes": 25713
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1431,6 +1431,16 @@
       "path": "docs/evidence/tests-full-20261204o.txt",
       "sha256": "a0875cca4c23fc7929c14768a8535a42c1dfed02889101c5da6e1617bda83c2e",
       "bytes": 43203
+    },
+    "decisionT5Repeats": {
+      "path": "docs/evidence/DECISION-T5-REPEATS-20261204.json",
+      "sha256": "fd5821966ad565e73d95c3bd180c6a56e2155708a991d459dcf128a0e27d1508",
+      "bytes": 4129
+    },
+    "decisionT5PRepeats2": {
+      "path": "eval/results/decision-t5-p-repeats2-20261204.json",
+      "sha256": "aeb4ee599cc1d77b1c48fe2f5775113d754da3f3240050cbd8aa33bb3ee3e21b",
+      "bytes": 5657
     }
   },
   "acceptance": {
@@ -8044,6 +8054,26 @@
           "A also succeeds after the server rejects the bare erase",
           "4B t0 model; not a task-success rate"
         ]
+      },
+      "t5RevisionRepeats": {
+        "status": "live-isolated-three-runs-per-arm",
+        "task": "T5",
+        "className": "avoid_failed_path",
+        "a": "3/3 bare erase then --safe",
+        "p": "3/3 direct --safe, F010 187 tokens each",
+        "finalState": "all six safe",
+        "checks": "8/8",
+        "evidence": [
+          "docs/evidence/DECISION-T5-REPEATS-20261204.json",
+          "eval/results/decision-t5-p-repeats2-20261204.json"
+        ],
+        "limitations": [
+          "development task, not held-out",
+          "not blind or seeded",
+          "A repeat durations not persisted",
+          "4B t0 model",
+          "no task-success difference"
+        ]
       }
     },
     "capabilities": [
@@ -8188,7 +8218,7 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T23:31:05.027Z",
+  "updatedAt": "2026-12-03T23:49:21.142Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
     "standard": "docs/evidence/tests-full-20261204n.txt",

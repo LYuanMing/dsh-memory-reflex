@@ -2942,3 +2942,11 @@
 - **回归**：E3 78/78、E5 40/40、E4 80/80 不变；标准 577（559 pass + 18 skipped）、full live 577/577。
 - **证据**：`docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0577bd7134e97807f388a47783a102eb5dcff68f73e4960bc1e14653e`）；结果 `eval/results/decision-t5-p-revision-20261204.json`（3,378 B，SHA256 `6f84187b5262f735e0af5e5dbec72e1d816d1f2f537d9826cc23fafe72681b98`）；审计 `_work/decision-runs/2026-12-03T23-04-44-935Z/audit/T5-P/`。
 - **限制**：单次 post-fix 运行，非 held-out、非盲测；4B t0；T5 是开发任务，规则由该失败观察引入；A 通过服务端错误也能完成。
+
+## D-200：T5 三次重复确认“少一次失败命令”而非更高成功率（2026-12-04）
+
+- **目的**：D-199 只有一次 post-fix 运行，无法判断直接 `erase --safe` 是稳定行为还是采样偶然。
+- **结果**：A 3/3 均先执行裸 `erase`（服务端拒绝 `specify --fast or --safe`），再执行 `erase --safe`；P 3/3 均未执行裸 `erase`，每次注入 F010（187 tokens、账本 1），直接执行 `erase --safe`。六次最终都 `erase.ok safe:true`。P 三次耗时 43.7 / 86.3 / 95.2 s；A 三次耗时未由被杀掉的 runner 持久化，只有此前单次 103.8 s。
+- **解释**：差异是稳定的“避免一次失败命令”，不是 A/P 最终成功率差异，也不是 held-out 泛化。
+- **证据**：`docs/evidence/DECISION-T5-REPEATS-20261204.json`（SHA256 `fd5821966ad565e73d95c3bd180c6a56e2155708a991d459dcf128a0e27d1508`）；A 审计 `_work/decision-runs/2026-12-03T23-35-43-220Z/T5-A{,-r2,-r3}/audit.log`；P 账本 `_work/decision-runs/2026-12-03T23-04-44-935Z/audit/T5-P` 与 `2026-12-03T23-42-34-952Z/audit/T5-P{,-r2}`；P 结果 `eval/results/decision-t5-p-revision-20261204.json`、`decision-t5-p-repeats2-20261204.json`。
+- **限制**：开发任务；每臂 3 次，非 held-out、非盲测、无固定 seed；A 重复耗时缺失；4B t0；六次都成功，因此不是 Task Success 率。

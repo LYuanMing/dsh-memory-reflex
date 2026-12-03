@@ -632,5 +632,6 @@
 
 - 通用规则：`core/select/grounding.mjs` 的 `entityMatches` 允许 `BX-7 rev 1` 这类修订限定焦点匹配只写基础设备 `BX-7` 且未命名其它修订的规则；事实明确写其它修订时拒绝。用于 `assessGrounding` 与 `stepSupport`，没有把 `procedure` gap 特判成 `step`。
 - T5 P 重跑 43,721 ms，注入 F010 `F6ab4b7198a` 187 tokens、seq 22、账本 1；模型直接执行 `erase --safe` 并在 reasoning 引用记忆。A 仍先执行裸 `erase`，被服务端拒绝后重试；两臂最终都安全。差异是少一次失败命令、约 60 s，不是更高最终成功率。
+- 三次重复：A 3/3 先裸 `erase` 再 `--safe`；P 3/3 未裸 `erase`、每次注入 F010 187 tokens、直接 `--safe`。六次最终都 `safe:true`；P 耗时 43.7 / 86.3 / 95.2 s，A 重复耗时未持久化。差异是稳定的“少一次失败命令”，不是更高最终成功率。
 - 回归：grounding 48/48、E3 78/78、E4 80/80、E5 40/40；标准 577（559 pass + 18 skipped）、full live 577/577。
-- 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0…653e`）；结果 `eval/results/decision-t5-p-revision-20261204.json`（3,378 B，`6f84187b…1b98`）；D-199；测试 `tests-full-20261204n.txt`、`o.txt`。
+- 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0…653e`）；`docs/evidence/DECISION-T5-REPEATS-20261204.json`（SHA256 `fd582196…1508`）；结果 `eval/results/decision-t5-p-revision-20261204.json`、`decision-t5-p-repeats2-20261204.json`；D-199/D-200；测试 `tests-full-20261204n.txt`、`o.txt`。

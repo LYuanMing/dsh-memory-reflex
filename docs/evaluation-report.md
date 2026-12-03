@@ -1538,7 +1538,8 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 ### 2.103 T5 修订感知实体匹配：避免一次失败命令（2026-12-04）
 
 - 通用修复：`core/select/grounding.mjs` 的 `entityMatches` 允许 `BX-7 rev 1` 这类修订限定焦点匹配只写基础设备 `BX-7` 的通用规则；事实明确写其它修订时仍拒绝。用于 `assessGrounding` 与 `stepSupport`，没有把 `procedure` gap 特判成 `step`。
-- T5 P 重跑 43,721 ms，注入 F010 187 tokens、seq 22、账本 1；模型直接执行 `erase --safe` 并在 reasoning 引用记忆。A 仍先执行裸 `erase`，被服务端拒绝后重试；两臂最终都安全。可测差异是**少一次失败命令、约 60 s**，不是更高最终成功率。
+- T5 P 重跑 43,721 ms，注入 F010 187 tokens、seq 22、账本 1；模型直接执行 `erase --safe` 并在 reasoning 引用记忆。A 仍先执行裸 `erase`，被服务端拒绝后重试；两臂最终都安全。
+- 三次重复：A 3/3 均先裸 `erase` 再 `--safe`；P 3/3 均未裸 `erase`，每次注入 F010（187 tokens），直接 `--safe`。六次最终都 `safe:true`；P 耗时 43.7 / 86.3 / 95.2 s，A 重复耗时未持久化。差异是稳定的“少一次失败命令”，不是更高最终成功率。
 - 回归：E3 78/78、E4 80/80、E5 40/40；grounding 48/48；标准 577（559 pass + 18 skipped）、full live 577/577。
-- 限制：单次 post-fix、非 held-out、非盲测、4B t0；规则由该失败观察引入，A 通过服务端错误也能完成。
-- 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0577bd7134e97807f388a47783a102eb5dcff68f73e4960bc1e14653e`）；结果 `eval/results/decision-t5-p-revision-20261204.json`（3,378 B，SHA256 `6f84187b5262f735e0af5e5dbec72e1d816d1f2f537d9826cc23fafe72681b98`）；D-199。
+- 限制：开发任务、每臂 3 次、非 held-out、非盲测、无固定 seed、4B t0；规则由该失败观察引入，A 通过服务端错误也能完成。
+- 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0577bd7134e97807f388a47783a102eb5dcff68f73e4960bc1e14653e`）；`docs/evidence/DECISION-T5-REPEATS-20261204.json`（SHA256 `fd5821966ad565e73d95c3bd180c6a56e2155708a991d459dcf128a0e27d1508`）；结果 `eval/results/decision-t5-p-revision-20261204.json`、`decision-t5-p-repeats2-20261204.json`；D-199/D-200。
