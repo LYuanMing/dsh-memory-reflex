@@ -108,7 +108,7 @@ These results are from build 22076b2 plus the uncommitted changes in this round.
 | Real decision tasks, T4 permission | repeated 3× | D 0/3 (`diag_read_only`), P 3/3 (90.7 s median, pre-action F009 injection), R 3/3 (42.4 s); D injects only after the first diag; `docs/evidence/DECISION-T4-REPEATS-20261203.json` | Pre-action targeted delivery, not Memory Gain: P ties R and is slower |
 | Context semantic evaluation | partial | 20 development + 6 held-out cases: state 0.95, decision 0.95, known suppression 0.90, novel recall 1.00, false suppression 0; negation 2/2, outdated 2/2, held-out 6/6; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, one Chinese paraphrase still partial; held-out only covers negation/old labels |
 | Memory Gain causal ablation | implemented/tested | G0 20/40, G1 32/40, G2 35/40, G3 40/40; G3 is not equal to G1/G2; `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | fixed synthetic pools; real pilot 4/4 per arm |
-| Request-level useful OTR | partial | 12/12 injected cases useful and on time; actual request capture for COM15 A/B; `docs/REQUEST_LEVEL_USEFUL_OTR.md` | denominator is injections, not all needs |
+| Request-level useful OTR | partial | 12/12 injected cases useful and on time (injection denominator); 15/29 admitted needs over T2/T4/T11 (need-level); actual request capture for COM15 A/B; `docs/REQUEST_LEVEL_USEFUL_OTR.md` | still a delivery proxy; need-level join covers only T2/T4/T11, not the 4 held-out config tasks |
 
 The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control rows come from the following runs. The desktop build is still older than this code; Shadow still cannot count this build.
 
@@ -131,7 +131,7 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - **Controls**：T3/T5/T8 A/P 均成功、ledger 0；T9 已知 safe-mode 下 A/R/P 成功，P ledger 0。说明无记忆也能完成，且已知知识可抑制。
 - **Context semantic**：20 开发 + 6 held-out：state 0.95、decision 0.95、known suppression 0.90、novel recall 1.00、false suppression 0；否定/旧标签 held-out 6/6。仍是 assistant 标签与词面/窄守卫，不是人审。
 - **Memory Gain**：G0 20/40、G1 32/40、G2 35/40、G3 40/40；G3 与 G1/G2 不同，但固定合成池 + 4 题真实 pilot，不能证明真实任务泛化。
-- **Request-level UOTR**：12/12 已注入样本 useful 且 on-time；请求捕获证明 B 比 A 多 Reflex 块。分母仍是 injection，不是全部 need，因此 partial。
+- **Request-level UOTR**：12/12 已注入样本 useful 且 on-time（injection 分母）；改用 T2/T4/T11 的全部 admitted need 后为 **15/29 = 0.5172**（候选按时 20/29）；请求捕获证明 B 比 A 多 Reflex 块。仍是送达代理，不是模型使用，因此 partial。
 - **生产**：Active/Tier2/Admin Strict/Executor/Canary 仍未授权；桌面仍加载旧构建，14 天 Shadow 不能从当前代码累计。
 
 结论：Reflex 的“何时送、送哪条、是否已知道”在开发任务上有可重复行为差异；**没有证明 Memory Gain 的独立任务收益，也没有 held-out 泛化**。生产门禁保持 blocked。
@@ -162,3 +162,10 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - **C**: both 180 s and 240 s timed out with no flash. Reasoning saw F014 but refused because no firmware .bin file exists in the task directory; it kept searching. Ledger 0.
 - **Status**: official recall delivered the correction to both B and C. B succeeded with a longer budget; C's failure is task under-specification and cautious behaviour, not missing recall. T11 does **not** rank Reflex above official recall. The official endpoint is a local stub, not production OpenViking; one run per cell; diagnostic task, not held-out.
 - **Evidence**: `docs/evidence/DECISION-T11-BC-20261204.json` (4,792 B, SHA256 `a4791d74…e176`); results `eval/results/decision-t11-timeout-only-bc.json`, `-b-240s.json`, `-c-240s.json`; report §4.6.1; evaluation §2.95; D-191.
+
+## 13. 2026-12-04 addendum: need-level UOTR
+
+- The earlier 12/12 useful-on-time number divided by injections, not by admitted needs. The new `eval/need-level-uotr.mjs` uses every `need_admitted` in the selected T2/T4/T11 runs and checks whether the task's expected fact was in that need's pre-decision candidate pool, was selected, and persisted before the next `assistant_usage`.
+- Result: **15/29 useful and on time (0.5172)**, candidate on time 20/29 (0.6897). P was 9/9; R was 6/20. R's extra recovery/knowledge needs are the main gap.
+- This is still a delivery proxy, not proof the model used the fact. It covers T2/T4/T11 only, not the 4 held-out config tasks. The 12/12 injection-only figure remains an upper bound.
+- Evidence: `eval/results/need-level-uotr.json` (16,014 B, SHA256 `7cc9ee85…d6cb`); expected-fact map `eval/decision-suite/expected-facts.json`; report `docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1; D-192.

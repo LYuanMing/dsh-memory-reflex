@@ -1,6 +1,6 @@
 # Request-level useful on-time recall
 
-Status: **partial**. This report measures whether an injected fact is useful and arrives before the next model request for a small held-out set. It also records why the denominator is not yet "all real external-knowledge needs".
+Status: **partial, improved denominator**. This report first measured whether an injected fact is useful and arrives before the next model request for a small held-out set. It now also reports a need-level denominator over every admitted need in the T2/T4/T11 runs: **15/29 useful and on time (0.5172)**, not 12/12. The 12/12 number is retained as an injection-only upper bound.
 
 ## 1. Definition used here
 
@@ -48,7 +48,31 @@ The 12/12 above divides by injections, not by all external-knowledge needs. A tr
 
 We have the pieces in the shadow/active audits, but the current script only joins ledger rows. The E6 report separately reports 40 shadow needs (candidate OTR 0.275, eventually 0.875) and 202 active needs (0.426 / 0.852). Those are broader denominators, but they are not joined to request capture.
 
-Therefore the correct claim is: **for the 12 injected held-out cases, useful on-time delivery was 12/12; this is not a full request-level UOTR over all needs.**
+Therefore the injection-only claim is: **for the 12 injected held-out cases, useful on-time delivery was 12/12; this is not a full request-level UOTR over all needs.**
+
+### 4.1 Need-level measurement over T2/T4/T11
+
+The new script `eval/need-level-uotr.mjs` reads the selected decision-benchmark result files and their audit directories. For every `need_admitted` row it finds the first `pre_step_decision` that contains the need, then checks:
+
+- **candidate on time**: the task's expected fact was in that need's candidate pool before the first decision;
+- **useful selected**: the expected fact was in that need's selected group;
+- **useful and on time**: the expected fact was selected and its ledger entry persisted before the next `assistant_usage`.
+
+The denominator is **all admitted needs**, including recovery needs that are not about the expected fact. The expected facts are frozen in `eval/decision-suite/expected-facts.json` (T2 F001/F1ca826991e, T4 F009/F3e4f5c3526, T11 F014/F82942dce8a).
+
+| Task / arm | Needs | Candidate on time | Useful selected | Useful + on time |
+| --- | ---: | ---: | ---: | ---: |
+| T2 P | 3 | 3 | 3 | 3 |
+| T2 R | 10 | 3 | 0 | 0 |
+| T4 P | 3 | 3 | 3 | 3 |
+| T4 R | 3 | 3 | 3 | 3 |
+| T11 P | 3 | 3 | 3 | 3 |
+| T11 R | 7 | 5 | 3 | 3 |
+| **All** | **29** | **20** | **15** | **15** |
+
+Need-level useful OTR is **15/29 = 0.5172**; candidate on-time rate is 20/29 = 0.6897. P supplied the expected fact for all 9 of its admitted needs; R supplied 6/20. The gap is mostly R's extra recovery/knowledge needs that did not select the expected fact. This is still a proxy for delivery, not model use, and it covers only T2/T4/T11, not the 4 held-out config tasks.
+
+Result `eval/results/need-level-uotr.json` (16,014 B, SHA256 `7cc9ee85…d6cb`); expected-fact map `eval/decision-suite/expected-facts.json` (418 B, SHA256 `248cb985…916d`); script `eval/need-level-uotr.mjs` (4,824 B, SHA256 `010305e2…66b6`).
 
 ## 5. Limits
 
@@ -60,4 +84,4 @@ Therefore the correct claim is: **for the 12 injected held-out cases, useful on-
 
 ## 6. Verdict
 
-Injected useful knowledge arrived before the next usage record in all 12 held-out cases. The full denominator and request-capture join remain open; the capability stays **partial**.
+Injected useful knowledge arrived before the next usage record in all 12 held-out cases (injection-only denominator). Over all 29 admitted needs in T2/T4/T11, 15 were useful and on time (0.5172). This is a more honest denominator but still a delivery proxy, not model use; the request-capture join for those cases remains open. The capability stays **partial**.

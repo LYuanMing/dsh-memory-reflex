@@ -2871,3 +2871,11 @@
 - **结论**：官方召回确实把 900→300 更正送达两臂。B 在更长预算下成功，C 的失败是任务缺 firmware 与谨慎行为，不是召回缺失。T11 不证明 Reflex 优于官方召回，也不证明 Reflex 必要；只能说明同一任务的完成受执行路径、谨慎程度与预算影响。
 - **证据**：`docs/evidence/DECISION-T11-BC-20261204.json`（4,792 B，SHA256 `a4791d74…e176`）；`eval/results/decision-t11-timeout-only-bc.json`、`-b-240s.json`、`-c-240s.json`；报告 §4.6.1；evaluation §2.95；验收状态 §12。
 - **限制**：每格 1 次（B 另有 240 s 一次）；T11 是诊断任务；任务目录无 firmware 文件；4B t0、无 seed、非盲测；stub 非生产；C 的失败不能归因于官方插件质量。
+
+## D-192：请求级 UOTR 必须用全部 admitted need 做分母（2026-12-04）
+
+- **问题**：旧报告 12/12 的分母是 injection；它只说明已注入的块有用且按时，不能说明所有认知需求都得到了必要知识。m42356 明确要求分母为全部真实外部知识需求。
+- **实现**：`eval/need-level-uotr.mjs` 读取选定的 T2/T4/T11 结果与审计目录；对每个 `need_admitted` 找首次包含该 need 的 `pre_step_decision`，检查期望事实是否在候选池、是否被选中、账本是否在下一次 `assistant_usage` 前落盘。期望事实冻结在 `eval/decision-suite/expected-facts.json`（T2 F001/F1ca826991e、T4 F009/F3e4f5c3526、T11 F014/F82942dce8a）。
+- **结果**：29 个 admitted need；候选按时 20（0.6897）；useful 且按时 **15（0.5172）**。P 9/9；R 6/20。差距主要是 R 额外产生的 recovery/knowledge need 没有选中期望事实。
+- **解释**：这是送达代理，不证明模型阅读或使用；只覆盖 T2/T4/T11，不含 4 条 held-out 配置任务；12/12 仅保留为 injection 分母上界。不得再用 12/12 描述整体按时召回。
+- **证据**：`eval/results/need-level-uotr.json`（16,014 B，SHA256 `7cc9ee85…d6cb`）；`eval/decision-suite/expected-facts.json`；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1；evaluation §2.96。

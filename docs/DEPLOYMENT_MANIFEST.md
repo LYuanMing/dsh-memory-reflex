@@ -517,7 +517,7 @@
 - 控制组 T3/T5/T8：A/P 均成功、ledger 0；T4 因检查要求隐藏 `--read-only` 而无效；T6 未运行。证据 `docs/evidence/DECISION-CONTROLS-20261203.json`（5,306 B，SHA256 `7a3d61de…c225`）。
 - 上下文语义 20 例：state 0.70、decision 0.85、known suppression 0.70、novel recall 1.00、false suppression 0；`docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`。
 - Memory Gain 消融：G0 20/40、G1 32/40、G2 35/40、G3 40/40；`docs/MEMORY_GAIN_CAUSAL_ABLATION.md`。
-- 请求级 UOTR：12/12 注入正确且按时，但分母只是注入；`docs/REQUEST_LEVEL_USEFUL_OTR.md`。
+- 请求级 UOTR：injection 分母 12/12 正确且按时；改用 T2/T4/T11 全部 admitted need 后为 15/29（0.5172），候选按时 20/29；仍是送达代理；`docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1。
 - 限制：每臂一次、4B 模型、非盲测；T4/T6 无效；未跑 C/D/R；不是 Task Success 率。
 
 

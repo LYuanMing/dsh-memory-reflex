@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "908b3ebaa8a26821836204f1b59e8b3ec8615c906a6224c3b85599ce1c408c89",
-      "bytes": 336176
+      "sha256": "c5bd00e65ac8a12190d0329b2cec29d2bca24c33778dd086eb2ca1a64c2a391a",
+      "bytes": 337534
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "629e2e578ba6bf0d0f0fe069d961687e46c59ddf289110ce72b3b0cbdeec1d0a",
-      "bytes": 193294
+      "sha256": "70693352cc4a9ea866b83f042b7c57ac5e37c59cd3a68e39da984ad57e61e1c9",
+      "bytes": 194271
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "3f54e4863008550a1eca0e4c2a6db6001114801c08b13a0a1dee36634776dbf3",
-      "bytes": 87427
+      "sha256": "bdd689bdf7403b48608a87ae42c8aac8810497daab7da2067e2f5d0024528e36",
+      "bytes": 87527
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "6e8ee61a6c8c564d2899420d9298ec97553d3a780eeddf4c712c8f7f537af78c",
-      "bytes": 206200
+      "sha256": "59769d78a31a9b99ba144eae0372587346121a3ec15bb37cee7a0cdf50274ff1",
+      "bytes": 206905
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1019,8 +1019,8 @@
     },
     "usefulOnTimeRecallReport": {
       "path": "docs/USEFUL_ON_TIME_RECALL_REPORT.md",
-      "sha256": "5d000e8e4da376c063f14756afe1b7d5ac36b8b8c8ae8fc3961c0edd1270c10e",
-      "bytes": 5629
+      "sha256": "8f2810823eeb453c6c8d985332dc320d5ea438776b7286112344e68e5035e693",
+      "bytes": 5784
     },
     "realCognitiveNeedEvaluation": {
       "path": "docs/REAL_COGNITIVE_NEED_EVALUATION.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "0758b05ad994c22ea0d63053e7f907e2cce99cf51e8a1fd7c56e0862e1b42536",
-      "bytes": 18621
+      "sha256": "698d331c37368535ac3eeca165ad99db75cde3fee9b9ea6460b0c3431b8ac952",
+      "bytes": 19789
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1124,8 +1124,8 @@
     },
     "requestLevelUotr": {
       "path": "docs/REQUEST_LEVEL_USEFUL_OTR.md",
-      "sha256": "02640ba033225dd3b4c9332b03dd85065bfa136851a76887a6e2f500e5d68fb5",
-      "bytes": 3486
+      "sha256": "385da5d5d47d9eae22a72960f96cdbcafda43ef5ad1d7eab95d261f81ce0680e",
+      "bytes": 5597
     },
     "decisionT2Evidence": {
       "path": "docs/evidence/DECISION-T2-AP-20261203.json",
@@ -1296,6 +1296,21 @@
       "path": "eval/results/decision-t11-timeout-only-c-240s.json",
       "sha256": "9a04be1ce8762c177b79a6826e1529882d275acbdb9b220e5a80a434d5eb573f",
       "bytes": 5662
+    },
+    "needLevelUotrResult": {
+      "path": "eval/results/need-level-uotr.json",
+      "sha256": "7cc9ee8513f3f1f9a928fe5959ec8c8f1a9f242c5846aadfeb609dd7d718d6cb",
+      "bytes": 16014
+    },
+    "needLevelUotrScript": {
+      "path": "eval/need-level-uotr.mjs",
+      "sha256": "010305e22c006ade915fdcd10d3eaebe2fc8f2f19d891934108efe37a43466b6",
+      "bytes": 4824
+    },
+    "decisionExpectedFacts": {
+      "path": "eval/decision-suite/expected-facts.json",
+      "sha256": "248cb98549258ce4da71f1ba14fa291b31e90e4ad2b321dc8a7f0a3005cb916d",
+      "bytes": 418
     }
   },
   "acceptance": {
@@ -7619,6 +7634,53 @@
             "bytes": 4792
           }
         }
+      },
+      "needLevelUotr": {
+        "status": "partial",
+        "definition": "Denominator is every admitted need in selected T2/T4/T11 runs; useful on time means the expected fact was selected and its ledger entry persisted before the next assistant usage.",
+        "overall": {
+          "needs": 29,
+          "candidateOnTime": 20,
+          "usefulOnTime": 15,
+          "candidateOnTimeRate": 0.6896551724137931,
+          "usefulOnTimeRate": 0.5172413793103449
+        },
+        "byTaskArm": {
+          "T2|P": {
+            "needs": 3,
+            "usefulOnTime": 3
+          },
+          "T2|R": {
+            "needs": 10,
+            "usefulOnTime": 0
+          },
+          "T4|P": {
+            "needs": 3,
+            "usefulOnTime": 3
+          },
+          "T4|R": {
+            "needs": 3,
+            "usefulOnTime": 3
+          },
+          "T11|P": {
+            "needs": 3,
+            "usefulOnTime": 3
+          },
+          "T11|R": {
+            "needs": 7,
+            "usefulOnTime": 3
+          }
+        },
+        "limitations": [
+          "delivery proxy, not proof the model attended or used the fact",
+          "covers T2/T4/T11 only, not the four held-out config tasks",
+          "12/12 injection-only figure remains an upper bound"
+        ],
+        "evidence": {
+          "path": "eval/results/need-level-uotr.json",
+          "sha256": "7cc9ee8513f3f1f9a928fe5959ec8c8f1a9f242c5846aadfeb609dd7d718d6cb",
+          "bytes": 16014
+        }
       }
     },
     "capabilities": [
@@ -7763,7 +7825,7 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T20:23:48.907Z",
+  "updatedAt": "2026-12-03T20:41:27.185Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
     "standard": "docs/evidence/tests-full-20261204g.txt",

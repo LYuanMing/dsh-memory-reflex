@@ -1484,3 +1484,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 结论：官方召回确实把 900→300 更正送达 B/C；B 在更长预算下成功，C 的失败是任务缺 firmware 文件与谨慎行为，不是召回缺失。T11 **不证明 Reflex 优于官方召回**，也不能把 C 的失败算成召回失败；官方两臂 ledger 0。
 - 证据 docs/evidence/DECISION-T11-BC-20261204.json（4,792 B，SHA256 a4791d74…e176）；结果 eval/results/decision-t11-timeout-only-bc.json、-b-240s.json、-c-240s.json；D-191。
 - 限制：每格 1 次；T11 是诊断任务；任务目录没有 firmware 文件；4B 模型、无 seed、非盲测；官方端点是本地 stub 不是生产 OpenViking。
+
+### 2.96 请求级 UOTR 改用全部 admitted need 做分母（2026-12-04）
+
+- 旧报告 12/12 的分母是 injection，不是外部知识需求。新增 `eval/need-level-uotr.mjs`，对 T2/T4/T11 的每一次 `need_admitted` 检查：期望事实是否在该 need 首次决策前的候选池、是否被选中、账本是否在下一次 `assistant_usage` 前落盘。
+- 结果：29 个 admitted need，候选按时 20 个（0.6897），useful 且按时 **15 个（0.5172）**。P 为 9/9；R 为 6/20，主要差在 R 额外产生的 recovery/knowledge need 没有选中期望事实。
+- 这是送达代理，不是模型使用证明；只覆盖 T2/T4/T11，不含 4 条 held-out 配置任务；12/12 仅保留为 injection 分母上界。
+- 证据 `eval/results/need-level-uotr.json`（16,014 B，SHA256 `7cc9ee85…d6cb`）；映射 `eval/decision-suite/expected-facts.json`；脚本 `eval/need-level-uotr.mjs`；D-192；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1。

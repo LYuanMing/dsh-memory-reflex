@@ -48,6 +48,7 @@ Each task received exactly one injection, the injection contained the expected v
 | Active injection OTR | 40 injections | 40/40 on time, p50 5 ms, p95 8 ms | conditional on candidate availability |
 | Pinned Shadow window | 16 admitted needs | 14/16 candidate on time, 0 injections | new build not loaded by desktop |
 | Useful OTR pilot | 12 injections | 12/12 useful and on time | four tasks, proxy timing |
+| Need-level UOTR (T2/T4/T11) | 29 admitted needs | 15/29 useful and on time; 20/29 candidate on time | still a delivery proxy; no held-out config tasks |
 
 The pinned Shadow window (since 2026-12-02T09:31:22Z, build `0a97b3c`) has 16 admitted needs, 14 candidates on time, 2 never available, 9 blocking (7 on time), 7 non-blocking (all on time), and zero injections because the mode is shadow.
 

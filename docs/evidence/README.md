@@ -1501,3 +1501,9 @@
 - C（官方 Auto Recall + 每次工具后无差别检索）：180 s 与 240 s 都超时，未 flash；reasoning 同样看到 F014，但因任务目录没有 firmware `.bin` 文件而拒绝继续。ledger 0。
 - 结论：官方召回确实送达 F014；B 在更长预算下成功，C 的失败是任务缺 firmware 与谨慎行为，不是召回缺失。T11 不证明 Reflex 优于官方召回。
 - 证据：`docs/evidence/DECISION-T11-BC-20261204.json`（4,792 B，SHA256 `a4791d74f7db52ab94e25510e7f9d4c29a53aef9c4c5b4dc4ccf3bab607fe176`）；结果 `eval/results/decision-t11-timeout-only-bc.json`、`-b-240s.json`、`-c-240s.json`；D-191；报告 §4.6.1；evaluation §2.95。
+
+## 154. 请求级 UOTR 的 need-level 分母（2026-12-04）
+
+- 旧 12/12 的分母是 injection。新增 `eval/need-level-uotr.mjs`，对 T2/T4/T11 的 29 个 admitted need 检查候选按时、选中与账本落盘；结果 **15/29 useful 且按时（0.5172）**，候选按时 20/29。P 9/9，R 6/20。
+- 仍是送达代理，不证明模型使用；只覆盖 T2/T4/T11，不含 4 条 held-out 配置任务。
+- 证据：`eval/results/need-level-uotr.json`（16,014 B，SHA256 `7cc9ee8513f3f1f9a928fe5959ec8c8f1a9f242c5846aadfeb609dd7d718d6cb`）；`eval/decision-suite/expected-facts.json`；`eval/need-level-uotr.mjs`；D-192；报告 `docs/REQUEST_LEVEL_USEFUL_OTR.md` §4.1；evaluation §2.96。
