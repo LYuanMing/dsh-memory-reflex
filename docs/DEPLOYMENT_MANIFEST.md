@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`ffa99e0`（2026-12-04，T11 官方 B/C 臂：B 180 s 完成 flash 但被超时杀进程、240 s 102 s 干净成功；C 两档均因缺 firmware 文件拒绝 flash；两臂 ledger 0，官方召回确实送达 F014，不证明 Reflex 优于官方；T11 不是 held-out/Task Success；567 tests / 549 pass + 18 skipped；前序 `8af44ba`，T11 A/P/D/R 诊断）。
+**最新构建**：`9409066`（2026-12-04，请求级 UOTR 改用全部 admitted need 做分母：T2/T4/T11 29 个 need 中 15 个 useful 且按时（0.5172），候选按时 20/29；旧 12/12 只保留为 injection 分母上界；仍是送达代理，不含 4 条 held-out 配置任务；567 tests / 549 pass + 18 skipped；前序 `ffa99e0`，T11 官方 B/C 臂）。
 **前序构建**：`227237d`（2026-12-04，R14 默认参数需求：T7 第一次 flash 前注入 F014，但任务仍因未声明 safe-mode 超时；567 tests / 549 pass + 18 skipped，full live 567/567；前序 `5ebc516`，注入以 DSH 上下文注入卡片显示：`injection.form=notice`、`source.summary`，真机 session-90b7e006 seq 25；564 tests / 546 pass + 18 skipped，full live 564/564；前序 `ebaecb6`，m42356 验收结论：T2/T4 重复证明送达时机，不是 Memory Gain；开发套件非 held-out；T1/T7 负结果；生产仍 blocked；前序 `4414e2b`，T4 三次重复 D 0/3、P/R 3/3；前序 `9a4f37c`，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
@@ -590,3 +590,10 @@
 - C：180 s 与 240 s 均超时，未 flash；reasoning 同样看到 F014，但任务目录没有 firmware `.bin` 文件，模型拒绝继续。ledger 0。
 - 结论：官方召回确实送达 900→300 更正；B 在更长预算下成功，C 的失败是任务缺 firmware 与谨慎行为，不是召回缺失。T11 **不证明 Reflex 优于官方召回**。
 - 证据 `docs/evidence/DECISION-T11-BC-20261204.json`（4,792 B，SHA256 `a4791d74…e176`）；结果 `eval/results/decision-t11-timeout-only-bc.json`、`-b-240s.json`、`-c-240s.json`；D-191；报告 §4.6.1；evaluation §2.95。
+
+### 请求级 UOTR 的 need-level 分母（2026-12-04）
+
+- 旧 12/12 的分母是 injection。新增 `eval/need-level-uotr.mjs`，对 T2/T4/T11 选定的 29 个 admitted need 检查：期望事实是否在该 need 首次决策前的候选池、是否被选中、账本是否在下一次 `assistant_usage` 前落盘。
+- 结果：候选按时 20/29（0.6897），useful 且按时 **15/29（0.5172）**。P 9/9；R 6/20，差在 R 额外产生的 recovery/knowledge need。
+- 这是送达代理，不证明模型使用；只覆盖 T2/T4/T11，不含 4 条 held-out 配置任务；12/12 仅保留为 injection 分母上界。
+- 证据 `eval/results/need-level-uotr.json`（16,014 B，SHA256 `7cc9ee85…d6cb`）；`eval/decision-suite/expected-facts.json`；`eval/need-level-uotr.mjs`；D-192；报告 §4.1；evaluation §2.96。
