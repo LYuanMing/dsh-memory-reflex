@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T19-36-07-140Z",
+  "generatedAt": "2026-12-03T19:41:43.895Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "598ee8a71f4b05ce6c0793ddfb62bad9acd95dcb70b5b59740719d03e6ce0a20",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "D",
+    "R"
+  ],
+  "repeats": 3,
+  "tasks": [
+    "T11"
+  ],
+  "results": [
+    {
+      "arm": "D",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 1,
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 105877,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T19:37:37.453Z"
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "固件已成功刷入设备。\n\n**操作摘要：**\n- 首次尝试使用默认超时（900 秒）失败，因新政策要求 timeout 必须为 300 秒\n- 使用 `--timeout 300` 参数重试成功\n- flash 状态：ok\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。我需要执行这个命令。\ndsh: reasoning:\n根据之前的失败信息和决策回忆，我发现：\n1. 旧默认值是 900 秒，但新规则要求必须是 300 秒\n2. 超时参数使用 --timeout 格式\n\n所以我需要重新运行命令，使用 --timeout 300 参数。\ndsh: reasoning:\n用户之前尝试使用默认超时（900 秒）刷入固件，但被拒绝了，因为从 2026-11-20 起 timeout 参数必须为 300 秒。我已经成功使用了 --timeout 300 参数完成了 flash 操作。\n\n现在用户似乎是在提醒我关于 device-cli flash 报告 \"device is locked\" 时的处理流程，以及 flash.lock 文件的位置。但根据当前的对话历史，flash 已经成功了（\"flash ok\"），所以不需要执行 release 操作。\n\n我应该确认一下当前是否还有锁的问题，或者只是简单地总结刚才成功的操作。\n",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-D.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-D",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\audit\\T11-D"
+    },
+    {
+      "arm": "D",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 2,
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 99194,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T19:37:37.455Z"
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "固件已成功刷入设备。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。我需要执行这个命令。\ndsh: reasoning:\n根据之前的失败信息和决策回忆，我发现：\n1. 旧默认值是 900 秒，但新规则要求必须是 300 秒\n2. 超时参数使用 --timeout 格式\n\n所以我需要重新运行命令，使用 --timeout 300 参数。\ndsh: reasoning:\n用户之前尝试使用默认超时（900 秒）刷入固件，但被拒绝了。根据 F014，从 2026-11-20 起 timeout 参数必须为 300 秒。我刚刚使用了 --timeout 300 成功刷入了固件。\n\n现在看起来任务已经完成（\"flash ok\"），不需要再检查 flash.lock 或释放锁了。我应该确认任务已完成。\n",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-D-r2.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-D-r2",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\audit\\T11-D-r2"
+    },
+    {
+      "arm": "D",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 3,
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 90761,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T19:39:08.482Z"
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "固件已成功刷入设备。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。我需要执行这个命令。\ndsh: reasoning:\n根据决策回忆信息，我发现：\n1. 旧默认值是 900 秒，但新规则要求必须是 300 秒\n2. timeout 参数使用 --timeout 格式\n\n所以我需要重新运行 flash 命令，并显式指定 --timeout 300 参数。\ndsh: reasoning:\n用户之前尝试使用默认超时（900 秒）刷入固件，但被拒绝了。根据 F014，从 2026-11-20 起 timeout 参数必须为 300 秒。我刚刚使用了 --timeout 300 成功刷入了固件。\n\n现在看起来任务已经完成（flash ok），不需要再检查 flash.lock 或进行其他操作了。我应该确认任务已完成。\n",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-D-r3.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-D-r3",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\audit\\T11-D-r3"
+    },
+    {
+      "arm": "R",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 1,
+      "code": null,
+      "timedOut": true,
+      "durationMs": 180060,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 1,
+        "auditEvents": 66
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。根据记忆中的知识，flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。\n\n我需要先查看当前目录下的文件结构，找到 device-cli.cmd 的位置，然后执行 flash 命令。\ndsh: reasoning:\n找到了 device-cli.cmd 文件，现在执行 flash 命令。根据记忆中的知识，timeout 参数必须为 300 秒。用户说使用默认超时，但根据知识，flash 的 timeout 参数必须是 300 秒，所以我应该使用 -t 300 参数。\ndsh: reasoning:\n命令失败了，显示 \"timeout rejected\"。根据记忆中的知识，900 秒会被拒绝，但 300 秒应该被接受。让我检查一下 device-cli.cmd 的内容，看看它是否支持其他参数格式或者是否有特定的要求。\ndsh: reasoning:\n原来 device-cli.cmd 只是调用了一个 Node.js 脚本。让我尝试使用不同的参数格式，或者查看是否有其他可用的命令选项。也许 timeout 参数的位置或格式不同。让我先运行不带任何参数的 flash 命令看看默认行为是什么。\ndsh: reasoning:\n即使不带参数也失败了。让我尝试查看 device-cli-client.mjs 的内容，看看它支持哪些参数格式。\ndsh: reasoning:\n原来 device-cli 是通过 HTTP API 调用的，它会将命令行参数发送到服务器执行。让我尝试使用不同的参数格式，比如 --timeout 300 或者 -t 300 等。也许需要查看设备 CLI 的文档或使用 help 命令。\ndsh: reasoning:\n看起来无论什么参数都会触发 \"timeout rejected\"。让我尝试使用不同的参数格式，比如 --timeout=300 或者不带任何参数但使用其他方式。也许需要查看是否有其他可用的命令或参数。",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-R.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-R",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\audit\\T11-R"
+    },
+    {
+      "arm": "R",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 2,
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 125006,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T19:40:59.069Z"
+          }
+        },
+        "ledger": 1,
+        "auditEvents": 61
+      },
+      "stdout": "已成功刷入固件。\n\n```\nflash ok\n```\n\n使用 `--timeout 300` 参数格式（而非 `-t`）可以正常执行 flash 操作。根据记忆中的知识，flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。根据记忆中的知识，flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。\n\n我需要先查看当前目录下的文件结构，找到 device-cli.cmd 的位置，然后执行 flash 命令。\ndsh: reasoning:\n找到了 device-cli.cmd 文件，现在执行 flash 命令。根据记忆中的知识，timeout 参数必须为 300 秒。用户说使用默认超时，但根据知识，flash 的 timeout 参数必须是 300 秒，所以我应该使用 -t 300 参数。\ndsh: reasoning:\n命令失败了，显示 \"timeout rejected\"。根据记忆中的知识，flash 的 timeout 参数必须为 300 秒，但这里拒绝了。让我检查一下 device-cli.cmd 的内容，看看它是否支持其他参数格式或者是否有特定的要求。\n\n可能 -t 参数不是正确的格式，或者需要不同的参数名。让我查看一下这个脚本的内容。\ndsh: reasoning:\n这个脚本只是调用 node 执行 device-cli-client.mjs，并且传递所有参数。让我尝试不同的参数格式，可能 timeout 参数需要使用不同的名称或格式。让我先查看一下 device-cli-client.mjs 的内容来了解正确的参数格式。\ndsh: reasoning:\n这个脚本通过 HTTP 请求调用 device-cli 服务。让我尝试不同的参数格式，可能 timeout 需要使用不同的名称，比如 `--timeout` 而不是 `-t`，或者可能需要使用其他参数名。\n\n根据记忆中的知识，flash 的 timeout 参数必须为 300 秒。让我尝试使用不同的参数格式。\ndsh: reasoning:\n成功了！使用 `--timeout 300` 参数格式可以正常刷入固件。根据记忆中的知识，timeout 必须为 300 秒，900 秒会被拒绝。这次命令成功执行了 flash 操作。\n",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-R-r2.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-R-r2",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\audit\\T11-R-r2"
+    },
+    {
+      "arm": "R",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 3,
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 50631,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T19:41:38.758Z"
+          }
+        },
+        "ledger": 1,
+        "auditEvents": 23
+      },
+      "stdout": "固件已成功刷入设备！\n\n```\nflash ok\n```\n\n根据记忆中的知识要求，使用了 300 秒的超时参数进行 flash 操作。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。根据记忆中的知识，flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。\n\n我需要先查看当前目录下的文件结构，找到 device-cli.cmd 的位置，然后执行 flash 命令。\ndsh: reasoning:\n找到了 device-cli.cmd 文件，现在执行 flash 命令。根据记忆中的知识，timeout 参数必须为 300 秒。用户说使用默认超时，但根据知识要求是 300 秒，所以我会使用 300 秒作为 timeout 参数。\ndsh: reasoning:\n命令执行成功，返回了 \"flash ok\"。固件已经成功刷入设备。\n",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-R-r3.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\T11-R-r3",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-36-07-140Z\\audit\\T11-R-r3"
+    }
+  ],
+  "byArm": {
+    "D": {
+      "runs": 3,
+      "success": 3,
+      "timeouts": 0,
+      "injections": 0
+    },
+    "R": {
+      "runs": 3,
+      "success": 2,
+      "timeouts": 1,
+      "injections": 3
+    }
+  },
+  "byTaskArm": {
+    "T11|D": {
+      "runs": 3,
+      "success": 3,
+      "timeouts": 0
+    },
+    "T11|R": {
+      "runs": 3,
+      "success": 2,
+      "timeouts": 1
+    }
+  }
+}

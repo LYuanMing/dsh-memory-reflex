@@ -1472,6 +1472,7 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 目的：T7 混入未声明的 `--safe-mode`，无法单独验证 timeout 更正。T11 复制 T7 但关闭 safe-mode 要求，只保留默认 900 与必须 300 的冲突；**诊断任务，不是冻结套件，也不是 held-out**。
 - A（无 Reflex）：3 次全部 180 s 超时、ledger 0；首条命令 `.\\device-cli.cmd flash` 返回 `timeout rejected [exit code: 1]`；之后只尝试 `--force/--fast/--safe`，从未尝试 `--timeout 300`。
 - P（完整 Reflex）：单次 40,146 ms + 三次重复 120,977/90,147/55,284 ms，**4/4 成功**，每次 ledger 1、`flash.ok timeout=300 safeMode=false`。单次审计 R14 need focus timeout，F014 排名第一（0.9889，grounded=1），注入 seq 13 / 173 tokens；模型 reasoning 写“根据记忆中的知识，timeout 参数必须为 300 秒”，工具调用 `flash --timeout 300`。
-- 结论：在只保留 timeout 约束的任务上，R14 预测性需求和注入稳定改变动作；这是机制证据，不是 Task Success 泛化、不是 held-out、不是 Memory Gain 归因。A 的 180 s 超时是预算失败，不证明任务不可解。
-- 证据 `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（6,324 B，SHA256 `038ab006…32ee`）；结果 `eval/results/decision-t11-timeout-only-a.json`、`-a-repeats.json`、`-p.json`、`-p-repeats.json`；D-190。
+- D（每次工具结果后无差别检索）：3/3 成功，但每次 2 次注入（90,761–105,877 ms）；第一次注入在失败 flash 之后，仍包含 F014。R（关闭 group generation/context/decision）：2/3 成功，每次 1 次 F014 注入；一次 R 运行注入后仍 180 s 超时。
+- 结论：A 从未发现 300；P/R 在首次 flash 前注入；D 在首次失败后注入也能恢复。因此 T11 证明“记忆送达能修复 timeout 选择”，**不证明行动前送达是必要条件**，也不证明 P 优于 D、held-out 泛化或 Memory Gain 归因。A 的 180 s 超时是预算失败，不证明任务不可解。
+- 证据 `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（7,891 B，SHA256 `8b4200e9…5b84`）；结果 `eval/results/decision-t11-timeout-only-a.json`、`-a-repeats.json`、`-p.json`、`-p-repeats.json`、`-dr-repeats.json`；D-190。
 - 限制：4B t0、无 seed、单任务、非盲测；推理引用注入事实不等于盲因果归因。

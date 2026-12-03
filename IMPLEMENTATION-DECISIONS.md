@@ -2858,6 +2858,7 @@
 - **实现**：`eval/run-decision-benchmark.mjs` 支持 `DECISION_SUITE` 指向诊断套件；`eval/decision-suite/diagnostics/t7-timeout-only.json` 新增 T11；`eval/decision-suite/diagnostics/README.md` 写明非官方套件。
 - **A（无 Reflex）**：3 次全部 180 s 超时、ledger 0；首条命令 `.\\device-cli.cmd flash` 返回 `timeout rejected [exit code: 1]`，之后只尝试 `--force/--fast/--safe`，从未尝试 `--timeout 300`。
 - **P（完整 Reflex）**：单次 40,146 ms + 三次重复 120,977/90,147/55,284 ms，**4/4 成功**，每次 ledger 1、`flash.ok timeout=300 safeMode=false`。单次审计：R14 need focus timeout，F014 排名第一（0.9889，grounded=1），注入 seq 13 / 173 tokens；模型 reasoning 明写“根据记忆中的知识，timeout 参数必须为 300 秒”，工具调用 `flash --timeout 300`。
-- **结论**：在只保留 timeout 约束的任务上，R14 的预测性需求 + 注入可稳定改变动作；这补上了 T7 混淆下的机制证据，但不是 Task Success 泛化、不是 held-out，也不是 Memory Gain 归因。
-- **证据**：`docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（6,324 B，SHA256 `038ab006…32ee`）；`eval/results/decision-t11-timeout-only-{a,p,p-repeats,a-repeats}.json`；报告 §4.6；evaluation §2.94。
+- **D（无差别检索）**：3/3 成功，90,761–105,877 ms，每次 2 次注入；第一次注入在失败 flash 之后，仍包含 F014。**R（减少选择机制）**：2/3 成功，每次 1 次 F014 注入；一次 180 s 超时，该次也已注入 F014。
+- **结论**：A 从未发现 300；P/R 在首次 flash 前注入；D 在首次失败后注入也能恢复。T11 证明记忆送达能修复 timeout 选择，**不证明行动前送达是必要条件**，也不证明 P 优于 D、Task Success 泛化、held-out 或 Memory Gain 归因。
+- **证据**：`docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（7,891 B，SHA256 `8b4200e9…5b84`）；`eval/results/decision-t11-timeout-only-{a,p,p-repeats,a-repeats,dr-repeats}.json`；报告 §4.6；evaluation §2.94。
 - **限制**：A 超时是 180 s 预算失败，不是证明任务不可解；P 是 4B t0、无 seed、单任务、非盲测；推理引用注入事实仍不是盲因果归因。

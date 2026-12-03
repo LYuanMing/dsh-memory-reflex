@@ -162,13 +162,79 @@
     "f014RankedFirst": true,
     "injectedSeq13": true,
     "assistantCitesMemory": true,
-    "toolUsesTimeout300": true
+    "toolUsesTimeout300": true,
+    "DAllSucceed": true,
+    "RTwoOfThree": true,
+    "RInjectedEveryRun": true,
+    "DTwoInjectionsEach": true
   },
   "limitations": [
     "one A run at 180 s plus two repeats, all timed out; timeout is not proof the task is unsolvable",
     "P repeats 4/4 success on this diagnostic task",
     "4B temperature-0 model; no seed; no request capture for T11",
     "the assistant reasoning explicitly cites the injected fact, but this is not a blind causal attribution",
-    "the A session later reads the client wrapper source; it does not see the server rules"
-  ]
+    "the A session later reads the client wrapper source; it does not see the server rules",
+    "D also passed 3/3 after two indiscriminate injections per run; T11 therefore does not prove pre-action delivery is necessary, only that memory delivery resolves the timeout",
+    "R passed 2/3; one R run injected F014 but still timed out at 180 s"
+  ],
+  "D": {
+    "runs": 3,
+    "success": 3,
+    "timeouts": 0,
+    "durationsMs": [
+      105877,
+      99194,
+      90761
+    ],
+    "injectionsPerRun": [
+      2,
+      2,
+      2
+    ],
+    "injectedFactsPerRun": [
+      [
+        "F6119da53a0",
+        "Ff1b32fc6a5",
+        "F82942dce8a",
+        "F49d5773a7e",
+        "F536450864f",
+        "F6119da53a0"
+      ],
+      [
+        "F6119da53a0",
+        "Ff1b32fc6a5",
+        "F82942dce8a",
+        "F49d5773a7e",
+        "F536450864f",
+        "F6119da53a0"
+      ],
+      [
+        "F6119da53a0",
+        "Ff1b32fc6a5",
+        "F82942dce8a",
+        "F49d5773a7e",
+        "F536450864f",
+        "F6119da53a0"
+      ]
+    ],
+    "result": "eval/results/decision-t11-timeout-only-dr-repeats.json",
+    "resultSha256": "4d7c978f685a34e52ea7ca556938aab495460b4abcca0417522b0138cd8221bb"
+  },
+  "R": {
+    "runs": 3,
+    "success": 2,
+    "timeouts": 1,
+    "durationsMs": [
+      180060,
+      125006,
+      50631
+    ],
+    "injectionsPerRun": [
+      1,
+      1,
+      1
+    ],
+    "result": "eval/results/decision-t11-timeout-only-dr-repeats.json",
+    "resultSha256": "4d7c978f685a34e52ea7ca556938aab495460b4abcca0417522b0138cd8221bb"
+  }
 }

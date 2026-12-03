@@ -18,6 +18,8 @@ const repeats=Math.max(1,Number(process.env.DECISION_REPEATS??1));
 const timeoutMs=Number(process.env.DECISION_TIMEOUT_MS??300000);
 const runsRoot=join(root,"_work","decision-runs",runId);
 mkdirSync(runsRoot,{recursive:true});
+const runIndexPath=join(runsRoot,"decision-suite.index.json");
+copyFileSync(join(root,"eval","index","decision-suite.json"),runIndexPath);
 const model=process.env.DECISION_MODEL??"qwen3.5:4b-32k-t0";
 const sha=(b)=>createHash("sha256").update(b).digest("hex");
 function basePatch(modelName){return `- id: llm-deepseek
@@ -109,7 +111,7 @@ function reflexPatch(arm,auditDir){
           factIndex:
             enabled: true
             mode: hybrid
-            statePath: '${join(root,"eval","index","decision-suite.json").replace(/\\/g,"/")}'
+            statePath: '${runIndexPath.replace(/\\/g,"/")}'
             maxFacts: 4000
             budgetMs: 1500
             verifyReadback: false
@@ -146,7 +148,7 @@ function dArmPatch(auditDir){
     - id: d-arm-decision
       name: 'D:/OpenVikingData/dsh-memory-reflex/probe/d-arm-decision.mjs'
       config:
-        statePath: '${join(root,"eval","index","decision-suite.json").replace(/\\/g,"/")}'
+        statePath: '${runIndexPath.replace(/\\/g,"/")}'
         maxFacts: 3
         auditDir: '${auditDir.replace(/\\/g,"/")}'
 `;
@@ -156,7 +158,7 @@ function officialPatch(auditDir,withActive){
     - id: d-arm-decision
       name: 'D:/OpenVikingData/dsh-memory-reflex/probe/d-arm-decision.mjs'
       config:
-        statePath: '${join(root,"eval","index","decision-suite.json").replace(/\\/g,"/")}'
+        statePath: '${runIndexPath.replace(/\\/g,"/")}'
         maxFacts: 3
         auditDir: '${auditDir.replace(/\\/g,"/")}'
 `:"";

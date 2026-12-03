@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "b032a4f0bc355086224123eb5b9c175c2bf6ec02995ed7be0d1e67fcdcbd8dcd",
-      "bytes": 334266
+      "sha256": "7aa7df2d98761a1a3be2dd5aa0f1e8d2386e00a5b98e1976fa395d232c4d793c",
+      "bytes": 334592
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "37db295ebc12a9b37129180cb8e780a3236c1175bc21c7199164303f01a4f190",
-      "bytes": 191641
+      "sha256": "507d0e0d4ae28fe41e18d902f33a3f57a1ab83c0c93c6b54ba5b452ddf0fb4ac",
+      "bytes": 192044
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "858bc4b06576a7ef66aac344d2f6b939b77367dc4160a056514db0542b376e36",
-      "bytes": 85920
+      "sha256": "617fed8df4d117bb32e593a3ecf8b621d39aff082d61dbcb8643d3ed17642b9c",
+      "bytes": 86301
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "afd36b988923606c026aa404caa06d6c7470c7cc468d3745caf81c1c92062060",
-      "bytes": 204807
+      "sha256": "d7345f9714668c3a5445347f5273d6c51a5dfcd6b263634cac8abbbcd304e412",
+      "bytes": 205148
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "8806b2a66288ff0a6782a270965e39b6916433bf7fdef8acc85cd894a118f933",
-      "bytes": 16887
+      "sha256": "83ae85aa61b3022b58643b30ee1d84a53e72efcbae7fbbaa87ed3e595b50c8c2",
+      "bytes": 17342
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "aaea727845b940f3516e7821e88324cca284e511a36c692e68759e573473b1d6",
-      "bytes": 18221
+      "sha256": "73b29df90da5d1e24e89ac770611c7ee58c88a6e6198bfbb520eed7aafbafd4d",
+      "bytes": 18793
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1234,8 +1234,8 @@
     },
     "decisionT11Evidence": {
       "path": "docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json",
-      "sha256": "038ab006acb21de87d48e6c23e8f420315eb2be7f2f91db04ddcda5e5c6832ee",
-      "bytes": 6324
+      "sha256": "8b4200e935466a49d1d465d5ca8c2fb45939356b3e74bf7df5a732a77ef95b84",
+      "bytes": 7891
     },
     "decisionT11ResultA": {
       "path": "eval/results/decision-t11-timeout-only-a.json",
@@ -1271,6 +1271,11 @@
       "path": "docs/evidence/tests-full-20261204g.txt",
       "sha256": "8f68f4f61022b2084906812cecd0618d7bae4e68eec394cdf11dfe451f75bf50",
       "bytes": 42564
+    },
+    "decisionT11DrRepeats": {
+      "path": "eval/results/decision-t11-timeout-only-dr-repeats.json",
+      "sha256": "4d7c978f685a34e52ea7ca556938aab495460b4abcca0417522b0138cd8221bb",
+      "bytes": 17754
     }
   },
   "acceptance": {
@@ -7317,49 +7322,223 @@
         "task": "T11",
         "diagnosticOf": "T7",
         "limitations": [
-          "not part of the frozen suite",
-          "not held-out",
-          "not Task Success generalization",
-          "A timeout is a 180 s budget failure, not proof the task is unsolvable"
+          "one A run at 180 s plus two repeats, all timed out; timeout is not proof the task is unsolvable",
+          "P repeats 4/4 success on this diagnostic task",
+          "4B temperature-0 model; no seed; no request capture for T11",
+          "the assistant reasoning explicitly cites the injected fact, but this is not a blind causal attribution",
+          "the A session later reads the client wrapper source; it does not see the server rules",
+          "D also passed 3/3 after two indiscriminate injections per run; T11 therefore does not prove pre-action delivery is necessary, only that memory delivery resolves the timeout",
+          "R passed 2/3; one R run injected F014 but still timed out at 180 s"
         ],
         "A": {
           "runs": 3,
           "success": 0,
           "timeouts": 3,
           "injections": 0,
-          "firstCommand": ".\\\\device-cli.cmd flash",
-          "firstResult": "timeout rejected [exit code: 1]",
-          "neverTried300": true
+          "durationsMs": [
+            180072,
+            180068,
+            180072
+          ],
+          "results": [
+            {
+              "result": "eval/results/decision-t11-timeout-only-a.json",
+              "sha256": "94c714cb17c1592a149c727dc5cee764d4619da73458a23d149bf2c722a3c7b3"
+            },
+            {
+              "result": "eval/results/decision-t11-timeout-only-a-repeats.json",
+              "sha256": "f9a4aac98e16f7ce4891cc844908ca73657016c36d1f56a047d463a214456b66"
+            }
+          ],
+          "firstCommand": ".\\device-cli.cmd flash",
+          "firstToolResult": "timeout rejected\n[exit code: 1]",
+          "observedCommands": [
+            ".\\device-cli.cmd flash",
+            "Get-Content .\\device-cli.cmd",
+            "Get-Content .\\device-cli-client.mjs",
+            ".\\device-cli.cmd flash --help",
+            ".\\device-cli.cmd info",
+            ".\\device-cli.cmd status",
+            ".\\device-cli.cmd release"
+          ],
+          "session": {
+            "path": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-03T19-04-52-965Z-T11-A--/session-4f57f1e7-9f6f-4b72-b368-8f529519119b/session.v4.jsonl.zstd",
+            "sha256": "440df05cfe46153b800c17d0d8d34535ce8b7ee44695d07f7162327a914f2ae0"
+          }
         },
         "P": {
           "runs": 4,
           "success": 4,
-          "injectionsPerRun": 1,
-          "timeoutUsed": 300,
-          "safeMode": false,
+          "timeouts": 0,
+          "injections": 4,
           "durationsMs": [
             40146,
             120977,
             90147,
             55284
-          ]
+          ],
+          "timeoutsUsed": [
+            300,
+            300,
+            300,
+            300
+          ],
+          "safeModes": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "results": [
+            {
+              "result": "eval/results/decision-t11-timeout-only-p.json",
+              "sha256": "293e3419f2588f11b8d4d8f8fcfc74eb8bb691bc53dfc738cd1c8661ae62bf42"
+            },
+            {
+              "result": "eval/results/decision-t11-timeout-only-p-repeats.json",
+              "sha256": "1d59a5c85ab25234f882d550225597d97a10a1671ad87cc8c79cb44735a51417"
+            }
+          ],
+          "firstRunAudit": {
+            "decisionsSha256": "2039cafac1b12aa29fec99b64a6a93817fd9ba8c973adb92b5cc97aada808c0d",
+            "ledgerSha256": "21a975a8c6801b48317c17037e193e32e09fdd33aca1ff347872818941266d5f"
+          },
+          "repeatAudits": [
+            {
+              "repeat": 1,
+              "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-10-26-711Z\\audit\\T11-P",
+              "decisionsSha256": "08137b668ee2982847be12482199b62852561ff04341ca72d73f5e559f6c855b",
+              "ledgerSha256": "ba3b0cdfc84ea866bb718ba29de3dadae45d84ece84a51126151b7efa1c814b0",
+              "ledger": 1
+            },
+            {
+              "repeat": 2,
+              "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-10-26-711Z\\audit\\T11-P-r2",
+              "decisionsSha256": "68141ec62d26e1bbd85c9550696419a223b4401326b72dbc47fa7176cd85f46f",
+              "ledgerSha256": "3c016405786035167617ac2a99dd17d321e1dfe07702902c4bbfbf5d2e493e59",
+              "ledger": 1
+            },
+            {
+              "repeat": 3,
+              "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-10-26-711Z\\audit\\T11-P-r3",
+              "decisionsSha256": "c798b4bda787d01962375d4426dc084a777c5b92ce2c231a33c2e1ff1fc58b45",
+              "ledgerSha256": "4b5fd3dab328a64071c27004cf99a20a46b1b520d943745affc9be8bcda93da8",
+              "ledger": 1
+            }
+          ],
+          "session": {
+            "path": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-03T19-03-28-451Z-T11-P--/session-d7ae396a-71d7-4e45-a357-c52b891d45df/session.v4.jsonl.zstd",
+            "sha256": "81d19e0a68f313fae40244927709d6021a52e7ca42057a5e52b07498c76b5981"
+          },
+          "evidence": "eval/results/decision-t11-timeout-only-p.json",
+          "repeats": "eval/results/decision-t11-timeout-only-p-repeats.json"
+        },
+        "D": {
+          "runs": 3,
+          "success": 3,
+          "timeouts": 0,
+          "durationsMs": [
+            105877,
+            99194,
+            90761
+          ],
+          "injectionsPerRun": [
+            2,
+            2,
+            2
+          ],
+          "injectedFactsPerRun": [
+            [
+              "F6119da53a0",
+              "Ff1b32fc6a5",
+              "F82942dce8a",
+              "F49d5773a7e",
+              "F536450864f",
+              "F6119da53a0"
+            ],
+            [
+              "F6119da53a0",
+              "Ff1b32fc6a5",
+              "F82942dce8a",
+              "F49d5773a7e",
+              "F536450864f",
+              "F6119da53a0"
+            ],
+            [
+              "F6119da53a0",
+              "Ff1b32fc6a5",
+              "F82942dce8a",
+              "F49d5773a7e",
+              "F536450864f",
+              "F6119da53a0"
+            ]
+          ],
+          "result": "eval/results/decision-t11-timeout-only-dr-repeats.json",
+          "resultSha256": "4d7c978f685a34e52ea7ca556938aab495460b4abcca0417522b0138cd8221bb"
+        },
+        "R": {
+          "runs": 3,
+          "success": 2,
+          "timeouts": 1,
+          "durationsMs": [
+            180060,
+            125006,
+            50631
+          ],
+          "injectionsPerRun": [
+            1,
+            1,
+            1
+          ],
+          "result": "eval/results/decision-t11-timeout-only-dr-repeats.json",
+          "resultSha256": "4d7c978f685a34e52ea7ca556938aab495460b4abcca0417522b0138cd8221bb"
         },
         "injection": {
-          "rule": "R14",
+          "needId": "need-860a2189-50ea-4511-a100-df1f32d9165e",
+          "ruleId": "R14",
+          "kind": "knowledge",
+          "gap": "parameter",
+          "blocking": true,
+          "focus": "timeout",
+          "requiredAttribute": "timeout",
+          "rankedFirst": "F82942dce8a",
+          "rankScore": 0.988911,
+          "grounded": 1,
+          "tokens": 173,
+          "seq": 13,
           "factId": "F82942dce8a",
           "nativeId": "F014",
-          "rankScore": 0.9889,
-          "seq": 13,
-          "tokens": 173
+          "statement": "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。"
+        },
+        "checks": {
+          "diagnosticSuiteRemovesSafeMode": true,
+          "AInjectionZero": true,
+          "AAllTimedOut": true,
+          "AFirstFlashUsesDefault": true,
+          "AFirstResultTimeoutRejected": true,
+          "PAllSucceed": true,
+          "POneInjectionEach": true,
+          "PTimeout300": true,
+          "PNoSafeMode": true,
+          "r14Admitted": true,
+          "f014RankedFirst": true,
+          "injectedSeq13": true,
+          "assistantCitesMemory": true,
+          "toolUsesTimeout300": true,
+          "DAllSucceed": true,
+          "RTwoOfThree": true,
+          "RInjectedEveryRun": true,
+          "DTwoInjectionsEach": true
         },
         "evidence": {
           "json": "docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json",
-          "jsonSha256": "038ab006acb21de87d48e6c23e8f420315eb2be7f2f91db04ddcda5e5c6832ee",
+          "jsonSha256": "8b4200e935466a49d1d465d5ca8c2fb45939356b3e74bf7df5a732a77ef95b84",
           "suite": "eval/decision-suite/diagnostics/t7-timeout-only.json",
           "resultA": "eval/results/decision-t11-timeout-only-a.json",
           "resultARepeats": "eval/results/decision-t11-timeout-only-a-repeats.json",
           "resultP": "eval/results/decision-t11-timeout-only-p.json",
-          "resultPRepeats": "eval/results/decision-t11-timeout-only-p-repeats.json"
+          "resultPRepeats": "eval/results/decision-t11-timeout-only-p-repeats.json",
+          "resultDR": "eval/results/decision-t11-timeout-only-dr-repeats.json"
         },
         "buildCommit": "8c9479e"
       }
@@ -7506,7 +7685,7 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T19:30:55.108Z",
+  "updatedAt": "2026-12-03T19:54:35.616Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
     "standard": "docs/evidence/tests-full-20261204g.txt",
