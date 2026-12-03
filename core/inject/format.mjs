@@ -77,6 +77,18 @@ export function formatInjection({ groups, config, messageId }) {
   const text = lines.join("\n");
   const tokens = estimateText(text);
   if (tokens > config.budgets.maxTokensPerInjection) return { ok: false, reason: "over_budget", tokens, text };
+  const source = {
+    kind: config.injection.sourceKind,
+    plugin: config.injection.plugin,
+    form: config.injection.form ?? "notice"
+  };
+  const factCount = new Set(groups.flatMap((g) => g.facts.map((f) => f.id))).size;
+  if (source.form === "notice") {
+    source.summary = `本次回忆：${factCount} 条必要事实（${tokens} tokens）`;
+  } else if (source.form === "snapshot") {
+    // Snapshot bodies render named sections instead of the raw content block.
+    source.sections = [{ name: "memory-reflex", text }];
+  }
   return {
     ok: true,
     tokens,
@@ -85,7 +97,7 @@ export function formatInjection({ groups, config, messageId }) {
       id: messageId,
       role: "user",
       content: [{ type: "text", text }],
-      source: { kind: config.injection.sourceKind, plugin: config.injection.plugin }
+      source
     }
   };
 }

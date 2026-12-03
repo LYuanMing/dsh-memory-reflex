@@ -227,6 +227,12 @@ export const DEFAULT_CONFIG = Object.freeze({
   injection: {
     sourceKind: "plugin:dsh-memory-reflex",
     plugin: "dsh-memory-reflex",
+    // DSH renders a user/message whose source has a known `form` as a
+    // context-injection card. "notice" shows a one-line summary and the full
+    // block on expand. "snapshot" is available but its UI text says it
+    // replaces the previous snapshot, which would be false for incremental
+    // memory facts; "recall" matches the official OpenViking card.
+    form: "notice",
     pendingTtlSteps: 2,
     maxFactsPerBlock: 8,
     includeDisclaimer: true
@@ -369,6 +375,9 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isFinite(cfg.openviking.timeoutMs) || cfg.openviking.timeoutMs < 100) {
     throw new ConfigError("openviking.timeoutMs must be >= 100", { value: cfg.openviking.timeoutMs });
+  }
+  if (!["notice", "recall", "snapshot"].includes(cfg.injection.form)) {
+    throw new ConfigError("injection.form must be notice|recall|snapshot", { value: cfg.injection.form });
   }
   if (!["disabled", "inherit"].includes(cfg.multiAgent.childMode)) {
     throw new ConfigError("multiAgent.childMode must be disabled|inherit", { value: cfg.multiAgent.childMode });

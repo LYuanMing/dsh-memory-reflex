@@ -1467,3 +1467,12 @@
 - P/R 在第一次 `diag` 前注入 F009（187 tokens，seq 13），模型运行 `diag --read-only`；D 在第一次 `diag` 结果后才注入，模型说“普通 diag 是只读的”，没有补标志。
 - 这是行动前定向送达的稳定差异，不是 Memory Gain：P 不优于 R，且比 R 慢。
 - 结果：`eval/results/decision-benchmark-t4-pd-repeats-20261203.json`、`decision-benchmark-t4-r-repeats-20261203.json`；证据 `docs/evidence/DECISION-T4-REPEATS-20261203.json`（2,399 B，SHA256 `9ecae2be49103fb085616c5683e3713fae9abff6ceff9b8c44827c01b7df43b1`）。
+
+
+## 150. 注入以 DSH 上下文注入卡片显示（2026-12-04）
+
+- 问题：Reflex 注入只有 `source.kind`，DSH 会话没有 `form` 可渲染成结构化上下文卡片；用户要求像 time-context / 官方 OpenViking 一样在 session 中看到注入了什么。
+- 修复：`injection.form` 默认 `notice`；格式化写入 `source.form` 与 `source.summary="本次回忆：N 条必要事实（T tokens）"`。`recall`/`snapshot` 可选；`snapshot` 的固定文案“取代先前的快照”对增量回忆不准确，故不作默认。
+- 真机：`session-90b7e006-ed79-4882-9b38-07db4d36f12f` seq 25，`source={kind:"plugin:dsh-memory-reflex",plugin:"dsh-memory-reflex",form:"notice",summary:"本次回忆：1 条必要事实（202 tokens）"}`；content 428 字符，账本 1 条 / 202 tokens / F005。
+- 证据：`docs/evidence/INJECTION-CARD-20261204.json`（779 B，SHA256 `32c73ada50ceba770dc154ff1e1c2cc54b22e95319cae0892409628d6fef2030`）；D-188；测试 564（标准 546 pass + 18 skipped；live 564/564）。
+- 限制：token 是本地估算；折叠/展开由 DSH 客户端决定，未做 GUI 截图回归；不改变召回/选择/注入语义。

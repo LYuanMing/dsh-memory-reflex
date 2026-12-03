@@ -54,3 +54,9 @@ test("feedback handoff is opt-in and requires a directory when enabled", () => {
   assert.throws(() => normalizeConfig({ scope: { project: "x" }, feedback: { handoff: { enabled: true, dir: "" } } }), /handoff.dir/);
   assert.throws(() => normalizeConfig({ scope: { project: "x" }, feedback: { handoff: { includeObservedText: "yes" } } }), /includeObservedText/);
 });
+
+test("injection form is a known context-injection card", () => {
+  assert.equal(normalizeConfig({ scope: { project: "x" } }).injection.form, "notice");
+  assert.doesNotThrow(() => normalizeConfig({ scope: { project: "x" }, injection: { form: "snapshot" } }));
+  assert.throws(() => normalizeConfig({ scope: { project: "x" }, injection: { form: "banner" } }), /injection.form/);
+});

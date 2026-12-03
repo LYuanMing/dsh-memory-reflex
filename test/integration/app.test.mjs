@@ -27,6 +27,8 @@ test("active mode injects only via pre-step and commits only after persisted eve
   assert.equal(d.messages.length, 2);
   const injection = d.messages[1];
   assert.equal(injection.source.kind, "plugin:dsh-memory-reflex");
+  assert.equal(injection.source.form, "notice");
+  assert.match(injection.source.summary, /本次回忆/);
   assert.equal(app.ledger.records.length, 0);
   assert.ok(app.budget.pendingTokens("session-test") > 0);
   app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id, role: "user", source: injection.source } });

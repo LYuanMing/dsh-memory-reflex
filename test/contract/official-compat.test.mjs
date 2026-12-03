@@ -14,7 +14,7 @@ function reflexMessage(text = "reflex block") {
   return {
     id: "reflex-test",
     role: "user",
-    source: { kind: "plugin:dsh-memory-reflex", plugin: "dsh-memory-reflex" },
+    source: { kind: "plugin:dsh-memory-reflex", plugin: "dsh-memory-reflex", form: "notice", summary: "本次回忆" },
     content: [{ type: "text", text }]
   };
 }

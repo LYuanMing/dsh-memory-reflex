@@ -555,3 +555,12 @@
 - P/R 在第一次 `diag` 前注入 F009（187 tokens，seq 13），模型运行 `diag --read-only`；D 在第一次 `diag` 结果后才注入，模型说“普通 diag 是只读的”，没有补标志。
 - 结论：这是行动前定向送达的稳定差异，不是 Memory Gain；P 不优于 R，且比 R 慢。
 - 证据 `docs/evidence/DECISION-T4-REPEATS-20261203.json`（2,399 B，SHA256 `9ecae2be…43b1`）；结果 `eval/results/decision-benchmark-t4-pd-repeats-20261203.json`、`decision-benchmark-t4-r-repeats-20261203.json`；报告 §4.1；D-187。
+
+
+## 注入的会话可见性（2026-12-04）
+
+- 构建：未提交（本段代码改动后首次部署记录）；前序 `4414e2b`/`f8e079c`。
+- `injection.form` 默认 `notice`；注入消息写 `source.form` 与 `source.summary`，DSH 渲染为“上下文注入”卡片，折叠态显示来源与“本次回忆：N 条必要事实（T tokens）”，展开后显示完整块。
+- 真机 `session-90b7e006-ed79-4882-9b38-07db4d36f12f` seq 25：`source.form=notice`、`summary=本次回忆：1 条必要事实（202 tokens）`，账本 202 tokens / F005；`source.kind` 仍为 `plugin:dsh-memory-reflex`，官方 capture 仍排除。
+- 证据 `docs/evidence/INJECTION-CARD-20261204.json`（779 B，SHA256 `32c73ada…f2030`）；测试 564（标准 546 pass + 18 skipped，`tests-full-20261204a.txt`；full live 564/564，`tests-full-20261204b.txt`）；D-188。
+- 限制：token 为本地估算；折叠/展开由 DSH 客户端决定，未做 GUI 截图回归；不改变召回/选择/注入语义。

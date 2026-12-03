@@ -2831,3 +2831,13 @@
 - **不能声称**：P 优于 R（同为 3/3，R 更快）；T4 收益来自 Memory Gain（R 关闭 gain/context/decision 也成功）；可外推到其他任务。
 - **证据**：`eval/results/decision-benchmark-t4-pd-repeats-20261203.json`、`decision-benchmark-t4-r-repeats-20261203.json`、`docs/evidence/DECISION-T4-REPEATS-20261203.json`（2,399 B，SHA256 `9ecae2be49103fb085616c5683e3713fae9abff6ceff9b8c44827c01b7df43b1`）；报告 §4.1。
 - **限制**：4B t0、无 seed、单任务；D 无 ledger。
+
+
+## D-188 注入在 DSH 会话中显示为上下文注入卡片（2026-12-04）
+
+- **问题**：Reflex 的 `user/message` 只带 `source.kind` 与 `plugin`，没有 `form`/`sections`/`summary`。DSH 的会话渲染器（`dsh-client-ui-conversation/lib/client.js` 的 `contextProducer`/`contextForm`）会把任意非 `user` kind 当上下文节点，但没有 form 时只能显示不透明正文；用户要求像 time-context / 官方 OpenViking 一样，在会话中直接看到“上下文注入”和注入内容。
+- **决定**：`injection.form` 默认 `"notice"`；格式化时写 `source.form`，并写 `source.summary="本次回忆：N 条必要事实（T tokens）"`。`notice` 卡片在折叠态显示来源与摘要，展开后由 `NoticeBody` 渲染完整块。另支持 `"recall"`（与官方 OpenViking 相同，不透明正文）和 `"snapshot"`（显示 `sections`，但 UI 固定文案“取代先前的快照”对增量回忆不准确，故不作默认）。
+- **保留**：`source.kind` 仍为 `plugin:dsh-memory-reflex`、`source.plugin` 仍为 `dsh-memory-reflex`；官方 capture 的 `isSyntheticUserMessage` 仍排除该消息，恢复/账本/自抑制逻辑不变。
+- **真机**：headless active、真实 OpenViking 0.5.3、mock LLM；`session-90b7e006-ed79-4882-9b38-07db4d36f12f` seq 25 的 session 事件 `source={kind:"plugin:dsh-memory-reflex", plugin:"dsh-memory-reflex", form:"notice", summary:"本次回忆：1 条必要事实（202 tokens）"}`，content 为完整 `<memory-reflex>` 块；账本 202 tokens、F005、seq 25。
+- **测试**：`test/unit/format.test.mjs` 断言 notice 摘要与 snapshot sections；`test/unit/config.test.mjs` 校验 form；`test/contract/official-compat.test.mjs` 仍判为合成消息；`test/integration/app.test.mjs` 断言 pre-step 返回的注入消息带 form/summary。
+- **限制**：`summary` 的 token 数是本地估算，不是模型分词；卡片折叠/展开行为由 DSH 客户端决定，未做 GUI 截图回归；不改变召回/选择/注入语义。

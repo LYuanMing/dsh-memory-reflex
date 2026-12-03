@@ -10,6 +10,10 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 认知需求已重建为 64 案例/72 点开发集 + 32 案例/36 点 holdout：strict 模式 holdout precision 0.9600、recall 1.0000，唯一 FP 是“今天是几号？”并保留；off 模式 4 个 successful_unknown_object 全漏，证明 strict 补回该能力。E3 混合语料 78 条重标后，item 池仍 78/78；E5 Memory Gain 固定候选池四臂 G0 20/40、G1 32/40、G2 35/40、G3 40/40，真实任务 G1/G2/G3 各 4/4；E6 useful on-time recall 12/12（proxy）。E7 的执行期自主回忆 pilot 是**混合结果**：前两次为负（一次注入无关缺陷记录，一次完全没有注入），修好 FactIndex 候选 25% 槽位配额与 port-held failure_cause grounding 后，第三个真实 turn 注入 F006 176 tokens，模型回答明确用了 port_held/端口被占用，9/9 检查通过。同 prompt 的 A/B/C 也成立：A（无 Reflex）只答 access denied，B（Reflex + FactIndex）答 port occupied/access denied，C（官方 Auto Recall）在 240 s/420 s 两次尝试中调用 3–5 次记忆工具后超时、无最终回答。成功工具结果触发也已验证：`serial_port=COM15` 作为成功输出引入未知端口，R13 建 blocking need 并召回 F006（176 tokens，seq 22）；其中一条用户消息完全不含 COM15，仍由工具输出触发。同一失败连续执行两次时只注入一次：第二次被 `need_satisfied_by_existing_context` 抑制，账本仍 1 条。这仍是小样本存在性证明，不是成功率。报告见 [E5](docs/MEMORY_GAIN_CAUSAL_ABLATION.md)、[E6](docs/USEFUL_ON_TIME_RECALL_REPORT.md)、[执行 benchmark](docs/REAL_EXECUTION_TASK_BENCHMARK.md)、[总表](docs/REFLEX_ACCEPTANCE_STATUS.md)；测试 562（标准 544 pass + 18 skipped，full live 562/562）。
 
+### 会话中的注入可见性（2026-12-04）
+
+注入消息现在带 `source.form="notice"` 与 `source.summary`，DSH 会把它渲染成“上下文注入”卡片：折叠时显示来源 `plugin:dsh-memory-reflex` 和“本次回忆：N 条必要事实（T tokens）”，展开后显示完整 `<memory-reflex>` 块。`injection.form` 可改为 `recall`（官方 OpenViking 同款）或 `snapshot`（`sections` 结构，但 UI 固定写“取代先前的快照”，对增量回忆不准确）。真机 `session-90b7e006-ed79-4882-9b38-07db4d36f12f` seq 25 已验证 session 事件带 form/summary；官方 capture 仍排除该消息。
+
 ### E1–E7 基准（2026-12-01）
 
 - `eval/build-binding-benchmark.mjs` 生成 `eval/binding-cases.json`：78 条合成对抗案例（60 注入 + 18 弃权对照），覆盖同名不同实体、同实体不同属性、单位、版本/当前、当前/建议、配置/物理能力、条件、元事实、否定假设；标签 `assistant_curated`，不是人审。

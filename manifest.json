@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "d4c901cb839504fbed6d1d59ddff9555af180996def9d23ad62fc873714514bf",
-      "bytes": 327807
+      "sha256": "98915fbc19f30cd008cce6fcee26d2a2ef834fac27c02634afb467a5dca797e7",
+      "bytes": 329847
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "efbfb51407bce77c13cf271a3f9e1114746246adfe2f78c8c2f8a4e2a23eb40d",
-      "bytes": 81790
+      "sha256": "9bb7a0dd16cc8bd2b9552e6da7f0ebba3a7b5f83a357876068a89656dc7b2309",
+      "bytes": 82797
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "7de8e8b3b5f03b361b928bccb10b2ba247a1ea0deb172db8656de6aebac9d5c4",
-      "bytes": 200759
+      "sha256": "a37f4d58519fc053cfcff93b13ec78812a7f9621e6f766b0e7974868a4deca58",
+      "bytes": 201933
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1226,6 +1226,11 @@
       "path": "eval/results/decision-benchmark-t4-r-repeats-20261203.json",
       "sha256": "c262ce604bc8d4c18db8facbc64ceef2858f96a3b3a0f67e242f7c39827ce584",
       "bytes": 7475
+    },
+    "injectionCard": {
+      "path": "docs/evidence/INJECTION-CARD-20261204.json",
+      "sha256": "32c73ada50ceba770dc154ff1e1c2cc54b22e95319cae0892409628d6fef2030",
+      "bytes": 779
     }
   },
   "acceptance": {
@@ -1274,17 +1279,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203bb.txt",
-        "standardSha256": "1d06fdf8ec643e7e43d337a85c67d828a54df0111ea56e1e3718db43dbf175e3",
-        "standardBytes": 42166,
-        "full": "docs/evidence/tests-full-20261203bc.txt",
-        "fullSha256": "7d893d68c27a063394ec271dc8da75a2eb8ef36f898f451734fb98b1ba35060e",
-        "fullBytes": 42038,
+        "standard": "docs/evidence/tests-full-20261204a.txt",
+        "standardSha256": "fd5437395e25b9979f76bffd6aa03af8d43a317920cf9902d726c001a07bb18b",
+        "standardBytes": 42315,
+        "full": "docs/evidence/tests-full-20261204b.txt",
+        "fullSha256": "7649e4d402e1f3696465fce6bfd8701948de6a8038bf2529d4436000cdd7518c",
+        "fullBytes": 42162,
         "count": {
-          "tests": 562,
-          "standardPass": 544,
+          "tests": 564,
+          "standardPass": 546,
           "skipped": 18,
-          "livePass": 562
+          "livePass": 564
         }
       },
       "childIsolation": {
@@ -4629,14 +4634,14 @@
         ]
       },
       "testsFullStandard": {
-        "path": "docs/evidence/tests-full-20261202c.txt",
-        "sha256": "11a78e3ee43418938d154ea73520bacf33c09b7358854a51f1638777ca8880c6",
-        "bytes": 37916
+        "path": "docs/evidence/tests-full-20261204a.txt",
+        "sha256": "fd5437395e25b9979f76bffd6aa03af8d43a317920cf9902d726c001a07bb18b",
+        "bytes": 42315
       },
       "testsFullLive": {
-        "path": "docs/evidence/tests-full-20261202d.txt",
-        "sha256": "6ab9dca7e7d5dd7b3a69f74ab3639d6bcd2d7f60af5b61be8b10df6b03a11d0a",
-        "bytes": 37898
+        "path": "docs/evidence/tests-full-20261204b.txt",
+        "sha256": "7649e4d402e1f3696465fce6bfd8701948de6a8038bf2529d4436000cdd7518c",
+        "bytes": 42162
       },
       "contextPartialCondition": {
         "path": "docs/evidence/CONTEXT-PARTIAL-CONDITION-REAL-ACTIVE-20261130.json",
@@ -7199,6 +7204,39 @@
           "bytes": 2399
         },
         "note": "P and R inject before the first diag and pass 3/3; D injects after the first diag and fails 3/3. Pre-action targeted delivery, not Memory Gain; R is faster than P."
+      },
+      "injectionCard": {
+        "status": "live-isolated-observed",
+        "sessionId": "session-90b7e006-ed79-4882-9b38-07db4d36f12f",
+        "seq": 25,
+        "messageId": "reflex-71dd7e31-7365-410a-ab72-b849610a2a89",
+        "source": {
+          "kind": "plugin:dsh-memory-reflex",
+          "plugin": "dsh-memory-reflex",
+          "form": "notice",
+          "summary": "本次回忆：1 条必要事实（202 tokens）"
+        },
+        "contentChars": 428,
+        "ledgerTokens": 202,
+        "evidence": {
+          "path": "docs/evidence/INJECTION-CARD-20261204.json",
+          "sha256": "32c73ada50ceba770dc154ff1e1c2cc54b22e95319cae0892409628d6fef2030",
+          "bytes": 779
+        },
+        "checks": {
+          "formIsNotice": true,
+          "summaryPresent": true,
+          "kindUnchanged": true,
+          "pluginField": true,
+          "contentIsMemoryReflex": true,
+          "noSectionsForNotice": true,
+          "ledgerPersisted": true
+        },
+        "limitations": [
+          "token count is a local estimate, not model tokenization",
+          "collapse/expand is decided by the DSH client; no GUI screenshot regression",
+          "does not change recall, selection, or injection semantics"
+        ]
       }
     },
     "capabilities": [
@@ -7343,6 +7381,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T17:28:52.089Z",
+  "updatedAt": "2026-12-03T18:05:59.929Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

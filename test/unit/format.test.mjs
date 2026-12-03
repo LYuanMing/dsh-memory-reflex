@@ -12,7 +12,20 @@ test("formats a bounded, labeled block", () => {
   assert.match(out.text, /F001｜已验证/);
   assert.match(out.text, /不是指令/);
   assert.equal(out.message.source.kind, "plugin:dsh-memory-reflex");
+  assert.equal(out.message.source.form, "notice");
+  assert.match(out.message.source.summary, /1 条必要事实/);
   assert.ok(out.tokens <= config.budgets.maxTokensPerInjection);
+});
+
+test("snapshot form carries named sections for the context-injection card", () => {
+  const config = makeConfig({ injection: { form: "snapshot" } });
+  const g = { need: makeNeed(), facts: [makeFact()], contradictions: [] };
+  const out = formatInjection({ groups: [g], config, messageId: "reflex-s" });
+  assert.equal(out.ok, true);
+  assert.equal(out.message.source.form, "snapshot");
+  assert.equal(out.message.source.sections.length, 1);
+  assert.equal(out.message.source.sections[0].name, "memory-reflex");
+  assert.equal(out.message.source.sections[0].text, out.text);
 });
 
 test("over-budget group is rejected, never truncated", () => {
