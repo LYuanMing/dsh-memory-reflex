@@ -169,7 +169,10 @@ export const DEFAULT_CONFIG = Object.freeze({
     // R13 (a successful tool output that reveals a new identifier) fired on
     // ordinary file/JSON dumps in real sessions and displaced a real recovery
     // need through the open-need cap. Keep it available, but off by default.
-    successfulToolObservation: false
+    // Accepted values: false/"off", true/"all" (legacy), "strict".
+    // "strict" is the audited alternative: only an investigative, non-delegated
+    // success that reveals a new identifier can create a knowledge need.
+    successfulToolObservation: "off"
   },
   select: {
     minGapConfidence: 0.55,
@@ -494,8 +497,8 @@ export function normalizeConfig(user = {}) {
   if (!Number.isInteger(cfg.need.supplementBackoffSteps) || cfg.need.supplementBackoffSteps < 0 || cfg.need.supplementBackoffSteps > 20) {
     throw new ConfigError("need.supplementBackoffSteps must be an integer within [0, 20]", { value: cfg.need.supplementBackoffSteps });
   }
-  if (typeof cfg.need.successfulToolObservation !== "boolean") {
-    throw new ConfigError("need.successfulToolObservation must be a boolean", { value: cfg.need.successfulToolObservation });
+  if (![false, true, "off", "strict", "all"].includes(cfg.need.successfulToolObservation)) {
+    throw new ConfigError("need.successfulToolObservation must be false/true or off/strict/all", { value: cfg.need.successfulToolObservation });
   }
   if (!Number.isInteger(cfg.decision.maxObservations) || cfg.decision.maxObservations < 1 || cfg.decision.maxObservations > 8) {
     throw new ConfigError("decision.maxObservations must be an integer within [1, 8]", { value: cfg.decision.maxObservations });

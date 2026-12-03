@@ -103,3 +103,13 @@ test("a module-qualified config key is not a component owner", () => {
   const sem = factSemantics(fact({ statement: "检索意图识别：timeout=retrieval.recall_intent_timeout_s，默认 5.0 秒。" }));
   assert.deepEqual(sem.owners, []);
 });
+
+
+test("Chinese value phrasing carries both owner and attribute", () => {
+  const current = factSemantics(fact({ statement: "Ollama 的 max_concurrent 为 2。" }));
+  assert.equal(current.owner, "ollama");
+  assert.equal(current.attribute, "max_concurrent");
+  const advice = factSemantics(fact({ statement: "建议将 max_concurrent 调整为 8。" }));
+  assert.equal(advice.attribute, "max_concurrent");
+  assert.equal(advice.modality, "recommended");
+});

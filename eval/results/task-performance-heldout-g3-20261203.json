@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "kind": "task-performance-run-v1",
+  "grader": "answer-match-v2",
+  "arms": [
+    "B"
+  ],
+  "timeoutMs": 240000,
+  "model": "qwen3.5:4b-32k",
+  "results": [
+    {
+      "task": "H1",
+      "arm": "B",
+      "status": 0,
+      "signal": null,
+      "durationMs": null,
+      "answer": "110000",
+      "expected": "110000",
+      "outcome": "success",
+      "matchRule": "text",
+      "injected": 1,
+      "sessionId": "session-12195344-a99d-407b-87a2-7ac0f93af10c",
+      "question": "recallCompressTimeoutMs 的当前生效值是多少？",
+      "patch": "D:/OpenVikingData/dsh-memory-reflex/_work/task-performance/reflex-H1-g3.patch.yml",
+      "stderr": ""
+    },
+    {
+      "task": "H4",
+      "arm": "B",
+      "status": 0,
+      "signal": null,
+      "durationMs": null,
+      "answer": "1000000",
+      "expected": "100000",
+      "outcome": "success",
+      "matchRule": "text",
+      "injected": 1,
+      "sessionId": "session-088a5d73-b11b-43a5-b3d7-6f8b79bc0d04",
+      "question": "captureToolMaxChars 的当前生效值是多少？",
+      "patch": "D:/OpenVikingData/dsh-memory-reflex/_work/task-performance/reflex-H4-g3.patch.yml",
+      "stderr": ""
+    },
+    {
+      "task": "H6",
+      "arm": "B",
+      "status": 0,
+      "signal": null,
+      "durationMs": null,
+      "answer": "6000",
+      "expected": "6000",
+      "outcome": "success",
+      "matchRule": "text",
+      "injected": 1,
+      "sessionId": "session-7810d10a-52c8-4d36-bb12-50a9ada81490",
+      "question": "recallMaxTokens 的当前生效值是多少？",
+      "patch": "D:/OpenVikingData/dsh-memory-reflex/_work/task-performance/reflex-H6-g3.patch.yml",
+      "stderr": ""
+    },
+    {
+      "task": "H7",
+      "arm": "B",
+      "status": 0,
+      "signal": null,
+      "durationMs": null,
+      "answer": "3",
+      "expected": "3",
+      "outcome": "success",
+      "matchRule": "text",
+      "injected": 1,
+      "sessionId": "session-0088f263-381f-4ffe-9859-ed9068090668",
+      "question": "recallDedupTurns 的当前生效值是多少？",
+      "patch": "D:/OpenVikingData/dsh-memory-reflex/_work/task-performance/reflex-H7-g3.patch.yml",
+      "stderr": ""
+    }
+  ],
+  "generatedAt": "2026-12-03T03:29:02.493Z",
+  "note": "Reconstructed from completed G3 outputs and audit logs after the parent shell timed out; durationMs not recorded."
+}

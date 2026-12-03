@@ -93,3 +93,15 @@ test("a short base pool still admits optional candidates into free slots", () =>
   const merged = mergeRanked(base, extras, { max: 64, need, decisionFrame: null, config });
   assert.equal(merged.length, 4);
 });
+
+test("independent fact-index candidates keep a slot quota beside the topic path", () => {
+  const base = Array.from({ length: 64 }, (_, i) => makeFact({
+    id: "Ftopic" + i, statement: "COM15 的波特率上限是 115200（topic " + i + "）。", answersGap: ["parameter"], entities: ["COM15"]
+  }));
+  const indexed = Array.from({ length: 40 }, (_, i) => makeFact({
+    id: "Findex" + i, origin: "fact-index",
+    statement: "COM15 烧录失败原因是端口被占用（index " + i + "）。", answersGap: ["failure_cause"], entities: ["COM15"]
+  }));
+  const merged = mergeRanked(base, indexed, { max: 64, need, decisionFrame: null, config, extraOrigin: "fact-index" });
+  assert.equal(merged.filter((f) => f.origin === "fact-index").length, 16);
+});

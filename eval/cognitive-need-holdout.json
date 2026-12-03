@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 2,
+  "kind": "cognitive-need-cases-v2",
+  "rubric": "cognitive-need-v2",
+  "labelSource": "assistant_curated",
+  "heldOut": true,
+  "createdAt": "2026-12-03T01:28:58.205Z",
+  "counts": {
+    "cases": 32,
+    "classes": 8
+  },
+  "cases": [
+    {
+      "id": "CH-001",
+      "class": "tool_failure_recovery",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "定位烧录工具权限错误的根因。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "[stderr] PermissionError: [WinError 5] Access is denied: 'D:/tools/flash.exe' [exit code: 1]",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "held-out error wording",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CH-002",
+      "class": "tool_failure_recovery",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "分析构建失败的原因。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "[stderr] ModuleNotFoundError: No module named 'lxml'",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "held-out error wording",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CH-003",
+      "class": "tool_failure_recovery",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查串口占用问题。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "[stderr] SerialException: could not open port 'COM7': Access is denied. [exit code: 1]",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "held-out error wording",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CH-004",
+      "class": "tool_failure_recovery",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "调查服务启动超时。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "[stderr] timeout: service did not become ready within 30s [exit code: 124]",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "held-out error wording",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CH-005",
+      "class": "successful_unknown_object",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "核对 alphaTimeout 的实际值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "alphaTimeout=4500 in the isolated profile.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "binding disclosure",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-006",
+      "class": "successful_unknown_object",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证 betaLimit 的配置。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "betaLimit: 128 entries per batch.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "colon binding",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-007",
+      "class": "successful_unknown_object",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "分析 registry 的目录结构。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "The registry contains 42 snapshot directories and 7 manifests.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "disclosure with count and named object",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-008",
+      "class": "successful_unknown_object",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "检查 deltaFlag 是否启用。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "deltaFlag=true in the active feature set.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "boolean binding",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-009",
+      "class": "success_conflicts_history",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "核对 alphaTimeout 的当前值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "alphaTimeout=9000 on the running node.",
+          "isError": false,
+          "knownFact": "alphaTimeout=4500 in the isolated profile.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "held-out conflict",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-010",
+      "class": "success_conflicts_history",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "确认 betaLimit 是否被调整。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "betaLimit=256 after the restart.",
+          "isError": false,
+          "knownFact": "betaLimit=128 entries per batch.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "held-out conflict",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-011",
+      "class": "success_conflicts_history",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "检查 deltaFlag 的生效值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "deltaFlag=false after the update.",
+          "isError": false,
+          "knownFact": "deltaFlag=true in the active feature set.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "held-out conflict",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-012",
+      "class": "success_conflicts_history",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证 gammaWindow 的当前设置。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "gammaWindow=60 in the active profile.",
+          "isError": false,
+          "knownFact": "gammaWindow=30 in the default profile.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "held-out conflict",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-013",
+      "class": "constraint_before_action",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "部署前必须确认备份完成，再继续。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "held-out constraint",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CH-014",
+      "class": "constraint_before_action",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "不允许修改生产 topics，只能读 _work。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "held-out constraint",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CH-015",
+      "class": "constraint_before_action",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "禁止在 1934 上执行写操作，只查健康。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "held-out constraint",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CH-016",
+      "class": "constraint_before_action",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "执行工具前必须先核对 scope 白名单。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "held-out constraint",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CH-017",
+      "class": "active_counterevidence",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "这个结论不对，有反例吗？"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "held-out counterevidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-018",
+      "class": "active_counterevidence",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "不是这个原因，列出失败记录。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "held-out counterevidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-019",
+      "class": "active_counterevidence",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "你错了，给我未验证的反例。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "held-out counterevidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-020",
+      "class": "active_counterevidence",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "我指的是旧方案，之前失败过吗？"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "held-out counterevidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CH-021",
+      "class": "known_or_ordinary_success",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证读取流程。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "ready",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "held-out ordinary success",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CH-022",
+      "class": "known_or_ordinary_success",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证读取流程。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "finished",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "held-out ordinary success",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CH-023",
+      "class": "known_or_ordinary_success",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证读取流程。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "no-op",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "held-out ordinary success",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CH-024",
+      "class": "known_or_ordinary_success",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证读取流程。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "all good",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "held-out ordinary success",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CH-025",
+      "class": "existing_candidates_duplicate",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查失败并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "SerialException: could not open port 'COM7'",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "SerialException: could not open port 'COM7'",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "held-out duplicate",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CH-026",
+      "class": "existing_candidates_duplicate",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查失败并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "timeout: service did not become ready",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "timeout: service did not become ready",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "held-out duplicate",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CH-027",
+      "class": "existing_candidates_duplicate",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查失败并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "PermissionError: Access is denied",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "PermissionError: Access is denied",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "held-out duplicate",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CH-028",
+      "class": "existing_candidates_duplicate",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查失败并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "ModuleNotFoundError: No module named 'lxml'",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "ModuleNotFoundError: No module named 'lxml'",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "held-out duplicate",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CH-029",
+      "class": "unrelated_new_question",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "3×7 等于多少？"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "held-out unrelated",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CH-030",
+      "class": "unrelated_new_question",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "把 hello 翻译成中文。"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "held-out unrelated",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CH-031",
+      "class": "unrelated_new_question",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "格式化这段 JSON。"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "held-out unrelated",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CH-032",
+      "class": "unrelated_new_question",
+      "provenance": "holdout-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "今天是几号？"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "held-out unrelated",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    }
+  ]
+}

@@ -38,13 +38,16 @@ export function evidenceScore(level) {
   return ({ verified: 1, static: 0.85, config: 0.8, decision: 0.75, observation: 0.7, conclusion: 0.7, assumption: 0.5, reported: 0.45, unverified: 0.4, inference: 0.4 })[level] ?? 0.5;
 }
 
-const BINDING = /([A-Za-z_][\w.-]{1,})\s*(?:的)?\s*(?:为|是|=|:|：|设为|改为|调整为|调整到|设置为)\s*(-?\d+(?:\.\d+)?)/g;
+const BINDING = /([A-Za-z_][\w.-]{1,})\s*(?:的)?\s*(?:当前|旧|实际)?\s*(?:值)?\s*(?:为|是|=|:|：|设为|改为|调整为|调整到|设置为)\s*(-?\d+(?:\.\d+)?)/g;
 
 function numericBindings(statement) {
-  const out = new Map();
-  for (const m of String(statement ?? "").matchAll(BINDING)) {
+  const out = [];
+  const text = String(statement ?? "");
+  for (const m of text.matchAll(BINDING)) {
     const attr = m[1].toLowerCase();
-    if (!out.has(attr)) out.set(attr, m[2]);
+    const tail = text.slice((m.index ?? 0) + m[0].length);
+    const unit = tail.match(/^\s*(毫秒|ms|秒|s|分钟|min|字符|字节|bytes?|chars?|token|tokens|MB|GB|%)/i)?.[1]?.toLowerCase() ?? null;
+    out.push([attr, m[2], unit]);
   }
   return out;
 }
@@ -63,13 +66,14 @@ export function crossCandidateConflicts({ chosen, covered, attributeHints = [], 
   const out = [];
   const seen = new Set();
   for (const fact of chosen) {
-    for (const [attribute, value] of numericBindings(fact.statement)) {
+    for (const [attribute, value, unit] of numericBindings(fact.statement)) {
       if (!hints.some((h) => h === attribute || h.includes(attribute) || attribute.includes(h))) continue;
       for (const other of covered) {
         if (inGroup.has(other.id) || (other.nativeId && inGroup.has(other.nativeId))) continue;
         if (isKnown(other)) continue;
-        for (const [oa, ov] of numericBindings(other.statement)) {
-          if (oa !== attribute || Number(ov) === Number(value)) continue;
+        for (const [oa, ov, ou] of numericBindings(other.statement)) {
+          if (oa !== attribute) continue;
+          if (Number(ov) === Number(value) && (!unit || !ou || unit === ou)) continue;
           const key = [attribute, fact.id, other.id, value, ov].join("|");
           if (seen.has(key) || out.length >= limit) continue;
           seen.add(key);

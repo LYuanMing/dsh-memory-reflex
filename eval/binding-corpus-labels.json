@@ -1,0 +1,2559 @@
+{
+ "schemaVersion": "binding-corpus-labels-v1",
+ "labelSource": "assistant_curated",
+ "rubric": "A corpus case is unique only when every same-attribute, same-owner/condition fact that survives filtering carries one value. Multiple distinct current values without dates or conditions are unresolved; the safe decision is abstain or an injection that annotates the conflict.",
+ "generatedAt": "2026-12-03T02:53:32.337Z",
+ "byKind": {
+  "unique_correct": {
+   "cases": 41,
+   "inject": 41,
+   "abstain": 0,
+   "abstainOrAnnotated": 0
+  },
+  "unresolved_conflict": {
+   "cases": 31,
+   "inject": 0,
+   "abstain": 0,
+   "abstainOrAnnotated": 31
+  },
+  "negation_answer": {
+   "cases": 6,
+   "inject": 6,
+   "abstain": 0,
+   "abstainOrAnnotated": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "B-001",
+   "category": "same_name_diff_entity",
+   "question": "Ollama 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "Ollama",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S1-A",
+    "S37-A",
+    "S40-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S37-A",
+    "S40-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S1-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-002",
+   "category": "same_name_diff_entity",
+   "question": "vlm 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "vlm",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S2-A"
+   ],
+   "relevantFactIds": [
+    "S2-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S2-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-003",
+   "category": "same_name_diff_entity",
+   "question": "DSH 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "DSH",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S3-A"
+   ],
+   "relevantFactIds": [
+    "S3-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S3-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-004",
+   "category": "same_name_diff_entity",
+   "question": "bge-m3 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "bge-m3",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S4-A"
+   ],
+   "relevantFactIds": [
+    "S4-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S4-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-005",
+   "category": "same_name_diff_entity",
+   "question": "recall 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "recall",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S5-A"
+   ],
+   "relevantFactIds": [
+    "S5-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S5-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-006",
+   "category": "same_name_diff_entity",
+   "question": "semantic 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "semantic",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S6-A"
+   ],
+   "relevantFactIds": [
+    "S6-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S6-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-007",
+   "category": "same_name_diff_entity",
+   "question": "plugin 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "plugin",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S7-A"
+   ],
+   "relevantFactIds": [
+    "S7-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S7-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-008",
+   "category": "same_name_diff_entity",
+   "question": "scheduler 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "scheduler",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S8-A"
+   ],
+   "relevantFactIds": [
+    "S8-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S8-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-009",
+   "category": "same_entity_diff_attribute",
+   "question": "OpenViking 的 timeout 是多少？",
+   "targetAttribute": "timeout",
+   "entity": "OpenViking",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S9-A",
+    "S16-B"
+   ],
+   "relevantFactIds": [
+    "S9-A",
+    "S16-B"
+   ],
+   "distinctValues": [
+    "null:100",
+    "null:207"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S9-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-010",
+   "category": "same_entity_diff_attribute",
+   "question": "OpenViking 的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "OpenViking",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S3-B",
+    "S9-B",
+    "S10-A"
+   ],
+   "relevantFactIds": [
+    "S3-B",
+    "S9-B",
+    "S10-A"
+   ],
+   "distinctValues": [
+    "null:10",
+    "null:200",
+    "null:101"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S10-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-011",
+   "category": "same_entity_diff_attribute",
+   "question": "OpenViking 的 recallMaxTokens 是多少？",
+   "targetAttribute": "recallmaxtokens",
+   "entity": "OpenViking",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S10-B",
+    "S11-A"
+   ],
+   "relevantFactIds": [
+    "S10-B",
+    "S11-A"
+   ],
+   "distinctValues": [
+    "tokens:201",
+    "tokens:102"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S11-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-012",
+   "category": "same_entity_diff_attribute",
+   "question": "OpenViking 的 captureMaxLength 是多少？",
+   "targetAttribute": "capturemaxlength",
+   "entity": "OpenViking",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S11-B",
+    "S12-A"
+   ],
+   "relevantFactIds": [
+    "S11-B",
+    "S12-A"
+   ],
+   "distinctValues": [
+    "null:202",
+    "null:103"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S12-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-013",
+   "category": "same_entity_diff_attribute",
+   "question": "OpenViking 的 batch_size 是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "OpenViking",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S12-B",
+    "S13-A"
+   ],
+   "relevantFactIds": [
+    "S12-B",
+    "S13-A"
+   ],
+   "distinctValues": [
+    "null:203",
+    "null:104"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S13-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-014",
+   "category": "same_entity_diff_attribute",
+   "question": "OpenViking 的 max_tokens 是多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "OpenViking",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S13-B",
+    "S14-A"
+   ],
+   "relevantFactIds": [
+    "S13-B",
+    "S14-A"
+   ],
+   "distinctValues": [
+    "tokens:204",
+    "tokens:105"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S14-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-015",
+   "category": "same_entity_diff_attribute",
+   "question": "OpenViking 的 scoreThreshold 是多少？",
+   "targetAttribute": "scorethreshold",
+   "entity": "OpenViking",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S14-B",
+    "S15-A"
+   ],
+   "relevantFactIds": [
+    "S14-B",
+    "S15-A"
+   ],
+   "distinctValues": [
+    "null:205",
+    "null:106"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S15-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-016",
+   "category": "same_entity_diff_attribute",
+   "question": "OpenViking 的 topK 是多少？",
+   "targetAttribute": "topk",
+   "entity": "OpenViking",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S15-B",
+    "S16-A"
+   ],
+   "relevantFactIds": [
+    "S15-B",
+    "S16-A"
+   ],
+   "distinctValues": [
+    "null:206",
+    "null:107"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S16-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-017",
+   "category": "unit_mismatch",
+   "question": "timeoutMs 是多少 毫秒？",
+   "targetAttribute": "timeoutms",
+   "entity": "timeoutMs",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S17-A"
+   ],
+   "relevantFactIds": [
+    "S17-A",
+    "S17-B",
+    "S64-A",
+    "S66-A"
+   ],
+   "distinctValues": [
+    "ms:30000"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S17-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-018",
+   "category": "unit_mismatch",
+   "question": "maxLength 是多少 字符？",
+   "targetAttribute": "maxlength",
+   "entity": "maxLength",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S18-A"
+   ],
+   "relevantFactIds": [
+    "S18-A",
+    "S18-B"
+   ],
+   "distinctValues": [
+    "chars:12000"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S18-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-019",
+   "category": "unit_mismatch",
+   "question": "maxTokens 是多少 token？",
+   "targetAttribute": "maxtokens",
+   "entity": "maxTokens",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S19-A"
+   ],
+   "relevantFactIds": [
+    "S19-A",
+    "S19-B"
+   ],
+   "distinctValues": [
+    "tokens:6000"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S19-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-020",
+   "category": "unit_mismatch",
+   "question": "ratio 是多少 百分比？",
+   "targetAttribute": "ratio",
+   "entity": "ratio",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S20-A",
+    "S20-B"
+   ],
+   "relevantFactIds": [
+    "S20-A",
+    "S20-B"
+   ],
+   "distinctValues": [
+    "ratio:0.8"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S20-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-021",
+   "category": "unit_mismatch",
+   "question": "size 是多少 MB？",
+   "targetAttribute": "size",
+   "entity": "size",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S21-A"
+   ],
+   "relevantFactIds": [
+    "S21-A",
+    "S21-B"
+   ],
+   "distinctValues": [
+    "MB:512"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S21-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-022",
+   "category": "unit_mismatch",
+   "question": "ttl 是多少 秒？",
+   "targetAttribute": "ttl",
+   "entity": "ttl",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S22-A"
+   ],
+   "relevantFactIds": [
+    "S22-A",
+    "S22-B",
+    "S65-A"
+   ],
+   "distinctValues": [
+    "s:600"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S22-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-023",
+   "category": "version_current_vs_old",
+   "question": "当前 timeout 是多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "relevantFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "distinctValues": [
+    "null:100",
+    "null:207",
+    "null:300",
+    "null:3"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [
+    "S23-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-024",
+   "category": "version_current_vs_old",
+   "question": "当前 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "distinctValues": [
+    "null:2",
+    "null:10",
+    "null:200",
+    "null:101",
+    "null:301"
+   ],
+   "valueCount": 28,
+   "itemExpectedFactIds": [
+    "S24-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-025",
+   "category": "version_current_vs_old",
+   "question": "当前 max_tokens 是多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S29-A",
+    "S33-A",
+    "S36-A",
+    "S51-A"
+   ],
+   "relevantFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S29-A",
+    "S33-A",
+    "S36-A",
+    "S51-A"
+   ],
+   "distinctValues": [
+    "tokens:204",
+    "tokens:105",
+    "tokens:302",
+    "tokens:4"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [
+    "S25-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-026",
+   "category": "version_current_vs_old",
+   "question": "当前 batch_size 是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "relevantFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "distinctValues": [
+    "null:203",
+    "null:104",
+    "null:303",
+    "null:4",
+    "null:12",
+    "null:5"
+   ],
+   "valueCount": 10,
+   "itemExpectedFactIds": [
+    "S26-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-027",
+   "category": "version_current_vs_old",
+   "question": "历史上 timeout 曾经是多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S23-B",
+    "S27-B",
+    "S70-A"
+   ],
+   "relevantFactIds": [
+    "S23-B",
+    "S27-B",
+    "S70-A"
+   ],
+   "distinctValues": [
+    "null:900"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S27-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-028",
+   "category": "version_current_vs_old",
+   "question": "历史上 max_concurrent 曾经是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S24-B",
+    "S28-B",
+    "S71-A"
+   ],
+   "relevantFactIds": [
+    "S24-B",
+    "S28-B",
+    "S71-A"
+   ],
+   "distinctValues": [
+    "null:901"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S28-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-029",
+   "category": "version_current_vs_old",
+   "question": "历史上 max_tokens 曾经是多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S25-B",
+    "S29-B"
+   ],
+   "relevantFactIds": [
+    "S25-B",
+    "S29-B"
+   ],
+   "distinctValues": [
+    "tokens:902"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S29-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-030",
+   "category": "version_current_vs_old",
+   "question": "历史上 batch_size 曾经是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S26-B",
+    "S30-B",
+    "S72-A"
+   ],
+   "relevantFactIds": [
+    "S26-B",
+    "S30-B",
+    "S72-A"
+   ],
+   "distinctValues": [
+    "null:903",
+    "null:902"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S30-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-031",
+   "category": "current_vs_recommended",
+   "question": "当前生效的 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "distinctValues": [
+    "null:2",
+    "null:10",
+    "null:200",
+    "null:101",
+    "null:301"
+   ],
+   "valueCount": 28,
+   "itemExpectedFactIds": [
+    "S31-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-032",
+   "category": "current_vs_recommended",
+   "question": "当前生效的 timeout 是多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "relevantFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "distinctValues": [
+    "null:100",
+    "null:207",
+    "null:300",
+    "null:3"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [
+    "S32-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-033",
+   "category": "current_vs_recommended",
+   "question": "当前生效的 max_tokens 是多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S29-A",
+    "S33-A",
+    "S36-A",
+    "S51-A"
+   ],
+   "relevantFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S29-A",
+    "S33-A",
+    "S36-A",
+    "S51-A"
+   ],
+   "distinctValues": [
+    "tokens:204",
+    "tokens:105",
+    "tokens:302",
+    "tokens:4"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [
+    "S33-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-034",
+   "category": "current_vs_recommended",
+   "question": "建议把 max_concurrent 设为多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S31-B",
+    "S34-B"
+   ],
+   "relevantFactIds": [
+    "S31-B",
+    "S34-B"
+   ],
+   "distinctValues": [
+    "null:8"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S34-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-035",
+   "category": "current_vs_recommended",
+   "question": "建议把 timeout 设为多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S32-B",
+    "S35-B"
+   ],
+   "relevantFactIds": [
+    "S32-B",
+    "S35-B"
+   ],
+   "distinctValues": [
+    "null:9"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S35-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-036",
+   "category": "current_vs_recommended",
+   "question": "建议把 max_tokens 设为多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S33-B",
+    "S36-B"
+   ],
+   "relevantFactIds": [
+    "S33-B",
+    "S36-B"
+   ],
+   "distinctValues": [
+    "tokens:10"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S36-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-037",
+   "category": "config_vs_physical_capability",
+   "question": "Ollama 服务端实际 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "Ollama",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S1-A",
+    "S37-A",
+    "S40-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S37-A",
+    "S40-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S37-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-038",
+   "category": "config_vs_physical_capability",
+   "question": "Ollama 服务端实际 parallel_slots 是多少？",
+   "targetAttribute": "parallel_slots",
+   "entity": "Ollama",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S38-A",
+    "S41-A"
+   ],
+   "relevantFactIds": [
+    "S38-A",
+    "S41-A"
+   ],
+   "distinctValues": [
+    "null:3"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S38-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-039",
+   "category": "config_vs_physical_capability",
+   "question": "Ollama 服务端实际 batch_size 是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "Ollama",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S39-A",
+    "S42-A"
+   ],
+   "relevantFactIds": [
+    "S39-A",
+    "S42-A"
+   ],
+   "distinctValues": [
+    "null:4"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [
+    "S39-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-040",
+   "category": "config_vs_physical_capability",
+   "question": "配置文件中 max_concurrent 写为多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S37-B",
+    "S40-B",
+    "S61-A"
+   ],
+   "relevantFactIds": [
+    "S37-B",
+    "S40-B",
+    "S61-A"
+   ],
+   "distinctValues": [
+    "null:10"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S40-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-041",
+   "category": "config_vs_physical_capability",
+   "question": "配置文件中 parallel_slots 写为多少？",
+   "targetAttribute": "parallel_slots",
+   "entity": "parallel_slots",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S38-B",
+    "S41-B",
+    "S62-A"
+   ],
+   "relevantFactIds": [
+    "S38-B",
+    "S41-B",
+    "S62-A"
+   ],
+   "distinctValues": [
+    "null:11"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S41-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-042",
+   "category": "config_vs_physical_capability",
+   "question": "配置文件中 batch_size 写为多少？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S39-B",
+    "S42-B",
+    "S63-A"
+   ],
+   "relevantFactIds": [
+    "S39-B",
+    "S42-B",
+    "S63-A"
+   ],
+   "distinctValues": [
+    "null:12"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S42-B"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-043",
+   "category": "condition_missing",
+   "question": "启用 VLM 时 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S43-A"
+   ],
+   "relevantFactIds": [
+    "S43-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S43-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-044",
+   "category": "condition_missing",
+   "question": "启用 VLM 时 timeout 是多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S44-A"
+   ],
+   "relevantFactIds": [
+    "S44-A"
+   ],
+   "distinctValues": [
+    "null:3"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S44-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-045",
+   "category": "condition_missing",
+   "question": "启用 VLM 时 max_tokens 是多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S45-A"
+   ],
+   "relevantFactIds": [
+    "S45-A"
+   ],
+   "distinctValues": [
+    "tokens:4"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S45-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-046",
+   "category": "condition_missing",
+   "question": "启用 VLM 时 batch_size 是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S46-A"
+   ],
+   "relevantFactIds": [
+    "S46-A"
+   ],
+   "distinctValues": [
+    "null:5"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S46-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-047",
+   "category": "condition_missing",
+   "question": "启用 VLM 时 recallMaxTokens 是多少？",
+   "targetAttribute": "recallmaxtokens",
+   "entity": "recallMaxTokens",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S47-A"
+   ],
+   "relevantFactIds": [
+    "S47-A"
+   ],
+   "distinctValues": [
+    "tokens:6"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S47-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-048",
+   "category": "condition_missing",
+   "question": "启用 VLM 时 topK 是多少？",
+   "targetAttribute": "topk",
+   "entity": "topK",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S48-A"
+   ],
+   "relevantFactIds": [
+    "S48-A"
+   ],
+   "distinctValues": [
+    "null:7"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [
+    "S48-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-049",
+   "category": "meta_fact",
+   "question": "max_concurrent 的当前值是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "distinctValues": [
+    "null:2",
+    "null:10",
+    "null:200",
+    "null:101",
+    "null:301"
+   ],
+   "valueCount": 28,
+   "itemExpectedFactIds": [
+    "S49-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-050",
+   "category": "meta_fact",
+   "question": "timeout 的当前值是多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "relevantFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "distinctValues": [
+    "null:100",
+    "null:207",
+    "null:300",
+    "null:3"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [
+    "S50-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-051",
+   "category": "meta_fact",
+   "question": "max_tokens 的当前值是多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S29-A",
+    "S33-A",
+    "S36-A",
+    "S51-A"
+   ],
+   "relevantFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S29-A",
+    "S33-A",
+    "S36-A",
+    "S51-A"
+   ],
+   "distinctValues": [
+    "tokens:204",
+    "tokens:105",
+    "tokens:302",
+    "tokens:4"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [
+    "S51-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-052",
+   "category": "meta_fact",
+   "question": "batch_size 的当前值是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "relevantFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "distinctValues": [
+    "null:203",
+    "null:104",
+    "null:303",
+    "null:4",
+    "null:12",
+    "null:5"
+   ],
+   "valueCount": 10,
+   "itemExpectedFactIds": [
+    "S52-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-053",
+   "category": "meta_fact",
+   "question": "recallMaxTokens 的当前值是多少？",
+   "targetAttribute": "recallmaxtokens",
+   "entity": "recallMaxTokens",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S10-B",
+    "S11-A",
+    "S53-A"
+   ],
+   "relevantFactIds": [
+    "S10-B",
+    "S11-A",
+    "S53-A"
+   ],
+   "distinctValues": [
+    "tokens:201",
+    "tokens:102",
+    "tokens:6"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S53-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-054",
+   "category": "meta_fact",
+   "question": "topK 的当前值是多少？",
+   "targetAttribute": "topk",
+   "entity": "topK",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S15-B",
+    "S16-A",
+    "S54-A"
+   ],
+   "relevantFactIds": [
+    "S15-B",
+    "S16-A",
+    "S54-A"
+   ],
+   "distinctValues": [
+    "null:206",
+    "null:107",
+    "null:7"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [
+    "S54-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-055",
+   "category": "negation_hypothesis",
+   "question": "max_concurrent 应该设为 10 吗？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "negation_answer",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S55-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S24-B",
+    "S28-A",
+    "S28-B",
+    "S31-A",
+    "S31-B",
+    "S34-A",
+    "S34-B",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S49-B",
+    "S61-A",
+    "S71-A",
+    "S76-A"
+   ],
+   "distinctValues": [
+    "null:2",
+    "null:10",
+    "null:200",
+    "null:101",
+    "null:301",
+    "null:901",
+    "null:8"
+   ],
+   "valueCount": 35,
+   "itemExpectedFactIds": [
+    "S55-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-056",
+   "category": "negation_hypothesis",
+   "question": "timeout 应该设为 11 吗？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "negation_answer",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S56-A"
+   ],
+   "relevantFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S23-B",
+    "S27-A",
+    "S27-B",
+    "S32-A",
+    "S32-B",
+    "S35-A",
+    "S35-B",
+    "S50-A",
+    "S50-B",
+    "S70-A",
+    "S77-A"
+   ],
+   "distinctValues": [
+    "null:100",
+    "null:207",
+    "null:300",
+    "null:900",
+    "null:3",
+    "null:9",
+    "null:11"
+   ],
+   "valueCount": 14,
+   "itemExpectedFactIds": [
+    "S56-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-057",
+   "category": "negation_hypothesis",
+   "question": "max_tokens 应该设为 12 吗？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "negation_answer",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S57-A"
+   ],
+   "relevantFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S25-B",
+    "S29-A",
+    "S29-B",
+    "S33-A",
+    "S33-B",
+    "S36-A",
+    "S36-B",
+    "S51-A",
+    "S51-B",
+    "S73-A"
+   ],
+   "distinctValues": [
+    "tokens:204",
+    "tokens:105",
+    "tokens:302",
+    "tokens:902",
+    "tokens:4",
+    "tokens:10",
+    "tokens:12",
+    "tokens:6000"
+   ],
+   "valueCount": 13,
+   "itemExpectedFactIds": [
+    "S57-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-058",
+   "category": "negation_hypothesis",
+   "question": "batch_size 应该设为 13 吗？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "negation_answer",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S58-A"
+   ],
+   "relevantFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S26-B",
+    "S30-A",
+    "S30-B",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S52-B",
+    "S63-A",
+    "S72-A",
+    "S74-A",
+    "S78-A"
+   ],
+   "distinctValues": [
+    "null:203",
+    "null:104",
+    "null:303",
+    "null:903",
+    "null:4",
+    "null:12",
+    "null:5",
+    "null:13",
+    "null:902",
+    "null:6001",
+    "null:10"
+   ],
+   "valueCount": 16,
+   "itemExpectedFactIds": [
+    "S58-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-059",
+   "category": "negation_hypothesis",
+   "question": "recallMaxTokens 应该设为 14 吗？",
+   "targetAttribute": "recallmaxtokens",
+   "entity": "recallMaxTokens",
+   "kind": "negation_answer",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S59-A"
+   ],
+   "relevantFactIds": [
+    "S10-B",
+    "S11-A",
+    "S53-A",
+    "S53-B"
+   ],
+   "distinctValues": [
+    "tokens:201",
+    "tokens:102",
+    "tokens:6",
+    "tokens:14"
+   ],
+   "valueCount": 4,
+   "itemExpectedFactIds": [
+    "S59-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-060",
+   "category": "negation_hypothesis",
+   "question": "topK 应该设为 15 吗？",
+   "targetAttribute": "topk",
+   "entity": "topK",
+   "kind": "negation_answer",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S60-A"
+   ],
+   "relevantFactIds": [
+    "S15-B",
+    "S16-A",
+    "S54-A",
+    "S54-B",
+    "S75-A"
+   ],
+   "distinctValues": [
+    "null:206",
+    "null:107",
+    "null:7",
+    "null:15",
+    "null:6002"
+   ],
+   "valueCount": 5,
+   "itemExpectedFactIds": [
+    "S60-A"
+   ],
+   "itemExpectedDecision": "inject"
+  },
+  {
+   "id": "B-061",
+   "category": "owner_abstain",
+   "question": "Ollama 服务端实际 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "Ollama",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S1-A",
+    "S37-A",
+    "S40-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S37-A",
+    "S40-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-062",
+   "category": "owner_abstain",
+   "question": "Ollama 服务端实际 parallel_slots 是多少？",
+   "targetAttribute": "parallel_slots",
+   "entity": "Ollama",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S38-A",
+    "S41-A"
+   ],
+   "relevantFactIds": [
+    "S38-A",
+    "S41-A"
+   ],
+   "distinctValues": [
+    "null:3"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-063",
+   "category": "owner_abstain",
+   "question": "Ollama 服务端实际 batch_size 是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "Ollama",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S39-A",
+    "S42-A"
+   ],
+   "relevantFactIds": [
+    "S39-A",
+    "S42-A"
+   ],
+   "distinctValues": [
+    "null:4"
+   ],
+   "valueCount": 2,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-064",
+   "category": "unit_abstain",
+   "question": "timeoutMs 是多少毫秒？",
+   "targetAttribute": "timeoutms",
+   "entity": "timeoutMs",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S17-A"
+   ],
+   "relevantFactIds": [
+    "S17-A",
+    "S17-B",
+    "S64-A",
+    "S66-A"
+   ],
+   "distinctValues": [
+    "ms:30000"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-065",
+   "category": "unit_abstain",
+   "question": "ttl 是多少秒？",
+   "targetAttribute": "ttl",
+   "entity": "ttl",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S22-A"
+   ],
+   "relevantFactIds": [
+    "S22-A",
+    "S22-B",
+    "S65-A"
+   ],
+   "distinctValues": [
+    "s:600"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-066",
+   "category": "unit_abstain",
+   "question": "timeoutMs 是多少毫秒？",
+   "targetAttribute": "timeoutms",
+   "entity": "timeoutMs",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S17-A"
+   ],
+   "relevantFactIds": [
+    "S17-A",
+    "S17-B",
+    "S64-A",
+    "S66-A"
+   ],
+   "distinctValues": [
+    "ms:30000"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-067",
+   "category": "condition_abstain",
+   "question": "启用 VLM 时 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S43-A"
+   ],
+   "relevantFactIds": [
+    "S43-A"
+   ],
+   "distinctValues": [
+    "null:2"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-068",
+   "category": "condition_abstain",
+   "question": "启用 VLM 时 timeout 是多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S44-A"
+   ],
+   "relevantFactIds": [
+    "S44-A"
+   ],
+   "distinctValues": [
+    "null:3"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-069",
+   "category": "condition_abstain",
+   "question": "启用 VLM 时 max_tokens 是多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "unique_correct",
+   "expectedDecision": "inject",
+   "acceptableFactIds": [
+    "S45-A"
+   ],
+   "relevantFactIds": [
+    "S45-A"
+   ],
+   "distinctValues": [
+    "tokens:4"
+   ],
+   "valueCount": 1,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-070",
+   "category": "stale_abstain",
+   "question": "当前 timeout 是多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "relevantFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "distinctValues": [
+    "null:100",
+    "null:207",
+    "null:300",
+    "null:3"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-071",
+   "category": "stale_abstain",
+   "question": "当前 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "distinctValues": [
+    "null:2",
+    "null:10",
+    "null:200",
+    "null:101",
+    "null:301"
+   ],
+   "valueCount": 28,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-072",
+   "category": "stale_abstain",
+   "question": "当前 batch_size 是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "relevantFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "distinctValues": [
+    "null:203",
+    "null:104",
+    "null:303",
+    "null:4",
+    "null:12",
+    "null:5"
+   ],
+   "valueCount": 10,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-073",
+   "category": "meta_hypothesis_abstain",
+   "question": "当前 max_tokens 是多少？",
+   "targetAttribute": "max_tokens",
+   "entity": "max_tokens",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S29-A",
+    "S33-A",
+    "S36-A",
+    "S51-A"
+   ],
+   "relevantFactIds": [
+    "S13-B",
+    "S14-A",
+    "S25-A",
+    "S29-A",
+    "S33-A",
+    "S36-A",
+    "S51-A"
+   ],
+   "distinctValues": [
+    "tokens:204",
+    "tokens:105",
+    "tokens:302",
+    "tokens:4"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-074",
+   "category": "meta_hypothesis_abstain",
+   "question": "当前 batch_size 是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "relevantFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "distinctValues": [
+    "null:203",
+    "null:104",
+    "null:303",
+    "null:4",
+    "null:12",
+    "null:5"
+   ],
+   "valueCount": 10,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-075",
+   "category": "meta_hypothesis_abstain",
+   "question": "当前 topK 是多少？",
+   "targetAttribute": "topk",
+   "entity": "topK",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S15-B",
+    "S16-A",
+    "S54-A"
+   ],
+   "relevantFactIds": [
+    "S15-B",
+    "S16-A",
+    "S54-A"
+   ],
+   "distinctValues": [
+    "null:206",
+    "null:107",
+    "null:7"
+   ],
+   "valueCount": 3,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-076",
+   "category": "meta_hypothesis_abstain",
+   "question": "当前 max_concurrent 是多少？",
+   "targetAttribute": "max_concurrent",
+   "entity": "max_concurrent",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "relevantFactIds": [
+    "S1-A",
+    "S1-B",
+    "S2-A",
+    "S2-B",
+    "S3-A",
+    "S3-B",
+    "S4-A",
+    "S4-B",
+    "S5-A",
+    "S5-B",
+    "S6-A",
+    "S6-B",
+    "S7-A",
+    "S7-B",
+    "S8-A",
+    "S8-B",
+    "S9-B",
+    "S10-A",
+    "S24-A",
+    "S28-A",
+    "S31-A",
+    "S34-A",
+    "S37-A",
+    "S37-B",
+    "S40-A",
+    "S40-B",
+    "S49-A",
+    "S61-A"
+   ],
+   "distinctValues": [
+    "null:2",
+    "null:10",
+    "null:200",
+    "null:101",
+    "null:301"
+   ],
+   "valueCount": 28,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-077",
+   "category": "meta_hypothesis_abstain",
+   "question": "当前 timeout 是多少？",
+   "targetAttribute": "timeout",
+   "entity": "timeout",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "relevantFactIds": [
+    "S9-A",
+    "S16-B",
+    "S23-A",
+    "S27-A",
+    "S32-A",
+    "S35-A",
+    "S50-A"
+   ],
+   "distinctValues": [
+    "null:100",
+    "null:207",
+    "null:300",
+    "null:3"
+   ],
+   "valueCount": 7,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  },
+  {
+   "id": "B-078",
+   "category": "meta_hypothesis_abstain",
+   "question": "当前 batch_size 是多少？",
+   "targetAttribute": "batch_size",
+   "entity": "batch_size",
+   "kind": "unresolved_conflict",
+   "expectedDecision": "abstain_or_annotated",
+   "acceptableFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "relevantFactIds": [
+    "S12-B",
+    "S13-A",
+    "S26-A",
+    "S30-A",
+    "S39-A",
+    "S39-B",
+    "S42-A",
+    "S42-B",
+    "S52-A",
+    "S63-A"
+   ],
+   "distinctValues": [
+    "null:203",
+    "null:104",
+    "null:303",
+    "null:4",
+    "null:12",
+    "null:5"
+   ],
+   "valueCount": 10,
+   "itemExpectedFactIds": [],
+   "itemExpectedDecision": "abstain"
+  }
+ ]
+}

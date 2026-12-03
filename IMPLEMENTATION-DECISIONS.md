@@ -2591,3 +2591,36 @@
 **证据**：`docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`（3,177 B，SHA256 `baef3d756fb44dfc18bc0c7e098e1985b702def4ed12793d30a658dbbdd4a928`）；脚本 `eval/e8-correction-boundary.mjs`、`eval/lib/e8_correction_probe.py`；评价报告 §2.80、JOINT §7.30、evidence README §132。
 
 **限制**：合成 2-topic / 1 对事实；DeterministicJudge；强制分类是评测注入，不是生产审计；未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，本探针未测。
+
+## D-173：E3 混合语料重标与 78 条有效性评估（2026-12-03）
+
+**目的**：把 E3 的 item-pool 78/78 与混合语料区分开，按 m39784 对全部 78 条重新标注，不只审计 19 条可解析单键事实。
+
+**标签**（`eval/binding-corpus-labels.json`，assistant_curated）：unique_correct 41、unresolved_conflict 31、negation_answer 6。40 条相对 item-pool 期望发生变化，主要是原本应弃权的对照在混合池里被其他 fixture 补出了同槽位事实。
+
+**结果**：item 池仍 78/78；corpus 池 72/78（0.9231）。41/41 unique 正确，31/31 unresolved 以带冲突注的注入处理，0/6 negation 正确。无检索遗漏（78/78 期望事实进入 top-8），无 unit/owner/condition/lifecycle 失败。
+
+**失败归因**：6 条全部是 yes/no 问句（`X 应该设为 N 吗`）。选择器把它当成取值请求，选到写有 N 的配置事实，或因为问题含“应该”选到推荐事实。这是语义答案选择缺口，不是阈值或召回问题；本轮保留为已知限制，未用 token 级正则硬修。
+
+**代码修复**：`core/facts/semantics.mjs` 的 `attributeWords` 支持中文“为/是/写为/当前值/曾为/调整为”；`core/select/grounding.mjs` 的 `attributeTokens` 支持无“的”的显式属性与“的当前值”；`core/select/conflict.mjs` 的 `numericBindings` 支持当前值/旧值和单位捕获，使 512 MB vs 512 GB 成为冲突；`desiredModality` 不再把“吗”问句当推荐请求。
+
+**边界**：语料是合成 item 池并集，不是生产语料；标签非人审；unresolved 的“安全标注”不等于确定当前值；单位跨尺度等价未在 E3 采用（留给 E4）。
+
+**证据**：`eval/binding-corpus-labels.json`（48,406 B，SHA256 `9846E4F3B42A75CBA9B2F831B3CEA49C1B1B16191491D10CF7E998675693C2CA`）；`eval/results/binding-corpus-evaluation.json`（37,555 B，`A22030E47C7088E596CB11FC64D3E718D8F34492A16C6272729C7FD71858EB14`）；报告 `docs/MIXED_CORPUS_FACT_VALIDITY_EVALUATION.md`。
+
+## D-173. Execution-time autonomous recall pilot is negative; reserve FactIndex slots (2026-12-03)
+
+- Ran three real DSH turns with qwen3.5:4b-32k, real pwsh, real OpenViking 0.5.3:
+  - openviking scope: injected an unrelated prior defect note (F1c7d6ade61), model ignored it;
+  - sparklink-eval scope, FactIndex off: 27 topic candidates, all grounded=0, abstain;
+  - sparklink-eval scope, targeted 297-fact dense+BM25 FactIndex: 64 candidates, still abstain
+    because F068 was labelled negated and F006 answers parameter, not failure_cause.
+- The run does prove the execution path (tool failure -> need -> real retrieval -> decision) with
+  no new user message and no memory-tool call. It does not prove task improvement.
+- Code change: FactIndex facts now carry origin="fact-index"; the synchronous merge reserves a
+  25% slot quota for them, so 64 topic facts cannot crowd them out. Unit test added. This is
+  necessary but not sufficient; the gate still rejects negated observations.
+- Evidence: docs/REAL_EXECUTION_TASK_BENCHMARK.md; runtime audits
+  _work/reflex-exec-{bench,spark,spark-fi,spark-cause,spark-quota}/decisions.jsonl.
+- Next: build eight execution classes with A/B/C/D/P controls; do not count the current two
+  prompts as Task Success.

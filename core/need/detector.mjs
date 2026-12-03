@@ -1,11 +1,11 @@
 import { createNeed, mergeNeed, needKey } from "./model.mjs";
-import { isStatusOnlyOutput } from "./signals.mjs";
+import { isNonMemoryQuery, isStatusOnlyOutput } from "./signals.mjs";
 import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
 
 // "只回答数字" / "只调用一次" are output or execution format instructions, not
 // domain constraints. Keep the real constraint words (只能/只允许/必须/不能) while
 // ignoring the bare "只/仅" prefix when it introduces an instruction verb.
-const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|必须用|不要(?!重复|再|多次|解释|说明|输出|打印|展示|回复|回答|给出|返回|推理|思考|分析|写)|仅(?!回答|输出|返回|给出|回复|说|调用|执行)|只(?!回答|输出|返回|给出|回复|说|需|要|调用|执行))/;
+const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|必须用|不要(?!重复|再|多次|解释|说明|输出|打印|展示|回复|回答|给出|返回|推理|思考|分析|写)|仅(?!回答|输出|返回|给出|回复|说|调用|执行)|只(?!回答|输出|返回|给出|回复|说|需|要|调用|执行|在|是|有|会|能|为))/;
 const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|哪个|哪些|多少|吗[?？]|[?？])/;
 // "检查 X 是否 Y" is an imperative action, not a knowledge question. Without
 // this guard the R1 rule turns every verification instruction into a memory need.
@@ -66,12 +66,12 @@ const RULES = [
   { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(s.text) },
   { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
   { id: "R7", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && HISTORY.test(s.text) },
-  { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) && !(IMPERATIVE_CHECK.test(String(s.text ?? "").trim()) && !/[?？]/.test(String(s.text ?? ""))) },
+  { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) && !isNonMemoryQuery(s.text) && !(IMPERATIVE_CHECK.test(String(s.text ?? "").trim()) && !/[?？]/.test(String(s.text ?? ""))) },
   { id: "R5", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-start" && (s.newEntities?.length ?? 0) > 0 },
   { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty },
   { id: "R11", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "tool-result" && s.conflictsWithInjected },
   { id: "R9", kind: "recovery", gap: "condition", blocking: false, test: (s) => s.type === "compaction" },
-  { id: "R13", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-result" && s.successNovelty === true && !isStatusOnlyOutput(s.text) }
+  { id: "R13", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-result" && (s.successNovelty === true || s.successBinding === true) && !isStatusOnlyOutput(s.text) }
 ];
 
 export class NeedDetector {
@@ -123,7 +123,10 @@ export class NeedDetector {
   detect(stimulus, st) {
     const drafts = [];
     for (const rule of RULES) {
-      if (rule.id === "R13" && this.config?.need?.successfulToolObservation !== true) continue;
+      const successObservation = this.config?.need?.successfulToolObservation;
+      const successObservationOn = successObservation === true || successObservation === "strict" || successObservation === "all";
+      if (rule.id === "R13" && !successObservationOn) continue;
+      if (rule.id === "R13" && successObservation === "strict" && (stimulus.investigative !== true || stimulus.successBinding !== true)) continue;
       let hit = false;
       try { hit = rule.test(stimulus); } catch { hit = false; }
       if (!hit) continue;
@@ -153,7 +156,8 @@ export class NeedDetector {
       const technicalAttribute = afterDe && asciiEntities.includes(afterDe)
         ? afterDe
         : asciiEntities.find((entity) => /[_0-9.]/.test(entity) || String(entity).length >= 12) ?? null;
-      const focus = (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
+      const bindingKey = rule.id === "R13" ? (stimulus.bindings?.[0]?.key ?? stimulus.disclosure?.key) : null;
+      const focus = bindingKey ?? (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
       const structure = {
         focus,
         requiredAttribute: questionAttributeKey(question) ?? gapType,

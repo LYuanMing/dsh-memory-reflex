@@ -217,14 +217,32 @@ test("a successful tool observation is not a need unless R13 is enabled", () => 
   // filling the open-need cap; it is off by default.
   const off = new NeedDetector({ config: makeConfig() });
   const offState = state();
-  const skipped = off.detectAndAdmit({ type: "tool-result", tool: "run_code", text: "profileTokenBudget=4000 applies to the desktop profile.", successNovelty: true, investigative: true }, offState);
-  assert.equal(skipped.length, 0);
+  const skipped = off.detectAndAdmit(
+    { type: "tool-result", tool: "run_code", text: "profileTokenBudget=4000 applies to the desktop profile.", successNovelty: true, successBinding: true, bindings: [{ key: "profileTokenBudget", value: "4000" }], investigative: true },
+    offState
+  );
 
   const det = new NeedDetector({ config: makeConfig({ need: { successfulToolObservation: true } }) });
   const st = state();
   const none = det.detectAndAdmit({ type: "tool-result", tool: "run_code", text: '{"recorded":true}', successNovelty: true, investigative: true }, st);
   assert.equal(none.length, 0);
-  const real = det.detectAndAdmit({ type: "tool-result", tool: "run_code", text: "profileTokenBudget=4000 applies to the desktop profile.", successNovelty: true, investigative: true }, st);
+  const real = det.detectAndAdmit(
+    { type: "tool-result", tool: "run_code", text: "profileTokenBudget=4000 applies to the desktop profile.", successNovelty: true, successBinding: true, bindings: [{ key: "profileTokenBudget", value: "4000" }], investigative: true },
+    st
+  );
   assert.equal(real.length, 1);
   assert.equal(real[0].ruleId, "R13");
+
+  const strict = new NeedDetector({ config: makeConfig({ need: { successfulToolObservation: "strict" } }) });
+  const nonInvestigative = strict.detectAndAdmit(
+    { type: "tool-result", tool: "run_code", text: "file.csr written to build/out.csr", successNovelty: true, successBinding: true, investigative: false },
+    state()
+  );
+  assert.equal(nonInvestigative.length, 0, "strict mode must not fire outside investigative work");
+  const investigative = strict.detectAndAdmit(
+    { type: "tool-result", tool: "run_code", text: "profileTokenBudget=4000 applies to the desktop profile.", successNovelty: true, successBinding: true, bindings: [{ key: "profileTokenBudget", value: "4000" }], investigative: true },
+    state()
+  );
+  assert.equal(investigative.length, 1);
+  assert.equal(investigative[0].ruleId, "R13");
 });

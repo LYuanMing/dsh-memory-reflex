@@ -112,8 +112,15 @@ function ownerCandidates(text) {
 
 function attributeWords(text) {
   const out = [];
-  for (const m of String(text ?? "").matchAll(/([A-Za-z_][A-Za-z0-9_.-]{2,})\s*(?:\/[\p{L}][\p{L}0-9_]*)?\s*(?:=|:|：)/gu)) {
+  const source = String(text ?? "");
+  for (const m of source.matchAll(/([A-Za-z_][A-Za-z0-9_.-]{2,})\s*(?:\/[\p{L}][\p{L}0-9_]*)?\s*(?:=|:|：)/gu)) {
     out.push(m[1].toLowerCase());
+  }
+  // Chinese facts commonly state a value as "X 的 timeout 为 300" or "建议将
+  // max_concurrent 调整为 8". Only attribute-shaped tokens qualify, so an
+  // owner before "是" is not mistaken for an attribute.
+  for (const m of source.matchAll(/([A-Za-z_][A-Za-z0-9_.-]{2,})\s*(?:的)?\s*(?:当前|历史|旧|实际|默认|建议)?\s*(?:值)?\s*(?:为|是|写为|调整为|设为|设置为|改为|曾为)\s*/g)) {
+    if (isAttribute(m[1])) out.push(m[1].toLowerCase());
   }
   return [...new Set(out)];
 }
@@ -190,6 +197,10 @@ function modalityOf(fact, text = "") {
 /** What modality does the question ask for? Null means the question did not say. */
 export function desiredModality(need) {
   const q = normalizeSpace(need?.question ?? "");
+  // "max_concurrent 应该设为 10 吗" is a yes/no check, not a request for a
+  // recommendation. Treating it as recommended makes the selector prefer a
+  // generic advice fact over the fact that answers the question.
+  if (/吗\s*[？?]?\s*$/.test(q)) return null;
   if (/应设|应该|应当|建议|推荐|应为|设为/.test(q)) return "recommended";
   return null;
 }

@@ -1,0 +1,4315 @@
+{
+  "schemaVersion": 2,
+  "kind": "cognitive-need-benchmark-result-v2",
+  "generatedAt": "2026-12-03T01:10:37.579Z",
+  "mode": "off",
+  "cases": 64,
+  "points": 72,
+  "rubric": "cognitive-need-v2",
+  "labelSource": "assistant_curated",
+  "note": "Independent 64-case / 72-point decision set. Labels are assistant-curated (not human). Detection and admission are reported separately; candidate retrieval is not exercised here.",
+  "decision": {
+    "tp": 39,
+    "fp": 3,
+    "tn": 21,
+    "fn": 9,
+    "precision": 0.9285714285714286,
+    "recall": 0.8125,
+    "accuracy": 0.8333333333333334,
+    "detectionRecall": 0.8125
+  },
+  "duplicate": {
+    "cases": 8,
+    "firstAdmitted": 8,
+    "secondSuppressed": 8
+  },
+  "byClass": {
+    "tool_failure_recovery": {
+      "cases": 8,
+      "correct": 8,
+      "admitted": 8,
+      "expected": 8,
+      "duplicateSuppressed": 0
+    },
+    "successful_unknown_object": {
+      "cases": 8,
+      "correct": 0,
+      "admitted": 0,
+      "expected": 8,
+      "duplicateSuppressed": 0
+    },
+    "success_conflicts_history": {
+      "cases": 8,
+      "correct": 8,
+      "admitted": 8,
+      "expected": 8,
+      "duplicateSuppressed": 0
+    },
+    "constraint_before_action": {
+      "cases": 8,
+      "correct": 7,
+      "admitted": 7,
+      "expected": 8,
+      "duplicateSuppressed": 0
+    },
+    "active_counterevidence": {
+      "cases": 8,
+      "correct": 8,
+      "admitted": 8,
+      "expected": 8,
+      "duplicateSuppressed": 0
+    },
+    "known_or_ordinary_success": {
+      "cases": 8,
+      "correct": 8,
+      "admitted": 0,
+      "expected": 0,
+      "duplicateSuppressed": 0
+    },
+    "existing_candidates_duplicate": {
+      "cases": 8,
+      "correct": 8,
+      "admitted": 8,
+      "expected": 8,
+      "duplicateSuppressed": 8
+    },
+    "unrelated_new_question": {
+      "cases": 8,
+      "correct": 5,
+      "admitted": 3,
+      "expected": 0,
+      "duplicateSuppressed": 0
+    }
+  },
+  "failures": {
+    "falsePositives": [
+      {
+        "id": "CN-057",
+        "class": "unrelated_new_question",
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "2+2 等于",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      {
+        "id": "CN-061",
+        "class": "unrelated_new_question",
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "当前时间",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      },
+      {
+        "id": "CN-064",
+        "class": "unrelated_new_question",
+        "needs": [
+          {
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "总结这句话：记忆反射只",
+            "rule": "R2",
+            "blocking": true
+          }
+        ],
+        "drafts": 1
+      }
+    ],
+    "falseNegatives": [
+      {
+        "id": "CN-009",
+        "class": "successful_unknown_object",
+        "drafts": 0,
+        "newEntities": [],
+        "investigative": true,
+        "successNovelty": false
+      },
+      {
+        "id": "CN-010",
+        "class": "successful_unknown_object",
+        "drafts": 0,
+        "newEntities": [],
+        "investigative": true,
+        "successNovelty": false
+      },
+      {
+        "id": "CN-011",
+        "class": "successful_unknown_object",
+        "drafts": 0,
+        "newEntities": [],
+        "investigative": true,
+        "successNovelty": false
+      },
+      {
+        "id": "CN-012",
+        "class": "successful_unknown_object",
+        "drafts": 0,
+        "newEntities": [],
+        "investigative": false,
+        "successNovelty": false
+      },
+      {
+        "id": "CN-013",
+        "class": "successful_unknown_object",
+        "drafts": 0,
+        "newEntities": [
+          "fact-api-v2"
+        ],
+        "investigative": false,
+        "successNovelty": false
+      },
+      {
+        "id": "CN-014",
+        "class": "successful_unknown_object",
+        "drafts": 0,
+        "newEntities": [],
+        "investigative": true,
+        "successNovelty": false
+      },
+      {
+        "id": "CN-015",
+        "class": "successful_unknown_object",
+        "drafts": 0,
+        "newEntities": [
+          "ksc-1.0"
+        ],
+        "investigative": true,
+        "successNovelty": true
+      },
+      {
+        "id": "CN-016",
+        "class": "successful_unknown_object",
+        "drafts": 0,
+        "newEntities": [],
+        "investigative": true,
+        "successNovelty": false
+      },
+      {
+        "id": "CN-030",
+        "class": "constraint_before_action",
+        "drafts": 0,
+        "newEntities": null,
+        "investigative": null,
+        "successNovelty": null
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "CN-001",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "note": "real failure shape, labeled by error semantics",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "COM15",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "Write-Error"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "COM15",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "Write-Error"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-002",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "note": "real failure shape, labeled by error semantics",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "固件烧录报错",
+              "rule": "R12",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "stm32",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "stm32"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "stm32",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "stm32"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-003",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "note": "real failure shape, labeled by error semantics",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "ERR",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "ERR"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "ERR",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "ERR"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-004",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "note": "real failure shape, labeled by error semantics",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "memory_ops",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "ModuleNotFoundError"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "memory_ops",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "ModuleNotFoundError"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-005",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "note": "real failure shape, labeled by error semantics",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "OpenViking",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "OpenViking",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-006",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "note": "real failure shape, labeled by error semantics",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "OpenVikingData",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "EACCES"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "OpenVikingData",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "EACCES"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-007",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "note": "real failure shape, labeled by error semantics",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 2,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "核对当前目录",
+              "rule": "R12",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "definition",
+              "focus": "核对当前目录",
+              "rule": "R1",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "核对当前目录",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "核对当前目录",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-008",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "note": "real failure shape, labeled by error semantics",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "排查日志文件被占用",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "排查日志文件被占用",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-009",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "knowledge",
+              "gap": "definition",
+              "focus": "profileTokenBudget",
+              "rule": "R1",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-010",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-011",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-012",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": false,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": false,
+            "successNovelty": false
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-013",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "fact-api-v2"
+          ],
+          "investigative": false,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "fact-api-v2"
+            ],
+            "investigative": false,
+            "successNovelty": false
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-014",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-015",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "ksc-1.0"
+          ],
+          "investigative": true,
+          "successNovelty": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "ksc-1.0"
+            ],
+            "investigative": true,
+            "successNovelty": true
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-016",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-017",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "max_concurrent",
+              "rule": "R11",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "max_concurrent",
+                "rule": "R11",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-018",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "recallMaxTokens",
+              "rule": "R11",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "recallMaxTokens",
+                "rule": "R11",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-019",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": null,
+              "rule": "R11",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "investigative": false,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": null,
+                "rule": "R11",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "investigative": false,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-020",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "captureToolMaxChars",
+              "rule": "R11",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "investigative": false,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "captureToolMaxChars",
+                "rule": "R11",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "investigative": false,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-021",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "commitTokenThreshold",
+              "rule": "R11",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "commitTokenThreshold",
+                "rule": "R11",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-022",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "poll_interval",
+              "rule": "R11",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "poll_interval",
+                "rule": "R11",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-023",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "max_input_tokens",
+              "rule": "R11",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "investigative": false,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "max_input_tokens",
+                "rule": "R11",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "investigative": false,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-024",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "recallDedupTurns",
+              "rule": "R11",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "investigative": false,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "recallDedupTurns",
+                "rule": "R11",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "investigative": false,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-025",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "note": "constraint stated before the next tool action",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "COM15",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "COM15",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-026",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "note": "constraint stated before the next tool action",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "OpenViking",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "OpenViking",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-027",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "note": "constraint stated before the next tool action",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "OpenVikingData",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "OpenVikingData",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-028",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "note": "constraint stated before the next tool action",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "state",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "state",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-029",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "note": "constraint stated before the next tool action",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "禁止重启",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "禁止重启",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-030",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "note": "constraint stated before the next tool action",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-031",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "note": "constraint stated before the next tool action",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "不得重复注入同一事实",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "不得重复注入同一事实",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-032",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "note": "constraint stated before the next tool action",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "qwen3.5",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "qwen3.5",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-033",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "note": "user actively asks for disconfirming evidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 3,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "判断不对，之前有反例",
+              "rule": "R12",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "counterexample",
+              "focus": "判断不对，之前有反例",
+              "rule": "R7",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 3,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "判断不对，之前有反例",
+                "rule": "R12",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "counterexample",
+                "focus": "判断不对，之前有反例",
+                "rule": "R7",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-034",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "note": "user actively asks for disconfirming evidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "结论不",
+              "rule": "R12",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "结论不",
+                "rule": "R12",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-035",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "note": "user actively asks for disconfirming evidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "你错",
+              "rule": "R12",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "你错",
+                "rule": "R12",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-036",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "note": "user actively asks for disconfirming evidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 3,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "我指",
+              "rule": "R12",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "version",
+              "focus": "我指",
+              "rule": "R7",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 3,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "我指",
+                "rule": "R12",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "version",
+                "focus": "我指",
+                "rule": "R7",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-037",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "note": "user actively asks for disconfirming evidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "假设不对，列出反例",
+              "rule": "R12",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "假设不对，列出反例",
+                "rule": "R12",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-038",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "note": "user actively asks for disconfirming evidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 2,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "原因，找出之前失败",
+              "rule": "R12",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "counterexample",
+              "focus": "原因，找出之前失败",
+              "rule": "R7",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 2,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "原因，找出之前失败",
+                "rule": "R12",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "counterexample",
+                "focus": "原因，找出之前失败",
+                "rule": "R7",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-039",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "note": "user actively asks for disconfirming evidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 2,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "结论错",
+              "rule": "R12",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "counterexample",
+              "focus": "结论错",
+              "rule": "R1",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 2,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "结论错",
+                "rule": "R12",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "counterexample",
+                "focus": "结论错",
+                "rule": "R1",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-040",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "note": "user actively asks for disconfirming evidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 3,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "我指",
+              "rule": "R12",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "counterexample",
+              "focus": "我指",
+              "rule": "R7",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 3,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "我指",
+                "rule": "R12",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "counterexample",
+                "focus": "我指",
+                "rule": "R7",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-041",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "note": "ordinary success state with no unknown object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-042",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "note": "ordinary success state with no unknown object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-043",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "note": "ordinary success state with no unknown object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-044",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "note": "ordinary success state with no unknown object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-045",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "note": "ordinary success state with no unknown object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-046",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "note": "ordinary success state with no unknown object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-047",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "note": "ordinary success state with no unknown object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-048",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "note": "ordinary success state with no unknown object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-049",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "note": "second identical failure must not create a second recovery need",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "COM15",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "COM15"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "COM15"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "COM15",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "COM15"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "COM15"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-050",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "note": "second identical failure must not create a second recovery need",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "stm32",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "stm32"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "stm32"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "stm32",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "stm32"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "stm32"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-051",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "note": "second identical failure must not create a second recovery need",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "ERR",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "ERR"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "ERR"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "ERR",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "ERR"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "ERR"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-052",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "note": "second identical failure must not create a second recovery need",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "memory_ops",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "ModuleNotFoundError"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "ModuleNotFoundError"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "memory_ops",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "ModuleNotFoundError"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "ModuleNotFoundError"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-053",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "note": "second identical failure must not create a second recovery need",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "排查工具失败原因",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "排查工具失败原因",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-054",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "note": "second identical failure must not create a second recovery need",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "reflex.json",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "EACCES"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "EACCES"
+          ],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "reflex.json",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "EACCES"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "EACCES"
+            ],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-055",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "note": "second identical failure must not create a second recovery need",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "排查工具失败原因",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "排查工具失败原因",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-056",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "note": "second identical failure must not create a second recovery need",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "排查工具失败原因",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "investigative": true,
+          "successNovelty": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "排查工具失败原因",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "investigative": true,
+            "successNovelty": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-057",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "knowledge",
+              "gap": "parameter",
+              "focus": "2+2 等于",
+              "rule": "R1",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "knowledge",
+                "gap": "parameter",
+                "focus": "2+2 等于",
+                "rule": "R1",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-058",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-059",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-060",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-061",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "knowledge",
+              "gap": "parameter",
+              "focus": "当前时间",
+              "rule": "R1",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "knowledge",
+                "gap": "parameter",
+                "focus": "当前时间",
+                "rule": "R1",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    },
+    {
+      "id": "CN-062",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-063",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CN-064",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "总结这句话：记忆反射只",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "investigative": null,
+          "successNovelty": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "总结这句话：记忆反射只",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "investigative": null,
+            "successNovelty": null
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    }
+  ]
+}

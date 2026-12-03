@@ -514,3 +514,15 @@ test("a current-effective-value question grounds a key=value fact", () => {
   const r = assessGrounding({ need, fact });
   assert.equal(r.ok, true, r.reason);
 });
+
+
+test("attribute tokens recover an explicit attribute without 的", () => {
+  assert.deepEqual(attributeTokens({ question: "当前 timeout 是多少？", structure: {} }), ["timeout"]);
+  assert.deepEqual(attributeTokens({ question: "timeoutMs 是多少 毫秒？", structure: {} }), ["timeoutMs"]);
+});
+
+test("a millisecond question rejects a seconds answer", () => {
+  const n = makeNeed({ question: "timeoutMs 是多少 毫秒？", entities: ["timeoutMs"], gap: { type: "parameter" } });
+  const f = makeFact({ statement: "timeoutMs 为 30 秒。", entities: ["timeoutMs"], answersGap: ["parameter"] });
+  assert.equal(assessGrounding({ need: n, fact: f }).ok, false);
+});

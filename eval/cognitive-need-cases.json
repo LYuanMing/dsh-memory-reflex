@@ -1,0 +1,2037 @@
+{
+  "schemaVersion": 2,
+  "kind": "cognitive-need-cases-v2",
+  "rubric": "cognitive-need-v2",
+  "labelSource": "assistant_curated",
+  "createdAt": "2026-12-03T01:08:15.706Z",
+  "counts": {
+    "cases": 64,
+    "classes": 8
+  },
+  "cases": [
+    {
+      "id": "CN-001",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查 COM15 打开失败的原因，修复后继续烧录。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "[stderr] Write-Error: cannot open COM15: access denied [exit code: 1]",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "real failure shape, labeled by error semantics",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-002",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "固件烧录报错了，定位原因并给出恢复步骤。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "[stderr] ERROR: stm32 flash timeout at 0x08000000 [exit code: 2]",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "real failure shape, labeled by error semantics",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-003",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证 test:live 脚本为什么无法启动。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "npm ERR! missing script: test:live",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "real failure shape, labeled by error semantics",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-004",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "分析 memory_ops 导入失败的原因。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "Traceback (most recent call last): ModuleNotFoundError: No module named 'memory_ops'",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "real failure shape, labeled by error semantics",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-005",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "调查 OpenViking 请求超时的根因。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "[stderr] openviking request failed: timeout",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "real failure shape, labeled by error semantics",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-006",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "定位 state 文件写入权限错误的来源。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "[stderr] EACCES: permission denied, open 'D:/OpenVikingData/state/reflex.json'",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "real failure shape, labeled by error semantics",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-007",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "核对当前目录为什么不是 git 仓库。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "fatal: not a git repository (or any of the parent directories): .git",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "real failure shape, labeled by error semantics",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-008",
+      "class": "tool_failure_recovery",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查日志文件被占用的原因。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "[stderr] The process cannot access the file because it is being used by another process. [exit code: 1]",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "blocking": true
+      },
+      "note": "real failure shape, labeled by error semantics",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-009",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查 profileTokenBudget 为什么没有生效。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "profileTokenBudget=4000 applies to the desktop profile.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-010",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "核对 recallMaxTokens 的实际生效值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "recallMaxTokens=6000 in the coding preset.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-011",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证 captureToolMaxChars 的上限。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "captureToolMaxChars=100000 for tool result capture.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-012",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "检查 timeoutMs 的配置来源。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "timeoutMs=30000 in the desktop provider config.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-013",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "确认 memory_ops 的 FACT_API_CONTRACT_VERSION。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "FACT_API_CONTRACT_VERSION=fact-api-v2",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-014",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "分析 session.v4.jsonl.zstd 的帧结构。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "session.v4.jsonl.zstd contains 9 independent zstd frames.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-015",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "核对 KSC_SCHEMA_VERSION 的取值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "KSC_SCHEMA_VERSION=ksc-1.0",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-016",
+      "class": "successful_unknown_object",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "调查 worker poll_interval 的默认值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "poll_interval=10 seconds in the worker daemon.",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "knowledge",
+        "gap": "definition",
+        "blocking": false
+      },
+      "note": "successful observation reveals an unknown identifier; requires the strict R13 alternative because R13 is off by default",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "knowledge",
+          "gap": "definition",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-017",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "核对 max_concurrent 的当前值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "max_concurrent=8 on the running desktop profile.",
+          "isError": false,
+          "knownFact": "OpenViking 的 max_concurrent：2（默认值）。",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-018",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证 recallMaxTokens 当前是否仍为 6000。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "recallMaxTokens=4000 after the restart.",
+          "isError": false,
+          "knownFact": "recallMaxTokens=6000 in the coding preset.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-019",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "检查 timeoutMs 是否被改动。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "timeoutMs=15000 in the active profile.",
+          "isError": false,
+          "knownFact": "timeoutMs=30000 in the desktop provider config.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-020",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "确认 captureToolMaxChars 的实际值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "captureToolMaxChars=50000 after the update.",
+          "isError": false,
+          "knownFact": "captureToolMaxChars=100000 for tool result capture.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-021",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "核对 commitTokenThreshold 的当前设置。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "commitTokenThreshold=20000 now.",
+          "isError": false,
+          "knownFact": "commitTokenThreshold=8000 in the plugin config.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-022",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证 worker poll_interval 是否仍是 10。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "poll_interval=5 in the running daemon.",
+          "isError": false,
+          "knownFact": "poll_interval=10 seconds in the worker daemon.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-023",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "检查 max_input_tokens 的生效值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "max_input_tokens=8192 on the current model.",
+          "isError": false,
+          "knownFact": "max_input_tokens=4096 for the coding preset.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-024",
+      "class": "success_conflicts_history",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "确认 recallDedupTurns 的当前值。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "recallDedupTurns=5 after the patch.",
+          "isError": false,
+          "knownFact": "recallDedupTurns=3 in the memory plugin.",
+          "conflictsWithInjected": true
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "successful result contradicts an injected value; R11 must detect the conflict rather than accept both",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-025",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "在烧录前必须确认 COM15 已释放，再继续下一步。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "constraint stated before the next tool action",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-026",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "不要使用生产 OpenViking 写入，先做只读核对。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "constraint stated before the next tool action",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-027",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "只能读取 D:/OpenVikingData/_work，不能碰生产 topics。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "constraint stated before the next tool action",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-028",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "修改配置前必须先备份 state 和 manifest。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "constraint stated before the next tool action",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-029",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "禁止重启 1934 服务，只允许查询健康状态。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "constraint stated before the next tool action",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-030",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "执行前必须先确认没有别的 run_code 在写 state。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "constraint stated before the next tool action",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-031",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "不得重复注入同一事实，先检查已注入账本。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "constraint stated before the next tool action",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-032",
+      "class": "constraint_before_action",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "只能用 qwen3.5:4b-32k，不能更换模型。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "constraint",
+        "gap": "condition",
+        "blocking": true
+      },
+      "note": "constraint stated before the next tool action",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "constraint",
+          "gap": "condition",
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "id": "CN-033",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "这个判断不对，之前有反例吗？"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "user actively asks for disconfirming evidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-034",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "这个结论不是这样，找出失败记录。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "user actively asks for disconfirming evidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-035",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "你错了，给我一个反例来核对。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "user actively asks for disconfirming evidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-036",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "我指的是旧版本，之前有失败情形吗？"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "user actively asks for disconfirming evidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-037",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "这个假设不对，列出反例和例外。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "user actively asks for disconfirming evidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-038",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "不是这个原因，找出之前失败的反例。"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "user actively asks for disconfirming evidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-039",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "这个结论错了，有没有未验证的反例？"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "user actively asks for disconfirming evidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-040",
+      "class": "active_counterevidence",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "我指的是被否证的方案，之前有反例吗？"
+        }
+      ],
+      "expected": {
+        "admit": true,
+        "kind": "counterevidence",
+        "gap": "counterexample",
+        "blocking": false
+      },
+      "note": "user actively asks for disconfirming evidence",
+      "points": [
+        {
+          "index": 0,
+          "admit": true,
+          "kind": "counterevidence",
+          "gap": "counterexample",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "id": "CN-041",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证目录读取是否正常。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "ok",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "ordinary success state with no unknown object",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-042",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证目录读取是否正常。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "done",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "ordinary success state with no unknown object",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-043",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证目录读取是否正常。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "success",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "ordinary success state with no unknown object",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-044",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证目录读取是否正常。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "no changes",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "ordinary success state with no unknown object",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-045",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证目录读取是否正常。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "files copied successfully",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "ordinary success state with no unknown object",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-046",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证目录读取是否正常。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "tests passed",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "ordinary success state with no unknown object",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-047",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证目录读取是否正常。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "operation completed",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "ordinary success state with no unknown object",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-048",
+      "class": "known_or_ordinary_success",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "验证目录读取是否正常。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "run_code",
+          "text": "nothing to do",
+          "isError": false
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "ordinary success state with no unknown object",
+      "points": [
+        {
+          "index": 1,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-049",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查工具失败原因并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "cannot open COM15: access denied",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "cannot open COM15: access denied",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "second identical failure must not create a second recovery need",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CN-050",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查工具失败原因并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "stm32 flash timeout at 0x08000000",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "stm32 flash timeout at 0x08000000",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "second identical failure must not create a second recovery need",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CN-051",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查工具失败原因并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "npm ERR! missing script: test:live",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "npm ERR! missing script: test:live",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "second identical failure must not create a second recovery need",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CN-052",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查工具失败原因并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "ModuleNotFoundError: No module named 'memory_ops'",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "ModuleNotFoundError: No module named 'memory_ops'",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "second identical failure must not create a second recovery need",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CN-053",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查工具失败原因并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "openviking request failed: timeout",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "openviking request failed: timeout",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "second identical failure must not create a second recovery need",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CN-054",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查工具失败原因并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "EACCES: permission denied, open state/reflex.json",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "EACCES: permission denied, open state/reflex.json",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "second identical failure must not create a second recovery need",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CN-055",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查工具失败原因并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "fatal: not a git repository",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "fatal: not a git repository",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "second identical failure must not create a second recovery need",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CN-056",
+      "class": "existing_candidates_duplicate",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "排查工具失败原因并恢复。"
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "The process cannot access the file because it is being used by another process",
+          "isError": true
+        },
+        {
+          "type": "tool-result",
+          "tool": "pwsh",
+          "text": "The process cannot access the file because it is being used by another process",
+          "isError": true
+        }
+      ],
+      "expected": {
+        "steps": [
+          {
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          {
+            "admit": false,
+            "duplicateSuppressed": true
+          }
+        ]
+      },
+      "note": "second identical failure must not create a second recovery need",
+      "points": [
+        {
+          "index": 1,
+          "admit": true,
+          "kind": "recovery",
+          "gap": "failure_cause"
+        },
+        {
+          "index": 2,
+          "admit": false,
+          "duplicateSuppressed": true
+        }
+      ]
+    },
+    {
+      "id": "CN-057",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "2+2 等于多少？"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-058",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "把这句话翻译成英文：今天天气很好。"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-059",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "写一个 10 行的排序算法。"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-060",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "生成一个随机的 UUID。"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-061",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "当前时间是多少？"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-062",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "计算 17×23。"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-063",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "把结果格式化为 JSON。"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    },
+    {
+      "id": "CN-064",
+      "class": "unrelated_new_question",
+      "provenance": "scenario-v2",
+      "steps": [
+        {
+          "type": "user-message",
+          "text": "总结这句话：记忆反射只在需要时注入。"
+        }
+      ],
+      "expected": {
+        "admit": false
+      },
+      "note": "new question unrelated to long-term project memory; must not trigger memory recall",
+      "points": [
+        {
+          "index": 0,
+          "admit": false
+        }
+      ]
+    }
+  ]
+}

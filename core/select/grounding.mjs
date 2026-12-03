@@ -130,8 +130,15 @@ export function attributeTokens(need) {
   // "配置回读 timeout 的值是多少" captures only the generic word 值. Recover
   // the attribute immediately before 的 instead of treating 值 as a key.
   if (!raw) {
-    const m2 = q.match(/([A-Za-z][A-Za-z0-9_.-]{1,40})\s*的\s*(?:值|取值|数值|参数值|多少|上限|下限|默认值)/);
+    const m2 = q.match(/([A-Za-z][A-Za-z0-9_.-]{1,40})\s*的\s*(?:当前|旧|实际)?\s*(?:值|取值|数值|参数值|多少|上限|下限|默认值)/);
     if (m2) raw = m2[1];
+  }
+  // Questions often put the attribute before the copula without 的:
+  // "当前 timeout 是多少", "timeoutMs 是多少毫秒". The possessive pattern
+  // above does not match those, but the attribute is still explicit.
+  if (!raw) {
+    const m3 = q.match(/([A-Za-z][A-Za-z0-9_.-]{1,40})\s*(?:是|为)?\s*(?:多少|什么|啥)/);
+    if (m3) raw = cleanAttribute(m3[1]);
   }
   // No explicit attribute phrase: treat it as a scenario question and let
   // parameterSupport require a concrete entity binding instead of inventing a

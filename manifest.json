@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "81447a45ece903c98c4f5aaecd48b3626e17ea44fcf428473024d2f4b3bac52f",
-      "bytes": 306872
+      "sha256": "e03bfd9cce0be85952b51b8e53ab898caaa3d4f3f47f00e88eca99fadc79bba3",
+      "bytes": 310172
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -1011,6 +1011,46 @@
       "path": "eval/e8-correction-boundary.mjs",
       "sha256": "715a31172683709d6e6ba081e2c679012ff1f0e61fcfdc0e81d1fa76f461b2d8",
       "bytes": 5098
+    },
+    "memoryGainCausalAblation": {
+      "path": "docs/MEMORY_GAIN_CAUSAL_ABLATION.md",
+      "sha256": "f79bbc3548ab8f827fe3602c0cb39a42e6ab3898c265c78af9616adbad63a21f",
+      "bytes": 7711
+    },
+    "usefulOnTimeRecallReport": {
+      "path": "docs/USEFUL_ON_TIME_RECALL_REPORT.md",
+      "sha256": "d7a6a83de436511b522d65556c2175a07d5305436ee986465289f222907da0ee",
+      "bytes": 4658
+    },
+    "realCognitiveNeedEvaluation": {
+      "path": "docs/REAL_COGNITIVE_NEED_EVALUATION.md",
+      "sha256": "e127a4f48de974fd616aa7c351a136266d90bfd34a867eb2a1bb9768728b3195",
+      "bytes": 6132
+    },
+    "mixedCorpusFactValidity": {
+      "path": "docs/MIXED_CORPUS_FACT_VALIDITY_EVALUATION.md",
+      "sha256": "8e2e2070060bb553cdda7e4253700add88ee14604f0e92f8e4eeaeb754500b62",
+      "bytes": 7005
+    },
+    "reflexAcceptanceStatus": {
+      "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
+      "sha256": "cc5454aae0fa45c461b3062df96fe6148321649e801d8c7be916f45f55a69d22",
+      "bytes": 8578
+    },
+    "realExecutionTaskBenchmark": {
+      "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
+      "sha256": "2c3454c06de1a921b02f3d5c96c3c6c369be4042948014e4de8fb40380725494",
+      "bytes": 6242
+    },
+    "memoryGainAblationResult": {
+      "path": "eval/results/memory-gain-ablation.json",
+      "sha256": "8f82eb6d302d7a746802eabc1057c037acbb1954072966dece79eefeac834d4a",
+      "bytes": 360602
+    },
+    "usefulOnTimeRecallResult": {
+      "path": "eval/results/useful-on-time-recall.json",
+      "sha256": "891283184a60d83c0ec8e5a66bb4c4120aaac6fc44739fac5d3781fcfbc8534e",
+      "bytes": 20847
     }
   },
   "acceptance": {
@@ -1059,17 +1099,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203ai.txt",
-        "standardSha256": "f96b1db99a24097df162a4b1d17694ba421bd2bafdfbf3d05be1b6ba23480ace",
-        "standardBytes": 39971,
-        "full": "docs/evidence/tests-full-20261203aj.txt",
-        "fullSha256": "7615f331a9735702ba1fc0e5a45e910c1824358c06eec2fa742a5595f98640f6",
-        "fullBytes": 39851,
+        "standard": "docs/evidence/tests-full-20261203al.txt",
+        "standardSha256": "42e0e78f6652ed65460e8c0de983cc2c494a590eab8389cade2115c20d5588a0",
+        "standardBytes": 40655,
+        "full": "docs/evidence/tests-full-20261203am.txt",
+        "fullSha256": "ec0a5c769ec04c894bd6abd5114b660f9279d663d984310d2c7f118307e93615",
+        "fullBytes": 40535,
         "count": {
-          "tests": 533,
-          "standardPass": 515,
+          "tests": 542,
+          "standardPass": 524,
           "skipped": 18,
-          "livePass": 533
+          "livePass": 542
         }
       },
       "childIsolation": {
@@ -6562,6 +6602,83 @@
           "structured atomic claims may conserve but were not tested",
           "no production write or behaviour change"
         ]
+      },
+      "memoryGainAblation": {
+        "status": "controlled-and-pilot",
+        "result": {
+          "path": "eval/results/memory-gain-ablation.json",
+          "sha256": "8f82eb6d302d7a746802eabc1057c037acbb1954072966dece79eefeac834d4a",
+          "bytes": 360602
+        },
+        "arms": {
+          "G0": {
+            "selected": 20,
+            "minimal": 10,
+            "retained": 30,
+            "tokens": 3449
+          },
+          "G1": {
+            "selected": 32,
+            "minimal": 22,
+            "retained": 27,
+            "tokens": 1146
+          },
+          "G2": {
+            "selected": 35,
+            "minimal": 25,
+            "retained": 30,
+            "tokens": 1144
+          },
+          "G3": {
+            "selected": 40,
+            "minimal": 30,
+            "retained": 35,
+            "tokens": 1274
+          }
+        },
+        "realTasks": {
+          "tasks": 4,
+          "arms": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "successEach": 4
+        },
+        "limitations": "40 synthetic cases; four config Q&A tasks; assistant-curated labels."
+      },
+      "usefulOnTimeRecall": {
+        "status": "proxy-measured",
+        "result": {
+          "path": "eval/results/useful-on-time-recall.json",
+          "sha256": "891283184a60d83c0ec8e5a66bb4c4120aaac6fc44739fac5d3781fcfbc8534e",
+          "bytes": 20847
+        },
+        "injections": 12,
+        "usefulOnTime": 12,
+        "usefulOTR": 1,
+        "note": "proxy: injection statement contains the expected value and ledger precedes the next assistant usage; not proof the model used it."
+      },
+      "realExecutionAutonomy": {
+        "status": "negative-pilot",
+        "report": {
+          "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
+          "sha256": "2c3454c06de1a921b02f3d5c96c3c6c369be4042948014e4de8fb40380725494",
+          "bytes": 6242
+        },
+        "sessions": [
+          "session-deb35dd8-327b-454b-98ac-f07205cbe375",
+          "session-8936a099-1d47-4d1c-947f-0d872569edaa",
+          "session-60aa1e63-0bcd-4a03-892f-291c616d2f23",
+          "session-9cb9694f-86f0-4339-affc-d938de620b05"
+        ],
+        "outcomes": [
+          "wrong unrelated injection",
+          "no injection / generic answer",
+          "no injection after targeted FactIndex"
+        ],
+        "fix": "fact-index origin + 25% slot quota; unit test only",
+        "limitations": "two prompts, real 4B model, no Task Success."
       }
     },
     "capabilities": [
@@ -6706,6 +6823,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T00:55:49.237Z",
+  "updatedAt": "2026-12-03T04:25:28.107Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

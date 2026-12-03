@@ -181,7 +181,63 @@ export function resultSignature(text) {
     .slice(0, 300);
 }
 
-export const INVESTIGATIVE = /(分析|调查|研究|为什么|原因|限制|兼容|性能|对比|排查|定位|设计|评估|审计|机制|方案|核对|验证|复现|测试)/;
+export const INVESTIGATIVE = /(分析|调查|研究|为什么|原因|限制|兼容|性能|对比|排查|定位|设计|评估|审计|机制|方案|核对|验证|复现|测试|检查|确认|查看)/;
 export function isInvestigativeTask(text) {
   return INVESTIGATIVE.test(String(text ?? ""));
 }
+
+// A successful result can answer an investigative task without introducing a
+// brand-new entity: the task already names profileTokenBudget, and the result
+// supplies "profileTokenBudget=4000". R13's legacy novelty test misses this.
+// Return only bindings whose key is already part of the task or is a concrete
+// technical identifier; ordinary prose and status output produce none.
+export function successBindings({ text, entities = [], max = 2 } = {}) {
+  const body = String(text ?? "").slice(0, 1600);
+  const wanted = new Set((entities ?? []).map((e) => String(e)).filter((e) => /^[A-Za-z][A-Za-z0-9_.-]{2,}$/.test(e)));
+  const out = [];
+  const seen = new Set();
+  const binding = /([A-Za-z][A-Za-z0-9_.-]{2,})\s*(?:=|:)\s*([^\s,;，；]+)/g;
+  for (const match of body.matchAll(binding)) {
+    const key = match[1];
+    const value = match[2].replace(/[.)]+$/, "");
+    if (!value || value.length > 80) continue;
+    const technical = wanted.has(key) || key.includes("_") || key.length >= 12;
+    if (!technical) continue;
+    if (/^https?$/i.test(key)) continue;
+    const statement = match[0].replace(/\s+/g, " ").trim();
+    const dedupe = key.toLowerCase();
+    if (seen.has(dedupe)) continue;
+    seen.add(dedupe);
+    out.push({ key, value, statement });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+// A successful result can also disclose a property of an object the task
+// already names, without a key=value pair: "session.v4.jsonl.zstd contains 9
+// independent zstd frames." Keep this narrower than "any sentence with a
+// number": the named object must occur in the result and the sentence must
+// assert a property (contains/is/has/...). Status-only output never qualifies.
+export function successDisclosure({ text, entities = [] } = {}) {
+  const body = String(text ?? "").slice(0, 1600);
+  if (!body || isStatusOnlyOutput(body)) return null;
+  const lower = body.toLowerCase();
+  for (const raw of entities ?? []) {
+    const entity = String(raw ?? "").trim();
+    if (entity.length < 3) continue;
+    const pos = lower.indexOf(entity.toLowerCase());
+    if (pos < 0) continue;
+    const sentence = body.slice(Math.max(0, pos - 60), Math.min(body.length, pos + 220));
+    const assertsProperty = /(contains|consists|has|have|is|are|includes|为|是|包含|共有|共|由.*组成)/i.test(sentence);
+    const hasConcrete = /\d/.test(sentence.replace(/\bv\d+(?:\.\d+)*\b/gi, ""));
+    if (assertsProperty && hasConcrete) return { key: entity, statement: sentence.replace(/\s+/g, " ").trim() };
+  }
+  return null;
+}
+
+// Questions with a self-contained computation or formatting answer do not need
+// long-term project knowledge. Keep the list narrow: these are not questions
+// about the repository, its configuration, or prior decisions.
+export const NON_MEMORY_QUERY = /^\s*\d+\s*[+\-*/×÷]\s*\d+|当前时间|现在几点|今天几号|\btranslate\b|翻译|生成.{0,20}(?:uuid|随机)|随机.{0,20}(?:uuid|数)|^\s*(?:写|实现|生成).{0,20}(?:算法|函数|代码)|格式化|format.{0,10}json|总结这句话|润色/i;
+export function isNonMemoryQuery(text) { return NON_MEMORY_QUERY.test(String(text ?? "")); }

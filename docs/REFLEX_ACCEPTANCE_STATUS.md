@@ -1,0 +1,103 @@
+# Reflex acceptance status
+
+Status as of 2026-12-03. This is the unified baseline and acceptance table required by m39784. It records what is implemented, what has been tested, what has only been tested in isolation, and what has not been independently validated.
+
+**Headline: the production release remains blocked.** Production Active, Tier2, Admin Strict, Executor and Canary are not authorized. The desktop GUI is still running an older build than the repository HEAD, so the live Shadow window cannot be used as evidence for the current code.
+
+## 1. Version inventory
+
+| Item | Value | How verified |
+|---|---|---|
+| Git HEAD | `d29aa49` (`Refresh the release-check evidence`) | `git log -1`; working tree dirty for this round |
+| Branch | `joint/m14964-integration` | `git status` |
+| DSH | 0.2.2-rc.3 | `package.json` / runtime |
+| Cordis | 4.1.0 | runtime |
+| Node | v26.13.0 | `node -v` |
+| OpenViking server | 0.5.3 | `GET http://127.0.0.1:1934/health` |
+| Official plugin | `@openviking/dsh-memory-plugin` 0.5.42 | installed package |
+| Desktop process | PID 1180, started 2026-11-30 08:56:31 | process table |
+| Desktop loaded build | inferred `69c11a3` (last commit before start) | `git log` timestamps |
+| Model (E7 / task tests) | `qwen3.5:4b-32k`; `qwen3.5:4b-32k-t0` for temperature 0; `qwen3.5:4b-128k` available | Ollama `/api/tags` |
+| Embedding model | `bge-m3:latest` / `bge-m3-8k:latest` | Ollama `/api/tags` |
+| Production OpenViking | 1934 (API) and 1939 (recall proxy), both `/health` 200 | live probe |
+| Frozen dev snapshot | `eval/snapshot-v2`: 782 facts, 14 topics, 100 tasks, 41 positives | `eval/freeze-snapshot.mjs` |
+| Real registry snapshot | `_work/joint-registry-3`: 10,429 facts, 381 topics; corpus `a65fb23a…`, facts `19ae540b…`, index `dd590978…` | registry build |
+| KSC snapshot | `_work/ksc-snapshot-1`: generation `gen-d71ec77d894471682c7e4dbe`, 12,257 assertions, 2,049 keys, 944 relations, 864 risks, `corpus_completeness=partial`, read-only | Fact API v2 health |
+| Isolated Fact API | 1946 (when started); v2, key from `_work/fact-api/keys-1941.json` | probe logs |
+
+The repository HEAD and the desktop build are different. All CLI experiments in this round use HEAD. The desktop Shadow window uses `69c11a3` and is therefore not comparable with the new detector/parser changes.
+
+## 2. Status levels
+
+| Level | Meaning |
+|---|---|
+| Implemented | code exists and is wired |
+| Unit | unit/integration tests pass |
+| Isolated live | a real local service or real DSH process was used, in isolation |
+| Real model | a real model, not a mock, produced the decision/answer |
+| Independent quality | labels or judgments not produced by the implementation author, or a frozen held-out set |
+| Production | enabled for real users, with release approval |
+
+`partial` means the evidence exists but is incomplete (synthetic labels, one seed, proxy timing, no human review, etc.).
+
+## 3. Capability matrix
+
+| Capability | Implemented | Unit | Isolated live | Real model | Independent quality | Production |
+|---|---|---|---|---|---|---|
+| E1 cognitive need detection | yes | yes | no (offline replay) | no | partial (assistant-curated 36-point holdout) | no |
+| E2 fact retrieval (Topic / FactIndex) | yes | yes | yes (real OpenViking) | indirect (E7) | partial (frozen 100-task dev set) | no |
+| E3 binding / mixed corpus validity | yes | yes | yes (real corpus, offline selection) | no | partial (assistant-curated 78 labels) | no |
+| E4 context awareness (8 states) | yes | yes | yes (stub + official plugin) | no | partial (synthetic 80-case benchmark) | no |
+| E5 Memory Gain group selection | yes | yes | no (synthetic candidate pools) | no | partial (40-case controlled) | no |
+| E6 runtime delivery / OTR | yes | yes | yes (real DSH audit logs) | no | partial (proxy timing) | no |
+| E7 real execution Task Success | yes | partial | yes (real tools + real OpenViking) | yes (qwen3.5:4b) | partial (8/8 held-out Q&A; 0/2 execution recall pilot) | no |
+| E8 memory evolution | yes | yes | yes (isolated Executor + KSC) | no | partial (synthetic sequences) | no |
+| KSC v2 client | yes | yes | yes (1943/1946/1949) | no | partial | no |
+| Knowledge Validity Gate | yes | yes | yes (P036, risk, condition, generation) | no | partial | no |
+| Pre-step revalidation | yes | yes | yes (revision refresh, generation switch) | no | partial | no |
+| Multi-project scope | yes | yes | yes (8 real projects) | no | partial | no |
+| Official plugin coexistence | yes | contract | yes (one live session) | no | partial | official on, Reflex off |
+| Service lifecycle | yes | yes | yes (isolated stack) | no | partial | not installed |
+| Reflex→Memory Ops feedback | yes | yes | yes (isolated audit sink) | no | partial | not enabled |
+| Shadow observation | yes | yes | yes (desktop audit) | n/a | **0.19/14 days on old build** | no |
+| Human review of acceptance set | tooling yes | yes | coverage review only | no | **0 human labels for E1–E8** | no |
+
+## 4. What the current evidence actually says
+
+- **E1**: the strict detector found 24/25 real positives and produced one false positive on the frozen 36-point holdout (precision 0.960, recall 1.000). The default-safe mode misses all four successful-unknown-object cases. This is a detector result only; retrieval and injection are excluded.
+- **E3**: item-pool binding remains 78/78. The mixed corpus is 72/78; all six failures are yes/no negation or modality questions, not retrieval, unit, owner, condition or lifecycle failures. The 31 unresolved-conflict cases are annotated, not silently resolved.
+- **E7**: the strongest real-model result is the 8-task held-out set with `B` (Reflex + FactIndex) at 8/8. The v2-only arm was 3/8, and the combined FactIndex + v2 arm was 8/8 but selected only base Topic facts; that arm does not prove v2 retrieval gain. All E7 runs use a 4B local model, one run per task, and assistant-curated gold answers. The first execution-time autonomy pilot is a negative result: one unrelated injection and two no-injection turns; see docs/REAL_EXECUTION_TASK_BENCHMARK.md. It does not count as Task Success.
+- **E8**: automatic consolidation converges in three rounds with 12/12 checks, but the five-fact fixture is synthetic. Automatic correction of ordinary prose stops at the conservation gate (`identity_ambiguous`, `not_composite`, `whole_claim_scope`); that is a real boundary, not a Reflex selection failure.
+- **KSC v2 / validity**: real v2 responses are consumed and gated, but the real corpus is mostly `unknown` lifecycle and has no blocking risks; most lifecycle semantics are therefore exercised with isolated fixtures, not production knowledge.
+
+## 5. Open gates
+
+| Gate | Current | Required |
+|---|---|---|
+| Shadow window | 0.19 / 14 days, build `0a97b3c`, desktop not restarted | 14 days on the current build, restart first |
+| Human review | 0 for E1–E8 | independent human labels, kept separate from `external_llm_review` and `assistant_curated` |
+| Coverage quality | pending after the raw rebuild | reviewed with human labels and disagreement review |
+| Task Success generalization | one 4B model, small samples | larger sample, independent tasks, real model(s) |
+| Memory Ops auto-correction | blocked at conservation gate | Memory Ops decision on claim identity/normalization |
+
+## 6. Report inventory
+
+| Report | Status |
+|---|---|
+| `docs/REAL_COGNITIVE_NEED_EVALUATION.md` | written this round |
+| `docs/MIXED_CORPUS_FACT_VALIDITY_EVALUATION.md` | written this round |
+| `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | not written |
+| `docs/USEFUL_ON_TIME_RECALL_REPORT.md` | not written |
+| `docs/REAL_EXECUTION_TASK_BENCHMARK.md` | not written |
+| `docs/REFLEX_ACCEPTANCE_STATUS.md` | this file |
+
+Earlier reports (`KSC_V2_CLIENT_INTEGRATION_REPORT.md`, `KNOWLEDGE_VALIDITY_GATE_REPORT.md`, `PRE_STEP_REVALIDATION_REPORT.md`, `CONTEXT_AWARENESS_EVALUATION.md`, `MEMORY_GAIN_EVALUATION.md`, `REAL_RUNTIME_RECALL_EVALUATION.md`, `BACKEND_CLIENT_ATTRIBUTION_MATRIX.md`) remain valid for their recorded builds. They are not silently promoted to the current build.
+
+## 7. Rules for reading this file
+
+- A test count is not a capability proof.
+- A green unit test is not an isolated live result.
+- An isolated live result with mock LLM or stub backend is not a real-model result.
+- A synthetic label set is not independent quality.
+- No capability is marked `Production` while Active/Tier2 are disabled.
+- When the desktop is restarted and the Shadow window is re-cut, this table must be updated with the new build hash and window start.

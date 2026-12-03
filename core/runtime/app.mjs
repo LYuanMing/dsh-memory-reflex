@@ -26,7 +26,7 @@ import { bigramContainment, detectHedge, looksLikeFailure, normalizeSpace } from
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities, extractQuestionEntities } from "../facts/parser.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
-import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, novelEntities, resultSignature } from "../need/signals.mjs";
+import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, novelEntities, resultSignature, successBindings, successDisclosure } from "../need/signals.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
@@ -87,7 +87,7 @@ function childSessionInfo(agent) {
 function originCounts(facts) {
   const out = {};
   for (const fact of facts ?? []) {
-    const key = fact?.origin === "fact-api" ? "fact-api" : "topic";
+    const key = fact?.origin === "fact-api" ? "fact-api" : fact?.origin === "fact-index" ? "fact-index" : "topic";
     out[key] = (out[key] ?? 0) + 1;
   }
   return out;
@@ -497,7 +497,7 @@ export class MemoryReflexApp {
         returned: indexed.facts.length, counts: indexed.counts,
         denseUnavailable: indexed.denseUnavailable, durationMs: indexed.durationMs
       });
-      return indexed.facts;
+      return indexed.facts.map((fact) => ({ ...fact, origin: fact.origin ?? "fact-index" }));
     } catch (error) {
       this.loggers.failures.write("fact_index_failed", { need: need.id, error: String(error?.message ?? error) });
       return [];
@@ -745,7 +745,7 @@ export class MemoryReflexApp {
     let facts = factsFromDocuments(result.documents, { need, decisionFrame: state.decisionFrame, config: this.config });
     if (this.factIndex) {
       const indexedFacts = await this.fetchFactIndexCandidates({ state, need, query, seedFacts: facts });
-      if (indexedFacts.length) facts = mergeRanked(facts, indexedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
+      if (indexedFacts.length) facts = mergeRanked(facts, indexedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config, extraOrigin: "fact-index" });
     }
     let apiFacts = [];
     if (scopePlan.scopes.length === 1) {
@@ -1401,8 +1401,15 @@ export class MemoryReflexApp {
     // only during investigative work, only for identifier-like entities, and at
     // most two per result. Every new word is not a cognitive need.
     const delegatedTask = Boolean(state.taskFrame?.delegated) || isDelegatedMessage(state.taskFrame?.question ?? "");
+    const bindings = !isError && !repeated && investigative && !delegatedTask
+      ? successBindings({ text, entities: [...(state.entities ?? []), ...newEntities] })
+      : [];
     const successNovelty = !isError && !repeated && investigative && !delegatedTask && newEntities.length > 0;
-    if (conflicts.length || (isError && newEntities.length) || successNovelty) state.bumpEvidence();
+    const disclosure = !isError && !repeated && investigative && !delegatedTask
+      ? successDisclosure({ text, entities: [...(state.entities ?? []), ...newEntities] })
+      : null;
+    const successBinding = (bindings.length > 0 || Boolean(disclosure)) && !isStatusOnlyOutput(text);
+    if (conflicts.length || (isError && newEntities.length) || successNovelty || successBinding) state.bumpEvidence();
     // The failure's subject is in the error text, not the task title. Using the
     // task entities as the focus made every recovery need fail entity grounding.
     const focusEntities = isError
@@ -1413,7 +1420,7 @@ export class MemoryReflexApp {
       isError, empty: !text.trim(), repeated,
       entities: [...new Set(focusEntities)].slice(0, 8),
       newEntities, conflictsWithInjected: conflicts.length > 0 ? conflicts : null,
-      successNovelty, investigative,
+      successNovelty, successBinding, bindings, disclosure, investigative,
       question: toolQuestion({
         taskSummary: state.taskFrame?.question ?? state.taskSummary,
         tool: exec.name, args, detail: text.slice(0, 200), outcome: isError ? "error" : "success"
@@ -1437,8 +1444,8 @@ export class MemoryReflexApp {
     }
     this.loggers.decisions.write("tool_result_observed", {
       sessionId: state.sessionId, tool: exec.name ?? null, isError, empty: stimulus.empty,
-      repeated, newEntities, conflicts: conflicts.map((c) => ({ factId: c.factId, reason: c.reason })),
-      successNovelty, investigative, chars: text.length, head: text.slice(0, 120), step: state.step
+      repeated, newEntities, bindings, disclosure, conflicts: conflicts.map((c) => ({ factId: c.factId, reason: c.reason })),
+      successNovelty, successBinding, investigative, chars: text.length, head: text.slice(0, 120), step: state.step
     });
     if (this.config.extraction.enabled && text.includes(this.config.extraction.marker)) {
       const extracted = extractMarkedFacts({
