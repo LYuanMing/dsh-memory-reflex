@@ -1,6 +1,6 @@
 # Real Execution Task Benchmark
 
-Status: **partial / negative pilot**. This report records what was actually run, not a Task Success claim.
+Status: **mixed pilot**. One execution case produced an observable positive result after the FactIndex quota and port-held grounding fixes; two earlier cases were negative. This report records what was actually run, not a general Task Success claim.
 
 ## 1. Why this report exists
 
@@ -59,7 +59,25 @@ FactIndex.search with the recovery need query returns F068 at rank 2 and F006 at
 - The decision still abstained gap_not_covered; F068 and F006 did not enter the final 64
   candidates. F068 is marked negated=true by the lexical classifier because the claim quotes
   "access is denied"; F006 answers parameter, not failure_cause.
-- Outcome: **no injection**. This is a selection/gate failure, not a retrieval-miss-only failure.
+- Outcome before the fix: **no injection**. This is a selection/gate failure, not a retrieval-miss-only failure. The fix and the later positive run are in section 3.4.
+
+### 3.4 SparkLink scope after the port-held grounding fix (positive case)
+
+- Audit: D:/OpenVikingData/_work/reflex-exec-spark-portheld.
+- Session: session-eb5bbdc1-0fb2-44e6-a951-c738c24a593e.
+- The same prompt was run after two narrow changes: FactIndex facts reserve a 25% slot quota, and
+  a fact that asserts port_held for the same entity can answer failure_cause.
+- Reflex admitted need-90080d40-d243-45dd-aa2e-1ac1ee955b60 (recovery/failure_cause, focus COM15,
+  blocking), ranked F006 at 0.798831 (grounded=1), injected exactly one fact, and committed
+  176 tokens at seq 22.
+- The injected statement is: 实测工具跑 COM15 时 port_held('COM15')=True、COM18=False，1 秒内判出。
+- The model answer says COM15 was occupied / access denied and explicitly mentions port_held.
+- Session facts: 1 real user message, injection persisted as user/message append, no memory tool
+  call. 9/9 machine checks passed.
+- Evidence: docs/evidence/E7-EXECUTION-PORTHELD-20261203.json
+  (2,236 B, SHA256 62b2ac4f31767ccc4c9bed61c991051ab7472dfade82a3676e52782a4f72d382).
+
+This is one positive execution case, not an A/B effect and not a success rate.
 
 ## 4. Code change from this pilot
 
@@ -76,17 +94,16 @@ grounding gate. It must not be reported as a task-success fix.
 Proved:
 
 - A real DSH turn can execute a real tool, observe its failure, admit a Reflex need, query a
-  real OpenViking scope and a real FactIndex, and produce a decision with no new user message and
-  no memory-tool call.
+  real OpenViking scope and a real FactIndex, inject one fact, and answer from it with no new user
+  message and no memory-tool call (section 3.4, 9/9 checks).
 - The 5-topic path can miss a topic that a direct semantic query finds.
 - A targeted FactIndex can retrieve the right candidate IDs, but grounding can still reject them.
 
 Not proved:
 
-- Any Task Success improvement from execution-time recall.
-- That the model used an injected fact. The two real runs either injected unrelated knowledge or
-  did not inject at all.
-- Generalization beyond two hand-built failure prompts.
+- A general Task Success improvement from execution-time recall. The positive case is one run.
+- An A/B effect: the positive run has no no-memory control in the same table.
+- Generalization beyond three hand-built failure prompts.
 
 ## 6. Next execution benchmark design
 

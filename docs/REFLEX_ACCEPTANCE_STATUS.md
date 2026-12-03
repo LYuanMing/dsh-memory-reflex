@@ -50,7 +50,7 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 | E4 context awareness (8 states) | yes | yes | yes (stub + official plugin) | no | partial (synthetic 80-case benchmark) | no |
 | E5 Memory Gain group selection | yes | yes | no (synthetic candidate pools) | no | partial (40-case controlled) | no |
 | E6 runtime delivery / OTR | yes | yes | yes (real DSH audit logs) | no | partial (proxy timing) | no |
-| E7 real execution Task Success | yes | partial | yes (real tools + real OpenViking) | yes (qwen3.5:4b) | partial (8/8 held-out Q&A; 0/2 execution recall pilot) | no |
+| E7 real execution Task Success | yes | partial | yes (real tools + real OpenViking) | yes (qwen3.5:4b) | partial (8/8 held-out Q&A; 1/3 execution recall cases) | no |
 | E8 memory evolution | yes | yes | yes (isolated Executor + KSC) | no | partial (synthetic sequences) | no |
 | KSC v2 client | yes | yes | yes (1943/1946/1949) | no | partial | no |
 | Knowledge Validity Gate | yes | yes | yes (P036, risk, condition, generation) | no | partial | no |
@@ -66,7 +66,7 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 
 - **E1**: the strict detector found 24/25 real positives and produced one false positive on the frozen 36-point holdout (precision 0.960, recall 1.000). The default-safe mode misses all four successful-unknown-object cases. This is a detector result only; retrieval and injection are excluded.
 - **E3**: item-pool binding remains 78/78. The mixed corpus is 72/78; all six failures are yes/no negation or modality questions, not retrieval, unit, owner, condition or lifecycle failures. The 31 unresolved-conflict cases are annotated, not silently resolved.
-- **E7**: the strongest real-model result is the 8-task held-out set with `B` (Reflex + FactIndex) at 8/8. The v2-only arm was 3/8, and the combined FactIndex + v2 arm was 8/8 but selected only base Topic facts; that arm does not prove v2 retrieval gain. All E7 runs use a 4B local model, one run per task, and assistant-curated gold answers. The first execution-time autonomy pilot is a negative result: one unrelated injection and two no-injection turns; see docs/REAL_EXECUTION_TASK_BENCHMARK.md. It does not count as Task Success.
+- **E7**: the strongest real-model result is the 8-task held-out set with `B` (Reflex + FactIndex) at 8/8. The v2-only arm was 3/8, and the combined FactIndex + v2 arm was 8/8 but selected only base Topic facts; that arm does not prove v2 retrieval gain. All E7 runs use a 4B local model, one run per task, and assistant-curated gold answers. The execution-time autonomy pilot is mixed: two negative cases then one positive case after the FactIndex quota and port-held grounding fixes (session-eb5bbdc1; 176 tokens, F006, 9/9 checks). It is one run, not an A/B effect or a success rate; see docs/REAL_EXECUTION_TASK_BENCHMARK.md.
 - **E8**: automatic consolidation converges in three rounds with 12/12 checks, but the five-fact fixture is synthetic. Automatic correction of ordinary prose stops at the conservation gate (`identity_ambiguous`, `not_composite`, `whole_claim_scope`); that is a real boundary, not a Reflex selection failure.
 - **KSC v2 / validity**: real v2 responses are consumed and gated, but the real corpus is mostly `unknown` lifecycle and has no blocking risks; most lifecycle semantics are therefore exercised with isolated fixtures, not production knowledge.
 

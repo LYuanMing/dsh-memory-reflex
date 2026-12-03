@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "e03bfd9cce0be85952b51b8e53ab898caaa3d4f3f47f00e88eca99fadc79bba3",
-      "bytes": 310172
+      "sha256": "9d7291de9277a174a84219fcb56016fd467834b3eb59001d05d88e67e85c5714",
+      "bytes": 311371
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -1034,13 +1034,13 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "cc5454aae0fa45c461b3062df96fe6148321649e801d8c7be916f45f55a69d22",
-      "bytes": 8578
+      "sha256": "f3b6412665e0e96f5240e4ac7d10b98c2c1696575ed21a56e0914fb9a3bdfd6b",
+      "bytes": 8673
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-      "sha256": "2c3454c06de1a921b02f3d5c96c3c6c369be4042948014e4de8fb40380725494",
-      "bytes": 6242
+      "sha256": "43d9546813b8a32bf27923215565f0c8a5a9252b1599e7e6f1730f64ba6c5aed",
+      "bytes": 7639
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
@@ -1051,6 +1051,11 @@
       "path": "eval/results/useful-on-time-recall.json",
       "sha256": "891283184a60d83c0ec8e5a66bb4c4120aaac6fc44739fac5d3781fcfbc8534e",
       "bytes": 20847
+    },
+    "e7ExecutionPortheld": {
+      "path": "docs/evidence/E7-EXECUTION-PORTHELD-20261203.json",
+      "sha256": "62b2ac4f31767ccc4c9bed61c991051ab7472dfade82a3676e52782a4f72d382",
+      "bytes": 2236
     }
   },
   "acceptance": {
@@ -1099,17 +1104,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261203al.txt",
-        "standardSha256": "42e0e78f6652ed65460e8c0de983cc2c494a590eab8389cade2115c20d5588a0",
-        "standardBytes": 40655,
-        "full": "docs/evidence/tests-full-20261203am.txt",
-        "fullSha256": "ec0a5c769ec04c894bd6abd5114b660f9279d663d984310d2c7f118307e93615",
-        "fullBytes": 40535,
+        "standard": "docs/evidence/tests-full-20261203an.txt",
+        "standardSha256": "0c6f91a2abdaf7679e1ef132b1b3f2449eacf8af748001749c0304c69ed36c23",
+        "standardBytes": 40725,
+        "full": "docs/evidence/tests-full-20261203ao.txt",
+        "fullSha256": "73538645edddd3738b801b108d522393831284ae0b06087ca49c14b1a129c9d9",
+        "fullBytes": 40599,
         "count": {
-          "tests": 542,
-          "standardPass": 524,
+          "tests": 543,
+          "standardPass": 525,
           "skipped": 18,
-          "livePass": 542
+          "livePass": 543
         }
       },
       "childIsolation": {
@@ -6660,25 +6665,34 @@
         "note": "proxy: injection statement contains the expected value and ledger precedes the next assistant usage; not proof the model used it."
       },
       "realExecutionAutonomy": {
-        "status": "negative-pilot",
+        "status": "mixed-pilot",
         "report": {
           "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-          "sha256": "2c3454c06de1a921b02f3d5c96c3c6c369be4042948014e4de8fb40380725494",
-          "bytes": 6242
+          "sha256": "43d9546813b8a32bf27923215565f0c8a5a9252b1599e7e6f1730f64ba6c5aed",
+          "bytes": 7639
         },
-        "sessions": [
+        "positive": {
+          "session": "session-eb5bbdc1-0fb2-44e6-a951-c738c24a593e",
+          "need": "need-90080d40-d243-45dd-aa2e-1ac1ee955b60",
+          "fact": "F006",
+          "tokens": 176,
+          "seq": 22,
+          "checks": "9/9",
+          "evidence": {
+            "path": "docs/evidence/E7-EXECUTION-PORTHELD-20261203.json",
+            "sha256": "62b2ac4f31767ccc4c9bed61c991051ab7472dfade82a3676e52782a4f72d382",
+            "bytes": 2236
+          }
+        },
+        "negative": [
           "session-deb35dd8-327b-454b-98ac-f07205cbe375",
-          "session-8936a099-1d47-4d1c-947f-0d872569edaa",
-          "session-60aa1e63-0bcd-4a03-892f-291c616d2f23",
-          "session-9cb9694f-86f0-4339-affc-d938de620b05"
+          "session-60aa1e63-0bcd-4a03-892f-291c616d2f23"
         ],
-        "outcomes": [
-          "wrong unrelated injection",
-          "no injection / generic answer",
-          "no injection after targeted FactIndex"
+        "fixes": [
+          "fact-index 25% slot quota",
+          "port-held failure_cause grounding"
         ],
-        "fix": "fact-index origin + 25% slot quota; unit test only",
-        "limitations": "two prompts, real 4B model, no Task Success."
+        "limitations": "one positive run, no no-memory arm in that run; two earlier negative cases."
       }
     },
     "capabilities": [
@@ -6823,6 +6837,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T04:25:28.107Z",
+  "updatedAt": "2026-12-03T04:50:47.842Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

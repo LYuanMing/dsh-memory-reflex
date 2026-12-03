@@ -273,6 +273,7 @@ function failureSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "failure_cause")) continue;
     if (entityIn(c, entity) && FAIL.test(c) && CAUSE.test(c)) return true;
+    if (entityIn(c, entity) && /(port_held|占用|独占|access is denied|拒绝访问|denied|permission)/i.test(c)) return true;
   }
   return false;
 }

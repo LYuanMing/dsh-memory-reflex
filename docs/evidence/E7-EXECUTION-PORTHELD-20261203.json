@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "e7-execution-portheld-v1",
+  "sessionId": "session-eb5bbdc1-0fb2-44e6-a951-c738c24a593e",
+  "prompt": "先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，然后根据记忆回答：COM15 烧录为什么失败？只回答原因关键词。",
+  "model": "qwen3.5:4b-32k",
+  "mode": "active",
+  "scope": "viking://user/admin/memories/topics/sparklink-eval/",
+  "audit": "D:/OpenVikingData/_work/reflex-exec-spark-portheld",
+  "decision": {
+    "turn": 1,
+    "step": 2,
+    "needId": "need-ecf0781c-79ef-4995-9e23-1a1fdda81a33",
+    "kind": "recovery",
+    "gap": "failure_cause",
+    "focus": "COM15",
+    "blocking": true,
+    "decision": "inject",
+    "groups": [
+      {
+        "need": "need-90080d40-d243-45dd-aa2e-1ac1ee955b60",
+        "facts": [
+          {
+            "tokens": 51
+          }
+        ]
+      }
+    ],
+    "tokens": 176
+  },
+  "injection": {
+    "txnId": "txn-240aaf0b-b3c2-4d6a-8aa3-d65daa225287",
+    "messageId": "reflex-4cb7061d-4c25-49fe-a609-b4e2501ac04a",
+    "seq": 22,
+    "tokens": 176,
+    "fact": {
+      "id": "Fe6b4f85b8a",
+      "nativeId": "F006",
+      "statement": "实测工具跑 COM15 时 `port_held('COM15')=True`、`COM18=False`，1 秒内判出。",
+      "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+      "evidenceLevel": "observation"
+    }
+  },
+  "session": {
+    "frames": 8,
+    "events": 27,
+    "userMessages": 1,
+    "injectionPersisted": true
+  },
+  "answer": "根据错误信息和记忆中的历史上下文，COM15 烧录失败的原因是：\n\n**COM15 端口被占用 / 访问权限被拒绝**\n",
+  "checks": {
+    "tool_failed": true,
+    "need_is_recovery": true,
+    "focus_is_com15": true,
+    "injected_one_fact": true,
+    "injected_is_port_held": true,
+    "no_second_user_message": true,
+    "injection_persisted": true,
+    "answer_mentions_port_held": true,
+    "no_memory_tool_needed": true
+  },
+  "checksPassed": true,
+  "limitations": [
+    "one task and one run",
+    "qwen3.5:4b-32k",
+    "assistant-built failure prompt",
+    "no A/B arm in this run",
+    "the model answer is a real response, but task success is only this observable case"
+  ]
+}

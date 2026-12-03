@@ -8,7 +8,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 ### 核心认知能力独立验收（2026-12-03，进行中）
 
-m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 认知需求已重建为 64 案例/72 点开发集 + 32 案例/36 点 holdout：strict 模式 holdout precision 0.9600、recall 1.0000，唯一 FP 是“今天是几号？”并保留；off 模式 4 个 successful_unknown_object 全漏，证明 strict 补回该能力。E3 混合语料 78 条重标后，item 池仍 78/78；E5 Memory Gain 固定候选池四臂 G0 20/40、G1 32/40、G2 35/40、G3 40/40，真实任务 G1/G2/G3 各 4/4；E6 useful on-time recall 12/12（proxy）。E7 的执行期自主回忆 pilot 是**负结果**：一次注入了无关缺陷记录，两次完全没有注入（topic 5 漏召回、FactIndex 候选被 64 条 topic 挤出或 grounding 拒绝）；已给 FactIndex 候选加 25% 槽位配额并加单测，但这不构成 Task Success。报告见 [E5](docs/MEMORY_GAIN_CAUSAL_ABLATION.md)、[E6](docs/USEFUL_ON_TIME_RECALL_REPORT.md)、[执行 benchmark](docs/REAL_EXECUTION_TASK_BENCHMARK.md)、[总表](docs/REFLEX_ACCEPTANCE_STATUS.md)；测试 542（标准 524 pass + 18 skipped，full live 542/542）。
+m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 认知需求已重建为 64 案例/72 点开发集 + 32 案例/36 点 holdout：strict 模式 holdout precision 0.9600、recall 1.0000，唯一 FP 是“今天是几号？”并保留；off 模式 4 个 successful_unknown_object 全漏，证明 strict 补回该能力。E3 混合语料 78 条重标后，item 池仍 78/78；E5 Memory Gain 固定候选池四臂 G0 20/40、G1 32/40、G2 35/40、G3 40/40，真实任务 G1/G2/G3 各 4/4；E6 useful on-time recall 12/12（proxy）。E7 的执行期自主回忆 pilot 是**混合结果**：前两次为负（一次注入无关缺陷记录，一次完全没有注入），修好 FactIndex 候选 25% 槽位配额与 port-held failure_cause grounding 后，第三个真实 turn 注入 F006 176 tokens，模型回答明确用了 port_held/端口被占用，9/9 检查通过。这是一次存在性证明，不是成功率或 A/B 效应。报告见 [E5](docs/MEMORY_GAIN_CAUSAL_ABLATION.md)、[E6](docs/USEFUL_ON_TIME_RECALL_REPORT.md)、[执行 benchmark](docs/REAL_EXECUTION_TASK_BENCHMARK.md)、[总表](docs/REFLEX_ACCEPTANCE_STATUS.md)；测试 543（标准 525 pass + 18 skipped，full live 543/543）。
 
 ### E1–E7 基准（2026-12-01）
 

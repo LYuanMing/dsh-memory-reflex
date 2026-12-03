@@ -2624,3 +2624,20 @@
   _work/reflex-exec-{bench,spark,spark-fi,spark-cause,spark-quota}/decisions.jsonl.
 - Next: build eight execution classes with A/B/C/D/P controls; do not count the current two
   prompts as Task Success.
+
+## D-174. One positive execution-time recall case after port-held grounding (2026-12-03)
+
+- Two narrow changes made the third SparkLink execution turn inject and use a real fact:
+  1. FactIndex facts reserve a 25% candidate-slot quota (D-173);
+  2. failure_cause grounding accepts a same-entity port-held/occupied observation, and
+     inferGapKinds marks port_held/occupied/access-denied facts as failure_cause.
+- Session session-eb5bbdc1-0fb2-44e6-a951-c738c24a593e: real pwsh failure, one user message,
+  recovery/failure_cause need (focus COM15), F006 ranked 0.798831 with grounded=1, one fact
+  injected at seq 22 / 176 tokens, model answer mentions port_held/occupied.
+- 9/9 machine checks: tool failed, need is recovery, focus COM15, one fact, F006, one user
+  message, persisted append, answer mentions port_held, no memory tool.
+- Evidence: docs/evidence/E7-EXECUTION-PORTHELD-20261203.json (2,236 B,
+  SHA256 62b2ac4f31767ccc4c9bed61c991051ab7472dfade82a3676e52782a4f72d382);
+  report docs/REAL_EXECUTION_TASK_BENCHMARK.md section 3.4.
+- Limits: one run, one model, no no-memory arm in this run; the earlier two cases were negative.
+  This is an existence proof, not a Task Success rate.

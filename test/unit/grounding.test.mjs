@@ -526,3 +526,9 @@ test("a millisecond question rejects a seconds answer", () => {
   const f = makeFact({ statement: "timeoutMs 为 30 秒。", entities: ["timeoutMs"], answersGap: ["parameter"] });
   assert.equal(assessGrounding({ need: n, fact: f }).ok, false);
 });
+
+test("a port-held observation explains a COM15 open failure", () => {
+  const need = { id: "n", question: "COM15 烧录为什么失败？", entities: ["COM15"], gap: { type: "failure_cause" }, structure: { focus: "COM15", requiredAttribute: "failure_cause" }, scopeUri: "viking://user/admin/memories/topics/test-project/" };
+  const fact = makeFact({ id: "Fport", statement: "实测工具跑 COM15 时 port_held('COM15')=True、COM18=False，1 秒内判出。", answersGap: ["failure_cause"], entities: ["COM15"] });
+  assert.equal(assessGrounding({ need, fact }).ok, true);
+});

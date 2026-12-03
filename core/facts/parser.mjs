@@ -36,7 +36,7 @@ const GAP_HINTS = [
   { gap: "parameter", re: /(参数|配置|阈值|端口|串口|波特率|token|上限|值|[A-Za-z_][A-Za-z0-9_.-]*\s*(?:=|:|：)\s*\d|\d+(?:\.\d+)?\s*(?:→|->)\s*\d+(?:\.\d+)?)/i },
   { gap: "procedure", re: /(步骤|先|然后|执行|命令|运行|烧录|安装|启动)/ },
   { gap: "condition", re: /(条件|前提|仅当|如果|只有|适用于)/ },
-  { gap: "failure_cause", re: /(失败|错误|报错|异常|超时|不能|不可|原因)/ },
+  { gap: "failure_cause", re: /(失败|错误|报错|异常|超时|不能|不可|原因|port_held|占用|独占|access is denied|拒绝访问|denied|permission)/i },
   { gap: "definition", re: /(是指|指的是|定义为|称为|含义)/ },
   { gap: "counterexample", re: /(反例|未验证|未证实|不支持|相反|例外)/ }
 ];
