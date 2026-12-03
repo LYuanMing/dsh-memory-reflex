@@ -1526,3 +1526,10 @@
 - 修复：`不要添加…` 归入输出格式指令；`已知：…` 子句作为已提供上下文剥离，后续问句/动作仍可建立 need。
 - 修复后 P 两题 admitted 0、无注入、无账本；T9 32,056 ms、T8 26,771 ms 均成功。A 也成功，属特异性控制，不是收益。
 - 证据：`docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64e499d3177ccc4839aaf67e588efc812477d7a2b640db96cf7264a750`）；结果 `eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；D-195；报告 §4.3/§4.7；evaluation §2.99；测试 `tests-full-20261204j.txt`、`tests-full-20261204k.txt`。
+
+## 158. Shadow 窗口绑定运行时指纹（2026-12-04）
+
+- 新增 `core/runtime/build.mjs`：指纹覆盖 `index.mjs`、`package.json`、`core/**/*.mjs`，写入每条 `agent_created.build`；docs/tests 不进入指纹。
+- `tools/shadow-window.mjs` 收集窗口内唯一构建指纹；`tools/release-check.mjs` 要求窗口 `runtimeFingerprint` 等于当前运行时指纹。旧窗口 `0a97b3c` 无指纹，detail 为 `fingerprint=missing current=sha256:2b6485…`，仍 block。
+- 重启方案见 `docs/SHADOW_UPDATE_PLAN.md`，未授权、未执行；14 天窗口尚未开始。
+- 测试 `docs/evidence/tests-full-20261204j.txt`（574 / 556 pass + 18 skipped）、`k.txt`（574/574）；D-196；部署清单 2026-12-04 段。
