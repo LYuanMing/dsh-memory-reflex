@@ -2558,3 +2558,18 @@
 **证据**：`docs/evidence/WORKER-24H-RECOVERY-20261203.json`（2,906 B，SHA256 `1ec8cc3a4f6c4adfa01cda89fb3279776478db38155ddef08d61a62f9a11f008`），11/11 检查；服务生命周期报告 §11、评价报告 §2.78、JOINT §7.28、evidence README §130。
 
 **限制**：旧进程退出原因未知；未安装 supervisor/自动重启；新 run 只有几分钟，不构成新的 24h 窗口；计数是 00:15Z 快照（00:18Z 总数为 864、backlog 仍 0）；只验证只读 shadow worker，不验证 LLM 裁决、Executor、CAS/Canary 或生产写入。
+
+## D-171：corpus 严格标签歧义审计（2026-12-03）
+
+**问题**：E3 的 corpus 池严格 32/78 被当成“选择准确率”，并据此说 `same_entity_diff_attribute` 0/8 是选择失败。
+
+**审计**：把 78 个 item 池的 138 条事实合并后，按 owner+attribute 聚合可被 `X 的 Y 为 Z` 严格解析的 19 条单键事实。
+- `OpenViking|timeout` 同时有 100 与 207；`OpenViking|max_concurrent` 有 10/101/200；8 条 `same_entity_diff_attribute` 的键全部多值。8/8 选中同键不同值的兄弟事实，8/8 有冲突标注，0/8 选中期望值。
+- 期望值只是合并 78 个 item 池后任意保留的一个，问句无法区分。因此 **0/8 不是选择错误**；corpus 32/78 不能当作准确率。
+- 同批 8 条 `same_name_diff_entity` 键均为单值，8/8 选中期望值；3 条 `current_vs_recommended` 键单值、0/3 选中期望值，是真实的模态选择问题。
+
+**判定**：E3 的绑定指标仍以 item 池 78/78 为准；corpus 池只用于观察同键冲突与标注，不用于严格准确率。以后任何 corpus 级指标必须先做键级可判定性审计。
+
+**证据**：`eval/results/binding-corpus-ambiguity.json`（16,260 B，SHA256 `2d90a399428ab3bac7e2f164ec0360b37380233066c812b56e2b5b3f6a955bd2`）；脚本 `eval/analyze-binding-corpus-ambiguity.mjs`；E3 报告 §7.1、评价报告 §2.79、JOINT §7.29、evidence README §131。
+
+**限制**：只审计 19 条可严格解析的单键事实；46 条 distractor hit 中的多键/散文事实未逐条归因；标签 assistant_curated，不是人审或盲测。

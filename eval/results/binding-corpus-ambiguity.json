@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "kind": "binding-corpus-ambiguity-audit",
+  "generatedAt": "2026-12-03T00:37:39.216Z",
+  "labelSource": "assistant_curated",
+  "method": "Parse single-key facts matching 'X 的 Y 为 Z'; group by owner+attribute across the 138-fact corpus; a key with more than one value makes the expected fact underdetermined.",
+  "summary": {
+    "auditedCases": 19,
+    "ambiguous": 8,
+    "unique": 11,
+    "ambiguousExpected": 0,
+    "ambiguousSameKeyOtherValue": 8,
+    "ambiguousOther": 0,
+    "uniqueExpected": 8,
+    "uniqueOther": 3,
+    "strictCorrectAll": 32,
+    "strictCases": 78,
+    "corpusStrictLabelValid": false
+  },
+  "byCategory": {
+    "same_name_diff_entity": {
+      "cases": 8,
+      "ambiguous": 0,
+      "unique": 8,
+      "expected": 8,
+      "sameKeyOtherValue": 0,
+      "other": 0,
+      "none": 0
+    },
+    "same_entity_diff_attribute": {
+      "cases": 8,
+      "ambiguous": 8,
+      "unique": 0,
+      "expected": 0,
+      "sameKeyOtherValue": 8,
+      "other": 0,
+      "none": 0
+    },
+    "current_vs_recommended": {
+      "cases": 3,
+      "ambiguous": 0,
+      "unique": 3,
+      "expected": 0,
+      "sameKeyOtherValue": 0,
+      "other": 3,
+      "none": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "B-001",
+      "category": "same_name_diff_entity",
+      "question": "Ollama 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "Ollama",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "expected",
+      "selected": [
+        "Ollama 的 max_concurrent 为 2。"
+      ],
+      "expected": "Ollama 的 max_concurrent 为 2。",
+      "valueConflictAnnotated": false
+    },
+    {
+      "id": "B-002",
+      "category": "same_name_diff_entity",
+      "question": "vlm 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "vlm",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "expected",
+      "selected": [
+        "vlm 的 max_concurrent 为 2。"
+      ],
+      "expected": "vlm 的 max_concurrent 为 2。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-003",
+      "category": "same_name_diff_entity",
+      "question": "DSH 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "DSH",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "expected",
+      "selected": [
+        "DSH 的 max_concurrent 为 2。"
+      ],
+      "expected": "DSH 的 max_concurrent 为 2。",
+      "valueConflictAnnotated": false
+    },
+    {
+      "id": "B-004",
+      "category": "same_name_diff_entity",
+      "question": "bge-m3 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "bge-m3",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "expected",
+      "selected": [
+        "bge-m3 的 max_concurrent 为 2。"
+      ],
+      "expected": "bge-m3 的 max_concurrent 为 2。",
+      "valueConflictAnnotated": false
+    },
+    {
+      "id": "B-005",
+      "category": "same_name_diff_entity",
+      "question": "recall 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "recall",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "expected",
+      "selected": [
+        "recall 的 max_concurrent 为 2。"
+      ],
+      "expected": "recall 的 max_concurrent 为 2。",
+      "valueConflictAnnotated": false
+    },
+    {
+      "id": "B-006",
+      "category": "same_name_diff_entity",
+      "question": "semantic 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "semantic",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "expected",
+      "selected": [
+        "semantic 的 max_concurrent 为 2。"
+      ],
+      "expected": "semantic 的 max_concurrent 为 2。",
+      "valueConflictAnnotated": false
+    },
+    {
+      "id": "B-007",
+      "category": "same_name_diff_entity",
+      "question": "plugin 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "plugin",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "expected",
+      "selected": [
+        "plugin 的 max_concurrent 为 2。"
+      ],
+      "expected": "plugin 的 max_concurrent 为 2。",
+      "valueConflictAnnotated": false
+    },
+    {
+      "id": "B-008",
+      "category": "same_name_diff_entity",
+      "question": "scheduler 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "scheduler",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "expected",
+      "selected": [
+        "scheduler 的 max_concurrent 为 2。"
+      ],
+      "expected": "scheduler 的 max_concurrent 为 2。",
+      "valueConflictAnnotated": false
+    },
+    {
+      "id": "B-009",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 timeout 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "timeout"
+      },
+      "expectedValue": 100,
+      "values": [
+        100,
+        207
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 timeout 为 207。"
+      ],
+      "expected": "OpenViking 的 timeout 为 100。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-010",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 101,
+      "values": [
+        10,
+        101,
+        200
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 max_concurrent 为 10。"
+      ],
+      "expected": "OpenViking 的 max_concurrent 为 101。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-011",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 recallMaxTokens 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "recallMaxTokens"
+      },
+      "expectedValue": 102,
+      "values": [
+        102,
+        201
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 recallMaxTokens 为 201。"
+      ],
+      "expected": "OpenViking 的 recallMaxTokens 为 102。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-012",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 captureMaxLength 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "captureMaxLength"
+      },
+      "expectedValue": 103,
+      "values": [
+        103,
+        202
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 captureMaxLength 为 202。"
+      ],
+      "expected": "OpenViking 的 captureMaxLength 为 103。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-013",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 batch_size 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "batch_size"
+      },
+      "expectedValue": 104,
+      "values": [
+        104,
+        203
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 batch_size 为 203。"
+      ],
+      "expected": "OpenViking 的 batch_size 为 104。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-014",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 max_tokens 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "max_tokens"
+      },
+      "expectedValue": 105,
+      "values": [
+        105,
+        204
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 max_tokens 为 204。"
+      ],
+      "expected": "OpenViking 的 max_tokens 为 105。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-015",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 scoreThreshold 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "scoreThreshold"
+      },
+      "expectedValue": 106,
+      "values": [
+        106,
+        205
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 scoreThreshold 为 205。"
+      ],
+      "expected": "OpenViking 的 scoreThreshold 为 106。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-016",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 topK 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "topK"
+      },
+      "expectedValue": 107,
+      "values": [
+        107,
+        206
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 topK 为 206。"
+      ],
+      "expected": "OpenViking 的 topK 为 107。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-031",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 max_concurrent 是多少？",
+      "key": {
+        "owner": "当前生效",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 2,
+      "values": [
+        2
+      ],
+      "ambiguous": false,
+      "outcome": "other_fact",
+      "selected": [
+        "当前 max_concurrent 为 301。"
+      ],
+      "expected": "当前生效的 max_concurrent 为 2。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-032",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 timeout 是多少？",
+      "key": {
+        "owner": "当前生效",
+        "attribute": "timeout"
+      },
+      "expectedValue": 3,
+      "values": [
+        3
+      ],
+      "ambiguous": false,
+      "outcome": "other_fact",
+      "selected": [
+        "当前 timeout 为 300。"
+      ],
+      "expected": "当前生效的 timeout 为 3。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-033",
+      "category": "current_vs_recommended",
+      "question": "当前生效的 max_tokens 是多少？",
+      "key": {
+        "owner": "当前生效",
+        "attribute": "max_tokens"
+      },
+      "expectedValue": 4,
+      "values": [
+        4
+      ],
+      "ambiguous": false,
+      "outcome": "other_fact",
+      "selected": [
+        "当前 max_tokens 为 302。"
+      ],
+      "expected": "当前生效的 max_tokens 为 4。",
+      "valueConflictAnnotated": true
+    }
+  ],
+  "samples": [
+    {
+      "id": "B-009",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 timeout 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "timeout"
+      },
+      "expectedValue": 100,
+      "values": [
+        100,
+        207
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 timeout 为 207。"
+      ],
+      "expected": "OpenViking 的 timeout 为 100。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-010",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 max_concurrent 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "max_concurrent"
+      },
+      "expectedValue": 101,
+      "values": [
+        10,
+        101,
+        200
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 max_concurrent 为 10。"
+      ],
+      "expected": "OpenViking 的 max_concurrent 为 101。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-011",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 recallMaxTokens 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "recallMaxTokens"
+      },
+      "expectedValue": 102,
+      "values": [
+        102,
+        201
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 recallMaxTokens 为 201。"
+      ],
+      "expected": "OpenViking 的 recallMaxTokens 为 102。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-012",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 captureMaxLength 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "captureMaxLength"
+      },
+      "expectedValue": 103,
+      "values": [
+        103,
+        202
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 captureMaxLength 为 202。"
+      ],
+      "expected": "OpenViking 的 captureMaxLength 为 103。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-013",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 batch_size 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "batch_size"
+      },
+      "expectedValue": 104,
+      "values": [
+        104,
+        203
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 batch_size 为 203。"
+      ],
+      "expected": "OpenViking 的 batch_size 为 104。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-014",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 max_tokens 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "max_tokens"
+      },
+      "expectedValue": 105,
+      "values": [
+        105,
+        204
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 max_tokens 为 204。"
+      ],
+      "expected": "OpenViking 的 max_tokens 为 105。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-015",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 scoreThreshold 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "scoreThreshold"
+      },
+      "expectedValue": 106,
+      "values": [
+        106,
+        205
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 scoreThreshold 为 205。"
+      ],
+      "expected": "OpenViking 的 scoreThreshold 为 106。",
+      "valueConflictAnnotated": true
+    },
+    {
+      "id": "B-016",
+      "category": "same_entity_diff_attribute",
+      "question": "OpenViking 的 topK 是多少？",
+      "key": {
+        "owner": "OpenViking",
+        "attribute": "topK"
+      },
+      "expectedValue": 107,
+      "values": [
+        107,
+        206
+      ],
+      "ambiguous": true,
+      "outcome": "same_key_other_value",
+      "selected": [
+        "OpenViking 的 topK 为 206。"
+      ],
+      "expected": "OpenViking 的 topK 为 107。",
+      "valueConflictAnnotated": true
+    }
+  ],
+  "limitations": [
+    "Only 19 of 78 cases have a single-key fact that the strict regex can parse; multi-key and prose facts are not audited here.",
+    "The corpus was built by merging 78 item pools; this audit explains those 8 collisions, not every one of the 46 distractor hits.",
+    "A same-key different-value selection is not automatically correct: it must carry a conflict annotation or abstain.",
+    "Labels are assistant_curated; this is a post-hoc audit, not a human or blind review."
+  ]
+}

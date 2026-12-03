@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | E1 Need Detection | 是否存在真实知识缺口？ | Precision/Recall（按决策点） | 合成 100 决策点 100/100；真实 53 会话 106 点（46 user + 60 tool）11 正例，原始 1.00/0.909（1 个 duplicate_failure），去重调整 1.00/1.00；assistant_curated | Partial（正例少/非人审/离线重放） |
 | E2 Fact Retrieval | 能否找到必要事实？ | Recall@5/@64、MRR、延迟、索引成本 | v2 冻结快照六模式；真实 Topic 深度 5/8/14；绑定检索 60 案例；索引成本 | Partial（无 semantic sufficient set） |
-| E3 Fact Correctness | 事实是否正确/适用？ | 答案级正确率、可接受集合、证据/版本正确 | 78 条绑定对抗集 78/78（oracle 候选池）；P035/P036/P047 案例 | Partial（非真实检索/人审） |
+| E3 Fact Correctness | 事实是否正确/适用？ | 答案级正确率、可接受集合、证据/版本正确 | 78 条绑定对抗集 item 池 78/78；corpus 32/78 经审计不可作准确率：8 条同实体同属性案例键多值，8/8 选中同键兄弟并标注，0/8 非选择错误；P035/P036/P047 案例 | Partial（非真实检索/人审） |
 | E4 Context Awareness | 上下文是否已知？ | KnownSuppressionRate、NovelKnowledgeRecall | 80 条基准 80/80；真实 active 八态逐项有单例证据 | Partial（合成标签/无大样本） |
 | E5 Memory Gain | 该不该注入/注入多少？ | 组选择质量、空集正确率、token 租金 | 40 条 8 类基准 40/40（inject 30、abstain 10） | Partial（oracle 候选池） |
 | E6 Runtime Delivery | 是否按时送达？ | On-time Recall Rate、p50/p95 | Shadow 40 need / active 202 need 真实审计；注入落账 p50 5 ms | Partial（非受控 A/B） |

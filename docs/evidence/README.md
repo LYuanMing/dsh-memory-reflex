@@ -1300,3 +1300,10 @@
 - 进程随后消失，status.json 仍报 running；manager 报 not running。手工重启 daemon pid 33200 后，发现 342 个停机期间事件，约 9 分钟清零；最终 863 事件全计数、dead letters 0、attempts>1 0、duplicates 13,529、生产写入 0、HTTP 仅 GET。**11/11** 检查。
 - 证据 `docs/evidence/WORKER-24H-RECOVERY-20261203.json`（2,906 B，SHA256 `1ec8cc3a4f6c4adfa01cda89fb3279776478db38155ddef08d61a62f9a11f008`）；服务生命周期报告 §11；D-170。
 - 限制：旧进程退出原因未记录；无 supervisor/自动重启；新 run 只有几分钟，不构成新的 24h 窗口；只读 shadow worker，不验证 LLM 裁决或 Executor。
+
+## 131. E3 corpus 标签歧义审计（2026-12-03）
+
+- 对 78 条绑定案例中可严格解析的 19 条单键事实按 owner+attribute 聚合：8 条 `same_entity_diff_attribute` 的键全部多值（timeout 100/207、max_concurrent 10/101/200 等），8/8 选中同键不同值兄弟事实并带冲突标注，0/8 选中期望值。
+- 期望值只是合并 78 个 item 池后任意保留的一个；**0/8 不是选择错误，corpus 32/78 不能当作准确率**。同批 8 条 `same_name_diff_entity` 键单值，8/8 正确；3 条 `current_vs_recommended` 键单值、0/3 正确，是真实模态选择问题。
+- 结果 `eval/results/binding-corpus-ambiguity.json`（16,260 B，SHA256 `2d90a399428ab3bac7e2f164ec0360b37380233066c812b56e2b5b3f6a955bd2`）；脚本 `eval/analyze-binding-corpus-ambiguity.mjs`；E3 报告 §7.1；D-171。
+- 限制：只审计 19 条可严格解析的单键事实；多键/散文事实未逐条归因；标签 assistant_curated，不是人审或盲测。

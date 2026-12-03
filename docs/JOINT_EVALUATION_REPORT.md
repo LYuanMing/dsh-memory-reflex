@@ -362,3 +362,9 @@
 - 旧 worker run 连续 55.69h、18,789 cycles、509 事件、backlog 0/dead letters 0，超过 24h 要求；随后进程消失、status.json 陈旧，manager 检出 not running。
 - 手工重启后恢复 342 个停机期间事件，约 9 分钟清零；863 事件全计数、dead letters 0、生产写入 0、HTTP 仅 GET，11/11 检查。
 - 限制：退出原因未知、无自动 supervisor、新 run 只有几分钟，不是新的 24h 窗口。证据 `docs/evidence/WORKER-24H-RECOVERY-20261203.json`；D-170。
+
+### 7.29 E3 corpus 标签歧义审计（2026-12-03）
+
+- corpus 池严格 32/78 曾被当作选择失败。键级审计显示 19 条可解析单键事实中，8 条 `same_entity_diff_attribute` 的 owner+attribute 键在合并语料中有多个取值（timeout 100/207，max_concurrent 10/101/200），期望值只是 item 池任意保留的一个。
+- 这 8 条全部选中同键不同值的兄弟事实并带冲突标注，0 条选中期望值；因此 **0/8 不是选择错误**，32/78 不能当作准确率。同批 8 条不同实体案例键单值，8/8 正确。
+- E3 绑定指标仍以 item 池 78/78 为准；corpus 只观察冲突标注。证据 `eval/results/binding-corpus-ambiguity.json`（16,260 B，SHA256 `2d90a399…5bd2`）；D-171。

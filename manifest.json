@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "56df51ef97c1a4c763b9277de5c2dd5f88fa15e5197257b23ddf7f982090f9cc",
-      "bytes": 303616
+      "sha256": "813a56919556acc1b6262e6cc0ea7b2ab1d2f9255b0d3780f1a062a6dca149ae",
+      "bytes": 305214
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "7fbeda42da514ca14d7cb22282a037c9a30c759bff4b2b628c349a2d19cfb712",
-      "bytes": 173351
+      "sha256": "c4e50d2c00e43aec5c8563676d9c5045c61e5840a9cb775c96f7d2e46b6bc549",
+      "bytes": 174726
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "fcdc60b19a75c01e24ea11d5485b86141de5aad69395e3362f5259643007ca76",
-      "bytes": 41706
+      "sha256": "6347ad78558cd7e96e43902c332f4fcb51fd8c2287b8f97194c551d253b352c0",
+      "bytes": 42460
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "9a875282d32d184bb27cae2cacd4739d7f096969bd9f745081c801d21b4f7275",
-      "bytes": 67637
+      "sha256": "dd1ea29550e26626172d213cea8c119dae9348fe28d5cc35a0913f5ad0df9303",
+      "bytes": 68486
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "ed84c28b50e6decdb1685a6359feaf61bd8ca7c38f5f56a6baed99cf3556c487",
-      "bytes": 186058
+      "sha256": "86f6ac689d7f59c12c26a67ad97c1092b4582138dea7198e0d880d3bf177d4b3",
+      "bytes": 187052
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -249,8 +249,8 @@
     },
     "cognitiveRecallBenchmark": {
       "path": "docs/COGNITIVE_RECALL_BENCHMARK.md",
-      "sha256": "34572cd10f83231094e20b2d6aa0999ff0c933d338acfb933f48887ddb14fd53",
-      "bytes": 10278
+      "sha256": "96890a192744a92981609eacd1c3935efdd77b120208bcd6f35945a5770785b7",
+      "bytes": 10405
     },
     "memoryEvolutionBenchmark": {
       "path": "docs/MEMORY_EVOLUTION_BENCHMARK.md",
@@ -259,8 +259,8 @@
     },
     "bindingTemporalSemantics": {
       "path": "docs/BINDING_AND_TEMPORAL_SEMANTICS_REPORT.md",
-      "sha256": "fa5cb613572332e2d541d76c31343e3e7c95934b8116fa75c51c0c293acea801",
-      "bytes": 8036
+      "sha256": "c94d7eb0207a474291aafee221344384e8f9b14717d03e767753a982bd6121de",
+      "bytes": 9803
     },
     "hybridRetrievalIntegration": {
       "path": "docs/HYBRID_RETRIEVAL_INTEGRATION_REPORT.md",
@@ -986,6 +986,16 @@
       "path": "docs/evidence/WORKER-24H-RECOVERY-20261203.json",
       "sha256": "1ec8cc3a4f6c4adfa01cda89fb3279776478db38155ddef08d61a62f9a11f008",
       "bytes": 2906
+    },
+    "e3CorpusAmbiguity": {
+      "path": "eval/results/binding-corpus-ambiguity.json",
+      "sha256": "2d90a399428ab3bac7e2f164ec0360b37380233066c812b56e2b5b3f6a955bd2",
+      "bytes": 16260
+    },
+    "e3CorpusAmbiguityScript": {
+      "path": "eval/analyze-binding-corpus-ambiguity.mjs",
+      "sha256": "51cd1600492c855943d8c5fc457280466c6a00d59359e867948f94a84acf362a",
+      "bytes": 4997
     }
   },
   "acceptance": {
@@ -6469,6 +6479,25 @@
           "two projects and one query; no injection because no fact covers the question",
           "open needs are not restored across turns, so cross-turn revocation is not demonstrated"
         ]
+      },
+      "e3CorpusAmbiguity": {
+        "status": "audited",
+        "auditedCases": 19,
+        "ambiguous": 8,
+        "unique": 11,
+        "ambiguousExpected": 0,
+        "ambiguousSameKeyOtherValue": 8,
+        "uniqueExpected": 8,
+        "strictCorrectAll": 32,
+        "strictCases": 78,
+        "corpusStrictLabelValid": false,
+        "result": "eval/results/binding-corpus-ambiguity.json",
+        "script": "eval/analyze-binding-corpus-ambiguity.mjs",
+        "limitations": [
+          "only 19 single-key facts are strictly parseable",
+          "multi-key and prose facts are not attributed",
+          "labels are assistant_curated, not human or blind review"
+        ]
       }
     },
     "capabilities": [
@@ -6613,6 +6642,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T00:18:52.862Z",
+  "updatedAt": "2026-12-03T00:41:23.877Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

@@ -1218,17 +1218,17 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 含义：在域不相交语料上，K=0 + grounding 未产生注入，支持“宁弃权不注入”的精度优先；但不衡量召回，也不证明真实任务收益；v2 标签为 assistant_curated，非人审。
 - 证据：`eval/results/cross-corpus-prod-20261203.json`（621 B，DEC43938…B2C4C0）、`cross-corpus-prod-top14-20261203.json`（622 B，4FBD8257…C706）、`cross-corpus-6tisch-prod-20261203.json`（633 B，42FF187E…0BDE）、`cross-corpus-6tisch-prod-top14-20261203.json`（634 B，23E39583…1010A）。
 
-### 2.65 E3 端到端绑定诊断：候选池内 78/78，corpus 级近重复下 43/78（2026-12-03）
+### 2.65 E3 端到端绑定诊断：item 池 78/78，corpus 标签经审计不可作准确率（2026-12-03）
 
 - 用 138 条绑定事实建实验 FactIndex（BGE-M3+BM25+RRF），每案例 top8：item 候选池 78/78 严格正确；corpus 候选池严格 32/78、取值正确 43/78、决策正确 60/78，检索漏 0。
-- corpus 级 78/78 全部注入（18 个应弃权控制全注入），46 条选中非期望事实；`same_entity_diff_attribute` 取值正确 0/8（timeout=100 被替换为另一文档的 timeout=207）。根因是跨文档同名属性冲突无检测/标注，选择器静默保留一个。
+- corpus 级 78/78 全部注入（18 个应弃权控制全注入），46 条选中非期望事实。`same_entity_diff_attribute` 0/8 的 8 条问句在合并语料中是同键多值歧义（timeout 100/207），8/8 选中同键兄弟；§2.79 审计后不得把 0/8 当作选择错误。
 - 结论：78/78 只在“每案例候选池内”成立；不能外推生产鲁棒性。证据 `eval/results/binding-end-to-end{,-item-pool}.json`；D-156。
 
 ### 2.67 同名属性取值冲突的候选级标注（2026-12-03）
 
 - 新增 `crossCandidateConflicts`：只对问题询问的属性比较数值绑定，选中的事实与其它已 grounding 候选同属性不同值时，把冲突挂到组并在注入块标注“已注入其中一个，另一个未注入，请核对来源与适用条件”。不否决、不改选择。
 - E3 corpus 78 例中 33 例标注；`same_entity_diff_attribute` 8/8 全部标注（如 `timeout: S16-B=207 vs S9-A=100`），`version_current_vs_old` 7/8，`current_vs_recommended` 6/6，`same_name_diff_entity` 1/8。
-- 严格正确仍 32/78：标注是透明化，不修复“选到哪个值”；item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。
+- corpus 32/78 经 §2.79 审计不能当作准确率；标注是透明化，不裁决同键冲突。item 池 78/78、E4 80/80、E5 40/40、v2 oracle 1.00 未回归。
 - 证据 `eval/results/binding-end-to-end.json`（70,147 B，`38aa3e4d…4e8e`）与 `-item-pool.json`（50,431 B，`ed39e7f8…15c8`）；D-158；绑定报告 §8。
 
 ### 2.68 E7 后端交叉：FactIndex 8/8 vs KSC v2-only 3/8（2026-12-03）
@@ -1321,3 +1321,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 旧 run `run-20261130T013745Z` 连续运行 **55.69 小时**、18,789 cycles、509 事件，backlog 0、dead letters 0；提案 raw 4,912 / valid 4,783 / stale 0。24h 观察窗已超过。
 - 进程随后消失，但 status.json 仍报 running；manager 正确报 not running。手工重启后发现 342 个停机期间累计事件，约 9 分钟清零；最终 863 事件全部计数、dead letters 0、attempts>1 0、生产写入 0、HTTP 仅 GET。
 - **11/11** 检查。限制：退出原因未记录、无 supervisor 自动重启、新 run 只有几分钟，不构成新 24h 窗口；只读 shadow worker，不验证 LLM 裁决/Executor。证据 `docs/evidence/WORKER-24H-RECOVERY-20261203.json`；D-170。
+
+### 2.79 E3 corpus 严格标签审计：32/78 不是选择准确率（2026-12-03）
+
+- 把 78 条绑定案例的 138 条事实合并为 corpus 池后，严格 32/78。对其中可被 `X 的 Y 为 Z` 单键模式解析的 **19 条**做键级审计：按 owner+attribute 聚合，检查同一键是否在语料中有多个取值。
+- **8 条 `same_entity_diff_attribute` 的键全部多值**（如 `OpenViking|timeout` 同时有 100 与 207，`OpenViking|max_concurrent` 有 10/101/200）。8/8 选中了同键不同值的兄弟事实，8/8 有冲突标注；0 条选中期望值。期望值只是合并 78 个 item 池后任意保留的一个，问句无法区分，因此 **0/8 不是选择错误，32/78 不能当作准确率**。
+- 同批 8 条 `same_name_diff_entity` 键均为单值，8/8 选中期望值；3 条 `current_vs_recommended` 单键案例键单值、0/3 选中期望值，是真实的模态选择问题，不能归因于歧义。
+- 结论：E3 的绑定指标仍以 item 池 **78/78** 为准；corpus 池只用于观察同键冲突与标注，不用于严格准确率。脚本 `eval/analyze-binding-corpus-ambiguity.mjs`；结果 16,260 B，SHA256 `2d90a399…5bd2`；D-171。
+- 限制：只审计 19 条可严格解析的单键事实，多键/散文事实未逐条归因；标签仍是 assistant_curated，不是人审或盲测。
