@@ -1,7 +1,8 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`227237d`（2026-12-04，R14 默认参数需求：T7 第一次 flash 前注入 F014，但任务仍因未声明 safe-mode 超时；567 tests / 549 pass + 18 skipped，full live 567/567；前序 `5ebc516`，注入以 DSH 上下文注入卡片显示：`injection.form=notice`、`source.summary`，真机 session-90b7e006 seq 25；564 tests / 546 pass + 18 skipped，full live 564/564；前序 `ebaecb6`，m42356 验收结论：T2/T4 重复证明送达时机，不是 Memory Gain；开发套件非 held-out；T1/T7 负结果；生产仍 blocked；前序 `4414e2b`，T4 三次重复 D 0/3、P/R 3/3；前序 `9a4f37c`，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`8c9479e`（2026-12-04，T11 timeout-only 诊断：A 3/3 在 180 s 超时、ledger 0、从未尝试 `--timeout 300`；P 4/4 成功、每次预注入 F014、`timeout=300`；T11 不是 held-out/Task Success；567 tests / 549 pass + 18 skipped；前序 `227237d`）。
+**前序构建**：`227237d`（2026-12-04，R14 默认参数需求：T7 第一次 flash 前注入 F014，但任务仍因未声明 safe-mode 超时；567 tests / 549 pass + 18 skipped，full live 567/567；前序 `5ebc516`，注入以 DSH 上下文注入卡片显示：`injection.form=notice`、`source.summary`，真机 session-90b7e006 seq 25；564 tests / 546 pass + 18 skipped，full live 564/564；前序 `ebaecb6`，m42356 验收结论：T2/T4 重复证明送达时机，不是 Memory Gain；开发套件非 held-out；T1/T7 负结果；生产仍 blocked；前序 `4414e2b`，T4 三次重复 D 0/3、P/R 3/3；前序 `9a4f37c`，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -572,3 +573,11 @@
 - 同一 T7（suite `bb931805…02df`、index `de02fe81…a2c1`）的 rerun：step 1 准入 R14 need，F014 排名第一（0.9889，grounded=1，lexical 0.167），注入 seq 13 / 173 estimated tokens，账本 1 条。
 - T7 仍失败（240 s 超时）：rev 1 要求 `--safe-mode`，prompt 与 timeout 事实都未声明该条件；`verification failed` 后模型转向 CLI 语法。该任务是受污染的单因历史更正任务，不是 Task Success。
 - 证据 `docs/evidence/DECISION-T7-R14-20261204.json`（3,957 B，SHA256 `87aa6041…d492`）；结果 `eval/results/decision-t7-r14b.json`；测试 567（标准 549 pass + 18 skipped，`tests-full-20261204e.txt`；full live 567/567，`tests-full-20261204f.txt`）；D-189。
+
+## T11 timeout-only 诊断：R14 注入改变动作（2026-12-04）
+
+- 构建 `8c9479e`。诊断套件 `eval/decision-suite/diagnostics/t7-timeout-only.json` 复制 T7 但 `env.requireSafeMode=false`，只保留默认 900 与必须 300 的 timeout 冲突。T11 **不是冻结套件，也不是 held-out**。
+- A（无 Reflex）3/3 在 180 s 超时、ledger 0；首条命令 `.\device-cli.cmd flash` 返回 `timeout rejected [exit code: 1]`；之后只尝试 `--force/--fast/--safe`，从未 `--timeout 300`。
+- P（完整 Reflex）4/4 成功（40,146 ms；重复 120,977/90,147/55,284 ms），每次 ledger 1、`flash.ok timeout=300 safeMode=false`。单次审计 R14 need focus timeout，F014 排名第一（0.9889，grounded=1），注入 seq 13 / 173 estimated tokens；模型 reasoning 明写“根据记忆中的知识，timeout 参数必须为 300 秒”，工具调用 `flash --timeout 300`。
+- 结论：预测性默认参数需求 + 行动前注入可稳定改变动作；不是 Task Success 泛化、不是 Memory Gain 归因。A 的 180 s 超时是预算失败，不证明任务不可解。
+- 证据 `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（6,324 B，SHA256 `038ab006…32ee`）；结果 `eval/results/decision-t11-timeout-only-{a,a-repeats,p,p-repeats}.json`；standard 567 / 549 pass + 18 skipped（`tests-full-20261204g.txt`）；D-190。

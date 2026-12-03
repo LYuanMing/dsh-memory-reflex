@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "8204d6deb3f230a826473d4946b7ef8cb06cee7cff48b92428c3997f77938226",
-      "bytes": 332406
+      "sha256": "b032a4f0bc355086224123eb5b9c175c2bf6ec02995ed7be0d1e67fcdcbd8dcd",
+      "bytes": 334266
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "b0bba901fa3d397fef7f773cecb3533dee034b93be85df676637bb259679be02",
-      "bytes": 190126
+      "sha256": "37db295ebc12a9b37129180cb8e780a3236c1175bc21c7199164303f01a4f190",
+      "bytes": 191641
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "c2d0f2d3a484cdcb2ca8ee61d0ef5ef7733566e7466c7dda543287d6c7c460c2",
-      "bytes": 84263
+      "sha256": "858bc4b06576a7ef66aac344d2f6b939b77367dc4160a056514db0542b376e36",
+      "bytes": 85920
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "3d65a59f61e2fcc82e4db67d87ddfa1d1c71e46853ae3a92cdb77afacc05d9f2",
-      "bytes": 203512
+      "sha256": "afd36b988923606c026aa404caa06d6c7470c7cc468d3745caf81c1c92062060",
+      "bytes": 204807
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "c4ad5a3d077e2aa7e799364e9048f359d50c024f13baa371006f0dd5631e2239",
-      "bytes": 15379
+      "sha256": "8806b2a66288ff0a6782a270965e39b6916433bf7fdef8acc85cd894a118f933",
+      "bytes": 16887
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "ec32c3a81dc2945e12c6d5a12b110aa161213d498dcdc19bed220cf0db809156",
-      "bytes": 16212
+      "sha256": "aaea727845b940f3516e7821e88324cca284e511a36c692e68759e573473b1d6",
+      "bytes": 18221
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1231,6 +1231,46 @@
       "path": "docs/evidence/INJECTION-CARD-20261204.json",
       "sha256": "32c73ada50ceba770dc154ff1e1c2cc54b22e95319cae0892409628d6fef2030",
       "bytes": 779
+    },
+    "decisionT11Evidence": {
+      "path": "docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json",
+      "sha256": "038ab006acb21de87d48e6c23e8f420315eb2be7f2f91db04ddcda5e5c6832ee",
+      "bytes": 6324
+    },
+    "decisionT11ResultA": {
+      "path": "eval/results/decision-t11-timeout-only-a.json",
+      "sha256": "94c714cb17c1592a149c727dc5cee764d4619da73458a23d149bf2c722a3c7b3",
+      "bytes": 5556
+    },
+    "decisionT11ResultARepeats": {
+      "path": "eval/results/decision-t11-timeout-only-a-repeats.json",
+      "sha256": "f9a4aac98e16f7ce4891cc844908ca73657016c36d1f56a047d463a214456b66",
+      "bytes": 7961
+    },
+    "decisionT11ResultP": {
+      "path": "eval/results/decision-t11-timeout-only-p.json",
+      "sha256": "293e3419f2588f11b8d4d8f8fcfc74eb8bb691bc53dfc738cd1c8661ae62bf42",
+      "bytes": 3016
+    },
+    "decisionT11ResultPRepeats": {
+      "path": "eval/results/decision-t11-timeout-only-p-repeats.json",
+      "sha256": "1d59a5c85ab25234f882d550225597d97a10a1671ad87cc8c79cb44735a51417",
+      "bytes": 8253
+    },
+    "decisionT11Suite": {
+      "path": "eval/decision-suite/diagnostics/t7-timeout-only.json",
+      "sha256": "598ee8a71f4b05ce6c0793ddfb62bad9acd95dcb70b5b59740719d03e6ce0a20",
+      "bytes": 6266
+    },
+    "decisionT11DiagnosticsReadme": {
+      "path": "eval/decision-suite/diagnostics/README.md",
+      "sha256": "132ce458f7b2ede28fe15a585ee89b3013df02140a0baf1e8ee6c88bf50428de",
+      "bytes": 526
+    },
+    "testsStandardT11": {
+      "path": "docs/evidence/tests-full-20261204g.txt",
+      "sha256": "8f68f4f61022b2084906812cecd0618d7bae4e68eec394cdf11dfe451f75bf50",
+      "bytes": 42564
     }
   },
   "acceptance": {
@@ -1279,9 +1319,9 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261204e.txt",
-        "standardSha256": "c66189b341feeb1266d2b3b1a69ca719a9f3a416a7988216692e1910556674ee",
-        "standardBytes": 42545,
+        "standard": "docs/evidence/tests-full-20261204g.txt",
+        "standardSha256": "8f68f4f61022b2084906812cecd0618d7bae4e68eec394cdf11dfe451f75bf50",
+        "standardBytes": 42564,
         "full": "docs/evidence/tests-full-20261204f.txt",
         "fullSha256": "d36eca457f4057947ee097da2725c2394614a59809a2996d8226d4ea2259be29",
         "fullBytes": 42415,
@@ -7271,6 +7311,57 @@
         },
         "conclusion": "default-parameter detection and pre-action injection work; T7 still fails because rev 1 requires an unstated --safe-mode condition. Not Task Success, not held-out.",
         "buildCommit": "227237d"
+      },
+      "decisionT11": {
+        "status": "diagnostic-only",
+        "task": "T11",
+        "diagnosticOf": "T7",
+        "limitations": [
+          "not part of the frozen suite",
+          "not held-out",
+          "not Task Success generalization",
+          "A timeout is a 180 s budget failure, not proof the task is unsolvable"
+        ],
+        "A": {
+          "runs": 3,
+          "success": 0,
+          "timeouts": 3,
+          "injections": 0,
+          "firstCommand": ".\\\\device-cli.cmd flash",
+          "firstResult": "timeout rejected [exit code: 1]",
+          "neverTried300": true
+        },
+        "P": {
+          "runs": 4,
+          "success": 4,
+          "injectionsPerRun": 1,
+          "timeoutUsed": 300,
+          "safeMode": false,
+          "durationsMs": [
+            40146,
+            120977,
+            90147,
+            55284
+          ]
+        },
+        "injection": {
+          "rule": "R14",
+          "factId": "F82942dce8a",
+          "nativeId": "F014",
+          "rankScore": 0.9889,
+          "seq": 13,
+          "tokens": 173
+        },
+        "evidence": {
+          "json": "docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json",
+          "jsonSha256": "038ab006acb21de87d48e6c23e8f420315eb2be7f2f91db04ddcda5e5c6832ee",
+          "suite": "eval/decision-suite/diagnostics/t7-timeout-only.json",
+          "resultA": "eval/results/decision-t11-timeout-only-a.json",
+          "resultARepeats": "eval/results/decision-t11-timeout-only-a-repeats.json",
+          "resultP": "eval/results/decision-t11-timeout-only-p.json",
+          "resultPRepeats": "eval/results/decision-t11-timeout-only-p-repeats.json"
+        },
+        "buildCommit": "8c9479e"
       }
     },
     "capabilities": [
@@ -7415,6 +7506,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T18:58:43.158Z",
-  "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
+  "updatedAt": "2026-12-03T19:30:55.108Z",
+  "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
+  "tests": {
+    "standard": "docs/evidence/tests-full-20261204g.txt",
+    "standardSha256": "8f68f4f61022b2084906812cecd0618d7bae4e68eec394cdf11dfe451f75bf50",
+    "standardBytes": 42564,
+    "count": {
+      "tests": 567,
+      "standardPass": 549,
+      "skipped": 18,
+      "livePass": 567
+    },
+    "full": "docs/evidence/tests-full-20261204f.txt",
+    "fullSha256": "d36eca457f4057947ee097da2725c2394614a59809a2996d8226d4ea2259be29",
+    "fullBytes": 42415
+  }
 }
