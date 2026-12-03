@@ -433,3 +433,9 @@
 - 证据 `docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`（4,397 B，SHA256 `2040ac4b…93d0`）；探针 `probe/reflex-scope-revocation.patch.yml`；D-169。
 - 限制：单条消息任务级撤销，不是宿主 ACL 或中途权限变化；mock LLM、两项目、单查询；跨轮撤销因 open need 不恢复而未证明。
 
+## 24h Worker 窗口与意外停止恢复（2026-12-03）
+
+- 旧 run `run-20261130T013745Z` 连续 **55.69h**、18,789 cycles、509 事件，backlog 0、dead letters 0；提案 raw 4,912 / valid 4,783 / stale 0。24h Worker 观察窗已超过。
+- 进程随后消失，status.json 仍报 running；manager 以 PID 存活判断正确报 not running。手工重启 daemon pid 33200 后发现 342 个停机期间事件，约 9 分钟清零；863 事件全计数、dead letters 0、attempts>1 0、生产写入 0、HTTP 仅 GET。11/11 检查。
+- 证据 `docs/evidence/WORKER-24H-RECOVERY-20261203.json`（2,906 B，SHA256 `1ec8cc3a4f6c4adfa01cda89fb3279776478db38155ddef08d61a62f9a11f008`）；D-170；服务生命周期报告 §11。
+- 限制：旧进程退出原因未知；无 supervisor/自动重启；新 run 只有几分钟，不构成新的 24h 窗口；只读 shadow worker，不验证 LLM 裁决或 Executor。生产 Active/Tier2/Executor/Canary 仍关闭。

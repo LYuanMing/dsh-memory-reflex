@@ -156,3 +156,13 @@ headless DSH exit 0 后，在另一个 shell 读取 PID 并检查 `Get-Process`�
 测试：`test_memory_stack.py` 3/3、`test/unit/stack-status.test.mjs` 8/8；全量标准 340 tests / 331 pass / 9 skipped、live 340/340（`tests-full-20261129bf.txt`、`bg.txt`）；memory_ops 217 tests OK（`docs/evidence/tests-memoryops-20261129stack.txt`，SHA256 `7E2E1C7A…`）。证据 `docs/evidence/MEMORY-STACK-20261129.json`（`0B019DE4…`）、`.txt`（`01759088…`）、`MEMORY-STACK-UNIFIED-20261129.txt/.json`、`MEMORY-STACK-UNIFIED-FAILURE-20261129.json`；快照 `_backup/memory_ops-20261129T2245.zip`（`1BE1DD19…`）。
 
 限制：Windows-only detach 与身份回退；未接入 DSH 插件启动或 `service_manager`；无开机自启/Windows Service；未做真实 SIGKILL 控制器 supervisor、多控制器并发、跨卷/生产规模；生产 Active 仍 blocked。
+
+## 11. 24h Worker 观察窗与意外停止后的恢复（2026-12-03）
+
+- 旧 run `run-20261130T013745Z` 从 2026-11-30T01:37:45Z 跑到 2026-12-02T09:19:11Z，**55.69 小时**、18,789 cycles、509 个事件，backlog 0、unprocessed 0、dead letters 0；状态 done 169 / done_no_actions 82 / empty_diff_observed 258 = 509。发现延迟 p50 5.664 s、p95 11.663 s；提案 raw 4,912 / valid 4,783 / stale 0。
+- 随后进程消失，但 `status.json` 仍显示 `state=running`（status 文件最后更新 09:19Z），`last_error` 为 `tasks query failed with HTTP status 0`；`ov-services.ps1 status` 正确报告 memory_worker `running=false, pids=[]`。即 24h 观察窗已超过，但**没有 supervisor 自动重启，status.json 会陈旧**。
+- 2026-12-03T00:04:17Z 手工 `start -Service memory_worker`：launcher pid 8400、daemon pid 33200、runId `run-20261203T000418Z`。启动时发现 342 个待处理事件（旧 run 已处理 509；停机期间累计 diff），backlog 342。
+- 约 9 分钟后 backlog 0：总事件 863，done 184 / done_no_actions 168 / empty_diff_observed 511 = 863；dead letters 0、attempts>1 0、duplicates suppressed 13,529、本进程处理 354；executor 未启用、worker 生产写入 0、state 外写入 0、HTTP 仅 GET。
+- **11/11** 检查：超过 24h、旧 run backlog 0、无死信、509 事件全计数、manager 检出停止、重启成功、342 backlog 被恢复、最终清零、863 全计数、无死信/重试、只读边界保持。
+- 证据：`docs/evidence/WORKER-24H-RECOVERY-20261203.json`（2,906 B，SHA256 `1ec8cc3a4f6c4adfa01cda89fb3279776478db38155ddef08d61a62f9a11f008`）。
+- 限制：旧进程退出原因未记录；无 supervisor/自动重启；重启后的新 run 只有几分钟，不构成新的 24h 窗口；只验证只读 shadow worker，不验证 LLM 裁决、Executor 或生产写入。

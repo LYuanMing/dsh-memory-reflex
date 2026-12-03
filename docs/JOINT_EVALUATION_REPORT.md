@@ -356,3 +356,9 @@
 - `taskRevokesProject` 识别前置/后置撤销语句，`resolveEffectiveScopes` 纳入 `frame.constraints`；真机对照扩展 openviking + sparklink-eval，撤销组只保留 openviking 并记录 `task_revoked`。
 - 撤销组 blocking need 的召回只读基础 scope，两 need 均弃权、无账本；7/7 检查。
 - 限制：单消息任务级撤销，不是宿主 ACL、中途权限变化或 Task Success；mock LLM。证据 `docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`；D-169。
+
+### 7.28 24h Worker 窗口与恢复（2026-12-03）
+
+- 旧 worker run 连续 55.69h、18,789 cycles、509 事件、backlog 0/dead letters 0，超过 24h 要求；随后进程消失、status.json 陈旧，manager 检出 not running。
+- 手工重启后恢复 342 个停机期间事件，约 9 分钟清零；863 事件全计数、dead letters 0、生产写入 0、HTTP 仅 GET，11/11 检查。
+- 限制：退出原因未知、无自动 supervisor、新 run 只有几分钟，不是新的 24h 窗口。证据 `docs/evidence/WORKER-24H-RECOVERY-20261203.json`；D-170。

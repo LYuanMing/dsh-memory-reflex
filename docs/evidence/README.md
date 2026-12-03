@@ -1293,3 +1293,10 @@
 - 真机 A/B（真实 OpenViking 只读、mock LLM）：对照 `session-7e6e56a1-…` 的 effective scopes 为 openviking + sparklink-eval（task-basis）；撤销 `session-ef4915f7-…` 只剩 openviking，denied=[sparklink-eval: task_revoked]，blocking need 的 `recall_result.scopes` 只有基础 scope，两 need 均弃权、无 ledger。
 - **7/7** 检查；证据 `docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`（4,397 B，SHA256 `2040ac4b2a3ebd88a534d9c6bb39f289239a4e8d41cd0f23e3ef73407a2993d0`）；validity 报告 §14；D-169。
 - 限制：单消息任务级撤销，不是宿主 ACL 或中途权限变化；mock LLM、两项目、单查询；跨轮撤销因 open need 不恢复而未证明。
+
+## 130. 24h Worker 窗口与意外停止恢复（2026-12-03）
+
+- 旧 run `run-20261130T013745Z`：2026-11-30T01:37:45Z → 2026-12-02T09:19:11Z，**55.69h**、18,789 cycles、509 事件，done 169 / no_actions 82 / empty 258，backlog 0、dead letters 0；提案 raw 4,912 / valid 4,783 / stale 0。
+- 进程随后消失，status.json 仍报 running；manager 报 not running。手工重启 daemon pid 33200 后，发现 342 个停机期间事件，约 9 分钟清零；最终 863 事件全计数、dead letters 0、attempts>1 0、duplicates 13,529、生产写入 0、HTTP 仅 GET。**11/11** 检查。
+- 证据 `docs/evidence/WORKER-24H-RECOVERY-20261203.json`（2,906 B，SHA256 `1ec8cc3a4f6c4adfa01cda89fb3279776478db38155ddef08d61a62f9a11f008`）；服务生命周期报告 §11；D-170。
+- 限制：旧进程退出原因未记录；无 supervisor/自动重启；新 run 只有几分钟，不构成新的 24h 窗口；只读 shadow worker，不验证 LLM 裁决或 Executor。

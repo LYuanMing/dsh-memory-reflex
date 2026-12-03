@@ -1315,3 +1315,9 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 新增 `taskRevokesProject`，并把 `frame.constraints` 纳入 effective scope 解析；此前前置约束会被 task frame 从 ask 剥离，导致撤销语句不参与权限判断。
 - 真机 A/B：对照组（无撤销）effective scopes 为 openviking + sparklink-eval（task-basis）；撤销组只有 openviking，denied 记录 `sparklink-eval: task_revoked`，blocking need 的召回只用基础 scope，两 need 均弃权、无账本。
 - **7/7** 检查。限制：单条消息的显式任务级撤销，不是宿主 ACL 或中途权限变化；mock LLM、两项目、单查询、无 Task Success。证据 `docs/evidence/SCOPE-REVOCATION-REAL-20261203.json`；D-169。
+
+### 2.78 24h Worker 窗口与意外停止恢复（2026-12-03）
+
+- 旧 run `run-20261130T013745Z` 连续运行 **55.69 小时**、18,789 cycles、509 事件，backlog 0、dead letters 0；提案 raw 4,912 / valid 4,783 / stale 0。24h 观察窗已超过。
+- 进程随后消失，但 status.json 仍报 running；manager 正确报 not running。手工重启后发现 342 个停机期间累计事件，约 9 分钟清零；最终 863 事件全部计数、dead letters 0、attempts>1 0、生产写入 0、HTTP 仅 GET。
+- **11/11** 检查。限制：退出原因未记录、无 supervisor 自动重启、新 run 只有几分钟，不构成新 24h 窗口；只读 shadow worker，不验证 LLM 裁决/Executor。证据 `docs/evidence/WORKER-24H-RECOVERY-20261203.json`；D-170。

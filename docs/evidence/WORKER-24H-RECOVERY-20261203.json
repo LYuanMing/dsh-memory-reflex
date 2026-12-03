@@ -1,0 +1,97 @@
+{
+  "schema": "worker-24h-recovery-v1",
+  "generatedAt": "2026-12-03T00:15:17.096Z",
+  "oldRun": {
+    "runId": "run-20261130T013745Z",
+    "pid": 7352,
+    "startedAt": "2026-11-30T01:37:45.105Z",
+    "lastCycleAt": "2026-12-02T09:19:11.377Z",
+    "observedAt": "2026-12-03T00:03:38Z",
+    "durationSeconds": 200486,
+    "durationHours": 55.69,
+    "cycles": 18789,
+    "queue": {
+      "totalEvents": 509,
+      "backlog": 0,
+      "unprocessedEvents": 0,
+      "deadLetters": [],
+      "byStatus": {
+        "done": 169,
+        "done_no_actions": 82,
+        "empty_diff_observed": 258
+      }
+    },
+    "discoveryLatency": {
+      "samples": 486,
+      "meanSeconds": 5.817,
+      "p50Seconds": 5.664,
+      "p95Seconds": 11.663,
+      "maxSeconds": 17.485
+    },
+    "proposalMetrics": {
+      "raw": 4912,
+      "valid": 4783,
+      "validRate": 0.9737,
+      "stale": 0
+    },
+    "lastError": "tasks query failed with HTTP status 0",
+    "state": "status.json still said running after the process was gone"
+  },
+  "recovery": {
+    "managerDetection": "ov-services.ps1 status: running=false, pids=[], health=not running",
+    "start": {
+      "pid": 8400,
+      "daemonPid": 33200,
+      "startedAt": "2026-12-03T00:04:17.951087Z",
+      "runId": "run-20261203T000418Z"
+    },
+    "initial": {
+      "totalEvents": 861,
+      "backlog": 342,
+      "note": "old run had processed 509; 342 pending diffs accumulated while the worker was down, plus 2 new during drain"
+    },
+    "final": {
+      "generatedAt": "2026-12-03T00:15:07.823451Z",
+      "totalEvents": 863,
+      "backlog": 0,
+      "unprocessedEvents": 0,
+      "deadLetters": [],
+      "attemptsGt1": 0,
+      "duplicatesSuppressed": 15314,
+      "byStatus": {
+        "done": 184,
+        "done_no_actions": 168,
+        "empty_diff_observed": 511
+      },
+      "eventsProcessedThisProcess": 354,
+      "cycles": 44
+    },
+    "safety": {
+      "executorEnabled": false,
+      "productionWritesByWorker": 0,
+      "writesOutsideState": 0,
+      "writeRequests": 0,
+      "nonGetRejected": 0,
+      "selfTriggeredEvents": 0
+    }
+  },
+  "checks": {
+    "old_window_over_24h": true,
+    "old_run_backlog_zero": true,
+    "old_run_no_dead_letters": true,
+    "old_run_processed_509": true,
+    "manager_detected_stopped": true,
+    "restart_started": true,
+    "backlog_recovered": true,
+    "backlog_drained": true,
+    "all_events_accounted": true,
+    "no_dead_letters_after_recovery": true,
+    "read_only_preserved": true
+  },
+  "limitations": [
+    "the old process exited without a recorded cause; status.json still said running",
+    "no supervisor or automatic restart is installed; recovery was a manual service-manager start",
+    "the final process has only minutes of uptime, so a new 24h window has not accumulated",
+    "this validates the read-only shadow worker, not Worker LLM adjudication or production writes"
+  ]
+}

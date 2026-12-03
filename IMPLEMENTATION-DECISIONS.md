@@ -2543,3 +2543,18 @@
 
 **限制**：单条消息里的显式任务级撤销；不是宿主 ACL 撤销、不是中途权限变化。跨轮恢复撤销未证明：open need 不随快照恢复，resume 后 pre-step 重建新 need，旧 need 的 scope 不复存在。mock LLM、两项目、单查询、无 Task Success。
 
+## D-170：24h Worker 观察窗与意外停止后的队列恢复（2026-12-03）
+
+**背景**：m14964 要求 24h read-only shadow Worker 观察，并与 14 天 Reflex Shadow 独立统计。检查时发现旧 run 已连续运行 55.69h，但进程已消失、status.json 仍报 running。
+
+**观察**：
+- 旧 run `run-20261130T013745Z`：2026-11-30T01:37:45Z → 2026-12-02T09:19:11Z，18,789 cycles、509 事件，done 169 / done_no_actions 82 / empty_diff_observed 258，backlog 0、unprocessed 0、dead letters 0；提案 raw 4,912 / valid 4,783 / stale 0；发现延迟 p50 5.664 s / p95 11.663 s。24h 观察窗已超过。
+- 进程退出原因未写入日志；`status.json` 最后更新停在 09:19Z 且仍 `state=running`，`last_error` 为 `tasks query failed with HTTP status 0`。`ov-services.ps1 status` 以 PID 存活判断，正确报 `running=false, pids=[]`。
+- 2026-12-03T00:04:17Z 手工重启：launcher pid 8400、daemon pid 33200、runId `run-20261203T000418Z`。启动时 861 事件、342 backlog（停机期间累计 diff），之后新事件使总数到 863；约 9 分钟 backlog 0，done 184 / no_actions 168 / empty 511 = 863，dead letters 0、attempts>1 0、duplicates suppressed 13,529、本进程处理 354。
+- 只读边界保持：executor 未启用、worker 生产写入 0、state 外写入 0、HTTP 仅 GET。
+
+**判定**：24h 观察要求以旧 run 满足（55.69h），但恢复不是自动的；status.json 不能作为进程存活权威，必须以服务管理器的 PID/端口/健康检查为准。队列在停机期间累积、重启后可完整消费，无死信和重复处理。
+
+**证据**：`docs/evidence/WORKER-24H-RECOVERY-20261203.json`（2,906 B，SHA256 `1ec8cc3a4f6c4adfa01cda89fb3279776478db38155ddef08d61a62f9a11f008`），11/11 检查；服务生命周期报告 §11、评价报告 §2.78、JOINT §7.28、evidence README §130。
+
+**限制**：旧进程退出原因未知；未安装 supervisor/自动重启；新 run 只有几分钟，不构成新的 24h 窗口；计数是 00:15Z 快照（00:18Z 总数为 864、backlog 仍 0）；只验证只读 shadow worker，不验证 LLM 裁决、Executor、CAS/Canary 或生产写入。
