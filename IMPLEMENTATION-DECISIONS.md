@@ -2912,5 +2912,5 @@
 - **当前状态**：旧窗口 0.19 天、`0a97b3c`、无指纹，门禁 detail 为 `fingerprint=missing current=sha256:2b6485…`；这是诚实 block。桌面仍加载旧代码，按 `docs/SHADOW_UPDATE_PLAN.md` 重启后才开始有效 14 天。
 - **窗口规则**：docs/tests/evidence 改动不重置；任何 `core/**/*.mjs`、`index.mjs`、`package.json` 改动都会重置，必须重启并重新计时。14 天仍只是最短时间，不替代 100 条 human_review 与 coverage 复核。
 - **测试**：`test/unit/build.test.mjs`（指纹稳定、docs 不改指纹、runtime 改动改指纹）、`test/unit/shadow-window.test.mjs`（单一/多构建、since 排除旧构建）、`test/unit/release.test.mjs`（14 天但指纹不符/缺失仍 block）。全量 574（556 pass + 18 skipped），full live 574/574。
-- **证据**：`docs/SHADOW_UPDATE_PLAN.md`；`eval/review/shadow-window.json`；`docs/evidence/release-check.json`；测试 `docs/evidence/tests-full-20261204j.txt`、`k.txt`。
+- **证据**：`docs/SHADOW_UPDATE_PLAN.md`；`eval/review/shadow-window.json`；`docs/evidence/release-check.json`；测试 `docs/evidence/tests-full-20261204j.txt`、`k.txt`；提交 `00e99fe`。
 - **限制**：重启未授权、未执行；指纹只覆盖插件运行时代码，不覆盖 DSH/Node/OpenViking/官方插件版本；窗口内若只替换依赖，fingerprint 不变。

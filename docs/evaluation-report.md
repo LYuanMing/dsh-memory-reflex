@@ -1519,4 +1519,4 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 新增 `core/runtime/build.mjs`：对 `index.mjs`、`package.json`、`core/**/*.mjs` 计算 `sha256:` 指纹，写入每条 `agent_created.build`；`tools/shadow-window.mjs` 收集窗口内的唯一指纹。
 - `release-check` 现在要求窗口 `runtimeFingerprint` 等于当前运行时指纹。旧窗口 detail：`days=0.19 ... fingerprint=missing current=sha256:2b6485…`，仍然 block；这是版本不一致，不是 14 天不足的单一原因。
 - docs/tests/evidence 改动不重置窗口；运行时代码改动会重置。重启方案见 `docs/SHADOW_UPDATE_PLAN.md`，未授权、未执行。
-- 测试 574（556 pass + 18 skipped），full live 574/574；证据 `docs/evidence/tests-full-20261204j.txt`、`k.txt`；D-196。
+- 测试 574（556 pass + 18 skipped），full live 574/574；证据 `docs/evidence/tests-full-20261204j.txt`、`k.txt`；提交 `00e99fe`；D-196。

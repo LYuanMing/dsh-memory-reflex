@@ -8,7 +8,7 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Implementation build under test | `983ebfd` (T9/T8 known-rule and output-format guards) | `git show -s 983ebfd`; working tree clean |
+| Implementation build under test | `00e99fe` (adds runtime fingerprint to Shadow gate; T9/T8 guards from `983ebfd`) | `git show -s 00e99fe`; working tree clean |
 | Runtime fingerprint | `sha256:2b6485bf13a56d77d59044af2e139a0eedc9157b88f08a3d31a9eb9b65f31d93` (before the shadow-plan docs) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
 | Tests | 574 tests / 556 pass + 18 skipped; full live 574/574 | `docs/evidence/tests-full-20261204j.txt`, `k.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
