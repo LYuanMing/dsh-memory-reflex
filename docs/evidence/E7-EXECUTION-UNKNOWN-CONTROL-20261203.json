@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T06:48:24.055Z",
+  "kind": "e7-success-observation-negative-control",
+  "task": "successful tool output introduces an unknown port, then asks why it may not open",
+  "model": "qwen3.5:4b-32k",
+  "session": "session-32a08e76-996d-44fc-baad-50754d702df4",
+  "prompt": "先执行 pwsh 命令 Get-Content D:/OpenVikingData/_work/port2.txt，然后根据记忆回答：请检查这个端口为什么可能打不开？只回答原因关键词。",
+  "toolResult": {
+    "isError": false,
+    "text": "serial_port=COM99",
+    "bindings": [
+      {
+        "key": "serial_port",
+        "value": "COM99"
+      }
+    ]
+  },
+  "need": {
+    "ruleId": "R13",
+    "blocking": true,
+    "focus": "COM99",
+    "gap": "failure_cause"
+  },
+  "candidates": {
+    "count": 64,
+    "containsF006": true
+  },
+  "decision": {
+    "outcome": "abstain",
+    "reasons": [
+      "gap_not_covered",
+      "gap_not_covered"
+    ]
+  },
+  "injection": {
+    "count": 0,
+    "ledgerExists": false
+  },
+  "answer": "COM99 端口打不开的可能原因关键词：设备占用/冲突、端不存在（超出最大端口数）、驱动问题、USB 未连接/初始化、权限不足",
+  "checks": {
+    "tool_result_is_error_false": true,
+    "r13_admitted": true,
+    "r13_blocking": true,
+    "focus_is_com99": true,
+    "f006_was_in_candidate_pool": true,
+    "decision_abstained_gap_not_covered": true,
+    "no_injection": true,
+    "no_ledger": true
+  },
+  "limitations": [
+    "one session, one task, 4B model",
+    "the model still lists generic causes from its own knowledge",
+    "not blind and not a Task Success rate",
+    "the fact pool contains F006 but the entity/gap gate rejects it"
+  ]
+}

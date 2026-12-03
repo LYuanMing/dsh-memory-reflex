@@ -176,6 +176,26 @@ Evidence: docs/evidence/E7-EXECUTION-REPEAT-20261203.json
 (1,951 B, SHA256 4cfa7eec242f25eee41d049c547c95cff5b815266a1d78d8105a280528d2e538).
 8/8 checks.
 
+### 3.9 An unknown port introduced by a successful tool result
+
+The negative control for section 3.7 uses the same Reflex build, model, tool permission and
+targeted FactIndex, but the successful tool output names a port that the memory scope does not
+know:
+
+- Session `session-32a08e76-996d-44fc-baad-50754d702df4`.
+- Prompt: `先执行 pwsh 命令 Get-Content D:/OpenVikingData/_work/port2.txt，然后根据记忆回答：请检查这个端口为什么可能打不开？只回答原因关键词。`
+- Tool output: `serial_port=COM99` (no error).
+- Reflex admitted an R13 blocking need with focus `COM99` and gap `failure_cause`.
+- The candidate pool had 64 facts, including F006 (`port_held('COM15')=True`).
+- Both needs abstained with `gap_not_covered`; there was no injection and no
+  `injection-ledger.jsonl`.
+- The model answered with generic causes (occupancy/conflict, port out of range, driver, USB,
+  permission) and did not claim `port_held('COM99')`.
+
+This is a no-false-injection control: the retrieval layer still returned F006, and the entity and
+gap checks rejected it because it is about COM15, not COM99. It is not evidence that the model
+knows when to stop: the answer is a generic list, not an abstention.
+
 ## 4. Code change from this pilot
 
 core/runtime/app.mjs now marks FactIndex facts with origin="fact-index" and merges them with a
@@ -226,9 +246,15 @@ and "knowledge present but unused" separately.
 | File | Bytes | SHA256 |
 |---|---:|---|
 | docs/evidence/TASK-SUCCESS-FIX-20261201.json (earlier E7, not this pilot) | 5,638 | e113073d...ccf6 |
+| docs/evidence/E7-EXECUTION-AB-20261203.json | 1,694 | a92290e9...fdd2 |
+| docs/evidence/E7-EXECUTION-ABC-20261203.json | 2,928 | b3033b53...ceba |
+| docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json | 3,709 | 819295ca...fecdb |
+| docs/evidence/E7-EXECUTION-REPEAT-20261203.json | 1,951 | 4cfa7eec...e538 |
+| docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json | 1,725 | db082b25...6a77 |
 | _work/reflex-exec-spark-fi/decisions.jsonl | runtime | not frozen |
 | _work/reflex-exec-spark-cause/decisions.jsonl | runtime | not frozen |
 | _work/reflex-exec-spark-quota/decisions.jsonl | runtime | not frozen |
 
-The execution audit files are local runtime artifacts and are not yet promoted to docs/evidence;
-the report does not claim they are frozen evidence.
+The `_work` audit files are local runtime artifacts and are not promoted to frozen evidence; the
+report does not claim they are.
+

@@ -473,3 +473,11 @@
 - 第一次失败 R3 注入 F006（176 tokens，seq 22）；第二次同失败与已注入事实冲突，准入 R11 counterevidence，决策 `need_satisfied_by_existing_context`，账本仍 1 条。
 - 回答文本“访问被拒绝”，推理提到 `port_held('COM15')=True`；这是去重机制结果，不是更强任务答案。
 - 证据 `docs/evidence/E7-EXECUTION-REPEAT-20261203.json`（1,951 B，SHA256 `4cfa7eec…d2e538`）；D-178；标准 546 / 528 pass + 18 skipped，full live 546/546（`tests-full-20261203aq/ar.txt`）。
+
+
+## E7 未知端口不误注入（2026-12-03）
+
+- 构建提交 `470d150`（本轮无代码变更）；成功工具输出 `serial_port=COM99`，随后问该端口为什么可能打不开。
+- 会话 `session-32a08e76-996d-44fc-baad-50754d702df4`；R13 blocking need（focus COM99、gap failure_cause）；64 条候选含 COM15 的 F006，但两个 need 均 `gap_not_covered` 弃权；无注入、无账本。
+- 模型回答通用原因，未声称 `port_held('COM99')`。这是“候选含相近事实也不误注入”的对照，不是模型正确弃权的证明。
+- 证据 `docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json`（1,725 B，SHA256 `db082b25…6a77`）；D-179；标准 546 / 528 pass + 18 skipped，full live 546/546（`tests-full-20261203aq/ar.txt`）。

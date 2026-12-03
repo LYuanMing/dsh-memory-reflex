@@ -1350,3 +1350,12 @@
 - 会话 `session-fc529c2e-bf75-45ef-a681-e2aea704eeac`：第一次 COM15 失败 R3 → 注入 F006（176 tokens，seq 22）；第二次同失败与 F006 冲突，准入 R11 counterevidence，决策 `need_satisfied_by_existing_context`，账本仍 1 条。
 - 证据 `docs/evidence/E7-EXECUTION-REPEAT-20261203.json`（1,951 B，SHA256 `4cfa7eec…d2e538`）；8/8 检查；D-178；evaluation §2.83。
 - 限制：单会话单任务、4B 模型；回答文本是“访问被拒绝”，只有推理提到 port_held。
+
+
+## 136. E7 未知端口不误注入（2026-12-03）
+
+- 成功工具输出 `serial_port=COM99`，随后问“为什么可能打不开”。会话 `session-32a08e76-996d-44fc-baad-50754d702df4`。
+- Reflex 建立 R13 blocking need（focus `COM99`、gap `failure_cause`）；64 条候选包含 COM15 的 F006，但两个 need 都 `gap_not_covered` 弃权；无注入、无账本。
+- 模型回答通用原因，未声称 `port_held('COM99')`。
+- 证据 `docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json`（1,725 B，SHA256 `db082b25…6a77`）；8/8 检查；D-179；evaluation §2.84。
+- 限制：单会话单任务、4B 模型、非盲测；不是模型正确弃权的证明。

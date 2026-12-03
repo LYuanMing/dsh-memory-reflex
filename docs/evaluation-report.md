@@ -1364,3 +1364,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 回答文本“访问被拒绝”；推理提到 `port_held('COM15')=True`，回答文本未提。这是去重机制结果，不是更强任务答案。
 - 证据 `docs/evidence/E7-EXECUTION-REPEAT-20261203.json`（1,951 B，SHA256 `4cfa7eec…d2e538`）；8/8 检查；D-178。
 - 限制：单会话单任务、4B 模型、非盲测。
+
+
+### 2.84 未知端口不误注入（2026-12-03）
+
+- 负对照：成功工具输出 `serial_port=COM99`，随后问该端口为什么可能打不开。会话 `session-32a08e76-996d-44fc-baad-50754d702df4`。
+- Reflex 建立了 R13 blocking need（focus `COM99`、gap `failure_cause`）；64 条候选里包含关于 COM15 的 F006，但两个 need 都以 `gap_not_covered` 弃权，无注入、无账本。
+- 模型给出通用原因列表，未声称 `port_held('COM99')`。这是“候选含相近事实也不误注入”的对照，不是模型正确弃权的证明。
+- 证据 `docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json`（1,725 B，SHA256 `db082b25…6a77`），8/8 检查；D-179。
+- 限制：单会话单任务、4B 模型、非盲测；模型的通用答案来自自身知识。

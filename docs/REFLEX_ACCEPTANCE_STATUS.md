@@ -50,7 +50,7 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 | E4 context awareness (8 states) | yes | yes | yes (stub + official plugin) | no | partial (synthetic 80-case benchmark) | no |
 | E5 Memory Gain group selection | yes | yes | no (synthetic candidate pools) | no | partial (40-case controlled) | no |
 | E6 runtime delivery / OTR | yes | yes | yes (real DSH audit logs) | no | partial (proxy timing) | no |
-| E7 real execution Task Success | yes | partial | yes (real tools + real OpenViking) | yes (qwen3.5:4b) | partial (8/8 held-out Q&A; 3/5 execution recall cases (tool failure + 2 success-triggered) + repeat-dedup; 1-task A/B/C where C timed out) | no |
+| E7 real execution Task Success | yes | partial | yes (real tools + real OpenViking) | yes (qwen3.5:4b) | partial (8/8 held-out Q&A; 3/5 execution recall cases (tool failure + 2 success-triggered) + repeat-dedup + unknown-port no-injection control; 1-task A/B/C where C timed out) | no |
 | E8 memory evolution | yes | yes | yes (isolated Executor + KSC) | no | partial (synthetic sequences) | no |
 | KSC v2 client | yes | yes | yes (1943/1946/1949) | no | partial | no |
 | Knowledge Validity Gate | yes | yes | yes (P036, risk, condition, generation) | no | partial | no |

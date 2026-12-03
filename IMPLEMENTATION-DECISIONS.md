@@ -2703,3 +2703,19 @@
 - Evidence: docs/evidence/E7-EXECUTION-REPEAT-20261203.json (1,951 B, SHA256
   4cfa7eec242f25eee41d049c547c95cff5b815266a1d78d8105a280528d2e538).
 - Limits: one session/task, 4B model, not blind, not a Task Success rate.
+
+
+## D-179. A nearby fact is not injected for an unknown port (2026-12-03)
+
+- Negative control for D-177: a successful tool result reports `serial_port=COM99`, then the
+  prompt asks why that port may not open. Reflex admits an R13 blocking need with focus `COM99`
+  and gap `failure_cause`.
+- The 64-fact candidate pool contains F006 (`port_held('COM15')=True`), but both needs abstain
+  with `gap_not_covered`. No injection is committed and `injection-ledger.jsonl` is absent.
+- The model answers with generic causes and does not claim `port_held('COM99')`. This shows the
+  entity/gap gate can reject a nearby fact that the retrieval layer returned; it does not show that
+  the model chooses to abstain.
+- Evidence: docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json (1,725 B, SHA256
+  db082b25e815bf36d051c9c854ceb7fcecb662abefed20ffb1cc647dd3561a77).
+- Session: session-32a08e76-996d-44fc-baad-50754d702df4.
+- Limits: one session/task, 4B model, not blind, not a Task Success rate.

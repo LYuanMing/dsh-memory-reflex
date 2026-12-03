@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "a27bbdd4b25a9539544c34c02d901d7ab882543ad25dc6b0dd5478ef15e0695d",
-      "bytes": 315398
+      "sha256": "e25fe4537c97546750bfd3ea9efcedb0fa568511b90afd67e62b9e9bf00c3af4",
+      "bytes": 316391
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "9bbf867f267ba695887a63dd440a25df99ee40ef0cc574b3e6e41dfc71246c19",
-      "bytes": 179047
+      "sha256": "6d36c9e77ddb8974edaaefda7a2815c1ef49908da2b01db0a4aaa1ae28b1afd8",
+      "bytes": 179852
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "17e60895015e5f28e7ed9a40e4f83f111134df4dd1add2d88f8a99157141ccd7",
-      "bytes": 72091
+      "sha256": "615f53a151c5c019e7d46b605c5cffac8a7e3b939f94ff61a022ab27e5616924",
+      "bytes": 72872
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "9ce9226d3d31a3c6cc02ff49d8919b4fde31ef4bfdb88019143e41d7f7df833f",
-      "bytes": 190511
+      "sha256": "f084e8e136cb244c8ac03d12ec0254b206a4b1afa9cbdaea2e32e8350df229a1",
+      "bytes": 191200
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,13 +1034,13 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "3060db001a5ef9d9651d0d300cc932fc01f68c1b34c35e12da3d9416571b2c6a",
-      "bytes": 9097
+      "sha256": "9845642725a80e9e533597aa7e05ba91c904332558d3cf9e227e595861bb3b3e",
+      "bytes": 9133
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-      "sha256": "0a5e618729ff14aa45ae8621182d31dc149718549ad6ab0b0ee2edfff9aa5912",
-      "bytes": 13172
+      "sha256": "ff11ca9ea50a4024f2942ae6d86c3595ed880612805a818d302e128395ae2b2e",
+      "bytes": 14782
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
@@ -1076,6 +1076,11 @@
       "path": "docs/evidence/E7-EXECUTION-REPEAT-20261203.json",
       "sha256": "4cfa7eec242f25eee41d049c547c95cff5b815266a1d78d8105a280528d2e538",
       "bytes": 1951
+    },
+    "e7ExecutionUnknownControl": {
+      "path": "docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json",
+      "sha256": "db082b25e815bf36d051c9c854ceb7fcecb662abefed20ffb1cc647dd3561a77",
+      "bytes": 1725
     }
   },
   "acceptance": {
@@ -6688,8 +6693,8 @@
         "status": "mixed-pilot-with-abc-and-success",
         "report": {
           "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-          "sha256": "0a5e618729ff14aa45ae8621182d31dc149718549ad6ab0b0ee2edfff9aa5912",
-          "bytes": 13172
+          "sha256": "ff11ca9ea50a4024f2942ae6d86c3595ed880612805a818d302e128395ae2b2e",
+          "bytes": 14782
         },
         "positive": {
           "session": "session-eb5bbdc1-0fb2-44e6-a951-c738c24a593e",
@@ -6712,7 +6717,7 @@
           "fact-index 25% slot quota",
           "port-held failure_cause grounding"
         ],
-        "limitations": "one positive run plus a same-prompt A/B/C; C timed out; not a success rate",
+        "limitations": "one positive run plus a same-prompt A/B/C; C timed out; success-object, repeat-dedup and unknown-port controls; not a success rate",
         "ab": {
           "a": {
             "path": "docs/evidence/E7-EXECUTION-AB-20261203.json",
@@ -6781,6 +6786,21 @@
             "bytes": 1951
           },
           "note": "second identical failure satisfied by existing context; answer text generic"
+        },
+        "unknownControl": {
+          "session": "session-32a08e76-996d-44fc-baad-50754d702df4",
+          "focus": "COM99",
+          "candidates": 64,
+          "containsF006": true,
+          "outcome": "abstain_gap_not_covered",
+          "injections": 0,
+          "checks": "8/8",
+          "evidence": {
+            "path": "docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json",
+            "sha256": "db082b25e815bf36d051c9c854ceb7fcecb662abefed20ffb1cc647dd3561a77",
+            "bytes": 1725
+          },
+          "note": "nearby COM15 fact was in the pool and was not injected"
         }
       }
     },
