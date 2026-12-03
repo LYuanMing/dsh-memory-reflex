@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`0df448c`（2026-12-03，真实决策任务 pilot、语义上下文评估、Memory Gain 消融与请求级 UOTR 报告；控制组 T3/T4/T5/T8 与 T8 评分器换行修复见本轮后续提交）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`18c1bf0`（2026-12-03，真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告，以及控制组 T3/T4/T5/T8 与 T8 评分器换行修复）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -509,7 +509,7 @@
 
 ## 真实决策任务 pilot、语义上下文与控制组（2026-12-03）
 
-- 构建 `0df448c`；测试 556（538 pass + 18 skipped），full live 556/556。
+- 构建 `0df448c`（报告）与 `18c1bf0`（控制组与评分器）；测试 556（538 pass + 18 skipped），full live 556/556。
 - 冻结套件 `eval/decision-suite/suite.json`（23 条事实、4 topic），索引 `eval/index/decision-suite.json`。
 - T2：A 180,080 ms 超时；P 40,707 ms 成功，ledger 1、174 tokens、仅 F001；证据 `docs/evidence/DECISION-T2-AP-20261203.json`。
 - T1：A 240,075 ms 超时；P 176,335 ms 成功，ledger 1、221 tokens、F004。T7：A/P 均超时，P 无注入；证据 `docs/evidence/DECISION-T1-T7-AP-20261203.json`。
