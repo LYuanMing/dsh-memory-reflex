@@ -154,3 +154,11 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - **R (reduced selection)**: 2/3 success, one F014 injection per run, 50,631/125,006 ms for the two passes and 180,060 ms timeout for the failure; the failed run had injected F014 but still timed out.
 - **Status**: T11 shows memory delivery repairs the timeout choice (A never finds 300; P/R inject before the first flash; D injects after the first failure and recovers), but it does **not** prove pre-action delivery is necessary, P beats D, Task Success generalization, Memory Gain attribution, or held-out performance. A’s timeout is a 180 s budget failure, not proof the task is unsolvable.
 - **Evidence**: `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json` (7,891 B, SHA256 `8b4200e9…5b84`); results `eval/results/decision-t11-timeout-only-{a,a-repeats,p,p-repeats,dr-repeats}.json`; report `docs/REAL_DECISION_TASK_BENCHMARK.md` §4.6; D-190.
+
+## 12. 2026-12-04 addendum: T11 official B/C arms
+
+- **What was tested**: official @openviking/dsh-memory-plugin 0.5.42 on T11, with the same stub profile (23 facts, including F013/F014), model, task directory, and 180 s budget. B is official Auto Recall only; C adds post-tool indiscriminate retrieval.
+- **B**: the 180 s cell reached `flash.ok timeout=300 safeMode=false` but the harness killed the process at 180,056 ms; a 240 s cell completed cleanly in 102,101 ms. Reasoning cites profile F013/F014. Ledger 0.
+- **C**: both 180 s and 240 s timed out with no flash. Reasoning saw F014 but refused because no firmware .bin file exists in the task directory; it kept searching. Ledger 0.
+- **Status**: official recall delivered the correction to both B and C. B succeeded with a longer budget; C's failure is task under-specification and cautious behaviour, not missing recall. T11 does **not** rank Reflex above official recall. The official endpoint is a local stub, not production OpenViking; one run per cell; diagnostic task, not held-out.
+- **Evidence**: `docs/evidence/DECISION-T11-BC-20261204.json` (4,792 B, SHA256 `a4791d74…e176`); results `eval/results/decision-t11-timeout-only-bc.json`, `-b-240s.json`, `-c-240s.json`; report §4.6.1; evaluation §2.95; D-191.

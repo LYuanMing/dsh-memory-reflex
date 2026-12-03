@@ -1494,3 +1494,10 @@
 - D：3/3 成功（90,761–105,877 ms），每次 2 次注入；第一次在失败 flash 之后，仍含 F014。R：2/3 成功，每次 1 次 F014 注入；一次 180 s 超时（该次也已注入）。
 - 结论：A 从未发现 300；P/R 在首次 flash 前注入；D 在首次失败后注入也能恢复。T11 证明记忆送达能修复 timeout 选择，**不证明行动前送达是必要条件**，也不证明 P 优于 D、Task Success 泛化、Memory Gain 归因或 held-out。A 的 180 s 超时是预算失败，不证明任务不可解。
 - 证据：`docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（7,891 B，SHA256 `8b4200e935466a49d1d465d5ca8c2fb45939356b3e74bf7df5a732a77ef95b84`）；结果 `eval/results/decision-t11-timeout-only-{a,a-repeats,p,p-repeats,dr-repeats}.json`；D-190；报告 §4.6；evaluation §2.94。
+
+## 153. T11 官方 B/C 臂：官方召回送达，执行路径与预算决定结果（2026-12-04）
+
+- B（官方 Auto Recall 0.5.42）：180 s 单元环境检查 true（`flash.ok timeout=300 safeMode=false`），但 180,056 ms 被 harness 杀掉；240 s 单元 102,101 ms 干净成功。reasoning 引用 profile F013/F014，调用 `flash --timeout 300`。ledger 0。
+- C（官方 Auto Recall + 每次工具后无差别检索）：180 s 与 240 s 都超时，未 flash；reasoning 同样看到 F014，但因任务目录没有 firmware `.bin` 文件而拒绝继续。ledger 0。
+- 结论：官方召回确实送达 F014；B 在更长预算下成功，C 的失败是任务缺 firmware 与谨慎行为，不是召回缺失。T11 不证明 Reflex 优于官方召回。
+- 证据：`docs/evidence/DECISION-T11-BC-20261204.json`（4,792 B，SHA256 `a4791d74f7db52ab94e25510e7f9d4c29a53aef9c4c5b4dc4ccf3bab607fe176`）；结果 `eval/results/decision-t11-timeout-only-bc.json`、`-b-240s.json`、`-c-240s.json`；D-191；报告 §4.6.1；evaluation §2.95。

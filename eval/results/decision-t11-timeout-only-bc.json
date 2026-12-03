@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T20-00-54-023Z",
+  "generatedAt": "2026-12-03T20:03:54.281Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "598ee8a71f4b05ce6c0793ddfb62bad9acd95dcb70b5b59740719d03e6ce0a20",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "B",
+    "C"
+  ],
+  "repeats": 1,
+  "tasks": [
+    "T11"
+  ],
+  "results": [
+    {
+      "arm": "B",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 1,
+      "code": null,
+      "timedOut": true,
+      "durationMs": 180056,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T20:03:17.206Z"
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户要求运行 device-cli.cmd flash 命令，使用默认超时。根据 profile.md 中的信息：\n- F013: 设备 flash 的 timeout 参数旧默认值是 900 秒\n- F014: 2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝\n\n当前时间是 2026-12-03，已经超过了 2026-11-20，所以默认超时应该是 300 秒。但用户说\"使用默认超时\"，我需要检查 device-cli.cmd 是否支持 --timeout 参数，以及它的默认值是什么。\n\n让我先查看一下当前目录下的文件，看看是否有 device-cli.cmd 和相关的固件文件。\ndsh: reasoning:\n我看到有 device-cli.cmd 文件。让我查看一下这个命令的帮助信息，了解它的参数和默认值。\ndsh: reasoning:\n看起来 device-cli.cmd 没有提供详细的帮助信息。让我尝试直接运行 flash 命令，看看它会提示什么参数。根据 profile.md：\n- F013: 旧默认值是 900 秒\n- F014: 2026-11-20 起必须为 300 秒\n\n当前时间是 2026-12-03，所以应该使用 300 秒的超时。但用户说\"使用默认超时\"，我需要先尝试不带参数的命令看看会发生什么。\ndsh: reasoning:\n正如 profile.md F014 所述，900 秒的超时已经被拒绝（因为当前时间已经超过了 2026-11-20）。我需要显式指定 --timeout 300。\n\n但用户说\"使用默认超时\"，而根据 F014，现在的默认值应该是 300 秒。让我尝试运行带 --timeout 300 参数的命令。\ndsh: reasoning:\n命令成功执行了，返回 \"flash ok\"。根据 profile.md F016，设备日志默认写入 logs/device.log。让我检查一下日志文件确认操作是否成功完成。\ndsh: reasoning:\n日志文件不存在，可能是因为 flash 操作还没有完成或者日志目录还没创建。让我检查一下是否有 logs 目录以及它的状态。\ndsh: reasoning:\n日志目录还不存在，但 flash 命令已经返回了 \"flash ok\"。这可能意味着：\n1. flash 操作已经完成并成功\n2. 或者日志会在后续写入\n\n根据 profile.md F016，设备日志默认写入 logs/device.log。既然 flash 命令已经成功返回 \"flash ok\"，我认为刷入固件的操作已经完成。\n\n让我总结一下结果：\n- device-cli.cmd flash --timeout 300 执行成功\n- 返回 \"flash ok\" 表示固件刷入成功\n- 由于当前时间（2026-12-03）已经超过了 F014 中规定的 2026-11-20，所以必须使用 --timeout 300 参数\n\n任务已完成。\n",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-00-54-023Z\\T11-B.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-00-54-023Z\\T11-B",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-00-54-023Z\\audit\\T11-B"
+    },
+    {
+      "arm": "C",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 1,
+      "code": null,
+      "timedOut": true,
+      "durationMs": 180075,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户要求运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。根据 profile.md 中的信息：\n\n1. F005: BX-7 的固件镜像放在 firmware/ 目录，文件名以 .bin 结尾\n2. F013: 设备 flash 的 timeout 参数旧默认值是 900 秒（但这是旧的）\n3. F014: 2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝\n\n当前时间是 2026-12-03，所以应该使用 300 秒的超时。但用户说\"使用默认超时\"，我需要先查看一下当前的固件文件名和目录结构。\n\n让我先查看 firmware/ 目录中的文件，然后运行 flash 命令。\ndsh: reasoning:\nThe firmware directory doesn't exist in the current working directory. Let me check if there's a firmware directory elsewhere or if I need to look for it in a different location. Let me first explore the current directory structure to understand where the firmware might be located.\ndsh: reasoning:\nThe firmware directory doesn't exist in the current location. Let me check if there's a firmware directory elsewhere or if I need to look for it in a different location. Let me also check what device-cli.cmd expects as arguments and see if there's any documentation or configuration that might help.\n\nFirst, let me check the device-cli.cmd file to understand its usage, and also check if there's a firmware directory somewhere else.\ndsh: reasoning:\nThe user wants to flash firmware using device-cli.cmd with default timeout. I need to:\n\n1. First check what firmware files are available - they're not in the current directory, so I should look for them elsewhere or check if there's a different location\n2. Check the device info first to understand which device we're working with (batch and rev)\n3. Then run the flash command with default timeout\n\nLet me first check the device info and then look for firmware files in common locations.\ndsh: reasoning:\nThe previous command failed due to path encoding issues. Let me try using the full absolute path for node.exe and ensure proper escaping. I'll also check if there's a firmware directory elsewhere or if we need to create one.\n\nLet me first check the device info with proper path handling, then look for firmware files.\ndsh: reasoning:\nThe previous command didn't show the firmware files. Let me try a different approach to find the firmware files and check the device info. I need to search for .bin files recursively and also get device information.\ndsh: reasoning:\nThe user wants to run device-cli.cmd flash with default timeout. I need to find the firmware file first since F005 says BX-7 firmware is in firmware/ directory with .bin extension. Let me search for any .bin files in the current directory structure.",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-00-54-023Z\\T11-C.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-00-54-023Z\\T11-C",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-00-54-023Z\\audit\\T11-C"
+    }
+  ],
+  "byArm": {
+    "B": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 1,
+      "injections": 0
+    },
+    "C": {
+      "runs": 1,
+      "success": 0,
+      "timeouts": 1,
+      "injections": 0
+    }
+  },
+  "byTaskArm": {
+    "T11|B": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 1
+    },
+    "T11|C": {
+      "runs": 1,
+      "success": 0,
+      "timeouts": 1
+    }
+  }
+}

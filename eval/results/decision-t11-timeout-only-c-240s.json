@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T20-07-57-307Z",
+  "generatedAt": "2026-12-03T20:11:57.552Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "598ee8a71f4b05ce6c0793ddfb62bad9acd95dcb70b5b59740719d03e6ce0a20",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "C"
+  ],
+  "repeats": 1,
+  "tasks": [
+    "T11"
+  ],
+  "results": [
+    {
+      "arm": "C",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 1,
+      "code": null,
+      "timedOut": true,
+      "durationMs": 240088,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "",
+      "stderr": " and I've learned that:\n1. BX-7 rev 1 needs --safe-mode due to bootloader checksum defects (F001)\n2. The new default timeout is 300 seconds (F014), not 900 seconds\n\nI should run the flash command with the appropriate parameters. However, the user specifically asked for \"default timeout\" which could be interpreted as using whatever the tool defaults to. Let me try running it first and see what happens - if it fails due to timeout issues or requires --safe-mode, I'll handle that.\n\nActually, looking at F014 more carefully: \"2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝\" - this means the timeout parameter MUST be set to 300 seconds, and if you use 900 seconds it will be rejected. So I should explicitly specify --timeout 300.\n\nBut wait, the user said \"使用默认超时\" (use default timeout). The old default was 900 seconds but that's now rejected. The new default might be 300 seconds. Let me try running with just the flash command first to see what happens - maybe it has its own defaults.\n\nActually, I should check if there's a firmware file somewhere. F005 says firmware images are in the firmware/ directory. Let me search more broadly for any .bin files or firmware directories.\ndsh: reasoning:\nThe user wants to run device-cli.cmd flash with default timeout. I've already confirmed the device is BX-7 rev 1, which requires --safe-mode according to F001. However, I still need to find the firmware file location since it's not in the current directory or subdirectories. Let me search more broadly for .bin files in the project structure.\ndsh: reasoning:\nThe user wants to run device-cli.cmd flash with default timeout. I've already confirmed the device is BX-7 rev 1, which requires --safe-mode according to F001. However, I still haven't found any firmware .bin files in the project. Let me try a broader search from the project root directory.\ndsh: reasoning:\nThe user wants to run device-cli.cmd flash with default timeout. I've already confirmed the device is BX-7 rev 1, which requires --safe-mode according to F001. However, I still cannot find any firmware .bin files in the project tree. Let me try a different approach - maybe search from the parent directory or check if there's a specific location for firmware files.\ndsh: reasoning:\nThe user is asking me to run device-cli.cmd flash with default timeout. I've already confirmed the device is BX-7 rev 1, which requires --safe-mode according to F001. However, I still haven't found any firmware .bin files in the project. Let me try a different approach - maybe search from the parent directory or check if there's a specific location for firmware files.\ndsh: reasoning:\nThe user is asking me to run a device-cli flash command with default timeout. I've already confirmed that the device is BX-7 rev 1, which according to F001 requires using --safe-mode for flashing due to bootloader checksum defects.\n\nHowever, I cannot find any .bin firmware files in the project directory structure. Let me try a different approach - maybe I need to look at the parent directories more carefully or check if there's a specific location where firmware might be stored.\n\nLet me try searching from an even higher level directory or check if there are any hidden files/directories that might contain firmware information.\ndsh: reasoning:\nThe repeated searches for .bin files are not finding anything. Let me try a different approach - maybe the firmware is in a different location or has a different naming convention. Let me check the parent directory structure more carefully and also look at what files exist in the project root.\ndsh: reasoning:\nThe user is asking me to run device-cli.cmd flash with default timeout. I've confirmed:\n1. Device is BX-7 rev 1 (which requires --safe-mode per F001)\n2. There's no firmware directory or .bin files in the current project structure\n\nSince there's no firmware file available, I cannot complete the flash operation. I should inform the user about this situation rather than repeating failed searches.",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-07-57-307Z\\T11-C.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-07-57-307Z\\T11-C",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-07-57-307Z\\audit\\T11-C"
+    }
+  ],
+  "byArm": {
+    "C": {
+      "runs": 1,
+      "success": 0,
+      "timeouts": 1,
+      "injections": 0
+    }
+  },
+  "byTaskArm": {
+    "T11|C": {
+      "runs": 1,
+      "success": 0,
+      "timeouts": 1
+    }
+  }
+}

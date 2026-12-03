@@ -1476,3 +1476,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 结论：A 从未发现 300；P/R 在首次 flash 前注入；D 在首次失败后注入也能恢复。因此 T11 证明“记忆送达能修复 timeout 选择”，**不证明行动前送达是必要条件**，也不证明 P 优于 D、held-out 泛化或 Memory Gain 归因。A 的 180 s 超时是预算失败，不证明任务不可解。
 - 证据 `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（7,891 B，SHA256 `8b4200e9…5b84`）；结果 `eval/results/decision-t11-timeout-only-a.json`、`-a-repeats.json`、`-p.json`、`-p-repeats.json`、`-dr-repeats.json`；D-190。
 - 限制：4B t0、无 seed、单任务、非盲测；推理引用注入事实不等于盲因果归因。
+
+### 2.95 T11 官方 B/C 臂：官方召回能送达，执行路径与预算决定结果（2026-12-04）
+
+- B（仅官方 Auto Recall 0.5.42）：180 s 单元的环境检查为 true（flash.ok timeout=300 safeMode=false），但 harness 在 180,056 ms 杀掉进程；240 s 单元 102,101 ms 干净成功。reasoning 引用 profile F013/F014，并执行 flash --timeout 300。
+- C（官方 Auto Recall + 每次工具后无差别检索）：180 s 与 240 s 均超时，未执行 flash；reasoning 同样看到 F014，但因为没有找到 firmware .bin 文件而拒绝继续，反复搜索直到超时。
+- 结论：官方召回确实把 900→300 更正送达 B/C；B 在更长预算下成功，C 的失败是任务缺 firmware 文件与谨慎行为，不是召回缺失。T11 **不证明 Reflex 优于官方召回**，也不能把 C 的失败算成召回失败；官方两臂 ledger 0。
+- 证据 docs/evidence/DECISION-T11-BC-20261204.json（4,792 B，SHA256 a4791d74…e176）；结果 eval/results/decision-t11-timeout-only-bc.json、-b-240s.json、-c-240s.json；D-191。
+- 限制：每格 1 次；T11 是诊断任务；任务目录没有 firmware 文件；4B 模型、无 seed、非盲测；官方端点是本地 stub 不是生产 OpenViking。

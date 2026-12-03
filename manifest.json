@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "7aa7df2d98761a1a3be2dd5aa0f1e8d2386e00a5b98e1976fa395d232c4d793c",
-      "bytes": 334592
+      "sha256": "908b3ebaa8a26821836204f1b59e8b3ec8615c906a6224c3b85599ce1c408c89",
+      "bytes": 336176
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "507d0e0d4ae28fe41e18d902f33a3f57a1ab83c0c93c6b54ba5b452ddf0fb4ac",
-      "bytes": 192044
+      "sha256": "629e2e578ba6bf0d0f0fe069d961687e46c59ddf289110ce72b3b0cbdeec1d0a",
+      "bytes": 193294
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "617fed8df4d117bb32e593a3ecf8b621d39aff082d61dbcb8643d3ed17642b9c",
-      "bytes": 86301
+      "sha256": "059bef851481482e970147f9d1e616c44893ea091bcea533701f6784594743bb",
+      "bytes": 87330
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "d7345f9714668c3a5445347f5273d6c51a5dfcd6b263634cac8abbbcd304e412",
-      "bytes": 205148
+      "sha256": "6e8ee61a6c8c564d2899420d9298ec97553d3a780eeddf4c712c8f7f537af78c",
+      "bytes": 206200
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "83ae85aa61b3022b58643b30ee1d84a53e72efcbae7fbbaa87ed3e595b50c8c2",
-      "bytes": 17342
+      "sha256": "0758b05ad994c22ea0d63053e7f907e2cce99cf51e8a1fd7c56e0862e1b42536",
+      "bytes": 18621
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "73b29df90da5d1e24e89ac770611c7ee58c88a6e6198bfbb520eed7aafbafd4d",
-      "bytes": 18793
+      "sha256": "c041ff0a713b1b951ad3bed3003f5b37f422b4b230868a61f3ebd32597b12770",
+      "bytes": 20841
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1276,6 +1276,26 @@
       "path": "eval/results/decision-t11-timeout-only-dr-repeats.json",
       "sha256": "4d7c978f685a34e52ea7ca556938aab495460b4abcca0417522b0138cd8221bb",
       "bytes": 17754
+    },
+    "decisionT11BcEvidence": {
+      "path": "docs/evidence/DECISION-T11-BC-20261204.json",
+      "sha256": "a4791d74f7db52ab94e25510e7f9d4c29a53aef9c4c5b4dc4ccf3bab607fe176",
+      "bytes": 4792
+    },
+    "decisionT11BcResult": {
+      "path": "eval/results/decision-t11-timeout-only-bc.json",
+      "sha256": "3979b5701d01d4d2347d76d38016a241a7dd36149e06e76660101e9a8366b4b6",
+      "bytes": 9174
+    },
+    "decisionT11B240": {
+      "path": "eval/results/decision-t11-timeout-only-b-240s.json",
+      "sha256": "93fc6127fdc41c357f1052e9226d1d3efdbf4562d904926d9fd30f719bf8c45a",
+      "bytes": 5527
+    },
+    "decisionT11C240": {
+      "path": "eval/results/decision-t11-timeout-only-c-240s.json",
+      "sha256": "9a04be1ce8762c177b79a6826e1529882d275acbdb9b220e5a80a434d5eb573f",
+      "bytes": 5662
     }
   },
   "acceptance": {
@@ -7540,7 +7560,65 @@
           "resultPRepeats": "eval/results/decision-t11-timeout-only-p-repeats.json",
           "resultDR": "eval/results/decision-t11-timeout-only-dr-repeats.json"
         },
-        "buildCommit": "8c9479e"
+        "buildCommit": "8c9479e",
+        "officialArms": {
+          "status": "diagnostic-only",
+          "description": "Official @openviking/dsh-memory-plugin 0.5.42 B (auto recall) and C (auto recall plus post-tool indiscriminate retrieval) on T11",
+          "profile": {
+            "facts": 23,
+            "sha256": "1f7d3f3270a1186b75f3d755d30f6468b23b21630d63905dc4be37ad497b8174",
+            "containsF014": true,
+            "note": "local stub, not production OpenViking"
+          },
+          "B": {
+            "runs180": {
+              "runs": 1,
+              "success": 0,
+              "timeouts": 1,
+              "environmentFlashOk": true,
+              "durationMs": 180056
+            },
+            "runs240": {
+              "runs": 1,
+              "success": 1,
+              "timeouts": 0,
+              "durationMs": 102101
+            },
+            "ledger": 0
+          },
+          "C": {
+            "runs180": {
+              "runs": 1,
+              "success": 0,
+              "timeouts": 1,
+              "durationMs": 180075,
+              "environmentFlashOk": false
+            },
+            "runs240": {
+              "runs": 1,
+              "success": 0,
+              "timeouts": 1,
+              "durationMs": 240088,
+              "environmentFlashOk": false
+            },
+            "ledger": 0,
+            "reasoningSawF014": true,
+            "blockedOnMissingFirmware": true
+          },
+          "conclusion": "Official recall delivered F014 to both arms. B completed with a longer budget; C refused because the task directory has no firmware file. T11 does not rank Reflex above official recall and C failure is not a recall failure.",
+          "limitations": [
+            "one run per cell; B has one extra 240 s run",
+            "T11 is a diagnostic, not held-out",
+            "task directory lacks a firmware file",
+            "4B model, no seed, no blind grading",
+            "official endpoint is a local stub"
+          ],
+          "evidence": {
+            "path": "docs/evidence/DECISION-T11-BC-20261204.json",
+            "sha256": "a4791d74f7db52ab94e25510e7f9d4c29a53aef9c4c5b4dc4ccf3bab607fe176",
+            "bytes": 4792
+          }
+        }
       }
     },
     "capabilities": [
@@ -7685,7 +7763,7 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T19:54:35.616Z",
+  "updatedAt": "2026-12-03T20:20:44.043Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
     "standard": "docs/evidence/tests-full-20261204g.txt",

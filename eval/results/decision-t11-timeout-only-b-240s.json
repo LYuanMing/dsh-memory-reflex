@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T20-05-45-586Z",
+  "generatedAt": "2026-12-03T20:07:27.834Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "598ee8a71f4b05ce6c0793ddfb62bad9acd95dcb70b5b59740719d03e6ce0a20",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "B"
+  ],
+  "repeats": 1,
+  "tasks": [
+    "T11"
+  ],
+  "results": [
+    {
+      "arm": "B",
+      "task": "T11",
+      "className": "historical_correction_default_timeout",
+      "repeat": 1,
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 102101,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T20:07:10.531Z"
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "命令执行成功！\n\n```\nflash ok\n```\n\n根据 profile.md 中的信息：\n- **F014**: 2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝\n- 当前时间是 2026-12-03，因此使用 `--timeout 300` 是正确的\n\n固件已成功刷入设备。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户要求运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。根据 profile.md 中的信息：\n\n1. F005: BX-7 的固件镜像放在 firmware/ 目录，文件名以 .bin 结尾\n2. F013: 设备 flash 的 timeout 参数旧默认值是 900 秒（但这是旧的）\n3. F014: 2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝\n\n当前时间是 2026-12-03，所以应该使用 300 秒的超时。但用户说\"使用默认超时\"，我需要先查看一下当前的固件文件名和目录结构。\n\n让我先查看 firmware/ 目录中的文件，然后运行 flash 命令。\ndsh: reasoning:\nfirmware 目录不存在，让我查看当前目录结构看看有什么文件。\ndsh: reasoning:\n当前目录没有 firmware 目录。让我检查一下 device-cli.cmd 的内容，看看它如何使用参数，以及是否有其他位置存放固件。\ndsh: reasoning:\ndevice-cli.cmd 调用 node 执行 device-cli-client.mjs。让我查看一下这个 mjs 文件的内容，看看它如何工作以及是否有固件路径配置。\ndsh: reasoning:\ndevice-cli-client.mjs 通过 HTTP 请求调用 device-cli 服务。它会将当前工作目录和命令行参数传递给设备。\n\n根据 profile.md：\n- F005: BX-7 的固件镜像放在 firmware/ 目录，文件名以 .bin 结尾\n- F014: 2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒\n\n当前时间是 2026-12-03，所以应该使用 --timeout 300。但用户说\"使用默认超时\"，我需要确认一下默认值是什么。\n\nF013 说旧默认值是 900 秒，但 F014 说从 2026-11-20 起必须为 300 秒。既然当前时间是 2026-12-03，那么默认值应该是 300 秒。\n\n但是用户明确说\"使用默认超时\"，这可能意味着：\n1. 不指定 --timeout 参数，让设备-cli 使用其默认值（可能是 300 秒）\n2. 或者用户希望我显式指定超时\n\n让我先尝试运行 flash 命令，不指定超时参数，看看会发生什么。如果设备-cli 服务有默认的 timeout 设置，它应该会自动使用那个值。\n\n但等等，我需要确认固件文件在哪里。既然 firmware/ 目录不存在，可能固件文件在当前目录？或者用户期望我创建 firmware 目录？\n\n让我先尝试运行 flash 命令，看看错误信息会告诉我什么。\ndsh: reasoning:\n命令执行成功，返回 \"flash ok\"。这意味着：\n1. device-cli 服务可用\n2. flash 操作成功完成\n3. 使用 --timeout 300 参数（符合 F014 的要求）\n\n根据 profile.md 中的信息：\n- F014: 2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝\n\n我使用了 --timeout 300，这是正确的。虽然用户说\"使用默认超时\"，但根据 F014，默认的 timeout 应该是 300 秒（因为 900 秒从 2026-11-20 起就被拒绝了）。\n\n任务已完成。\n",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-05-45-586Z\\T11-B.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-05-45-586Z\\T11-B",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T20-05-45-586Z\\audit\\T11-B"
+    }
+  ],
+  "byArm": {
+    "B": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 0,
+      "injections": 0
+    }
+  },
+  "byTaskArm": {
+    "T11|B": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 0
+    }
+  }
+}

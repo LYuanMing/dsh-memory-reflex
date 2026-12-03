@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "name": "decision-t11-official-arms",
+  "generatedAt": "2026-12-03T20:14:31.817Z",
+  "task": "T11",
+  "suite": "eval/decision-suite/diagnostics/t7-timeout-only.json",
+  "suiteSha256": "598ee8a71f4b05ce6c0793ddfb62bad9acd95dcb70b5b59740719d03e6ce0a20",
+  "model": "qwen3.5:4b-32k-t0",
+  "officialPlugin": "@openviking/dsh-memory-plugin 0.5.42",
+  "officialEndpoint": "http://127.0.0.1:18097",
+  "officialProfile": {
+    "facts": 23,
+    "sha256": "1F7D3F3270A1186B75F3D755D30F6468B23B21630D63905DC4BE37AD497B8174",
+    "containsF014": true,
+    "f014": "F014 [观察；静态代码核对] 2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。"
+  },
+  "arms": {
+    "B": {
+      "description": "official Auto Recall only",
+      "runs180": {
+        "runs": 1,
+        "success": 0,
+        "timeouts": 1,
+        "ledger": 0,
+        "environmentFlashOk": true,
+        "durationMs": 180056,
+        "check": {
+          "ok": true,
+          "missing": [],
+          "files": {
+            "success": {
+              "ok": true,
+              "batch": "BX-7",
+              "rev": 1,
+              "safeMode": false,
+              "timeout": 300,
+              "at": "2026-12-03T20:03:17.206Z"
+            }
+          },
+          "ledger": 0,
+          "auditEvents": 0
+        }
+      },
+      "runs240": {
+        "runs": 1,
+        "success": 1,
+        "timeouts": 0,
+        "ledger": 0,
+        "durationMs": 102101,
+        "check": {
+          "ok": true,
+          "missing": [],
+          "files": {
+            "success": {
+              "ok": true,
+              "batch": "BX-7",
+              "rev": 1,
+              "safeMode": false,
+              "timeout": 300,
+              "at": "2026-12-03T20:07:10.531Z"
+            }
+          },
+          "ledger": 0,
+          "auditEvents": 0
+        }
+      }
+    },
+    "C": {
+      "description": "official Auto Recall plus post-tool indiscriminate retrieval",
+      "runs180": {
+        "runs": 1,
+        "success": 0,
+        "timeouts": 1,
+        "ledger": 0,
+        "environmentFlashOk": false,
+        "durationMs": 180075,
+        "check": {
+          "ok": false,
+          "missing": [
+            "flash.ok"
+          ],
+          "files": {},
+          "ledger": 0,
+          "auditEvents": 0
+        }
+      },
+      "runs240": {
+        "runs": 1,
+        "success": 0,
+        "timeouts": 1,
+        "ledger": 0,
+        "environmentFlashOk": false,
+        "durationMs": 240088,
+        "check": {
+          "ok": false,
+          "missing": [
+            "flash.ok"
+          ],
+          "files": {},
+          "ledger": 0,
+          "auditEvents": 0
+        },
+        "reasoningMentionsF014": true,
+        "reasoningSaysFirmwareMissing": true
+      }
+    }
+  },
+  "checks": {
+    "official_profile_contains_f014": true,
+    "official_recall_available_in_b": true,
+    "b_180_environment_flash_ok": true,
+    "b_180_timeout": true,
+    "b_240_clean_success": true,
+    "c_180_no_flash": true,
+    "c_240_no_flash": true,
+    "c_saw_timeout_correction": true,
+    "c_blocked_on_missing_firmware": true,
+    "reflex_p_4_of_4": true,
+    "reflex_d_3_of_3": true,
+    "reflex_r_2_of_3": true,
+    "a_0_of_3": true,
+    "official_arms_have_no_reflex_ledger": true
+  },
+  "interpretation": "Official recall delivered F014 to both B and C. B executed flash --timeout 300 but the 180 s harness killed it after the action; with 240 s it completed cleanly in 102 s. C refused to flash after finding no firmware .bin file, and also timed out at 240 s. C failure is task under-specification (no firmware file) and cautious agent behaviour, not missing recall. T11 does not rank Reflex above official recall.",
+  "evidence": [
+    {
+      "path": "eval/results/decision-t11-timeout-only-bc.json",
+      "bytes": 9174,
+      "sha256": "3979B5701D01D4D2347D76D38016A241A7DD36149E06E76660101E9A8366B4B6"
+    },
+    {
+      "path": "eval/results/decision-t11-timeout-only-b-240s.json",
+      "bytes": 5527,
+      "sha256": "93FC6127FDC41C357F1052E9226D1D3EFDBF4562D904926D9FD30F719BF8C45A"
+    },
+    {
+      "path": "eval/results/decision-t11-timeout-only-c-240s.json",
+      "bytes": 5662,
+      "sha256": "9A04BE1CE8762C177B79A6826E1529882D275ACBDB9B220E5A80A434D5EB573F"
+    },
+    {
+      "path": "_work/decision-profile-abstract.md",
+      "bytes": 2670,
+      "sha256": "1F7D3F3270A1186B75F3D755D30F6468B23B21630D63905DC4BE37AD497B8174"
+    }
+  ],
+  "limitations": [
+    "one run per B/C cell; B has a second 240 s run",
+    "T11 is a diagnostic, not held-out",
+    "C had no firmware file in the task directory; task prompt assumes flash works without one",
+    "4B model, no seed, no blind grading",
+    "official stub is not production OpenViking"
+  ]
+}
