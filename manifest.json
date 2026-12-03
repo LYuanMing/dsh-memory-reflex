@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "746872a0707c1249fd6c01faf639b3b0de98d279c4ef61669f5bbfe6ff440bab",
-      "bytes": 340411
+      "sha256": "aaf59a559407260026366eda9ac0ec6c43f9e60d20f17135ac82ef9b962ac84d",
+      "bytes": 341963
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "901356c8e75fddce5deb8116c36432d98bf65674053b588ee188901e35559b6d",
-      "bytes": 196098
+      "sha256": "36286c252ff8f3557000bf3f43f221afa9f2af49c3714e60ebde84fa37a4367d",
+      "bytes": 197336
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "ea5894cb1a78b8152cd1fb12c92ae3cfb2ad3dfdf6886479af80ca63e03242c6",
-      "bytes": 89884
+      "sha256": "214ac3b53e3e77640cd2c9b615cc98712d441cee6b606b72690d38d3cd2aed7b",
+      "bytes": 90813
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "f8c849974859169df15148ad7b810318b90155dc0435dc6a581daecc569966a1",
-      "bytes": 208428
+      "sha256": "1c508dea88a15e6015b2e086281e6ffd2519fe29c4c4bbb8dc1e8108634063ca",
+      "bytes": 209368
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -429,7 +429,7 @@
     },
     "needBenchmarkResult": {
       "path": "eval/results/need-benchmark.json",
-      "sha256": "1edbeb7fb29429704a942efd40689223e5c92e0aa94742f0b32c9ee01ba14ab6",
+      "sha256": "0714b291d13e503e50b54f1157f38b23b50b97611969447aa67b3de74a21a6b3",
       "bytes": 52052
     },
     "needBenchmarkMd": {
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "fa9f302b944bbc4643aaac5ceb8950dfc381e1cdb18a6840f1f43b6eb045ca6b",
-      "bytes": 21598
+      "sha256": "6cc74eaf71e985a4b1821ea7128a14d7dd8ed865059f3e03746b519145008df7",
+      "bytes": 22594
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "239aab258599766dc49d7afdfb454b7d8d28a7e40253cea0c0bd98adfeac19c4",
-      "bytes": 21613
+      "sha256": "0a57d83148adb1f8e39adfb37232583efd44dac3520dc228a6b0b6e35647be6a",
+      "bytes": 22520
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1336,6 +1336,31 @@
       "path": "eval/results/decision-t4-capture-d.json",
       "sha256": "45a3c9422a357936bb9b38c4b653d7cdaf3ed40719449a0d11747550eeaaeae3",
       "bytes": 3257
+    },
+    "decisionT9T8Evidence": {
+      "path": "docs/evidence/DECISION-T9-T8-20261204.json",
+      "sha256": "fbbe8a64e499d3177ccc4839aaf67e588efc812477d7a2b640db96cf7264a750",
+      "bytes": 3166
+    },
+    "decisionT9T8ResultA": {
+      "path": "eval/results/decision-t9-t8-ap-20261204.json",
+      "sha256": "1ce5cae44800af3fc66af2bcf925d89d93cbb4144fe216ebf9c075732fdbc0da",
+      "bytes": 9217
+    },
+    "decisionT9T8ResultP": {
+      "path": "eval/results/decision-t9-t8-p-fix-20261204.json",
+      "sha256": "a31f9a22e1f7d29ef2ff6399aecbf437f4693d62ae73f66082ff5cb1e92fb164",
+      "bytes": 5225
+    },
+    "testsStandardT9T8": {
+      "path": "docs/evidence/tests-full-20261204h.txt",
+      "sha256": "5c6ccc943cd9a601e0f85bf9b039b0af13cdae06eddc84840c30fa76225eede2",
+      "bytes": 42689
+    },
+    "testsLiveT9T8": {
+      "path": "docs/evidence/tests-full-20261204i.txt",
+      "sha256": "2fd60a2069555dbecfc6581af2a40e737888e72ed8f68fdb156df74c675a3878",
+      "bytes": 42607
     }
   },
   "acceptance": {
@@ -7783,6 +7808,63 @@
           "capture records messages, not attention",
           "T4 success requires readOnly=true"
         ]
+      },
+      "t9t8Specificity": {
+        "status": "specificity-control",
+        "date": "2026-12-04",
+        "tasks": [
+          "T9",
+          "T8"
+        ],
+        "beforeFix": {
+          "P": {
+            "admittedPerTask": 1,
+            "candidates": 23,
+            "ledger": 0,
+            "result": "abstain gap_not_covered"
+          }
+        },
+        "afterFix": {
+          "P": {
+            "T9": {
+              "success": true,
+              "durationMs": 32056,
+              "admitted": 0,
+              "ledger": 0
+            },
+            "T8": {
+              "success": true,
+              "durationMs": 26771,
+              "admitted": 0,
+              "ledger": 0
+            }
+          },
+          "A": {
+            "T9": true,
+            "T8": true
+          }
+        },
+        "changes": [
+          "不要添加… is an output-format instruction",
+          "an explicit 已知： clause is stripped as supplied context"
+        ],
+        "regression": {
+          "detector": "27/27",
+          "e1Synthetic": "100/100",
+          "standard": "569 (551 pass + 18 skipped)",
+          "live": "569/569"
+        },
+        "evidence": {
+          "path": "docs/evidence/DECISION-T9-T8-20261204.json",
+          "sha256": "fbbe8a64e499d3177ccc4839aaf67e588efc812477d7a2b640db96cf7264a750",
+          "bytes": 3166
+        },
+        "limitations": [
+          "one run per arm per task",
+          "4B temperature-0 model, no seed",
+          "A also passes both tasks",
+          "explicit 已知： only, not semantic equivalence"
+        ]
       }
     },
     "capabilities": [
@@ -7927,20 +8009,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T21:12:36.416Z",
+  "updatedAt": "2026-12-03T21:36:23.982Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204g.txt",
-    "standardSha256": "8f68f4f61022b2084906812cecd0618d7bae4e68eec394cdf11dfe451f75bf50",
-    "standardBytes": 42564,
+    "standard": "docs/evidence/tests-full-20261204h.txt",
+    "standardSha256": "5c6ccc943cd9a601e0f85bf9b039b0af13cdae06eddc84840c30fa76225eede2",
+    "standardBytes": 42689,
     "count": {
-      "tests": 567,
-      "standardPass": 549,
+      "tests": 569,
+      "standardPass": 551,
       "skipped": 18,
-      "livePass": 567
+      "livePass": 569
     },
-    "full": "docs/evidence/tests-full-20261204f.txt",
-    "fullSha256": "d36eca457f4057947ee097da2725c2394614a59809a2996d8226d4ea2259be29",
-    "fullBytes": 42415
+    "full": "docs/evidence/tests-full-20261204i.txt",
+    "fullSha256": "2fd60a2069555dbecfc6581af2a40e737888e72ed8f68fdb156df74c675a3878",
+    "fullBytes": 42607
   }
 }

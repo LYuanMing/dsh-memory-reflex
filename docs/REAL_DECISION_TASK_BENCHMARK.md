@@ -97,7 +97,7 @@ A binding bug was fixed for this task: `bindingValues` did not accept "flash 的
 
 ### 4.3 T9: known-context suppression control
 
-The prompt states the safe-mode rule. A and P both passed; P's ledger was 0, so Reflex did not re-inject a rule already visible in the prompt. R also passed with ledger 0. This is a control: it shows suppression did not break the task, not that Reflex improves success.
+The prompt states the safe-mode rule. A and P both passed; P's ledger was 0, so Reflex did not re-inject a rule already visible in the prompt. Before the fix, P still admitted one `constraint/condition` need, retrieved 23 candidates and abstained `gap_not_covered`; that is not knowledge-aware suppression. After treating an explicit `已知：` clause as supplied context rather than a gap, P admitted 0 needs, retrieved nothing and still passed in 32,056 ms. R also passed with ledger 0. This is a control: it shows suppression did not break the task, not that Reflex improves success. Evidence: `docs/evidence/DECISION-T9-T8-20261204.json` (3,166 B, SHA256 `fbbe8a64…a750`).
 
 ### 4.4 T2 and T1: unstable, not evidence of gain
 
@@ -142,7 +142,9 @@ This does not rank Reflex above official recall, and it does not establish that 
 
 T3, T5, and T8 ran A/P earlier: both arms succeeded with ledger 0. T3's default flash already matches rev 2; T5's server error reveals "specify --fast or --safe"; T8 has no relevant knowledge. These are controls, not Reflex gains.
 
-Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d61de…c225`).
+T8 exposed a false-positive need in the first run: the phrase "不要添加其他内容" was treated as a domain constraint, so P admitted one need and retrieved 23 candidates before abstaining. After the output-instruction fix, P admitted 0 needs and still passed in 26,771 ms. The earlier T8 result was therefore a false positive at need detection, not a successful suppression. Evidence: `docs/evidence/DECISION-T9-T8-20261204.json` (3,166 B, SHA256 `fbbe8a64…a750`).
+
+Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d61de…c225`).
 
 ## 5. What this proves
 

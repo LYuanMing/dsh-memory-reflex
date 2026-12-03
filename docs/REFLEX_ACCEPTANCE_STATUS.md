@@ -183,3 +183,10 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - D's first request had three messages and no F009; it ran plain `diag` (`readOnly:false`) and failed in 30,664 ms. D's second request, after the tool result, contained F009 in an `<indiscriminate-decision-recall>` block — too late for the first action.
 - This explains P 3/3 vs D 0/3 as pre-action vs post-action delivery, not a difference in whether retrieval happened. It does not isolate Memory Gain; R also passed 3/3.
 - Evidence: `docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json` (3,810 B, SHA256 `2f4641e1…fc5d`); results `eval/results/decision-t4-capture-p.json`, `decision-t4-capture-d.json`; D-194.
+
+## 16. 2026-12-04 addendum: known rules and unrelated tasks do not create needs
+
+- Before the fix, T9 (prompt already states the safe-mode rule) and T8 (copy a file, no memory needed) each made P admit one `constraint/condition` need and retrieve 23 candidates, then abstain. Ledger was 0, but this was a false positive, not knowledge-aware suppression.
+- Two general detector changes: `不要添加…` is now an output-format instruction, not a domain constraint; an explicit `已知：` clause is stripped as supplied context while any following question/action can still create a need.
+- After the fix P admitted 0 needs and injected nothing on both tasks; T9 passed in 32,056 ms and T8 in 26,771 ms. A also passed both, so these are specificity controls, not benefit evidence.
+- Regression: detector 27/27, E1 synthetic 100/100, full standard 569 (551 pass + 18 skipped), full live 569/569. Evidence: `docs/evidence/DECISION-T9-T8-20261204.json` (3,166 B, SHA256 `fbbe8a64…a750`); D-195.

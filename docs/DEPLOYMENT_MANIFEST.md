@@ -611,3 +611,11 @@
 - D 首请求三条消息、无 F009；跑普通 `diag`（`readOnly:false`），30,664 ms 失败；F009 只出现在 diag 结果后的第二个请求。
 - 结论：P 3/3 vs D 0/3 的差异是行动前/后送达，不是有没有检索；不隔离 Memory Gain（R 也 3/3）。
 - 证据 `docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json`（3,810 B，SHA256 `2f4641e1…fc5d`）；结果 `eval/results/decision-t4-capture-p.json`、`decision-t4-capture-d.json`；D-194；报告 §4.1、UOTR §3.2；evaluation §2.98。
+
+### T9/T8：已知规则与无关任务不建立需求（2026-12-04）
+
+- 修复前 P 在 T9（prompt 已给 safe-mode 规则）与 T8（复制文件）各建立 1 条 `constraint/condition` need、召回 23 候选，再 `gap_not_covered` 弃权；ledger 0 但属误报空转。
+- 修复：`不要添加…` 归入输出格式指令；`已知：…` 子句作为已提供上下文剥离，后续问句/动作仍可建立 need。
+- 修复后 P 两题 admitted 0、无注入、无账本；T9 32,056 ms、T8 26,771 ms 均成功。A 也成功，属特异性控制，不是收益。
+- 回归：detector 27/27、E1 合成 100/100、标准 569（551 pass + 18 skipped）、full live 569/569。
+- 证据 `docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64…a750`）；结果 `eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；D-195；报告 §4.3/§4.7；evaluation §2.99。

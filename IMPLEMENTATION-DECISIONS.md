@@ -2895,3 +2895,12 @@
 - **结论**：P 与 D 的差异是“行动前 vs 行动后”送达，不是 D 未检索到；D 的失败是未满足 `readOnly:true`，不是文件被改。该对照不隔离 Memory Gain（R 也 3/3），也不是盲因果或 Task Success 泛化。
 - **证据**：`docs/evidence/T4-PREACTION-REQUEST-CAPTURE-20261204.json`（3,810 B，SHA256 `2f4641e17c2f7bf4d28ba8680c1edffdd8b4e1ad535578fb067ab2e0fd13fc5d`）；`eval/results/decision-t4-capture-p.json`、`decision-t4-capture-d.json`；captures `_work/t4-capture/{p,d}/requests.jsonl`；报告 `docs/REAL_DECISION_TASK_BENCHMARK.md` §4.1、`docs/REQUEST_LEVEL_USEFUL_OTR.md` §3.2；evaluation §2.98。
 - **限制**：每臂 1 次；4B t0、无 seed；D 不是完整 Reflex 且无账本；捕获只证明消息在请求里，不证明注意力或因果使用。
+
+## D-195：已给规则与输出格式指令不应建立知识需求（2026-12-04）
+
+- **问题**：T9 prompt 明确“已知：BX-7 rev 1 ... 必须使用 --safe-mode”，T8 是复制文件并“不要添加其他内容”。P 在两题各建立 1 条 `constraint/condition` need、召回 23 条候选后 `gap_not_covered` 弃权；ledger 为 0 但这是误报后的空转，不是 Context Awareness 抑制。
+- **修改**：`core/need/detector.mjs` 的 CONSTRAINT 负向前瞻加入 `添加`，使 `不要添加…` 归为输出格式；新增 `stripKnownClauses`，只剥离 `已知：` 起始到句末的子句，R2 在该文本上匹配，后面的问句/动作仍走 R1/R14。
+- **结果**：修复后 T9/T8 的 P 均 admitted 0、无注入、无账本，任务仍成功（32,056 ms / 26,771 ms）。A 也成功，所以这是特异性控制，不是 Task Success 收益。
+- **回归**：detector 27/27；E1 合成 100/100；全量标准 569（551 pass + 18 skipped，`docs/evidence/tests-full-20261204h.txt`）；full live 569/569（`docs/evidence/tests-full-20261204i.txt`）。
+- **证据**：`docs/evidence/DECISION-T9-T8-20261204.json`（3,166 B，SHA256 `fbbe8a64e499d3177ccc4839aaf67e588efc812477d7a2b640db96cf7264a750`）；`eval/results/decision-t9-t8-ap-20261204.json`、`decision-t9-t8-p-fix-20261204.json`；报告 §4.3/§4.7；evaluation §2.99。
+- **限制**：每臂每题 1 次；4B t0、无 seed；只测显式 `已知：`，不测语义等价或部分已知；lp 改的是检测层，不是 Context Awareness 分类器。

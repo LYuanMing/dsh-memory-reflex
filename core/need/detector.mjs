@@ -5,7 +5,13 @@ import { detectCondition, detectException, detectHedge, detectNegation, normaliz
 // "只回答数字" / "只调用一次" are output or execution format instructions, not
 // domain constraints. Keep the real constraint words (只能/只允许/必须/不能) while
 // ignoring the bare "只/仅" prefix when it introduces an instruction verb.
-const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|必须用|不要(?!重复|再|多次|解释|说明|输出|打印|展示|回复|回答|给出|返回|推理|思考|分析|写)|仅(?!回答|输出|返回|给出|回复|说|调用|执行)|只(?!回答|输出|返回|给出|回复|说|需|要|调用|执行|在|是|有|会|能|为))/;
+const CONSTRAINT = /(不能|必须|只允许|禁止|务必|不得|只能|必须用|不要(?!重复|再|多次|添加|解释|说明|输出|打印|展示|回复|回答|给出|返回|推理|思考|分析|写)|仅(?!回答|输出|返回|给出|回复|说|调用|执行)|只(?!回答|输出|返回|给出|回复|说|需|要|调用|执行|在|是|有|会|能|为))/;
+// A clause explicitly prefixed with "已知：" is supplied context, not a gap.
+// Strip only that clause; a question or action after it still forms a need.
+const KNOWN_CLAUSE = /(?:^|[。；;\n])\s*已知\s*[：:][^。；;\n]*/g;
+function stripKnownClauses(text) {
+  return String(text ?? "").replace(KNOWN_CLAUSE, " ");
+}
 const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|哪个|哪些|多少|吗[?？]|[?？])/;
 // "检查 X 是否 Y" is an imperative action, not a knowledge question. Without
 // this guard the R1 rule turns every verification instruction into a memory need.
@@ -81,7 +87,7 @@ export function inferQuestionGap(text) {
 const RULES = [
   { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.isError === true },
   { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.repeated && s.isError === true },
-  { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(s.text) },
+  { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(stripKnownClauses(s.text)) },
   { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
   { id: "R7", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && HISTORY.test(s.text) },
   { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) && !isNonMemoryQuery(s.text) && !(IMPERATIVE_CHECK.test(String(s.text ?? "").trim()) && !/[?？]/.test(String(s.text ?? ""))) },

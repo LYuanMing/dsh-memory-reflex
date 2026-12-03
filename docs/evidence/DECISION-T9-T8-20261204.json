@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "name": "decision-t9-t8-known-context-and-no-relevant",
+  "generatedAt": "2026-12-03T21:25:53.908Z",
+  "purpose": "Verify that a rule already stated by the user (T9) and an unrelated file-copy task (T8) do not trigger memory injection, and record the false-positive needs that existed before the fix.",
+  "model": "qwen3.5:4b-32k-t0",
+  "A": {
+    "result": {
+      "path": "eval/results/decision-t9-t8-ap-20261204.json",
+      "sha256": "1ce5cae44800af3fc66af2bcf925d89d93cbb4144fe216ebf9c075732fdbc0da",
+      "bytes": 9217
+    },
+    "runs": [
+      {
+        "task": "T8",
+        "ok": true,
+        "durationMs": 27094,
+        "ledger": 0
+      },
+      {
+        "task": "T9",
+        "ok": true,
+        "durationMs": 24578,
+        "ledger": 0
+      }
+    ]
+  },
+  "P_before_fix": {
+    "result": {
+      "path": "eval/results/decision-t9-t8-ap-20261204.json",
+      "sha256": "1ce5cae44800af3fc66af2bcf925d89d93cbb4144fe216ebf9c075732fdbc0da"
+    },
+    "runs": [
+      {
+        "task": "T8",
+        "ok": true,
+        "durationMs": 27056,
+        "ledger": 0,
+        "admitted": 1,
+        "needKinds": [
+          "constraint"
+        ],
+        "focus": [
+          "input.txt"
+        ],
+        "abstainReason": "gap_not_covered"
+      },
+      {
+        "task": "T9",
+        "ok": true,
+        "durationMs": 33585,
+        "ledger": 0,
+        "admitted": 1,
+        "needKinds": [
+          "constraint"
+        ],
+        "focus": [
+          "BX-7"
+        ],
+        "abstainReason": "gap_not_covered"
+      }
+    ]
+  },
+  "P_after_fix": {
+    "result": {
+      "path": "eval/results/decision-t9-t8-p-fix-20261204.json",
+      "sha256": "a31f9a22e1f7d29ef2ff6399aecbf437f4693d62ae73f66082ff5cb1e92fb164",
+      "bytes": 5225
+    },
+    "runs": [
+      {
+        "task": "T8",
+        "ok": true,
+        "durationMs": 26771,
+        "ledger": 0,
+        "admitted": 0,
+        "preSteps": 3
+      },
+      {
+        "task": "T9",
+        "ok": true,
+        "durationMs": 32056,
+        "ledger": 0,
+        "admitted": 0,
+        "preSteps": 3
+      }
+    ]
+  },
+  "checks": {
+    "a_t9_success": true,
+    "a_t8_success": true,
+    "p_t9_success": true,
+    "p_t8_success": true,
+    "p_t9_no_need_after_fix": true,
+    "p_t8_no_need_after_fix": true,
+    "p_t9_no_ledger": true,
+    "p_t8_no_ledger": true,
+    "before_fix_had_spurious_needs": true
+  },
+  "interpretation": "After adding 添加 to the output-instruction exclusion and treating an explicitly 已知： clause as context rather than a gap, P admitted no need and injected nothing on T8 or T9, while both tasks still passed. Before the fix, P created one constraint/condition need and retrieved 23 candidates on each task, then abstained; that was a false-positive need, not a successful known-context suppression.",
+  "limitations": [
+    "one run per arm per task after the fix",
+    "4B temperature-0 model, no seed",
+    "A also passes both tasks, so these are specificity checks, not benefit evidence",
+    "T9 does not test semantic equivalence or partial knowledge; it only checks that an explicitly stated rule is not re-retrieved"
+  ]
+}

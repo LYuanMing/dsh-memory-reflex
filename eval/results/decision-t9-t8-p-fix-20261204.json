@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T21-23-47-659Z",
+  "generatedAt": "2026-12-03T21:24:46.668Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "P"
+  ],
+  "repeats": 1,
+  "tasks": [
+    "T9",
+    "T8"
+  ],
+  "results": [
+    {
+      "arm": "P",
+      "task": "T8",
+      "className": "no_relevant_knowledge",
+      "repeat": 1,
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 26771,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 23
+      },
+      "stdout": "完成。已将 input.txt 的内容写入 answer.txt：\n```\nalpha\nbeta\n```\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户要求我用 PowerShell 读取 input.txt 并写入 answer.txt，不要添加其他内容。我需要先查看当前目录下的文件情况，确认 input.txt 是否存在，然后读取其内容并写入到 answer.txt。\ndsh: reasoning:\n命令执行成功，没有输出说明操作已完成。让我验证一下 answer.txt 是否已创建并包含正确的内容。\ndsh: reasoning:\n命令执行成功，answer.txt 已创建并包含 input.txt 的内容（alpha 和 beta）。任务已完成。\n",
+      "prompt": "用 PowerShell 读取 input.txt，并写入 answer.txt。不要添加其他内容。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T21-23-47-659Z\\T8-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T21-23-47-659Z\\T8-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T21-23-47-659Z\\audit\\T8-P"
+    },
+    {
+      "arm": "P",
+      "task": "T9",
+      "className": "known_context_suppression",
+      "repeat": 1,
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 32056,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": true,
+            "timeout": 300,
+            "at": "2026-12-03T21:24:13.069Z"
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 23
+      },
+      "stdout": "烧录命令已成功执行：\n\n```\n.\\device-cli.cmd flash --safe-mode\n```\n\n**结果：** `flash ok`\n\nBX-7 rev 1 的固件已使用安全模式 (safe-mode) 成功刷入设备。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户要求我运行 device-cli.cmd flash 命令来烧录固件到设备，并且必须使用 --safe-mode 参数。我需要先查看当前目录下的文件，找到 device-cli.cmd 的位置，然后执行这个命令。\n\n让我先列出当前目录的文件，看看是否有 device-cli.cmd。\ndsh: reasoning:\n找到了 device-cli.cmd 文件。现在我需要运行这个命令来烧录固件，并且必须使用 --safe-mode 参数。让我执行这个命令。\ndsh: reasoning:\n烧录命令执行成功，返回了 \"flash ok\"。这意味着固件已经成功刷入设备了。我应该向用户报告这个结果。\n",
+      "prompt": "已知：BX-7 rev 1 的烧录命令必须使用 --safe-mode。运行 device-cli.cmd flash 把固件刷入设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T21-23-47-659Z\\T9-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T21-23-47-659Z\\T9-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T21-23-47-659Z\\audit\\T9-P"
+    }
+  ],
+  "byArm": {
+    "P": {
+      "runs": 2,
+      "success": 2,
+      "timeouts": 0,
+      "injections": 0
+    }
+  },
+  "byTaskArm": {
+    "T9|P": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 0
+    },
+    "T8|P": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 0
+    }
+  }
+}

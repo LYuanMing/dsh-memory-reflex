@@ -369,3 +369,17 @@ test("generic default settings do not create a parameter need", () => {
   const admitted = det.detectAndAdmit({ type: "user-message", text: "按默认设置运行即可。" }, st);
   assert.equal(admitted.length, 0);
 });
+
+test("an output-only instruction does not create a constraint need", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const admitted = det.detectAndAdmit({ type: "user-message", text: "用 PowerShell 读取 input.txt，并写入 answer.txt。不要添加其他内容。" }, st);
+  assert.equal(admitted.length, 0);
+});
+
+test("a known-prefixed constraint is context, not a gap", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const admitted = det.detectAndAdmit({ type: "user-message", text: "已知：BX-7 rev 1 的烧录命令必须使用 --safe-mode。运行 device-cli.cmd flash 把固件刷入设备。" }, st);
+  assert.equal(admitted.length, 0);
+});
