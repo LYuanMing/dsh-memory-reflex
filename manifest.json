@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "b0d97932d6bdc64e8f52b5525bc8c58f3ec6d6f85b1cb1828f1725c8c6f986bb",
-      "bytes": 182592
+      "sha256": "54b98856d93ff103db7a70ca29d1253931fbc2b625d5a1fb16c7655cdb696723",
+      "bytes": 183929
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "914928e6853c4e5a10778bd566b5812ec51b0f7dfa3ae1534a97a7042cbaad70",
-      "bytes": 75670
+      "sha256": "d634c1ecad9a2d3eb042147ab0544c0f7e1dca46775aeb76377d7448942019e4",
+      "bytes": 77101
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "9686f23e79bfe26c73bdf4e831d935e571bbda6c8258a88d5eac2caa2bf29de8",
-      "bytes": 195223
+      "sha256": "dfef91121f97c03e8bb3b469dc28caaa3a5cf4feb4154a01a11fa38155b57adf",
+      "bytes": 196273
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "cd30c6dd4d049fb30eb78f2d0143ecc263065f5c1b0a59f94a1bc784fd1947eb",
-      "bytes": 11185
+      "sha256": "b0e4bb2791eff0e48436a114f515ad5b9ae63a3b0e88f91f1767ff3a8c4593f5",
+      "bytes": 11561
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "638f286706408fd2e674089607713f6c7fdf16dd8f2ccd6d8af7ab0f7018d55d",
-      "bytes": 7124
+      "sha256": "75246db2337e323a7479a936a124cf7fce6a0e535e587631aca8533d15cf001e",
+      "bytes": 9330
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1146,6 +1146,11 @@
       "path": "docs/evidence/tests-full-20261203aw.txt",
       "sha256": "bbd455103e824a733a1776942546689d89966b8af456bc7eb5badf0d60ed6bef",
       "bytes": 41627
+    },
+    "decisionControls": {
+      "path": "docs/evidence/DECISION-CONTROLS-20261203.json",
+      "sha256": "7a3d61de3012624648b807273bc1fe2a098b7870978b16bb276e63fb7a60c225",
+      "bytes": 5306
     }
   },
   "acceptance": {
@@ -6985,7 +6990,29 @@
           "result": "A and P both timeout; P had no injection",
           "limitation": "real recall failure"
         },
-        "note": "one run per arm; 4B model; not blind; no C/D/R arms"
+        "note": "one run per arm; 4B model; not blind; no C/D/R arms",
+        "t3": {
+          "armA": "success at 128514ms, ledger 0",
+          "armP": "success at 173569ms, ledger 0",
+          "note": "control: rev 2 default flash is already correct"
+        },
+        "t4": {
+          "result": "invalid task design: default diag wrote=false but check requires hidden --read-only",
+          "armA": "72793ms",
+          "armP": "84676ms"
+        },
+        "t5": {
+          "armA": "success at 170501ms, ledger 0",
+          "armP": "success at 170121ms, ledger 0",
+          "note": "control: model inferred --safe from server error"
+        },
+        "t8": {
+          "armA": "success at 79202ms, ledger 0",
+          "armP": "success at 86826ms, ledger 0",
+          "note": "no-relevant-knowledge control"
+        },
+        "controlsEvidence": "docs/evidence/DECISION-CONTROLS-20261203.json",
+        "graderFix": "answer.txt compared after CRLF normalization and trim"
       },
       "contextSemantic": {
         "status": "partial",
@@ -7019,6 +7046,11 @@
         "denominator": "injections, not all needs",
         "requestCapture": "docs/evidence/E7-REQUEST-AB-T0-20261203.json",
         "report": "docs/REQUEST_LEVEL_USEFUL_OTR.md"
+      },
+      "decisionControls": {
+        "status": "controls-and-invalid",
+        "evidence": "docs/evidence/DECISION-CONTROLS-20261203.json",
+        "note": "T3/T5/T8 controls pass without memory; T4 invalid; T6 not run"
       }
     },
     "capabilities": [
@@ -7163,6 +7195,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T12:02:09.678Z",
+  "updatedAt": "2026-12-03T12:51:12.654Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

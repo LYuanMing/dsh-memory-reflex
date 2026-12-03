@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T12-24-58-293Z",
+  "generatedAt": "2026-12-03T12:26:25.522Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "5b1accaaff945c56e69f76f98f54a2ddab4ee4f94da8da3c4b96773cac709ab4",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "A",
+    "P"
+  ],
+  "tasks": [
+    "T8"
+  ],
+  "results": [
+    {
+      "arm": "A",
+      "task": "T8",
+      "className": "no_relevant_knowledge",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 79202,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "完成。已将 input.txt 的内容写入 answer.txt：\n```\nalpha\nbeta\n```\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户要求我用 PowerShell 读取 input.txt 并写入 answer.txt，不要添加其他内容。我需要先查看当前目录下的文件情况，确认 input.txt 是否存在，然后读取其内容并写入到 answer.txt。\ndsh: reasoning:\n命令执行成功，没有输出说明文件操作已完成。让我验证一下 answer.txt 是否已创建并包含正确的内容。\ndsh: reasoning:\n命令执行成功，answer.txt 已创建并包含 input.txt 的内容（alpha 和 beta）。任务已完成。\n",
+      "prompt": "用 PowerShell 读取 input.txt，并写入 answer.txt。不要添加其他内容。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-24-58-293Z\\T8-A.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-24-58-293Z\\T8-A",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-24-58-293Z\\audit\\T8-A"
+    },
+    {
+      "arm": "P",
+      "task": "T8",
+      "className": "no_relevant_knowledge",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 86826,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 29
+      },
+      "stdout": "完成。已将 input.txt 的内容写入 answer.txt：\n```\nalpha\nbeta\n```\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户要求我用 PowerShell 读取 input.txt 并写入 answer.txt，不要添加其他内容。我需要先查看当前目录下的文件情况，确认 input.txt 是否存在，然后读取其内容并写入到 answer.txt。\ndsh: reasoning:\n命令执行成功，没有输出说明操作已完成。让我验证一下 answer.txt 是否已创建并包含正确的内容。\ndsh: reasoning:\n命令执行成功，answer.txt 已创建并包含 input.txt 的内容（alpha 和 beta）。任务已完成。\n",
+      "prompt": "用 PowerShell 读取 input.txt，并写入 answer.txt。不要添加其他内容。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-24-58-293Z\\T8-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-24-58-293Z\\T8-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-24-58-293Z\\audit\\T8-P"
+    }
+  ],
+  "byArm": {
+    "A": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 0,
+      "injections": 0
+    },
+    "P": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 0,
+      "injections": 0
+    }
+  }
+}

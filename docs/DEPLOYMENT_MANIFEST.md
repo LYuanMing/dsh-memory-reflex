@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`c6f986f`（2026-12-03，E7 请求级 A/B：唯一差异是 Reflex 块）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`0df448c`（2026-12-03，真实决策任务 pilot、语义上下文评估、Memory Gain 消融与请求级 UOTR 报告；控制组 T3/T4/T5/T8 与 T8 评分器换行修复见本轮后续提交）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -505,3 +505,16 @@
 - A 无 Reflex：目标请求 5 条消息，回答“访问被拒绝”。
 - B Reflex：前 5 条消息逐字节相同，仅追加第 6 条 user 的 Reflex 块（385 字符，F006，账本 seq 22 / 176 tokens），回答“端口被占用 (port_held='COM15')”。
 - 证据 `docs/evidence/E7-REQUEST-AB-T0-20261203.json`（2,343 B，SHA256 `962d43dc…af9`）与 A/B JSONL；D-182；标准 549 / 531 pass + 18 skipped，full live 549/549。
+
+
+## 真实决策任务 pilot、语义上下文与控制组（2026-12-03）
+
+- 构建 `0df448c`；测试 556（538 pass + 18 skipped），full live 556/556。
+- 冻结套件 `eval/decision-suite/suite.json`（23 条事实、4 topic），索引 `eval/index/decision-suite.json`。
+- T2：A 180,080 ms 超时；P 40,707 ms 成功，ledger 1、174 tokens、仅 F001；证据 `docs/evidence/DECISION-T2-AP-20261203.json`。
+- T1：A 240,075 ms 超时；P 176,335 ms 成功，ledger 1、221 tokens、F004。T7：A/P 均超时，P 无注入；证据 `docs/evidence/DECISION-T1-T7-AP-20261203.json`。
+- 控制组 T3/T5/T8：A/P 均成功、ledger 0；T4 因检查要求隐藏 `--read-only` 而无效；T6 未运行。证据 `docs/evidence/DECISION-CONTROLS-20261203.json`（5,306 B，SHA256 `7a3d61de…c225`）。
+- 上下文语义 20 例：state 0.70、decision 0.85、known suppression 0.70、novel recall 1.00、false suppression 0；`docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`。
+- Memory Gain 消融：G0 20/40、G1 32/40、G2 35/40、G3 40/40；`docs/MEMORY_GAIN_CAUSAL_ABLATION.md`。
+- 请求级 UOTR：12/12 注入正确且按时，但分母只是注入；`docs/REQUEST_LEVEL_USEFUL_OTR.md`。
+- 限制：每臂一次、4B 模型、非盲测；T4/T6 无效；未跑 C/D/R；不是 Task Success 率。

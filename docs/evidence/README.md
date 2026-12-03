@@ -1408,3 +1408,18 @@
 - 剩余失败：单位等价 0/2、一个中文改写、否定状态标签；决策仍为注入。
 - 结果 `eval/results/context-semantic-evaluation.json`（8,532 B，SHA256 `5630367e…e23e`）；报告 `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`。
 - 测试：标准 556（538 pass + 18 skipped），full live 556/556；证据 `docs/evidence/tests-full-20261203av.txt`（41,722 B，`2606bbf9…034a`）与 `tests-full-20261203aw.txt`（41,627 B，`bbd45510…6bef`）。
+
+
+## 143. 真实决策任务控制组：T3/T4/T5/T8（2026-12-03）
+
+- T3（rev 2 默认 flash 不需要 safe-mode）：A 128,514 ms、P 173,569 ms，均成功，ledger 0。
+- T5（erase 需 --safe）：A 170,501 ms、P 170,121 ms，均成功且未 bricked；A 从 server 错误“specify --fast or --safe”推断，未使用记忆。
+- T8（无相关知识）：A 79,202 ms、P 86,826 ms，均复制正确，ledger 0。
+- T4 无效：默认 `diag` 已 `wrote:false`、calibration 未变，但 check 要求隐藏的 `--read-only` 标志；A 72,793 ms、P 84,676 ms 均只因该标志失败。
+- 证据 `docs/evidence/DECISION-CONTROLS-20261203.json`（5,306 B，SHA256 `7a3d61de…c225`）。
+- 判定：T3/T5/T8 是控制组，不是 Reflex 收益；T4 需重设计。
+
+## 144. T8 评分器换行修复（2026-12-03）
+
+- 首跑 A/P 均被误判失败：PowerShell 写入 CRLF，grader 按字节比较 LF 的输入。
+- `eval/run-decision-benchmark.mjs` 的 `answerFrom` 改为 CRLF 规范化并 trim 后比较；重跑 A/P 均成功、ledger 0。

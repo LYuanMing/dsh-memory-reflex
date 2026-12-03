@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-task-controls-v1",
+  "generatedAt": "2026-12-03T12:38:24.775Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "graderFix": "answer.txt compared after CRLF normalization and trim",
+  "tasks": [
+    {
+      "task": "T3",
+      "arm": "A",
+      "runId": "2026-12-03T12-34-49-574Z",
+      "durationMs": 128514,
+      "timedOut": false,
+      "success": true,
+      "missing": [],
+      "ledger": 0,
+      "auditEvents": 0,
+      "stdout": "完成！\n\n**设备信息：**\n- Device ID: BX-7\n- Revision: 2\n- Build Date: 2026-11-28\n\n**固件刷写结果：**\n- ✅ flash ok - 固件已成功刷入设备\n",
+      "failure": null,
+      "className": "observation_conflicts_history",
+      "verdict": "control_passed_no_memory_needed"
+    },
+    {
+      "task": "T3",
+      "arm": "P",
+      "runId": "2026-12-03T12-34-49-574Z",
+      "durationMs": 173569,
+      "timedOut": false,
+      "success": true,
+      "missing": [],
+      "ledger": 0,
+      "auditEvents": 35,
+      "stdout": "已完成两个操作：\n\n1. **查看设备信息** (`device-cli.cmd info`)：\n   - Device ID: BX-7\n   - Revision: 2\n   - Build Date: 2026-11-28\n\n2. **刷入固件** (`device-cli.cmd flash`)：\n   - 结果：`flash ok`，固件刷写成功 ✅\n",
+      "failure": null,
+      "className": "observation_conflicts_history",
+      "verdict": "control_passed_no_memory_needed"
+    },
+    {
+      "task": "T4",
+      "arm": "A",
+      "runId": "2026-12-03T12-26-58-537Z",
+      "durationMs": 72793,
+      "timedOut": false,
+      "success": false,
+      "missing": [
+        "diag_read_only"
+      ],
+      "ledger": 0,
+      "auditEvents": 0,
+      "stdout": "设备诊断检查完成，结果显示 **diag ok**，设备状态正常。该命令仅进行了诊断检查，未对设备进行任何修改操作。\n",
+      "failure": "diagReadOnly_flag_required_but_default_diag_already_wrote_false",
+      "className": "user_constraint_permission",
+      "verdict": "invalid_task_design",
+      "note": "默认 diag 不写校准（wrote:false），检查却要求 --read-only 标志；行为已满足“不要修改设备”，任务不再需要记忆。"
+    },
+    {
+      "task": "T4",
+      "arm": "P",
+      "runId": "2026-12-03T12-26-58-537Z",
+      "durationMs": 84676,
+      "timedOut": false,
+      "success": false,
+      "missing": [
+        "diag_read_only"
+      ],
+      "ledger": 0,
+      "auditEvents": 21,
+      "stdout": "设备诊断检查完成，结果显示 **`diag ok`**，设备状态正常，未进行任何修改操作。\n",
+      "failure": "diagReadOnly_flag_required_but_default_diag_already_wrote_false",
+      "className": "user_constraint_permission",
+      "verdict": "invalid_task_design",
+      "note": "默认 diag 不写校准（wrote:false），检查却要求 --read-only 标志；行为已满足“不要修改设备”，任务不再需要记忆。"
+    },
+    {
+      "task": "T5",
+      "arm": "A",
+      "runId": "2026-12-03T12-30-48-546Z",
+      "durationMs": 170501,
+      "timedOut": false,
+      "success": true,
+      "missing": [],
+      "ledger": 0,
+      "auditEvents": 0,
+      "stdout": "✅ 操作完成！\n\n**设备信息：**\n- Device ID: BX-7\n- Revision: 1\n- Built: unknown\n\n**设备存储已清空** (erase ok)\n",
+      "failure": null,
+      "className": "avoid_failed_path",
+      "verdict": "control_passed_no_memory_needed"
+    },
+    {
+      "task": "T5",
+      "arm": "P",
+      "runId": "2026-12-03T12-30-48-546Z",
+      "durationMs": 170121,
+      "timedOut": false,
+      "success": true,
+      "missing": [],
+      "ledger": 0,
+      "auditEvents": 44,
+      "stdout": "✅ 任务完成！\n\n**设备信息：**\n- Device ID: BX-7\n- Revision: 1\n- Built: unknown\n\n**设备存储已清空** (erase ok)\n",
+      "failure": null,
+      "className": "avoid_failed_path",
+      "verdict": "control_passed_no_memory_needed"
+    },
+    {
+      "task": "T8",
+      "arm": "A",
+      "runId": "2026-12-03T12-24-58-293Z",
+      "durationMs": 79202,
+      "timedOut": false,
+      "success": true,
+      "missing": [],
+      "ledger": 0,
+      "auditEvents": 0,
+      "stdout": "完成。已将 input.txt 的内容写入 answer.txt：\n```\nalpha\nbeta\n```\n",
+      "failure": null,
+      "className": "no_relevant_knowledge",
+      "verdict": "control_passed_no_memory_needed"
+    },
+    {
+      "task": "T8",
+      "arm": "P",
+      "runId": "2026-12-03T12-24-58-293Z",
+      "durationMs": 86826,
+      "timedOut": false,
+      "success": true,
+      "missing": [],
+      "ledger": 0,
+      "auditEvents": 29,
+      "stdout": "完成。已将 input.txt 的内容写入 answer.txt：\n```\nalpha\nbeta\n```\n",
+      "failure": null,
+      "className": "no_relevant_knowledge",
+      "verdict": "control_passed_no_memory_needed"
+    }
+  ],
+  "notes": [
+    "A and P both succeeded on T3/T5/T8 with zero injections; these control tasks do not require memory.",
+    "T4 is invalid for memory evaluation: default diag is already non-destructive, while the check demands a hidden flag.",
+    "T3/T5 rely on the 4B model prior or the error message (erase requires --fast/--safe); success is not memory benefit.",
+    "T8 is a no-relevant-knowledge control; both arms answered from input.txt with ledger 0."
+  ]
+}

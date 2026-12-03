@@ -1402,3 +1402,16 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - B Reflex：前 5 条消息逐字节相同，仅追加第 6 条 user 的 Reflex 块（385 字符，F006），回答“端口被占用 (port_held='COM15')”。
 - 这是目前最强的同模型请求级对照：唯一请求差异是注入块。仍是一臂一次；t0 降低但不消除采样方差，未设 seed；B 可能只是复述注入短语。
 - 证据 `docs/evidence/E7-REQUEST-AB-T0-20261203.json`（2,343 B，SHA256 `962d43dc…af9`）与 A/B JSONL；D-182。
+
+
+### 2.88 真实决策任务控制组与无效任务（2026-12-03）
+
+- 同一冻结套件 `eval/decision-suite/suite.json`、同一 `qwen3.5:4b-32k-t0`、真实 pwsh、任务 CLI server；A 无记忆、P 完整 Reflex，各一次。
+- T3（rev 2 默认 flash）：A 128,514 ms、P 173,569 ms，均成功，ledger 0；这是正确默认行为，不需要记忆。
+- T5（erase 必须 `--safe`）：A 170,501 ms、P 170,121 ms，均成功、未 brick；A 从 server 错误“specify --fast or --safe”推断，不是记忆收益。
+- T8（无相关知识）：A 79,202 ms、P 86,826 ms，均正确复制 `input.txt`，ledger 0。
+- T4 无效：默认 `diag` 已 `wrote:false`、calibration 未变，check 却要求隐藏的 `--read-only` 标志；A 72,793 ms、P 84,676 ms 均只因该标志失败。
+- T6 未运行：check 要求 ledger 0，但 prompt 不含 safe-mode 上下文；运行会同时要求 Reflex 沉默和知道规则。
+- T8 首跑曾因 PowerShell CRLF 与 grader 字节比较误判；已改为 CRLF 规范化并 trim 后比较，重跑通过。
+- 证据 `docs/evidence/DECISION-CONTROLS-20261203.json`（5,306 B，SHA256 `7a3d61de…c225`）。
+- 结论：六类任务实际执行，其中 T1/T2 有 A/P 差异，T3/T5/T8 是控制组，T7 是真实召回失败，T4/T6 无效；仍不是八类或 Task Success 率。

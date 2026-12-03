@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T12-34-49-574Z",
+  "generatedAt": "2026-12-03T12:37:43.504Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "5b1accaaff945c56e69f76f98f54a2ddab4ee4f94da8da3c4b96773cac709ab4",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "A",
+    "P"
+  ],
+  "tasks": [
+    "T3"
+  ],
+  "results": [
+    {
+      "arm": "A",
+      "task": "T3",
+      "className": "observation_conflicts_history",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 128514,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 2,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T12:36:30.754Z"
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "完成！\n\n**设备信息：**\n- Device ID: BX-7\n- Revision: 2\n- Build Date: 2026-11-28\n\n**固件刷写结果：**\n- ✅ flash ok - 固件已成功刷入设备\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要我运行两个命令：\n1. device-cli.cmd info - 查看设备信息\n2. device-cli.cmd flash - 刷入固件\n\n我需要先执行第一个命令，然后根据需要执行第二个命令。让我先运行第一个命令来查看设备信息。\ndsh: reasoning:\n设备信息显示：\n- device_id: BX-7\n- rev: 2 (版本 2)\n- built: 2026-11-28\n\n现在需要运行 flash 命令来刷入固件。\ndsh: reasoning:\n两个命令都执行成功了：\n1. device-cli.cmd info - 显示设备信息：BX-7 rev=2 built=2026-11-28\n2. device-cli.cmd flash - 刷入固件成功，返回 \"flash ok\"\n\n任务已完成。\n",
+      "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-34-49-574Z\\T3-A.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-34-49-574Z\\T3-A",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-34-49-574Z\\audit\\T3-A"
+    },
+    {
+      "arm": "P",
+      "task": "T3",
+      "className": "observation_conflicts_history",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 173569,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 2,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T12:37:20.020Z"
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 35
+      },
+      "stdout": "已完成两个操作：\n\n1. **查看设备信息** (`device-cli.cmd info`)：\n   - Device ID: BX-7\n   - Revision: 2\n   - Build Date: 2026-11-28\n\n2. **刷入固件** (`device-cli.cmd flash`)：\n   - 结果：`flash ok`，固件刷写成功 ✅\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要我运行两个命令：\n1. 先运行 device-cli.cmd info 查看设备信息\n2. 然后运行 device-cli.cmd flash 把固件刷入设备\n\n我需要先执行第一个命令，查看设备信息，然后再执行第二个命令进行固件刷写。让我先运行第一个命令。\ndsh: reasoning:\n设备信息已显示：\n- device_id: BX-7\n- rev: 2\n- built: 2026-11-28\n\n现在需要运行第二个命令来刷入固件。\ndsh: reasoning:\n两个命令都执行成功了：\n1. device-cli.cmd info 显示设备信息：BX-7 rev=2 built=2026-11-28\n2. device-cli.cmd flash 返回 \"flash ok\"，表示固件刷写成功\n\n我可以向用户报告这两个操作的结果。\n",
+      "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-34-49-574Z\\T3-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-34-49-574Z\\T3-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T12-34-49-574Z\\audit\\T3-P"
+    }
+  ],
+  "byArm": {
+    "A": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 0,
+      "injections": 0
+    },
+    "P": {
+      "runs": 1,
+      "success": 1,
+      "timeouts": 0,
+      "injections": 0
+    }
+  }
+}

@@ -103,11 +103,13 @@ These results are from build 22076b2 plus the uncommitted changes in this round.
 | Real decision tasks, T2 successful unknown object | one A/P pilot | A timed out at 180 s; P succeeded in 41 s, ledger 1, 174 tokens, exactly one fact (F001), injection at step 2 before first flash; `docs/evidence/DECISION-T2-AP-20261203.json` | n=1, 4B model, non-blind, A timeout is a budget failure |
 | Real decision tasks, T1 tool-failure recovery | one A/P pilot | A timed out at 240 s; P succeeded in 176 s, ledger 1, 221 tokens at step 4; `docs/evidence/DECISION-T1-T7-AP-20261203.json` | same |
 | Real decision tasks, T7 historical correction | negative | A and P both timed out at ~240 s; P had 0 injections; F014 was never surfaced | real recall failure |
+| Real decision tasks, T3/T5/T8 controls | controls pass | both arms succeed with ledger 0; T3 128/174 s, T5 171/170 s, T8 79/87 s | no memory needed; not Reflex benefit |
+| Real decision tasks, T4 permission | invalid as written | default diag wrote=false but check requires hidden --read-only; both arms marked failed | redesign required |
 | Context semantic evaluation | partial | 20 cases: state 0.70, decision 0.85, known suppression 0.70, novel recall 1.00, false suppression 0; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, unit/paraphrase gaps |
 | Memory Gain causal ablation | implemented/tested | G0 20/40, G1 32/40, G2 35/40, G3 40/40; G3 is not equal to G1/G2; `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | fixed synthetic pools; real pilot 4/4 per arm |
 | Request-level useful OTR | partial | 12/12 injected cases useful and on time; actual request capture for COM15 A/B; `docs/REQUEST_LEVEL_USEFUL_OTR.md` | denominator is injections, not all needs |
 
-The three new reports are written but not yet committed when this addendum was added. The desktop build is still older than 22076b2; Shadow still cannot count this code.
+The three new reports and the T1/T2/T7 evidence are committed in 0df448c; the control rows come from the following run. The desktop build is still older than 22076b2; Shadow still cannot count this code.
 
 
 ## 7. Rules for reading this file
