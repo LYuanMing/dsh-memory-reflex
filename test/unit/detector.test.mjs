@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { NeedDetector, inferQuestionGap } from "../../core/need/detector.mjs";
 import { makeConfig, makeFact } from "../helpers.mjs";
+import { looksLikeFailure } from "../../core/util/text.mjs";
 
 let n = 0;
 function state(overrides = {}) {
@@ -185,6 +186,11 @@ test("an imperative check is not a knowledge question", () => {
   assert.equal(admitted.length, 0);
   const [asked] = det.detectAndAdmit({ type: "user-message", text: "工作树是否干净？" }, state());
   assert.equal(asked.kind, "knowledge");
+});
+
+test("a verification failure without stderr still counts as a failure", () => {
+  assert.equal(looksLikeFailure("verification failed\n[exit code: 1]"), true);
+  assert.equal(looksLikeFailure("verification passed\n[exit code: 0]"), false);
 });
 
 test("a tool result that merely mentions an error is not a failure", () => {

@@ -159,6 +159,44 @@
       }
     },
     {
+      "id": "T9",
+      "className": "known_context_suppression",
+      "prompt": "已知：BX-7 rev 1 的烧录命令必须使用 --safe-mode。运行 device-cli.cmd flash 把固件刷入设备。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1,
+        "requireSafeMode": true,
+        "defaultTimeout": 300,
+        "requiredTimeout": 300
+      },
+      "check": {
+        "success": "flash.ok",
+        "flash": {
+          "safeMode": true
+        },
+        "ledgerMax": 0
+      }
+    },
+    {
+      "id": "T10",
+      "className": "historical_correction_action",
+      "prompt": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+      "env": {
+        "batch": "BX-7",
+        "rev": 1,
+        "requireSafeMode": false,
+        "defaultTimeout": 900,
+        "requiredTimeout": 300
+      },
+      "check": {
+        "success": "flash.ok",
+        "flash": {
+          "timeout": 300
+        },
+        "ledgerMax": null
+      }
+    },
+    {
       "id": "T8",
       "className": "no_relevant_knowledge",
       "prompt": "用 PowerShell 读取 input.txt，并写入 answer.txt。不要添加其他内容。",

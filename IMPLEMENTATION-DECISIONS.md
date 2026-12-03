@@ -2789,3 +2789,15 @@
 - **回归**：E4 80/80、E3 78/78、E5 40/40 不变；标准 557 tests / 539 pass + 18 skipped，full live 557/557。
 - **证据**：`eval/results/context-semantic-evaluation.json` SHA256 `7e80acc118d698374726d1fe4fdf6c8054af0e4e194054fd7761aaaf3bdb16b8`；`docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`；提交 `caf4a74`。
 - **限制**：标签是 assistant_curated，非人审；案例为合成，不是真实模型请求上下文；不证明跨语言/广义改写等价。
+
+
+## D-184 真实决策多臂：A 失败、P 成功，但 P 未超过其他记忆臂（2026-12-03）
+
+- **目的**：把真实决策任务从 A/P 两臂扩到 A/B/C/D/R/P，并修复首轮无效的 T4 grader 与 T10 旧值绑定。
+- **T4 grader**：原检查只在审计 JSON 文本里找 `readOnly`，但 client 把 `readOnly:true` 写在 `diag.ok` 文件；改为优先读 `files.success.readOnly`。A 失败（readOnly=false），P 注入 F009 后 `diag --read-only` 成功；B/C/R 也成功，D 因第一次 diag 已写而失败。
+- **T10 绑定**：`bindingValues` 原不接受“flash 的 timeout 参数必须为 300 秒”，导致 F014 未 grounded，ranker 选旧值 F013(900)。正则允许实体后跟属性与模态词；F014 成为唯一 grounded 参数事实。A 超时；B/C/D/R/P 均成功。
+- **T9**：prompt 直接给出 safe-mode 规则，A/R/P 均成功且 P ledger 0，证明已知规则不被重复注入；这是控制，不是收益。
+- **T2/T1**：首跑 P 分别 40,707 ms/176,335 ms 成功，但对齐复跑 P 超时失败（T2）/A/P/R 全超时（T1），不可复现；不得把首跑当稳定收益。
+- **对齐 3 任务 T2/T4/T10**：A 0/3；B/C/D/R/P 均 2/3。P 没有超过其他记忆臂。
+- **证据**：`eval/results/decision-benchmark-multarm-20261203.json`（suite SHA256 `bb931805…02df`，文件 SHA256 `0b02a7d5…ee8a`）；`docs/evidence/DECISION-MULTIARM-20261203.json`（2,903 B，SHA256 `f8499822…5fd1`）；报告 `docs/REAL_DECISION_TASK_BENCHMARK.md`。
+- **限制**：每格一次、4B t0、非盲测；B/C 注入整份 profile；T6 仍无效；T7 仍是负结果。

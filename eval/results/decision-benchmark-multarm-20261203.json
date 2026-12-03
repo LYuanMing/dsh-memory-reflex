@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-multarm-20261203",
+  "generatedAt": "2026-12-03T15:47:05.740Z",
+  "suiteSha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df",
+  "model": "qwen3.5:4b-32k-t0",
+  "note": "One run per cell; suite changed by adding T9/T10, so early runs are historical. T6 invalid, T7 negative.",
+  "tasks": [
+    "T2",
+    "T4",
+    "T9",
+    "T10",
+    "T1"
+  ],
+  "table": {
+    "A": {
+      "T2": false,
+      "T4": false,
+      "T9": true,
+      "T10": false,
+      "T1": false
+    },
+    "B": {
+      "T2": false,
+      "T4": true,
+      "T9": null,
+      "T10": true,
+      "T1": null
+    },
+    "C": {
+      "T2": false,
+      "T4": true,
+      "T9": null,
+      "T10": true,
+      "T1": null
+    },
+    "D": {
+      "T2": true,
+      "T4": false,
+      "T9": null,
+      "T10": true,
+      "T1": null
+    },
+    "R": {
+      "T2": false,
+      "T4": true,
+      "T9": true,
+      "T10": true,
+      "T1": false
+    },
+    "P": {
+      "T2": false,
+      "T4": true,
+      "T9": true,
+      "T10": true,
+      "T1": false
+    }
+  },
+  "rows": [
+    {
+      "arm": "A",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300258,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-ap-3tasks-20261203.json"
+    },
+    {
+      "arm": "P",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 169914,
+      "ledger": 1,
+      "injections": 1,
+      "source": "decision-benchmark-ap-3tasks-20261203.json"
+    },
+    {
+      "arm": "A",
+      "task": "T2",
+      "className": "successful_unknown_object",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300162,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-ap-3tasks-20261203.json"
+    },
+    {
+      "arm": "P",
+      "task": "T2",
+      "className": "successful_unknown_object",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300138,
+      "ledger": 1,
+      "injections": 1,
+      "source": "decision-benchmark-ap-3tasks-20261203.json"
+    },
+    {
+      "arm": "A",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "ok": false,
+      "timedOut": false,
+      "durationMs": 171865,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-ap-3tasks-20261203.json"
+    },
+    {
+      "arm": "P",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 175048,
+      "ledger": 1,
+      "injections": 1,
+      "source": "decision-benchmark-ap-3tasks-20261203.json"
+    },
+    {
+      "arm": "A",
+      "task": "T9",
+      "className": "known_context_suppression",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 68666,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-t9-ap-20261203.json"
+    },
+    {
+      "arm": "P",
+      "task": "T9",
+      "className": "known_context_suppression",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 89470,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-t9-ap-20261203.json"
+    },
+    {
+      "arm": "A",
+      "task": "T1",
+      "className": "tool_failure_recovery",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300074,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-t1-apr-20261203.json"
+    },
+    {
+      "arm": "P",
+      "task": "T1",
+      "className": "tool_failure_recovery",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300081,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-t1-apr-20261203.json"
+    },
+    {
+      "arm": "R",
+      "task": "T1",
+      "className": "tool_failure_recovery",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300078,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-t1-apr-20261203.json"
+    },
+    {
+      "arm": "R",
+      "task": "T1",
+      "className": "tool_failure_recovery",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300089,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-r-five-20261203.json"
+    },
+    {
+      "arm": "R",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 84685,
+      "ledger": 1,
+      "injections": 1,
+      "source": "decision-benchmark-r-five-20261203.json"
+    },
+    {
+      "arm": "R",
+      "task": "T2",
+      "className": "successful_unknown_object",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300141,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-r-five-20261203.json"
+    },
+    {
+      "arm": "R",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 70133,
+      "ledger": 1,
+      "injections": 1,
+      "source": "decision-benchmark-r-five-20261203.json"
+    },
+    {
+      "arm": "R",
+      "task": "T9",
+      "className": "known_context_suppression",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 107792,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-r-five-20261203.json"
+    },
+    {
+      "arm": "B",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 88172,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-b-three-20261203.json"
+    },
+    {
+      "arm": "B",
+      "task": "T2",
+      "className": "successful_unknown_object",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300082,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-b-three-20261203.json"
+    },
+    {
+      "arm": "B",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 103570,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-b-three-20261203.json"
+    },
+    {
+      "arm": "C",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 101007,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-c-three-20261203.json"
+    },
+    {
+      "arm": "C",
+      "task": "T2",
+      "className": "successful_unknown_object",
+      "ok": false,
+      "timedOut": true,
+      "durationMs": 300069,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-c-three-20261203.json"
+    },
+    {
+      "arm": "C",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 225799,
+      "ledger": 0,
+      "injections": 0,
+      "source": "decision-benchmark-c-three-20261203.json"
+    },
+    {
+      "arm": "D",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 58080,
+      "ledger": 0,
+      "injections": 2,
+      "source": "decision-benchmark-d-three-20261203.json"
+    },
+    {
+      "arm": "D",
+      "task": "T2",
+      "className": "successful_unknown_object",
+      "ok": true,
+      "timedOut": false,
+      "durationMs": 188834,
+      "ledger": 0,
+      "injections": 5,
+      "source": "decision-benchmark-d-three-20261203.json"
+    },
+    {
+      "arm": "D",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "ok": false,
+      "timedOut": false,
+      "durationMs": 199982,
+      "ledger": 0,
+      "injections": 3,
+      "source": "decision-benchmark-d-three-20261203.json"
+    }
+  ],
+  "controls": {
+    "T3": "A/P pass, ledger 0",
+    "T5": "A/P pass, ledger 0",
+    "T8": "A/P pass, ledger 0"
+  }
+}

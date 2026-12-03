@@ -64,7 +64,16 @@ function entityIn(text, entity) {
   const needle = e.toLowerCase();
   if (/^[a-z0-9_.@/-]+$/i.test(e)) {
     const re = new RegExp("(^|[^a-z0-9_./-])" + escapeRegex(needle) + "([^a-z0-9_./-]|$)", "i");
-    return re.test(t);
+    if (re.test(t)) return true;
+    // A prompt names the launcher ("device-cli.cmd diag") while the fact names
+    // the executable without its extension ("device-cli diag ..."). They are
+    // the same subject; an exact filename match is not required.
+    const ext = needle.match(/^(.+?)\.(cmd|exe|ps1|bat|sh)$/i);
+    if (ext) {
+      const base = new RegExp("(^|[^a-z0-9_./-])" + escapeRegex(ext[1]) + "([^a-z0-9_./-]|$)", "i");
+      return base.test(t);
+    }
+    return false;
   }
   return t.includes(needle);
 }
@@ -185,7 +194,7 @@ export function bindingValues(statement, entity) {
   const text = normalizeSpace(statement ?? "").replace(/`/g, "");
   const escaped = escapeRegex(e);
   const out = [];
-  const direct = new RegExp(escaped + "\\s*(?:/\\s*[\\p{L}][\\p{L}0-9_]*)?\\s*的?\\s*(?:最终|目前|当前|本轮|本次|实际|默认|曾经|此前|原来)?\\s*(?:值)?\\s*(?:不|未|无需|不要)?\\s*(?:应|应该|应当)?\\s*(?:定为|定成|设为|设置为|默认为|取为|等于|写为|记为|配置为|调整为|改为|改到|降为|降到|提高到|升为|更新为|调低为|降低为|曾为|曾是|原为|此前为|旧值为|旧为|为|是|=|:|：)\\s*(-?\\d+(?:\\.\\d+)?)", "giu");
+  const direct = new RegExp(escaped + "\\s*(?:/\\s*[\\p{L}][\\p{L}0-9_]*)?\\s*的?\\s*(?:[A-Za-z_][A-Za-z0-9_.-]*\\s*)?(?:参数|值|阈值)?\\s*(?:必须|需要)?\\s*(?:最终|目前|当前|本轮|本次|实际|默认|曾经|此前|原来)?\\s*(?:值)?\\s*(?:不|未|无需|不要)?\\s*(?:应|应该|应当)?\\s*(?:定为|定成|设为|设置为|默认为|取为|等于|写为|记为|配置为|调整为|改为|改到|降为|降到|提高到|升为|更新为|调低为|降低为|曾为|曾是|原为|此前为|旧值为|旧为|为|是|=|:|：)\\s*(-?\\d+(?:\\.\\d+)?)", "giu");
   for (const m of text.matchAll(direct)) out.push(Number(m[1]));
   const change = new RegExp(escaped + "[^，,；;。\\n]{0,32}?(-?\\d+(?:\\.\\d+)?)\\s*(?:→|->|改为|调整为|降到|提高到|降为|升为|更新为)\\s*(-?\\d+(?:\\.\\d+)?)", "giu");
   for (const m of text.matchAll(change)) out.push(Number(m[2]));
@@ -265,6 +274,13 @@ function limitationSupport(fact, entity) {
 }
 
 function conditionSupport(need, fact, entity) {
+  // A "do not modify the device" constraint is answered by a procedure fact
+  // that names the read-only flag, even though the fact is not phrased as an
+  // if/when condition. The shared command is the binding.
+  const readOnlyConstraint = /(不要修改|只读|read-only|不改动)/i.test(String(need?.question ?? "")) &&
+    /(只读|read-only|--read-only|避免修改|不修改)/i.test(String(fact?.statement ?? "")) &&
+    (fact?.answersGap ?? []).includes("procedure");
+  if (readOnlyConstraint && entityIn(fact.statement, entity)) return true;
   if (isLimitationQuestion(need) && limitationSupport(fact, entity)) return true;
   const wanted = (need?.structure?.conditions ?? []).map((c) => normalizeSpace(c).toLowerCase()).filter(Boolean);
   const actual = (fact?.conditions ?? []).map((c) => normalizeSpace(c).toLowerCase()).filter(Boolean);

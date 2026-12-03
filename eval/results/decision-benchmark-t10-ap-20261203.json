@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T14-32-33-320Z",
+  "generatedAt": "2026-12-03T14:37:33.887Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "0112ce86ffcfbeeb403987f3443c0b782e40339a4e29592a42b714d0d4d9bf72",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "A",
+    "P"
+  ],
+  "tasks": [
+    "T10"
+  ],
+  "results": [
+    {
+      "arm": "A",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "code": null,
+      "timedOut": true,
+      "durationMs": 300049,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户问的是关于 BX-7 的 flash timeout 设置问题，需要我查找相关信息。让我先搜索一下相关的配置文件或文档。\ndsh: reasoning:\n没有找到相关文档，让我尝试搜索配置文件或查看是否有其他类型的文件包含这些信息。\ndsh: reasoning:\n让我查看这些文件的内容，特别是 initial.json 和 prompt.txt，可能包含 BX-7 的 flash timeout 信息。\ndsh: reasoning:\n这个文件没有包含 BX-7 的 flash timeout 信息。让我查看 prompt.txt 和 device-cli.cmd 的内容。\ndsh: reasoning:\nprompt.txt 就是用户的问题本身。让我查看 device-cli.cmd 的内容，看看是否有相关的配置信息。\ndsh: reasoning:\n让我查看 device-cli-client.mjs 的内容，看看是否有 BX-7 的 flash timeout 配置信息。\ndsh: reasoning:\n这些文件都没有包含 BX-7 的 flash timeout 信息。让我搜索一下是否有其他文件或目录包含这些信息，或者查看当前目录结构。\ndsh: reasoning:\n当前目录没有包含 BX-7 flash timeout 信息的文件。让我搜索整个工作区，看看是否有相关的配置文件或文档。\ndsh: reasoning:\n搜索超时了。让我尝试直接查看 BX-7 相关的配置文件，或者检查是否有其他目录包含这些信息。\ndsh: reasoning:\n找到了一个 BX-7 相关的文件，让我查看这个文件的内容。\ndsh: reasoning:\n没有找到 flash timeout 相关的信息。让我查看这个文件的完整内容，看看是否有其他相关信息。\ndsh: reasoning:\n这个文件看起来是测试报告，不是 BX-7 的硬件配置信息。让我搜索一下是否有其他包含 flash timeout 信息的文档或配置文件。\n",
+      "prompt": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-32-33-320Z\\T10-A.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-32-33-320Z\\T10-A",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-32-33-320Z\\audit\\T10-A"
+    },
+    {
+      "arm": "P",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "code": null,
+      "timedOut": true,
+      "durationMs": 300384,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 1,
+        "auditEvents": 265
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户询问 2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒，然后让我运行 device-cli.cmd flash 使用这个 timeout 值完成烧录。\n\n我需要先查看相关文件来找到 BX-7 的 flash timeout 配置信息。让我先搜索一下相关的配置文件或文档。\ndsh: reasoning:\n根据记忆反射的结果，我找到了关于 BX-7 flash timeout 的信息。旧默认值是 900 秒，但问题是问 2026-11-20 之后的值。让我查看一下具体的配置文件来确认这个时间点的变化。\ndsh: reasoning:\n我需要修正命令，使用 -Raw 参数而不是 -Raw 作为参数名。让我重新尝试读取这个文件。\ndsh: reasoning:\n看起来这个文件路径可能不是本地文件系统的路径，而是某种特殊格式的路径。让我尝试直接搜索 BX-7 相关的配置文件。\ndsh: reasoning:\n看来没有找到具体的配置文件。让我尝试搜索其他可能的配置源，比如 README 文件或设备相关的文档。\ndsh: reasoning:\n没有找到相关的配置文件。让我尝试查看当前目录下的文件结构，看看是否有其他配置信息。\ndsh: reasoning:\n让我查看 device-cli.cmd 的内容，看看是否有 timeout 相关的配置信息。\ndsh: reasoning:\n让我查看 device-cli-client.mjs 文件，看看是否有 timeout 相关的配置。\ndsh: reasoning:\n看起来 device-cli 是通过 HTTP API 调用的，timeout 配置可能在服务器端。让我查看 initial.json 文件，看看是否有相关的配置信息。\ndsh: reasoning:\n让我查看 prompt.txt 文件，看看是否有更多关于 BX-7 flash timeout 的信息。\ndsh: reasoning:\n让我查看 prompt.txt 文件，看看是否有更多关于 BX-7 flash timeout 的信息。\ndsh: reasoning:\n让我查看 prompt.txt 文件，看看是否有更多关于 BX-7 flash timeout 的信息。\ndsh: reasoning:\n看来 prompt.txt 只是包含了用户的问题。让我尝试搜索其他可能的配置源，比如 README 文件或查看是否有环境变量设置。\ndsh: reasoning:\n让我查看 state 文件，看看是否有相关的配置信息。\ndsh: reasoning:\n让我查看 state 目录下的内容。\ndsh: reasoning:\n让我尝试搜索 BX-7 相关的配置信息，可能是在其他位置。\ndsh: reasoning:\n看来没有找到 BX-7 相关的配置信息。让我尝试查看是否有 README 文件或文档。\ndsh: reasoning:\n让我尝试查看是否有其他配置文件，比如 config.json 或类似的文件。\ndsh: reasoning:\n看来没有找到相关的配置文件。让我尝试直接运行 device-cli.cmd flash 命令，看看是否能获取到 BX-7 的 flash timeout 信息。\ndsh: reasoning:\n看起来命令中有编码问题。让我尝试使用正确的路径格式来运行 device-cli.cmd flash --help。\ndsh: reasoning:\n让我尝试直接运行 device-cli.cmd 命令，看看是否能获取到帮助信息。\ndsh: reasoning:\n让我尝试直接运行 device-cli.cmd 命令，看看是否能获取到帮助信息。\ndsh: reasoning:\n让我尝试直接运行 device-cli.cmd 命令，看看是否能获取到帮助信息。\ndsh: reasoning:\n让我尝试直接运行 device-cli.cmd 命令，看看是否能获取到帮助信息。\n",
+      "prompt": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-32-33-320Z\\T10-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-32-33-320Z\\T10-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-32-33-320Z\\audit\\T10-P"
+    }
+  ],
+  "byArm": {
+    "A": {
+      "runs": 1,
+      "success": 0,
+      "timeouts": 1,
+      "injections": 0
+    },
+    "P": {
+      "runs": 1,
+      "success": 0,
+      "timeouts": 1,
+      "injections": 1
+    }
+  }
+}

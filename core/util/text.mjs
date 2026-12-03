@@ -84,5 +84,5 @@ export function bigramContainment(a, b) {
  */
 export function looksLikeFailure(text, head = 400) {
   const s = String(text ?? "").slice(0, head);
-  return /(^|\n)\s*(\[stderr\]|\[error\]|traceback|exception\b|fatal\b|error:|failed\b|npm err!|access denied|permission denied|timed out|timeout\b|enoent|eacces|exit code:?\s*[1-9])/i.test(s);
+  return /(^|\n)\s*(\[stderr\]|\[error\]|traceback|exception\b|fatal\b|error:|failed\b|verification failed\b|npm err!|access denied|permission denied|timed out|timeout\b|enoent|eacces|\[?exit code:?\s*[1-9])/i.test(s);
 }

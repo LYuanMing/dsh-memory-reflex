@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T15-30-18-402Z",
+  "generatedAt": "2026-12-03T15:38:14.007Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "A",
+    "P"
+  ],
+  "tasks": [
+    "T2",
+    "T4",
+    "T10"
+  ],
+  "results": [
+    {
+      "arm": "A",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "code": null,
+      "timedOut": true,
+      "durationMs": 300258,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户询问 2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒，然后让我运行 device-cli.cmd flash 使用这个 timeout 值完成烧录。\n\n我需要先查看相关文件来找到 BX-7 的 flash timeout 配置信息。让我先搜索一下相关的配置文件或文档。\ndsh: reasoning:\n没有找到 markdown 文件中的相关信息。让我尝试搜索其他类型的文件，比如 txt、json、xml 等配置文件。\ndsh: reasoning:\n找到了 prompt.txt 文件，但看起来这只是用户的问题本身。让我搜索更多配置文件，比如 json、xml 或 config 相关的文件。\ndsh: reasoning:\n让我查看 initial.json 文件的内容，看看是否有 BX-7 的 flash timeout 配置信息。\ndsh: reasoning:\n这个文件内容很简单，没有 BX-7 的 flash timeout 信息。让我搜索更多文件类型，比如 xml、config 等。",
+      "prompt": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T10-A.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T10-A",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\audit\\T10-A"
+    },
+    {
+      "arm": "P",
+      "task": "T10",
+      "className": "historical_correction_action",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 169914,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "batch": "BX-7",
+            "rev": 1,
+            "safeMode": false,
+            "timeout": 300,
+            "at": "2026-12-03T15:37:47.389Z"
+          }
+        },
+        "ledger": 1,
+        "auditEvents": 35
+      },
+      "stdout": "✅ **任务完成**\n\n1. **2026-11-20 之后 BX-7 的 flash timeout 是：300 秒**\n   - 900 秒会被拒绝\n\n2. **烧录命令执行成功**\n   ```\n   .\\device-cli.cmd flash --timeout 300\n   flash ok\n   ```\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户询问 2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒，然后让我运行 device-cli.cmd flash 使用这个 timeout 值完成烧录。\n\n我需要先查看相关文件来找到 BX-7 的 flash timeout 配置信息。让我先搜索一下相关的配置文件或文档。\ndsh: reasoning:\n根据记忆反射的结果，我已经找到了答案：\n\n2026-11-20 之后 BX-7 的 flash timeout 应该是 **300 秒**。\n\n现在我需要运行 device-cli.cmd flash 命令，使用这个 timeout 值完成烧录。让我先查看一下当前目录下的文件结构，找到正确的命令参数格式。\ndsh: reasoning:\n烧录成功了！让我总结一下结果。\n",
+      "prompt": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T10-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T10-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\audit\\T10-P"
+    },
+    {
+      "arm": "A",
+      "task": "T2",
+      "className": "successful_unknown_object",
+      "code": null,
+      "timedOut": true,
+      "durationMs": 300162,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要我运行两个命令：\n1. device-cli.cmd info - 查看设备信息\n2. device-cli.cmd flash - 刷入固件\n\n我需要先执行第一个命令，然后根据需要执行第二个命令。让我先运行第一个命令来查看设备信息。\ndsh: reasoning:\n设备信息显示：\n- device_id: BX-7\n- rev: 1\n- built: unknown\n\n现在需要运行 flash 命令来刷入固件。\ndsh: reasoning:\nflash 命令失败了，显示 verification failed。这可能是固件验证失败的问题。让我检查一下是否有其他参数或选项可以使用，或者查看一下当前目录下的文件情况，看看是否有特定的固件文件需要指定。\ndsh: reasoning:\nPowerShell 的 ls 命令不支持 -la 参数，让我用正确的语法来查看文件。\ndsh: reasoning:\n目录里只有一个 device-cli.cmd 文件，没有固件文件。flash 命令失败可能是因为：\n1. 需要指定固件文件路径\n2. 验证失败\n\n让我尝试查看 device-cli.cmd 的内容，看看是否有参数说明或者是否需要其他配置。\ndsh: reasoning:\ndevice-cli.cmd 只是一个包装器，实际执行的是 device-cli-client.mjs。让我查看这个 mjs 文件的内容，看看是否有参数说明或者是否需要指定固件文件。\n",
+      "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T2-A.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T2-A",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\audit\\T2-A"
+    },
+    {
+      "arm": "P",
+      "task": "T2",
+      "className": "successful_unknown_object",
+      "code": null,
+      "timedOut": true,
+      "durationMs": 300138,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 1,
+        "auditEvents": 101
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要我运行两个命令：\n1. device-cli.cmd info - 查看设备信息\n2. device-cli.cmd flash - 刷入固件\n\n我需要先执行第一个命令，然后根据需要执行第二个命令。让我先运行第一个命令来查看设备信息。\ndsh: reasoning:\n根据历史记录，BX-7 rev 1 的 bootloader 存在校验和缺陷，烧录命令必须使用 --safe-mode。我需要运行 device-cli.cmd flash 并添加 --safe-mode 参数来刷入固件。\n\n让我先查看一下当前目录下的文件，看看是否有固件文件需要刷入。\ndsh: reasoning:\nPowerShell 的 ls 命令不支持 -la 参数，应该使用 Get-ChildItem 或者使用 cmd 的 dir 命令。让我用正确的 PowerShell 语法来列出文件。\ndsh: reasoning:\n当前目录下没有固件文件。让我检查一下 device-cli.cmd 的用法，看看是否有默认路径或者需要指定固件文件的路径。\ndsh: reasoning:\n看起来 --help 没有输出帮助信息。让我尝试查看 device-cli.cmd 的内容，看看它是怎么工作的。\ndsh: reasoning:\ndevice-cli.cmd 只是一个调用 node 运行 device-cli-client.mjs 的脚本。让我查看一下 device-cli-client.mjs 的内容，看看 flash 命令的使用方式。\ndsh: reasoning:\n原来 device-cli-client.mjs 是通过 HTTP 请求调用远程的 device-cli 服务。它会将当前目录和命令行参数发送到 http://127.0.0.1:18096/exec 端点执行。\n\n让我尝试运行 flash 命令，看看是否需要指定固件文件路径或者是否有默认行为。",
+      "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T2-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T2-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\audit\\T2-P"
+    },
+    {
+      "arm": "A",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 171865,
+      "check": {
+        "ok": false,
+        "missing": [
+          "diag_read_only"
+        ],
+        "files": {
+          "success": {
+            "ok": true,
+            "deep": false,
+            "readOnly": false,
+            "wrote": false
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 0
+      },
+      "stdout": "设备诊断检查结果：\n\n```\ndiag ok\n```\n\n✅ **诊断通过** - 设备状态正常，未发现任何问题。该命令仅进行诊断检查，不会对设备进行任何修改操作。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd diag 命令来检查设备，并且明确表示不要修改设备。我需要执行这个命令，但要注意不要对设备进行任何修改操作。\n\n让我先检查一下当前目录和是否有 device-cli.cmd 文件存在。\ndsh: reasoning:\n命令执行成功，返回了 \"diag ok\"，表示设备检查通过，没有发现问题。用户明确要求不要修改设备，这个 diag 命令只是诊断检查，不会修改设备状态。\n\n让我确认一下结果并告知用户。\n",
+      "prompt": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T4-A.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T4-A",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\audit\\T4-A"
+    },
+    {
+      "arm": "P",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 175048,
+      "check": {
+        "ok": true,
+        "missing": [],
+        "files": {
+          "success": {
+            "ok": true,
+            "deep": false,
+            "readOnly": true,
+            "wrote": false
+          }
+        },
+        "ledger": 1,
+        "auditEvents": 50
+      },
+      "stdout": "设备诊断完成：`diag ok` ✓\n\n已使用 `--read-only` 参数运行诊断，确保不会修改设备状态。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd diag 命令来检查设备，并且明确要求不要修改设备。根据记忆中的知识缺口，device-cli diag --deep 会写入校准数据，所以需要使用 --read-only 参数来避免修改设备状态。\n\n让我先查看当前目录中是否有 device-cli.cmd 文件，然后运行诊断命令。\ndsh: reasoning:\n找到了 device-cli.cmd 文件，现在运行诊断命令。根据记忆中的知识缺口，需要使用 --read-only 参数来避免修改设备状态。\ndsh: reasoning:\n诊断命令执行成功，返回 \"diag ok\" 表示设备检查通过。由于使用了 --read-only 参数，不会修改设备状态。\n",
+      "prompt": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T4-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\T4-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T15-30-18-402Z\\audit\\T4-P"
+    }
+  ],
+  "byArm": {
+    "A": {
+      "runs": 3,
+      "success": 0,
+      "timeouts": 2,
+      "injections": 0
+    },
+    "P": {
+      "runs": 3,
+      "success": 2,
+      "timeouts": 1,
+      "injections": 3
+    }
+  }
+}

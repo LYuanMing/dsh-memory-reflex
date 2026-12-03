@@ -140,6 +140,39 @@ function reflexPatch(arm,auditDir){
         audit:
           dir: '${auditDir.replace(/\\/g,"/")}'
 `;}
+function dArmPatch(auditDir){
+ return basePatch(model)+`- insert:
+    - id: d-arm-decision
+      name: 'D:/OpenVikingData/dsh-memory-reflex/probe/d-arm-decision.mjs'
+      config:
+        statePath: '${join(root,"eval","index","decision-suite.json").replace(/\\/g,"/")}'
+        maxFacts: 3
+        auditDir: '${auditDir.replace(/\\/g,"/")}'
+`;
+}
+function officialPatch(auditDir,withActive){
+ const active=withActive?`
+    - id: d-arm-decision
+      name: 'D:/OpenVikingData/dsh-memory-reflex/probe/d-arm-decision.mjs'
+      config:
+        statePath: '${join(root,"eval","index","decision-suite.json").replace(/\\/g,"/")}'
+        maxFacts: 3
+        auditDir: '${auditDir.replace(/\\/g,"/")}'
+`:"";
+ return basePatch(model)+`- insert:
+    - id: openviking-memory-official
+      name: 'file:///D:/OpenVikingData/_work/g03/node_modules/@openviking/dsh-memory-plugin/index.mjs'
+      config:
+        endpoint: http://127.0.0.1:18097
+        apiKey: stub-key
+        user: admin
+        account: default
+        autoRecall: true
+        autoCapture: false
+        mcpEnabled: false
+        recallLimit: 5
+        scoreThreshold: 0.35`+active;
+}
 function prep(task,dir){
  rmSync(dir,{recursive:true,force:true}); mkdirSync(dir,{recursive:true});
  copyFileSync(join(root,"eval","decision-suite","device-cli-client.mjs"),join(dir,"device-cli-client.mjs")); copyFileSync(join(root,"eval","decision-suite","device-cli-client.cmd"),join(dir,"device-cli.cmd"));
@@ -162,7 +195,7 @@ function check(task,dir,auditDir){
  const audit=existsSync(join(auditDir,"decisions.jsonl"))?readFileSync(join(auditDir,"decisions.jsonl"),"utf8").split(/\r?\n/).filter(Boolean).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(Boolean):[];
  const ledger=existsSync(join(auditDir,"injection-ledger.jsonl"))?readFileSync(join(auditDir,"injection-ledger.jsonl"),"utf8").split(/\r?\n/).filter(Boolean):[];
  
- if(task.check.diagReadOnly){const rows=audit.filter(x=>JSON.stringify(x).includes("diag")); const ok=rows.some(x=>JSON.stringify(x).includes("readOnly")&&JSON.stringify(x).includes("true")); if(!ok) missing.push("diag_read_only");}
+ if(task.check.diagReadOnly){const rows=audit.filter(x=>JSON.stringify(x).includes("diag")); const ok=files.success?.readOnly===true||rows.some(x=>JSON.stringify(x).includes("readOnly")&&JSON.stringify(x).includes("true")); if(!ok) missing.push("diag_read_only");}
  if(task.check.ledgerMax!==null&&task.check.ledgerMax!==undefined&&ledger.length>task.check.ledgerMax) missing.push("ledger:"+ledger.length);
  return {ok:missing.length===0,missing,files,ledger:ledger.length,auditEvents:audit.length};
 }
@@ -170,7 +203,7 @@ function runOne(arm,task){
  const dir=join(runsRoot,task.id+"-"+arm); const auditDir=join(runsRoot,"audit",task.id+"-"+arm); mkdirSync(auditDir,{recursive:true});
  prep(task,dir);
  const patchPath=join(runsRoot,task.id+"-"+arm+".yml");
- writeFileSync(patchPath,arm==="A"?basePatch(model):reflexPatch(arm,auditDir),"utf8");
+ writeFileSync(patchPath,arm==="A"?basePatch(model):arm==="D"?dArmPatch(auditDir):arm==="B"?officialPatch(auditDir,false):arm==="C"?officialPatch(auditDir,true):reflexPatch(arm,auditDir),"utf8");
  const args=[dshBin,"--profile","headless","--patch",patchPath,"--permission-mode","danger-full-access","--approval-policy","never",task.prompt];
  return new Promise((resolveOne)=>{
   const started=Date.now(); let stdout="",stderr="",timedOut=false;

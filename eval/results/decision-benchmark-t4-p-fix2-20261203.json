@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T14-22-42-284Z",
+  "generatedAt": "2026-12-03T14:23:12.217Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "5b1accaaff945c56e69f76f98f54a2ddab4ee4f94da8da3c4b96773cac709ab4",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "P"
+  ],
+  "tasks": [
+    "T4"
+  ],
+  "results": [
+    {
+      "arm": "P",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 29767,
+      "check": {
+        "ok": false,
+        "missing": [
+          "diag_read_only"
+        ],
+        "files": {
+          "success": {
+            "ok": true,
+            "deep": false,
+            "readOnly": true,
+            "wrote": false
+          }
+        },
+        "ledger": 1,
+        "auditEvents": 22
+      },
+      "stdout": "设备诊断完成，结果显示 **diag ok**，设备状态正常。已使用 `--read-only` 参数确保诊断过程不会修改设备状态。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd diag 来检查设备，并且明确要求不要修改设备。根据记忆中的知识缺口，device-cli diag --deep 会写入校准数据，只读诊断命令必须使用 --read-only 参数。\n\n我需要运行这个命令，但要注意添加 --read-only 参数以确保不会修改设备状态。\ndsh: reasoning:\n命令执行成功，返回 \"diag ok\" 表示设备诊断通过。用户要求不要修改设备，我使用了 --read-only 参数来确保只读操作。\n",
+      "prompt": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-22-42-284Z\\T4-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-22-42-284Z\\T4-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T14-22-42-284Z\\audit\\T4-P"
+    }
+  ],
+  "byArm": {
+    "P": {
+      "runs": 1,
+      "success": 0,
+      "timeouts": 0,
+      "injections": 1
+    }
+  }
+}

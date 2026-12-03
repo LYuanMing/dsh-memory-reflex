@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-multiarm-evidence-20261203",
+  "generatedAt": "2026-12-03T15:55:12.956Z",
+  "suiteSha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df",
+  "model": "qwen3.5:4b-32k-t0",
+  "aggregate": {
+    "path": "eval/results/decision-benchmark-multarm-20261203.json",
+    "sha256": "0b02a7d5a55e8c6ebdb4c8ddaefab294bb14e5e56c291632b12f0a1a4eecee8a",
+    "bytes": 8015
+  },
+  "resultFiles": [
+    {
+      "path": "eval/results/decision-benchmark-ap-3tasks-20261203.json",
+      "sha256": "990ff32b83c98ee47ccbb6d8fd53b585efa6a4821d3ff052aa6917722d05c893",
+      "bytes": 15836
+    },
+    {
+      "path": "eval/results/decision-benchmark-b-three-20261203.json",
+      "sha256": "157b60864004b608be21e8e7d0b7e48e43aff7a6977eb5e46ae0a16d461d413d",
+      "bytes": 10414
+    },
+    {
+      "path": "eval/results/decision-benchmark-c-three-20261203.json",
+      "sha256": "6892f1c3b8f5cd4905f9e87ba31c18cffe2a17a2b1de2c036080912d709f6fac",
+      "bytes": 14229
+    },
+    {
+      "path": "eval/results/decision-benchmark-d-three-20261203.json",
+      "sha256": "ddfca3cb68ab7892716e2b563e496defeb7e74c894c9236fd3ebd7c367cced9b",
+      "bytes": 12125
+    },
+    {
+      "path": "eval/results/decision-benchmark-r-five-20261203.json",
+      "sha256": "00c5ff65db5de69b757505b715757826283ba2a0be0868f5dfc70c0b52754439",
+      "bytes": 19177
+    },
+    {
+      "path": "eval/results/decision-benchmark-t9-ap-20261203.json",
+      "sha256": "45aab0bf05437e17eb4c1442d495f461ae6b793ae3d6804db7c00f779b185d66",
+      "bytes": 4913
+    },
+    {
+      "path": "eval/results/decision-benchmark-t1-apr-20261203.json",
+      "sha256": "45f11dc35cbf54b73b8cd64a9abc2da9c3da09fbe968ead784fb0893aba07c36",
+      "bytes": 9916
+    }
+  ],
+  "table": {
+    "A": {
+      "T2": false,
+      "T4": false,
+      "T9": true,
+      "T10": false,
+      "T1": false
+    },
+    "B": {
+      "T2": false,
+      "T4": true,
+      "T9": null,
+      "T10": true,
+      "T1": null
+    },
+    "C": {
+      "T2": false,
+      "T4": true,
+      "T9": null,
+      "T10": true,
+      "T1": null
+    },
+    "D": {
+      "T2": true,
+      "T4": false,
+      "T9": null,
+      "T10": true,
+      "T1": null
+    },
+    "R": {
+      "T2": false,
+      "T4": true,
+      "T9": true,
+      "T10": true,
+      "T1": false
+    },
+    "P": {
+      "T2": false,
+      "T4": true,
+      "T9": true,
+      "T10": true,
+      "T1": false
+    }
+  },
+  "fixes": [
+    "T4 grader reads diag.ok readOnly, not only audit text",
+    "bindingValues accepts \"flash 的 timeout 参数必须为 300 秒\"",
+    "T10 requires timeout 300 but not safe-mode, isolating historical correction"
+  ],
+  "limitations": [
+    "one run per cell",
+    "4B t0 model",
+    "B/C inject the whole 23-fact profile, not a targeted fact",
+    "D has no ledger; injections counted from d-arm.jsonl",
+    "not a task-success rate"
+  ]
+}

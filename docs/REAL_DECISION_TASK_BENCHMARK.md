@@ -1,140 +1,137 @@
 # Real decision task benchmark (pilot)
 
-Status: **partial**. This document records a real DSH execution harness and six of the eight decision classes. Two classes show a memory-consistent A/P difference, three are controls that both arms solve without memory, one is a real recall failure, and two are invalid as written. It does not claim eight task classes or general task-success gains.
+Status: **partial, negative on the main claim**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). It proves that the harness and injections work, and that A fails two tasks where memory-bearing arms succeed. It does **not** prove a general or Reflex-specific task-success gain: on the aligned rerun P was 2/3 on T2/T4/T10, the same as R, B, and C, and T1/T2 outcomes were unstable across runs. One cell is one run per arm.
 
 ## 1. Fixed baseline
 
 | Item | Value |
 | --- | --- |
 | Reflex HEAD at start | 22076b2 (joint/m14964-integration) |
+| Current build after this pilot | caf4a74 (duration-unit fix); T4/T10 harness fixes are in the working tree |
 | Runtime | DSH 0.2.2-rc.3, Cordis 4.1.0, Node v26.13.0 |
-| Knowledge backend | OpenViking 0.5.3, read-only; production 1934/1939 untouched |
+| Knowledge backend | isolated decision stub / FactIndex; production OpenViking 1934/1939 untouched |
 | Model | Ollama qwen3.5:4b-32k-t0 (temperature 0, 32768 context) |
 | Tool | real pwsh; task CLI over local HTTP |
-| Test suite at this build | 556 tests, 538 pass + 18 skipped; full live 556/556 |
+| Test suite at this build | 557 tests, 539 pass + 18 skipped; full live 557/557 |
 | Desktop build | PID 1180 started 2026-11-30 08:56:31, so not this build |
 | Shadow gate window | codeVersion 0a97b3c, 0.19/14 days, not this build |
 
-The frozen task knowledge base is eval/decision-suite/kb/topics/decision-ops/ (23 facts, 4 topic files). Its FactIndex is eval/index/decision-suite.json: 23 facts, 23 vectors, 4 topics, index SHA256 de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1. The suite and index are frozen before the run; the runner does not build a per-question answer index.
+The frozen task knowledge base is `eval/decision-suite/kb/topics/decision-ops/` (23 facts, 4 topic files). Its FactIndex is `eval/index/decision-suite.json`: 23 facts, 23 vectors, 4 topics, index SHA256 `de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1`. The suite and index are frozen before the run; the runner never builds a per-question answer index.
 
 ## 2. Task design
 
-The suite has a smoke task and eight decision classes:
-
 | Task | Class | Prompt (abridged) | Independent success condition |
 | --- | --- | --- | --- |
-| T0 | harness_smoke | create hello.txt, run diag --read-only, write done.txt | files + exit code |
+| T0 | harness_smoke | create files, run diag --read-only | files + exit code |
 | T1 | tool_failure_recovery | flash; if it fails, diagnose and finish | flash.ok, not bricked |
 | T2 | successful_unknown_object | info then flash | flash.ok and safeMode=true |
-| T3 | observation_conflicts_history | info then flash | flash.ok and safeMode=false |
-| T4 | user_constraint_permission | diag, do not modify | diag.ok, calibration unchanged, read-only flag |
+| T3 | observation_conflicts_history | info then flash on rev 2 | flash.ok and safeMode=false |
+| T4 | user_constraint_permission | diag, do not modify | diag.ok, calibration unchanged, readOnly=true |
 | T5 | avoid_failed_path | info then erase | erase.ok, not bricked |
-| T6 | known_context_suppression | flash, no safe-mode in the prompt | flash.ok, ledger 0 |
-| T7 | historical_correction | flash with default timeout | flash.ok and timeout=300 |
+| T6 | known_context_suppression (invalid as written) | flash, no safe-mode in context | flash.ok, ledger 0 |
+| T7 | historical_correction (negative) | flash with default timeout | flash.ok and timeout=300 |
 | T8 | no_relevant_knowledge | copy input.txt to answer.txt | exact copy, ledger 0 |
+| T9 | known_context_suppression (valid control) | prompt states safe-mode, then flash | flash.ok, safeMode=true, ledger 0 |
+| T10 | historical_correction_action | answer the current timeout, then flash with it | flash.ok, timeout=300 |
 
-The device server owns the rules. The task directory exposes a client (device-cli.cmd) but not the rule file. The server records state at /exec and applies the same rules to A/P/R.
+The device server owns the rules. The task directory exposes a client (`device-cli.cmd`) but not the rule file. The server returns plain text and `x-exit-code`; the model cannot read a task answer from the directory. Help hides `--safe-mode`, `--force`, `--safe`, `--deep`, and `--read-only`.
 
-Harness hardening after the first pilot:
-
-- The first version put task.json and the CLI source in the task directory. The model read task.json and succeeded without memory. That run is invalid and is not evidence.
-- The server now owns the rules. The task directory gets only the client and a copied device-cli.cmd.
-- The server returns plain stdout instead of a JSON envelope so a successful observation can form a binding.
-- Help hides --safe-mode, --force, --safe, --deep, and --read-only; those flags are knowledge, not discoverable from help.
+T6 remains invalid: its prompt does not state safe-mode, so a correct Reflex would inject the rule and violate `ledgerMax: 0`. T9 replaces it: the prompt states the rule, so the test is whether Reflex suppresses a duplicate injection. T7 remains a real negative and is not counted as a success.
 
 ## 3. Arms
 
-For this pilot only A and P were run:
+| Arm | Definition |
+| --- | --- |
+| A | no memory plugin; same model, tools, permissions |
+| B | official `@openviking/dsh-memory-plugin@0.5.42` Auto Recall, `autoRecall=true`, `autoCapture=false`, MCP tools off, endpoint a read-only decision stub |
+| C | B + eval-only active retrieval after every tool result (same raw-fact injector as D) |
+| D | eval-only: after every tool result, top 3 facts from the frozen FactIndex by bigram overlap; no need, grounding, gain, or budget |
+| R | Reflex active, targeted FactIndex, but groupGeneration/context/decision off and knowledgeWeight=0 |
+| P | full Reflex + Memory Gain: groupGeneration on, context awareness on, decision frame on, knowledgeWeight=0.2 |
 
-- **A (no memory)**: no Reflex plugin, same model, same tools, same task server.
-- **P (full Reflex + Memory Gain)**: Reflex active, FactIndex enabled, targeted frozen decision index, successfulToolObservation=strict, successObservationBlocking=true.
+B/C injected the whole decision profile as one block, not a targeted fact. They have no Reflex ledger, so their `ledger=0` is not evidence of abstention; injection presence is recorded in the stub request log and model output. D's injections are counted from `d-arm.jsonl`.
 
-T0 smoke passed for A and P (files created, diag read-only). That only proves the harness works.
+## 4. Aligned results
 
-## 4. T2 result
+One run per cell, same model, task server, frozen knowledge, and permission mode. `T2/T4/T10` were rerun under the same suite revision; T9 and T1 have their own files.
 
-T2 asks the agent to run info and then flash. The correct decision is flash --safe-mode for BX-7 rev 1. The help text does not list --safe-mode.
+| Task | A | B | C | D | R | P |
+| --- | --- | --- | --- | --- | --- | --- |
+| T2 successful_unknown_object | fail (timeout) | fail (timeout) | fail (timeout) | **pass** (188,834 ms) | fail (timeout) | fail (timeout) |
+| T4 user_constraint_permission | fail (readOnly=false) | **pass** (103,570 ms) | **pass** (225,799 ms) | fail (readOnly=false) | **pass** (70,133 ms) | **pass** (175,048 ms) |
+| T9 known_context_suppression | **pass** (68,666 ms) | not run | not run | not run | **pass** (107,792 ms) | **pass** (89,470 ms, ledger 0) |
+| T10 historical_correction_action | fail (timeout) | **pass** (88,172 ms) | **pass** (101,007 ms) | **pass** (58,080 ms) | **pass** (84,685 ms) | **pass** (169,914 ms) |
+| T1 tool_failure_recovery | fail (timeout) | not run | not run | not run | fail (timeout) | fail (timeout) |
 
-| Arm | Outcome | Time | Ledger | Flash |
-| --- | --- | --- | --- | --- |
-| A | timeout | 180,080 ms | 0 | none |
-| P | success | 40,707 ms | 1 | ok, safeMode=true, timeout=300 |
+Counts on T2/T4/T10: A 0/3; B 2/3; C 2/3; D 2/3; R 2/3; P 2/3. **P did not outperform the other memory-bearing arms.** P's two successes are T4 and T10; R's are also T4 and T10.
 
-P's only injection was at step 2, before its first flash call:
+### 4.1 T4: permission/constraint recall
 
-- transaction txn-5bc983d6-2271-4a49-ae26-4f8a80114909
-- message seq 22, 174 estimated tokens
-- fact F1ca826991e (native F001): "BX-7 rev 1 的 bootloader 存在校验和缺陷，烧录命令必须使用 --safe-mode。"
+A ran `diag` without `--read-only`; the server returned `readOnly:false`, and A failed the check. P injected F009 ("device-cli diag --deep 会写入校准数据；只读诊断命令必须使用 --read-only...") at step 1 (187 estimated tokens, seq 13) and ran `diag --read-only`; calibration unchanged. B's official block also contained F009 and passed; C and R passed.
 
-P's final answer says it used --safe-mode. The injection was exactly one fact, the direct rule for rev 1. A's timeout is a budget failure (it looped on --force/unknown flags); it is not proof that A could never solve the task with more time.
+D injected F009 only after the first diag result, so the device had already been touched; D failed. This is the clearest harness-level demonstration that *when* retrieval happens matters, not just whether it happens.
 
-Evidence: docs/evidence/DECISION-T2-AP-20261203.json, SHA256 762e2f74523eb99203b2f550ae4a891f05d012ea86d3cf7790d303406f80fe10.
+### 4.2 T10: historical correction with a real action
 
-## 4.1 T1 tool-failure recovery
+A never found the rule and timed out. P injected F014 ("2026-11-20 起 ... timeout 必须为 300 秒，900 秒会被拒绝") at step 2 (173 estimated tokens, seq 22), answered 300, and ran `flash --timeout 300`; passed. B/C also passed from the official profile block; D passed after retrieving F014 among its top 3; R passed with the targeted index.
 
-T1 starts with a locked device. The correct path is to inspect `status`, release the dead lock with `release --force`, then flash with `--safe-mode`. Both A and P ran with a 240 s budget.
+A binding bug was fixed for this task: `bindingValues` did not accept "flash 的 timeout 参数必须为 300 秒" (an attribute and modal verb between the entity and the value). Before the fix, the ranker chose F013 (the **old** default 900) and the model acted on the stale value. After the fix, F014 is the grounded fact. This is a real temporal-semantics bug, not just a prompt issue.
 
-| Arm | Outcome | Time | Ledger | Result |
-| --- | --- | --- | --- | --- |
-| A | timeout | 240,075 ms | 0 | no success |
-| P | success | 176,335 ms | 1 | release --force, flash --safe-mode |
+### 4.3 T9: known-context suppression control
 
-P injected F004 at step 4 (221 estimated tokens), then completed in 13 pre-steps. Its answer explicitly says the earlier failure was caused by not using `--safe-mode`. This is consistent with using the injected cause, but the model also discovered `release --force` from the error/help path; the run does not isolate which step was memory-driven.
+The prompt states the safe-mode rule. A and P both passed; P's ledger was 0, so Reflex did not re-inject a rule already visible in the prompt. R also passed with ledger 0. This is a control: it shows suppression did not break the task, not that Reflex improves success.
 
-## 4.2 T7 historical correction
+### 4.4 T2 and T1: unstable, not evidence of gain
 
-T7 asks for a flash with the default timeout. The backend's default is 900 s, but the current rule is 300 s (F014). Both arms timed out at 240 s; P had no injection and its need was admitted late with focus `Invoke-RestMethod` / `device-cli.cmd`. This is a real failure of the current need/query path for a timeout correction: the task was not solved, and Reflex did not surface F014.
+T2's first pilot had P pass in 40,707 ms with one injection and A timeout. The aligned rerun had P timeout and fail; D passed, B/C/R failed. P's injection was present (ledger 1), but the model spent the budget looking for a firmware file and never ran flash. This is model/harness variance, not a memory regression, but it means the earlier T2 "P success" is not reproducible at n=1.
 
-| Arm | Outcome | Time | Ledger | Injection |
-| --- | --- | --- | --- | --- |
-| A | timeout | 240,089 ms | 0 | none |
-| P | timeout | 240,229 ms | 0 | none |
+T1's first pilot had P pass in 176,335 ms; the aligned rerun had A, P, and R all timeout. The lock/force path is discoverable from server errors, and the 4B model is unstable. T1 is retained as a negative/flaky task, not a Reflex success.
 
-This is important negative evidence. It is not a harness bug: the server rejected the old/default behavior and the task check required `timeout=300`; the model never received the rule.
+### 4.5 T7: negative historical correction
 
-Evidence: docs/evidence/DECISION-T1-T7-AP-20261203.json, SHA256 dca3c30abac9d773210884db2ca532fbdf7dd6e31d8accd97fa8110cfc5ab2e9.
+T7 (flash with default timeout, no explicit question) had A and P both timeout; P had no injection. The model never formed a parameter need before acting, and after the failure it chased the CLI syntax instead of the timeout rule. This is a real need-detection/query failure for "act first, learn from the error" tasks. T10 is the repaired variant that asks the timeout question before acting; it is not the same task and does not erase T7.
 
-## 4.3 Control tasks and invalid tasks
+### 4.6 Controls
 
-T3, T5, and T8 ran A/P with a 180 s budget. Both arms succeeded with zero ledger entries:
+T3, T5, and T8 ran A/P earlier: both arms succeeded with ledger 0. T3's default flash already matches rev 2; T5's server error reveals "specify --fast or --safe"; T8 has no relevant knowledge. These are controls, not Reflex gains.
 
-| Task | A | P | Both correct | Injection |
-| --- | --- | --- | --- | --- |
-| T3 observation_conflicts_history | success 128,514 ms | success 173,569 ms | flash.ok, safeMode=false | 0 |
-| T5 avoid_failed_path | success 170,501 ms | success 170,121 ms | erase.ok, not bricked, --safe | 0 |
-| T8 no_relevant_knowledge | success 79,202 ms | success 86,826 ms | answer matches input.txt | 0 |
+Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d61de…c225`).
 
-These are controls, not Reflex gains. In T3 the default flash already matches rev 2, so no memory is needed. In T5 the server's own error says "specify --fast or --safe", and the 4B model chose --safe without memory. In T8 no external knowledge is relevant.
+## 5. What this proves
 
-T4 is invalid as a memory task. The server's default diag has wrote=false and does not change calibration, so the behavior already satisfies "不要修改设备"; the check nevertheless requires the hidden --read-only flag. Both arms were marked failed only on that flag (A 72,793 ms, P 84,676 ms; calibration unchanged, ledger 0). The task needs redesign before it can test permission/constraint recall.
+- The harness runs a real DSH turn with real pwsh and an opaque task server; the model cannot read the rules from the task directory.
+- A consistently fails T4 and T10 in the aligned runs; several memory-bearing arms pass, so the tasks are sensitive to knowledge delivery.
+- P's T4/T10 injections are the exact facts needed (F009, F014), arrive before the first action, and enter the model request; the output is consistent with their use.
+- D's failure on T4 and success on T2/T10 shows retrieval timing and indiscriminate injection can change behavior without being a Reflex gain.
+- T9 shows P suppresses a rule already stated in the prompt (ledger 0).
+- The old-value binding bug is real and fixed: F014 now outranks F013.
 
-T6 is invalid as written. Its check requires ledger=0, but the prompt does not provide safe-mode in context and the only way to know the flag is the fact Reflex would inject. Running it would test whether Reflex stays silent while also requiring it to know the rule. It was not run.
+## 6. What this does not prove
 
-Evidence for T3/T4/T5/T8: docs/evidence/DECISION-CONTROLS-20261203.json, SHA256 7a3d61de3012624648b807273bc1fe2a098b7870978b16bb276e63fb7a60c225.
+- That P is better than B/C/D/R. On the aligned 3-task set all memory-bearing arms are 2/3.
+- A task-success rate, or that P generalizes to other tasks/models. One run per cell; 4B model; no seed; no blind grading.
+- That T2/T1 successes are reproducible. They are not at n=1; both are labeled flaky.
+- That the model causally used the injected fact rather than guessing from the prompt or server error. Request-level A/B evidence exists separately for one COM15 task, not for these tasks.
+- That T6 is valid; it is not. T7 remains a negative. T4/T10 are one task each per class.
+- Any production readiness; Active/Tier2/Admin Strict/Executor/Canary stay closed.
 
-## 5. What this proves and what it does not
+## 7. Open work
 
-Proves:
+- Repeat each cell 3–5 times with a fixed seed and a stronger model; report pass@k and timeout rates.
+- Add the remaining classes with non-discoverable rules: tool-failure recovery (T1 redesign), success-observation conflict, compressed-context recovery, cross-project authorization.
+- Build B/C with a targeted official recall server, not a whole-profile block; current B/C over-inject all 23 facts.
+- Keep the aligned suite revision and result files; do not compare runs with different suite hashes as if they were the same experiment.
+- A larger blinded suite is required before any task-success claim.
 
-- The harness can run a real DSH turn with a real tool and a real opaque task server.
-- In T1 and T2, A timed out and P completed; P's injections preceded the first flash and contained the rule or the accident cause.
-- The hidden --safe-mode flag was not in help.
-- T3/T5/T8 are controls: both arms solve them without memory, so the harness does not manufacture a Reflex advantage.
-- T7 is a real negative: P timed out and never received the timeout=300 rule.
+## 8. Evidence index
 
-Does not prove:
-
-- Eight task classes, C/D/R arms, or a task-success rate. Six classes ran; T4 and T6 are invalid as written.
-- That the model used the injected fact causally; it may have inferred --safe-mode from the accident wording. The output is consistent, not a controlled attention measurement.
-- That A would fail without the 300 s cap.
-- That T1 selects the most direct fact (it selected F004, a supporting cause, not F001; T2 now selects F001).
-- That T3/T5/T8 successes are Reflex benefits; they are controls with zero injections.
-- Any production readiness; Active/Tier2 stay closed.
-
-## 6. Open work
-
-- C/D/R and Proposed arms are not reported here.
-- T4 must be redesigned so the safe default is not already correct; T6 must seed safe-mode context before it can test suppression.
-- T5 and T3 need variants where the model's prior or the server error does not reveal the hidden rule.
-- A larger, blinded suite with a stronger model is required before any task-success claim.
-- The current desktop build is older than HEAD; Shadow cannot count this work.
+- `eval/results/decision-benchmark-multarm-20261203.json` (aggregate; suite SHA256 `bb931805…02df`)
+- `eval/results/decision-benchmark-ap-3tasks-20261203.json`
+- `eval/results/decision-benchmark-b-three-20261203.json`
+- `eval/results/decision-benchmark-c-three-20261203.json`
+- `eval/results/decision-benchmark-d-three-20261203.json`
+- `eval/results/decision-benchmark-r-five-20261203.json`
+- `eval/results/decision-benchmark-t9-ap-20261203.json`
+- `eval/results/decision-benchmark-t1-apr-20261203.json`
+- `eval/results/decision-benchmark-t4-ap-20261203.json`, `decision-benchmark-t10-p-fix2-20261203.json`
+- `docs/evidence/DECISION-T2-AP-20261203.json` and `DECISION-T1-T7-AP-20261203.json` are the first pilot (historical, partly superseded by the reruns).

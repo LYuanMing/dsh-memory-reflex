@@ -33,8 +33,11 @@ function entityMatch(need, fact) {
   // conversational label is rejected even though grounding found the attribute.
   const required = [...(need.entities ?? []), primaryEntity(need)].filter(Boolean);
   if (!required.length) return true;
-  const text = (fact.statement + " " + (fact.entities ?? []).join(" ")).toLowerCase();
-  return required.some((e) => text.includes(String(e).toLowerCase()));
+  const text = fact.statement + " " + (fact.entities ?? []).join(" ");
+  // Use the same entity matcher as grounding: a launcher filename in the
+  // question ("device-cli.cmd") matches the executable in the fact
+  // ("device-cli"). A raw substring test rejected that otherwise-grounded fact.
+  return required.some((e) => containsEntity(text, e));
 }
 
 /**

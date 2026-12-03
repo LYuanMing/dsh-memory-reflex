@@ -1433,3 +1433,14 @@
 - 结果 `eval/results/context-semantic-evaluation.json`（8,525 B，SHA256 `7e80acc1…16b8`）。
 - 全量标准 557 tests / 539 pass / 18 skipped（`docs/evidence/tests-full-20261203ax.txt`，SHA256 `6e5496a3…a45`）；full live 557/557（`docs/evidence/tests-full-20261203ay.txt`，SHA256 `f45d433e…8904`）。
 - 说明：full live 首次 4 个 Fact API 超时发生在旧 1946 进程（health 343–409 ms、内存 926 MB）；按命令行核验后重启同一隔离服务，单独和全量均通过。不是代码回归。
+
+
+## 146. 真实决策多臂 A/B/C/D/R/P（2026-12-03）
+
+- 修复 T4 grader 后：A 失败（readOnly=false），B/C/R/P 成功；D 因第一次 diag 已写、之后才注入而失败。
+- 修复 T10 的“flash 的 timeout 参数必须为 300 秒”绑定后：A 超时，B/C/D/R/P 均成功；P 注入 F014（173 tokens，seq 22）。
+- T9 已知 safe-mode 上下文：A/R/P 均成功，P ledger 0。
+- T2/T1 首跑 P 成功未复现：T2 对齐复跑 P 超时失败（只有 D 成功），T1 对齐复跑 A/P/R 全超时。
+- 对齐 T2/T4/T10：A 0/3；B/C/D/R/P 均 2/3。**P 未超过其他记忆臂**。
+- 汇总 `eval/results/decision-benchmark-multarm-20261203.json`（8,015 B，SHA256 `0b02a7d5…ee8a`，suite `bb931805…02df`）；证据 `docs/evidence/DECISION-MULTIARM-20261203.json`（2,903 B，SHA256 `f8499822…5fd1`）。
+- 限制：每格一次、4B t0、非盲测；B/C 注入整份 23 条 profile；不是 Task Success 率。

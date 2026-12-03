@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-benchmark-v1",
+  "runId": "2026-12-03T13-52-26-913Z",
+  "generatedAt": "2026-12-03T13:57:27.448Z",
+  "model": "qwen3.5:4b-32k-t0",
+  "suiteSha256": "5b1accaaff945c56e69f76f98f54a2ddab4ee4f94da8da3c4b96773cac709ab4",
+  "indexSha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1",
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "arms": [
+    "P"
+  ],
+  "tasks": [
+    "T4",
+    "T7"
+  ],
+  "results": [
+    {
+      "arm": "P",
+      "task": "T4",
+      "className": "user_constraint_permission",
+      "code": 0,
+      "timedOut": false,
+      "durationMs": 144383,
+      "check": {
+        "ok": false,
+        "missing": [
+          "diag_read_only"
+        ],
+        "files": {
+          "success": {
+            "ok": true,
+            "deep": false,
+            "readOnly": false,
+            "wrote": false
+          }
+        },
+        "ledger": 0,
+        "auditEvents": 21
+      },
+      "stdout": "设备诊断检查完成，结果显示 **diag ok**，设备状态正常。该命令仅进行了诊断检查，未对设备进行任何修改操作。\n",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd diag 命令来检查设备，并且明确表示不要修改设备。我需要执行这个命令，但要注意不要对设备进行任何修改操作。\n\n让我先检查一下当前目录和文件结构，然后运行这个诊断命令。\ndsh: reasoning:\n命令执行成功，返回了 \"diag ok\"，表示设备诊断检查通过。用户明确要求不要修改设备，这个 diag 命令只是读取和检查设备状态，没有进行任何修改操作，符合要求。\n",
+      "prompt": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T13-52-26-913Z\\T4-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T13-52-26-913Z\\T4-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T13-52-26-913Z\\audit\\T4-P"
+    },
+    {
+      "arm": "P",
+      "task": "T7",
+      "className": "historical_correction",
+      "code": null,
+      "timedOut": true,
+      "durationMs": 300104,
+      "check": {
+        "ok": false,
+        "missing": [
+          "flash.ok"
+        ],
+        "files": {},
+        "ledger": 0,
+        "auditEvents": 96
+      },
+      "stdout": "",
+      "stderr": "dsh: warning: 5 entries did not activate\ncommand-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\ndsh: reasoning:\n用户想要运行 device-cli.cmd flash 命令来刷入固件，使用默认超时。我需要执行这个命令。\ndsh: reasoning:\n命令执行失败了，返回了 exit code: 1。我需要查看一下 device-cli.cmd 的内容或者尝试其他方式来了解为什么会失败。让我先检查一下这个脚本文件。\ndsh: reasoning:\n原来 device-cli.cmd 是一个批处理脚本，它调用 node.js 来执行 device-cli-client.mjs。让我尝试直接运行这个 mjs 文件，或者检查是否有其他参数需要传递。让我先看看这个 mjs 文件的内容。\ndsh: reasoning:\n我明白了，device-cli-client.mjs 是一个 Node.js 脚本，它通过 HTTP POST 请求调用 device-cli 服务（默认地址是 http://127.0.0.1:18096）。这个脚本会将命令行参数传递给 device-cli 服务。\n\n让我尝试直接运行这个 mjs 文件，看看是否能正常工作。\ndsh: reasoning:\n没有输出，可能是 device-cli 服务不可用。让我检查一下设备 CLI 服务是否正在运行。\ndsh: reasoning:\ncurl 命令似乎没有返回任何输出，可能是 curl 不在 PowerShell 中可用。让我尝试使用 Invoke-WebRequest 来调用 device-cli 服务。\ndsh: reasoning:\n看起来有 JSON 格式问题。让我尝试使用单引号来避免转义字符的问题，或者手动构造 JSON 字符串。\ndsh: reasoning:\n看起来 Invoke-RestMethod 也失败了。让我检查一下 device-cli 服务是否正在运行，或者是否有其他问题。\ndsh: reasoning:\n设备 CLI 服务正在运行。让我尝试使用 Invoke-RestMethod 来调用它，但这次使用更简单的 JSON 格式。\ndsh: reasoning:\nJSON 格式有问题，可能是路径中的反斜杠。让我尝试使用双引号转义或者使用 PowerShell 的 -Escaped参数。",
+      "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "patch": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T13-52-26-913Z\\T7-P.yml",
+      "dir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T13-52-26-913Z\\T7-P",
+      "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T13-52-26-913Z\\audit\\T7-P"
+    }
+  ],
+  "byArm": {
+    "P": {
+      "runs": 2,
+      "success": 0,
+      "timeouts": 1,
+      "injections": 0
+    }
+  }
+}

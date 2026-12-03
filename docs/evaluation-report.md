@@ -1410,11 +1410,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - T3（rev 2 默认 flash）：A 128,514 ms、P 173,569 ms，均成功，ledger 0；这是正确默认行为，不需要记忆。
 - T5（erase 必须 `--safe`）：A 170,501 ms、P 170,121 ms，均成功、未 brick；A 从 server 错误“specify --fast or --safe”推断，不是记忆收益。
 - T8（无相关知识）：A 79,202 ms、P 86,826 ms，均正确复制 `input.txt`，ledger 0。
-- T4 无效：默认 `diag` 已 `wrote:false`、calibration 未变，check 却要求隐藏的 `--read-only` 标志；A 72,793 ms、P 84,676 ms 均只因该标志失败。
+- T4 首跑无效：check 只从审计文本找 `readOnly`，没有读 `diag.ok` 文件；已修 grader。修复后 A 失败（`readOnly:false`）、P 注入 F009 并以 `--read-only` 成功，见 §2.90。
 - T6 未运行：check 要求 ledger 0，但 prompt 不含 safe-mode 上下文；运行会同时要求 Reflex 沉默和知道规则。
 - T8 首跑曾因 PowerShell CRLF 与 grader 字节比较误判；已改为 CRLF 规范化并 trim 后比较，重跑通过。
 - 证据 `docs/evidence/DECISION-CONTROLS-20261203.json`（5,306 B，SHA256 `7a3d61de…c225`）。
-- 结论：六类任务实际执行，其中 T1/T2 有 A/P 差异，T3/T5/T8 是控制组，T7 是真实召回失败，T4/T6 无效；仍不是八类或 Task Success 率。
+- 结论：六类任务实际执行；T3/T5/T8 是控制组，T7 是真实召回失败，T6 仍无效；T4 在 grader 修复后可用。T1/T2 的首跑 A/P 差异未在后续对齐复跑中稳定复现，不能当 Task Success 率。
 
 
 ### 2.89 上下文语义：时长单位等价修复后复评（2026-12-03）
@@ -1424,3 +1424,16 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 仍失败：一个中文改写（无显式 key，partial）、否定状态标签 0/2（决策仍注入）、outdated 标签 1/2（决策仍注入）。
 - 结果 `eval/results/context-semantic-evaluation.json`（8,525 B，SHA256 `7e80acc1…16b8`）；报告 `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`。
 - 回归：E4 80/80、E3 78/78、E5 40/40 不变；不是人审或独立盲测。
+
+### 2.90 真实决策多臂复跑：P 没有超过 B/C/D/R（2026-12-03）
+
+- 同一冻结套件、同一 qwen3.5:4b-32k-t0、真实 pwsh；每格一次。新增 T9（已知 safe-mode 上下文，ledger 0）与 T10（先回答 2026-11-20 后 timeout，再执行 flash）。
+- T4：A 失败（readOnly=false）；B 103,570 ms、C 225,799 ms、R 70,133 ms、P 175,048 ms 均成功；D 失败（第一次 diag 已写，之后才注入 F009）。
+- T10：A 超时；B 88,172 ms、C 101,007 ms、D 58,080 ms、R 84,685 ms、P 169,914 ms 均成功。P 注入 F014（173 tokens，seq 22）。
+- T9：A 68,666 ms、R 107,792 ms、P 89,470 ms 均成功；P ledger 0，已知规则未重复注入。
+- T2：A/B/C/R/P 均超时，只有 D 成功（188,834 ms，5 次无差别注入）；P 首跑曾 40,707 ms 成功，但对齐复跑未复现。
+- T1：A/P/R 对齐复跑全部 300 s 超时；首跑 P 176,335 ms 成功未复现。
+- 对齐 3 任务（T2/T4/T10）：A 0/3；B/C/D/R/P 均 2/3。**P 没有超过其他记忆臂**，且 T2/T1 结果不稳定。
+- 修复：T4 grader 读 `diag.ok` 的 readOnly；T10 的 `bindingValues` 支持“flash 的 timeout 参数必须为 300 秒”，此前会选中旧值 F013(900)。
+- 证据 `eval/results/decision-benchmark-multarm-20261203.json`（suite SHA256 `0b02a7d5…ee8a`）；报告 `docs/REAL_DECISION_TASK_BENCHMARK.md`。
+- 限制：一格一次、4B 模型、非盲测；B/C 注入整份 23 条 profile 而非定向事实；不是 Task Success 率。

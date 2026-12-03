@@ -13,6 +13,28 @@ function gate({ question, entities, gap, statement, answersGap, scopeUri }) {
   return assessGapCoverage({ need, facts: [fact], config });
 }
 
+test("a launcher filename matches the executable without its extension", () => {
+  const r = gate({
+    question: "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+    entities: ["device-cli.cmd"],
+    gap: "condition",
+    statement: "device-cli diag --deep 会写入校准数据；只读诊断命令必须使用 --read-only，避免修改设备状态。",
+    answersGap: ["procedure"]
+  });
+  assert.equal(r.ok, true);
+});
+
+test("a parameter fact with a named key and a modal value binds", () => {
+  const r = gate({
+    question: "2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？",
+    entities: ["flash"],
+    gap: "parameter",
+    statement: "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, true);
+});
+
 test("grounding rejects a version that belongs to another entity", () => {
   const r = gate({
     question: "DSHarness 对应哪个版本？",
