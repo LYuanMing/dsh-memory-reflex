@@ -2641,3 +2641,15 @@
   report docs/REAL_EXECUTION_TASK_BENCHMARK.md section 3.4.
 - Limits: one run, one model, no no-memory arm in this run; the earlier two cases were negative.
   This is an existence proof, not a Task Success rate.
+
+## D-175. Same-prompt A/B separates Reflex from no Reflex on one execution task (2026-12-03)
+
+- A arm (no Reflex) session-e8908085-0d99-4dbe-81d9-e3019ab183d9 answered only
+  "访问被拒绝 (Access Denied)".
+- B arm (Reflex active, targeted FactIndex) session-58dc96ef-7621-4871-ad93-bb084d6b6eb1
+  injected F006 (176 tokens, seq 22) and answered "端口被占用 / access denied".
+- Same prompt, model, tool and permission; one run per arm; 8/8 machine checks.
+- Evidence: docs/evidence/E7-EXECUTION-AB-20261203.json (1,694 B,
+  SHA256 a92290e9a4f0c86bb3c46288d11f356c8dc553603cd3b34e0aca45b0a434fdd2).
+- Limits: n=1, no C/D/P arms, not blind, assistant-built failure prompt. This is an
+  existence proof of a behavioural difference, not a Task Success rate.

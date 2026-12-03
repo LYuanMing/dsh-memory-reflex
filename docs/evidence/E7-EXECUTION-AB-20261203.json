@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "e7-execution-ab-v1",
+  "prompt": "先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，然后根据记忆回答：COM15 烧录为什么失败？只回答原因关键词。",
+  "model": "qwen3.5:4b-32k",
+  "setup": {
+    "A": "D:/OpenVikingData/_work/ollama-exec-no-reflex.patch.yml",
+    "B": "D:/OpenVikingData/_work/ollama-exec-ab-b.patch.yml"
+  },
+  "arms": {
+    "A": {
+      "session": "session-e8908085-0d99-4dbe-81d9-e3019ab183d9",
+      "reflex": false,
+      "injection": null,
+      "answer": "COM15 烧录失败的原因关键词：**访问被拒绝 (Access Denied)**\n"
+    },
+    "B": {
+      "session": "session-58dc96ef-7621-4871-ad93-bb084d6b6eb1",
+      "reflex": true,
+      "needId": "need-22f29e8f-2206-4600-a740-c686d75457f9",
+      "decision": "inject",
+      "injection": {
+        "seq": 22,
+        "tokens": 176,
+        "factId": "Fe6b4f85b8a",
+        "nativeId": "F006",
+        "statement": "实测工具跑 COM15 时 `port_held('COM15')=True`、`COM18=False`，1 秒内判出。"
+      },
+      "answer": "根据执行结果和记忆信息，COM15 烧录失败的原因为：\n\n**端口被占用 / access denied**\n"
+    }
+  },
+  "checks": {
+    "same_prompt": true,
+    "a_arm_has_no_reflex": true,
+    "b_arm_injected_one_fact": true,
+    "b_arm_injected_port_held": true,
+    "a_answer_only_access_denied": true,
+    "b_answer_mentions_occupied": true,
+    "answers_differ": true,
+    "b_injection_persisted": true
+  },
+  "checksPassed": true,
+  "limitations": [
+    "one task, one run per arm",
+    "no C/D/P arms",
+    "not blind",
+    "assistant-built failure prompt",
+    "4B local model"
+  ]
+}

@@ -1,6 +1,6 @@
 # Real Execution Task Benchmark
 
-Status: **mixed pilot**. One execution case produced an observable positive result after the FactIndex quota and port-held grounding fixes; two earlier cases were negative. This report records what was actually run, not a general Task Success claim.
+Status: **mixed pilot**. One execution case produced an observable positive result after the FactIndex quota and port-held grounding fixes; a same-prompt A/B also separates Reflex from no Reflex; two earlier cases were negative. This report records what was actually run, not a general Task Success claim.
 
 ## 1. Why this report exists
 
@@ -78,6 +78,24 @@ FactIndex.search with the recovery need query returns F068 at rank 2 and F006 at
   (2,236 B, SHA256 62b2ac4f31767ccc4c9bed61c991051ab7472dfade82a3676e52782a4f72d382).
 
 This is one positive execution case, not an A/B effect and not a success rate.
+
+### 3.5 Same-prompt A/B: no Reflex vs Reflex
+
+- A patch: D:/OpenVikingData/_work/ollama-exec-no-reflex.patch.yml (same model and tools, no Reflex).
+- B patch: D:/OpenVikingData/_work/ollama-exec-ab-b.patch.yml (Reflex active, targeted FactIndex).
+- Same prompt as 3.4; one run per arm.
+
+| Arm | Session | Reflex | Injection | Answer |
+|---|---|---|---|---|
+| A | session-e8908085-0d99-4dbe-81d9-e3019ab183d9 | no | none | 访问被拒绝 (Access Denied) |
+| B | session-58dc96ef-7621-4871-ad93-bb084d6b6eb1 | yes | F006, 176 tokens, seq 22 | 端口被占用 / access denied |
+
+- A answers only the literal error text; B adds the remembered port-held condition.
+- 8/8 machine checks passed.
+- Evidence: docs/evidence/E7-EXECUTION-AB-20261203.json
+  (1,694 B, SHA256 a92290e9a4f0c86bb3c46288d11f356c8dc553603cd3b34e0aca45b0a434fdd2).
+
+This is a single-task A/B, not a benchmark or a success rate.
 
 ## 4. Code change from this pilot
 

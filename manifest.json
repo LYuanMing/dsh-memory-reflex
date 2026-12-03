@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "9d7291de9277a174a84219fcb56016fd467834b3eb59001d05d88e67e85c5714",
-      "bytes": 311371
+      "sha256": "c11826d0a34cdcce19973b2fa2afb8cf800b498817f508df45e531439517482c",
+      "bytes": 312134
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -1034,13 +1034,13 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "f3b6412665e0e96f5240e4ac7d10b98c2c1696575ed21a56e0914fb9a3bdfd6b",
-      "bytes": 8673
+      "sha256": "9b6deeb97295f605361572fd7037c655fdfe9596c31516b69f1854ce37bed25c",
+      "bytes": 8751
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-      "sha256": "43d9546813b8a32bf27923215565f0c8a5a9252b1599e7e6f1730f64ba6c5aed",
-      "bytes": 7639
+      "sha256": "43ef5f46577573946f90e7a3ae43983953d5a82eec27a5841b5fe98f7ea70845",
+      "bytes": 8591
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
@@ -1056,6 +1056,11 @@
       "path": "docs/evidence/E7-EXECUTION-PORTHELD-20261203.json",
       "sha256": "62b2ac4f31767ccc4c9bed61c991051ab7472dfade82a3676e52782a4f72d382",
       "bytes": 2236
+    },
+    "e7ExecutionAb": {
+      "path": "docs/evidence/E7-EXECUTION-AB-20261203.json",
+      "sha256": "a92290e9a4f0c86bb3c46288d11f356c8dc553603cd3b34e0aca45b0a434fdd2",
+      "bytes": 1694
     }
   },
   "acceptance": {
@@ -6665,7 +6670,7 @@
         "note": "proxy: injection statement contains the expected value and ledger precedes the next assistant usage; not proof the model used it."
       },
       "realExecutionAutonomy": {
-        "status": "mixed-pilot",
+        "status": "mixed-pilot-with-ab",
         "report": {
           "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
           "sha256": "43d9546813b8a32bf27923215565f0c8a5a9252b1599e7e6f1730f64ba6c5aed",
@@ -6692,7 +6697,24 @@
           "fact-index 25% slot quota",
           "port-held failure_cause grounding"
         ],
-        "limitations": "one positive run, no no-memory arm in that run; two earlier negative cases."
+        "limitations": "one positive run, no no-memory arm in that run; two earlier negative cases.",
+        "ab": {
+          "a": {
+            "path": "docs/evidence/E7-EXECUTION-AB-20261203.json",
+            "sha256": "a92290e9a4f0c86bb3c46288d11f356c8dc553603cd3b34e0aca45b0a434fdd2",
+            "bytes": 1694
+          },
+          "arms": [
+            "A no Reflex",
+            "B Reflex"
+          ],
+          "checks": "8/8",
+          "answers": {
+            "A": "access denied only",
+            "B": "port occupied / access denied"
+          },
+          "limitations": "one task, one run per arm, no C/D/P arms, not blind"
+        }
       }
     },
     "capabilities": [
@@ -6837,6 +6859,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T04:50:47.842Z",
+  "updatedAt": "2026-12-03T04:59:43.655Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }
