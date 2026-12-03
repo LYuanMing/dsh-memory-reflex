@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`b78b757`（2026-12-03，真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`9a4f37c`（2026-12-03，T2 三次重复 P/D 3/3、A/R 0/3；上下文显式否定与旧标签 held-out 6/6；562 tests / 544 pass + 18 skipped，full live 562/562；前序 `b78b757` 真实决策六臂 A/B/C/D/R/P 与 T4 grader、T10 绑定修复；对齐 T2/T4/T10 时 A 0/3、B/C/D/R/P 各 2/3，P 未超过其他记忆臂；560 tests / 542 pass + 18 skipped，full live 560/560；前序 `caf4a74` 时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -538,3 +538,12 @@
 - T2/T1 首跑 P 成功未复现：T2 对齐复跑 P 超时且只有 D 成功；T1 A/P/R 全超时。T7 仍是无注入超时负结果。
 - 汇总 `eval/results/decision-benchmark-multarm-20261203.json`（8,015 B，SHA256 `0b02a7d5…ee8a`，suite `bb931805…02df`）；证据 `docs/evidence/DECISION-MULTIARM-20261203.json`（2,903 B，SHA256 `f8499822…5fd1`）。
 - 限制：每格一次、4B t0、非盲测；B/C 注入整份 23 条 profile；不是 Task Success 率。
+
+
+## T2 重复与上下文否定/旧标签证据（2026-12-03）
+
+- 构建 `9a4f37c`。T2 同一 suite revision、qwen3.5:4b-32k-t0、300 s、并发 2：A 0/3、R 0/3、D 3/3（136–159 s，4–6 次注入）、P 3/3（54–94 s，每次 1 次 F001 注入）。
+- 结论：T2 差异是 safe-mode 规则是否在首轮 flash 前送达；P 与 D 都成功，P 更早更省，不是 Memory Gain 独有收益。
+- 上下文：显式否定（不是/并非/不等于）与旧版本标签（旧版本/历史值/已过时）修复；6 条 held-out 修复前 0/6、修复后 6/6；开发 20 例 state 0.80→0.95。
+- 证据 `docs/evidence/DECISION-T2-REPEATS-20261203.json`（3,142 B，SHA256 `385fe294…9b9a`）、`eval/results/context-semantic-holdout.json`（2,197 B，SHA256 `26165a5b…b27b`）；测试 `docs/evidence/tests-full-20261203bb.txt` / `bc.txt`。
+- 限制：4B t0、无 seed、单任务；D 无 ledger。
