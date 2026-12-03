@@ -1,0 +1,74 @@
+{
+  "schema": "e8-correction-boundary-v1",
+  "generatedAt": "2026-12-03T00:48:16.869Z",
+  "status": "correction-not-operational-for-generic-prose",
+  "namespace": "viking://user/topic-verify/memories/topics/ovtest/",
+  "fixture": {
+    "oldFact": "测试条件：温度 25°C；Ollama 服务端 timeout 为 900 s。",
+    "newFact": "测试条件：温度 25°C；Ollama 服务端 timeout 为 300 s。"
+  },
+  "auditor": {
+    "findings": 1,
+    "type": "STALE_FACT",
+    "subtype": "newer_contradiction",
+    "confidence": 0.72,
+    "operation": "SUPERSEDE_FACT",
+    "replacement": "viking://user/topic-verify/memories/topics/ovtest/beta.md#F001"
+  },
+  "corrector": {
+    "generic": [
+      {
+        "operation": "FLAG_CONFLICT",
+        "requiresReview": true,
+        "proposedChange": {
+          "facts": [
+            "viking://user/topic-verify/memories/topics/ovtest/alpha.md#F001",
+            "viking://user/topic-verify/memories/topics/ovtest/beta.md#F001"
+          ],
+          "requires_human_confirmation": true,
+          "auto_supersede": false
+        },
+        "reason": "通用陈旧/矛盾候选，未经复合事实分类；只标记冲突，不自动判定新旧。"
+      }
+    ],
+    "genericDecisions": [],
+    "forcedClassification": [],
+    "forcedDecisions": [
+      {
+        "decision": "CONSERVATION_NOT_CONSERVED",
+        "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "fact_id": "F001",
+        "replacement": "viking://user/topic-verify/memories/topics/ovtest/beta.md#F001",
+        "status": "abstain",
+        "issues": [
+          "identity_ambiguous",
+          "affected_claim_unchanged",
+          "not_composite",
+          "whole_claim_scope"
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "auditor_detected_stale_fact": true,
+    "finding_recommends_supersede": true,
+    "finding_confidence_at_least_0_7": true,
+    "generic_corrector_flags_conflict": true,
+    "generic_requires_human_confirmation": true,
+    "generic_does_not_auto_supersede": true,
+    "forced_classification_abstains": true,
+    "conservation_identity_ambiguous": true,
+    "conservation_claim_unchanged": true,
+    "no_memory_files_changed": true,
+    "isolated_namespace_only": true
+  },
+  "failed": [],
+  "conclusion": "The Auditor finds a high-confidence newer contradiction and recommends SUPERSEDE_FACT, but the Corrector refuses to auto-supersede generic prose: it emits FLAG_CONFLICT requiring human confirmation. Even when an audited partial classification is injected, the KSC conservation gate abstains with identity_ambiguous / affected_claim_unchanged because the prose cannot be projected into atomic claims. No memory file was changed.",
+  "limitations": [
+    "Synthetic two-topic fixture, one fact pair, DeterministicJudge; not production data.",
+    "The forced classification is an evaluation injection, not an audited production decision.",
+    "No proposal was executed; registry, KSC and Fact API propagation were not exercised.",
+    "Structured atomic-claim facts may conserve; this probe does not test that shape.",
+    "No production behaviour was changed; this records a boundary, not a fix."
+  ]
+}

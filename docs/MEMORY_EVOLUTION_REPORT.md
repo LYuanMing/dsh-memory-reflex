@@ -63,6 +63,13 @@ Reflex 在真实注入落盘后写 `reflex-feedback-v1` 事件，信号为 cited
 
 真机（mock LLM + 真实 OpenViking 0.5.3）：session `session-c2ef5643-43ad-46b2-81fb-0509fc9f78eb`，注入 seq=14 / 295 tokens / native F024，反馈先 unknown/injected_persisted，再 cited/output_mentions_fact_identity；审计 ok=true、events=2、invalid=0。证据 `docs/evidence/FEEDBACK-HANDOFF-20261129.txt` 与 G15 文件。限制：mock LLM、单 prompt，不是 Task Success；verified/corrected 无自动来源；handoff 默认关闭。
 
+## 3.2 自动整合与自动纠正边界（2026-12-03）
+
+- **自动整合**：隔离 fixture（6 topic / 30 facts）经 Consolidator + DeterministicJudge → ProposalValidator → Executor，3 轮收敛；3 个 CROSS_TOPIC_DEDUP completed、1 refused_stale、5 noop；alpha 4→4、beta 3→3，25°C 与 -20°C 条件事实未合并；KSC 7 assertions（unknown 4 / superseded 3）、2 条 committed SUPERSEDE；12/12 检查。证据 `E8_AUTO_CONSOLIDATION_REPORT.md`、`eval/results/memory-evolution-auto-20261203.json`；D-167/D-168。
+- **自动纠正边界**：对 `Ollama 服务端 timeout 900 s → 300 s` 的同条件数值冲突，Auditor 检出 1 条 STALE_FACT（confidence 0.72，提案 SUPERSEDE_FACT）。但 Corrector 对通用散文只出 **FLAG_CONFLICT**（requires_human_confirmation=true, auto_supersede=false）。注入审计分类 `partial_expected=true` 后，Corrector 仍无提案，KSC conservation gate 返回 **CONSERVATION_NOT_CONSERVED**，issues=`identity_ambiguous / affected_claim_unchanged / not_composite / whole_claim_scope`。未写任何记忆文件。
+- 判定：自动整合已在隔离 fixture 成立；**自动纠正对通用散文尚不可操作**，原因是缺少可投影的原子 claim 身份与经审计的分类，不是 Reflex 侧选择错误。11/11 边界检查；证据 `docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`；D-172。
+- 限制：合成 2-topic / 1 对事实；DeterministicJudge；强制分类是评测注入，不是生产审计；未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，本探针未测。
+
 ## 4. 能力分级
 
 | 能力 | 状态 | 证据 |
@@ -74,13 +81,15 @@ Reflex 在真实注入落盘后写 `reflex-feedback-v1` 事件，信号为 cited
 | 提案审计与证据校验 | Implemented / tested | Phase 5.11 报告、CAS 608 checks |
 | Reflex 消费新 Registry Generation | Implemented / tested（隔离双 Registry） | `FACT-API-GENERATION-20261129.json`；D-079 |
 | Reflex→Memory Ops 只读反馈 | Implemented / live-mechanism | `FEEDBACK-HANDOFF-20261129.txt`、G15 文件；D-081 |
-| 自动整合 / 自动纠正写回 | Designed / not authorized | 生产写 0，Admin Strict 关闭 |
+| 自动整合（隔离） | Implemented / isolated-validated | E8 auto：3 轮收敛、3 completed、1 refused_stale、12/12 检查；`docs/E8_AUTO_CONSOLIDATION_REPORT.md` |
+| 自动纠正（通用散文） | Boundary observed / not operational | Auditor 检出 STALE_FACT，Corrector 只出 FLAG_CONFLICT；强制分类被 conservation gate 以 `identity_ambiguous` 拒绝；D-172 |
+| 自动纠正写回 | Not authorized | 生产写 0，Admin Strict/Executor 关闭 |
 | Canary / 回滚执行 | Prepared only | ready_to_execute=false，未执行 |
-| 24h 连续观察 | In progress | 2026-11-29T11:12:08Z 起，窗口未结束；旧窗口被重启中断 |
+| 24h 连续观察 | Met with exit + recovery | 旧 run 55.69h / 18,789 cycles / 509 事件；重启后 342 backlog 清零；`WORKER-24H-RECOVERY-20261203.json`；D-170 |
 
 ## 5. 限制
 
-1. 24h 窗口尚未结束；当前 304 cycles / 371 events 不能替代 24h 结论。
+1. 24h 窗口已由旧 run 的 55.69h 满足，但该 run 随后退出且没有 supervisor 自动重启；恢复是手工 start，新的 run 只有几分钟，不构成新的 24h 窗口（D-170）。
 2. 22 个故障注入中 2 个是 INFO，不是全部 PASS。
 3. 生产 CAS 是 observe，不是强制写保护；不得把 observe 结果描述为“生产写已被阻止”。
 4. 提案质量只统计 valid/stale，没有人工判断“整合是否正确”“纠正是否误改”。
@@ -90,7 +99,7 @@ Reflex 在真实注入落盘后写 `reflex-feedback-v1` 事件，信号为 cited
 
 ## 6. 下一步
 
-1. 等 24h 窗口结束后重跑审计，冻结新的 Worker 报告与 manifest。
+1. 自动纠正阻塞在 claim identity/classification：需要结构化原子事实或经审计的 single/composite 分类，才能让 conservation gate 接受；不得用启发式强推。
 2. 用隔离环境对 20–30 条真实提案做人审，统计误整合/误纠正率。
 3. 已接通 Fact API Registry Generation 失效（D-079）与只读反馈 handoff（D-081）；剩余：让真实桌面 Shadow 在线观察一次 Memory Ops 发布新 Registry，并在授权后把反馈审计接入人工演进提案。
 4. 经用户授权后再评估 Canary；不得跳过 Proposal Validator 与证据校验。

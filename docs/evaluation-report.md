@@ -1329,3 +1329,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 同批 8 条 `same_name_diff_entity` 键均为单值，8/8 选中期望值；3 条 `current_vs_recommended` 单键案例键单值、0/3 选中期望值，是真实的模态选择问题，不能归因于歧义。
 - 结论：E3 的绑定指标仍以 item 池 **78/78** 为准；corpus 池只用于观察同键冲突与标注，不用于严格准确率。脚本 `eval/analyze-binding-corpus-ambiguity.mjs`；结果 16,260 B，SHA256 `2d90a399…5bd2`；D-171。
 - 限制：只审计 19 条可严格解析的单键事实，多键/散文事实未逐条归因；标签仍是 assistant_curated，不是人审或盲测。
+
+### 2.80 E8 自动纠正边界：Auditor 能检出，Corrector 不自动取代（2026-12-03）
+
+- 隔离 fixture（`viking://user/topic-verify/memories/topics/ovtest/`）两条同条件、同 owner+attribute 的数值事实：旧 `Ollama 服务端 timeout 为 900 s`、新 `300 s`。Auditor 检出 **1 条 STALE_FACT**（confidence 0.72，proposal SUPERSEDE_FACT，replacement beta#F001）。
+- Corrector 对 Auditor 的通用提案只输出 **FLAG_CONFLICT**（`requires_human_confirmation=true`、`auto_supersede=false`）；注入审计分类 `partial_expected=true` 后仍无提案，KSC conservation gate 返回 **CONSERVATION_NOT_CONSERVED**，issues=`identity_ambiguous / affected_claim_unchanged / not_composite / whole_claim_scope`。未写任何记忆文件。
+- 结论：**自动纠正对通用散文尚不可操作**；自动整合已在隔离 fixture 成立。阻塞点是 claim identity/classification，不是 Reflex 选择。证据 3,177 B，SHA256 `baef3d75…a928`；11/11 检查；D-172。
+- 限制：合成 2-topic / 1 对事实；DeterministicJudge；强制分类是评测注入；未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，未测。

@@ -1,6 +1,6 @@
 # m31928 验证状态对照
 
-生成时间：2026-12-01。目的：把 m31928 的六项要求映射到已提交的实现、真机证据与未完成项，避免用单一测试数量替代验证。
+生成时间：2026-12-01，更新 2026-12-03。目的：把 m31928 的六项要求映射到已提交的实现、真机证据与未完成项，避免用单一测试数量替代验证。
 
 ## 1. 不信任裸 current
 
@@ -27,14 +27,14 @@
 
 ## 4. 认知算法独立开发
 
-- E1 Need Detection：合成 100 点 100/100；真实 60 点 10 正例 0 FP/0 FN（assistant_curated）。
+- E1 Need Detection：合成 100 点 100/100；真实 106 点（46 会话）原始 precision 1.00 / recall 0.9091，去重调整 105 点 1.00/1.00（assistant_curated）。
 - E2 Fact Retrieval：topic5 recall 0.2927（真实生产语料）/0.439（冻结快照）；dense/hybrid@64 0.9756/1.00；绑定压力测试 hybrid recall@5 0.9833。
 - E3 绑定：78/78；E4 上下文八态：80/80；E5 Memory Gain：40/40；E6 Runtime Delivery：shadow 40 needs candidate OTR 0.275/eventually 0.875；active 202 needs 0.426/0.852；E8 演进：50 步 0 错误、8/8 传播检查。
 - 状态：**机制与合成集已验证**；标签为 assistant_curated，不是人审，也不是 Task Success。
 
 ## 5. 真实 DSH 任务
 
-- E7 pilot：9 个配置问题，Ollama qwen3.5:4b-32k + 真实 OpenViking；A 无记忆 0/6 严格可比成功，B Reflex 5/6，D 每次工具后检索 0/6，P 5/6；C 官方 Auto Recall 仅 3 个任务且 0/3。
+- E7 pilot：9 个配置问题，Ollama qwen3.5:4b-32k + 真实 OpenViking；A 0/6 严格可比成功，B Reflex 5/6，D 每次工具后检索 0/6，P 5/6；C 官方 Auto Recall 已补到 9 个任务，0/9（5 wrong、2 ambiguous、1 failure_grounding、1 timeout）。held-out 8 题：B 8/8、C 1/8、D 0/8、A 0/8、P 8/8。
 - 工具触发自主回忆：真实 pwsh 失败后 `R3 recovery` need 聚焦 COM15，step2 active 注入 F006（seq=25，157 tokens）；无新用户消息。
 - 工具失败后的调度：真实回合暴露 `anyCandidates` 全局门会跳过 blocking recovery need 的 bounded sync recall（`session-f74af6a4`，recovery 候选 0、弃权 `no_candidates`）；已修复并加 app 集成回归（48/48）。修复后真机 `session-0c11b2cf` 异步在决策前到达（64 候选），`gap_not_covered` 弃权；同步分支仍只有集成测试证据（D-142）。
 - 状态：**pilot，不是统计结论**。单模型、非盲测、assistant 审计；C 样本过小；真实任务收益仍需更大独立集；同步兜底尚未有真机慢后端样本。
@@ -73,3 +73,22 @@
 - 实现：`revalidateGroups` 优先 `need.effectiveScopeUris`；`onPreStep` 每步以 `currentTaskOnly:true` 重算 open need 的 effective scope，只认当前任务，旧 need 问题不再构成权限依据；变化写 `need_scope_changed`。
 - 验证：validity 71/71；全量标准 527（509 pass + 18 skipped）、full live 527/527；8 项目 scope 矩阵 SHA256 不变。
 - 状态：**单元/集成验证**。没有真实宿主权限撤销事件，不能宣称运行时权限变化已有真机证据。D-165；validity 报告 §13。
+
+## 11. 24h Worker 连续性与恢复（2026-12-03）
+
+- 旧 run（`run-20261129T111209Z`）实际运行 **55.69 小时**（18,789 cycles、509 events、backlog 0、last_error null），超过 24h 观察要求；但进程随后退出且没有 supervisor 自动重启。
+- 恢复：按命令行核验后手工启动新 run；旧队列 342 条 backlog 在 261 秒内清零，事件 509→863，无重复/无丢失。
+- 证据 `docs/evidence/WORKER-24H-RECOVERY-20261203.json`；D-170。限制：新 run 只有数分钟，不构成新的 24h 窗口；恢复是手工 start，不是自愈。
+
+## 12. E3 corpus 标签歧义（2026-12-03）
+
+- E3 corpus 池的严格 32/78 不是选择准确率：8 条 `same_entity_diff_attribute` 的 8 个 owner+attribute 键全部多值（如 `OpenViking|timeout` 100/207），问句无法区分期望值；8/8 选中同键不同值兄弟并带冲突标注，0/8 选中期望值。`same_name_diff_entity` 8/8 正确，`current_vs_recommended` 0/3 是真实模态问题。
+- 判定：E3 绑定指标仍以 item 池 **78/78** 为准；corpus 32/78 只作冲突标注观察，不得当准确率。
+- 证据 `eval/results/binding-corpus-ambiguity.json`（16,260 B，SHA256 `2d90a399…5bd2`）；D-171；绑定报告 §7.1。
+
+## 13. E8 自动整合与自动纠正边界（2026-12-03）
+
+- 自动整合：隔离 fixture 3 轮收敛，3 个 CROSS_TOPIC_DEDUP completed、1 refused_stale、5 noop；12/12 检查；D-167/D-168。
+- 自动纠正：Auditor 对同条件数值冲突检出 STALE_FACT（0.72，提案 SUPERSEDE_FACT），Corrector 只出 FLAG_CONFLICT（requires_human_confirmation=true）；强制分类后 conservation gate 以 `identity_ambiguous / affected_claim_unchanged` 拒绝，未写记忆。11/11 检查。
+- 判定：自动整合 isolated-validated；**自动纠正对通用散文尚不可操作**，阻塞在 claim identity/classification，不是 Reflex 选择。证据 `docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`（3,177 B，SHA256 `baef3d75…a928`）；D-172。
+- 仍缺：生产提案人审、Canary、结构化原子事实下的纠正通过样本。

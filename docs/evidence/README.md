@@ -1307,3 +1307,10 @@
 - 期望值只是合并 78 个 item 池后任意保留的一个；**0/8 不是选择错误，corpus 32/78 不能当作准确率**。同批 8 条 `same_name_diff_entity` 键单值，8/8 正确；3 条 `current_vs_recommended` 键单值、0/3 正确，是真实模态选择问题。
 - 结果 `eval/results/binding-corpus-ambiguity.json`（16,260 B，SHA256 `2d90a399428ab3bac7e2f164ec0360b37380233066c812b56e2b5b3f6a955bd2`）；脚本 `eval/analyze-binding-corpus-ambiguity.mjs`；E3 报告 §7.1；D-171。
 - 限制：只审计 19 条可严格解析的单键事实；多键/散文事实未逐条归因；标签 assistant_curated，不是人审或盲测。
+
+## 132. E8 自动纠正边界（2026-12-03）
+
+- 隔离 fixture：旧 `Ollama 服务端 timeout 为 900 s`、新 `300 s`，同条件、同 owner+attribute。Auditor 检出 1 条 STALE_FACT（confidence 0.72，提案 SUPERSEDE_FACT）。
+- Corrector 只出 FLAG_CONFLICT（requires_human_confirmation=true, auto_supersede=false）；强制 `partial_expected=true` 后无提案，conservation gate 返回 CONSERVATION_NOT_CONSERVED，issues=`identity_ambiguous / affected_claim_unchanged / not_composite / whole_claim_scope`。未写任何记忆文件。
+- 判定：自动整合成立；**自动纠正对通用散文尚不可操作**。证据 `docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`（3,177 B，SHA256 `baef3d756fb44dfc18bc0c7e098e1985b702def4ed12793d30a658dbbdd4a928`）；11/11 检查；脚本 `eval/e8-correction-boundary.mjs`、`eval/lib/e8_correction_probe.py`；D-172。
+- 限制：合成 fixture、DeterministicJudge、强制分类是评测注入、未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，未测。

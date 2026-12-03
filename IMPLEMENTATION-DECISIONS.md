@@ -2573,3 +2573,21 @@
 **证据**：`eval/results/binding-corpus-ambiguity.json`（16,260 B，SHA256 `2d90a399428ab3bac7e2f164ec0360b37380233066c812b56e2b5b3f6a955bd2`）；脚本 `eval/analyze-binding-corpus-ambiguity.mjs`；E3 报告 §7.1、评价报告 §2.79、JOINT §7.29、evidence README §131。
 
 **限制**：只审计 19 条可严格解析的单键事实；46 条 distractor hit 中的多键/散文事实未逐条归因；标签 assistant_curated，不是人审或盲测。
+
+## D-172：E8 自动纠正边界（2026-12-03）
+
+**目的**：判断 Memory Ops 能否对 Auditor 检出的通用陈旧事实自动执行取代，而不是只停留在提案。
+
+**fixture**：隔离 `topic-verify/ovtest`，alpha `Ollama 服务端 timeout 为 900 s`，beta 同条件 `300 s`。
+
+**结果**：
+- Auditor 检出 1 条 STALE_FACT（confidence 0.72，proposal SUPERSEDE_FACT，replacement beta#F001）。
+- Corrector 对 Auditor 的通用提案只出 FLAG_CONFLICT（`requires_human_confirmation=true`、`auto_supersede=false`），不自动取代。
+- 注入审计分类 `partial_expected=true` 后，Corrector 无提案；KSC conservation gate 返回 CONSERVATION_NOT_CONSERVED，issues=`identity_ambiguous / affected_claim_unchanged / not_composite / whole_claim_scope`。
+- 未写任何记忆文件；11/11 检查。
+
+**判定**：自动整合（D-167）已在隔离 fixture 成立；**自动纠正对通用散文尚不可操作**。阻塞点是 claim identity/classification，不是 Reflex 选择，也不是“Corrector 不存在”。不得用启发式强行补 `partial_expected` 绕过 conservation gate。
+
+**证据**：`docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`（3,177 B，SHA256 `baef3d756fb44dfc18bc0c7e098e1985b702def4ed12793d30a658dbbdd4a928`）；脚本 `eval/e8-correction-boundary.mjs`、`eval/lib/e8_correction_probe.py`；评价报告 §2.80、JOINT §7.30、evidence README §132。
+
+**限制**：合成 2-topic / 1 对事实；DeterministicJudge；强制分类是评测注入，不是生产审计；未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，本探针未测。

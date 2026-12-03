@@ -368,3 +368,9 @@
 - corpus 池严格 32/78 曾被当作选择失败。键级审计显示 19 条可解析单键事实中，8 条 `same_entity_diff_attribute` 的 owner+attribute 键在合并语料中有多个取值（timeout 100/207，max_concurrent 10/101/200），期望值只是 item 池任意保留的一个。
 - 这 8 条全部选中同键不同值的兄弟事实并带冲突标注，0 条选中期望值；因此 **0/8 不是选择错误**，32/78 不能当作准确率。同批 8 条不同实体案例键单值，8/8 正确。
 - E3 绑定指标仍以 item 池 78/78 为准；corpus 只观察冲突标注。证据 `eval/results/binding-corpus-ambiguity.json`（16,260 B，SHA256 `2d90a399…5bd2`）；D-171。
+
+### 7.30 E8 自动纠正边界（2026-12-03）
+
+- 隔离 fixture 的同条件数值冲突：Auditor 检出 1 条 STALE_FACT（confidence 0.72，提案 SUPERSEDE_FACT）；Corrector 只出 FLAG_CONFLICT（requires_human_confirmation=true, auto_supersede=false）。强制注入 `partial_expected=true` 后，conservation gate 仍以 `identity_ambiguous / affected_claim_unchanged` 拒绝。
+- 判定：自动整合成立，**自动纠正对通用散文尚不可操作**；未写记忆。11/11 检查；证据 `docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`（3,177 B，SHA256 `baef3d75…a928`）；D-172。
+- 限制：合成 fixture、DeterministicJudge、强制分类是评测注入、未执行提案；结构化原子事实可能通过，未测。
