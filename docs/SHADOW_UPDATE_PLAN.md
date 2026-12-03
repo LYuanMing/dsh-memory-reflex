@@ -84,4 +84,4 @@ node tools/shadow-window.mjs 'D:/OpenVikingData/_work/reflex-shadow-window/audit
 
 ## 8. 当前状态
 
-尚未授权重启。本文随提交 `00e99fe` 入库，只提交方案，不改变桌面进程、profile 或生产配置。授权后按第 4 节执行，新窗口从重启后的第一条 `agent_created` 开始重新累计 14 天。
+尚未授权重启。运行时代码提交为 `00e99fe`，方案文档随后续文档提交入库；本文只提交方案，不改变桌面进程、profile 或生产配置。授权后按第 4 节执行，新窗口从重启后的第一条 `agent_created` 开始重新累计 14 天。
