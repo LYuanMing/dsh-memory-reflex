@@ -105,7 +105,12 @@ export function assessGapCoverage({ need, facts, config }) {
     // signal. Grounding (focus entity + gap in the same clause) stays the hard
     // gate; a user-question need keeps the lexical floor.
     const machineQuestion = need.source?.type === "tool-result";
-    if (!machineQuestion && relevance < config.select.minRelevance) {
+    // A "use the default timeout" instruction names an action, not a fact's
+    // wording; its lexical overlap with "timeout must be 300" is legitimately
+    // low. The default-parameter need keeps the grounding hard gate but skips
+    // the lexical floor, which was built for natural-language questions.
+    const defaultParameterNeed = need.structure?.defaultParameter === true;
+    if (!machineQuestion && !defaultParameterNeed && relevance < config.select.minRelevance) {
       rejected.push({ fact, confidence: 0, method: "low_relevance", reason: "low_relevance", relevance });
       continue;
     }

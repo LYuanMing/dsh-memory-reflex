@@ -1476,3 +1476,12 @@
 - 真机：`session-90b7e006-ed79-4882-9b38-07db4d36f12f` seq 25，`source={kind:"plugin:dsh-memory-reflex",plugin:"dsh-memory-reflex",form:"notice",summary:"本次回忆：1 条必要事实（202 tokens）"}`；content 428 字符，账本 1 条 / 202 tokens / F005。
 - 证据：`docs/evidence/INJECTION-CARD-20261204.json`（779 B，SHA256 `32c73ada50ceba770dc154ff1e1c2cc54b22e95319cae0892409628d6fef2030`）；D-188；测试 564（标准 546 pass + 18 skipped；live 564/564）。
 - 限制：token 是本地估算；折叠/展开由 DSH 客户端决定，未做 GUI 截图回归；不改变召回/选择/注入语义。
+
+## 151. T7 默认参数需求：R14 召回 F014，任务仍受 safe-mode 混淆（2026-12-04）
+
+- 旧 T7（“使用默认超时”）不建立 need，P 无注入；新增 R14 后，同一 suite `bb931805…02df` 的 rerun 在 step 1 准入 blocking `knowledge`/`parameter` need（focus `timeout`）。
+- F014 排名第一（0.9889，grounded=1，lexical 0.167，decision 0.143），注入 seq 13 / 173 estimated tokens，账本 1 条；无第二次注入。
+- T7 仍失败：rev 1 要求 `--safe-mode`，prompt 与 timeout 事实都未声明该条件；首次 `verification failed` 后模型排查 CLI 语法，240 s 超时。该任务是受污染的单因历史更正任务，不是 Task Success。
+- 证据：`docs/evidence/DECISION-T7-R14-20261204.json`（3,957 B，SHA256 `87aa60419e30fa3ec90517f791ecd22a96c29a30e5f62ff4faa6d5d89135d492`）；结果 `eval/results/decision-t7-r14b.json`（6,843 B，SHA256 `7f2cd112223eb5bd7afc9cc5bbd1e0c3e1b2c349977912ee2486a53aa2597377`）；审计 `_work/decision-runs/2026-12-03T18-28-03-726Z/audit/T7-P/`（decisions 107,666 B，`5e70da45…bff9`；ledger 990 B，`d7f8307e…c986`）。
+- 测试：567 tests / 549 pass + 18 skipped（`docs/evidence/tests-full-20261204e.txt`，42,545 B，SHA256 `c66189b341feeb1266d2b3b1a69ca719a9f3a416a7988216692e1910556674ee`）；full live 567/567（`tests-full-20261204f.txt`，42,415 B，`d36eca457f4057947ee097da2725c2394614a59809a2996d8226d4ea2259be29`）；D-189。
+- 限制：单次运行、4B t0、无 seed、开发套件；注入不证明模型使用了 F014；没有请求级捕获。

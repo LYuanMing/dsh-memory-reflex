@@ -1,6 +1,6 @@
 # Real decision task benchmark (pilot)
 
-Status: **partial; two repeated positives (T2, T4), still not a Memory Gain-specific benefit**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3: delivering F001 before the first flash changes the outcome, but D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4, repeated three times, P and R passed 3/3 while D failed 3/3: P/R inject F009 before the first `diag`, D only after it. This is a **pre-action targeted-delivery** result; P does not beat R and is slower. T1/T7 remain unstable or negative. **Caveat: this is a development suite, not a held-out suite.** Grounding/focus fixes were made after observing T2/T4/T10 failures; the repeats are post-fix and cannot be counted as independent validation. A new frozen suite is needed before any generalization claim.
+Status: **partial; two repeated positives (T2, T4), still not a Memory Gain-specific benefit**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3: delivering F001 before the first flash changes the outcome, but D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4, repeated three times, P and R passed 3/3 while D failed 3/3: P/R inject F009 before the first `diag`, D only after it. This is a **pre-action targeted-delivery** result; P does not beat R and is slower. T1/T7 remain unstable or negative; T7 now has a default-parameter injection pilot but still fails on an unstated safe-mode condition. **Caveat: this is a development suite, not a held-out suite.** Grounding/focus fixes were made after observing T2/T4/T10 failures; the repeats are post-fix and cannot be counted as independent validation. A new frozen suite is needed before any generalization claim.
 
 ## 1. Fixed baseline
 
@@ -103,9 +103,13 @@ T2's first pilot had P pass in 40,707 ms with one injection and A timeout. The a
 
 T1's first pilot had P pass in 176,335 ms; the aligned rerun had A, P, and R all timeout. The lock/force path is discoverable from server errors, and the 4B model is unstable. T1 remains a negative/flaky task, not a Reflex success.
 
-### 4.5 T7: negative historical correction
+### 4.5 T7: negative historical correction, with a later default-parameter pilot
 
 T7 (flash with default timeout, no explicit question) had A and P both timeout; P had no injection. The model never formed a parameter need before acting, and after the failure it chased the CLI syntax instead of the timeout rule. This is a real need-detection/query failure for "act first, learn from the error" tasks. T10 is the repaired variant that asks the timeout question before acting; it is not the same task and does not erase T7.
+
+A later development change added R14: a user instruction of the form "使用默认超时" creates a blocking `knowledge`/`parameter` need focused on the canonical attribute (`timeout`). On a rerun at the same suite hash, R14 admitted the need at step 1, F014 ranked first (score 0.9889, grounded=1), and F014 was injected before the first flash (seq 13, 173 estimated tokens, one ledger entry). The task still timed out: the server requires `--safe-mode` for rev 1, and neither the prompt nor the default-timeout knowledge states that separate condition. The subsequent `verification failed` results were interpreted by the model as CLI-syntax problems, not as a missing safe-mode flag.
+
+This run therefore validates the **default-parameter detection and pre-action injection** mechanism, not T7 task success. T7 is confounded as a single-cause historical-correction task: its success condition requires an unstated safe-mode condition. It remains a negative for Task Success, is not held-out, and is not counted as a Reflex benefit. Evidence: `docs/evidence/DECISION-T7-R14-20261204.json` (3,957 B, SHA256 `87aa6041…d492`).
 
 ### 4.6 Controls
 
@@ -156,3 +160,4 @@ Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d
 - `eval/results/decision-benchmark-t1-apr-20261203.json`
 - `eval/results/decision-benchmark-t4-ap-20261203.json`, `decision-benchmark-t10-p-fix2-20261203.json`
 - `docs/evidence/DECISION-T2-AP-20261203.json` and `DECISION-T1-T7-AP-20261203.json` are the first pilot (historical, partly superseded by the reruns).
+- `docs/evidence/DECISION-T7-R14-20261204.json` (3,957 B, SHA256 `87aa60419e30fa3ec90517f791ecd22a96c29a30e5f62ff4faa6d5d89135d492`) is the R14 default-parameter pilot: F014 injected before the first flash, task still timeout on the unstated safe-mode requirement.

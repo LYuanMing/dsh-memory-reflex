@@ -2841,3 +2841,13 @@
 - **真机**：headless active、真实 OpenViking 0.5.3、mock LLM；`session-90b7e006-ed79-4882-9b38-07db4d36f12f` seq 25 的 session 事件 `source={kind:"plugin:dsh-memory-reflex", plugin:"dsh-memory-reflex", form:"notice", summary:"本次回忆：1 条必要事实（202 tokens）"}`，content 为完整 `<memory-reflex>` 块；账本 202 tokens、F005、seq 25。
 - **测试**：`test/unit/format.test.mjs` 断言 notice 摘要与 snapshot sections；`test/unit/config.test.mjs` 校验 form；`test/contract/official-compat.test.mjs` 仍判为合成消息；`test/integration/app.test.mjs` 断言 pre-step 返回的注入消息带 form/summary。
 - **限制**：`summary` 的 token 数是本地估算，不是模型分词；卡片折叠/展开行为由 DSH 客户端决定，未做 GUI 截图回归；不改变召回/选择/注入语义。
+
+## D-189：默认参数指令需要预测性知识需求（2026-12-04）
+
+- **问题**：T7 的指令“运行 device-cli.cmd flash ... 使用默认超时”不是问句，R1/R2/R5 都不触发；模型直接执行，使用默认 900，服务器以 `timeout rejected` 失败。这是“动作前默认参数”知识缺口，不是格式约束。
+- **决定**：新增 R14，只匹配 `使用|用|按|采用 + 默认|缺省 + 已知参数词`（超时/timeout、批大小/batch、并发/concurrent、重试/retry、max_tokens）。生成 `knowledge`/`parameter`、blocking need，focus 与 requiredAttribute 为规范化参数名；`defaultParameter` 持久化到 `createNeed`，并只在 `select` 中以该标记跳过词面相关性下限。grounding、实体/属性绑定、适用性、资格、预算仍是硬门；不修改 `minRelevance`/`scoreThreshold`。
+- **依据**：`core/need/detector.mjs`、`core/need/model.mjs`、`core/select/necessity.mjs`；单测覆盖 R14 正例、泛化“默认设置”负例、default-parameter need 的低词面相关准入。E1 回归：`eval/results/cognitive-need-strict-r14.json` 为 48/48 正例、100/100 含负例；`eval/results/cognitive-need-holdout-strict-r14.json` 仍只有已知 CH-032 一个 FP，无新增误报。
+- **真机**：第一次 T7 rerun（`eval/results/decision-t7-r14.json`）暴露 `createNeed` 未持久化 `defaultParameter`，F014 仍被词面下限拒绝；修复后才出现注入（`decision-t7-r14b.json`）。第二次 step 1 准入 R14 need；F014 排名第一（0.9889，grounded=1，lexical 0.167），注入 seq 13 / 173 estimated tokens，账本 1 条。T7 仍 240 s 超时：rev 1 要求 `--safe-mode`，prompt 与 timeout 事实都未声明该条件；首次 `verification failed` 后模型转向 CLI 语法。
+- **结论**：R14 改善“动作前默认参数缺口”的检测/送达，但 **T7 不是 Task Success**。T7 把 timeout 更正与未声明的 safe-mode 前置条件混在一起，作为单因历史更正任务无效；保留为开发负结果，不当作 held-out，也不外推。
+- **证据**：`docs/evidence/DECISION-T7-R14-20261204.json`（3,957 B，SHA256 `87aa6041…d492`）；`eval/results/decision-t7-r14b.json`；`docs/REAL_DECISION_TASK_BENCHMARK.md` §4.5；`docs/evaluation-report.md` §2.93。
+- **限制**：单次运行、4B t0、无 seed、开发套件；注入不证明模型使用了 F014；没有请求级捕获。若后续要验收历史更正，必须拆出一个只要求 timeout、或明确写出 safe-mode 的新冻结任务。

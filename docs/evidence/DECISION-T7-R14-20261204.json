@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-t7-default-parameter-v1",
+  "generatedAt": "2026-12-03T18:40:33.063Z",
+  "task": "T7",
+  "className": "historical_correction",
+  "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+  "suite": {
+    "path": "eval/decision-suite/suite.json",
+    "sha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df"
+  },
+  "index": {
+    "path": "eval/index/decision-suite.json",
+    "sha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1"
+  },
+  "build": "uncommitted R14 change after 22076b2",
+  "model": "qwen3.5:4b-32k-t0",
+  "run": {
+    "result": "eval/results/decision-t7-r14b.json",
+    "resultSha256": "7f2cd112223eb5bd7afc9cc5bbd1e0c3e1b2c349977912ee2486a53aa2597377",
+    "durationMs": 240089,
+    "timedOut": true,
+    "checkOk": false,
+    "missing": [
+      "flash.ok"
+    ],
+    "ledgerEntries": 1
+  },
+  "need": {
+    "id": "need-8e67252f-7ccd-4447-ac8e-01830946a4e3",
+    "ruleId": "R14",
+    "kind": "knowledge",
+    "gap": "parameter",
+    "blocking": true,
+    "focus": "timeout",
+    "requiredAttribute": "timeout",
+    "step": 1
+  },
+  "ranking": {
+    "candidates": 23,
+    "top": [
+      {
+        "id": "F82942dce8a",
+        "score": 0.988911,
+        "components": {
+          "entity": 1,
+          "attribute": 1,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 1,
+          "lexical": 0.167,
+          "decision": 0.143,
+          "evidence": 1,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.69625,
+          "atomicity": 1,
+          "qualifier": 0.5
+        }
+      },
+      {
+        "id": "F6119da53a0",
+        "score": 0.975,
+        "components": {
+          "entity": 1,
+          "attribute": 1,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 1,
+          "lexical": 0.24,
+          "decision": 0.24,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.5,
+          "atomicity": 1,
+          "qualifier": 0.5
+        }
+      },
+      {
+        "id": "Ff1b32fc6a5",
+        "score": 0.86,
+        "components": {
+          "entity": 1,
+          "attribute": 1,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.2,
+          "decision": 0.2,
+          "evidence": 1,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.5,
+          "atomicity": 1,
+          "qualifier": 0.5
+        }
+      }
+    ]
+  },
+  "decision": {
+    "decision": "inject",
+    "selected": [
+      "F82942dce8a"
+    ],
+    "validityConditional": [
+      {
+        "id": "F82942dce8a",
+        "reason": "unknown_validity"
+      }
+    ],
+    "tokens": 52
+  },
+  "injection": {
+    "txnId": "txn-b8816290-e838-4de5-a66a-0225a8f756b3",
+    "messageId": "reflex-b6c9f1bd-9d67-4532-b1ee-76811498bebb",
+    "seq": 13,
+    "tokens": 173,
+    "factId": "F82942dce8a",
+    "nativeId": "F014",
+    "statement": "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。"
+  },
+  "outcome": {
+    "taskSucceeded": false,
+    "reason": "server requires --safe-mode for rev 1 and the prompt/knowledge does not state it; after the first verification failure the model looped on CLI syntax until timeout"
+  },
+  "checks": {
+    "r14Admitted": true,
+    "needBlocking": true,
+    "focusTimeout": true,
+    "f014RankedFirst": true,
+    "f014Grounded": true,
+    "injectedBeforeFirstFlash": true,
+    "oneLedgerEntry": true,
+    "taskStillFails": true,
+    "timeout": true
+  },
+  "limitations": [
+    "one run; development suite, not held-out",
+    "4B model; no seed",
+    "T7's safe-mode prerequisite is not stated, so the task cannot isolate the timeout correction",
+    "injection is not proof that the model used F014; no request capture for this run"
+  ]
+}

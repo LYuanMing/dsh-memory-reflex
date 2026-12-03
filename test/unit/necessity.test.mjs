@@ -130,3 +130,21 @@ test("a tool-result error carries task entities and passes the gate without lexi
   const strictGate = assessGapCoverage({ need: userNeed, facts: [fact], config: makeConfig({ select: { grounding: true } }) });
   assert.equal(strictGate.ok, false, "a user question still needs lexical relevance");
 });
+
+test("a default-parameter need skips the lexical floor but keeps grounding", () => {
+  const need = makeNeed({
+    kind: "knowledge",
+    question: "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+    entities: ["device-cli.cmd", "flash"],
+    gap: { type: "parameter", description: "default timeout" },
+    structure: { focus: "timeout", requiredAttribute: "timeout", conditions: [], defaultParameter: true },
+    source: { type: "user-message" }
+  });
+  const fact = makeFact({
+    statement: "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。",
+    answersGap: ["parameter"], entities: ["flash", "timeout"], evidenceLevel: "verified"
+  });
+  const gate = assessGapCoverage({ need, facts: [fact], config: makeConfig({ select: { grounding: true } }) });
+  assert.equal(gate.ok, true);
+  assert.equal(gate.covered[0].method, "declared");
+});

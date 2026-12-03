@@ -27,6 +27,7 @@ export function createNeed({ id, kind, question, entities = [], gap, blocking = 
       requiredAttribute: structure.requiredAttribute ?? gap.type,
       conditions: [...new Set(structure.conditions ?? [])].slice(0, 8),
       evidenceRequired: structure.evidenceRequired ?? null,
+      defaultParameter: structure.defaultParameter === true,
       goal: structure.goal ?? null,
       decisionId: structure.decisionId ?? decision?.decisionKey ?? null
     } : null,
@@ -54,6 +55,7 @@ export function mergeNeed(target, incoming, step = 0) {
   else if (target.structure && incoming.structure) {
     target.structure.conditions = [...new Set([...(target.structure.conditions ?? []), ...(incoming.structure.conditions ?? [])])].slice(0, 8);
     target.structure.evidenceRequired = target.structure.evidenceRequired ?? incoming.structure.evidenceRequired;
+    target.structure.defaultParameter = Boolean(target.structure.defaultParameter || incoming.structure.defaultParameter);
   }
   return target;
 }

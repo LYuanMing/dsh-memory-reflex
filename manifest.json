@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "98915fbc19f30cd008cce6fcee26d2a2ef834fac27c02634afb467a5dca797e7",
-      "bytes": 329847
+      "sha256": "8204d6deb3f230a826473d4946b7ef8cb06cee7cff48b92428c3997f77938226",
+      "bytes": 332406
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "f272acd3363d08ccd385ed1443958a60e656e9be9e6ad1c2ce835318cb3055ac",
-      "bytes": 188474
+      "sha256": "b0bba901fa3d397fef7f773cecb3533dee034b93be85df676637bb259679be02",
+      "bytes": 190126
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "cbbec48706dc595d6f139bd5a8179007f06f6714ed192a1ca33972101cb70ee0",
-      "bytes": 82947
+      "sha256": "33603c780d141f620f13f5d44d47fd07e882f4b62bffce048f07e8890afd1387",
+      "bytes": 84112
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "a37f4d58519fc053cfcff93b13ec78812a7f9621e6f766b0e7974868a4deca58",
-      "bytes": 201933
+      "sha256": "3d65a59f61e2fcc82e4db67d87ddfa1d1c71e46853ae3a92cdb77afacc05d9f2",
+      "bytes": 203512
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "b030e3f96e5fd137f3dc0eaf915028bab81faf93214cbecc4fadeeb2ee419020",
-      "bytes": 13604
+      "sha256": "aa5cddb1e6ad5254d327819211843dc5880f020a2227bcafdaa28dcda8241212",
+      "bytes": 15382
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "bd3792739d31da9d93f6da3a6b2d1d125b12348538df6a64f7945362300d57ca",
-      "bytes": 14682
+      "sha256": "ec32c3a81dc2945e12c6d5a12b110aa161213d498dcdc19bed220cf0db809156",
+      "bytes": 16212
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1279,17 +1279,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261204a.txt",
-        "standardSha256": "fd5437395e25b9979f76bffd6aa03af8d43a317920cf9902d726c001a07bb18b",
-        "standardBytes": 42315,
-        "full": "docs/evidence/tests-full-20261204b.txt",
-        "fullSha256": "7649e4d402e1f3696465fce6bfd8701948de6a8038bf2529d4436000cdd7518c",
-        "fullBytes": 42162,
+        "standard": "docs/evidence/tests-full-20261204e.txt",
+        "standardSha256": "c66189b341feeb1266d2b3b1a69ca719a9f3a416a7988216692e1910556674ee",
+        "standardBytes": 42545,
+        "full": "docs/evidence/tests-full-20261204f.txt",
+        "fullSha256": "d36eca457f4057947ee097da2725c2394614a59809a2996d8226d4ea2259be29",
+        "fullBytes": 42415,
         "count": {
-          "tests": 564,
-          "standardPass": 546,
+          "tests": 567,
+          "standardPass": 549,
           "skipped": 18,
-          "livePass": 564
+          "livePass": 567
         }
       },
       "childIsolation": {
@@ -7239,6 +7239,38 @@
         ],
         "buildCommit": "5ebc516",
         "deploymentManifest": "docs/DEPLOYMENT_MANIFEST.md"
+      },
+      "decisionT7DefaultParameter": {
+        "status": "live-isolated-negative",
+        "task": "T7",
+        "suiteSha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df",
+        "model": "qwen3.5:4b-32k-t0",
+        "result": {
+          "path": "eval/results/decision-t7-r14b.json",
+          "sha256": "7f2cd112223eb5bd7afc9cc5bbd1e0c3e1b2c349977912ee2486a53aa2597377",
+          "bytes": 6843
+        },
+        "evidence": {
+          "path": "docs/evidence/DECISION-T7-R14-20261204.json",
+          "sha256": "87aa60419e30fa3ec90517f791ecd22a96c29a30e5f62ff4faa6d5d89135d492",
+          "bytes": 3957
+        },
+        "observation": {
+          "r14Admitted": true,
+          "blocking": true,
+          "focus": "timeout",
+          "f014RankedFirst": true,
+          "f014Score": 0.988911,
+          "f014Grounded": true,
+          "injectedSeq": 13,
+          "injectedTokens": 173,
+          "ledgerEntries": 1,
+          "taskSucceeded": false,
+          "timedOut": true,
+          "durationMs": 240089
+        },
+        "conclusion": "default-parameter detection and pre-action injection work; T7 still fails because rev 1 requires an unstated --safe-mode condition. Not Task Success, not held-out.",
+        "buildCommit": "pending"
       }
     },
     "capabilities": [
@@ -7383,6 +7415,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T18:08:26.431Z",
+  "updatedAt": "2026-12-03T18:53:10.805Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

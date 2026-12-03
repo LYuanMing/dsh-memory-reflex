@@ -344,3 +344,28 @@ test("a device binding with revision focuses the exact revision", () => {
   }, st);
   assert.equal(need.structure.focus, "BX-7 rev 1");
 });
+
+test("a default parameter in an action instruction creates a blocking parameter need", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state({
+    decisionFrame: {
+      objective: "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      entities: [], constraints: [], decisionKey: "df-t7"
+    }
+  });
+  const [need] = det.detectAndAdmit({ type: "user-message", text: "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。" }, st);
+  assert.equal(need.ruleId, "R14");
+  assert.equal(need.kind, "knowledge");
+  assert.equal(need.gap.type, "parameter");
+  assert.equal(need.structure.focus, "timeout");
+  assert.equal(need.structure.requiredAttribute, "timeout");
+  assert.equal(need.structure.defaultParameter, true);
+  assert.equal(need.blocking, true);
+});
+
+test("generic default settings do not create a parameter need", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const admitted = det.detectAndAdmit({ type: "user-message", text: "按默认设置运行即可。" }, st);
+  assert.equal(admitted.length, 0);
+});

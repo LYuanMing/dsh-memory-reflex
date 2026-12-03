@@ -1456,3 +1456,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 结论：**行动前定向送达**的稳定差异，不是 Memory Gain；P 不优于 R，且比 R 慢。
 - 证据 `docs/evidence/DECISION-T4-REPEATS-20261203.json`（2,399 B，SHA256 `9ecae2be…43b1`）；结果 `eval/results/decision-benchmark-t4-pd-repeats-20261203.json`、`decision-benchmark-t4-r-repeats-20261203.json`；D-187。
 - 限制：4B t0、无 seed、单任务；D 无 ledger。
+
+### 2.93 T7 默认参数需求：R14 已召回旧值更正，但任务仍因未声明 safe-mode 失败（2026-12-04）
+
+- 问题：T7 的指令“使用默认超时”不含问句，旧检测器不建立 need；模型直接执行 flash，使用默认 900，超时。
+- 开发性改动 R14：`使用|用|按|采用 + 默认|缺省 + 已知识别参数` 生成 blocking `knowledge`/`parameter` need，focus 为规范化属性（timeout/batch/max_concurrent/max_retries/max_tokens）；`defaultParameter` 只对该 need 跳过词面相关性下限，grounding 仍是硬门。
+- 同一 T7、suite `bb931805…02df`、index `de02fe81…a2c1`、qwen3.5:4b-32k-t0 的 rerun：step 1 准入 R14 need（blocking，focus timeout），F014 排序第一（0.9889，grounded=1，lexical 0.167），注入 seq 13 / 173 estimated tokens，账本 1 条。
+- T7 仍失败（240 s 超时）：服务器对 rev 1 要求 `--safe-mode`，prompt 与 timeout 知识都没有声明该独立条件；首次 `verification failed` 后模型转向 CLI 语法排查，没有补 `--safe-mode`。
+- 结论：R14 改善了“动作前默认参数缺口”的检测与送达，但 **T7 不是 Task Success**；该任务把 timeout 更正和未声明的 safe-mode 前置条件混在一起，不能单独验收历史更正。T7 仍按负结果/受污染任务记录，不当作 held-out，也不外推。
+- 证据 `docs/evidence/DECISION-T7-R14-20261204.json`（3,957 B，SHA256 `87aa6041…d492`）；结果 `eval/results/decision-t7-r14b.json`；D-189。
+- 限制：单次运行、4B t0、无 seed、开发套件；注入不等于模型已使用 F014，本任务无请求级捕获。

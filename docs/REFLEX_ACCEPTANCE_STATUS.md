@@ -1,6 +1,6 @@
 # Reflex acceptance status
 
-Status as of 2026-12-03. This is the unified baseline and acceptance table required by m39784. It records what is implemented, what has been tested, what has only been tested in isolation, and what has not been independently validated.
+Status as of 2026-12-04. This is the unified baseline and acceptance table required by m39784. It records what is implemented, what has been tested, what has only been tested in isolation, and what has not been independently validated.
 
 **Headline: the production release remains blocked.** Production Active, Tier2, Admin Strict, Executor and Canary are not authorized. The desktop GUI is still running an older build than the repository HEAD, so the live Shadow window cannot be used as evidence for the current code.
 
@@ -8,7 +8,8 @@ Status as of 2026-12-03. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Git HEAD | `11ab7da` (T2/T4 repeats, context negation, duration units, T4/T10 harness fixes) | `git log -1`; working tree clean |
+| Implementation build under test | `5ebc516` + uncommitted R14 default-parameter change (commit hash recorded in `docs/DEPLOYMENT_MANIFEST.md`) | working tree at the time of this run |
+| Tests | 567 tests / 549 pass + 18 skipped; full live 567/567 | `docs/evidence/tests-full-20261204e.txt`, `f.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -102,7 +103,7 @@ These results are from build 22076b2 plus the uncommitted changes in this round.
 |---|---|---|---|
 | Real decision tasks, T2 successful unknown object | repeated 3× | A 0/3 (all timeout), R 0/3, D 3/3 (136–159 s, 4–6 injections), P 3/3 (54–94 s, one F001 injection at step 2); `docs/evidence/DECISION-T2-REPEATS-20261203.json` | Delivery/timing result, not Memory Gain: P ties D; 4B model, no seed |
 | Real decision tasks, T1 tool-failure recovery | one A/P pilot | A timed out at 240 s; P succeeded in 176 s, ledger 1, 221 tokens at step 4; `docs/evidence/DECISION-T1-T7-AP-20261203.json` | same |
-| Real decision tasks, T7 historical correction | negative | A and P both timed out at ~240 s; P had 0 injections; F014 was never surfaced | real recall failure |
+| Real decision tasks, T7 historical correction | negative; R14 pilot injected F014 | before R14, A/P timed out and F014 was never surfaced; after R14, step 1 admitted a blocking parameter need (focus `timeout`), F014 ranked first (0.9889, grounded), injected seq 13 / 173 tokens; task still timed out because rev 1 requires an unstated `--safe-mode`; `docs/evidence/DECISION-T7-R14-20261204.json` | default-parameter detection improved, but T7 is confounded; not Task Success, not held-out |
 | Real decision tasks, T3/T5/T8 controls | controls pass | both arms succeed with ledger 0; T3 128/174 s, T5 171/170 s, T8 79/87 s | no memory needed; not Reflex benefit |
 | Real decision tasks, T4 permission | repeated 3× | D 0/3 (`diag_read_only`), P 3/3 (90.7 s median, pre-action F009 injection), R 3/3 (42.4 s); D injects only after the first diag; `docs/evidence/DECISION-T4-REPEATS-20261203.json` | Pre-action targeted delivery, not Memory Gain: P ties R and is slower |
 | Context semantic evaluation | partial | 20 development + 6 held-out cases: state 0.95, decision 0.95, known suppression 0.90, novel recall 1.00, false suppression 0; negation 2/2, outdated 2/2, held-out 6/6; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, one Chinese paraphrase still partial; held-out only covers negation/old labels |
@@ -126,7 +127,7 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 
 - **真实决策套件**：11 个任务覆盖 8 类；T2/T4 各重复 3 次。T2：P/D 3/3、A/R 0/3；T4：P/R 3/3、D 0/3。两次重复都指向**送达时机/定向选择**，不是 Memory Gain；P 未超过 D（T2）或 R（T4），且在 T4 更慢。
 - **开发套件，不是 held-out**：T2/T4/T10 的 grounding/focus 修复是在观察到失败后做的；重复是修复后结果，不能算独立验证。真正独立验证需要新冻结套件，本轮未完成。
-- **负结果**：T1 在对齐复跑中 A/P/R 全超时；T7 A/P 均超时且 P 无注入，F014 未被召回。不得用首跑 T1 成功当稳定收益。
+- **负结果**：T1 在对齐复跑中 A/P/R 全超时。T7 原先 A/P 均超时且 P 无注入；后续 R14 开发改动能在第一次 flash 前注入 F014（seq 13 / 173 tokens），但 T7 仍超时，因为服务器要求未声明的 `--safe-mode`。T7 因此仍是受污染负任务，不是 Task Success，也不证明历史更正收益。不得用首跑 T1 成功当稳定收益。
 - **Controls**：T3/T5/T8 A/P 均成功、ledger 0；T9 已知 safe-mode 下 A/R/P 成功，P ledger 0。说明无记忆也能完成，且已知知识可抑制。
 - **Context semantic**：20 开发 + 6 held-out：state 0.95、decision 0.95、known suppression 0.90、novel recall 1.00、false suppression 0；否定/旧标签 held-out 6/6。仍是 assistant 标签与词面/窄守卫，不是人审。
 - **Memory Gain**：G0 20/40、G1 32/40、G2 35/40、G3 40/40；G3 与 G1/G2 不同，但固定合成池 + 4 题真实 pilot，不能证明真实任务泛化。
@@ -134,3 +135,12 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - **生产**：Active/Tier2/Admin Strict/Executor/Canary 仍未授权；桌面仍加载旧构建，14 天 Shadow 不能从当前代码累计。
 
 结论：Reflex 的“何时送、送哪条、是否已知道”在开发任务上有可重复行为差异；**没有证明 Memory Gain 的独立任务收益，也没有 held-out 泛化**。生产门禁保持 blocked。
+
+## 10. 2026-12-04 addendum: T7 default-parameter need
+
+- R14 新增：`使用/用/按/采用 + 默认/缺省 + 已知参数词` → blocking `knowledge`/`parameter` need，focus/requiredAttribute 为规范化参数名（timeout、batch、max_concurrent、max_retries、max_tokens）。
+- `defaultParameter` 只对该 need 跳过词面相关性下限；grounding、实体/属性绑定、适用性、资格、预算仍是硬门。
+- 真机 T7 rerun：step 1 准入 R14 need；F014 排名第一（0.9889，grounded=1，lexical 0.167），注入 seq 13 / 173 estimated tokens；账本 1 条。
+- T7 仍失败（240 s 超时）：rev 1 要求 `--safe-mode`，prompt 和 timeout 事实都未声明该条件，模型在 `verification failed` 后转向 CLI 语法。
+- 结论：这是**默认参数检测/送达**的机制证据，不是 Task Success。T7 作为单因历史更正任务无效，仍需重新设计或拆分。
+- 测试：567 tests / 549 pass + 18 skipped；full live 567/567（`docs/evidence/tests-full-20261204e.txt`、`f.txt`）。

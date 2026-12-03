@@ -564,3 +564,11 @@
 - 真机 `session-90b7e006-ed79-4882-9b38-07db4d36f12f` seq 25：`source.form=notice`、`summary=本次回忆：1 条必要事实（202 tokens）`，账本 202 tokens / F005；`source.kind` 仍为 `plugin:dsh-memory-reflex`，官方 capture 仍排除。
 - 证据 `docs/evidence/INJECTION-CARD-20261204.json`（779 B，SHA256 `32c73ada…f2030`）；测试 564（标准 546 pass + 18 skipped，`tests-full-20261204a.txt`；full live 564/564，`tests-full-20261204b.txt`）；D-188。
 - 限制：token 为本地估算；折叠/展开由 DSH 客户端决定，未做 GUI 截图回归；不改变召回/选择/注入语义。
+
+## T7 默认参数需求：R14 检测与 safe-mode 混淆（2026-12-04）
+
+- 构建：`5ebc516` 之后的未提交 R14 开发改动（提交后补记）。
+- 新增 R14：`使用/用/按/采用 + 默认/缺省 + 已知参数词` 生成 blocking `knowledge`/`parameter` need，focus 为 timeout/batch/max_concurrent/max_retries/max_tokens；`defaultParameter` 只对该 need 跳过词面相关性下限，grounding 仍是硬门。
+- 同一 T7（suite `bb931805…02df`、index `de02fe81…a2c1`）的 rerun：step 1 准入 R14 need，F014 排名第一（0.9889，grounded=1，lexical 0.167），注入 seq 13 / 173 estimated tokens，账本 1 条。
+- T7 仍失败（240 s 超时）：rev 1 要求 `--safe-mode`，prompt 与 timeout 事实都未声明该条件；`verification failed` 后模型转向 CLI 语法。该任务是受污染的单因历史更正任务，不是 Task Success。
+- 证据 `docs/evidence/DECISION-T7-R14-20261204.json`（3,957 B，SHA256 `87aa6041…d492`）；结果 `eval/results/decision-t7-r14b.json`；测试 567（标准 549 pass + 18 skipped，`tests-full-20261204e.txt`；full live 567/567，`tests-full-20261204f.txt`）；D-189。

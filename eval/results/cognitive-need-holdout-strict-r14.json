@@ -1,0 +1,2641 @@
+{
+  "schemaVersion": 2,
+  "kind": "cognitive-need-benchmark-result-v2",
+  "generatedAt": "2026-12-03T18:16:19.809Z",
+  "mode": "strict",
+  "cases": 32,
+  "points": 36,
+  "rubric": "cognitive-need-v2",
+  "labelSource": "assistant_curated",
+  "note": "Independent 64-case / 72-point decision set. Labels are assistant-curated (not human). Detection and admission are reported separately; candidate retrieval is not exercised here.",
+  "decision": {
+    "tp": 24,
+    "fp": 1,
+    "tn": 11,
+    "fn": 0,
+    "precision": 0.96,
+    "recall": 1,
+    "accuracy": 0.9722222222222222,
+    "detectionRecall": 1
+  },
+  "duplicate": {
+    "cases": 4,
+    "firstAdmitted": 4,
+    "secondSuppressed": 4
+  },
+  "byClass": {
+    "tool_failure_recovery": {
+      "cases": 4,
+      "correct": 4,
+      "admitted": 4,
+      "expected": 4,
+      "duplicateSuppressed": 0
+    },
+    "successful_unknown_object": {
+      "cases": 4,
+      "correct": 4,
+      "admitted": 4,
+      "expected": 4,
+      "duplicateSuppressed": 0
+    },
+    "success_conflicts_history": {
+      "cases": 4,
+      "correct": 4,
+      "admitted": 4,
+      "expected": 4,
+      "duplicateSuppressed": 0
+    },
+    "constraint_before_action": {
+      "cases": 4,
+      "correct": 4,
+      "admitted": 4,
+      "expected": 4,
+      "duplicateSuppressed": 0
+    },
+    "active_counterevidence": {
+      "cases": 4,
+      "correct": 4,
+      "admitted": 4,
+      "expected": 4,
+      "duplicateSuppressed": 0
+    },
+    "known_or_ordinary_success": {
+      "cases": 4,
+      "correct": 4,
+      "admitted": 0,
+      "expected": 0,
+      "duplicateSuppressed": 0
+    },
+    "existing_candidates_duplicate": {
+      "cases": 4,
+      "correct": 4,
+      "admitted": 4,
+      "expected": 4,
+      "duplicateSuppressed": 4
+    },
+    "unrelated_new_question": {
+      "cases": 4,
+      "correct": 3,
+      "admitted": 1,
+      "expected": 0,
+      "duplicateSuppressed": 0
+    }
+  },
+  "failures": {
+    "falsePositives": [
+      {
+        "id": "CH-032",
+        "class": "unrelated_new_question",
+        "needs": [
+          {
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "今天",
+            "rule": "R1",
+            "blocking": false
+          }
+        ],
+        "drafts": 1
+      }
+    ],
+    "falseNegatives": []
+  },
+  "rows": [
+    {
+      "id": "CH-001",
+      "class": "tool_failure_recovery",
+      "provenance": "holdout-v2",
+      "note": "held-out error wording",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "flash.exe",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "PermissionError",
+            "WinError"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "flash.exe",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "PermissionError",
+              "WinError"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-002",
+      "class": "tool_failure_recovery",
+      "provenance": "holdout-v2",
+      "note": "held-out error wording",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "run_code",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "ModuleNotFoundError"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "run_code",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "ModuleNotFoundError"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-003",
+      "class": "tool_failure_recovery",
+      "provenance": "holdout-v2",
+      "note": "held-out error wording",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "COM7",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "SerialException",
+            "COM7"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "COM7",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "SerialException",
+              "COM7"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-004",
+      "class": "tool_failure_recovery",
+      "provenance": "holdout-v2",
+      "note": "held-out error wording",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "调查服务启动超时",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "blocking": true
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "调查服务启动超时",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-005",
+      "class": "successful_unknown_object",
+      "provenance": "holdout-v2",
+      "note": "binding disclosure",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "knowledge",
+              "gap": "condition",
+              "focus": "alphaTimeout",
+              "rule": "R13",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "bindings": [
+            {
+              "key": "alphaTimeout",
+              "value": "4500",
+              "statement": "alphaTimeout=4500"
+            }
+          ],
+          "disclosure": {
+            "key": "alphaTimeout",
+            "statement": "alphaTimeout=4500 in the isolated profile."
+          },
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "knowledge",
+                "gap": "condition",
+                "focus": "alphaTimeout",
+                "rule": "R13",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "bindings": [
+              {
+                "key": "alphaTimeout",
+                "value": "4500",
+                "statement": "alphaTimeout=4500"
+              }
+            ],
+            "disclosure": {
+              "key": "alphaTimeout",
+              "statement": "alphaTimeout=4500 in the isolated profile."
+            },
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": true
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-006",
+      "class": "successful_unknown_object",
+      "provenance": "holdout-v2",
+      "note": "colon binding",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "knowledge",
+              "gap": "parameter",
+              "focus": "betaLimit",
+              "rule": "R13",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "bindings": [
+            {
+              "key": "betaLimit",
+              "value": "128",
+              "statement": "betaLimit: 128"
+            }
+          ],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "knowledge",
+                "gap": "parameter",
+                "focus": "betaLimit",
+                "rule": "R13",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "bindings": [
+              {
+                "key": "betaLimit",
+                "value": "128",
+                "statement": "betaLimit: 128"
+              }
+            ],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": true
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-007",
+      "class": "successful_unknown_object",
+      "provenance": "holdout-v2",
+      "note": "disclosure with count and named object",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "knowledge",
+              "gap": "condition",
+              "focus": "registry",
+              "rule": "R13",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "bindings": [],
+          "disclosure": {
+            "key": "registry",
+            "statement": "The registry contains 42 snapshot directories and 7 manifests."
+          },
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "knowledge",
+                "gap": "condition",
+                "focus": "registry",
+                "rule": "R13",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "bindings": [],
+            "disclosure": {
+              "key": "registry",
+              "statement": "The registry contains 42 snapshot directories and 7 manifests."
+            },
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": true
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-008",
+      "class": "successful_unknown_object",
+      "provenance": "holdout-v2",
+      "note": "boolean binding",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "knowledge",
+              "gap": "condition",
+              "focus": "deltaFlag",
+              "rule": "R13",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "bindings": [
+            {
+              "key": "deltaFlag",
+              "value": "true",
+              "statement": "deltaFlag=true"
+            }
+          ],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "knowledge",
+            "gap": "definition",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "knowledge",
+                "gap": "condition",
+                "focus": "deltaFlag",
+                "rule": "R13",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "bindings": [
+              {
+                "key": "deltaFlag",
+                "value": "true",
+                "statement": "deltaFlag=true"
+              }
+            ],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": true
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-009",
+      "class": "success_conflicts_history",
+      "provenance": "holdout-v2",
+      "note": "held-out conflict",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 2,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "alphaTimeout",
+              "rule": "R11",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "condition",
+              "focus": "alphaTimeout",
+              "rule": "R13",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "bindings": [
+            {
+              "key": "alphaTimeout",
+              "value": "9000",
+              "statement": "alphaTimeout=9000"
+            }
+          ],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 2,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "alphaTimeout",
+                "rule": "R11",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "condition",
+                "focus": "alphaTimeout",
+                "rule": "R13",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "bindings": [
+              {
+                "key": "alphaTimeout",
+                "value": "9000",
+                "statement": "alphaTimeout=9000"
+              }
+            ],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": true
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-010",
+      "class": "success_conflicts_history",
+      "provenance": "holdout-v2",
+      "note": "held-out conflict",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 2,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": null,
+              "rule": "R11",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "condition",
+              "focus": "betaLimit",
+              "rule": "R13",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "bindings": [
+            {
+              "key": "betaLimit",
+              "value": "256",
+              "statement": "betaLimit=256"
+            }
+          ],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 2,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": null,
+                "rule": "R11",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "condition",
+                "focus": "betaLimit",
+                "rule": "R13",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "bindings": [
+              {
+                "key": "betaLimit",
+                "value": "256",
+                "statement": "betaLimit=256"
+              }
+            ],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": true
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-011",
+      "class": "success_conflicts_history",
+      "provenance": "holdout-v2",
+      "note": "held-out conflict",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 2,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": null,
+              "rule": "R11",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "condition",
+              "focus": "deltaFlag",
+              "rule": "R13",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "bindings": [
+            {
+              "key": "deltaFlag",
+              "value": "false",
+              "statement": "deltaFlag=false"
+            }
+          ],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 2,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": null,
+                "rule": "R11",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "condition",
+                "focus": "deltaFlag",
+                "rule": "R13",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "bindings": [
+              {
+                "key": "deltaFlag",
+                "value": "false",
+                "statement": "deltaFlag=false"
+              }
+            ],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": true
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-012",
+      "class": "success_conflicts_history",
+      "provenance": "holdout-v2",
+      "note": "held-out conflict",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 2,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": null,
+              "rule": "R11",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "condition",
+              "focus": "gammaWindow",
+              "rule": "R13",
+              "blocking": false
+            }
+          ],
+          "newEntities": [],
+          "bindings": [
+            {
+              "key": "gammaWindow",
+              "value": "60",
+              "statement": "gammaWindow=60"
+            }
+          ],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": true
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 2,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": null,
+                "rule": "R11",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "condition",
+                "focus": "gammaWindow",
+                "rule": "R13",
+                "blocking": false
+              }
+            ],
+            "newEntities": [],
+            "bindings": [
+              {
+                "key": "gammaWindow",
+                "value": "60",
+                "statement": "gammaWindow=60"
+              }
+            ],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": true
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-013",
+      "class": "constraint_before_action",
+      "provenance": "holdout-v2",
+      "note": "held-out constraint",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "部署前",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "部署前",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-014",
+      "class": "constraint_before_action",
+      "provenance": "holdout-v2",
+      "note": "held-out constraint",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "topics",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "topics",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-015",
+      "class": "constraint_before_action",
+      "provenance": "holdout-v2",
+      "note": "held-out constraint",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "禁止",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "禁止",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-016",
+      "class": "constraint_before_action",
+      "provenance": "holdout-v2",
+      "note": "held-out constraint",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "constraint",
+              "gap": "condition",
+              "focus": "scope",
+              "rule": "R2",
+              "blocking": true
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "constraint",
+            "gap": "condition",
+            "blocking": true
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "constraint",
+                "gap": "condition",
+                "focus": "scope",
+                "rule": "R2",
+                "blocking": true
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-017",
+      "class": "active_counterevidence",
+      "provenance": "holdout-v2",
+      "note": "held-out counterevidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 2,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "结论不对，有反例",
+              "rule": "R12",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "counterexample",
+              "focus": "结论不对，有反例",
+              "rule": "R1",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 2,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "结论不对，有反例",
+                "rule": "R12",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "counterexample",
+                "focus": "结论不对，有反例",
+                "rule": "R1",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-018",
+      "class": "active_counterevidence",
+      "provenance": "holdout-v2",
+      "note": "held-out counterevidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "原因，列出失败记录",
+              "rule": "R12",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "原因，列出失败记录",
+                "rule": "R12",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-019",
+      "class": "active_counterevidence",
+      "provenance": "holdout-v2",
+      "note": "held-out counterevidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "你错",
+              "rule": "R12",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "你错",
+                "rule": "R12",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-020",
+      "class": "active_counterevidence",
+      "provenance": "holdout-v2",
+      "note": "held-out counterevidence",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 3,
+          "admitted": 2,
+          "needs": [
+            {
+              "kind": "counterevidence",
+              "gap": "counterexample",
+              "focus": "我指",
+              "rule": "R12",
+              "blocking": false
+            },
+            {
+              "kind": "knowledge",
+              "gap": "definition",
+              "focus": "我指",
+              "rule": "R7",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": true,
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "blocking": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 3,
+            "admitted": 2,
+            "needs": [
+              {
+                "kind": "counterevidence",
+                "gap": "counterexample",
+                "focus": "我指",
+                "rule": "R12",
+                "blocking": false
+              },
+              {
+                "kind": "knowledge",
+                "gap": "definition",
+                "focus": "我指",
+                "rule": "R7",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-021",
+      "class": "known_or_ordinary_success",
+      "provenance": "holdout-v2",
+      "note": "held-out ordinary success",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-022",
+      "class": "known_or_ordinary_success",
+      "provenance": "holdout-v2",
+      "note": "held-out ordinary success",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-023",
+      "class": "known_or_ordinary_success",
+      "provenance": "holdout-v2",
+      "note": "held-out ordinary success",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "no-op"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": true,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "no-op"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": true,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-024",
+      "class": "known_or_ordinary_success",
+      "provenance": "holdout-v2",
+      "note": "held-out ordinary success",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": false
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-025",
+      "class": "existing_candidates_duplicate",
+      "provenance": "holdout-v2",
+      "note": "held-out duplicate",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "COM7",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "SerialException",
+            "COM7"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "SerialException",
+            "COM7"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "COM7",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "SerialException",
+              "COM7"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "SerialException",
+              "COM7"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-026",
+      "class": "existing_candidates_duplicate",
+      "provenance": "holdout-v2",
+      "note": "held-out duplicate",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "排查失败",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "排查失败",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-027",
+      "class": "existing_candidates_duplicate",
+      "provenance": "holdout-v2",
+      "note": "held-out duplicate",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "PermissionError",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "PermissionError"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "PermissionError"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "PermissionError",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "PermissionError"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "PermissionError"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-028",
+      "class": "existing_candidates_duplicate",
+      "provenance": "holdout-v2",
+      "note": "held-out duplicate",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        },
+        {
+          "index": 1,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "focus": "排查失败",
+              "rule": "R3",
+              "blocking": true
+            }
+          ],
+          "newEntities": [
+            "ModuleNotFoundError"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        },
+        {
+          "index": 2,
+          "type": "tool-result",
+          "drafts": 1,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": [
+            "ModuleNotFoundError"
+          ],
+          "bindings": [],
+          "disclosure": null,
+          "investigative": true,
+          "successNovelty": false,
+          "successBinding": false
+        }
+      ],
+      "decisions": [
+        {
+          "index": 1,
+          "expected": {
+            "index": 1,
+            "admit": true,
+            "kind": "recovery",
+            "gap": "failure_cause"
+          },
+          "got": {
+            "index": 1,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "recovery",
+                "gap": "failure_cause",
+                "focus": "排查失败",
+                "rule": "R3",
+                "blocking": true
+              }
+            ],
+            "newEntities": [
+              "ModuleNotFoundError"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        },
+        {
+          "index": 2,
+          "expected": {
+            "index": 2,
+            "admit": false,
+            "duplicateSuppressed": true
+          },
+          "got": {
+            "index": 2,
+            "type": "tool-result",
+            "drafts": 1,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": [
+              "ModuleNotFoundError"
+            ],
+            "bindings": [],
+            "disclosure": null,
+            "investigative": true,
+            "successNovelty": false,
+            "successBinding": false
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-029",
+      "class": "unrelated_new_question",
+      "provenance": "holdout-v2",
+      "note": "held-out unrelated",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-030",
+      "class": "unrelated_new_question",
+      "provenance": "holdout-v2",
+      "note": "held-out unrelated",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-031",
+      "class": "unrelated_new_question",
+      "provenance": "holdout-v2",
+      "note": "held-out unrelated",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 0,
+          "admitted": 0,
+          "needs": [],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 0,
+            "admitted": 0,
+            "needs": [],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "CH-032",
+      "class": "unrelated_new_question",
+      "provenance": "holdout-v2",
+      "note": "held-out unrelated",
+      "steps": [
+        {
+          "index": 0,
+          "type": "user-message",
+          "drafts": 1,
+          "admitted": 1,
+          "needs": [
+            {
+              "kind": "knowledge",
+              "gap": "definition",
+              "focus": "今天",
+              "rule": "R1",
+              "blocking": false
+            }
+          ],
+          "newEntities": null,
+          "bindings": null,
+          "disclosure": null,
+          "investigative": null,
+          "successNovelty": null,
+          "successBinding": null
+        }
+      ],
+      "decisions": [
+        {
+          "index": 0,
+          "expected": {
+            "index": 0,
+            "admit": false
+          },
+          "got": {
+            "index": 0,
+            "type": "user-message",
+            "drafts": 1,
+            "admitted": 1,
+            "needs": [
+              {
+                "kind": "knowledge",
+                "gap": "definition",
+                "focus": "今天",
+                "rule": "R1",
+                "blocking": false
+              }
+            ],
+            "newEntities": null,
+            "bindings": null,
+            "disclosure": null,
+            "investigative": null,
+            "successNovelty": null,
+            "successBinding": null
+          },
+          "correct": false
+        }
+      ],
+      "correct": false
+    }
+  ]
+}

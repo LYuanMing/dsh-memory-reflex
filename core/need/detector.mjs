@@ -11,6 +11,24 @@ const QUESTION = /(怎么|为什么|是否|能否|哪里|如何|什么|哪个|�
 // this guard the R1 rule turns every verification instruction into a memory need.
 const IMPERATIVE_CHECK = /^(检查|确认|查看|看看|验证|测试|运行|读取|列出|统计|跑|执行)/;
 const HISTORY = /(上次|之前|原来|当时|前面提到|先前|以前)/;
+// A command instruction can depend on a setting without asking a question.
+// "use the default timeout" is a current-value gap, not a formatting choice;
+// only known parameter words qualify so "use the defaults" stays inert.
+const DEFAULT_PARAMETER = /(?:使用|用|按|采用|走)\s*(?:默认|缺省)(?:的)?\s*(超时|timeout|批(?:大小|次)|batch|并发|concurrent|重试|retry|max_tokens|token\s*上限)/i;
+const DEFAULT_PARAMETER_ALIASES = [
+  [/超时|timeout/i, "timeout"],
+  [/批(?:大小|次)|batch/i, "batch"],
+  [/并发|concurrent/i, "max_concurrent"],
+  [/重试|retry/i, "max_retries"],
+  [/max_tokens|token\s*上限/i, "max_tokens"]
+];
+function defaultParameterFocus(text) {
+  const m = String(text ?? "").match(DEFAULT_PARAMETER);
+  if (!m) return null;
+  const token = m[1];
+  for (const [pattern, name] of DEFAULT_PARAMETER_ALIASES) if (pattern.test(token)) return name;
+  return null;
+}
 const CORRECTION = /(不对|不是|错了|我指的是|纠正)/;
 
 // Parameter names are intentionally not entities (extractEntities drops them),
@@ -67,6 +85,7 @@ const RULES = [
   { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
   { id: "R7", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && HISTORY.test(s.text) },
   { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) && !isNonMemoryQuery(s.text) && !(IMPERATIVE_CHECK.test(String(s.text ?? "").trim()) && !/[?？]/.test(String(s.text ?? ""))) },
+  { id: "R14", kind: "knowledge", gap: "parameter", blocking: true, test: (s) => s.type === "user-message" && DEFAULT_PARAMETER.test(s.text) },
   { id: "R5", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-start" && (s.newEntities?.length ?? 0) > 0 },
   { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty },
   { id: "R11", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "tool-result" && s.conflictsWithInjected },
@@ -142,7 +161,7 @@ export class NeedDetector {
       // the task objective instead, and keep the observation identifier as a
       // fallback only when no task subject exists.
       const gapSource = rule.id === "R13" && frame?.objective ? frame.objective : question;
-      const gapType = rule.id === "R13" && /运行|执行|调用|刷|烧录|安装|部署/.test(String(frame?.objective ?? "")) ? "step" : rule.kind === "knowledge" ? inferQuestionGap(gapSource) : rule.gap;
+      const gapType = rule.id === "R14" ? "parameter" : rule.id === "R13" && /运行|执行|调用|刷|烧录|安装|部署/.test(String(frame?.objective ?? "")) ? "step" : rule.kind === "knowledge" ? inferQuestionGap(gapSource) : rule.gap;
       // A technical attribute name is a more useful focus than a product or
       // project owner: "OpenViking 的 commitTokenThreshold 是多少" must look up
       // commitTokenThreshold, while OpenViking is only the owner.  Prefer the
@@ -167,12 +186,14 @@ export class NeedDetector {
         : binding && /^(?:serial_?port|port|device(?:_id|_batch)?|batch|build_?stamp|stamp)$/i.test(binding.key) && /^[A-Za-z0-9_.:-]{3,}$/.test(binding.value)
           ? binding.value
           : null;
-      const focus = bindingFocus ?? bindingKey ?? (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
+      const defaultParameter = rule.id === "R14" ? defaultParameterFocus(text) : null;
+      const focus = defaultParameter ?? bindingFocus ?? bindingKey ?? (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
       const structure = {
         focus,
-        requiredAttribute: rule.id === "R13" ? gapType : questionAttributeKey(question) ?? gapType,
+        requiredAttribute: defaultParameter ?? (rule.id === "R13" ? gapType : questionAttributeKey(question) ?? gapType),
         conditions: frame?.constraints ?? [],
         evidenceRequired: rule.kind === "counterevidence" ? "counterexample" : rule.kind === "recovery" ? "failure_evidence" : "answer",
+        defaultParameter: Boolean(defaultParameter),
         goal: frame?.objective ?? null,
         decisionId: frame?.decisionKey ?? null
       };
