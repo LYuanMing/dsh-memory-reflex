@@ -2778,3 +2778,14 @@
   962d43dc3cb803e33105f51151333aee2589b31be45741c17fac61b4d5af0af9), plus the A and B JSONL
   request logs.
 - Limits: 4B model, one task, not blind, not a Task Success rate.
+
+
+## D-183 上下文时长单位等价（2026-12-03）
+
+- **问题**：E4 语义案例把 `timeout 5 分钟` 与候选 `timeout 300 秒` 判为 `conflicted`，因为 pair 值在空格处截断，单位没有进入比较；同 key 同值不同单位无法判为已知。
+- **修复**：`core/context/awareness.mjs` 新增 `canonicalQuantity`，把 ms/毫秒/秒/分钟/小时规范化为秒；`pairs` 对纯数字值读取后续单位并拼接；`classify` 增加 `matchedNumbers`，同 key 值相等时把规范化值中的数字计入覆盖，第二条数字冲突仅在没有匹配数字时成立。
+- **范围**：只处理时间单位；不是通用单位系统，也仍是词面/键匹配，不是语义 embedding。
+- **结果**：20 条语义案例 state 0.70→0.80、decision 0.85→0.95、known suppression 0.70→0.90；unit equivalence 2/2；novel recall 1.00、false suppression 0。剩余一个中文改写 partial、否定状态标签 0/2、outdated 标签 1/2。
+- **回归**：E4 80/80、E3 78/78、E5 40/40 不变；标准 557 tests / 539 pass + 18 skipped，full live 557/557。
+- **证据**：`eval/results/context-semantic-evaluation.json` SHA256 `7e80acc118d698374726d1fe4fdf6c8054af0e4e194054fd7761aaaf3bdb16b8`；`docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`；提交 `caf4a74`。
+- **限制**：标签是 assistant_curated，非人审；案例为合成，不是真实模型请求上下文；不证明跨语言/广义改写等价。

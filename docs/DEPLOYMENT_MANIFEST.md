@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`18c1bf0`（2026-12-03，真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告，以及控制组 T3/T4/T5/T8 与 T8 评分器换行修复）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`caf4a74`（2026-12-03，时长单位等价修复与语义复评 state 0.80 / decision 0.95 / known suppression 0.90；前序 `0df448c` 真实决策任务 pilot、语义上下文评估、Memory Gain 消融、请求级 UOTR 报告；`18c1bf0` 控制组 T3/T4/T5/T8 与 T8 评分器换行修复；`52024a1` 部署记录）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -518,3 +518,13 @@
 - Memory Gain 消融：G0 20/40、G1 32/40、G2 35/40、G3 40/40；`docs/MEMORY_GAIN_CAUSAL_ABLATION.md`。
 - 请求级 UOTR：12/12 注入正确且按时，但分母只是注入；`docs/REQUEST_LEVEL_USEFUL_OTR.md`。
 - 限制：每臂一次、4B 模型、非盲测；T4/T6 无效；未跑 C/D/R；不是 Task Success 率。
+
+
+## 10. 上下文时长单位等价（2026-12-03）
+
+- 构建 `caf4a74`；`core/context/awareness.mjs` 将 ms/秒/分钟/小时规范化为秒，同 key 同值不同单位不再判冲突；匹配数量计入覆盖。
+- 20 条语义案例：state 0.70→**0.80**、decision 0.85→**0.95**、known suppression 0.70→**0.90**；unit equivalence 0/2→**2/2**；novel recall 1.00、false suppression 0。
+- 剩余失败：一个中文改写 partial，否定状态标签 0/2、outdated 标签 1/2。
+- 证据 `eval/results/context-semantic-evaluation.json`（8,525 B，SHA256 `7e80acc1…16b8`）；报告 `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`；evaluation §2.89；D-183。
+- 全量标准 557 tests / 539 pass / 18 skipped（`docs/evidence/tests-full-20261203ax.txt`）；full live 557/557（`docs/evidence/tests-full-20261203ay.txt`）。live 首次 4 个超时发生在旧 1946 进程，核验命令行后重启同一隔离服务，单文件与全量均通过。
+- 生产边界未变：Active/Tier2/Admin Strict/Executor/Canary 未部署；不改 OpenViking 生产 Schema/Embedding/索引与官方 0.5.42。
