@@ -1,7 +1,7 @@
 # Deployment Manifest（m14964）
 
 **生成时间**：2026-12-01T07:40+08:00
-**最新构建**：`8fb76af`（2026-12-03，E8 自动纠正边界）；第 1 节表格为历史记录，最新证据段见文末。
+**最新构建**：`e409ada`（2026-12-03，E7 成功工具结果触发同步回忆）；第 1 节表格为历史记录，最新证据段见文末。
 **状态**：Research / Isolation deployment only；生产 Active、Tier2、Admin Strict、生产 Executor、Canary **未部署**。
 **回滚**：见 `docs/ROLLBACK.md`。
 
@@ -454,3 +454,14 @@
 - 判定：自动整合（`532515f`）已在隔离 fixture 成立；**自动纠正对通用散文尚不可操作**，阻塞在 claim identity/classification，不是 Reflex 选择。11/11 检查。
 - 证据 `docs/evidence/E8-CORRECTION-BOUNDARY-20261203.json`（3,177 B，SHA256 `baef3d756fb44dfc18bc0c7e098e1985b702def4ed12793d30a658dbbdd4a928`）；脚本 `eval/e8-correction-boundary.mjs`、`eval/lib/e8_correction_probe.py`；D-172。
 - 限制：合成 2-topic / 1 对事实、DeterministicJudge；强制分类是评测注入，不是生产审计；未执行提案、未跑 Registry/KSC/Fact API 传播；结构化原子事实可能通过，未测。生产 Active/Tier2/Executor/Canary 仍关闭。
+
+
+## E7 成功工具结果触发同步回忆（2026-12-03）
+
+- 构建提交 `e409ada`；该提交包含代码/测试/证据。
+- `inferQuestionGap` 识别「为什么…打不开」为 `failure_cause`；R13 的 generic binding（`serial_port=COM15`）用标识符值 `COM15` 作 focus；新增 `need.successObservationBlocking`（默认 false），本次两跑为 true，使同步召回在模型请求前完成。
+- S1 `session-2fbc54da-7922-446f-9b3d-37e65fb277a6`：成功输出 `serial_port=COM15`，F006 注入 176 tokens / seq 22，回答「端口被占用」。
+- S2 `session-0f83e7b3-baa6-471e-9e61-89bbd3e28249`：用户消息不含 COM15，`Get-Content port.txt` 返回 `serial_port=COM15`，同一 F006 注入，回答包含「设备被占用（其他程序独占）」。
+- 首次尝试暴露 `isStatusOnlyOutput` 未 import 的 `ReferenceError`；已补 import 与集成回归测试。
+- 证据 `docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json`（3,709 B，SHA256 `819295ca…0fecdb`）；D-177；标准 546 / 528 pass + 18 skipped（`tests-full-20261203aq.txt`），full live 546/546（`tests-full-20261203ar.txt`）。
+- 限制：两次单任务；S2 回答是包含占用条件的通用列表；非盲测，不是 Task Success 率。生产 Active/Tier2 仍关闭。
