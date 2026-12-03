@@ -2689,3 +2689,17 @@
   819295ca86cca3f142a3524c3d99abab63ab6fbe14a37f90ea005811850fecdb).
 - Limits: two runs, one task each; S2 answer is a generic list that includes the occupied
   condition; not blind and not a Task Success rate.
+
+
+## D-178. A repeated failure does not create a second injection (2026-12-03)
+
+- Session `session-fc529c2e-bf75-45ef-a681-e2aea704eeac` runs the same failing COM15 command
+  twice. The first failure admits R3 (blocking recovery, focus COM15) and injects F006
+  (176 tokens, seq 22). The second failure conflicts with the injected fact and is admitted as
+  R11 counterevidence; its decision is `need_satisfied_by_existing_context`, and no second
+  injection is committed. The ledger has one entry.
+- This is a no-duplicate mechanism result, not a better answer: the answer text is
+  "访问被拒绝"; the reasoning mentions `port_held('COM15')=True`.
+- Evidence: docs/evidence/E7-EXECUTION-REPEAT-20261203.json (1,951 B, SHA256
+  4cfa7eec242f25eee41d049c547c95cff5b815266a1d78d8105a280528d2e538).
+- Limits: one session/task, 4B model, not blind, not a Task Success rate.

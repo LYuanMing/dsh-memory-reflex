@@ -1343,3 +1343,10 @@
 - 首次尝试暴露 `isStatusOnlyOutput` 未 import 的真实崩溃；已修复并加集成回归测试。
 - 证据 `docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json`（3,709 B，SHA256 `819295ca…0fecdb`）；D-177；evaluation §2.82。
 - 限制：两次单任务，S2 回答是通用列表，非盲测。
+
+
+## 135. E7 同一失败执行两次只注入一次（2026-12-03）
+
+- 会话 `session-fc529c2e-bf75-45ef-a681-e2aea704eeac`：第一次 COM15 失败 R3 → 注入 F006（176 tokens，seq 22）；第二次同失败与 F006 冲突，准入 R11 counterevidence，决策 `need_satisfied_by_existing_context`，账本仍 1 条。
+- 证据 `docs/evidence/E7-EXECUTION-REPEAT-20261203.json`（1,951 B，SHA256 `4cfa7eec…d2e538`）；8/8 检查；D-178；evaluation §2.83。
+- 限制：单会话单任务、4B 模型；回答文本是“访问被拒绝”，只有推理提到 port_held。

@@ -1355,3 +1355,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 代码：R13 从任务目标推断 gap；generic binding 用标识符值作 focus；新增 `need.successObservationBlocking`（默认 false），本次两跑为 true，使同步召回赶在模型请求前。
 - 证据 `docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json`（3,709 B，SHA256 `819295ca…0fecdb`）；12/12 检查；D-177。
 - 限制：两次单任务；S1 的命令文本含 COM15，S2 不含；S2 回答是包含占用条件的通用列表；非盲测，不是 Task Success 率。
+
+
+### 2.83 同一失败执行两次只注入一次（2026-12-03）
+
+- `session-fc529c2e-bf75-45ef-a681-e2aea704eeac` 连续执行同一 COM15 失败命令。第一次失败 R3 建立 blocking recovery need，注入 F006（176 tokens，seq 22）。
+- 第二次同样失败与已注入 F006 冲突，被准入为 R11 counterevidence need；决策为 `need_satisfied_by_existing_context`，无第二次注入，账本仅 1 条。
+- 回答文本“访问被拒绝”；推理提到 `port_held('COM15')=True`，回答文本未提。这是去重机制结果，不是更强任务答案。
+- 证据 `docs/evidence/E7-EXECUTION-REPEAT-20261203.json`（1,951 B，SHA256 `4cfa7eec…d2e538`）；8/8 检查；D-178。
+- 限制：单会话单任务、4B 模型、非盲测。

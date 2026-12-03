@@ -159,6 +159,23 @@ Limits: two runs, one task each; S1 names COM15 in the command, S2 does not; S2'
 generic list that includes the occupied condition rather than citing `port_held`; not blind and
 not a Task Success rate.
 
+### 3.8 The same failure twice does not inject twice
+
+- Session `session-fc529c2e-bf75-45ef-a681-e2aea704eeac` runs the same failing COM15 command
+  twice, then asks for the cause.
+- First failure: R3 admits a blocking recovery need (focus COM15) and injects F006 (176 tokens,
+  seq 22, transaction `txn-3f604a81-bb86-419b-ac4c-8c6e83c00494`).
+- Second failure: the result conflicts with the injected F006 and is admitted as an R11
+  counterevidence need, not a second R3 need. Its decision is
+  `need_satisfied_by_existing_context`, and no second injection is made. The injection ledger
+  has exactly one entry (176 tokens).
+- Answer: `访问被拒绝`. The reasoning mentions `port_held('COM15')=True`; the answer text does
+  not. This is a no-duplicate mechanism result, not a stronger task answer.
+
+Evidence: docs/evidence/E7-EXECUTION-REPEAT-20261203.json
+(1,951 B, SHA256 4cfa7eec242f25eee41d049c547c95cff5b815266a1d78d8105a280528d2e538).
+8/8 checks.
+
 ## 4. Code change from this pilot
 
 core/runtime/app.mjs now marks FactIndex facts with origin="fact-index" and merges them with a

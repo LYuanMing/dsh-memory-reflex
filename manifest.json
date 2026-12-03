@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "0c76f80b97c807598528ee44e447ffd8061cc695751456bfe614061e0d220735",
-      "bytes": 314526
+      "sha256": "a27bbdd4b25a9539544c34c02d901d7ab882543ad25dc6b0dd5478ef15e0695d",
+      "bytes": 315398
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "24953d469e1b35b52f79924a8039e1e40f4ea235b68bb0cef8636a5732470a85",
-      "bytes": 178283
+      "sha256": "9bbf867f267ba695887a63dd440a25df99ee40ef0cc574b3e6e41dfc71246c19",
+      "bytes": 179047
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "9a5c3252dbeb4d9723f73da0a288db0236e88ad9396c46284fd19153ec3a9092",
-      "bytes": 71351
+      "sha256": "17e60895015e5f28e7ed9a40e4f83f111134df4dd1add2d88f8a99157141ccd7",
+      "bytes": 72091
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "8e1d0dceb568bf38df069c5c3c5c3afee2906c35866bfe8a9853aae527dde500",
-      "bytes": 189924
+      "sha256": "9ce9226d3d31a3c6cc02ff49d8919b4fde31ef4bfdb88019143e41d7f7df833f",
+      "bytes": 190511
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,13 +1034,13 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "d044d8527c505136688d63e0f802ea709c47bdf3ebb549b8e9a22cbcd2f84fb8",
-      "bytes": 9082
+      "sha256": "3060db001a5ef9d9651d0d300cc932fc01f68c1b34c35e12da3d9416571b2c6a",
+      "bytes": 9097
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-      "sha256": "6e51a18fce20ae36a864753552cf7a4afc9a0747b4297907239af2531af33cbe",
-      "bytes": 12214
+      "sha256": "0a5e618729ff14aa45ae8621182d31dc149718549ad6ab0b0ee2edfff9aa5912",
+      "bytes": 13172
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
@@ -1071,6 +1071,11 @@
       "path": "docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json",
       "sha256": "819295ca86cca3f142a3524c3d99abab63ab6fbe14a37f90ea005811850fecdb",
       "bytes": 3709
+    },
+    "e7ExecutionRepeat": {
+      "path": "docs/evidence/E7-EXECUTION-REPEAT-20261203.json",
+      "sha256": "4cfa7eec242f25eee41d049c547c95cff5b815266a1d78d8105a280528d2e538",
+      "bytes": 1951
     }
   },
   "acceptance": {
@@ -6683,8 +6688,8 @@
         "status": "mixed-pilot-with-abc-and-success",
         "report": {
           "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-          "sha256": "6e51a18fce20ae36a864753552cf7a4afc9a0747b4297907239af2531af33cbe",
-          "bytes": 12214
+          "sha256": "0a5e618729ff14aa45ae8621182d31dc149718549ad6ab0b0ee2edfff9aa5912",
+          "bytes": 13172
         },
         "positive": {
           "session": "session-eb5bbdc1-0fb2-44e6-a951-c738c24a593e",
@@ -6764,6 +6769,18 @@
             "bytes": 3709
           },
           "limitations": "two runs, one task each; S2 answer is a generic list; not a success rate"
+        },
+        "repeatDedup": {
+          "session": "session-fc529c2e-bf75-45ef-a681-e2aea704eeac",
+          "injections": 1,
+          "tokens": 176,
+          "checks": "8/8",
+          "evidence": {
+            "path": "docs/evidence/E7-EXECUTION-REPEAT-20261203.json",
+            "sha256": "4cfa7eec242f25eee41d049c547c95cff5b815266a1d78d8105a280528d2e538",
+            "bytes": 1951
+          },
+          "note": "second identical failure satisfied by existing context; answer text generic"
         }
       }
     },

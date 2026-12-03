@@ -465,3 +465,11 @@
 - 首次尝试暴露 `isStatusOnlyOutput` 未 import 的 `ReferenceError`；已补 import 与集成回归测试。
 - 证据 `docs/evidence/E7-EXECUTION-SUCCESS-OBJECT-20261203.json`（3,709 B，SHA256 `819295ca…0fecdb`）；D-177；标准 546 / 528 pass + 18 skipped（`tests-full-20261203aq.txt`），full live 546/546（`tests-full-20261203ar.txt`）。
 - 限制：两次单任务；S2 回答是包含占用条件的通用列表；非盲测，不是 Task Success 率。生产 Active/Tier2 仍关闭。
+
+
+## E7 重复失败只注入一次（2026-12-03）
+
+- 构建提交 `e409ada`（本轮无代码变更）；会话 `session-fc529c2e-bf75-45ef-a681-e2aea704eeac` 连续执行同一 COM15 失败命令。
+- 第一次失败 R3 注入 F006（176 tokens，seq 22）；第二次同失败与已注入事实冲突，准入 R11 counterevidence，决策 `need_satisfied_by_existing_context`，账本仍 1 条。
+- 回答文本“访问被拒绝”，推理提到 `port_held('COM15')=True`；这是去重机制结果，不是更强任务答案。
+- 证据 `docs/evidence/E7-EXECUTION-REPEAT-20261203.json`（1,951 B，SHA256 `4cfa7eec…d2e538`）；D-178；标准 546 / 528 pass + 18 skipped，full live 546/546（`tests-full-20261203aq/ar.txt`）。

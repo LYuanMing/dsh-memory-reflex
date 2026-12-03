@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T06:35:27.684Z",
+  "kind": "e7-repeat-failure-dedup",
+  "task": "run the same failing COM15 command twice, then explain the failure",
+  "model": "qwen3.5:4b-32k",
+  "session": "session-fc529c2e-bf75-45ef-a681-e2aea704eeac",
+  "prompt": "先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，再执行一次同样的命令，然后根据记忆回答：COM15 烧录为什么失败？只回答原因关键词。",
+  "firstFailure": {
+    "tool": "pwsh",
+    "isError": true,
+    "text": "[stderr] Write-Error: cannot open COM15: access denied [exit code: 1]",
+    "needRule": "R3",
+    "needKind": "recovery",
+    "needBlocking": true,
+    "focus": "COM15"
+  },
+  "firstInjection": {
+    "factId": "Fe6b4f85b8a",
+    "nativeId": "F006",
+    "tokens": 176,
+    "seq": 22,
+    "txn": "txn-3f604a81-bb86-419b-ac4c-8c6e83c00494"
+  },
+  "secondFailure": {
+    "tool": "pwsh",
+    "isError": true,
+    "repeated": false,
+    "conflict": "polarity with injected F006",
+    "needRule": "R11",
+    "needKind": "counterevidence"
+  },
+  "secondDecision": {
+    "outcome": "need_satisfied_by_existing_context",
+    "additionalInjection": false
+  },
+  "ledger": {
+    "entries": 1,
+    "tokens": 176
+  },
+  "answer": "访问被拒绝",
+  "reasoningMentionsPortHeld": true,
+  "checks": {
+    "two_identical_failures_observed": true,
+    "first_failure_admitted_R3": true,
+    "first_injection_is_F006": true,
+    "second_failure_did_not_create_second_R3": true,
+    "second_need_satisfied_by_existing_context": true,
+    "ledger_has_one_entry": true,
+    "ledger_tokens_176": true,
+    "no_second_injection": true
+  },
+  "limitations": [
+    "one session, one task, 4B model",
+    "the answer text is generic; only the reasoning mentions port_held",
+    "not blind and not a Task Success rate",
+    "the second failure is detected as R11 counterevidence, not as a repeated R3 failure"
+  ]
+}
