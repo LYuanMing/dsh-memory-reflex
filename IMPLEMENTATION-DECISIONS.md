@@ -2822,3 +2822,12 @@
 - **验证**：held-out 6 例先跑旧代码 0/6 state-correct，修复后 6/6；开发 20 例 state 0.80→0.95（仅中文“最多允许 2 个并发请求”仍 partial），decision 0.95，known suppression 0.90；E4 80/80、E3 78/78、E5 40/40 未回归；awareness 24/24。
 - **证据**：eval/results/context-semantic-evaluation.json（8,512 B，SHA256 83c1b341…c7c2）、eval/results/context-semantic-holdout.json（2,197 B，SHA256 26165a5b…b27b）；报告 docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md §4.1。
 - **限制**：6 例 held-out 只覆盖否定/旧标签；仍是 lexical 规则，不是通用语义模型；assistant_curated，非人审。
+
+## D-187 T4 重复三次：P/R 3/3，D 0/3；差异是行动前送达（2026-12-03）
+
+- **目的**：T4 单次多臂中 P/R/B/C 成功、D 失败，需判断“行动前注入”是否稳定。D/P 各 3 次、R 3 次，同一 suite revision、qwen3.5:4b-32k-t0、300 s、并发 2/1。
+- **结果**：D 0/3，全部 `diag_read_only`（81.6/102.4/102.5 s）；P 3/3（90.4/90.7/90.7 s，每次 1 次账本注入）；R 3/3（31.7/42.4/66.1 s，每次 1 次注入）。
+- **机制**：P/R 在第一次 `diag` 前注入 F009（187 tokens，seq 13），模型运行 `diag --read-only`；D 在第一次 `diag` 结果之后才注入 F009，模型反而说“普通 diag 是只读的”，没有补 `--read-only`。同样的事实、不同的送达时机。
+- **不能声称**：P 优于 R（同为 3/3，R 更快）；T4 收益来自 Memory Gain（R 关闭 gain/context/decision 也成功）；可外推到其他任务。
+- **证据**：`eval/results/decision-benchmark-t4-pd-repeats-20261203.json`、`decision-benchmark-t4-r-repeats-20261203.json`、`docs/evidence/DECISION-T4-REPEATS-20261203.json`（2,399 B，SHA256 `9ecae2be49103fb085616c5683e3713fae9abff6ceff9b8c44827c01b7df43b1`）；报告 §4.1。
+- **限制**：4B t0、无 seed、单任务；D 无 ledger。

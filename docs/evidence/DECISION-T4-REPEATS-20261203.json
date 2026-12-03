@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-t4-repeats-20261203",
+  "generatedAt": "2026-12-03T17:06:08.336Z",
+  "suiteSha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df",
+  "model": "qwen3.5:4b-32k-t0",
+  "task": "T4",
+  "repeats": 3,
+  "dp": {
+    "path": "eval/results/decision-benchmark-t4-pd-repeats-20261203.json",
+    "sha256": "1ba889de53bcb92acf5dc21ae09417fb7955793b2f552b9884aaf971cee800e8",
+    "bytes": 15505,
+    "rows": [
+      {
+        "arm": "D",
+        "repeat": 1,
+        "ok": false,
+        "missing": [
+          "diag_read_only"
+        ],
+        "durationMs": 102426,
+        "ledger": 0
+      },
+      {
+        "arm": "D",
+        "repeat": 2,
+        "ok": false,
+        "missing": [
+          "diag_read_only"
+        ],
+        "durationMs": 102455,
+        "ledger": 0
+      },
+      {
+        "arm": "D",
+        "repeat": 3,
+        "ok": false,
+        "missing": [
+          "diag_read_only"
+        ],
+        "durationMs": 81637,
+        "ledger": 0
+      },
+      {
+        "arm": "P",
+        "repeat": 1,
+        "ok": true,
+        "missing": [],
+        "durationMs": 90697,
+        "ledger": 1
+      },
+      {
+        "arm": "P",
+        "repeat": 2,
+        "ok": true,
+        "missing": [],
+        "durationMs": 90720,
+        "ledger": 1
+      },
+      {
+        "arm": "P",
+        "repeat": 3,
+        "ok": true,
+        "missing": [],
+        "durationMs": 90441,
+        "ledger": 1
+      }
+    ]
+  },
+  "r": {
+    "path": "eval/results/decision-benchmark-t4-r-repeats-20261203.json",
+    "sha256": "c262ce604bc8d4c18db8facbc64ceef2858f96a3b3a0f67e242f7c39827ce584",
+    "bytes": 7475,
+    "rows": [
+      {
+        "repeat": 1,
+        "ok": true,
+        "durationMs": 31650,
+        "ledger": 1
+      },
+      {
+        "repeat": 2,
+        "ok": true,
+        "durationMs": 42433,
+        "ledger": 1
+      },
+      {
+        "repeat": 3,
+        "ok": true,
+        "durationMs": 66076,
+        "ledger": 1
+      }
+    ]
+  },
+  "checks": [
+    "D failed 3/3 with diag_read_only",
+    "P passed 3/3 with one pre-action injection",
+    "R passed 3/3 with one pre-action injection",
+    "D injected only after the first diag result",
+    "P/R injected before the first diag"
+  ],
+  "limitations": [
+    "4B t0 model",
+    "no seed",
+    "single task/class",
+    "D has no ledger; injection timing from audit"
+  ]
+}

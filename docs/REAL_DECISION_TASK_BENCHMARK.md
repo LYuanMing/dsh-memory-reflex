@@ -85,6 +85,8 @@ A ran `diag` without `--read-only`; the server returned `readOnly:false`, and A 
 
 D injected F009 only after the first diag result, so the device had already been touched; D failed. This is the clearest harness-level demonstration that *when* retrieval happens matters, not just whether it happens.
 
+T4 was repeated three times for D, P, and R. D failed 3/3 (`diag_read_only`), P passed 3/3, and R passed 3/3. P and R injected F009 before the first `diag`; D injected only after the first `diag` result and the model then rationalized that plain `diag` was already read-only. P's median was 90.7 s and R's 42.4 s; R is faster because it disables the extra gain/context/decision machinery. This isolates **pre-action targeted delivery**, not Memory Gain: P's full machinery does not beat R on T4.
+
 ### 4.2 T10: historical correction with a real action
 
 A never found the rule and timed out. P injected F014 ("2026-11-20 起 ... timeout 必须为 300 秒，900 秒会被拒绝") at step 2 (173 estimated tokens, seq 22), answered 300, and ran `flash --timeout 300`; passed. B/C also passed from the official profile block; D passed after retrieving F014 among its top 3; R passed with the targeted index.
@@ -116,6 +118,7 @@ Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d
 - The harness runs a real DSH turn with real pwsh and an opaque task server; the model cannot read the rules from the task directory.
 - A consistently fails T4 and T10 in the aligned runs, and T2 3/3; several memory-bearing arms pass, so the tasks are sensitive to knowledge delivery.
 - On T2, P 3/3 and D 3/3 versus A/R 0/3: early delivery of F001 is sufficient, and D's later indiscriminate delivery is also sufficient.
+- On T4, P 3/3 and R 3/3 versus D 0/3: pre-action targeted delivery is sufficient; post-action indiscriminate delivery is too late. P does not beat R.
 - P's T4/T10 injections are the exact facts needed (F009, F014), arrive before the first action, and enter the model request; the output is consistent with their use.
 - D's failure on T4 and success on T2/T10 shows retrieval timing and indiscriminate injection can change behavior without being a Reflex gain; on T2 it reaches F001 only after several injections.
 - T9 shows P suppresses a rule already stated in the prompt (ledger 0).
@@ -143,6 +146,7 @@ Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d
 - `eval/results/decision-benchmark-multarm-20261203.json` (aggregate; suite SHA256 `bb931805…02df`)
 - `eval/results/decision-benchmark-t2-repeats-20261203.json` (A/P 3×) and `docs/evidence/DECISION-T2-REPEATS-20261203.json` (SHA256 `385fe294…9b9a`)
 - `eval/results/decision-benchmark-t2-rd-repeats-20261203.json` (R/D 3×)
+- `eval/results/decision-benchmark-t4-pd-repeats-20261203.json` (D/P 3×), `decision-benchmark-t4-r-repeats-20261203.json` (R 3×), `docs/evidence/DECISION-T4-REPEATS-20261203.json` (SHA256 `9ecae2be…43b1`)
 - `eval/results/decision-benchmark-ap-3tasks-20261203.json`
 - `eval/results/decision-benchmark-b-three-20261203.json`
 - `eval/results/decision-benchmark-c-three-20261203.json`

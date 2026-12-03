@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "be77a8fd791834128a4193f95388fafff1412fc7f236401ea41255b64a594670",
-      "bytes": 326542
+      "sha256": "d4c901cb839504fbed6d1d59ddff9555af180996def9d23ad62fc873714514bf",
+      "bytes": 327807
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "c65421fc9d3c673f1a57a96fc336ae3eff159783bc9e8d310a4d7f56ff832caa",
-      "bytes": 199971
+      "sha256": "7de8e8b3b5f03b361b928bccb10b2ba247a1ea0deb172db8656de6aebac9d5c4",
+      "bytes": 200759
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "6c4ad1a91424f716d23c7c6cdd8ee57466e9131086bec067c1b9ba54671e385a",
-      "bytes": 11689
+      "sha256": "4795ac2aa8d150fb5dc2f7160bdc033745464974496e2ee9c8151b571ebcd38e",
+      "bytes": 11826
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "6029b1c95ecd181ffdac836d2f0fff06d0170a77b6b9856c6094e85924692f60",
-      "bytes": 13579
+      "sha256": "d953df4d424107f4a57f855a62eaca9a0b1cd71ddb0adffa055b8ed7444eac31",
+      "bytes": 14436
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1211,6 +1211,21 @@
       "path": "docs/evidence/tests-full-20261203bc.txt",
       "sha256": "7d893d68c27a063394ec271dc8da75a2eb8ef36f898f451734fb98b1ba35060e",
       "bytes": 42038
+    },
+    "decisionT4RepeatsEvidence": {
+      "path": "docs/evidence/DECISION-T4-REPEATS-20261203.json",
+      "sha256": "9ecae2be49103fb085616c5683e3713fae9abff6ceff9b8c44827c01b7df43b1",
+      "bytes": 2399
+    },
+    "decisionT4RepeatsPD": {
+      "path": "eval/results/decision-benchmark-t4-pd-repeats-20261203.json",
+      "sha256": "1ba889de53bcb92acf5dc21ae09417fb7955793b2f552b9884aaf971cee800e8",
+      "bytes": 15505
+    },
+    "decisionT4RepeatsR": {
+      "path": "eval/results/decision-benchmark-t4-r-repeats-20261203.json",
+      "sha256": "c262ce604bc8d4c18db8facbc64ceef2858f96a3b3a0f67e242f7c39827ce584",
+      "bytes": 7475
     }
   },
   "acceptance": {
@@ -7167,6 +7182,23 @@
           "bytes": 2197
         },
         "note": "Held-out negation/old-label cases written before the fix; development set now state 0.95."
+      },
+      "decisionT4Repeats": {
+        "status": "repeated-positive-pre-action-delivery",
+        "suiteSha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df",
+        "task": "T4",
+        "outcomes": {
+          "D": 0,
+          "P": 3,
+          "R": 3
+        },
+        "runs": 3,
+        "evidence": {
+          "path": "docs/evidence/DECISION-T4-REPEATS-20261203.json",
+          "sha256": "9ecae2be49103fb085616c5683e3713fae9abff6ceff9b8c44827c01b7df43b1",
+          "bytes": 2399
+        },
+        "note": "P and R inject before the first diag and pass 3/3; D injects after the first diag and fails 3/3. Pre-action targeted delivery, not Memory Gain; R is faster than P."
       }
     },
     "capabilities": [
@@ -7311,6 +7343,6 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T16:54:50.057Z",
+  "updatedAt": "2026-12-03T17:13:55.808Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex"
 }

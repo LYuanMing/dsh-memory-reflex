@@ -1460,3 +1460,10 @@
 - 修复：`negatedPair` 识别同 key 的否定同值；`OLD_LABEL` 区分上下文旧值与事实旧值；`outdated` 上下文断言仍参与分类。
 - 开发 20 例 state 0.80→0.95（仅中文“最多允许 2 个并发请求”仍 partial），decision 0.95、known suppression 0.90；E4 80/80、E3 78/78、E5 40/40 未回归。
 - 文件：`eval/results/context-semantic-evaluation.json`（8,512 B，SHA256 `83c1b3416faab0260f31d6f129cc42eb423cbf460fc89e66e1dd466388b3c7c2`）、`eval/results/context-semantic-holdout.json`（2,197 B，SHA256 `26165a5b5414fccbe9b4a22a64f1a72923d5d9ab46f87164030e0dd396c3b27b`）；D-186。
+
+## 149. T4 重复三次：P/R 3/3，D 0/3（2026-12-03）
+
+- D 0/3，全部 `diag_read_only`（81.6/102.4/102.5 s）；P 3/3（90.4/90.7/90.7 s，每次 1 次账本注入）；R 3/3（31.7/42.4/66.1 s）。
+- P/R 在第一次 `diag` 前注入 F009（187 tokens，seq 13），模型运行 `diag --read-only`；D 在第一次 `diag` 结果后才注入，模型说“普通 diag 是只读的”，没有补标志。
+- 这是行动前定向送达的稳定差异，不是 Memory Gain：P 不优于 R，且比 R 慢。
+- 结果：`eval/results/decision-benchmark-t4-pd-repeats-20261203.json`、`decision-benchmark-t4-r-repeats-20261203.json`；证据 `docs/evidence/DECISION-T4-REPEATS-20261203.json`（2,399 B，SHA256 `9ecae2be49103fb085616c5683e3713fae9abff6ceff9b8c44827c01b7df43b1`）。
