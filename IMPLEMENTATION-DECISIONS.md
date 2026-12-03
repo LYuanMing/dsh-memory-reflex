@@ -2851,3 +2851,13 @@
 - **结论**：R14 改善“动作前默认参数缺口”的检测/送达，但 **T7 不是 Task Success**。T7 把 timeout 更正与未声明的 safe-mode 前置条件混在一起，作为单因历史更正任务无效；保留为开发负结果，不当作 held-out，也不外推。
 - **证据**：`docs/evidence/DECISION-T7-R14-20261204.json`（3,957 B，SHA256 `87aa6041…d492`）；`eval/results/decision-t7-r14b.json`；`docs/REAL_DECISION_TASK_BENCHMARK.md` §4.5；`docs/evaluation-report.md` §2.93。
 - **限制**：单次运行、4B t0、无 seed、开发套件；注入不证明模型使用了 F014；没有请求级捕获。若后续要验收历史更正，必须拆出一个只要求 timeout、或明确写出 safe-mode 的新冻结任务。
+
+## D-190：T11 timeout-only 诊断证明 R14 送达能改变动作（2026-12-04）
+
+- **目的**：T7 同时要求 timeout 更正和未声明的 `--safe-mode`，不能判断 R14 注入本身是否改变动作。T11 复制 T7 但设 `env.requireSafeMode=false`，只保留 900→300 的 timeout 约束；这是诊断任务，不是冻结套件、不是 held-out。
+- **实现**：`eval/run-decision-benchmark.mjs` 支持 `DECISION_SUITE` 指向诊断套件；`eval/decision-suite/diagnostics/t7-timeout-only.json` 新增 T11；`eval/decision-suite/diagnostics/README.md` 写明非官方套件。
+- **A（无 Reflex）**：3 次全部 180 s 超时、ledger 0；首条命令 `.\\device-cli.cmd flash` 返回 `timeout rejected [exit code: 1]`，之后只尝试 `--force/--fast/--safe`，从未尝试 `--timeout 300`。
+- **P（完整 Reflex）**：单次 40,146 ms + 三次重复 120,977/90,147/55,284 ms，**4/4 成功**，每次 ledger 1、`flash.ok timeout=300 safeMode=false`。单次审计：R14 need focus timeout，F014 排名第一（0.9889，grounded=1），注入 seq 13 / 173 tokens；模型 reasoning 明写“根据记忆中的知识，timeout 参数必须为 300 秒”，工具调用 `flash --timeout 300`。
+- **结论**：在只保留 timeout 约束的任务上，R14 的预测性需求 + 注入可稳定改变动作；这补上了 T7 混淆下的机制证据，但不是 Task Success 泛化、不是 held-out，也不是 Memory Gain 归因。
+- **证据**：`docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（6,324 B，SHA256 `038ab006…32ee`）；`eval/results/decision-t11-timeout-only-{a,p,p-repeats,a-repeats}.json`；报告 §4.6；evaluation §2.94。
+- **限制**：A 超时是 180 s 预算失败，不是证明任务不可解；P 是 4B t0、无 seed、单任务、非盲测；推理引用注入事实仍不是盲因果归因。

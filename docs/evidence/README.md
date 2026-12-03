@@ -1485,3 +1485,11 @@
 - 证据：`docs/evidence/DECISION-T7-R14-20261204.json`（3,957 B，SHA256 `87aa60419e30fa3ec90517f791ecd22a96c29a30e5f62ff4faa6d5d89135d492`）；结果 `eval/results/decision-t7-r14b.json`（6,843 B，SHA256 `7f2cd112223eb5bd7afc9cc5bbd1e0c3e1b2c349977912ee2486a53aa2597377`）；审计 `_work/decision-runs/2026-12-03T18-28-03-726Z/audit/T7-P/`（decisions 107,666 B，`5e70da45…bff9`；ledger 990 B，`d7f8307e…c986`）。
 - 测试：567 tests / 549 pass + 18 skipped（`docs/evidence/tests-full-20261204e.txt`，42,545 B，SHA256 `c66189b341feeb1266d2b3b1a69ca719a9f3a416a7988216692e1910556674ee`）；full live 567/567（`tests-full-20261204f.txt`，42,415 B，`d36eca457f4057947ee097da2725c2394614a59809a2996d8226d4ea2259be29`）；D-189。
 - 限制：单次运行、4B t0、无 seed、开发套件；注入不证明模型使用了 F014；没有请求级捕获。
+
+## 152. T11 timeout-only：R14 注入后 P 4/4、A 0/3（2026-12-04）
+
+- 诊断：复制 T7 但 `env.requireSafeMode=false`，只保留默认 900 与必须 300 的 timeout 冲突。T11 不在冻结套件内，也不是 held-out。
+- A：3 次全部 180 s 超时、ledger 0；首条命令 `.\\device-cli.cmd flash` 返回 `timeout rejected [exit code: 1]`；之后只试 `--force/--fast/--safe`，从未用 `--timeout 300`。
+- P：4/4 成功（40,146 ms；重复 120,977/90,147/55,284 ms），每次 ledger 1、`flash.ok timeout=300 safeMode=false`。单次审计 R14 need focus timeout，F014 排名第一（0.9889，grounded=1），注入 seq 13 / 173 tokens；模型 reasoning 明写“根据记忆中的知识，timeout 参数必须为 300 秒”，工具调用 `flash --timeout 300`。
+- 结论：预测性默认参数需求 + 行动前注入可稳定改变动作；不是 Task Success 泛化、不是 Memory Gain 归因、不是 held-out。A 的 180 s 超时是预算失败，不证明任务不可解。
+- 证据：`docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json`（6,324 B，SHA256 `038ab006acb21de87d48e6c23e8f420315eb2be7f2f91db04ddcda5e5c6832ee`）；结果 `eval/results/decision-t11-timeout-only-{a,a-repeats,p,p-repeats}.json`；D-190；报告 §4.6；evaluation §2.94。

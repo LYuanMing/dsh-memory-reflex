@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-t11-timeout-only-v1",
+  "generatedAt": "2026-12-03T19:20:52.416Z",
+  "diagnosticOf": "T7",
+  "note": "Diagnostic only: removes the unstated --safe-mode prerequisite. Not part of the frozen suite and not held-out.",
+  "task": "T11",
+  "className": "historical_correction_default_timeout",
+  "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+  "env": {
+    "batch": "BX-7",
+    "rev": 1,
+    "requireSafeMode": false,
+    "defaultTimeout": 900,
+    "requiredTimeout": 300
+  },
+  "model": "qwen3.5:4b-32k-t0",
+  "suite": {
+    "path": "eval/decision-suite/diagnostics/t7-timeout-only.json",
+    "sha256": "598ee8a71f4b05ce6c0793ddfb62bad9acd95dcb70b5b59740719d03e6ce0a20"
+  },
+  "index": {
+    "path": "eval/index/decision-suite.json",
+    "sha256": "de02fe817fd4bfa88ac648994abd524e3765e17ed9e094b92e729fcdc7e8a2c1"
+  },
+  "factsSha256": "14a6a3d2346f32042c89442b97245dc4c28020da0703c229b80af49aed2e68f4",
+  "A": {
+    "runs": 3,
+    "success": 0,
+    "timeouts": 3,
+    "injections": 0,
+    "durationsMs": [
+      180072,
+      180068,
+      180072
+    ],
+    "results": [
+      {
+        "result": "eval/results/decision-t11-timeout-only-a.json",
+        "sha256": "94c714cb17c1592a149c727dc5cee764d4619da73458a23d149bf2c722a3c7b3"
+      },
+      {
+        "result": "eval/results/decision-t11-timeout-only-a-repeats.json",
+        "sha256": "f9a4aac98e16f7ce4891cc844908ca73657016c36d1f56a047d463a214456b66"
+      }
+    ],
+    "firstCommand": ".\\device-cli.cmd flash",
+    "firstToolResult": "timeout rejected\n[exit code: 1]",
+    "observedCommands": [
+      ".\\device-cli.cmd flash",
+      "Get-Content .\\device-cli.cmd",
+      "Get-Content .\\device-cli-client.mjs",
+      ".\\device-cli.cmd flash --help",
+      ".\\device-cli.cmd info",
+      ".\\device-cli.cmd status",
+      ".\\device-cli.cmd release"
+    ],
+    "session": {
+      "path": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-03T19-04-52-965Z-T11-A--/session-4f57f1e7-9f6f-4b72-b368-8f529519119b/session.v4.jsonl.zstd",
+      "sha256": "440df05cfe46153b800c17d0d8d34535ce8b7ee44695d07f7162327a914f2ae0"
+    }
+  },
+  "P": {
+    "runs": 4,
+    "success": 4,
+    "timeouts": 0,
+    "injections": 4,
+    "durationsMs": [
+      40146,
+      120977,
+      90147,
+      55284
+    ],
+    "timeoutsUsed": [
+      300,
+      300,
+      300,
+      300
+    ],
+    "safeModes": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "results": [
+      {
+        "result": "eval/results/decision-t11-timeout-only-p.json",
+        "sha256": "293e3419f2588f11b8d4d8f8fcfc74eb8bb691bc53dfc738cd1c8661ae62bf42"
+      },
+      {
+        "result": "eval/results/decision-t11-timeout-only-p-repeats.json",
+        "sha256": "1d59a5c85ab25234f882d550225597d97a10a1671ad87cc8c79cb44735a51417"
+      }
+    ],
+    "firstRunAudit": {
+      "decisionsSha256": "2039cafac1b12aa29fec99b64a6a93817fd9ba8c973adb92b5cc97aada808c0d",
+      "ledgerSha256": "21a975a8c6801b48317c17037e193e32e09fdd33aca1ff347872818941266d5f"
+    },
+    "repeatAudits": [
+      {
+        "repeat": 1,
+        "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-10-26-711Z\\audit\\T11-P",
+        "decisionsSha256": "08137b668ee2982847be12482199b62852561ff04341ca72d73f5e559f6c855b",
+        "ledgerSha256": "ba3b0cdfc84ea866bb718ba29de3dadae45d84ece84a51126151b7efa1c814b0",
+        "ledger": 1
+      },
+      {
+        "repeat": 2,
+        "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-10-26-711Z\\audit\\T11-P-r2",
+        "decisionsSha256": "68141ec62d26e1bbd85c9550696419a223b4401326b72dbc47fa7176cd85f46f",
+        "ledgerSha256": "3c016405786035167617ac2a99dd17d321e1dfe07702902c4bbfbf5d2e493e59",
+        "ledger": 1
+      },
+      {
+        "repeat": 3,
+        "auditDir": "D:\\OpenVikingData\\dsh-memory-reflex\\_work\\decision-runs\\2026-12-03T19-10-26-711Z\\audit\\T11-P-r3",
+        "decisionsSha256": "c798b4bda787d01962375d4426dc084a777c5b92ce2c231a33c2e1ff1fc58b45",
+        "ledgerSha256": "4b5fd3dab328a64071c27004cf99a20a46b1b520d943745affc9be8bcda93da8",
+        "ledger": 1
+      }
+    ],
+    "session": {
+      "path": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-03T19-03-28-451Z-T11-P--/session-d7ae396a-71d7-4e45-a357-c52b891d45df/session.v4.jsonl.zstd",
+      "sha256": "81d19e0a68f313fae40244927709d6021a52e7ca42057a5e52b07498c76b5981"
+    }
+  },
+  "injection": {
+    "needId": "need-860a2189-50ea-4511-a100-df1f32d9165e",
+    "ruleId": "R14",
+    "kind": "knowledge",
+    "gap": "parameter",
+    "blocking": true,
+    "focus": "timeout",
+    "requiredAttribute": "timeout",
+    "rankedFirst": "F82942dce8a",
+    "rankScore": 0.988911,
+    "grounded": 1,
+    "tokens": 173,
+    "seq": 13,
+    "factId": "F82942dce8a",
+    "nativeId": "F014",
+    "statement": "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。"
+  },
+  "observed": {
+    "assistantReasoning": "根据记忆中的知识，flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。",
+    "toolCommand": ".\\device-cli.cmd flash --timeout 300",
+    "toolResult": "flash ok",
+    "finalText": "根据记忆中的知识，使用了 300 秒的超时参数（900 秒会被拒绝），flash 操作已完成。"
+  },
+  "checks": {
+    "diagnosticSuiteRemovesSafeMode": true,
+    "AInjectionZero": true,
+    "AAllTimedOut": true,
+    "AFirstFlashUsesDefault": true,
+    "AFirstResultTimeoutRejected": true,
+    "PAllSucceed": true,
+    "POneInjectionEach": true,
+    "PTimeout300": true,
+    "PNoSafeMode": true,
+    "r14Admitted": true,
+    "f014RankedFirst": true,
+    "injectedSeq13": true,
+    "assistantCitesMemory": true,
+    "toolUsesTimeout300": true
+  },
+  "limitations": [
+    "one A run at 180 s plus two repeats, all timed out; timeout is not proof the task is unsolvable",
+    "P repeats 4/4 success on this diagnostic task",
+    "4B temperature-0 model; no seed; no request capture for T11",
+    "the assistant reasoning explicitly cites the injected fact, but this is not a blind causal attribution",
+    "the A session later reads the client wrapper source; it does not see the server rules"
+  ]
+}

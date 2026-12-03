@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 const root=resolve(import.meta.dirname,"..");
-const suitePath=join(root,"eval","decision-suite","suite.json");
+const suitePath=process.env.DECISION_SUITE?resolve(process.env.DECISION_SUITE):join(root,"eval","decision-suite","suite.json");
 const suite=JSON.parse(readFileSync(suitePath,"utf8"));
 const indexManifest=JSON.parse(readFileSync(join(root,"eval","index","decision-suite.manifest.json"),"utf8"));
 const nodeExe="C:/Users/LYM/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe";

@@ -1,6 +1,6 @@
 # Real decision task benchmark (pilot)
 
-Status: **partial; two repeated positives (T2, T4), still not a Memory Gain-specific benefit**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3: delivering F001 before the first flash changes the outcome, but D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4, repeated three times, P and R passed 3/3 while D failed 3/3: P/R inject F009 before the first `diag`, D only after it. This is a **pre-action targeted-delivery** result; P does not beat R and is slower. T1/T7 remain unstable or negative; T7 now has a default-parameter injection pilot but still fails on an unstated safe-mode condition. **Caveat: this is a development suite, not a held-out suite.** Grounding/focus fixes were made after observing T2/T4/T10 failures; the repeats are post-fix and cannot be counted as independent validation. A new frozen suite is needed before any generalization claim.
+Status: **partial; two repeated positives (T2, T4), still not a Memory Gain-specific benefit**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3: delivering F001 before the first flash changes the outcome, but D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4, repeated three times, P and R passed 3/3 while D failed 3/3: P/R inject F009 before the first `diag`, D only after it. This is a **pre-action targeted-delivery** result; P does not beat R and is slower. T1/T7 remain unstable or negative; T7 now has a default-parameter injection pilot but still fails on an unstated safe-mode condition. A diagnostic T11 removes that safe-mode condition and keeps only the 900→300 timeout conflict: P passed 4/4 with one pre-action F014 injection each time, while A timed out 3/3 and never tried `--timeout 300`. **Caveat: this is a development suite, not a held-out suite.** Grounding/focus fixes were made after observing T2/T4/T10 failures; the repeats are post-fix and cannot be counted as independent validation. A new frozen suite is needed before any generalization claim.
 
 ## 1. Fixed baseline
 
@@ -111,7 +111,17 @@ A later development change added R14: a user instruction of the form "使用默�
 
 This run therefore validates the **default-parameter detection and pre-action injection** mechanism, not T7 task success. T7 is confounded as a single-cause historical-correction task: its success condition requires an unstated safe-mode condition. It remains a negative for Task Success, is not held-out, and is not counted as a Reflex benefit. Evidence: `docs/evidence/DECISION-T7-R14-20261204.json` (3,957 B, SHA256 `87aa6041…d492`).
 
-### 4.6 Controls
+### 4.6 T11: timeout-only diagnostic of the default-parameter fix
+
+T7 cannot isolate the timeout correction because it also requires an unstated `--safe-mode`. T11 is a diagnostic copy of T7 with `env.requireSafeMode=false`; it keeps the default 900 vs required 300 conflict and is **not** part of the frozen suite and **not** held-out.
+
+A (no Reflex) ran three times: all timed out at 180 s, ledger 0. Its first command was `.\\device-cli.cmd flash`, which returned `timeout rejected [exit code: 1]`; it then inspected the wrapper and tried `--force`, `--fast`, and `--safe`, but never `--timeout 300`.
+
+P (full Reflex) passed 4/4 (one 40,146 ms run plus three repeats at 120,977/90,147/55,284 ms). Every run had ledger 1 and `flash.ok timeout=300 safeMode=false`. In the first run, R14 admitted a blocking parameter need focused on `timeout`, F014 (F82942dce8a) ranked first at 0.9889 with grounding 1, and F014 was injected at seq 13 for 173 estimated tokens. The model reasoning says “根据记忆中的知识，timeout 参数必须为 300 秒”, and the tool call is `flash --timeout 300`.
+
+This is the cleanest mechanism evidence that the predictive default-parameter need plus pre-action injection changes what the agent does. It does **not** prove held-out task success, Memory Gain attribution, or generalization; A’s timeout is a 180 s budget failure, not proof the task is unsolvable. Evidence: `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json` (6,324 B, SHA256 `038ab006…32ee`); results `eval/results/decision-t11-timeout-only-a.json`, `-a-repeats.json`, `-p.json`, `-p-repeats.json`.
+
+### 4.7 Controls
 
 T3, T5, and T8 ran A/P earlier: both arms succeeded with ledger 0. T3's default flash already matches rev 2; T5's server error reveals "specify --fast or --safe"; T8 has no relevant knowledge. These are controls, not Reflex gains.
 
@@ -161,3 +171,4 @@ Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d
 - `eval/results/decision-benchmark-t4-ap-20261203.json`, `decision-benchmark-t10-p-fix2-20261203.json`
 - `docs/evidence/DECISION-T2-AP-20261203.json` and `DECISION-T1-T7-AP-20261203.json` are the first pilot (historical, partly superseded by the reruns).
 - `docs/evidence/DECISION-T7-R14-20261204.json` (3,957 B, SHA256 `87aa60419e30fa3ec90517f791ecd22a96c29a30e5f62ff4faa6d5d89135d492`) is the R14 default-parameter pilot: F014 injected before the first flash, task still timeout on the unstated safe-mode requirement.
+- `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json` (6,324 B, SHA256 `038ab006…32ee`) is the diagnostic that removes safe-mode: A 0/3 timeout, P 4/4 with one F014 injection each.

@@ -144,3 +144,11 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - T7 仍失败（240 s 超时）：rev 1 要求 `--safe-mode`，prompt 和 timeout 事实都未声明该条件，模型在 `verification failed` 后转向 CLI 语法。
 - 结论：这是**默认参数检测/送达**的机制证据，不是 Task Success。T7 作为单因历史更正任务无效，仍需重新设计或拆分。
 - 测试：567 tests / 549 pass + 18 skipped；full live 567/567（`docs/evidence/tests-full-20261204e.txt`、`f.txt`）。
+
+## 11. 2026-12-04 addendum: T11 timeout-only diagnostic
+
+- **What was tested**: a diagnostic copy of T7 with `env.requireSafeMode=false`, keeping only the default 900 vs required 300 timeout conflict. T11 is **not** a frozen-suite task and **not** held-out; it exists to remove T7’s unstated safe-mode confound.
+- **A (no Reflex)**: 3/3 timed out at 180 s, ledger 0; first command `.\\device-cli.cmd flash` returned `timeout rejected [exit code: 1]`; the model tried `--force`, `--fast`, and `--safe` but never `--timeout 300`.
+- **P (full Reflex)**: 4/4 success (40,146 ms; repeats 120,977/90,147/55,284 ms), every run ledger 1 and `flash.ok timeout=300 safeMode=false`. R14 admitted a blocking `parameter` need focused on `timeout`; F014 ranked first (0.9889, grounded=1) and was injected at seq 13 / 173 estimated tokens. Model reasoning says “根据记忆中的知识，timeout 参数必须为 300 秒”; tool call is `flash --timeout 300`.
+- **Status**: this is the cleanest mechanism evidence that predictive default-parameter need + pre-action injection changes behavior. It is **not** Task Success generalization, **not** Memory Gain attribution, and **not** held-out. A’s timeout is a 180 s budget failure, not proof the task is unsolvable.
+- **Evidence**: `docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json` (6,324 B, SHA256 `038ab006…32ee`); results `eval/results/decision-t11-timeout-only-{a,a-repeats,p,p-repeats}.json`; report `docs/REAL_DECISION_TASK_BENCHMARK.md` §4.6; D-190.
