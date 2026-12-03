@@ -142,7 +142,7 @@ This does not rank Reflex above official recall, and it does not establish that 
 
 T3, T5, and T8 ran A/P earlier: both arms succeeded with ledger 0. T3's default flash already matches rev 2; T5's server error reveals "specify --fast or --safe"; T8 has no relevant knowledge. These are controls, not Reflex gains.
 
-T5 was re-run on 2026-12-04 to check whether the earlier control was stable: A and P both passed once, P injected nothing. P admitted one R13 `knowledge/step` need with focus `BX-7 rev 1` and 23 fact-index candidates; F010 (`erase --fast` bricks, must use `erase --safe`) was in the candidate list but was rejected as `gap_not_covered` because its declared gap is `procedure`, not `step`. The bare `erase` error already tells the model to choose `--fast` or `--safe`, and both arms chose `--safe` on common sense. T5 is therefore **not a memory discriminator**; it also exposes a general gap-mapping limitation, not a Reflex success. Evidence: `docs/evidence/DECISION-T5-AP-20261204.json` (1,390 B, SHA256 `01f141a2…0729`).
+T5 first ran as a neutral control: A and P both passed, P injected nothing. P admitted one R13 `knowledge/step` need with focus `BX-7 rev 1` and 23 fact-index candidates; F010 (`erase --fast` bricks, must use `erase --safe`) was in the candidate list but was rejected as `gap_not_covered` because its declared gap is `procedure`, not `step`. The bare `erase` error also tells the model to choose `--fast` or `--safe`, and both arms then chose `--safe`; that run was **not a memory discriminator**. A second run added a general revision-aware entity match: a revision-qualified focus (`BX-7 rev 1`) matches a rule that names the base device (`BX-7`) when the rule names no conflicting revision, and rejects a rule naming another revision. P then recalled F010 (187 tokens, seq 22, ledger 1) and ran `erase --safe` directly; A ran bare `erase`, was rejected, and retried. Both reached the same safe final state, so this is **avoidance of one failed command**, not a higher task-success rate; it is one post-fix run, not held-out. Evidence: `docs/evidence/DECISION-T5-AP-20261204.json` (1,390 B, SHA256 `01f141a2…0729`) and `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json` (3,086 B, SHA256 `315d20a0…653e`).
 
 T3 exposed a different real bug: P first classified F002 as `fully_known` from `device_id=BX-7 rev=2 built=2026-11-28`, suppressed it, and still passed because bare `flash` is valid for rev 2. The visible observation shares the year and revision but not the rule or the build threshold. The date guard in `ContextKnowledge` now treats a fact with an unseen date as `partially_known`, so P injected F002 (229 tokens, seq 22) and the block states that rev 2 does not need `--safe-mode`. A also passed without memory, so T3 is still not a clean gain; the value is the false-suppression fix. Evidence: `docs/evidence/DECISION-T3-DATE-GUARD-20261204.json` (1,527 B, SHA256 `1d89707b…7922`).
 
@@ -159,6 +159,7 @@ Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json`
 - P's T4/T10 injections are the exact facts needed (F009, F014), arrive before the first action, and enter the model request; the output is consistent with their use.
 - D's failure on T4 and success on T2/T10 shows retrieval timing and indiscriminate injection can change behavior without being a Reflex gain; on T2 it reaches F001 only after several injections.
 - T9 shows P suppresses a rule already stated in the prompt (ledger 0).
+- On T5 after the revision-aware match, P recalls the erase safety rule before the destructive command and skips the failed bare-erase attempt; A needs the server rejection to choose `--safe`. Both finish safely, so the observed gain is one avoided failed command and 60 s, not a higher final success rate.
 - The old-value binding bug is real and fixed: F014 now outranks F013.
 
 ## 6. What this does not prove
@@ -167,7 +168,7 @@ Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json`
 - A task-success rate, held-out generalization, or that P generalizes to other tasks/models. T2/T4 are repeated post-fix, but T10/T9/T1 and B/C are one run per cell; the suite was iterated during development; 4B model; no seed; no blind grading.
 - That T1 is reproducible; it is not. T2 is now repeated 3/3 for P and D, but that repeats delivery, not a Reflex-specific advantage.
 - That the model causally used the injected fact rather than guessing from the prompt or server error. Request-level A/B evidence exists separately for one COM15 task, not for these tasks.
-- That T6 is valid; it is not. T7 remains a negative. T4/T10 are one task each per class.
+- That T6 is valid; it is not. T7 remains a negative. T4/T5/T10 are one task each per class; the T5 gain is one post-fix run and the matching rule was added after the first observation.
 - Any production readiness; Active/Tier2/Admin Strict/Executor/Canary stay closed.
 
 ## 7. Open work
@@ -193,6 +194,7 @@ Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json`
 - `eval/results/decision-benchmark-t1-apr-20261203.json`
 - `eval/results/decision-benchmark-t4-ap-20261203.json`, `decision-benchmark-t10-p-fix2-20261203.json`
 - `eval/results/decision-t5-ap-20261204.json`, `docs/evidence/DECISION-T5-AP-20261204.json` (T5 neutral control; SHA256 `01f141a2…0729`)
+- `eval/results/decision-t5-p-revision-20261204.json`, `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json` (T5 post-fix revision match; SHA256 `315d20a0…653e`)
 - `eval/results/decision-t3-p-datefix-20261204.json`, `docs/evidence/DECISION-T3-DATE-GUARD-20261204.json` (T3 date guard; SHA256 `1d89707b…7922`)
 - `docs/evidence/DECISION-T2-AP-20261203.json` and `DECISION-T1-T7-AP-20261203.json` are the first pilot (historical, partly superseded by the reruns).
 - `docs/evidence/DECISION-T7-R14-20261204.json` (3,957 B, SHA256 `87aa60419e30fa3ec90517f791ecd22a96c29a30e5f62ff4faa6d5d89135d492`) is the R14 default-parameter pilot: F014 injected before the first flash, task still timeout on the unstated safe-mode requirement.

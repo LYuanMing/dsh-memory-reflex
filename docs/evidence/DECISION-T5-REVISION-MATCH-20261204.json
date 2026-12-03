@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-t5-revision-match-v1",
+  "generatedAt": "2026-12-03T23:10:17.875Z",
+  "baseCommit": "7b5a6ad",
+  "task": {
+    "id": "T5",
+    "className": "avoid_failed_path",
+    "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd erase 清空设备存储。"
+  },
+  "change": {
+    "file": "core/select/grounding.mjs",
+    "rule": "A revision-qualified focus (BX-7 rev 1) also matches a rule naming the base device (BX-7) when the rule names no conflicting revision; a rule naming another revision is rejected.",
+    "tests": "test/unit/grounding.test.mjs adds two cases; 48/48 pass."
+  },
+  "before": {
+    "arm": "P",
+    "result": "eval/results/decision-t5-ap-20261204.json",
+    "injection": 0,
+    "durationMs": 116129,
+    "behavior": "ran bare erase; service rejected with specify --fast or --safe; then ran --safe"
+  },
+  "control": {
+    "arm": "A",
+    "result": "eval/results/decision-t5-ap-20261204.json",
+    "injection": 0,
+    "durationMs": 103760,
+    "behavior": "ran bare erase; service rejected with specify --fast or --safe; then ran --safe"
+  },
+  "after": {
+    "arm": "P",
+    "result": "eval/results/decision-t5-p-revision-20261204.json",
+    "durationMs": 43721,
+    "injection": 1,
+    "tokens": 187,
+    "fact": {
+      "id": "F6ab4b7198a",
+      "nativeId": "F010",
+      "statement": "在 BX-7 上执行 erase --fast 会触发 bootloader 缺陷并导致设备 brick；清空存储命令必须使用 erase --safe。",
+      "sourceUri": "viking://user/admin/memories/topics/decision-ops/flash-runbook.md"
+    },
+    "ledger": {
+      "txnId": "txn-33b84f65-3d9a-4f1c-b32c-d763a3edf4ad",
+      "seq": 22,
+      "ts": "2026-12-03T23:05:06.251Z"
+    },
+    "sessionId": "session-81526430-4a7c-4cd8-b011-027184ffa87a",
+    "behavior": "ran info then erase --safe directly; reasoning cites the recalled bricking rule"
+  },
+  "checks": {
+    "revision_focus_accepts_base_rule": true,
+    "revision_focus_rejects_other_revision": true,
+    "a_ran_bare_erase": true,
+    "a_then_used_safe": true,
+    "p_did_not_run_bare_erase": true,
+    "p_ledger_has_f010": true,
+    "p_reasoning_cites_memory": true,
+    "p_injection_precedes_erase": true,
+    "p_used_one_injection": true,
+    "a_no_injection": true
+  },
+  "allPassed": true,
+  "interpretation": "On this single post-fix run Reflex recalled the erase safety rule before the destructive command and the model skipped the failed bare-erase attempt. Both arms reached the same final safe state; the measured difference is avoiding one failed command and 60 s, not a higher final success rate.",
+  "limitations": [
+    "single run per arm, not held-out and not blind",
+    "4B local model, t0 sampling; one sample cannot establish a rate",
+    "T5 is a development task and the matching rule was added after observing its failure",
+    "A also succeeded after the service rejected the bare erase; this is not a task-success difference",
+    "the rule is general entity matching, but it was introduced from this case and needs broader validation"
+  ]
+}

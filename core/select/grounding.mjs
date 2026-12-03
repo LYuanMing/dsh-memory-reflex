@@ -78,6 +78,20 @@ function entityIn(text, entity) {
   return t.includes(needle);
 }
 
+// A need may name a revision ("BX-7 rev 1") while a general rule only names the
+// device ("on BX-7 ..."). The rule applies unless it explicitly names another
+// revision; an unqualified rule is not silently narrowed to one revision.
+const REV_SUFFIX = /^(.*?)\s+(?:rev|revision)\s*([A-Za-z0-9_.-]+)$/i;
+function entityMatches(text, entity) {
+  if (entityIn(text, entity)) return true;
+  const m = String(entity ?? "").trim().match(REV_SUFFIX);
+  if (!m) return false;
+  if (!entityIn(text, m[1])) return false;
+  const wanted = m[2].toLowerCase();
+  const revs = [...String(text ?? "").matchAll(/\b(?:rev|revision)\s*([A-Za-z0-9_.-]+)/gi)].map((x) => x[1].toLowerCase());
+  return revs.length === 0 || revs.includes(wanted);
+}
+
 function quoteWrapped(clause) {
   return /[“"][^”"]*(?:先|然后|步骤|流程)[^”"]*[”"]/.test(clause);
 }
@@ -249,11 +263,11 @@ function stepSupport(need, fact, entity) {
   const task = String(need?.question ?? "");
   const taskFlash = /(?:\bflash\b|刷|烧录)/i.test(task);
   const taskErase = /(?:\berase\b|清空)/i.test(task);
-  const entityAnywhere = entityIn(fact.statement, entity);
+  const entityAnywhere = entityMatches(fact.statement, entity);
   const labeledProcedure = fact.answersGap?.includes("procedure");
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "step")) continue;
-    if (!entityIn(c, entity) && !(labeledProcedure && entityAnywhere)) continue;
+    if (!entityMatches(c, entity) && !(labeledProcedure && entityAnywhere)) continue;
     if (quoteWrapped(c)) continue;
     // flash and erase are different operations even when both are on BX-7.
     if (taskFlash && /(?:\berase\b|清空)/i.test(c) && !/(?:\bflash\b|刷|烧录)/i.test(c)) continue;
@@ -357,7 +371,7 @@ export function assessGrounding({ need, fact, allowPremiseCorrection = true }) {
   if (!scopeCompatible(need, fact)) return { ok: false, reason: "scope_mismatch", entity };
   if (!assertionUsable(fact.assertionType ?? "assertion", need)) return { ok: false, reason: "non_assertion_fact", entity, assertionType: fact.assertionType ?? null };
   const text = normalizeSpace(fact.statement ?? "");
-  if (!entityIn(text, entity)) return { ok: false, reason: "entity_mismatch", entity };
+  if (!entityMatches(text, entity)) return { ok: false, reason: "entity_mismatch", entity };
   // D-100: a fact that explicitly names a different component cannot answer a
   // question about this component, even if the attribute name and value match.
   // Unknown ownership is not a mismatch; it is reported and left to selection.

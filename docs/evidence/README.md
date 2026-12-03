@@ -1547,3 +1547,10 @@
 - 修复：`ContextKnowledge` 对事实日期做覆盖检查；不同日期不再算完整已知，改判 `partially_known` 并记录 `missingDates`。
 - 修复后 P 注入 F002，229 tokens、seq 22，块内写明 rev 2 不需要 `--safe-mode`；A 也通过，因此 T3 不是干净收益对照。
 - 证据 `docs/evidence/DECISION-T3-DATE-GUARD-20261204.json`（1,527 B，SHA256 `1d89707b…7922`）；结果 `eval/results/decision-t3-p-datefix-20261204.json`；D-198；awareness 25/25；全量 575（557 pass + 18 skipped），full live 575/575。
+
+## 161. T5 修订感知实体匹配（2026-12-04）
+
+- 通用规则：修订限定焦点（`BX-7 rev 1`）可匹配只写基础设备（`BX-7`）且未命名其它修订的规则；明确写其它修订时拒绝。没有把 `procedure` gap 特判成 `step`。
+- T5 P 重跑 43.7 s，注入 F010 187 tokens、seq 22、账本 1；模型直接执行 `erase --safe` 并在 reasoning 引用记忆。A 先裸 `erase`、被拒后重试。两臂最终安全，差异是少一次失败命令、约 60 s。
+- 回归：E3 78/78、E4 80/80、E5 40/40；grounding 48/48；标准 577（559 pass + 18 skipped）、full live 577/577。
+- 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0…653e`）；结果 `eval/results/decision-t5-p-revision-20261204.json`；D-199。

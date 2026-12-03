@@ -576,3 +576,25 @@ test("a flash task accepts a flash safe-mode procedure", () => {
   });
   assert.equal(r.ok, true);
 });
+
+test("a revision-qualified need accepts a rule stated for the base device", () => {
+  const r = gate({
+    question: "运行 device-cli.cmd erase 清空设备。",
+    entities: ["BX-7 rev 1"],
+    gap: "step",
+    statement: "在 BX-7 上执行 erase --fast 会 brick 设备，必须使用 --safe。",
+    answersGap: ["procedure"]
+  });
+  assert.equal(r.ok, true);
+});
+
+test("a revision-qualified need rejects a rule stated for another revision", () => {
+  const r = gate({
+    question: "运行 device-cli.cmd erase 清空设备。",
+    entities: ["BX-7 rev 1"],
+    gap: "step",
+    statement: "BX-7 rev 2 出厂后执行 erase 不需要 --safe。",
+    answersGap: ["procedure"]
+  });
+  assert.equal(r.ok, false);
+});

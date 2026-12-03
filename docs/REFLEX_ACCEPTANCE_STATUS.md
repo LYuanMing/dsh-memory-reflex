@@ -8,9 +8,9 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Implementation build under test | current working tree after `00e99fe` (date-coverage fix; `00e99fe` added the Shadow fingerprint gate) | `git log -1`; `runtimeBuild()`; working tree clean |
-| Runtime fingerprint | `sha256:9b86abfff4a6ea83315c0c2d11745baf3c3322d81ed3fcc8af55f3b99f3a1cbc` (after the date-coverage fix) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
-| Tests | 575 tests / 557 pass + 18 skipped; full live 575/575 | `docs/evidence/tests-full-20261204l.txt`, `m.txt` |
+| Implementation build under test | current working tree after the T5 revision-aware entity match (building on `7b5a6ad`; `00e99fe` added the Shadow fingerprint gate) | `git log -1`; `runtimeBuild()` |
+| Runtime fingerprint | `sha256:9f0cefb9d7db87f3ae7bbc7a840a54fbf6036cc2728365ce41b833cf4c8bca71` (after the T5 revision-aware entity match) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
+| Tests | 577 tests / 559 pass + 18 skipped; full live 577/577 | `docs/evidence/tests-full-20261204n.txt`, `o.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -107,13 +107,13 @@ These results are from build 22076b2 plus the uncommitted changes in this round.
 | Real decision tasks, T2 successful unknown object | repeated 3× | A 0/3 (all timeout), R 0/3, D 3/3 (136–159 s, 4–6 injections), P 3/3 (54–94 s, one F001 injection at step 2); `docs/evidence/DECISION-T2-REPEATS-20261203.json` | Delivery/timing result, not Memory Gain: P ties D; 4B model, no seed |
 | Real decision tasks, T1 tool-failure recovery | one A/P pilot | A timed out at 240 s; P succeeded in 176 s, ledger 1, 221 tokens at step 4; `docs/evidence/DECISION-T1-T7-AP-20261203.json` | same |
 | Real decision tasks, T7 historical correction | negative; R14 pilot injected F014 | before R14, A/P timed out and F014 was never surfaced; after R14, step 1 admitted a blocking parameter need (focus `timeout`), F014 ranked first (0.9889, grounded), injected seq 13 / 173 tokens; task still timed out because rev 1 requires an unstated `--safe-mode`; `docs/evidence/DECISION-T7-R14-20261204.json` | default-parameter detection improved, but T7 is confounded; not Task Success, not held-out |
-| Real decision tasks, T3/T5/T8 controls | controls pass; T3 exposes a false-suppression fix, T5 is not discriminating | T3 before fix P 105.5 s, `fully_known` suppression, 0 injections; after date guard P 51.1 s, injects F002 229 tokens, A also passes. T5 re-run A 103.8 s / P 116.1 s, P injected 0 of 23 candidates because F010 is `procedure` and the admitted R13 need was `step`; T8 79/87 s | T3 value is avoiding false suppression, not task gain; T5 bare-erase error itself suggests `--safe`; neither is Reflex benefit |
+| Real decision tasks, T3/T5/T8 controls | T3 fixes false suppression; T5 post-fix avoids a failed erase attempt; T8 specificity passes | T3 before fix P 105.5 s, `fully_known` suppression, 0 injections; after date guard P 51.1 s, injects F002 229 tokens, A also passes. T5 first run A 103.8 s / P 116.1 s, P injected 0 of 23 candidates; after revision-aware entity matching P 43.7 s, injects F010 187 tokens and runs `erase --safe` directly, while A runs bare `erase` and retries; T8 79/87 s | T3 value is avoiding false suppression; T5 gain is one avoided failed command and 60 s in one post-fix run, not a higher final success rate; T8 is a control |
 | Real decision tasks, T4 permission | repeated 3× | D 0/3 (`diag_read_only`), P 3/3 (90.7 s median, pre-action F009 injection), R 3/3 (42.4 s); D injects only after the first diag; `docs/evidence/DECISION-T4-REPEATS-20261203.json` | Pre-action targeted delivery, not Memory Gain: P ties R and is slower |
 | Context semantic evaluation | partial | 20 development + 6 held-out cases: state 0.95, decision 0.95, known suppression 0.90, novel recall 1.00, false suppression 0; negation 2/2, outdated 2/2, held-out 6/6; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, one Chinese paraphrase still partial; held-out only covers negation/old labels |
 | Memory Gain causal ablation | implemented/tested | G0 20/40, G1 32/40, G2 35/40, G3 40/40; G3 is not equal to G1/G2; `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | fixed synthetic pools; real pilot 4/4 per arm |
 | Request-level useful OTR | partial | 12/12 injected cases useful and on time (injection denominator); 15/29 admitted needs over T2/T4/T11 (need-level); actual request capture for COM15 A/B; `docs/REQUEST_LEVEL_USEFUL_OTR.md` | still a delivery proxy; need-level join covers only T2/T4/T11, not the 4 held-out config tasks |
 
-The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control rows come from the following runs. The desktop build is still older than this code; Shadow still cannot count this build.
+The reports and T1/T2/T4/T7/T5 evidence are committed on the current branch head; the control rows come from the following runs. The desktop build is still older than this code; Shadow still cannot count this build.
 
 
 ## 7. Rules for reading this file
@@ -131,7 +131,7 @@ The reports and T1/T2/T4/T7 evidence are committed through 11ab7da; the control 
 - **真实决策套件**：11 个任务覆盖 8 类；T2/T4 各重复 3 次。T2：P/D 3/3、A/R 0/3；T4：P/R 3/3、D 0/3。两次重复都指向**送达时机/定向选择**，不是 Memory Gain；P 未超过 D（T2）或 R（T4），且在 T4 更慢。
 - **开发套件，不是 held-out**：T2/T4/T10 的 grounding/focus 修复是在观察到失败后做的；重复是修复后结果，不能算独立验证。真正独立验证需要新冻结套件，本轮未完成。
 - **负结果**：T1 在对齐复跑中 A/P/R 全超时。T7 原先 A/P 均超时且 P 无注入；后续 R14 开发改动能在第一次 flash 前注入 F014（seq 13 / 173 tokens），但 T7 仍超时，因为服务器要求未声明的 `--safe-mode`。T7 因此仍是受污染负任务，不是 Task Success，也不证明历史更正收益。不得用首跑 T1 成功当稳定收益。
-- **Controls**：T3/T5/T8 A/P 均成功、ledger 0；T9 已知 safe-mode 下 A/R/P 成功，P ledger 0。说明无记忆也能完成，且已知知识可抑制。
+- **Controls**：T3/T5/T8 首次 A/P 均成功、ledger 0；T5 在 revision-aware 实体匹配后 P 注入 F010 并直接使用 `erase --safe`，A 先跑裸 `erase` 再重试，二者最终都安全——这是避免一次失败命令，不是更高任务成功率。T9 已知 safe-mode 下 A/R/P 成功，P ledger 0。
 - **Context semantic**：20 开发 + 6 held-out：state 0.95、decision 0.95、known suppression 0.90、novel recall 1.00、false suppression 0；否定/旧标签 held-out 6/6。仍是 assistant 标签与词面/窄守卫，不是人审。
 - **Memory Gain**：G0 20/40、G1 32/40、G2 35/40、G3 40/40；G3 与 G1/G2 不同，但固定合成池 + 4 题真实 pilot，不能证明真实任务泛化。
 - **Request-level UOTR**：12/12 已注入样本 useful 且 on-time（injection 分母）；改用 T2/T4/T11 的全部 admitted need 后为 **15/29 = 0.5172**（候选按时 20/29）；请求捕获证明 B 比 A 多 Reflex 块。仍是送达代理，不是模型使用，因此 partial。

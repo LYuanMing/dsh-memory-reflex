@@ -2932,3 +2932,13 @@
 - **验证**：T3 P 从 `fully_known` 抑制变为 `partially_known`，注入 F002 229 tokens、seq 22，块内写明“rev 2 不需要 --safe-mode”；A 也通过，所以这只是消除错误抑制，不是任务收益。E4 80/80 不变；awareness 25/25；全量标准 575（557 pass + 18 skipped），full live 575/575。运行时代码因此变化，当前指纹更新为 `sha256:9b86abfff4a6ea83315c0c2d11745baf3c3322d81ed3fcc8af55f3b99f3a1cbc`；重启后的 Shadow 窗口必须以此为新起点。
 - **证据**：`docs/evidence/DECISION-T3-DATE-GUARD-20261204.json`（1,527 B，SHA256 `1d89707b8e2b562156c053d37a31d9749e370c4c1f0d125850aea445f9d07922`）；结果 `eval/results/decision-t3-p-datefix-20261204.json`；报告 §4.7；evaluation §2.102。
 - **限制**：日期覆盖是保守规则，不判断“2026-11-28 是否满足 2026-11-25 之后”的语义；它只避免把不同日期当成完整已知。A 也通过，T3 不是干净 A/B。
+
+## D-199：修订限定的焦点可匹配未限定版本的通用规则（2026-12-04）
+
+- **问题**：T5 的 R13 need focus 是 `BX-7 rev 1`，F010 只写 `在 BX-7 上执行 erase --fast ... 必须使用 erase --safe`。旧 `entityIn` 要求完整字符串命中，通用规则因此被判 `entity_mismatch`，P 无法在动作前召回安全规则。
+- **修复**：`core/select/grounding.mjs` 新增 `entityMatches`：完整实体命中优先；否则把 `X rev N` / `X revision N` 拆成基础实体与修订号，基础实体命中且事实没有命名其它修订时视为匹配；事实命名了不同修订则拒绝。用于 `assessGrounding` 与 `stepSupport` 的实体检查。
+- **不是 gap 特判**：没有把 `procedure` 映射成 `step`，也没有为 F010 加样本规则；D-197 关于不按 T5 改 gap 映射的结论仍成立。
+- **验证**：grounding 48/48；新增两条测试（基础设备规则接受、其它修订拒绝）。T5 P 重跑 43,721 ms，注入 F010 `F6ab4b7198a` 187 tokens、seq 22、账本 1；模型直接执行 `erase --safe` 并在 reasoning 引用记忆。A 仍先执行裸 `erase`，被服务端拒绝后重试；两臂最终都安全，因此这是避免一次失败命令与 60 s，不是更高最终成功率。
+- **回归**：E3 78/78、E5 40/40、E4 80/80 不变；标准 577（559 pass + 18 skipped）、full live 577/577。
+- **证据**：`docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0577bd7134e97807f388a47783a102eb5dcff68f73e4960bc1e14653e`）；结果 `eval/results/decision-t5-p-revision-20261204.json`（3,378 B，SHA256 `6f84187b5262f735e0af5e5dbec72e1d816d1f2f537d9826cc23fafe72681b98`）；审计 `_work/decision-runs/2026-12-03T23-04-44-935Z/audit/T5-P/`。
+- **限制**：单次 post-fix 运行，非 held-out、非盲测；4B t0；T5 是开发任务，规则由该失败观察引入；A 通过服务端错误也能完成。

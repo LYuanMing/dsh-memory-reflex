@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "2fa970aa9082824554a4b8eedf0cad0991729351a9313794a083dd831472d13a",
-      "bytes": 346987
+      "sha256": "417c2146b0b755389a2450c63f2471eeecb4e1e60b23076d9a4c0a1db7f306f7",
+      "bytes": 348919
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "a6c55aaa56c358aff6c580add4801f986ffa611ba2d1ed7613c434ba15d50520",
-      "bytes": 200473
+      "sha256": "352a8cc056c4cb36b3c0cac3b955bd4d49bf3823e143051819a2bd5524318f08",
+      "bytes": 201727
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "380474be77811f7ac3eeb88ca58c9ecbdfabbe8f76d727834830e31473a3162c",
-      "bytes": 92085
+      "sha256": "4295349f6a1ef7d068b766e5f9b30c3618d3d84a205d047887e3158902813ec2",
+      "bytes": 93130
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "8dada410b1da759e9023a0d4c2427f7087943c1cacad218658ebe5e9eabb72f4",
-      "bytes": 211476
+      "sha256": "7aa7c8a2d26183f54530eceae86aca11fe6a160bd9fd955006c1b33609c3621f",
+      "bytes": 212275
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "0ac35718677c32496cabf489a4b83ebb4d27c76494580c9e33a8ea215de65812",
-      "bytes": 23936
+      "sha256": "3ecb177b35869ce7f5f1d48b5f020ef6eea98367b114c0ca019cd440eefe488d",
+      "bytes": 24258
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1114,8 +1114,8 @@
     },
     "realDecisionTaskBenchmark": {
       "path": "docs/REAL_DECISION_TASK_BENCHMARK.md",
-      "sha256": "4f89e8f189af943aa8b176f04471085b79fe44767bb3b4dfb104e5dd59c4347f",
-      "bytes": 24224
+      "sha256": "fa3f6fff88a1690ecdb6f59540890b43b0d7cc7b6bf7f543fb95419ccef32c26",
+      "bytes": 25285
     },
     "contextSemanticEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md",
@@ -1411,6 +1411,26 @@
       "path": "eval/results/decision-t3-ap-20261204.json",
       "sha256": "a1b86124f641f99ba26f9337ebfcee04749810a3cf9e3d42dbef42d2fbc54b01",
       "bytes": 6042
+    },
+    "decisionT5RevisionMatch": {
+      "path": "docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json",
+      "sha256": "315d20a0577bd7134e97807f388a47783a102eb5dcff68f73e4960bc1e14653e",
+      "bytes": 3086
+    },
+    "decisionT5RevisionResult": {
+      "path": "eval/results/decision-t5-p-revision-20261204.json",
+      "sha256": "6f84187b5262f735e0af5e5dbec72e1d816d1f2f537d9826cc23fafe72681b98",
+      "bytes": 3378
+    },
+    "testsStandardT5Revision": {
+      "path": "docs/evidence/tests-full-20261204n.txt",
+      "sha256": "8e5046696752f1caef65e0ad7dde0bb98d1e63a370d26301c24cc72c824cb827",
+      "bytes": 43340
+    },
+    "testsLiveT5Revision": {
+      "path": "docs/evidence/tests-full-20261204o.txt",
+      "sha256": "a0875cca4c23fc7929c14768a8535a42c1dfed02889101c5da6e1617bda83c2e",
+      "bytes": 43203
     }
   },
   "acceptance": {
@@ -1459,17 +1479,17 @@
         "sessions": 1
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261204g.txt",
-        "standardSha256": "8f68f4f61022b2084906812cecd0618d7bae4e68eec394cdf11dfe451f75bf50",
-        "standardBytes": 42564,
-        "full": "docs/evidence/tests-full-20261204f.txt",
-        "fullSha256": "d36eca457f4057947ee097da2725c2394614a59809a2996d8226d4ea2259be29",
-        "fullBytes": 42415,
+        "standard": "docs/evidence/tests-full-20261204n.txt",
+        "standardSha256": "8e5046696752f1caef65e0ad7dde0bb98d1e63a370d26301c24cc72c824cb827",
+        "standardBytes": 43340,
+        "full": "docs/evidence/tests-full-20261204o.txt",
+        "fullSha256": "a0875cca4c23fc7929c14768a8535a42c1dfed02889101c5da6e1617bda83c2e",
+        "fullBytes": 43203,
         "count": {
-          "tests": 567,
-          "standardPass": 549,
+          "tests": 577,
+          "standardPass": 559,
           "skipped": 18,
-          "livePass": 567
+          "livePass": 577
         }
       },
       "childIsolation": {
@@ -7994,6 +8014,36 @@
         "decision": "D-198",
         "verdict": "fixes a false suppression; not a clean A/B because bare flash is valid on rev 2",
         "runtimeFingerprint": "sha256:9b86abfff4a6ea83315c0c2d11745baf3c3322d81ed3fcc8af55f3b99f3a1cbc"
+      },
+      "t5RevisionMatch": {
+        "status": "live-isolated-single-run",
+        "task": "T5",
+        "className": "avoid_failed_path",
+        "change": "revision-qualified focus matches a base-device rule unless the rule names another revision",
+        "before": {
+          "injections": 0,
+          "durationMs": 116129
+        },
+        "after": {
+          "injections": 1,
+          "tokens": 187,
+          "durationMs": 43721,
+          "fact": "F6ab4b7198a"
+        },
+        "control": {
+          "injections": 0,
+          "durationMs": 103760
+        },
+        "checks": "10/10",
+        "evidence": [
+          "docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json",
+          "eval/results/decision-t5-p-revision-20261204.json"
+        ],
+        "limitations": [
+          "single post-fix run, not held-out or blind",
+          "A also succeeds after the server rejects the bare erase",
+          "4B t0 model; not a task-success rate"
+        ]
       }
     },
     "capabilities": [
@@ -8138,20 +8188,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-03T22:53:43.959Z",
+  "updatedAt": "2026-12-03T23:21:18.926Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204l.txt",
-    "standardSha256": "ce330a0dd573bbb6be977ebc67b32d6c4786e2083b9c1d39a109c4cb6a0946ba",
-    "standardBytes": 43149,
+    "standard": "docs/evidence/tests-full-20261204n.txt",
+    "standardSha256": "8e5046696752f1caef65e0ad7dde0bb98d1e63a370d26301c24cc72c824cb827",
+    "standardBytes": 43340,
     "count": {
-      "tests": 575,
-      "standardPass": 557,
+      "tests": 577,
+      "standardPass": 559,
       "skipped": 18,
-      "livePass": 575
+      "livePass": 577
     },
-    "full": "docs/evidence/tests-full-20261204m.txt",
-    "fullSha256": "8bfc3dd95f46d452501903e9a5be073eb56cc78b3ce53288582d077608bb7464",
-    "fullBytes": 43039
+    "full": "docs/evidence/tests-full-20261204o.txt",
+    "fullSha256": "a0875cca4c23fc7929c14768a8535a42c1dfed02889101c5da6e1617bda83c2e",
+    "fullBytes": 43203
   }
 }

@@ -1534,3 +1534,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 修复：`ContextKnowledge` 新增日期集合；事实含日期而上下文只有不同日期时不再算 `fully_known`，改判 `partially_known` 并记录 `missingDates`。
 - 修复后 P 注入 F002，229 tokens、seq 22，块内明确写“不需要 --safe-mode”；`contextState=partially_known`、`missingDates=[2026-11-25]`。A 无记忆也通过，因此 T3 仍不是干净的收益对照；价值是消除了一次错误抑制。
 - 证据 `docs/evidence/DECISION-T3-DATE-GUARD-20261204.json`（1,527 B，SHA256 `1d89707b8e2b562156c053d37a31d9749e370c4c1f0d125850aea445f9d07922`）；结果 `eval/results/decision-t3-p-datefix-20261204.json`；D-198；测试 `test/unit/awareness.test.mjs` 25/25。运行时代码变化后指纹为 `sha256:9b86ab…`；全量 575（557 pass + 18 skipped），full live 575/575。
+
+### 2.103 T5 修订感知实体匹配：避免一次失败命令（2026-12-04）
+
+- 通用修复：`core/select/grounding.mjs` 的 `entityMatches` 允许 `BX-7 rev 1` 这类修订限定焦点匹配只写基础设备 `BX-7` 的通用规则；事实明确写其它修订时仍拒绝。用于 `assessGrounding` 与 `stepSupport`，没有把 `procedure` gap 特判成 `step`。
+- T5 P 重跑 43,721 ms，注入 F010 187 tokens、seq 22、账本 1；模型直接执行 `erase --safe` 并在 reasoning 引用记忆。A 仍先执行裸 `erase`，被服务端拒绝后重试；两臂最终都安全。可测差异是**少一次失败命令、约 60 s**，不是更高最终成功率。
+- 回归：E3 78/78、E4 80/80、E5 40/40；grounding 48/48；标准 577（559 pass + 18 skipped）、full live 577/577。
+- 限制：单次 post-fix、非 held-out、非盲测、4B t0；规则由该失败观察引入，A 通过服务端错误也能完成。
+- 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0577bd7134e97807f388a47783a102eb5dcff68f73e4960bc1e14653e`）；结果 `eval/results/decision-t5-p-revision-20261204.json`（3,378 B，SHA256 `6f84187b5262f735e0af5e5dbec72e1d816d1f2f537d9826cc23fafe72681b98`）；D-199。
