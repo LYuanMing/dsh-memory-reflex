@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "3dca7994395eaaf8e85c1a12cc60e2365b8434c90770e4d055ffab6c2845289f",
-      "bytes": 317975
+      "sha256": "fde5110ba4efb9935f917eae17182337f06014e64a0a252b691da703366c1515",
+      "bytes": 319206
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "13af17d46f57e20b913846f5cbaad1c53198f55a7143379b04ebd70e86eaed5b",
-      "bytes": 180841
+      "sha256": "7a01cf066d95bb48e096aaa3601e58e8b7cbed5fb800ca9ddb558160f539272c",
+      "bytes": 181803
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "994901bf78898e8666ec5d74e08a1d625da5c4ea33c00f423224b613a8b7e103",
-      "bytes": 73776
+      "sha256": "5b0215e7d4eb03b23fcf73b74997a6980317f6ccafebb3c66f320c9b955b1d43",
+      "bytes": 74624
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "32bcb6771a8dc6f887e40398d76e64767bb6a72ca16fbaf668132033afae020f",
-      "bytes": 191893
+      "sha256": "6c5ba68d9fe129697f31f93ace323ce88b647be56ce413cd8e198aa6bcf006ca",
+      "bytes": 192604
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -354,8 +354,8 @@
     },
     "contextAwarenessEvaluation": {
       "path": "docs/CONTEXT_AWARENESS_EVALUATION.md",
-      "sha256": "08411dafdc3c32f1d4ed9d7eeb4d0b4e21cd17e6ebad453bdd8962b28455a275",
-      "bytes": 12806
+      "sha256": "b08ffea81b38926884b360d5c2589c236fe69d3b632c7c70135715ea7c63be21",
+      "bytes": 13339
     },
     "realRuntimeRecallEvaluation": {
       "path": "docs/REAL_RUNTIME_RECALL_EVALUATION.md",
@@ -1019,8 +1019,8 @@
     },
     "usefulOnTimeRecallReport": {
       "path": "docs/USEFUL_ON_TIME_RECALL_REPORT.md",
-      "sha256": "d7a6a83de436511b522d65556c2175a07d5305436ee986465289f222907da0ee",
-      "bytes": 4658
+      "sha256": "0a51d13620271a7fde03cdd339ceb768d12515abff2d419e49c158cfef787fbe",
+      "bytes": 5176
     },
     "realCognitiveNeedEvaluation": {
       "path": "docs/REAL_COGNITIVE_NEED_EVALUATION.md",
@@ -1034,13 +1034,13 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "0a965237918db913cd2b05944b0d13741a73bb0cc0b0eae05ccbb9edbb3f6ff8",
-      "bytes": 9186
+      "sha256": "3688014609333d2e0fb5da53c3e9a83c24a2fffa904c55e7858a1b51a907e7e2",
+      "bytes": 9277
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
-      "sha256": "3fc932176fb20cf61b4913ea0c1c35e8b34cb5d02c9015617766f530c7714750",
-      "bytes": 16293
+      "sha256": "71ca9f539f32e16d0dbe49fd8e90b857bb79c6179c0d569696a75c2bdd7159e4",
+      "bytes": 17717
     },
     "memoryGainAblationResult": {
       "path": "eval/results/memory-gain-ablation.json",
@@ -1086,6 +1086,16 @@
       "path": "docs/evidence/E7-KNOWN-CONTEXT-20261203.json",
       "sha256": "6c9101c47dd54c431ec46f0252904f285a21a25cf3cf43b12c546485d6f383d1",
       "bytes": 2509
+    },
+    "e7ModelRequestCapture": {
+      "path": "docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json",
+      "sha256": "8696cc5f65e140c9fd6811c0a48b881f8e2c3ec4f8c5517628c9049fe4d6917e",
+      "bytes": 2142
+    },
+    "e7ModelRequestCaptureLog": {
+      "path": "docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.jsonl",
+      "sha256": "ae6430e0d300e5cd2573c24baf6dbdcd96bea8a463f8bd74a09d521db2351c3e",
+      "bytes": 4304
     }
   },
   "acceptance": {
@@ -6831,6 +6841,33 @@
             "backtick normalization"
           ],
           "note": "exact known knowledge is suppressed; a Chinese paraphrase is still injected"
+        },
+        "modelRequestCapture": {
+          "session": "session-14a7bf10-361f-47fb-8007-634066f5760f",
+          "requests": 3,
+          "targetRoles": [
+            "system",
+            "user",
+            "user",
+            "assistant",
+            "tool",
+            "user"
+          ],
+          "injectionChars": 385,
+          "containsF006": true,
+          "ledgerSeq": 22,
+          "tokens": 176,
+          "evidence": {
+            "path": "docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json",
+            "sha256": "8696cc5f65e140c9fd6811c0a48b881f8e2c3ec4f8c5517628c9049fe4d6917e",
+            "bytes": 2142
+          },
+          "log": {
+            "path": "docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.jsonl",
+            "sha256": "ae6430e0d300e5cd2573c24baf6dbdcd96bea8a463f8bd74a09d521db2351c3e",
+            "bytes": 4304
+          },
+          "note": "injection is the last user message in the captured target request"
         }
       },
       "knowledgeContextSuppression": {
@@ -6840,6 +6877,19 @@
           "path": "docs/evidence/E7-KNOWN-CONTEXT-20261203.json",
           "sha256": "6c9101c47dd54c431ec46f0252904f285a21a25cf3cf43b12c546485d6f383d1",
           "bytes": 2509
+        }
+      },
+      "modelRequestCapture": {
+        "session": "session-14a7bf10-361f-47fb-8007-634066f5760f",
+        "evidence": {
+          "path": "docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json",
+          "sha256": "8696cc5f65e140c9fd6811c0a48b881f8e2c3ec4f8c5517628c9049fe4d6917e",
+          "bytes": 2142
+        },
+        "log": {
+          "path": "docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.jsonl",
+          "sha256": "ae6430e0d300e5cd2573c24baf6dbdcd96bea8a463f8bd74a09d521db2351c3e",
+          "bytes": 4304
         }
       }
     },

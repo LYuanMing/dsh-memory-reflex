@@ -1368,3 +1368,12 @@
 - 中文改写：`session-2eed0a67-4b89-4d5f-90c2-714ea2c9f304`，判 `partially_known`（knowledgeGain 0.35），注入 211 framed tokens。
 - 证据 `docs/evidence/E7-KNOWN-CONTEXT-20261203.json`（2,509 B，SHA256 `6c9101c4…383d1`）；D-180；evaluation §2.85。
 - 限制：每臂一次、单任务、4B 模型、非盲测；改写等价仍未解决。
+
+
+## 138. E7 注入进入真实模型请求（2026-12-03）
+
+- 代理 `probe/ollama-capture-proxy.mjs` 捕获 DSH → Ollama 的请求体；会话 `session-14a7bf10-361f-47fb-8007-634066f5760f` 共 3 次请求。
+- 工具失败后的请求有 6 条消息，Reflex 块是最后一条 user，内含 `port_held('COM15')=True` 与 need id；账本 seq 22、176 tokens。
+- 模型回答“COM15 端口被占用”。这是请求级送达证据，不是注意力或因果证据。
+- 证据 `docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json`（2,142 B，SHA256 `8696cc5f…6917e`）与 `.jsonl`（4,304 B，`ae6430e0…51c3e`）；D-181；evaluation §2.86。
+- 限制：单任务单次、4B 模型、非盲测。

@@ -1383,3 +1383,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 结论：精确已知能抑制；词面改写不能识别为等价，这是当前 lexical Context Awareness 的边界，不是已解决能力。
 - 证据 `docs/evidence/E7-KNOWN-CONTEXT-20261203.json`（2,509 B，SHA256 `6c9101c4…383d1`）；D-180。
 - 限制：每臂一次、单任务、4B 模型、非盲测；不是 Task Success。
+
+
+### 2.86 注入进入真实模型请求（2026-12-03）
+
+- 本地代理 `probe/ollama-capture-proxy.mjs`（18110 → 11434）记录 DSH 发给 Ollama 的请求体。
+- 会话 `session-14a7bf10-361f-47fb-8007-634066f5760f` 共 3 次模型请求；工具失败后的请求有 6 条消息（system、user 任务、runtime context、空 assistant 工具调用、tool 结果、Reflex 块作为最后一条 user）。
+- Reflex 块内含 `port_held('COM15')=True`、need id 与条件化有效性 marker；账本 seq 22、176 estimated tokens、事实 `Fe6b4f85b8a`。
+- 模型回答“COM15 端口被占用”。这证明注入进入目标模型消息列表，不证明模型注意力或因果使用。
+- 证据 `docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json`（2,142 B，SHA256 `8696cc5f…6917e`）与 `.jsonl`（4,304 B，`ae6430e0…51c3e`）；D-181。
+- 限制：单任务单次、4B 模型、非盲测；176 是估算，不是模型 tokenizer 计数。

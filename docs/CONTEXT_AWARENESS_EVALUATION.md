@@ -149,3 +149,13 @@ After the fix, the same session was resumed with a new user question after compa
 The block injected at seq 111 carried the fact and the validity marker. The `visibility_unknown` note in `format.mjs` was added after this run, so the captured block predates it; the note is covered by `test/unit/format.test.mjs`.
 
 **Limit**: stub backend with one fact, mock summary deliberately unrelated to the fact, mock LLM; the follow-up question was issued by this investigation, not an independent user; the second compaction immediately shadowed seq 111, so the evidence is the step-2 decision and committed ledger row. A real summary that mentions COM15 would classify as `evidence_insufficient` or `fully_known` instead.
+
+
+## 4.7 Request-level visibility
+
+The eight-state tests above reconstruct visibility from the session log and the pre-step payload.
+Section 3.11 of `REAL_EXECUTION_TASK_BENCHMARK.md` adds a raw request capture: the post-tool
+Ollama request contains the Reflex block as its last user message, and the earlier current user
+message is present as a plain user message. That confirms the two sources of "visible knowledge"
+used by this report are actually in the target request for that run. It does not prove the model
+attends to them.

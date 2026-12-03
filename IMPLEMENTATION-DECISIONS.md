@@ -2741,3 +2741,21 @@
 - Tests: 549 total / 531 pass / 18 skipped; full live 549/549.
 - Limits: one run per arm, one task, 4B model, not blind; this is a mechanism pair, not a Task
   Success rate. Semantic equivalence remains an open boundary.
+
+
+## D-181. The injection is captured in the target model request (2026-12-03)
+
+- A local proxy (`probe/ollama-capture-proxy.mjs`, 127.0.0.1:18110 -> 11434) logs every JSON
+  request body from DSH to Ollama. The provider base URL in the patch points at the proxy.
+- Session `session-14a7bf10-361f-47fb-8007-634066f5760f`: three requests captured. The post-tool
+  request has six messages (system, user task, user runtime context, empty assistant tool call,
+  tool result, Reflex block last). The Reflex block contains the F006 statement, the need id, and
+  the conditional-validity marker. Ledger: seq 22, 176 estimated tokens, fact `Fe6b4f85b8a`.
+- Answer: "COM15 端口被占用". This proves delivery into the target model's message list for one
+  run; it does not prove attention or causal use.
+- Evidence: docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json (2,142 B, SHA256
+  8696cc5f65e140c9fd6811c0a48b881f8e2c3ec4f8c5517628c9049fe4d6917e) and
+  docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.jsonl (4,304 B, SHA256
+  ae6430e0d300e5cd2573c24baf6dbdcd96bea8a463f8bd74a09d521db2351c3e).
+- Limits: one task, one run; proxy logs requests but not token use; 176 is an estimate; 4B model;
+  not blind; not a Task Success rate.

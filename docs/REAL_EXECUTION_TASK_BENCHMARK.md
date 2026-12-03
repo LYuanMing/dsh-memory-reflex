@@ -218,6 +218,26 @@ dropped wholesale (declarative sentences are kept, questions and instructions ar
 markdown backtick at the end of a value no longer makes that value look different from the same
 value in plain context.
 
+### 3.11 The injection is present in the real model request
+
+The earlier sections infer delivery from the session surface and the ledger. This probe captures
+the actual HTTP request sent to Ollama.
+
+- `probe/ollama-capture-proxy.mjs` listens on `127.0.0.1:18110` and forwards to
+  `http://127.0.0.1:11434`, logging every JSON request body.
+- The DSH patch points the Ollama provider at the proxy. The task is the same COM15 failure prompt.
+- Session `session-14a7bf10-361f-47fb-8007-634066f5760f`; three model requests were captured
+  (initial turn, a title request, and the post-tool turn).
+- The post-tool request has six messages: system, user task, user runtime context, empty assistant
+  tool call, tool result, and the Reflex block as the last user message. The block contains
+  `port_held('COM15')=True`, the need id, and the conditional-validity marker.
+- The ledger records seq 22, 176 estimated tokens, fact `Fe6b4f85b8a` (native F006).
+- The model answer is "COM15 端口被占用".
+
+This closes the request-level gap for one run: the injected block is not only in the session
+surface, it is in the message list sent to the target model. It still does not prove attention or
+causal use; the answer could be produced from the tool error alone.
+
 ## 4. Code change from this pilot
 
 core/runtime/app.mjs now marks FactIndex facts with origin="fact-index" and merges them with a
@@ -274,6 +294,8 @@ and "knowledge present but unused" separately.
 | docs/evidence/E7-EXECUTION-REPEAT-20261203.json | 1,951 | 4cfa7eec...e538 |
 | docs/evidence/E7-EXECUTION-UNKNOWN-CONTROL-20261203.json | 1,725 | db082b25...6a77 |
 | docs/evidence/E7-KNOWN-CONTEXT-20261203.json | 2,509 | 6c9101c4...383d1 |
+| docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.json | 2,142 | 8696cc5f...6917e |
+| docs/evidence/E7-MODEL-REQUEST-CAPTURE-20261203.jsonl | 4,304 | ae6430e0...51c3e |
 | _work/reflex-exec-spark-fi/decisions.jsonl | runtime | not frozen |
 | _work/reflex-exec-spark-cause/decisions.jsonl | runtime | not frozen |
 | _work/reflex-exec-spark-quota/decisions.jsonl | runtime | not frozen |

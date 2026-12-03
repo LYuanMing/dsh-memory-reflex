@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T08:12:20.429Z",
+  "kind": "e7-real-model-request-injection-capture",
+  "session": "session-14a7bf10-361f-47fb-8007-634066f5760f",
+  "model": "qwen3.5:4b-32k",
+  "proxy": "probe/ollama-capture-proxy.mjs on 127.0.0.1:18110 -> 127.0.0.1:11434",
+  "requests": 3,
+  "targetRequestIndex": 2,
+  "targetRoles": [
+    "system",
+    "user",
+    "user",
+    "assistant",
+    "tool",
+    "user"
+  ],
+  "targetMessageChars": [
+    370,
+    99,
+    469,
+    0,
+    70,
+    385
+  ],
+  "injection": {
+    "present": true,
+    "chars": 385,
+    "prefix": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-5c737b80-2aac-4f70-8a9e-f2103d0f5087\" kind=\"knowledge\" gap=\"failure_cause\">\n- [F006｜观察] 实测工具跑 COM15 时 `port_held('COM15')=True`、`COM18=False`，1 秒内判出。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md\n</need>\n</memory-reflex>",
+    "containsF006": true,
+    "containsNeedId": true
+  },
+  "answer": "根据 COM15 烧录错误和端口状态记录，失败原因是：**COM15 端口被占用**。",
+  "ledger": {
+    "seq": 22,
+    "tokens": 176,
+    "fact": "Fe6b4f85b8a",
+    "nativeId": "F006"
+  },
+  "checks": {
+    "three_model_requests_captured": true,
+    "tool_result_is_in_target_request": true,
+    "injection_block_is_in_target_request": true,
+    "injection_contains_expected_fact": true,
+    "injection_contains_need_id": true,
+    "injection_is_last_user_message": true,
+    "ledger_committed": true,
+    "answer_uses_port_occupied": true,
+    "no_memory_tool_call": true,
+    "same_model_as_patch": true
+  },
+  "limitations": [
+    "one task, one run",
+    "the proxy logs request messages but not model token usage or the model's internal attention",
+    "the injection is 176 estimated tokens, not a provider tokenizer count",
+    "4B model, not blind, not a Task Success rate"
+  ]
+}

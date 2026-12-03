@@ -73,10 +73,18 @@ Inputs: `eval/results/task-performance-heldout-g{1,2,3}-20261203.json` and their
 | `eval/results/runtime-delivery-pinned-20261202.json` | 11,999 | `84ADFAE9F9BEA5B60818B7EBA08E69B46C741F1C0076E823013394FFE7C9618C` |
 | `eval/review/shadow-window.json` | current | 0.19/14 days, build `0a97b3c` |
 
+## 7.1 Request-level check
+
+Section 3.11 of `REAL_EXECUTION_TASK_BENCHMARK.md` captures the actual Ollama request with
+`probe/ollama-capture-proxy.mjs`. The post-tool request contains the Reflex block as its last user
+message, with the F006 statement and need id, and the ledger records seq 22 / 176 estimated tokens.
+This upgrades delivery for that run from "ledger exists" to "the block is in the model request".
+It still does not prove attention or use.
+
 ## 8. Limitations
 
 - Useful is defined by the expected value in the statement, not by an independent judgment of necessity.
-- Timing uses `assistant_usage`, not the raw request payload.
+- Timing uses `assistant_usage`; one run now also has raw request capture, but the timing metric still uses usage events.
 - Four tasks and one run per arm; no repeated seeds.
 - G1/G2/G3 are config-level approximations, not the fixed-pool arms from E5.
 - No human review; labels are assistant-curated.
