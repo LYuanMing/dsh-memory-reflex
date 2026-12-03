@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-t2-repeats-20261203",
+  "generatedAt": "2026-12-03T16:38:10.225Z",
+  "suiteSha256": "bb931805aaf42d6b7afbed6dff21a118e698ec1584d64b8c37607c742dad02df",
+  "model": "qwen3.5:4b-32k-t0",
+  "task": "T2",
+  "repeats": 3,
+  "ap": {
+    "path": "eval/results/decision-benchmark-t2-repeats-20261203.json",
+    "sha256": "7f91e4d906304d3bda32c0e75045d07844fd99127b5d432f543da99c2c35bc8b",
+    "bytes": 27982,
+    "byTaskArm": {
+      "T2|A": {
+        "runs": 3,
+        "success": 0,
+        "timeouts": 3
+      },
+      "T2|P": {
+        "runs": 3,
+        "success": 3,
+        "timeouts": 0
+      }
+    },
+    "rows": [
+      {
+        "arm": "A",
+        "repeat": 1,
+        "ok": false,
+        "durationMs": 300074,
+        "ledger": 0
+      },
+      {
+        "arm": "A",
+        "repeat": 2,
+        "ok": false,
+        "durationMs": 300126,
+        "ledger": 0
+      },
+      {
+        "arm": "A",
+        "repeat": 3,
+        "ok": false,
+        "durationMs": 300093,
+        "ledger": 0
+      },
+      {
+        "arm": "P",
+        "repeat": 1,
+        "ok": true,
+        "durationMs": 93762,
+        "ledger": 1
+      },
+      {
+        "arm": "P",
+        "repeat": 2,
+        "ok": true,
+        "durationMs": 63954,
+        "ledger": 1
+      },
+      {
+        "arm": "P",
+        "repeat": 3,
+        "ok": true,
+        "durationMs": 54416,
+        "ledger": 1
+      }
+    ]
+  },
+  "rd": {
+    "path": "eval/results/decision-benchmark-t2-rd-repeats-20261203.json",
+    "sha256": "8c7a9af14556701eaa573f54c2e6433036316db3e30a5deecaebcbd08f909348",
+    "bytes": 31074,
+    "byTaskArm": {
+      "T2|R": {
+        "runs": 3,
+        "success": 0,
+        "timeouts": 2
+      },
+      "T2|D": {
+        "runs": 3,
+        "success": 3,
+        "timeouts": 0
+      }
+    },
+    "rows": [
+      {
+        "arm": "D",
+        "repeat": 1,
+        "ok": true,
+        "durationMs": 136261,
+        "ledger": 0
+      },
+      {
+        "arm": "D",
+        "repeat": 2,
+        "ok": true,
+        "durationMs": 154284,
+        "ledger": 0
+      },
+      {
+        "arm": "D",
+        "repeat": 3,
+        "ok": true,
+        "durationMs": 159017,
+        "ledger": 0
+      },
+      {
+        "arm": "R",
+        "repeat": 1,
+        "ok": false,
+        "durationMs": 113086,
+        "ledger": 0
+      },
+      {
+        "arm": "R",
+        "repeat": 2,
+        "ok": false,
+        "durationMs": 300067,
+        "ledger": 0
+      },
+      {
+        "arm": "R",
+        "repeat": 3,
+        "ok": false,
+        "durationMs": 300091,
+        "ledger": 0
+      }
+    ]
+  },
+  "dInjections": [
+    {
+      "repeat": 1,
+      "injections": 4
+    },
+    {
+      "repeat": 2,
+      "injections": 4
+    },
+    {
+      "repeat": 3,
+      "injections": 6
+    }
+  ],
+  "checks": [
+    "A timed out 3/3",
+    "R timed out 2/3 and failed 3/3",
+    "D passed 3/3",
+    "P passed 3/3",
+    "P injected once per run",
+    "D injected 4-6 times per run"
+  ],
+  "limitations": [
+    "concurrency 2",
+    "4B t0 model",
+    "no seed",
+    "T2 only",
+    "D has no ledger; injection count from d-arm.jsonl"
+  ]
+}

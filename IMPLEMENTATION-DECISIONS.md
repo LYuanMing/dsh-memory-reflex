@@ -2801,3 +2801,24 @@
 - **对齐 3 任务 T2/T4/T10**：A 0/3；B/C/D/R/P 均 2/3。P 没有超过其他记忆臂。
 - **证据**：`eval/results/decision-benchmark-multarm-20261203.json`（suite SHA256 `bb931805…02df`，文件 SHA256 `0b02a7d5…ee8a`）；`docs/evidence/DECISION-MULTIARM-20261203.json`（2,903 B，SHA256 `f8499822…5fd1`）；报告 `docs/REAL_DECISION_TASK_BENCHMARK.md`。
 - **限制**：每格一次、4B t0、非盲测；B/C 注入整份 profile；T6 仍无效；T7 仍是负结果。
+
+
+## D-185 T2 重复三次：P/D 3/3，A/R 0/3；收益是送达而不是 Memory Gain（2026-12-03）
+
+- **目的**：T2 在单次多臂中 P 失败、D 成功，必须判断是模型方差还是稳定差异。用同一 suite revision（`bb931805…02df`）、qwen3.5:4b-32k-t0、300 s 超时、并发 2，A/P 各 3 次，R/D 各 3 次。
+- **结果**：A 0/3（全部 300 s 超时）；R 0/3（2 次超时，1 次 113 s 失败）；D 3/3（136/154/159 s）；P 3/3（94/64/54 s）。P 每次只注入 F001 一次；D 每次 4–6 次注入，直到第三次或更后才带回 F001。
+- **解释**：T2 的差异来自“首轮 flash 前是否已看到 F001 safe-mode 规则”。P 在 step 2 一次送达；D 通过无差别检索最终也送达；A/R 没有送达。R 虽然 focus=`BX-7 rev 1`、23 候选，但 F001 的 `grounded=0`，在无 decision/gain 的 R 配置下被拒，说明 R 的失败是选择门而不是检索缺失。
+- **不能声称**：P 优于 D（同为 3/3）；P 的增益来自 Memory Gain（D 无 gain 也成功）；T2 结果可外推到其他任务。
+- **证据**：`eval/results/decision-benchmark-t2-repeats-20261203.json`（A/P，SHA256 见 evidence）、`eval/results/decision-benchmark-t2-rd-repeats-20261203.json`（R/D）、`docs/evidence/DECISION-T2-REPEATS-20261203.json`（3,142 B，SHA256 `385fe29403ff057841b9f670777a5fa899482ffd23edabb8ead7617ec4459b9a`）；报告 §4.0。
+- **限制**：并发 2、4B t0、无 seed、单任务；D 无 ledger，注入数来自 `d-arm.jsonl`。
+
+## D-186 显式否定与旧版本标签：conflicted/outdated 语义（2026-12-03）
+
+- **问题**：上下文 "max_concurrent 并不是 2" / "timeout 不等于 300 秒" 被当成 partially_known（只共享数字、无 key-value pair）；"2（旧版本）" 被当成无向 conflicted；"1（已过时）" 因 classifyAssertion 标为 outdated 而被当作非断言证据。
+- **修复**（core/context/awareness.mjs）：
+  - negatedPair(text,key,value)：同一 key 附近出现 不是/并非/不为/不等于/not/is not 且后接同值（数字取前缀，允许单位）→ conflicted/negated_value_in_context。
+  - OLD_LABEL（旧版本/旧版/历史值/历史版本/已过时/过时）区分上下文旧值（context_has_older_value）与事实旧值（fact_is_older_than_context）。
+  - outdated 上下文断言仍作为“关于历史值的断言”参与分类，不再直接判 evidence_insufficient。
+- **验证**：held-out 6 例先跑旧代码 0/6 state-correct，修复后 6/6；开发 20 例 state 0.80→0.95（仅中文“最多允许 2 个并发请求”仍 partial），decision 0.95，known suppression 0.90；E4 80/80、E3 78/78、E5 40/40 未回归；awareness 24/24。
+- **证据**：eval/results/context-semantic-evaluation.json（8,512 B，SHA256 83c1b341…c7c2）、eval/results/context-semantic-holdout.json（2,197 B，SHA256 26165a5b…b27b）；报告 docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md §4.1。
+- **限制**：6 例 held-out 只覆盖否定/旧标签；仍是 lexical 规则，不是通用语义模型；assistant_curated，非人审。

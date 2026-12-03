@@ -1,12 +1,12 @@
 # Release check
 
 - result: **BLOCKED**
-- generatedAt: 2026-12-03T16:02:47.422Z
+- generatedAt: 2026-12-03T16:53:06.090Z
 
 | check | result | detail |
 |---|---|---|
-| documents | pass | 228 verified |
-| tests | pass | {"tests":560,"pass":560,"fail":0,"skipped":0} |
+| documents | pass | 235 verified |
+| tests | pass | {"tests":562,"pass":562,"fail":0,"skipped":0} |
 | gates | pass | G01-G10 pass |
 | capabilities | pass | 19/19 full |
 | shadow-window | **block** | days=0.19 decisions=387 (requires >=14 days) |

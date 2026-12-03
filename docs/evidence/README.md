@@ -1444,3 +1444,19 @@
 - 对齐 T2/T4/T10：A 0/3；B/C/D/R/P 均 2/3。**P 未超过其他记忆臂**。
 - 汇总 `eval/results/decision-benchmark-multarm-20261203.json`（8,015 B，SHA256 `0b02a7d5…ee8a`，suite `bb931805…02df`）；证据 `docs/evidence/DECISION-MULTIARM-20261203.json`（2,903 B，SHA256 `f8499822…5fd1`）。
 - 限制：每格一次、4B t0、非盲测；B/C 注入整份 23 条 profile；不是 Task Success 率。
+
+
+## 147. T2 重复三次：P/D 3/3，A/R 0/3（2026-12-03）
+
+- A/P 各 3 次、R/D 各 3 次；同一 suite revision、qwen3.5:4b-32k-t0、300 s、并发 2。
+- A 0/3（全部超时）、R 0/3（2 超时、1 次 113 s 失败）、D 3/3（136/154/159 s，4–6 次注入）、P 3/3（94/64/54 s，每次 1 次 F001 注入）。
+- R 选中 same need（focus `BX-7 rev 1`、23 候选）但 F001 grounded=0，弃权；D 在第三次或更后的无差别注入中带回 F001。
+- 结论：T2 的差异是 safe-mode 规则是否在首轮 flash 前送达；P 与 D 都成功，P 更早更省，**不是 Memory Gain 独有收益**。
+- 文件：`eval/results/decision-benchmark-t2-repeats-20261203.json`、`decision-benchmark-t2-rd-repeats-20261203.json`、`docs/evidence/DECISION-T2-REPEATS-20261203.json`（3,142 B，SHA256 `385fe29403ff057841b9f670777a5fa899482ffd23edabb8ead7617ec4459b9a`）；D-185。
+
+## 148. 上下文否定/旧标签 held-out（2026-12-03）
+
+- 6 条修复前写入的 held-out：3 条显式否定、3 条旧版本标签；旧代码 0/6 state-correct，修复后 6/6。
+- 修复：`negatedPair` 识别同 key 的否定同值；`OLD_LABEL` 区分上下文旧值与事实旧值；`outdated` 上下文断言仍参与分类。
+- 开发 20 例 state 0.80→0.95（仅中文“最多允许 2 个并发请求”仍 partial），decision 0.95、known suppression 0.90；E4 80/80、E3 78/78、E5 40/40 未回归。
+- 文件：`eval/results/context-semantic-evaluation.json`（8,512 B，SHA256 `83c1b3416faab0260f31d6f129cc42eb423cbf460fc89e66e1dd466388b3c7c2`）、`eval/results/context-semantic-holdout.json`（2,197 B，SHA256 `26165a5b5414fccbe9b4a22a64f1a72923d5d9ab46f87164030e0dd396c3b27b`）；D-186。

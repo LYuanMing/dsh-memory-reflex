@@ -219,3 +219,19 @@ test("two adjacent user messages cover one assertion", () => {
   assert.equal(out.state, "fully_known");
   assert.equal(out.increment, 0);
 });
+
+
+test("explicit negation of the fact value is a conflict", async () => {
+  const ctx = new ContextKnowledge({ units: units("max_concurrent 并不是 4。") });
+  const out = ctx.classify(makeFact({ statement: "max_concurrent 默认是 4。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "conflicted");
+  assert.equal(out.reason, "negated_value_in_context");
+  assert.equal(out.increment, 1);
+});
+
+test("an old-label value is outdated, not a plain conflict", async () => {
+  const ctx = new ContextKnowledge({ units: units("max_concurrent 默认是 2（旧版本）。") });
+  const out = ctx.classify(makeFact({ statement: "max_concurrent 默认是 4（v2.0）。", sourceUri: "viking://user/admin/memories/topics/test-project/", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  assert.equal(out.state, "outdated");
+  assert.match(out.reason, /older/);
+});

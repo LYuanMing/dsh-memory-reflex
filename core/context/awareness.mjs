@@ -9,6 +9,8 @@ export const CONTEXT_STATES = [
 const CONFIG_KEY = /([A-Za-z][A-Za-z0-9_.-]{2,})\s*(?:(?:默认值?|取值|上限|下限|阈值|值)\s*(?:为|是|=|:|：)|(?:=|:|：|为|是|设为|设置为|默认(?![价值])|is|are|equals))\s*([^\s，,；;。]+)/gi;
 const CN_KEY = /([\u4e00-\u9fff]{2,12})\s*(?:为|是|设为|设置为|默认)\s*([^\s，,；;。]+)/g;
 const COND = /(如果|若|当|仅当|前提|只有[^。；]{0,60}才|unless|if|when)/i;
+const OLD_LABEL = /(旧版本|旧版|历史值|历史版本|已过时|过时|以前|旧的)/i;
+const NEGATION = /(?:不是|并非|不为|不等于|not|is not|isn't|aren't)\s*$/i;
 const EVIDENCE = /(已验证|实测|静态代码核对|配置|观察|结论|证据[:：]|来源[:：])/;
 
 const INSTRUCTION_START = /^(先|请先|然后|再|请|只|务必|必须|不要|注意|执行|运行|调用|回答|输出|返回|使用)/;
@@ -166,6 +168,19 @@ function textHasCondition(text, cond) {
   return grams.length >= 4 && text.replace(/[\s，。；;、]/g, "").includes(grams);
 }
 
+function escapeRegex(s) { return String(s ?? "").replace(/[.*+?^$()|[\]{}\\]/g, "\\$&"); }
+function negatedPair(text, key, value) {
+  const k = String(key ?? "");
+  const raw = String(value ?? "");
+  if (!k || !raw) return false;
+  const numeric = raw.match(/^-?\d+(?:\.\d+)?/);
+  const v = numeric ? numeric[0] : raw;
+  const at = String(text ?? "").indexOf(k);
+  if (at < 0) return false;
+  const window = String(text ?? "").slice(at, at + k.length + 60);
+  return new RegExp("(?:不是|并非|不为|不等于|not|is not|isn't|aren't)\\s*" + escapeRegex(v) + "(?![0-9.])", "i").test(window);
+}
+
 function unitScore(fact, unit, embeddings) {
   const lexical = bigramContainment(fact.statement, unit.text);
   const entityHit = (fact.entities ?? []).some((e) => e && unit.text.toLowerCase().includes(String(e).toLowerCase()));
@@ -256,7 +271,7 @@ export class ContextKnowledge {
       if (u.visibility === "summary") { sawSummary = true; continue; }
       sawVisible = true;
       const unitType = u.assertionType ?? classifyAssertion(u.text, { sourceKind: u.sourceKind });
-      if (unitType !== "assertion") {
+      if (unitType !== "assertion" && unitType !== "outdated") {
         if (!best || c.score > best.score) best = { state: "evidence_insufficient", reason: "non_assertion_context:" + unitType, unit: u, score: c.score };
         continue;
       }
@@ -271,12 +286,26 @@ export class ContextKnowledge {
         if (!fv.some((v) => uv.includes(v))) continue;
         for (const v of [...fv, ...uv]) { const n = Number(String(v).match(/^-?\d+(?:\.\d+)?/)?.[0]); if (Number.isFinite(n)) matchedNumbers.add(String(n)); }
       }
-      const conflict = sharedKeys.some((k) => { const fv = [...fpairs.get(k)]; const uv = [...upairs.get(k)]; return !fv.some((v) => uv.includes(v)); }) || (sharedKeys.length > 0 && fnumbers.size > 0 && unitNumbers.size > 0 && sharedNumbers.length === 0 && matchedNumbers.size === 0);
+      const negated = [...fpairs].some(([k, values]) => [...values].some((v) => negatedPair(u.text, k, v)));
+      const conflict = negated || sharedKeys.some((k) => { const fv = [...fpairs.get(k)]; const uv = [...upairs.get(k)]; return !fv.some((v) => uv.includes(v)); }) || (sharedKeys.length > 0 && fnumbers.size > 0 && unitNumbers.size > 0 && sharedNumbers.length === 0 && matchedNumbers.size === 0);
       const uversion = versionOf(u.text);
       const sameVersion = Boolean(fversion && uversion && compareVersion(fversion, uversion) === 0);
       const versionOlder = fversion && uversion ? compareVersion(uversion, fversion) < 0 : false;
       const versionNewer = fversion && uversion ? compareVersion(uversion, fversion) > 0 : false;
       if (conflict) {
+        if (negated) {
+          if (!best || c.score > best.score) best = { state: "conflicted", reason: "negated_value_in_context", unit: u, score: c.score };
+          continue;
+        }
+        const oldContext = OLD_LABEL.test(u.text), oldFact = OLD_LABEL.test(fact.statement);
+        if (oldContext && !oldFact) {
+          if (!best || c.score > best.score) best = { state: "outdated", reason: "context_has_older_value", unit: u, score: c.score };
+          continue;
+        }
+        if (oldFact && !oldContext) {
+          if (!best || c.score > best.score) best = { state: "outdated", reason: "fact_is_older_than_context", unit: u, score: c.score, factOlder: true };
+          continue;
+        }
         if (versionNewer) {
           if (!best || c.score > best.score) best = { state: "outdated", reason: "fact_is_older_than_context", unit: u, score: c.score, unitVersion: uversion, factVersion: fversion, factOlder: true };
         } else {

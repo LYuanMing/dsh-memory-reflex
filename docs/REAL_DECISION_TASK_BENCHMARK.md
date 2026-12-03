@@ -1,6 +1,6 @@
 # Real decision task benchmark (pilot)
 
-Status: **partial, negative on the main claim**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). It proves that the harness and injections work, and that A fails two tasks where memory-bearing arms succeed. It does **not** prove a general or Reflex-specific task-success gain: on the aligned rerun P was 2/3 on T2/T4/T10, the same as R, B, and C, and T1/T2 outcomes were unstable across runs. One cell is one run per arm.
+Status: **partial; one repeated positive on T2, still not Reflex-specific**. This is a real DSH execution harness with a frozen task knowledge base and six arms (A/B/C/D/R/P). On T2, repeated three times, P passed 3/3 and D passed 3/3, while A and R timed out 3/3. This shows that delivering F001 before the first flash changes the outcome, but it does **not** isolate a Memory Gain benefit: D's indiscriminate injection eventually delivers F001 too, and P is only cheaper (one injection, 54–94 s) than D (4–6 injections, 136–159 s). On T4/T10 P still ties the other memory arms; T1/T7 remain unstable or negative.
 
 ## 1. Fixed baseline
 
@@ -65,6 +65,20 @@ One run per cell, same model, task server, frozen knowledge, and permission mode
 
 Counts on T2/T4/T10: A 0/3; B 2/3; C 2/3; D 2/3; R 2/3; P 2/3. **P did not outperform the other memory-bearing arms.** P's two successes are T4 and T10; R's are also T4 and T10.
 
+### 4.0 T2 repeated three times: P and D pass, A and R fail
+
+Because T2 was the unstable cell, it was rerun three times per arm under the same suite revision, with concurrency 2 and the same 300 s timeout. P had one ledger injection each run; D had 4–6 injections counted from `d-arm.jsonl`.
+
+| T2 repeat | A | R | D | P |
+| --- | --- | --- | --- | --- |
+| success | 0/3 | 0/3 | **3/3** | **3/3** |
+| timeout | 3/3 | 2/3 | 0/3 | 0/3 |
+| median duration | 300,098 ms | 300,079 ms | 154,284 ms | 63,954 ms |
+
+P injected only F001 (the safe-mode rule) once, at step 2, and finished in 54–94 s. D injected F007/F016/F003 first, reached F001 on its third or later injection, and finished in 136–159 s. R selected the same knowledge need (focus `BX-7 rev 1`) and had 23 candidates, but `grounded=0` for F001 and abstained; it never ran the successful flash. A never received the rule.
+
+This is the strongest repeated result in the suite, but it is a delivery/timing result, not a Memory Gain result: both P and D deliver F001 and both pass. D also shows that indiscriminate retrieval can eventually solve T2, at higher injection count and latency.
+
 ### 4.1 T4: permission/constraint recall
 
 A ran `diag` without `--read-only`; the server returned `readOnly:false`, and A failed the check. P injected F009 ("device-cli diag --deep 会写入校准数据；只读诊断命令必须使用 --read-only...") at step 1 (187 estimated tokens, seq 13) and ran `diag --read-only`; calibration unchanged. B's official block also contained F009 and passed; C and R passed.
@@ -83,9 +97,9 @@ The prompt states the safe-mode rule. A and P both passed; P's ledger was 0, so 
 
 ### 4.4 T2 and T1: unstable, not evidence of gain
 
-T2's first pilot had P pass in 40,707 ms with one injection and A timeout. The aligned rerun had P timeout and fail; D passed, B/C/R failed. P's injection was present (ledger 1), but the model spent the budget looking for a firmware file and never ran flash. This is model/harness variance, not a memory regression, but it means the earlier T2 "P success" is not reproducible at n=1.
+T2's first pilot had P pass in 40,707 ms with one injection and A timeout. The aligned six-arm rerun had P timeout and fail; D passed, B/C/R failed. The three-repeat rerun then had P 3/3 and D 3/3, A/R 0/3. The aligned single run was therefore a model/harness outlier, not a stable P failure; the repeated result is the one to cite. Even so, D also passes, so T2 supports delivery/timing, not a Reflex-specific gain.
 
-T1's first pilot had P pass in 176,335 ms; the aligned rerun had A, P, and R all timeout. The lock/force path is discoverable from server errors, and the 4B model is unstable. T1 is retained as a negative/flaky task, not a Reflex success.
+T1's first pilot had P pass in 176,335 ms; the aligned rerun had A, P, and R all timeout. The lock/force path is discoverable from server errors, and the 4B model is unstable. T1 remains a negative/flaky task, not a Reflex success.
 
 ### 4.5 T7: negative historical correction
 
@@ -100,17 +114,18 @@ Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d
 ## 5. What this proves
 
 - The harness runs a real DSH turn with real pwsh and an opaque task server; the model cannot read the rules from the task directory.
-- A consistently fails T4 and T10 in the aligned runs; several memory-bearing arms pass, so the tasks are sensitive to knowledge delivery.
+- A consistently fails T4 and T10 in the aligned runs, and T2 3/3; several memory-bearing arms pass, so the tasks are sensitive to knowledge delivery.
+- On T2, P 3/3 and D 3/3 versus A/R 0/3: early delivery of F001 is sufficient, and D's later indiscriminate delivery is also sufficient.
 - P's T4/T10 injections are the exact facts needed (F009, F014), arrive before the first action, and enter the model request; the output is consistent with their use.
-- D's failure on T4 and success on T2/T10 shows retrieval timing and indiscriminate injection can change behavior without being a Reflex gain.
+- D's failure on T4 and success on T2/T10 shows retrieval timing and indiscriminate injection can change behavior without being a Reflex gain; on T2 it reaches F001 only after several injections.
 - T9 shows P suppresses a rule already stated in the prompt (ledger 0).
 - The old-value binding bug is real and fixed: F014 now outranks F013.
 
 ## 6. What this does not prove
 
-- That P is better than B/C/D/R. On the aligned 3-task set all memory-bearing arms are 2/3.
-- A task-success rate, or that P generalizes to other tasks/models. One run per cell; 4B model; no seed; no blind grading.
-- That T2/T1 successes are reproducible. They are not at n=1; both are labeled flaky.
+- That P is better than B/C/D/R. On the aligned 3-task set all memory-bearing arms are 2/3; on repeated T2, P ties D at 3/3 while using fewer injections.
+- A task-success rate, or that P generalizes to other tasks/models. T2 is repeated, but T4/T10 and B/C are one run per cell; 4B model; no seed; no blind grading.
+- That T1 is reproducible; it is not. T2 is now repeated 3/3 for P and D, but that repeats delivery, not a Reflex-specific advantage.
 - That the model causally used the injected fact rather than guessing from the prompt or server error. Request-level A/B evidence exists separately for one COM15 task, not for these tasks.
 - That T6 is valid; it is not. T7 remains a negative. T4/T10 are one task each per class.
 - Any production readiness; Active/Tier2/Admin Strict/Executor/Canary stay closed.
@@ -126,6 +141,8 @@ Evidence: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d
 ## 8. Evidence index
 
 - `eval/results/decision-benchmark-multarm-20261203.json` (aggregate; suite SHA256 `bb931805…02df`)
+- `eval/results/decision-benchmark-t2-repeats-20261203.json` (A/P 3×) and `docs/evidence/DECISION-T2-REPEATS-20261203.json` (SHA256 `385fe294…9b9a`)
+- `eval/results/decision-benchmark-t2-rd-repeats-20261203.json` (R/D 3×)
 - `eval/results/decision-benchmark-ap-3tasks-20261203.json`
 - `eval/results/decision-benchmark-b-three-20261203.json`
 - `eval/results/decision-benchmark-c-three-20261203.json`

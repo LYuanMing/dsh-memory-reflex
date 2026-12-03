@@ -100,12 +100,12 @@ These results are from build 22076b2 plus the uncommitted changes in this round.
 
 | Capability | Status | Evidence | Limit |
 |---|---|---|---|
-| Real decision tasks, T2 successful unknown object | one A/P pilot | A timed out at 180 s; P succeeded in 41 s, ledger 1, 174 tokens, exactly one fact (F001), injection at step 2 before first flash; `docs/evidence/DECISION-T2-AP-20261203.json` | n=1, 4B model, non-blind, A timeout is a budget failure |
+| Real decision tasks, T2 successful unknown object | repeated 3× | A 0/3 (all timeout), R 0/3, D 3/3 (136–159 s, 4–6 injections), P 3/3 (54–94 s, one F001 injection at step 2); `docs/evidence/DECISION-T2-REPEATS-20261203.json` | Delivery/timing result, not Memory Gain: P ties D; 4B model, no seed |
 | Real decision tasks, T1 tool-failure recovery | one A/P pilot | A timed out at 240 s; P succeeded in 176 s, ledger 1, 221 tokens at step 4; `docs/evidence/DECISION-T1-T7-AP-20261203.json` | same |
 | Real decision tasks, T7 historical correction | negative | A and P both timed out at ~240 s; P had 0 injections; F014 was never surfaced | real recall failure |
 | Real decision tasks, T3/T5/T8 controls | controls pass | both arms succeed with ledger 0; T3 128/174 s, T5 171/170 s, T8 79/87 s | no memory needed; not Reflex benefit |
 | Real decision tasks, T4 permission | invalid as written | default diag wrote=false but check requires hidden --read-only; both arms marked failed | redesign required |
-| Context semantic evaluation | partial | 20 cases: state 0.80, decision 0.95, known suppression 0.90, novel recall 1.00, false suppression 0; unit equivalence 2/2 after duration normalization; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, one Chinese paraphrase and two state labels still wrong |
+| Context semantic evaluation | partial | 20 development + 6 held-out cases: state 0.95, decision 0.95, known suppression 0.90, novel recall 1.00, false suppression 0; negation 2/2, outdated 2/2, held-out 6/6; `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md` | assistant labels, lexical, one Chinese paraphrase still partial; held-out only covers negation/old labels |
 | Memory Gain causal ablation | implemented/tested | G0 20/40, G1 32/40, G2 35/40, G3 40/40; G3 is not equal to G1/G2; `docs/MEMORY_GAIN_CAUSAL_ABLATION.md` | fixed synthetic pools; real pilot 4/4 per arm |
 | Request-level useful OTR | partial | 12/12 injected cases useful and on time; actual request capture for COM15 A/B; `docs/REQUEST_LEVEL_USEFUL_OTR.md` | denominator is injections, not all needs |
 

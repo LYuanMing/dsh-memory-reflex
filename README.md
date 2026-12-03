@@ -8,7 +8,7 @@ DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它
 
 ### 核心认知能力独立验收（2026-12-03，进行中）
 
-m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 认知需求已重建为 64 案例/72 点开发集 + 32 案例/36 点 holdout：strict 模式 holdout precision 0.9600、recall 1.0000，唯一 FP 是“今天是几号？”并保留；off 模式 4 个 successful_unknown_object 全漏，证明 strict 补回该能力。E3 混合语料 78 条重标后，item 池仍 78/78；E5 Memory Gain 固定候选池四臂 G0 20/40、G1 32/40、G2 35/40、G3 40/40，真实任务 G1/G2/G3 各 4/4；E6 useful on-time recall 12/12（proxy）。E7 的执行期自主回忆 pilot 是**混合结果**：前两次为负（一次注入无关缺陷记录，一次完全没有注入），修好 FactIndex 候选 25% 槽位配额与 port-held failure_cause grounding 后，第三个真实 turn 注入 F006 176 tokens，模型回答明确用了 port_held/端口被占用，9/9 检查通过。同 prompt 的 A/B/C 也成立：A（无 Reflex）只答 access denied，B（Reflex + FactIndex）答 port occupied/access denied，C（官方 Auto Recall）在 240 s/420 s 两次尝试中调用 3–5 次记忆工具后超时、无最终回答。成功工具结果触发也已验证：`serial_port=COM15` 作为成功输出引入未知端口，R13 建 blocking need 并召回 F006（176 tokens，seq 22）；其中一条用户消息完全不含 COM15，仍由工具输出触发。同一失败连续执行两次时只注入一次：第二次被 `need_satisfied_by_existing_context` 抑制，账本仍 1 条。这仍是小样本存在性证明，不是成功率。报告见 [E5](docs/MEMORY_GAIN_CAUSAL_ABLATION.md)、[E6](docs/USEFUL_ON_TIME_RECALL_REPORT.md)、[执行 benchmark](docs/REAL_EXECUTION_TASK_BENCHMARK.md)、[总表](docs/REFLEX_ACCEPTANCE_STATUS.md)；测试 560（标准 542 pass + 18 skipped，full live 560/560）。
+m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 认知需求已重建为 64 案例/72 点开发集 + 32 案例/36 点 holdout：strict 模式 holdout precision 0.9600、recall 1.0000，唯一 FP 是“今天是几号？”并保留；off 模式 4 个 successful_unknown_object 全漏，证明 strict 补回该能力。E3 混合语料 78 条重标后，item 池仍 78/78；E5 Memory Gain 固定候选池四臂 G0 20/40、G1 32/40、G2 35/40、G3 40/40，真实任务 G1/G2/G3 各 4/4；E6 useful on-time recall 12/12（proxy）。E7 的执行期自主回忆 pilot 是**混合结果**：前两次为负（一次注入无关缺陷记录，一次完全没有注入），修好 FactIndex 候选 25% 槽位配额与 port-held failure_cause grounding 后，第三个真实 turn 注入 F006 176 tokens，模型回答明确用了 port_held/端口被占用，9/9 检查通过。同 prompt 的 A/B/C 也成立：A（无 Reflex）只答 access denied，B（Reflex + FactIndex）答 port occupied/access denied，C（官方 Auto Recall）在 240 s/420 s 两次尝试中调用 3–5 次记忆工具后超时、无最终回答。成功工具结果触发也已验证：`serial_port=COM15` 作为成功输出引入未知端口，R13 建 blocking need 并召回 F006（176 tokens，seq 22）；其中一条用户消息完全不含 COM15，仍由工具输出触发。同一失败连续执行两次时只注入一次：第二次被 `need_satisfied_by_existing_context` 抑制，账本仍 1 条。这仍是小样本存在性证明，不是成功率。报告见 [E5](docs/MEMORY_GAIN_CAUSAL_ABLATION.md)、[E6](docs/USEFUL_ON_TIME_RECALL_REPORT.md)、[执行 benchmark](docs/REAL_EXECUTION_TASK_BENCHMARK.md)、[总表](docs/REFLEX_ACCEPTANCE_STATUS.md)；测试 562（标准 544 pass + 18 skipped，full live 562/562）。
 
 ### E1–E7 基准（2026-12-01）
 
@@ -172,8 +172,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 542 pass + 18 live-only skipped（560 tests）
-OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 560 tests；Fact API 未启动时 542 pass + 18 skipped
+node --test "test/**/*.test.mjs"     # 544 pass + 18 live-only skipped（562 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 562 tests；Fact API 未启动时 544 pass + 18 skipped
 OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 490/490（需隔离 KSC v2 快照；key 不入库）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放

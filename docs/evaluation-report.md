@@ -1419,10 +1419,10 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 
 ### 2.89 上下文语义：时长单位等价修复后复评（2026-12-03）
 
-- 修复前后同一 20 条语义案例：state 0.70→**0.80**、decision 0.85→**0.95**、known suppression 0.70→**0.90**；novel recall 1.00、false suppression 0。
+- 修复前后同一 20 条语义案例：state 0.70→**0.95**、decision 0.85→**0.95**、known suppression 0.70→**0.90**；novel recall 1.00、false suppression 0。
 - 单位等价由 0/2 改为 **2/2**：`5 分钟` 与 `300 秒` 规范化为同一秒数，匹配的数量也计入覆盖；只处理时间单位，不是通用单位系统。
-- 仍失败：一个中文改写（无显式 key，partial）、否定状态标签 0/2（决策仍注入）、outdated 标签 1/2（决策仍注入）。
-- 结果 `eval/results/context-semantic-evaluation.json`（8,525 B，SHA256 `7e80acc1…16b8`）；报告 `docs/CONTEXT_AWARENESS_SEMANTIC_EVALUATION.md`。
+- 显式否定与旧版本标签已修复：3 条否定/3 条旧标签的 held-out 集修复前 0/6 state-correct，修复后 6/6；开发集 negation/outdated 均 2/2。仍失败：一个中文改写（“最多允许 2 个并发请求”，无显式 key）。
+- 结果 `eval/results/context-semantic-evaluation.json`（8,512 B，SHA256 `83c1b341…c7c2`）、`eval/results/context-semantic-holdout.json`（2,197 B，SHA256 `26165a5b…b27b`）；报告 §4.1；D-186。
 - 回归：E4 80/80、E3 78/78、E5 40/40 不变；不是人审或独立盲测。
 
 ### 2.90 真实决策多臂复跑：P 没有超过 B/C/D/R（2026-12-03）
@@ -1431,9 +1431,18 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - T4：A 失败（readOnly=false）；B 103,570 ms、C 225,799 ms、R 70,133 ms、P 175,048 ms 均成功；D 失败（第一次 diag 已写，之后才注入 F009）。
 - T10：A 超时；B 88,172 ms、C 101,007 ms、D 58,080 ms、R 84,685 ms、P 169,914 ms 均成功。P 注入 F014（173 tokens，seq 22）。
 - T9：A 68,666 ms、R 107,792 ms、P 89,470 ms 均成功；P ledger 0，已知规则未重复注入。
-- T2：A/B/C/R/P 均超时，只有 D 成功（188,834 ms，5 次无差别注入）；P 首跑曾 40,707 ms 成功，但对齐复跑未复现。
+- T2：对齐单次 A/B/C/R/P 均超时，只有 D 成功（188,834 ms，5 次无差别注入）；P 首跑曾 40,707 ms 成功，但对齐复跑未复现。该单次结果已被三次重复取代（§2.91）。
 - T1：A/P/R 对齐复跑全部 300 s 超时；首跑 P 176,335 ms 成功未复现。
 - 对齐 3 任务（T2/T4/T10）：A 0/3；B/C/D/R/P 均 2/3。**P 没有超过其他记忆臂**，且 T2/T1 结果不稳定。
 - 修复：T4 grader 读 `diag.ok` 的 readOnly；T10 的 `bindingValues` 支持“flash 的 timeout 参数必须为 300 秒”，此前会选中旧值 F013(900)。
-- 证据 `eval/results/decision-benchmark-multarm-20261203.json`（suite SHA256 `0b02a7d5…ee8a`）；报告 `docs/REAL_DECISION_TASK_BENCHMARK.md`。
+- 证据 `eval/results/decision-benchmark-multarm-20261203.json`（suite SHA256 `bb931805…02df`，文件 SHA256 `0b02a7d5…ee8a`）；报告 `docs/REAL_DECISION_TASK_BENCHMARK.md`。
+
+### 2.91 T2 三次重复：P/D 3/3，A/R 0/3（2026-12-03）
+
+- 同一 T2、同一 suite revision、qwen3.5:4b-32k-t0、300 s 超时、并发 2；A/P 各 3 次，R/D 各 3 次。
+- A 0/3（全部 300 s 超时）；R 0/3（2 次超时、1 次 113 s 失败）；D 3/3（136/154/159 s）；P 3/3（94/64/54 s）。
+- P 每次只注入 F001 一次；D 每次 4–6 次注入，直到第三次或更后才带回 F001。R 选中同一 need（focus `BX-7 rev 1`、23 候选）但 F001 grounded=0，弃权。
+- 结论：T2 的差异是“首轮 flash 前是否已看到 safe-mode 规则”。P 与 D 都送达并成功，P 更早更省；**不是 Memory Gain 独有收益**。
+- 证据 `eval/results/decision-benchmark-t2-repeats-20261203.json`、`decision-benchmark-t2-rd-repeats-20261203.json`、`docs/evidence/DECISION-T2-REPEATS-20261203.json`（3,142 B，SHA256 `385fe294…9b9a`）；D-185。
+- 限制：并发 2、4B t0、无 seed、单任务；D 无 ledger。
 - 限制：一格一次、4B 模型、非盲测；B/C 注入整份 23 条 profile 而非定向事实；不是 Task Success 率。

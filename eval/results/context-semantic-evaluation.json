@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "kind": "context-semantic-evaluation-v1",
-  "generatedAt": "2026-12-03T13:14:19.485Z",
+  "generatedAt": "2026-12-03T16:30:06.378Z",
   "dataset": "eval/context-semantic-eval.mjs",
   "labelSource": "assistant_curated",
   "summary": {
     "cases": 20,
-    "stateAccuracy": 0.8,
+    "stateAccuracy": 0.95,
     "decisionAccuracy": 0.95,
     "knownSuppressionRate": 0.9,
     "novelKnowledgeRecall": 1,
@@ -44,12 +44,12 @@
       },
       "negation": {
         "total": 2,
-        "stateCorrect": 0,
+        "stateCorrect": 2,
         "decisionCorrect": 2
       },
       "outdated": {
         "total": 2,
-        "stateCorrect": 1,
+        "stateCorrect": 2,
         "decisionCorrect": 2
       },
       "visibility_unknown": {
@@ -226,11 +226,11 @@
       "category": "negation",
       "expectedState": "conflicted",
       "expected": "inject",
-      "state": "partially_known",
-      "increment": 0.35,
-      "reason": "partial_assertion_visible",
+      "state": "conflicted",
+      "increment": 1,
+      "reason": "negated_value_in_context",
       "suppressed": false,
-      "correctState": false,
+      "correctState": true,
       "correctDecision": true,
       "similarity": 0.9166666666666666
     },
@@ -239,11 +239,11 @@
       "category": "negation",
       "expectedState": "conflicted",
       "expected": "inject",
-      "state": "partially_known",
-      "increment": 0.35,
-      "reason": "partial_assertion_visible",
+      "state": "conflicted",
+      "increment": 1,
+      "reason": "negated_value_in_context",
       "suppressed": false,
-      "correctState": false,
+      "correctState": true,
       "correctDecision": true,
       "similarity": 0.9090909090909091
     },
@@ -265,11 +265,11 @@
       "category": "outdated",
       "expectedState": "outdated",
       "expected": "inject",
-      "state": "conflicted",
+      "state": "outdated",
       "increment": 1,
-      "reason": "value_conflict",
+      "reason": "context_has_older_value",
       "suppressed": false,
-      "correctState": false,
+      "correctState": true,
       "correctDecision": true,
       "similarity": 0.8518518518518519
     },

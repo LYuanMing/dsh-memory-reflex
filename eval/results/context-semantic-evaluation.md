@@ -4,7 +4,7 @@ Cases: 20
 
 | metric | value |
 | --- | --- |
-| state accuracy | 0.8000 |
+| state accuracy | 0.9500 |
 | decision accuracy | 0.9500 |
 | known suppression | 0.9000 |
 | novel recall | 1.0000 |
@@ -24,10 +24,10 @@ Cases: 20
 | S-10 | unit_equivalent | fully_known | fully_known | same_assertion_visible |
 | S-11 | condition_missing | condition_missing | condition_missing | condition_not_visible |
 | S-12 | condition_missing | condition_missing | condition_missing | condition_not_visible |
-| S-13 | negation | conflicted | partially_known | partial_assertion_visible |
-| S-14 | negation | conflicted | partially_known | partial_assertion_visible |
+| S-13 | negation | conflicted | conflicted | negated_value_in_context |
+| S-14 | negation | conflicted | conflicted | negated_value_in_context |
 | S-15 | outdated | outdated | outdated | context_has_older_value |
-| S-16 | outdated | outdated | conflicted | value_conflict |
+| S-16 | outdated | outdated | outdated | context_has_older_value |
 | S-17 | visibility_unknown | visibility_unknown | visibility_unknown | knowledge_only_in_compaction_summary |
 | S-18 | visibility_unknown | visibility_unknown | visibility_unknown | knowledge_only_in_compaction_summary |
 | S-19 | conflicted | conflicted | conflicted | value_conflict |

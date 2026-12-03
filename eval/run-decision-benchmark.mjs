@@ -14,6 +14,7 @@ const outPath=process.env.DECISION_OUT??join(root,"eval","results","decision-ben
 const arms=(process.env.DECISION_ARMS??"A,R,P").split(",").map(s=>s.trim()).filter(Boolean);
 const taskFilter=(process.env.DECISION_TASKS??"").split(",").map(s=>s.trim()).filter(Boolean);
 const concurrency=Math.max(1,Number(process.env.DECISION_CONCURRENCY??2));
+const repeats=Math.max(1,Number(process.env.DECISION_REPEATS??1));
 const timeoutMs=Number(process.env.DECISION_TIMEOUT_MS??300000);
 const runsRoot=join(root,"_work","decision-runs",runId);
 mkdirSync(runsRoot,{recursive:true});
@@ -199,10 +200,11 @@ function check(task,dir,auditDir){
  if(task.check.ledgerMax!==null&&task.check.ledgerMax!==undefined&&ledger.length>task.check.ledgerMax) missing.push("ledger:"+ledger.length);
  return {ok:missing.length===0,missing,files,ledger:ledger.length,auditEvents:audit.length};
 }
-function runOne(arm,task){
- const dir=join(runsRoot,task.id+"-"+arm); const auditDir=join(runsRoot,"audit",task.id+"-"+arm); mkdirSync(auditDir,{recursive:true});
+function runOne(arm,task,repeat=1){
+ const suffix=repeat>1?`-r${repeat}`:"";
+ const dir=join(runsRoot,task.id+"-"+arm+suffix); const auditDir=join(runsRoot,"audit",task.id+"-"+arm+suffix); mkdirSync(auditDir,{recursive:true});
  prep(task,dir);
- const patchPath=join(runsRoot,task.id+"-"+arm+".yml");
+ const patchPath=join(runsRoot,task.id+"-"+arm+suffix+".yml");
  writeFileSync(patchPath,arm==="A"?basePatch(model):arm==="D"?dArmPatch(auditDir):arm==="B"?officialPatch(auditDir,false):arm==="C"?officialPatch(auditDir,true):reflexPatch(arm,auditDir),"utf8");
  const args=[dshBin,"--profile","headless","--patch",patchPath,"--permission-mode","danger-full-access","--approval-policy","never",task.prompt];
  return new Promise((resolveOne)=>{
@@ -210,19 +212,19 @@ function runOne(arm,task){
   const child=spawn(dshExe,args,{cwd:dir,env:{...process.env,ELECTRON_RUN_AS_NODE:"1",OLLAMA_API_KEY:"ollama",OPENVIKING_API_KEY:"stub-key",USERPROFILE:"C:/Users/LYM"},windowsHide:true});
   const timer=setTimeout(()=>{timedOut=true;child.kill();},timeoutMs);
   child.stdout.on("data",c=>stdout+=c); child.stderr.on("data",c=>stderr+=c);
-  child.on("close",(code)=>{clearTimeout(timer); const c=check(task,dir,auditDir); resolveOne({arm,task:task.id,className:task.className,code,timedOut,durationMs:Date.now()-started,check:c,stdout:stdout.slice(-4000),stderr:stderr.slice(-4000),prompt:task.prompt,patch:patchPath,dir,auditDir});});
+  child.on("close",(code)=>{clearTimeout(timer); const c=check(task,dir,auditDir); resolveOne({arm,task:task.id,className:task.className,repeat,code,timedOut,durationMs:Date.now()-started,check:c,stdout:stdout.slice(-4000),stderr:stderr.slice(-4000),prompt:task.prompt,patch:patchPath,dir,auditDir});});
  });
 }
 const tasks=suite.tasks.filter(t=>!taskFilter.length||taskFilter.includes(t.id));
-const jobs=[]; for(const arm of arms) for(const task of tasks) jobs.push({arm,task});
+const jobs=[]; for(const arm of arms) for(const task of tasks) for(let repeat=1;repeat<=repeats;repeat++) jobs.push({arm,task,repeat});
 const serverPath=join(root,"eval","decision-suite","device-cli-server.mjs");
 const server=spawn(nodeExe,[serverPath],{env:{...process.env,DECISION_SUITE:suitePath,DECISION_SERVER_PORT:"18096"},stdio:"ignore"});
 for(let i=0;i<50;i++){try{const h=await fetch("http://127.0.0.1:18096/health");if(h.ok)break;}catch{} await new Promise(r=>setTimeout(r,100));}
 const results=[]; let cursor=0;
-async function worker(){while(true){const i=cursor++; if(i>=jobs.length) return; const j=jobs[i]; console.log("RUN",j.arm,j.task.id); try{results.push(await runOne(j.arm,j.task));}catch(e){results.push({arm:j.arm,task:j.task.id,error:String(e?.stack??e)});} console.log("DONE",j.arm,j.task.id,results.at(-1).check?.ok);}}
+async function worker(){while(true){const i=cursor++; if(i>=jobs.length) return; const j=jobs[i]; console.log("RUN",j.arm,j.task.id,j.repeat); try{results.push(await runOne(j.arm,j.task,j.repeat));}catch(e){results.push({arm:j.arm,task:j.task.id,error:String(e?.stack??e)});} console.log("DONE",j.arm,j.task.id,results.at(-1).check?.ok);}}
 await Promise.all(Array.from({length:concurrency},()=>worker()));
-results.sort((a,b)=>a.task.localeCompare(b.task)||a.arm.localeCompare(b.arm));
-const summary={schemaVersion:1,kind:"decision-benchmark-v1",runId,generatedAt:new Date().toISOString(),model,suiteSha256:sha(readFileSync(suitePath)),indexSha256:indexManifest.saved.sha256,factsSha256:indexManifest.factsSha256,arms,tasks:tasks.map(t=>t.id),results,byArm:Object.fromEntries(arms.map(a=>[a,{runs:results.filter(r=>r.arm===a).length,success:results.filter(r=>r.arm===a&&r.check?.ok).length,timeouts:results.filter(r=>r.arm===a&&r.timedOut).length,injections:results.filter(r=>r.arm===a).reduce((n,r)=>n+(r.check?.ledger??0),0)}]))};
+results.sort((a,b)=>a.task.localeCompare(b.task)||a.arm.localeCompare(b.arm)||a.repeat-b.repeat);
+const summary={schemaVersion:1,kind:"decision-benchmark-v1",runId,generatedAt:new Date().toISOString(),model,suiteSha256:sha(readFileSync(suitePath)),indexSha256:indexManifest.saved.sha256,factsSha256:indexManifest.factsSha256,arms,repeats,tasks:tasks.map(t=>t.id),results,byArm:Object.fromEntries(arms.map(a=>[a,{runs:results.filter(r=>r.arm===a).length,success:results.filter(r=>r.arm===a&&r.check?.ok).length,timeouts:results.filter(r=>r.arm===a&&r.timedOut).length,injections:results.filter(r=>r.arm===a).reduce((n,r)=>n+(r.check?.ledger??0),0)}])),byTaskArm:Object.fromEntries(arms.flatMap(a=>tasks.map(t=>[`${t.id}|${a}`,{runs:results.filter(r=>r.arm===a&&r.task===t.id).length,success:results.filter(r=>r.arm===a&&r.task===t.id&&r.check?.ok).length,timeouts:results.filter(r=>r.arm===a&&r.task===t.id&&r.timedOut).length}])))};
 writeFileSync(outPath,JSON.stringify(summary,null,2));
 try{server.kill()}catch{}
 console.log("WROTE",outPath,JSON.stringify(summary.byArm));
