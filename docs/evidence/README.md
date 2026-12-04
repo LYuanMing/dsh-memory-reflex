@@ -1639,3 +1639,11 @@
 - 10 条注入中 **5 条适当**：P033/P035/P043/P046/P049；不适当：P036/P047/P048/P054/P056。失败模式为配置身份/时效混淆、评测记录当实际知识、具体测试构造当通用契约、正确事实进候选池却被必要性门拒绝（P059）。P034 高度疑似 Topic 级检索遗漏。
 - 负控制 N083/N087/N095/N099 弃权正确；P036 时效性保留 uncertain。
 - 发布影响：`release-check` 只剩 shadow-window 与 human-review 两项 block；coverage-quality 通过。35/100、10 条注入，不能替代独立 100 条 human_review，也不是 Task Success。D-209；评测报告 §2.111。
+
+## 173. Gate20 人审 20/20 通过（2026-12-04）
+
+- 样本：`eval/review/gate20-sample.json` 20 条（10 inject / 10 abstain），SHA256 `3b0f15a3…a0422`。
+- 人工答案：`eval/review/answers.gate20.human.json`（LYM，`human_review`，7,249 B，SHA256 `9b644b73…3a6c0e`）；计分 `eval/results/review-answers.gate20.human.json`（1,945 B，SHA256 `ab994ac2…5431`）：reviewed=20、missing=0、malformed=0、invalid=0、agreement=1.0、wrongInjectionRate=0、abstainCorrectRate=1.0、dependencyCompleteRate=0.833、questionValidityRate=0.933。
+- GPT 对照：`eval/review/answers.gate20.gpt.json`（`external_llm_review`，11,324 B，SHA256 `6145d406…9bf3`）；计分 `eval/results/review-answers.gate20.gpt.json`（1,985 B，SHA256 `d43eb068…b276`）：wrongInjectionRate=0.20、dependencyCompleteRate=0.50、questionValidityRate=0.563、agreement=0.895。逐行对照 `eval/results/gate20-human-vs-gpt.json`（15,201 B，SHA256 `263f7109…fb03`）/ `.md`（5,475 B，SHA256 `74598d85…7274`）。
+- 关键分歧：R-058 人工接受注入，GPT 判应弃权；R-042 人工 `shouldAbstain=uncertain`，GPT 判 `yes`；R-054 依赖完整性人工 yes、GPT no。20 行没有任何一行在全部 8 个实质维度上完全一致；差异集中在问题有效（10）与依赖完整（9）。
+- 门禁：`release-check` 的 human-review 转 pass，只剩 shadow-window block（0.01/14 天、92 决策、指纹匹配）。人工 20/20 只满足机械门槛，不等于注入质量已验收；0% wrong-injection 不能覆盖 R-058 的实质分歧。D-210；评测报告 §2.112。

@@ -101,7 +101,7 @@
 | Tier2 本地模型（隔离） | 未参与生产 | qwen3.5:4b：20 任务 coverage 0.90/gap 0.95；50 任务实评 44 条 coverage 0.6364/gap 0.9773；p95 5.4/8.6s > 1.5s cap；`tier2.enabled=false` 不变；D-096 |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
 | Shadow ≥14 天 | **blocked** | 当前运行时指纹 `sha256:66988c…cb66` 的新窗口为 0.01/14 天（92 次决策、3 个 session，since 2026-12-04T08:29:46Z）；旧 0.19 天窗口 `0a97b3c` 和重启前 4 决策窗口已归档；需真实时间 |
-| human_review ≥20 | **blocked** | 独立 100 条复核为 0 条人工；20 条旧复核为 external_llm_review；coverage 的 35 条 human_review 不能替代独立 100 条复核 |
+| human_review ≥20 | **pass** | 2026-12-04 LYM 完成 gate20 固定 20 条（10 inject / 10 abstain）`human_review`：reviewed=20、missing=0、malformed=0、wrongInjectionRate=0、agreement=1.0；但 dependencyComplete 仅 5 yes/1 no/4 uncertain，GPT 对照判 R-042/R-058 应弃权（wrong-injection 20%）。门禁机械通过，不等于注入质量验收；独立 100 条全量复核仍未完成 |
 | coverage-quality | **pass** | 2026-12-04 LYM 复核 23 条 delta（去掉 5 条 REV-*），与 12 条既有有效答案合并为 **35/30 逐行 human_review**；`status=reviewed`、0 分歧、rawSha256 匹配。10 条注入中 5 条适当（P033/P035/P043/P046/P049），P036/P047/P048/P054/P056 不适当；P059 为选择遗漏，P034 高度疑似 Topic 级检索遗漏。D-097/D-208 |
 | Task Success | pilot（n=6，标签审计 + 修复后复跑） | 本地 Ollama qwen3.5:4b-32k：A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3/T4）、failure 1/6（T6）；T2 已注入当前值 300，T3 不再注入 DSH 事实但仍无正确答案；非盲测、非人审，不解除门禁 |
 | Task Success（E7 held-out） | pilot（n=8，assistant_curated，非盲测） | A 0/8；B 8/8；C（官方 autoRecall）1/8（5 次 240 s 超时）；D 0/8（8/8 注入原始片段）；P 8/8——D 注入量相近但全错；p50/p95 B 23.9/42.3 s；D-153 |
@@ -126,7 +126,7 @@
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
 2. 不得用“605 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
-3. 发布前必须消除两项 block：14 天 Shadow（当前 0.01/14 天，指纹匹配）与独立 100 条 human_review（coverage 35 条不计入）。coverage-quality 35/30 已通过，但 5/10 注入适当说明覆盖判定质量仍有明显缺陷；Task Success 已有 n=6 本地模型 pilot，仍需独立盲测集、更大样本与人工标注，不能用它替代门禁。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
+3. 发布前必须消除最后一项 block：14 天 Shadow（当前 0.01/14 天，指纹匹配）。human-review 已由 gate20 20/20 `human_review` 通过，但人工与 GPT 对 R-042/R-058 的判断分歧必须保留；独立 100 条全量复核仍未完成，coverage 35 条也不替代它。coverage-quality 35/30 已通过，但 5/10 注入适当说明覆盖判定质量仍有明显缺陷；Task Success 已有 n=6 本地模型 pilot，仍需独立盲测集、更大样本与人工标注，不能用它替代门禁。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
 4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 独立 100 条人审 → 扩大真实模型 Task Success/盲测 → 才讨论生产 Active。Coverage delta 已完成，但 P034/P059 暴露的检索/选择遗漏应作为下一轮修复项，不得因门禁通过而忽略。
 
 ## 7. m23354 职责调整与 KSC 1.0 接入（2026-11-30）
@@ -161,7 +161,7 @@
 | Recall 算法 | Isolated-Validated, 不作为生产权威 |
 | 生产 Active / Tier2 | 关闭/未授权 |
 | Shadow 14 天 | 进行中，需按代码版本切分 |
-| 100 条 human_review | 0 条独立人工标签（20 条为 external_llm_review） |
+| 100 条 human_review | 门禁 20 条已完成（LYM，human_review）；独立 100 条全量仍为 0；旧 20 条为 external_llm_review |
 | Coverage 人工复核 | 35/30 通过；10 条注入中 5 条适当 |
 | Task Success | pilot：A 0/6；B 明确成功 3/6、ambiguous 2/6、failure 1/6（标签审计 + 修复后复跑，非盲测） |
 

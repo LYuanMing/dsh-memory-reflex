@@ -1615,3 +1615,14 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 负控制：N083/N087/N095/N099 是未知实体负控制，弃权正确；不能因实体不存在判样本无效。P036 的时效性保留 `uncertain`，不能仅凭 900→300 断定 300 是当前值。
 - 发布影响：`tools/release-check.mjs` 从 3 项 block 降为 **2 项**（shadow-window 0.01/14 天但当前指纹匹配；独立 100 条 human-review 仍 0）；coverage-quality 通过。注意门禁通过只表示逐行复核完整性达标，不代表 5/10 的注入质量可接受，也不替代 Task Success 或独立 100 条人审。
 - 限制：35/100 条、10 条注入；`uncertain` 多；很多判断只基于 8 条候选预览；P034/P059 应作为下一轮检索/必要性修复输入。D-208/D-209。
+
+### 2.112 Gate20 人审 20/20 通过，但 GPT 对照仍指出 2 条注入分歧（2026-12-04）
+
+- 目的：用固定的 10 注入 / 10 弃权门禁样本，把 human-review 从 0 条补到 20 条；同时保留一份外部模型对照，避免把“门禁机械通过”误读成“注入质量已验收”。
+- 人工答案：LYM 对 `eval/review/gate20-sample.json` 的 20 条全部作答，保存为 `eval/review/answers.gate20.human.json`（7,249 B，SHA256 `9b644b73…3a6c0e`），`labelSource=human_review`、`reviewer=LYM`。计分 `eval/results/review-answers.gate20.human.json`（1,945 B，SHA256 `ab994ac2…5431`）：`reviewed=20`、`missing=0`、`malformed=0`、`invalidSamples=0`。
+- 人工计分：注入 10 条全部 `factCorrect=yes`、`factNecessary=yes`，`wrongInjectionRate=0`；弃权 10 条 `correctRate=1.0`；与系统决策一致率 1.0（R-042 的 `shouldAbstain=uncertain` 不进入分母）。但 `dependencyComplete` 只有 5 条 yes、1 条 no、4 条 uncertain，依赖完整率 0.833；问题有效性 14 yes / 1 no / 5 uncertain，可回答率 0.933；`alreadyKnown` 10 条均为 uncertain，上下文新颖性没有可靠分母。
+- GPT 对照：同一 20 条由 ChatGPT GPT-6.2 复核，保存为 `eval/review/answers.gate20.gpt.json`（11,324 B，SHA256 `6145d406…9bf3`），`labelSource=external_llm_review`，不进入 human-review 门禁。其计分 `eval/results/review-answers.gate20.gpt.json`（1,985 B，SHA256 `d43eb068…b276`）：`wrongInjectionRate=0.20`、`dependencyCompleteRate=0.50`、问题可回答率 0.563、与系统一致率 0.895。
+- 关键分歧：R-058（记忆提取失败原因）人工判 `factCorrect/factNecessary=yes`、`shouldAbstain=no`，GPT 判 `uncertain/uncertain/yes`，认为历史 `datetime is not JSON serializable` 不能证明当前根因；若人工判断有误，注入不适当率应为 10% 而不是 0%。R-042（commitTokenThreshold）双方都判依赖不完整，但人工 `shouldAbstain=uncertain` 且接受事实正确，GPT 判 `yes` 且事实正确性 uncertain。R-054 双方都接受注入，人工判依赖完整，GPT 判只覆盖必要条件。
+- 逐行对照：20 行没有一行在全部 8 个维度上完全一致；差异计数为问题有效 10、依赖完整 9、可信度 6、决策效用 4、应弃权 3、事实正确 2、事实必要 1。完整表见 `eval/results/gate20-human-vs-gpt.md`（5,475 B，SHA256 `74598d85…7274`）与 `.json`（15,201 B，SHA256 `263f7109…fb03`）。
+- 门禁影响：`tools/release-check.mjs` 的 `human-review` 由 block 转 **pass**，只剩 `shadow-window` 一项 block（0.01/14 天，当前运行时指纹匹配）。这不是生产放行：14 天窗口未满，且人工与 GPT 对 R-042/R-058 的判断分歧必须保留在发布材料中；0% wrong-injection 只是人工标签的结果，不是独立验证。
+- 限制：20/100 条、10 条注入；表单未展示完整候选池与完整 Agent 上下文；`alreadyKnown` 全部 uncertain；GPT 是外部模型对照，不是第二个人工。D-210。

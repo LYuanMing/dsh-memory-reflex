@@ -75,10 +75,10 @@
 `node tools/release-check.mjs` 当前：
 
 ```json
-{"ok":false,"blocked":["shadow-window","human-review"]}
+{"ok":false,"blocked":["shadow-window"]}
 ```
 
-文档哈希/测试/G01–G10/19 能力通过；两项外部证据未满足（shadow-window 当前运行时指纹匹配但仅 0.01/14 天、独立 human-review 无 human_review）。coverage-quality 已于 2026-12-04 以 35/30 逐行 human_review 通过；10 条注入中 5 条适当，P036/P047/P048/P054/P056 不适当，P034/P059 分别疑似检索遗漏与选择遗漏。coverage 的 35 条不能替代独立 100 条 human_review。**不得以本 manifest 作为生产发布批准**。
+文档哈希/测试/G01–G10/19 能力通过；唯一未满足的是 shadow-window（当前运行时指纹匹配但仅 0.01/14 天）。human-review 已于 2026-12-04 由 LYM 的 gate20 20/20 `human_review` 通过（reviewed=20、missing=0、wrong-injection 0）；GPT 对照仍判 R-042/R-058 应弃权，门禁通过不等于注入质量验收。coverage-quality 已于同日以 35/30 逐行 human_review 通过；10 条注入中 5 条适当，P036/P047/P048/P054/P056 不适当，P034/P059 分别疑似检索遗漏与选择遗漏。coverage 的 35 条不能替代独立 100 条全量复核。**不得以本 manifest 作为生产发布批准**。
 
 ## 6. 证据索引
 

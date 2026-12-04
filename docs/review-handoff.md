@@ -1,14 +1,14 @@
 # 人工复核交接（2026-11-28）
 
-> 目标：把 `human_review` 从 0 条补到 ≥20 条，并给出 coverage 三模式的分歧复核。模型复核不能替代人工；`external_llm_review` 不计入门禁。
+> 状态（2026-12-04）：gate20 的 20 条门禁样本已由 LYM 以 `human_review` 完成（20/20、missing 0、wrong-injection 0），human-review 门禁转 pass；coverage 三模式复核已 35/30 通过。独立 100 条全量复核仍未完成。模型复核不能替代人工；`external_llm_review` 不计入门禁。
 
 ## 1. 当前事实
 
 | 项 | 值 |
 |---|---|
 | 数据集 | verified-anchored-v2，100 条（41 正 / 59 负） |
-| 已复核 | 20 条，标签 `external_llm_review`（不是人审） |
-| 待复核 | 80 条 |
+| 已复核 | gate20 20 条 `human_review`（LYM，2026-12-04）；旧 20 条为 `external_llm_review`（不计门禁） |
+| 待复核 | 独立 100 条全量复核仍未完成（gate20 只覆盖固定 20 条） |
 | 复核维度 | questionValid / factCorrect / factNecessary / alreadyKnown / dependencyComplete / decisionUtility / shouldAbstain / confidence（可选 uncertain、invalid_sample） |
 | 隐藏内容 | 表单不显示机器期望的 `expectedDecision`/`expectedFacts`，避免锚定 |
 | 观察窗 | 官方门禁窗口从 2026-11-29T11:12:08Z（codeVersion 4ecc01b）重新累计；更早窗口属于不同代码版本，不计入 14 天 |
@@ -34,13 +34,13 @@ cd D:/OpenVikingData/dsh-memory-reflex
 node eval/build-gate-review.mjs
 ```
 
-它从当前 `eval/results/selection-v2-stepguard-20261204.json` 的 100 条结果中，按 10 注入 / 10 弃权确定性地抽 20 条，写 `eval/review/gate20-sample.json`、`gate20-form.html`、`gate20-template.json`。填 `gate20-form.html`，下载 `answers.gate20.json`，填真实复核人后保存为 `eval/review/answers.gate20.json`，再计分：
+它从当前 `eval/results/selection-v2-stepguard-20261204.json` 的 100 条结果中，按 10 注入 / 10 弃权确定性地抽 20 条，写 `eval/review/gate20-sample.json`、`gate20-form.html`、`gate20-template.json`。LYM 已完成并保存为 `eval/review/answers.gate20.human.json`（`human_review`，SHA256 `9b644b73…3a6c0e`）；复跑时填 `gate20-form.html`，下载答案并把 reviewer 改成真实姓名，再计分：
 
 ```powershell
-node eval/score-review.mjs eval/review/answers.gate20.json eval/review/gate20-sample.json
+node eval/score-review.mjs eval/review/answers.gate20.human.json eval/review/gate20-sample.json
 ```
 
-输出 `eval/results/review-answers.gate20.json`（20 条、missing 0）即可满足 human-review 门禁。它**不是** 100 条全量复核，不替代 §2 的 80 条剩余样本；换结果集或换代码后必须重跑 builder，旧答案不能悄悄复用。
+输出 `eval/results/review-answers.gate20.human.json`：当前 reviewed=20、missing=0、malformed=0、wrongInjectionRate=0、agreement=1.0，已满足 human-review 门禁。它**不是** 100 条全量复核，不替代 §2 的剩余样本；换结果集或换代码后必须重跑 builder，旧答案不能悄悄复用。GPT 对照见 `eval/results/gate20-human-vs-gpt.md`（R-042/R-058 仍判应弃权，不能把人工 0% 当成独立验证）。
 
 ## 3. 计分与门禁
 

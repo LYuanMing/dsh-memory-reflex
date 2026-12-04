@@ -3032,3 +3032,14 @@
 - **负控制**：N083/N087/N095/N099 是人工构造的未知实体，弃权正确；不得因实体不存在把样本判无效。
 - **测试与证据**：标准 605 / 587 pass / 18 skipped（`docs/evidence/tests-full-20261204ah.txt`，45,972 B，SHA256 FA15B27D…CD5A6）；full live 605/605、0 skip（`docs/evidence/tests-live-20261204ah.txt`，45,878 B，SHA256 3FD24BE0…5B3F）。计分结果 `eval/results/coverage-review-score.json`（1,212 B，SHA256 aca95a8d…8769）；gate 输入 `eval/review/coverage-comparison.json`（739 B，SHA256 e65129c2…8d54）。
 - **限制**：35/100 条、10 条注入，仍不是完整 100 条；"uncertain" 较多，且很多判断只基于 8 条候选预览；coverage-quality 是完整性与逐行一致性门禁，不是注入质量证明。5/10 说明覆盖判定质量仍弱，P034/P059 应作为下一轮检索/必要性修复输入。不能替代独立 100 条 human_review。D-208/D-209。
+
+## D-210：Gate20 人审 20/20 通过，但保留 GPT 反向判断（2026-12-04）
+
+- **问题**：human-review 门禁要求 ≥20 条非模型 `human_review`，此前为 0；coverage 的 35 条是不同门禁，不能替代。用户同时提供了人工答案与 ChatGPT 的独立 20 条答案，需要区分“门禁通过”与“注入质量已验收”。
+- **操作**：人工答案保存为 `eval/review/answers.gate20.human.json`（7,249 B，SHA256 `9b644b73…3a6c0e`，`labelSource=human_review`、reviewer=LYM）；GPT 答案保存为 `eval/review/answers.gate20.gpt.json`（11,324 B，SHA256 `6145d406…9bf3`，`external_llm_review`）。两者都用 `eval/review/gate20-sample.json` 计分，分别写 `eval/results/review-answers.gate20.human.json`（1,945 B，SHA256 `ab994ac2…5431`）与 `review-answers.gate20.gpt.json`（1,985 B，SHA256 `d43eb068…b276`）。
+- **人工结果**：reviewed=20、missing=0、malformed=0、invalid=0；10 条注入 `factCorrect=yes`、`factNecessary=yes`，`wrongInjectionRate=0`；10 条弃权 `correctRate=1.0`；与系统决策一致率 1.0（R-042 的 uncertain 不入分母）。但 `dependencyComplete` 为 5 yes / 1 no / 4 uncertain（0.833），问题有效性 14/1/5（0.933），`alreadyKnown` 10/10 uncertain。
+- **GPT 对照**：reviewed=20；`wrongInjectionRate=0.20`（R-042/R-058 判应弃权）、`dependencyCompleteRate=0.50`、问题可回答率 0.563、与系统一致率 0.895。逐行对照 20 行没有一行在全部 8 个实质维度一致；差异计数：问题有效 10、依赖完整 9、可信度 6、决策效用 4、应弃权 3、事实正确 2、事实必要 1。
+- **关键分歧**：R-058 人工接受注入，GPT 认为历史 `datetime is not JSON serializable` 不能证明当前根因；若人工有误，注入不适当率是 10% 而不是 0%。R-042 人工 `shouldAbstain=uncertain`、事实正确 yes，GPT 判 `yes`、事实正确 uncertain；R-054 双方都接受注入，但依赖完整性人工 yes、GPT no。
+- **门禁**：`tools/release-check.mjs` 的 human-review 由 block 转 **pass**，只剩 shadow-window（0.01/14 天，当前指纹匹配）。这不是生产放行；14 天窗口未满，独立 100 条全量复核仍未完成，GPT 的反向判断必须保留在发布材料中。
+- **证据**：对照 JSON `eval/results/gate20-human-vs-gpt.json`（15,201 B，SHA256 `263f7109…fb03`）/ Markdown `eval/results/gate20-human-vs-gpt.md`（5,475 B，SHA256 `74598d85…7274`）；评测报告 §2.112、证据索引 §173。
+- **限制**：20/100 条、10 条注入；表单未展示完整候选池与完整 Agent 上下文；`alreadyKnown` 全部 uncertain；GPT 是外部模型对照，不是第二个人工。D-208/D-209/D-210。

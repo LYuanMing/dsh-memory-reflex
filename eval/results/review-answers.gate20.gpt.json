@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "labelSource": "external_llm_review",
+  "reviewer": "ChatGPT GPT-6.2（外部模型复核，非人工）",
+  "reviewedAt": "2026-12-04T09:38:14Z",
+  "total": 20,
+  "reviewed": 20,
+  "missing": [],
+  "malformed": [],
+  "invalidSamples": [],
+  "injected": {
+    "reviewed": 10,
+    "factCorrectRate": 1,
+    "necessaryRate": 1,
+    "alreadyKnownRate": null,
+    "dependencyCompleteRate": 0.5,
+    "wrongInjectionRate": 0.2,
+    "utilityRate": 1
+  },
+  "abstain": {
+    "reviewed": 10,
+    "correctRate": 1,
+    "utilityRate": 1
+  },
+  "questionValidityRate": 0.5625,
+  "utilityRate": 1,
+  "agreement": 0.8947368421052632,
+  "lowConfidenceShare": 0,
+  "counts": {
+    "questionValid": {
+      "yes": 9,
+      "no": 7,
+      "uncertain": 4,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "factCorrect": {
+      "yes": 8,
+      "no": 0,
+      "uncertain": 2,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "factNecessary": {
+      "yes": 9,
+      "no": 0,
+      "uncertain": 1,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "alreadyKnown": {
+      "yes": 0,
+      "no": 0,
+      "uncertain": 10,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "dependencyComplete": {
+      "yes": 3,
+      "no": 3,
+      "uncertain": 4,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "decisionUtility": {
+      "yes": 17,
+      "no": 0,
+      "uncertain": 3,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "shouldAbstain": {
+      "yes": 11,
+      "no": 8,
+      "uncertain": 1,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "confidence": {
+      "yes": 0,
+      "no": 0,
+      "uncertain": 0,
+      "not_applicable": 0,
+      "high": 14,
+      "medium": 6,
+      "low": 0
+    }
+  }
+}

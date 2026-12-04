@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> **当前状态（2026-12-04）**：coverage-quality 已由 LYM 以 **35/30** 条逐行 `human_review` 通过（10 条注入中 **5 条适当**；P036/P047/P048/P054/P056 不适当，P034 疑似检索遗漏、P059 选择遗漏）。`release-check` 只剩 **shadow-window**（当前指纹窗口 0.01/14 天、92 次决策/3 会话）与 **human-review**（独立 100 条仍 0 条）两项 block。测试 605：标准 587 pass + 18 skipped，full live 605/605。生产 Active/Tier2 继续关闭。
+> **当前状态（2026-12-04）**：coverage-quality 已由 LYM 以 **35/30** 条逐行 `human_review` 通过（10 条注入中 **5 条适当**；P036/P047/P048/P054/P056 不适当，P034 疑似检索遗漏、P059 选择遗漏）。gate20 的 20 条也已由 LYM 以 `human_review` 完成（20/20、missing 0、wrong-injection 0），`human-review` 门禁转 **pass**；但 GPT 对照仍把 R-042/R-058 判为应弃权，不能把 0% 误读成独立质量结论。`release-check` 只剩 **shadow-window** 一项 block（当前指纹窗口 0.01/14 天、92 次决策/3 会话）。测试 605：标准 587 pass + 18 skipped，full live 605/605。生产 Active/Tier2 继续关闭。
 
 
 
@@ -249,7 +249,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED 仅两项：`shadow-window`（0.01/14 天，当前运行时指纹 `sha256:66988c…cb66`，92 次决策/3 会话，since 2026-12-04T08:29:46Z）与 `human-review`（独立 100 条复核仍为 0 条 `human_review`）。`coverage-quality` 已通过：`coverage-comparison.json` 为 `reviewed`（samples=100 / samplesReviewed=35 / rawSha256 `2ca692a3…347e`）；D-208 逐行 `rowDigest` 绑定，LYM 2026-12-04 复核 23 条 delta 后合并为 35/30。10 条注入中 5 条适当（P036/P047/P048/P054/P056 不适当；P034 疑似检索遗漏、P059 选择遗漏）；35 条 coverage 不能替代独立 100 条复核。20 条 `gate20-form.html` 可满足 human-review 门禁。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED 仅 **一项**：`shadow-window`（0.01/14 天，当前运行时指纹 `sha256:66988c…cb66`，92 次决策/3 会话，since 2026-12-04T08:29:46Z）。`human-review` 已由 LYM 的 gate20 20/20 `human_review` 转 **pass**（`reviewed=20`、`missing=0`、`wrongInjectionRate=0`）；GPT 对照（`external_llm_review`）仍判 R-042/R-058 应弃权，见 `eval/results/gate20-human-vs-gpt.md`，不能把人工 0% 当成独立验证。`coverage-quality` 已通过：`coverage-comparison.json` 为 `reviewed`（samples=100 / samplesReviewed=35 / rawSha256 `2ca692a3…347e`）；D-208 逐行 `rowDigest` 绑定，LYM 2026-12-04 复核 23 条 delta 后合并为 35/30。10 条注入中 5 条适当（P036/P047/P048/P054/P056 不适当；P034 疑似检索遗漏、P059 选择遗漏）；35 条 coverage 不能替代独立 100 条复核。
 
 Windows PowerShell：
 

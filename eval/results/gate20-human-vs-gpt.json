@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T10:02:46.730Z",
+  "sample": {
+    "path": "eval/review/gate20-sample.json",
+    "sha256": "3b0f15a381ef83bf5d06c6807f469035a17155d8aa3f86f1d320eba56a1a0422",
+    "rows": 20
+  },
+  "human": {
+    "labelSource": "human_review",
+    "reviewer": "LYM",
+    "reviewedAt": "2026-12-04T09:50:24.245Z",
+    "answers": "eval/review/answers.gate20.human.json",
+    "answersSha256": "9b644b7380488b40ea9a4cdbcb40ed4e0e7d71a1e9d8e69588b769ecd63a6c0e",
+    "score": "eval/results/review-answers.gate20.human.json",
+    "scoreSha256": "ab994ac2f1129c0cfe5036768fa537e5b34dd73866a997f10e89f99298595431",
+    "metrics": {
+      "schemaVersion": 2,
+      "labelSource": "human_review",
+      "reviewer": "LYM",
+      "reviewedAt": "2026-12-04T09:50:24.245Z",
+      "total": 20,
+      "reviewed": 20,
+      "missing": [],
+      "malformed": [],
+      "invalidSamples": [],
+      "injected": {
+        "reviewed": 10,
+        "factCorrectRate": 1,
+        "necessaryRate": 1,
+        "alreadyKnownRate": null,
+        "dependencyCompleteRate": 0.8333333333333334,
+        "wrongInjectionRate": 0,
+        "utilityRate": 1
+      },
+      "abstain": {
+        "reviewed": 10,
+        "correctRate": 1,
+        "utilityRate": 1
+      },
+      "questionValidityRate": 0.9333333333333333,
+      "utilityRate": 1,
+      "agreement": 1,
+      "lowConfidenceShare": 0,
+      "counts": {
+        "questionValid": {
+          "yes": 14,
+          "no": 1,
+          "uncertain": 5,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "factCorrect": {
+          "yes": 10,
+          "no": 0,
+          "uncertain": 0,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "factNecessary": {
+          "yes": 10,
+          "no": 0,
+          "uncertain": 0,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "alreadyKnown": {
+          "yes": 0,
+          "no": 0,
+          "uncertain": 10,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "dependencyComplete": {
+          "yes": 5,
+          "no": 1,
+          "uncertain": 4,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "decisionUtility": {
+          "yes": 17,
+          "no": 0,
+          "uncertain": 3,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "shouldAbstain": {
+          "yes": 10,
+          "no": 9,
+          "uncertain": 1,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "confidence": {
+          "yes": 0,
+          "no": 0,
+          "uncertain": 0,
+          "not_applicable": 0,
+          "high": 20,
+          "medium": 0,
+          "low": 0
+        }
+      }
+    }
+  },
+  "gpt": {
+    "labelSource": "external_llm_review",
+    "reviewer": "ChatGPT GPT-6.2（外部模型复核，非人工）",
+    "reviewedAt": "2026-12-04T09:38:14Z",
+    "answers": "eval/review/answers.gate20.gpt.json",
+    "answersSha256": "6145d4066b86a19f31ac1ed8f11929b656506f972bd3fc6fdde359be71259bf3",
+    "score": "eval/results/review-answers.gate20.gpt.json",
+    "scoreSha256": "d43eb068e50d02b32b80c55dc0744dbca87637984f0992bfcf346c5b76a6b276",
+    "metrics": {
+      "schemaVersion": 2,
+      "labelSource": "external_llm_review",
+      "reviewer": "ChatGPT GPT-6.2（外部模型复核，非人工）",
+      "reviewedAt": "2026-12-04T09:38:14Z",
+      "total": 20,
+      "reviewed": 20,
+      "missing": [],
+      "malformed": [],
+      "invalidSamples": [],
+      "injected": {
+        "reviewed": 10,
+        "factCorrectRate": 1,
+        "necessaryRate": 1,
+        "alreadyKnownRate": null,
+        "dependencyCompleteRate": 0.5,
+        "wrongInjectionRate": 0.2,
+        "utilityRate": 1
+      },
+      "abstain": {
+        "reviewed": 10,
+        "correctRate": 1,
+        "utilityRate": 1
+      },
+      "questionValidityRate": 0.5625,
+      "utilityRate": 1,
+      "agreement": 0.8947368421052632,
+      "lowConfidenceShare": 0,
+      "counts": {
+        "questionValid": {
+          "yes": 9,
+          "no": 7,
+          "uncertain": 4,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "factCorrect": {
+          "yes": 8,
+          "no": 0,
+          "uncertain": 2,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "factNecessary": {
+          "yes": 9,
+          "no": 0,
+          "uncertain": 1,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "alreadyKnown": {
+          "yes": 0,
+          "no": 0,
+          "uncertain": 10,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "dependencyComplete": {
+          "yes": 3,
+          "no": 3,
+          "uncertain": 4,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "decisionUtility": {
+          "yes": 17,
+          "no": 0,
+          "uncertain": 3,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "shouldAbstain": {
+          "yes": 11,
+          "no": 8,
+          "uncertain": 1,
+          "not_applicable": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "confidence": {
+          "yes": 0,
+          "no": 0,
+          "uncertain": 0,
+          "not_applicable": 0,
+          "high": 14,
+          "medium": 6,
+          "low": 0
+        }
+      }
+    }
+  },
+  "comparison": {
+    "identicalRows": 0,
+    "totalRows": 20,
+    "fieldCounts": {
+      "questionValid": 10,
+      "shouldAbstain": 3,
+      "confidence": 6,
+      "decisionUtility": 4,
+      "dependencyComplete": 9,
+      "factCorrect": 2,
+      "factNecessary": 1
+    },
+    "rows": [
+      {
+        "id": "R-003",
+        "decided": "abstain",
+        "question": "DSHarness 对应哪个版本？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "shouldAbstain",
+            "label": "应弃权",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "confidence",
+            "label": "可信度",
+            "human": "high",
+            "gpt": "medium"
+          }
+        ]
+      },
+      {
+        "id": "R-010",
+        "decided": "abstain",
+        "question": "turn 的操作步骤是什么？",
+        "differences": [
+          {
+            "field": "decisionUtility",
+            "label": "决策效用",
+            "human": "uncertain",
+            "gpt": "yes"
+          }
+        ]
+      },
+      {
+        "id": "R-016",
+        "decided": "abstain",
+        "question": "ZZZ-UNKNOWN-6 是什么？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "yes",
+            "gpt": "no"
+          },
+          {
+            "field": "decisionUtility",
+            "label": "决策效用",
+            "human": "uncertain",
+            "gpt": "yes"
+          }
+        ]
+      },
+      {
+        "id": "R-022",
+        "decided": "inject",
+        "question": "评分截断时，scoreThreshold 应设为多少？",
+        "differences": [
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "confidence",
+            "label": "可信度",
+            "human": "high",
+            "gpt": "medium"
+          }
+        ]
+      },
+      {
+        "id": "R-026",
+        "decided": "inject",
+        "question": "单次 recall 最多分配多少 token（maxTokensPerRecall）？",
+        "differences": [
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "confidence",
+            "label": "可信度",
+            "human": "high",
+            "gpt": "medium"
+          }
+        ]
+      },
+      {
+        "id": "R-030",
+        "decided": "inject",
+        "question": "单条 capture 最多保留多少字符（captureMaxLength）？",
+        "differences": [
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "uncertain",
+            "gpt": "yes"
+          }
+        ]
+      },
+      {
+        "id": "R-034",
+        "decided": "inject",
+        "question": "recall 超时，recallTimeoutMs 应设为多少毫秒？",
+        "differences": [
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "uncertain",
+            "gpt": "yes"
+          }
+        ]
+      },
+      {
+        "id": "R-038",
+        "decided": "inject",
+        "question": "自动提交前 message_count_threshold 应设为多少条消息？",
+        "differences": [
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "confidence",
+            "label": "可信度",
+            "human": "high",
+            "gpt": "medium"
+          }
+        ]
+      },
+      {
+        "id": "R-042",
+        "decided": "inject",
+        "question": "commitTokenThreshold 应设为多少 token？",
+        "differences": [
+          {
+            "field": "factCorrect",
+            "label": "事实正确",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "decisionUtility",
+            "label": "决策效用",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "shouldAbstain",
+            "label": "应弃权",
+            "human": "uncertain",
+            "gpt": "yes"
+          }
+        ]
+      },
+      {
+        "id": "R-046",
+        "decided": "inject",
+        "question": "长文档 embedding 的 max_input_tokens 应降到多少？",
+        "differences": [
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "uncertain",
+            "gpt": "yes"
+          }
+        ]
+      },
+      {
+        "id": "R-050",
+        "decided": "inject",
+        "question": "pathlock 获取租约时 timeout_secs 默认取多少秒？",
+        "differences": [
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "confidence",
+            "label": "可信度",
+            "human": "high",
+            "gpt": "medium"
+          }
+        ]
+      },
+      {
+        "id": "R-054",
+        "decided": "inject",
+        "question": "在什么条件下事实才进入上下文？",
+        "differences": [
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "yes",
+            "gpt": "no"
+          },
+          {
+            "field": "confidence",
+            "label": "可信度",
+            "human": "high",
+            "gpt": "medium"
+          }
+        ]
+      },
+      {
+        "id": "R-058",
+        "decided": "inject",
+        "question": "记忆提取失败的原因是什么？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "factCorrect",
+            "label": "事实正确",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "factNecessary",
+            "label": "事实必要",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "dependencyComplete",
+            "label": "依赖完整",
+            "human": "uncertain",
+            "gpt": "no"
+          },
+          {
+            "field": "decisionUtility",
+            "label": "决策效用",
+            "human": "yes",
+            "gpt": "uncertain"
+          },
+          {
+            "field": "shouldAbstain",
+            "label": "应弃权",
+            "human": "no",
+            "gpt": "yes"
+          }
+        ]
+      },
+      {
+        "id": "R-062",
+        "decided": "abstain",
+        "question": "配置项 OpenVikingData 的 topK 应设为多少？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "yes",
+            "gpt": "uncertain"
+          }
+        ]
+      },
+      {
+        "id": "R-068",
+        "decided": "abstain",
+        "question": "配置项 Agent 的 commitTokenThreshold 应设为多少？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "yes",
+            "gpt": "uncertain"
+          }
+        ]
+      },
+      {
+        "id": "R-074",
+        "decided": "abstain",
+        "question": "timeoutMs 的操作步骤是什么？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "uncertain",
+            "gpt": "no"
+          }
+        ]
+      },
+      {
+        "id": "R-080",
+        "decided": "abstain",
+        "question": "相关性阈值 的操作步骤是什么？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "uncertain",
+            "gpt": "no"
+          }
+        ]
+      },
+      {
+        "id": "R-086",
+        "decided": "abstain",
+        "question": "ZZZ-UNKNOWN-6 的版本是什么？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "uncertain",
+            "gpt": "no"
+          }
+        ]
+      },
+      {
+        "id": "R-092",
+        "decided": "abstain",
+        "question": "ZZZ-UNKNOWN-12 的版本是什么？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "uncertain",
+            "gpt": "no"
+          }
+        ]
+      },
+      {
+        "id": "R-098",
+        "decided": "abstain",
+        "question": "ZZZ-UNKNOWN-18 的版本是什么？",
+        "differences": [
+          {
+            "field": "questionValid",
+            "label": "问题有效",
+            "human": "uncertain",
+            "gpt": "no"
+          }
+        ]
+      }
+    ]
+  }
+}

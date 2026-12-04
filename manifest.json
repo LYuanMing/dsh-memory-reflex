@@ -54,13 +54,13 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "fb53d276078a3b0cb32f883154676a3553110161f3a7e3c693c9954b464d49f6",
-      "bytes": 373053
+      "sha256": "594d09984673dc28ff57e0d95fbbfda3e993c600ba313103b040f6d8b83d84e7",
+      "bytes": 375798
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "04b17cb9a719cffb3b25429fc9b727c57999b649d736762540276c21b03b0032",
-      "bytes": 44868
+      "sha256": "c7ce25c2838be626dbd804053da21fc3a2996580fe5dcdf6dc62051306582a5f",
+      "bytes": 45890
     },
     "implementation": {
       "path": "docs/implementation-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "8ec337d1947f14fb53cd164d4bb8606653652f6c3dda5d5a0ece673e54f549f3",
-      "bytes": 215176
+      "sha256": "6b321eebeb03ed81882c21f543a9d0da5e60326f3cfd4181e5e544238a93d722",
+      "bytes": 218235
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "8f9d127c88132f0c2232e617d33cee1d7cf266f84c0569a683cd5b3bdb17f9cd",
-      "bytes": 43691
+      "sha256": "2a1104ed98b616e9f5019969d3f68aa90209eae42b659162a66e2405287e1b61",
+      "bytes": 44109
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "2dc53f739f0d6b3c0c5beead7a1c27c689bf621cc27150bad143a52e38bcc29e",
-      "bytes": 98906
+      "sha256": "76d7d11750306a390fae86978151de76435bc3a73a40b1f4d7bc08ffd97e4b12",
+      "bytes": 99051
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -214,13 +214,13 @@
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
-      "sha256": "c6287c64cf1fd2e7b8b614f86591e27956bbae80a56f3a0f47b415b5840f87f4",
-      "bytes": 8422
+      "sha256": "fb5375398353592de28455ecedb92ec595b6b8bb1f653fd602b50ef314507f7f",
+      "bytes": 8959
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "385d1fda4a2042632bd8a7f2b25d6ce175f6c18bae04a6b858193ad640b39470",
-      "bytes": 225518
+      "sha256": "423002298c99c053ee52e088f3af3abce63aa1a2d2d2ddf9142f6ca718341af0",
+      "bytes": 227119
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -649,8 +649,8 @@
     },
     "m31928ValidationStatus": {
       "path": "docs/M31928_VALIDATION_STATUS.md",
-      "sha256": "702cf2d752ad8ebd594662b0a60d18ce4005cf4183d9e5c12533661475c0c37b",
-      "bytes": 10960
+      "sha256": "c4bc132eee622323d428cb24c6b0339ddfc91fa3d1c29973ed38fa11803b8fcb",
+      "bytes": 11029
     },
     "injectedHistoryCorrection": {
       "path": "docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json",
@@ -2558,29 +2558,33 @@
         "report": "docs/evidence/release-check.md",
         "tests": "test/unit/release.test.mjs",
         "blocked": [
-          "shadow-window",
-          "human-review"
+          "shadow-window"
         ],
-        "note": "expected blocks: shadow window 0.01/14 days on the current runtime fingerprint; independent 100-task human_review is still 0 (coverage 35/30 does not substitute). coverage-quality passed at 35/30 on 2026-12-04, but injected-fact appropriateness was 5/10 (P036/P047/P048/P054/P056 inappropriate; P034 suspected retrieval miss, P059 selection miss). coverageMode remains inferred; production Active/Tier2 stay off."
+        "note": "expected block: shadow window 0.01/14 days on the current runtime fingerprint. human-review passed on 2026-12-04 with the 20-row gate sample (LYM, human_review, reviewed=20, missing=0, wrong-injection 0); GPT external_llm_review still flags R-042/R-058, so the pass is mechanical, not independent quality proof. Independent 100-task full review is still 0. coverage-quality passed at 35/30, but injected-fact appropriateness was 5/10 (P036/P047/P048/P054/P056 inappropriate; P034 suspected retrieval miss, P059 selection miss). coverageMode remains inferred; production Active/Tier2 stay off."
       },
       "humanReview": {
-        "status": "blocked",
-        "labelSource": "external_llm_review",
-        "reviewer": "external-llm-reviewer",
-        "reviewedAt": "2026-11-28T05:55:00.000Z",
-        "answers": "eval/review/answers.external-llm.json",
-        "result": "eval/results/review-answers.external-llm.schema-v1.json",
-        "resultMd": "eval/results/review-answers.external-llm.schema-v1.md",
+        "status": "pass",
+        "labelSource": "human_review",
+        "reviewer": "LYM",
+        "reviewedAt": "2026-12-04T09:50:24.245Z",
+        "answers": "eval/review/answers.gate20.human.json",
+        "answersSha256": "9b644b7380488b40ea9a4cdbcb40ed4e0e7d71a1e9d8e69588b769ecd63a6c0e",
+        "result": "eval/results/review-answers.gate20.human.json",
+        "resultSha256": "ab994ac2f1129c0cfe5036768fa537e5b34dd73866a997f10e89f99298595431",
+        "resultMd": "eval/results/review-answers.gate20.human.md",
+        "resultMdSha256": "2b1fa42d4aeb5b5f30ece28a29c5c97884f66aaa64304907329d11e5445af577",
         "reviewed": 20,
-        "agreement": 0.55,
-        "necessaryRate": 0.125,
-        "wrongInjectionRate": 0.9,
+        "agreement": 1,
+        "necessaryRate": 1,
+        "wrongInjectionRate": 0,
         "abstainCorrectRate": 1,
-        "necessaryYes": 1,
-        "necessaryNo": 7,
-        "necessaryUncertain": 2,
-        "humanReviewCount": 0,
-        "note": "D-027: the 20 old rows are external_llm_review and cannot satisfy the gate. Independent 100-task human_review is still 0; coverage 35/30 is a different gate and does not substitute. A 20-row gate sample is available in eval/review/gate20-sample.json / gate20-form.html; score with node eval/score-review.mjs <answers> eval/review/gate20-sample.json.",
+        "dependencyCompleteRate": 0.8333333333333334,
+        "questionValidityRate": 0.9333333333333333,
+        "necessaryYes": 10,
+        "necessaryNo": 0,
+        "necessaryUncertain": 0,
+        "humanReviewCount": 20,
+        "note": "D-210: LYM completed the fixed 20-row gate sample; reviewed=20, missing=0, malformed=0, wrong-injection 0, agreement 1.0, but dependencyComplete only 5 yes/1 no/4 uncertain and alreadyKnown 10/10 uncertain. GPT external_llm_review (same 20 rows) flags R-042/R-058 as should-abstain (wrong-injection 20%), dependency 50%, agreement 89.5%; 20 rows have no row identical across all 8 substantive dimensions. Gate pass is mechanical, not independent quality proof. Independent 100-task full review is still 0.",
         "gate20": {
           "sample": "eval/review/gate20-sample.json",
           "form": "eval/review/gate20-form.html",
@@ -2589,7 +2593,21 @@
           "sampleBytes": 9528,
           "formSha256": "27a1d6da9984baa70bcf1f93d9326b2a58d8d3bd61cf0d8524247502abdae1d8",
           "formBytes": 20242,
-          "note": "20 deterministic rows (10 inject/10 abstain); not the 100-task full review; satisfies human-review gate only when scored reviewed=20, missing=0 with a non-model reviewer."
+          "humanAnswers": "eval/review/answers.gate20.human.json",
+          "humanAnswersSha256": "9b644b7380488b40ea9a4cdbcb40ed4e0e7d71a1e9d8e69588b769ecd63a6c0e",
+          "humanAnswersBytes": 7249,
+          "humanResult": "eval/results/review-answers.gate20.human.json",
+          "humanResultSha256": "ab994ac2f1129c0cfe5036768fa537e5b34dd73866a997f10e89f99298595431",
+          "gptAnswers": "eval/review/answers.gate20.gpt.json",
+          "gptAnswersSha256": "6145d4066b86a19f31ac1ed8f11929b656506f972bd3fc6fdde359be71259bf3",
+          "gptAnswersBytes": 11324,
+          "gptResult": "eval/results/review-answers.gate20.gpt.json",
+          "gptResultSha256": "d43eb068e50d02b32b80c55dc0744dbca87637984f0992bfcf346c5b76a6b276",
+          "comparison": "eval/results/gate20-human-vs-gpt.json",
+          "comparisonSha256": "263f7109f85fe64d78c431e6d4a0341cb471386deec5e7e06bdf70b104c6fb03",
+          "comparisonMd": "eval/results/gate20-human-vs-gpt.md",
+          "comparisonMdSha256": "74598d854f6496f4be4a3e759be2724cd21ae866b50888dfe3b65868ab3f7274",
+          "note": "20 deterministic rows (10 inject/10 abstain); not the 100-task full review; satisfies human-review gate only when scored reviewed=20, missing=0 with a non-model reviewer. GPT labels are comparison only."
         }
       },
       "coverageQuality": {
