@@ -1567,5 +1567,6 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - `resolveTopicSuccessors` 只覆盖 Topic 候选；FactIndex 行没有 KSC lifecycle，可能把已过时/已取代的派生事实送进注入。
 - 新增 `core/select/qualify.mjs`：在 select 之后、revalidateGroups 之前，对选中的非 fact-api 事实做一次 resolve；stale/ineligible/有 successor 的整组丢弃；current 附着 ksc/lifecycle 后再走原 revalidation；失败保留给原 validity 门。
 - 测试：qualify 5/5；app 集成新增“a selected stale FactIndex row is dropped before injection”，app 52/52；标准 590/572+18、full live 590/590（`tests-full-20261204t.txt`、`u.txt`）。
-- 限制：仅单元/集成，无真实 FactIndex+Fact API 隔离样本；不证明 Task Success。D-203。
+- 隔离真机：`session-1c430081-5f79-46d8-ad09-902879cb0ffd`，Fact API v2 返回旧 superseded 与当前 conditional，`selected_facts_qualified` 丢弃 FactIndex F9900000001，decision=abstain、无注入；证据 `docs/evidence/D203-SELECTED-FACT-QUALIFICATION-20261204.json`（SHA256 `a0f071df…db75`）。
+- 限制：mock LLM、单一 fixture、两步工具调用；当前 beta 未选中，只证明 stale 丢弃，不证明后继替换；不证明 Task Success。D-203。
 - 限制：未重建 40 条人审包，`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理；生产 topics 仍非冻结。

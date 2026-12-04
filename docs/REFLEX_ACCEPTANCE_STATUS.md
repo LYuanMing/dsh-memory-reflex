@@ -47,8 +47,8 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 | Capability | Implemented | Unit | Isolated live | Real model | Independent quality | Production |
 |---|---|---|---|---|---|---|
 | E1 cognitive need detection | yes | yes | no (offline replay) | no | partial (assistant-curated 36-point holdout) | no |
-| E2 fact retrieval (Topic / FactIndex) | yes | yes | yes (real OpenViking) | indirect (E7) | partial (frozen 100-task dev set) | no |
-| E3 binding / mixed corpus validity | yes | yes | yes (real corpus, offline selection) | no | partial (assistant-curated 78 labels; step grounding guard rejects design principles and changelogs) | no |
+| E2 fact retrieval (Topic / FactIndex) | yes | yes | yes (real OpenViking; one isolated FactIndex + Fact API v2 stale-drop case, session-1c430081) | indirect (E7) | partial (frozen 100-task dev set; selected FactIndex rows are now resolved against KSC before injection) | no |
+| E3 binding / mixed corpus validity | yes | yes | yes (real corpus, offline selection; selected stale FactIndex drop on real Fact API) | no | partial (assistant-curated 78 labels; step grounding guard rejects design principles and changelogs) | no |
 | E4 context awareness (8 states) | yes | yes | yes (stub + official plugin) | no | partial (synthetic 80-case benchmark) | no |
 | E5 Memory Gain group selection | yes | yes | no (synthetic candidate pools) | no | partial (40-case controlled) | no |
 | E6 runtime delivery / OTR | yes | yes | yes (real DSH audit logs) | yes (request-capture A/B at t0) | partial (proxy timing; one raw request) | no |

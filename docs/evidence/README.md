@@ -1577,5 +1577,6 @@
 - 新增 `core/select/qualify.mjs`：只对选中且无 ksc 的 Topic/FactIndex 事实做一次 resolve；stale/ineligible/有 successor 的整组丢弃并写 `selected_facts_qualified`，current 附着 ksc 后走原 `revalidateGroups`。
 - 测试：`test/unit/qualify.test.mjs` 5/5；`test/integration/app.test.mjs` 新增 `a selected stale FactIndex row is dropped before injection`，app 52/52。
 - 标准 590/572+18（`docs/evidence/tests-full-20261204t.txt`，44,210 B，SHA256 `D1443B57FCFAF7663DAAB300E61E8F0FF762BD6E0D956ACDD1D77B3CFDDF8903`）；full live 590/590（`tests-full-20261204u.txt`，44,138 B，SHA256 `779DA2948A4BE1A2591359D19B10C61BEEB30233027910C584512D96D805A8AE`）。
-- 限制：仅单元/集成；解析失败保留事实给原 validity 门；不证明 Task Success。D-203。
+- 隔离真机：`session-1c430081-5f79-46d8-ad09-902879cb0ffd`，Fact API v2 返回旧 superseded 与当前 conditional；`selected_facts_qualified` 丢弃 FactIndex F9900000001；abstain、无注入；`docs/evidence/D203-SELECTED-FACT-QUALIFICATION-20261204.json`（SHA256 `a0f071dff20fae563145127bca36086f7f87c087346a2466927a749495cedb75`）与 decisions 轨迹（`80350D90605184CD784FB220A1599BFF7E0E5B12A4AA594E7FFD1C2D13363FBE`）。
+- 限制：mock LLM、单一 fixture、两步工具调用；当前 beta 未选中，只证明 stale 丢弃，不证明后继替换；不证明 Task Success。D-203。
 - 限制：未重建 40 条人审包；`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理。

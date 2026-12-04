@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "3c0e5ce79f987d0d8d80fd0ccb32f8b560d3d4c7e6bc761e848ba936dabba2d0",
-      "bytes": 356264
+      "sha256": "dbf221695c1de39707aef0b25b9ba54e736f1dcd4a750532eceb35241f4c1a7d",
+      "bytes": 357180
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "ac66eb63f5c76beaccafb2b0c4361339867ea9b0da3299120a1c7910a348fd0a",
-      "bytes": 205373
+      "sha256": "8b4e21658798eb74ef69588b6663774f18e25810516097995d2b4b70798c675d",
+      "bytes": 205747
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "e28139fd8d48503425f17ae41738b88a75b67c0d046a7cbeeb74c6aa59a38a88",
-      "bytes": 95550
+      "sha256": "438cea1d6b5e9967ad64578a1b3ba064841d509539e1a09a4a038a21832f8e81",
+      "bytes": 95859
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "c343431b42e5a0623f984b0f7cf9ab0034d5831df1823653c8132cbdb4a14ac8",
-      "bytes": 215381
+      "sha256": "06dc8cac1e2a57407fd9de0a57a9168bea16b1129a1f40bf8a309a9e5429b92e",
+      "bytes": 215878
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "68c5749f35bd1fe58fc6db1cf94b65251c6035169fa08b2f7b7bb1e215e58096",
-      "bytes": 24333
+      "sha256": "0fb99ed64dde006bf9bf63046b32005bf066b89ae295e13b60a4faa2959d9f84",
+      "bytes": 24524
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -8134,7 +8134,7 @@
         ]
       },
       "selectedFactQualification": {
-        "status": "implemented-unit-and-integration-tested",
+        "status": "implemented-unit-integration-and-one-isolated-live-case",
         "code": "core/select/qualify.mjs",
         "behavior": "Resolve KSC lifecycle for selected non-fact-api facts before injection; stale/ineligible groups are dropped, current rows are annotated and revalidated.",
         "evidence": {
@@ -8146,10 +8146,26 @@
           "unitTests": "test/unit/qualify.test.mjs"
         },
         "limitations": [
-          "no isolated live FactIndex+Fact API sample",
-          "resolve timeout/error keeps the fact for the ordinary validity gate",
-          "does not prove Task Success"
-        ]
+          "mock LLM and one isolated fixture, not a real model or Task Success",
+          "the current beta assertion was in the pool but the selector abstained; this proves stale drop, not successor replacement",
+          "resolve timeout/error keeps the fact for the ordinary validity gate and is not exercised here"
+        ],
+        "live": {
+          "sessionId": "session-1c430081-5f79-46d8-ad09-902879cb0ffd",
+          "generation": "gen-0273581a2da4ac940277ab03",
+          "factApiReturned": {
+            "stale": "asrt-1dd8b2cc55008fad08ca",
+            "current": "asrt-ae7693939f9fa04dead1"
+          },
+          "droppedFactIndex": "F9900000001",
+          "decision": "abstain",
+          "injections": 0,
+          "checks": 5,
+          "evidence": "docs/evidence/D203-SELECTED-FACT-QUALIFICATION-20261204.json",
+          "evidenceSha256": "a0f071dff20fae563145127bca36086f7f87c087346a2466927a749495cedb75",
+          "trace": "docs/evidence/D203-SELECTED-FACT-QUALIFICATION-decisions.jsonl",
+          "traceSha256": "80350d90605184cd784fb220a1599bff7e0e5b12a4aa594e7ffd1c2d13363fbe"
+        }
       }
     },
     "capabilities": [
@@ -8294,7 +8310,7 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-04T00:55:07.745Z",
+  "updatedAt": "2026-12-04T01:11:16.917Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
     "standard": "docs/evidence/tests-full-20261204t.txt",

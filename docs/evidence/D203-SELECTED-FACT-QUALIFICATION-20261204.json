@@ -1,0 +1,110 @@
+{
+  "schema": "d203-selected-fact-qualification-evidence-v1",
+  "generatedAt": "2026-12-04T01:08:24.828Z",
+  "sessionId": "session-1c430081-5f79-46d8-ad09-902879cb0ffd",
+  "build": {
+    "fingerprint": "sha256:126a22fc2868c469b8dbe3da269aed366ce8f6d7a987cd8e69da626272d0acef",
+    "version": "0.1.0",
+    "files": 71
+  },
+  "factApi": {
+    "generation": "gen-0273581a2da4ac940277ab03",
+    "relationRevision": 1,
+    "corpusCompleteness": "complete",
+    "returned": 2,
+    "facts": [
+      {
+        "id": "asrt-1dd8b2cc55008fad08ca",
+        "nativeId": "F001",
+        "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "lifecycle": "superseded",
+        "eligibility": "ineligible",
+        "origin": "fact-api"
+      },
+      {
+        "id": "asrt-ae7693939f9fa04dead1",
+        "nativeId": "F001",
+        "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+        "lifecycle": "unknown",
+        "eligibility": "conditional",
+        "origin": "fact-api"
+      }
+    ]
+  },
+  "factIndex": {
+    "scopeUri": "viking://user/topic-verify/memories/topics/ovtest/",
+    "facts": 1,
+    "sources": 1,
+    "vectors": 1,
+    "vectorBytes": 8192,
+    "statementBytes": 35,
+    "denseError": null,
+    "bm25": {
+      "documents": 1,
+      "terms": 6,
+      "postings": 6
+    },
+    "fingerprint": "0171e6ee48ac66916a6ee3ad1b0394cd27319684bade590db19ef002a081ee9b"
+  },
+  "knowledgeValidity": {
+    "dropped": [
+      {
+        "need": "need-6b95ee17-4a6b-426d-b250-6cc0dd610498",
+        "fact": "asrt-1dd8b2cc55008fad08ca",
+        "nativeId": "F001",
+        "status": "invalid",
+        "reason": "ineligible",
+        "marker": null
+      }
+    ],
+    "count": 1
+  },
+  "selectedFactsQualified": {
+    "dropped": [
+      {
+        "needId": "need-6b95ee17-4a6b-426d-b250-6cc0dd610498",
+        "factId": "F9900000001",
+        "nativeId": "F001",
+        "sourceUri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "lifecycleStatus": "superseded",
+        "eligibilityStatus": "ineligible"
+      }
+    ],
+    "annotated": 0,
+    "remainingGroups": 0
+  },
+  "step2Decision": {
+    "candidateIds": [
+      "F9900000001",
+      "asrt-ae7693939f9fa04dead1"
+    ],
+    "candidateOrigins": {
+      "fact-index": 1,
+      "fact-api": 1
+    },
+    "selectedOrigins": {},
+    "decision": "abstain",
+    "groups": [],
+    "abstained": [],
+    "rejected": []
+  },
+  "checks": {
+    "fact_api_v2_returned_stale_and_current": true,
+    "knowledge_validity_dropped_stale": true,
+    "selected_fact_qualified_dropped": true,
+    "no_injection": true,
+    "selected_origins_empty": true
+  },
+  "limitations": [
+    "Mock LLM and a two-step tool call; not a real model or Task Success.",
+    "One isolated stale FactIndex row and one isolated Fact API v2 fixture.",
+    "The current beta assertion was in the candidate pool but the selector abstained; this run proves stale drop, not successor replacement.",
+    "Fact API resolve timeout/error keeps the fact for the ordinary validity gate; that path is not exercised here."
+  ],
+  "audit": {
+    "path": "D:/OpenVikingData/_work/reflex-d203-qualify/decisions.jsonl",
+    "sha256": "80350d90605184cd784fb220a1599bff7e0e5b12a4aa594e7ffd1c2d13363fbe",
+    "bytes": 13361,
+    "rows": 31
+  }
+}

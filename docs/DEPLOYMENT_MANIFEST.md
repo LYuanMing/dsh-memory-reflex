@@ -642,5 +642,6 @@
 - 新增 `core/select/qualify.mjs`：在 select 之后、`revalidateGroups` 之前，只对选中的非 fact-api、无 ksc、有 `sourceUri+nativeId` 的事实做一次 `FactApiClient.resolve`；stale/ineligible/有 successor 的整组丢弃并写 `selected_facts_qualified`，current 附着 ksc/lifecycle 后交给原 revalidation，解析失败保留给原 validity 门。
 - 覆盖 FactIndex 派生事实，避免只在候选池阶段解析 Topic 后继；不替换后继、不绕过 scope、不新增候选。
 - 测试：qualify 5/5；app 集成新增 selected stale FactIndex row，52/52；标准 590/572+18、full live 590/590（`docs/evidence/tests-full-20261204t.txt`、`u.txt`）。
-- 限制：只有单元/集成，没有真实 FactIndex+Fact API 隔离样本；不证明 Task Success。D-203。
+- 隔离真机：`session-1c430081-5f79-46d8-ad09-902879cb0ffd`，Fact API v2 返回旧 superseded 与当前 conditional，FactIndex 旧行 F9900000001 被 `selected_facts_qualified` 丢弃，abstain、无注入；证据 `docs/evidence/D203-SELECTED-FACT-QUALIFICATION-20261204.json`。
+- 限制：mock LLM、单一 fixture、两步工具调用；beta 未选中，只证明 stale 丢弃；不证明 Task Success。D-203。
 - 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0…653e`）；`docs/evidence/DECISION-T5-REPEATS-20261204.json`（SHA256 `fd582196…1508`）；结果 `eval/results/decision-t5-p-revision-20261204.json`、`decision-t5-p-repeats2-20261204.json`；D-199/D-200；测试 `tests-full-20261204n.txt`、`o.txt`。
