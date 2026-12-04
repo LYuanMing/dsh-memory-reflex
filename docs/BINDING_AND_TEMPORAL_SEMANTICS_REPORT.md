@@ -105,6 +105,25 @@ P047 选中事实的自动否定标记为 true（文本含“不变”）。语�
 - 组内去重层看不到未入选的候选，因此冲突守卫必须放在候选级：`core/select/conflict.mjs` 新增 `crossCandidateConflicts`，只对问题实际询问的属性（`attributeTokens(need)`）比较数值绑定，选中的事实与其它已 grounding 候选同属性不同值时，把冲突挂到组的 `valueConflicts`，由注入块输出“同一属性在候选事实中存在不同取值（…）；已注入其中一个，另一个未注入，请核对来源与适用条件”。
 - 不否决、不改选择：标注是透明化，不是裁决。§7.1 的审计表明 `same_entity_diff_attribute` 的 8 条问句在合并语料中本身是多值歧义；8/8 选中同键兄弟并标注，因此不能用 0/8 声称“选择错误”，也不能声称“已能选对”。
 - 覆盖：corpus 池 78 例中 33 例出现标注；`same_entity_diff_attribute` 8/8 全部标注（例：`timeout: S16-B=207 vs S9-A=100`），`version_current_vs_old` 7/8，`current_vs_recommended` 6/6，`same_name_diff_entity` 仅 1/8（不同实体不应大量标注）。
-- 回归：item 池仍 78/78、60 注入/18 弃权；E4 80/80、E5 40/40、v2 oracle 1.00（5,111 tokens）均未变。
+- 回归：item 池仍 78/78、60 注入/18 弃权；E4 80/80、E5 40/40 未变。v2 oracle 在 HEAD 8a43e3a 复跑为 **0.99**（5,282 tokens，唯一失败 V2-N071）；D-207 的 step guard 修复后回到 **1.00 / 5,111 tokens**，见 §9。此前写的 1.00 在 HEAD 本身不复现，不能当成未修复状态的现状。
 - 证据：`eval/results/binding-end-to-end.json`（70,147 B，SHA256 `38aa3e4d…4e8e`，含 `valueConflictAnnotated=33`）、`binding-end-to-end-item-pool.json`（50,431 B，`ed39e7f8…15c8`）；D-158。
 - 限制：标注只覆盖带数值绑定的属性；同实体不同属性/不同实体的边界仍靠 grounding；标注会增加注入 token，极端预算下可能触发整组拒绝；仍未验证生产语料。
+
+## 9. yes/no 提案的 deontic 绑定（2026-12-04）
+
+- 问题：E3 的 item 池 78/78 没有覆盖“当前值恰好等于提案值”的陷阱。旧 `parameterSupport` 对 yes/no 问句只要实体和数值绑定就放行，因此更短的“X 当前值为 7”会在价值/租金排序中压过“X 不应设为 7”。E3 corpus 的六条 `negation_answer` 是候选池合并问题，不是 item 池失败；不能拿它证明 yes/no 已解决。
+- 先冻结数据：`eval/yesno-proposal-cases.json`（16 条，8 否定 + 8 肯定；owner/attribute 与 E3 B-055..B-060 不重叠；每条 A=deontic 答案、B=“可以设为”的许可、C=当前值等于提案值；写入时间 2026-12-04T03:20:00Z，SHA256 `41564C61…587E`）。
+- 规则：仅当问句是 yes/no 且能抽出数值提案时，候选子句必须在提案值附近（前 28 / 后 18 字符）出现 deontic 标记（不应/应/必须/建议/不得/…）；`可以` 是许可，不是 deontic；纯当前值、纯观察被拒；无提案的 yes/no 问句走原逻辑。规则是词面门，不按案例 ID 特判。
+- 基线：`eval/results/yesno-proposal-baseline.json`（SHA256 `D3CA4FE8…F0F2`）0/16；16/16 都选中 C（expectedHit 0、distractorHit 16）。
+- 修复后：`eval/results/yesno-proposal-after.json`（SHA256 `EAF6DAB4…D537`）16/16；expectedHit 16、distractorHit 0。
+- 回归：E3 item 池 78/78 不变；E4 80/80、E5 40/40 不变。
+- 同时收紧 `stepSupport` 的 labeledProcedure 旁路：事实可以把实体放在前一句、把步骤放在后一句，但后一句必须出现实际命令/操作词（--flag、执行、运行、调用、命令、步骤、流程、安装、配置、重启、烧录、刷写、启动、停止、关闭、打开、设置）；只有“先验证…再开…”的配置建议不再算作该成员的步骤。新增 `test/unit/grounding.test.mjs` 回归 1 条。
+- v2：HEAD 8a43e3a 为 0.99（`selection-v2-head-baseline-20261204.json`，SHA256 `84611130…0199`）；加入 deontic 门后仍 0.99；加入 step guard 后 `selection-v2-stepguard-20261204.json`（SHA256 `9acd0d93…9d52`）为 **1.00 / expected 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens**。V2-N071 的 `F5509240b09` 是配置清单，问题问 topK 步骤，step guard 使其弃权。
+- 测试：599 tests / 581 pass / 18 skipped；新增 `test/unit/yesno.test.mjs` 5 条与 grounding 1 条。标准证据 `docs/evidence/tests-full-20261204ad.txt`（SHA256 `27A3117F…DB3C`）；启动隔离 Fact API v1/v2 后 full live 599/599（0 skip），证据 `docs/evidence/tests-live-20261204ad.txt`（SHA256 `EBB03115…19E2`）。
+- 限制：16 条为 assistant_curated 合成集，非人审、非盲测；只覆盖数值提案；deontic 是词面规则，嵌套否定/条件可能欺骗；step guard 的动作词表是启发式；没有生产语料或任务收益验证。
+
+## 10. 结论与下一步
+
+- yes/no 的数值提案现在有独立的 deontic 门；这只是“当前值不能冒充政策答案”的必要条件，不是完整答案正确性。
+- step guard 修复了 V2-N071，使 v2 回到 1.00；但这是在一个 100 条机器标签集上，不是任务成功率。
+- 下一步：把 deontic 门扩展到非数值提案前，先在新冻结集上验证；不要围绕现有问句继续加阈值或特判。

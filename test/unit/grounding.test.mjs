@@ -620,3 +620,15 @@ test("a changelog line listing new flags is not a step answer", () => {
   });
   assert.equal(r.ok, false);
 });
+
+test("a configuration recommendation sequence is not a step answer for one member", () => {
+  const r = gate({
+    question: "topK 的操作步骤是什么？",
+    entities: ["topK"],
+    gap: "step",
+    statement: "用户建议第一版配置含 recall（topK=5、scoreThreshold=0.45）；建议先 Shadow Mode 验证触发质量再开 Active。",
+    answersGap: ["parameter", "procedure"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});

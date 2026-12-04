@@ -1595,3 +1595,18 @@
 - 解释：官方整块召回在 T4 稳定生效，在 T2 同块两次一次成功一次超时，不能把“块存在”当作可靠召回；不代表官方臂优于 Reflex，也不是 Task Success 率。
 - 第一次 runner 批次未写 summary，T2-B 成功与第一次 T4-B 从存活 run 目录和解码会话重建；第二次批次结果 eval/results/decision-benchmark-t2t4-bc2-20261204.json（16,747 B，SHA256 d647a7d3…654f）。
 - 证据 docs/evidence/DECISION-T2-T4-BC-20261204.json（7,366 B，SHA256 d05496e4…13ae6）；D-205；报告 docs/REAL_DECISION_TASK_BENCHMARK.md §4.8。
+
+## 167. yes/no 数值提案的 deontic 门（2026-12-04）
+
+- 先冻结 `eval/yesno-proposal-cases.json`（16 条，8 否定 + 8 肯定；每条 A=deontic 答案、B=`可以设为` 许可、C=当前值等于提案值；owner/attribute 与 E3 B-055..B-060 不重叠），SHA256 `41564c61…587e`。
+- 基线 `eval/results/yesno-proposal-baseline.json`（0/16，16/16 选中 C）；规则 `core/select/grounding.mjs` 要求 yes/no 数值提案附近有 deontic 标记，修复后 `yesno-proposal-after.json` 16/16（expectedHit 16、distractor 0），SHA256 `eaf6dab4…d537`。
+- 回归：E3 item 池 78/78、E4 80/80、E5 40/40 不变。v2 在 HEAD 8a43e3a 为 0.99（`selection-v2-head-baseline-20261204.json`，47,098 B，SHA256 `84611130…0199`）；deontic 门单独仍是 0.99，唯一失败 V2-N071 由 §168 的 step guard 修。
+- 测试：新增 `test/unit/yesno.test.mjs` 5 条；标准 599/581+18（`tests-full-20261204ad.txt`，45,525 B，SHA256 `27a3117f…db3c`）；启动隔离 Fact API v1/v2 后 full live 599/599、0 skip（`tests-live-20261204ad.txt`，45,446 B，SHA256 `ebb03115…19e2`）。
+- 限制：合成、assistant_curated、非人审；只覆盖数值提案；deontic 是词面规则；没有生产语料或任务收益验证。D-206；绑定报告 §9、评测报告 §2.109。
+
+## 168. step guard 收紧 labeledProcedure 旁路（2026-12-04）
+
+- V2-N071：`F5509240b09` 是配置清单（topK=5、scoreThreshold=0.45），但 `answersGap` 含 procedure；问题问 topK 的操作步骤。旧 `stepSupport` 因“建议先 Shadow Mode 验证触发质量再开 Active”有“先…再…”而放行。
+- 修复：实体只在别处出现时，SEQ 子句还必须含实际命令/操作词（--flag、执行、运行、调用、命令、步骤、流程、安装、配置、重启、烧录、刷写、启动、停止、关闭、打开、设置）。新增 grounding 回归 1 条。
+- 结果：v2 `selection-v2-stepguard-20261204.json`（46,486 B，SHA256 `9acd0d93…9d52`）为 1.00 / expected 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens，0 failures；这是 100 条机器标签，不是 Task Success。
+- 回归：E3 78/78、E4 80/80、E5 40/40 不变；标准 599/581+18、full live 599/599（同上）。D-207；绑定报告 §9、评测报告 §2.109。

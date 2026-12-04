@@ -2995,3 +2995,21 @@
 - **解释**：官方 Auto Recall 确实把 F001/F009 送达并改变了行为；T4 稳定只读，T2 不稳定：同一 23 条块在两次 B 运行中都可见，一次选 --safe-mode，另一次试 --help 并耗尽 240 s。因此“块存在”不等于“可靠召回”，也不证明官方臂优于 Reflex。第一次 runner 批次未写 summary；T2-B 成功和第一次 T4-B 从存活 run 目录与解码会话重建。
 - **证据**：docs/evidence/DECISION-T2-T4-BC-20261204.json（7,366 B，SHA256 d05496e42d75943ff26955ff5b20a89b42fdea30f3625d4fd0302426c2213ae6）；第二次批次结果 eval/results/decision-benchmark-t2t4-bc2-20261204.json（16,747 B，SHA256 d647a7d34ada06a9a869f1cb8479fef6472a53f8450d0a830135001b2ba3654f）。
 - **限制**：whole-profile 召回，不是 targeted recall；T2 每臂 1–2 次，无固定 seed、非盲测；C 含 eval-only post-tool probe；4B qwen3.5:4b-32k-t0；不等于 Task Success 率或生产质量。
+
+## D-206：yes/no 数值提案要求 deontic 极性（2026-12-04）
+
+- **问题**：yes/no 问句“X 应该设为 7 吗？”的候选池里，若同时有“X 不应设为 7；当前值为 2”“X 可以设为 7”“X 当前值为 7”，旧 `parameterSupport` 只检查实体和数值绑定，三条都能过 grounding；价值/租金排序会偏向更短的当前值事实，导致“当前值”冒充“是否应采纳提案”的答案。E3 item 池没有这个陷阱，所以 78/78 不能覆盖它。
+- **先冻结数据**：新增 `eval/yesno-proposal-cases.json`（16 条，8 否定 + 8 肯定；owner/attribute 与 E3 B-055..B-060 不重叠；每条 A=deontic 答案、B=`可以设为`许可、C=当前值等于提案值；写入时间 2026-12-04T03:20:00Z，SHA256 `41564C61714CF267B3B5804518DF38E7C5F405BCD49BC49C8676A49D1097587E`）。规则实现前先跑基线，不先改代码。
+- **规则**：仅当问句是 yes/no 且 `proposalValue` 能抽出数值提案时，候选子句必须在提案值前 28/后 18 字符内出现 deontic 标记（`不应/不得/不要/不能/禁止/避免/务必/应/应当/应该/必须/需要/建议` 或英文 `should/must/recommend`）；`可以` 是许可，不是 deontic；纯当前值、纯观察被拒。无提案的 yes/no 问句与所有非 yes/no 问句走原逻辑；不按 case ID 特判。
+- **结果**：基线 `eval/results/yesno-proposal-baseline.json`（SHA256 `D3CA4FE8666AF29788FB838D6E3C82B0F81BEB9F18383C721FFA8ED93B73F0F2`）0/16，16/16 选中当前值；修复后 `eval/results/yesno-proposal-after.json`（SHA256 `EAF6DAB4B14C5370884B92587197E4789D336C616F00F636E35B3709F953D537`）16/16，expectedHit 16、distractor 0。
+- **回归**：E3 item 池 78/78、E4 80/80、E5 40/40 不变。v2 在 HEAD 8a43e3a 为 0.99（`eval/results/selection-v2-head-baseline-20261204.json`，SHA256 `84611130…0199`，decision 0.99 / expected 0.99）；deontic 门单独仍是 0.99。唯一失败 V2-N071 是既有 `answersGap`/labeledProcedure 冲突（`F5509240b09` 是配置清单但带 procedure，问题问 topK 步骤），由 D-207 修。
+- **测试**：新增 `test/unit/yesno.test.mjs` 5 条；标准 599 tests / 581 pass / 18 skipped（`docs/evidence/tests-full-20261204ad.txt`，SHA256 `27A3117F…DB3C`）；启动隔离 Fact API v1/v2 后 full live 599/599、0 skip（`tests-live-20261204ad.txt`，SHA256 `EBB03115…19E2`）。
+- **限制**：16 条为 assistant_curated 合成集，非人审、非盲测；只覆盖数值提案；deontic 是词面规则，嵌套否定/条件可能欺骗；没有生产语料和任务收益验证；不改变“空集默认”和“注入克制”原则。
+
+## D-207：stepSupport 收紧 labeledProcedure 旁路（2026-12-04）
+
+- **问题**：D-206 后 v2 仍是 0.99，唯一失败 V2-N071。事实 `F5509240b09` 是“用户建议第一版配置含 recall（topK=5…）；建议先 Shadow Mode 验证触发质量再开 Active”，`answersGap` 含 `procedure`；问句是“topK 的操作步骤是什么？”。旧 `stepSupport` 允许实体只在前一句出现、后一句有“先…再…”序列即通过，导致配置建议被当成 topK 的步骤。
+- **修复**：SEQ 分支拆开。实体在子句内仍直接通过；实体只在别处出现时，SEQ 子句还必须含实际命令/操作词：`--flag`、执行、运行、调用、命令、步骤、流程、安装、配置、重启、烧录、刷写、启动、停止、关闭、打开、设置。只有“先验证…再开…”的配置推荐不再通过。新增 `test/unit/grounding.test.mjs` 回归“a configuration recommendation sequence is not a step answer for one member”。
+- **结果**：v2 `eval/results/selection-v2-stepguard-20261204.json`（46,486 B，SHA256 `9acd0d9356f9b232cf7cb83466d83211e207ea99060ac50d21c53d11a7e59d52`）为 decision 1.00 / expected 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens，failures 0；恢复文档记载的 1.00，但仍是 100 条机器标签，不是 Task Success。
+- **回归**：E3 item 池 78/78、E4 80/80、E5 40/40 不变。标准 599/581+18（`docs/evidence/tests-full-20261204ad.txt`，SHA256 `27a3117f006361bf7795ae30c06653ab05b98e6e1d86b8eace57488d6cfddb3c`）；full live 599/599（`tests-live-20261204ad.txt`，SHA256 `ebb03115c7d92f73fbbcb58b98d3cbaff488c525e2e7fdb8e0208873364619e2`）。
+- **限制**：动作词表是启发式，不是语法分析；只修 labeledProcedure 的实体旁路，不证明所有 procedure 事实都正确；v2 1.00 只表示与机器标签一致，不是人审或真实任务收益；D-206 的 deontic 门与 D-207 的 step guard 是两个独立机制。

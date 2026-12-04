@@ -221,6 +221,32 @@ export function bindingValues(statement, entity) {
   return [...new Set(out)];
 }
 
+// A yes/no question can propose a concrete value ("X 应该设为 10 吗"). A fact
+// that merely reports the current value 10, or merely permits it ("可以设为
+// 10"), does not answer whether the proposal should be adopted. Require an
+// explicit deontic marker near the proposed value; otherwise the answer is a
+// policy claim, not a value observation.
+function proposalValue(question) {
+  const q = normalizeSpace(question ?? "");
+  const cn = q.match(/(?:是否|要不要|可不可以|能否)?\s*(?:应|应该|应当|需要|必须)?\s*(?:将|把)?\s*(?:[^，。？?]{0,24}?的\s*)?([A-Za-z_][A-Za-z0-9_.-]{1,40})\s*(?:的)?\s*(?:参数|值|取值)?\s*(?:应该|应当|应|需要|必须|建议)?\s*(?:设为|设置为|改为|调整为|调到|取为|用)\s*(-?\d+(?:\.\d+)?)/);
+  if (cn) return Number(cn[2]);
+  const en = q.match(/\bshould\s+([A-Za-z_][A-Za-z0-9_.-]{1,40})\s+be\s+(?:set\s+to\s+)?(-?\d+(?:\.\d+)?)/i);
+  return en ? Number(en[2]) : null;
+}
+
+const DEONTIC = /(不应|不得|不要|不能|禁止|避免|务必|应|应当|应该|必须|需要|建议|should\s+not|should|must|recommend)/i;
+
+function hasDeonticPolarity(clause, value) {
+  const text = String(clause ?? "");
+  const number = String(value);
+  const re = new RegExp("(?<![\\d.])" + escapeRegex(number) + "(?![\\d.])", "g");
+  for (const m of text.matchAll(re)) {
+    const around = text.slice(Math.max(0, m.index - 28), m.index + number.length + 18);
+    if (DEONTIC.test(around)) return true;
+  }
+  return false;
+}
+
 function parameterSupport(need, fact, entity) {
   // A value in the wrong unit is not the requested value ("30 秒" cannot answer
   // "多少毫秒"). Only reject when both sides declare a unit; unknown stays open.
@@ -238,9 +264,11 @@ function parameterSupport(need, fact, entity) {
   if (wantedUnit && actualUnit && wantedUnit !== actualUnit) return false;
   const limitMarker = /(上限|下限|默认|最大|最小|阈值|范围|不超过|至少|最多|限制)/;
   const yesNo = /吗|是否|应不应该|要不要|对不对|可不可以/.test(String(need.question ?? ""));
+  const proposed = yesNo ? proposalValue(need.question) : null;
   const clauseMatch = (c) => {
     if (negatedGap(c, "parameter") && !yesNo) return false;
     if (!entityIn(c, entity)) return false;
+    if (proposed !== null && !hasDeonticPolarity(c, proposed)) return false;
     const values = bindingValues(c, entity);
     if (tokens.length) {
       const namesAttribute = tokens.some((t) => c.toLowerCase().includes(t.toLowerCase()));
@@ -278,7 +306,15 @@ function stepSupport(need, fact, entity) {
     // flash and erase are different operations even when both are on BX-7.
     if (taskFlash && /(?:\berase\b|清空)/i.test(c) && !/(?:\bflash\b|刷|烧录)/i.test(c)) continue;
     if (taskErase && /(?:\bflash\b|刷|烧录)/i.test(c) && !/(?:\berase\b|清空)/i.test(c)) continue;
-    if (SEQ.test(c)) return true;
+    if (SEQ.test(c)) {
+      if (entityMatches(c, entity)) return true;
+      // A procedure fact may introduce its subject in an earlier clause and put
+      // the steps in a later one. That association is only valid when the later
+      // clause names an actual operation or command; "先验证…再开…" inside a
+      // configuration recommendation is not a step for the queried member.
+      if (/(?:--[a-z][a-z-]*|执行|运行|调用|命令|步骤|流程|安装|配置|重启|烧录|刷写|启动|停止|关闭|打开|设置)/i.test(c)) return true;
+      continue;
+    }
     if (fact.answersGap?.includes("procedure") && OPERATIONAL.test(c) && /(?:--[a-z][a-z-]*|必须|应当|需要|不要)/i.test(c)) return true;
   }
   return false;

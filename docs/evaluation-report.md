@@ -1586,3 +1586,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 所有官方臂 ledger 0。T2 同一整块在两次 B 运行中一次成功、一次失败，说明整块召回存在不稳定性；T4 稳定只读。
 - 第一次 runner 批次未写 summary，T2-B 成功与第一次 T4-B 从存活 run 目录和解码会话重建。证据 docs/evidence/DECISION-T2-T4-BC-20261204.json（7,366 B，SHA256 d05496e4…13ae6）；结果 eval/results/decision-benchmark-t2t4-bc2-20261204.json（16,747 B，SHA256 d647a7d3…654f）；D-205。
 - 限制：whole-profile 召回，不是 targeted recall；T2 每臂 1–2 次、无固定 seed、非盲测；C 含 eval-only post-tool probe；不是 Task Success 率。
+
+### 2.109 yes/no 提案的 deontic 门（2026-12-04）
+
+- 目的：验证“当前值等于提案值”不会冒充“是否应采纳该提案”的答案；这是事实正确性，不是召回或阈值。
+- 先冻结 `eval/yesno-proposal-cases.json`：16 条（8 否定 + 8 肯定），每条含 deontic 答案、`可以设为` 许可、当前值三候选；owner/attribute 与 E3 B-055..B-060 不重叠。写入时间 2026-12-04T03:20:00Z，SHA256 `41564C61…587E`。
+- 修复前 0/16，全部选中当前值；新增“提案值附近必须有 deontic 标记”的规则后 16/16，expectedHit 16、distractor 0。规则不按 ID 特判，无提案的 yes/no 问句不变。
+- 回归：E3 item 池 78/78、E4 80/80、E5 40/40 不变。v2 在 HEAD 8a43e3a 为 0.99（SHA256 `84611130…0199`）；deontic 门单独未改变它；随后收紧 `stepSupport` 的 labeledProcedure 旁路（实体在别处、SEQ 子句必须含实际命令/操作词），V2-N071 的配置推荐不再当作 topK 步骤，v2 回到 **1.00 / expected 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens**（`selection-v2-stepguard-20261204.json`，SHA256 `9ACD0D93…9D52`）。
+- 测试 599 / 581 pass / 18 skipped；新 5 条 `test/unit/yesno.test.mjs` + 1 条 grounding 回归。启动隔离 Fact API v1/v2 后 full live 599/599（0 skip）。证据 `eval/results/yesno-proposal-baseline.json`（`D3CA4FE8…F0F2`）、`yesno-proposal-after.json`（`EAF6DAB4…D537`）、`docs/evidence/tests-full-20261204ad.txt`（`27A3117F…DB3C`）、`tests-live-20261204ad.txt`（`EBB03115…19E2`）；D-206。
+- 限制：合成、assistant_curated、非人审；只覆盖数值提案；deontic 词面规则可被嵌套否定/条件欺骗；step guard 动作词表是启发式；没有生产语料和任务收益验证。

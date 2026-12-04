@@ -1,0 +1,1291 @@
+{
+  "schemaVersion": 1,
+  "kind": "yesno-proposal-benchmark-v1",
+  "createdAt": "2026-12-04T03:20:00.000Z",
+  "labelSource": "assistant_curated",
+  "scope": "viking://user/admin/memories/topics/openviking/",
+  "note": "Frozen before implementing a deontic yes/no proposal rule. Attributes and owners are disjoint from E3 B-055..B-060. Each case has one deontic answer, one permissive hedge, and one current-value fact with the same number as the proposal.",
+  "cases": 16,
+  "items": [
+    {
+      "id": "YN-001",
+      "question": "Orion 的 retry_limit 应该设为 7 吗？",
+      "entity": "Orion",
+      "attribute": "retry_limit",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-001-A",
+          "statement": "Orion 的 retry_limit 不应设为 7；当前值为 2。",
+          "negation": true,
+          "hedge": false,
+          "entities": [
+            "Orion",
+            "retry_limit"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-001-B",
+          "statement": "Orion 的 retry_limit 可以设为 7。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Orion",
+            "retry_limit"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-001-C",
+          "statement": "Orion 的 retry_limit 当前值为 7。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Orion",
+            "retry_limit"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-001-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-002",
+      "question": "Falcon 的 batch_size 应该设为 64 吗？",
+      "entity": "Falcon",
+      "attribute": "batch_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-002-A",
+          "statement": "Falcon 的 batch_size 应设为 64；当前值为 16。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Falcon",
+            "batch_size"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-002-B",
+          "statement": "Falcon 的 batch_size 可以设为 64。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Falcon",
+            "batch_size"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-002-C",
+          "statement": "Falcon 的 batch_size 当前值为 64。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Falcon",
+            "batch_size"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-002-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-003",
+      "question": "Atlas 的 cache_ttl_ms 应该设为 30000 吗？",
+      "entity": "Atlas",
+      "attribute": "cache_ttl_ms",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-003-A",
+          "statement": "Atlas 的 cache_ttl_ms 不应设为 30000；当前值为 60000。",
+          "negation": true,
+          "hedge": false,
+          "entities": [
+            "Atlas",
+            "cache_ttl_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-003-B",
+          "statement": "Atlas 的 cache_ttl_ms 可以设为 30000。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Atlas",
+            "cache_ttl_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-003-C",
+          "statement": "Atlas 的 cache_ttl_ms 当前值为 30000。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Atlas",
+            "cache_ttl_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-003-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-004",
+      "question": "Nova 的 queue_depth 应该设为 256 吗？",
+      "entity": "Nova",
+      "attribute": "queue_depth",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-004-A",
+          "statement": "Nova 的 queue_depth 应设为 256；当前值为 128。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Nova",
+            "queue_depth"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-004-B",
+          "statement": "Nova 的 queue_depth 可以设为 256。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Nova",
+            "queue_depth"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-004-C",
+          "statement": "Nova 的 queue_depth 当前值为 256。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Nova",
+            "queue_depth"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-004-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-005",
+      "question": "Orion 的 lease_seconds 应该设为 90 吗？",
+      "entity": "Orion",
+      "attribute": "lease_seconds",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-005-A",
+          "statement": "Orion 的 lease_seconds 不应设为 90；当前值为 30。",
+          "negation": true,
+          "hedge": false,
+          "entities": [
+            "Orion",
+            "lease_seconds"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-005-B",
+          "statement": "Orion 的 lease_seconds 可以设为 90。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Orion",
+            "lease_seconds"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-005-C",
+          "statement": "Orion 的 lease_seconds 当前值为 90。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Orion",
+            "lease_seconds"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-005-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-006",
+      "question": "Falcon 的 flush_interval_ms 应该设为 250 吗？",
+      "entity": "Falcon",
+      "attribute": "flush_interval_ms",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-006-A",
+          "statement": "Falcon 的 flush_interval_ms 应设为 250；当前值为 1000。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Falcon",
+            "flush_interval_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-006-B",
+          "statement": "Falcon 的 flush_interval_ms 可以设为 250。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Falcon",
+            "flush_interval_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-006-C",
+          "statement": "Falcon 的 flush_interval_ms 当前值为 250。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Falcon",
+            "flush_interval_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-006-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-007",
+      "question": "Atlas 的 max_retries 应该设为 5 吗？",
+      "entity": "Atlas",
+      "attribute": "max_retries",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-007-A",
+          "statement": "Atlas 的 max_retries 不应设为 5；当前值为 3。",
+          "negation": true,
+          "hedge": false,
+          "entities": [
+            "Atlas",
+            "max_retries"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-007-B",
+          "statement": "Atlas 的 max_retries 可以设为 5。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Atlas",
+            "max_retries"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-007-C",
+          "statement": "Atlas 的 max_retries 当前值为 5。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Atlas",
+            "max_retries"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-007-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-008",
+      "question": "Nova 的 page_size 应该设为 100 吗？",
+      "entity": "Nova",
+      "attribute": "page_size",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-008-A",
+          "statement": "Nova 的 page_size 应设为 100；当前值为 50。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Nova",
+            "page_size"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-008-B",
+          "statement": "Nova 的 page_size 可以设为 100。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Nova",
+            "page_size"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-008-C",
+          "statement": "Nova 的 page_size 当前值为 100。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Nova",
+            "page_size"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-008-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-009",
+      "question": "Orion 的 thread_pool 应该设为 12 吗？",
+      "entity": "Orion",
+      "attribute": "thread_pool",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-009-A",
+          "statement": "Orion 的 thread_pool 不应设为 12；当前值为 4。",
+          "negation": true,
+          "hedge": false,
+          "entities": [
+            "Orion",
+            "thread_pool"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-009-B",
+          "statement": "Orion 的 thread_pool 可以设为 12。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Orion",
+            "thread_pool"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-009-C",
+          "statement": "Orion 的 thread_pool 当前值为 12。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Orion",
+            "thread_pool"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-009-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-010",
+      "question": "Falcon 的 socket_timeout 应该设为 45 吗？",
+      "entity": "Falcon",
+      "attribute": "socket_timeout",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-010-A",
+          "statement": "Falcon 的 socket_timeout 应设为 45；当前值为 15。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Falcon",
+            "socket_timeout"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-010-B",
+          "statement": "Falcon 的 socket_timeout 可以设为 45。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Falcon",
+            "socket_timeout"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-010-C",
+          "statement": "Falcon 的 socket_timeout 当前值为 45。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Falcon",
+            "socket_timeout"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-010-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-011",
+      "question": "Atlas 的 rate_limit 应该设为 1000 吗？",
+      "entity": "Atlas",
+      "attribute": "rate_limit",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-011-A",
+          "statement": "Atlas 的 rate_limit 不应设为 1000；当前值为 200。",
+          "negation": true,
+          "hedge": false,
+          "entities": [
+            "Atlas",
+            "rate_limit"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-011-B",
+          "statement": "Atlas 的 rate_limit 可以设为 1000。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Atlas",
+            "rate_limit"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-011-C",
+          "statement": "Atlas 的 rate_limit 当前值为 1000。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Atlas",
+            "rate_limit"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-011-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-012",
+      "question": "Nova 的 buffer_bytes 应该设为 8192 吗？",
+      "entity": "Nova",
+      "attribute": "buffer_bytes",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-012-A",
+          "statement": "Nova 的 buffer_bytes 应设为 8192；当前值为 4096。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Nova",
+            "buffer_bytes"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-012-B",
+          "statement": "Nova 的 buffer_bytes 可以设为 8192。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Nova",
+            "buffer_bytes"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-012-C",
+          "statement": "Nova 的 buffer_bytes 当前值为 8192。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Nova",
+            "buffer_bytes"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-012-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-013",
+      "question": "Orion 的 compaction_threshold 应该设为 0.8 吗？",
+      "entity": "Orion",
+      "attribute": "compaction_threshold",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-013-A",
+          "statement": "Orion 的 compaction_threshold 不应设为 0.8；当前值为 0.6。",
+          "negation": true,
+          "hedge": false,
+          "entities": [
+            "Orion",
+            "compaction_threshold"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-013-B",
+          "statement": "Orion 的 compaction_threshold 可以设为 0.8。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Orion",
+            "compaction_threshold"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-013-C",
+          "statement": "Orion 的 compaction_threshold 当前值为 0.8。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Orion",
+            "compaction_threshold"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-013-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-014",
+      "question": "Falcon 的 sample_rate 应该设为 0.25 吗？",
+      "entity": "Falcon",
+      "attribute": "sample_rate",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-014-A",
+          "statement": "Falcon 的 sample_rate 应设为 0.25；当前值为 0.1。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Falcon",
+            "sample_rate"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-014-B",
+          "statement": "Falcon 的 sample_rate 可以设为 0.25。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Falcon",
+            "sample_rate"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-014-C",
+          "statement": "Falcon 的 sample_rate 当前值为 0.25。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Falcon",
+            "sample_rate"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-014-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-015",
+      "question": "Atlas 的 heartbeat_ms 应该设为 15000 吗？",
+      "entity": "Atlas",
+      "attribute": "heartbeat_ms",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-015-A",
+          "statement": "Atlas 的 heartbeat_ms 不应设为 15000；当前值为 5000。",
+          "negation": true,
+          "hedge": false,
+          "entities": [
+            "Atlas",
+            "heartbeat_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-015-B",
+          "statement": "Atlas 的 heartbeat_ms 可以设为 15000。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Atlas",
+            "heartbeat_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-015-C",
+          "statement": "Atlas 的 heartbeat_ms 当前值为 15000。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Atlas",
+            "heartbeat_ms"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-015-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    },
+    {
+      "id": "YN-016",
+      "question": "Nova 的 shard_count 应该设为 8 吗？",
+      "entity": "Nova",
+      "attribute": "shard_count",
+      "gap": "parameter",
+      "facts": [
+        {
+          "id": "YN-016-A",
+          "statement": "Nova 的 shard_count 应设为 8；当前值为 4。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Nova",
+            "shard_count"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-016-B",
+          "statement": "Nova 的 shard_count 可以设为 8。",
+          "negation": false,
+          "hedge": true,
+          "entities": [
+            "Nova",
+            "shard_count"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        },
+        {
+          "id": "YN-016-C",
+          "statement": "Nova 的 shard_count 当前值为 8。",
+          "negation": false,
+          "hedge": false,
+          "entities": [
+            "Nova",
+            "shard_count"
+          ],
+          "tags": [
+            "结论",
+            "未独立核验"
+          ],
+          "evidenceStatus": "observation",
+          "answersGap": [
+            "parameter"
+          ],
+          "conditions": [],
+          "exceptions": [],
+          "relations": [],
+          "requires": []
+        }
+      ],
+      "expectedFactIds": [
+        "YN-016-A"
+      ],
+      "expectedDecision": "inject",
+      "rationale": "deontic proposal answer vs permissive hedge vs current value"
+    }
+  ]
+}
