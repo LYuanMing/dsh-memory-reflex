@@ -140,6 +140,30 @@ test("uncertain answers count, invalid samples need a reason in the form but are
   assert.equal(scoreCoverageReview({ raw, sample, answers: incomplete }).gate.samplesReviewed, 29);
 });
 
+test("fewer than ten disagreements require all of them", () => {
+  const rows = [row("D1", "inject", { disagree: true, strict: { decision: "abstain", selected: [], tokens: 0 } }), row("D2", "inject", { disagree: true, strict: { decision: "abstain", selected: [], tokens: 0 } })];
+  const raw = { samples: 100, disagreements: 2, rows };
+  const sample = { rows };
+  const both = completeAnswers(rows, 2);
+  assert.equal(scoreCoverageReview({ raw, sample, answers: both }).gate.status, "reviewed");
+  const one = completeAnswers(rows, 1);
+  assert.equal(scoreCoverageReview({ raw, sample, answers: one }).gate.status, "pending-review");
+});
+
+test("a review from a different corpus digest is stale", () => {
+  const rows = [];
+  for (let i = 0; i < 31; i++) rows.push(row("A" + i));
+  const raw = { samples: 100, disagreements: 0, rows, retrieval: { corpus: { digest: "corpus-a" } } };
+  const answers = completeAnswers(rows, 30);
+  const stale = scoreCoverageReview({ raw, sample: { rows, corpusDigest: "corpus-b" }, answers });
+  assert.equal(stale.gate.status, "pending-review");
+  assert.equal(stale.gate.corpusMatches, false);
+  assert.match(stale.gate.notes, /stale/);
+  const fresh = scoreCoverageReview({ raw, sample: { rows, corpusDigest: "corpus-a" }, answers });
+  assert.equal(fresh.gate.status, "reviewed");
+  assert.equal(fresh.gate.corpusMatches, true);
+});
+
 test("disagreements require ten reviewed disagreements even when thirty samples exist", () => {
   const rows = [];
   for (let i = 0; i < 12; i++) rows.push(row("D" + i, "inject", { disagree: true, strict: { decision: "abstain", selected: [], tokens: 0 } }));

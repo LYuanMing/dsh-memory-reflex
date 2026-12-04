@@ -51,6 +51,8 @@ node tools/release-check.mjs
 - 8 条候选预览（选中事实置顶；完整候选池在 raw 审计 JSON，不展开到页面）；
 - 注入/弃权原因与 Tier2「未参与对照」标记。
 
+**2026-12-04 补充**：`coverage-comparison-raw.json` 已绑定 `rawSha256` 与知识快照 `corpusDigest`（`sourceUri + revision` 的 sha1）。生产 topics 不是冻结快照：11-30 的 raw 是 14 次注入，12-04 重跑同一 100 题是 10 次注入；旧 40 条人审包不能直接用于新 raw。复核前必须重新生成 raw 与 sample，并让 reviewer 对同一 `corpusDigest` 作答；`score-coverage-review` 在 digest 不一致时会写 `stale-review`/`pending-review`。分歧门槛已改为 `min(10, disagreements)`。
+
 表单维度：问题有效性、上下文充分性、决策适当性、事实正确性（inject）、事实必要性（inject）、事实充分性（inject）、**检索遗漏**、**选择遗漏**（两个独立入口）、时效性（仅 P036）、模式比较（仅分歧）、置信度。允许 `uncertain`；样本无效必须勾 `invalid_sample` 并写原因。外部模型复核默认 `external_llm_review`，不得改成 `human_review`。
 
 门禁要求：

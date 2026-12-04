@@ -1564,3 +1564,11 @@
 - 结果：grounding 50/50；E3 78/78、E5 40/40；T5 P 33,258 ms、`erase.ok safe:true`、账本 1；coverage 修复前 12 inferred/10 strict/2 分歧，修复后 10/10/0。
 - 证据：`eval/results/coverage-stepguard-20261204.json`（3,109 B，SHA256 `1ca91f496f3a46e8d05b7b6bf0160d8005d6a26d7cdba702364a8a7effa16ac5`）；`eval/results/decision-t5-stepguard-20261204.json`（2,993 B，SHA256 `5a861daa5cb5d5f0f5acaf49182268e4622dbe877e46ce7645921d45cba77a42`）；标准 579/561+18（`tests-full-20261204p.txt`），full live 579/579（`q.txt`）。
 - 限制：coverage 用实时生产 topics，未冻结；旧 40 条人审包未重建；不是 Task Success 或人审质量。
+
+## 163. coverage 知识快照指纹与门禁（2026-12-04）
+
+- `eval/lib/corpus-digest.mjs` 以 `sourceUri + revision` 去重排序计算 sha1；`compare-coverage` 写 `retrieval.corpus` 与 gate 的 `rawSha256`/`corpusDigest`。
+- `build-coverage-review` 复制 `corpusDigest` 到 sample/template；`score-coverage-review` 对 digest 不等判 `stale-review`，分歧门槛改为 `min(10, disagreements)`。
+- 3 任务 smoke：3 topics，gate rawSha256 与实际文件一致，corpusDigest 与 raw 一致；smoke 输出已删除。
+- 测试：corpus 3/3、coverage review 9/9；标准 584/566+18（`tests-full-20261204r.txt`），full live 584/584（`s.txt`）。
+- 限制：未重建 40 条人审包；`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理。

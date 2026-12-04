@@ -2960,3 +2960,11 @@
 - **验证**：grounding 50/50；E3 78/78、E5 40/40；T5 P 33,258 ms、`erase.ok safe:true`、账本 1；coverage 重跑前 12 inferred/10 strict/2 分歧，修复后 10/10/0。修复后 T5 结果 `eval/results/decision-t5-stepguard-20261204.json`（SHA256 `5a861daa5cb5d5f0f5acaf49182268e4622dbe877e46ce7645921d45cba77a42`）。
 - **证据**：`eval/results/coverage-stepguard-20261204.json`（3,109 B，SHA256 `1ca91f496f3a46e8d05b7b6bf0160d8005d6a26d7cdba702364a8a7effa16ac5`），记录两行 before/after 与拒绝原因；`docs/evidence/tests-full-20261204p.txt`（43,478 B，SHA256 `95e50d5d60f6a68435733b3d580811a5a3c4c1a48a9755870698cbf4fe239543`，标准 579/561+18）、`tests-full-20261204q.txt`（43,380 B，SHA256 `d7555a94eafa5002869436a5119b6259d2bd4cfe50773033b1a993c8f782e26d`，full live 579/579）。
 - **限制**：coverage 使用实时生产 topics，不是冻结快照，旧 40 条人审包未重建；10/10/0 只说明这两条假注入被拒，不是 Task Success 或人审质量；规则由这两条观察引入，属于开发回归。
+
+## D-202：coverage 复核绑定知识快照与原始文件哈希（2026-12-04）
+
+- **问题**：coverage 复核门只看 `status=reviewed`，而 `eval/results/coverage-comparison-raw.json` 没有文件哈希或知识快照指纹。生产 topics 在 11-30 后继续增长，同一 100 题重跑从 14 次注入变成 10 次；旧 40 条人审包会静默指向另一份知识。另有两个逻辑缺陷：分歧数 1–9 时仍要求 10 条已复核分歧，永远无法满足；`disagreementsReviewed` 没有上限保护。
+- **修复**：新增 `eval/lib/corpus-digest.mjs` 的 `corpusFingerprint(rows)`，只对 `sourceUri + revision` 去重、排序后取 sha1，候选顺序和耗时不影响结果。`eval/compare-coverage.mjs` 把 `retrieval.corpus` 写进 raw，并把 `rawSha256`、`corpusDigest` 写进 gate；`build-coverage-review.mjs` 把 `corpusDigest` 复制到 sample/template；`score-coverage-review.mjs` 在 sample 与 raw 的 digest 都存在且不等时标 `stale-review`/`pending-review`，分歧门槛改为 `min(10, disagreements)`。
+- **验证**：3 任务 smoke 运行 `coverage-smoke` 得到 3 topics，`gate.rawSha256` 与实际文件 sha256 完全一致，`gate.corpusDigest` 与 raw `retrieval.corpus.digest` 一致；随后删除 smoke 输出并恢复 review 文件。`test/unit/corpus-digest.test.mjs` 3/3（顺序/重复、revision 变化、缺 sourceUri）；`test/unit/coverage-review.test.mjs` 9/9（新增 2 条：少于 10 个分歧需全部复核、不同 corpus digest 判 stale）。
+- **证据**：`docs/evidence/tests-full-20261204r.txt`（43,789 B，SHA256 `ef2c6c45ec755c1d57fe7b8225b608ca0839df2968df33597d0f90b006f75ff0`，标准 584/566+18）、`tests-full-20261204s.txt`（43,692 B，SHA256 `20c2ed096bd2faa3e0d405294977a8008cf10b768d9ac6e071fecc452ed7b2d8`，full live 584/584）。
+- **限制**：本轮没有重建 40 条人审包，`coverage-quality` 仍为 pending；旧 sample 没有 `corpusDigest`，按 legacy 处理，不会被误判 stale，但也不会自动获得快照保证；生产 topics 仍非冻结，下一次复核必须重新生成 raw/sample 并让 reviewer 对新 digest 作答。

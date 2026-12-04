@@ -1553,3 +1553,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 标准 579 / 561 pass + 18 skipped；full live 579/579（`tests-full-20261204p.txt`、`q.txt`）。
 - 限制：coverage 用的是实时生产 topics，不是冻结快照；旧 40 条人审包未重建；10/10/0 不是 Task Success 或人审质量；规则由这两条观察引入。
 - 证据 `eval/results/coverage-stepguard-20261204.json`（3,109 B，SHA256 `1ca91f49…6ac5`）；`eval/results/decision-t5-stepguard-20261204.json`（SHA256 `5a861daa…7a42`）；D-201。
+
+### 2.105 coverage 复核绑定知识快照与原始哈希（2026-12-04）
+
+- 旧 gate 只认 `status=reviewed`，不绑定 `coverage-comparison-raw.json` 的文件哈希或知识快照。生产 topics 在 11-30 后继续增长，同一 100 题重跑由 14 次注入降到 10 次，旧人审包会静默指向另一份知识。
+- 新增 `eval/lib/corpus-digest.mjs`：按 `sourceUri + revision` 去重排序取 sha1；`compare-coverage` 写 `retrieval.corpus`、gate 的 `rawSha256`/`corpusDigest`；`build-coverage-review` 把 digest 复制到 sample/template；`score-coverage-review` 在 digest 不等时判 `stale-review`/`pending-review`。
+- 同时修复分歧门槛：`min(10, disagreements)`，分歧少于 10 时不再要求不可能达到的 10 条。
+- 3 任务 smoke 验证 `gate.rawSha256` 等于实际文件哈希、`gate.corpusDigest` 等于 raw 的 corpus digest；smoke 输出已删除。
+- 测试：corpus 3/3、coverage review 9/9；标准 584/566+18、full live 584/584（`tests-full-20261204r.txt`、`s.txt`）。
+- 限制：未重建 40 条人审包，`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理；生产 topics 仍非冻结。

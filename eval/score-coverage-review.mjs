@@ -64,8 +64,12 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
   const disagreements = Number(raw?.disagreements ?? 0);
   const samples = Number(raw?.samples ?? raw?.rows?.length ?? 0);
   const human = sourceLabel === "human_review" && sourceReviewer.length > 0 && !MODEL_REVIEWER.test(sourceReviewer);
-  const coverage = disagreements > 0 ? disagreementsReviewed >= 10 : samplesReviewed >= 30;
-  const reviewed = human && samples >= 30 && coverage;
+  const sampleCorpus = sample?.corpusDigest ?? sample?.corpus?.digest ?? null;
+  const rawCorpus = raw?.retrieval?.corpus?.digest ?? null;
+  const corpusMatches = sampleCorpus && rawCorpus ? sampleCorpus === rawCorpus : null;
+  const requiredDisagreements = Math.min(10, disagreements);
+  const coverage = disagreements > 0 ? disagreementsReviewed >= requiredDisagreements : samplesReviewed >= 30;
+  const reviewed = human && samples >= 30 && corpusMatches !== false && coverage;
   const gate = {
     schemaVersion: 2,
     status: reviewed ? "reviewed" : "pending-review",
@@ -80,9 +84,13 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
     modes: raw?.modes ?? ["inferred", "strict", "tier2"],
     counts: raw?.counts ?? null,
     rawSha256: rawSha256 ?? null,
+    corpusDigest: sampleCorpus ?? rawCorpus,
+    corpusMatches,
     notes: reviewed
       ? "Human-reviewed coverage comparison; " + samplesReviewed + " samples reviewed (" + disagreementsReviewed + " disagreements)."
-      : "Coverage comparison not yet certified: " + samplesReviewed + " valid samples reviewed, " + invalidSamples + " invalid; requires human_review with " + (disagreements > 0 ? ">=10 reviewed disagreements" : ">=30 reviewed samples") + "."
+      : corpusMatches === false
+        ? "Coverage review is stale: the reviewed corpus digest does not match the current raw corpus."
+        : "Coverage comparison not yet certified: " + samplesReviewed + " valid samples reviewed, " + invalidSamples + " invalid; requires human_review with " + (disagreements > 0 ? ">= " + requiredDisagreements + " reviewed disagreements" : ">=30 reviewed samples") + "."
   };
   return {
     gate,

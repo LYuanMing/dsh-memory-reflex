@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "cfd8e7db654ad72445e1af71c67ce99dc8dae25b4299a0fbf746a6cab535a3ab",
-      "bytes": 352460
+      "sha256": "cb1892c79eb566fac094177a6e20bb28d90bd59fcf447812b19eabbbfcd7d7ae",
+      "bytes": 354616
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "6232d0848d47d945e5b0a8770d2625ba3c2d828097f5de0a5bf08be4c2c25d6c",
-      "bytes": 203391
+      "sha256": "d5d87035692d9f5f5a18275e32082fab224013bf57b645dc7c5747e84d446eef",
+      "bytes": 204573
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -214,13 +214,13 @@
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
-      "sha256": "e773cc6b73afe73683fcaba105ee02825e33672c40f2392481b32b821b1d5f22",
-      "bytes": 6374
+      "sha256": "b1e0f021aa89d4129c9c5086a2f72a002c3a46d4192177abf57e96c2cc68138c",
+      "bytes": 6915
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "04b27118eab777db87d1db2a636cef578f31b251b71cb606170310fca277f57a",
-      "bytes": 213727
+      "sha256": "27fdb4c45bccd88edfe1ba1232add9b84e9c04593937542feb64e1cfef417414",
+      "bytes": 214511
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,7 +1034,7 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "e04e573d14dbf93909d43e9b7ce5b20d21a7fb74635424a2377a6159203138f2",
+      "sha256": "a147ac22e42ffd0f3e1476b456c8f841e49bd145638b8f72ac77eeaa14d03e0d",
       "bytes": 24360
     },
     "realExecutionTaskBenchmark": {
@@ -8105,6 +8105,33 @@
           "old 40-row human review package not rebuilt",
           "not Task Success"
         ]
+      },
+      "coverageCorpusDigest": {
+        "status": "tooling-tested",
+        "buildCommit": "9113f0e",
+        "evidence": [
+          "eval/lib/corpus-digest.mjs",
+          "eval/compare-coverage.mjs",
+          "eval/build-coverage-review.mjs",
+          "eval/score-coverage-review.mjs"
+        ],
+        "smoke": {
+          "tasks": 3,
+          "topics": 3,
+          "rawSha256Matched": true,
+          "corpusDigestMatched": true
+        },
+        "tests": {
+          "corpus": 3,
+          "coverageReview": 9,
+          "standard": 584,
+          "fullLive": 584
+        },
+        "limitations": [
+          "human review package not rebuilt",
+          "current gate remains pending-review",
+          "live corpus is not frozen"
+        ]
       }
     },
     "capabilities": [
@@ -8249,20 +8276,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-04T00:16:58.473Z",
+  "updatedAt": "2026-12-04T00:31:21.818Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204p.txt",
-    "standardSha256": "95e50d5d60f6a68435733b3d580811a5a3c4c1a48a9755870698cbf4fe239543",
-    "standardBytes": 43478,
+    "standard": "docs/evidence/tests-full-20261204r.txt",
+    "standardSha256": "ef2c6c45ec755c1d57fe7b8225b608ca0839df2968df33597d0f90b006f75ff0",
+    "standardBytes": 43789,
     "count": {
-      "tests": 579,
-      "standardPass": 561,
+      "tests": 584,
+      "standardPass": 566,
       "skipped": 18,
-      "livePass": 579
+      "livePass": 584
     },
-    "full": "docs/evidence/tests-full-20261204q.txt",
-    "fullSha256": "d7555a94eafa5002869436a5119b6259d2bd4cfe50773033b1a993c8f782e26d",
-    "fullBytes": 43380
+    "full": "docs/evidence/tests-full-20261204s.txt",
+    "fullSha256": "20c2ed096bd2faa3e0d405294977a8008cf10b768d9ac6e071fecc452ed7b2d8",
+    "fullBytes": 43692
   }
 }
