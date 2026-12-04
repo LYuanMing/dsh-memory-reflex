@@ -54,23 +54,23 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "a0c33454f75e66169e775fcbde4b81b34cfe75cf39111bf837b9ec0d1530cec4",
-      "bytes": 370422
+      "sha256": "fb53d276078a3b0cb32f883154676a3553110161f3a7e3c693c9954b464d49f6",
+      "bytes": 373053
     },
     "capability": {
       "path": "docs/capability-report.md",
-      "sha256": "d3e1820681d14b4ec189378944fe8b8708d2b8bd36c95103d0fae99ec53a5b14",
-      "bytes": 44415
+      "sha256": "04b17cb9a719cffb3b25429fc9b727c57999b649d736762540276c21b03b0032",
+      "bytes": 44868
     },
     "implementation": {
       "path": "docs/implementation-report.md",
-      "sha256": "5300c0233e81ebfa53d658e0a988d2cc23140bef0ab2de5a0462d80e191c6070",
-      "bytes": 26425
+      "sha256": "69169ec9d96ac10f0798dfbd9cb13e769d20d752841f4acd1f4510ae8e181d20",
+      "bytes": 26797
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "f76e008f4abe63752e57ba532b9fb585ee8f9a3e42f6c2f269eb5404e9fe25b8",
-      "bytes": 212238
+      "sha256": "8ec337d1947f14fb53cd164d4bb8606653652f6c3dda5d5a0ece673e54f549f3",
+      "bytes": 215176
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -104,8 +104,8 @@
     },
     "jointEvaluation": {
       "path": "docs/JOINT_EVALUATION_REPORT.md",
-      "sha256": "eeb0f81fd91389aed7676671ae116b7416c20f4d6eb142a93708313bc905bdd8",
-      "bytes": 43330
+      "sha256": "8f9d127c88132f0c2232e617d33cee1d7cf266f84c0569a683cd5b3bdb17f9cd",
+      "bytes": 43691
     },
     "mcpReadonly": {
       "path": "docs/evidence/MCP-READONLY-20261129.txt",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "37187d3b7886e2d69f5fcd46d222430815f15c2dae2fb09c47dd9f685df8eae4",
-      "bytes": 98812
+      "sha256": "2dc53f739f0d6b3c0c5beead7a1c27c689bf621cc27150bad143a52e38bcc29e",
+      "bytes": 98906
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -214,13 +214,13 @@
     },
     "reviewHandoff": {
       "path": "docs/review-handoff.md",
-      "sha256": "07956cc5caea2c28a7cb11cd3c7636ef067b91a70962123acb6aa432db6b51f4",
-      "bytes": 7499
+      "sha256": "c6287c64cf1fd2e7b8b614f86591e27956bbae80a56f3a0f47b415b5840f87f4",
+      "bytes": 8422
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "920a1b3923840a82527be6761644ff1d78da5192a504ffd888c13d87f57419c5",
-      "bytes": 223202
+      "sha256": "385d1fda4a2042632bd8a7f2b25d6ce175f6c18bae04a6b858193ad640b39470",
+      "bytes": 225518
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -649,8 +649,8 @@
     },
     "m31928ValidationStatus": {
       "path": "docs/M31928_VALIDATION_STATUS.md",
-      "sha256": "2da7ec2e5613451814263b1795fdc5da5bf3cc15613fd0565fb00d858054ac85",
-      "bytes": 10856
+      "sha256": "702cf2d752ad8ebd594662b0a60d18ce4005cf4183d9e5c12533661475c0c37b",
+      "bytes": 10960
     },
     "injectedHistoryCorrection": {
       "path": "docs/evidence/INJECTED-HISTORY-CORRECTION-REAL-20261201.json",
@@ -1529,24 +1529,30 @@
         "noRealLedger": true,
         "log": "docs/evidence/shadow-decisions.jsonl",
         "window": "eval/review/shadow-window.json",
-        "observationDays": 0.18,
-        "decisions": 4,
-        "sessions": 1
+        "observationDays": 0.01,
+        "decisions": 92,
+        "sessions": 3,
+        "firstAt": "2026-12-04T08:30:21.327Z",
+        "lastAt": "2026-12-04T08:50:16.679Z",
+        "since": "2026-12-04T08:29:46.000Z",
+        "codeVersion": "ca38c5b",
+        "runtimeFingerprint": "sha256:66988c516ec8ab9542d20ea15296588566e94fbada3267acd4c6e92f17ffcb66",
+        "generatedAt": "2026-12-04T08:50:38.927Z"
       },
       "tests": {
-        "standard": "docs/evidence/tests-full-20261204ag.txt",
-        "standardSha256": "a56b0db6f26c7286cfffaa309b1e5ecc7b1f646986a82c0372ee55a91a80837d",
-        "standardBytes": 45807,
+        "standard": "docs/evidence/tests-full-20261204ah.txt",
+        "standardSha256": "fa15b27df591feb4752ddc3d570c0e0535822ffe227187eb91bca9c3052cd5a6",
+        "standardBytes": 45972,
         "count": {
-          "tests": 603,
-          "standardPass": 585,
+          "tests": 605,
+          "standardPass": 587,
           "skipped": 18,
-          "livePass": 603,
+          "livePass": 605,
           "liveSkipped": 0
         },
-        "full": "docs/evidence/tests-live-20261204ag.txt",
-        "fullSha256": "0fc23c4df461b2ada65f1792ca90e359cf805e1915d21068e07cebb300648e05",
-        "fullBytes": 45735
+        "full": "docs/evidence/tests-live-20261204ah.txt",
+        "fullSha256": "3fd24be0bb8a0ec10f7a95c96a7515a875e82e637f036aedf3fd0edca6445b3f",
+        "fullBytes": 45878
       },
       "childIsolation": {
         "status": "pass",
@@ -2553,10 +2559,9 @@
         "tests": "test/unit/release.test.mjs",
         "blocked": [
           "shadow-window",
-          "human-review",
-          "coverage-quality"
+          "human-review"
         ],
-        "note": "expected blocks: shadow window 0/14 days after reset to the current runtime fingerprint; no human_review-labelled 100-task review (external_llm_review does not count); coverage-quality 12/30 after D-208 row-digest binding, with a 28-row delta (14 stale + 14 no valid answer) still to review. coverageMode remains inferred; production Active/Tier2 stay off."
+        "note": "expected blocks: shadow window 0.01/14 days on the current runtime fingerprint; independent 100-task human_review is still 0 (coverage 35/30 does not substitute). coverage-quality passed at 35/30 on 2026-12-04, but injected-fact appropriateness was 5/10 (P036/P047/P048/P054/P056 inappropriate; P034 suspected retrieval miss, P059 selection miss). coverageMode remains inferred; production Active/Tier2 stay off."
       },
       "humanReview": {
         "status": "blocked",
@@ -2575,16 +2580,33 @@
         "necessaryNo": 7,
         "necessaryUncertain": 2,
         "humanReviewCount": 0,
-        "note": "D-027: the 20 rows were judged by an external model, not by a human; they answered only the v1 three dimensions and cannot be rescored under schema v2. Release gate requires labelSource=human_review."
+        "note": "D-027: the 20 old rows are external_llm_review and cannot satisfy the gate. Independent 100-task human_review is still 0; coverage 35/30 is a different gate and does not substitute. A 20-row gate sample is available in eval/review/gate20-sample.json / gate20-form.html; score with node eval/score-review.mjs <answers> eval/review/gate20-sample.json.",
+        "gate20": {
+          "sample": "eval/review/gate20-sample.json",
+          "form": "eval/review/gate20-form.html",
+          "template": "eval/review/gate20-template.json",
+          "sampleSha256": "3b0f15a381ef83bf5d06c6807f469035a17155d8aa3f86f1d320eba56a1a0422",
+          "sampleBytes": 9528,
+          "formSha256": "27a1d6da9984baa70bcf1f93d9326b2a58d8d3bd61cf0d8524247502abdae1d8",
+          "formBytes": 20242,
+          "note": "20 deterministic rows (10 inject/10 abstain); not the 100-task full review; satisfies human-review gate only when scored reviewed=20, missing=0 with a non-model reviewer."
+        }
       },
       "coverageQuality": {
-        "status": "pending-review",
+        "status": "pass",
         "labelSource": "human_review",
         "samples": 100,
         "disagreements": 0,
-        "samplesReviewed": 12,
+        "samplesReviewed": 35,
         "disagreementsReviewed": 0,
-        "note": "D-208: per-row coverageRowDigest binds an answer to the exact judgement inputs (question, context, known facts, selected fact metadata, reasons, checks). Current 40 rows: 12 valid, 14 stale, 14 without a valid answer; 12/30 required. The 28-row delta form must be reviewed by a human."
+        "note": "D-208/D-209: per-row coverageRowDigest binds an answer to the exact judgement inputs. 2026-12-04 LYM human review: 35/30, 0 disagreements, 0 invalid, 1 stale; gate input matches rawSha256 and corpusDigest. Injected facts appropriate in only 5/10; P036/P047/P048/P054/P056 inappropriate; P034 suspected Topic-level retrieval miss; P059 selection miss (correct fact rejected by necessity). The 35/100 coverage review does not replace the independent 100-task human review.",
+        "staleAnswers": 1,
+        "reviewedAt": "2026-12-04T08:41:25.061Z",
+        "gateSha256": "e65129c286288bf129fd8190e22f8f588685af9cceba5d8c1e130c9b85218d54",
+        "decisionYes": 23,
+        "decisionNo": 7,
+        "retrievalMissYes": 0,
+        "selectionMissYes": 1
       },
       "shadowMetrics": {
         "status": "measured-one-session",
@@ -2760,7 +2782,7 @@
         }
       },
       "coverageComparison": {
-        "status": "pending-review",
+        "status": "reviewed",
         "script": "eval/compare-coverage.mjs",
         "raw": "eval/results/coverage-comparison-raw.json",
         "gateInput": "eval/review/coverage-comparison.json",
@@ -2776,7 +2798,7 @@
         "strictInject": 10,
         "disagreements": 0,
         "tier2": "unavailable: not participating; no model endpoint, not fabricated",
-        "note": "D-208: raw rebuilt at 2026-12-04 (100 samples, 10/10 inject, 0 disagreements). Only answers whose rowDigest matches the current row count; current 40 rows: 12 valid, 14 stale, 14 without a valid answer. 28-row delta review remains.",
+        "note": "D-208/D-209: 2026-12-04 LYM human review of 23 delta rows merged with 12 prior valid rows; 35/30, 0 disagreements. 10 injected facts: 5 appropriate, 5 inappropriate (P036/P047/P048/P054/P056); P034 suspected retrieval miss, P059 selection miss. This is not a full 100-task review.",
         "shadow": {
           "module": "core/select/compare-coverage.mjs",
           "tool": "tools/coverage-shadow.mjs",
@@ -2829,7 +2851,8 @@
           "sample": "eval/review/coverage-sample.json",
           "template": "eval/review/coverage-answers.template.json",
           "formFile": "eval/review/coverage-form.html",
-          "status": "pending-review"
+          "status": "reviewed",
+          "answers": "eval/review/coverage-answers.merged.json"
         },
         "decision": "D-031/D-093/D-094/D-099",
         "rawSha256": "2ca692a3b795f0d43084bc6c10d7116ae45e903f2bb560edb9687f12a5cd347e",
@@ -2848,10 +2871,10 @@
         },
         "labelSource": "human_review",
         "reviewer": "LYM",
-        "samplesReviewed": 12,
+        "samplesReviewed": 35,
         "disagreementsReviewed": 0,
-        "reviewedAt": null,
-        "gateSha256": "82f45a5e5107da0a4ae73c25aad3200e9a7d91c4e41e7a49b9c00f709bd58484",
+        "reviewedAt": "2026-12-04T08:41:25.061Z",
+        "gateSha256": "e65129c286288bf129fd8190e22f8f588685af9cceba5d8c1e130c9b85218d54",
         "externalReview": {
           "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
           "labelSource": "external_llm_review",
@@ -2898,7 +2921,11 @@
           "templateSha256": "2c60ffc68f415c636cbce5c72140e23ac09a72426d0b6e1d055487d41f334bf9",
           "decision": "D-208",
           "note": "28 rows: 14 current rows without a valid answer plus 14 stale rows whose rowDigest changed. Each row carries its own digest; only reviewed rows merge."
-        }
+        },
+        "invalidSamples": 0,
+        "staleAnswers": 1,
+        "corpusDigest": "2f90fdd9653f3413a9ca622472545a530cb012f8",
+        "corpusMatches": true
       },
       "syncBudget": {
         "status": "pass",
@@ -4240,7 +4267,7 @@
       },
       "reviewCoverage": {
         "schemaVersion": 2,
-        "status": "pending-review",
+        "status": "reviewed",
         "decision": "D-094",
         "script": "eval/build-coverage-review.mjs",
         "formModule": "eval/coverage-review-form.mjs",
@@ -4323,13 +4350,13 @@
         "tests": "test/unit/coverage-review.test.mjs",
         "testsCount": "13/13",
         "testsEvidence": {
-          "standard": "docs/evidence/tests-full-20261204ag.txt",
-          "fullLive": "docs/evidence/tests-live-20261204ag-summary.txt"
+          "standard": "docs/evidence/tests-full-20261204ah.txt",
+          "fullLive": "docs/evidence/tests-live-20261204ah.txt"
         },
         "verified": {
           "selectedInFullPool": 14,
           "fullPoolCaptured": 40,
-          "human30": "12/30 valid; 28-row delta pending (14 stale + 14 no valid answer)",
+          "human30": "35/30 valid (12 prior + 23 delta); 5/10 injected facts appropriate",
           "external30": "pending-review",
           "assistantReviewer": "pending-review",
           "disagreement10of12": "pending-review",
@@ -4338,19 +4365,19 @@
           "uncertainAllowed": true,
           "selectedInPreview": 14
         },
-        "note": "D-208: per-row rowDigest binds an answer to the exact judgement inputs. Current 40 rows: 12 valid, 14 stale, 14 without a valid answer; the 28-row delta form remains for human review. Machine expectations are not embedded; only human_review with a non-model reviewer can pass; rawSha256 and each rowDigest are checked.",
+        "note": "D-208/D-209: 35/30 per-row human_review passed on 2026-12-04. The merged answer file is eval/review/coverage-answers.merged.json; the delta answer file has 23 rows (5 REV-* excluded). Quality is weak: 5/10 injected facts appropriate; this does not replace independent 100-task human_review.",
         "candidatePreview": 8,
         "fullPoolInForm": false,
         "answers": {
-          "path": "eval/review/coverage-answers.human.v2.json",
-          "bytes": 21082,
-          "sha256": "2297729cdd89556b8cefe6e0c899e22a0c9496e7397bdee20eebf41d76a56c08",
+          "path": "eval/review/coverage-answers.merged.json",
+          "bytes": 31391,
+          "sha256": "1dd248003c3aa08b86d70944c32e5fcb7d748c26ca7c6ada0dbc78731d40bba1",
           "labelSource": "human_review",
           "reviewer": "LYM"
         }
       },
       "coverageDelta": {
-        "status": "pending-review",
+        "status": "reviewed",
         "build": "eval/build-coverage-delta.mjs",
         "merge": "eval/merge-coverage-answers.mjs",
         "ids": [
@@ -4390,7 +4417,7 @@
         "sampleSha256": "6bc732c55f4c2a3846f50170c37b1e046ae56a64e6495de9eb1cf85c2320a446",
         "decision": "D-208",
         "templateSha256": "2c60ffc68f415c636cbce5c72140e23ac09a72426d0b6e1d055487d41f334bf9",
-        "note": "28 rows: 14 current rows without a valid answer plus 14 stale rows whose rowDigest changed. Each row carries its own digest; only reviewed rows merge."
+        "note": "28 rows built; 23 reviewed by LYM on 2026-12-04 (5 REV-* excluded from scoring), merged into 35/30. Each row carries its own digest; only matching rows score."
       },
       "kscValidity": {
         "status": "shadow-observed-with-limitations",
@@ -8537,21 +8564,21 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-04T07:25:00.000Z",
+  "updatedAt": "2026-12-04T09:05:00.000Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204ag.txt",
-    "standardSha256": "a56b0db6f26c7286cfffaa309b1e5ecc7b1f646986a82c0372ee55a91a80837d",
-    "standardBytes": 45807,
+    "standard": "docs/evidence/tests-full-20261204ah.txt",
+    "standardSha256": "fa15b27df591feb4752ddc3d570c0e0535822ffe227187eb91bca9c3052cd5a6",
+    "standardBytes": 45972,
     "count": {
-      "tests": 603,
-      "standardPass": 585,
+      "tests": 605,
+      "standardPass": 587,
       "skipped": 18,
-      "livePass": 603,
+      "livePass": 605,
       "liveSkipped": 0
     },
-    "full": "docs/evidence/tests-live-20261204ag.txt",
-    "fullSha256": "0fc23c4df461b2ada65f1792ca90e359cf805e1915d21068e07cebb300648e05",
-    "fullBytes": 45735
+    "full": "docs/evidence/tests-live-20261204ah.txt",
+    "fullSha256": "3fd24be0bb8a0ec10f7a95c96a7515a875e82e637f036aedf3fd0edca6445b3f",
+    "fullBytes": 45878
   }
 }

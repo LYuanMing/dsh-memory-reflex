@@ -1,6 +1,8 @@
 # Implementation Report
 
 > 基线：`dsh-memory-reflex-dev-doc-v3.1.md`（SHA256 `c49dbee7…ca2e`）。状态以代码、测试与真机日志为准。
+> **历史检查点（2026-11-30）**。当前状态（2026-12-04）：coverage-quality 已以 35/30 逐行 human_review 通过；release-check 只剩 shadow-window（0.01/14 天，当前指纹匹配）与 human-review（独立 100 条仍 0）两项 block；测试 605（标准 587 pass + 18 skipped，full live 605/605）。下文所有“当前”均指 2026-11-30。
+>
 > 本报告记录 2026-11-30 检查点：核心链路可运行；19 项能力机制全部实现；m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重与 Tier2 隔离评估已落地；GPT 复核驱动的实体属性绑定/时效优先修复已落地（D-099）；20 条复核为 external_llm_review（非人审，D-027），100 条复核包与 59 行真实工作负载标注模板待人工填写；发布检查仍 block shadow-window、human-review 与 coverage-quality（raw 重建后 4 条变更样本待增量复核）。
 
 ## 模块状态

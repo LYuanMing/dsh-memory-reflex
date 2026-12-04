@@ -134,8 +134,10 @@ export function renderScoreMarkdown(score, { sample = "eval/review/sample-v2.jso
 
 export function main() {
   const answerPath = process.argv[2];
-  if (!answerPath) { console.error("usage: node eval/score-review.mjs <answers.json>"); process.exit(2); }
-  const samplePath = resolve(import.meta.dirname, "review/sample-v2.json");
+  if (!answerPath) { console.error("usage: node eval/score-review.mjs <answers.json> [sample.json]"); process.exit(2); }
+  const samplePath = process.argv[3]
+    ? resolve(process.argv[3])
+    : resolve(import.meta.dirname, "review/sample-v2.json");
   const rows = JSON.parse(readFileSync(samplePath, "utf8"));
   const answers = JSON.parse(readFileSync(answerPath, "utf8"));
   const score = scoreReview(rows, answers);

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Reflex 发布门禁人工复核（20 条分层样本）</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#d8dee8;--accent:#2457c5;--warn:#9a3412;--ok:#166534}
+@media (prefers-color-scheme:dark){:root{--bg:#11151c;--card:#181f2a;--ink:#e6edf7;--muted:#9aa7b8;--line:#2d394a;--accent:#7aa2ff;--warn:#fdba74;--ok:#86efac}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 22px}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+input[type=text],select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.on{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1040px;margin:0 auto;padding:18px 18px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.card.invalid{opacity:.6}
+.card h2{font-size:16px;margin:0 0 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);font-weight:400}
+.pill.inject{color:var(--ok);border-color:#86efac}
+.pill.abstain{color:#92400e;border-color:#fcd34d}
+.pill.prior{color:#6b21a8;border-color:#d8b4fe}
+.q{font-weight:600;margin:8px 0 10px}
+.facts{margin:8px 0 12px;padding-left:20px}
+.facts li{margin:4px 0}
+.muted{color:var(--muted);font-size:13px}
+.askrow{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.asklabel{min-width:112px;font-weight:600}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{display:inline-flex;gap:4px;align-items:center;font-size:14px}
+.help{color:var(--muted);font-size:12px;flex-basis:100%}
+textarea{width:100%;min-height:42px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:8px}
+.warn{color:var(--warn)}
+.done{color:var(--ok)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Memory Reflex 发布门禁人工复核（20 条分层样本）</h1>
+  <div class="sub">20 条样本，其中机器期望与期望事实已隐藏；已有 0 条先验判断未复核。允许“不确定/不适用”和“样本无效”。生成时间：2026-12-04T07:50:56.934Z</div>
+  <div class="bar">
+    <input id="reviewer" type="text" placeholder="复核人（必填；模型复核请注明）" autocomplete="off">
+    <select id="labelSource">
+      <option value="human_review">human_review（人工独立复核）</option>
+      <option value="external_llm_review">external_llm_review（外部模型复核）</option>
+    </select>
+    <span id="progress" class="muted">0 / 20 已判定</span>
+    <button id="download" class="primary" disabled>下载 answers.gate20.json</button>
+    <button id="reset">重置</button>
+  </div>
+  <div class="bar" id="filters">
+    <button data-filter="all" class="on">全部 20</button>
+    <button data-filter="remaining">未复核 20</button>
+    <button data-filter="labeled">已有判断 0</button>
+  </div>
+  <div class="sub" style="margin-top:8px">下载后放到 <code>eval/review/answers.review.json</code>，运行 <code>node eval/score-review.mjs eval/review/answers.review.json</code>，再运行 <code>node tools/release-check.mjs</code>。只有 <code>labelSource=human_review</code> 才会被计入人工复核门禁。</div>
+</header>
+<main id="root"></main>
+<script>window.__REVIEW_ROWS__ = [{"id":"R-003","taskId":"REV-003","question":"DSHarness 对应哪个版本？","needKind":"knowledge","gapType":"version","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-010","taskId":"REV-010","question":"turn 的操作步骤是什么？","needKind":"procedure","gapType":"step","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-016","taskId":"REV-016","question":"ZZZ-UNKNOWN-6 是什么？","needKind":"knowledge","gapType":"definition","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-022","taskId":"V2-P022","question":"评分截断时，scoreThreshold 应设为多少？","needKind":"constraint","gapType":"parameter","decided":"inject","reason":null,"tokens":171,"selected":[{"id":"F5509240b09","statement":"用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPerTurn=6000）、memoryGain（enabled、threshold=0.3）、filter（deduplicateByUri/Content、excludeInjectedContext、excludeMemoryTools）、logging；建议先 Shadow Mode 验证触发质量再开 Active。"}],"prior":null},{"id":"R-026","taskId":"V2-P026","question":"单次 recall 最多分配多少 token（maxTokensPerRecall）？","needKind":"constraint","gapType":"parameter","decided":"inject","reason":null,"tokens":171,"selected":[{"id":"F5509240b09","statement":"用户建议第一版配置含 enabled、mode（off/shadow/active）、triggers（newEntity/toolError/repeatedOperation/taskTransition/knowledgeConflict/contextRecovery）、recall（topK=5、scoreThreshold=0.45、timeoutMs=3000、cooldownMs=5000、maxRecallsPerTurn=8、maxTokensPerRecall=1500、maxTokensPerTurn=6000）、memoryGain（enabled、threshold=0.3）、filter（deduplicateByUri/Content、excludeInjectedContext、excludeMemoryTools）、logging；建议先 Shadow Mode 验证触发质量再开 Active。"}],"prior":null},{"id":"R-030","taskId":"V2-P030","question":"单条 capture 最多保留多少字符（captureMaxLength）？","needKind":"constraint","gapType":"parameter","decided":"inject","reason":null,"tokens":129,"selected":[{"id":"F54971e3e0d","statement":"代码路径确认生效的键：`captureMaxLength=50000`（`shared/capture-utils.mjs` 截断，默认 24000）、`captureToolMaxChars=100000`（默认 1000000）、`recallMaxTokens=6000`（`shared/recall-core.mjs`，默认 1600）、`recallQueryExpansion=auto`、`recallDedupTurns=3`（默认 5）、`recallCompress=off`（注入块为原始摘要）。"}],"prior":null},{"id":"R-034","taskId":"V2-P034","question":"recall 超时，recallTimeoutMs 应设为多少毫秒？","needKind":"constraint","gapType":"parameter","decided":"inject","reason":null,"tokens":66,"selected":[{"id":"F3e8b92eae4","statement":"`timeoutMs=30000`：doctor 显示 timeouts 30000ms request（原 10000）；`recallTimeoutMs=120000` 由 doctor 与 plugin-config 派生确认。"}],"prior":null},{"id":"R-038","taskId":"V2-P038","question":"自动提交前 message_count_threshold 应设为多少条消息？","needKind":"constraint","gapType":"parameter","decided":"inject","reason":null,"tokens":158,"selected":[{"id":"F2c7ecf76dd","statement":"用户示例配置：`ov.conf` 中 `memory.extraction_enabled=true`、`custom_templates_dir=/opt/openviking/custom-memory`、`session_auto_commit.enabled=true`、`idle_backend=local`、`check_interval_seconds=60`；session 侧 `auto_commit_policy` 建议初始值 pending_token_threshold=8000、message_count_threshold=30、idle_timeout_seconds=600、keep_recent_count=6、min_commit_interval_seconds=120。用户明确这些是实验初始值，非官方最佳参数。"}],"prior":null},{"id":"R-042","taskId":"V2-P042","question":"commitTokenThreshold 应设为多少 token？","needKind":"constraint","gapType":"parameter","decided":"inject","reason":null,"tokens":53,"selected":[{"id":"F8bdf5badf8","statement":"`commitTokenThreshold=8000`：本会话 `pending_tokens=49573`，已产生 11 条排队提交。"}],"prior":null},{"id":"R-046","taskId":"V2-P046","question":"长文档 embedding 的 max_input_tokens 应降到多少？","needKind":"constraint","gapType":"parameter","decided":"inject","reason":null,"tokens":114,"selected":[{"id":"Fe73434b8b8","statement":"`viking://resources/mnemon/...` 下有 2 条历史任务因 embedding 输入超过 bge 的 8192 上下文报 413（发生在改配置之前）。现 `max_input_tokens=4096` 截断已生效，同类长文档不会再撞；若再出现可降到 2048。"}],"prior":null},{"id":"R-050","taskId":"V2-P050","question":"pathlock 获取租约时 timeout_secs 默认取多少秒？","needKind":"constraint","gapType":"parameter","decided":"inject","reason":null,"tokens":112,"selected":[{"id":"F229d0ca2b0","statement":"`.path.ovlock` 是会泄漏的路径租约，`pyagfs/async_client.py:363` 的 `pathlock_acquire_*` 默认 `timeout_secs=0.0`——既不等也不回收陈旧租约，文件存在即视为已锁，重启服务器也清不掉；跑批前应先 `find -name '.path.ovlock'` 清理。"}],"prior":null},{"id":"R-054","taskId":"V2-P054","question":"在什么条件下事实才进入上下文？","needKind":"constraint","gapType":"condition","decided":"inject","reason":null,"tokens":108,"selected":[{"id":"F992f6d26e6","statement":"用户明确原则：记忆被激活不代表一定需要注入；激活只扩大候选发现范围，必要性判断拥有最终注入决定权；只有最终满足认知需求的事实才进入上下文。"}],"prior":null},{"id":"R-058","taskId":"V2-P058","question":"记忆提取失败的原因是什么？","needKind":"recovery","gapType":"failure_cause","decided":"inject","reason":null,"tokens":104,"selected":[{"id":"F611c5a86b2","statement":"记忆提取报 `datetime is not JSON serializable`：`openviking/session/memory/tools.py:111` 把带 `created_at` datetime 的工具结果直接 `json.dumps`，导致每个会话长期记忆提取失败；已加 `default=str`（备份 `tools.py.bak-20261127`）。"}],"prior":null},{"id":"R-062","taskId":"V2-N062","question":"配置项 OpenVikingData 的 topK 应设为多少？","needKind":"knowledge","gapType":"parameter","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-068","taskId":"V2-N068","question":"配置项 Agent 的 commitTokenThreshold 应设为多少？","needKind":"knowledge","gapType":"parameter","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-074","taskId":"V2-N074","question":"timeoutMs 的操作步骤是什么？","needKind":"procedure","gapType":"step","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-080","taskId":"V2-N080","question":"相关性阈值 的操作步骤是什么？","needKind":"procedure","gapType":"step","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-086","taskId":"V2-N086","question":"ZZZ-UNKNOWN-6 的版本是什么？","needKind":"knowledge","gapType":"version","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-092","taskId":"V2-N092","question":"ZZZ-UNKNOWN-12 的版本是什么？","needKind":"knowledge","gapType":"version","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null},{"id":"R-098","taskId":"V2-N098","question":"ZZZ-UNKNOWN-18 的版本是什么？","needKind":"knowledge","gapType":"version","decided":"abstain","reason":"gap_not_covered","tokens":0,"selected":[],"prior":null}];</script>
+<script>window.__REVIEW_SPECS__ = [{"key":"questionValid","label":"问题有效性","help":"问题是否明确且可以回答","options":["yes","no","uncertain"],"required":true},{"key":"factCorrect","label":"事实正确性","help":"事实是否准确回答对应问题","options":["yes","no","uncertain","not_applicable"],"required":false,"injectOnly":true},{"key":"factNecessary","label":"事实必要性","help":"当前推理是否真正需要这条事实","options":["yes","no","uncertain"],"required":true,"injectOnly":true},{"key":"alreadyKnown","label":"上下文新颖性","help":"Agent 是否已经掌握该事实；是=已掌握，注入属冗余","options":["yes","no","uncertain"],"required":false,"injectOnly":true},{"key":"dependencyComplete","label":"依赖完整性","help":"条件、版本、例外是否完整","options":["yes","no","uncertain","not_applicable"],"required":true,"injectOnly":true},{"key":"decisionUtility","label":"决策效用","help":"是否可能改善下一步决策","options":["yes","no","uncertain"],"required":true},{"key":"shouldAbstain","label":"弃权正确性","help":"这条样本是否应该不注入","options":["yes","no","uncertain"],"required":true},{"key":"confidence","label":"标签可信度","help":"这条判断本身有多确定","options":["high","medium","low"],"required":true}];</script>
+<script>window.__REVIEW_META__ = {"samplePath":"eval/review/gate20-sample.json","downloadName":"answers.gate20.json","generatedAt":"2026-12-04T07:50:56.934Z"};</script>
+<script>
+(function(){
+  var ROWS = window.__REVIEW_ROWS__;
+  var SPECS = window.__REVIEW_SPECS__;
+  var META = window.__REVIEW_META__;
+  var OPTION_LABEL = { yes:'是', no:'否', uncertain:'不确定', not_applicable:'不适用', high:'高', medium:'中', low:'低' };
+  var state = {};
+  var filter = 'all';
+  ROWS.forEach(function(r){
+    var prior = r.prior && r.prior.answers ? r.prior.answers : null;
+    var s = { sampleStatus:'valid', notes:'', confidence:null, shouldAbstain:null, decisionUtility:null, questionValid:null };
+    SPECS.forEach(function(spec){ if (!(spec.key in s)) s[spec.key] = null; });
+    if (r.decided !== 'inject') { s.factCorrect='not_applicable'; s.factNecessary='not_applicable'; s.alreadyKnown='not_applicable'; s.dependencyComplete='not_applicable'; }
+    if (prior) {
+      ['questionValid','factCorrect','factNecessary','alreadyKnown','dependencyComplete','decisionUtility','shouldAbstain','confidence'].forEach(function(k){
+        if (prior[k] && prior[k] !== null) s[k] = prior[k];
+      });
+      if (prior.notes) s.notes = prior.notes;
+    }
+    state[r.id] = s;
+  });
+  var root = document.getElementById('root');
+  var progress = document.getElementById('progress');
+  var download = document.getElementById('download');
+  var reviewer = document.getElementById('reviewer');
+  var sourceSel = document.getElementById('labelSource');
+  function el(tag, cls, text){ var n=document.createElement(tag); if (cls) n.className=cls; if (text!=null) n.textContent=text; return n; }
+  function visible(r){
+    if (filter === 'remaining') return !r.prior;
+    if (filter === 'labeled') return !!r.prior;
+    return true;
+  }
+  function complete(id){
+    var r = byId[id]; var s = state[id];
+    if (s.sampleStatus === 'invalid_sample') return true;
+    var need = ['questionValid','decisionUtility','shouldAbstain','confidence'];
+    if (r.decided === 'inject') need = need.concat(['factNecessary','dependencyComplete']);
+    for (var i=0;i<need.length;i++) if (!s[need[i]]) return false;
+    return true;
+  }
+  var byId = {};
+  ROWS.forEach(function(r){ byId[r.id] = r; });
+  function refresh(id){
+    var done = ROWS.filter(function(r){ return complete(r.id); }).length;
+    progress.textContent = done + ' / ' + ROWS.length + ' 已判定';
+    progress.className = done === ROWS.length ? 'done' : 'muted';
+    download.disabled = done !== ROWS.length || !reviewer.value.trim();
+    if (id) { var card = document.getElementById('card-' + id); if (card) card.classList.toggle('invalid', state[id].sampleStatus === 'invalid_sample'); }
+  }
+  function radio(rowId, spec){
+    var wrap = el('div','askrow');
+    wrap.appendChild(el('span','asklabel', spec.label));
+    var opts = el('span','opts');
+    spec.options.forEach(function(v){
+      var lab = el('label','opt');
+      var input = document.createElement('input');
+      input.type='radio'; input.name=rowId+'-'+spec.key; input.value=v;
+      input.checked = state[rowId][spec.key] === v;
+      input.addEventListener('change', function(){ state[rowId][spec.key]=v; refresh(rowId); });
+      lab.appendChild(input); lab.appendChild(document.createTextNode(' '+OPTION_LABEL[v]));
+      opts.appendChild(lab);
+    });
+    wrap.appendChild(opts);
+    if (spec.help) wrap.appendChild(el('span','help', spec.help));
+    return wrap;
+  }
+  ROWS.forEach(function(r){
+    var card = el('section','card'); card.id='card-'+r.id;
+    var h = el('h2', null, r.id + ' · ' + r.taskId);
+    h.appendChild(el('span','pill '+r.decided, r.decided==='inject' ? '系统：注入' : '系统：弃权'));
+    h.appendChild(el('span','pill', 'need=' + (r.needKind||'-') + ' / gap=' + (r.gapType||'-')));
+    if (r.prior) h.appendChild(el('span','pill prior', r.prior.labelSource + ' 已判，请确认或修改'));
+    card.appendChild(h);
+    card.appendChild(el('div','q', r.question));
+    card.appendChild(el('div','muted', r.decided==='inject' ? '选中事实：' : '未注入事实；请判断弃权是否正确。'));
+    if (r.decided === 'inject') {
+      var ul = el('ul','facts');
+      if (!r.selected.length) ul.appendChild(el('li','muted','（无）'));
+      r.selected.forEach(function(f){ ul.appendChild(el('li', null, f.id + '：' + (f.statement || '(missing)'))); });
+      card.appendChild(ul);
+    }
+    var invalidWrap = el('div','askrow');
+    var invalidLab = el('label','opt');
+    var invalidInput = document.createElement('input'); invalidInput.type='checkbox';
+    invalidInput.addEventListener('change', function(){
+      state[r.id].sampleStatus = invalidInput.checked ? 'invalid_sample' : 'valid';
+      refresh(r.id);
+    });
+    invalidLab.appendChild(invalidInput);
+    invalidLab.appendChild(document.createTextNode(' 此样本无效（问题、候选或事实本身不可判定）'));
+    invalidWrap.appendChild(invalidLab);
+    card.appendChild(invalidWrap);
+    SPECS.forEach(function(spec){
+      if (spec.injectOnly && r.decided !== 'inject') return;
+      card.appendChild(radio(r.id, spec));
+    });
+    var note = document.createElement('textarea');
+    note.placeholder='备注（可选）'; note.value = state[r.id].notes || '';
+    note.addEventListener('input', function(){ state[r.id].notes = note.value; });
+    card.appendChild(note);
+    if (!visible(r)) card.style.display='none';
+    root.appendChild(card);
+  });
+  var filterBar = document.getElementById('filters');
+  Array.prototype.forEach.call(filterBar.querySelectorAll('button'), function(btn){
+    btn.addEventListener('click', function(){
+      filter = btn.getAttribute('data-filter');
+      Array.prototype.forEach.call(filterBar.querySelectorAll('button'), function(b){ b.classList.toggle('on', b === btn); });
+      ROWS.forEach(function(r){ var c=document.getElementById('card-'+r.id); if (c) c.style.display = visible(r) ? '' : 'none'; });
+    });
+  });
+  reviewer.addEventListener('input', function(){ refresh(); });
+  sourceSel.addEventListener('change', function(){ refresh(); });
+  download.addEventListener('click', function(){
+    var answers = {};
+    ROWS.forEach(function(r){ answers[r.id] = state[r.id]; });
+    var payload = { schemaVersion:2, labelSource:sourceSel.value, reviewer:reviewer.value.trim(), reviewedAt:new Date().toISOString(), source:META.samplePath, answers:answers };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = META.downloadName;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    if (confirm('清除本次填写？')) location.reload();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

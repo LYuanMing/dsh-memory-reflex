@@ -645,7 +645,7 @@ Coverage 对照的 341 次比较全部是 same-need/same-candidates 的并行选
 
 **回归与限制**：v2 oracle 选择恢复 1.00/1.00（5,111 tokens）。中途 binding 曾使 V2-P045 弃权，根因是“相关性阈值定为 0.25”未被 `bindingValues` 识别；修复后恢复，并新增中文绑定与 P033 salience 回归测试。P030/P031/P048 仍只有多属性/源码签名事实，按“组原子、不截断”保留；P029/P042 是 route=find Top5 的检索遗漏，不能验收 Hybrid；P059 的 knownFactIds 为空，不能证明已知知识抑制。
 
-**门禁**：`compare-coverage` 重建 raw 后，旧 human 答案对应的样本事实已变，不能直接沿用。新增 `eval/build-coverage-delta.mjs --ids V2-P035,V2-P036,V2-P047,V2-P055` 与 `eval/merge-coverage-answers.mjs`；`score-coverage-review`/release-check 新增 rawSha256 绑定，旧复核不能给新 raw 过门禁。当前 coverage-comparison 为 pending-review，release-check 仍 3 项 block；未伪造 human_review，也未把 4 条变更样本标 invalid 凑 30 条。
+**门禁**：`compare-coverage` 重建 raw 后，旧 human 答案对应的样本事实已变，不能直接沿用。新增 `eval/build-coverage-delta.mjs --ids V2-P035,V2-P036,V2-P047,V2-P055` 与 `eval/merge-coverage-answers.mjs`；`score-coverage-review`/release-check 新增 rawSha256 绑定，旧复核不能给新 raw 过门禁。当时（2026-11-30）coverage-comparison 为 pending-review，release-check 仍 3 项 block；未伪造 human_review，也未把 4 条变更样本标 invalid 凑 30 条。2026-12-04 的 35/30 结果见 §2.111。
 
 **测试/证据**：标准 353 tests / 344 pass / 9 skipped（`docs/evidence/tests-full-20261130ba.txt`，SHA256 `0fa540b2…57fcb9`）；full live 353/353（`docs/evidence/tests-full-20261130bb.txt`，SHA256 `9dcee0e7…822ef9`）；`test/unit/binding.test.mjs` 7/7、`test/unit/coverage-delta.test.mjs` 2/2；raw `175c2bfa…fb08`、sample `b7909cb6…4234`、form `16656b08…1866`。
 
@@ -1166,7 +1166,7 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 重切：`--since 2026-12-02T09:31:22.000Z --version 0a97b3c`，结果 **0.19/14 天**（387 次 shadow pre-step、4 个 session，first 2026-12-02T09:32:22Z，last 14:07:09Z，排除切点前 15,982 条）。
 - 该窗口对应的代码仍**不含** 2026-12-02 晚间的演进语义与生命周期规则（`352f8cd`/`0a97b3c` 之后），因此它只能评估那一版构建；要让新规则进入窗口，必须重启桌面加载新插件。不能用代码或时间戳补足 14 天。
 - 同一窗口的送达观测（`eval/runtime-delivery.mjs --since 2026-12-02T09:31:22Z`）：16 条 admitted need，候选按时 14 条（candidate OTR **0.875**，最终可得同为 0.875），从未可得 2 条；blocking 9 条（7 按时，走同步召回，延迟记 0 因为同步发生在决策前）、non-blocking 7 条全部按时；注入 0 条（shadow）。样本 16 条，不能当召回质量结论。
-- 发布检查仍 `{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`。
+- 发布检查当时（2026-12-02）仍 `{"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}`；2026-12-04 最新状态见 §2.111（coverage 已通过，只剩 shadow-window 与 human-review）。
 
 ### 2.59 E7 评分器 v2 与复跑稳定性（2026-12-02）
 
@@ -1601,6 +1601,17 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 目的：验证 coverage gate 不会把“同一 sample id”误当成“同一复核对象”。D-202 只绑定 corpus 与 raw 文件，重建 raw 后同一 id 可能换决策、换选中事实。
 - 先重建 raw（100 题，10 inferred / 10 strict / 0 分歧，raw SHA256 `2ca692a3…347e`），再与 2026-11-30 的 40 条 sample 逐行比较：旧答案格式完整 25 条，但只有 12 条与当前行一致；14 条改变（含 5 条注入→弃权、6 条选中事实变化、2 条 answersGap 由空变为 parameter，其余为其他判断字段变化），14 条当前行没有有效答案。
 - 修复：新增 `coverageRowDigest`，摘要覆盖问题、完整任务上下文、known facts 正文/来源/证据/条件/例外、inferred 决策与选中事实的完整判断字段、两模式 reason、strict 决策与选中 id、checks（code+prompt）、disagree。表单下载带 digest；评分只接受匹配 digest 的答案；`backfill-coverage-digests.mjs` 只给未变行回填。结果 v2 答案 **12 条**有效，不是 25 条；28 条 delta（14 条无有效答案 + 14 条 stale）仍需人工复核。
-- 测试：新增 3 条（缺失 digest、改正文、回填只 stamp 未变行）；随后新增第 4 条，验证摘要绑定 `context.nextDecision`、选中事实 `conditions` 与 `task.knownFacts` 正文，`knownFactsOf` 兼容 `row.knownFacts ?? row.task.knownFacts`（D-208 补强）。标准 603 / 585 pass / 18 skipped（`tests-full-20261204ag.txt`，`A56B0DB6…837D`）。
-- live：单进程启用 OpenViking 与三套隔离 Fact API（v1 1940、KSC 1945、v2 1946），603/603 pass、0 skip、0 fail（`tests-live-20261204ag.txt`，`0FC23C4D…8E05`；汇总 `tests-live-20261204ag-summary.txt`）。三套服务的端口和密钥不同，测试用 `FACT_API_*` / `FACT_API_KSC_*` / `FACT_API_V2_*` 独立变量注入；这是 live 覆盖，不是 Task Success。
+- 测试：新增 3 条（缺失 digest、改正文、回填只 stamp 未变行）；随后新增第 4 条，验证摘要绑定 `context.nextDecision`、选中事实 `conditions` 与 `task.knownFacts` 正文，`knownFactsOf` 兼容 `row.knownFacts ?? row.task.knownFacts`（D-208 补强）。标准 605 / 587 pass / 18 skipped（`tests-full-20261204ah.txt`，`FA15B27D…CD5A6`；新增 gate20 抽样 2 条）。
+- live：单进程启用 OpenViking 与三套隔离 Fact API（v1 1940、KSC 1945、v2 1946），605/605 pass、0 skip、0 fail（`tests-live-20261204ah.txt`，`3FD24BE0…5B3F`）。三套服务的端口和密钥不同，测试用 `FACT_API_*` / `FACT_API_KSC_*` / `FACT_API_V2_*` 独立变量注入；这是 live 覆盖，不是 Task Success。
 - 限制：摘要覆盖判断输入，不覆盖完整候选池正文；12 条远低于 30 条门槛，coverage-quality 仍 blocked；28 条必须由人复核，不能用旧答案凑数。D-208。
+
+### 2.111 coverage 人审 35/30 通过：10 条注入中 5 条适当（2026-12-04）
+
+- 目的：闭合 D-208 遗留的 28 条 delta，并用逐行 `rowDigest` 判断覆盖质量；不是给 100 条任务打完整准确率。
+- 操作：LYM 逐条复核 23 条（5 条 REV-* 不纳入），写入 `eval/review/answers.coverage.delta.json`（17,288 B，SHA256 `e44617e2…d1099`）；与 12 条既有有效答案合并为 `eval/review/coverage-answers.merged.json`（31,391 B，SHA256 `1dd24800…0bba1`），保留原备注。
+- 门禁：`samplesReviewed=35`（>=30）、`invalidSamples=0`、`staleAnswers=1`、`disagreements=0`、`decisionYes=23`、`decisionNo=7`、`retrievalMissYes=0`、`selectionMissYes=1`；状态 `reviewed`，reviewer=LYM，`rawSha256=2ca692a3…347e`、`corpusDigest=2f90fdd9…2f8` 匹配。`eval/results/coverage-review-score.json` 1,212 B / SHA256 `aca95a8d…8769`；gate 输入 `eval/review/coverage-comparison.json` 739 B / SHA256 `e65129c2…8d54`。
+- 注入适当性 **5/10**：P033（timeoutMs=30000）、P035（Ollama -np 2）、P043（max_input_tokens=4096）、P046（4096，复发再降 2048）、P049（node_limit=50000）适当；P036、P047、P048、P054、P056 不适当。失败模式四类：配置身份/时效混淆（P036 的 900→300 未证明所有者与时效；P047 把 Context Awareness 测试记录当 embedding 配置）、评测记录当实际知识（P047、P054）、具体测试构造当通用契约（P048 的 ExtractLoop max_iterations=3 尚未实际运行；P054 的单次 condition_missing；P056 的 effectiveScopeUris 回退规则不是 Need 关闭条件）、正确知识进候选池却被必要性门拒绝（P059）。
+- 遗漏：P059 的 `Fbf5d3385bf` 已说明其他 Memory Type 可独立提取重复内容，必须同时调整 events 规则；该事实在候选池却被拒，属选择遗漏。P034 的 `dsh-plugin-config.md` 未进入 5 个检索 Topic，高度疑似 Topic 级检索遗漏；表单仅显示 8 条候选预览，完整池未展示，因此保留“疑似”。
+- 负控制：N083/N087/N095/N099 是未知实体负控制，弃权正确；不能因实体不存在判样本无效。P036 的时效性保留 `uncertain`，不能仅凭 900→300 断定 300 是当前值。
+- 发布影响：`tools/release-check.mjs` 从 3 项 block 降为 **2 项**（shadow-window 0.01/14 天但当前指纹匹配；独立 100 条 human-review 仍 0）；coverage-quality 通过。注意门禁通过只表示逐行复核完整性达标，不代表 5/10 的注入质量可接受，也不替代 Task Success 或独立 100 条人审。
+- 限制：35/100 条、10 条注入；`uncertain` 多；很多判断只基于 8 条候选预览；P034/P059 应作为下一轮检索/必要性修复输入。D-208/D-209。

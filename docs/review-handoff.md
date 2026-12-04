@@ -25,6 +25,23 @@ D:/OpenVikingData/dsh-memory-reflex/eval/review/answers.human.json
 
 4. 把 `reviewer` 改成你的名字或 `human:<alias>`，不要保留 `assistant`/`self`/`external-llm` 之类会被门禁拒绝的字符串。
 
+## 2.1 发布门禁 20 条快速路径
+
+门禁要求的是 ≥20 条有效人工复核，不要求先把 100 条全部填完。为免把“20 条门禁样本”和“100 条全量研究复核”混在一起，单独生成一个固定分层样本：
+
+```powershell
+cd D:/OpenVikingData/dsh-memory-reflex
+node eval/build-gate-review.mjs
+```
+
+它从当前 `eval/results/selection-v2-stepguard-20261204.json` 的 100 条结果中，按 10 注入 / 10 弃权确定性地抽 20 条，写 `eval/review/gate20-sample.json`、`gate20-form.html`、`gate20-template.json`。填 `gate20-form.html`，下载 `answers.gate20.json`，填真实复核人后保存为 `eval/review/answers.gate20.json`，再计分：
+
+```powershell
+node eval/score-review.mjs eval/review/answers.gate20.json eval/review/gate20-sample.json
+```
+
+输出 `eval/results/review-answers.gate20.json`（20 条、missing 0）即可满足 human-review 门禁。它**不是** 100 条全量复核，不替代 §2 的 80 条剩余样本；换结果集或换代码后必须重跑 builder，旧答案不能悄悄复用。
+
 ## 3. 计分与门禁
 
 ```powershell
@@ -41,7 +58,7 @@ node tools/release-check.mjs
 
 ## 4. Coverage 复核
 
-`eval/review/coverage-comparison.json` 目前是 `pending-review`。LYM 2026-11-30 的 39/40 人类答案仍在 `eval/review/coverage-answers.human.json`（27 yes / 12 uncertain / 0 no，0 分歧，1 条 V2-P030 缺 factCorrect），但 2026-11-30 的绑定/时效修复已重建 raw 与 40 条复核样本，4 条样本的选中事实/决策发生变化（V2-P035、V2-P036、V2-P047、V2-P055）。旧答案不能直接给新 raw 打分；门禁现在还会校验 `rawSha256`。这是覆盖判定的完整性门禁，不是质量证明；GPT 的 external_llm_review 不计入。复核包由 `node eval/build-coverage-review.mjs` 生成：固定 40 条（当前快照 14 inject + 26 abstain），优先包含 8 条重点弃权 V2-P022/P025/P029/P037/P040/P045/P052/P057，以及专项 P030/P031/P035/P047/P036。
+`eval/review/coverage-comparison.json` 当前是 **`reviewed`**：LYM 于 2026-12-04 复核 23 条 delta，与既有 12 条有效答案合并为 **35/30**，0 分歧，`rawSha256`/`corpusDigest` 均匹配。历史：2026-11-30 的 39/40 只对应旧 raw（D-097）；D-208 逐行绑定后 12 条有效、14 条 stale、14 条无有效答案，28 条 delta 已由 LYM 全部处理（去掉 5 条 REV-* 后为 23 条答案）。这些答案不能替代独立 100 条 human-review；GPT 的 external_llm_review 不计入。复核包由 `node eval/build-coverage-review.mjs` 生成：固定 40 条（当前快照 14 inject + 26 abstain；本轮 delta 为 10 inject），优先包含 8 条重点弃权 V2-P022/P025/P029/P037/P040/P045/P052/P057，以及专项 P030/P031/P035/P047/P036。
 
 每条样本必须按页面展示的证据独立判断：
 
@@ -66,7 +83,7 @@ node tools/release-check.mjs
 
 操作步骤：
 
-1. 浏览器打开 `eval/review/coverage-delta-form.html`（28 条未绑定/已变更样本；每条带 `rowDigest`）。已有 12 条有效，填 18 条即可到 30 条门槛（不必填满 28）；不要按模型结论挑选，按实际证据判断，`invalid_sample` 必须写原因。
+1. 浏览器打开 `eval/review/coverage-delta-form.html`（28 条未绑定/已变更样本；每条带 `rowDigest`）。2026-12-04 已完成 23 条（5 条 REV-* 不计）；如需复跑，按当前 `rowDigest` 重新生成，不要按模型结论挑选，`invalid_sample` 必须写原因。
 2. 逐条填写上述维度；候选预览已含实际选中事实（选中置顶）。需要完整池时查 `eval/results/coverage-comparison-raw.json`。
 3. 底部下载 `answers.coverage.delta.json`；把 `reviewer` 改成真实姓名/`human:<alias>`，人工复核才选 `human_review`。
 4. 合并并计分：
@@ -77,7 +94,7 @@ node eval/merge-coverage-answers.mjs eval/review/coverage-answers.human.v2.json 
 node eval/score-coverage-review.mjs eval/review/coverage-answers.merged.json
 ```
 
-输出 `eval/review/coverage-comparison.json`（gate 输入）与 `eval/results/coverage-review-score.json`。当前 `samplesReviewed=12`（D-208 只承认逐行 `rowDigest` 匹配的答案），仍 `pending-review`；需要至少 30 条。D-097 的 reviewed 结果对应旧 raw，D-099/D-202 只绑定 corpus/raw，D-208 才绑定到行，均不得直接复用。
+输出 `eval/review/coverage-comparison.json`（gate 输入）与 `eval/results/coverage-review-score.json`。当前 `samplesReviewed=35`、`status=reviewed`（D-208 只承认逐行 `rowDigest` 匹配的答案）；10 条注入中 5 条适当。D-097 的 reviewed 结果对应旧 raw，D-099/D-202 只绑定 corpus/raw，D-208 才绑定到行，均不得直接复用。
 
 ### 4.1 逐行摘要与回填
 
@@ -93,7 +110,7 @@ node eval/backfill-coverage-digests.mjs `
 node eval/score-coverage-review.mjs eval/review/coverage-answers.human.v2.json
 ```
 
-只对旧/当前行摘要完全一致的答案写入 digest；改变或缺失的行不写。当前 40 行口径为 12 条有效、14 条 stale、14 条无有效答案；因此 delta 为 28 条（backfill 按旧答案 id 统计会报 13 stale/15 missing，其中 15 指旧答案 id 已不在当前 sample）。合并脚本只替换 delta 中出现的样本，其余答案逐字保留；`score-coverage-review` 会拒绝错误/过期的 `rawSha256` 和不匹配的 `rowDigest`。若某条被勾为 `invalid_sample`，必须写原因，不能为了凑 30 条把它标无效。
+只对旧/当前行摘要完全一致的答案写入 digest；改变或缺失的行不写。当前 40 行口径为 12 条旧有效 + 23 条 delta = 35 条；5 条 REV-* 未纳入。合并脚本只替换 delta 中出现的样本，其余答案逐字保留；`score-coverage-review` 会拒绝错误/过期的 `rawSha256` 和不匹配的 `rowDigest`。若某条被勾为 `invalid_sample`，必须写原因，不能为了凑 30 条把它标无效。
 
 真实桌面 shadow 的分歧样本仍可用 `node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit eval/review/coverage-shadow.json` 聚合；当前窗口内为 0 分歧（tier2 仍未接端点）。
 

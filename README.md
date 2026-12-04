@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> 状态：实验性实现，**生产 active 仍被发布检查阻塞**。G01–G10 均有通过证据；19 项能力机制全部实现。m11422 的运行时接线、任务框架、实体质量、补充召回去重、跨 need/版本去重已落地，并完成修复前后同条件 24 会话回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）与同 24 会话机制消融已完成；Tier2 已在隔离环境完成单条覆盖、三任务 pilot 与本地 20/50 任务 pilot（coverage 0.90/0.6364，gap 0.95/0.9773，p95 5.4/8.6s，均超生产 1.5s cap），默认仍关闭且不参与 coverage 对照。20 条复核为 **external_llm_review（不是人审）**，已按 D-027 降级；100 条复核包（8 维度）与 59 行真实工作负载标注模板待人工填写，当前 human_review = 0 条。Shadow 观察窗已按代码版本切分：整机重启后的第三窗口从服务健康时刻 `2026-11-29T11:12:08Z` 重新计时（codeVersion `4ecc01b`），当前 1.43/14 天（6,652 次决策、27 个会话，截至 2026-11-30T21:28Z；40 条 need、0 注入、候选 OTR 35/40、异步召回 p50/p95 181/753ms）；旧窗口（9572a2f 0.14 天、更早混合版本 0.18/0.21 天）仅作历史。`tools/release-check.mjs` 当前输出 BLOCKED（shadow-window 未满 14 天、独立 100 条 human-review 仍为 0、coverage-quality 因 raw 重建后 4 条变更样本待增量复核而回到 pending-review；D-099）。绑定/时效修复已落到选择层：P035/P047 改选 embedding 单属性事实、P036 改选 900→300 更新值；P030/P031/P048 的原子粒度与 P029/P042 的检索遗漏仍未解决。Coverage 40 条人审包已重做（m20994/D-094）：每条展示完整选中事实正文与来源/证据/条件/revision/lifecycle、页面默认只显示重点 8 条案例、8 条候选预览（选中事实置顶），可切换全部 40 条、注入/弃权原因与 gate、检索遗漏/选择遗漏独立维度，Tier2 明确未参与对照；机器期望不进入表单，外部模型复核不计 human_review。包与计分脚本为 `eval/build-coverage-review.mjs` / `eval/score-coverage-review.mjs`；2026-11-30 已收到 LYM 的 39/40 完整答案并计分（27 yes / 12 uncertain / 0 no，0 分歧），D-097。填表步骤见 [人工复核交接](docs/review-handoff.md)。m13860 检索归因诊断（41 条正例：topic 18/41，23 条 topic miss，6 条精确选择 miss）确认主损失在 topic 级而非 Embedding/权重，见 [检索归因报告](docs/retrieval-attribution-report.md)。2026-12-01 新增真实本地模型 Task Success pilot；原始标签 A 0/3、B 3/3，但标签审计发现 T2 的 900 是旧值（当前 300）、T3 把 DSH 插件属性误写成 OpenViking 属性，原始 3/3 降为明确成功 1/3；扩展 T5 成功、T4 ambiguous、T6 grounding miss，并修复 4 个解析/覆盖缺陷。审计后合计 A 0/6、B 明确成功 2/6（T1、T5）、ambiguous 3/6、failure 1/6；随后修复 T2/T3 暴露的焦点、格式指令、数值 gap、索引加载与 owner 问题，复跑 T2 注入当前值并输出 300、T3 不再注入 DSH 事实，明确成功升为 3/6（T1、T2、T5），见 [Task Success pilot](docs/TASK_SUCCESS_PILOT_REPORT.md) §8/§9；这只是 pilot，不改变生产 Active 门禁。详见 [能力门禁报告](docs/capability-report.md)。
+> **当前状态（2026-12-04）**：coverage-quality 已由 LYM 以 **35/30** 条逐行 `human_review` 通过（10 条注入中 **5 条适当**；P036/P047/P048/P054/P056 不适当，P034 疑似检索遗漏、P059 选择遗漏）。`release-check` 只剩 **shadow-window**（当前指纹窗口 0.01/14 天、92 次决策/3 会话）与 **human-review**（独立 100 条仍 0 条）两项 block。测试 605：标准 587 pass + 18 skipped，full live 605/605。生产 Active/Tier2 继续关闭。
 
 
 
@@ -178,13 +178,13 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 585 pass + 18 live-only skipped（603 tests）
+node --test "test/**/*.test.mjs"     # 587 pass + 18 live-only skipped（605 tests）
 # 单进程 full live（三套隔离 Fact API 端口/密钥不同，用独立变量；密钥不入库）：
 OPENVIKING_LIVE=1 \
 FACT_API_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1940 FACT_API_KEY=<v1-key> \
 FACT_API_KSC_LIVE=1 FACT_API_KSC_BASE_URL=http://127.0.0.1:1945 FACT_API_KSC_KEY=<ksc-key> \
 FACT_API_V2_LIVE=1 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_KEY=<v2-key> \
-node --test "test/**/*.test.mjs"     # 603/603、0 skip、0 fail
+node --test "test/**/*.test.mjs"     # 605/605、0 skip、0 fail
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
@@ -249,7 +249,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0/14 天，窗口已重置到当前运行时 `sha256:66988c…cb66`，旧 0.19 天窗口 `0a97b3c` 不匹配当前指纹，已归档为 `eval/review/shadow-window-0a97b3c.json`）、`human-review`（独立 100 条复核仍没有任何 `human_review` 标签数据）。`coverage-quality` 未通过：`coverage-comparison.json` 为 `pending-review`（samples=100 / samplesReviewed=12 / rawSha256 `2ca692a3…347e`）；D-208 只承认逐行 `rowDigest` 匹配的答案，旧答案回填后 12 条有效、14 条 stale、14 条无有效答案，`coverage-delta-form.html` 的 28 条必须人工复核后合并；门禁同时校验 rawSha256；GPT 的 `external_llm_review` 不计入。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED 仅两项：`shadow-window`（0.01/14 天，当前运行时指纹 `sha256:66988c…cb66`，92 次决策/3 会话，since 2026-12-04T08:29:46Z）与 `human-review`（独立 100 条复核仍为 0 条 `human_review`）。`coverage-quality` 已通过：`coverage-comparison.json` 为 `reviewed`（samples=100 / samplesReviewed=35 / rawSha256 `2ca692a3…347e`）；D-208 逐行 `rowDigest` 绑定，LYM 2026-12-04 复核 23 条 delta 后合并为 35/30。10 条注入中 5 条适当（P036/P047/P048/P054/P056 不适当；P034 疑似检索遗漏、P059 选择遗漏）；35 条 coverage 不能替代独立 100 条复核。20 条 `gate20-form.html` 可满足 human-review 门禁。
 
 Windows PowerShell：
 

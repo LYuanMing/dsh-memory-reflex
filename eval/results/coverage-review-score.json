@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-04T06:26:09.389Z",
-  "answers": "review/coverage-answers.human.v2.json",
+  "generatedAt": "2026-12-04T08:41:25.063Z",
+  "answers": "review/coverage-answers.merged.json",
   "gate": {
     "schemaVersion": 2,
-    "status": "pending-review",
+    "status": "reviewed",
     "labelSource": "human_review",
     "reviewer": "LYM",
-    "reviewedAt": null,
+    "reviewedAt": "2026-12-04T08:41:25.061Z",
     "samples": 100,
-    "samplesReviewed": 12,
+    "samplesReviewed": 35,
     "invalidSamples": 0,
-    "staleAnswers": 14,
+    "staleAnswers": 1,
     "disagreements": 0,
     "disagreementsReviewed": 0,
     "modes": [
@@ -28,20 +28,20 @@
     "rawSha256": "2ca692a3b795f0d43084bc6c10d7116ae45e903f2bb560edb9687f12a5cd347e",
     "corpusDigest": "2f90fdd9653f3413a9ca622472545a530cb012f8",
     "corpusMatches": true,
-    "notes": "Coverage comparison not yet certified: 12 valid samples reviewed, 0 invalid, 14 stale (missing or mismatched row digest); requires human_review with >=30 reviewed samples."
+    "notes": "Human-reviewed coverage comparison; 35 samples reviewed (0 disagreements)."
   },
   "summary": {
     "rows": 40,
-    "samplesReviewed": 12,
+    "samplesReviewed": 35,
     "invalidSamples": 0,
-    "staleAnswers": 14,
+    "staleAnswers": 1,
     "disagreementsReviewed": 0,
-    "decisionYes": 10,
-    "decisionNo": 0,
+    "decisionYes": 23,
+    "decisionNo": 7,
     "retrievalMissYes": 0,
-    "selectionMissYes": 0,
+    "selectionMissYes": 1,
     "human": true,
-    "coverage": false,
-    "criteriaMet": false
+    "coverage": true,
+    "criteriaMet": true
   }
 }

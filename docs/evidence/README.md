@@ -1624,3 +1624,18 @@
 - 标准 603 / 585 pass / 18 skipped / 0 fail：tests-full-20261204ag.txt（45,807 B，SHA256 A56B0DB6…837D）。
 - live：单进程启用 OpenViking + v1 1940 + KSC 1945 + v2 1946，603/603 pass、0 skip、0 fail（tests-live-20261204ag.txt，45,735 B，SHA256 0FC23C4D…8E05）；汇总 tests-live-20261204ag-summary.txt（1,004 B）。
 - 测试用 FACT_API_* / FACT_API_KSC_* / FACT_API_V2_* 独立变量传三套端口与密钥；这是 live 覆盖，不是 Task Success，也不证明生产认证配置。
+
+## 171. 门禁 20 条分层人审样本（2026-12-04）
+
+- 新增 eval/build-gate-review.mjs：从当前 100 条选择结果中确定性抽 10 注入 + 10 弃权，写 eval/review/gate20-sample.json、gate20-form.html、gate20-template.json；gate20-sample.json SHA256 3B0F15A3…A0422。
+- 新增 test/unit/gate-review.test.mjs 2 条（确定性/去重/10+10；单边不足时补足）。标准 605 / 587 pass / 18 skipped（tests-full-20261204ah.txt，45,972 B，SHA256 FA15B27D…CD5A6）。
+- 单进程 full live 605/605、0 skip、0 fail（tests-live-20261204ah.txt，45,878 B，SHA256 3FD24BE0…5B3F）。
+- 计分支持第二个参数指定样本：node eval/score-review.mjs answers.gate20.json eval/review/gate20-sample.json；输出 review-answers.gate20.json，reviewed=20、missing=0 时满足 human-review 门禁。它不是 100 条全量复核，不替代 review-handoff §2。
+
+## 172. coverage 人审 35/30 通过（2026-12-04）
+
+- LYM 复核 23 条 delta（5 条 REV-* 不纳入），与 12 条既有有效答案合并：`samplesReviewed=35`、`invalidSamples=0`、`staleAnswers=1`、`disagreements=0`、`decisionYes=23`、`decisionNo=7`、`retrievalMissYes=0`、`selectionMissYes=1`；状态 `reviewed`，reviewer=LYM，`rawSha256=2ca692a3…347e`、`corpusDigest=2f90fdd9…2f8` 匹配。
+- 答案文件：`eval/review/answers.coverage.delta.json`（17,288 B，SHA256 `e44617e2…d1099`）、`eval/review/coverage-answers.merged.json`（31,391 B，SHA256 `1dd24800…0bba1`）；计分 `eval/results/coverage-review-score.json`（1,212 B，SHA256 `aca95a8d…8769`）；gate 输入 `eval/review/coverage-comparison.json`（739 B，SHA256 `e65129c2…8d54`）。
+- 10 条注入中 **5 条适当**：P033/P035/P043/P046/P049；不适当：P036/P047/P048/P054/P056。失败模式为配置身份/时效混淆、评测记录当实际知识、具体测试构造当通用契约、正确事实进候选池却被必要性门拒绝（P059）。P034 高度疑似 Topic 级检索遗漏。
+- 负控制 N083/N087/N095/N099 弃权正确；P036 时效性保留 uncertain。
+- 发布影响：`release-check` 只剩 shadow-window 与 human-review 两项 block；coverage-quality 通过。35/100、10 条注入，不能替代独立 100 条 human_review，也不是 Task Success。D-209；评测报告 §2.111。
