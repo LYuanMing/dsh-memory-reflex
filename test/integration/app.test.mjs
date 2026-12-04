@@ -1120,3 +1120,49 @@ test("a selected stale FactIndex row is dropped before injection", async () => {
   assert.equal(qualified.fields.dropped.length, 1);
   assert.equal(qualified.fields.dropped[0].factId, "F-index-stale");
 });
+
+
+test("dropping a stale selected fact retries selection with a current sibling", async () => {
+  const scopeUri = "viking://user/topic-verify/memories/topics/ovtest/";
+  const stale = makeFact({
+    id: "F-index-stale", nativeId: "F001", origin: "fact-index",
+    statement: "Ollama timeout=900 秒。", entities: ["Ollama"],
+    answersGap: ["parameter"], sourceUri: scopeUri + "alpha.md", scopeUri
+  });
+  const current = makeFact({
+    id: "F-index-current", nativeId: "F002", origin: "fact-index",
+    statement: "Ollama 服务端 timeout=300 秒。", entities: ["Ollama", "服务端"],
+    answersGap: ["parameter"], sourceUri: scopeUri + "beta.md", scopeUri
+  });
+  const fakeApi = {
+    apiVersion: "v2",
+    lastHealth: { generation: "gen-test", relationRevision: 1 },
+    resolve: async (uri) => uri.endsWith("alpha.md")
+      ? { facts: [{ lifecycleStatus: "superseded", eligibilityStatus: "ineligible" }] }
+      : { facts: [{ lifecycleStatus: "current", eligibilityStatus: "eligible", ksc: {
+        knowledgeKey: "kk:test:timeout", assertionId: "asrt-current", assertionRevision: "1",
+        lifecycle: { status: "current", basis: "explicit_authoritative" }, supersession: { supersededBy: [], supersedes: [] }
+      } }] }
+  };
+  const captured = [];
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig({
+    scope: { project: "ovtest", scopeUri },
+    retrieval: { route: "find", factApi: { enabled: false, apiVersion: "v2", resolveTopicSuccessors: false } }
+  }), { factApi: fakeApi, decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  const session = { id: "session-qualify-retry" };
+  await app.onAgentCreated(session, "startup");
+  const state = app.store.get(session.id);
+  const need = makeNeed({
+    id: "need-stale-index-retry", kind: "knowledge", blocking: false,
+    question: "Ollama timeout 是多少？", entities: ["Ollama"],
+    gap: { type: "parameter", description: "timeout 取值", resolved: false }, scopeUri
+  });
+  state.needs.set(need.id, need);
+  state.candidates.set(need.id, { facts: [stale, current], expiresAtStep: 9 });
+  const d = await app.onPreStep({ agent: session, turn: 1, step: 1, messages: [] }, { kind: "enter", messages: [] });
+  const retried = captured.find((row) => row.kind === "selection_retried");
+  assert.ok(retried, "a stale selected fact must trigger one selection retry");
+  assert.equal(retried.fields.dropped[0].factId, "F-index-stale");
+  assert.equal(d.messages.length, 1, "the current sibling must be injected after the retry");
+  assert.match(d.messages[0].content[0].text, /300/);
+});

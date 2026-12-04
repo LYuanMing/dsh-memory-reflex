@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "dbf221695c1de39707aef0b25b9ba54e736f1dcd4a750532eceb35241f4c1a7d",
-      "bytes": 357180
+      "sha256": "7d62de1f898009ed7bba1f70530fbfa21f211ec98fbe136b6d83f76aa5f2a53f",
+      "bytes": 359590
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "8b4e21658798eb74ef69588b6663774f18e25810516097995d2b4b70798c675d",
-      "bytes": 205747
+      "sha256": "0de994e6e497d0bf9482c39881a52ea2390fdac906de4eece5309a7cd342476e",
+      "bytes": 206783
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "438cea1d6b5e9967ad64578a1b3ba064841d509539e1a09a4a038a21832f8e81",
-      "bytes": 95859
+      "sha256": "bd0af1519e59331d2b7b4d4ff551b72a66db2dc7a5f9c5edef7d83f25a1446dd",
+      "bytes": 96891
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "06dc8cac1e2a57407fd9de0a57a9168bea16b1129a1f40bf8a309a9e5429b92e",
-      "bytes": 215878
+      "sha256": "3661e58e9e4accab9019d74b58c458f92f6fe21a12a6f49fbb7e68e14b4e250a",
+      "bytes": 217193
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "0fb99ed64dde006bf9bf63046b32005bf066b89ae295e13b60a4faa2959d9f84",
-      "bytes": 24524
+      "sha256": "801633d89e614e8244f59d1a9822a2f370460d9fc2838e3f2f23a0169f02198c",
+      "bytes": 24551
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -1441,6 +1441,16 @@
       "path": "eval/results/decision-t5-p-repeats2-20261204.json",
       "sha256": "aeb4ee599cc1d77b1c48fe2f5775113d754da3f3240050cbd8aa33bb3ee3e21b",
       "bytes": 5657
+    },
+    "selectedFactRetryEvidence": {
+      "path": "docs/evidence/D204-SELECTION-RETRY-20261204.json",
+      "sha256": "72635f4b9e2fcf5d8d8e7fa15653fe89c231d2890b323a0a1f764dff471d30ed",
+      "bytes": 3951
+    },
+    "selectedFactRetryLedger": {
+      "path": "docs/evidence/D204-SELECTION-RETRY-ledger.jsonl",
+      "sha256": "8bc08756b7d73022d00b2e9a8b5c851838366ca7e55ebdf96fad4a84abcf094a",
+      "bytes": 1039
     }
   },
   "acceptance": {
@@ -8166,6 +8176,38 @@
           "trace": "docs/evidence/D203-SELECTED-FACT-QUALIFICATION-decisions.jsonl",
           "traceSha256": "80350d90605184cd784fb220a1599bff7e0e5b12a4aa594e7ffd1c2d13363fbe"
         }
+      },
+      "selectedFactRetry": {
+        "status": "implemented-unit-integration-and-one-isolated-live-case",
+        "code": "core/runtime/app.mjs",
+        "behavior": "When qualification drops a selected stale fact, remove it from the candidate view, rerun selection once, and qualify the new selection. A second stale selection still abstains.",
+        "tests": {
+          "app": "test/integration/app.test.mjs",
+          "totalTests": 591
+        },
+        "live": {
+          "sessionId": "session-1832633d-1424-42a8-86f3-1886a17aa796",
+          "generation": "gen-0273581a2da4ac940277ab03",
+          "firstSelectionDropped": "F9900000001",
+          "retriedSelection": "asrt-ae7693939f9fa04dead1",
+          "decision": "inject",
+          "seq": 22,
+          "tokens": 161,
+          "blockHas300": true,
+          "blockHas900": false,
+          "conditionalMarker": true
+        },
+        "evidence": "docs/evidence/D204-SELECTION-RETRY-20261204.json",
+        "evidenceSha256": "72635f4b9e2fcf5d8d8e7fa15653fe89c231d2890b323a0a1f764dff471d30ed",
+        "ledger": "docs/evidence/D204-SELECTION-RETRY-ledger.jsonl",
+        "ledgerSha256": "8bc08756b7d73022d00b2e9a8b5c851838366ca7e55ebdf96fad4a84abcf094a",
+        "limitations": [
+          "mock LLM and one isolated fixture; not a real model or Task Success",
+          "the current assertion is conditional (unknown lifecycle), so the block carries a KSC conditional marker",
+          "only one retry; a second stale selection still abstains",
+          "second-stale, multi-need stale and resolve-failure paths are not covered"
+        ],
+        "fingerprint": "sha256:18b4b309447312c69145bc67114a623dd6c9c3dbdd7d61b1c7c1b1a37ec52e2e"
       }
     },
     "capabilities": [
@@ -8310,20 +8352,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-04T01:11:16.917Z",
+  "updatedAt": "2026-12-04T01:39:26.622Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204t.txt",
-    "standardSha256": "d1443b57fcfaf7663daab300e61e8f0ff762bd6e0d956acdd1d77b3cfddf8903",
-    "standardBytes": 44210,
+    "standard": "docs/evidence/tests-full-20261204v.txt",
+    "standardSha256": "9306becc25007f731feaa5a0757c8cbed48bbfa4211a0001782bdb365e12eddd",
+    "standardBytes": 44316,
     "count": {
-      "tests": 590,
-      "standardPass": 572,
+      "tests": 591,
+      "standardPass": 573,
       "skipped": 18,
-      "livePass": 590
+      "livePass": 591
     },
-    "full": "docs/evidence/tests-full-20261204u.txt",
-    "fullSha256": "779da2948a4be1a2591359d19b10c61beeb30233027910c584512d96d805a8ae",
-    "fullBytes": 44138
+    "full": "docs/evidence/tests-full-20261204w.txt",
+    "fullSha256": "067a49a811c7c0218a4f6464551b06ada1e65e73bb47305eaf89759d9d3a78bd",
+    "fullBytes": 44244
   }
 }

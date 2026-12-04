@@ -1242,7 +1242,7 @@ export class MemoryReflexApp {
       taskText: state.taskFrame?.question ?? state.decisionFrame?.question ?? "",
       now: Date.now()
     };
-    const selection = select({
+    const runSelection = () => select({
       needs: open,
       candidatesFor: (needId) => this.candidatesFor(view, needId, state.step),
       graph: view.graph,
@@ -1250,18 +1250,39 @@ export class MemoryReflexApp {
       config: this.config,
       logger: (k, f) => this.loggers.decisions.write(k, f)
     });
+    let selection = runSelection();
     // A FactIndex/Topic candidate carries no KSC lifecycle; resolve the selected
     // rows before they are injected, so an old assertion cannot slip through
     // merely because the selector saw only its text. This never replaces a
-    // fact with a successor: a stale group is dropped and the turn abstains.
+    // fact with a successor: a stale group is dropped. If that removes the
+    // group, selection runs once more without the stale rows so a current
+    // sibling is not silently ignored.
     const factApi = this.factApi;
     const useV2 = factApi?.apiVersion === "v2" && this.config.retrieval.factApi.apiVersion === "v2";
-    const qualified = await qualifySelectedFacts({
-      groups: selection.groups,
+    const applyQualification = async (candidateSelection) => qualifySelectedFacts({
+      groups: candidateSelection.groups,
       scopeUri: runtimeFacts.allowedScopes?.[0] ?? null,
       timeoutMs: Math.min(this.config.retrieval.factApi.timeoutMs ?? 1200, 1200),
       resolve: useV2 ? (fact, opts) => factApi.resolve(fact.sourceUri, fact.nativeId, opts) : null
     });
+    let qualified = await applyQualification(selection);
+    if (qualified.dropped.length) {
+      const dropped = qualified.dropped;
+      this.loggers.decisions.write("selected_facts_qualified", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step,
+        dropped, annotated: qualified.annotated, remainingGroups: 0, retried: true
+      });
+      for (const item of dropped) {
+        const candidate = view.candidates.get(item.needId);
+        if (candidate) candidate.facts = candidate.facts.filter((fact) => fact.id !== item.factId);
+      }
+      selection = runSelection();
+      qualified = await applyQualification(selection);
+      this.loggers.decisions.write("selection_retried", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step,
+        dropped, remainingGroups: selection.groups.length
+      });
+    }
     if (qualified.changed) {
       selection.groups = qualified.groups;
       if (!selection.groups.length) selection.decision = "abstain";

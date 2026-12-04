@@ -1569,4 +1569,12 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 测试：qualify 5/5；app 集成新增“a selected stale FactIndex row is dropped before injection”，app 52/52；标准 590/572+18、full live 590/590（`tests-full-20261204t.txt`、`u.txt`）。
 - 隔离真机：`session-1c430081-5f79-46d8-ad09-902879cb0ffd`，Fact API v2 返回旧 superseded 与当前 conditional，`selected_facts_qualified` 丢弃 FactIndex F9900000001，decision=abstain、无注入；证据 `docs/evidence/D203-SELECTED-FACT-QUALIFICATION-20261204.json`（SHA256 `a0f071df…db75`）。
 - 限制：mock LLM、单一 fixture、两步工具调用；当前 beta 未选中，只证明 stale 丢弃，不证明后继替换；不证明 Task Success。D-203。
+
+### 2.107 stale 选中事实触发一次选择重跑（2026-12-04）
+
+- D-203 在 select 之后丢弃 stale 组，但不会重新选择；首次真机里 current 后继留在候选池却没有被注入。
+- 修复：`core/runtime/app.mjs` 首次 qualification 有 dropped 时，从 `view.candidates` 移除 dropped factId，重跑一次 select，再 qualification；写 `selection_retried`。只重跑一次。
+- 测试：app 新增 retry 用例，53/53；标准 591/573+18、full live 591/591（`tests-full-20261204v.txt`、`w.txt`）。
+- 隔离真机：`session-1832633d-1424-42a8-86f3-1886a17aa796`，先丢弃 F9900000001，重跑选中 `asrt-ae7693939f9fa04dead1`，注入 161 tokens、seq 22；块含 300、不含 900，带条件化 marker；6/6 检查。证据 `docs/evidence/D204-SELECTION-RETRY-20261204.json`（SHA256 `72635f4b…30ed`）。
+- 限制：mock LLM、单一 fixture、单次运行；current 是 conditional；只重跑一次；第二次仍 stale、多 need 同时 stale、解析失败路径未覆盖。D-204。
 - 限制：未重建 40 条人审包，`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理；生产 topics 仍非冻结。

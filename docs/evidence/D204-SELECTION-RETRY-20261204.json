@@ -1,0 +1,131 @@
+{
+  "schema": "d204-selection-retry-evidence-v1",
+  "generatedAt": "2026-12-04T01:26:49.972Z",
+  "sessionId": "session-1832633d-1424-42a8-86f3-1886a17aa796",
+  "build": {
+    "fingerprint": "sha256:18b4b309447312c69145bc67114a623dd6c9c3dbdd7d61b1c7c1b1a37ec52e2e",
+    "version": "0.1.0",
+    "files": 71
+  },
+  "factApi": {
+    "generation": "gen-0273581a2da4ac940277ab03",
+    "returned": 2,
+    "facts": [
+      {
+        "id": "asrt-1dd8b2cc55008fad08ca",
+        "nativeId": "F001",
+        "uri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "lifecycle": "superseded",
+        "eligibility": "ineligible",
+        "origin": "fact-api"
+      },
+      {
+        "id": "asrt-ae7693939f9fa04dead1",
+        "nativeId": "F001",
+        "uri": "viking://user/topic-verify/memories/topics/ovtest/beta.md",
+        "lifecycle": "unknown",
+        "eligibility": "conditional",
+        "origin": "fact-api"
+      }
+    ]
+  },
+  "factIndex": {
+    "scopeUri": "viking://user/topic-verify/memories/topics/ovtest/",
+    "facts": 1,
+    "sources": 1,
+    "vectors": 1,
+    "vectorBytes": 8192,
+    "statementBytes": 35,
+    "denseError": null,
+    "bm25": {
+      "documents": 1,
+      "terms": 6,
+      "postings": 6
+    },
+    "fingerprint": "0171e6ee48ac66916a6ee3ad1b0394cd27319684bade590db19ef002a081ee9b"
+  },
+  "firstQualification": {
+    "dropped": [
+      {
+        "needId": "need-c1e6b0fe-4158-4c0d-9bf0-ab6e61d48c5f",
+        "factId": "F9900000001",
+        "nativeId": "F001",
+        "sourceUri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "lifecycleStatus": "superseded",
+        "eligibilityStatus": "ineligible"
+      }
+    ],
+    "retried": true
+  },
+  "selectionRetry": {
+    "dropped": [
+      {
+        "needId": "need-c1e6b0fe-4158-4c0d-9bf0-ab6e61d48c5f",
+        "factId": "F9900000001",
+        "nativeId": "F001",
+        "sourceUri": "viking://user/topic-verify/memories/topics/ovtest/alpha.md",
+        "lifecycleStatus": "superseded",
+        "eligibilityStatus": "ineligible"
+      }
+    ],
+    "remainingGroups": 1
+  },
+  "finalSelection": {
+    "candidates": [
+      "asrt-ae7693939f9fa04dead1"
+    ],
+    "selectedOrigins": {
+      "fact-api": 1
+    },
+    "decision": "inject",
+    "facts": [
+      "asrt-ae7693939f9fa04dead1"
+    ],
+    "validityConditional": [
+      {
+        "id": "asrt-ae7693939f9fa04dead1",
+        "reason": "ksc_conditional"
+      }
+    ],
+    "attempt": "inject"
+  },
+  "injection": {
+    "seq": 22,
+    "chars": 336,
+    "has300": true,
+    "has900": false,
+    "hasConditionalMarker": true,
+    "tokens": 161,
+    "transaction": "txn-0e3a76a7-53c4-4704-9d3d-b6366ddb40bf",
+    "statement": "Ollama 服务端 timeout=300 秒。"
+  },
+  "checks": {
+    "fact_api_returned_stale_and_current": true,
+    "stale_factindex_dropped": true,
+    "selection_retried_with_current": true,
+    "decision_injected": true,
+    "injected_block_has_300": true,
+    "ledger_committed": true
+  },
+  "limitations": [
+    "Mock LLM and a two-step pwsh call; not a real model or Task Success.",
+    "One isolated stale FactIndex row and one isolated Fact API v2 fixture.",
+    "The selected current assertion is conditional (unknown lifecycle); the block carries a KSC conditional marker.",
+    "The retry is bounded to one pass; a second stale selection would still abstain."
+  ],
+  "audit": {
+    "path": "D:/OpenVikingData/_work/reflex-d203-qualify/decisions.jsonl",
+    "sha256": "764e6c660c71702c73217bf2a764589aaa0dd49d74db4f26d5f7e9080b786f25",
+    "bytes": 14639,
+    "rows": 35
+  },
+  "sessionFile": {
+    "path": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex--/session-1832633d-1424-42a8-86f3-1886a17aa796/session.v4.jsonl.zstd",
+    "bytes": 6192
+  },
+  "ledger": {
+    "path": "docs/evidence/D204-SELECTION-RETRY-ledger.jsonl",
+    "sha256": "8bc08756b7d73022d00b2e9a8b5c851838366ca7e55ebdf96fad4a84abcf094a",
+    "bytes": 1039
+  }
+}

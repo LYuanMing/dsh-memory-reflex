@@ -8,9 +8,9 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Implementation build under test | current working tree after the selected-fact KSC qualification (building on `1973193`) | `git log -1`; `runtimeBuild()` |
-| Runtime fingerprint | `sha256:126a22fc2868c469b8dbe3da269aed366ce8f6d7a987cd8e69da626272d0acef` (after the selected-fact qualification) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
-| Tests | 590 tests / 572 pass + 18 skipped; full live 590/590 | `docs/evidence/tests-full-20261204t.txt`, `u.txt` |
+| Implementation build under test | `d11e29b` plus the uncommitted D-204 selection-retry change | `git log -1`; `runtimeBuild()` |
+| Runtime fingerprint | `sha256:18b4b309447312c69145bc67114a623dd6c9c3dbdd7d61b1c7c1b1a37ec52e2e` (after D-204) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
+| Tests | 591 tests / 573 pass + 18 skipped; full live 591/591 | `docs/evidence/tests-full-20261204v.txt`, `w.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -47,7 +47,7 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 | Capability | Implemented | Unit | Isolated live | Real model | Independent quality | Production |
 |---|---|---|---|---|---|---|
 | E1 cognitive need detection | yes | yes | no (offline replay) | no | partial (assistant-curated 36-point holdout) | no |
-| E2 fact retrieval (Topic / FactIndex) | yes | yes | yes (real OpenViking; one isolated FactIndex + Fact API v2 stale-drop case, session-1c430081) | indirect (E7) | partial (frozen 100-task dev set; selected FactIndex rows are now resolved against KSC before injection) | no |
+| E2 fact retrieval (Topic / FactIndex) | yes | yes | yes (real OpenViking; isolated FactIndex + Fact API v2 stale-drop case `session-1c430081`, then retry case `session-1832633d` selecting the current sibling) | indirect (E7) | partial (frozen 100-task dev set; selected FactIndex rows are resolved against KSC before injection; the retry runs once) | no |
 | E3 binding / mixed corpus validity | yes | yes | yes (real corpus, offline selection; selected stale FactIndex drop on real Fact API) | no | partial (assistant-curated 78 labels; step grounding guard rejects design principles and changelogs) | no |
 | E4 context awareness (8 states) | yes | yes | yes (stub + official plugin) | no | partial (synthetic 80-case benchmark) | no |
 | E5 Memory Gain group selection | yes | yes | no (synthetic candidate pools) | no | partial (40-case controlled) | no |

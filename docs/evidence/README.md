@@ -1579,4 +1579,11 @@
 - 标准 590/572+18（`docs/evidence/tests-full-20261204t.txt`，44,210 B，SHA256 `D1443B57FCFAF7663DAAB300E61E8F0FF762BD6E0D956ACDD1D77B3CFDDF8903`）；full live 590/590（`tests-full-20261204u.txt`，44,138 B，SHA256 `779DA2948A4BE1A2591359D19B10C61BEEB30233027910C584512D96D805A8AE`）。
 - 隔离真机：`session-1c430081-5f79-46d8-ad09-902879cb0ffd`，Fact API v2 返回旧 superseded 与当前 conditional；`selected_facts_qualified` 丢弃 FactIndex F9900000001；abstain、无注入；`docs/evidence/D203-SELECTED-FACT-QUALIFICATION-20261204.json`（SHA256 `a0f071dff20fae563145127bca36086f7f87c087346a2466927a749495cedb75`）与 decisions 轨迹（`80350D90605184CD784FB220A1599BFF7E0E5B12A4AA594E7FFD1C2D13363FBE`）。
 - 限制：mock LLM、单一 fixture、两步工具调用；当前 beta 未选中，只证明 stale 丢弃，不证明后继替换；不证明 Task Success。D-203。
+
+## 165. stale 选中事实后的选择重跑（2026-12-04）
+
+- `core/runtime/app.mjs` 首次 qualification 有 dropped 时，从 `view.candidates` 移除 dropped factId，重跑一次 select 并再次 qualification；写 `selection_retried`。只重跑一次。
+- 测试：app 新增 `dropping a stale selected fact retries selection with a current sibling`，53/53；标准 591/573+18（`docs/evidence/tests-full-20261204v.txt`，44,316 B，SHA256 `9306BECC25007F731FEAA5A0757C8CBED48BBFA4211A0001782BDB365E12EDDD`）；full live 591/591（`tests-full-20261204w.txt`，44,244 B，SHA256 `067A49A811C7C0218A4F6464551B06ADA1E65E73BB47305EAF89759D9D3A78BD`）。
+- 隔离真机：`session-1832633d-1424-42a8-86f3-1886a17aa796`，丢弃 F9900000001 后重跑选中 `asrt-ae7693939f9fa04dead1`，注入 seq 22、161 tokens；块含 300、不含 900，带条件化 marker；6/6 检查。证据 `docs/evidence/D204-SELECTION-RETRY-20261204.json`（3,951 B，SHA256 `72635f4b9e2fcf5d8d8e7fa15653fe89c231d2890b323a0a1f764dff471d30ed`）与 ledger（1,039 B，SHA256 `8BC08756B7D73022D00B2E9A8B5C851838366CA7E55EBDF96FAD4A84ABCF094A`）。
+- 限制：mock LLM、单一 fixture、单次运行；current 是 conditional；只重跑一次；第二次仍 stale、多 need 同时 stale、解析失败路径未覆盖。D-204。
 - 限制：未重建 40 条人审包；`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理。
