@@ -96,13 +96,13 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 435 tests：标准 417 pass + 18 skipped；含 OpenViking 与隔离 Fact API live 435/435 pass / 0 skipped / 0 fail | `tests-full-20261201ag/ah.txt` |
+| 单元/集成/live | 602 tests：标准 584 pass + 18 skipped；含 OpenViking 与隔离 Fact API live 602/602 pass / 0 skipped / 0 fail | `tests-full-20261204af.txt` / `tests-live-20261204af.txt` |
 | memory_ops 测试 | 214 tests OK（含 registry_publish 6、watch-current 3、registry_sync 5） | `tests-memoryops-20261129edges.txt` |
 | Tier2 本地模型（隔离） | 未参与生产 | qwen3.5:4b：20 任务 coverage 0.90/gap 0.95；50 任务实评 44 条 coverage 0.6364/gap 0.9773；p95 5.4/8.6s > 1.5s cap；`tier2.enabled=false` 不变；D-096 |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |
-| Shadow ≥14 天 | **blocked** | 窗口按当前运行构建重切：since 2026-12-02T09:31:22Z（桌面进程 17:31 启动）、codeVersion `0a97b3c`，0.19/14 天（387 次 shadow pre-step、4 个 session，排除切点前 15,982 条）；需真实时间 |
+| Shadow ≥14 天 | **blocked** | 当前运行时指纹 `sha256:66988c…cb66` 的新窗口为 0/14 天（4 次决策、1 个 session）；旧 0.19 天窗口 `0a97b3c` 指纹不匹配，已归档为 `eval/review/shadow-window-0a97b3c.json`；需真实时间 |
 | human_review ≥20 | **blocked** | 独立 100 条复核为 0 条人工；20 条旧复核为 external_llm_review |
-| coverage-quality | **block** | D-099 的绑定/时效修复重建 raw 与 40 条样本，P035/P036/P047/P055 变化；旧 LYM 39/40 复核只对应旧 raw（27 yes / 12 uncertain / 0 no，0 分歧），当前 pending-review，需 4 条 delta 复核；门禁校验 rawSha256；GPT 的 external_llm_review 不计入；D-097/D-099 |
+| coverage-quality | **block** | D-208 为每条样本绑定 `rowDigest`；当前 40 行口径为 12 条有效、14 条 stale、14 条无有效答案，28 条 delta 待人工复核；旧 LYM 39/40 按 id 计 25 条“完整”是虚增。门禁校验 rawSha256 与逐行 digest；GPT 的 external_llm_review 不计入；D-097/D-099/D-208 |
 | Task Success | pilot（n=6，标签审计 + 修复后复跑） | 本地 Ollama qwen3.5:4b-32k：A 0/6；B 明确成功 3/6（T1、T2、T5）、ambiguous 2/6（T3/T4）、failure 1/6（T6）；T2 已注入当前值 300，T3 不再注入 DSH 事实但仍无正确答案；非盲测、非人审，不解除门禁 |
 | Task Success（E7 held-out） | pilot（n=8，assistant_curated，非盲测） | A 0/8；B 8/8；C（官方 autoRecall）1/8（5 次 240 s 超时）；D 0/8（8/8 注入原始片段）；P 8/8——D 注入量相近但全错；p50/p95 B 23.9/42.3 s；D-153 |
 | 100 条全量人审 | 未完成 | 80 条待填 |
@@ -126,8 +126,8 @@
 
 1. 可以把当前状态描述为：**研究级完整系统 + 隔离可运行 + 关键机制真机验证 + 质量评估未完成**。
 2. 不得用“353 tests”“1.00 precision”“97.57% valid proposals”替代真实用户收益或人审。
-3. 发布前必须消除两项 block：14 天 Shadow、独立 100 条 human_review；Task Success 已有 n=6 本地模型 pilot，但仍需独立盲测集、更大样本与人工标注，不能用它替代门禁。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
-4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 三模式复核 → 扩大真实模型 Task Success/盲测 → 才讨论生产 Active。
+3. 发布前必须消除三项 block：14 天 Shadow、独立 100 条 human_review、coverage-quality 30 条逐行有效复核；Task Success 已有 n=6 本地模型 pilot，但仍需独立盲测集、更大样本与人工标注，不能用它替代门禁。工具触发正向召回只证明机制闭环，不解除任何质量门禁。
+4. 下一步优先级：真实桌面 Shadow 继续积累（尤其工具触发）→ 100 条人审 → Coverage 逐行复核 28 条 delta → 扩大真实模型 Task Success/盲测 → 才讨论生产 Active。
 
 ## 7. m23354 职责调整与 KSC 1.0 接入（2026-11-30）
 
