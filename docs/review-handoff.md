@@ -66,7 +66,7 @@ node tools/release-check.mjs
 
 操作步骤：
 
-1. 浏览器打开 `eval/review/coverage-delta-form.html`（28 条未绑定/已变更样本；每条带 `rowDigest`）。
+1. 浏览器打开 `eval/review/coverage-delta-form.html`（28 条未绑定/已变更样本；每条带 `rowDigest`）。已有 12 条有效，填 18 条即可到 30 条门槛（不必填满 28）；不要按模型结论挑选，按实际证据判断，`invalid_sample` 必须写原因。
 2. 逐条填写上述维度；候选预览已含实际选中事实（选中置顶）。需要完整池时查 `eval/results/coverage-comparison-raw.json`。
 3. 底部下载 `answers.coverage.delta.json`；把 `reviewer` 改成真实姓名/`human:<alias>`，人工复核才选 `human_review`。
 4. 合并并计分：
