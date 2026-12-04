@@ -1,12 +1,12 @@
 # Release check
 
 - result: **BLOCKED**
-- generatedAt: 2026-12-04T06:42:26.351Z
+- generatedAt: 2026-12-04T07:30:13.574Z
 
 | check | result | detail |
 |---|---|---|
 | documents | pass | 290 verified |
-| tests | pass | {"tests":602,"pass":602,"fail":0,"skipped":0} |
+| tests | pass | {"tests":603,"pass":603,"fail":0,"skipped":0} |
 | gates | pass | G01-G10 pass |
 | capabilities | pass | 19/19 full |
 | shadow-window | **block** | days=0 decisions=4 fingerprint=sha256:66988c516ec8ab9542d20ea15296588566e94fbada3267acd4c6e92f17ffcb66 current=sha256:66988c516ec8ab9542d20ea15296588566e94fbada3267acd4c6e92f17ffcb66 (requires >=14 days on the current runtime) |

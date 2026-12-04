@@ -209,6 +209,22 @@ test("the builder stamps a digest that works for a raw row", () => {
   assert.ok(html.includes("rowDigest"));
 });
 
+test("digest binds context and selected-fact metadata, not just ids", () => {
+  const base = row("D1", "inject");
+  const changedContext = structuredClone(base);
+  changedContext.task.context.nextDecision = "另一个下一步";
+  assert.notEqual(coverageRowDigest(changedContext), coverageRowDigest(base));
+
+  const changedFact = structuredClone(base);
+  changedFact.inferred.selectedFacts[0].conditions.push("新条件");
+  assert.notEqual(coverageRowDigest(changedFact), coverageRowDigest(base));
+
+  const changedKnown = { ...base, task: { ...base.task, knownFacts: [{ id: "K1", statement: "已见事实" }] } };
+  const changedKnownBody = structuredClone(changedKnown);
+  changedKnownBody.task.knownFacts[0].statement = "已见事实（改）";
+  assert.notEqual(coverageRowDigest(changedKnownBody), coverageRowDigest(changedKnown));
+});
+
 test("digest backfill stamps only rows that are unchanged", () => {
   const priorRow = row("B1", "inject");
   const changedRow = row("B2", "inject");

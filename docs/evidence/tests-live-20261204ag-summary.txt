@@ -1,0 +1,14 @@
+# Full live test set, 2026-12-04 (ag)
+
+One process, all live services enabled. The three Fact API vintages use different ports and keys, so the suite takes them from distinct variables (FACT_API_* for v1, FACT_API_KSC_* for KSC, FACT_API_V2_* for v2).
+
+Result: tests 603, pass 603, fail 0, cancelled 0, skipped 0, duration 10,274.6 ms.
+Raw: docs/evidence/tests-live-20261204ag.txt (45,735 B, SHA256 0fc23c4df461b2ada65f1792ca90e359cf805e1915d21068e07cebb300648e05).
+
+Services:
+- Fact API v1: http://127.0.0.1:1940, registry joint-registry (9,566 facts / 338 topics)
+- Fact API KSC projection: http://127.0.0.1:1945, registry joint-registry-3 + ksc-snapshot-1 (10,429 facts / 381 topics)
+- Fact API v2: http://127.0.0.1:1946, same KSC snapshot
+- OpenViking: http://127.0.0.1:1934 (production, read-only in tests)
+
+Limitation: the distinct key variables are a test-harness convenience added for this run; they do not change production auth. This is live coverage of the listed endpoints, not Task Success.

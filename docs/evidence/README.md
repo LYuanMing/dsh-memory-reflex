@@ -1617,3 +1617,10 @@
 - 旧 40 条答案格式完整 25 条，逐行只有 12 条有效；14 条 stale（含 5 条注入→弃权、6 条选中事实变化、2 条 answersGap 由空变为 parameter，其余为其他判断字段变化），14 条当前行无有效答案。`backfill-coverage-digests.mjs` 只给未变行回填；v2 计分 12/30，coverage-quality 仍 pending。
 - 28 条 delta：V2-P030,P031,P033,P035,P036,P043,P046,P047,P048,P049,P053,P054,P056,P059,REV-002,005,009,013,017,V2-P034,N063,N067,N075,N079,N083,N087,N095,N099；`coverage-delta-form.html` 每条带 digest。
 - 测试：标准 602/584+18（`tests-full-20261204af.txt`，45,732 B，SHA256 `8D160BF8…0F17`）；隔离 Fact API 1946 + live OpenViking 后 602/602、0 skip（`tests-live-20261204af.txt`，45,653 B，SHA256 `A7529B16…1A87`）。D-208；评测报告 §2.110。
+
+## 170. D-208 摘要补强与 603 测试（2026-12-04）
+
+- 新增第 4 条 coverage digest 测试：改 context.nextDecision、选中事实 conditions 或 task.knownFacts 正文都必须改变摘要；同时把 knownFactsOf 改为 row.knownFacts ?? row.task.knownFacts，避免 raw row 的 known facts 不参与绑定。
+- 标准 603 / 585 pass / 18 skipped / 0 fail：tests-full-20261204ag.txt（45,807 B，SHA256 A56B0DB6…837D）。
+- live：单进程启用 OpenViking + v1 1940 + KSC 1945 + v2 1946，603/603 pass、0 skip、0 fail（tests-live-20261204ag.txt，45,735 B，SHA256 0FC23C4D…8E05）；汇总 tests-live-20261204ag-summary.txt（1,004 B）。
+- 测试用 FACT_API_* / FACT_API_KSC_* / FACT_API_V2_* 独立变量传三套端口与密钥；这是 live 覆盖，不是 Task Success，也不证明生产认证配置。

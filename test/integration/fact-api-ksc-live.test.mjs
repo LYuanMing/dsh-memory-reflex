@@ -5,10 +5,11 @@ import { FactApiClient } from "../../core/retrieval/fact-api.mjs";
 import { kscFromFact, validateKscRecord } from "../../core/ksc/contract.mjs";
 
 const LIVE = process.env.FACT_API_KSC_LIVE === "1";
-const BASE_URL = process.env.FACT_API_BASE_URL || "http://127.0.0.1:1945";
+const BASE_URL = process.env.FACT_API_KSC_BASE_URL || process.env.FACT_API_BASE_URL || "http://127.0.0.1:1945";
 const scope = "viking://user/admin/memories/topics/openviking/";
 
 function keyFromEnv() {
+  if (process.env.FACT_API_KSC_KEY) return process.env.FACT_API_KSC_KEY;
   if (process.env.FACT_API_KEY) return process.env.FACT_API_KEY;
   const file = process.env.FACT_API_KEY_FILE;
   if (!file) return "";

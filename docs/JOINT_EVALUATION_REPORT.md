@@ -96,7 +96,7 @@
 |---|---|---|
 | G01–G10 | pass | 均有代码/真机/测试证据 |
 | 19 能力 | 19/19 full（机制口径） | 不等于生产收益 |
-| 单元/集成/live | 602 tests：标准 584 pass + 18 skipped；含 OpenViking 与隔离 Fact API live 602/602 pass / 0 skipped / 0 fail | `tests-full-20261204af.txt` / `tests-live-20261204af.txt` |
+| 单元/集成/live | 603 tests：标准 585 pass + 18 skipped；单进程 full live 603/603 pass、0 skip、0 fail（OpenViking + v1 1940 + KSC 1945 + v2 1946） | `tests-full-20261204ag.txt` / `tests-live-20261204ag.txt` |
 | memory_ops 测试 | 214 tests OK（含 registry_publish 6、watch-current 3、registry_sync 5） | `tests-memoryops-20261129edges.txt` |
 | Tier2 本地模型（隔离） | 未参与生产 | qwen3.5:4b：20 任务 coverage 0.90/gap 0.95；50 任务实评 44 条 coverage 0.6364/gap 0.9773；p95 5.4/8.6s > 1.5s cap；`tier2.enabled=false` 不变；D-096 |
 | 文档哈希/测试计数 | pass | `tools/release-check.mjs` |

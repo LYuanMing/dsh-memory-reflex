@@ -1601,5 +1601,6 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 目的：验证 coverage gate 不会把“同一 sample id”误当成“同一复核对象”。D-202 只绑定 corpus 与 raw 文件，重建 raw 后同一 id 可能换决策、换选中事实。
 - 先重建 raw（100 题，10 inferred / 10 strict / 0 分歧，raw SHA256 `2ca692a3…347e`），再与 2026-11-30 的 40 条 sample 逐行比较：旧答案格式完整 25 条，但只有 12 条与当前行一致；14 条改变（含 5 条注入→弃权、6 条选中事实变化、2 条 answersGap 由空变为 parameter，其余为其他判断字段变化），14 条当前行没有有效答案。
 - 修复：新增 `coverageRowDigest`，摘要覆盖问题、完整任务上下文、known facts 正文/来源/证据/条件/例外、inferred 决策与选中事实的完整判断字段、两模式 reason、strict 决策与选中 id、checks（code+prompt）、disagree。表单下载带 digest；评分只接受匹配 digest 的答案；`backfill-coverage-digests.mjs` 只给未变行回填。结果 v2 答案 **12 条**有效，不是 25 条；28 条 delta（14 条无有效答案 + 14 条 stale）仍需人工复核。
-- 测试：新增 3 条（缺失 digest、改正文、回填只 stamp 未变行）；标准 602 / 584 pass / 18 skipped（`tests-full-20261204af.txt`，`8D160BF8…0F17`）；隔离 Fact API 1946 + live OpenViking 后 full live 602/602、0 skip（`tests-live-20261204af.txt`，`A7529B16…1A87`）。
+- 测试：新增 3 条（缺失 digest、改正文、回填只 stamp 未变行）；随后新增第 4 条，验证摘要绑定 `context.nextDecision`、选中事实 `conditions` 与 `task.knownFacts` 正文，`knownFactsOf` 兼容 `row.knownFacts ?? row.task.knownFacts`（D-208 补强）。标准 603 / 585 pass / 18 skipped（`tests-full-20261204ag.txt`，`A56B0DB6…837D`）。
+- live：单进程启用 OpenViking 与三套隔离 Fact API（v1 1940、KSC 1945、v2 1946），603/603 pass、0 skip、0 fail（`tests-live-20261204ag.txt`，`0FC23C4D…8E05`；汇总 `tests-live-20261204ag-summary.txt`）。三套服务的端口和密钥不同，测试用 `FACT_API_*` / `FACT_API_KSC_*` / `FACT_API_V2_*` 独立变量注入；这是 live 覆盖，不是 Task Success。
 - 限制：摘要覆盖判断输入，不覆盖完整候选池正文；12 条远低于 30 条门槛，coverage-quality 仍 blocked；28 条必须由人复核，不能用旧答案凑数。D-208。

@@ -4,7 +4,7 @@ import { FactApiClient, FACT_API_V2_VERSION } from "../../core/retrieval/fact-ap
 
 const enabled = process.env.FACT_API_V2_LIVE === "1";
 const baseUrl = process.env.FACT_API_V2_BASE_URL ?? "http://127.0.0.1:1946";
-const apiKey = process.env.FACT_API_KEY ?? "";
+const apiKey = process.env.FACT_API_V2_KEY ?? process.env.FACT_API_KEY ?? "";
 const scope = process.env.FACT_API_SCOPE ?? "viking://user/admin/memories/topics/openviking/";
 
 function liveClient() {

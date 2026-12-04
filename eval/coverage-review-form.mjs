@@ -63,7 +63,7 @@ function inferredFactsOf(row) {
 }
 
 function knownFactsOf(row) {
-  return (row?.knownFacts ?? [])
+  return (row?.knownFacts ?? row?.task?.knownFacts ?? [])
     .map(factProjection)
     .sort((left, right) => String(left?.id ?? left ?? "").localeCompare(String(right?.id ?? right ?? "")));
 }
