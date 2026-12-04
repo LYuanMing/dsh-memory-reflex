@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "coverage-stepguard-diagnostic",
+  "generatedAt": "2026-12-04T00:04:01.274Z",
+  "note": "Live OpenViking corpus, not a frozen snapshot. The before run (r91) selected two non-operational facts for step questions; the step guard rejects both. This is not a Task Success or human review; the coverage review package was not rebuilt because the live corpus drifted.",
+  "before": {
+    "counts": {
+      "inferredInject": 12,
+      "strictInject": 10,
+      "bothInject": 10,
+      "onlyInferred": 2,
+      "onlyStrict": 0
+    },
+    "disagreements": 2,
+    "rows": [
+      {
+        "id": "REV-001",
+        "decision": "inject",
+        "selected": [
+          "Fdd314482de"
+        ],
+        "selectedFacts": [
+          {
+            "id": "Fdd314482de",
+            "statement": "用户总结修正后的核心设计原则：检索可以积极，但注入必须克制——可在 Agent 执行期间广泛发现潜在知识、进行联想和预测，但真正进入模型上下文的只能是经当前认知需求复核、能产生正向净收益的必要事实。",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-reflex-plugin.md"
+          }
+        ],
+        "rejectionReasons": {
+          "entity_mismatch": 54,
+          "owner_mismatch": 4,
+          "low_relevance": 245,
+          "attribute_gap_mismatch": 39,
+          "non_assertion_fact": 41
+        }
+      },
+      {
+        "id": "REV-008",
+        "decision": "inject",
+        "selected": [
+          "F5fbd002ff0"
+        ],
+        "selectedFacts": [
+          {
+            "id": "F5fbd002ff0",
+            "statement": "`tools/stack-status.mjs` 新增 `--memory-stack-root/--memory-stack-python/--memory-stack-cwd`，把 publication、Fact API、Memory Stack 的身份和 generation 合并进同一份 report；不启动、不停止、不修改服务。来源不可用。",
+            "sourceUri": "viking://user/admin/memories/topics/openviking/memory-stack-lifecycle-and-unified-status.md"
+          }
+        ],
+        "rejectionReasons": {
+          "non_assertion_fact": 35,
+          "low_relevance": 324,
+          "attribute_gap_mismatch": 48,
+          "entity_mismatch": 72
+        }
+      }
+    ]
+  },
+  "after": {
+    "counts": {
+      "inferredInject": 10,
+      "strictInject": 10,
+      "bothInject": 10,
+      "onlyInferred": 0,
+      "onlyStrict": 0
+    },
+    "disagreements": 0,
+    "rows": [
+      {
+        "id": "REV-001",
+        "decision": "abstain",
+        "selected": [],
+        "selectedFacts": [],
+        "rejectionReasons": {
+          "entity_mismatch": 54,
+          "owner_mismatch": 4,
+          "low_relevance": 245,
+          "attribute_gap_mismatch": 40,
+          "non_assertion_fact": 41
+        }
+      },
+      {
+        "id": "REV-008",
+        "decision": "abstain",
+        "selected": [],
+        "selectedFacts": [],
+        "rejectionReasons": {
+          "non_assertion_fact": 35,
+          "low_relevance": 324,
+          "attribute_gap_mismatch": 51,
+          "entity_mismatch": 72
+        }
+      }
+    ]
+  }
+}

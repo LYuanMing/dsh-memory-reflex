@@ -598,3 +598,25 @@ test("a revision-qualified need rejects a rule stated for another revision", () 
   });
   assert.equal(r.ok, false);
 });
+
+test("a design principle mentioning execution is not a step answer", () => {
+  const r = gate({
+    question: "Agent 的操作步骤是什么？",
+    entities: ["Agent"],
+    gap: "step",
+    statement: "用户总结修正后的核心设计原则：检索可以积极，但注入必须克制——可在 Agent 执行期间广泛发现潜在知识，但真正进入模型上下文的只能是必要事实。",
+    answersGap: ["procedure"]
+  });
+  assert.equal(r.ok, false);
+});
+
+test("a changelog line listing new flags is not a step answer", () => {
+  const r = gate({
+    question: "Memory 的操作步骤是什么？",
+    entities: ["Memory"],
+    gap: "step",
+    statement: "`tools/stack-status.mjs` 新增 `--memory-stack-root`，把 publication 与 Memory Stack 的身份合并进同一份 report；不启动、不停止、不修改服务。",
+    answersGap: ["procedure"]
+  });
+  assert.equal(r.ok, false);
+});

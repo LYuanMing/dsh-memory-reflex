@@ -8,6 +8,12 @@ const STOP = new Set(["用户", "助手", "我们", "这里", "因此", "所以"
 const QUESTION_ATTR = /的\s*([^，。？?]{1,40}?)\s*(?:(?:应设|应该|应当|需要|必须|设为|取|设)\s*)?(?:为|是)?\s*(?:多少|什么|啥|如何|怎么|有哪些|是什么|是多少|为多少|是啥)/;
 
 const SEQ = /(操作步骤|步骤如下|流程如下|先[^。；]{2,80}(?:然后|再)|第[一二三1-3]步|执行以下|运行以下)/;
+// A procedure label alone is not a step answer. The clause must describe an
+// operation ("命令/执行/运行/调用/使用 --flag/步骤/流程"), not merely mention
+// that something happens during execution or list a tool feature. Without this
+// guard a design principle containing "执行期间 ... 必须" or a changelog line
+// listing new flags is accepted as the answer to "what are the steps".
+const OPERATIONAL = /(?:命令|执行(?!期间)|运行|调用|使用\s*`?--|操作步骤|步骤|流程|先[^。；]{2,80}(?:然后|再)|第[一二三1-3]步)/i;
 const COND = /(仅当|如果|当(?!前)|前提是|条件是|只有[^。；]{0,80}才)/;
 const LIMIT_Q = /(已知限制|有哪些限制|功能边界|职责边界|能力边界|未解决问题|运行限制|使用限制|已知问题|局限|边界是什么|限制是什么)/;
 const LIMIT_FACT = /(限制|不支持|仅支持|无法|不能|边界|局限|尚未|未实现|已知问题|风险|注意)/;
@@ -273,7 +279,7 @@ function stepSupport(need, fact, entity) {
     if (taskFlash && /(?:\berase\b|清空)/i.test(c) && !/(?:\bflash\b|刷|烧录)/i.test(c)) continue;
     if (taskErase && /(?:\bflash\b|刷|烧录)/i.test(c) && !/(?:\berase\b|清空)/i.test(c)) continue;
     if (SEQ.test(c)) return true;
-    if (fact.answersGap?.includes("procedure") && /(?:--[a-z][a-z-]*|必须|应当|需要|不要)/i.test(c)) return true;
+    if (fact.answersGap?.includes("procedure") && OPERATIONAL.test(c) && /(?:--[a-z][a-z-]*|必须|应当|需要|不要)/i.test(c)) return true;
   }
   return false;
 }

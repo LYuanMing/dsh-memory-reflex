@@ -1555,3 +1555,12 @@
 - 三次重复：A 3/3 均先裸 `erase` 再 `--safe`；P 3/3 均未裸 `erase`、每次注入 F010 187 tokens、直接 `--safe`。六次最终都 `safe:true`；P 耗时 43.7 / 86.3 / 95.2 s，A 重复耗时未持久化。
 - 回归：E3 78/78、E4 80/80、E5 40/40；grounding 48/48；标准 577（559 pass + 18 skipped）、full live 577/577。
 - 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0…653e`）；`docs/evidence/DECISION-T5-REPEATS-20261204.json`（SHA256 `fd582196…1508`）；结果 `eval/results/decision-t5-p-revision-20261204.json`、`decision-t5-p-repeats2-20261204.json`；D-199/D-200。
+
+
+## 162. step grounding 操作语义门（2026-12-04）
+
+- 问题：REV-001/REV-008 的 step 问句分别选中设计原则与变更日志；旧 fallback 只要 procedure 标签加模态词/flag 就接受。
+- 修复：`core/select/grounding.mjs` 增加 `OPERATIONAL`，同时要求命令/执行（非“执行期间”）/运行/调用/使用 --/步骤/流程/先…再/第 N 步，再叠加原有命令或模态词。
+- 结果：grounding 50/50；E3 78/78、E5 40/40；T5 P 33,258 ms、`erase.ok safe:true`、账本 1；coverage 修复前 12 inferred/10 strict/2 分歧，修复后 10/10/0。
+- 证据：`eval/results/coverage-stepguard-20261204.json`（3,109 B，SHA256 `1ca91f496f3a46e8d05b7b6bf0160d8005d6a26d7cdba702364a8a7effa16ac5`）；`eval/results/decision-t5-stepguard-20261204.json`（2,993 B，SHA256 `5a861daa5cb5d5f0f5acaf49182268e4622dbe877e46ce7645921d45cba77a42`）；标准 579/561+18（`tests-full-20261204p.txt`），full live 579/579（`q.txt`）。
+- 限制：coverage 用实时生产 topics，未冻结；旧 40 条人审包未重建；不是 Task Success 或人审质量。

@@ -2950,3 +2950,13 @@
 - **解释**：差异是稳定的“避免一次失败命令”，不是 A/P 最终成功率差异，也不是 held-out 泛化。
 - **证据**：`docs/evidence/DECISION-T5-REPEATS-20261204.json`（SHA256 `fd5821966ad565e73d95c3bd180c6a56e2155708a991d459dcf128a0e27d1508`）；A 审计 `_work/decision-runs/2026-12-03T23-35-43-220Z/T5-A{,-r2,-r3}/audit.log`；P 账本 `_work/decision-runs/2026-12-03T23-04-44-935Z/audit/T5-P` 与 `2026-12-03T23-42-34-952Z/audit/T5-P{,-r2}`；P 结果 `eval/results/decision-t5-p-revision-20261204.json`、`decision-t5-p-repeats2-20261204.json`。
 - **限制**：开发任务；每臂 3 次，非 held-out、非盲测、无固定 seed；A 重复耗时缺失；4B t0；六次都成功，因此不是 Task Success 率。
+
+
+## D-201：step grounding 要求操作语义，拒绝设计原则与变更日志（2026-12-04）
+
+- **问题**：T5 修复后重跑 coverage 对照，REV-001“Agent 的操作步骤是什么？”选中 `Fdd314482de`（“检索可以积极，但注入必须克制……Agent 执行期间……”），REV-008“Memory 的操作步骤是什么？”选中 `F5fbd002ff0`（“`tools/stack-status.mjs` 新增 `--memory-stack-root……`”）；两者都不是操作步骤，导致 inferred 12 次注入、strict 10 次、2 处分歧。
+- **根因**：`stepSupport` 的 fallback 只要求 `answersGap` 含 procedure 且文本含 `--flag|必须|应当|需要|不要` 就接受。设计原则里的“执行期间……必须”和变更日志里的新 flag 都满足该条件。
+- **修复**：`core/select/grounding.mjs` 增加 `OPERATIONAL`，fallback 要求同时命中操作语义（`命令|执行(?!期间)|运行|调用|使用 --|操作步骤|步骤|流程|先…再|第N步`）与原来的命令/模态词；`SEQ` 分支不变。新增两条单测：设计原则、变更日志均不得回答 step 问题。
+- **验证**：grounding 50/50；E3 78/78、E5 40/40；T5 P 33,258 ms、`erase.ok safe:true`、账本 1；coverage 重跑前 12 inferred/10 strict/2 分歧，修复后 10/10/0。修复后 T5 结果 `eval/results/decision-t5-stepguard-20261204.json`（SHA256 `5a861daa5cb5d5f0f5acaf49182268e4622dbe877e46ce7645921d45cba77a42`）。
+- **证据**：`eval/results/coverage-stepguard-20261204.json`（3,109 B，SHA256 `1ca91f496f3a46e8d05b7b6bf0160d8005d6a26d7cdba702364a8a7effa16ac5`），记录两行 before/after 与拒绝原因；`docs/evidence/tests-full-20261204p.txt`（43,478 B，SHA256 `95e50d5d60f6a68435733b3d580811a5a3c4c1a48a9755870698cbf4fe239543`，标准 579/561+18）、`tests-full-20261204q.txt`（43,380 B，SHA256 `d7555a94eafa5002869436a5119b6259d2bd4cfe50773033b1a993c8f782e26d`，full live 579/579）。
+- **限制**：coverage 使用实时生产 topics，不是冻结快照，旧 40 条人审包未重建；10/10/0 只说明这两条假注入被拒，不是 Task Success 或人审质量；规则由这两条观察引入，属于开发回归。

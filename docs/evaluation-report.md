@@ -1543,3 +1543,13 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 回归：E3 78/78、E4 80/80、E5 40/40；grounding 48/48；标准 577（559 pass + 18 skipped）、full live 577/577。
 - 限制：开发任务、每臂 3 次、非 held-out、非盲测、无固定 seed、4B t0；规则由该失败观察引入，A 通过服务端错误也能完成。
 - 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0577bd7134e97807f388a47783a102eb5dcff68f73e4960bc1e14653e`）；`docs/evidence/DECISION-T5-REPEATS-20261204.json`（SHA256 `fd5821966ad565e73d95c3bd180c6a56e2155708a991d459dcf128a0e27d1508`）；结果 `eval/results/decision-t5-p-revision-20261204.json`、`decision-t5-p-repeats2-20261204.json`；D-199/D-200。
+
+
+### 2.104 step grounding 要求操作语义：拒绝设计原则与变更日志（2026-12-04）
+
+- T5 修复后重跑 coverage 对照，REV-001“Agent 的操作步骤是什么？”和 REV-008“Memory 的操作步骤是什么？”分别选中 `Fdd314482de`（设计原则，含“执行期间……必须”）和 `F5fbd002ff0`（变更日志，含新 flag）；两者都不是操作步骤。
+- 根因是 `stepSupport` 的 fallback 只看 `answersGap` 含 procedure 且文本有 `--flag|必须|应当|需要|不要`。修复为同时要求操作语义（命令/执行（非“执行期间”）/运行/调用/使用 --/步骤/流程/先…再/第 N 步），`SEQ` 分支不变。
+- 验证：grounding 50/50；E3 78/78、E5 40/40；T5 P 33,258 ms、`erase.ok safe:true`、账本 1；coverage 重跑 12 inferred/10 strict/2 分歧 → 10/10/0。
+- 标准 579 / 561 pass + 18 skipped；full live 579/579（`tests-full-20261204p.txt`、`q.txt`）。
+- 限制：coverage 用的是实时生产 topics，不是冻结快照；旧 40 条人审包未重建；10/10/0 不是 Task Success 或人审质量；规则由这两条观察引入。
+- 证据 `eval/results/coverage-stepguard-20261204.json`（3,109 B，SHA256 `1ca91f49…6ac5`）；`eval/results/decision-t5-stepguard-20261204.json`（SHA256 `5a861daa…7a42`）；D-201。

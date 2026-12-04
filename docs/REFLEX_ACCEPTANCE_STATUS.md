@@ -8,9 +8,9 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Implementation build under test | current working tree after the T5 revision-aware entity match (building on `7b5a6ad`; `00e99fe` added the Shadow fingerprint gate) | `git log -1`; `runtimeBuild()` |
-| Runtime fingerprint | `sha256:9f0cefb9d7db87f3ae7bbc7a840a54fbf6036cc2728365ce41b833cf4c8bca71` (after the T5 revision-aware entity match) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
-| Tests | 577 tests / 559 pass + 18 skipped; full live 577/577 | `docs/evidence/tests-full-20261204n.txt`, `o.txt` |
+| Implementation build under test | current working tree after the step grounding guard (building on `7b5a6ad`; `00e99fe` added the Shadow fingerprint gate) | `git log -1`; `runtimeBuild()` |
+| Runtime fingerprint | `sha256:b03287f1bb99f017fa1a87aeedcbb27fdc740de208d2c516675f7e713141b4b1` (after the step grounding guard) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
+| Tests | 579 tests / 561 pass + 18 skipped; full live 579/579 | `docs/evidence/tests-full-20261204p.txt`, `q.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |
@@ -48,7 +48,7 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 |---|---|---|---|---|---|---|
 | E1 cognitive need detection | yes | yes | no (offline replay) | no | partial (assistant-curated 36-point holdout) | no |
 | E2 fact retrieval (Topic / FactIndex) | yes | yes | yes (real OpenViking) | indirect (E7) | partial (frozen 100-task dev set) | no |
-| E3 binding / mixed corpus validity | yes | yes | yes (real corpus, offline selection) | no | partial (assistant-curated 78 labels) | no |
+| E3 binding / mixed corpus validity | yes | yes | yes (real corpus, offline selection) | no | partial (assistant-curated 78 labels; step grounding guard rejects design principles and changelogs) | no |
 | E4 context awareness (8 states) | yes | yes | yes (stub + official plugin) | no | partial (synthetic 80-case benchmark) | no |
 | E5 Memory Gain group selection | yes | yes | no (synthetic candidate pools) | no | partial (40-case controlled) | no |
 | E6 runtime delivery / OTR | yes | yes | yes (real DSH audit logs) | yes (request-capture A/B at t0) | partial (proxy timing; one raw request) | no |
