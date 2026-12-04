@@ -1574,7 +1574,7 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 
 - D-203 在 select 之后丢弃 stale 组，但不会重新选择；首次真机里 current 后继留在候选池却没有被注入。
 - 修复：`core/runtime/app.mjs` 首次 qualification 有 dropped 时，从 `view.candidates` 移除 dropped factId，重跑一次 select，再 qualification；写 `selection_retried`。只重跑一次。
-- 测试：app 新增 retry 用例，53/53；标准 591/573+18、full live 591/591（`tests-full-20261204v.txt`、`w.txt`）。
+- 测试：app 新增 retry 用例与“多 need 中只有一个 stale”用例，54/54；多 need 用例还验证首次 `remainingGroups` 为 1（修复硬编码 0），重跑后两个 need 都保留，注入块含 300 与 max_concurrent、不含 900。标准 592/574+18、full live 592/592（`tests-full-20261204x.txt`、`y.txt`）。
 - 隔离真机：`session-1832633d-1424-42a8-86f3-1886a17aa796`，先丢弃 F9900000001，重跑选中 `asrt-ae7693939f9fa04dead1`，注入 161 tokens、seq 22；块含 300、不含 900，带条件化 marker；6/6 检查。证据 `docs/evidence/D204-SELECTION-RETRY-20261204.json`（SHA256 `72635f4b…30ed`）。
 - 限制：mock LLM、单一 fixture、单次运行；current 是 conditional；只重跑一次；第二次仍 stale、多 need 同时 stale、解析失败路径未覆盖。D-204。
 - 限制：未重建 40 条人审包，`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理；生产 topics 仍非冻结。

@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "7d62de1f898009ed7bba1f70530fbfa21f211ec98fbe136b6d83f76aa5f2a53f",
-      "bytes": 359590
+      "sha256": "9e22928a0175256122e258d4a43064f4268a88872f0c58f670ea980d6184b592",
+      "bytes": 359882
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "0de994e6e497d0bf9482c39881a52ea2390fdac906de4eece5309a7cd342476e",
-      "bytes": 206783
+      "sha256": "c45c602610baa7164fbf287de74a12c11346c9fc547df36af3f906c4399ab8b7",
+      "bytes": 206992
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "bd16c145758deefec234563faf1027ac78c51e2d3400f481da310a944b26a46e",
-      "bytes": 96831
+      "sha256": "31395cba979ace72c485216b9a642fbbc2a2e7c83665b7eb57c40e1168ccd3b1",
+      "bytes": 97027
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "3661e58e9e4accab9019d74b58c458f92f6fe21a12a6f49fbb7e68e14b4e250a",
-      "bytes": 217193
+      "sha256": "21b848b3b0ad473607ead1126f028e6a939251d075d89178063b7f911c6687fa",
+      "bytes": 217415
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "801633d89e614e8244f59d1a9822a2f370460d9fc2838e3f2f23a0169f02198c",
-      "bytes": 24551
+      "sha256": "1577449e977eda81c0f1ac0ed372065cc5a3e53d7d088a542df4e85fdc11e023",
+      "bytes": 24562
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -8180,10 +8180,11 @@
       "selectedFactRetry": {
         "status": "implemented-unit-integration-and-one-isolated-live-case",
         "code": "core/runtime/app.mjs",
-        "behavior": "When qualification drops a selected stale fact, remove it from the candidate view, rerun selection once, and qualify the new selection. A second stale selection still abstains.",
+        "behavior": "When qualification drops a selected stale fact, remove it from the candidate view, rerun selection once, and qualify the new selection; other needs keep their groups. A second stale selection still abstains.",
         "tests": {
           "app": "test/integration/app.test.mjs",
-          "totalTests": 591
+          "totalTests": 592,
+          "multiNeed": "retry keeps another need's group when one selected fact is stale"
         },
         "live": {
           "sessionId": "session-1832633d-1424-42a8-86f3-1886a17aa796",
@@ -8207,7 +8208,7 @@
           "only one retry; a second stale selection still abstains",
           "second-stale, multi-need stale and resolve-failure paths are not covered"
         ],
-        "fingerprint": "sha256:18b4b309447312c69145bc67114a623dd6c9c3dbdd7d61b1c7c1b1a37ec52e2e"
+        "fingerprint": "sha256:8be8ee2c94ed37f1ade09eedae31d184a275a6cbf4923abde5166a41543b992b"
       }
     },
     "capabilities": [
@@ -8352,20 +8353,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-04T01:42:20.443Z",
+  "updatedAt": "2026-12-04T01:51:43.967Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204v.txt",
-    "standardSha256": "9306becc25007f731feaa5a0757c8cbed48bbfa4211a0001782bdb365e12eddd",
-    "standardBytes": 44316,
+    "standard": "docs/evidence/tests-full-20261204x.txt",
+    "standardSha256": "dd76f3052a134a768505b5cfb782016fe6078376c09b19135cde94ae6422303e",
+    "standardBytes": 44402,
     "count": {
-      "tests": 591,
-      "standardPass": 573,
+      "tests": 592,
+      "standardPass": 574,
       "skipped": 18,
-      "livePass": 591
+      "livePass": 592
     },
-    "full": "docs/evidence/tests-full-20261204w.txt",
-    "fullSha256": "067a49a811c7c0218a4f6464551b06ada1e65e73bb47305eaf89759d9d3a78bd",
-    "fullBytes": 44244
+    "full": "docs/evidence/tests-full-20261204y.txt",
+    "fullSha256": "9b6ae79842d3f9b604aecdd37af377001eed5102d3ef459cc91e9a60d01b0c44",
+    "fullBytes": 44318
   }
 }

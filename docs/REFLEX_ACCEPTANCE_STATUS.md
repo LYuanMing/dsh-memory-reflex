@@ -9,8 +9,8 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 | Item | Value | How verified |
 |---|---|---|
 | Implementation build under test | `d11e29b` plus the uncommitted D-204 selection-retry change | `git log -1`; `runtimeBuild()` |
-| Runtime fingerprint | `sha256:18b4b309447312c69145bc67114a623dd6c9c3dbdd7d61b1c7c1b1a37ec52e2e` (after D-204) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
-| Tests | 591 tests / 573 pass + 18 skipped; full live 591/591 | `docs/evidence/tests-full-20261204v.txt`, `w.txt` |
+| Runtime fingerprint | `sha256:8be8ee2c94ed37f1ade09eedae31d184a275a6cbf4923abde5166a41543b992b` (after D-204 multi-need) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
+| Tests | 592 tests / 574 pass + 18 skipped; full live 592/592 | `docs/evidence/tests-full-20261204x.txt`, `y.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |

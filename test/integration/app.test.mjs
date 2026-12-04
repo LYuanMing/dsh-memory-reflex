@@ -1166,3 +1166,72 @@ test("dropping a stale selected fact retries selection with a current sibling", 
   assert.equal(d.messages.length, 1, "the current sibling must be injected after the retry");
   assert.match(d.messages[0].content[0].text, /300/);
 });
+
+test("retry keeps another need's group when one selected fact is stale", async () => {
+  const scopeUri = "viking://user/topic-verify/memories/topics/ovtest/";
+  const stale = makeFact({
+    id: "F-index-stale-two", nativeId: "F001", origin: "fact-index",
+    statement: "Ollama timeout=900 秒。", entities: ["Ollama"],
+    answersGap: ["parameter"], sourceUri: scopeUri + "alpha.md", scopeUri
+  });
+  const current = makeFact({
+    id: "F-index-current-two", nativeId: "F002", origin: "fact-index",
+    statement: "Ollama 服务端 timeout=300 秒。", entities: ["Ollama", "服务端"],
+    answersGap: ["parameter"], sourceUri: scopeUri + "beta.md", scopeUri
+  });
+  const other = makeFact({
+    id: "F-index-other-need", nativeId: "F003", origin: "fact-index",
+    statement: "Ollama 的 max_concurrent 默认值是 2。", entities: ["Ollama"],
+    answersGap: ["parameter"], sourceUri: scopeUri + "gamma.md", scopeUri
+  });
+  const currentKsc = (key, id) => ({ ksc: {
+    knowledgeKey: key, assertionId: id, assertionRevision: "1",
+    lifecycle: { status: "current", basis: "explicit_authoritative" },
+    supersession: { supersededBy: [], supersedes: [] }
+  } });
+  const fakeApi = {
+    apiVersion: "v2",
+    lastHealth: { generation: "gen-test", relationRevision: 1 },
+    resolve: async (uri) => uri.endsWith("alpha.md")
+      ? { facts: [{ lifecycleStatus: "superseded", eligibilityStatus: "ineligible" }] }
+      : { facts: [{
+        lifecycleStatus: "current", eligibilityStatus: "eligible",
+        ...currentKsc(uri.endsWith("beta.md") ? "kk:test:timeout" : "kk:test:concurrent", uri)
+      }] }
+  };
+  const captured = [];
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig({
+    scope: { project: "ovtest", scopeUri },
+    retrieval: { route: "find", factApi: { enabled: false, apiVersion: "v2", resolveTopicSuccessors: false } }
+  }), { factApi: fakeApi, decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  const session = { id: "session-qualify-retry-multi" };
+  await app.onAgentCreated(session, "startup");
+  const state = app.store.get(session.id);
+  const timeoutNeed = makeNeed({
+    id: "need-timeout", kind: "knowledge", blocking: false,
+    question: "Ollama timeout 是多少？", entities: ["Ollama"],
+    gap: { type: "parameter", description: "timeout 取值", resolved: false }, scopeUri
+  });
+  const concurrentNeed = makeNeed({
+    id: "need-concurrent", kind: "knowledge", blocking: false,
+    question: "Ollama 的 max_concurrent 默认值是多少？", entities: ["Ollama"],
+    gap: { type: "parameter", description: "max_concurrent 取值", resolved: false }, scopeUri
+  });
+  state.needs.set(timeoutNeed.id, timeoutNeed);
+  state.needs.set(concurrentNeed.id, concurrentNeed);
+  state.candidates.set(timeoutNeed.id, { facts: [stale, current], expiresAtStep: 9 });
+  state.candidates.set(concurrentNeed.id, { facts: [other], expiresAtStep: 9 });
+  const d = await app.onPreStep({ agent: session, turn: 1, step: 1, messages: [] }, { kind: "enter", messages: [] });
+  const first = captured.find((row) => row.kind === "selected_facts_qualified");
+  assert.ok(first, "the first qualification must be logged");
+  assert.equal(first.fields.dropped.length, 1, "only one selected group is stale");
+  assert.equal(first.fields.remainingGroups, 1, "the other need's group must remain");
+  const retried = captured.find((row) => row.kind === "selection_retried");
+  assert.ok(retried, "the stale group must trigger one selection retry");
+  assert.equal(retried.fields.remainingGroups, 2, "the retry must select both needs");
+  assert.equal(d.messages.length, 1);
+  const text = d.messages[0].content[0].text;
+  assert.match(text, /300/);
+  assert.match(text, /max_concurrent/);
+  assert.doesNotMatch(text, /900/);
+});

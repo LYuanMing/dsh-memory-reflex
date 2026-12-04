@@ -1270,7 +1270,7 @@ export class MemoryReflexApp {
       const dropped = qualified.dropped;
       this.loggers.decisions.write("selected_facts_qualified", {
         sessionId: state.sessionId, turn: payload.turn, step: payload.step,
-        dropped, annotated: qualified.annotated, remainingGroups: 0, retried: true
+        dropped, annotated: qualified.annotated, remainingGroups: qualified.groups.length, retried: true
       });
       for (const item of dropped) {
         const candidate = view.candidates.get(item.needId);

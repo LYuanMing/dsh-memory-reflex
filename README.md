@@ -178,8 +178,8 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 573 pass + 18 live-only skipped（591 tests）
-OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 591 tests；Fact API 未启动时 573 pass + 18 skipped
+node --test "test/**/*.test.mjs"     # 574 pass + 18 live-only skipped（592 tests）
+OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 592 tests；Fact API 未启动时 574 pass + 18 skipped
 OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 575/575（需隔离 KSC v2 快照；key 不入库）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放

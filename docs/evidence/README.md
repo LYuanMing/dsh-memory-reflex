@@ -1583,7 +1583,7 @@
 ## 165. stale 选中事实后的选择重跑（2026-12-04）
 
 - `core/runtime/app.mjs` 首次 qualification 有 dropped 时，从 `view.candidates` 移除 dropped factId，重跑一次 select 并再次 qualification；写 `selection_retried`。只重跑一次。
-- 测试：app 新增 `dropping a stale selected fact retries selection with a current sibling`，53/53；标准 591/573+18（`docs/evidence/tests-full-20261204v.txt`，44,316 B，SHA256 `9306BECC25007F731FEAA5A0757C8CBED48BBFA4211A0001782BDB365E12EDDD`）；full live 591/591（`tests-full-20261204w.txt`，44,244 B，SHA256 `067A49A811C7C0218A4F6464551B06ADA1E65E73BB47305EAF89759D9D3A78BD`）。
+- 测试：app 新增 `dropping a stale selected fact retries selection with a current sibling` 与 `retry keeps another need's group when one selected fact is stale`，54/54；多 need 用例验证首次 `remainingGroups=1`（修复硬编码 0）、重跑后两个 need 都保留、块含 300 与 max_concurrent、不含 900。标准 592/574+18（`docs/evidence/tests-full-20261204x.txt`，44,402 B，SHA256 `DD76F3052A134A768505B5CFB782016FE6078376C09B19135CDE94AE6422303E`）；full live 592/592（`tests-full-20261204y.txt`，44,318 B，SHA256 `9B6AE79842D3F9B604AECDD37AF377001EED5102D3EF459CC91E9A60D01B0C44`）。
 - 隔离真机：`session-1832633d-1424-42a8-86f3-1886a17aa796`，丢弃 F9900000001 后重跑选中 `asrt-ae7693939f9fa04dead1`，注入 seq 22、161 tokens；块含 300、不含 900，带条件化 marker；6/6 检查。证据 `docs/evidence/D204-SELECTION-RETRY-20261204.json`（3,951 B，SHA256 `72635f4b9e2fcf5d8d8e7fa15653fe89c231d2890b323a0a1f764dff471d30ed`）与 ledger（1,039 B，SHA256 `8BC08756B7D73022D00B2E9A8B5C851838366CA7E55EBDF96FAD4A84ABCF094A`）。
 - 限制：mock LLM、单一 fixture、单次运行；current 是 conditional；只重跑一次；第二次仍 stale、多 need 同时 stale、解析失败路径未覆盖。D-204。
 - 限制：未重建 40 条人审包；`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理。
