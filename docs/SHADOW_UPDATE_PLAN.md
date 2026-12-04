@@ -10,7 +10,7 @@
 
 - 插件在 `agent_created` 事件写入 `build={fingerprint,version,files}`。
 - 指纹覆盖 `index.mjs`、`package.json`、`core/**/*.mjs`，不覆盖 docs/tests/evidence；只改文档不会重置窗口，改任何运行时代码都会重置。
-- 当前指纹（2026-12-04 T5 修订感知实体匹配后）：`sha256:9f0cefb9d7db87f3ae7bbc7a840a54fbf6036cc2728365ce41b833cf4c8bca71`。每次运行时代码改动都要重新计算；不要沿用旧值。
+- 当前指纹（2026-12-04 step grounding 操作语义门后）：`sha256:b03287f1bb99f017fa1a87aeedcbb27fdc740de208d2c516675f7e713141b4b1`。每次运行时代码改动都要重新计算；不要沿用旧值。
 - 可用以下命令复核：
 
 ```powershell
