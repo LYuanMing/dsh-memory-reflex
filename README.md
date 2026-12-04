@@ -178,9 +178,9 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 581 pass + 18 live-only skipped（599 tests）
+node --test "test/**/*.test.mjs"     # 584 pass + 18 live-only skipped（602 tests）
 OPENVIKING_LIVE=1 node --test "test/**/*.test.mjs"   # 585 pass + 14 skipped（Fact API 未启动）
-OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 599/599、0 skip（需隔离 KSC v2 快照；key 不入库）
+OPENVIKING_LIVE=1 FACT_API_LIVE=1 FACT_API_KSC_LIVE=1 FACT_API_V2_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_KEY=<key> node --test "test/**/*.test.mjs"   # 602/602、0 skip（需隔离 KSC v2 快照；key 不入库）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
@@ -220,10 +220,11 @@ EVAL_DATASET_DIR=eval/snapshot EVAL_COVERAGE_MODE=strict \
 # Coverage 三模式对照（同一真实候选池；只记录、不注入）
 node eval/compare-coverage.mjs        # inferred vs strict；tier2 未接端点记为 unavailable
 node eval/build-coverage-review.mjs   # 40 条人审包：coverage-sample.json / coverage-form.html / answers.template.json
-node eval/build-coverage-delta.mjs --ids V2-P035,V2-P036,V2-P047,V2-P055  # 4 条变更样本增量复核
-node eval/merge-coverage-answers.mjs  # 合并 delta 与旧 human 答案（只替换变更样本）
-# 浏览器打开 eval/review/coverage-form.html，下载后保存到 eval/review/answers.coverage.json
-node eval/score-coverage-review.mjs eval/review/answers.coverage.json  # 只接受 human_review；写 coverage-comparison.json
+node eval/backfill-coverage-digests.mjs  # 只给未变的旧行补 rowDigest
+node eval/build-coverage-delta.mjs --ids V2-P030,V2-P031,V2-P033,V2-P035,V2-P036,V2-P043,V2-P046,V2-P047,V2-P048,V2-P049,V2-P053,V2-P054,V2-P056,V2-P059,REV-002,REV-005,REV-009,REV-013,REV-017,V2-P034,V2-N063,V2-N067,V2-N075,V2-N079,V2-N083,V2-N087,V2-N095,V2-N099  # 28 条未绑定/已变更样本
+node eval/merge-coverage-answers.mjs eval/review/coverage-answers.human.v2.json eval/review/answers.coverage.delta.json eval/review/coverage-answers.merged.json
+# 浏览器打开 eval/review/coverage-delta-form.html，下载后保存到 eval/review/answers.coverage.delta.json
+node eval/score-coverage-review.mjs eval/review/coverage-answers.merged.json  # 只接受匹配 rowDigest 的 human_review
 
 # 100 条复核包（8 维度；允许 uncertain / invalid_sample；不暴露机器期望标签）
 node eval/build-review-package.mjs
@@ -244,7 +245,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0.19/14 天，旧窗口 `0a97b3c` 且 `runtimeFingerprint` 缺失；新门禁要求窗口指纹等于当前运行时，需按 [Shadow 更新方案](docs/SHADOW_UPDATE_PLAN.md) 重启并从新会话重新计时）、`human-review`（独立 100 条复核仍没有任何 `human_review` 标签数据）。`coverage-quality` 未通过：`coverage-comparison.json` 为 `pending-review`（samples=100 / samplesReviewed=0）；旧 39/40 human 答案对应旧 raw，4 条变更样本需用 `coverage-delta-form.html` 增量复核后再合并计分，门禁同时校验 rawSha256；GPT 的 `external_llm_review` 不计入。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED：`shadow-window`（0/14 天，窗口已重置到当前运行时 `sha256:66988c…cb66`，旧 0.19 天窗口 `0a97b3c` 不匹配当前指纹，已归档为 `eval/review/shadow-window-0a97b3c.json`）、`human-review`（独立 100 条复核仍没有任何 `human_review` 标签数据）。`coverage-quality` 未通过：`coverage-comparison.json` 为 `pending-review`（samples=100 / samplesReviewed=12 / rawSha256 `2ca692a3…347e`）；D-208 只承认逐行 `rowDigest` 匹配的答案，旧答案回填后 12 条有效、14 条 stale、14 条无有效答案，`coverage-delta-form.html` 的 28 条必须人工复核后合并；门禁同时校验 rawSha256；GPT 的 `external_llm_review` 不计入。
 
 Windows PowerShell：
 

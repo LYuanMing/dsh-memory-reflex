@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildCoverageReviewRows, selectCoverageReviewRows, renderCoverageReviewForm } from "../../eval/coverage-review-form.mjs";
+import { buildCoverageReviewRows, coverageRowDigest, selectCoverageReviewRows, renderCoverageReviewForm } from "../../eval/coverage-review-form.mjs";
 import { scoreCoverageReview } from "../../eval/score-coverage-review.mjs";
+import { backfillDigests } from "../../eval/backfill-coverage-digests.mjs";
 
 const FACT = (id, text = "事实正文 " + id) => ({ id, nativeId: "N" + id, statement: text, sourceUri: "viking://user/admin/memories/topics/test.md", evidenceLevel: "观察", revision: "r1", conditions: ["条件A"], tags: ["观察"], answersGap: ["parameter"] });
 
@@ -25,6 +26,7 @@ function row(id, decision = "abstain", extra = {}) {
 function answerFor(item, overrides = {}) {
   const decision = (item.modes?.inferred ?? item.inferred).decision;
   return {
+    rowDigest: item.rowDigest ?? coverageRowDigest(item),
     sampleStatus: "valid",
     invalidReason: "",
     questionValid: "yes",
@@ -175,4 +177,48 @@ test("disagreements require ten reviewed disagreements even when thirty samples 
   assert.equal(scoreCoverageReview({ raw, sample, answers: ten }).gate.status, "reviewed");
   const thirtyOnly = completeAnswers(rows.slice(12), 30);
   assert.equal(scoreCoverageReview({ raw, sample, answers: thirtyOnly }).gate.status, "pending-review");
+});
+
+test("a review answer is bound to the exact row the reviewer saw", () => {
+  const rows = [];
+  for (let i = 0; i < 31; i++) rows.push(row("A" + i));
+  const raw = { samples: 100, disagreements: 0, rows };
+  const sample = { rows };
+  const answers = completeAnswers(rows, 30);
+  assert.equal(scoreCoverageReview({ raw, sample, answers }).gate.status, "reviewed");
+
+  const missing = JSON.parse(JSON.stringify(answers));
+  delete missing.answers[rows[0].id].rowDigest;
+  const withoutDigest = scoreCoverageReview({ raw, sample, answers: missing });
+  assert.equal(withoutDigest.gate.samplesReviewed, 29);
+  assert.equal(withoutDigest.gate.staleAnswers, 1);
+
+  const changedRow = row("A0", "inject");
+  changedRow.inferred.selectedFacts[0].statement = "同一 id 但正文已变";
+  const changed = scoreCoverageReview({ raw, sample: { rows: [changedRow, ...rows.slice(1)] }, answers });
+  assert.equal(changed.gate.samplesReviewed, 29);
+  assert.equal(changed.gate.staleAnswers, 1);
+});
+
+test("the builder stamps a digest that works for a raw row", () => {
+  const item = row("I9", "inject");
+  const built = buildCoverageReviewRows({ rows: [item], review: { ids: ["I9"] }, samples: 1 }, [], { target: 1 });
+  assert.match(built.rows[0].rowDigest, /^sha256:[0-9a-f]{64}$/);
+  assert.equal(built.rows[0].rowDigest, coverageRowDigest(built.rows[0]));
+  const html = renderCoverageReviewForm(built.rows, { total: 1 });
+  assert.ok(html.includes("rowDigest"));
+});
+
+test("digest backfill stamps only rows that are unchanged", () => {
+  const priorRow = row("B1", "inject");
+  const changedRow = row("B2", "inject");
+  const currentRow = row("B1", "inject");
+  const changedCurrent = row("B2", "inject");
+  changedCurrent.inferred.selectedFacts[0].statement = "正文变了";
+  const answers = { labelSource: "human_review", reviewer: "human", answers: { B1: answerFor(priorRow), B2: answerFor(changedRow) } };
+  const merged = backfillDigests({ rows: [priorRow, changedRow] }, { rows: [currentRow, changedCurrent] }, answers);
+  assert.equal(merged.digestBackfill.matched, 1);
+  assert.equal(merged.digestBackfill.stale, 1);
+  assert.match(merged.answers.B1.rowDigest, /^sha256:[0-9a-f]{64}$/);
+  assert.equal(merged.answers.B2.rowDigest, undefined);
 });

@@ -1595,3 +1595,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 回归：E3 item 池 78/78、E4 80/80、E5 40/40 不变。v2 在 HEAD 8a43e3a 为 0.99（SHA256 `84611130…0199`）；deontic 门单独未改变它；随后收紧 `stepSupport` 的 labeledProcedure 旁路（实体在别处、SEQ 子句必须含实际命令/操作词），V2-N071 的配置推荐不再当作 topK 步骤，v2 回到 **1.00 / expected 1.00 / precision 1.00 / abstain 1.00 / 5,111 tokens**（`selection-v2-stepguard-20261204.json`，SHA256 `9ACD0D93…9D52`）。
 - 测试 599 / 581 pass / 18 skipped；新 5 条 `test/unit/yesno.test.mjs` + 1 条 grounding 回归。启动隔离 Fact API v1/v2 后 full live 599/599（0 skip）。证据 `eval/results/yesno-proposal-baseline.json`（`D3CA4FE8…F0F2`）、`yesno-proposal-after.json`（`EAF6DAB4…D537`）、`docs/evidence/tests-full-20261204ad.txt`（`27A3117F…DB3C`）、`tests-live-20261204ad.txt`（`EBB03115…19E2`）；D-206。
 - 限制：合成、assistant_curated、非人审；只覆盖数值提案；deontic 词面规则可被嵌套否定/条件欺骗；step guard 动作词表是启发式；没有生产语料和任务收益验证。
+
+### 2.110 coverage 人审逐行绑定与 12/30 真实回填（2026-12-04）
+
+- 目的：验证 coverage gate 不会把“同一 sample id”误当成“同一复核对象”。D-202 只绑定 corpus 与 raw 文件，重建 raw 后同一 id 可能换决策、换选中事实。
+- 先重建 raw（100 题，10 inferred / 10 strict / 0 分歧，raw SHA256 `2ca692a3…347e`），再与 2026-11-30 的 40 条 sample 逐行比较：旧答案格式完整 25 条，但只有 12 条与当前行一致；14 条改变（含 5 条注入→弃权、6 条选中事实变化、2 条 answersGap 由空变为 parameter，其余为其他判断字段变化），14 条当前行没有有效答案。
+- 修复：新增 `coverageRowDigest`，摘要覆盖问题、完整任务上下文、known facts 正文/来源/证据/条件/例外、inferred 决策与选中事实的完整判断字段、两模式 reason、strict 决策与选中 id、checks（code+prompt）、disagree。表单下载带 digest；评分只接受匹配 digest 的答案；`backfill-coverage-digests.mjs` 只给未变行回填。结果 v2 答案 **12 条**有效，不是 25 条；28 条 delta（14 条无有效答案 + 14 条 stale）仍需人工复核。
+- 测试：新增 3 条（缺失 digest、改正文、回填只 stamp 未变行）；标准 602 / 584 pass / 18 skipped（`tests-full-20261204af.txt`，`8D160BF8…0F17`）；隔离 Fact API 1946 + live OpenViking 后 full live 602/602、0 skip（`tests-live-20261204af.txt`，`A7529B16…1A87`）。
+- 限制：摘要覆盖判断输入，不覆盖完整候选池正文；12 条远低于 30 条门槛，coverage-quality 仍 blocked；28 条必须由人复核，不能用旧答案凑数。D-208。

@@ -45,7 +45,7 @@ const answers = {
   reviewedAt: null,
   source: "eval/results/coverage-comparison-raw.json",
   corpusDigest: raw.retrieval?.corpus?.digest ?? null,
-  answers: Object.fromEntries(built.rows.map((row) => [row.id, { sampleStatus: "valid", invalidReason: "", questionValid: null, contextSufficient: null, decisionAppropriate: null, factCorrect: row.modes.inferred.decision === "inject" ? null : "not_applicable", factsNecessary: row.modes.inferred.decision === "inject" ? null : "not_applicable", factsSufficient: row.modes.inferred.decision === "inject" ? null : "not_applicable", retrievalMiss: null, selectionMiss: null, temporalValidity: null, modeChoice: row.disagree ? null : "same", confidence: null, notes: "" }]))
+  answers: Object.fromEntries(built.rows.map((row) => [row.id, { rowDigest: row.rowDigest, sampleStatus: "valid", invalidReason: "", questionValid: null, contextSufficient: null, decisionAppropriate: null, factCorrect: row.modes.inferred.decision === "inject" ? null : "not_applicable", factsNecessary: row.modes.inferred.decision === "inject" ? null : "not_applicable", factsSufficient: row.modes.inferred.decision === "inject" ? null : "not_applicable", retrievalMiss: null, selectionMiss: null, temporalValidity: null, modeChoice: row.disagree ? null : "same", confidence: null, notes: "" }]))
 };
 const form = renderCoverageReviewForm(built.rows, { generatedAt, total: built.total, rawPath: "eval/results/coverage-comparison-raw.json" });
 

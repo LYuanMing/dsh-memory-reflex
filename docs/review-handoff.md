@@ -66,31 +66,34 @@ node tools/release-check.mjs
 
 操作步骤：
 
-1. 浏览器打开 `eval/review/coverage-form.html`（40 条，隐藏机器期望；11.4 MB，先等页面渲染完）。
+1. 浏览器打开 `eval/review/coverage-delta-form.html`（28 条未绑定/已变更样本；每条带 `rowDigest`）。
 2. 逐条填写上述维度；候选预览已含实际选中事实（选中置顶）。需要完整池时查 `eval/results/coverage-comparison-raw.json`。
-3. 底部下载 `answers.coverage.json`，保存到 `eval/review/coverage-answers.human.json`；把 `reviewer` 改成真实姓名/`human:<alias>`，人工复核才选 `human_review`。
-4. 计分：
+3. 底部下载 `answers.coverage.delta.json`；把 `reviewer` 改成真实姓名/`human:<alias>`，人工复核才选 `human_review`。
+4. 合并并计分：
 
 ```powershell
 cd D:/OpenVikingData/dsh-memory-reflex
-node eval/score-coverage-review.mjs eval/review/coverage-answers.human.json
-```
-
-输出 `eval/review/coverage-comparison.json`（gate 输入）与 `eval/results/coverage-review-score.json`。当前是 `pending-review`；D-097 的 reviewed 结果对应旧 raw，D-099 已记录 raw 绑定和增量复核，不得直接复用。
-
-### 4.1 变更样本增量复核（当前待办）
-
-本轮只替换 4 条发生变化的答案，其余 36 条保留原 human 答案：
-
-```powershell
-cd D:/OpenVikingData/dsh-memory-reflex
-node eval/build-coverage-delta.mjs --ids V2-P035,V2-P036,V2-P047,V2-P055
-# 浏览器打开 eval/review/coverage-delta-form.html，填完后下载 answers.coverage.delta.json
-node eval/merge-coverage-answers.mjs eval/review/coverage-answers.human.json eval/review/answers.coverage.delta.json eval/review/coverage-answers.merged.json
+node eval/merge-coverage-answers.mjs eval/review/coverage-answers.human.v2.json eval/review/answers.coverage.delta.json eval/review/coverage-answers.merged.json
 node eval/score-coverage-review.mjs eval/review/coverage-answers.merged.json
 ```
 
-合并脚本只替换 delta 中出现的样本，其余答案逐字保留；`score-coverage-review` 会拒绝错误/过期的 `rawSha256`。若 4 条中有任何一条被勾为 `invalid_sample`，必须写原因，不能为了凑 30 条把它标无效。
+输出 `eval/review/coverage-comparison.json`（gate 输入）与 `eval/results/coverage-review-score.json`。当前 `samplesReviewed=12`（D-208 只承认逐行 `rowDigest` 匹配的答案），仍 `pending-review`；需要至少 30 条。D-097 的 reviewed 结果对应旧 raw，D-099/D-202 只绑定 corpus/raw，D-208 才绑定到行，均不得直接复用。
+
+### 4.1 逐行摘要与回填
+
+旧答案没有 `rowDigest`。先回填：
+
+```powershell
+cd D:/OpenVikingData/dsh-memory-reflex
+node eval/backfill-coverage-digests.mjs `
+  --prior eval/review/coverage-sample-20261130.json `
+  --current eval/review/coverage-sample.json `
+  --answers eval/review/coverage-answers.human.json `
+  --out eval/review/coverage-answers.human.v2.json
+node eval/score-coverage-review.mjs eval/review/coverage-answers.human.v2.json
+```
+
+只对旧/当前行摘要完全一致的答案写入 digest；改变或缺失的行不写。当前 40 行口径为 12 条有效、14 条 stale、14 条无有效答案；因此 delta 为 28 条（backfill 按旧答案 id 统计会报 13 stale/15 missing，其中 15 指旧答案 id 已不在当前 sample）。合并脚本只替换 delta 中出现的样本，其余答案逐字保留；`score-coverage-review` 会拒绝错误/过期的 `rawSha256` 和不匹配的 `rowDigest`。若某条被勾为 `invalid_sample`，必须写原因，不能为了凑 30 条把它标无效。
 
 真实桌面 shadow 的分歧样本仍可用 `node tools/coverage-shadow.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit eval/review/coverage-shadow.json` 聚合；当前窗口内为 0 分歧（tier2 仍未接端点）。
 

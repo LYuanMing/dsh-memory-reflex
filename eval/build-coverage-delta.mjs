@@ -50,6 +50,7 @@ const answers = {
   reviewedAt: null,
   source: "eval/results/coverage-comparison-raw.json",
   answers: Object.fromEntries(rows.map((row) => [row.id, {
+    rowDigest: row.rowDigest,
     sampleStatus: "valid", invalidReason: "",
     questionValid: null, contextSufficient: null, decisionAppropriate: null,
     factCorrect: row.modes.inferred.decision === "inject" ? null : "not_applicable",

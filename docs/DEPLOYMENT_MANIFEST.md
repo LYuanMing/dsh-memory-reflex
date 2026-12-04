@@ -78,7 +78,7 @@
 {"ok":false,"blocked":["shadow-window","human-review","coverage-quality"]}
 ```
 
-文档哈希/测试/G01–G10/19 能力通过；三项外部证据未满足（shadow-window、独立 human-review、coverage-quality；D-099 重建 raw 后 4 条变更样本待 delta 复核，旧 LYM 39/40 只对应旧 raw）。**不得以本 manifest 作为生产发布批准**。
+文档哈希/测试/G01–G10/19 能力通过；三项外部证据未满足（shadow-window 已重置到当前运行时 0/14 天、独立 human-review 无 human_review、coverage-quality 在 D-208 逐行摘要后为 12/30，28 条 delta 待人工复核；旧 LYM 39/40 只对应旧 raw，按 id 计的 25 条是虚增）。**不得以本 manifest 作为生产发布批准**。
 
 ## 6. 证据索引
 

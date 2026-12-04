@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { normalizeLabelSource } from "./review-labels.mjs";
+import { coverageRowDigest } from "./coverage-review-form.mjs";
 
 const MODEL_REVIEWER = /assistant|self|external[-_ ]?llm|model/i;
 const DECISIONS = new Set(["yes", "no", "uncertain"]);
@@ -45,6 +46,7 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
   const sourceReviewer = String(reviewer ?? answers?.reviewer ?? "").trim();
   let samplesReviewed = 0;
   let invalidSamples = 0;
+  let staleAnswers = 0;
   let disagreementsReviewed = 0;
   let yes = 0;
   let no = 0;
@@ -53,6 +55,11 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
   for (const row of rows) {
     const answer = answered[row.id];
     if (answer?.sampleStatus === "invalid_sample") { invalidSamples += 1; continue; }
+    // An answer id is not a review identity. The raw can be regenerated and the
+    // same id can point at a different decision or selected fact; such answers
+    // must not count toward the gate. Answers created before this binding have
+    // no digest and are stale by definition until a verified backfill adds one.
+    if (answer && answer.rowDigest !== coverageRowDigest(row)) { staleAnswers += 1; continue; }
     if (!answerComplete(row, answer)) continue;
     samplesReviewed += 1;
     if (row.disagree) disagreementsReviewed += 1;
@@ -79,6 +86,7 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
     samples,
     samplesReviewed,
     invalidSamples,
+    staleAnswers,
     disagreements,
     disagreementsReviewed,
     modes: raw?.modes ?? ["inferred", "strict", "tier2"],
@@ -90,7 +98,7 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
       ? "Human-reviewed coverage comparison; " + samplesReviewed + " samples reviewed (" + disagreementsReviewed + " disagreements)."
       : corpusMatches === false
         ? "Coverage review is stale: the reviewed corpus digest does not match the current raw corpus."
-        : "Coverage comparison not yet certified: " + samplesReviewed + " valid samples reviewed, " + invalidSamples + " invalid; requires human_review with " + (disagreements > 0 ? ">= " + requiredDisagreements + " reviewed disagreements" : ">=30 reviewed samples") + "."
+        : "Coverage comparison not yet certified: " + samplesReviewed + " valid samples reviewed, " + invalidSamples + " invalid, " + staleAnswers + " stale (missing or mismatched row digest); requires human_review with " + (disagreements > 0 ? ">= " + requiredDisagreements + " reviewed disagreements" : ">=30 reviewed samples") + "."
   };
   return {
     gate,
@@ -98,12 +106,12 @@ export function scoreCoverageReview({ raw, sample, answers, reviewer = null, lab
       rows: rows.length,
       samplesReviewed,
       invalidSamples,
+      staleAnswers,
       disagreementsReviewed,
       decisionYes: yes,
       decisionNo: no,
       retrievalMissYes,
       selectionMissYes,
-      invalidSamples,
       human,
       coverage,
       criteriaMet: reviewed
