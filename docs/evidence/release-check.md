@@ -1,7 +1,7 @@
 # Release check
 
 - result: **BLOCKED**
-- generatedAt: 2026-12-04T01:39:44.975Z
+- generatedAt: 2026-12-04T01:42:42.672Z
 
 | check | result | detail |
 |---|---|---|
