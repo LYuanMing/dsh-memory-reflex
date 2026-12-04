@@ -52,7 +52,7 @@ The repository HEAD and the desktop build are different. All CLI experiments in 
 | E4 context awareness (8 states) | yes | yes | yes (stub + official plugin) | no | partial (synthetic 80-case benchmark) | no |
 | E5 Memory Gain group selection | yes | yes | no (synthetic candidate pools) | no | partial (40-case controlled) | no |
 | E6 runtime delivery / OTR | yes | yes | yes (real DSH audit logs) | yes (request-capture A/B at t0) | partial (proxy timing; one raw request) | no |
-| E7 real execution Task Success | yes | partial | yes (real tools + real OpenViking) | yes (qwen3.5:4b) | partial (8/8 held-out Q&A; 3/5 execution recall cases (tool failure + 2 success-triggered) + repeat-dedup + unknown-port no-injection control + exact-known suppression (paraphrase still injects) + injection captured in the real model request + request-level A/B where only the Reflex block differs; 1-task A/B/C where C timed out) | no |
+| E7 real execution Task Success | yes | partial | yes (real tools + real OpenViking + official B/C on a decision stub) | yes (qwen3.5:4b) | partial (8/8 held-out Q&A; 3/5 execution recall cases (tool failure + 2 success-triggered) + repeat-dedup + unknown-port no-injection control + exact-known suppression (paraphrase still injects) + injection captured in the real model request + request-level A/B where only the Reflex block differs; 1-task A/B/C where C timed out; official B/C T2 1/3, T4 3/3) | no |
 | E8 memory evolution | yes | yes | yes (isolated Executor + KSC) | no | partial (synthetic sequences) | no |
 | KSC v2 client | yes | yes | yes (1943/1946/1949) | no | partial | no |
 | Knowledge Validity Gate | yes | yes | yes (P036, risk, condition, generation) | no | partial | no |
@@ -193,3 +193,11 @@ The reports and T1/T2/T4/T7/T5 evidence are committed on the current branch head
 - Two general detector changes: `不要添加…` is now an output-format instruction, not a domain constraint; an explicit `已知：` clause is stripped as supplied context while any following question/action can still create a need.
 - After the fix P admitted 0 needs and injected nothing on both tasks; T9 passed in 32,056 ms and T8 in 26,771 ms. A also passed both, so these are specificity controls, not benefit evidence.
 - Regression: detector 27/27, E1 synthetic 100/100, full standard 574 (556 pass + 18 skipped), full live 574/574. Evidence: `docs/evidence/DECISION-T9-T8-20261204.json` (3,166 B, SHA256 `fbbe8a64…a750`); D-195.
+
+## 17. 2026-12-04 addendum: official B/C on T2 and T4
+
+- Official @openviking/dsh-memory-plugin 0.5.42 was pointed at a local stub serving the whole 23-fact decision-ops abstract. Every session received a seq-13 plugin:openviking-memory block (form=instructions, 1,674 chars) containing F001 and F009.
+- B T2: 1/2 success (≈138 s, flash --safe-mode, timeout 300); the other run did info → flash --help and timed out at 240 s. C T2: 0/1 (only info, 240 s); a second C attempt produced no session/audit.
+- B T4: 2/2 (≈25 s and 54.9 s, diag read-only); C T4: 1/1 (80.7 s, diag --deep --read-only twice). All official runs had ledger 0 because they do not use Reflex.
+- Interpretation: official whole-profile recall delivered the facts and changed behavior on T4, but T2 was nondeterministic with the same block. This is not evidence that official recall is reliable or that it beats Reflex.
+- Evidence: docs/evidence/DECISION-T2-T4-BC-20261204.json (7,366 B, SHA256 d05496e4…13ae6); result eval/results/decision-benchmark-t2t4-bc2-20261204.json (16,747 B, SHA256 d647a7d3…654f); D-205.

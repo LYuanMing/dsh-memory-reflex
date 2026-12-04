@@ -1578,3 +1578,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 隔离真机：`session-1832633d-1424-42a8-86f3-1886a17aa796`，先丢弃 F9900000001，重跑选中 `asrt-ae7693939f9fa04dead1`，注入 161 tokens、seq 22；块含 300、不含 900，带条件化 marker；6/6 检查。证据 `docs/evidence/D204-SELECTION-RETRY-20261204.json`（SHA256 `72635f4b…30ed`）。
 - 限制：mock LLM、单一 fixture、单次运行；current 是 conditional；只重跑一次；第二次仍 stale、多 need 同时 stale、解析失败路径未覆盖。D-204。
 - 限制：未重建 40 条人审包，`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理；生产 topics 仍非冻结。
+
+### 2.108 官方 Auto Recall B/C 臂在 T2/T4（2026-12-04）
+
+- 官方 0.5.42 指向 18097 stub，返回 23 条 decision-ops combined abstract；每个会话 seq 13 有 plugin:openviking-memory/form=instructions 块（1,674 字符），含 F001 与 F009。
+- B T2 1/2：一次 138 s 成功（info → flash --safe-mode，timeout 300），一次 240 s 超时（info → flash --help）；C T2 0/1（240 s，仅 info）。B T4 2/2（约 25 s、54.9 s，read-only）；C T4 1/1（80.7 s，两次 diag --deep --read-only）。
+- 所有官方臂 ledger 0。T2 同一整块在两次 B 运行中一次成功、一次失败，说明整块召回存在不稳定性；T4 稳定只读。
+- 第一次 runner 批次未写 summary，T2-B 成功与第一次 T4-B 从存活 run 目录和解码会话重建。证据 docs/evidence/DECISION-T2-T4-BC-20261204.json（7,366 B，SHA256 d05496e4…13ae6）；结果 eval/results/decision-benchmark-t2t4-bc2-20261204.json（16,747 B，SHA256 d647a7d3…654f）；D-205。
+- 限制：whole-profile 召回，不是 targeted recall；T2 每臂 1–2 次、无固定 seed、非盲测；C 含 eval-only post-tool probe；不是 Task Success 率。

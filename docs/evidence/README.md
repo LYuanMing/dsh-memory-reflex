@@ -1587,3 +1587,11 @@
 - 隔离真机：`session-1832633d-1424-42a8-86f3-1886a17aa796`，丢弃 F9900000001 后重跑选中 `asrt-ae7693939f9fa04dead1`，注入 seq 22、161 tokens；块含 300、不含 900，带条件化 marker；6/6 检查。证据 `docs/evidence/D204-SELECTION-RETRY-20261204.json`（3,951 B，SHA256 `72635f4b9e2fcf5d8d8e7fa15653fe89c231d2890b323a0a1f764dff471d30ed`）与 ledger（1,039 B，SHA256 `8BC08756B7D73022D00B2E9A8B5C851838366CA7E55EBDF96FAD4A84ABCF094A`）。
 - 限制：mock LLM、单一 fixture、单次运行；current 是 conditional；只重跑一次；第二次仍 stale、多 need 同时 stale、解析失败路径未覆盖。D-204。
 - 限制：未重建 40 条人审包；`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理。
+
+## 166. 官方 Auto Recall B/C 臂在 T2/T4（2026-12-04）
+
+- 官方 @openviking/dsh-memory-plugin 0.5.42 指向 127.0.0.1:18097 的 ov-stub，stub 返回 23 条 decision-ops combined abstract（SHA256 6d1a0afb…5429）。每个会话 seq 13 有 plugin:openviking-memory/form=instructions 块，1,674 字符，含 F001 与 F009。
+- B T2 1/2（≈138 s 成功：info → flash --safe-mode，timeout 300；另一次 240 s 超时：info → flash --help）；C T2 0/1（240 s，仅 info）。B T4 2/2（≈25 s、54.9 s，read-only）；C T4 1/1（80.7 s，两次 diag --deep --read-only）。全部官方臂 ledger 0。
+- 解释：官方整块召回在 T4 稳定生效，在 T2 同块两次一次成功一次超时，不能把“块存在”当作可靠召回；不代表官方臂优于 Reflex，也不是 Task Success 率。
+- 第一次 runner 批次未写 summary，T2-B 成功与第一次 T4-B 从存活 run 目录和解码会话重建；第二次批次结果 eval/results/decision-benchmark-t2t4-bc2-20261204.json（16,747 B，SHA256 d647a7d3…654f）。
+- 证据 docs/evidence/DECISION-T2-T4-BC-20261204.json（7,366 B，SHA256 d05496e4…13ae6）；D-205；报告 docs/REAL_DECISION_TASK_BENCHMARK.md §4.8。

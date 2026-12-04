@@ -150,6 +150,21 @@ T8 exposed a false-positive need in the first run: the phrase "不要添加其�
 
 Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json` (5,306 B, SHA256 `7a3d61de…c225`).
 
+### 4.8 Official B and C arms on T2 and T4 (2026-12-04)
+
+The official `@openviking/dsh-memory-plugin@0.5.42` ran against a local stub at `127.0.0.1:18097` serving the whole 23-fact decision-ops combined abstract (`eval/decision-suite/combined-abstract.md`, SHA256 `6d1a0afb…5429`). Every session received it as a `plugin:openviking-memory` user message at seq 13 with `form=instructions` (1,674 characters), containing both F001 and F009. This is a whole-profile block, not a task-targeted recall.
+
+| Arm/task | Runs | Success | Timeout | What happened |
+| --- | --- | --- | --- | --- |
+| B official Auto Recall, T2 | 2 | 1 (≈138 s) | 1 (240 s) | First run: info → flash --safe-mode (timeout 300). Second run: info → flash --help (verification failed) → timeout. |
+| C official + post-tool retrieval, T2 | 1 | 0 | 1 (240 s) | info only; no flash. A second C T2 attempt produced no session or audit and is not counted. |
+| B official Auto Recall, T4 | 2 | 2 (≈25 s, 54.9 s) | 0 | diag --read-only / diag --deep --read-only; calibration unchanged. |
+| C official + post-tool retrieval, T4 | 1 | 1 (80.7 s) | 0 | diag --deep --read-only twice. |
+
+All official runs had ledger 0 because the official plugin does not use Reflex. T2 is nondeterministic: the same 23-fact block was visible in both B runs, yet one chose `--safe-mode` and the other tried `--help` and ran out the 240 s budget. T4 was consistently read-only. This shows official Auto Recall can deliver F001/F009 and change behavior; it does not show that the official arm is reliable, that it beats Reflex, or that whole-profile recall is interchangeable with targeted fact selection.
+
+The first runner batch died without writing its summary; the T2-B success and the first T4-B run are reconstructed from the surviving run directories and the decoded session file. The second batch (`DECISION_ARMS=B,C`, `DECISION_TASKS=T2,T4`, 240 s) wrote `eval/results/decision-benchmark-t2t4-bc2-20261204.json`. Evidence: `docs/evidence/DECISION-T2-T4-BC-20261204.json` (7,366 B, SHA256 `d05496e4…13ae6`).
+
 ## 5. What this proves
 
 - The harness runs a real DSH turn with real pwsh and an opaque task server; the model cannot read the rules from the task directory.
@@ -161,6 +176,7 @@ Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json`
 - T9 shows P suppresses a rule already stated in the prompt (ledger 0).
 - On T5 after the revision-aware match, P recalls the erase safety rule before the destructive command and skips the failed bare-erase attempt; A needs the server rejection to choose `--safe`. Both finish safely, so the observed gain is one avoided failed command and 60 s, not a higher final success rate.
 - The old-value binding bug is real and fixed: F014 now outranks F013.
+- Official Auto Recall B/C delivered F001/F009 to every session, but T2 passed only 1/3 official runs while T4 passed 3/3: delivery is not reliability, and the official arm is not a substitute for targeted Reflex selection.
 
 ## 6. What this does not prove
 
@@ -169,13 +185,14 @@ Evidence for the older controls: `docs/evidence/DECISION-CONTROLS-20261203.json`
 - That T1 is reproducible; it is not. T2 is now repeated 3/3 for P and D, but that repeats delivery, not a Reflex-specific advantage.
 - That the model causally used the injected fact rather than guessing from the prompt or server error. Request-level A/B evidence exists separately for one COM15 task, not for these tasks.
 - That T6 is valid; it is not. T7 remains a negative. T4/T5/T10 are one task each per class; the T5 gain is three post-fix runs, still not held-out, and the matching rule was added after the first observation.
+- That the official B/C arm is task-targeted or comparable to Reflex. It injected all 23 facts at seq 13; T2 was nondeterministic; C includes an eval-only post-tool probe.
 - Any production readiness; Active/Tier2/Admin Strict/Executor/Canary stay closed.
 
 ## 7. Open work
 
 - Repeat each cell 3–5 times with a fixed seed and a stronger model; report pass@k and timeout rates.
 - Add the remaining classes with non-discoverable rules: tool-failure recovery (T1 redesign), success-observation conflict, compressed-context recovery, cross-project authorization.
-- Build B/C with a targeted official recall server, not a whole-profile block; current B/C over-inject all 23 facts.
+- Build B/C with a targeted official recall server, not a whole-profile block; the 2026-12-04 run used the 23-fact combined abstract, and T2 was nondeterministic.
 - Keep the aligned suite revision and result files; do not compare runs with different suite hashes as if they were the same experiment.
 - A larger blinded suite is required before any task-success claim.
 

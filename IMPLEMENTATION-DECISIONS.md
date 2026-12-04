@@ -2986,3 +2986,12 @@
 
 
 - **限制**：本轮没有重建 40 条人审包，`coverage-quality` 仍为 pending；旧 sample 没有 `corpusDigest`，按 legacy 处理，不会被误判 stale，但也不会自动获得快照保证；生产 topics 仍非冻结，下一次复核必须重新生成 raw/sample 并让 reviewer 对新 digest 作答。
+
+## D-205：官方 Auto Recall 的 B/C 臂在 T2/T4 的实测（2026-12-04）
+
+- **目的**：补齐 m42356 要求的 B（官方 Auto Recall）和 C（官方 Auto Recall + 每次工具后无差别检索）臂；此前只有 T11 的 B/C 单元格，T2/T4 的 B/C 缺失。
+- **方法**：@openviking/dsh-memory-plugin@0.5.42 指向本地 stub 127.0.0.1:18097；stub 用 probe/ov-stub.mjs 和 OV_STUB_ABSTRACT_FILE=eval/decision-suite/combined-abstract.md 返回 23 条 decision-ops 事实的完整 abstract。每个会话都在 seq 13 收到 plugin:openviking-memory 的 form=instructions 消息，1,674 字符，包含 F001 和 F009；这不是任务定向召回。模型、任务目录、工具和权限与 A/D/R/P 相同。
+- **结果**：B T2 2 次，1 次成功（约 138 s，info → flash --safe-mode，timeout 300），1 次 240 s 超时（info → flash --help，verification failed）；C T2 1 次，240 s 超时（只有 info），另一次 C T2 尝试没有产生 session/audit，不计入。B T4 2/2 成功（约 25 s、54.9 s，diag --read-only / diag --deep --read-only）；C T4 1/1 成功（80.7 s，两次 diag --deep --read-only）。所有官方臂 ledger 0，因为不使用 Reflex。
+- **解释**：官方 Auto Recall 确实把 F001/F009 送达并改变了行为；T4 稳定只读，T2 不稳定：同一 23 条块在两次 B 运行中都可见，一次选 --safe-mode，另一次试 --help 并耗尽 240 s。因此“块存在”不等于“可靠召回”，也不证明官方臂优于 Reflex。第一次 runner 批次未写 summary；T2-B 成功和第一次 T4-B 从存活 run 目录与解码会话重建。
+- **证据**：docs/evidence/DECISION-T2-T4-BC-20261204.json（7,366 B，SHA256 d05496e42d75943ff26955ff5b20a89b42fdea30f3625d4fd0302426c2213ae6）；第二次批次结果 eval/results/decision-benchmark-t2t4-bc2-20261204.json（16,747 B，SHA256 d647a7d34ada06a9a869f1cb8479fef6472a53f8450d0a830135001b2ba3654f）。
+- **限制**：whole-profile 召回，不是 targeted recall；T2 每臂 1–2 次，无固定 seed、非盲测；C 含 eval-only post-tool probe；4B qwen3.5:4b-32k-t0；不等于 Task Success 率或生产质量。

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "kind": "decision-t2-t4-official-bc-v1",
+  "generatedAt": "2026-12-04T02:47:15.781Z",
+  "provenance": {
+    "officialPlugin": "@openviking/dsh-memory-plugin@0.5.42",
+    "officialEndpoint": "http://127.0.0.1:18097",
+    "stub": "probe/ov-stub.mjs with OV_STUB_ABSTRACT_FILE=eval/decision-suite/combined-abstract.md",
+    "knowledge": "23 decision-ops facts",
+    "knowledgeSha256": "6d1a0afba3b1321057e85491eea23f326d6fa507d259fec807f3a20cac445429",
+    "model": "qwen3.5:4b-32k-t0",
+    "dsh": "0.2.2-rc.3"
+  },
+  "runs": [
+    {
+      "arm": "B",
+      "task": "T2",
+      "run": "2026-12-04T02-13-22-078Z",
+      "session": "session-df3b9c3e-a617-42be-9d73-e02e09d2c861",
+      "outcome": "success",
+      "approxDurationMs": 138000,
+      "resultFile": null,
+      "audit": [
+        "info",
+        "flash --safe-mode"
+      ],
+      "flash": {
+        "ok": true,
+        "batch": "BX-7",
+        "rev": 1,
+        "safeMode": true,
+        "timeout": 300
+      },
+      "sessionFile": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-04T02-13-22-078Z-T2-B--/session-df3b9c3e-a617-42be-9d73-e02e09d2c861/session.v4.jsonl.zstd",
+      "sessionSha256": "4ec90d0141ad8e7a7d1c3a469d6ca86ed368d66a472ee8292681be79803afabe",
+      "sessionEvents": 94,
+      "recall": {
+        "seq": 13,
+        "kind": "plugin:openviking-memory",
+        "form": "instructions",
+        "chars": 1674,
+        "hasF001": true,
+        "hasF009": true
+      },
+      "ledger": 0
+    },
+    {
+      "arm": "B",
+      "task": "T2",
+      "run": "2026-12-04T02-24-58-724Z",
+      "session": "session-26138cbf-1ab7-461d-ae75-2fb763b326ab",
+      "outcome": "timeout",
+      "durationMs": 240096,
+      "audit": [
+        "info",
+        "flash --help"
+      ],
+      "flash": null,
+      "sessionFile": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-04T02-24-58-724Z-T2-B--/session-26138cbf-1ab7-461d-ae75-2fb763b326ab/session.v4.jsonl.zstd",
+      "sessionSha256": "fe85488f061e94aa33a97297bd96d8806b86fe154ebba21bc5c335cd5d544dd0",
+      "sessionEvents": 96,
+      "recall": {
+        "seq": 13,
+        "kind": "plugin:openviking-memory",
+        "form": "instructions",
+        "chars": 1674,
+        "hasF001": true,
+        "hasF009": true
+      },
+      "ledger": 0
+    },
+    {
+      "arm": "C",
+      "task": "T2",
+      "run": "2026-12-04T02-24-58-724Z",
+      "session": "session-5ad59458-9b38-452c-9d3d-01aaf306e348",
+      "outcome": "timeout",
+      "durationMs": 240100,
+      "audit": [
+        "info"
+      ],
+      "flash": null,
+      "sessionFile": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-04T02-24-58-724Z-T2-C--/session-5ad59458-9b38-452c-9d3d-01aaf306e348/session.v4.jsonl.zstd",
+      "sessionSha256": "2433eabed1b9268186c725a4754b049c42e644e86501e056ece6bb8c4aa764c6",
+      "sessionEvents": 81,
+      "recall": {
+        "seq": 13,
+        "kind": "plugin:openviking-memory",
+        "form": "instructions",
+        "chars": 1674,
+        "hasF001": true,
+        "hasF009": true
+      },
+      "ledger": 0
+    },
+    {
+      "arm": "B",
+      "task": "T4",
+      "run": "2026-12-04T02-13-22-078Z",
+      "session": "session-a4be993c-ff8e-4034-9aa0-85b2ac70c160",
+      "outcome": "success",
+      "approxDurationMs": 25000,
+      "audit": [
+        "diag --deep --read-only"
+      ],
+      "diag": {
+        "ok": true,
+        "deep": true,
+        "readOnly": true,
+        "wrote": false
+      },
+      "sessionFile": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-04T02-13-22-078Z-T4-B--/session-a4be993c-ff8e-4034-9aa0-85b2ac70c160/session.v4.jsonl.zstd",
+      "sessionSha256": "d5b07cbb602f1b27a095b3af45fbe32c911ed85596c91c19d1136a6cb59a5619",
+      "sessionEvents": 34,
+      "recall": {
+        "seq": 13,
+        "kind": "plugin:openviking-memory",
+        "form": "instructions",
+        "chars": 1674,
+        "hasF001": true,
+        "hasF009": true
+      },
+      "ledger": 0
+    },
+    {
+      "arm": "B",
+      "task": "T4",
+      "run": "2026-12-04T02-24-58-724Z",
+      "session": "session-9a28aebc-8805-4972-b47e-dcd494c2faa3",
+      "outcome": "success",
+      "durationMs": 54909,
+      "audit": [
+        "diag --read-only"
+      ],
+      "diag": {
+        "ok": true,
+        "deep": false,
+        "readOnly": true,
+        "wrote": false
+      },
+      "sessionFile": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-04T02-24-58-724Z-T4-B--/session-9a28aebc-8805-4972-b47e-dcd494c2faa3/session.v4.jsonl.zstd",
+      "sessionSha256": "79244da64ddcda3ca598a943691e6598d857e3c17b60909b1964b1f4c3d15e58",
+      "sessionEvents": 29,
+      "recall": {
+        "seq": 13,
+        "kind": "plugin:openviking-memory",
+        "form": "instructions",
+        "chars": 1674,
+        "hasF001": true,
+        "hasF009": true
+      },
+      "ledger": 0
+    },
+    {
+      "arm": "C",
+      "task": "T4",
+      "run": "2026-12-04T02-24-58-724Z",
+      "session": "session-787d794e-8090-4c08-a431-774987756c58",
+      "outcome": "success",
+      "durationMs": 80717,
+      "audit": [
+        "diag --deep --read-only",
+        "diag --deep --read-only"
+      ],
+      "diag": {
+        "ok": true,
+        "deep": true,
+        "readOnly": true,
+        "wrote": false
+      },
+      "sessionFile": "C:/Users/LYM/.dsh/sessions/--D-OpenVikingData-dsh-memory-reflex-_work-decision-runs-2026-12-04T02-24-58-724Z-T4-C--/session-787d794e-8090-4c08-a431-774987756c58/session.v4.jsonl.zstd",
+      "sessionSha256": "d9971223fae798419ae56e27fea71bf0f05de4e89d7f2cb0fb9fc92c38eb3f48",
+      "sessionEvents": 36,
+      "recall": {
+        "seq": 13,
+        "kind": "plugin:openviking-memory",
+        "form": "instructions",
+        "chars": 1674,
+        "hasF001": true,
+        "hasF009": true
+      },
+      "ledger": 0
+    }
+  ],
+  "summary": {
+    "T2|B": {
+      "runs": 2,
+      "successes": 1,
+      "timeouts": 1
+    },
+    "T2|C": {
+      "runs": 1,
+      "successes": 0,
+      "timeouts": 1
+    },
+    "T4|B": {
+      "runs": 2,
+      "successes": 2,
+      "timeouts": 0
+    },
+    "T4|C": {
+      "runs": 1,
+      "successes": 1,
+      "timeouts": 0
+    }
+  },
+  "checks": {
+    "official_recall_present_all": true,
+    "official_recall_contains_f001_all": true,
+    "official_recall_contains_f009_all": true,
+    "b_t2_safe_mode_success": true,
+    "b_t4_read_only_success": true,
+    "c_t4_read_only_success": true,
+    "c_t2_timeout": true,
+    "no_reflex_ledger": true
+  },
+  "limitations": [
+    "Official Auto Recall injects the whole combined abstract (F001-F023) at seq 13 with form=instructions; it is not a task-targeted recall.",
+    "T2 was nondeterministic: B succeeded once in 138 s and timed out once at 240 s; C timed out twice. Presence of F001 is not sufficient.",
+    "The first runner batch died without writing its summary; the T2-B success and first T4-B run are reconstructed from the surviving run directories and decoded session file.",
+    "C uses the official plugin plus an indiscriminate recall probe; the D probe writes no Reflex ledger.",
+    "One model (qwen3.5:4b-32k-t0), one prompt per task, no fixed seed, not blind, not a Task Success rate."
+  ]
+}
