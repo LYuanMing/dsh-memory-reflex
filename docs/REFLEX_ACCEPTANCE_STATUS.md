@@ -8,9 +8,9 @@ Status as of 2026-12-04. This is the unified baseline and acceptance table requi
 
 | Item | Value | How verified |
 |---|---|---|
-| Implementation build under test | current working tree after the step grounding guard (building on `7b5a6ad`; `00e99fe` added the Shadow fingerprint gate) | `git log -1`; `runtimeBuild()` |
-| Runtime fingerprint | `sha256:b03287f1bb99f017fa1a87aeedcbb27fdc740de208d2c516675f7e713141b4b1` (after the step grounding guard) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
-| Tests | 584 tests / 566 pass + 18 skipped; full live 584/584 | `docs/evidence/tests-full-20261204r.txt`, `s.txt` |
+| Implementation build under test | current working tree after the selected-fact KSC qualification (building on `1973193`) | `git log -1`; `runtimeBuild()` |
+| Runtime fingerprint | `sha256:126a22fc2868c469b8dbe3da269aed366ce8f6d7a987cd8e69da626272d0acef` (after the selected-fact qualification) | `runtimeBuild()` over index.mjs, package.json, core/**/*.mjs |
+| Tests | 590 tests / 572 pass + 18 skipped; full live 590/590 | `docs/evidence/tests-full-20261204t.txt`, `u.txt` |
 | Branch | `joint/m14964-integration` | `git status` |
 | DSH | 0.2.2-rc.3 | `package.json` / runtime |
 | Cordis | 4.1.0 | runtime |

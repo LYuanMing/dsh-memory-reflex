@@ -1571,4 +1571,11 @@
 - `build-coverage-review` 复制 `corpusDigest` 到 sample/template；`score-coverage-review` 对 digest 不等判 `stale-review`，分歧门槛改为 `min(10, disagreements)`。
 - 3 任务 smoke：3 topics，gate rawSha256 与实际文件一致，corpusDigest 与 raw 一致；smoke 输出已删除。
 - 测试：corpus 3/3、coverage review 9/9；标准 584/566+18（`tests-full-20261204r.txt`），full live 584/584（`s.txt`）。
+
+## 164. 选中事实的 KSC 生命周期解析（2026-12-04）
+
+- 新增 `core/select/qualify.mjs`：只对选中且无 ksc 的 Topic/FactIndex 事实做一次 resolve；stale/ineligible/有 successor 的整组丢弃并写 `selected_facts_qualified`，current 附着 ksc 后走原 `revalidateGroups`。
+- 测试：`test/unit/qualify.test.mjs` 5/5；`test/integration/app.test.mjs` 新增 `a selected stale FactIndex row is dropped before injection`，app 52/52。
+- 标准 590/572+18（`docs/evidence/tests-full-20261204t.txt`，44,210 B，SHA256 `D1443B57FCFAF7663DAAB300E61E8F0FF762BD6E0D956ACDD1D77B3CFDDF8903`）；full live 590/590（`tests-full-20261204u.txt`，44,138 B，SHA256 `779DA2948A4BE1A2591359D19B10C61BEEB30233027910C584512D96D805A8AE`）。
+- 限制：仅单元/集成；解析失败保留事实给原 validity 门；不证明 Task Success。D-203。
 - 限制：未重建 40 条人审包；`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理。

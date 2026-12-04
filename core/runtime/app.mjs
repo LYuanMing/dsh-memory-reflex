@@ -20,6 +20,7 @@ import { summarizeDecisionFrame, updateDecisionFrame } from "../need/decision-fr
 import { probeProvisional } from "../need/provisional.mjs";
 import { select } from "../select/pipeline.mjs";
 import { revalidateGroups, validityGate, attachValidity, isHistoricalQuery } from "../select/validity.mjs";
+import { qualifySelectedFacts } from "../select/qualify.mjs";
 import { compareCoverageModes } from "../select/compare-coverage.mjs";
 import { SemanticAssessor } from "../select/semantic.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
@@ -1249,6 +1250,26 @@ export class MemoryReflexApp {
       config: this.config,
       logger: (k, f) => this.loggers.decisions.write(k, f)
     });
+    // A FactIndex/Topic candidate carries no KSC lifecycle; resolve the selected
+    // rows before they are injected, so an old assertion cannot slip through
+    // merely because the selector saw only its text. This never replaces a
+    // fact with a successor: a stale group is dropped and the turn abstains.
+    const factApi = this.factApi;
+    const useV2 = factApi?.apiVersion === "v2" && this.config.retrieval.factApi.apiVersion === "v2";
+    const qualified = await qualifySelectedFacts({
+      groups: selection.groups,
+      scopeUri: runtimeFacts.allowedScopes?.[0] ?? null,
+      timeoutMs: Math.min(this.config.retrieval.factApi.timeoutMs ?? 1200, 1200),
+      resolve: useV2 ? (fact, opts) => factApi.resolve(fact.sourceUri, fact.nativeId, opts) : null
+    });
+    if (qualified.changed) {
+      selection.groups = qualified.groups;
+      if (!selection.groups.length) selection.decision = "abstain";
+      this.loggers.decisions.write("selected_facts_qualified", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step,
+        dropped: qualified.dropped, annotated: qualified.annotated, remainingGroups: selection.groups.length
+      });
+    }
     // Final pre-injection check: a concurrent registry generation change or a
     // late invalidation must not be injected merely because the selector saw it
     // earlier in the same step. Dependency facts are rechecked too.

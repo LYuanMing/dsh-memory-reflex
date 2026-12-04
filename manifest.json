@@ -54,8 +54,8 @@
     },
     "decisions": {
       "path": "IMPLEMENTATION-DECISIONS.md",
-      "sha256": "cb1892c79eb566fac094177a6e20bb28d90bd59fcf447812b19eabbbfcd7d7ae",
-      "bytes": 354616
+      "sha256": "3c0e5ce79f987d0d8d80fd0ccb32f8b560d3d4c7e6bc761e848ba936dabba2d0",
+      "bytes": 356264
     },
     "capability": {
       "path": "docs/capability-report.md",
@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "d5d87035692d9f5f5a18275e32082fab224013bf57b645dc7c5747e84d446eef",
-      "bytes": 204573
+      "sha256": "ac66eb63f5c76beaccafb2b0c4361339867ea9b0da3299120a1c7910a348fd0a",
+      "bytes": 205373
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -119,8 +119,8 @@
     },
     "deploymentManifest": {
       "path": "docs/DEPLOYMENT_MANIFEST.md",
-      "sha256": "49956f7d7c197c06b86a14be7d01da9efc6cedb71ff49132d83a81172fb7e1fb",
-      "bytes": 94684
+      "sha256": "e28139fd8d48503425f17ae41738b88a75b67c0d046a7cbeeb74c6aa59a38a88",
+      "bytes": 95550
     },
     "rollback": {
       "path": "docs/ROLLBACK.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "27fdb4c45bccd88edfe1ba1232add9b84e9c04593937542feb64e1cfef417414",
-      "bytes": 214511
+      "sha256": "c343431b42e5a0623f984b0f7cf9ab0034d5831df1823653c8132cbdb4a14ac8",
+      "bytes": 215381
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1034,8 +1034,8 @@
     },
     "reflexAcceptanceStatus": {
       "path": "docs/REFLEX_ACCEPTANCE_STATUS.md",
-      "sha256": "a147ac22e42ffd0f3e1476b456c8f841e49bd145638b8f72ac77eeaa14d03e0d",
-      "bytes": 24360
+      "sha256": "68c5749f35bd1fe58fc6db1cf94b65251c6035169fa08b2f7b7bb1e215e58096",
+      "bytes": 24333
     },
     "realExecutionTaskBenchmark": {
       "path": "docs/REAL_EXECUTION_TASK_BENCHMARK.md",
@@ -8132,6 +8132,24 @@
           "current gate remains pending-review",
           "live corpus is not frozen"
         ]
+      },
+      "selectedFactQualification": {
+        "status": "implemented-unit-and-integration-tested",
+        "code": "core/select/qualify.mjs",
+        "behavior": "Resolve KSC lifecycle for selected non-fact-api facts before injection; stale/ineligible groups are dropped, current rows are annotated and revalidated.",
+        "evidence": {
+          "standard": "docs/evidence/tests-full-20261204t.txt",
+          "standardSha256": "d1443b57fcfaf7663daab300e61e8f0ff762bd6e0d956acdd1d77b3cfddf8903",
+          "full": "docs/evidence/tests-full-20261204u.txt",
+          "fullSha256": "779da2948a4be1a2591359d19b10c61beeb30233027910c584512d96d805a8ae",
+          "appTests": "test/integration/app.test.mjs",
+          "unitTests": "test/unit/qualify.test.mjs"
+        },
+        "limitations": [
+          "no isolated live FactIndex+Fact API sample",
+          "resolve timeout/error keeps the fact for the ordinary validity gate",
+          "does not prove Task Success"
+        ]
       }
     },
     "capabilities": [
@@ -8276,20 +8294,20 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-04T00:32:53.351Z",
+  "updatedAt": "2026-12-04T00:55:07.745Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-full-20261204r.txt",
-    "standardSha256": "ef2c6c45ec755c1d57fe7b8225b608ca0839df2968df33597d0f90b006f75ff0",
-    "standardBytes": 43789,
+    "standard": "docs/evidence/tests-full-20261204t.txt",
+    "standardSha256": "d1443b57fcfaf7663daab300e61e8f0ff762bd6e0d956acdd1d77b3cfddf8903",
+    "standardBytes": 44210,
     "count": {
-      "tests": 584,
-      "standardPass": 566,
+      "tests": 590,
+      "standardPass": 572,
       "skipped": 18,
-      "livePass": 584
+      "livePass": 590
     },
-    "full": "docs/evidence/tests-full-20261204s.txt",
-    "fullSha256": "20c2ed096bd2faa3e0d405294977a8008cf10b768d9ac6e071fecc452ed7b2d8",
-    "fullBytes": 43692
+    "full": "docs/evidence/tests-full-20261204u.txt",
+    "fullSha256": "779da2948a4be1a2591359d19b10c61beeb30233027910c584512d96d805a8ae",
+    "fullBytes": 44138
   }
 }

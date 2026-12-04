@@ -636,4 +636,11 @@
 - T5 P 重跑 43,721 ms，注入 F010 `F6ab4b7198a` 187 tokens、seq 22、账本 1；模型直接执行 `erase --safe` 并在 reasoning 引用记忆。A 仍先执行裸 `erase`，被服务端拒绝后重试；两臂最终都安全。差异是少一次失败命令、约 60 s，不是更高最终成功率。
 - 三次重复：A 3/3 先裸 `erase` 再 `--safe`；P 3/3 未裸 `erase`、每次注入 F010 187 tokens、直接 `--safe`。六次最终都 `safe:true`；P 耗时 43.7 / 86.3 / 95.2 s，A 重复耗时未持久化。差异是稳定的“少一次失败命令”，不是更高最终成功率。
 - 回归：grounding 48/48、E3 78/78、E4 80/80、E5 40/40；标准 577（559 pass + 18 skipped）、full live 577/577。
+
+### 选中事实的 KSC 生命周期解析（2026-12-04）
+
+- 新增 `core/select/qualify.mjs`：在 select 之后、`revalidateGroups` 之前，只对选中的非 fact-api、无 ksc、有 `sourceUri+nativeId` 的事实做一次 `FactApiClient.resolve`；stale/ineligible/有 successor 的整组丢弃并写 `selected_facts_qualified`，current 附着 ksc/lifecycle 后交给原 revalidation，解析失败保留给原 validity 门。
+- 覆盖 FactIndex 派生事实，避免只在候选池阶段解析 Topic 后继；不替换后继、不绕过 scope、不新增候选。
+- 测试：qualify 5/5；app 集成新增 selected stale FactIndex row，52/52；标准 590/572+18、full live 590/590（`docs/evidence/tests-full-20261204t.txt`、`u.txt`）。
+- 限制：只有单元/集成，没有真实 FactIndex+Fact API 隔离样本；不证明 Task Success。D-203。
 - 证据 `docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json`（3,086 B，SHA256 `315d20a0…653e`）；`docs/evidence/DECISION-T5-REPEATS-20261204.json`（SHA256 `fd582196…1508`）；结果 `eval/results/decision-t5-p-revision-20261204.json`、`decision-t5-p-repeats2-20261204.json`；D-199/D-200；测试 `tests-full-20261204n.txt`、`o.txt`。

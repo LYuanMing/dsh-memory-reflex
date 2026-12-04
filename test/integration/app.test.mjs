@@ -1083,3 +1083,40 @@ test("pre-step narrows an open need's effective scope when the task no longer na
   assert.deepEqual(changed.fields.previous, [base, other]);
   assert.deepEqual(changed.fields.effective, [base]);
 });
+
+
+test("a selected stale FactIndex row is dropped before injection", async () => {
+  const scopeUri = "viking://user/topic-verify/memories/topics/ovtest/";
+  const stale = makeFact({
+    id: "F-index-stale", nativeId: "F001", origin: "fact-index",
+    statement: "Ollama 服务端 timeout=900 秒。", entities: ["Ollama", "服务端"],
+    answersGap: ["parameter"], sourceUri: scopeUri + "alpha.md", scopeUri
+  });
+  const fakeApi = {
+    apiVersion: "v2",
+    lastHealth: { generation: "gen-test", relationRevision: 1 },
+    resolve: async () => ({ facts: [{ lifecycleStatus: "superseded", eligibilityStatus: "ineligible" }] })
+  };
+  const captured = [];
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig({
+    scope: { project: "ovtest", scopeUri },
+    retrieval: { route: "find", factApi: { enabled: false, apiVersion: "v2", resolveTopicSuccessors: false } }
+  }), { router: fakeRouter(), factApi: fakeApi, decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  const session = { id: "session-qualify" };
+  await app.onAgentCreated(session, "startup");
+  const state = app.store.get(session.id);
+  const need = makeNeed({
+    id: "need-stale-index", kind: "knowledge", blocking: false,
+    question: "Ollama 服务端的 timeout 是多少秒？", entities: ["Ollama", "服务端"],
+    gap: { type: "parameter", description: "timeout 取值", resolved: false },
+    scopeUri
+  });
+  state.needs.set(need.id, need);
+  state.candidates.set(need.id, { facts: [stale], expiresAtStep: 9 });
+  const d = await app.onPreStep({ agent: session, turn: 1, step: 1, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(d.messages.length, 0, "a stale selected fact must not be injected");
+  const qualified = captured.find((row) => row.kind === "selected_facts_qualified");
+  assert.ok(qualified, "the pre-injection qualification must be logged");
+  assert.equal(qualified.fields.dropped.length, 1);
+  assert.equal(qualified.fields.dropped[0].factId, "F-index-stale");
+});

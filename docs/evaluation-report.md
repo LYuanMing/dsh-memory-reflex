@@ -1561,4 +1561,11 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 同时修复分歧门槛：`min(10, disagreements)`，分歧少于 10 时不再要求不可能达到的 10 条。
 - 3 任务 smoke 验证 `gate.rawSha256` 等于实际文件哈希、`gate.corpusDigest` 等于 raw 的 corpus digest；smoke 输出已删除。
 - 测试：corpus 3/3、coverage review 9/9；标准 584/566+18、full live 584/584（`tests-full-20261204r.txt`、`s.txt`）。
+
+### 2.106 选中事实的 KSC 生命周期解析（2026-12-04）
+
+- `resolveTopicSuccessors` 只覆盖 Topic 候选；FactIndex 行没有 KSC lifecycle，可能把已过时/已取代的派生事实送进注入。
+- 新增 `core/select/qualify.mjs`：在 select 之后、revalidateGroups 之前，对选中的非 fact-api 事实做一次 resolve；stale/ineligible/有 successor 的整组丢弃；current 附着 ksc/lifecycle 后再走原 revalidation；失败保留给原 validity 门。
+- 测试：qualify 5/5；app 集成新增“a selected stale FactIndex row is dropped before injection”，app 52/52；标准 590/572+18、full live 590/590（`tests-full-20261204t.txt`、`u.txt`）。
+- 限制：仅单元/集成，无真实 FactIndex+Fact API 隔离样本；不证明 Task Success。D-203。
 - 限制：未重建 40 条人审包，`coverage-quality` 仍 pending；旧 sample 无 digest，按 legacy 处理；生产 topics 仍非冻结。

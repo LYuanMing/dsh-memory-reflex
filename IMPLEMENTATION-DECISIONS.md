@@ -2967,4 +2967,12 @@
 - **修复**：新增 `eval/lib/corpus-digest.mjs` 的 `corpusFingerprint(rows)`，只对 `sourceUri + revision` 去重、排序后取 sha1，候选顺序和耗时不影响结果。`eval/compare-coverage.mjs` 把 `retrieval.corpus` 写进 raw，并把 `rawSha256`、`corpusDigest` 写进 gate；`build-coverage-review.mjs` 把 `corpusDigest` 复制到 sample/template；`score-coverage-review.mjs` 在 sample 与 raw 的 digest 都存在且不等时标 `stale-review`/`pending-review`，分歧门槛改为 `min(10, disagreements)`。
 - **验证**：3 任务 smoke 运行 `coverage-smoke` 得到 3 topics，`gate.rawSha256` 与实际文件 sha256 完全一致，`gate.corpusDigest` 与 raw `retrieval.corpus.digest` 一致；随后删除 smoke 输出并恢复 review 文件。`test/unit/corpus-digest.test.mjs` 3/3（顺序/重复、revision 变化、缺 sourceUri）；`test/unit/coverage-review.test.mjs` 9/9（新增 2 条：少于 10 个分歧需全部复核、不同 corpus digest 判 stale）。
 - **证据**：`docs/evidence/tests-full-20261204r.txt`（43,789 B，SHA256 `ef2c6c45ec755c1d57fe7b8225b608ca0839df2968df33597d0f90b006f75ff0`，标准 584/566+18）、`tests-full-20261204s.txt`（43,692 B，SHA256 `20c2ed096bd2faa3e0d405294977a8008cf10b768d9ac6e071fecc452ed7b2d8`，full live 584/584）。
+
+## D-203：注入前解析 FactIndex 选中事实的 KSC 生命周期（2026-12-04）
+
+- **问题**：resolveTopicSuccessors 只覆盖进入候选池的 Topic 事实；FactIndex 是实验派生索引，事实行没有 KSC lifecycle，选择器只能按文本判断。一个已过时/已取代的 FactIndex 事实仍可能在 final revalidation 前被选中并占用注入预算。
+- **修复**：新增 core/select/qualify.mjs 的 qualifySelectedFacts。它在 select 之后、revalidateGroups 之前，仅对没有 ksc、不是 fact-api 来源、且有 sourceUri+nativeId 的选中事实调用一次 FactApiClient.resolve：stale/ineligible/有 successor 的整组丢弃并写 selected_facts_qualified；current 则把 ksc/lifecycleStatus/lifecycleBasis/eligibilityStatus/riskOverlay/factUid 附着到事实，交给原有 revalidation；解析失败保留事实，由原有 validity 门决定。它从不替换为后继，不绕过 scope，不新增候选。
+- **验证**：test/unit/qualify.test.mjs 5/5；test/integration/app.test.mjs 新增 selected stale FactIndex row 用例，52/52；全量标准 590 tests / 572 pass / 18 skipped（docs/evidence/tests-full-20261204t.txt，44,210 B，SHA256 D1443B57FCFAF7663DAAB300E61E8F0FF762BD6E0D956ACDD1D77B3CFDDF8903），full live 590/590（tests-full-20261204u.txt，44,138 B，SHA256 779DA2948A4BE1A2591359D19B10C61BEEB30233027910C584512D96D805A8AE）。
+- **限制**：只有单元/集成测试，没有真实 FactIndex+Fact API 隔离真机样本；解析超时或失败时保留事实，依赖原有 validity 门；只解析选中事实，不改变候选池排序；不证明 Task Success。
+
 - **限制**：本轮没有重建 40 条人审包，`coverage-quality` 仍为 pending；旧 sample 没有 `corpusDigest`，按 legacy 处理，不会被误判 stale，但也不会自动获得快照保证；生产 topics 仍非冻结，下一次复核必须重新生成 raw/sample 并让 reviewer 对新 digest 作答。
