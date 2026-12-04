@@ -1235,3 +1235,43 @@ test("retry keeps another need's group when one selected fact is stale", async (
   assert.match(text, /max_concurrent/);
   assert.doesNotMatch(text, /900/);
 });
+
+test("a second stale selection still abstains after the single retry", async () => {
+  const scopeUri = "viking://user/topic-verify/memories/topics/ovtest/";
+  const staleOne = makeFact({
+    id: "F-index-stale-a", nativeId: "F001", origin: "fact-index",
+    statement: "Ollama timeout=900 秒。", entities: ["Ollama"],
+    answersGap: ["parameter"], sourceUri: scopeUri + "alpha.md", scopeUri
+  });
+  const staleTwo = makeFact({
+    id: "F-index-stale-b", nativeId: "F002", origin: "fact-index",
+    statement: "Ollama timeout=800 秒。", entities: ["Ollama"],
+    answersGap: ["parameter"], sourceUri: scopeUri + "beta.md", scopeUri
+  });
+  const fakeApi = {
+    apiVersion: "v2",
+    lastHealth: { generation: "gen-test", relationRevision: 1 },
+    resolve: async () => ({ facts: [{ lifecycleStatus: "superseded", eligibilityStatus: "ineligible" }] })
+  };
+  const captured = [];
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig({
+    scope: { project: "ovtest", scopeUri },
+    retrieval: { route: "find", factApi: { enabled: false, apiVersion: "v2", resolveTopicSuccessors: false } }
+  }), { factApi: fakeApi, decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
+  const session = { id: "session-qualify-retry-twice" };
+  await app.onAgentCreated(session, "startup");
+  const state = app.store.get(session.id);
+  const need = makeNeed({
+    id: "need-stale-twice", kind: "knowledge", blocking: false,
+    question: "Ollama timeout 是多少？", entities: ["Ollama"],
+    gap: { type: "parameter", description: "timeout 取值", resolved: false }, scopeUri
+  });
+  state.needs.set(need.id, need);
+  state.candidates.set(need.id, { facts: [staleOne, staleTwo], expiresAtStep: 9 });
+  const d = await app.onPreStep({ agent: session, turn: 1, step: 1, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(d.messages.length, 0, "both stale selections must abstain");
+  const retried = captured.find((row) => row.kind === "selection_retried");
+  assert.ok(retried, "the first stale selection must still trigger the single retry");
+  assert.equal(retried.fields.remainingGroups, 0, "the second stale group must not be reported as remaining");
+  assert.equal(captured.filter((row) => row.kind === "selection_retried").length, 1, "selection is retried at most once");
+});

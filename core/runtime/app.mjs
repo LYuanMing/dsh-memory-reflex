@@ -1280,7 +1280,7 @@ export class MemoryReflexApp {
       qualified = await applyQualification(selection);
       this.loggers.decisions.write("selection_retried", {
         sessionId: state.sessionId, turn: payload.turn, step: payload.step,
-        dropped, remainingGroups: selection.groups.length
+        dropped, remainingGroups: qualified.groups.length
       });
     }
     if (qualified.changed) {
