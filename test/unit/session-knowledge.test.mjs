@@ -8,7 +8,7 @@ function fact(over = {}) {
   return {
     id: "F" + (over.nativeId ?? "F001"),
     nativeId: "F001",
-    sourceUri: "viking://user/admin/memories/topics/alpha/",
+    sourceUri: "viking://user/admin/memories/topics/alpha/device.md",
     scopeUri: "viking://user/admin/memories/topics/alpha/",
     statement: "the watchdog timeout is 30000 ms",
     revision: "rev-1",

@@ -31,7 +31,21 @@ export function factIdentity({ nativeId, scopeUri, uri, docRevision, spanStart =
  * evidence.
  */
 export function canonicalSourceUri(fact) {
-  return String(fact?.sourceUri ?? fact?.scopeUri ?? "").trim();
+  // scopeUri is an authorization/project range, not a source identity. Two
+  // facts in the same project can be different assertions, so a missing
+  // explicit source must stay unbound instead of falling back to scope.
+  // A caller that really knows the concrete document may pass documentUri,
+  // topicUri or uri; those are explicit source claims and remain supported.
+  const explicit = String(fact?.sourceUri ?? fact?.documentUri ?? fact?.topicUri ?? fact?.uri ?? "").trim();
+  if (!explicit) return "";
+  const scope = String(fact?.scopeUri ?? "").trim();
+  if (scope) {
+    // An authorization range or a directory above it is not a document. Two
+    // facts that only share a project scope must remain unbound.
+    if (explicit === scope) return "";
+    if (scope.startsWith(explicit) && explicit.endsWith("/")) return "";
+  }
+  return explicit;
 }
 
 export function statementHash(statement) {

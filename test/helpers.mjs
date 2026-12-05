@@ -35,7 +35,7 @@ export function makeFact(overrides = {}) {
     entities: ["v1.4", "COM15"],
     relations: [],
     requires: [],
-    sourceUri: "viking://user/admin/memories/topics/test-project/",
+    sourceUri: "viking://user/admin/memories/topics/test-project/device.md",
     scopeUri: "viking://user/admin/memories/topics/test-project/",
     docRevision: "d1",
     negation: false,

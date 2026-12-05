@@ -117,10 +117,11 @@ export class BudgetController {
   }
   // §4.4: at most one bounded synchronous backend call per turn. The cap is a
   // ceiling; policy may narrow it but never widen it.
-  reserveSync(sessionId, turn, needId = null) {
+  reserveSync(sessionId, turn, needId = null, limit = this.config.budgets.syncBackendCalls) {
     const s = this.startTurn(sessionId, turn);
-    if (s.syncTurn >= this.config.budgets.syncBackendCalls) {
-      throw new BudgetExceeded("syncBackendCalls", 1, 0, { turn, needId });
+    const cap = Math.min(Number(limit) || this.config.budgets.syncBackendCalls, this.config.budgets.syncBackendCalls);
+    if (s.syncTurn >= cap) {
+      throw new BudgetExceeded("syncBackendCalls", 1, 0, { turn, needId, cap });
     }
     s.syncTurn++;
     return s.syncTurn;

@@ -3043,3 +3043,20 @@
 - **门禁**：`tools/release-check.mjs` 的 human-review 由 block 转 **pass**，只剩 shadow-window（0.01/14 天，当前指纹匹配）。这不是生产放行；14 天窗口未满，独立 100 条全量复核仍未完成，GPT 的反向判断必须保留在发布材料中。
 - **证据**：对照 JSON `eval/results/gate20-human-vs-gpt.json`（15,201 B，SHA256 `263f7109…fb03`）/ Markdown `eval/results/gate20-human-vs-gpt.md`（5,475 B，SHA256 `74598d85…7274`）；评测报告 §2.112、证据索引 §173。
 - **限制**：20/100 条、10 条注入；表单未展示完整候选池与完整 Agent 上下文；`alreadyKnown` 全部 uncertain；GPT 是外部模型对照，不是第二个人工。D-208/D-209/D-210。
+
+## D-211：P0 有限收尾，身份与语义覆盖分离（2026-12-05）
+
+- **背景**：m52311 接受 P0 为阶段性实现，但指出 statement 相同不代表条件、例外、证据性质或认识状态未变；`scopeUri` 不能冒充具体来源；SessionKnowledge 不能是唯一 Known 来源。
+- **决定**：`canonicalSourceUri` 只接受显式来源，只有 scope 时保持 unbound；保留 canonical assertion key，revision 不进入 key；新增 `coverageSignature`/`compareCoverage`，条件变化返回 `condition_missing`、例外/适用范围返回 `partially_known`、建议值/假设/证据等级返回 `evidence_insufficient`、生命周期返回 `outdated`，不直接 `fully_known`。
+- **上下文**：`assess` 接受确定性 `ContextKnowledge`；账本淘汰写有界 tombstone，压力只作为重新检查信号；上下文可恢复 known，也可用负状态覆盖账本正状态。
+- **结果**：P0 16 项为 9 pass / 7 partial；新增 15 条语义覆盖测试。没有发现严重身份错误、跨 Session 污染或系统性错误抑制。
+- **限制**：Unified Effective Context 完整选择路径仍依赖 `context.awareness.enabled`；事务 cancel/retry、请求截断、子 Agent 并发、显式撤销未完全覆盖。D-211 不把 P0 称为完整验收。
+
+## D-212：P1 Initial Recall 与有限激活池默认关闭实现（2026-12-05）
+
+- **背景**：m52311 有条件批准 P1，要求真实用户新输入后的首请求有界同步召回，以及独立于 Need 的有限动态激活池。
+- **Initial Recall**：只对真实用户新 turn 的 R1/R7/R12/R14 生效；共享 `syncBudgetMs=800`、`syncBackendCalls=1`；池命中优先；超时丢弃未完成候选；不修改 `R1.blocking`；neutral 指令不投机预热。
+- **激活池**：复用 P0 `candidateFactKey`；两 lane、TTL、soft/hard/bytes、tombstone、非 LRU 淘汰；`match` 不创建 Need、不写 Known；工具观察只提高 activation；同一 fact 每 step 只强化一次。
+- **隔离实现**：`activationPool.enabled=false`、`initialRecall.enabled=false`；不启用生产 Active/Tier2/sessionDedup，不改 runtime、官方插件或知识库后端。
+- **证据**：真实 DSH 隔离环境 5 场景 8 检查全 true；全量 657/639/18；I0–I3 消融未执行，`P1_EVALUATION.json` 标 `NOT_EXECUTED/NOT_MEASURED`。
+- **限制**：`refresh.everySteps`、`shadowOnly`、`taskReserve`、`counterexampleReserve` 已进配置但未全部强制执行；池周期刷新与完整防自我强化留给 P2/P3。D-211/D-212。

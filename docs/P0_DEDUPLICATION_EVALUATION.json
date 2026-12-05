@@ -1,9 +1,10 @@
 {
   "schemaVersion": "p0-dedup-eval/1",
-  "generatedAt": "2026-12-05T15:45:00+08:00",
+  "generatedAt": "2026-12-05T18:55:00+08:00",
   "codeVersion": {
     "baseline": "2ad8d3e",
-    "p0": "598b993",
+    "p0": "598b993 + closure working tree",
+    "p1": "working tree (uncommitted at report time)",
     "branch": "joint/m14964-integration"
   },
   "production": {
@@ -16,16 +17,22 @@
     "production": "surface_inferred",
     "verified": null,
     "status": "NOT_MEASURED",
-    "reason": "no isolated final-request observation executed; see REQUEST_EVIDENCE_FEASIBILITY.md"
+    "reason": "production final-request coverage is not observed; the isolated scripted observation passed but is not production evidence",
+    "isolatedObservation": {
+      "status": "PASSED",
+      "scope": "scripted provider, isolated DSH headless, P1 code path",
+      "evidence": "docs/evidence/dsh-request-observation-20261205.json",
+      "note": "true serialized request body observed; not a production request and not a model-benefit measurement"
+    }
   },
   "tests": {
-    "total": 620,
-    "pass": 602,
+    "total": 657,
+    "pass": 639,
     "fail": 0,
     "skipped": 18,
     "focused": {
-      "total": 70,
-      "pass": 70,
+      "total": 116,
+      "pass": 116,
       "fail": 0
     },
     "baseline": {
@@ -33,6 +40,21 @@
       "pass": 586,
       "fail": 0,
       "skipped": 19
+    },
+    "p0Initial": {
+      "total": 620,
+      "pass": 602,
+      "fail": 0,
+      "skipped": 18
+    },
+    "live": {
+      "total": 657,
+      "pass": 657,
+      "fail": 0,
+      "skipped": 0,
+      "file": "docs/evidence/tests-live-p0p1-20261205.txt",
+      "sha256": "90F5BE78CD143A557F1419383A5BF9B2689C9B173EF47497BE7AF49D6F775A50",
+      "bytes": 49177
     }
   },
   "metrics": {
@@ -53,10 +75,11 @@
     }
   },
   "summary": {
-    "pass": 7,
+    "pass": 9,
     "partial": 7,
     "notMeasured": 0,
-    "runtimeUnsupported": 0
+    "runtimeUnsupported": 0,
+    "total": 16
   },
   "items": [
     {
@@ -74,22 +97,25 @@
       "name": "跨 Topic 局部 ID 冲突",
       "status": "pass",
       "evidence": [
+        "core/facts/identity.mjs canonicalSourceUri explicit-source rule",
+        "test/unit/coverage.test.mjs: explicit source equal to scope is unbound",
+        "test/unit/coverage.test.mjs: directory prefix above scope is unbound",
         "test/unit/session-knowledge.test.mjs: F001 in two topics",
-        "test/unit/session-knowledge.test.mjs: candidate merge keeps both","test/unit/session-knowledge.test.mjs: unbound source is never merged",
-        "core/facts/identity.mjs canonicalAssertionKey"
+        "test/unit/coverage.test.mjs: same project scope without source is unbound"
       ],
-      "notes": "Source URI and statement hash are part of the key."
+      "notes": "scopeUri never substitutes for a concrete source; unbound facts are never merged or suppressed."
     },
     {
       "id": "P0-03",
       "name": "多 Need 及多路径候选去重",
       "status": "partial",
       "evidence": [
-        "core/inject/transaction.mjs needIds",
+        "core/inject/format.mjs one render per canonical fact with all need ids",
+        "test/unit/format.test.mjs: shared fact renders once with need-a, need-b",
         "core/inject/controller.mjs canonical uniqueFacts",
         "test/unit/transaction.test.mjs multi-need transaction"
       ],
-      "notes": "Single-process multi-need path covered; async/Native cross-path not fully exercised."
+      "notes": "Single-process multi-need path covered; asynchronous and Native cross-path coexistence is still not exercised."
     },
     {
       "id": "P0-04",
@@ -97,9 +123,11 @@
       "status": "partial",
       "evidence": [
         "core/budget/* reservation accounting",
-        "test/unit/budget.test.mjs pending reservations"
+        "test/unit/budget.test.mjs pending reservations",
+        "core/runtime/app.mjs scheduleRecall scope guard and async_recall_stale",
+        "core/activation/pool.mjs capacity/in-flight configuration"
       ],
-      "notes": "Budget reservation is tested; true simultaneous pre-step injection is not exercised because hooks are sequential in this runtime."
+      "notes": "Budget and stale-result guards are tested; true simultaneous pre-step injection is not exercised because the runtime invokes hooks sequentially."
     },
     {
       "id": "P0-05",
@@ -107,20 +135,21 @@
       "status": "partial",
       "evidence": [
         "core/inject/transaction.mjs persisted state machine",
-        "core/inject/controller.mjs onPersisted null on missing txn"
+        "test/unit/transaction.test.mjs submitted cannot regress persisted",
+        "test/integration/app.test.mjs duplicate persisted does not charge ledger or budget twice"
       ],
-      "notes": "State machine prevents double commit; no dedicated duplicate-persisted assertion yet."
+      "notes": "Duplicate persisted and submitted regression are covered; cancel/fail/retry through a real product path still lacks dedicated evidence."
     },
     {
       "id": "P0-06",
       "name": "历史注入恢复",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "core/state/persistence.mjs restores injections and compactedRanges",
-        "core/state/session-knowledge.mjs hydrate tombstones",
-        "test/unit/persistence.test.mjs round-trip"
+        "test/unit/persistence.test.mjs round-trip",
+        "test/integration/app.test.mjs restored compaction range is visible-unknown"
       ],
-      "notes": "Persistence round-trip passes; compactedRanges restore lacks a dedicated test."
+      "notes": "Restored compaction ranges are visibility_unknown, not silently known."
     },
     {
       "id": "P0-07",
@@ -149,9 +178,10 @@
       "status": "pass",
       "evidence": [
         "core/state/store.mjs shadowKnowledge",
-        "test/unit/session-knowledge.test.mjs shadow isolation"
+        "test/unit/session-knowledge.test.mjs shadow isolation",
+        "test/integration/app.test.mjs shadow never injects or writes the real ledger"
       ],
-      "notes": "Shadow records cannot suppress real needs."
+      "notes": "Shadow records cannot suppress real needs; the product path test asserts the real ledger is untouched."
     },
     {
       "id": "P0-10",
@@ -178,9 +208,10 @@
       "name": "已失效知识的覆盖状态",
       "status": "partial",
       "evidence": [
-        "core/state/session-knowledge.mjs compacted/unverified to visibility_unknown"
+        "core/facts/coverage.mjs lifecycleStatus superseded maps to outdated",
+        "core/state/session-knowledge.mjs compaction/unverified to visibility_unknown"
       ],
-      "notes": "Compaction and unverified paths covered; explicit revocation/supersession without compaction is not yet indexed."
+      "notes": "Lifecycle mapping exists, but an explicit revocation/supersession end-to-end product path is not yet tested."
     },
     {
       "id": "P0-13",
@@ -188,9 +219,10 @@
       "status": "pass",
       "evidence": [
         "test/unit/session-knowledge.test.mjs bounded",
-        "core/state/session-knowledge.mjs maxRecords trim"
+        "core/state/session-knowledge.mjs maxRecords trim and evictedKeys",
+        "test/unit/coverage.test.mjs ledger eviction falls back to effective context"
       ],
-      "notes": "Bound is explicit; eviction permits later re-injection rather than claiming complete history."
+      "notes": "The ledger is bounded; eviction no longer implies knowledge loss by itself."
     },
     {
       "id": "P0-14",
@@ -199,9 +231,41 @@
       "evidence": [
         "docs/B0_BASELINE_REPRODUCTION.md",
         "docs/evidence/tests-b0-2ad8d3e-20261205.txt",
-        "sessionDedup.enabled default false"
+        "sessionDedup.enabled default false",
+        "full suite 657/639/18 with new features default-off"
       ],
-      "notes": "605 baseline reproduced; P0 suite 619/601 pass/18 skip."
+      "notes": "605 baseline was reproduced earlier; the full current suite passes with sessionDedup, activationPool and initialRecall default-off."
+    },
+    {
+      "id": "P0-15",
+      "name": "语义覆盖与正负控制",
+      "status": "pass",
+      "evidence": [
+        "core/facts/coverage.mjs coverageSignature/compareCoverage/coverageStateFor",
+        "test/unit/coverage.test.mjs 15 tests",
+        "same statement with new condition -> condition_missing",
+        "same statement recommended vs actual -> evidence_insufficient",
+        "same statement hypothesis vs verified -> not suppressed",
+        "same statement new exception -> partially_known",
+        "same statement format-only revision -> still fully known",
+        "same factUid different assertion -> not covered",
+        "same local id in different Topic -> not merged",
+        "same project scopeUri without source -> unbound"
+      ],
+      "notes": "Identity and coverage are separate. This is deterministic semantic coverage, not a complete Knowledge Delta."
+    },
+    {
+      "id": "P0-16",
+      "name": "Unified Effective Context",
+      "status": "partial",
+      "evidence": [
+        "core/state/session-knowledge.mjs assess accepts contextKnowledge",
+        "core/context/awareness.mjs context classification",
+        "test/unit/coverage.test.mjs context proves never-injected knowledge",
+        "test/unit/coverage.test.mjs context conflict overrides ledger positive",
+        "test/unit/coverage.test.mjs pressure plus context confirms known"
+      ],
+      "notes": "The coverage API is integrated and unit-tested; the full selection path only builds ContextKnowledge when context.awareness.enabled, so this is not yet a complete product path."
     }
   ]
 }

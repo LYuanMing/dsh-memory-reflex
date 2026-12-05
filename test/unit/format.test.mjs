@@ -17,6 +17,20 @@ test("formats a bounded, labeled block", () => {
   assert.ok(out.tokens <= config.budgets.maxTokensPerInjection);
 });
 
+test("a fact shared by two Needs renders once and keeps both attributions", () => {
+  const config = makeConfig();
+  const shared = makeFact();
+  const a = makeNeed({ id: "need-a" });
+  const b = makeNeed({ id: "need-b" });
+  const out = formatInjection({
+    groups: [{ need: a, facts: [shared], contradictions: [] }, { need: b, facts: [shared], contradictions: [] }],
+    config, messageId: "reflex-shared"
+  });
+  assert.equal(out.ok, true);
+  assert.equal((out.text.match(/固件 v1\.4 需要串口 COM15。/g) ?? []).length, 1);
+  assert.match(out.text, /适用 Need：need-a, need-b/);
+});
+
 test("snapshot form carries named sections for the context-injection card", () => {
   const config = makeConfig({ injection: { form: "snapshot" } });
   const g = { need: makeNeed(), facts: [makeFact()], contradictions: [] };

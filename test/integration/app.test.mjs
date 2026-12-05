@@ -203,6 +203,45 @@ test("persisted snapshot restores facts, injections and ledger after restart", a
   assert.equal(d2.messages.length, 1, "restored ledger must prevent duplicate injection");
 });
 
+test("a duplicate persisted event does not charge the ledger or budget twice", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const injection = d.messages[1];
+  const event = { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id } };
+  app.onSessionEvent({ id: "session-test" }, event);
+  const tokens = app.ledger.totalTokens("session-test");
+  app.onSessionEvent({ id: "session-test" }, event);
+  assert.equal(app.ledger.records.length, 1);
+  assert.equal(app.ledger.totalTokens("session-test"), tokens);
+  assert.equal(app.budget.pendingTokens("session-test"), 0);
+});
+
+test("a restored compaction range is visible-unknown, not silently known", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "reflex-compact-"));
+  const overrides = {
+    persistence: { enabled: true, dir, ttlSec: 3600 },
+    context: { awareness: { enabled: true } },
+    sessionDedup: { enabled: true }
+  };
+  const app1 = makeApp(overrides);
+  await app1.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app1.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  app1.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: d.messages[1].id } });
+  app1.onSessionEvent({ id: "session-test" }, { type: "assistant/message", surfaceOp: { op: "replace", startSeq: 5, endSeq: 12 }, data: {} });
+  const saved = app1.persistence.load("session-test");
+  assert.equal(saved.compactedRanges.length, 1);
+
+  const app2 = makeApp(overrides);
+  await app2.onAgentCreated(agent, "startup");
+  const restored = app2.store.get("session-test");
+  const assessed = restored.sessionKnowledge.assess(fact);
+  assert.equal(assessed.known, false);
+  assert.equal(assessed.coverage, "visibility_unknown");
+});
+
 test("shadow runs the algorithm but never injects or writes the real ledger", async () => {
   const captured = [];
   const app = makeApp({ mode: "shadow" }, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });

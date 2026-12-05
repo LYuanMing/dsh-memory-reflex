@@ -22,7 +22,7 @@
 | 文档 | 字节 | SHA256 |
 | --- | ---: | --- |
 | `REFLEX_COGNITIVE_ARCHITECTURE.md` | 54,369 | `D276FB14807BFF41BC0424A64AEA30EB07501E3FFC24859B44E368028F1A7577` |
-| `ACTIVE_KNOWLEDGE_POOL_DESIGN.md` | 23,704 | `F3CE8164F05E0F0240877BB7596019EF021ACCE526829C061806F66E57800A6E` |
+| `ACTIVE_KNOWLEDGE_POOL_DESIGN.md` | 24,143 | `6245E394C083B8154A4E281C3AA2BDEFD249ABDBAFE32F543AE10801F7707CAF` |
 | `BIDIRECTIONAL_NEED_PERCEPTION.md` | 24,366 | `2EDCFBFA314339F486AF235368C4FD2DD010F0385183C1E15C580520B37544B5` |
 | `RUNTIME_TIMELINESS_AUDIT.md` | 20,776 | `EF69D3F29E93436EEBD55D433B08DE8451F4FEE78244337AE84096B6DE0F5014` |
 | `RELIABILITY_AND_COGNITIVE_INDEPENDENCE.md` | 22,954 | `79C96CB4E38F2C492FA53CBF4205FEAC3CEC94849CF2528666459352AC4D2F0B` |
@@ -49,13 +49,13 @@ v1.1 的七个文件当时未提交，Git 没有可 diff 的基线对象。因�
 | `BIDIRECTIONAL_NEED_PERCEPTION.md` | 潜在 Need 改为更严的证据/风险要求，不再把“更低注入比例”当成功标准 |
 | `ACTIVE_KNOWLEDGE_POOL_DESIGN.md` | 明确 P0 Session Knowledge State 是独立 Known 索引；激活池是 P1，不能替代 Known |
 | `RELIABILITY_AND_COGNITIVE_INDEPENDENCE.md` | 保持命题级可靠性；不新增固定证据来源排序；与 coverage/requestEvidence 正交 |
-| `IMPLEMENTATION_ROADMAP.md` | Phase 0/1 标完成；P0 标已隔离实现；P1-P4 未开始；记录 619 测试 |
+| `IMPLEMENTATION_ROADMAP.md` | Phase 0/1 标完成；P0 标已隔离实现；P1-P4 未开始；记录 620 测试 |
 
 ### 3.3 新增证据文档
 
 | 文档 | 作用 |
 | --- | --- |
-| `B0_BASELINE_REPRODUCTION.md` | 605 基线复现与当前 619 测试结果 |
+| `B0_BASELINE_REPRODUCTION.md` | 605 基线复现与当前 620 测试结果 |
 | `P0_SESSION_KNOWLEDGE_STATE_IMPLEMENTATION.md` | P0 设计、配置、接入点、测试、限制 |
 | `P0_DEDUPLICATION_EVALUATION.json` | 14 项验收状态与 inferred/verified 标注 |
 | `REQUEST_EVIDENCE_FEASIBILITY.md` | 真实请求观测可行性；当前 NOT MEASURED |
@@ -95,3 +95,12 @@ v1.1 的七个文件当时未提交，Git 没有可 diff 的基线对象。因�
 2. 更新本文件哈希与修订记录；
 3. 不借修订扩大架构范围；
 4. 任何生产启用仍需独立授权。
+
+## 7. 局部一致性修订记录
+
+### 2026-12-05 · ACTIVE_KNOWLEDGE_POOL_DESIGN 身份规则对齐 P0
+
+- 原因：冻结版 §2.2/§6.4 仍保留 `factUid` 单键合并与旧 `(sourceUri,assertionId,revision)` 规则，与 P0 已实现的“一个 Fact 可含多个 Assertion”及“revision 不入覆盖 key”冲突；P1 若照旧实现会重新引入错误合并。
+- 修订：§2.2 去重改为 P0 `canonicalAssertionKey`（`sourceUri` + `assertionId` > `factUid` > `nativeId` > `id` + `statementHash`），明确同一 `factUid` 可多 Assertion；§6.4 精确身份复用同一规则，`scopeUri` 不替代具体来源，语义覆盖由 `coverageSignature` / `SessionKnowledge.assess` 判断。
+- 影响范围：仅该文档身份规则，不扩大架构、不改其他冻结契约。
+- 新哈希：24,143 B，`6245E394C083B8154A4E281C3AA2BDEFD249ABDBAFE32F543AE10801F7707CAF`。

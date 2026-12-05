@@ -1638,3 +1638,15 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 口径：这 100 条是 **AI 预填 + 人确认**，不是人独立作答，也不是独立盲审；它不能替代独立 100 条 human_review。release-check 的 human-review 仍由 gate20 20/20 通过，唯一 block 仍是 shadow-window（0.01/14 天，指纹匹配）；生产 Active/Tier2 继续 blocked。
 - 独立复核路径：`eval/review/form-v2.html` 或 `form-v2-remaining.html`，复核者不看预填答案，答案另存 `eval/review/answers.human.json`；当前该路径仍为空。D-210 补记。
 
+
+### 2.114 P0 有限收尾与 P1 Initial Recall/激活池（2026-12-05，机制级）
+
+- 性质：本轮评估是**工程机制与真实请求构造**验证，不是 Task Success、不是认知收益、不是 I0–I3 消融；没有新增真实模型调用。
+- P0：16 项中 9 pass / 7 partial。已关闭来源身份（scope 不冒充 source）、语义覆盖正负控制（条件/例外/证据/生命周期）、压缩区间恢复、重复 persisted、多 Need 渲染。Unified Effective Context 完整选择路径仍在 `context.awareness.enabled` 下才接入，事务 cancel/retry、请求截断、子 Agent 并发、显式撤销仍 partial。明细 `docs/P0_CLOSURE_REPORT.md`。
+- P1 Initial Recall：真实用户新 turn 的 R1/R7/R12/R14 共享 800ms/1 backend call；池命中优先；超时丢弃未完成候选；neutral 指令不预热。实现 `docs/P1_INITIAL_RECALL_IMPLEMENTATION.md`。
+- P1 激活池：会话级有界候选缓存，复用 P0 canonical 身份；两 lane、TTL、soft/hard/bytes、tombstone、非 LRU 淘汰；池命中不写 Known。实现 `docs/P1_ACTIVE_KNOWLEDGE_POOL_IMPLEMENTATION.md`。
+- 测试：标准 657 / 639 pass / 0 fail / 18 skipped（`docs/evidence/tests-p0p1-20261205.txt`，49,244 B，SHA256 `43676069…90E664`）；full live 657/657、0 skip（`tests-live-p0p1-20261205.txt`，49,177 B，SHA256 `90F5BE78…775A50`）；focused 116/116（`tests-p0p1-focused-20261205.txt`，9,209 B，SHA256 `98B38E1D…AABFA1`）。相对 P0 初次 620 新增 37 条。
+- 真实 DSH 请求：隔离 headless profile + 真实 Agent Loop/Session + 本地 OpenAI-compatible provider + 本地 OpenViking mock；5 场景 8 检查全 true。首请求含 1 个 Reflex 块；同 Session 第二 turn 无新增块；新 Session 重新注入；工具错误 R3 触发 1 次有界召回（3 候选）后选择 `gap_not_covered` 安全 abstain；普通记录 0 注入 0 后端。证据 `docs/evidence/dsh-request-observation-20261205.json`。
+- 请求证据层级：Provider 记录实际 HTTP 请求体，不是插件自造 mock request；但仍是脚本化响应，不能证明模型认知收益，也不能升级为生产 `requestEvidence=verified`。
+- 未测：I0–I3 配对、首请求额外延迟、池峰值内存、真实任务必要知识错误抑制率、compaction 前后真实请求、请求截断、事务失败/重试真实路径、子 Agent 并发。`P1_EVALUATION.json` 中保留 `NOT_EXECUTED/NOT_MEASURED`。
+- 生产：`mode=shadow`、`tier2.enabled=false`、`sessionDedup.enabled=false`、`activationPool/initialRecall` 默认关闭；release-check 仍只有 `shadow-window` 一项 block。D-211/D-212。

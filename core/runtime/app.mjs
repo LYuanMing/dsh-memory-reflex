@@ -28,6 +28,8 @@ import { bigramContainment, detectHedge, looksLikeFailure, normalizeSpace } from
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities, extractQuestionEntities } from "../facts/parser.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
+import { createNeed } from "../need/model.mjs";
+import { candidateFactKey } from "../facts/identity.mjs";
 import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, isStatusOnlyOutput, novelEntities, resultSignature, successBindings, successDisclosure } from "../need/signals.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
@@ -720,7 +722,7 @@ export class MemoryReflexApp {
       return [];
     }
   }
-  async recallFor({ state, view, need, mode, reason, sync = false }) {
+  async recallFor({ state, view, need, mode, reason, sync = false, budgetMs = null }) {
     const startedAt = Date.now();
     const { buildQuery } = await import("../need/query.mjs");
     const query = buildQuery(need, { decisionFrame: state.decisionFrame });
@@ -733,7 +735,9 @@ export class MemoryReflexApp {
         denied: scopePlan.denied
       });
     }
-    const timeoutMs = sync ? this.config.budgets.syncBudgetMs : this.config.openviking.timeoutMs;
+    const timeoutMs = sync ? (budgetMs ?? this.config.budgets.syncBudgetMs) : this.config.openviking.timeoutMs;
+    const deadline = sync ? Date.now() + timeoutMs : null;
+    const overBudget = () => Boolean(deadline && Date.now() > deadline);
     let result;
     if (scopePlan.scopes.length === 1) {
       result = await this.router.recall({ query, sessionId: state.sessionId, needId: need.id, sync, timeoutMs });
@@ -743,6 +747,7 @@ export class MemoryReflexApp {
       const errors = [];
       const routes = [];
       for (const scope of scopePlan.scopes) {
+        if (overBudget()) break;
         const part = await this.router.withScope(scope.scopeUri).recall({ query, sessionId: state.sessionId, needId: need.id, sync, timeoutMs });
         routes.push(part.route);
         items.push(...part.items);
@@ -751,19 +756,31 @@ export class MemoryReflexApp {
       }
       result = { route: routes.join("+"), items, documents, errors, degraded: documents.length === 0 };
     }
+    // A synchronous result that arrived after the shared Initial Recall
+    // deadline is not a completed candidate. Keeping it would let a slow
+    // backend inject unverified knowledge into the same first request the
+    // budget was meant to protect.
+    const timedOut = overBudget();
+    if (timedOut) {
+      result = { ...result, items: [], documents: [], errors: [...(result.errors ?? []), "sync_deadline_elapsed"], degraded: true, timedOut: true };
+    }
     this.loggers.failures.write("recall_result", {
       needId: need.id, sync, route: result.route, items: result.items.length,
       documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors,
-      scopes: need.effectiveScopeUris, durationMs: Date.now() - startedAt
+      timedOut, scopes: need.effectiveScopeUris, durationMs: Date.now() - startedAt
     });
     rememberTopicUris(state, result.items);
     let facts = factsFromDocuments(result.documents, { need, decisionFrame: state.decisionFrame, config: this.config });
-    if (this.factIndex) {
+    if (this.factIndex && !overBudget()) {
       const indexedFacts = await this.fetchFactIndexCandidates({ state, need, query, seedFacts: facts });
       if (indexedFacts.length) facts = mergeRanked(facts, indexedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config, extraOrigin: "fact-index" });
     }
     let apiFacts = [];
-    if (scopePlan.scopes.length === 1) {
+    if (overBudget()) {
+      this.loggers.decisions.write("sync_budget_elapsed", {
+        sessionId: state.sessionId, needId: need.id, reason, budgetMs: timeoutMs, elapsedMs: Date.now() - startedAt
+      });
+    } else if (scopePlan.scopes.length === 1) {
       apiFacts = await this.fetchFactApiCandidates({ state, need, query, sync });
     } else {
       for (const scope of scopePlan.scopes) {
@@ -774,7 +791,7 @@ export class MemoryReflexApp {
     if (factApiGeneration) this.applyFactApiGeneration(state, view, factApiGeneration);
     if (apiFacts.length) {
       facts = mergeRanked(facts, apiFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
-    } else if (this.factApi?.apiVersion === "v2" && this.config.retrieval.factApi.resolveTopicSuccessors !== false) {
+    } else if (!overBudget() && this.factApi?.apiVersion === "v2" && this.config.retrieval.factApi.resolveTopicSuccessors !== false) {
       // Only Topic/FactIndex candidates exist. Follow KSC successors for at
       // most two of them so an old Topic value is not the only candidate.
       const resolvedSuccessors = await this.resolveTopicSuccessors({
@@ -799,6 +816,7 @@ export class MemoryReflexApp {
       degraded: result.degraded,
       errors: result.errors
     });
+    this.noteActivation({ state, facts: merged, need, mode, lane: sync ? "task" : "local", source: reason });
     return { facts: merged, result };
   }
   refreshDecisionFrame(state, stimulus, view, { log = false } = {}) {
@@ -810,6 +828,137 @@ export class MemoryReflexApp {
     if (log) this.loggers.decisions.write("decision_frame", summarizeDecisionFrame(frame));
     return frame;
   }
+  activationSignals({ state, fact, source = "unknown", need = null }) {
+    const taskText = state.taskFrame?.question ?? state.taskSummary ?? "";
+    const task = taskText ? bigramContainment(taskText, fact?.statement ?? "") : 0;
+    const localText = state.recentTools?.at(-1)?.text ?? state.lastObservation?.text ?? "";
+    const local = localText ? bigramContainment(localText, fact?.statement ?? "") : 0;
+    const actualEntities = new Set((state.entities ?? []).values());
+    const entityHit = (fact?.entities ?? []).some((e) => actualEntities.has(e) || String(fact?.statement ?? "").toLowerCase().includes(String(e).toLowerCase()));
+    const decision = need?.decision?.id && state.decisionFrame?.decisionKey === need.decision.id ? 0.8 : 0;
+    const dependency = Array.isArray(fact?.dependsOn) && fact.dependsOn.length ? 0.6 : 0;
+    return {
+      task, local, entity: entityHit ? 0.8 : 0, decision, dependency,
+      known: state.sessionKnowledge?.isKnown?.(fact) ? 1 : 0,
+      redundancy: 0,
+      stale: 0,
+      source
+    };
+  }
+
+  noteActivation({ state, facts = [], need = null, mode, lane = "local", source = "unknown" }) {
+    if (!this.config.activationPool.enabled || !state.activationPool || mode === "off") return 0;
+    let added = 0;
+    for (const fact of facts) {
+      if (!fact?.statement) continue;
+      // One reinforcement per assertion per step. Recall, selection and a
+      // repeated callback for the same fact must not compound into a stronger
+      // signal just because the same knowledge appeared on several paths.
+      const key = candidateFactKey(fact);
+      const marker = key ? key + "@" + state.step : null;
+      if (marker) {
+        if (!state.activationSeen) state.activationSeen = new Map();
+        if (state.activationSeen.has(marker)) continue;
+        state.activationSeen.set(marker, 1);
+        while (state.activationSeen.size > 512) {
+          state.activationSeen.delete(state.activationSeen.keys().next().value);
+        }
+      }
+      const signals = this.activationSignals({ state, fact, source, need });
+      const result = state.activationPool.upsert(fact, signals, {
+        step: state.step, lane, source, needId: need?.id ?? null,
+        decisionValue: signals.decision, dependency: signals.dependency > 0
+      });
+      if (result) added++;
+    }
+    if (added) {
+      this.loggers.decisions.write("activation_pool_upsert", {
+        sessionId: state.sessionId, step: state.step, lane, source,
+        needId: need?.id ?? null, facts: added, stats: state.activationPool.stats()
+      });
+    }
+    return added;
+  }
+
+  observeActivationPool({ state, text, entities = [], mode }) {
+    if (!this.config.activationPool.enabled || !state.activationPool || mode === "off") return 0;
+    const hay = normalizeSpace(String(text ?? "")).slice(0, 2000);
+    if (hay.length < 4) return 0;
+    const wanted = new Set((entities ?? []).map((e) => String(e).toLowerCase()));
+    let touched = 0;
+    for (const entry of [...state.activationPool.entries.values()]) {
+      const statement = entry.fact?.statement ?? "";
+      const lexical = bigramContainment(hay, statement);
+      const entityHit = entry.entities.some((e) => wanted.has(e))
+        || [...wanted].some((e) => statement.toLowerCase().includes(e));
+      if (lexical < 0.15 && !entityHit) continue;
+      const signals = this.activationSignals({ state, fact: entry.fact, source: "tool-observation" });
+      signals.local = Math.max(signals.local, lexical, entityHit ? 0.55 : 0);
+      state.activationPool.upsert(entry.fact, signals, {
+        step: state.step, lane: "local", source: "tool-observation",
+        decisionValue: signals.decision, dependency: signals.dependency > 0
+      });
+      touched++;
+    }
+    if (touched) {
+      this.loggers.decisions.write("activation_pool_observed", {
+        sessionId: state.sessionId, step: state.step, touched, stats: state.activationPool.stats()
+      });
+    }
+    return touched;
+  }
+
+  matchActivationPool({ state, view, need, mode }) {
+    if (!this.config.activationPool.enabled || !state.activationPool || mode === "off") return [];
+    const existing = this.candidatesFor(view, need.id, state.step);
+    if (existing.length) return [];
+    const matched = state.activationPool.match(need, {
+      step: state.step, limit: Math.min(this.config.activationPool.limits.perNeed, this.config.limits.maxCandidates)
+    });
+    if (!matched.length) return [];
+    const facts = matched.map((m) => m.fact);
+    this.indexFacts(view, facts);
+    view.candidates.set(need.id, {
+      needId: need.id, facts, readyAt: Date.now(), createdAtStep: state.step,
+      expiresAtStep: state.step + this.config.injection.pendingTtlSteps + 2,
+      route: "activation-pool",
+      poolScores: matched.map((m) => ({ id: m.fact.id, score: m.score, relevance: m.relevance }))
+    });
+    this.loggers.decisions.write("activation_pool_hit", {
+      sessionId: state.sessionId, needId: need.id, step: state.step,
+      facts: facts.length, top: matched.slice(0, 5).map((m) => ({ id: m.fact.id, score: m.score, relevance: m.relevance }))
+    });
+    return matched;
+  }
+
+  warmActivationPool({ state, mode, taskText }) {
+    if (!this.config.activationPool.enabled || !this.config.initialRecall.asyncPoolWarm || !state.activationPool) return null;
+    const text = normalizeSpace(taskText ?? "");
+    if (text.length < 4) return null;
+    // Pool warm is speculative: only spend a backend call when the decision
+    // frame reports an actual knowledge gap. A neutral instruction still has
+    // a task frame, but its missing count is zero.
+    if ((state.decisionFrame?.missing ?? 0) < 1) return null;
+    const need = createNeed({
+      id: state.nextId("pool"), kind: "knowledge", question: text.slice(0, 500),
+      entities: [...state.entities].slice(0, 20), gap: { type: "definition" },
+      blocking: false, ruleId: "R-POOL", epoch: state.epoch, step: state.step
+    });
+    const startedAt = Date.now();
+    let added = 0;
+    this.recall.schedule({
+      state, need, mode, reason: "pool_warm", progressive: true,
+      onReady: async ({ facts }) => {
+        added = this.noteActivation({ state, facts, need: null, mode, lane: "task", source: "initial-pool-warm" });
+        this.loggers.decisions.write("initial_pool_warm", {
+          sessionId: state.sessionId, step: state.step, facts: facts.length, added,
+          durationMs: Date.now() - startedAt, stats: state.activationPool?.stats() ?? null
+        });
+      }
+    });
+    return need.id;
+  }
+
   logFactRanking(need, facts, state) {
     if (!facts.length || this.config.retrieval.factRanking === false) return;
     const top = rankFacts({ facts, need, decisionFrame: state.decisionFrame, config: this.config }).slice(0, 5)
@@ -818,6 +967,16 @@ export class MemoryReflexApp {
   }
   scheduleRecall({ state, need, mode, reason }) {
     const view = this.view(state, mode);
+    // Capture the task boundary at scheduling time. A result that returns after
+    // a task switch, context-epoch change or Agent replacement must not merge
+    // into the new task's candidate pool.
+    const scope = {
+      sessionId: state.sessionId,
+      agentId: state.agentId,
+      contextEpoch: state.epoch,
+      taskKey: state.taskFrame?.question ?? state.taskSummary ?? null,
+      mode
+    };
     const meta = state.recallMeta.get(need.id) ?? {
       attempts: 0, lastStep: null, evidenceVersion: null, inflight: false, lastStatus: null
     };
@@ -846,6 +1005,20 @@ export class MemoryReflexApp {
     meta.evidenceVersion = state.evidenceVersion;
     state.recallMeta.set(need.id, meta);
     const publishReady = async ({ facts, extraFacts = [], result, durationMs, partial = false }) => {
+        const currentTask = state.taskFrame?.question ?? state.taskSummary ?? null;
+        const stale = state.sessionId !== scope.sessionId
+          || state.agentId !== scope.agentId
+          || state.epoch !== scope.contextEpoch
+          || (scope.taskKey !== null && currentTask !== null && currentTask !== scope.taskKey)
+          || this.mode !== scope.mode;
+        if (stale) {
+          this.loggers.decisions.write("async_recall_stale", {
+            sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
+            reason: "task_boundary_changed", partial, durationMs: durationMs ?? null,
+            scheduled: scope, current: { contextEpoch: state.epoch, taskKey: currentTask, mode: this.mode }
+          });
+          return;
+        }
         if (result?.errors?.length || result?.degraded) {
           this.loggers.failures.write("async_recall_result", {
             needId: need.id, route: result.route, items: result.items.length,
@@ -897,6 +1070,7 @@ export class MemoryReflexApp {
           needId: need.id, facts: merged, readyAt: Date.now(), createdAtStep: state.step,
           expiresAtStep: state.step + this.config.injection.pendingTtlSteps + 2, route: "async"
         });
+        this.noteActivation({ state, facts: merged, need, mode, lane: "local", source: "async-recall" });
     };
     const scheduled = this.recall.schedule({
       state, need, mode, reason, progressive: true,
@@ -1072,6 +1246,9 @@ export class MemoryReflexApp {
     if (decision.kind !== "enter") return decision;
     const state = this.store.ensure(payload.agent?.id ?? "unknown");
     state.sessionId = state.sessionId ?? payload.agent?.id;
+    if (state.activationPool && !state.activationPool.logger) {
+      state.activationPool.logger = (k, f) => this.loggers.decisions.write(k, f);
+    }
     if (state.disabled) return decision;
     const child = childSessionInfo(payload.agent);
     if (child.child && this.config.multiAgent.childMode === "disabled") {
@@ -1090,6 +1267,7 @@ export class MemoryReflexApp {
         state.pressureRatio = pressure.pressureTokens / pressure.contextWindow;
       }
     }
+    const newUserTurn = payload.turn !== state.turn;
     if (payload.turn !== state.turn) {
       state.turn = payload.turn;
       state.turnNewNeeds = 0;
@@ -1131,13 +1309,23 @@ export class MemoryReflexApp {
     }
     this.refreshDecisionFrame(state, stimuli.at(-1) ?? null, view, { log: true });
     const syncNeeds = [];
+    let stimulusNeedCount = 0;
     for (const s of stimuli) for (const n of this.detector.detectAndAdmit(s, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       state.turnNewNeeds++;
+      stimulusNeedCount++;
       this.logAdmission(n, s, state);
+      // P1: a pool candidate is checked before any backend call. Entering the
+      // pool is not knowledge; selection still runs validity/context/gain.
+      if (this.matchActivationPool({ state, view, need: n, mode }).length) continue;
+      const initialQuestion = newUserTurn && this.config.initialRecall.enabled
+        && this.config.initialRecall.answerQuestions
+        && ["R1", "R7", "R12", "R14"].includes(n.ruleId);
+      n.initialRecall = Boolean(initialQuestion);
       // A blocking need is answered by the bounded synchronous path below;
       // launching an async task for the same need would duplicate HTTP calls
-      // inside the per-need budget. Non-blocking needs stay async.
-      if (n.blocking) syncNeeds.push(n);
+      // inside the per-need budget. Non-blocking needs stay async unless the
+      // P1 Initial Recall path is explicitly enabled for this new user turn.
+      if (n.blocking || initialQuestion) syncNeeds.push(n);
       else this.scheduleRecall({ state, need: n, mode, reason: "stimulus" });
     }
     if (this.config.provisional.enabled) {
@@ -1189,16 +1377,35 @@ export class MemoryReflexApp {
     // have 64 candidates while the recovery need has none; the old
     // "any candidate anywhere" guard then skipped sync and the turn ended with
     // a blocking need unanswered.
+    let initialRecallRan = false;
     const need = syncNeeds.find((n) => this.candidatesFor(view, n.id, state.step).length === 0);
     if (need && this.config.retrieval.route !== "abstain") {
+      initialRecallRan = need.initialRecall === true;
       if (state.syncTurnExhausted) {
         this.loggers.decisions.write("sync_turn_suppressed", { need: need.id, turn: payload.turn, why: "budget_exhausted" });
       } else {
       try {
-        this.budget.reserveSync(state.sessionId, payload.turn, need.id);
+        const initialSync = need.initialRecall === true;
+        const syncLimit = initialSync ? this.config.initialRecall.syncBackendCalls : this.config.budgets.syncBackendCalls;
+        this.budget.reserveSync(state.sessionId, payload.turn, need.id, syncLimit);
         this.budget.reserveHttp(state.sessionId, need.id);
         need.syncAttempted = true;
-        await this.recallFor({ state, view, need, mode, reason: "sync_blocking", sync: true });
+        const syncStarted = Date.now();
+        const syncResult = await this.recallFor({
+          state, view, need, mode,
+          reason: initialSync ? "sync_initial" : "sync_blocking",
+          sync: true,
+          budgetMs: initialSync ? this.config.initialRecall.syncBudgetMs : null
+        });
+        if (initialSync) {
+          this.loggers.decisions.write("initial_recall_completed", {
+            sessionId: state.sessionId, needId: need.id, ruleId: need.ruleId, turn: payload.turn,
+            budgetMs: this.config.initialRecall.syncBudgetMs, elapsedMs: Date.now() - syncStarted,
+            facts: syncResult?.facts?.length ?? 0, route: syncResult?.result?.route ?? null,
+            degraded: Boolean(syncResult?.result?.degraded)
+          });
+          this.noteActivation({ state, facts: syncResult?.facts ?? [], need, mode, lane: "task", source: "initial-recall" });
+        }
       } catch (error) {
         if (error?.name === "BudgetExceeded") {
           need.syncAttempted = true;
@@ -1210,6 +1417,15 @@ export class MemoryReflexApp {
         }
       }
       }
+    }
+    // P1: when the first request had no synchronous recall, warm the pool in
+    // the background. This is not a Need and cannot inject; a later need can
+    // match it, and selection still revalidates every fact.
+    // When a stimulus already owns an async recall, that recall feeds the pool
+    // through noteActivation. A second pool-warm request would duplicate the
+    // same query; warm only when the first request has no Need-driven recall.
+    if (newUserTurn && this.config.initialRecall.enabled && !initialRecallRan && stimuli.length && stimulusNeedCount === 0) {
+      this.warmActivationPool({ state, mode, taskText: state.taskFrame?.question ?? state.taskSummary });
     }
     this.expandGraphCandidates(view, state);
     this.applyKnowledgeValidity({ open, view, state });
@@ -1258,7 +1474,15 @@ export class MemoryReflexApp {
       contextKnowledge,
       sessionKnowledge: sessionDedup ? sessionKnowledge.summary() : null,
       sessionDedupAuthoritative: sessionDedup,
-      isKnownFact: sessionDedup ? (fact) => sessionKnowledge.isKnown(fact, { pressureRatio: state.pressureRatio }) : null,
+      isKnownFact: sessionDedup ? (fact) => sessionKnowledge.isKnown(fact, {
+        pressureRatio: state.pressureRatio,
+        // P0 closure: the ledger is an injection/visibility index, not the
+        // whole Effective Context. Deterministic context units (real user
+        // messages, visible tool results, injections) can prove knowledge that
+        // the bounded ledger no longer holds; a conflict/outdated verdict
+        // overrides a positive ledger entry.
+        contextKnowledge
+      }) : null,
       knowledgeGeneration: state.factApiGeneration ?? null,
       assertionRevisions: state.assertionRevisions,
       sourceRevisions: state.sourceRevisions,
@@ -1364,6 +1588,12 @@ export class MemoryReflexApp {
         // Diagnostics must never break the host turn.
         this.loggers.failures.write("coverage_comparison_failed", { error: String(error?.message ?? error) });
       }
+    }
+    if (selection.groups.length) {
+      this.noteActivation({
+        state, facts: selection.groups.flatMap((g) => g.facts ?? []), mode,
+        lane: "task", source: "pre-step-selection"
+      });
     }
     const attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
     this.loggers.decisions.write("pre_step_decision", {
@@ -1540,6 +1770,13 @@ export class MemoryReflexApp {
       sessionId: state.sessionId, tool: exec.name ?? null, isError, empty: stimulus.empty,
       repeated, newEntities, bindings, disclosure, conflicts: conflicts.map((c) => ({ factId: c.factId, reason: c.reason })),
       successNovelty, successBinding, investigative, chars: text.length, head: text.slice(0, 120), step: state.step
+    });
+    // A real tool observation is a local activation signal for candidates the
+    // task pool already holds. This never creates a Need, never writes Known,
+    // and never injects by itself.
+    this.observeActivationPool({
+      state, text, mode: this.mode,
+      entities: [...new Set([...(focusEntities ?? []), ...(state.entities ?? [])])].slice(0, 20)
     });
     if (this.config.extraction.enabled && text.includes(this.config.extraction.marker)) {
       const extracted = extractMarkedFacts({

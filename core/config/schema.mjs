@@ -117,6 +117,35 @@ export const DEFAULT_CONFIG = Object.freeze({
       conflictPolicy: "annotate"
     }
   },
+  activationPool: {
+    // P1: opt-in bounded candidate cache. The pool is not knowledge; entering it
+    // never writes SessionKnown and never creates a Need.
+    enabled: false,
+    shadowOnly: true,
+    capacity: { soft: 24, hard: 48, maxBytes: 65536, maxBytesHard: 131072 },
+    lanes: { taskReserve: 0.25, localTtlSteps: 6, taskTtlSteps: 24 },
+    refresh: { everySteps: 2, maxNewPerRefresh: 8, maxBackendCallsPerRefresh: 2, timeoutMs: 1200 },
+    activation: {
+      lambda: 0.8,
+      weights: { task: 0.30, local: 0.25, entity: 0.20, decision: 0.15, dependency: 0.10 },
+      knownPenalty: 0.40,
+      redundancyPenalty: 0.25
+    },
+    eviction: { minKeep: 0.15, counterexampleReserve: 2 },
+    limits: { perNeed: 64, inFlight: 4, unmerged: 128, tombstones: 64, sessionIndex: 512 }
+  },
+  initialRecall: {
+    // P1: a real new user turn may spend one shared bounded synchronous recall
+    // before the first model request. It is separate from R1.blocking and is
+    // disabled by default until the P1 ablation is accepted.
+    enabled: false,
+    useBoundedSync: true,
+    answerQuestions: true,
+    asyncPoolWarm: true,
+    syncBudgetMs: 800,
+    syncBackendCalls: 1,
+    maxSyncNeeds: 1
+  },
   budgets: {
     maxTokensPerInjection: 600,
     maxTokensPerTurn: 1200,
@@ -522,6 +551,48 @@ export function normalizeConfig(user = {}) {
     if (!Number.isInteger(cfg.context.awareness[key]) || cfg.context.awareness[key] < 1 || cfg.context.awareness[key] > 512) {
       throw new ConfigError(`context.awareness.${key} must be an integer within [1, 512]`, { value: cfg.context.awareness[key] });
     }
+  }
+  const pool = cfg.activationPool;
+  if (typeof pool.enabled !== "boolean" || typeof pool.shadowOnly !== "boolean") {
+    throw new ConfigError("activationPool.enabled/shadowOnly must be boolean", {});
+  }
+  if (!Number.isInteger(pool.capacity.soft) || !Number.isInteger(pool.capacity.hard)
+    || pool.capacity.soft < 1 || pool.capacity.soft > 512 || pool.capacity.hard < 1 || pool.capacity.hard > 1024
+    || pool.capacity.hard < pool.capacity.soft) {
+    throw new ConfigError("activationPool.capacity.soft/hard must be integers with 1 <= soft <= hard <= caps", { soft: pool.capacity.soft, hard: pool.capacity.hard });
+  }
+  if (!Number.isInteger(pool.capacity.maxBytes) || !Number.isInteger(pool.capacity.maxBytesHard)
+    || pool.capacity.maxBytes < 1024 || pool.capacity.maxBytes > 16 * 1024 * 1024
+    || pool.capacity.maxBytesHard < pool.capacity.maxBytes || pool.capacity.maxBytesHard > 32 * 1024 * 1024) {
+    throw new ConfigError("activationPool.capacity byte limits are invalid", { maxBytes: pool.capacity.maxBytes, maxBytesHard: pool.capacity.maxBytesHard });
+  }
+  if (!Number.isFinite(pool.activation.lambda) || pool.activation.lambda < 0 || pool.activation.lambda > 1) {
+    throw new ConfigError("activationPool.activation.lambda must be within [0, 1]", { value: pool.activation.lambda });
+  }
+  for (const [key, value] of Object.entries(pool.activation.weights)) {
+    if (!Number.isFinite(value) || value < 0 || value > 1) throw new ConfigError(`activationPool.activation.weights.${key} must be within [0, 1]`, { value });
+  }
+  for (const [key, value] of Object.entries({ "capacity.soft": pool.capacity.soft, "capacity.hard": pool.capacity.hard, "lanes.localTtlSteps": pool.lanes.localTtlSteps, "lanes.taskTtlSteps": pool.lanes.taskTtlSteps, "refresh.everySteps": pool.refresh.everySteps, "refresh.maxNewPerRefresh": pool.refresh.maxNewPerRefresh, "refresh.maxBackendCallsPerRefresh": pool.refresh.maxBackendCallsPerRefresh, "refresh.timeoutMs": pool.refresh.timeoutMs, "limits.perNeed": pool.limits.perNeed, "limits.inFlight": pool.limits.inFlight, "limits.unmerged": pool.limits.unmerged, "limits.tombstones": pool.limits.tombstones, "limits.sessionIndex": pool.limits.sessionIndex, "initialRecall.syncBudgetMs": cfg.initialRecall.syncBudgetMs, "initialRecall.syncBackendCalls": cfg.initialRecall.syncBackendCalls, "initialRecall.maxSyncNeeds": cfg.initialRecall.maxSyncNeeds })) {
+    if (!Number.isInteger(value) || value < 1) throw new ConfigError(`activationPool.${key} must be a positive integer`, { value });
+  }
+  if (typeof cfg.initialRecall.enabled !== "boolean" || typeof cfg.initialRecall.useBoundedSync !== "boolean"
+    || typeof cfg.initialRecall.answerQuestions !== "boolean" || typeof cfg.initialRecall.asyncPoolWarm !== "boolean") {
+    throw new ConfigError("initialRecall flags must be boolean", {});
+  }
+  if (!Number.isInteger(cfg.initialRecall.syncBudgetMs) || cfg.initialRecall.syncBudgetMs < 50 || cfg.initialRecall.syncBudgetMs > 10000) {
+    throw new ConfigError("initialRecall.syncBudgetMs must be an integer within [50, 10000]", { value: cfg.initialRecall.syncBudgetMs });
+  }
+  if (!Number.isInteger(cfg.initialRecall.syncBackendCalls) || cfg.initialRecall.syncBackendCalls < 1 || cfg.initialRecall.syncBackendCalls > 4) {
+    throw new ConfigError("initialRecall.syncBackendCalls must be an integer within [1, 4]", { value: cfg.initialRecall.syncBackendCalls });
+  }
+  if (!Number.isInteger(cfg.initialRecall.maxSyncNeeds) || cfg.initialRecall.maxSyncNeeds < 1 || cfg.initialRecall.maxSyncNeeds > 8) {
+    throw new ConfigError("initialRecall.maxSyncNeeds must be an integer within [1, 8]", { value: cfg.initialRecall.maxSyncNeeds });
+  }
+  if (cfg.initialRecall.enabled && !cfg.activationPool.enabled) {
+    throw new ConfigError("initialRecall.enabled=true requires activationPool.enabled=true", {});
+  }
+  if (cfg.initialRecall.enabled && !cfg.initialRecall.useBoundedSync) {
+    throw new ConfigError("initialRecall.enabled=true requires useBoundedSync=true", {});
   }
   if (!Number.isInteger(cfg.need.failureDedupeSteps) || cfg.need.failureDedupeSteps < 0 || cfg.need.failureDedupeSteps > 100) {
     throw new ConfigError("need.failureDedupeSteps must be an integer within [0, 100]", { value: cfg.need.failureDedupeSteps });

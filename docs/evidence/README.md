@@ -1658,3 +1658,17 @@
 - 工具：`eval/review-score.mjs` 现在把复核方式/辅助/独立性/provenance 写入计分 JSON，并在 `independent=false` 时于 Markdown 输出“不是独立盲审”的警告。
 - 口径：这是“人确认的 AI 预填答案”，不是独立人工复核；独立 100 条仍为 0，不能替代 §2 的独立复核路径。release-check 的 human-review 仍由 §173 的 gate20 通过；唯一 block 仍是 shadow-window。D-210 补记；评测报告 §2.113。
 
+## 175. P0 有限收尾、P1 Initial Recall/激活池与真实 DSH 请求（2026-12-05）
+
+- 范围：用户 m52311 的 P0 收尾与 P1 第一部分。生产仍 `mode=shadow`、`tier2.enabled=false`、`sessionDedup.enabled=false`；`activationPool/initialRecall` 默认关闭。
+- P0 收尾：来源身份只接受显式 source；scope 不再冒充来源；语义覆盖区分条件/例外/证据/生命周期；账本淘汰与上下文压力不再自动等于知识丢失；重复 persisted、压缩区间恢复、多 Need 渲染、异步陈旧结果有新增测试。
+- P0 状态：16 项中 9 pass / 7 partial，不是 14/14。明细 `docs/P0_CLOSURE_REPORT.md`、`docs/P0_DEDUPLICATION_EVALUATION.json`。
+- P1 Initial Recall：真实用户新 turn 的 R1/R7/R12/R14，共享 800ms/1 backend call；池优先；超时丢弃；neutral 指令不投机预热。实现 `docs/P1_INITIAL_RECALL_IMPLEMENTATION.md`。
+- P1 激活池：会话级有界候选缓存，复用 P0 canonical 身份；两 lane、TTL、soft/hard/bytes、tombstone、非 LRU 淘汰；池命中不写 Known。实现 `docs/P1_ACTIVE_KNOWLEDGE_POOL_IMPLEMENTATION.md`。
+- 全量标准：657 tests / 639 pass / 0 fail / 18 skipped，`tests-p0p1-20261205.txt`（49,244 B，SHA256 `43676069DF071BD6B4F4B40B65DE0CFB29AA69752D9896D9F65E5F05CD90E664`）；full live 657/657、0 skip，`tests-live-p0p1-20261205.txt`（49,177 B，SHA256 `90F5BE78CD143A557F1419383A5BF9B2689C9B173EF47497BE7AF49D6F775A50`）。
+- focused：116 tests / 116 pass，`tests-p0p1-focused-20261205.txt`（9,209 B，SHA256 `98B38E1D7A43512819CB4A9DF41FA4BD4A72F0F09AFB9B086F370B27B0AABFA1`）。
+- 真实 DSH 请求观测：隔离 headless profile、真实 Agent Loop/Session、本地 OpenAI-compatible provider、本地 OpenViking mock；5 场景 8 项检查全 true。首请求含 1 个 Reflex 块；同 Session 第二 turn 无新增块；新 Session 重新注入；工具错误只触发有界召回后安全 abstain；普通记录 0 注入 0 后端。证据 `dsh-request-observation-20261205.json` / `.md`。
+- 证据层级：Provider 捕获的是实际 HTTP 请求体，不是插件 mock request；但没有真实模型调用，不能证明认知收益；生产请求覆盖仍是 `surface_inferred`。
+- 未测：compaction 前后真实请求、请求截断、多 Need 单次真实请求、事务失败/重试真实路径、子 Agent 并发、I0–I3 消融、峰值内存。`P1_EVALUATION.json` 中为 `NOT_MEASURED` 或 `NOT_EXECUTED`。
+- 冻结文档：`ACTIVE_KNOWLEDGE_POOL_DESIGN.md` 身份规则已对齐 P0，新 SHA256 `6245E394C083B8154A4E281C3AA2BDEFD249ABDBAFE32F543AE10801F7707CAF`；`PHASE1_CONTRACT_FREEZE.md` 记录变更。
+- 生产边界：未改 DSH runtime、官方 OpenViking 插件、知识库/索引/后端配置；未启用 Active/Tier2/sessionDedup。

@@ -73,7 +73,7 @@ view.candidates.set(need.id, {
 3. **预算**：池有软容量、硬容量、字节上限、单次更新上限、并发上限。
 4. **作用域**：池条目绑定 `scopeUri`、`project`、`sessionId`、`taskKey`；不得跨作用域复用。
 5. **版本**：绑定 `registryGeneration`、`sourceRevision`、`assertionRevision`；不匹配即失效。
-6. **去重**：同一 `factUid` / `(sourceUri,nativeId,revision)` 只保留一条；多来源证据合并为同一候选的 `evidenceRefs`。
+6. **去重**：同一规范断言 key（`sourceUri` + `assertionId` > `factUid` > `nativeId` > `id` + `statementHash`）只保留一条；同一 `factUid` 可以对应多个不同 Assertion，不得按 `factUid` 合并；多来源证据合并为同一候选的 `evidenceRefs`。该 key 与 P0 `canonicalAssertionKey` 一致，revision 不进入覆盖 key。
 7. **可解释**：每个候选保留进入池的原因（signals）和最近激活 step；淘汰必须可记录。
 8. **非阻塞**：池刷新不得阻塞 pre-step 的关键路径；慢检索只能后台更新。
 9. **可清空**：任务切换、子 Agent 切换、压缩、授权变化时可安全清空/隔离。
@@ -361,7 +361,7 @@ discovered -> active -> (consumed | stale | evicted | invalidated)
 
 池不判断“已经知道”，只提供候选。去重必须走：
 
-1. 精确身份：factUid > (sourceUri, assertionId, revision) > (origin, nativeId, statementHash)；
+1. 精确身份：复用 P0 `canonicalAssertionKey`，即 `sourceUri` + (`assertionId` > `factUid` > `nativeId` > `id`) + `statementHash`；`scopeUri` 不替代具体来源，缺少来源时保持 unbound。语义是否完整覆盖由 `coverageSignature` / `SessionKnowledge.assess` 判断，不由身份 key 单独判断。
 2. Session Ledger：是否曾经 persisted；
 3. Effective Context：当前上下文是否可见；
 4. Context Awareness：是否语义完整覆盖；

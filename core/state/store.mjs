@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { SessionKnowledge } from "./session-knowledge.mjs";
+import { ActivationPool } from "../activation/pool.mjs";
 
 export class AgentState {
   constructor(agentId, config) {
@@ -24,6 +25,12 @@ export class AgentState {
     // decision must never suppress a real need in active mode.
     this.sessionKnowledge = new SessionKnowledge({ sessionId: agentId, maxRecords: config?.sessionDedup?.ledgerWindow ?? 256, pressureUnknownRatio: config?.sessionDedup?.pressureUnknownRatio ?? 0.85 });
     this.shadowKnowledge = new SessionKnowledge({ sessionId: "shadow:" + agentId, maxRecords: config?.sessionDedup?.ledgerWindow ?? 256, pressureUnknownRatio: config?.sessionDedup?.pressureUnknownRatio ?? 0.85 });
+    // P1: an independent bounded candidate cache. It is never a Known index;
+    // shadow mode has its own shadowView candidates, and this pool is only
+    // consulted where the feature switch is on.
+    this.activationPool = config?.activationPool?.enabled
+      ? new ActivationPool({ sessionId: agentId, config: config.activationPool, logger: null })
+      : null;
     this.execHistory = [];
     this.recallMeta = new Map();
     this.evidenceVersion = 0;

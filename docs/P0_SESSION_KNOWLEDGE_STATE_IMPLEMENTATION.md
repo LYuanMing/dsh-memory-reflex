@@ -3,8 +3,9 @@
 - 日期：2026-12-05
 - 仓库：`D:/OpenVikingData/dsh-memory-reflex`
 - 基线：`2ad8d3e`
-- 状态：隔离实现完成，默认关闭；生产仍 `mode=shadow`，P0 未启用
-- 依据：用户 m51734 的 Phase 1 裁决与 P0 授权
+- 状态：隔离实现完成，默认关闭；2026-12-05 完成有限 P0 收尾；生产仍 `mode=shadow`，P0 未启用
+- 依据：用户 m51734 的 Phase 1 裁决、m52311 的 P0 收尾裁决与 P0 授权
+- 收尾后的最终验收状态以 `P0_CLOSURE_REPORT.md` 为准；本文档同步关键实现事实
 
 ## 1. 范围
 
@@ -25,7 +26,7 @@ P0 只解决一个问题：**同一 Session 中，某条已注入的断言现在
 
 | 概念 | 含义 | P0 取值 |
 | --- | --- | --- |
-| 语义覆盖 coverage | 当前上下文是否包含该命题及必要限定 | `fully_known` / `visibility_unknown` |
+| 语义覆盖 coverage | 当前上下文是否包含该命题及必要限定 | `fully_known` / `partially_known` / `condition_missing` / `evidence_insufficient` / `conflicted` / `outdated` / `visibility_unknown` / `unknown` |
 | 请求证据 requestEvidence | 判断所依据的证据等级 | `surface_inferred` / `unverified`；`verified` 仅隔离观测显式提供 |
 | 事务状态 | prepared / submitted / persisted | 复用现有 transaction/ledger |
 
@@ -35,7 +36,7 @@ P0 只解决一个问题：**同一 Session 中，某条已注入的断言现在
 
 `core/facts/identity.mjs` 新增：
 
-- `canonicalSourceUri(fact)`：完整 sourceUri，缺失时用 scopeUri；
+- `canonicalSourceUri(fact)`：只接受显式 `sourceUri` / `documentUri` / `topicUri` / `uri`；`scopeUri` 是范围，不是具体来源，单独存在时保持 unbound；显式来源等于 scope 或只是 scope 的目录前缀时也保持 unbound；
 - `statementHash(statement)`：规范化文本的 sha1 前 20 位；
 - `canonicalAssertionKey(fact)`：assertionId > factUid > nativeId > id，但所有分支都绑定完整 source URI 与 statementHash；
 - `candidateFactKey(fact)`：候选/选择/格式化的统一 key。
@@ -60,7 +61,7 @@ new SessionKnowledge({ sessionId, maxRecords = 256, requestEvidence = "surface_i
 | `add(record, facts, meta)` | 按 canonical key 插入/替换；保留 needIds；超过 maxRecords 淘汰最旧 |
 | `hydrate(records)` | 从 ledger/injections/shadowInjections 恢复；compacted 记录写 tombstone |
 | `markCompacted(startSeq, endSeq, epoch)` | 区间内记录 visible=false，coverage=visibility_unknown |
-| `assess(fact,{pressureRatio})` | 返回 known/coverage/reason/key/entry |
+| `assess(fact,{pressureRatio,contextKnowledge})` | 返回 known/coverage/reason/key/entry/changes；可借助确定性有效上下文恢复或否定账本判断 |
 | `isKnown(fact,options)` | assess().known |
 | `coverageOf(fact)` | assess().coverage |
 | `summary()` | records、uniqueAssertions、fully_known、visibility_unknown、requestEvidence 分布 |
@@ -68,11 +69,12 @@ new SessionKnowledge({ sessionId, maxRecords = 256, requestEvidence = "surface_i
 判定顺序：
 
 1. 无身份 → `unknown/no_identity`；
-2. `pressureRatio >= 0.85` → `visibility_unknown/context_pressure`；
-3. 不在账本 → `unknown/not_in_session_ledger`；
-4. requestEvidence=unverified、不可见或已压缩 → `visibility_unknown/not_currently_visible`；
-5. statement 不一致 → `partially_known/statement_changed`（当前 key 已含 statementHash，正常不会命中）；
-6. 否则 → `fully_known/visible_exact_assertion`。
+2. 压力达到阈值 → 先查有效上下文；上下文可证明完整覆盖才 known，否则 `visibility_unknown/context_pressure`；
+3. 不在账本 → 上下文可证明才 known（source=`effective_context`）；曾被淘汰则 `visibility_unknown/ledger_evicted`；否则 `unknown/not_in_session_ledger`；
+4. requestEvidence=unverified、不可见或已压缩 → 上下文可恢复才 known，否则 `visibility_unknown/not_currently_visible`；
+5. statement 不一致 → 进入语义比较；
+6. canonical key 相同但条件、例外、证据等级、生命周期等实质变化 → `condition_missing` / `partially_known` / `evidence_insufficient` / `outdated`，不返回 fully_known；
+7. 语义未变且上下文无负状态 → `fully_known/visible_exact_assertion`。
 
 ### 2.4 Shadow 隔离
 
@@ -86,7 +88,7 @@ new SessionKnowledge({ sessionId, maxRecords = 256, requestEvidence = "surface_i
 - `transaction.prepare` 携带 `contextEpoch`、`requestEvidence`；每个 fact 带 `canonicalKey`、`statementHash`。
 - `controller.attempt` 传 `state.epoch` 与 `surface_inferred`；`uniqueFacts` 用 canonical key。
 - `ledger.commit` 记录 contextEpoch/requestEvidence。
-- `persistence.save` 保存上述字段与 `compactedRanges`（最多 64）；restore 恢复区间。
+- `persistence.save` 保存上述字段与 `compactedRanges`（最多 64）；restore 恢复区间，恢复后的区间按 `visibility_unknown` 处理，不静默当作 known。
 - 多 Need 共用同一事务时保留 `needIds` 全量归属。
 - 同一 messageId 的重复 persisted 由 transaction 状态机返回 null，不重复 commit（工程幂等性与认知去重分开）。
 
@@ -127,29 +129,32 @@ sessionDedup:
 | 文件 | 条数 | 覆盖 |
 | --- | --- | --- |
 | `test/unit/session-knowledge.test.mjs` | 14 | 配置依赖、跨 Topic F001、revision、statement、factUid 多 assertion、pressure、compaction、tombstone、shadow 隔离、bounded、unverified、verified 显式证据、候选 merge、无 sourceUri 保守拒绝 |
-| `test/integration/app.test.mjs` | 1 新增 | 跨 turn persisted 后第二 turn 不再注入 |
-| 全套 | 620 tests / 602 pass / 0 fail / 18 skipped | `docs/evidence/tests-p0-20261205.txt` |
-| focused | 70 tests / 70 pass | `docs/evidence/tests-p0-focused-20261205.txt` |
+| `test/unit/coverage.test.mjs` | 15 | 来源身份、条件/例外/证据/生命周期变化、格式修订、同 factUid 多 assertion、scope 混淆、上下文恢复与冲突 |
+| `test/integration/app.test.mjs` | 2 新增 | 重复 persisted 不重复记账；恢复的压缩区间为 visibility_unknown |
+| `test/unit/format.test.mjs` | 1 新增 | 同一事实被两个 Need 共享时只渲染一次且保留全部归属 |
+| 全套标准 | 657 tests / 639 pass / 0 fail / 18 skipped | `docs/evidence/tests-p0p1-20261205.txt` |
+| 全套 live | 657 tests / 657 pass / 0 fail / 0 skipped | `docs/evidence/tests-live-p0p1-20261205.txt` |
+| focused（P0+P1） | 116 tests / 116 pass | `docs/evidence/tests-p0p1-focused-20261205.txt` |
 
 证据：
 
-- 全套 46,425 B，SHA256 `13093D164B2B758501D16FA250C429714EB446F01A49A36C073F2E8FFB4B56A3`；
-- focused 5,748 B，SHA256 `67C5A4CC93ADE6ACEC2EDBB22237EB77A8E763E5E7D4D3957FC64C11153FDD81`。
+- 全套 49,244 B，SHA256 `43676069DF071BD6B4F4B40B65DE0CFB29AA69752D9896D9F65E5F05CD90E664`；
+- focused 9,209 B，SHA256 `98B38E1D7A43512819CB4A9DF41FA4BD4A72F0F09AFB9B086F370B27B0AABFA1`。
 
 ## 6. 已知限制
 
 1. `persisted` 仍不是最终请求证据；生产 `requestEvidence` 最多 `surface_inferred`。
-2. 账本上限 256 条；长 Session 淘汰旧记录后会允许重新注入，这是有界资源的已知代价，不宣称完整历史去重。
+2. 账本上限 256 条；淘汰记录写有界 tombstone，若当前有效上下文能确定性证明完整覆盖则仍 known，否则降为 visibility_unknown，不自动假定丢失。
 3. `pressureRatio` 只做保守降级；它不是请求级截断证明。
-4. 语义覆盖仍是确定性的 identity/statement 级；同义改写、跨语言、多消息组合返回 unknown/不覆盖，不硬编码样本。
+4. 语义覆盖已区分条件、例外、证据等级、生命周期等实质变化；同义改写、跨语言、多消息联合覆盖仍返回 unknown/不覆盖，未实现完整 Knowledge Delta。
 5. Native Auto Recall 当前实际配置为 `autoRecall=false`（C:/Users/LYM/.openviking/ovcli.conf:16）；若未来启用，同一步可见性仍可能未知。
 6. 子 Agent、多 Agent 的独立索引已按 state 分桶，但未做跨 Agent 的真实运行时并发验证。
 
 ## 7. 验收映射
 
-14 项状态见 `P0_DEDUPLICATION_EVALUATION.json`。摘要：
+16 项状态见 `P0_CLOSURE_REPORT.md` 与 `P0_DEDUPLICATION_EVALUATION.json`。摘要：
 
-- 已实现并测试：跨 turn 精确去重、跨 Topic 局部 ID、Shadow 隔离、压缩可见性、长 Session 有界、B0 不回归。
-- 部分实现：多 Need/多路径、并发 reservation、事务重试、历史注入恢复、请求截断风险、版本无语义变化、失效知识覆盖。
-- NOT MEASURED：真实请求级 verified 覆盖（见 `REQUEST_EVIDENCE_FEASIBILITY.md`）。
+- 已实现并测试（9 项）：跨 turn 精确去重、跨 Topic 局部 ID、历史注入恢复、压缩可见性、Shadow 隔离、版本无语义变化、长 Session 有界、B0 不回归、语义覆盖正负控制。
+- 部分实现（7 项）：多 Need/多路径、并发 reservation、事务 cancel/fail/retry、请求截断风险、主/子 Agent 并发隔离、失效知识显式取代、Unified Effective Context 全链路。
+- NOT MEASURED：真实请求级 verified 覆盖仍为 null；P1 隔离环境已能观测真实请求，但 P0 生产证据仍为 surface_inferred。
 - 运行时无法验证：跨插件同一步顺序（当前 Native 配置关闭）。
