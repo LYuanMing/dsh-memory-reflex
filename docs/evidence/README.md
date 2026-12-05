@@ -1647,3 +1647,14 @@
 - GPT 对照：`eval/review/answers.gate20.gpt.json`（`external_llm_review`，11,324 B，SHA256 `6145d406…9bf3`）；计分 `eval/results/review-answers.gate20.gpt.json`（1,985 B，SHA256 `d43eb068…b276`）：wrongInjectionRate=0.20、dependencyCompleteRate=0.50、questionValidityRate=0.563、agreement=0.895。逐行对照 `eval/results/gate20-human-vs-gpt.json`（15,201 B，SHA256 `263f7109…fb03`）/ `.md`（5,475 B，SHA256 `74598d85…7274`）。
 - 关键分歧：R-058 人工接受注入，GPT 判应弃权；R-042 人工 `shouldAbstain=uncertain`，GPT 判 `yes`；R-054 依赖完整性人工 yes、GPT no。20 行没有任何一行在全部 8 个实质维度上完全一致；差异集中在问题有效（10）与依赖完整（9）。
 - 门禁：`release-check` 的 human-review 转 pass，只剩 shadow-window block（0.01/14 天、92 决策、指纹匹配）。人工 20/20 只满足机械门槛，不等于注入质量已验收；0% wrong-injection 不能覆盖 R-058 的实质分歧。D-210；评测报告 §2.112。
+
+## 174. 100 条 AI 辅助确认（2026-12-04，非独立盲审）
+
+- 用户提供 ChatGPT 预填的 100 条答案草稿和确认后的 final；逐条 diff 显示 100 个答案值完全相同，只有标签/审阅人/时间与 note 被改。final 的每条 note 追加“AI 辅助预填；本人确认，非独立盲审”。
+- LYM 明确“我确定这就是我的最终判断，我对此没有异议”，因此正式答案记为 `human_review`，但同时记录 `reviewMode=ai_assisted_confirmation`、`assistance=ai_prefill`、`independent=false`、`assistedBy=ChatGPT`、`reviewProvenance`。
+- 文件：`eval/review/answers.human.v2.ai-assisted.json`（56,511 B，100 answers，SHA256 `0c174749…33b66`）；原始 final `eval/review/answers.review.raw.json`（55,854 B，SHA256 `8fde14b4…5f89d`）；预填草稿 `eval/review/answers.review.draft.json`（50,791 B，SHA256 `3e299729…d051f5`，`external_llm_review`）。
+- 计分：`node eval/score-review.mjs eval/review/answers.human.v2.ai-assisted.json` → reviewed=100、missing=0、malformed=0、invalidSamples=0；输出 `eval/results/review-answers.human.v2.ai-assisted.json`（2,695 B，SHA256 `fa6978aa…b76877`）和 `.md`（1,272 B，SHA256 `51de4ee9…14ace40`）。
+- 数字：questionValidity 0.6907、utility 0.9892、agreement 0.9485、injected factCorrect 0.973、necessary 0.975、dependencyComplete 0.7778、wrongInjection 0.122、abstainCorrect 1.0、alreadyKnownRate=null、lowConfidenceShare=0；41 inject / 59 abstain。
+- 工具：`eval/review-score.mjs` 现在把复核方式/辅助/独立性/provenance 写入计分 JSON，并在 `independent=false` 时于 Markdown 输出“不是独立盲审”的警告。
+- 口径：这是“人确认的 AI 预填答案”，不是独立人工复核；独立 100 条仍为 0，不能替代 §2 的独立复核路径。release-check 的 human-review 仍由 §173 的 gate20 通过；唯一 block 仍是 shadow-window。D-210 补记；评测报告 §2.113。
+

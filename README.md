@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> **当前状态（2026-12-04）**：coverage-quality 已由 LYM 以 **35/30** 条逐行 `human_review` 通过（10 条注入中 **5 条适当**；P036/P047/P048/P054/P056 不适当，P034 疑似检索遗漏、P059 选择遗漏）。gate20 的 20 条也已由 LYM 以 `human_review` 完成（20/20、missing 0、wrong-injection 0），`human-review` 门禁转 **pass**；但 GPT 对照仍把 R-042/R-058 判为应弃权，不能把 0% 误读成独立质量结论。`release-check` 只剩 **shadow-window** 一项 block（当前指纹窗口 0.01/14 天、92 次决策/3 会话）。测试 605：标准 587 pass + 18 skipped，full live 605/605。生产 Active/Tier2 继续关闭。
+> **当前状态（2026-12-04）**：coverage-quality 已由 LYM 以 **35/30** 条逐行 `human_review` 通过（10 条注入中 **5 条适当**；P036/P047/P048/P054/P056 不适当，P034 疑似检索遗漏、P059 选择遗漏）。gate20 的 20 条也已由 LYM 以 `human_review` 完成（20/20、missing 0、wrong-injection 0），`human-review` 门禁转 **pass**；另有 100 条 v2 已由 LYM 在 ChatGPT 预填基础上逐条确认（`ai_prefill`、`independent=false`），只能算 AI 辅助确认，独立盲审仍为 0；但 GPT 对照仍把 R-042/R-058 判为应弃权，不能把 0% 误读成独立质量结论。`release-check` 只剩 **shadow-window** 一项 block（当前指纹窗口 0.01/14 天、92 次决策/3 会话）。测试 605：标准 587 pass + 18 skipped，full live 605/605。生产 Active/Tier2 继续关闭。
 
 
 
@@ -92,6 +92,7 @@ m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 �
 - **真实模型 Task Success pilot**：本地 Ollama `qwen3.5:4b-32k` + 真实 OpenViking 只读快照 + 实验 FactIndex（1,537 facts，BGE-M3 dense + BM25 + RRF）。原始 A（无记忆）0/3、B（Reflex active + FactIndex）3/3；标签审计后 T1 成功（Phase 4.2 max_tokens 32768→6000），T2 的 900 是旧值（当前 300，B 选到旧事实），T3 的 commitTokenThreshold 属 DSH 插件而非 OpenViking，B 明确成功降为 1/3。扩展 T5 成功（A 50 / B 0.0）、T4 ambiguous、T6 grounding miss，并修复尾部“默认”、裸“提到”、多“的”属性与 FactIndex 断言类型 4 个缺陷。审计后合计 A 0/6、B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2/T3/T4）、failure 1/6（T6）；修复后复跑 T2 注入当前值 300、T3 弃权不再注入 DSH 事实，明确成功升为 3/6（T1、T2、T5），ambiguous 2/6（T3/T4）。n=6、单模型、非盲测、非人审，不改变生产 Active 门禁。见 [TASK_SUCCESS_PILOT_REPORT](docs/TASK_SUCCESS_PILOT_REPORT.md) §8/§9、D-116/D-117/D-118/D-119。
 - 部署与回滚：[DEPLOYMENT_MANIFEST](docs/DEPLOYMENT_MANIFEST.md)、[ROLLBACK](docs/ROLLBACK.md)。
 - 联合报告：[JOINT_EVALUATION_REPORT](docs/JOINT_EVALUATION_REPORT.md)、[UNIFIED_FACT_REGISTRY_REPORT](docs/UNIFIED_FACT_REGISTRY_REPORT.md)、[FACT_API_INTEGRATION_REPORT](docs/FACT_API_INTEGRATION_REPORT.md)、[SERVICE_LIFECYCLE_REPORT](docs/SERVICE_LIFECYCLE_REPORT.md)、[MULTI_PROJECT_SCOPE_REPORT](docs/MULTI_PROJECT_SCOPE_REPORT.md)、[MEMORY_EVOLUTION_REPORT](docs/MEMORY_EVOLUTION_REPORT.md)。
+- 认知架构升级（设计文档，机制未实现）：[总架构](docs/REFLEX_COGNITIVE_ARCHITECTURE.md)、[有限激活池](docs/ACTIVE_KNOWLEDGE_POOL_DESIGN.md)、[双向 Need 感知](docs/BIDIRECTIONAL_NEED_PERCEPTION.md)、[运行时及时性审计](docs/RUNTIME_TIMELINESS_AUDIT.md)、[可靠性与认知独立性](docs/RELIABILITY_AND_COGNITIVE_INDEPENDENCE.md)、[因果评测](docs/REFLEX_CAUSAL_EVALUATION_PLAN.md)、[实施路线图](docs/IMPLEMENTATION_ROADMAP.md)。全部新开关默认关闭，生产 Shadow/Active/Tier2 状态不变。
 
 ## 核心链路
 

@@ -77,6 +77,11 @@ export function scoreReview(rows, answersFile) {
     labelSource,
     reviewer: answersFile?.reviewer ?? null,
     reviewedAt: answersFile?.reviewedAt ?? null,
+    reviewMode: answersFile?.reviewMode ?? null,
+    assistance: answersFile?.assistance ?? null,
+    independent: answersFile?.independent ?? null,
+    assistedBy: answersFile?.assistedBy ?? null,
+    reviewProvenance: answersFile?.reviewProvenance ?? null,
     total: rows.length,
     reviewed: usable.length,
     missing,
@@ -113,6 +118,9 @@ export function renderScoreMarkdown(score, { sample = "eval/review/sample-v2.jso
     "- 样本：\`" + sample + "\`（" + score.total + " 条）",
     "- 标签来源：**" + (score.labelSource ?? "(未声明)") + "**",
     "- 复核人：" + (score.reviewer ?? "(未填)") + "；时间：" + (score.reviewedAt ?? "(未填)") + "",
+    ...(score.reviewMode || score.assistance || score.independent === false
+      ? ["- 复核方式：**" + (score.reviewMode ?? "unspecified") + "**；AI 辅助：" + (score.assistance ?? "none") + "；独立：" + (score.independent === null || score.independent === undefined ? "(未声明)" : String(score.independent)) + (score.assistedBy ? "；辅助模型：" + score.assistedBy : "")]
+      : []),
     "- 有效复核：" + score.reviewed + "；缺失：" + score.missing.length + "；非法：" + score.malformed.length + "；声明无效样本：" + score.invalidSamples.length,
     "",
     "| 维度 | 指标 | 值 |",
@@ -128,7 +136,10 @@ export function renderScoreMarkdown(score, { sample = "eval/review/sample-v2.jso
     "| 标签可信度 | 低可信占比 | " + pct(score.lowConfidenceShare) + " |",
     "| 一致性 | 与系统决策一致率 | " + pct(score.agreement) + " |",
     "",
-    "> 这是离线抽样复核，不是 Task Success；缺失、非法与声明无效的样本不进入分母。**只有 labelSource=human_review 才计为人工复核**，external_llm_review 不得冒充人工标注。"
+    "> 这是离线抽样复核，不是 Task Success；缺失、非法与声明无效的样本不进入分母。**只有 labelSource=human_review 才计为人工复核**，external_llm_review 不得冒充人工标注。",
+    ...(score.independent === false
+      ? ["> **注意**：本文件是 AI 辅助确认（assistance=" + String(score.assistance ?? "unknown") + "），不是独立盲审；不得表述为独立人工复核。"]
+      : [])
   ].join("\n");
 }
 

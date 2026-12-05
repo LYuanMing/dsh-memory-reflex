@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { scoreReview } from "../../eval/review-score.mjs";
+import { scoreReview, renderScoreMarkdown } from "../../eval/review-score.mjs";
 
 const rows = [
   { id: "R-001", decided: "inject" },
@@ -23,6 +23,8 @@ const abstain = (over = {}) => ({
 test("review score separates label source and excludes invalid samples", () => {
   const score = scoreReview(rows, {
     labelSource: "external_llm_review", reviewer: "external-llm-reviewer", reviewedAt: "2026-01-01T00:00:00Z",
+    reviewMode: "ai_assisted_confirmation", assistance: "ai_prefill", independent: false, assistedBy: "ChatGPT",
+    reviewProvenance: { confirmedBy: "reviewer", note: "prefilled" },
     answers: {
       "R-001": inject(),
       "R-002": inject({ sampleStatus: "invalid_sample" }),
@@ -39,6 +41,13 @@ test("review score separates label source and excludes invalid samples", () => {
   assert.equal(score.abstain.correctRate, 0.5, "one abstention judged wrong");
   assert.equal(score.agreement, 2 / 3);
   assert.equal(score.lowConfidenceShare, 0);
+  assert.equal(score.reviewMode, "ai_assisted_confirmation");
+  assert.equal(score.independent, false);
+  assert.equal(score.assistedBy, "ChatGPT");
+  assert.equal(score.reviewProvenance.confirmedBy, "reviewer");
+  const markdown = renderScoreMarkdown(score, { sample: "sample.json" });
+  assert.match(markdown, /AI 辅助确认/);
+  assert.match(markdown, /不是独立盲审/);
 });
 
 test("review score reports missing and malformed answers instead of silently scoring them", () => {

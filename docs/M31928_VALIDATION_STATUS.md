@@ -45,7 +45,7 @@
 
 ## 发布状态
 
-`release-check` 当前 `{"ok":false,"blocked":["shadow-window"]}`（2026-12-04：coverage-quality 已 35/30 通过；gate20 20/20 `human_review` 通过，human-review 转 pass；shadow 0.01/14 天且当前指纹匹配）。生产 Active/Tier2/Admin Strict/Executor/Canary 保持关闭；14 天 Shadow 前不放行。独立 100 条全量复核仍未完成，且 GPT 对照对 R-042/R-058 有相反判断。
+`release-check` 当前 `{"ok":false,"blocked":["shadow-window"]}`（2026-12-04：coverage-quality 已 35/30 通过；gate20 20/20 `human_review` 通过，human-review 转 pass；shadow 0.01/14 天且当前指纹匹配）。生产 Active/Tier2/Admin Strict/Executor/Canary 保持关闭；14 天 Shadow 前不放行。独立 100 条盲审仍未完成（100 条 v2 仅有 LYM 对 ChatGPT 预填的逐条确认，`ai_prefill`、`independent=false`），且 GPT 对照对 R-042/R-058 有相反判断。
 
 ## 7. 理想 vs 真实知识后端归因（2026-12-01）
 

@@ -1,14 +1,14 @@
 # 人工复核交接（2026-11-28）
 
-> 状态（2026-12-04）：gate20 的 20 条门禁样本已由 LYM 以 `human_review` 完成（20/20、missing 0、wrong-injection 0），human-review 门禁转 pass；coverage 三模式复核已 35/30 通过。独立 100 条全量复核仍未完成。模型复核不能替代人工；`external_llm_review` 不计入门禁。
+> 状态（2026-12-04 晚）：gate20 的 20 条门禁样本已由 LYM 以 `human_review` 完成（20/20、missing 0、wrong-injection 0），human-review 门禁转 pass；coverage 三模式复核已 35/30 通过。100 条 v2 全量已有 LYM 在 ChatGPT 预填基础上逐条确认并作为最终判断，保存为 `answers.human.v2.ai-assisted.json`（`reviewMode=ai_assisted_confirmation`、`assistance=ai_prefill`、`independent=false`），**不是独立盲审**；独立 100 条仍为 0。模型复核不能替代人工；`external_llm_review` 不计入门禁。
 
 ## 1. 当前事实
 
 | 项 | 值 |
 |---|---|
 | 数据集 | verified-anchored-v2，100 条（41 正 / 59 负） |
-| 已复核 | gate20 20 条 `human_review`（LYM，2026-12-04）；旧 20 条为 `external_llm_review`（不计门禁） |
-| 待复核 | 独立 100 条全量复核仍未完成（gate20 只覆盖固定 20 条） |
+| 已复核 | gate20 20 条 `human_review`（LYM，2026-12-04）；100 条 `human_review` 但为 AI 辅助确认（LYM，2026-12-04，`independent=false`）；旧 20 条为 `external_llm_review`（不计门禁） |
+| 待复核 | 独立盲审 100 条仍为 0；gate20 只覆盖固定 20 条，AI 辅助确认不能替代独立盲审 |
 | 复核维度 | questionValid / factCorrect / factNecessary / alreadyKnown / dependencyComplete / decisionUtility / shouldAbstain / confidence（可选 uncertain、invalid_sample） |
 | 隐藏内容 | 表单不显示机器期望的 `expectedDecision`/`expectedFacts`，避免锚定 |
 | 观察窗 | 官方门禁窗口从 2026-11-29T11:12:08Z（codeVersion 4ecc01b）重新累计；更早窗口属于不同代码版本，不计入 14 天 |
@@ -41,6 +41,34 @@ node eval/score-review.mjs eval/review/answers.gate20.human.json eval/review/gat
 ```
 
 输出 `eval/results/review-answers.gate20.human.json`：当前 reviewed=20、missing=0、malformed=0、wrongInjectionRate=0、agreement=1.0，已满足 human-review 门禁。它**不是** 100 条全量复核，不替代 §2 的剩余样本；换结果集或换代码后必须重跑 builder，旧答案不能悄悄复用。GPT 对照见 `eval/results/gate20-human-vs-gpt.md`（R-042/R-058 仍判应弃权，不能把人工 0% 当成独立验证）。
+
+## 2.2 100 条 AI 辅助确认（2026-12-04，非独立）
+
+LYM 收到 ChatGPT 预填的 100 条答案后逐条确认，并明确“这就是我的最终判断，我对此没有异议”。因此这 100 条按 LYM 的最终判断记为 `human_review`，但必须同时保留“AI 预填”来源，**不得表述为独立人工复核或独立盲审**。
+
+| 项 | 值 |
+|---|---|
+| 正式答案 | `eval/review/answers.human.v2.ai-assisted.json`（56,511 B，100 answers） |
+| 原始 final | `eval/review/answers.review.raw.json`（55,854 B） |
+| ChatGPT 预填 | `eval/review/answers.review.draft.json`（50,791 B，`external_llm_review`） |
+| 复核方式 | `reviewMode=ai_assisted_confirmation`；`assistance=ai_prefill`；`independent=false`；`assistedBy=ChatGPT` |
+| 计分输出 | `eval/results/review-answers.human.v2.ai-assisted.json` / `.md` |
+
+计分：
+
+```powershell
+cd D:/OpenVikingData/dsh-memory-reflex
+node eval/score-review.mjs eval/review/answers.human.v2.ai-assisted.json
+```
+
+当前结果：reviewed=100、missing=0、malformed=0、invalidSamples=0；questionValidity 0.6907、utility 0.9892、agreement 0.9485、injected factCorrect 0.973、necessary 0.975、dependencyComplete 0.7778、wrongInjection 0.122、abstainCorrect 1、alreadyKnownRate=null（41 inject / 59 abstain）。这些是离线抽样复核，不是 Task Success，也不是独立质量证明。
+
+关键边界：
+
+- final 与 draft 的 100 个答案值完全相同（valueDiffs=0），只有 `labelSource`、`reviewer`、`reviewedAt` 和 note 被改；final 的每条 note 都追加“AI 辅助预填；本人确认，非独立盲审”。
+- 因此它是“人确认的 AI 预填答案”，不是“人独立作答”。`review-score.mjs` 现在会把 `reviewMode/assistance/independent/reviewProvenance` 带进计分输出，并在 `independent=false` 时打印警告。
+- 若要做真正的独立 100 条复核：使用 `eval/review/form-v2.html`（或 `form-v2-remaining.html` 的 80 条空白题），不要给复核者看 ChatGPT 预填答案；答案另存为 `eval/review/answers.human.json`，再按 §3 计分。当前该路径仍为空。
+- 这份 AI 辅助确认不改变 release-check：human-review 门禁仍由 gate20 20/20 通过；独立 100 条仍为 0；生产 Active/Tier2 继续 blocked。
 
 ## 3. 计分与门禁
 

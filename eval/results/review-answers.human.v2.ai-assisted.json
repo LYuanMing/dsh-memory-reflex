@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "labelSource": "human_review",
+  "reviewer": "LYM",
+  "reviewedAt": "2026-12-04T12:45:50.868Z",
+  "reviewMode": "ai_assisted_confirmation",
+  "assistance": "ai_prefill",
+  "independent": false,
+  "assistedBy": "ChatGPT",
+  "reviewProvenance": {
+    "mode": "ai_assisted_confirmation",
+    "independent": false,
+    "draftSource": "C:/Users/LYM/Downloads/answers.review.draft.json",
+    "draftLabelSource": "external_llm_review",
+    "draftReviewer": "ChatGPT (LYM 待人工确认)",
+    "draftReviewedAt": "2026-12-04T12:43:08.750443Z",
+    "confirmedBy": "LYM",
+    "confirmedAt": "2026-12-04T12:45:50.868Z",
+    "note": "ChatGPT 预填；LYM 逐条确认并作为最终判断。不是独立盲审，不得表述为独立 100 条人工复核。"
+  },
+  "total": 100,
+  "reviewed": 100,
+  "missing": [],
+  "malformed": [],
+  "invalidSamples": [],
+  "injected": {
+    "reviewed": 41,
+    "factCorrectRate": 0.972972972972973,
+    "necessaryRate": 0.975,
+    "alreadyKnownRate": null,
+    "dependencyCompleteRate": 0.7777777777777778,
+    "wrongInjectionRate": 0.12195121951219512,
+    "utilityRate": 0.972972972972973
+  },
+  "abstain": {
+    "reviewed": 59,
+    "correctRate": 1,
+    "utilityRate": 1
+  },
+  "questionValidityRate": 0.6907216494845361,
+  "utilityRate": 0.989247311827957,
+  "agreement": 0.9484536082474226,
+  "lowConfidenceShare": 0,
+  "counts": {
+    "questionValid": {
+      "yes": 67,
+      "no": 30,
+      "uncertain": 3,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "factCorrect": {
+      "yes": 36,
+      "no": 1,
+      "uncertain": 4,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "factNecessary": {
+      "yes": 39,
+      "no": 1,
+      "uncertain": 1,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "alreadyKnown": {
+      "yes": 0,
+      "no": 0,
+      "uncertain": 41,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "dependencyComplete": {
+      "yes": 21,
+      "no": 6,
+      "uncertain": 14,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "decisionUtility": {
+      "yes": 92,
+      "no": 1,
+      "uncertain": 7,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "shouldAbstain": {
+      "yes": 61,
+      "no": 36,
+      "uncertain": 3,
+      "not_applicable": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "confidence": {
+      "yes": 0,
+      "no": 0,
+      "uncertain": 0,
+      "not_applicable": 0,
+      "high": 82,
+      "medium": 18,
+      "low": 0
+    }
+  }
+}

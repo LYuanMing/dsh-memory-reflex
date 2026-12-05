@@ -2,7 +2,7 @@
 
 > 对应 v3.1 §17.2。优先记录**真机证据**；契约测试标注为 contract-level，静态源码核对标注 `[S]`，都不得伪装成完整插件真机运行。
 > 本报告始于 2026-11-29；当前发布状态以“发布检查”行为准。G01–G10 均有通过证据；grounding 硬门与 verified-anchored-v2 数据集已补；m11422 的运行时接线/调度去重/实体与任务框架修复已落地，并完成修复前后同条件回放；Recall 核心复核（DecisionFrame 权重、事实级排序、R13 锚定、五层召回）已完成；生产 active 仍需按 §17.4 的发布检查单独放行。
-> 标签口径（D-027）：此前称为“人审”的 20 条由外部模型按用户提供的原则逐条判定，现统一记为 `external_llm_review`；coverage-quality 的 35 条 coverage 行已有 LYM 的 `human_review`（2026-12-04，35/30 通过）；gate20 的 20 条门禁样本也由 LYM 完成 `human_review`（20/20、missing 0、wrong-injection 0），human-review 门禁转 pass。独立 100 条全量复核仍未完成；GPT 对 gate20 的 `external_llm_review` 只作对照，不进入门禁，也不能替代人工。
+> 标签口径（D-027）：此前称为“人审”的 20 条由外部模型按用户提供的原则逐条判定，现统一记为 `external_llm_review`；coverage-quality 的 35 条 coverage 行已有 LYM 的 `human_review`（2026-12-04，35/30 通过）；gate20 的 20 条门禁样本也由 LYM 完成 `human_review`（20/20、missing 0、wrong-injection 0），human-review 门禁转 pass。另有 100 条 v2 全量已由 LYM 在 ChatGPT 预填基础上逐条确认（`reviewMode=ai_assisted_confirmation`、`assistance=ai_prefill`、`independent=false`），只能算 AI 辅助确认，不是独立盲审；独立 100 条仍为 0。GPT 对 gate20 的 `external_llm_review` 只作对照，不进入门禁，也不能替代人工。
 
 ## 环境
 

@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照 + 1 个 m11422 修复前后的同条件 24 会话回放 + 1 个 Recall 核心复核（F064/R13/五层召回）+ 1 组同 24 会话机制消融。Task Success 与 human_review 轨迹仍未执行；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数；回放是 current-memory counterfactual。本文不把离线选择结果当作生产能力。
+> 状态：完成 1 个合成选择集基线 + 1 个真实 OpenViking 快照选择集 + 1 个 20 条外部模型复核集（external_llm_review，非人审） + 1 个 100 条 verified-anchored-v2 选择集 + 5 个真实运行时轨迹 pilot + A–F 离线对照 + 两个机制消融 + 一轮离线策略校准 + 20 条 assistant 自审 + strict 覆盖诊断 + 1 个真实检索端到端对照（top3/5/8/14）+ 1 个真实检索候选池上的 A–F/G/H 对照 + 1 个 m11422 修复前后的同条件 24 会话回放 + 1 个 Recall 核心复核（F064/R13/五层召回）+ 1 组同 24 会话机制消融。Task Success 与独立盲审轨迹仍未执行（gate20 20/20 与 100 条 AI 辅助确认见 §2.112/§2.113）；pilot 只记录运行时观察，不是 gold；v2 的 1.00 是 oracle 候选池分数；回放是 current-memory counterfactual。本文不把离线选择结果当作生产能力。
 > 采集时间：2026-11-28（Asia/Shanghai）。
 
 ## 1. synthetic-frozen-v1（合成，已冻结）
@@ -1626,3 +1626,15 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 逐行对照：20 行没有一行在全部 8 个维度上完全一致；差异计数为问题有效 10、依赖完整 9、可信度 6、决策效用 4、应弃权 3、事实正确 2、事实必要 1。完整表见 `eval/results/gate20-human-vs-gpt.md`（5,475 B，SHA256 `74598d85…7274`）与 `.json`（15,201 B，SHA256 `263f7109…fb03`）。
 - 门禁影响：`tools/release-check.mjs` 的 `human-review` 由 block 转 **pass**，只剩 `shadow-window` 一项 block（0.01/14 天，当前运行时指纹匹配）。这不是生产放行：14 天窗口未满，且人工与 GPT 对 R-042/R-058 的判断分歧必须保留在发布材料中；0% wrong-injection 只是人工标签的结果，不是独立验证。
 - 限制：20/100 条、10 条注入；表单未展示完整候选池与完整 Agent 上下文；`alreadyKnown` 全部 uncertain；GPT 是外部模型对照，不是第二个人工。D-210。
+
+### 2.113 100 条 AI 辅助确认：人确认了预填答案，不是独立盲审（2026-12-04）
+
+- 材料：用户提供 `C:/Users/LYM/Downloads/answers.review.draft.json`（ChatGPT 预填，`external_llm_review`，50,791 B，SHA256 `3e299729…d051f5`）和 `answers.review.json`（用户确认后的 final，55,854 B，SHA256 `8fde14b4…5f89d`）。
+- 逐条差异：100 个答案值完全相同（valueDiffs=0）；100 条 note 都被追加“AI 辅助预填；本人确认，非独立盲审”；final 只改了 `labelSource=human_review`、`reviewer=LYM`、`reviewedAt=2026-12-04T12:45:50.868Z`。draft 的 reviewedAt 是 `2026-12-04T12:43:08.750443Z`，二者相差约 2 分 42 秒。
+- 用户裁决：LYM 明确“我确定这就是我的最终判断，我对此没有异议”。因此正式答案记为 `human_review`，但保留 `reviewMode=ai_assisted_confirmation`、`assistance=ai_prefill`、`independent=false`、`assistedBy=ChatGPT` 和 `reviewProvenance`；正式文件为 `eval/review/answers.human.v2.ai-assisted.json`（56,511 B，100 answers，SHA256 `0c174749…33b66`），原始 final/draft 分别归档为 `answers.review.raw.json` / `answers.review.draft.json`。
+- 计分：`node eval/score-review.mjs eval/review/answers.human.v2.ai-assisted.json` → reviewed=100、missing=0、malformed=0、invalidSamples=0。结果 `eval/results/review-answers.human.v2.ai-assisted.json`（2,695 B，SHA256 `fa6978aa…b76877`）/ `.md`（1,272 B，SHA256 `51de4ee9…14ace40`）。
+- 数字：questionValidity 0.6907、utility 0.9892、agreement 0.9485、injected factCorrect 0.973、necessary 0.975、dependencyComplete 0.7778、wrongInjection 0.122、abstainCorrect 1.0、alreadyKnownRate=null、lowConfidenceShare=0；41 inject / 59 abstain。final 分布为 questionValid 67/30/3、factCorrect 36/4/1、factNecessary 39/1/1、alreadyKnown 41 全 uncertain、dependencyComplete 21/14/6、decisionUtility 92/7/1、shouldAbstain 61/3/36、confidence high 82 / medium 18。
+- 工具：`eval/review-score.mjs` 的 `scoreReview` 已把复核方式/辅助/独立性/辅助模型/provenance 带入计分 JSON；`renderScoreMarkdown` 在 `independent=false` 时增加“本文件是 AI 辅助确认，不是独立盲审；不得表述为独立人工复核”的警告。`node --check` 通过。
+- 口径：这 100 条是 **AI 预填 + 人确认**，不是人独立作答，也不是独立盲审；它不能替代独立 100 条 human_review。release-check 的 human-review 仍由 gate20 20/20 通过，唯一 block 仍是 shadow-window（0.01/14 天，指纹匹配）；生产 Active/Tier2 继续 blocked。
+- 独立复核路径：`eval/review/form-v2.html` 或 `form-v2-remaining.html`，复核者不看预填答案，答案另存 `eval/review/answers.human.json`；当前该路径仍为空。D-210 补记。
+
