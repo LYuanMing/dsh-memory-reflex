@@ -4,7 +4,7 @@
 - 仓库：`D:/OpenVikingData/dsh-memory-reflex`
 - 分支：`joint/m14964-integration`
 - 基线提交：`2ad8d3e`（gate20: pass human-review with 20/20 LYM review; keep shadow block）
-- 当前工作提交：未提交（P0 实现）
+- P0 提交：`598b993`
 - 生产模式：`shadow`；`tier2.enabled=false`；未启用 P0 `sessionDedup`
 
 ## 1. 目的与边界

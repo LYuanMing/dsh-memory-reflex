@@ -3,7 +3,7 @@
 - 仓库：`D:/OpenVikingData/dsh-memory-reflex`
 - 分支：`joint/m14964-integration`
 - 基线：`2ad8d3e`
-- 工作树代码：P0 未提交实现（见提交后的实际 commit）
+- P0 提交：`598b993`
 - 运行环境：Windows / Node 24.21.0（Electron 44.7.0 的 asar 探针仅用于加载验证，不用于测试）
 
 ## 文件
