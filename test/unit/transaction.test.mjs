@@ -11,6 +11,8 @@ test("prepared -> submitted -> persisted", () => {
   const p = t.persisted({ messageId: "m1", seq: 7 });
   assert.equal(p.state, "persisted");
   assert.equal(p.seq, 7);
+  assert.equal(t.persisted({ messageId: "m1", seq: 8 }), null, "second persisted is idempotent");
+  assert.equal(t.submitted("m1").state, "persisted", "submitted cannot regress persisted");
 });
 
 test("prepared transactions keep the fact identity consumers need", () => {

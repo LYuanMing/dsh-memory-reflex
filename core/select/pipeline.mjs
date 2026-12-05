@@ -1,3 +1,4 @@
+import { candidateFactKey } from "../facts/identity.mjs";
 import { necessityGate } from "./necessity.mjs";
 import { validityGate, assessKnowledgeValidity, attachValidity } from "./validity.mjs";
 import { generateGroupCandidates } from "./groups.mjs";
@@ -10,11 +11,19 @@ import { attributeTokens } from "./grounding.mjs";
  * ordinary low-value cases, and never injects when K=0.
  */
 function factKey(fact) {
-  return fact.id + ":" + (fact.revision ?? "");
+  return candidateFactKey(fact);
 }
 
 function isKnown(runtimeFacts, fact) {
   if (!fact) return false;
+  // P0: the Session Knowledge index is authoritative when enabled. It includes
+  // the canonical source URI, so F001 from two topics cannot collide. Returning
+  // false is meaningful here: the legacy nativeId fallback must not re-suppress
+  // a different assertion with a reused local id.
+  if (typeof runtimeFacts.isKnownFact === "function") {
+    if (runtimeFacts.isKnownFact(fact) === true) return true;
+    if (runtimeFacts.sessionDedupAuthoritative === true) return false;
+  }
   if (runtimeFacts.knownFactIds?.has?.(fact.id)) {
     const knownRevision = runtimeFacts.knownFactRevisions?.get?.(fact.id);
     // A recovered block only exposes the F-number, so its revision is unknown;

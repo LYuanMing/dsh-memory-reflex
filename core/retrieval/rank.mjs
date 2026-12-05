@@ -1,3 +1,4 @@
+import { candidateFactKey } from "../facts/identity.mjs";
 import { bigramContainment, detectNegation, normalizeSpace } from "../util/text.mjs";
 import { evidenceScore } from "../select/conflict.mjs";
 import { assessGrounding, containsEntity, scopeCompatible } from "../select/grounding.mjs";
@@ -106,8 +107,8 @@ export function mergeRanked(target, facts, {
   const seen = new Set();
   const pool = [];
   for (const f of [...(target ?? []), ...(facts ?? [])]) {
-    if (!f?.id || seen.has(f.id)) continue;
-    seen.add(f.id);
+    if (!f?.id || seen.has(candidateFactKey(f))) continue;
+    seen.add(candidateFactKey(f));
     pool.push(f);
   }
   if (config?.retrieval?.factRanking === false) return pool.slice(0, max);
@@ -125,18 +126,18 @@ export function mergeRanked(target, facts, {
     : ranked.filter((r) => r.fact.origin !== extraOrigin);
   const extraRanked = ranked.filter((r) => r.fact.origin === extraOrigin);
   const picked = [...primaryRanked.slice(0, primarySlots)];
-  const pickedIds = new Set(picked.map((r) => r.fact.id));
+  const pickedIds = new Set(picked.map((r) => candidateFactKey(r.fact)));
   for (const row of extraRanked) {
     if (picked.length >= max) break;
-    if (pickedIds.has(row.fact.id)) continue;
+    if (pickedIds.has(candidateFactKey(row.fact))) continue;
     picked.push(row);
-    pickedIds.add(row.fact.id);
+    pickedIds.add(candidateFactKey(row.fact));
   }
   for (const row of primaryRanked) {
     if (picked.length >= max) break;
-    if (pickedIds.has(row.fact.id)) continue;
+    if (pickedIds.has(candidateFactKey(row.fact))) continue;
     picked.push(row);
-    pickedIds.add(row.fact.id);
+    pickedIds.add(candidateFactKey(row.fact));
   }
   return picked.slice(0, max).map((r) => r.fact);
 }

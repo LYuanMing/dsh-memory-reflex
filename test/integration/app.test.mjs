@@ -40,6 +40,27 @@ test("active mode injects only via pre-step and commits only after persisted eve
   assert.equal(d2.messages.length, 1, "a satisfied need must not inject the same fact twice");
 });
 
+test("session knowledge suppresses the same assertion across turns", async () => {
+  const app = makeApp({
+    context: { awareness: { enabled: true } },
+    sessionDedup: { enabled: true }
+  });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d1 = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d1.messages.length, 2, "the first turn injects the fact");
+  const injection = d1.messages[1];
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "user/message", seq: 9, surfaceOp: "append",
+    data: { id: injection.id, role: "user", source: injection.source }
+  });
+  const state = app.store.get("session-test");
+  assert.equal(state.sessionKnowledge.isKnown(fact), true, "the canonical assertion is now known");
+  const d2 = await app.onPreStep({ agent, turn: 2, step: 2, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d2.messages.length, 1, "the same assertion is not injected twice");
+  assert.equal(state.sessionKnowledge.isKnown(fact), true);
+});
+
 test("a fact already asserted in the visible context is not injected again", async () => {
   const app = makeApp({ context: { awareness: { enabled: true } }, select: { groupGeneration: { enabled: true } } });
   await app.onAgentCreated(agent, "startup");

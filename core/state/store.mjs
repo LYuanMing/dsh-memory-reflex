@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { SessionKnowledge } from "./session-knowledge.mjs";
 
 export class AgentState {
   constructor(agentId, config) {
@@ -16,6 +17,13 @@ export class AgentState {
     this.seenMessages = new Set();
     this.injectedSeqs = new Map();
     this.shadowInjections = new Map();
+    // Bounded compaction history so a restored SessionKnowledge can tombstone
+    // records older than the 256-entry injection snapshot.
+    this.compactedRanges = [];
+    // P0: real and counterfactual knowledge are separate objects. A shadow
+    // decision must never suppress a real need in active mode.
+    this.sessionKnowledge = new SessionKnowledge({ sessionId: agentId, maxRecords: config?.sessionDedup?.ledgerWindow ?? 256, pressureUnknownRatio: config?.sessionDedup?.pressureUnknownRatio ?? 0.85 });
+    this.shadowKnowledge = new SessionKnowledge({ sessionId: "shadow:" + agentId, maxRecords: config?.sessionDedup?.ledgerWindow ?? 256, pressureUnknownRatio: config?.sessionDedup?.pressureUnknownRatio ?? 0.85 });
     this.execHistory = [];
     this.recallMeta = new Map();
     this.evidenceVersion = 0;

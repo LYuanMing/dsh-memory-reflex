@@ -1,3 +1,4 @@
+import { candidateFactKey } from "../facts/identity.mjs";
 import { closeDependencies } from "./dependency.mjs";
 import { checkApplicability } from "./applicability.mjs";
 import { resolveConflict, crossCandidateConflicts } from "./conflict.mjs";
@@ -52,10 +53,10 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
   const rejected = [];
   for (const seedSet of seedSets) {
     if (groups.length >= maxGroups) break;
-    const key = seedSet.map((f) => f.id + ":" + f.revision).sort().join("|");
+    const key = seedSet.map((f) => candidateFactKey(f)).sort().join("|");
     if (seen.has(key)) continue;
     seen.add(key);
-    const unclaimed = seedSet.filter((f) => !claimed.has(f.id + ":" + (f.revision ?? "")) && !isKnown(runtimeFacts, f));
+    const unclaimed = seedSet.filter((f) => !claimed.has(candidateFactKey(f)) && !isKnown(runtimeFacts, f));
     if (!unclaimed.length) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "already_selected" }); continue; }
     const closure = closeDependencies({ seeds: unclaimed, graph, maxFacts: config.injection.maxFactsPerBlock });
     if (!closure.ok) {
@@ -67,16 +68,16 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     // permanent rent for no new knowledge. Keep them out of the group while
     // preserving the closure record for audit.
     const knownDependencies = closure.facts.filter((f) => isKnown(runtimeFacts, f) && !unclaimed.includes(f));
-    const unclaimedFacts = closure.facts.filter((f) => !claimed.has(f.id + ":" + (f.revision ?? "")) && !isKnown(runtimeFacts, f));
+    const unclaimedFacts = closure.facts.filter((f) => !claimed.has(candidateFactKey(f)) && !isKnown(runtimeFacts, f));
     if (!unclaimedFacts.length) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "already_selected" }); continue; }
     const app = checkApplicability({ facts: unclaimedFacts, runtimeFacts, config });
     if (!app.ok) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "not_applicable", details: app.risk ?? [] }); continue; }
     const merged = resolveConflict({ facts: app.facts, config });
     const verdicts = new Map();
-    for (const fact of merged.facts) verdicts.set(fact.id, verdictFor(runtimeFacts, fact, need));
+    for (const fact of merged.facts) verdicts.set(candidateFactKey(fact), verdictFor(runtimeFacts, fact, need));
     const freshFacts = merged.facts.filter((f) => {
       if (isKnown(runtimeFacts, f)) return false;
-      const v = verdicts.get(f.id);
+      const v = verdicts.get(candidateFactKey(f));
       return v.state !== "fully_known" && Number(v.increment ?? 1) > 0.05;
     });
     const knownFacts = merged.facts.filter((f) => !freshFacts.includes(f));
@@ -87,7 +88,7 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       rejected.push({ seedIds: seedSet.map((f) => f.id), reason, contextStates: states });
       continue;
     }
-    const knowledgeGain = 1 - freshFacts.reduce((p, f) => p * (1 - Math.max(0, Math.min(1, Number(verdicts.get(f.id).increment ?? 1)))), 1);
+    const knowledgeGain = 1 - freshFacts.reduce((p, f) => p * (1 - Math.max(0, Math.min(1, Number(verdicts.get(candidateFactKey(f)).increment ?? 1)))), 1);
     const incomplete = closure.complete === false;
     const risk = app.risk.reduce((n, r) => n + (r.penalty ?? 0.05), 0) + (incomplete ? 0.1 : 0);
     const frame = runtimeFacts.decisionFrame ?? null;
@@ -130,7 +131,7 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       need, facts: freshFacts, closureFacts: merged.facts, knownFacts, knownDependencies, valueConflicts,
       score: { ...score, rank }, contradictions: merged.contradictions, dropped: merged.dropped,
       recovery: Boolean(need.recoveryOf), incomplete, missingOptional: closure.missingOptional,
-      contextStates: freshFacts.map((f) => ({ id: f.id, ...verdicts.get(f.id) })),
+      contextStates: freshFacts.map((f) => ({ id: f.id, ...verdicts.get(candidateFactKey(f)) })),
       seedIds: unclaimed.map((f) => f.id),
       semantics: { ownerMatch, update, modalityMatch, lifecycleMatch }
     });

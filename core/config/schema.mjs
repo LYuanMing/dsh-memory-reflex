@@ -97,6 +97,16 @@ export const DEFAULT_CONFIG = Object.freeze({
       resolveTopicSuccessors: true
     }
   },
+  sessionDedup: {
+    // P0: opt-in. The existing known-set path remains the B0 compatibility
+    // default. When enabled, Context Awareness is a hard dependency.
+    enabled: false,
+    ledgerWindow: 256,
+    requestEvidence: "surface_inferred",
+    // At or above this context-window pressure, an unobserved truncation is
+    // possible; Report visibility_unknown instead of suppressing a fact.
+    pressureUnknownRatio: 0.85
+  },
   context: {
     awareness: {
       enabled: false,
@@ -486,6 +496,21 @@ export function normalizeConfig(user = {}) {
     if (!Number.isInteger(value) || value < min || value > max) {
       throw new ConfigError(`retrieval.factIndex.${key} must be an integer within [${min}, ${max}]`, { value });
     }
+  }
+  if (typeof cfg.sessionDedup.enabled !== "boolean") {
+    throw new ConfigError("sessionDedup.enabled must be boolean", {});
+  }
+  if (!Number.isInteger(cfg.sessionDedup.ledgerWindow) || cfg.sessionDedup.ledgerWindow < 1 || cfg.sessionDedup.ledgerWindow > 4096) {
+    throw new ConfigError("sessionDedup.ledgerWindow must be an integer within [1, 4096]", { value: cfg.sessionDedup.ledgerWindow });
+  }
+  if (!Number.isFinite(cfg.sessionDedup.pressureUnknownRatio) || cfg.sessionDedup.pressureUnknownRatio < 0 || cfg.sessionDedup.pressureUnknownRatio > 1) {
+    throw new ConfigError("sessionDedup.pressureUnknownRatio must be within [0, 1]", { value: cfg.sessionDedup.pressureUnknownRatio });
+  }
+  if (!["surface_inferred", "unverified"].includes(cfg.sessionDedup.requestEvidence)) {
+    throw new ConfigError("sessionDedup.requestEvidence must be surface_inferred|unverified", { value: cfg.sessionDedup.requestEvidence });
+  }
+  if (cfg.sessionDedup.enabled && !cfg.context.awareness.enabled) {
+    throw new ConfigError("sessionDedup.enabled=true requires context.awareness.enabled=true; disable sessionDedup for B0 compatibility", {});
   }
   if (typeof cfg.context.awareness.enabled !== "boolean") {
     throw new ConfigError("context.awareness.enabled must be boolean", {});

@@ -1,3 +1,4 @@
+import { candidateFactKey } from "../facts/identity.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
 
 function isPlaceholderCondition(value) {
@@ -18,9 +19,9 @@ export function formatInjection({ groups, config, messageId }) {
   for (const g of groups) {
     // A fact that answers several needs is rendered once; re-stating it would
     // charge permanent context rent for no new information.
-    const fresh = g.facts.filter((f) => !seen.has(f.id + (g.recovery ? ":recovery" : "")));
+    const fresh = g.facts.filter((f) => !seen.has(candidateFactKey(f) + (g.recovery ? ":recovery" : "")));
     if (!fresh.length) continue;
-    for (const f of fresh) seen.add(f.id + (g.recovery ? ":recovery" : ""));
+    for (const f of fresh) seen.add(candidateFactKey(f) + (g.recovery ? ":recovery" : ""));
     lines.push(`<need id="${g.need.id}" kind="${g.need.kind}" gap="${g.need.gap.type}">`);
     for (const f of fresh) {
       const label = LEVEL_LABEL[f.evidenceLevel] ?? f.evidenceLevel;
@@ -82,7 +83,7 @@ export function formatInjection({ groups, config, messageId }) {
     plugin: config.injection.plugin,
     form: config.injection.form ?? "notice"
   };
-  const factCount = new Set(groups.flatMap((g) => g.facts.map((f) => f.id))).size;
+  const factCount = new Set(groups.flatMap((g) => g.facts.map((f) => candidateFactKey(f)))).size;
   if (source.form === "notice") {
     source.summary = `本次回忆：${factCount} 条必要事实（${tokens} tokens）`;
   } else if (source.form === "snapshot") {

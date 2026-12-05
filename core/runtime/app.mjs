@@ -968,6 +968,16 @@ export class MemoryReflexApp {
         });
       }
     }
+    if (this.config.sessionDedup.enabled) {
+      try {
+        const summary = this.hydrateSessionKnowledge(state);
+        this.loggers.decisions.write("session_knowledge_hydrated", {
+          sessionId: state.sessionId, ...summary
+        });
+      } catch (error) {
+        this.loggers.failures.write("session_knowledge_hydrate_failed", { sessionId: state.sessionId, error: String(error?.message ?? error) });
+      }
+    }
     if (this.factIndex && this.factIndexPath && existsSync(this.factIndexPath)) {
       try {
         const loaded = this.factIndex.load(this.factIndexPath);
@@ -982,6 +992,22 @@ export class MemoryReflexApp {
       build: this.build,
       child: child.child, childReason: child.reason, childMode: this.config.multiAgent.childMode
     });
+  }
+  hydrateSessionKnowledge(state) {
+    const ledgerRecords = this.ledger.bySession.get(state.sessionId) ?? [];
+    // The ledger keeps history beyond the 256-entry injection snapshot. Feed it
+    // first, then let the snapshot's compacted flags override the same keys.
+    state.sessionKnowledge.hydrate(ledgerRecords);
+    state.sessionKnowledge.hydrate([...state.injections.values()]);
+    state.shadowKnowledge.hydrate([...state.shadowInjections.values()]);
+    for (const range of state.compactedRanges ?? []) {
+      state.sessionKnowledge.markCompacted(range.startSeq, range.endSeq, range.contextEpoch ?? null);
+      state.shadowKnowledge.markCompacted(range.startSeq, range.endSeq, range.contextEpoch ?? null);
+    }
+    return {
+      session: state.sessionKnowledge.summary(),
+      shadow: state.shadowKnowledge.summary()
+    };
   }
   /**
    * m31928: a relation_revision or risk_revision cached in memory is not a
@@ -1217,6 +1243,8 @@ export class MemoryReflexApp {
         this.loggers.failures.write("context_awareness_failed", { error: String(error?.message ?? error) });
       }
     }
+    const sessionDedup = this.config.sessionDedup.enabled;
+    const sessionKnowledge = mode === "shadow" ? state.shadowKnowledge : state.sessionKnowledge;
     const runtimeFacts = {
       platform: process.platform,
       scopeUri: this.config.scope.scopeUri,
@@ -1228,6 +1256,9 @@ export class MemoryReflexApp {
       knownFactRevisions,
       decisionFrame: state.decisionFrame ?? null,
       contextKnowledge,
+      sessionKnowledge: sessionDedup ? sessionKnowledge.summary() : null,
+      sessionDedupAuthoritative: sessionDedup,
+      isKnownFact: sessionDedup ? (fact) => sessionKnowledge.isKnown(fact, { pressureRatio: state.pressureRatio }) : null,
       knowledgeGeneration: state.factApiGeneration ?? null,
       assertionRevisions: state.assertionRevisions,
       sourceRevisions: state.sourceRevisions,
@@ -1353,9 +1384,15 @@ export class MemoryReflexApp {
     if (attempt.shadow) {
       // Shadow stops before any external effect, but it still maintains its own
       // simulated ledger so repeated steps are judged against simulated context.
-      state.shadowInjections.set("shadow-" + attempt.facts.map((f) => f.id).join("-"), {
+      const shadowRecord = {
         id: "shadow-" + payload.step + "-" + payload.turn,
-        facts: attempt.facts, tokens: attempt.tokens, needIds: attempt.needIds, step: payload.step
+        facts: attempt.facts, tokens: attempt.tokens, needIds: attempt.needIds,
+        step: payload.step, turn: payload.turn, contextEpoch: state.epoch,
+        requestEvidence: "surface_inferred"
+      };
+      state.shadowInjections.set("shadow-" + attempt.facts.map((f) => f.id).join("-"), shadowRecord);
+      if (this.config.sessionDedup.enabled) state.shadowKnowledge.add(shadowRecord, attempt.facts, {
+        messageId: null, seq: null, visible: true, contextEpoch: state.epoch
       });
       for (const g of selection.groups) {
         for (const f of g.facts) f.lastUsedStep = payload.step;
@@ -1575,6 +1612,11 @@ export class MemoryReflexApp {
             committed.seq = event.seq;
             committed.memoryId = injectionMemoryId(message.id, committed.facts);
             state.injections.set(committed.memoryId, committed);
+            if (this.config.sessionDedup.enabled) state.sessionKnowledge.add(committed, committed.facts, {
+              messageId: committed.messageId, seq: committed.seq,
+              contextEpoch: committed.contextEpoch, requestEvidence: committed.requestEvidence,
+              visible: true
+            });
             if (this.handoff) {
               try { this.handoff.recordInjection({ state, record: committed, need: state.needs.get(committed.needId) ?? null }); } catch (error) { this.recordFailure(error); }
             }
@@ -1606,6 +1648,12 @@ export class MemoryReflexApp {
       const compacted = markCompacted(state, startSeq, endSeq);
       if (compacted > 0) {
         state.bumpEpoch();
+        state.compactedRanges.push({ startSeq, endSeq, contextEpoch: state.epoch, at: new Date().toISOString() });
+        if (state.compactedRanges.length > 64) state.compactedRanges.splice(0, state.compactedRanges.length - 64);
+        if (this.config.sessionDedup.enabled) {
+          state.sessionKnowledge.markCompacted(startSeq, endSeq, state.epoch);
+          state.shadowKnowledge.markCompacted(startSeq, endSeq, state.epoch);
+        }
         this.loggers.decisions.write("compaction_observed", { sessionId: state.sessionId, startSeq, endSeq, compacted, epoch: state.epoch });
         this.recoverAfterCompaction(state, compactedRecords, eventText(event), state.step);
         // R9: compaction removes visible conditions. The recovery path above

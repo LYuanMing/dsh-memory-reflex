@@ -1,3 +1,4 @@
+import { candidateFactKey } from "../facts/identity.mjs";
 import { formatInjection } from "./format.mjs";
 import { BudgetExceeded } from "../errors.mjs";
 
@@ -19,7 +20,7 @@ export class InjectionController {
       return { message: null, reason: "no_selection" };
     }
     const groups = selection.groups;
-    const uniqueFacts = [...new Map(groups.flatMap((g) => g.facts).map((f) => [f.id, f])).values()];
+    const uniqueFacts = [...new Map(groups.flatMap((g) => g.facts).map((f) => [candidateFactKey(f), f])).values()];
     const messageId = "reflex-" + (globalThis.crypto?.randomUUID?.() ?? Date.now());
     const formatted = formatInjection({ groups, config: this.config, messageId });
     if (!formatted.ok) {
@@ -48,6 +49,8 @@ export class InjectionController {
       tokens: formatted.tokens,
       step,
       turn,
+      contextEpoch: state.epoch ?? null,
+      requestEvidence: "surface_inferred",
       text: formatted.text,
       messageId
     });

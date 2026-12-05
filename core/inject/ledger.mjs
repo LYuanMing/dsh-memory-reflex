@@ -12,6 +12,8 @@ export class InjectionLedger {
       needIds: Array.isArray(txn.needIds) ? txn.needIds : (txn.needId ? [txn.needId] : []),
       messageId: txn.messageId,
       seq: txn.seq,
+      contextEpoch: txn.contextEpoch ?? null,
+      requestEvidence: txn.requestEvidence ?? "surface_inferred",
       tokens: txn.tokens,
       estimated: true,
       facts: txn.facts,

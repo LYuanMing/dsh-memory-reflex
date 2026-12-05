@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { canonicalFactRecord } from "../facts/identity.mjs";
 
 /**
  * prepared -> submitted -> persisted. Only persisted touches the real ledger
@@ -10,7 +11,7 @@ export class InjectionTransactions {
     this.logger = logger;
     this.byMessageId = new Map();
   }
-  prepare({ sessionId, need, needs = null, facts, tokens, step, turn, text, messageId }) {
+  prepare({ sessionId, need, needs = null, facts, tokens, step, turn, text, messageId, contextEpoch = null, requestEvidence = "surface_inferred" }) {
     // One formatted block may serve several groups/needs. The ledger must keep
     // every need it was charged to; needId stays the primary for compatibility.
     const needIds = [...new Set((needs ?? [need]).filter(Boolean).map((n) => n.id))];
@@ -20,23 +21,30 @@ export class InjectionTransactions {
       sessionId,
       needId: need.id,
       needIds,
-      facts: facts.map((f) => ({
-        id: f.id,
-        nativeId: f.nativeId ?? null,
-        factUid: f.factUid ?? null,
-        statement: f.statement,
-        evidenceLevel: f.evidenceLevel,
-        evidenceStatus: f.evidenceStatus ?? f.evidenceLevel ?? null,
-        assertionType: f.assertionType ?? null,
-        sourceUri: f.sourceUri,
-        scopeUri: f.scopeUri ?? null,
-        revision: f.revision ?? null,
-        docRevision: f.docRevision ?? null,
-        apiGeneration: f.apiGeneration ?? null,
-        entities: Array.isArray(f.entities) ? f.entities : [],
-        conditions: Array.isArray(f.conditions) ? f.conditions : [],
-        exceptions: Array.isArray(f.exceptions) ? f.exceptions : []
-      })),
+      contextEpoch,
+      requestEvidence,
+      facts: facts.map((f) => {
+        const identity = canonicalFactRecord(f);
+        return {
+          id: f.id,
+          canonicalKey: identity.key,
+          statementHash: identity.statementHash,
+          nativeId: f.nativeId ?? null,
+          factUid: f.factUid ?? null,
+          statement: f.statement,
+          evidenceLevel: f.evidenceLevel,
+          evidenceStatus: f.evidenceStatus ?? f.evidenceLevel ?? null,
+          assertionType: f.assertionType ?? null,
+          sourceUri: f.sourceUri,
+          scopeUri: f.scopeUri ?? null,
+          revision: f.revision ?? null,
+          docRevision: f.docRevision ?? null,
+          apiGeneration: f.apiGeneration ?? null,
+          entities: Array.isArray(f.entities) ? f.entities : [],
+          conditions: Array.isArray(f.conditions) ? f.conditions : [],
+          exceptions: Array.isArray(f.exceptions) ? f.exceptions : []
+        };
+      }),
       tokens,
       step,
       turn,
@@ -50,7 +58,7 @@ export class InjectionTransactions {
   }
   submitted(messageId) {
     const txn = this.byMessageId.get(messageId);
-    if (!txn) return null;
+    if (!txn || txn.state === "persisted") return txn ?? null;
     txn.state = "submitted";
     txn.submittedAt = Date.now();
     this.logger?.("txn_submitted", { txn: txn.id, messageId });
@@ -58,7 +66,7 @@ export class InjectionTransactions {
   }
   persisted({ messageId, seq }) {
     const txn = this.byMessageId.get(messageId);
-    if (!txn) return null;
+    if (!txn || txn.state === "persisted") return null;
     txn.state = "persisted";
     txn.seq = seq;
     txn.persistedAt = Date.now();

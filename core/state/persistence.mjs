@@ -23,8 +23,12 @@ export class SessionPersistence {
     const injections = [...state.injections.values()].slice(-256).map((r) => ({
       id: r.id, needId: r.needId, needIds: r.needIds ?? (r.needId ? [r.needId] : []), messageId: r.messageId ?? null, seq: r.seq ?? null,
       tokens: r.tokens ?? 0, turn: r.turn ?? null, step: r.step ?? null,
+      contextEpoch: r.contextEpoch ?? null, requestEvidence: r.requestEvidence ?? "surface_inferred",
+      compacted: Boolean(r.compacted),
       facts: (r.facts ?? []).map((f) => ({
-        id: f.id, nativeId: f.nativeId ?? null, factUid: f.factUid ?? null,
+        id: f.id, canonicalKey: f.canonicalKey ?? null, statementHash: f.statementHash ?? null,
+        nativeId: f.nativeId ?? null, factUid: f.factUid ?? null,
+        assertionId: f.assertionId ?? null,
         revision: f.revision ?? null, sourceUri: f.sourceUri ?? null, scopeUri: f.scopeUri ?? null,
         statement: f.statement ?? ""
       })),
@@ -49,6 +53,7 @@ export class SessionPersistence {
       facts,
       injections,
       injectedSeqs: [...state.injectedSeqs.entries()],
+      compactedRanges: (state.compactedRanges ?? []).slice(-64),
       ledger: (ledger?.bySession?.get(state.sessionId) ?? []).slice(-256)
     };
     const target = fileFor(this.dir, state.sessionId);
@@ -88,6 +93,7 @@ export class SessionPersistence {
     for (const f of snapshot.facts ?? []) if (f?.id) state.facts.set(f.id, f);
     for (const r of snapshot.injections ?? []) if (r?.id) state.injections.set(r.id, r);
     for (const [id, seq] of snapshot.injectedSeqs ?? []) state.injectedSeqs.set(id, seq);
+    state.compactedRanges = Array.isArray(snapshot.compactedRanges) ? snapshot.compactedRanges.slice(-64) : [];
     ledger?.hydrate?.(snapshot.ledger ?? []);
     return true;
   }

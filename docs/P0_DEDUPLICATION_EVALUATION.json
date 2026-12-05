@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "p0-dedup-eval/1",
+  "generatedAt": "2026-12-05T15:45:00+08:00",
+  "codeVersion": {
+    "baseline": "2ad8d3e",
+    "worktree": "uncommitted P0 implementation",
+    "branch": "joint/m14964-integration"
+  },
+  "production": {
+    "mode": "shadow",
+    "tier2": false,
+    "sessionDedup": false,
+    "contextAwareness": false
+  },
+  "requestEvidence": {
+    "production": "surface_inferred",
+    "verified": null,
+    "status": "NOT_MEASURED",
+    "reason": "no isolated final-request observation executed; see REQUEST_EVIDENCE_FEASIBILITY.md"
+  },
+  "tests": {
+    "total": 620,
+    "pass": 602,
+    "fail": 0,
+    "skipped": 18,
+    "focused": {
+      "total": 70,
+      "pass": 70,
+      "fail": 0
+    },
+    "baseline": {
+      "total": 605,
+      "pass": 586,
+      "fail": 0,
+      "skipped": 19
+    }
+  },
+  "metrics": {
+    "duplicateInjectionRate": {
+      "value": null,
+      "status": "NOT_MEASURED",
+      "reason": "P0 tests prove specific dedup cases, not a corpus-level rate"
+    },
+    "necessaryKnowledgeSuppressionRate": {
+      "value": null,
+      "status": "NOT_MEASURED",
+      "reason": "requires annotated decisions and real/inferred coverage comparison"
+    },
+    "unknownCoverageRatio": {
+      "value": null,
+      "status": "NOT_MEASURED",
+      "reason": "requires a replay corpus with coverage labels"
+    }
+  },
+  "summary": {
+    "pass": 7,
+    "partial": 7,
+    "notMeasured": 0,
+    "runtimeUnsupported": 0
+  },
+  "items": [
+    {
+      "id": "P0-01",
+      "name": "同一 Session 跨 turn 的精确去重",
+      "status": "pass",
+      "evidence": [
+        "test/integration/app.test.mjs: cross-turn persisted assertion is known on next turn",
+        "test/unit/session-knowledge.test.mjs: visible exact assertion"
+      ],
+      "notes": "Deterministic, default-off."
+    },
+    {
+      "id": "P0-02",
+      "name": "跨 Topic 局部 ID 冲突",
+      "status": "pass",
+      "evidence": [
+        "test/unit/session-knowledge.test.mjs: F001 in two topics",
+        "test/unit/session-knowledge.test.mjs: candidate merge keeps both","test/unit/session-knowledge.test.mjs: unbound source is never merged",
+        "core/facts/identity.mjs canonicalAssertionKey"
+      ],
+      "notes": "Source URI and statement hash are part of the key."
+    },
+    {
+      "id": "P0-03",
+      "name": "多 Need 及多路径候选去重",
+      "status": "partial",
+      "evidence": [
+        "core/inject/transaction.mjs needIds",
+        "core/inject/controller.mjs canonical uniqueFacts",
+        "test/unit/transaction.test.mjs multi-need transaction"
+      ],
+      "notes": "Single-process multi-need path covered; async/Native cross-path not fully exercised."
+    },
+    {
+      "id": "P0-04",
+      "name": "并发 reservation",
+      "status": "partial",
+      "evidence": [
+        "core/budget/* reservation accounting",
+        "test/unit/budget.test.mjs pending reservations"
+      ],
+      "notes": "Budget reservation is tested; true simultaneous pre-step injection is not exercised because hooks are sequential in this runtime."
+    },
+    {
+      "id": "P0-05",
+      "name": "事务重试及幂等性",
+      "status": "partial",
+      "evidence": [
+        "core/inject/transaction.mjs persisted state machine",
+        "core/inject/controller.mjs onPersisted null on missing txn"
+      ],
+      "notes": "State machine prevents double commit; no dedicated duplicate-persisted assertion yet."
+    },
+    {
+      "id": "P0-06",
+      "name": "历史注入恢复",
+      "status": "partial",
+      "evidence": [
+        "core/state/persistence.mjs restores injections and compactedRanges",
+        "core/state/session-knowledge.mjs hydrate tombstones",
+        "test/unit/persistence.test.mjs round-trip"
+      ],
+      "notes": "Persistence round-trip passes; compactedRanges restore lacks a dedicated test."
+    },
+    {
+      "id": "P0-07",
+      "name": "压缩后的可见性变化",
+      "status": "pass",
+      "evidence": [
+        "test/unit/session-knowledge.test.mjs compaction",
+        "core/runtime/app.mjs markCompacted",
+        "test/integration/app.test.mjs compaction"
+      ],
+      "notes": "Compaction degrades to visibility_unknown; it does not claim loss of knowledge."
+    },
+    {
+      "id": "P0-08",
+      "name": "请求截断风险",
+      "status": "partial",
+      "evidence": [
+        "core/state/session-knowledge.mjs pressureUnknownRatio",
+        "core/runtime/app.mjs state.pressureRatio"
+      ],
+      "notes": "Pressure degrades coverage conservatively; no actual serialized request truncation observation."
+    },
+    {
+      "id": "P0-09",
+      "name": "Shadow 与真实 Known 隔离",
+      "status": "pass",
+      "evidence": [
+        "core/state/store.mjs shadowKnowledge",
+        "test/unit/session-knowledge.test.mjs shadow isolation"
+      ],
+      "notes": "Shadow records cannot suppress real needs."
+    },
+    {
+      "id": "P0-10",
+      "name": "主 Agent、子 Agent、Session 隔离",
+      "status": "partial",
+      "evidence": [
+        "core/state/store.mjs per-AgentState index",
+        "core/runtime/app.mjs state-scoped hydrate"
+      ],
+      "notes": "State is per AgentState; no subagent runtime integration test."
+    },
+    {
+      "id": "P0-11",
+      "name": "版本未发生语义变化时不重复注入",
+      "status": "pass",
+      "evidence": [
+        "test/unit/session-knowledge.test.mjs revision without statement change",
+        "core/facts/identity.mjs revision excluded from key"
+      ],
+      "notes": "Revision is evidence, not identity."
+    },
+    {
+      "id": "P0-12",
+      "name": "已失效知识的覆盖状态",
+      "status": "partial",
+      "evidence": [
+        "core/state/session-knowledge.mjs compacted/unverified to visibility_unknown"
+      ],
+      "notes": "Compaction and unverified paths covered; explicit revocation/supersession without compaction is not yet indexed."
+    },
+    {
+      "id": "P0-13",
+      "name": "长 Session 资源有界",
+      "status": "pass",
+      "evidence": [
+        "test/unit/session-knowledge.test.mjs bounded",
+        "core/state/session-knowledge.mjs maxRecords trim"
+      ],
+      "notes": "Bound is explicit; eviction permits later re-injection rather than claiming complete history."
+    },
+    {
+      "id": "P0-14",
+      "name": "新架构关闭时 B0 行为不回归",
+      "status": "pass",
+      "evidence": [
+        "docs/B0_BASELINE_REPRODUCTION.md",
+        "docs/evidence/tests-b0-2ad8d3e-20261205.txt",
+        "sessionDedup.enabled default false"
+      ],
+      "notes": "605 baseline reproduced; P0 suite 619/601 pass/18 skip."
+    }
+  ]
+}
