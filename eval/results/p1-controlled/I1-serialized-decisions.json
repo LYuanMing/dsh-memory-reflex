@@ -1,0 +1,49 @@
+{
+  "arm": "I1",
+  "turns": [
+    {
+      "name": "task-without-need",
+      "user": "现在开始实现 DAO 路由注册机制。",
+      "calls": 0,
+      "queries": [],
+      "messages": 1,
+      "hasBlock": false,
+      "needs": [],
+      "pool": null,
+      "potential": 0
+    },
+    {
+      "name": "follow-up-question",
+      "user": "DAO 路由注册的 ACK 参数是什么？",
+      "calls": 1,
+      "queries": [
+        "DAO 路由注册的 ACK 参数是什么？ DAO ACK 路由注册 parameter 回答或推进：DAO 路由注册的 ACK 参数是什么？ 参数 配置 值"
+      ],
+      "firstRequest": {
+        "messages": 1,
+        "hasBlock": false,
+        "blocks": []
+      },
+      "messages": 1,
+      "hasBlock": false,
+      "needs": [
+        {
+          "rule": "R1",
+          "status": "open"
+        }
+      ],
+      "pool": null,
+      "poolMetrics": {
+        "candidateHits": 0,
+        "eligibleHits": 0,
+        "sufficientHits": 0,
+        "backfills": 0,
+        "backfillAsync": 0,
+        "backfillSuccess": 0,
+        "backfillSkipped": 0
+      },
+      "injections": 0,
+      "ledgerRecords": 0
+    }
+  ]
+}

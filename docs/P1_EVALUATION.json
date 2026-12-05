@@ -1,187 +1,572 @@
 {
-  "schemaVersion": "p1-eval/1",
-  "generatedAt": "2026-12-05T19:00:00+08:00",
-  "codeVersion": {
-    "p0": "598b993",
-    "p1": "working tree at report time",
+  "schemaVersion": 1,
+  "kind": "p1-i0-i3-evaluation-v1",
+  "generatedAt": "2026-12-05T15:11:12.211Z",
+  "code": {
+    "head": "9f3090f0516198c12c95087ddb129f7d80eb3d85",
     "branch": "joint/m14964-integration",
-    "production": "shadow"
+    "dirty": true
   },
-  "status": "PARTIAL — implementation and real request observation complete; I0–I3 ablation not executed",
-  "arms": [
-    {
-      "id": "I0",
-      "name": "现有 B0 初始召回",
-      "status": "NOT_EXECUTED",
-      "reason": "requires frozen task/knowledge snapshot and backend baseline run"
-    },
-    {
-      "id": "I1",
-      "name": "P0 修复后的 Session Knowledge State",
-      "status": "NOT_EXECUTED",
-      "reason": "P0 unit/integration evidence exists, but the I1 arm was not run as a separate benchmark"
-    },
-    {
-      "id": "I2",
-      "name": "I1 + Initial Recall",
-      "status": "NOT_EXECUTED",
-      "reason": "implementation tested; no I0/I2 paired benchmark"
-    },
-    {
-      "id": "I3",
-      "name": "I2 + 动态激活池",
-      "status": "NOT_EXECUTED",
-      "reason": "implementation tested; no I0/I3 paired benchmark"
-    }
-  ],
-  "realRequestObservation": {
-    "status": "PASSED_SCRIPTED",
-    "evidence": [
-      "docs/evidence/dsh-request-observation-20261205.json",
-      "docs/evidence/dsh-request-observation-20261205.md"
-    ],
-    "environment": "isolated DSH headless profile, real Agent Loop, real Session, local OpenAI-compatible provider, local OpenViking mock",
-    "notAProductionRequest": true,
-    "notAModelBenefitMeasurement": true,
-    "scenarios": 5,
+  "arms": {
+    "I0": "旧 B0：mode off，无 P0 State/IR/Pool",
+    "I1": "P0 State：mode active，无 IR/Pool",
+    "I2": "P0 State + Initial Recall：Pool 关闭",
+    "I3": "P0 State + Initial Recall + Activation Pool：discovery 开启"
+  },
+  "controlled": {
+    "path": "eval/results/p1-controlled/P1_EVALUATION.json",
+    "pass": true,
     "checks": {
-      "firstRequestHasInjectedFact": true,
-      "firstRequestHasOneBlock": true,
-      "resumeReusesHistoryWithoutNewBlock": true,
-      "newSessionReinjects": true,
-      "toolErrorTriggeredBoundedRecall": true,
-      "toolErrorAbstainedSafely": true,
-      "unrelatedNoInjection": true,
-      "unrelatedNoBackendCall": true
+      "I0_no_backend_and_no_block": true,
+      "I1_request_has_no_block": true,
+      "I2_first_request_has_block": true,
+      "I3_pool_hit_avoids_backend": true,
+      "I3_first_request_has_block": true
+    },
+    "arms": {
+      "I0": {
+        "label": "旧 B0：无 Reflex 状态",
+        "config": {
+          "mode": "off",
+          "activationPool": false,
+          "initialRecall": false
+        },
+        "turns": [
+          {
+            "name": "task-without-need",
+            "user": "现在开始实现 DAO 路由注册机制。",
+            "calls": 0,
+            "queries": [],
+            "messages": 1,
+            "hasBlock": false,
+            "needs": [],
+            "pool": null,
+            "potential": 0
+          },
+          {
+            "name": "follow-up-question",
+            "user": "DAO 路由注册的 ACK 参数是什么？",
+            "calls": 0,
+            "queries": [],
+            "firstRequest": {
+              "messages": 1,
+              "hasBlock": false,
+              "blocks": []
+            },
+            "messages": 1,
+            "hasBlock": false,
+            "needs": [],
+            "pool": null,
+            "poolMetrics": {
+              "candidateHits": 0,
+              "eligibleHits": 0,
+              "sufficientHits": 0,
+              "backfills": 0,
+              "backfillAsync": 0,
+              "backfillSuccess": 0,
+              "backfillSkipped": 0
+            },
+            "injections": 0,
+            "ledgerRecords": 0
+          }
+        ],
+        "summary": {
+          "turn1Calls": 0,
+          "turn2Calls": 0,
+          "firstRequestHasBlock": false,
+          "firstRequestMessages": 1,
+          "poolHit": false,
+          "sufficientHit": false,
+          "backfills": 0,
+          "injected": false,
+          "ledgerRecords": 0
+        }
+      },
+      "I1": {
+        "label": "P0 State，无 IR/池",
+        "config": {
+          "mode": "active",
+          "activationPool": false,
+          "initialRecall": false
+        },
+        "turns": [
+          {
+            "name": "task-without-need",
+            "user": "现在开始实现 DAO 路由注册机制。",
+            "calls": 0,
+            "queries": [],
+            "messages": 1,
+            "hasBlock": false,
+            "needs": [],
+            "pool": null,
+            "potential": 0
+          },
+          {
+            "name": "follow-up-question",
+            "user": "DAO 路由注册的 ACK 参数是什么？",
+            "calls": 1,
+            "queries": [
+              "DAO 路由注册的 ACK 参数是什么？ DAO ACK 路由注册 parameter 回答或推进：DAO 路由注册的 ACK 参数是什么？ 参数 配置 值"
+            ],
+            "firstRequest": {
+              "messages": 1,
+              "hasBlock": false,
+              "blocks": []
+            },
+            "messages": 1,
+            "hasBlock": false,
+            "needs": [
+              {
+                "rule": "R1",
+                "status": "open"
+              }
+            ],
+            "pool": null,
+            "poolMetrics": {
+              "candidateHits": 0,
+              "eligibleHits": 0,
+              "sufficientHits": 0,
+              "backfills": 0,
+              "backfillAsync": 0,
+              "backfillSuccess": 0,
+              "backfillSkipped": 0
+            },
+            "injections": 0,
+            "ledgerRecords": 0
+          }
+        ],
+        "summary": {
+          "turn1Calls": 0,
+          "turn2Calls": 1,
+          "firstRequestHasBlock": false,
+          "firstRequestMessages": 1,
+          "poolHit": false,
+          "sufficientHit": false,
+          "backfills": 0,
+          "injected": false,
+          "ledgerRecords": 0
+        }
+      },
+      "I2": {
+        "label": "P0 State + Initial Recall",
+        "config": {
+          "mode": "active",
+          "activationPool": false,
+          "initialRecall": true
+        },
+        "turns": [
+          {
+            "name": "task-without-need",
+            "user": "现在开始实现 DAO 路由注册机制。",
+            "calls": 0,
+            "queries": [],
+            "messages": 1,
+            "hasBlock": false,
+            "needs": [],
+            "pool": null,
+            "potential": 0
+          },
+          {
+            "name": "follow-up-question",
+            "user": "DAO 路由注册的 ACK 参数是什么？",
+            "calls": 1,
+            "queries": [
+              "DAO 路由注册的 ACK 参数是什么？ DAO ACK 路由注册 parameter 回答或推进：DAO 路由注册的 ACK 参数是什么？ 参数 配置 值"
+            ],
+            "firstRequest": {
+              "messages": 2,
+              "hasBlock": true,
+              "blocks": [
+                "{\"id\":\"reflex-6b4fa544-78ed-4fe1-94ee-9747d6a5755c\",\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-aede67dd-f24c-4c3b-aaac-91b8eb3c2af6\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [F001｜已验证] DAO 路由注册的 ACK 参数是 5000。\\n  知识有效性：当前有效性未记录：条件化参考\\n  来源：viking://user/admin/memories/topics/fixture/dao.md\\n</need>\\n</memory-reflex>\"}],\"source\":{\"kind\":\"plugin:dsh-memory-reflex\",\"plugin\":\"dsh-memory-reflex\",\"form\":\"notice\",\"summary\":\"本次回忆：1 条必要事实（156 tokens）\"}}"
+              ]
+            },
+            "messages": 2,
+            "hasBlock": true,
+            "needs": [
+              {
+                "rule": "R1",
+                "status": "partially_satisfied"
+              }
+            ],
+            "pool": null,
+            "poolMetrics": {
+              "candidateHits": 0,
+              "eligibleHits": 0,
+              "sufficientHits": 0,
+              "backfills": 0,
+              "backfillAsync": 0,
+              "backfillSuccess": 0,
+              "backfillSkipped": 0
+            },
+            "injections": 0,
+            "ledgerRecords": 0
+          }
+        ],
+        "summary": {
+          "turn1Calls": 0,
+          "turn2Calls": 1,
+          "firstRequestHasBlock": true,
+          "firstRequestMessages": 2,
+          "poolHit": false,
+          "sufficientHit": false,
+          "backfills": 0,
+          "injected": true,
+          "ledgerRecords": 0
+        }
+      },
+      "I3": {
+        "label": "P0 State + IR + Activation Pool",
+        "config": {
+          "mode": "active",
+          "activationPool": true,
+          "initialRecall": true
+        },
+        "turns": [
+          {
+            "name": "task-without-need",
+            "user": "现在开始实现 DAO 路由注册机制。",
+            "calls": 1,
+            "queries": [
+              "当前任务语义发生变化。任务：现在开始实现 DAO 路由注册机制。；当前对象：现在开始实现 DAO 路由注册机制。。请检索与该对象相关的历史条件、限制、失败方案、例外、反例和状态机决策。 回答或推进：现在开始实现 DAO 路由注册机制。 条件 前提 仅当"
+            ],
+            "messages": 1,
+            "hasBlock": false,
+            "needs": [],
+            "pool": {
+              "sessionId": "session-controlled-I3",
+              "generation": 0,
+              "size": 1,
+              "bytes": 600,
+              "soft": 24,
+              "hard": 48,
+              "maxBytes": 65536,
+              "lanes": {
+                "task": 1,
+                "local": 0
+              },
+              "counterexamples": 0,
+              "sourceClasses": {
+                "agent-derived": 1
+              },
+              "tombstones": 0,
+              "updates": 1,
+              "evictions": 0,
+              "matchHits": 0,
+              "limits": {
+                "perNeed": 64,
+                "inFlight": 4,
+                "unmerged": 128,
+                "tombstones": 64,
+                "sessionIndex": 512
+              }
+            },
+            "potential": 0
+          },
+          {
+            "name": "follow-up-question",
+            "user": "DAO 路由注册的 ACK 参数是什么？",
+            "calls": 0,
+            "queries": [],
+            "firstRequest": {
+              "messages": 2,
+              "hasBlock": true,
+              "blocks": [
+                "{\"id\":\"reflex-eb7c47e6-cec6-4730-aa1f-158b1f2b7f3d\",\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-5b3ea4c4-de5b-46a0-a5d0-1d8b95919701\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [F001｜已验证] DAO 路由注册的 ACK 参数是 5000。\\n  知识有效性：当前有效性未记录：条件化参考\\n  来源：viking://user/admin/memories/topics/fixture/dao.md\\n</need>\\n</memory-reflex>\"}],\"source\":{\"kind\":\"plugin:dsh-memory-reflex\",\"plugin\":\"dsh-memory-reflex\",\"form\":\"notice\",\"summary\":\"本次回忆：1 条必要事实（156 tokens）\"}}"
+              ]
+            },
+            "messages": 2,
+            "hasBlock": true,
+            "needs": [
+              {
+                "rule": "R1",
+                "status": "partially_satisfied"
+              }
+            ],
+            "pool": {
+              "sessionId": "session-controlled-I3",
+              "generation": 0,
+              "size": 1,
+              "bytes": 599,
+              "soft": 24,
+              "hard": 48,
+              "maxBytes": 65536,
+              "lanes": {
+                "task": 1,
+                "local": 0
+              },
+              "counterexamples": 0,
+              "sourceClasses": {
+                "agent-derived": 1
+              },
+              "tombstones": 0,
+              "updates": 2,
+              "evictions": 0,
+              "matchHits": 1,
+              "limits": {
+                "perNeed": 64,
+                "inFlight": 4,
+                "unmerged": 128,
+                "tombstones": 64,
+                "sessionIndex": 512
+              }
+            },
+            "poolMetrics": {
+              "candidateHits": 1,
+              "eligibleHits": 1,
+              "sufficientHits": 1,
+              "backfills": 0,
+              "backfillAsync": 0,
+              "backfillSuccess": 0,
+              "backfillSkipped": 0
+            },
+            "injections": 0,
+            "ledgerRecords": 0
+          }
+        ],
+        "summary": {
+          "turn1Calls": 1,
+          "turn2Calls": 0,
+          "firstRequestHasBlock": true,
+          "firstRequestMessages": 2,
+          "poolHit": true,
+          "sufficientHit": true,
+          "backfills": 0,
+          "injected": true,
+          "ledgerRecords": 0
+        }
+      }
     }
   },
-  "metrics": {
-    "firstRequestCandidateReadyRate": {
-      "value": 1,
-      "observed": 2,
-      "eligible": 2,
-      "status": "MEASURED_SCRIPTED",
-      "scope": "two first-question scenarios in the scripted fixture",
-      "notProduction": true
-    },
-    "firstRequestInjectedBlockRate": {
-      "value": 1,
-      "observed": 2,
-      "eligible": 2,
-      "status": "MEASURED_SCRIPTED",
-      "scope": "one stable block per first request",
-      "notProduction": true
-    },
-    "crossTurnDuplicateBlockRate": {
-      "value": 0,
-      "observed": 1,
-      "eligible": 1,
-      "status": "MEASURED_SCRIPTED",
-      "scope": "resume-same-session; old history block reused, no new block",
-      "notProduction": true
-    },
-    "newSessionReinjection": {
-      "value": true,
-      "observed": 1,
-      "eligible": 1,
-      "status": "MEASURED_SCRIPTED",
-      "scope": "Known isolation",
-      "notProduction": true
-    },
-    "unrelatedBackendCalls": {
-      "value": 0,
-      "observed": 1,
-      "eligible": 1,
-      "status": "MEASURED_SCRIPTED",
-      "scope": "neutral note; no speculative recall",
-      "notProduction": true
-    },
-    "toolErrorSafeAbstain": {
-      "value": true,
-      "observed": 1,
-      "eligible": 1,
-      "status": "MEASURED_SCRIPTED",
-      "scope": "R3 triggered; selection abstained; no wrong fact injected",
-      "notProduction": true
-    },
-    "backendCallsTotal": {
-      "value": 3,
-      "status": "MEASURED_SCRIPTED",
-      "scope": "first question + new session + tool error; resume and unrelated are zero"
-    },
-    "initialRecallExtraLatencyMs": {
-      "value": null,
-      "status": "NOT_MEASURED",
-      "reason": "no paired no-Initial-Recall timing run; local mock latency is not representative"
-    },
-    "poolHitRateInRealRequest": {
-      "value": null,
-      "status": "NOT_MEASURED",
-      "reason": "pool-hit path covered by unit/integration test, not by the scripted DSH scenarios"
-    },
-    "poolMissSupplementRate": {
-      "value": null,
-      "status": "NOT_MEASURED",
-      "reason": "no annotated long-task trajectory"
-    },
-    "peakPoolMemoryBytes": {
-      "value": null,
-      "status": "NOT_MEASURED",
-      "reason": "no long-session memory sampling"
-    },
-    "necessaryKnowledgeWrongSuppressionRate": {
-      "value": null,
-      "status": "NOT_MEASURED",
-      "reason": "requires annotated decisions"
-    },
-    "unknownCoverageRatio": {
-      "value": null,
-      "status": "NOT_MEASURED",
-      "reason": "requires replay corpus with coverage labels"
-    },
-    "timeoutCancellationHandling": {
-      "value": "unit_tested",
-      "status": "PARTIAL",
-      "evidence": "test/integration/initial-recall.test.mjs discards a synchronous result past deadline"
-    },
-    "staleResultHandling": {
-      "value": "unit_and_code_tested",
-      "status": "PARTIAL",
-      "evidence": "scheduleRecall scope guard; no real concurrent task switch observation"
+  "realDsh": {
+    "cli": "D:/DSHarness/resources/runtime/cli/bin/dsh.cmd",
+    "note": "每个 scenario 是一个独立 CLI 进程；同 session 只复用持久化历史，不保留进程内 activation pool。",
+    "arms": {
+      "I0": {
+        "arm": "I0",
+        "scenarios": {
+          "first-user-turn": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          },
+          "resume-same-session": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          },
+          "new-session-same-question": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          },
+          "tool-error-next-step": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 0,
+            "mainRequests": 2
+          },
+          "unrelated-new-session": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          }
+        },
+        "checks": {
+          "firstRequestHasInjectedFact": false,
+          "firstRequestHasOneBlock": false,
+          "resumeReusesHistoryWithoutNewBlock": false,
+          "newSessionReinjects": false,
+          "toolErrorTriggeredBoundedRecall": false,
+          "toolErrorAbstainedSafely": true,
+          "unrelatedNoInjection": true,
+          "unrelatedNoBackendCall": true
+        },
+        "rawRequestLines": 6,
+        "firstRequestMemoryBlocks": 0,
+        "resumeMemoryBlocks": 0,
+        "freshSessionMemoryBlocks": 0,
+        "toolErrorOvCalls": 0,
+        "unrelatedOvCalls": 0
+      },
+      "I1": {
+        "arm": "I1",
+        "scenarios": {
+          "first-user-turn": {
+            "exitCode": 0,
+            "ovCalls": 1,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          },
+          "resume-same-session": {
+            "exitCode": 0,
+            "ovCalls": 1,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          },
+          "new-session-same-question": {
+            "exitCode": 0,
+            "ovCalls": 1,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          },
+          "tool-error-next-step": {
+            "exitCode": 0,
+            "ovCalls": 1,
+            "mainBlocks": 0,
+            "mainRequests": 2
+          },
+          "unrelated-new-session": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          }
+        },
+        "checks": {
+          "firstRequestHasInjectedFact": false,
+          "firstRequestHasOneBlock": false,
+          "resumeReusesHistoryWithoutNewBlock": false,
+          "newSessionReinjects": false,
+          "toolErrorTriggeredBoundedRecall": true,
+          "toolErrorAbstainedSafely": true,
+          "unrelatedNoInjection": true,
+          "unrelatedNoBackendCall": true
+        },
+        "rawRequestLines": 6,
+        "firstRequestMemoryBlocks": 0,
+        "resumeMemoryBlocks": 0,
+        "freshSessionMemoryBlocks": 0,
+        "toolErrorOvCalls": 1,
+        "unrelatedOvCalls": 0
+      },
+      "I2": {
+        "arm": "I2",
+        "scenarios": {
+          "first-user-turn": {
+            "exitCode": 0,
+            "ovCalls": 1,
+            "mainBlocks": 1,
+            "mainRequests": 1
+          },
+          "resume-same-session": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 1,
+            "mainRequests": 1
+          },
+          "new-session-same-question": {
+            "exitCode": 0,
+            "ovCalls": 1,
+            "mainBlocks": 1,
+            "mainRequests": 1
+          },
+          "tool-error-next-step": {
+            "exitCode": 0,
+            "ovCalls": 1,
+            "mainBlocks": 0,
+            "mainRequests": 2
+          },
+          "unrelated-new-session": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          }
+        },
+        "checks": {
+          "firstRequestHasInjectedFact": true,
+          "firstRequestHasOneBlock": true,
+          "resumeReusesHistoryWithoutNewBlock": true,
+          "newSessionReinjects": true,
+          "toolErrorTriggeredBoundedRecall": true,
+          "toolErrorAbstainedSafely": true,
+          "unrelatedNoInjection": true,
+          "unrelatedNoBackendCall": true
+        },
+        "rawRequestLines": 6,
+        "firstRequestMemoryBlocks": 1,
+        "resumeMemoryBlocks": 1,
+        "freshSessionMemoryBlocks": 1,
+        "toolErrorOvCalls": 1,
+        "unrelatedOvCalls": 0
+      },
+      "I3": {
+        "arm": "I3",
+        "scenarios": {
+          "first-user-turn": {
+            "exitCode": 0,
+            "ovCalls": 2,
+            "mainBlocks": 1,
+            "mainRequests": 1
+          },
+          "resume-same-session": {
+            "exitCode": 0,
+            "ovCalls": 1,
+            "mainBlocks": 1,
+            "mainRequests": 1
+          },
+          "new-session-same-question": {
+            "exitCode": 0,
+            "ovCalls": 2,
+            "mainBlocks": 1,
+            "mainRequests": 1
+          },
+          "tool-error-next-step": {
+            "exitCode": 0,
+            "ovCalls": 2,
+            "mainBlocks": 0,
+            "mainRequests": 2
+          },
+          "unrelated-new-session": {
+            "exitCode": 0,
+            "ovCalls": 0,
+            "mainBlocks": 0,
+            "mainRequests": 1
+          }
+        },
+        "checks": {
+          "firstRequestHasInjectedFact": true,
+          "firstRequestHasOneBlock": true,
+          "resumeReusesHistoryWithoutNewBlock": true,
+          "newSessionReinjects": true,
+          "toolErrorTriggeredBoundedRecall": false,
+          "toolErrorAbstainedSafely": true,
+          "unrelatedNoInjection": true,
+          "unrelatedNoBackendCall": true
+        },
+        "rawRequestLines": 6,
+        "firstRequestMemoryBlocks": 1,
+        "resumeMemoryBlocks": 1,
+        "freshSessionMemoryBlocks": 1,
+        "toolErrorOvCalls": 2,
+        "unrelatedOvCalls": 0
+      }
     }
   },
-  "testEvidence": {
-    "full": {
-      "total": 657,
-      "pass": 639,
-      "fail": 0,
-      "skipped": 18,
-      "file": "docs/evidence/tests-p0p1-20261205.txt",
-      "sha256": "43676069DF071BD6B4F4B40B65DE0CFB29AA69752D9896D9F65E5F05CD90E664"
-    },
-    "focused": {
-      "total": 116,
-      "pass": 116,
-      "fail": 0,
-      "file": "docs/evidence/tests-p0p1-focused-20261205.txt",
-      "sha256": "98B38E1D7A43512819CB4A9DF41FA4BD4A72F0F09AFB9B086F370B27B0AABFA1"
-    },
-    "live": {
-      "total": 657,
-      "pass": 657,
-      "fail": 0,
-      "skipped": 0,
-      "file": "docs/evidence/tests-live-p0p1-20261205.txt",
-      "sha256": "90F5BE78CD143A557F1419383A5BF9B2689C9B173EF47497BE7AF49D6F775A50",
-      "bytes": 49177
-    }
+  "checks": {
+    "controlled_ablation_passes": true,
+    "real_I0_no_memory": true,
+    "real_I1_recall_without_first_request_block": true,
+    "real_I2_first_request_block": true,
+    "real_I3_first_request_block": true,
+    "real_I3_pool_prefetch_visible": true
   },
-  "limitations": [
-    "No I0–I3 paired benchmark was run; no arm-level claim is made.",
-    "No real model call; scripted provider proves request construction and deterministic control, not cognitive benefit.",
-    "No production request coverage; production remains surface_inferred.",
-    "No peak memory measurement for long sessions.",
-    "Pool refresh.everySteps and shadowOnly are configured but not enforced as a periodic refresh or separate shadow pool in P1.",
-    "context.awareness defaults off, so P0 Unified Effective Context is only active when sessionDedup and awareness are enabled."
-  ]
+  "notMeasured": [
+    "模型认知收益（scripted provider 固定回答，不评估答案正确性）",
+    "跨进程 activation pool 复用（CLI 每个 scenario 新进程）",
+    "Task Success / 用户可用性",
+    "生产配置、生产 Active、Tier2/L2、生产 sessionDedup",
+    "I0-I3 之外的负载、长任务、并发与资源压力"
+  ],
+  "caveat": [
+    "controlled 结果来自真实 MemoryReflexApp，但 retrieval 是固定 mock router。",
+    "realDsh 结果来自真实 DSH Agent Loop、Session、pre-step hook 与序列化请求；provider 是脚本化 OpenAI-compatible endpoint，不调用模型。",
+    "realDsh 的 OpenViking 是一个固定 fixture topic；不证明真实语料上的召回质量。",
+    "I3 首轮多出的一次 backend call 是 Candidate Discovery prefetch，不是注入；配对收益需在同一进程内后续 Need 才能体现，controlled 已单独测量。"
+  ],
+  "pass": true
 }

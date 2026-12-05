@@ -28,6 +28,10 @@ import { bigramContainment, detectHedge, looksLikeFailure, normalizeSpace } from
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities, extractQuestionEntities } from "../facts/parser.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
+import { activationSourceClass, finishDiscovery, isTaskLikeFrame, planDiscovery, recordDiscoveryPlan } from "../activation/discovery.mjs";
+import { assessGapCoverage } from "../select/necessity.mjs";
+import { assessGrounding } from "../select/grounding.mjs";
+import { derivePotentialNeeds, inferBehaviorIntent, summarizePotential } from "../need/bidirectional.mjs";
 import { createNeed } from "../need/model.mjs";
 import { candidateFactKey } from "../facts/identity.mjs";
 import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, isStatusOnlyOutput, novelEntities, resultSignature, successBindings, successDisclosure } from "../need/signals.mjs";
@@ -828,6 +832,11 @@ export class MemoryReflexApp {
     if (log) this.loggers.decisions.write("decision_frame", summarizeDecisionFrame(frame));
     return frame;
   }
+  poolFor(state, mode) {
+    if (!state) return null;
+    return mode === "shadow" ? (state.shadowActivationPool ?? null) : (state.activationPool ?? null);
+  }
+
   activationSignals({ state, fact, source = "unknown", need = null }) {
     const taskText = state.taskFrame?.question ?? state.taskSummary ?? "";
     const task = taskText ? bigramContainment(taskText, fact?.statement ?? "") : 0;
@@ -842,12 +851,14 @@ export class MemoryReflexApp {
       known: state.sessionKnowledge?.isKnown?.(fact) ? 1 : 0,
       redundancy: 0,
       stale: 0,
-      source
+      source,
+      sourceClass: activationSourceClass(source)
     };
   }
 
-  noteActivation({ state, facts = [], need = null, mode, lane = "local", source = "unknown" }) {
-    if (!this.config.activationPool.enabled || !state.activationPool || mode === "off") return 0;
+  noteActivation({ state, facts = [], need = null, mode, lane = "local", source = "unknown", evidenceId = null }) {
+    const pool = this.poolFor(state, mode);
+    if (!this.config.activationPool.enabled || !pool || mode === "off") return 0;
     let added = 0;
     for (const fact of facts) {
       if (!fact?.statement) continue;
@@ -865,28 +876,30 @@ export class MemoryReflexApp {
         }
       }
       const signals = this.activationSignals({ state, fact, source, need });
-      const result = state.activationPool.upsert(fact, signals, {
+      const result = pool.upsert(fact, signals, {
         step: state.step, lane, source, needId: need?.id ?? null,
-        decisionValue: signals.decision, dependency: signals.dependency > 0
+        decisionValue: signals.decision, dependency: signals.dependency > 0,
+        evidenceId, counterexample: /反例|失败|限制|例外/.test((fact.tags ?? []).join(" "))
       });
       if (result) added++;
     }
     if (added) {
       this.loggers.decisions.write("activation_pool_upsert", {
         sessionId: state.sessionId, step: state.step, lane, source,
-        needId: need?.id ?? null, facts: added, stats: state.activationPool.stats()
+        needId: need?.id ?? null, facts: added, pool: mode === "shadow" ? "shadow" : "primary", stats: pool.stats()
       });
     }
     return added;
   }
 
-  observeActivationPool({ state, text, entities = [], mode }) {
-    if (!this.config.activationPool.enabled || !state.activationPool || mode === "off") return 0;
+  observeActivationPool({ state, text, entities = [], mode, evidenceId = null }) {
+    const pool = this.poolFor(state, mode);
+    if (!this.config.activationPool.enabled || !pool || mode === "off") return 0;
     const hay = normalizeSpace(String(text ?? "")).slice(0, 2000);
     if (hay.length < 4) return 0;
     const wanted = new Set((entities ?? []).map((e) => String(e).toLowerCase()));
     let touched = 0;
-    for (const entry of [...state.activationPool.entries.values()]) {
+    for (const entry of [...pool.entries.values()]) {
       const statement = entry.fact?.statement ?? "";
       const lexical = bigramContainment(hay, statement);
       const entityHit = entry.entities.some((e) => wanted.has(e))
@@ -894,25 +907,27 @@ export class MemoryReflexApp {
       if (lexical < 0.15 && !entityHit) continue;
       const signals = this.activationSignals({ state, fact: entry.fact, source: "tool-observation" });
       signals.local = Math.max(signals.local, lexical, entityHit ? 0.55 : 0);
-      state.activationPool.upsert(entry.fact, signals, {
+      pool.upsert(entry.fact, signals, {
         step: state.step, lane: "local", source: "tool-observation",
-        decisionValue: signals.decision, dependency: signals.dependency > 0
+        decisionValue: signals.decision, dependency: signals.dependency > 0,
+        evidenceId, counterexample: entry.counterexample
       });
       touched++;
     }
     if (touched) {
       this.loggers.decisions.write("activation_pool_observed", {
-        sessionId: state.sessionId, step: state.step, touched, stats: state.activationPool.stats()
+        sessionId: state.sessionId, step: state.step, touched, pool: mode === "shadow" ? "shadow" : "primary", stats: pool.stats()
       });
     }
     return touched;
   }
 
   matchActivationPool({ state, view, need, mode }) {
-    if (!this.config.activationPool.enabled || !state.activationPool || mode === "off") return [];
+    const pool = this.poolFor(state, mode);
+    if (!this.config.activationPool.enabled || !pool || mode === "off") return [];
     const existing = this.candidatesFor(view, need.id, state.step);
     if (existing.length) return [];
-    const matched = state.activationPool.match(need, {
+    const matched = pool.match(need, {
       step: state.step, limit: Math.min(this.config.activationPool.limits.perNeed, this.config.limits.maxCandidates)
     });
     if (!matched.length) return [];
@@ -926,13 +941,15 @@ export class MemoryReflexApp {
     });
     this.loggers.decisions.write("activation_pool_hit", {
       sessionId: state.sessionId, needId: need.id, step: state.step,
+      pool: mode === "shadow" ? "shadow" : "primary",
       facts: facts.length, top: matched.slice(0, 5).map((m) => ({ id: m.fact.id, score: m.score, relevance: m.relevance }))
     });
     return matched;
   }
 
   warmActivationPool({ state, mode, taskText }) {
-    if (!this.config.activationPool.enabled || !this.config.initialRecall.asyncPoolWarm || !state.activationPool) return null;
+    const pool = this.poolFor(state, mode);
+    if (!this.config.activationPool.enabled || !this.config.initialRecall.asyncPoolWarm || !pool) return null;
     const text = normalizeSpace(taskText ?? "");
     if (text.length < 4) return null;
     // Pool warm is speculative: only spend a backend call when the decision
@@ -952,11 +969,236 @@ export class MemoryReflexApp {
         added = this.noteActivation({ state, facts, need: null, mode, lane: "task", source: "initial-pool-warm" });
         this.loggers.decisions.write("initial_pool_warm", {
           sessionId: state.sessionId, step: state.step, facts: facts.length, added,
-          durationMs: Date.now() - startedAt, stats: state.activationPool?.stats() ?? null
+          durationMs: Date.now() - startedAt, pool: mode === "shadow" ? "shadow" : "primary", stats: pool.stats()
         });
       }
     });
     return need.id;
+  }
+
+  /**
+   * P1 Candidate Discovery. Unlike warmActivationPool, this path is allowed
+   * when decisionFrame.missing is zero: a task/object transition can be a real
+   * context change without an admitted Need. It never admits the synthetic
+   * need and never injects; only later qualification can use the candidates.
+   */
+  discoverActivation({ state, mode, trigger = "task", text = "", entities = [], objectText = "" }) {
+    const plan = planDiscovery({
+      state, config: this.config, trigger, text, entities, objectText, mode,
+      newUserTurn: false
+    });
+    if (!plan.fire) {
+      if (!["duplicate", "same_step", "min_interval", "turn_cap", "inflight"].includes(plan.reason)) {
+        this.loggers.decisions.write("activation_discovery_skipped", {
+          sessionId: state.sessionId, step: state.step, trigger, reason: plan.reason
+        });
+      }
+      return null;
+    }
+    const pool = this.poolFor(state, mode);
+    if (!pool) return null;
+    recordDiscoveryPlan(state, plan, state.step);
+    const scope = {
+      sessionId: state.sessionId, agentId: state.agentId, contextEpoch: state.epoch,
+      taskText: plan.taskText, poolGeneration: pool.generation, mode
+    };
+    const startedAt = Date.now();
+    let settled = false;
+    const finish = (payload) => {
+      if (settled) return;
+      settled = true;
+      finishDiscovery(state, payload);
+    };
+    this.loggers.decisions.write("activation_discovery_scheduled", {
+      sessionId: state.sessionId, step: state.step, trigger, needId: plan.need.id,
+      taskChars: plan.taskText.length, entities: plan.need.entities.slice(0, 8),
+      pool: mode === "shadow" ? "shadow" : "primary"
+    });
+    const scheduled = this.recall.schedule({
+      state, need: plan.need, mode, reason: "activation_discovery", progressive: false,
+      onReady: async ({ facts }) => {
+        const currentTask = normalizeSpace(state.taskFrame?.question ?? state.taskSummary ?? "").slice(0, 360);
+        const stale = state.sessionId !== scope.sessionId
+          || state.agentId !== scope.agentId
+          || state.epoch !== scope.contextEpoch
+          || (scope.taskText && currentTask && currentTask !== scope.taskText)
+          || mode !== this.mode
+          || pool.generation !== scope.poolGeneration;
+        if (stale) {
+          finish({ prepared: 0, stale: true });
+          this.loggers.decisions.write("activation_discovery_stale", {
+            sessionId: state.sessionId, step: state.step, needId: plan.need.id,
+            durationMs: Date.now() - startedAt,
+            scheduled: scope, current: { contextEpoch: state.epoch, task: currentTask.slice(0, 120), generation: pool.generation }
+          });
+          return;
+        }
+        const limit = Math.max(1, Number(this.config.activationPool.refresh?.maxNewPerRefresh ?? 8));
+        const bounded = (facts ?? []).filter((f) => f?.statement).slice(0, limit);
+        const added = this.noteActivation({
+          state, facts: bounded, need: null, mode, lane: "task",
+          source: "activation-discovery", evidenceId: plan.fingerprint
+        });
+        finish({ prepared: added });
+        this.loggers.decisions.write("activation_discovery_ready", {
+          sessionId: state.sessionId, step: state.step, needId: plan.need.id,
+          durationMs: Date.now() - startedAt, facts: bounded.length, prepared: added,
+          trigger, pool: mode === "shadow" ? "shadow" : "primary", stats: pool.stats()
+        });
+      }
+    });
+    if (scheduled?.promise?.then) {
+      scheduled.promise.then((result) => {
+        if (settled) return;
+        finish({ prepared: 0 });
+        if (!result?.ok) {
+          this.loggers.decisions.write("activation_discovery_incomplete", {
+            sessionId: state.sessionId, step: state.step, needId: plan.need.id,
+            timeout: Boolean(result?.timeout), cancelled: Boolean(result?.cancelled)
+          });
+        }
+      }).catch(() => finish({ prepared: 0 }));
+    }
+    return plan.need.id;
+  }
+
+  /**
+   * A pool hit proves a related candidate exists, not that the current Need is
+   * answered. Classify candidate/eligible/sufficient, then spend one bounded
+   * synchronous supplement only when the need is still open and the pool
+   * candidate cannot cover its gap under the same gates.
+   */
+  async supplementPoolInsufficiency({ state, view, open, mode, contextKnowledge = null }) {
+    if (!this.config.activationPool.enabled || !state.poolHitNeedIds?.size) return 0;
+    let supplemented = 0;
+    for (const need of open) {
+      if (!state.poolHitNeedIds.has(need.id) || need.status !== "open") continue;
+      let didSupplement = false;
+      const facts = this.candidatesFor(view, need.id, state.step);
+      if (!facts.length) {
+        state.poolMetrics.backfillSkipped += 1;
+        continue;
+      }
+      const coverage = assessGapCoverage({ need, facts, config: this.config });
+      if (coverage.covered.length) {
+        state.poolMetrics.sufficientHits += 1;
+        state.poolMetrics.eligibleHits += 1;
+        state.poolHitNeedIds.delete(need.id);
+        continue;
+      }
+      const eligible = facts.some((fact) => {
+        try { return assessGrounding({ need, fact }).ok; } catch { return false; }
+      });
+      if (eligible) state.poolMetrics.eligibleHits += 1;
+      const fullyKnown = contextKnowledge
+        ? facts.some((fact) => contextKnowledge.classify(fact, { need })?.state === "fully_known")
+        : false;
+      if (fullyKnown) {
+        state.poolMetrics.backfillSkipped += 1;
+        state.poolHitNeedIds.delete(need.id);
+        this.loggers.decisions.write("pool_backfill_skipped", {
+          sessionId: state.sessionId, needId: need.id, step: state.step,
+          reason: "already_covered_by_context", facts: facts.length
+        });
+        continue;
+      }
+      // The pool is a cache, not a recall boundary. A stale/ineligible/partial
+      // candidate still permits one query against the long-term backend.
+      state.poolHitNeedIds.delete(need.id);
+      let syncBudget = 0;
+      try {
+        this.budget.reserveSync(state.sessionId, state.turn, need.id, 1);
+        this.budget.reserveHttp(state.sessionId, need.id);
+        syncBudget = 1;
+      } catch (error) {
+        syncBudget = 0;
+      }
+      if (syncBudget && !state.syncTurnExhausted && this.config.retrieval.route !== "abstain") {
+        state.poolMetrics.backfills += 1;
+        need.syncAttempted = true;
+        try {
+          const result = await this.recallFor({
+            state, view, need, mode, reason: "sync_pool_supplement", sync: true,
+            budgetMs: Math.min(this.config.initialRecall.syncBudgetMs, this.config.budgets.syncBudgetMs)
+          });
+          const after = this.candidatesFor(view, need.id, state.step);
+          const covered = assessGapCoverage({ need, facts: after, config: this.config }).covered.length > 0;
+          if (covered) state.poolMetrics.backfillSuccess += 1;
+          this.loggers.decisions.write("pool_backfill_sync", {
+            sessionId: state.sessionId, needId: need.id, step: state.step,
+            before: facts.length, after: after.length, facts: result?.facts?.length ?? 0,
+            covered, eligible, reason: coverage.rejected?.slice(0, 2).map((r) => r.reason) ?? []
+          });
+          supplemented += 1;
+          didSupplement = true;
+        } catch (error) {
+          if (error?.name === "BudgetExceeded") {
+            state.syncTurnExhausted = true;
+            need.syncBudgetExhausted = true;
+          } else {
+            this.recordFailure(error);
+          }
+        }
+      }
+      if (!didSupplement) {
+        state.poolMetrics.backfillAsync += 1;
+        this.scheduleRecall({ state, need, mode, reason: "pool_insufficient_async" });
+        this.loggers.decisions.write("pool_backfill_async", {
+          sessionId: state.sessionId, needId: need.id, step: state.step,
+          reason: syncBudget ? "sync_exhausted" : "no_sync_budget", facts: facts.length
+        });
+      }
+    }
+    return supplemented;
+  }
+
+  updateBehaviorIntent({ state, tool, text, isError = false, repeated = false, successNovelty = false }) {
+    const intent = inferBehaviorIntent({ state, tool, text, isError, repeated, successNovelty });
+    state.behaviorIntent = { ...intent, step: state.step };
+    if (intent.action !== "none") {
+      this.loggers.decisions.write("behavior_intent", {
+        sessionId: state.sessionId, step: state.step, tool: tool ?? null, ...intent
+      });
+    }
+    return intent;
+  }
+
+  discoverPotentialNeeds({ state, view, open, contextKnowledge, mode }) {
+    if (!this.config.potentialNeed.enabled) return [];
+    if (state.potentialThisTurn >= this.config.potentialNeed.maxPerTurn) return [];
+    const pool = this.poolFor(state, mode);
+    if (!pool) return [];
+    const activated = [...pool.entries.values()]
+      .filter((entry) => !state.potentialFacts.has(entry.key))
+      .map((entry) => ({ fact: entry.fact, activation: entry.activation, key: entry.key }));
+    if (!activated.length) return [];
+    const remaining = this.config.potentialNeed.maxPerTurn - state.potentialThisTurn;
+    const proposals = derivePotentialNeeds({
+      facts: activated,
+      openNeeds: open,
+      decisionFrame: state.decisionFrame,
+      contextKnowledge,
+      intent: state.behaviorIntent?.action ?? "none",
+      config: this.config.potentialNeed,
+      situation: mode === "shadow" ? "shadow" : "active-proposal",
+      max: remaining,
+      idFactory: (prefix) => state.nextId(prefix),
+      step: state.step
+    });
+    if (!proposals.length) return [];
+    state.potentialThisTurn += proposals.length;
+    for (const p of proposals) {
+      state.potentialNeeds.set(p.id, p);
+      if (p.provenance?.factKey) state.potentialFacts.add(p.provenance.factKey);
+    }
+    this.loggers.decisions.write("potential_need_proposed", {
+      sessionId: state.sessionId, step: state.step, mode,
+      summary: summarizePotential(proposals), proposals: proposals.map((p) => ({
+        id: p.id, reason: p.reason, factId: p.provenance?.factId ?? null,
+        impact: p.impact, authority: p.authority
+      }))
+    });
+    return proposals;
   }
 
   logFactRanking(need, facts, state) {
@@ -1246,8 +1488,8 @@ export class MemoryReflexApp {
     if (decision.kind !== "enter") return decision;
     const state = this.store.ensure(payload.agent?.id ?? "unknown");
     state.sessionId = state.sessionId ?? payload.agent?.id;
-    if (state.activationPool && !state.activationPool.logger) {
-      state.activationPool.logger = (k, f) => this.loggers.decisions.write(k, f);
+    for (const pool of [state.activationPool, state.shadowActivationPool]) {
+      if (pool && !pool.logger) pool.logger = (k, f) => this.loggers.decisions.write(k, f);
     }
     if (state.disabled) return decision;
     const child = childSessionInfo(payload.agent);
@@ -1275,6 +1517,7 @@ export class MemoryReflexApp {
       state.extractionsThisTurn = 0;
       state.syncTurnExhausted = false;
       state.provisionalThisTurn = 0;
+      state.potentialThisTurn = 0;
     }
     state.step = payload.step;
     this.budget.startTurn(state.sessionId, payload.turn);
@@ -1307,6 +1550,34 @@ export class MemoryReflexApp {
         question: frame.question, taskFrame: frame, confidence: 0.7
       });
     }
+    // A new task invalidates the previous task's candidate cache. Late async
+    // results are independently rejected by scheduleRecall's task boundary;
+    // resetting here prevents a stale candidate from matching before that
+    // result arrives.
+    const currentTaskKey = normalizeSpace(state.taskFrame?.question ?? state.taskSummary ?? "").slice(0, 300);
+    // A follow-up question is a new turn but not necessarily a new task. Keep a
+    // pool entry that is still lexically or entity-bound to the new request;
+    // only an unrelated task boundary clears the cache.
+    const poolHasRelatedTask = [state.activationPool, state.shadowActivationPool].some((pool) => pool
+      && [...pool.entries.values()].some((entry) => {
+        const lexical = bigramContainment(currentTaskKey, entry.fact?.statement ?? "");
+        const entityHit = (entry.entities ?? []).some((e) => currentTaskKey.toLowerCase().includes(String(e).toLowerCase()));
+        return lexical >= 0.15 || entityHit;
+      }));
+    if (newUserTurn && currentTaskKey && state.poolTaskKey && currentTaskKey !== state.poolTaskKey
+      && isTaskLikeFrame(state.taskFrame) && !poolHasRelatedTask) {
+      const primaryReset = state.activationPool?.resetTask(payload.step, "task_changed") ?? 0;
+      const shadowReset = state.shadowActivationPool?.resetTask(payload.step, "task_changed") ?? 0;
+      if (primaryReset || shadowReset) {
+        this.loggers.decisions.write("activation_pool_task_reset", {
+          sessionId: state.sessionId, step: payload.step, primaryReset, shadowReset, taskKey: currentTaskKey.slice(0, 80)
+        });
+      }
+    }
+    if (newUserTurn) {
+      state.poolHitNeedIds = new Set();
+    }
+    state.poolTaskKey = currentTaskKey;
     this.refreshDecisionFrame(state, stimuli.at(-1) ?? null, view, { log: true });
     const syncNeeds = [];
     let stimulusNeedCount = 0;
@@ -1316,7 +1587,12 @@ export class MemoryReflexApp {
       this.logAdmission(n, s, state);
       // P1: a pool candidate is checked before any backend call. Entering the
       // pool is not knowledge; selection still runs validity/context/gain.
-      if (this.matchActivationPool({ state, view, need: n, mode }).length) continue;
+      const poolMatched = this.matchActivationPool({ state, view, need: n, mode });
+      if (poolMatched.length) {
+        state.poolHitNeedIds.add(n.id);
+        state.poolMetrics.candidateHits += 1;
+        continue;
+      }
       const initialQuestion = newUserTurn && this.config.initialRecall.enabled
         && this.config.initialRecall.answerQuestions
         && ["R1", "R7", "R12", "R14"].includes(n.ruleId);
@@ -1424,8 +1700,21 @@ export class MemoryReflexApp {
     // When a stimulus already owns an async recall, that recall feeds the pool
     // through noteActivation. A second pool-warm request would duplicate the
     // same query; warm only when the first request has no Need-driven recall.
+    let warmedPoolNeed = null;
     if (newUserTurn && this.config.initialRecall.enabled && !initialRecallRan && stimuli.length && stimulusNeedCount === 0) {
-      this.warmActivationPool({ state, mode, taskText: state.taskFrame?.question ?? state.taskSummary });
+      warmedPoolNeed = this.warmActivationPool({ state, mode, taskText: state.taskFrame?.question ?? state.taskSummary });
+    }
+    // Candidate Discovery does not require an admitted Need. It is scheduled
+    // only for a task-like new turn and only when the pool-warm path did not
+    // already issue the same speculative query.
+    // A pool hit already answers this turn's first decision. Prefetching again
+    // would spend a backend call for candidates the pool already holds.
+    if (newUserTurn && !warmedPoolNeed && state.poolHitNeedIds.size === 0 && this.config.activationPool.enabled) {
+      this.discoverActivation({
+        state, mode, trigger: "task",
+        text: state.taskFrame?.question ?? state.taskSummary ?? "",
+        entities: [...(state.taskFrame?.entities ?? [])]
+      });
     }
     this.expandGraphCandidates(view, state);
     this.applyKnowledgeValidity({ open, view, state });
@@ -1459,6 +1748,8 @@ export class MemoryReflexApp {
         this.loggers.failures.write("context_awareness_failed", { error: String(error?.message ?? error) });
       }
     }
+    await this.supplementPoolInsufficiency({ state, view, open, mode, contextKnowledge });
+    this.discoverPotentialNeeds({ state, view, open, contextKnowledge, mode });
     const sessionDedup = this.config.sessionDedup.enabled;
     const sessionKnowledge = mode === "shadow" ? state.shadowKnowledge : state.sessionKnowledge;
     const runtimeFacts = {
@@ -1774,10 +2065,25 @@ export class MemoryReflexApp {
     // A real tool observation is a local activation signal for candidates the
     // task pool already holds. This never creates a Need, never writes Known,
     // and never injects by itself.
+    this.updateBehaviorIntent({
+      state, tool: exec.name, text, isError, repeated,
+      successNovelty: Boolean(successNovelty || successBinding)
+    });
     this.observeActivationPool({
       state, text, mode: this.mode,
-      entities: [...new Set([...(focusEntities ?? []), ...(state.entities ?? [])])].slice(0, 20)
+      entities: [...new Set([...(focusEntities ?? []), ...(state.entities ?? [])])].slice(0, 20),
+      evidenceId: exec.callId ?? (exec.name + ":" + state.step + ":" + state.execHistory.length)
     });
+    // A successful observation can change the operation object even when no
+    // Need was admitted. Discovery is asynchronous and never blocks the turn.
+    if (newEntities.length || conflicts.length || successBinding || disclosure) {
+      this.discoverActivation({
+        state, mode: this.mode, trigger: "tool-observation",
+        text: state.taskFrame?.question ?? state.taskSummary ?? "",
+        entities: [...new Set([...(state.taskFrame?.entities ?? []), ...(focusEntities ?? [])])].slice(0, 12),
+        objectText: (newEntities.length ? newEntities : focusEntities).join(" ") || text.slice(0, 160)
+      });
+    }
     if (this.config.extraction.enabled && text.includes(this.config.extraction.marker)) {
       const extracted = extractMarkedFacts({
         text,

@@ -36,12 +36,18 @@ export function formatInjection({ groups, config, messageId }) {
     lines.push(`<need id="${g.need.id}" kind="${g.need.kind}" gap="${g.need.gap.type}">`);
     for (const f of fresh) {
       const label = LEVEL_LABEL[f.evidenceLevel] ?? f.evidenceLevel;
+      // These two fields are part of the coverage signature. If they differ
+      // from the short evidence label they must be visible in the injected
+      // text; otherwise suppression would be based on unseen metadata.
+      const status = f.evidenceStatus && f.evidenceStatus !== f.evidenceLevel
+        ? `｜证据状态:${f.evidenceStatus}` : "";
+      const lifecycle = f.lifecycleStatus ? `｜生命周期:${f.lifecycleStatus}` : "";
       if (g.recovery) {
         // §11.3: compaction may keep the conclusion but lose the conditions.
         // Restore only conditions and evidence pointers, never re-state the conclusion.
         lines.push(`- [${f.nativeId ?? f.id}｜${label}] 恢复条件/证据（不重复结论）`);
       } else {
-        lines.push(`- [${f.nativeId ?? f.id}｜${label}] ${f.statement}`);
+        lines.push(`- [${f.nativeId ?? f.id}｜${label}${status}${lifecycle}] ${f.statement}`);
       }
       if (f.knowledgeValidity?.marker) lines.push(`  知识有效性：${f.knowledgeValidity.marker}`);
       if (f.knowledgeValidity?.annotation) lines.push(`  知识演进：${f.knowledgeValidity.annotation}`);

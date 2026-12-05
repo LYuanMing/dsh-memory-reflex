@@ -1650,3 +1650,14 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - 请求证据层级：Provider 记录实际 HTTP 请求体，不是插件自造 mock request；但仍是脚本化响应，不能证明模型认知收益，也不能升级为生产 `requestEvidence=verified`。
 - 未测：I0–I3 配对、首请求额外延迟、池峰值内存、真实任务必要知识错误抑制率、compaction 前后真实请求、请求截断、事务失败/重试真实路径、子 Agent 并发。`P1_EVALUATION.json` 中保留 `NOT_EXECUTED/NOT_MEASURED`。
 - 生产：`mode=shadow`、`tier2.enabled=false`、`sessionDedup.enabled=false`、`activationPool/initialRecall` 默认关闭；release-check 仍只有 `shadow-window` 一项 block。D-211/D-212。
+
+### 2.115 P1 收尾 I0–I3 与 P2 潜在 Need（2026-12-05，机制级）
+
+- 性质：受控 App 用固定 mock router；真实 DSH 用脚本化 OpenAI-compatible provider，不调用模型。评估的是“请求中有什么、后端调用几次、proposal 是否越权”，不是答案正确率或认知收益。
+- Candidate Discovery：任务/工具观察可在没有 admitted Need 时触发一次有界预取；不写 Known、不写 injection ledger、不改变 messages。测试 `candidate-discovery.test.mjs` 7/7。
+- 命中分级与补查：`candidate/eligible/sufficient/backfill`；池 sufficient 零 backend；不合格 1 次 sync 补查；backend 弃权或超时不注入。`pool-sufficiency.test.mjs` 4/4。
+- 受控 I0–I3：I0 0 calls/无块；I1 turn2 1 call/无块；I2 turn2 1 call/有块；I3 turn1 discovery 1 call、turn2 0 calls/有块、池三级命中各 1、backfills 0。`docs/P1_EVALUATION.json` `controlled.pass=true`。
+- 真实 DSH I0–I3：I0 全 0；I1 各 1 OV/0 块；I2 首请求 1 块/1 OV；I3 首请求 1 块/2 OV（多出为 discovery）；unrelated 全 0；工具错误有界召回后安全 abstain。原始序列化请求在 `eval/results/p1-ablation/`。
+- P2：知识驱动潜在 Need 11/11 用例符合预期（5 proposal / 6 abstain），覆盖 condition/exception/dependency/conflict/failure gap 与已覆盖/无绑定/neutral/无候选/关闭；proposal 只写 `potentialNeeds`，不 admit、不注入、不阻塞工具。`docs/P2_NEED_PERCEPTION_EVALUATION.json`。
+- 测试：标准 678 / 660 pass / 0 fail / 18 skipped（`docs/evidence/tests-p1p2-20261205.txt`，51,816 B，SHA256 `93A5A212…CA31F`）；full live 678/678、0 skip（`docs/evidence/tests-live-p1p2-20261205.txt`，51,722 B，SHA256 `31E825EA…CC0FBB`），隔离 1940/1945/1946 本轮启动后停止，生产配置未改。
+- 限制：受控检索是固定 mock；真实 DSH 每个 scenario 新进程，池不跨进程；池命中后候选被后续资格门丢弃时首请求安全 abstain，不二次补查；后台 refresh 未执行；未做高并发资源压力。生产仍 shadow。

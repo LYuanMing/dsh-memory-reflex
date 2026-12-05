@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "kind": "p2-need-perception-evaluation-v1",
+  "generatedAt": "2026-12-05T15:09:28.798Z",
+  "policy": {
+    "authority": "proposal_only",
+    "injectionAuthority": false,
+    "requires": [
+      "current task/decision binding",
+      "missing context or concrete gap",
+      "activated candidate source",
+      "impact",
+      "uncertainty",
+      "mis-prompt risk"
+    ]
+  },
+  "cases": [
+    {
+      "name": "missing condition on a task-relevant activated fact",
+      "expected": "condition_gap",
+      "actual": "condition_gap",
+      "pass": true,
+      "proposalCount": 1,
+      "authority": "proposal_only",
+      "status": "proposal",
+      "question": "当前任务「实现 DAO 路由注册」是否需要考虑：ACK 门控已确认",
+      "detail": ""
+    },
+    {
+      "name": "condition already present in the visible context",
+      "expected": "none",
+      "actual": "none",
+      "pass": true,
+      "proposalCount": 0,
+      "authority": null,
+      "status": null,
+      "question": null,
+      "detail": ""
+    },
+    {
+      "name": "historical exception without a condition field",
+      "expected": "exception_gap",
+      "actual": "exception_gap",
+      "pass": true,
+      "proposalCount": 1,
+      "authority": "proposal_only",
+      "status": "proposal",
+      "question": "当前任务「实现 DAO 路由注册」是否需要考虑：无 ACK 时不得注册路由",
+      "detail": ""
+    },
+    {
+      "name": "unconfirmed dependency",
+      "expected": "dependency_gap",
+      "actual": "dependency_gap",
+      "pass": true,
+      "proposalCount": 1,
+      "authority": "proposal_only",
+      "status": "proposal",
+      "question": "当前任务「实现 DAO 路由注册」是否需要考虑：F000",
+      "detail": ""
+    },
+    {
+      "name": "live conflict against visible context",
+      "expected": "conflict_gap",
+      "actual": "conflict_gap",
+      "pass": true,
+      "proposalCount": 1,
+      "authority": "proposal_only",
+      "status": "proposal",
+      "question": "当前任务「实现 DAO 路由注册」是否需要考虑：当前值 5000 与历史值 3000 冲突",
+      "detail": ""
+    },
+    {
+      "name": "repeated failure in an implementing task",
+      "expected": "failure_gap",
+      "actual": "failure_gap",
+      "pass": true,
+      "proposalCount": 1,
+      "authority": "proposal_only",
+      "status": "proposal",
+      "question": "当前任务「实现 DAO 路由注册」是否需要考虑：历史失败/反例",
+      "detail": ""
+    },
+    {
+      "name": "relevant fact already covered by an open Need",
+      "expected": "none",
+      "actual": "none",
+      "pass": true,
+      "proposalCount": 0,
+      "authority": null,
+      "status": null,
+      "question": null,
+      "detail": ""
+    },
+    {
+      "name": "relevant fact without a task or decision binding",
+      "expected": "none",
+      "actual": "none",
+      "pass": true,
+      "proposalCount": 0,
+      "authority": null,
+      "status": null,
+      "question": null,
+      "detail": ""
+    },
+    {
+      "name": "neutral fact with no gap, conflict or failure",
+      "expected": "none",
+      "actual": "none",
+      "pass": true,
+      "proposalCount": 0,
+      "authority": null,
+      "status": null,
+      "question": null,
+      "detail": ""
+    },
+    {
+      "name": "no activated candidate",
+      "expected": "none",
+      "actual": "none",
+      "pass": true,
+      "proposalCount": 0,
+      "authority": null,
+      "status": null,
+      "question": null,
+      "detail": ""
+    },
+    {
+      "name": "disabled potentialNeed produces nothing",
+      "expected": "none",
+      "actual": "none",
+      "pass": true,
+      "proposalCount": 0,
+      "authority": null,
+      "status": null,
+      "question": null,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 11,
+    "pass": 11,
+    "fail": 0,
+    "proposals": 5,
+    "abstentions": 6
+  },
+  "unresolved": [
+    {
+      "case": "ACK 门控已确认",
+      "why": "无法从字符串判断它是任务前置条件、实现细节还是已经满足的环境事实；当前按 lexical/context 缺失提出 proposal。"
+    },
+    {
+      "case": "NO_ROUTE 失败",
+      "why": "同一错误码可能是错误路径也可能是预期控制流；当前只把它作为 failure_gap 线索，不判定根因。"
+    },
+    {
+      "case": "同对象新增条件",
+      "why": "新条件可能替代旧范围，也可能只是补充；当前 proposal 不决定 supersede/add。"
+    }
+  ],
+  "pass": true
+}

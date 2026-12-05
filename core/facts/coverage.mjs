@@ -32,8 +32,12 @@ function uniqueSorted(values) {
  */
 export function coverageSignature(fact) {
   const statement = normalizeStatement(fact?.statement);
-  const semantics = factSemantics(fact ?? {});
   const assertionType = fact?.assertionType ?? classifyAssertion(fact?.statement ?? "", { tags: fact?.tags ?? [] });
+  // Only fields that formatInjection actually makes visible belong in the
+  // coverage signature. owner/attribute/entities/modality/validity-window are
+  // applicability signals: they change how a candidate is judged, not what
+  // knowledge the Agent has already seen. Including them here suppressed a
+  // candidate as "known" even though the injector never rendered them.
   return {
     statement,
     assertionType,
@@ -41,7 +45,14 @@ export function coverageSignature(fact) {
     exceptions: uniqueSorted(listOf(fact?.exceptions)),
     evidenceLevel: normalizeSpace(String(fact?.evidenceLevel ?? fact?.evidence_level ?? "")),
     evidenceStatus: normalizeSpace(String(fact?.evidenceStatus ?? "")),
-    lifecycleStatus: normalizeSpace(String(fact?.lifecycleStatus ?? fact?.lifecycle_status ?? "")),
+    lifecycleStatus: normalizeSpace(String(fact?.lifecycleStatus ?? fact?.lifecycle_status ?? ""))
+  };
+}
+
+/** Applicability is a separate projection; it never suppresses coverage. */
+export function applicabilitySignature(fact) {
+  const semantics = factSemantics(fact ?? {});
+  return {
     modality: semantics.modality ?? "unknown",
     owner: semantics.owner ?? null,
     attribute: semantics.attribute ?? null,
@@ -74,12 +85,9 @@ export function compareCoverage(previous, next) {
   if (previous.assertionType !== next.assertionType) changes.push({ field: "assertionType", added: [next.assertionType], removed: [previous.assertionType] });
   changes.push(...diffList(previous.conditions, next.conditions, "conditions"));
   changes.push(...diffList(previous.exceptions, next.exceptions, "exceptions"));
-  changes.push(...diffList(previous.entities, next.entities, "entities"));
-  for (const field of ["evidenceLevel", "evidenceStatus", "lifecycleStatus", "modality", "owner", "attribute"]) {
+  for (const field of ["evidenceLevel", "evidenceStatus", "lifecycleStatus"]) {
     if (previous[field] !== next[field]) changes.push({ field, added: [next[field]], removed: [previous[field]] });
   }
-  if (previous.validFrom !== next.validFrom) changes.push({ field: "validFrom", added: [next.validFrom], removed: [previous.validFrom] });
-  if (previous.validTo !== next.validTo) changes.push({ field: "validTo", added: [next.validTo], removed: [previous.validTo] });
   const substantive = changes.some((c) => c.field !== "statement");
   return { changed: changes.length > 0, substantive, changes };
 }
@@ -105,9 +113,5 @@ export function coverageStateFor(changes = []) {
   if (fields.has("evidenceLevel") || fields.has("evidenceStatus")) {
     return { coverage: "evidence_insufficient", reason: "evidence_changed" };
   }
-  if (fields.has("modality") || fields.has("owner") || fields.has("attribute") || fields.has("entities")) {
-    return { coverage: "partially_known", reason: "applicability_changed" };
-  }
-  if (fields.has("validFrom") || fields.has("validTo")) return { coverage: "outdated", reason: "validity_window_changed" };
   return { coverage: "partially_known", reason: "semantic_coverage_changed" };
 }

@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "kind": "p1-controlled-ablation-v1",
+  "generatedAt": "2026-12-05T15:11:10.584Z",
+  "fixture": {
+    "id": "F001",
+    "revision": "r1",
+    "native": true,
+    "statement": "DAO 路由注册的 ACK 参数是 5000。",
+    "tags": [
+      "已验证"
+    ],
+    "evidenceLevel": "verified",
+    "evidenceLevels": [
+      "verified"
+    ],
+    "evidenceStatus": "verified",
+    "conditions": [],
+    "exceptions": [],
+    "answersGap": [
+      "parameter"
+    ],
+    "entities": [
+      "DAO",
+      "ACK"
+    ],
+    "relations": [],
+    "requires": [],
+    "sourceUri": "viking://user/admin/memories/topics/fixture/dao.md",
+    "scopeUri": "viking://user/admin/memories/topics/fixture/",
+    "docRevision": "d1",
+    "negation": false,
+    "hedge": false,
+    "fetchedAt": 1796483470584,
+    "lastUsedStep": 2
+  },
+  "arms": {
+    "I0": {
+      "label": "旧 B0：无 Reflex 状态",
+      "config": {
+        "mode": "off",
+        "activationPool": false,
+        "initialRecall": false
+      },
+      "turns": [
+        {
+          "name": "task-without-need",
+          "user": "现在开始实现 DAO 路由注册机制。",
+          "calls": 0,
+          "queries": [],
+          "messages": 1,
+          "hasBlock": false,
+          "needs": [],
+          "pool": null,
+          "potential": 0
+        },
+        {
+          "name": "follow-up-question",
+          "user": "DAO 路由注册的 ACK 参数是什么？",
+          "calls": 0,
+          "queries": [],
+          "firstRequest": {
+            "messages": 1,
+            "hasBlock": false,
+            "blocks": []
+          },
+          "messages": 1,
+          "hasBlock": false,
+          "needs": [],
+          "pool": null,
+          "poolMetrics": {
+            "candidateHits": 0,
+            "eligibleHits": 0,
+            "sufficientHits": 0,
+            "backfills": 0,
+            "backfillAsync": 0,
+            "backfillSuccess": 0,
+            "backfillSkipped": 0
+          },
+          "injections": 0,
+          "ledgerRecords": 0
+        }
+      ],
+      "summary": {
+        "turn1Calls": 0,
+        "turn2Calls": 0,
+        "firstRequestHasBlock": false,
+        "firstRequestMessages": 1,
+        "poolHit": false,
+        "sufficientHit": false,
+        "backfills": 0,
+        "injected": false,
+        "ledgerRecords": 0
+      }
+    },
+    "I1": {
+      "label": "P0 State，无 IR/池",
+      "config": {
+        "mode": "active",
+        "activationPool": false,
+        "initialRecall": false
+      },
+      "turns": [
+        {
+          "name": "task-without-need",
+          "user": "现在开始实现 DAO 路由注册机制。",
+          "calls": 0,
+          "queries": [],
+          "messages": 1,
+          "hasBlock": false,
+          "needs": [],
+          "pool": null,
+          "potential": 0
+        },
+        {
+          "name": "follow-up-question",
+          "user": "DAO 路由注册的 ACK 参数是什么？",
+          "calls": 1,
+          "queries": [
+            "DAO 路由注册的 ACK 参数是什么？ DAO ACK 路由注册 parameter 回答或推进：DAO 路由注册的 ACK 参数是什么？ 参数 配置 值"
+          ],
+          "firstRequest": {
+            "messages": 1,
+            "hasBlock": false,
+            "blocks": []
+          },
+          "messages": 1,
+          "hasBlock": false,
+          "needs": [
+            {
+              "rule": "R1",
+              "status": "open"
+            }
+          ],
+          "pool": null,
+          "poolMetrics": {
+            "candidateHits": 0,
+            "eligibleHits": 0,
+            "sufficientHits": 0,
+            "backfills": 0,
+            "backfillAsync": 0,
+            "backfillSuccess": 0,
+            "backfillSkipped": 0
+          },
+          "injections": 0,
+          "ledgerRecords": 0
+        }
+      ],
+      "summary": {
+        "turn1Calls": 0,
+        "turn2Calls": 1,
+        "firstRequestHasBlock": false,
+        "firstRequestMessages": 1,
+        "poolHit": false,
+        "sufficientHit": false,
+        "backfills": 0,
+        "injected": false,
+        "ledgerRecords": 0
+      }
+    },
+    "I2": {
+      "label": "P0 State + Initial Recall",
+      "config": {
+        "mode": "active",
+        "activationPool": false,
+        "initialRecall": true
+      },
+      "turns": [
+        {
+          "name": "task-without-need",
+          "user": "现在开始实现 DAO 路由注册机制。",
+          "calls": 0,
+          "queries": [],
+          "messages": 1,
+          "hasBlock": false,
+          "needs": [],
+          "pool": null,
+          "potential": 0
+        },
+        {
+          "name": "follow-up-question",
+          "user": "DAO 路由注册的 ACK 参数是什么？",
+          "calls": 1,
+          "queries": [
+            "DAO 路由注册的 ACK 参数是什么？ DAO ACK 路由注册 parameter 回答或推进：DAO 路由注册的 ACK 参数是什么？ 参数 配置 值"
+          ],
+          "firstRequest": {
+            "messages": 2,
+            "hasBlock": true,
+            "blocks": [
+              "{\"id\":\"reflex-6b4fa544-78ed-4fe1-94ee-9747d6a5755c\",\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-aede67dd-f24c-4c3b-aaac-91b8eb3c2af6\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [F001｜已验证] DAO 路由注册的 ACK 参数是 5000。\\n  知识有效性：当前有效性未记录：条件化参考\\n  来源：viking://user/admin/memories/topics/fixture/dao.md\\n</need>\\n</memory-reflex>\"}],\"source\":{\"kind\":\"plugin:dsh-memory-reflex\",\"plugin\":\"dsh-memory-reflex\",\"form\":\"notice\",\"summary\":\"本次回忆：1 条必要事实（156 tokens）\"}}"
+            ]
+          },
+          "messages": 2,
+          "hasBlock": true,
+          "needs": [
+            {
+              "rule": "R1",
+              "status": "partially_satisfied"
+            }
+          ],
+          "pool": null,
+          "poolMetrics": {
+            "candidateHits": 0,
+            "eligibleHits": 0,
+            "sufficientHits": 0,
+            "backfills": 0,
+            "backfillAsync": 0,
+            "backfillSuccess": 0,
+            "backfillSkipped": 0
+          },
+          "injections": 0,
+          "ledgerRecords": 0
+        }
+      ],
+      "summary": {
+        "turn1Calls": 0,
+        "turn2Calls": 1,
+        "firstRequestHasBlock": true,
+        "firstRequestMessages": 2,
+        "poolHit": false,
+        "sufficientHit": false,
+        "backfills": 0,
+        "injected": true,
+        "ledgerRecords": 0
+      }
+    },
+    "I3": {
+      "label": "P0 State + IR + Activation Pool",
+      "config": {
+        "mode": "active",
+        "activationPool": true,
+        "initialRecall": true
+      },
+      "turns": [
+        {
+          "name": "task-without-need",
+          "user": "现在开始实现 DAO 路由注册机制。",
+          "calls": 1,
+          "queries": [
+            "当前任务语义发生变化。任务：现在开始实现 DAO 路由注册机制。；当前对象：现在开始实现 DAO 路由注册机制。。请检索与该对象相关的历史条件、限制、失败方案、例外、反例和状态机决策。 回答或推进：现在开始实现 DAO 路由注册机制。 条件 前提 仅当"
+          ],
+          "messages": 1,
+          "hasBlock": false,
+          "needs": [],
+          "pool": {
+            "sessionId": "session-controlled-I3",
+            "generation": 0,
+            "size": 1,
+            "bytes": 600,
+            "soft": 24,
+            "hard": 48,
+            "maxBytes": 65536,
+            "lanes": {
+              "task": 1,
+              "local": 0
+            },
+            "counterexamples": 0,
+            "sourceClasses": {
+              "agent-derived": 1
+            },
+            "tombstones": 0,
+            "updates": 1,
+            "evictions": 0,
+            "matchHits": 0,
+            "limits": {
+              "perNeed": 64,
+              "inFlight": 4,
+              "unmerged": 128,
+              "tombstones": 64,
+              "sessionIndex": 512
+            }
+          },
+          "potential": 0
+        },
+        {
+          "name": "follow-up-question",
+          "user": "DAO 路由注册的 ACK 参数是什么？",
+          "calls": 0,
+          "queries": [],
+          "firstRequest": {
+            "messages": 2,
+            "hasBlock": true,
+            "blocks": [
+              "{\"id\":\"reflex-eb7c47e6-cec6-4730-aa1f-158b1f2b7f3d\",\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-5b3ea4c4-de5b-46a0-a5d0-1d8b95919701\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [F001｜已验证] DAO 路由注册的 ACK 参数是 5000。\\n  知识有效性：当前有效性未记录：条件化参考\\n  来源：viking://user/admin/memories/topics/fixture/dao.md\\n</need>\\n</memory-reflex>\"}],\"source\":{\"kind\":\"plugin:dsh-memory-reflex\",\"plugin\":\"dsh-memory-reflex\",\"form\":\"notice\",\"summary\":\"本次回忆：1 条必要事实（156 tokens）\"}}"
+            ]
+          },
+          "messages": 2,
+          "hasBlock": true,
+          "needs": [
+            {
+              "rule": "R1",
+              "status": "partially_satisfied"
+            }
+          ],
+          "pool": {
+            "sessionId": "session-controlled-I3",
+            "generation": 0,
+            "size": 1,
+            "bytes": 599,
+            "soft": 24,
+            "hard": 48,
+            "maxBytes": 65536,
+            "lanes": {
+              "task": 1,
+              "local": 0
+            },
+            "counterexamples": 0,
+            "sourceClasses": {
+              "agent-derived": 1
+            },
+            "tombstones": 0,
+            "updates": 2,
+            "evictions": 0,
+            "matchHits": 1,
+            "limits": {
+              "perNeed": 64,
+              "inFlight": 4,
+              "unmerged": 128,
+              "tombstones": 64,
+              "sessionIndex": 512
+            }
+          },
+          "poolMetrics": {
+            "candidateHits": 1,
+            "eligibleHits": 1,
+            "sufficientHits": 1,
+            "backfills": 0,
+            "backfillAsync": 0,
+            "backfillSuccess": 0,
+            "backfillSkipped": 0
+          },
+          "injections": 0,
+          "ledgerRecords": 0
+        }
+      ],
+      "summary": {
+        "turn1Calls": 1,
+        "turn2Calls": 0,
+        "firstRequestHasBlock": true,
+        "firstRequestMessages": 2,
+        "poolHit": true,
+        "sufficientHit": true,
+        "backfills": 0,
+        "injected": true,
+        "ledgerRecords": 0
+      }
+    }
+  },
+  "checks": {
+    "I0_no_backend_and_no_block": true,
+    "I1_request_has_no_block": true,
+    "I2_first_request_has_block": true,
+    "I3_pool_hit_avoids_backend": true,
+    "I3_first_request_has_block": true
+  },
+  "pass": true
+}

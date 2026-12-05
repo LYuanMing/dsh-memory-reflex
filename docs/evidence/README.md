@@ -1672,3 +1672,18 @@
 - 未测：compaction 前后真实请求、请求截断、多 Need 单次真实请求、事务失败/重试真实路径、子 Agent 并发、I0–I3 消融、峰值内存。`P1_EVALUATION.json` 中为 `NOT_MEASURED` 或 `NOT_EXECUTED`。
 - 冻结文档：`ACTIVE_KNOWLEDGE_POOL_DESIGN.md` 身份规则已对齐 P0，新 SHA256 `6245E394C083B8154A4E281C3AA2BDEFD249ABDBAFE32F543AE10801F7707CAF`；`PHASE1_CONTRACT_FREEZE.md` 记录变更。
 - 生产边界：未改 DSH runtime、官方 OpenViking 插件、知识库/索引/后端配置；未启用 Active/Tier2/sessionDedup。
+
+## 176. P1 收尾、I0–I3 消融与 P2 潜在 Need（2026-12-05）
+
+- 范围：m53483 的 P1 有限收尾 + P2 知识驱动潜在 Need。基线 `9f3090f`；本轮改动见当前提交。生产 `mode=shadow`、`tier2.enabled=false`、`sessionDedup.enabled=false`，所有新开关默认关闭。
+- P1 Candidate Discovery：`core/activation/discovery.mjs` 脱离 Need 预取；任务指纹/工具观察触发；不 admit、不注入、不写 Known。测试 `candidate-discovery.test.mjs` 7/7：无 Need 任务发现、工具新对象同 step、fingerprint 去重、迟到结果 stale、shadow 隔离池、关闭零调用、任务切换清池。
+- P1 命中分级/补查：`candidate/eligible/sufficient/backfill` 指标；池 sufficient 零 backend；不合格 1 次 sync 补查；backend 弃权/超时不注入。测试 `pool-sufficiency.test.mjs` 4/4。
+- P1 资源/来源：taskReserve、counterexampleReserve、resetTask generation、shadow 池、sourceClasses/evidenceIds；`activation-pool.test.mjs` 14/14。coverageSignature 只含可渲染字段（statement/assertionType/conditions/exceptions/evidenceLevel/evidenceStatus/lifecycleStatus），applicability 仅用于适用性；coverage+format 29/29。
+- 受控 I0–I3：`eval/p1-controlled-ablation.mjs`。I0 0 calls/无块；I1 turn2 1 call/无块；I2 turn2 1 call/有块；I3 turn1 discovery 1 call、turn2 0 calls/有块、池 `candidate/eligible/sufficient=1`。输出 `eval/results/p1-controlled/`。
+- 真实 DSH I0–I3：`eval/dsh-request-observation.mjs` + `eval/run-p1-ablation.mjs`，5 scenario × 4 臂。I0 全 0；I1 各 1 次 OV、0 块；I2 首请求 1 块/1 OV；I3 首请求 1 块/2 OV（多出的是 discovery prefetch）；unrelated 全 0。原始请求 `eval/results/p1-ablation/I*/serialized-requests.jsonl`。
+- 聚合：`docs/P1_EVALUATION.json`（19,014 B，SHA256 `201812816A23FE8BC49F78BBFB422DA0BD76AA6961C3F30179DC8AECDBD48A07`），`pass=true`。报告 `docs/P1_CLOSURE_REPORT.md`（10,884 B，SHA256 `4AE7A4E889FE0E49FA06693CF190DE85ECE6F0B31423873741961EFD6B0DA790`）。
+- P2 潜在 Need：`core/need/bidirectional.mjs` 只产出 `status=proposal`、`authority=proposal_only`；要求任务/决策绑定、具体缺口、激活候选、影响、不确定性、误提示风险；不 admit、不注入、不阻塞工具、不读私有 CoT。`potential-need.test.mjs` 7/7。
+- P2 语义评测：`eval/p2-need-perception.mjs` 11/11；5 proposal、6 abstain；覆盖 condition/exception/dependency/conflict/failure gap 与已覆盖/无绑定/neutral/无候选/关闭。输出 `docs/P2_NEED_PERCEPTION_EVALUATION.json`（4,548 B，SHA256 `A1708EE4660878A8407720D11D448F6DA81BEB7DF45540D308F2522B9AB799FA`）；报告 `docs/P2_BIDIRECTIONAL_NEED_IMPLEMENTATION.md`（8,326 B，SHA256 `8341189B7AE2888881E7ECF541C96B5660E91CD46085A0AA9E66C0D0BEDAEA4F`）。
+- 全量标准：678 tests / 660 pass / 0 fail / 18 skipped，exit 0，`tests-p1p2-20261205.txt`（51,816 B，SHA256 `93A5A21241A7FDD0B97F4BCF469CC2EC291F05DFFA28C0A7365E74DCD01CA31F`）。
+- full live：678 tests / 678 pass / 0 skip / 0 fail，`tests-live-p1p2-20261205.txt`（51,722 B，SHA256 `31E825EA95F6FF62AEDC2BC97A122453D5E3B0F1E6D82A33D600B3217FCC0FBB`）。本轮启动隔离 Fact API 1940/1945/1946（只读、独立 registry/KSC 快照），OpenViking 实时查询走现有 1934；未改生产配置，跑完已停止隔离服务。
+- 限制：受控检索是固定 mock router；真实 DSH provider 是脚本化 endpoint，不调用模型；不证明认知收益。CLI 每 scenario 新进程，池不跨进程；池命中后候选被后续资格门丢弃时首请求安全 abstain，不二次补查；后台 refresh 未执行；未做高并发资源压力。

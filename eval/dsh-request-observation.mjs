@@ -18,6 +18,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, "..");
 const outRoot = process.argv[2] ? path.resolve(process.argv[2]) : path.join(repo, "eval", "results", "dsh-request-observation");
+const arm = String(process.env.P1_ARM || "I3").toUpperCase();
+if (!["I0", "I1", "I2", "I3"].includes(arm)) throw new Error("P1_ARM must be I0, I1, I2 or I3");
 const cli = process.env.DSH_CLI || "D:/DSHarness/resources/runtime/cli/bin/dsh.cmd";
 const topicUri = "viking://user/admin/memories/topics/fixture/device.md";
 const topic = [
@@ -83,7 +85,7 @@ async function startObserver() {
   return { state, ov, llm, ovPort: ov.address().port, llmPort: llm.address().port };
 }
 
-function writeProfile(home, ovPort, llmPort, auditDir) {
+function writeProfile(home, ovPort, llmPort, auditDir, armName) {
   const profile = path.join(home, "profiles", "headless");
   fs.mkdirSync(profile, { recursive: true });
   fs.writeFileSync(path.join(home, "profiles", "headless", "package.json"), JSON.stringify({
@@ -115,7 +117,7 @@ function writeProfile(home, ovPort, llmPort, auditDir) {
     - id: dsh-memory-reflex
       name: '${pluginPath}'
       config:
-        mode: active
+        mode: ${armName === "I0" ? "off" : "active"}
         scope:
           project: fixture
         retrieval:
@@ -136,13 +138,17 @@ function writeProfile(home, ovPort, llmPort, auditDir) {
         sessionDedup:
           enabled: false
         activationPool:
-          enabled: true
+          enabled: ${armName === "I3"}
           shadowOnly: false
+          discovery:
+            enabled: ${armName === "I3"}
         initialRecall:
-          enabled: true
+          enabled: ${armName === "I2" || armName === "I3"}
           useBoundedSync: true
           syncBudgetMs: 800
           syncBackendCalls: 1
+        potentialNeed:
+          enabled: false
         persistence:
           enabled: false
         audit:
@@ -203,11 +209,12 @@ function summarizeMainRequests(requests, sessionIdOfRun) {
 
 const observer = await startObserver();
 const home = path.join(outRoot, "home");
-writeProfile(home, observer.ovPort, observer.llmPort, path.join(outRoot, "audit"));
+writeProfile(home, observer.ovPort, observer.llmPort, path.join(outRoot, "audit"), arm);
 const cwd = path.join(outRoot, "cwd");
 fs.mkdirSync(cwd, { recursive: true });
 
-const report = { generatedAt: new Date().toISOString(), cli, observerPorts: { ov: observer.ovPort, llm: observer.llmPort }, scenarios: [] };
+const report = { generatedAt: new Date().toISOString(), arm, cli, observerPorts: { ov: observer.ovPort, llm: observer.llmPort }, scenarios: [] };
+const rawRequestsPath = path.join(outRoot, "serialized-requests.jsonl");
 
 async function scenario(name, prompt, sessionId = null) {
   const ovBefore = observer.state.ov.length;
@@ -216,6 +223,11 @@ async function scenario(name, prompt, sessionId = null) {
   const newRequests = observer.state.llm.slice(llmBefore);
   const newOv = observer.state.ov.slice(ovBefore);
   const summary = summarizeMainRequests(newRequests);
+  for (const row of summary) {
+    if (row.kind !== "main") continue;
+    const request = newRequests[row.index - 1];
+    fs.appendFileSync(rawRequestsPath, JSON.stringify({ arm, scenario: name, requestIndex: row.index, body: request?.body ?? null }) + "\n");
+  }
   const record = {
     name, prompt, requestedSessionId: sessionId, sessionId: run.sessionId,
     exitCode: run.code, signal: run.signal,

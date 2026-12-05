@@ -123,6 +123,42 @@ test("known or redundant facts receive a lower activation", () => {
   assert.ok(b < a);
 });
 
+test("the task lane floor is enforced before soft capacity evicts durable task entries", () => {
+  const p = pool({ capacity: { soft: 3, hard: 6, maxBytes: 65536, maxBytesHard: 131072 }, lanes: { taskReserve: 0.67, localTtlSteps: 2, taskTtlSteps: 8 } });
+  p.upsert(ollama(), { task: 1, entity: 1 }, { step: 1, lane: "task" });
+  for (let i = 0; i < 4; i++) {
+    p.upsert(makeFact({
+      id: "F-local-" + i, nativeId: "F20" + i, statement: "局部观察 " + i + "。",
+      entities: ["local"], sourceUri: "viking://user/admin/memories/topics/runtime/local-" + i + ".md"
+    }), { task: 0, local: 0.2 }, { step: 1, lane: "local" });
+  }
+  assert.equal(p.stats().size, 3);
+  assert.equal(p.stats().lanes.task, 1);
+  assert.equal(p.match(makeNeed({ question: "Ollama timeout 多少？", entities: ["Ollama"] }), { step: 2 }).length, 1);
+});
+
+test("counterexamples retain a reserve until the hard cap wins", () => {
+  const p = pool({
+    capacity: { soft: 3, hard: 6, maxBytes: 65536, maxBytesHard: 131072 },
+    lanes: { taskReserve: 0.25, localTtlSteps: 2, taskTtlSteps: 8 },
+    eviction: { minKeep: 0.15, counterexampleReserve: 1 }
+  });
+  p.upsert(makeFact({ id: "F-ce", statement: "反例：这条路径失败。", entities: ["CE"], sourceUri: "viking://user/admin/memories/topics/runtime/ce.md" }), { task: 0 }, { step: 1, lane: "local", counterexample: true });
+  for (let i = 0; i < 4; i++) {
+    p.upsert(makeFact({ id: "F-fill-" + i, statement: "填充事实 " + i + "。", entities: ["fill"], sourceUri: "viking://user/admin/memories/topics/runtime/fill-" + i + ".md" }), { task: 0.1 }, { step: 1, lane: "local" });
+  }
+  assert.equal(p.stats().size, 3);
+  assert.equal(p.stats().counterexamples, 1);
+});
+
+test("resetTask clears entries and increments the generation", () => {
+  const p = pool();
+  p.upsert(ollama(), { task: 1 }, { step: 1, lane: "task" });
+  assert.equal(p.resetTask(2, "task_changed"), 1);
+  assert.equal(p.stats().size, 0);
+  assert.equal(p.stats().generation, 1);
+});
+
 test("invalidation removes an entry and clear resets bounded state", () => {
   const p = pool();
   const fact = ollama();
@@ -133,9 +169,9 @@ test("invalidation removes an entry and clear resets bounded state", () => {
   p.upsert(fact, { task: 1 }, { step: 3 });
   p.clear();
   assert.deepEqual(p.stats(), {
-    sessionId: "s-pool", size: 0, bytes: 0, soft: 24, hard: 48,
-    maxBytes: 65536, lanes: { task: 0, local: 0 }, tombstones: 0, updates: 0,
-    evictions: 0, matchHits: 0,
+    sessionId: "s-pool", generation: 0, size: 0, bytes: 0, soft: 24, hard: 48,
+    maxBytes: 65536, lanes: { task: 0, local: 0 }, counterexamples: 0, sourceClasses: {},
+    tombstones: 0, updates: 0, evictions: 0, matchHits: 0,
     limits: { perNeed: 8, inFlight: 4, unmerged: 16, tombstones: 4, sessionIndex: 16 }
   });
 });

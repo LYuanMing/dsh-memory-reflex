@@ -69,8 +69,8 @@
     },
     "evaluation": {
       "path": "docs/evaluation-report.md",
-      "sha256": "434188a969b9c7ca93e29541670bf72288b00f84719193d4cda38dfd23877c33",
-      "bytes": 223776
+      "sha256": "7cb4f752555ddcbccf77055ef5159157bcfca439eb92b77abec37e7770c0969f",
+      "bytes": 225885
     },
     "retrievalAttribution": {
       "path": "docs/retrieval-attribution-report.md",
@@ -219,8 +219,8 @@
     },
     "evidenceReadme": {
       "path": "docs/evidence/README.md",
-      "sha256": "75075270e42030926598be1f4c34d42106f1056e4b8b99995a385c7a648a19c2",
-      "bytes": 231923
+      "sha256": "51b87a5f02d7059513d87525a02cd611b79c1bac3de9e3eaa99acdd40ed511f8",
+      "bytes": 235642
     },
     "coverageExternalReview": {
       "path": "docs/evidence/COVERAGE-EXTERNAL-REVIEW-20261130.md",
@@ -1529,8 +1529,8 @@
     },
     "p1Evaluation": {
       "path": "docs/P1_EVALUATION.json",
-      "sha256": "079e6211c9494682567aa0496086c957d4260c0dc1f4b0c85c795a6ca3ab760b",
-      "bytes": 6213
+      "sha256": "201812816a23fe8bc49f78bbfb422da0bd76aa6961c3f30179dc8aecdbd48a07",
+      "bytes": 19014
     },
     "p0p1Tests": {
       "path": "docs/evidence/tests-p0p1-20261205.txt",
@@ -1556,6 +1556,31 @@
       "path": "docs/evidence/tests-live-p0p1-20261205.txt",
       "sha256": "90f5be78cd143a557f1419383a5bf9b2689c9b173ef47497be7af49d6f775a50",
       "bytes": 49177
+    },
+    "p1ClosureReport": {
+      "path": "docs/P1_CLOSURE_REPORT.md",
+      "sha256": "4ae7a4e889fe0e49fa06693cf190de85ece6f0b31423873741961efd6b0da790",
+      "bytes": 10884
+    },
+    "p2Implementation": {
+      "path": "docs/P2_BIDIRECTIONAL_NEED_IMPLEMENTATION.md",
+      "sha256": "8341189b7ae2888881e7ecf541c96b5660e91cd46085a0aa9e66c0d0bedaea4f",
+      "bytes": 8326
+    },
+    "p2Evaluation": {
+      "path": "docs/P2_NEED_PERCEPTION_EVALUATION.json",
+      "sha256": "a1708ee4660878a8407720d11d448f6da81beb7df45540d308f2522b9ab799fa",
+      "bytes": 4548
+    },
+    "p1p2Tests": {
+      "path": "docs/evidence/tests-p1p2-20261205.txt",
+      "sha256": "93a5a21241a7fdd0b97f4bcf469cc2ec291f05dffa28c0a7365e74dcd01ca31f",
+      "bytes": 51816
+    },
+    "p1p2Live": {
+      "path": "docs/evidence/tests-live-p1p2-20261205.txt",
+      "sha256": "31e825ea95f6ff62aedc2bc97a122453d5e3b0f1e6d82a33d600b3217fcc0fbb",
+      "bytes": 51722
     }
   },
   "acceptance": {
@@ -1610,17 +1635,17 @@
         "generatedAt": "2026-12-04T08:50:38.927Z"
       },
       "tests": {
-        "standard": "docs/evidence/tests-p0p1-20261205.txt",
-        "full": "docs/evidence/tests-live-p0p1-20261205.txt",
+        "standard": "docs/evidence/tests-p1p2-20261205.txt",
+        "full": "docs/evidence/tests-live-p1p2-20261205.txt",
         "count": {
-          "tests": 657,
-          "standardPass": 639,
+          "tests": 678,
+          "standardPass": 660,
           "skipped": 18,
-          "livePass": 657,
+          "livePass": 678,
           "liveSkipped": 0
         },
         "historical": false,
-        "note": "current P0/P1 standard and full live evidence"
+        "note": "current P1 closure + P2 standard and full live evidence"
       },
       "childIsolation": {
         "status": "pass",
@@ -8650,22 +8675,22 @@
     "openvikingProduction": "untouched",
     "officialPlugin": "0.5.42 untouched"
   },
-  "updatedAt": "2026-12-05T11:11:06.343Z",
+  "updatedAt": "2026-12-05T15:43:38.935Z",
   "repository": "https://github.com/LYuanMing/dsh-memory-reflex",
   "tests": {
-    "standard": "docs/evidence/tests-p0p1-20261205.txt",
-    "standardSha256": "43676069df071bd6b4f4b40b65de0cfb29aa69752d9896d9f65e5f05cd90e664",
-    "standardBytes": 49244,
+    "standard": "docs/evidence/tests-p1p2-20261205.txt",
+    "standardSha256": "93a5a21241a7fdd0b97f4bcf469cc2ec291f05dffa28c0a7365e74dcd01ca31f",
+    "standardBytes": 51816,
     "count": {
-      "tests": 657,
-      "standardPass": 639,
+      "tests": 678,
+      "standardPass": 660,
       "skipped": 18,
-      "livePass": 657,
+      "livePass": 678,
       "liveSkipped": 0
     },
-    "full": "docs/evidence/tests-live-p0p1-20261205.txt",
-    "fullSha256": "90f5be78cd143a557f1419383a5bf9b2689c9b173ef47497be7af49d6f775a50",
-    "fullBytes": 49177,
-    "note": "P0/P1 standard and full live; production remains shadow."
+    "full": "docs/evidence/tests-live-p1p2-20261205.txt",
+    "fullSha256": "31e825ea95f6ff62aedc2bc97a122453d5e3b0f1e6d82a33d600b3217fcc0fbb",
+    "fullBytes": 51722,
+    "note": "P1 closure + P2 proposal-only standard and full live; isolated Fact APIs 1940/1945/1946 were started for the live run and stopped afterwards."
   }
 }

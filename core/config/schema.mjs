@@ -124,6 +124,16 @@ export const DEFAULT_CONFIG = Object.freeze({
     shadowOnly: true,
     capacity: { soft: 24, hard: 48, maxBytes: 65536, maxBytesHard: 131072 },
     lanes: { taskReserve: 0.25, localTtlSteps: 6, taskTtlSteps: 24 },
+    // Candidate Discovery is independent of an admitted Need. It runs only when
+    // the pool is enabled and the context actually changed; everySteps is a
+    // minimum scheduling interval, not an unconditional backend timer.
+    discovery: {
+      enabled: true,
+      maxPerTurn: 2,
+      minTaskChars: 8,
+      minRelevance: 0.20,
+      contextReorientation: true
+    },
     refresh: { everySteps: 2, maxNewPerRefresh: 8, maxBackendCallsPerRefresh: 2, timeoutMs: 1200 },
     activation: {
       lambda: 0.8,
@@ -133,6 +143,17 @@ export const DEFAULT_CONFIG = Object.freeze({
     },
     eviction: { minKeep: 0.15, counterexampleReserve: 2 },
     limits: { perNeed: 64, inFlight: 4, unmerged: 128, tombstones: 64, sessionIndex: 512 }
+  },
+  // P2: knowledge-driven potential needs are proposals, not facts and not
+  // injection authority. The only supported authority is proposal_only until
+  // P3 reliability/applicability/cognitive-cueing contracts are accepted.
+  potentialNeed: {
+    enabled: false,
+    maxPerTurn: 2,
+    minRelevance: 0.25,
+    minActivation: 0,
+    requireDecisionBinding: true,
+    injectionAuthority: "proposal_only"
   },
   initialRecall: {
     // P1: a real new user turn may spend one shared bounded synchronous recall
@@ -575,6 +596,19 @@ export function normalizeConfig(user = {}) {
   for (const [key, value] of Object.entries({ "capacity.soft": pool.capacity.soft, "capacity.hard": pool.capacity.hard, "lanes.localTtlSteps": pool.lanes.localTtlSteps, "lanes.taskTtlSteps": pool.lanes.taskTtlSteps, "refresh.everySteps": pool.refresh.everySteps, "refresh.maxNewPerRefresh": pool.refresh.maxNewPerRefresh, "refresh.maxBackendCallsPerRefresh": pool.refresh.maxBackendCallsPerRefresh, "refresh.timeoutMs": pool.refresh.timeoutMs, "limits.perNeed": pool.limits.perNeed, "limits.inFlight": pool.limits.inFlight, "limits.unmerged": pool.limits.unmerged, "limits.tombstones": pool.limits.tombstones, "limits.sessionIndex": pool.limits.sessionIndex, "initialRecall.syncBudgetMs": cfg.initialRecall.syncBudgetMs, "initialRecall.syncBackendCalls": cfg.initialRecall.syncBackendCalls, "initialRecall.maxSyncNeeds": cfg.initialRecall.maxSyncNeeds })) {
     if (!Number.isInteger(value) || value < 1) throw new ConfigError(`activationPool.${key} must be a positive integer`, { value });
   }
+  const discovery = pool.discovery;
+  if (typeof discovery?.enabled !== "boolean") throw new ConfigError("activationPool.discovery.enabled must be boolean", {});
+  for (const [key, value] of Object.entries({
+    maxPerTurn: discovery.maxPerTurn, minTaskChars: discovery.minTaskChars
+  })) {
+    if (!Number.isInteger(value) || value < 1) throw new ConfigError("activationPool.discovery." + key + " must be a positive integer", { value });
+  }
+  if (!Number.isFinite(discovery.minRelevance) || discovery.minRelevance < 0 || discovery.minRelevance > 1) {
+    throw new ConfigError("activationPool.discovery.minRelevance must be within [0, 1]", { value: discovery.minRelevance });
+  }
+  if (typeof discovery.contextReorientation !== "boolean") {
+    throw new ConfigError("activationPool.discovery.contextReorientation must be boolean", {});
+  }
   if (typeof cfg.initialRecall.enabled !== "boolean" || typeof cfg.initialRecall.useBoundedSync !== "boolean"
     || typeof cfg.initialRecall.answerQuestions !== "boolean" || typeof cfg.initialRecall.asyncPoolWarm !== "boolean") {
     throw new ConfigError("initialRecall flags must be boolean", {});
@@ -588,11 +622,29 @@ export function normalizeConfig(user = {}) {
   if (!Number.isInteger(cfg.initialRecall.maxSyncNeeds) || cfg.initialRecall.maxSyncNeeds < 1 || cfg.initialRecall.maxSyncNeeds > 8) {
     throw new ConfigError("initialRecall.maxSyncNeeds must be an integer within [1, 8]", { value: cfg.initialRecall.maxSyncNeeds });
   }
-  if (cfg.initialRecall.enabled && !cfg.activationPool.enabled) {
-    throw new ConfigError("initialRecall.enabled=true requires activationPool.enabled=true", {});
-  }
+  // I2 must be runnable without the pool. Initial Recall falls back to the
+  // same unified on-demand recall when activationPool is disabled; a hard
+  // config dependency would make the I0-I3 ablation impossible.
   if (cfg.initialRecall.enabled && !cfg.initialRecall.useBoundedSync) {
     throw new ConfigError("initialRecall.enabled=true requires useBoundedSync=true", {});
+  }
+  const potential = cfg.potentialNeed;
+  if (typeof potential.enabled !== "boolean") throw new ConfigError("potentialNeed.enabled must be boolean", {});
+  if (potential.injectionAuthority !== "proposal_only") {
+    throw new ConfigError("potentialNeed.injectionAuthority must be proposal_only; P2 has no injection authority", { value: potential.injectionAuthority });
+  }
+  for (const key of ["maxPerTurn"]) {
+    if (!Number.isInteger(potential[key]) || potential[key] < 0 || potential[key] > 16) {
+      throw new ConfigError("potentialNeed." + key + " must be an integer within [0, 16]", { value: potential[key] });
+    }
+  }
+  for (const key of ["minRelevance", "minActivation"]) {
+    if (!Number.isFinite(potential[key]) || potential[key] < 0 || potential[key] > 1) {
+      throw new ConfigError("potentialNeed." + key + " must be within [0, 1]", { value: potential[key] });
+    }
+  }
+  if (typeof potential.requireDecisionBinding !== "boolean") {
+    throw new ConfigError("potentialNeed.requireDecisionBinding must be boolean", {});
   }
   if (!Number.isInteger(cfg.need.failureDedupeSteps) || cfg.need.failureDedupeSteps < 0 || cfg.need.failureDedupeSteps > 100) {
     throw new ConfigError("need.failureDedupeSteps must be an integer within [0, 100]", { value: cfg.need.failureDedupeSteps });

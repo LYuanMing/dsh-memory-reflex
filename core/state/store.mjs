@@ -31,6 +31,26 @@ export class AgentState {
     this.activationPool = config?.activationPool?.enabled
       ? new ActivationPool({ sessionId: agentId, config: config.activationPool, logger: null })
       : null;
+    // A shadow decision must not mutate the pool an active decision can use.
+    // Both are bounded independently; only poolFor(mode) is consulted.
+    this.shadowActivationPool = config?.activationPool?.enabled
+      ? new ActivationPool({ sessionId: "shadow:" + agentId, config: config.activationPool, logger: null })
+      : null;
+    this.activationSeen = new Map();
+    this.discovery = {
+      turn: -1, turnCount: 0, lastStep: null, lastTaskKey: null, lastObjectKey: null,
+      lastFingerprint: null, inflight: 0, prepared: 0, stale: 0, skipped: 0, backendCalls: 0
+    };
+    this.poolMetrics = {
+      candidateHits: 0, eligibleHits: 0, sufficientHits: 0,
+      backfills: 0, backfillAsync: 0, backfillSuccess: 0, backfillSkipped: 0
+    };
+    this.poolHitNeedIds = new Set();
+    this.poolTaskKey = null;
+    this.potentialNeeds = new Map();
+    this.potentialFacts = new Set();
+    this.potentialThisTurn = 0;
+    this.behaviorIntent = { action: "none", confidence: 0, basis: null, step: 0 };
     this.execHistory = [];
     this.recallMeta = new Map();
     this.evidenceVersion = 0;

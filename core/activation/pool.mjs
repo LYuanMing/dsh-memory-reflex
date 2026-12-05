@@ -71,6 +71,7 @@ export class ActivationPool {
     this.updates = 0;
     this.evictions = 0;
     this.matchHits = 0;
+    this.generation = 0;
   }
 
   _nowStep(step) {
@@ -109,7 +110,7 @@ export class ActivationPool {
       + (entry.pinned ? 0.35 : 0);
   }
 
-  upsert(fact, signals = {}, { step = 0, lane = "local", source = null, needId = null, decisionValue = 0, complement = false, dependency = false, cost = 0 } = {}) {
+  upsert(fact, signals = {}, { step = 0, lane = "local", source = null, needId = null, decisionValue = 0, complement = false, dependency = false, cost = 0, evidenceId = null, counterexample = false } = {}) {
     const key = candidateFactKey(fact);
     if (!key || key.startsWith("unbound:")) return null;
     const now = this._nowStep(step);
@@ -125,6 +126,13 @@ export class ActivationPool {
     const expiresAtStep = now + ttl;
     const entitySet = new Set([...(existing?.entities ?? []), ...factEntities(fact)]);
     const sources = new Set([...(existing?.sources ?? []), ...(source ? [String(source)] : [])]);
+    const sourceClass = String(signals.sourceClass ?? "unknown");
+    const sourceClasses = new Set([...(existing?.sourceClasses ?? []), ...(sourceClass ? [sourceClass] : [])]);
+    const evidenceIds = new Set([...(existing?.evidenceIds ?? [])]);
+    if (evidenceId) {
+      evidenceIds.add(String(evidenceId));
+      while (evidenceIds.size > 8) evidenceIds.delete(evidenceIds.values().next().value);
+    }
     const needIds = new Set([...(existing?.needIds ?? []), ...(needId ? [String(needId)] : [])]);
     const entry = {
       key, fact, lane: chosenLane, activation,
@@ -139,6 +147,10 @@ export class ActivationPool {
       expiresAtStep,
       entities: [...entitySet],
       sources: [...sources],
+      sourceClasses: [...sourceClasses],
+      evidenceIds: [...evidenceIds],
+      independentEvidence: [...sourceClasses].filter((c) => c === "user-input" || c === "tool-observation" || c === "external-evidence").length,
+      counterexample: Boolean(existing?.counterexample || counterexample || fact?.counterexample === true),
       needIds: [...needIds],
       publishedAt: new Date().toISOString()
     };
@@ -192,16 +204,30 @@ export class ActivationPool {
     }
     const limit = this.entries.size > this.capacity.soft ? this.capacity.soft : this.capacity.hard;
     while (this.entries.size > limit || this.bytes > this.capacity.maxBytes) {
+      const overHard = this.entries.size > this.capacity.hard || this.bytes > this.capacity.maxBytesHard;
+      const lanes = { task: 0, local: 0 };
+      let counterexamples = 0;
+      for (const entry of this.entries.values()) {
+        lanes[entry.lane]++;
+        if (entry.counterexample) counterexamples++;
+      }
+      // A local tool observation must not continuously evict the task's durable
+      // constraints. Reserve a lane floor while still under the hard cap; the
+      // hard cap always wins over a reservation.
+      const taskFloor = Math.ceil(this.capacity.soft * this.lanes.taskReserve);
       let victim = null;
       let victimKeep = Infinity;
       for (const entry of this.entries.values()) {
         if (entry.pinned) continue;
+        if (!overHard && entry.lane === "task" && lanes.local > 0 && lanes.task <= taskFloor) continue;
+        if (!overHard && entry.counterexample && counterexamples <= this.evictionCfg.counterexampleReserve
+          && this.entries.size > counterexamples) continue;
         const keep = this._keep(entry, step);
         if (keep < victimKeep) { victimKeep = keep; victim = entry; }
       }
       if (!victim) {
-        // Pinned counterexamples are allowed to exceed the soft target but not
-        // the hard cap; if every entry is pinned, drop the oldest one.
+        // Pinned entries and reservations may exceed the soft target but not
+        // the hard cap; if every entry is protected, drop the oldest one.
         if (this.entries.size <= this.capacity.hard && this.bytes <= this.capacity.maxBytesHard) break;
         victim = [...this.entries.values()].sort((a, b) => a.lastTouchedStep - b.lastTouchedStep)[0];
       }
@@ -244,6 +270,17 @@ export class ActivationPool {
     return removed;
   }
 
+  /** A new task boundary invalidates every candidate, including local ones. */
+  resetTask(step = 0, reason = "task_changed") {
+    const removed = this.entries.size;
+    this.entries.clear();
+    this.byNeed.clear();
+    this.bytes = 0;
+    this.generation++;
+    this.logger?.("activation_pool_reset", { sessionId: this.sessionId, reason, step, removed });
+    return removed;
+  }
+
   clear() {
     this.entries.clear();
     this.tombstones.clear();
@@ -252,15 +289,23 @@ export class ActivationPool {
     this.updates = 0;
     this.evictions = 0;
     this.matchHits = 0;
+    this.generation = 0;
   }
 
   stats() {
     const lanes = { task: 0, local: 0 };
-    for (const entry of this.entries.values()) lanes[entry.lane]++;
+    const sourceClasses = {};
+    let counterexamples = 0;
+    for (const entry of this.entries.values()) {
+      lanes[entry.lane]++;
+      if (entry.counterexample) counterexamples++;
+      for (const c of entry.sourceClasses ?? ["unknown"]) sourceClasses[c] = (sourceClasses[c] ?? 0) + 1;
+    }
     return {
-      sessionId: this.sessionId, size: this.entries.size, bytes: this.bytes,
+      sessionId: this.sessionId, generation: this.generation, size: this.entries.size, bytes: this.bytes,
       soft: this.capacity.soft, hard: this.capacity.hard,
       maxBytes: this.capacity.maxBytes, lanes,
+      counterexamples, sourceClasses,
       tombstones: this.tombstones.size, updates: this.updates,
       evictions: this.evictions, matchHits: this.matchHits,
       limits: { ...this.limits }

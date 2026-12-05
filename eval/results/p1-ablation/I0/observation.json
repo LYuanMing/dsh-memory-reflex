@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-12-05T15:00:02.347Z",
+  "arm": "I0",
+  "cli": "D:/DSHarness/resources/runtime/cli/bin/dsh.cmd",
+  "observerPorts": {
+    "ov": 62751,
+    "llm": 62752
+  },
+  "scenarios": [
+    {
+      "name": "first-user-turn",
+      "prompt": "fixture 设备的 commitTokenThreshold 是多少？",
+      "requestedSessionId": null,
+      "sessionId": "session-5729d6af-6d4e-45c6-a7bb-b709ffdc1d47",
+      "exitCode": 0,
+      "signal": null,
+      "ovCalls": 0,
+      "ovQueries": [],
+      "lmLRequests": [
+        {
+          "index": 1,
+          "at": "2026-12-05T15:00:04.265Z",
+          "kind": "main",
+          "messageCount": 4,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "fixture 设备的 commitTokenThreshold 是多少？\n",
+            "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"D:\\\\OpenVikingData\\\\dsh-memory-reflex\\\\eval\\\\results\\\\p1-ablation\\\\I0\\\\cwd\".\n\nCurrent DSH file ",
+            "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `diagnose-windows-sandbox-acl`: Use on Windows for "
+          ]
+        },
+        {
+          "index": 2,
+          "at": "2026-12-05T15:00:04.267Z",
+          "kind": "title",
+          "messageCount": 2,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "Generate the session title from this JSON array of human messages:\n[{\"seq\":11,\"text\":\"fixture 设备的 commitTokenThreshold 是多少？\\n\"}]"
+          ]
+        }
+      ],
+      "finalText": "fixture 设备的 commitTokenThreshold 是 12000。",
+      "stderrTail": ""
+    },
+    {
+      "name": "resume-same-session",
+      "prompt": "再确认一次：fixture 设备的 commitTokenThreshold 是多少？",
+      "requestedSessionId": "session-5729d6af-6d4e-45c6-a7bb-b709ffdc1d47",
+      "sessionId": "session-5729d6af-6d4e-45c6-a7bb-b709ffdc1d47",
+      "exitCode": 0,
+      "signal": null,
+      "ovCalls": 0,
+      "ovQueries": [],
+      "lmLRequests": [
+        {
+          "index": 1,
+          "at": "2026-12-05T15:00:06.246Z",
+          "kind": "main",
+          "messageCount": 6,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "fixture 设备的 commitTokenThreshold 是多少？\n",
+            "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"D:\\\\OpenVikingData\\\\dsh-memory-reflex\\\\eval\\\\results\\\\p1-ablation\\\\I0\\\\cwd\".\n\nCurrent DSH file ",
+            "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `diagnose-windows-sandbox-acl`: Use on Windows for ",
+            "再确认一次：fixture 设备的 commitTokenThreshold 是多少？\n"
+          ]
+        }
+      ],
+      "finalText": "fixture 设备的 commitTokenThreshold 是 12000。",
+      "stderrTail": ""
+    },
+    {
+      "name": "new-session-same-question",
+      "prompt": "fixture 设备的 commitTokenThreshold 是多少？",
+      "requestedSessionId": null,
+      "sessionId": "session-a6449db6-ade1-44f2-a783-5cec949d1991",
+      "exitCode": 0,
+      "signal": null,
+      "ovCalls": 0,
+      "ovQueries": [],
+      "lmLRequests": [
+        {
+          "index": 1,
+          "at": "2026-12-05T15:00:08.072Z",
+          "kind": "main",
+          "messageCount": 4,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "fixture 设备的 commitTokenThreshold 是多少？\n",
+            "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"D:\\\\OpenVikingData\\\\dsh-memory-reflex\\\\eval\\\\results\\\\p1-ablation\\\\I0\\\\cwd\".\n\nCurrent DSH file ",
+            "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `diagnose-windows-sandbox-acl`: Use on Windows for "
+          ]
+        },
+        {
+          "index": 2,
+          "at": "2026-12-05T15:00:08.072Z",
+          "kind": "title",
+          "messageCount": 2,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "Generate the session title from this JSON array of human messages:\n[{\"seq\":11,\"text\":\"fixture 设备的 commitTokenThreshold 是多少？\\n\"}]"
+          ]
+        }
+      ],
+      "finalText": "fixture 设备的 commitTokenThreshold 是 12000。",
+      "stderrTail": ""
+    },
+    {
+      "name": "tool-error-next-step",
+      "prompt": "触发工具错误：请读取 fixture 的缺失文件，然后说明失败原因。",
+      "requestedSessionId": null,
+      "sessionId": "session-df942e48-57b4-437c-b074-d2305c0e4a72",
+      "exitCode": 0,
+      "signal": null,
+      "ovCalls": 0,
+      "ovQueries": [],
+      "lmLRequests": [
+        {
+          "index": 1,
+          "at": "2026-12-05T15:00:09.973Z",
+          "kind": "main",
+          "messageCount": 4,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "触发工具错误：请读取 fixture 的缺失文件，然后说明失败原因。\n",
+            "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"D:\\\\OpenVikingData\\\\dsh-memory-reflex\\\\eval\\\\results\\\\p1-ablation\\\\I0\\\\cwd\".\n\nCurrent DSH file ",
+            "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `diagnose-windows-sandbox-acl`: Use on Windows for "
+          ]
+        },
+        {
+          "index": 2,
+          "at": "2026-12-05T15:00:09.973Z",
+          "kind": "title",
+          "messageCount": 2,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "Generate the session title from this JSON array of human messages:\n[{\"seq\":11,\"text\":\"触发工具错误：请读取 fixture 的缺失文件，然后说明失败原因。\\n\"}]"
+          ]
+        },
+        {
+          "index": 3,
+          "at": "2026-12-05T15:00:10.034Z",
+          "kind": "main",
+          "messageCount": 6,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "触发工具错误：请读取 fixture 的缺失文件，然后说明失败原因。\n",
+            "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"D:\\\\OpenVikingData\\\\dsh-memory-reflex\\\\eval\\\\results\\\\p1-ablation\\\\I0\\\\cwd\".\n\nCurrent DSH file ",
+            "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `diagnose-windows-sandbox-acl`: Use on Windows for "
+          ]
+        }
+      ],
+      "finalText": "fixture 设备的 commitTokenThreshold 是 12000。",
+      "stderrTail": ""
+    },
+    {
+      "name": "unrelated-new-session",
+      "prompt": "记录：这是一条测试笔记。",
+      "requestedSessionId": null,
+      "sessionId": "session-930d21a5-9161-4a50-b816-909f6b6a70f0",
+      "exitCode": 0,
+      "signal": null,
+      "ovCalls": 0,
+      "ovQueries": [],
+      "lmLRequests": [
+        {
+          "index": 1,
+          "at": "2026-12-05T15:00:12.085Z",
+          "kind": "main",
+          "messageCount": 4,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "记录：这是一条测试笔记。\n",
+            "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"D:\\\\OpenVikingData\\\\dsh-memory-reflex\\\\eval\\\\results\\\\p1-ablation\\\\I0\\\\cwd\".\n\nCurrent DSH file ",
+            "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `diagnose-windows-sandbox-acl`: Use on Windows for "
+          ]
+        },
+        {
+          "index": 2,
+          "at": "2026-12-05T15:00:12.085Z",
+          "kind": "title",
+          "messageCount": 2,
+          "blockCount": 0,
+          "uniqueBlocks": 0,
+          "blockTexts": [],
+          "userTexts": [
+            "Generate the session title from this JSON array of human messages:\n[{\"seq\":11,\"text\":\"记录：这是一条测试笔记。\\n\"}]"
+          ]
+        }
+      ],
+      "finalText": "fixture 设备的 commitTokenThreshold 是 12000。",
+      "stderrTail": ""
+    }
+  ],
+  "checks": {
+    "firstRequestHasInjectedFact": false,
+    "firstRequestHasOneBlock": false,
+    "resumeReusesHistoryWithoutNewBlock": false,
+    "newSessionReinjects": false,
+    "toolErrorTriggeredBoundedRecall": false,
+    "toolErrorAbstainedSafely": true,
+    "unrelatedNoInjection": true,
+    "unrelatedNoBackendCall": true
+  }
+}
