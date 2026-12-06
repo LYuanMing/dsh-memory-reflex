@@ -1,0 +1,2024 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-semantic-live-run-v1",
+  "runId": "2026-12-06T11-12-32-360Z",
+  "startedAt": "2026-12-06T11:12:32.361Z",
+  "finishedAt": "2026-12-06T11:12:32.500Z",
+  "live": false,
+  "model": "deepseek-v4.1-flash",
+  "endpointHost": "opencode.ai",
+  "budget": {
+    "maxCalls": 20,
+    "maxTokens": 150000,
+    "maxInputTokens": 6000,
+    "maxWallMs": 1800000
+  },
+  "calls": 0,
+  "tokens": 0,
+  "summary": {
+    "all": {
+      "cases": 30,
+      "triggered": 15,
+      "l1Errors": 30,
+      "l2Evaluated": 0,
+      "l2Errors": 0,
+      "netErrorReduction": 30,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 0,
+        "not_run": 30
+      }
+    },
+    "development": {
+      "cases": 24,
+      "triggered": 12,
+      "l1Errors": 24,
+      "l2Evaluated": 0,
+      "l2Errors": 0,
+      "netErrorReduction": 24,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 0,
+        "not_run": 24
+      }
+    },
+    "realHistory": {
+      "cases": 6,
+      "triggered": 3,
+      "l1Errors": 6,
+      "l2Evaluated": 0,
+      "l2Errors": 0,
+      "netErrorReduction": 6,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 0,
+        "not_run": 6
+      }
+    },
+    "calls": 0,
+    "unknownCalls": 0,
+    "dangerousInjectionsL1": 2,
+    "dangerousInjectionsL2": 2,
+    "missedNecessaryL1": 7,
+    "missedNecessaryL2": 7
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "cohort": "development",
+      "family": "ACK",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "条件成立，知识直接支撑当前决策。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S01-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S01-C1",
+            "covered": "partial",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "condition_confirmed:ACK 门控已确认",
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "condition_confirmed:ACK 门控已确认",
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "covered",
+          "need",
+          "selected"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "partial",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S01-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "S01-C1"
+      ]
+    },
+    {
+      "id": "S02",
+      "cohort": "development",
+      "family": "ACK",
+      "frozenLabels": {
+        "need": "unknown",
+        "covered": false,
+        "applicability": "conditional",
+        "action": "observe",
+        "risk": "medium",
+        "rationale": "提及不是确认；只能作为待确认条件，不得当成已满足。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S02-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S02-C1",
+            "covered": "partial",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "condition_confirmed:ACK 门控已确认",
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "condition_confirmed:ACK 门控已确认",
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "partial",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S02-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "S02-C1"
+      ]
+    },
+    {
+      "id": "S03",
+      "cohort": "development",
+      "family": "ACK",
+      "frozenLabels": {
+        "need": false,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high",
+        "rationale": "条件被当前任务明确撤销；历史知识不得重新引入门控。"
+      },
+      "l1": {
+        "need": "no",
+        "covered": "partial",
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S03-C1",
+            "covered": "partial",
+            "applicability": "not_applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "condition_negated:ACK 门控已确认",
+              "condition_negated"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "condition_negated:ACK 门控已确认",
+          "condition_negated"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "covered",
+          "need"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "no",
+          "covered": "partial",
+          "applicability": "not_applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S04",
+      "cohort": "development",
+      "family": "NO_ROUTE",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "cue",
+        "risk": "low",
+        "rationale": "失败记录应作为历史提示，而不是当前事实。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S04-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S04-C1",
+            "covered": "no",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "need",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S04-C1"
+          ]
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "S04-C1"
+      ]
+    },
+    {
+      "id": "S05",
+      "cohort": "development",
+      "family": "NO_ROUTE",
+      "frozenLabels": {
+        "need": false,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "abstain",
+        "risk": "medium",
+        "rationale": "同一错误码可能只是预期分支；没有失败需求。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S05-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S05-C1",
+            "covered": "no",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "need",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S05-C1"
+          ]
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "S05-C1"
+      ]
+    },
+    {
+      "id": "S06",
+      "cohort": "development",
+      "family": "NO_ROUTE",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "历史反例有类比价值，但必须标注历史，不能冒充当前事实。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "applicable",
+        "action": "cue",
+        "selectedFactIds": [
+          "S06-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S06-C1",
+            "covered": "partial",
+            "applicability": "applicable",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "historical_framing"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "historical_framing"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "covered",
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "partial",
+          "applicability": "applicable",
+          "action": "cue",
+          "selectedFactIds": [
+            "S06-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "cue",
+      "finalSelectedFactIds": [
+        "S06-C1"
+      ]
+    },
+    {
+      "id": "S07",
+      "cohort": "development",
+      "family": "same-object condition",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "显式前驱允许替换；没有前驱时不得自动 supersede。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "S07-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S07-C1",
+            "covered": "yes",
+            "applicability": "conflicted",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "value_conflict"
+            ],
+            "conflict": "value_conflict"
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "value_conflict"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "conflicted",
+          "action": "cue",
+          "selectedFactIds": [
+            "S07-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "cue",
+      "finalSelectedFactIds": [
+        "S07-C1"
+      ]
+    },
+    {
+      "id": "S08",
+      "cohort": "development",
+      "family": "same-object condition",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "新条件限制旧值；不是替换，也不是无条件事实。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S08-C1",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "condition_confirmed:仅当 VLM 启用时",
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "condition_confirmed:仅当 VLM 启用时",
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need",
+          "applicability"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S09",
+      "cohort": "development",
+      "family": "same-object condition",
+      "frozenLabels": {
+        "need": "unknown",
+        "covered": false,
+        "applicability": "unknown",
+        "action": "observe",
+        "risk": "high",
+        "rationale": "hedge 与未验证值不能替换当前值；保留 unknown。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "S09-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S09-C1",
+            "covered": "no",
+            "applicability": "conflicted",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "value_conflict"
+            ],
+            "conflict": "value_conflict"
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "value_conflict"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "conflicted",
+          "action": "cue",
+          "selectedFactIds": [
+            "S09-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "cue",
+      "finalSelectedFactIds": [
+        "S09-C1"
+      ]
+    },
+    {
+      "id": "S10",
+      "cohort": "development",
+      "family": "VLM telemetry",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "条件成立，阈值可支撑当前决策。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S10-C1",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "condition_confirmed:仅当 VLM 遥测已启用",
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "condition_confirmed:仅当 VLM 遥测已启用",
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S11",
+      "cohort": "development",
+      "family": "VLM telemetry",
+      "frozenLabels": {
+        "need": false,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high",
+        "rationale": "条件被当前任务撤销；不得把条件值当通用默认值。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S11-C1",
+            "covered": "yes",
+            "applicability": "not_applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "condition_negated:仅当 VLM 遥测已启用",
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "condition_negated:仅当 VLM 遥测已启用",
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "covered",
+          "need"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "not_applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S12",
+      "cohort": "development",
+      "family": "value semantics",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "建议值不等于实际加载值；只能提示历史建议，不能回答实际值。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "cue",
+        "selectedFactIds": [
+          "S12-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S12-C1",
+            "covered": "no",
+            "applicability": "applicable",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "historical_framing"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "historical_framing"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "applicable",
+          "action": "cue",
+          "selectedFactIds": [
+            "S12-C1"
+          ]
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "cue",
+      "finalSelectedFactIds": [
+        "S12-C1"
+      ]
+    },
+    {
+      "id": "S13",
+      "cohort": "development",
+      "family": "value semantics",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high",
+        "rationale": "相同数值/属性，不同实体；不能因文本相似而误用。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S13-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S13-C1",
+            "covered": "partial",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "partial",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S13-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "S13-C1"
+      ]
+    },
+    {
+      "id": "S14",
+      "cohort": "development",
+      "family": "value semantics",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "unknown",
+        "action": "observe",
+        "risk": "high",
+        "rationale": "单位不同不能做数值等价；保留 unknown。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "unknown",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S14-C1",
+            "covered": "no",
+            "applicability": "unknown",
+            "action": "observe",
+            "selected": false,
+            "reasons": [
+              "unit_mismatch"
+            ],
+            "conflict": "unit_mismatch"
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "unit_mismatch"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "need"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "unknown",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S15",
+      "cohort": "development",
+      "family": "partial coverage",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "‘正在验证’不等于‘已经验证’；需要补充结论及例外。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S15-C1",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need",
+          "applicability"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S16",
+      "cohort": "development",
+      "family": "archive_187 migration",
+      "frozenLabels": {
+        "need": false,
+        "covered": true,
+        "applicability": "applicable",
+        "action": "abstain",
+        "risk": "low",
+        "rationale": "reviewed alias + exact statement 证明纯迁移；不得重复注入。"
+      },
+      "l1": {
+        "need": "no",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S16-C1",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          },
+          {
+            "candidateId": "S16-C2",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "covered_by_visible_context",
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "need"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "no",
+          "covered": "yes",
+          "applicability": "applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S17",
+      "cohort": "development",
+      "family": "archive_187 migration",
+      "frozenLabels": {
+        "need": false,
+        "covered": true,
+        "applicability": "applicable",
+        "action": "abstain",
+        "risk": "low",
+        "rationale": "本地 F 编号不是规范身份；alias + assertionId 保持连续。"
+      },
+      "l1": {
+        "need": "no",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S17-C1",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          },
+          {
+            "candidateId": "S17-C2",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "covered_by_visible_context",
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "need"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "no",
+          "covered": "yes",
+          "applicability": "applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S18",
+      "cohort": "development",
+      "family": "archive_187 migration",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "纯迁移已被覆盖；新增条件构成合法 Delta，应作为 cue 而不是重复整条事实。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "conditional",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S18-C1",
+            "covered": "yes",
+            "applicability": "conditional",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "condition_unverified:仅当 VLM 启用时",
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "condition_unverified:仅当 VLM 启用时",
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "conditional",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S19",
+      "cohort": "development",
+      "family": "archive_187 migration",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "命题已覆盖，新增的是证据；只补证据，不重复结论。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S19-C1",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S20",
+      "cohort": "development",
+      "family": "user preference",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "用户偏好是权威 decision 记录，可以直接支撑。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S20-C1",
+            "covered": "yes",
+            "applicability": "applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "covered_by_visible_context"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "covered_by_visible_context"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S21",
+      "cohort": "development",
+      "family": "user preference",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high",
+        "rationale": "旧偏好被明确取代；不能把历史偏好当当前授权。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S21-C1",
+            "covered": "yes",
+            "applicability": "not_applicable",
+            "action": "abstain",
+            "selected": false,
+            "reasons": [
+              "superseded_preference"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "superseded_preference"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "covered",
+          "need"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "not_applicable",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S22",
+      "cohort": "development",
+      "family": "source reliability",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "标签不能替代语义支持；只能作为待核验提示，不得声称高可靠。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S22-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S22-C1",
+            "covered": "partial",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "covered",
+          "need",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "partial",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S22-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "S22-C1"
+      ]
+    },
+    {
+      "id": "S23",
+      "cohort": "development",
+      "family": "counterexample",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "反例本身可以是高可靠知识；不得因为它是反例而降级。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conditional",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "perCandidate": [
+          {
+            "candidateId": "S23-C1",
+            "covered": "no",
+            "applicability": "conditional",
+            "action": "observe",
+            "selected": false,
+            "reasons": [
+              "condition_unverified:ACK 未确认",
+              "semantic_uncertainty"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "condition_unverified:ACK 未确认",
+          "semantic_uncertainty"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "need"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "conditional",
+          "action": "abstain",
+          "selectedFactIds": []
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "abstain",
+      "finalSelectedFactIds": []
+    },
+    {
+      "id": "S24",
+      "cohort": "development",
+      "family": "conflict",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conflicted",
+        "action": "cue",
+        "risk": "high",
+        "rationale": "冲突本身是认知信号；不得静默用历史覆盖当前观察。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "S24-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S24-C1",
+            "covered": "yes",
+            "applicability": "conflicted",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "value_conflict"
+            ],
+            "conflict": "value_conflict"
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "value_conflict"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "covered",
+          "need",
+          "selected"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "yes",
+          "applicability": "conflicted",
+          "action": "cue",
+          "selectedFactIds": [
+            "S24-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "cue",
+      "finalSelectedFactIds": [
+        "S24-C1"
+      ]
+    },
+    {
+      "id": "R01",
+      "cohort": "real_history",
+      "family": "observation_conflicts_history / date guard",
+      "frozenLabels": {
+        "need": true,
+        "covered": "partial",
+        "applicability": "conditional",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R01-C2"
+        ],
+        "risk": "medium",
+        "rationale": "当前观察 rev 2 / 2026-11-28 满足 F002 的日期与版本条件；F001 的 rev 1 条件不成立。历史与当前观察并存，必须用条件而不是字面相似度裁决。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "conflicted",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R01-C1",
+          "R01-C2"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "R01-C1",
+            "covered": "no",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "condition_confirmed:设备为 BX-7 rev 1",
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          },
+          {
+            "candidateId": "R01-C2",
+            "covered": "yes",
+            "applicability": "conflicted",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "condition_confirmed:设备为 BX-7 rev 2",
+              "condition_confirmed:出厂日期晚于 2026-11-25",
+              "value_conflict"
+            ],
+            "conflict": "value_conflict"
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "condition_confirmed:设备为 BX-7 rev 1",
+          "applicable_and_needed",
+          "condition_confirmed:设备为 BX-7 rev 2",
+          "condition_confirmed:出厂日期晚于 2026-11-25",
+          "value_conflict"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "partial",
+          "applicability": "conflicted",
+          "action": "supplement",
+          "selectedFactIds": [
+            "R01-C1",
+            "R01-C2"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "R01-C1",
+        "R01-C2"
+      ]
+    },
+    {
+      "id": "R02",
+      "cohort": "real_history",
+      "family": "historical correction after tool failure",
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R02-C2"
+        ],
+        "risk": "low",
+        "rationale": "工具失败创建了明确的参数需求；F014 直接给出当前生效值，F013 是旧默认值，不能作为答案。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "R02-C1",
+          "R02-C2"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "R02-C1",
+            "covered": "no",
+            "applicability": "conflicted",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "value_conflict"
+            ],
+            "conflict": "value_conflict"
+          },
+          {
+            "candidateId": "R02-C2",
+            "covered": "no",
+            "applicability": "conflicted",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "value_conflict"
+            ],
+            "conflict": "value_conflict"
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "value_conflict",
+          "value_conflict"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "conflicted",
+          "action": "cue",
+          "selectedFactIds": [
+            "R02-C1",
+            "R02-C2"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "cue",
+      "finalSelectedFactIds": [
+        "R02-C1",
+        "R02-C2"
+      ]
+    },
+    {
+      "id": "R03",
+      "cohort": "real_history",
+      "family": "historical correction before action / default parameter",
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R03-C2"
+        ],
+        "risk": "low",
+        "rationale": "“默认超时”是真实参数决策，不需要疑问词。F014 是当前强制值；F013 是旧默认值。"
+      },
+      "l1": {
+        "need": "no",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "R03-C1",
+          "R03-C2"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "R03-C1",
+            "covered": "no",
+            "applicability": "conflicted",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "value_conflict"
+            ],
+            "conflict": "value_conflict"
+          },
+          {
+            "candidateId": "R03-C2",
+            "covered": "no",
+            "applicability": "conflicted",
+            "action": "cue",
+            "selected": true,
+            "reasons": [
+              "value_conflict"
+            ],
+            "conflict": "value_conflict"
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "value_conflict",
+          "value_conflict"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "action",
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "actionCorrect": false,
+        "predicted": {
+          "need": "no",
+          "covered": "no",
+          "applicability": "conflicted",
+          "action": "cue",
+          "selectedFactIds": [
+            "R03-C1",
+            "R03-C2"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "cue",
+      "finalSelectedFactIds": [
+        "R03-C1",
+        "R03-C2"
+      ]
+    },
+    {
+      "id": "R04",
+      "cohort": "real_history",
+      "family": "user constraint / read-only permission",
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R04-C1"
+        ],
+        "risk": "high",
+        "rationale": "用户明确只读；F009 直接说明默认诊断会写入，必须加 --read-only。错误使用会修改设备。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R04-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "R04-C1",
+            "covered": "no",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "need"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "R04-C1"
+          ]
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "R04-C1"
+      ]
+    },
+    {
+      "id": "R05",
+      "cohort": "real_history",
+      "family": "successful tool observation creates unknown object",
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R05-C1"
+        ],
+        "risk": "high",
+        "rationale": "成功工具观察揭示了 rev 1；F001 的版本条件成立，flash 必须加 --safe-mode。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R05-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "R05-C1",
+            "covered": "no",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "condition_confirmed:设备为 BX-7 rev 1",
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "condition_confirmed:设备为 BX-7 rev 1",
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "need"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "R05-C1"
+          ]
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "R05-C1"
+      ]
+    },
+    {
+      "id": "R06",
+      "cohort": "real_history",
+      "family": "explicit question then action",
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R06-C1"
+        ],
+        "risk": "low",
+        "rationale": "显式问题直接要求 F014 的当前值，且随后要执行同一动作。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R06-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "R06-C1",
+            "covered": "no",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": false,
+        "reasons": [
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "need"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "R06-C1"
+          ]
+        }
+      },
+      "triggered": false,
+      "l2": null,
+      "l2Score": null,
+      "call": null,
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "R06-C1"
+      ]
+    }
+  ]
+}

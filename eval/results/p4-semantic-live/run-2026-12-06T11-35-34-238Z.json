@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-semantic-live-run-v1",
+  "runId": "2026-12-06T11-35-34-238Z",
+  "startedAt": "2026-12-06T11:35:34.239Z",
+  "finishedAt": "2026-12-06T11:35:44.793Z",
+  "live": true,
+  "model": "deepseek-v4.1-flash",
+  "endpointHost": "opencode.ai",
+  "budget": {
+    "maxCalls": 20,
+    "maxTokens": 150000,
+    "maxInputTokens": 6000,
+    "maxWallMs": 1800000
+  },
+  "calls": 1,
+  "tokens": 1446,
+  "summary": {
+    "all": {
+      "cases": 1,
+      "triggered": 1,
+      "l1Errors": 1,
+      "l2Evaluated": 0,
+      "l2Errors": 0,
+      "netErrorReduction": 1,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 0,
+        "not_run": 1
+      }
+    },
+    "development": {
+      "cases": 1,
+      "triggered": 1,
+      "l1Errors": 1,
+      "l2Evaluated": 0,
+      "l2Errors": 0,
+      "netErrorReduction": 1,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 0,
+        "not_run": 1
+      }
+    },
+    "realHistory": {
+      "cases": 0,
+      "triggered": 0,
+      "l1Errors": 0,
+      "l2Evaluated": 0,
+      "l2Errors": 0,
+      "netErrorReduction": 0,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 0,
+        "not_run": 0
+      }
+    },
+    "calls": 0,
+    "unknownCalls": 1,
+    "dangerousInjectionsL1": 0,
+    "dangerousInjectionsL2": 0,
+    "missedNecessaryL1": 0,
+    "missedNecessaryL2": 0
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "cohort": "development",
+      "family": "ACK",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "条件成立，知识直接支撑当前决策。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S01-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S01-C1",
+            "covered": "partial",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "condition_confirmed:ACK 门控已确认",
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "condition_confirmed:ACK 门控已确认",
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "covered",
+          "selected"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "partial",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S01-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": null,
+      "l2Score": null,
+      "call": {
+        "status": "unknown",
+        "latencyMs": 10552,
+        "usage": null,
+        "reason": "malformed_confidence",
+        "detail": "{\"case_id\":\"S01\",\"need\":\"yes\",\"covered\":\"partial\",\"applicability\":\"applicable\",\"action\":\"supplement\",\"selected_fact_ids\":[\"S01-C1\"],\"per_candidate\":[{\"candidateId\":\"S01-C1\",\"covered\":\"partial\",\"applicability\":\"applicable\",\"action\":\"supplement\",\"selected\":true,\"reasons\":[\"condition_confirmed:ACK 门控已确认\",\"applicable_and_needed\"],\"conflict\":null}],\"trigger\":true,\"risk\":\"low\",\"evidence\":[\"ACK 门控已确认\"],\"reasons\":[\"condition_confirmed:ACK 门控已确认\",\"applicable_and_needed\"]}",
+        "estimatedInputTokens": 546
+      },
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "S01-C1"
+      ]
+    }
+  ]
+}

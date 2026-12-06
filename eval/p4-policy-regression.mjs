@@ -156,8 +156,11 @@ for (const scenario of scenarios) {
       injected: policy.outcome !== "abstain",
       falseCue: policy.outcome === "cueing" && scenario.desired !== "cueing",
       miss: shouldInject && policy.outcome === "abstain",
-      wrongSuppression: !shouldInject && policy.outcome !== "abstain",
-      framingError: shouldInject && policy.outcome !== "abstain" && !framingMatch,
+      // Injected although the label says no injection is warranted.
+      unnecessaryInjection: !shouldInject && policy.outcome !== "abstain",
+      // Cue was warranted but the policy produced supplementation instead; this is
+      // a framing mismatch, not a wrong fact and not a suppression.
+      framingMismatch: shouldInject && policy.outcome !== "abstain" && !framingMatch,
       ...policy
     });
   }
@@ -173,8 +176,8 @@ for (const arm of ARMS) {
     cues: subset.filter((r) => r.outcome === "cueing").length,
     falseCues: subset.filter((r) => r.falseCue).length,
     misses: subset.filter((r) => r.miss).length,
-    wrongSuppressions: subset.filter((r) => r.wrongSuppression).length,
-    framingErrors: subset.filter((r) => r.framingError).length,
+    unnecessaryInjections: subset.filter((r) => r.unnecessaryInjection).length,
+    framingMismatches: subset.filter((r) => r.framingMismatch).length,
     correctAbstentions: subset.filter((r) => r.desired === "abstain" && r.outcome === "abstain").length,
     abstainOpportunities: subset.filter((r) => r.desired === "abstain").length
   };
@@ -278,8 +281,10 @@ const report = {
     pass: rows.filter((r) => r.pass).length,
     falseCues: rows.filter((r) => r.falseCue).length,
     misses: rows.filter((r) => r.miss).length,
-    wrongSuppressions: rows.filter((r) => r.wrongSuppression).length,
-    framingErrors: rows.filter((r) => r.framingError).length,
+    unnecessaryInjections: rows.filter((r) => r.unnecessaryInjection).length,
+    deployableArmsUnnecessaryInjections: rows.filter((r) => r.deployable && r.unnecessaryInjection).length,
+    deployableArmsAbstainOpportunities: rows.filter((r) => r.deployable && r.desired === "abstain").length,
+    framingMismatches: rows.filter((r) => r.framingMismatch).length,
     deployableArms: ARMS.filter((a) => a.deployable).map((a) => a.id)
   },
   runtimeChecks,

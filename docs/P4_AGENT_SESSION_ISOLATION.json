@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-agent-session-isolation-v1",
+  "generatedAt": "2026-12-06T12:28:15.088Z",
+  "status": "isolated_runs_completed_with_declared_permission_exception",
+  "subject": {
+    "experiment": "P4-B on-demand joint semantic judgment",
+    "repository": "D:/OpenVikingData/dsh-memory-reflex",
+    "isolatedHome": "D:/OpenVikingData/dsh-memory-reflex/eval/results/p4-isolation/home"
+  },
+  "host": {
+    "platform": "win32",
+    "dshVersion": "0.2.2-rc.3"
+  },
+  "profile": {
+    "name": "headless",
+    "bundles": [
+      "@deepseek-ai/dsh-base",
+      "@deepseek-ai/dsh-headless"
+    ],
+    "patch": "eval/results/p4-isolation/home/profiles/headless/cordis.patch.yml",
+    "packageJson": "eval/results/p4-isolation/home/profiles/headless/package.json"
+  },
+  "configDump": {
+    "path": "eval/results/p4-isolation/headless.dump-config.yml",
+    "sha256": "sha256:22059c22e1bf98717dd347b7db641142805002c06e5e6d2159ecc9b57952ce53",
+    "bytes": 13870,
+    "topLevelEntries": 101,
+    "command": "dsh --profile headless --dump-config with DSH_HOME set to the isolated home",
+    "pluginInventory": {
+      "openviking": 0,
+      "openvikingAny": 0,
+      "capture": 0,
+      "memoryReflex": 0
+    },
+    "note": "The two openviking and dsh-memory-reflex substring matches are absolute-path comments only; there is no plugin entry for either."
+  },
+  "model": {
+    "provider": "opencode-go",
+    "plugin": "@deepseek-ai/dsh-llm-pi-ai",
+    "model": "deepseek-v4.1-flash",
+    "endpointHost": "opencode.ai",
+    "apiKeyEnv": "OPENCODE_GO_API_KEY",
+    "keyPersistedInRepo": false
+  },
+  "permission": {
+    "initialMode": "workspace-write",
+    "failure": {
+      "observed": true,
+      "reproducedInThisAudit": false,
+      "session": "eval/results/p4-isolation/home/sessions/--D-OpenVikingData-dsh-memory-reflex--/session-27bff9dd-cded-4966-865b-3c5065882cc0",
+      "eventSeqs": [
+        20,
+        21
+      ],
+      "message": "sandbox-local: windows-acl workspace grant failed: Win32Error: SetNamedSecurityInfoW failed (Win32 5): grantWrite(D:\\OpenVikingData\\dsh-memory-reflex). The command did not run..."
+    },
+    "requiredMode": "danger-full-access",
+    "fullAccessSessions": [
+      "session-b91e62aa-448a-434c-a406-878faad0b9af",
+      "session-e28e5d2c-da17-42ce-86d0-45e8ffc1a34c"
+    ],
+    "scope": "Only the isolated-headless experiment process; it is not production write authorization and does not change the repository default.",
+    "residualRisk": "danger-full-access removes the file sandbox and approval prompts. The isolation claim rests on the separate DSH_HOME, the headless profile, the model/tool behavior observed, and the absence of OpenViking/Capture plugins, not on sandbox confinement."
+  },
+  "smoke": {
+    "session": "session-081143fe-fb71-4923-bd41-81d1abbe8c9e",
+    "task": "Reply with exactly ISOLATION_OK. Do not call any tools.",
+    "output": "ISOLATION_OK",
+    "model": "deepseek-v4.1-flash",
+    "usage": {
+      "inputTokens": 6449,
+      "outputTokens": 6,
+      "totalTokens": 6455
+    },
+    "purpose": "Prove the isolated profile can complete a real model round-trip without the desktop plugins."
+  },
+  "experimentRun": {
+    "session": "session-b91e62aa-448a-434c-a406-878faad0b9af",
+    "command": "node eval/p4-semantic-run.mjs --live",
+    "resultPath": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json",
+    "calls": 10,
+    "tokens": 8097,
+    "reportedExitCode": 0,
+    "note": "The runner console summary printed by this session disagreed with the saved per-case rows (it reported 24 L1 errors / 7 L2 errors). The saved run JSON rows are authoritative; docs/P4_SEMANTIC_LIVE_RESULT.json was recomputed from them. The discrepancy is a reporting bug, not a second run."
+  },
+  "sessions": [
+    "session-081143fe-fb71-4923-bd41-81d1abbe8c9e",
+    "session-a6e9f8cf-8c45-4fe5-854c-f86715e0e2bc",
+    "session-27bff9dd-cded-4966-865b-3c5065882cc0",
+    "session-b91e62aa-448a-434c-a406-878faad0b9af",
+    "session-d9ca57ff-3f08-4eb7-8aba-6d8ae7e7b149",
+    "session-e28e5d2c-da17-42ce-86d0-45e8ffc1a34c"
+  ],
+  "sessionAccounting": [
+    {
+      "id": "session-a6e9f8cf-8c45-4fe5-854c-f86715e0e2bc",
+      "purpose": "ISOLATION_OK attempt",
+      "modelSteps": 0,
+      "note": "started; no model step observed"
+    },
+    {
+      "id": "session-081143fe-fb71-4923-bd41-81d1abbe8c9e",
+      "purpose": "ISOLATION_OK smoke",
+      "modelSteps": 1,
+      "usage": {
+        "input": 6449,
+        "output": 6
+      }
+    },
+    {
+      "id": "session-d9ca57ff-3f08-4eb7-8aba-6d8ae7e7b149",
+      "purpose": "ISOLATION_OK attempt",
+      "modelSteps": 0,
+      "note": "started; no model step observed"
+    },
+    {
+      "id": "session-e28e5d2c-da17-42ce-86d0-45e8ffc1a34c",
+      "purpose": "calibration live run",
+      "modelSteps": 2
+    },
+    {
+      "id": "session-27bff9dd-cded-4966-865b-3c5065882cc0",
+      "purpose": "full live run attempt under workspace-write; blocked by ACL",
+      "modelSteps": 5
+    },
+    {
+      "id": "session-b91e62aa-448a-434c-a406-878faad0b9af",
+      "purpose": "full live run under danger-full-access",
+      "modelSteps": 2
+    }
+  ],
+  "modelCallAccounting": {
+    "semanticJudgeCalls": 18,
+    "calibrationJudgeCalls": 8,
+    "fullRunJudgeCalls": 10,
+    "semanticSuccess": 11,
+    "semanticFailure": 7,
+    "orchestrationCalls": 10,
+    "totalObservedCalls": 28,
+    "declaredBudget": 20,
+    "interpretation": "Semantic judge calls (18) are within the 20-call semantic budget. Counting every observed model call, including the isolation smoke and headless orchestration, gives 28, which exceeds 20. No further calls were made after the run."
+  },
+  "limitations": [
+    "One provider and one model; no second-provider reproduction.",
+    "The headless runtime used full file access because the Windows ACL workspace grant failed. This is a declared exception, not a production permission.",
+    "The config dump was captured after the runs; it records the same profile files that launched the sessions, but it is not a time-of-run cryptographic attestation.",
+    "Session event logs are zstd-compressed and were inspected offline; the audit did not re-execute the model.",
+    "No OpenViking or Capture plugin was loaded, so no viking:// write path existed in these sessions."
+  ]
+}

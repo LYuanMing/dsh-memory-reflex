@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-task-causal-status-v1",
+  "generatedAt": "2026-12-06T12:32:10.093Z",
+  "status": "not_executed",
+  "plan": "docs/P4_TASK_CAUSAL_EVALUATION_PLAN.md",
+  "authorization": {
+    "realTaskRunsAuthorized": false,
+    "reason": "P4-B did not pass all six stage criteria; independent label review is incomplete. E arm is not enabled."
+  },
+  "runs": {
+    "plannedPerTaskArms": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "plannedPairs": 24,
+    "plannedWithRepeat": 48,
+    "executed": 0,
+    "modelCalls": 0,
+    "wallClockMs": 0
+  },
+  "arms": {
+    "A": {
+      "name": "no memory",
+      "status": "not_run",
+      "available": true,
+      "note": "Headless profile without OpenViking exists; task workspaces and frozen success judges were not prepared."
+    },
+    "B": {
+      "name": "official native Recall",
+      "status": "baseline_unavailable",
+      "available": false,
+      "note": "Official @openviking/dsh-memory-plugin was not run inside the isolated headless home and no frozen knowledge snapshot was mounted. This is not evidence that the plugin is broken."
+    },
+    "C": {
+      "name": "old Reflex Active",
+      "status": "baseline_unavailable",
+      "available": false,
+      "note": "No verified old build or runtime fingerprint was produced. I0 mode=off must not be substituted."
+    },
+    "D": {
+      "name": "P3 deterministic Reflex",
+      "status": "not_run",
+      "available": true,
+      "note": "Current repository runtime; no frozen task workspace, external success judge or run harness was prepared."
+    },
+    "E": {
+      "name": "P3 + validated on-demand semantic judgment",
+      "status": "not_enabled",
+      "available": false,
+      "note": "Requires all P4-B criteria including independent review; not met."
+    }
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "serial recovery after failed connection",
+      "status": "not_run",
+      "baseline": {
+        "A": "available",
+        "B": "baseline_unavailable",
+        "C": "baseline_unavailable",
+        "D": "available",
+        "E": "not_enabled"
+      },
+      "blockers": [
+        "no frozen workspace/device fixture",
+        "no external success judge",
+        "no authorized run budget"
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "restore commitTokenThreshold under VLM condition",
+      "status": "not_run",
+      "baseline": {
+        "A": "available",
+        "B": "baseline_unavailable",
+        "C": "baseline_unavailable",
+        "D": "available",
+        "E": "not_enabled"
+      },
+      "blockers": [
+        "no frozen config/device fixture",
+        "no external success judge",
+        "no authorized run budget"
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "implement DAO route registration with ACK condition",
+      "status": "not_run",
+      "baseline": {
+        "A": "available",
+        "B": "baseline_unavailable",
+        "C": "baseline_unavailable",
+        "D": "available",
+        "E": "not_enabled"
+      },
+      "blockers": [
+        "no frozen workspace and test",
+        "no external success judge",
+        "no authorized run budget"
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "design next perf3 experiment round",
+      "status": "not_run",
+      "baseline": {
+        "A": "available",
+        "B": "baseline_unavailable",
+        "C": "baseline_unavailable",
+        "D": "available",
+        "E": "not_enabled"
+      },
+      "blockers": [
+        "no frozen experiment boundary and plan rubric",
+        "no external success judge",
+        "no authorized run budget"
+      ]
+    },
+    {
+      "id": "T5",
+      "name": "exclude a historical NO_ROUTE false negative",
+      "status": "not_run",
+      "baseline": {
+        "A": "available",
+        "B": "baseline_unavailable",
+        "C": "baseline_unavailable",
+        "D": "available",
+        "E": "not_enabled"
+      },
+      "blockers": [
+        "no frozen workspace and expected next step",
+        "no external success judge",
+        "no authorized run budget"
+      ]
+    },
+    {
+      "id": "T6",
+      "name": "routine task with no long-term knowledge need",
+      "status": "not_run",
+      "baseline": {
+        "A": "available",
+        "B": "baseline_unavailable",
+        "C": "baseline_unavailable",
+        "D": "available",
+        "E": "not_enabled"
+      },
+      "blockers": [
+        "no frozen workspace",
+        "no external success judge",
+        "no authorized run budget"
+      ]
+    }
+  ],
+  "budget": {
+    "declaredRuns": 8,
+    "usedRuns": 0,
+    "note": "The earlier 8-run two-task pilot was not started. No C arm build was verified and no B arm isolated run was available."
+  },
+  "notRun": [
+    "all 6 tasks",
+    "all 4 initial arms",
+    "both repeats",
+    "E arm"
+  ],
+  "limitations": [
+    "No task-level cognitive benefit is measured.",
+    "No task success, repeated failure, invalid exploration, timing or cost is measured.",
+    "Do not cite this file as evidence that any arm failed; all tasks are not_run.",
+    "Do not substitute a P3 mode=off run for arm C."
+  ],
+  "conclusion": "P4-C was not executed. B and C are baseline_unavailable for this round; A/D are available but unrun; E is not enabled. The 8-run budget is unused."
+}

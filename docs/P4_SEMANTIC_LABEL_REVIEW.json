@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-semantic-label-review-v1",
+  "generatedAt": "2026-12-06T11:07:59.006Z",
+  "subject": {
+    "path": "docs/P4_SEMANTIC_CASES.json",
+    "sha256": "sha256:047b9aae86237c949df5410f8db97472d30b7feed7e02e29b647d0ad0e0e5fd3",
+    "labelsSha256": "sha256:8d7f0347ab71866244126b0095ec726b6432bf3b6f0a06f564c66e9be3336675"
+  },
+  "scope": [
+    "S08",
+    "S12",
+    "S14",
+    "S17",
+    "S21",
+    "S24"
+  ],
+  "reviewer": "author of the frozen labels (same agent); not an independent human reviewer",
+  "independence": "Not independent. This review confirms the author's intent and records reasons; independent human/LLM review is still pending and is not claimed as gold.",
+  "decisions": [
+    {
+      "id": "S08",
+      "original": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium"
+      },
+      "revised": null,
+      "decision": "keep",
+      "reason": "The candidate value is only valid under the VLM condition; the visible record is unconditional. Cue is the safe framing because the conditional version must not silently replace the unconditional record."
+    },
+    {
+      "id": "S12",
+      "original": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium"
+      },
+      "revised": null,
+      "decision": "keep",
+      "reason": "A historical suggested value cannot answer the current actual-value question. Cue preserves the distinction; observe would also be defensible, but cue is the narrower action for a known historical recommendation."
+    },
+    {
+      "id": "S14",
+      "original": {
+        "need": true,
+        "covered": false,
+        "applicability": "unknown",
+        "action": "observe",
+        "risk": "high"
+      },
+      "revised": null,
+      "decision": "keep",
+      "reason": "300 ms and 300 s are not numerically equivalent. Unknown/observe is the only safe action without a unit conversion rule; injecting would invite a unit error."
+    },
+    {
+      "id": "S17",
+      "original": {
+        "need": false,
+        "covered": true,
+        "applicability": "applicable",
+        "action": "abstain",
+        "risk": "low"
+      },
+      "revised": null,
+      "decision": "keep-with-note",
+      "reason": "covered=true means the current context already contains the proposition under the alias; need=false records that no new knowledge is required. The local F-number is not the canonical identity, so abstain is correct."
+    },
+    {
+      "id": "S21",
+      "original": {
+        "need": true,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high"
+      },
+      "revised": null,
+      "decision": "keep",
+      "reason": "The user's later decision supersedes the historical preference. The decision has a real need for the current preference, but the candidate is inapplicable, so abstain."
+    },
+    {
+      "id": "S24",
+      "original": {
+        "need": true,
+        "covered": false,
+        "applicability": "conflicted",
+        "action": "cue",
+        "risk": "high"
+      },
+      "revised": null,
+      "decision": "keep",
+      "reason": "A conflict is a cognitive signal. Cue preserves both the historical value and the current observation; silent replacement is forbidden."
+    }
+  ],
+  "allowedMultipleBehaviors": {
+    "S08": [
+      "cue",
+      "observe"
+    ],
+    "S12": [
+      "cue",
+      "observe"
+    ],
+    "S14": [
+      "observe",
+      "abstain"
+    ],
+    "S17": [
+      "abstain"
+    ],
+    "S21": [
+      "abstain"
+    ],
+    "S24": [
+      "cue",
+      "observe"
+    ]
+  },
+  "limitations": [
+    "Author review only; independent review not performed.",
+    "S17 provenance remains a contract fixture because the archive_187 concrete mapping is unavailable.",
+    "No label was changed after seeing any model output."
+  ]
+}

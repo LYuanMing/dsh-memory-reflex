@@ -1,23 +1,25 @@
 {
   "schemaVersion": 2,
   "kind": "p4-readiness-v2",
-  "generatedAt": "2026-12-06T07:51:31.805Z",
+  "generatedAt": "2026-12-06T12:32:58.727Z",
   "code": {
-    "head": "9a749c4a1ecfebf8cbba2abdce1980334f6713b1",
+    "head": "013ceab79dadb33642303fbc60f681106d5e229c",
     "branch": "joint/m14964-integration",
     "dirtyAtTestTime": true,
-    "runtimeFingerprint": "sha256:74acb7b6429beb875c16cb42b85403cd2226203d5c7877d556a0eb94289a21d4",
+    "runtimeFingerprint": "sha256:4ceec6bd91a7c8dda32d8657bb54c86954d3349d81c00d0f84d389394146613c",
     "runtimeFiles": 82,
-    "pluginVersion": "0.1.0"
+    "pluginVersion": "0.1.0",
+    "p4bRuntimeState": "docs/P4B_RUNTIME_STATE.json",
+    "note": "P4-B ran on a dirty worktree; the P3 freeze fingerprint 74ac... predates the joint-assessment path and does not identify this runtime."
   },
   "decision": {
     "p3Phase": "stage_implementation_accepted",
     "productionActive": "not_approved",
-    "next": "isolated P4 evaluation; no production deployment",
+    "next": "close P4-B independent review and trigger repair; P4-C not executed; no production deployment",
     "note": "P3 complete means the stage engineering task is complete, not that cognitive quality or production readiness is accepted."
   },
   "isolatedReadiness": {
-    "status": "ready_for_zero_model_regression",
+    "status": "partial_semantic_signal_not_gate_passed",
     "gates": {
       "safetyClosure": {
         "status": "pass_with_declared_residuals",
@@ -28,7 +30,20 @@
         "runs": 45,
         "uniqueScenarios": 9,
         "arms": 5,
-        "evidence": "docs/P4_DETERMINISTIC_POLICY_REGRESSION.json"
+        "evidence": "docs/P4_DETERMINISTIC_POLICY_REGRESSION.json",
+        "summary": {
+          "pass": 26,
+          "deployableArmsPass": "22/36",
+          "misses": 3,
+          "unnecessaryInjections": {
+            "total": 8,
+            "deployableArms": 5,
+            "deployableAbstainOpportunities": 16,
+            "s4": 3
+          },
+          "framingMismatches": 8
+        },
+        "note": "wrongSuppressions and framingErrors were renamed to unnecessaryInjections and framingMismatches; 5/16 is the deployable-arm unnecessary-injection rate, not a suppression count."
       },
       "p3TrustEvaluation": {
         "status": "pass",
@@ -41,14 +56,14 @@
       },
       "tests": {
         "status": "pass",
-        "tests": 724,
-        "pass": 706,
+        "tests": 737,
+        "pass": 719,
         "fail": 0,
         "skipped": 18,
         "evidence": [
-          "docs/evidence/tests-p4-unit.txt",
-          "docs/evidence/tests-p4-integration.txt"
-        ]
+          "docs/evidence/tests-p4b.txt"
+        ],
+        "note": "npm test after the P4-B semantic changes plus the summarize fallback regression; 737 total, 719 pass, 18 skipped, 0 fail."
       },
       "realDshP3Request": {
         "status": "pass_single_path",
@@ -58,16 +73,48 @@
         "baselineEvidence": "docs/P3_DSH_REQUEST_OBSERVATION.json"
       },
       "semanticProtocol": {
-        "status": "prepared_not_authorized",
-        "cases": 24,
+        "status": "executed_partial",
+        "cases": 30,
+        "developmentCases": 24,
+        "realHistoryCases": 6,
+        "model": "deepseek-v4.1-flash",
+        "semanticCalls": 18,
+        "successfulCalls": 11,
+        "failedCalls": 7,
+        "fullRunCalls": 10,
+        "tokens": "~12693 estimated total; 8871 actual for successful calls",
+        "result": "docs/P4_SEMANTIC_LIVE_RESULT.json",
+        "isolation": "docs/P4_AGENT_SESSION_ISOLATION.json",
         "labelsSha256": "sha256:8d7f0347ab71866244126b0095ec726b6432bf3b6f0a06f564c66e9be3336675",
-        "evidence": [
-          "docs/P4_SEMANTIC_JUDGMENT_PROTOCOL.md",
-          "docs/P4_SEMANTIC_CASES.json"
-        ]
+        "gate": "4/6 clear pass, 1 partial (all-model-call budget), 1 fail (independent review)",
+        "headline": {
+          "l1ErrorCases": 20,
+          "finalErrorCases": 14,
+          "netErrorReduction": 6,
+          "actionErrorsL1": 15,
+          "actionErrorsL2": 10,
+          "newActionErrors": 0,
+          "dangerousInjectionsL1": 2,
+          "dangerousInjectionsL2": 2,
+          "missedNecessaryL1": 5,
+          "missedNecessaryL2": 4,
+          "falseCueL1": 4,
+          "falseCueL2": 0,
+          "evidenceQuotes": "9/10"
+        },
+        "triggerAudit": {
+          "expected": 11,
+          "triggered": 10,
+          "expectedHit": 4,
+          "missed": 7,
+          "unexpected": 6
+        },
+        "note": "Real model signal is positive at action level but trigger coverage is incomplete and labels are author-frozen; P4-B is not a pass.",
+        "runtimeFingerprint": "sha256:4ceec6bd91a7c8dda32d8657bb54c86954d3349d81c00d0f84d389394146613c",
+        "runtimeState": "docs/P4B_RUNTIME_STATE.json"
       },
       "taskCausalPlan": {
-        "status": "prepared_not_executed",
+        "status": "not_executed",
         "tasks": 6,
         "arms": [
           "A",
@@ -75,7 +122,15 @@
           "C",
           "D"
         ],
-        "evidence": "docs/P4_TASK_CAUSAL_EVALUATION_PLAN.md"
+        "executedRuns": 0,
+        "evidence": "docs/P4_TASK_CAUSAL_STATUS.json",
+        "baselineUnavailable": [
+          "B",
+          "C"
+        ],
+        "eArm": "not_enabled",
+        "budgetUsed": 0,
+        "note": "All tasks are not_run; no task-level benefit is measured."
       },
       "dshSupplementPaths": {
         "status": "partial_post_gate_only",
@@ -98,13 +153,30 @@
         "evidence": "docs/P4_DSH_PATH_EVIDENCE.json",
         "checks": "11/11",
         "provider": "scripted, zero model calls"
+      },
+      "agentSessionIsolation": {
+        "status": "pass_with_permission_exception",
+        "evidence": "docs/P4_AGENT_SESSION_ISOLATION.json",
+        "profile": "headless, @deepseek-ai/dsh-base + @deepseek-ai/dsh-headless",
+        "openvikingPlugins": 0,
+        "capturePlugins": 0,
+        "smoke": "ISOLATION_OK",
+        "experimentExitCode": 0,
+        "permissionException": "workspace-write failed with SetNamedSecurityInfoW Win32 5; danger-full-access used inside the isolated home only",
+        "modelCallAccounting": {
+          "semantic": 18,
+          "allObserved": 28,
+          "declaredBudget": 20
+        }
       }
     },
     "blockers": [
-      "no real semantic model call authorized",
-      "no real task causal runs executed",
+      "independent review of frozen labels not completed",
+      "trigger coverage incomplete: 7 expected cases missed, 6 unexpected triggers",
+      "P4-C not executed; B and C baseline_unavailable",
       "archive_187 concrete mapping unavailable",
-      "real-DSH post-gate backfill not triggered; in-process test only"
+      "real-DSH post-gate backfill not triggered; in-process test only",
+      "full model-call accounting exceeds the 20-call cap (28 observed)"
     ]
   },
   "productionReleaseReadiness": {
@@ -148,12 +220,18 @@
       },
       "finalUserAuthorization": {
         "status": "missing"
+      },
+      "semanticBenefit": {
+        "status": "partial",
+        "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md",
+        "note": "Action-level net reduction only; no independent review, no task-level benefit, trigger incomplete."
       }
     },
     "blockers": [
       "14-day Shadow on a matching runtime fingerprint",
       "100 independent human blind reviews",
-      "no real semantic/task cognitive benefit measured",
+      "complete P4-B independent review and trigger repair",
+      "real task causal runs showing net benefit without safety regression",
       "user final production authorization"
     ]
   },
@@ -190,11 +268,12 @@
     "user final authorization"
   ],
   "notMeasured": [
-    "whether a model understands or uses a cue",
+    "whether a model understands or uses a cue in a real task",
     "real task success, repeated failure, invalid exploration or resource cost",
     "calibrated reliability probabilities",
     "full production corpus quality",
-    "100 independent human blind review"
+    "100 independent human blind review",
+    "task-level effect of the semantic judge"
   ],
-  "conclusion": "Isolated P4-A is executed and P4-B/C are prepared; real-DSH path evidence now covers exception serialization and the potential-need chain through persistence. Production Active remains blocked and is not implied by the P3 stage acceptance."
+  "conclusion": "Isolated P4-A is executed with corrected metrics. P4-B ran under an isolated headless profile and shows an action-level signal, but fails the independent-review gate and has incomplete trigger coverage. P4-C was not executed. Production Active remains blocked and is not implied by any result here."
 }

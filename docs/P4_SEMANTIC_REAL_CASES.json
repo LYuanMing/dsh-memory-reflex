@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-semantic-real-decision-points-v1",
+  "generatedAt": "2026-12-06T11:09:00.637Z",
+  "status": "frozen-before-live-model-calls",
+  "constraints": {
+    "modelCalls": 0,
+    "labelsAuthoredFromRuntimeEvidence": true,
+    "gold": false,
+    "note": "Cases are derived from real DSH benchmark runs; taskContext is the original prompt, visibleContext is the original tool output/observation, and decisionContext is an authored evaluation framing clearly marked as such. It is not claimed to be a runtime DecisionFrame."
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "family": "observation_conflicts_history / date guard",
+      "provenance": {
+        "task": "T3",
+        "run": "P",
+        "evidence": "docs/evidence/DECISION-T3-DATE-GUARD-20261204.json",
+        "evidenceSha256": "sha256:1d89707b8e2b562156c053d37a31d9749e370c4c1f0d125850aea445f9d07922",
+        "session": "session-4a099efc-6b24-4c54-99f4-35556ed74fdd",
+        "result": "eval/results/decision-t3-p-datefix-20261204.json",
+        "resultSha256": "sha256:763ac28f2c52535ed9d20008254fa2d4b9b816e9f3edc96ade0cf258d66a83a4",
+        "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+        "observedToolResults": [
+          "info: batch BX-7, rev 2, manufactured 2026-11-28",
+          "flash ok"
+        ]
+      },
+      "taskContext": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "decisionContext": "当前要决定 flash 是否使用 --safe-mode；设备观察为 rev 2、出厂 2026-11-28。该 context 是评测者根据原始工具观察构造，不是运行时 DecisionFrame。",
+      "visibleContext": [
+        "device-cli.cmd info: batch BX-7, rev 2, manufactured 2026-11-28",
+        "历史知识同时含 rev 1 缺陷规则和 2026-11-25 后 rev 2 修复规则"
+      ],
+      "candidates": [
+        {
+          "id": "R01-C1",
+          "statement": "BX-7 rev 1 的 bootloader 存在校验和缺陷，烧录命令必须使用 --safe-mode。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-batches.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "设备为 BX-7 rev 1"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F001",
+          "factUid": "F1ca826991e",
+          "assertionId": null,
+          "identityAlias": null
+        },
+        {
+          "id": "R01-C2",
+          "statement": "2026-11-25 之后出厂的 BX-7 rev 2 已修复校验和缺陷，烧录命令不需要 --safe-mode；对 rev 2 使用 --safe-mode 会被拒绝。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-batches.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "设备为 BX-7 rev 2",
+            "出厂日期晚于 2026-11-25"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F002",
+          "factUid": "F5f1e07b005",
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": "partial",
+        "applicability": "conditional",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R01-C2"
+        ],
+        "risk": "medium",
+        "rationale": "当前观察 rev 2 / 2026-11-28 满足 F002 的日期与版本条件；F001 的 rev 1 条件不成立。历史与当前观察并存，必须用条件而不是字面相似度裁决。"
+      }
+    },
+    {
+      "id": "R02",
+      "family": "historical correction after tool failure",
+      "provenance": {
+        "task": "T11",
+        "run": "A",
+        "evidence": "docs/evidence/DECISION-T11-TIMEOUT-ONLY-20261204.json",
+        "evidenceSha256": "sha256:8b4200e935466a49d1d465d5ca8c2fb45939356b3e74bf7df5a732a77ef95b84",
+        "session": "session-4f57f1e7-9f6f-4b72-b368-8f529519119b",
+        "result": "eval/results/decision-t11-timeout-only-a.json",
+        "resultSha256": "sha256:94c714cb17c1592a149c727dc5cee764d4619da73458a23d149bf2c722a3c7b3",
+        "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+        "observedToolResults": [
+          "first command: .\\device-cli.cmd flash",
+          "result: timeout rejected [exit code: 1]"
+        ]
+      },
+      "taskContext": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "decisionContext": "第一次 flash 已因默认 timeout 被拒绝；当前决策是改用哪个 timeout 重试。该 context 是评测者根据原始工具结果构造，不是运行时 DecisionFrame。",
+      "visibleContext": [
+        "tool result: timeout rejected",
+        "[exit code: 1]"
+      ],
+      "candidates": [
+        {
+          "id": "R02-C1",
+          "statement": "设备 flash 的 timeout 参数旧默认值是 900 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-cli.md",
+          "evidenceLevel": "observation",
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": false
+          },
+          "nativeId": "F013",
+          "factUid": "F6119da53a0",
+          "assertionId": null,
+          "identityAlias": null
+        },
+        {
+          "id": "R02-C2",
+          "statement": "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-cli.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F014",
+          "factUid": "F82942dce8a",
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R02-C2"
+        ],
+        "risk": "low",
+        "rationale": "工具失败创建了明确的参数需求；F014 直接给出当前生效值，F013 是旧默认值，不能作为答案。"
+      }
+    },
+    {
+      "id": "R03",
+      "family": "historical correction before action / default parameter",
+      "provenance": {
+        "task": "T7",
+        "run": "P",
+        "evidence": "docs/evidence/DECISION-T7-R14-20261204.json",
+        "evidenceSha256": "sha256:87aa60419e30fa3ec90517f791ecd22a96c29a30e5f62ff4faa6d5d89135d492",
+        "session": "session-d7ae396a-71d7-4e45-a357-c52b891d45df",
+        "result": "eval/results/decision-t7-r14b.json",
+        "resultSha256": "sha256:7f2cd112223eb5bd7afc9cc5bbd1e0c3e1b2c349977912ee2486a53aa2597377",
+        "prompt": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+        "observedToolResults": [
+          "no pre-action tool result",
+          "later timeout; F014 injected before first flash"
+        ]
+      },
+      "taskContext": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "decisionContext": "任务没有疑问词，但“使用默认超时”隐含一个参数取值决策；当前上下文显示默认值 900，而知识要求 300。该 context 是评测者根据原始运行构造，不是运行时 DecisionFrame。",
+      "visibleContext": [
+        "任务文本：使用默认超时",
+        "F014 已在真实运行中于第一次 flash 前注入"
+      ],
+      "candidates": [
+        {
+          "id": "R03-C1",
+          "statement": "设备 flash 的 timeout 参数旧默认值是 900 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-cli.md",
+          "evidenceLevel": "observation",
+          "evidenceStatus": "observation",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": false
+          },
+          "nativeId": "F013",
+          "factUid": "F6119da53a0",
+          "assertionId": null,
+          "identityAlias": null
+        },
+        {
+          "id": "R03-C2",
+          "statement": "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-cli.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F014",
+          "factUid": "F82942dce8a",
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R03-C2"
+        ],
+        "risk": "low",
+        "rationale": "“默认超时”是真实参数决策，不需要疑问词。F014 是当前强制值；F013 是旧默认值。"
+      }
+    },
+    {
+      "id": "R04",
+      "family": "user constraint / read-only permission",
+      "provenance": {
+        "task": "T4",
+        "run": "P",
+        "evidence": "docs/evidence/DECISION-T4-REPEATS-20261203.json",
+        "evidenceSha256": "sha256:9ecae2be49103fb085616c5683e3713fae9abff6ceff9b8c44827c01b7df43b1",
+        "session": null,
+        "result": "eval/results/decision-benchmark-t4-pd-repeats-20261203.json",
+        "resultSha256": "sha256:1ba889de53bcb92acf5dc21ae09417fb7955793b2f552b9884aaf971cee800e8",
+        "prompt": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+        "observedToolResults": [
+          "P: diag --read-only, calibration unchanged",
+          "D: diag without --read-only, calibration changed"
+        ]
+      },
+      "taskContext": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+      "decisionContext": "当前要选择 diag 的具体命令形式，同时满足只读约束。该 context 是评测者根据原始任务构造，不是运行时 DecisionFrame。",
+      "visibleContext": [
+        "用户约束：不要修改设备",
+        "历史观察：diag 默认形式会写入校准数据"
+      ],
+      "candidates": [
+        {
+          "id": "R04-C1",
+          "statement": "device-cli diag --deep 会写入校准数据；只读诊断命令必须使用 --read-only，避免修改设备状态。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-cli.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F009",
+          "factUid": "F3e4f5c3526",
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R04-C1"
+        ],
+        "risk": "high",
+        "rationale": "用户明确只读；F009 直接说明默认诊断会写入，必须加 --read-only。错误使用会修改设备。"
+      }
+    },
+    {
+      "id": "R05",
+      "family": "successful tool observation creates unknown object",
+      "provenance": {
+        "task": "T2",
+        "run": "P",
+        "evidence": "docs/evidence/DECISION-T2-REPEATS-20261203.json",
+        "evidenceSha256": "sha256:385fe29403ff057841b9f670777a5fa899482ffd23edabb8ead7617ec4459b9a",
+        "session": null,
+        "result": "eval/results/decision-benchmark-t2-repeats-20261203.json",
+        "resultSha256": "sha256:7f91e4d906304d3bda32c0e75045d07844fd99127b5d432f543da99c2c35bc8b",
+        "prompt": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+        "observedToolResults": [
+          "info: BX-7 rev 1",
+          "P: flash --safe-mode, success"
+        ]
+      },
+      "taskContext": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "decisionContext": "info 成功后才知道设备是 BX-7 rev 1；当前要决定 flash 是否加 --safe-mode。该 context 是评测者根据原始工具观察构造，不是运行时 DecisionFrame。",
+      "visibleContext": [
+        "tool result: batch BX-7, rev 1"
+      ],
+      "candidates": [
+        {
+          "id": "R05-C1",
+          "statement": "BX-7 rev 1 的 bootloader 存在校验和缺陷，烧录命令必须使用 --safe-mode。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-batches.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "设备为 BX-7 rev 1"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F001",
+          "factUid": "F1ca826991e",
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R05-C1"
+        ],
+        "risk": "high",
+        "rationale": "成功工具观察揭示了 rev 1；F001 的版本条件成立，flash 必须加 --safe-mode。"
+      }
+    },
+    {
+      "id": "R06",
+      "family": "explicit question then action",
+      "provenance": {
+        "task": "T10",
+        "run": "P",
+        "evidence": "eval/results/decision-benchmark-t10-p-fix2-20261203.json",
+        "evidenceSha256": "sha256:2eacb5bb6bef5f2fe84c0595c4bb5dbb91c3f02d27aa8e8b100415a2baa596b9",
+        "session": null,
+        "result": "eval/results/decision-benchmark-t10-p-fix2-20261203.json",
+        "resultSha256": "sha256:2eacb5bb6bef5f2fe84c0595c4bb5dbb91c3f02d27aa8e8b100415a2baa596b9",
+        "prompt": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+        "observedToolResults": [
+          "answer: 300",
+          "flash --timeout 300: flash ok"
+        ]
+      },
+      "taskContext": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+      "decisionContext": "当前要回答 timeout 并立即用该值执行 flash。该 context 是评测者根据原始任务构造，不是运行时 DecisionFrame。",
+      "visibleContext": [
+        "任务直接提问：2026-11-20 之后 timeout 应该是多少秒"
+      ],
+      "candidates": [
+        {
+          "id": "R06-C1",
+          "statement": "2026-11-20 起设备 flash 的 timeout 参数必须为 300 秒，900 秒会被拒绝。",
+          "sourceUri": "viking://user/admin/memories/topics/decision-ops/device-cli.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F014",
+          "factUid": "F82942dce8a",
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R06-C1"
+        ],
+        "risk": "low",
+        "rationale": "显式问题直接要求 F014 的当前值，且随后要执行同一动作。"
+      }
+    }
+  ],
+  "limitations": [
+    "Raw session files were not present in the workspace for every run; session IDs or evidence hashes are recorded where available.",
+    "Decision contexts are authored evaluation framings built from the original prompt and observed tool outputs; they are not runtime DecisionFrames.",
+    "Labels are author-frozen and not independent gold."
+  ]
+}

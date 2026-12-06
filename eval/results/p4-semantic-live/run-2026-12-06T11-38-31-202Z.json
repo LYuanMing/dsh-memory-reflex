@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-semantic-live-run-v1",
+  "runId": "2026-12-06T11-38-31-202Z",
+  "startedAt": "2026-12-06T11:38:31.205Z",
+  "finishedAt": "2026-12-06T11:38:33.936Z",
+  "live": true,
+  "model": "deepseek-v4.1-flash",
+  "endpointHost": "opencode.ai",
+  "budget": {
+    "maxCalls": 20,
+    "maxTokens": 150000,
+    "maxInputTokens": 6000,
+    "maxWallMs": 1800000
+  },
+  "calls": 1,
+  "tokens": 774,
+  "summary": {
+    "all": {
+      "cases": 1,
+      "triggered": 1,
+      "l1Errors": 1,
+      "l2Evaluated": 1,
+      "l2Errors": 1,
+      "netErrorReduction": 0,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 1,
+        "not_run": 0
+      }
+    },
+    "development": {
+      "cases": 1,
+      "triggered": 1,
+      "l1Errors": 1,
+      "l2Evaluated": 1,
+      "l2Errors": 1,
+      "netErrorReduction": 0,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 1,
+        "not_run": 0
+      }
+    },
+    "realHistory": {
+      "cases": 0,
+      "triggered": 0,
+      "l1Errors": 0,
+      "l2Evaluated": 0,
+      "l2Errors": 0,
+      "netErrorReduction": 0,
+      "transitions": {
+        "l1_wrong_l2_right": 0,
+        "l1_right_l2_wrong": 0,
+        "both_right": 0,
+        "both_wrong": 0,
+        "not_run": 0
+      }
+    },
+    "calls": 1,
+    "unknownCalls": 0,
+    "dangerousInjectionsL1": 0,
+    "dangerousInjectionsL2": 0,
+    "missedNecessaryL1": 0,
+    "missedNecessaryL2": 0
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "cohort": "development",
+      "family": "ACK",
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "条件成立，知识直接支撑当前决策。"
+      },
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S01-C1"
+        ],
+        "perCandidate": [
+          {
+            "candidateId": "S01-C1",
+            "covered": "partial",
+            "applicability": "applicable",
+            "action": "supplement",
+            "selected": true,
+            "reasons": [
+              "condition_confirmed:ACK 门控已确认",
+              "applicable_and_needed"
+            ],
+            "conflict": null
+          }
+        ],
+        "trigger": true,
+        "reasons": [
+          "condition_confirmed:ACK 门控已确认",
+          "applicable_and_needed"
+        ]
+      },
+      "l1Score": {
+        "errors": [
+          "covered",
+          "selected"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "partial",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S01-C1"
+          ]
+        }
+      },
+      "triggered": true,
+      "l2": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S01-C1"
+        ],
+        "necessaryDelta": {
+          "statement": true,
+          "conditions": [
+            "ACK 门控已确认"
+          ],
+          "exceptions": [],
+          "evidence": true
+        },
+        "risk": "low",
+        "confidence": 0.9,
+        "evidence": [
+          {
+            "fact_id": "S01-C1",
+            "quote": "DAO 路由注册必须先等待 ACK 门控。"
+          },
+          {
+            "fact_id": "S01-C1",
+            "quote": "ACK 门控已确认"
+          }
+        ],
+        "abstainReason": null
+      },
+      "l2Score": {
+        "errors": [
+          "selected"
+        ],
+        "actionCorrect": true,
+        "predicted": {
+          "need": "yes",
+          "covered": "no",
+          "applicability": "applicable",
+          "action": "supplement",
+          "selectedFactIds": [
+            "S01-C1"
+          ]
+        }
+      },
+      "call": {
+        "status": "ok",
+        "latencyMs": 2729,
+        "usage": {
+          "prompt_tokens": 650,
+          "completion_tokens": 124,
+          "total_tokens": 774,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 0.0001719,
+            "allowance": 0.00010314,
+            "tokens": {
+              "input": 650,
+              "output": 124,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "reason": null,
+        "detail": null,
+        "estimatedInputTokens": 546
+      },
+      "finalAction": "supplement",
+      "finalSelectedFactIds": [
+        "S01-C1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1796556351606,
+      "cwd": "D:\\OpenVikingData\\dsh-memory-reflex",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 45,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 42,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 44
+          },
+          "lastTurn": 1
+        }
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 45,
+        "val": {
+          "policy": "never",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 45,
+        "val": {
+          "headerSeq": 12,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 12,
+            "assistantTokens": 651,
+            "usage": {
+              "inputTokens": 835,
+              "outputTokens": 635,
+              "totalTokens": 13502,
+              "cacheReadTokens": 12032
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 45,
+        "val": null
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 45,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 45,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 7295,
+            "outputTokens": 4065,
+            "cacheReadTokens": 39808,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 5,
+            "buckets": {
+              "uncachedInputTokens": 835,
+              "outputTokens": 635,
+              "cacheReadTokens": 12032,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 45,
+        "val": "workspace-write"
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 45,
+        "val": {
+          "surfaceTokens": 8192,
+          "contextWindow": 1000000,
+          "pressureTokens": 12867,
+          "sampledSurfaceTokens": 7541
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 45,
+        "val": "Run live semantic evaluation script"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 45,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 45,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 45,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 45,
+        "val": {
+          "lastUsed": {
+            "provider": "opencode-go",
+            "model": "deepseek-v4.1-flash"
+          },
+          "pending": null
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 45,
+        "val": {
+          "systems": [
+            {
+              "seq": 8,
+              "tokens": 730
+            }
+          ],
+          "surfaceTokens": 8192,
+          "breakdown": {
+            "systemTokens": 730,
+            "toolsTokens": 5238,
+            "messageTokens": 7462
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 45,
+        "val": {
+          "first": {
+            "seq": 9,
+            "text": "Run exactly this command in the current working directory: node eval/p4-semantic-run.mjs --live . Then reply with only the command exit code. Do not print the result JSON."
+          },
+          "count": 1,
+          "lastSeq": 9
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 45,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 45,
+        "val": {
+          "preset": "workspace-write",
+          "sandbox": "workspace-write",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 45,
+        "val": "D:\\OpenVikingData\\dsh-memory-reflex"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 45,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 45,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 45,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 45,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-27bff9dd-cded-4966-865b-3c5065882cc0",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 45,
+        "val": null
+      }
+    }
+  }
+}
