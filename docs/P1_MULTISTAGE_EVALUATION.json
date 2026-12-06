@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "p1-multistage-evaluation-v1",
-  "generatedAt": "2026-12-06T04:35:41.120Z",
+  "generatedAt": "2026-12-06T05:42:52.212Z",
   "code": {
-    "head": "0bfd2dec8d0793222e179f88228fae474b2af5c6",
+    "head": "b07ddcbcde831a0a7a399029c1629b0606d63789",
     "branch": "joint/m14964-integration",
     "dirty": true
   },
@@ -17,8 +17,16 @@
           "queries": [
             "当前任务语义发生变化。任务：现在开始实现 DAO 路由注册机制。；当前对象：现在开始实现 DAO 路由注册机制。。请检索与该对象相关的历史条件、限制、失败方案、例外、反例和状态机决策。 回答或推进：现在开始实现 DAO 路由注册机制。 条件 前提 仅当"
           ],
+          "retrieval": [
+            {
+              "facts": 1,
+              "chars": 516,
+              "latencyMs": 0
+            }
+          ],
           "messages": 1,
           "hasBlock": false,
+          "blockTokens": 0,
           "body": "",
           "poolSize": 1,
           "generation": 0,
@@ -29,7 +37,10 @@
             "backfills": 0,
             "backfillAsync": 0,
             "backfillSuccess": 0,
-            "backfillSkipped": 0
+            "backfillSkipped": 0,
+            "postGateBackfills": 0,
+            "postGateBackfillSuccess": 0,
+            "postGateBackfillSkipped": 0
           },
           "needs": []
         },
@@ -38,9 +49,11 @@
           "text": "DAO 路由注册的 ACK 单位是多少？",
           "calls": 0,
           "queries": [],
+          "retrieval": [],
           "messages": 2,
           "hasBlock": true,
-          "body": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-41bffe10-afd7-46d8-9027-93fdb17c338b\" kind=\"knowledge\" gap=\"parameter\">\n- [F-DAO｜已验证] DAO 路由注册的 ACK 单位是 5000 毫秒。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/fixture/dao.md\n</need>\n</memory-reflex>",
+          "blockTokens": 159,
+          "body": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-f15abb3b-e4d8-455e-8829-3d3a7c4c1e82\" kind=\"knowledge\" gap=\"parameter\">\n- [F-DAO｜已验证] DAO 路由注册的 ACK 单位是 5000 毫秒。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/fixture/dao.md\n</need>\n</memory-reflex>",
           "poolSize": 1,
           "generation": 0,
           "metrics": {
@@ -50,7 +63,10 @@
             "backfills": 0,
             "backfillAsync": 0,
             "backfillSuccess": 0,
-            "backfillSkipped": 0
+            "backfillSkipped": 0,
+            "postGateBackfills": 0,
+            "postGateBackfillSuccess": 0,
+            "postGateBackfillSkipped": 0
           },
           "needs": [
             {
@@ -86,9 +102,11 @@
           "text": "ROUTE_TABLE 的 ACK 超时是多少？",
           "calls": 0,
           "queries": [],
+          "retrieval": [],
           "messages": 2,
           "hasBlock": true,
-          "body": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-70f3a627-beee-4e53-b100-cdf1e5704335\" kind=\"knowledge\" gap=\"parameter\">\n- [F-ROUTE｜已验证] ROUTE_TABLE 的 ACK 超时是 8000 毫秒。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/fixture/route.md\n</need>\n</memory-reflex>",
+          "blockTokens": 158,
+          "body": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-16b40d49-a5de-4df8-8aeb-e5c320b183b1\" kind=\"knowledge\" gap=\"parameter\">\n- [F-ROUTE｜已验证] ROUTE_TABLE 的 ACK 超时是 8000 毫秒。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/fixture/route.md\n</need>\n</memory-reflex>",
           "poolSize": 2,
           "generation": 0,
           "metrics": {
@@ -98,7 +116,10 @@
             "backfills": 0,
             "backfillAsync": 0,
             "backfillSuccess": 0,
-            "backfillSkipped": 0
+            "backfillSkipped": 0,
+            "postGateBackfills": 0,
+            "postGateBackfillSuccess": 0,
+            "postGateBackfillSkipped": 0
           },
           "needs": [
             {
@@ -120,8 +141,16 @@
           "queries": [
             "当前任务语义发生变化。任务：现在开始实现 LED 闪烁机制。；当前对象：现在开始实现 LED 闪烁机制。。请检索与该对象相关的历史条件、限制、失败方案、例外、反例和状态机决策。 回答或推进：现在开始实现 LED 闪烁机制。 条件 前提 仅当"
           ],
+          "retrieval": [
+            {
+              "facts": 1,
+              "chars": 516,
+              "latencyMs": 0
+            }
+          ],
           "messages": 1,
           "hasBlock": false,
+          "blockTokens": 0,
           "body": "",
           "poolSize": 1,
           "generation": 1,
@@ -132,7 +161,10 @@
             "backfills": 0,
             "backfillAsync": 0,
             "backfillSuccess": 0,
-            "backfillSkipped": 0
+            "backfillSkipped": 0,
+            "postGateBackfills": 0,
+            "postGateBackfillSuccess": 0,
+            "postGateBackfillSkipped": 0
           },
           "needs": [
             {
@@ -152,9 +184,11 @@
           "text": "LED 闪烁周期的 PWM 频率是多少？",
           "calls": 0,
           "queries": [],
+          "retrieval": [],
           "messages": 2,
           "hasBlock": true,
-          "body": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-017f592f-7ebe-4246-88fd-e1ae57be0ae3\" kind=\"knowledge\" gap=\"parameter\">\n- [F-LED｜已验证] LED 闪烁周期的 PWM 频率是 1000 Hz。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/fixture/led.md\n</need>\n</memory-reflex>",
+          "blockTokens": 157,
+          "body": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-59ab4021-81db-45e8-9ff9-93c7518a3ae7\" kind=\"knowledge\" gap=\"parameter\">\n- [F-LED｜已验证] LED 闪烁周期的 PWM 频率是 1000 Hz。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/fixture/led.md\n</need>\n</memory-reflex>",
           "poolSize": 1,
           "generation": 1,
           "metrics": {
@@ -164,7 +198,10 @@
             "backfills": 0,
             "backfillAsync": 0,
             "backfillSuccess": 0,
-            "backfillSkipped": 0
+            "backfillSkipped": 0,
+            "postGateBackfills": 0,
+            "postGateBackfillSuccess": 0,
+            "postGateBackfillSkipped": 0
           },
           "needs": [
             {
@@ -184,6 +221,53 @@
             }
           ]
         }
+      },
+      "cost": {
+        "backendCalls": 3,
+        "userTurnBackendCalls": 2,
+        "toolDiscoveryCalls": 1,
+        "backendResultFacts": 3,
+        "backendResultChars": 1566,
+        "backendLatencyMs": 0,
+        "injectedBlocks": 3,
+        "injectedTokens": 474,
+        "perTurn": [
+          {
+            "turn": 1,
+            "calls": 1,
+            "blockTokens": 0,
+            "cumulativeCalls": 1,
+            "cumulativeTokens": 0
+          },
+          {
+            "turn": 2,
+            "calls": 0,
+            "blockTokens": 159,
+            "cumulativeCalls": 1,
+            "cumulativeTokens": 159
+          },
+          {
+            "turn": 3,
+            "calls": 0,
+            "blockTokens": 158,
+            "cumulativeCalls": 1,
+            "cumulativeTokens": 317
+          },
+          {
+            "turn": 4,
+            "calls": 1,
+            "blockTokens": 0,
+            "cumulativeCalls": 2,
+            "cumulativeTokens": 317
+          },
+          {
+            "turn": 5,
+            "calls": 0,
+            "blockTokens": 157,
+            "cumulativeCalls": 2,
+            "cumulativeTokens": 474
+          }
+        ]
       }
     },
     "late": {
@@ -201,9 +285,17 @@
         "queries": [
           "DAO 路由注册的 ACK 单位是多少？ DAO ACK 路由注册 单位 parameter 回答或推进：DAO 路由注册的 ACK 单位是多少？ 参数 配置 值"
         ],
+        "retrieval": [
+          {
+            "facts": 1,
+            "chars": 540,
+            "latencyMs": 0
+          }
+        ],
         "messages": 2,
         "hasBlock": true,
-        "body": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-bdf67894-d3fc-4df5-b119-4725cafe1520\" kind=\"knowledge\" gap=\"parameter\">\n- [F-DAO-CORRECT｜已验证] DAO 路由注册的 ACK 单位是 5000 毫秒。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/fixture/dao-correct.md\n</need>\n</memory-reflex>",
+        "blockTokens": 163,
+        "body": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-4d6a9e14-dd99-4bf4-b9b3-7cb56d932e6a\" kind=\"knowledge\" gap=\"parameter\">\n- [F-DAO-CORRECT｜已验证] DAO 路由注册的 ACK 单位是 5000 毫秒。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/fixture/dao-correct.md\n</need>\n</memory-reflex>",
         "poolSize": 2,
         "generation": 0,
         "metrics": {
@@ -213,7 +305,10 @@
           "backfills": 1,
           "backfillAsync": 0,
           "backfillSuccess": 1,
-          "backfillSkipped": 0
+          "backfillSkipped": 0,
+          "postGateBackfills": 0,
+          "postGateBackfillSuccess": 0,
+          "postGateBackfillSkipped": 0
         },
         "needs": [
           {
@@ -231,7 +326,10 @@
         "backfills": 1,
         "backfillAsync": 0,
         "backfillSuccess": 1,
-        "backfillSkipped": 0
+        "backfillSkipped": 0,
+        "postGateBackfills": 0,
+        "postGateBackfillSuccess": 0,
+        "postGateBackfillSkipped": 0
       }
     },
     "invalidPrefetch": {
@@ -242,8 +340,16 @@
         "queries": [
           "当前任务语义发生变化。任务：现在开始实现 DAO 路由注册机制。；当前对象：现在开始实现 DAO 路由注册机制。。请检索与该对象相关的历史条件、限制、失败方案、例外、反例和状态机决策。 回答或推进：现在开始实现 DAO 路由注册机制。 条件 前提 仅当"
         ],
+        "retrieval": [
+          {
+            "facts": 1,
+            "chars": 496,
+            "latencyMs": 0
+          }
+        ],
         "messages": 1,
         "hasBlock": false,
+        "blockTokens": 0,
         "body": "",
         "poolSize": 1,
         "generation": 0,
@@ -254,7 +360,10 @@
           "backfills": 0,
           "backfillAsync": 0,
           "backfillSuccess": 0,
-          "backfillSkipped": 0
+          "backfillSkipped": 0,
+          "postGateBackfills": 0,
+          "postGateBackfillSuccess": 0,
+          "postGateBackfillSkipped": 0
         },
         "needs": []
       },
@@ -265,8 +374,16 @@
         "queries": [
           "Ollama 服务端 timeout 参数是多少？ Ollama 服务端 参数 timeout 回答或推进：Ollama 服务端 timeout 参数是多少？ 参数 配置 值"
         ],
+        "retrieval": [
+          {
+            "facts": 0,
+            "chars": 0,
+            "latencyMs": 0
+          }
+        ],
         "messages": 1,
         "hasBlock": false,
+        "blockTokens": 0,
         "body": "",
         "poolSize": 0,
         "generation": 1,
@@ -277,7 +394,10 @@
           "backfills": 0,
           "backfillAsync": 0,
           "backfillSuccess": 0,
-          "backfillSkipped": 0
+          "backfillSkipped": 0,
+          "postGateBackfills": 0,
+          "postGateBackfillSuccess": 0,
+          "postGateBackfillSkipped": 0
         },
         "needs": [
           {
@@ -355,6 +475,7 @@
     "task_switch_clears_pool": true,
     "switched_object_reused_without_backend": true,
     "total_backend_calls_bounded": true,
+    "injection_cost_bounded": true,
     "late_result_not_merged": true,
     "one_bounded_backfill": true,
     "invalid_prefetch_not_injected": true,
@@ -364,6 +485,7 @@
     "Router and trajectory are fixed; this measures control cost, not answer quality.",
     "One process and one in-process pool; no cross-process persistence.",
     "The bounds scenario seeds synthetic candidates to exercise capacity, not discovery quality.",
+    "Token counts use the repository estimator (estimateText), not a model tokenizer; retrieval chars are synthetic fixture payload sizes.",
     "Not measured: model cognition, latency under load, production configuration."
   ],
   "pass": true

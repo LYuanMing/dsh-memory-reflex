@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-readiness",
+  "generatedAt": "2026-12-06T05:39:06Z",
+  "code": {
+    "head": "b07ddcb",
+    "branch": "joint/m14964-integration",
+    "dirty": true
+  },
+  "status": "not_ready",
+  "productionFlags": {
+    "mode": "shadow",
+    "tier2": {
+      "enabled": false
+    },
+    "sessionDedup": {
+      "enabled": false
+    },
+    "activationPool": {
+      "enabled": false
+    },
+    "initialRecall": {
+      "enabled": false
+    },
+    "potentialNeed": {
+      "enabled": false
+    }
+  },
+  "gates": {
+    "shadowWindow": {
+      "status": "blocked",
+      "days": 0.01,
+      "requiredDays": 14,
+      "decisions": 92,
+      "windowFingerprint": "sha256:66988c516ec8ab9542d20ea15296588566e94fbada3267acd4c6e92f17ffcb66",
+      "currentFingerprint": "sha256:1070fa7f0038292f6c064ddfbbdda6c116cac8867a3707bec4c38b267700be1e",
+      "fingerprintMatches": false
+    },
+    "humanReview": {
+      "status": "pass",
+      "reviewed": 20,
+      "missing": 0,
+      "scope": "release-gate-20",
+      "note": "not a 100-sample full review"
+    },
+    "coverageQuality": {
+      "status": "pass",
+      "samples": 100,
+      "reviewed": 35,
+      "disagreements": 0
+    },
+    "tests": {
+      "status": "pass",
+      "tests": 723,
+      "pass": 705,
+      "fail": 0,
+      "skipped": 18,
+      "evidence": "docs/evidence/tests-p3-20261206b.txt"
+    },
+    "p1Multistage": {
+      "status": "pass",
+      "checks": "12/12",
+      "backendCalls": 3,
+      "injectedBlocks": 3,
+      "estimatedTokens": 474,
+      "evidence": "docs/P1_MULTISTAGE_EVALUATION.json"
+    },
+    "p1LedgerCoverage": {
+      "status": "pass",
+      "checks": "36/36",
+      "evidence": "docs/P1_LEDGER_AND_VISIBLE_COVERAGE.json"
+    },
+    "transactionRealDsh": {
+      "status": "pass",
+      "observation": "docs/P3_DSH_REQUEST_OBSERVATION.json",
+      "txnStates": [
+        "txn_prepared",
+        "txn_submitted",
+        "txn_persisted"
+      ],
+      "seq": 14,
+      "tokens": 373,
+      "note": "one scripted-provider scenario"
+    },
+    "registryRealData": {
+      "status": "partial",
+      "closure": "docs/KNOWLEDGE_IDENTITY_VERSION_CLOSURE.json",
+      "contracts": "12/12",
+      "frozen": "4/4",
+      "realConflict": "F015 rejected",
+      "silentOverwriteObserved": false,
+      "note": "not all production data"
+    },
+    "semanticExperiment": {
+      "status": "planned",
+      "cases": 3,
+      "variantsPerCase": 3,
+      "arms": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "runsPlanned": 45,
+      "protocol": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md#14"
+    }
+  },
+  "pairings": {
+    "B0_B6": {
+      "status": "frozen",
+      "note": "legacy baselines; not rerun in P3"
+    },
+    "I0_I3": {
+      "status": "run",
+      "note": "I0 is mode=off no memory, not legacy B0"
+    },
+    "D0_D3": {
+      "status": "planned",
+      "note": "Knowledge Delta off/on and threshold variants"
+    },
+    "C0_C3": {
+      "status": "planned",
+      "note": "cueing and conflict-cue policy variants"
+    }
+  },
+  "requiredBeforeP4": [
+    "14-day shadow window on the current runtime fingerprint",
+    "20 human-reviewed gate samples",
+    "coverage-quality gate pass",
+    "execute 45 semantic experiment runs and record false-cue/miss rates",
+    "no silent Registry overwrite on real data",
+    "transaction lifecycle reproducible in a real DSH request",
+    "freeze B0-B6/I0-I3/D0-D3/C0-C3 pairing before comparison"
+  ]
+}

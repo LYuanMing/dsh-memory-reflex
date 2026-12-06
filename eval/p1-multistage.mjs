@@ -10,6 +10,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { MemoryReflexApp } from "../core/runtime/app.mjs";
+import { estimateText } from "../core/tokens/estimate.mjs";
 import { makeConfig, makeFact } from "../test/helpers.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -51,9 +52,14 @@ function makeApp(id, { delayMs = 0, factsFor = null, overrides = {} } = {}) {
     calls,
     recall: async (req) => {
       const q = String(req.query ?? "");
-      calls.push({ at: Date.now(), query: q, sync: Boolean(req.sync), reason: req.reason ?? null });
+      const started = Date.now();
+      const call = { at: started, query: q, sync: Boolean(req.sync), reason: req.reason ?? null, resultFacts: 0, resultChars: 0, latencyMs: 0 };
+      calls.push(call);
       if (delayMs) await sleep(delayMs);
       const selected = factsFor ? factsFor(q, req) : (q.includes("LED") ? [led] : q.includes("ROUTE_TABLE") ? [route] : q.includes("DAO") ? [dao] : []);
+      call.resultFacts = selected.length;
+      call.resultChars = selected.reduce((n, f) => n + JSON.stringify(f).length, 0);
+      call.latencyMs = Date.now() - started;
       return {
         route: "B",
         items: selected.map((f) => ({ uri: f.sourceUri })),
@@ -62,7 +68,7 @@ function makeApp(id, { delayMs = 0, factsFor = null, overrides = {} } = {}) {
       };
     }
   };
-  const app = new MemoryReflexApp({ get: () => null }, makeConfig({
+  const config = makeConfig({
     mode: "active",
     scope: { project: "fixture" },
     retrieval: { route: "find" },
@@ -73,8 +79,9 @@ function makeApp(id, { delayMs = 0, factsFor = null, overrides = {} } = {}) {
     audit: { dir: auditDir },
     shadow: { logPath: path.join(auditDir, "shadow.jsonl") },
     ...overrides
-  }), { router });
-  return { app, calls, agent: { id } };
+  });
+  const app = new MemoryReflexApp({ get: () => null }, config, { router });
+  return { app, calls, config, agent: { id } };
 }
 
 async function stage(app, state, { turn, step, text, id }) {
@@ -83,12 +90,15 @@ async function stage(app, state, { turn, step, text, id }) {
   const decision = await app.onPreStep({ agent: state.agent, turn, step, messages: [message] }, { kind: "enter", messages: [message] });
   await settle();
   persist(app, state, decision, step * 10);
+  const block = bodyOf(decision);
   return {
     turn, text, calls: callsOf(app).length - before,
     queries: callsOf(app).slice(before).map((c) => c.query.slice(0, 200)),
+    retrieval: callsOf(app).slice(before).map((c) => ({ facts: c.resultFacts, chars: c.resultChars, latencyMs: c.latencyMs })),
     messages: decision.messages.length,
-    hasBlock: hasBlock(decision),
-    body: bodyOf(decision).slice(0, 1200),
+    hasBlock: Boolean(block),
+    blockTokens: block ? estimateText(block) : 0,
+    body: block.slice(0, 1200),
     poolSize: state.activationPool.stats().size,
     generation: state.activationPool.generation,
     metrics: { ...state.poolMetrics },
@@ -113,6 +123,7 @@ const report = {
     "Router and trajectory are fixed; this measures control cost, not answer quality.",
     "One process and one in-process pool; no cross-process persistence.",
     "The bounds scenario seeds synthetic candidates to exercise capacity, not discovery quality.",
+    "Token counts use the repository estimator (estimateText), not a model tokenizer; retrieval chars are synthetic fixture payload sizes.",
     "Not measured: model cognition, latency under load, production configuration."
   ]
 };
@@ -124,7 +135,7 @@ try {
 
 // A. Shared object, object change, reuse and switch in one real app instance.
 {
-  const { app, calls, agent } = makeApp("p1-multistage-main");
+  const { app, calls, config, agent } = makeApp("p1-multistage-main");
   app.__calls = calls;
   await app.onAgentCreated(agent, "startup");
   const state = app.store.get(agent.id);
@@ -146,7 +157,25 @@ try {
   const t3 = await stage(app, state, { turn: 3, step: 3, text: "ROUTE_TABLE 的 ACK 超时是多少？", id: "u3" });
   const t4 = await stage(app, state, { turn: 4, step: 4, text: "现在开始实现 LED 闪烁机制。", id: "u4" });
   const t5 = await stage(app, state, { turn: 5, step: 5, text: "LED 闪烁周期的 PWM 频率是多少？", id: "u5" });
-  report.scenarios.main = { turns: { t1, t2, tool, t3, t4, t5 } };
+  const turns = [t1, t2, t3, t4, t5];
+  let cumulativeCalls = 0;
+  let cumulativeTokens = 0;
+  const cost = {
+    backendCalls: calls.length,
+    userTurnBackendCalls: turns.reduce((n, t) => n + t.calls, 0),
+    toolDiscoveryCalls: tool.calls,
+    backendResultFacts: calls.reduce((n, c) => n + c.resultFacts, 0),
+    backendResultChars: calls.reduce((n, c) => n + c.resultChars, 0),
+    backendLatencyMs: calls.reduce((n, c) => n + c.latencyMs, 0),
+    injectedBlocks: turns.filter((t) => t.hasBlock).length,
+    injectedTokens: turns.reduce((n, t) => n + t.blockTokens, 0),
+    perTurn: turns.map((t) => {
+      cumulativeCalls += t.calls;
+      cumulativeTokens += t.blockTokens;
+      return { turn: t.turn, calls: t.calls, blockTokens: t.blockTokens, cumulativeCalls, cumulativeTokens };
+    })
+  };
+  report.scenarios.main = { turns: { t1, t2, tool, t3, t4, t5 }, cost };
   report.checks = {
     discovery_without_injection: t1.calls === 1 && !t1.hasBlock,
     shared_object_reused_without_backend: t2.calls === 0 && t2.hasBlock,
@@ -154,7 +183,11 @@ try {
     observed_object_reused_without_backend: t3.calls === 0 && t3.hasBlock,
     task_switch_clears_pool: t4.generation > t2.generation && t4.poolSize === 1 && !t4.hasBlock,
     switched_object_reused_without_backend: t5.calls === 0 && t5.hasBlock,
-    total_backend_calls_bounded: calls.length === 3
+    total_backend_calls_bounded: calls.length === 3,
+    injection_cost_bounded:
+      cost.injectedBlocks === 3
+      && turns.every((t) => t.blockTokens <= config.budgets.maxTokensPerInjection)
+      && cost.injectedTokens <= 3 * config.budgets.maxTokensPerInjection
   };
 }
 

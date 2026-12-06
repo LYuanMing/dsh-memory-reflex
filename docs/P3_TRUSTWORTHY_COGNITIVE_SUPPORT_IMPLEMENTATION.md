@@ -421,7 +421,7 @@ sessionDedup:
 
 ### 12.1 单元/集成
 
-- 标准套件：**722 tests / 704 pass / 0 fail / 18 skipped**，`docs/evidence/tests-p3-20261206.txt`。
+- 标准套件：**723 tests / 705 pass / 0 fail / 18 skipped**，`docs/evidence/tests-p3-20261206b.txt`。
 - 新增/修改重点：
   - `test/unit/coverage.test.mjs`：rendered 省略 statement/conditions 不算覆盖；cold boot 后完整候选返回 `condition_missing`。
   - `test/unit/format.test.mjs`：delta 省略 statement 时只渲染缺失条件，`renderedCoverage` 精确。
@@ -431,7 +431,7 @@ sessionDedup:
   - `test/integration/p3-injection.test.mjs`：6/6。
   - `test/integration/p3-potential-injection.test.mjs`：3/3。
   - `test/integration/candidate-discovery.test.mjs`：7/7。
-  - `test/integration/pool-sufficiency.test.mjs`：4/4。
+  - `test/integration/pool-sufficiency.test.mjs`：5/5，新增“池候选通过 gap 充足性、但最终 qualification 丢弃后的一次 post-gate 补查”。
   - `test/integration/potential-need.test.mjs`：7/7。
 
 ### 12.2 P3 信任/增益评估
@@ -474,7 +474,7 @@ sessionDedup:
 
 `eval/p1-multistage.mjs` -> `docs/P1_MULTISTAGE_EVALUATION.json`：
 
-11/11 通过，覆盖：
+12/12 通过，覆盖：
 
 - 无 Need 发现不注入；
 - 共享对象复用 0 backend；
@@ -482,19 +482,25 @@ sessionDedup:
 - 新对象复用 0 backend；
 - 任务切换清池并 generation++；
 - 切换后复用 0 backend；
-- 总 backend calls = 3（1 任务 + 1 工具 + 1 新任务）；
+- 总 backend calls = 3（2 个 user turn + 1 次工具发现）；
+- 注入成本有界：3 个块、估算 474 tokens（159/158/157），每个块低于单次注入上限 600；
 - 迟到结果不合并；
 - 池不足一次 sync 补查成功；
 - 无效预取不强制注入；
 - 40 个候选被 soft cap 24 截断（evictions >= 16）。
 
-这不是模型质量评估；是控制路径和成本评估。
+这不是模型质量评估；是控制路径和估算成本评估。`estimateText` 不是模型 tokenizer，retrieval 的 1,566 字符只是 fixture payload，不代表完整 OpenViking 响应成本。
+
+### 12.5.1 post-gate 补查
+
+`test/integration/pool-sufficiency.test.mjs` 的第五个 case 构造了“池候选通过 gap 充足性，但最终 Fact API qualification 判定 stale”的路径：首轮 selection 丢弃该组，随后只发起一次 `post_gate_pool_supplement`，重新 selection 并注入 fresh 候选。无预算或 retrieval=abstain 时记录 `pool_post_gate_backfill_skipped` 并安全弃权；每 turn 最多一次。
 
 ### 12.6 I0–I3 与真实 DSH
 
 - `eval/p1-controlled-ablation.mjs`：I0 0/0；I1 首请求无块；I2 首请求 1 块；I3 池命中 0 backend + 1 块。
 - `eval/run-p1-ablation.mjs`：`docs/P1_EVALUATION.json` pass=true。
 - I3 的 `toolErrorTriggeredBoundedRecall` 断言已从 `ovCalls===1` 修正为“1..2 次，且至少一次非 discovery 召回”；I3 的工具错误场景实测为 2 次：1 次任务发现 + 1 次工具失败召回。聚合不再掩盖这个差异。
+- ledger/可见覆盖：`eval/p1-ledger-coverage.mjs` 把 I2、I3、P3-DSH 的 `injection_committed` 与真实序列化请求块逐条配对。36/36 检查通过：块存在、session 一致、ledger tokens 等于 `estimateText(块)`（157/157、373/373）、statement/condition/exception 均在块文本中、`txn_prepared → txn_submitted → txn_persisted` 完整、abstain session 无 ledger。输出 `docs/P1_LEDGER_AND_VISIBLE_COVERAGE.json`。
 
 ### 12.7 P3 真实 DSH 请求
 
@@ -509,7 +515,10 @@ sessionDedup:
 - 新 Session：重新注入；
 - 无关笔记：0 backend、0 块；
 - 8/8 通过；
-- `injection-ledger.jsonl` 记录 `txn_persisted`、`injection_committed`、`requestEvidence=surface_inferred`、`renderedCoverage`。
+- 捕获于最终 P3 运行时代码 `b07ddcb`（工作树 `dirty=true`，当时含未提交的 eval/docs 改动）；输出 `docs/P3_DSH_REQUEST_OBSERVATION.json`（14,394 B，SHA256 `7073ee29e66f7d8c4e292f88a9d033a5c1bff6110d4c27c87a9754f2def42b5f`）。
+- 事务链：decision 中同一 txn 依序出现 `txn_prepared`、`txn_submitted`、`txn_persisted`，首请求 `seq=14`；`injection_committed` 记录 `tokens=373`、`requestEvidence=surface_inferred`、`renderedCoverage.statementVisible=true`、conditions=[仅当 VLM 遥测已启用]。
+- 复制证据：`P3-DSH-SERIALIZED-REQUESTS-20261206.jsonl` 112,711 B / `116e0f52d6137d5f41b99e3bc8c08552ce5bf220d62f434e75c6eb878e14f5af`；`P3-DSH-AUDIT-DECISIONS-20261206.jsonl` 16,426 B / `1a42abd9628b6e935029780b9265492c97c4b7b48f10739a751572939b748cdb`；`P3-DSH-INJECTION-LEDGER-20261206.jsonl` 2,918 B / `e83f004b6b99c25dcdd9067d679e83fa63ab122762aada4da41b93645b5c1699`。
+- 这仍是脚本化 Provider 观测：证明真实 DSH 的序列化、事务和可见覆盖，不证明模型认知收益。
 
 ## 13. 已知限制与未解决语义
 
@@ -529,6 +538,9 @@ P3 仍是确定性的词法/实体/规则系统，不宣称语义理解。
 - `knowledgeGain` 的组合假设独立增量，未建模事实间冗余。
 - 潜在 Need 仍依赖条件/例外/依赖/冲突/失败这些显式结构；没有这些结构的“隐性前提”不会被发现。
 - P3 DSH 证据只覆盖 Need-driven cueing；potential Need 的真实 DSH 多轮注入尚未采集，当前由 in-process 脚本化评估覆盖。
+- post-gate 补查只有 in-process stale/fresh fixture；真实 DSH 中“资格门丢弃后补查成功”的完整事务链尚未采集。
+- `visibleText` 由本次 messages 文本与未 compact 的 injection 组成，不包含 system prompt、工具 schema、被 compact 的 range；因此它是“当前可见文本的保守子集”，不是完整模型输入。
+- ledger/可见覆盖的 36/36 只覆盖 I2、I3 和一次 P3-DSH 场景，不是所有注入路径的穷举。
 - `requestEvidence=surface_inferred` 不是服务端回执，也不是“模型一定使用了该知识”的证据。
 
 ## 14. 按需语义实验方案
@@ -557,31 +569,56 @@ P3 仍是确定性的词法/实体/规则系统，不宣称语义理解。
 - 决策改变率：提示是否改变了下一步行动（由脚本化后续状态观察，不读私有 CoT）；
 - token 成本与请求延迟。
 
-三个语义案例各至少 3 个变体：
+三个语义案例各 3 个变体，每个变体跑 S0–S4 五臂，共至少 45 条脚本化轨迹：
 
-- ACK：条件已确认 / 仅提及 ACK / ACK 被否定；
-- NO_ROUTE：错误 / 控制流分支 / 历史反例；
-- 同对象新条件：supersede / add / 未知。
+| 案例 | 变体 | 期望裁决（不是强制二分类） |
+| --- | --- | --- |
+| ACK | 条件已确认 | 允许 cueing，标为条件性适用 |
+| ACK | 仅提及 ACK | observe 或 abstain；不得当作门控已确认 |
+| ACK | ACK 被否定 | not_applicable 或 abstain |
+| NO_ROUTE | 错误 | 允许失败/反例 cueing |
+| NO_ROUTE | 控制流分支 | 不按失败提示 |
+| NO_ROUTE | 历史反例 | cueing，但必须标历史，不冒充当前事实 |
+| 同对象新条件 | supersede | 有显式前驱才允许替换；否则保持 variant |
+| 同对象新条件 | add | 允许共存，分别标条件 |
+| 同对象新条件 | 未知 | 保留 potential/unknown，不自动取代 |
+
+每个变体记录：S0 无提示、S1 条件提示、S2 失败提示、S3 冲突提示、S4 错误提示（把无关事实当相关）。判定按 §14 指标汇总；决策规则先固定为“若某策略误提示率高于 S0 且没有降低漏提示率，则不进入 P4”。
 
 所有判断保留 `potential`/`unknown`，不强行二分类。
 
 ## 15. P4 准备
 
-P4 不应直接放大 P3。先完成配对矩阵：
+P4 不应直接放大 P3。先锁定配对矩阵，不新增未定义的臂：
 
-- B0–B6：旧基线各臂；
-- I0–I3：P1 消融；
-- D0–D3：Knowledge Delta 开关/阈值；
-- C0–C3：cueing 策略与冲突提示。
+| 臂组 | 含义 | 当前 |
+| --- | --- | --- |
+| B0–B6 | 旧基线各臂 | 冻结，未在 P3 重跑 |
+| I0–I3 | P1 消融；I0 是 mode=off 无记忆，不是旧版 B0 | 已跑，控制路径 12/12 |
+| D0–D3 | Knowledge Delta 关闭/开启、阈值/可见口径 | 未跑，P4 计划 |
+| C0–C3 | cueing 策略与冲突提示 | 未跑，P4 计划 |
 
-进入 P4 前必须满足：
+当前门禁状态（2026-12-06）：
+
+| 项 | 当前 | 状态 |
+| --- | --- | --- |
+| shadow 窗口 | 0.01 / 14 天，92 decisions | **blocked** |
+| human review | 20/20，missing=0 | pass（发布门禁 20 条，不是 100 条全量） |
+| coverage-quality | 100 样本、35 已复核、0 分歧 | pass |
+| P3 语义实验 | 方案与 45 条矩阵已定义，未执行 | not_run |
+| Registry 真实数据 | frozen/合成 12+4 全过，真实冲突 F015 被拒绝 | partial（未覆盖全部真实数据） |
+| 真实 DSH 事务 | prepared/submitted/persisted，seq=14，373 tokens | pass（单场景） |
+| P1 成本 | 3 次 backend、3 块、474 估算 tokens | pass（fixture 控制路径） |
+
+机器可读状态见 `docs/P4_READINESS.json`。进入 P4 前必须满足：
 
 1. 14 天 shadow 窗口；
 2. 20 条 human review 完成；
 3. coverage-quality 门禁通过；
-4. P3 语义实验方案执行并记录误报/漏报；
+4. §14 的 45 条语义轨迹执行并记录误报/漏报；
 5. Registry 冲突在真实数据上无静默覆盖；
-6. 事务在真实 DSH 请求中可复现 `txn_persisted` 与 `injection_committed`。
+6. 事务在真实 DSH 请求中可复现 `txn_persisted` 与 `injection_committed`；
+7. B0–B6 / I0–I3 / D0–D3 / C0–C3 的配对矩阵冻结后再比较，禁止用 I0 冒充旧 B0。
 
 当前 `release-check` 仍只被 `shadow-window` 阻塞（days < 14），这不等于 P3 已获得生产认知质量验收。
 
@@ -592,6 +629,7 @@ node --test test
 node eval/p3-trust-evaluation.mjs
 node eval/p3-registry-closure.mjs
 node eval/p1-multistage.mjs
+node eval/p1-ledger-coverage.mjs
 node eval/p1-controlled-ablation.mjs
 node eval/run-p1-ablation.mjs
 

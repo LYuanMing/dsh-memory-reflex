@@ -134,6 +134,9 @@ export const DEFAULT_CONFIG = Object.freeze({
       minRelevance: 0.20,
       contextReorientation: true
     },
+    // One bounded supplement when a pool candidate passed gap sufficiency but
+    // was later dropped by qualification/validity. Never loops.
+    postGateSupplement: { enabled: true, maxPerTurn: 1 },
     refresh: { everySteps: 2, maxNewPerRefresh: 8, maxBackendCallsPerRefresh: 2, timeoutMs: 1200 },
     activation: {
       lambda: 0.8,

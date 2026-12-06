@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "kind": "p1-ledger-visible-coverage-v1",
+  "generatedAt": "2026-12-06T05:45:46.665Z",
+  "method": "Pair each injection_committed ledger entry to the serialized request block containing its need id; then recompute tokens with estimateText and verify every rendered statement/condition/exception is visible.",
+  "cases": {
+    "I2": {
+      "observation": "eval/results/p1-ablation/I2/observation.json",
+      "ledger": "eval/results/p1-ablation/I2/audit/injection-ledger.jsonl",
+      "decisions": "eval/results/p1-ablation/I2/audit/decisions.jsonl",
+      "checks": {
+        "expected_ledger_entries": true,
+        "every_ledger_entry_has_visible_block": true,
+        "every_entry_matches_its_session": true,
+        "every_entry_has_seq_and_message_id": true,
+        "transaction_lifecycle_complete": true,
+        "ledger_tokens_equal_rendered_estimate": true,
+        "rendered_coverage_present": true,
+        "rendered_statements_are_visible": true,
+        "rendered_conditions_are_visible": true,
+        "rendered_exceptions_are_visible": true,
+        "no_ledger_for_abstained_sessions": true,
+        "all_entry_checks": true
+      },
+      "entries": [
+        {
+          "needId": "need-cf970532-30bf-4c70-a298-53f32676d2c5",
+          "txnId": "txn-6fd11db4-3a4a-4525-9ccd-91c5e57b7fce",
+          "lifecycle": {
+            "prepared": true,
+            "submitted": true,
+            "persisted": true
+          },
+          "messageId": "reflex-c3e936c6-0aa7-4789-a7f0-4eb9f0667a09",
+          "sessionId": "session-05a0c315-e1d4-40b8-a5a0-52c6be31d0e7",
+          "seq": 14,
+          "ledgerTokens": 157,
+          "estimatedTokens": 157,
+          "tokensMatch": true,
+          "blockFound": true,
+          "scenario": "first-user-turn",
+          "sessionMatch": true,
+          "seqValid": true,
+          "messageIdPresent": true,
+          "factChecks": [
+            {
+              "nativeId": "F001",
+              "coveragePresent": true,
+              "statementVisible": true,
+              "conditionsVisible": [],
+              "exceptionsVisible": [],
+              "conditionCount": 0,
+              "exceptionCount": 0
+            }
+          ]
+        },
+        {
+          "needId": "need-d28f4b4e-5c43-4089-b10b-88c2bfeb0894",
+          "txnId": "txn-a7a67799-ae8a-4e83-a800-c8d84855d344",
+          "lifecycle": {
+            "prepared": true,
+            "submitted": true,
+            "persisted": true
+          },
+          "messageId": "reflex-5f01bba9-c402-4adf-a8c5-f9b802896ad7",
+          "sessionId": "session-b733ad08-6f6d-4050-a2dc-60b4f4de4e73",
+          "seq": 14,
+          "ledgerTokens": 157,
+          "estimatedTokens": 157,
+          "tokensMatch": true,
+          "blockFound": true,
+          "scenario": "new-session-same-question",
+          "sessionMatch": true,
+          "seqValid": true,
+          "messageIdPresent": true,
+          "factChecks": [
+            {
+              "nativeId": "F001",
+              "coveragePresent": true,
+              "statementVisible": true,
+              "conditionsVisible": [],
+              "exceptionsVisible": [],
+              "conditionCount": 0,
+              "exceptionCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    "I3": {
+      "observation": "eval/results/p1-ablation/I3/observation.json",
+      "ledger": "eval/results/p1-ablation/I3/audit/injection-ledger.jsonl",
+      "decisions": "eval/results/p1-ablation/I3/audit/decisions.jsonl",
+      "checks": {
+        "expected_ledger_entries": true,
+        "every_ledger_entry_has_visible_block": true,
+        "every_entry_matches_its_session": true,
+        "every_entry_has_seq_and_message_id": true,
+        "transaction_lifecycle_complete": true,
+        "ledger_tokens_equal_rendered_estimate": true,
+        "rendered_coverage_present": true,
+        "rendered_statements_are_visible": true,
+        "rendered_conditions_are_visible": true,
+        "rendered_exceptions_are_visible": true,
+        "no_ledger_for_abstained_sessions": true,
+        "all_entry_checks": true
+      },
+      "entries": [
+        {
+          "needId": "need-666d1ee5-8757-48ca-b442-318383d98f8c",
+          "txnId": "txn-662acef2-4a5d-41ec-a086-a5f4afc5c77d",
+          "lifecycle": {
+            "prepared": true,
+            "submitted": true,
+            "persisted": true
+          },
+          "messageId": "reflex-3eb80b76-28e5-45f3-9684-ad79ca337a9c",
+          "sessionId": "session-9ce84347-5022-49a3-a0b4-a13594427767",
+          "seq": 14,
+          "ledgerTokens": 157,
+          "estimatedTokens": 157,
+          "tokensMatch": true,
+          "blockFound": true,
+          "scenario": "first-user-turn",
+          "sessionMatch": true,
+          "seqValid": true,
+          "messageIdPresent": true,
+          "factChecks": [
+            {
+              "nativeId": "F001",
+              "coveragePresent": true,
+              "statementVisible": true,
+              "conditionsVisible": [],
+              "exceptionsVisible": [],
+              "conditionCount": 0,
+              "exceptionCount": 0
+            }
+          ]
+        },
+        {
+          "needId": "need-5fb5877c-1370-44cd-9330-22871278f1aa",
+          "txnId": "txn-0ca66c92-12b7-4fb2-bec7-cef9e4794df7",
+          "lifecycle": {
+            "prepared": true,
+            "submitted": true,
+            "persisted": true
+          },
+          "messageId": "reflex-db68b863-d83e-456c-960c-8afe1d7b160e",
+          "sessionId": "session-b310249d-7626-49a9-a4ce-a807d4df6142",
+          "seq": 14,
+          "ledgerTokens": 157,
+          "estimatedTokens": 157,
+          "tokensMatch": true,
+          "blockFound": true,
+          "scenario": "new-session-same-question",
+          "sessionMatch": true,
+          "seqValid": true,
+          "messageIdPresent": true,
+          "factChecks": [
+            {
+              "nativeId": "F001",
+              "coveragePresent": true,
+              "statementVisible": true,
+              "conditionsVisible": [],
+              "exceptionsVisible": [],
+              "conditionCount": 0,
+              "exceptionCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    "P3-DSH": {
+      "observation": "docs/P3_DSH_REQUEST_OBSERVATION.json",
+      "ledger": "docs/evidence/P3-DSH-INJECTION-LEDGER-20261206.jsonl",
+      "decisions": "docs/evidence/P3-DSH-AUDIT-DECISIONS-20261206.jsonl",
+      "checks": {
+        "expected_ledger_entries": true,
+        "every_ledger_entry_has_visible_block": true,
+        "every_entry_matches_its_session": true,
+        "every_entry_has_seq_and_message_id": true,
+        "transaction_lifecycle_complete": true,
+        "ledger_tokens_equal_rendered_estimate": true,
+        "rendered_coverage_present": true,
+        "rendered_statements_are_visible": true,
+        "rendered_conditions_are_visible": true,
+        "rendered_exceptions_are_visible": true,
+        "no_ledger_for_abstained_sessions": true,
+        "all_entry_checks": true
+      },
+      "entries": [
+        {
+          "needId": "need-23417443-0eab-435d-aaab-c524af09b966",
+          "txnId": "txn-7517e883-069c-4924-a5db-488b9898dffd",
+          "lifecycle": {
+            "prepared": true,
+            "submitted": true,
+            "persisted": true
+          },
+          "messageId": "reflex-36d0bd1c-7a18-4616-b134-00f1320ecb8d",
+          "sessionId": "session-027a1913-e5b2-42ee-9bc9-9c9d38f8aa70",
+          "seq": 14,
+          "ledgerTokens": 373,
+          "estimatedTokens": 373,
+          "tokensMatch": true,
+          "blockFound": true,
+          "scenario": "first-user-turn",
+          "sessionMatch": true,
+          "seqValid": true,
+          "messageIdPresent": true,
+          "factChecks": [
+            {
+              "nativeId": "F001",
+              "coveragePresent": true,
+              "statementVisible": true,
+              "conditionsVisible": [
+                true
+              ],
+              "exceptionsVisible": [],
+              "conditionCount": 1,
+              "exceptionCount": 0
+            }
+          ]
+        },
+        {
+          "needId": "need-63afacbb-ced4-4bbd-a6bd-884c73802ede",
+          "txnId": "txn-c9372ae9-691c-4527-9dc9-cbdeec3da164",
+          "lifecycle": {
+            "prepared": true,
+            "submitted": true,
+            "persisted": true
+          },
+          "messageId": "reflex-ff48c6b4-a692-4307-97bc-0bd54719514b",
+          "sessionId": "session-e26716b6-73d3-4a63-8d3c-38d1673cede5",
+          "seq": 14,
+          "ledgerTokens": 373,
+          "estimatedTokens": 373,
+          "tokensMatch": true,
+          "blockFound": true,
+          "scenario": "new-session-same-question",
+          "sessionMatch": true,
+          "seqValid": true,
+          "messageIdPresent": true,
+          "factChecks": [
+            {
+              "nativeId": "F001",
+              "coveragePresent": true,
+              "statementVisible": true,
+              "conditionsVisible": [
+                true
+              ],
+              "exceptionsVisible": [],
+              "conditionCount": 1,
+              "exceptionCount": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "I2.expected_ledger_entries": true,
+    "I2.every_ledger_entry_has_visible_block": true,
+    "I2.every_entry_matches_its_session": true,
+    "I2.every_entry_has_seq_and_message_id": true,
+    "I2.transaction_lifecycle_complete": true,
+    "I2.ledger_tokens_equal_rendered_estimate": true,
+    "I2.rendered_coverage_present": true,
+    "I2.rendered_statements_are_visible": true,
+    "I2.rendered_conditions_are_visible": true,
+    "I2.rendered_exceptions_are_visible": true,
+    "I2.no_ledger_for_abstained_sessions": true,
+    "I2.all_entry_checks": true,
+    "I3.expected_ledger_entries": true,
+    "I3.every_ledger_entry_has_visible_block": true,
+    "I3.every_entry_matches_its_session": true,
+    "I3.every_entry_has_seq_and_message_id": true,
+    "I3.transaction_lifecycle_complete": true,
+    "I3.ledger_tokens_equal_rendered_estimate": true,
+    "I3.rendered_coverage_present": true,
+    "I3.rendered_statements_are_visible": true,
+    "I3.rendered_conditions_are_visible": true,
+    "I3.rendered_exceptions_are_visible": true,
+    "I3.no_ledger_for_abstained_sessions": true,
+    "I3.all_entry_checks": true,
+    "P3-DSH.expected_ledger_entries": true,
+    "P3-DSH.every_ledger_entry_has_visible_block": true,
+    "P3-DSH.every_entry_matches_its_session": true,
+    "P3-DSH.every_entry_has_seq_and_message_id": true,
+    "P3-DSH.transaction_lifecycle_complete": true,
+    "P3-DSH.ledger_tokens_equal_rendered_estimate": true,
+    "P3-DSH.rendered_coverage_present": true,
+    "P3-DSH.rendered_statements_are_visible": true,
+    "P3-DSH.rendered_conditions_are_visible": true,
+    "P3-DSH.rendered_exceptions_are_visible": true,
+    "P3-DSH.no_ledger_for_abstained_sessions": true,
+    "P3-DSH.all_entry_checks": true
+  },
+  "limitations": [
+    "Reads a scripted DSH run with a local fixture provider; it does not call a model.",
+    "Visibility means the text is present in the serialized request, not that the model used it.",
+    "Token equality uses the repository estimator and is labelled estimated; it is not a provider tokenizer."
+  ],
+  "pass": true
+}

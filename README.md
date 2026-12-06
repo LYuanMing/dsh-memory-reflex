@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> **当前状态（2026-12-06）**：Phase 1 v1.2 架构已冻结；P0 有限收尾（**9 pass / 7 partial**）、P1 独立 Candidate Discovery 与分级补查、P2 **proposal_only** 潜在 Need、P3 可信认知支持已在隔离确定性路径实现。P3 增加可靠性/适用性分离、按实际可见内容的 Knowledge Delta、Marginal Gain、潜在 Need 统一裁决与注入事务、Registry 身份/版本契约；`proposal_only` 默认仍不注入，`active_isolated` 只在脚本化评估中启用。全部新开关默认关闭，生产仍 `mode=shadow`、`tier2.enabled=false`、`sessionDedup.enabled=false`。受控与真实 DSH 隔离观测已通过：P3 trust 9/9、potential 7/7+3/3、registry 12/12、P1 多阶段 11/11、真实请求 8/8；这些只证明传输、裁决和事务边界，不证明模型认知收益。测试 **722：标准 704 pass + 18 skipped、0 fail；full live 722/722、0 skip**。`release-check` 仍只剩 **shadow-window** 一项 block。生产 Active/Tier2/PotentialNeed 继续关闭。
+> **当前状态（2026-12-06）**：Phase 1 v1.2 架构已冻结；P0 有限收尾（**9 pass / 7 partial**）、P1 独立 Candidate Discovery 与分级补查、P2 **proposal_only** 潜在 Need、P3 可信认知支持已在隔离确定性路径实现。P3 增加可靠性/适用性分离、按实际可见内容的 Knowledge Delta、Marginal Gain、潜在 Need 统一裁决与注入事务、Registry 身份/版本契约；`proposal_only` 默认仍不注入，`active_isolated` 只在脚本化评估中启用。全部新开关默认关闭，生产仍 `mode=shadow`、`tier2.enabled=false`、`sessionDedup.enabled=false`。受控与真实 DSH 隔离观测已通过：P3 trust 9/9、potential 7/7+3/3、registry 12/12、P1 多阶段 12/12、真实请求 8/8；这些只证明传输、裁决和事务边界，不证明模型认知收益。测试 **723：标准 705 pass + 18 skipped、0 fail；full live 723/723、0 skip**。`release-check` 仍只剩 **shadow-window** 一项 block。生产 Active/Tier2/PotentialNeed 继续关闭。
 
 
 
@@ -180,13 +180,13 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 704 pass + 18 live-only skipped（722 tests）
+node --test "test/**/*.test.mjs"     # 705 pass + 18 live-only skipped（723 tests）
 # 单进程 full live（三套隔离 Fact API 端口/密钥不同，用独立变量；密钥不入库）：
 OPENVIKING_LIVE=1 OPENVIKING_BASE=http://127.0.0.1:1934 \
 FACT_API_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1940 FACT_API_KEY=<v1-key> \
 FACT_API_KSC_LIVE=1 FACT_API_KSC_BASE_URL=http://127.0.0.1:1945 FACT_API_KSC_KEY=<ksc-key> \
 FACT_API_V2_LIVE=1 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_KEY=<v2-key> \
-node --test "test/**/*.test.mjs"     # 722/722、0 skip、0 fail（2026-12-06 live）
+node --test "test/**/*.test.mjs"     # 723/723、0 skip、0 fail（2026-12-06 live）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```
@@ -251,7 +251,7 @@ node tools/shadow-window.mjs D:/OpenVikingData/_work/reflex-shadow-window/audit 
 node tools/shadow-metrics.mjs <auditDir>   # 刺激源 / OTR / 候选 OTR / 延迟 / 租金
 ```
 
-输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED 仅 **一项**：`shadow-window`（0.01/14 天，当前运行时指纹 `sha256:66988c…cb66`，92 次决策/3 会话，since 2026-12-04T08:29:46Z）。`human-review` 已由 LYM 的 gate20 20/20 `human_review` 转 **pass**（`reviewed=20`、`missing=0`、`wrongInjectionRate=0`）；GPT 对照（`external_llm_review`）仍判 R-042/R-058 应弃权，见 `eval/results/gate20-human-vs-gpt.md`，不能把人工 0% 当成独立验证。`coverage-quality` 已通过：`coverage-comparison.json` 为 `reviewed`（samples=100 / samplesReviewed=35 / rawSha256 `2ca692a3…347e`）；D-208 逐行 `rowDigest` 绑定，LYM 2026-12-04 复核 23 条 delta 后合并为 35/30。10 条注入中 5 条适当（P036/P047/P048/P054/P056 不适当；P034 疑似检索遗漏、P059 选择遗漏）；35 条 coverage 不能替代独立 100 条复核。
+输出 `docs/evidence/release-check.json` / `.md`。当前 BLOCKED 仅 **一项**：`shadow-window`（0.01/14 天，窗口指纹 `sha256:66988c…cb66`，当前运行时指纹 `sha256:1070fa…be1e` 不匹配，92 次决策/3 会话，since 2026-12-04T08:29:46Z）。`human-review` 已由 LYM 的 gate20 20/20 `human_review` 转 **pass**（`reviewed=20`、`missing=0`、`wrongInjectionRate=0`）；GPT 对照（`external_llm_review`）仍判 R-042/R-058 应弃权，见 `eval/results/gate20-human-vs-gpt.md`，不能把人工 0% 当成独立验证。`coverage-quality` 已通过：`coverage-comparison.json` 为 `reviewed`（samples=100 / samplesReviewed=35 / rawSha256 `2ca692a3…347e`）；D-208 逐行 `rowDigest` 绑定，LYM 2026-12-04 复核 23 条 delta 后合并为 35/30。10 条注入中 5 条适当（P036/P047/P048/P054/P056 不适当；P034 疑似检索遗漏、P059 选择遗漏）；35 条 coverage 不能替代独立 100 条复核。
 
 Windows PowerShell：
 

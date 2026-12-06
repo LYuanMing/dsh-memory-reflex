@@ -16,8 +16,20 @@ const wrong = () => makeFact({
   entities: ["Ollama", "COM15"], answersGap: [],
   sourceUri: "viking://user/admin/memories/topics/test-project/wrong.md"
 });
+const stale = () => makeFact({
+  id: "F001", nativeId: "F001",
+  statement: "Ollama 服务端 timeout=300 秒。",
+  entities: ["Ollama", "timeout"], answersGap: ["parameter"],
+  sourceUri: "viking://user/admin/memories/topics/test-project/stale.md"
+});
+const fresh = () => makeFact({
+  id: "F002", nativeId: "F002",
+  statement: "Ollama 服务端 timeout=300 秒。",
+  entities: ["Ollama", "timeout"], answersGap: ["parameter"],
+  sourceUri: "viking://user/admin/memories/topics/test-project/fresh.md"
+});
 
-function setup({ delayMs = 0, route = "find", fact = correct(), overrides = {} } = {}) {
+function setup({ delayMs = 0, route = "find", fact = correct(), factApi = null, overrides = {} } = {}) {
   const calls = [];
   const router = {
     calls,
@@ -30,10 +42,11 @@ function setup({ delayMs = 0, route = "find", fact = correct(), overrides = {} }
   const app = new MemoryReflexApp({ get: () => null }, makeConfig({
     activationPool: { enabled: true, discovery: { enabled: false } },
     initialRecall: { enabled: false },
-    retrieval: { route },
+    retrieval: { route, ...(factApi ? { factApi: { apiVersion: "v2", resolveTopicSuccessors: false } } : {}) },
     select: { grounding: true },
     ...overrides
   }), { router });
+  if (factApi) app.factApi = factApi;
   return { app, calls };
 }
 
@@ -83,6 +96,31 @@ test("a backend abstention does not block the turn and leaves an async supplemen
   assert.equal(state.poolMetrics.backfills, 0);
   assert.equal(state.poolMetrics.backfillAsync, 1);
   assert.equal(state.injections.size, 0);
+});
+
+test("a sufficient pool candidate dropped by final qualification gets one post-gate supplement", async () => {
+  const factApi = {
+    apiVersion: "v2",
+    lastHealth: { apiVersion: "v2", generation: null },
+    searchFacts: async () => ({ facts: [], total: 0, refused: [], truncated: false }),
+    resolve: async (uri, nativeId) => ({
+      facts: [{
+        id: nativeId, nativeId, sourceUri: uri,
+        lifecycleStatus: nativeId === "F001" ? "superseded" : "current",
+        eligibilityStatus: "eligible"
+      }]
+    })
+  };
+  const { app, calls } = setup({ fact: fresh(), factApi });
+  const state = await seed(app, stale());
+  const d = await ask(app);
+  assert.equal(calls.length, 1, "one post-gate synchronous supplement");
+  assert.equal(d.messages.length, 2);
+  assert.equal(state.poolMetrics.sufficientHits, 1);
+  assert.equal(state.poolMetrics.postGateBackfills, 1);
+  assert.equal(state.poolMetrics.postGateBackfillSuccess, 1);
+  assert.match(JSON.stringify(d.messages), /F002/);
+  assert.doesNotMatch(JSON.stringify(d.messages), /生命周期:superseded/);
 });
 
 test("a backfill past the sync deadline is discarded and does not inject", async () => {

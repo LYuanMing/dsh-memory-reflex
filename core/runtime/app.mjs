@@ -1087,6 +1087,7 @@ export class MemoryReflexApp {
       if (coverage.covered.length) {
         state.poolMetrics.sufficientHits += 1;
         state.poolMetrics.eligibleHits += 1;
+        state.poolSufficientNeedIds.add(need.id);
         state.poolHitNeedIds.delete(need.id);
         continue;
       }
@@ -1117,6 +1118,7 @@ export class MemoryReflexApp {
       } catch (error) {
         syncBudget = 0;
       }
+      state.poolSupplementedNeedIds.add(need.id);
       if (syncBudget && !state.syncTurnExhausted && this.config.retrieval.route !== "abstain") {
         state.poolMetrics.backfills += 1;
         need.syncAttempted = true;
@@ -1654,6 +1656,9 @@ export class MemoryReflexApp {
     }
     if (newUserTurn) {
       state.poolHitNeedIds = new Set();
+      state.poolSufficientNeedIds = new Set();
+      state.poolSupplementedNeedIds = new Set();
+      state.postGateBackfillThisTurn = 0;
     }
     state.poolTaskKey = currentTaskKey;
     this.refreshDecisionFrame(state, stimuli.at(-1) ?? null, view, { log: true });
@@ -1940,6 +1945,89 @@ export class MemoryReflexApp {
       this.loggers.decisions.write("knowledge_revalidated", {
         sessionId: state.sessionId, turn: payload.turn, step: payload.step,
         dropped: revalidated.dropped, annotated: revalidated.annotated, remainingGroups: revalidated.groups.length
+      });
+    }
+    // A pool candidate can be sufficient for the gap yet still be dropped by a
+    // later validity/qualification gate. Spend at most one bounded synchronous
+    // supplement for that need, then rerun selection once. No loop: the need is
+    // marked postGateSupplemented before the backend call and the supplement
+    // set is not cleared for this turn.
+    let postGateSupplemented = false;
+    const postGateCfg = this.config.activationPool?.postGateSupplement;
+    if (this.config.activationPool?.enabled && postGateCfg?.enabled !== false
+      && state.poolSufficientNeedIds?.size && state.postGateBackfillThisTurn < (postGateCfg?.maxPerTurn ?? 1)) {
+      const selectedNeedIds = new Set(selection.groups.map((g) => g.need?.id));
+      const abstainedReasons = new Map(selection.abstained.map((entry) => [entry.need, entry.reason]));
+      const target = open.find((need) => need.status === "open"
+        && state.poolSufficientNeedIds.has(need.id)
+        && !selectedNeedIds.has(need.id)
+        && !["already_injected", "fully_known_context", "already_selected"].includes(abstainedReasons.get(need.id))
+        && !state.poolSupplementedNeedIds.has(need.id)
+        && !need.postGateSupplemented);
+      if (target) {
+        let syncBudget = 0;
+        if (!state.syncTurnExhausted && this.config.retrieval.route !== "abstain") {
+          try {
+            this.budget.reserveSync(state.sessionId, state.turn, target.id, 1);
+            this.budget.reserveHttp(state.sessionId, target.id);
+            syncBudget = 1;
+          } catch { syncBudget = 0; }
+        }
+        target.postGateSupplemented = true;
+        if (syncBudget) {
+          state.poolSupplementedNeedIds.add(target.id);
+          state.postGateBackfillThisTurn += 1;
+          state.poolMetrics.postGateBackfills += 1;
+          const beforeFacts = this.candidatesFor(view, target.id, state.step).length;
+          try {
+            await this.recallFor({
+              state, view, need: target, mode, reason: "post_gate_pool_supplement", sync: true,
+              budgetMs: Math.min(this.config.initialRecall.syncBudgetMs, this.config.budgets.syncBudgetMs)
+            });
+            const afterFacts = this.candidatesFor(view, target.id, state.step).length;
+            const covered = assessGapCoverage({ need: target, facts: this.candidatesFor(view, target.id, state.step), config: this.config }).covered.length > 0;
+            if (covered) state.poolMetrics.postGateBackfillSuccess += 1;
+            postGateSupplemented = true;
+            this.loggers.decisions.write("pool_post_gate_backfill", {
+              sessionId: state.sessionId, turn: payload.turn, step: payload.step, needId: target.id,
+              before: beforeFacts, after: afterFacts, covered, supplementBudget: 1
+            });
+          } catch (error) {
+            state.poolMetrics.postGateBackfillSkipped += 1;
+            this.loggers.decisions.write("pool_post_gate_backfill_skipped", {
+              sessionId: state.sessionId, turn: payload.turn, step: payload.step, needId: target.id,
+              reason: error?.name === "BudgetExceeded" ? "budget" : "error"
+            });
+            if (error?.name === "BudgetExceeded") state.syncTurnExhausted = true;
+          }
+        } else {
+          state.poolMetrics.postGateBackfillSkipped += 1;
+          this.loggers.decisions.write("pool_post_gate_backfill_skipped", {
+            sessionId: state.sessionId, turn: payload.turn, step: payload.step, needId: target.id,
+            reason: state.syncTurnExhausted ? "sync_exhausted" : "retrieval_abstain"
+          });
+        }
+      }
+    }
+    if (postGateSupplemented) {
+      selection = runSelection();
+      qualified = await applyQualification(selection);
+      if (qualified.changed) {
+        selection.groups = qualified.groups;
+        if (!selection.groups.length) selection.decision = "abstain";
+      }
+      const retryRevalidated = revalidateGroups({
+        groups: selection.groups, needsById: new Map(open.map((n) => [n.id, n])),
+        config: this.config, now: Date.now(), runtimeFacts
+      });
+      if (retryRevalidated.changed) {
+        selection.groups = retryRevalidated.groups;
+        if (!selection.groups.length) selection.decision = "abstain";
+      }
+      this.loggers.decisions.write("pool_post_gate_selection_retried", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step,
+        groups: selection.groups.length, qualifiedDropped: qualified.dropped?.length ?? 0,
+        revalidatedDropped: retryRevalidated.dropped?.length ?? 0
       });
     }
     const alreadyInjectedNeeds = new Set(selection.abstained.filter((a) => a.reason === "already_injected" || a.reason === "fully_known_context").map((a) => a.need));

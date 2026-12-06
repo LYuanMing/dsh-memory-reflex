@@ -43,9 +43,15 @@ export class AgentState {
     };
     this.poolMetrics = {
       candidateHits: 0, eligibleHits: 0, sufficientHits: 0,
-      backfills: 0, backfillAsync: 0, backfillSuccess: 0, backfillSkipped: 0
+      backfills: 0, backfillAsync: 0, backfillSuccess: 0, backfillSkipped: 0,
+      postGateBackfills: 0, postGateBackfillSuccess: 0, postGateBackfillSkipped: 0
     };
     this.poolHitNeedIds = new Set();
+    // A sufficient pool hit can still be dropped by a later qualification or
+    // validity gate. Track it so one bounded post-gate supplement is possible.
+    this.poolSufficientNeedIds = new Set();
+    this.poolSupplementedNeedIds = new Set();
+    this.postGateBackfillThisTurn = 0;
     this.poolTaskKey = null;
     this.potentialNeeds = new Map();
     this.potentialFacts = new Set();

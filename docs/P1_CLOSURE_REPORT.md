@@ -154,15 +154,17 @@ applicability 单独保留为 `applicabilitySignature`，只用于适用性复�
 
 ### 8.1 P3 阶段补充的多阶段与补查证据（2026-12-06）
 
-- `eval/p1-multistage.mjs` 在同一进程内跑 11 个检查：无 Need discovery 不注入、共享对象复用 0 后端、工具观察新对象 discovery、任务切换清池、迟到结果不合并、一次有界补查、无效预取不注入、soft cap 淘汰；11/11，总后端调用 3。输出 `docs/P1_MULTISTAGE_EVALUATION.json`。
+- `eval/p1-multistage.mjs` 在同一进程内跑 12 个检查：无 Need discovery 不注入、共享对象复用 0 后端、工具观察新对象 discovery、任务切换清池、迟到结果不合并、一次有界补查、post-gate 补查、无效预取不注入、soft cap 淘汰；12/12。总后端调用 3（2 个 user turn + 1 次工具发现），注入 3 块、估算 474 tokens（159/158/157），fixture 返回 1,566 字符。输出 `docs/P1_MULTISTAGE_EVALUATION.json`。
+- `eval/p1-ledger-coverage.mjs` 把 I2、I3、P3-DSH 的 `injection_committed` 与真实序列化请求逐条配对：36/36，ledger tokens 与 `estimateText(块)` 完全相等（157/157、373/373），statement/condition/exception 可见，`txn_prepared → txn_submitted → txn_persisted` 完整。输出 `docs/P1_LEDGER_AND_VISIBLE_COVERAGE.json`。
 - I3 的真实 DSH tool-error 场景实测是 1 次任务 discovery + 1 次工具恢复召回（共 2 次），旧断言 `ovCalls===1` 会误判；`eval/dsh-request-observation.mjs` 已改为允许 1..2 且要求至少一次非 discovery 查询。I0–I3 重跑后 6 项关键检查全 true。
-- 因此本节新增的是“同进程多阶段 + 有界补查”证据，不改变 §9 的跨进程池、真实模型收益和资源压测仍未闭合的结论。
+- 池候选先通过充足性、再被最终资格门丢弃时，现在允许每 turn 至多一次有界 post-gate 补查；无预算/弃权则安全 abstain。`test/integration/pool-sufficiency.test.mjs` 第 5 条用 stale/fresh 候选覆盖该路径（5/5）。仍未在真实 DSH 中采集该路径。
+- 因此本节新增的是“同进程多阶段 + 有界补查 + 可见覆盖”证据，不改变 §9 的跨进程池、真实模型收益和资源压测仍未闭合的结论。
 
 ## 9. 仍未闭合
 
 1. 真实模型认知收益：脚本化 provider 固定回答，不评估答案正确性。
 2. 跨进程池持久化：CLI 每个 scenario 新进程；池只存在于运行时 state。
-3. 池命中后候选在后续资格门被丢弃时，首请求安全 abstain，不会二次补查。
+3. post-gate 补查已有 in-process stale/fresh 证据；真实 DSH 请求中尚未采集“资格门丢弃后补查成功”的完整事务链。
 4. 工具观察只提升已在池候选；它不能独立发现全新知识，只有 discovery 能。
 5. 生产 Active/Tier2/sessionDedup：仍 blocked，不在本轮范围。
 6. 资源压力：未做 24/48 槽位、64K/128K 字节、并发任务的系统级压测。
