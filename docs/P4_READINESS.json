@@ -36,7 +36,8 @@
         "direct": "6/6",
         "potentialBoundary": "7/7",
         "potentialInjection": "3/3",
-        "evidence": "docs/P3_KNOWLEDGE_DELTA_AND_GAIN_EVALUATION.json"
+        "evidence": "docs/P3_KNOWLEDGE_DELTA_AND_GAIN_EVALUATION_P4.json",
+        "potentialEvidence": "docs/P3_POTENTIAL_NEED_INJECTION_EVALUATION_P4.json"
       },
       "tests": {
         "status": "pass",
@@ -52,8 +53,9 @@
       "realDshP3Request": {
         "status": "pass_single_path",
         "checks": "8/8",
-        "evidence": "docs/P3_DSH_REQUEST_OBSERVATION.json",
-        "scope": "Need-driven conditional cueing"
+        "evidence": "docs/P3_DSH_REQUEST_OBSERVATION_P4.json",
+        "scope": "Need-driven conditional cueing",
+        "baselineEvidence": "docs/P3_DSH_REQUEST_OBSERVATION.json"
       },
       "semanticProtocol": {
         "status": "prepared_not_authorized",
@@ -82,8 +84,9 @@
         "scope": "one DSH process, two model steps separated by a real tool result; not two user turns",
         "potentialNeed": "pass_discovered_adjudicated_admitted_selected_injected_persisted",
         "nonEmptyException": "pass_rendered_in_request_and_persisted",
-        "postGateBackfill": "partial_not_triggered",
-        "conflictCue": "runtime_checked_not_scenario"
+        "postGateBackfill": "in_process_test_only_not_real_dsh",
+        "conflictCue": "runtime_checked_not_scenario",
+        "postGateEvidence": "test/integration/pool-sufficiency.test.mjs"
       },
       "archive187Migration": {
         "status": "partial",
@@ -101,7 +104,7 @@
       "no real semantic model call authorized",
       "no real task causal runs executed",
       "archive_187 concrete mapping unavailable",
-      "post-gate backfill remains in-process/partial"
+      "real-DSH post-gate backfill not triggered; in-process test only"
     ]
   },
   "productionReleaseReadiness": {

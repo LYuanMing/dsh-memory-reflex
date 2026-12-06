@@ -200,7 +200,9 @@
       "potentialBoundary": "7/7",
       "potentialInjection": "3/3",
       "pass": true,
-      "evidence": "docs/evidence/p3-trust-eval-p4.txt"
+      "evidence": "docs/evidence/p3-trust-eval-p4.txt",
+      "report": "docs/P3_KNOWLEDGE_DELTA_AND_GAIN_EVALUATION_P4.json",
+      "potentialReport": "docs/P3_POTENTIAL_NEED_INJECTION_EVALUATION_P4.json"
     },
     "p4PolicyRegression": {
       "runs": 45,
@@ -218,7 +220,12 @@
     "realDshP3": {
       "checks": "8/8",
       "pass": true,
-      "evidence": "docs/P3_DSH_REQUEST_OBSERVATION.json"
+      "evidence": "docs/P3_DSH_REQUEST_OBSERVATION_P4.json",
+      "baselineEvidence": {
+        "path": "docs/P3_DSH_REQUEST_OBSERVATION.json",
+        "sha256": "sha256:7073ee29e66f7d8c4e292f88a9d033a5c1bff6110d4c27c87a9754f2def42b5f",
+        "note": "original b07ddcb dirty-worktree observation preserved unchanged"
+      }
     },
     "realDshPaths": {
       "status": "pass_with_one_partial_path",
@@ -228,7 +235,12 @@
       "paths": {
         "nonEmptyException": "pass",
         "potentialNeed": "pass_discovered_adjudicated_admitted_selected_injected_persisted",
-        "postGateBackfill": "partial_not_triggered"
+        "postGateBackfill": "in_process_test_only_not_real_dsh"
+      },
+      "postGateEvidence": {
+        "test": "test/integration/pool-sufficiency.test.mjs",
+        "case": "a sufficient pool candidate dropped by final qualification gets one post-gate supplement",
+        "realDsh": false
       }
     }
   },
@@ -246,7 +258,7 @@
     {
       "id": "RES-3",
       "status": "partial",
-      "item": "Real DSH evidence now covers Need-driven conditional cueing, a non-empty exception rendered and persisted, and the Knowledge-driven potential-need chain in one process across two model steps. The post-gate backfill path remains in-process/partial."
+      "item": "Real DSH evidence now covers Need-driven conditional cueing, a non-empty exception rendered and persisted, and the Knowledge-driven potential-need chain in one process across two model steps. The post-gate backfill is covered by an in-process integration test only; it was not triggered in real DSH."
     },
     {
       "id": "RES-4",

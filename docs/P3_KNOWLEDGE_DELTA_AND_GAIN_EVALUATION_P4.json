@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "kind": "p3-knowledge-delta-and-gain-evaluation-v1",
+  "generatedAt": "2026-12-06T07:49:57.869Z",
+  "code": {
+    "head": "9a749c4a1ecfebf8cbba2abdce1980334f6713b1",
+    "branch": "joint/m14964-integration",
+    "dirty": true
+  },
+  "policy": {
+    "reliability": "heuristic, traceable, not calibrated",
+    "applicability": "deterministic five-state rules",
+    "delta": "computed from visible request text plus rendered coverage",
+    "gain": "extends existing scoreGroup; heuristic",
+    "productionDefault": "select.trust.enabled=false, select.knowledgeDelta.enabled=false"
+  },
+  "trustCases": [
+    {
+      "name": "applicable high-reliability fact is injected as supplementation",
+      "pass": true,
+      "hasBlock": true,
+      "state": {
+        "injections": 1,
+        "pending": 0,
+        "ledger": 1
+      },
+      "persisted": {
+        "requestEvidence": "surface_inferred",
+        "facts": [
+          {
+            "id": "F001",
+            "statement": "Ollama 服务端 timeout=300 秒。",
+            "renderedCoverage": {
+              "statementVisible": true,
+              "statementVisibleElsewhere": false,
+              "conditions": [],
+              "exceptions": [],
+              "evidenceLevel": true,
+              "evidenceStatus": true,
+              "lifecycleStatus": true
+            }
+          }
+        ],
+        "needIds": [
+          "need-37f88cfe-cdc0-427d-b943-cd4dd5129e30"
+        ]
+      }
+    },
+    {
+      "name": "conditional fact is framed as a historical cue",
+      "pass": true,
+      "hasBlock": true
+    },
+    {
+      "name": "low-reliability knowledge is withheld",
+      "pass": true,
+      "hasBlock": false
+    },
+    {
+      "name": "inapplicable knowledge is withheld",
+      "pass": true,
+      "hasBlock": false
+    },
+    {
+      "name": "conflict with current observation is preserved as a cue",
+      "pass": true,
+      "hasBlock": true
+    },
+    {
+      "name": "already visible proposition is not injected again",
+      "pass": true,
+      "hasBlock": false,
+      "injections": 1
+    },
+    {
+      "name": "visible statement without a label re-states it with the evidence qualifier",
+      "pass": true,
+      "hasBlock": true
+    },
+    {
+      "name": "fully visible proposition with label is not re-injected",
+      "pass": true,
+      "hasBlock": false
+    },
+    {
+      "name": "memory echo is withheld as low reliability",
+      "pass": true,
+      "hasBlock": false
+    }
+  ],
+  "direct": [
+    {
+      "name": "conditional+high -> accepted cueing",
+      "pass": true,
+      "expected": {
+        "status": "accepted",
+        "usage": "cueing"
+      },
+      "got": {
+        "status": "accepted",
+        "usage": "cueing"
+      }
+    },
+    {
+      "name": "low reliability -> uncertain",
+      "pass": true,
+      "expected": {
+        "status": "uncertain"
+      },
+      "got": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "name": "object mismatch -> not_applicable",
+      "pass": true,
+      "expected": {
+        "status": "not_applicable",
+        "applicability": "not_applicable"
+      },
+      "got": {
+        "status": "not_applicable",
+        "applicability": "not_applicable"
+      }
+    },
+    {
+      "name": "fully visible -> covered",
+      "pass": true,
+      "expected": {
+        "status": "covered"
+      },
+      "got": {
+        "status": "covered"
+      }
+    },
+    {
+      "name": "statement visible without evidence label still has delta",
+      "pass": true,
+      "expected": {
+        "needed": true,
+        "includeStatement": true,
+        "includeEvidence": true
+      },
+      "got": {
+        "needed": true,
+        "includeStatement": true,
+        "includeEvidence": true
+      }
+    },
+    {
+      "name": "missing condition is the only delta",
+      "pass": true,
+      "expected": {
+        "needed": true,
+        "includeStatement": false,
+        "background": true,
+        "conditions": 1
+      },
+      "got": {
+        "needed": true,
+        "includeStatement": false,
+        "background": true,
+        "conditions": 1
+      }
+    }
+  ],
+  "gain": {
+    "base": 0.9825,
+    "full": 0.9025,
+    "deltaOnly": 0.45857895039999996,
+    "noDelta": 0.28809999999999997,
+    "echo": 0.5925,
+    "inapplicable": -0.0575,
+    "monotonic": true,
+    "echoLowerThanFull": true,
+    "inapplicableNotPositive": true
+  },
+  "summary": {
+    "trustCases": 9,
+    "trustPass": 9,
+    "directCases": 6,
+    "directPass": 6,
+    "gainMonotonic": true
+  },
+  "notMeasured": [
+    "模型是否因此作出更好决定",
+    "校准概率",
+    "真实生产语料召回质量",
+    "最终请求 verified 观察",
+    "长会话中的认知负荷"
+  ],
+  "unresolved": [
+    {
+      "case": "ACK 门控语义",
+      "why": "词法规则无法判断它是任务前置条件、实现细节还是已满足的环境事实；P3 只把它作为 condition gap 并标记 conditional。"
+    },
+    {
+      "case": "NO_ROUTE 失败 vs 控制流",
+      "why": "同一错误码可能是错误路径也可能是预期控制流；当前只作为 failure/cue 线索，不判定根因。"
+    },
+    {
+      "case": "同对象新增条件",
+      "why": "新条件可能替代旧范围，也可能只是补充；当前 proposal 不决定 supersede/add。"
+    },
+    {
+      "case": "真实请求最终可见性",
+      "why": "SessionKnowledge 的 requestEvidence 仍是 surface_inferred；没有生产环境最终请求的 verified 观察。"
+    }
+  ],
+  "pass": true,
+  "provenance": {
+    "role": "P3 delta/gain post-fix rerun",
+    "originalPreserved": true,
+    "baselineEvidence": "P3_KNOWLEDGE_DELTA_AND_GAIN_EVALUATION.json"
+  }
+}

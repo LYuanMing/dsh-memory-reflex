@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "p3-potential-need-injection-evaluation-v1",
-  "generatedAt": "2026-12-06T07:49:57.869Z",
+  "generatedAt": "2026-12-06T05:29:37.090Z",
   "code": {
-    "head": "9a749c4a1ecfebf8cbba2abdce1980334f6713b1",
+    "head": "b07ddcbcde831a0a7a399029c1629b0606d63789",
     "branch": "joint/m14964-integration",
     "dirty": true
   },
@@ -79,23 +79,20 @@
         "reason": "condition_gap",
         "authority": "active_isolated",
         "adjudication": {
-          "proposalId": "potential-3fb4639d-0031-4407-bf98-66fc26878384",
+          "proposalId": "potential-8cdd82b0-4f23-4330-91fa-1006fcddde9f",
           "status": "accepted",
           "reason": "conditional_knowledge_as_cue",
           "usage": "cueing",
-          "reliability": "medium",
+          "reliability": "high",
           "applicability": "conditional",
           "delta": 0.833,
           "basis": [
             "来源可绑定",
             "来源标注为已验证",
-            "condition_not_confirmed",
-            "历史/条件提示经过统一最终门"
+            "未发现反证或语义损失",
+            "condition_not_confirmed"
           ],
-          "limitations": [
-            "label_only_no_semantic_support"
-          ],
-          "hardBlocked": false
+          "limitations": []
         },
         "delta": {
           "needed": true,
@@ -107,15 +104,14 @@
           "exceptions": 0,
           "evidence": true,
           "lifecycle": false,
-          "background": false,
-          "statementVisible": false
+          "background": false
         },
-        "reliability": "medium",
+        "reliability": "high",
         "applicability": "conditional"
       },
       "admitted": [
         {
-          "id": "need-79127647-85fa-445a-8de7-7c78fa7604b9",
+          "id": "need-067e858c-47ea-4d2f-bc96-a6ac27143d7f",
           "kind": "counterevidence",
           "conditions": [
             "仅当 VLM 遥测已启用"
@@ -123,7 +119,7 @@
           "source": {
             "type": "potential-need",
             "potential": true,
-            "proposalId": "potential-3fb4639d-0031-4407-bf98-66fc26878384",
+            "proposalId": "potential-8cdd82b0-4f23-4330-91fa-1006fcddde9f",
             "implementation": "active_isolated"
           }
         }
@@ -136,14 +132,13 @@
       "persisted": {
         "requestEvidence": "surface_inferred",
         "needIds": [
-          "need-79127647-85fa-445a-8de7-7c78fa7604b9"
+          "need-067e858c-47ea-4d2f-bc96-a6ac27143d7f"
         ],
         "facts": [
           {
             "id": "F010",
             "renderedCoverage": {
-              "statementVisible": true,
-              "statementVisibleElsewhere": false,
+              "statementVisible": false,
               "conditions": [
                 "仅当 VLM 遥测已启用"
               ],
@@ -165,23 +160,20 @@
         "reason": "condition_gap",
         "authority": "proposal_only",
         "adjudication": {
-          "proposalId": "potential-190781da-e676-4988-aa11-34521abf9422",
+          "proposalId": "potential-00ace1d1-4d41-4431-8447-5f1773586b04",
           "status": "accepted",
           "reason": "conditional_knowledge_as_cue",
           "usage": "cueing",
-          "reliability": "medium",
+          "reliability": "high",
           "applicability": "conditional",
           "delta": 0.833,
           "basis": [
             "来源可绑定",
             "来源标注为已验证",
-            "condition_not_confirmed",
-            "历史/条件提示经过统一最终门"
+            "未发现反证或语义损失",
+            "condition_not_confirmed"
           ],
-          "limitations": [
-            "label_only_no_semantic_support"
-          ],
-          "hardBlocked": false
+          "limitations": []
         },
         "delta": {
           "needed": true,
@@ -193,10 +185,9 @@
           "exceptions": 0,
           "evidence": true,
           "lifecycle": false,
-          "background": false,
-          "statementVisible": false
+          "background": false
         },
-        "reliability": "medium",
+        "reliability": "high",
         "applicability": "conditional"
       },
       "admitted": [],
@@ -216,7 +207,7 @@
         "reason": "condition_gap",
         "authority": "active_isolated",
         "adjudication": {
-          "proposalId": "potential-99335afa-1645-4aa5-8947-4ea1931f8b24",
+          "proposalId": "potential-1e54c846-fdc4-4852-be62-d3fe63b833cb",
           "status": "uncertain",
           "reason": "reliability_below_threshold",
           "usage": null,
@@ -229,10 +220,8 @@
           ],
           "limitations": [
             "evidence_status_weak",
-            "reported_not_independently_verified",
-            "label_only_no_semantic_support"
-          ],
-          "hardBlocked": false
+            "reported_not_independently_verified"
+          ]
         },
         "delta": {
           "needed": true,
@@ -244,8 +233,7 @@
           "exceptions": 0,
           "evidence": true,
           "lifecycle": false,
-          "background": false,
-          "statementVisible": false
+          "background": false
         },
         "reliability": "low",
         "applicability": "conditional"
