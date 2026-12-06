@@ -42,7 +42,8 @@ export class InjectionTransactions {
           apiGeneration: f.apiGeneration ?? null,
           entities: Array.isArray(f.entities) ? f.entities : [],
           conditions: Array.isArray(f.conditions) ? f.conditions : [],
-          exceptions: Array.isArray(f.exceptions) ? f.exceptions : []
+          exceptions: Array.isArray(f.exceptions) ? f.exceptions : [],
+          renderedCoverage: f.renderedCoverage ?? null
         };
       }),
       tokens,

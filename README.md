@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）的**需求驱动、事实级记忆反射插件**。它不替代 OpenViking，也不修改官方 `@openviking/dsh-memory-plugin`；它决定**什么时候回忆、回忆什么、哪些原子事实值得进入下一步上下文**。
 
-> **当前状态（2026-12-05）**：Phase 1 v1.2 架构已冻结；P0 Session Knowledge State 完成有限收尾，P1 完成有限收尾（独立 Candidate Discovery、candidate/eligible/sufficient 分级与池不足补查、IR 与 Pool 独立消融、可见字段覆盖签名），P2 知识驱动潜在 Need 以 **proposal_only** 实现；全部新开关默认关闭，生产仍 `mode=shadow`、`tier2.enabled=false`、`sessionDedup.enabled=false`。P0 16 项验收为 **9 pass / 7 partial**（不是 14/14）：来源身份、语义覆盖正负控制、压缩恢复、Shadow 隔离、多 Need 渲染已关闭；Unified Effective Context、事务 cancel/retry、真实请求截断、子 Agent 并发仍为 partial。受控 I0–I3 与真实 DSH 隔离环境均已跑通：I3 首请求含 Reflex 块、turn 2 池命中后 0 后端，首轮多出的 1 次是 discovery 预取；这不证明模型认知收益。P2 11/11 语义用例通过，proposal 不注入、不 admit。测试 **678：标准 660 pass + 18 skipped、0 fail；full live 678/678、0 skip**。`release-check` 仍只剩 **shadow-window** 一项 block。生产 Active/Tier2 继续关闭。
+> **当前状态（2026-12-06）**：Phase 1 v1.2 架构已冻结；P0 有限收尾（**9 pass / 7 partial**）、P1 独立 Candidate Discovery 与分级补查、P2 **proposal_only** 潜在 Need、P3 可信认知支持已在隔离确定性路径实现。P3 增加可靠性/适用性分离、按实际可见内容的 Knowledge Delta、Marginal Gain、潜在 Need 统一裁决与注入事务、Registry 身份/版本契约；`proposal_only` 默认仍不注入，`active_isolated` 只在脚本化评估中启用。全部新开关默认关闭，生产仍 `mode=shadow`、`tier2.enabled=false`、`sessionDedup.enabled=false`。受控与真实 DSH 隔离观测已通过：P3 trust 9/9、potential 7/7+3/3、registry 12/12、P1 多阶段 11/11、真实请求 8/8；这些只证明传输、裁决和事务边界，不证明模型认知收益。测试 **722：标准 704 pass + 18 skipped、0 fail；full live 722/722、0 skip**。`release-check` 仍只剩 **shadow-window** 一项 block。生产 Active/Tier2/PotentialNeed 继续关闭。
 
 
 
@@ -92,8 +92,8 @@ m39784 把工作从“配置问答”转到核心认知能力独立验收。E1 �
 - **真实模型 Task Success pilot**：本地 Ollama `qwen3.5:4b-32k` + 真实 OpenViking 只读快照 + 实验 FactIndex（1,537 facts，BGE-M3 dense + BM25 + RRF）。原始 A（无记忆）0/3、B（Reflex active + FactIndex）3/3；标签审计后 T1 成功（Phase 4.2 max_tokens 32768→6000），T2 的 900 是旧值（当前 300，B 选到旧事实），T3 的 commitTokenThreshold 属 DSH 插件而非 OpenViking，B 明确成功降为 1/3。扩展 T5 成功（A 50 / B 0.0）、T4 ambiguous、T6 grounding miss，并修复尾部“默认”、裸“提到”、多“的”属性与 FactIndex 断言类型 4 个缺陷。审计后合计 A 0/6、B 明确成功 2/6（T1、T5）、ambiguous 3/6（T2/T3/T4）、failure 1/6（T6）；修复后复跑 T2 注入当前值 300、T3 弃权不再注入 DSH 事实，明确成功升为 3/6（T1、T2、T5），ambiguous 2/6（T3/T4）。n=6、单模型、非盲测、非人审，不改变生产 Active 门禁。见 [TASK_SUCCESS_PILOT_REPORT](docs/TASK_SUCCESS_PILOT_REPORT.md) §8/§9、D-116/D-117/D-118/D-119。
 - 部署与回滚：[DEPLOYMENT_MANIFEST](docs/DEPLOYMENT_MANIFEST.md)、[ROLLBACK](docs/ROLLBACK.md)。
 - 联合报告：[JOINT_EVALUATION_REPORT](docs/JOINT_EVALUATION_REPORT.md)、[UNIFIED_FACT_REGISTRY_REPORT](docs/UNIFIED_FACT_REGISTRY_REPORT.md)、[FACT_API_INTEGRATION_REPORT](docs/FACT_API_INTEGRATION_REPORT.md)、[SERVICE_LIFECYCLE_REPORT](docs/SERVICE_LIFECYCLE_REPORT.md)、[MULTI_PROJECT_SCOPE_REPORT](docs/MULTI_PROJECT_SCOPE_REPORT.md)、[MEMORY_EVOLUTION_REPORT](docs/MEMORY_EVOLUTION_REPORT.md)。
-- 认知架构升级：P0/P1 已隔离实现并默认关闭；P2 双向潜在 Need 已以 proposal_only 实现，P3 Knowledge Delta、P4 因果验收仍为设计。[总架构](docs/REFLEX_COGNITIVE_ARCHITECTURE.md)、[有限激活池](docs/ACTIVE_KNOWLEDGE_POOL_DESIGN.md)、[双向 Need 感知](docs/BIDIRECTIONAL_NEED_PERCEPTION.md)、[运行时及时性审计](docs/RUNTIME_TIMELINESS_AUDIT.md)、[可靠性与认知独立性](docs/RELIABILITY_AND_COGNITIVE_INDEPENDENCE.md)、[因果评测](docs/REFLEX_CAUSAL_EVALUATION_PLAN.md)、[实施路线图](docs/IMPLEMENTATION_ROADMAP.md)。
-- P0/P1/P2 实现与证据：[P0 收尾报告](docs/P0_CLOSURE_REPORT.md)、[P0 去重评测 JSON](docs/P0_DEDUPLICATION_EVALUATION.json)、[P1 Initial Recall](docs/P1_INITIAL_RECALL_IMPLEMENTATION.md)、[P1 激活池](docs/P1_ACTIVE_KNOWLEDGE_POOL_IMPLEMENTATION.md)、[P1 收尾报告](docs/P1_CLOSURE_REPORT.md)、[P1 评测 JSON](docs/P1_EVALUATION.json)、[P2 实现报告](docs/P2_BIDIRECTIONAL_NEED_IMPLEMENTATION.md)、[P2 语义评测 JSON](docs/P2_NEED_PERCEPTION_EVALUATION.json)、[真实 DSH 请求证据](docs/evidence/dsh-request-observation-20261205.md)。
+- 认知架构升级：P0/P1 已隔离实现并默认关闭；P2 双向潜在 Need 已以 proposal_only 实现；P3 可信认知支持（可靠性/适用性、Knowledge Delta、Marginal Gain、统一裁决与事务）已在隔离确定性路径实现，P4 因果验收仍为设计。[总架构](docs/REFLEX_COGNITIVE_ARCHITECTURE.md)、[有限激活池](docs/ACTIVE_KNOWLEDGE_POOL_DESIGN.md)、[双向 Need 感知](docs/BIDIRECTIONAL_NEED_PERCEPTION.md)、[运行时及时性审计](docs/RUNTIME_TIMELINESS_AUDIT.md)、[可靠性与认知独立性](docs/RELIABILITY_AND_COGNITIVE_INDEPENDENCE.md)、[因果评测](docs/REFLEX_CAUSAL_EVALUATION_PLAN.md)、[实施路线图](docs/IMPLEMENTATION_ROADMAP.md)。
+- P0/P1/P2/P3 实现与证据：[P0 收尾报告](docs/P0_CLOSURE_REPORT.md)、[P0 去重评测 JSON](docs/P0_DEDUPLICATION_EVALUATION.json)、[P1 Initial Recall](docs/P1_INITIAL_RECALL_IMPLEMENTATION.md)、[P1 激活池](docs/P1_ACTIVE_KNOWLEDGE_POOL_IMPLEMENTATION.md)、[P1 收尾报告](docs/P1_CLOSURE_REPORT.md)、[P1 评测 JSON](docs/P1_EVALUATION.json)、[P2 实现报告](docs/P2_BIDIRECTIONAL_NEED_IMPLEMENTATION.md)、[P2 语义评测 JSON](docs/P2_NEED_PERCEPTION_EVALUATION.json)、[P3 实现报告](docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md)、[P3 Delta/Gain 评测](docs/P3_KNOWLEDGE_DELTA_AND_GAIN_EVALUATION.json)、[P3 潜在 Need 注入评测](docs/P3_POTENTIAL_NEED_INJECTION_EVALUATION.json)、[P1 多阶段评测](docs/P1_MULTISTAGE_EVALUATION.json)、[Registry 身份版本收尾](docs/KNOWLEDGE_IDENTITY_VERSION_CLOSURE.json)、[真实 DSH 请求证据](docs/P3_DSH_REQUEST_OBSERVATION.json)。
 
 ## 核心链路
 
@@ -180,13 +180,13 @@ Copy-Item -LiteralPath 'C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml.bak-
 ## 测试
 
 ```bash
-node --test "test/**/*.test.mjs"     # 660 pass + 18 live-only skipped（678 tests）
+node --test "test/**/*.test.mjs"     # 704 pass + 18 live-only skipped（722 tests）
 # 单进程 full live（三套隔离 Fact API 端口/密钥不同，用独立变量；密钥不入库）：
-OPENVIKING_LIVE=1 \
+OPENVIKING_LIVE=1 OPENVIKING_BASE=http://127.0.0.1:1934 \
 FACT_API_LIVE=1 FACT_API_BASE_URL=http://127.0.0.1:1940 FACT_API_KEY=<v1-key> \
 FACT_API_KSC_LIVE=1 FACT_API_KSC_BASE_URL=http://127.0.0.1:1945 FACT_API_KSC_KEY=<ksc-key> \
 FACT_API_V2_LIVE=1 FACT_API_V2_BASE_URL=http://127.0.0.1:1946 FACT_API_V2_KEY=<v2-key> \
-node --test "test/**/*.test.mjs"     # 678/678、0 skip、0 fail（2026-12-05 live）
+node --test "test/**/*.test.mjs"     # 722/722、0 skip、0 fail（2026-12-06 live）
 node tools/stack-status.mjs --publisher-root D:/OpenVikingData/_work/registry-publication-2 --proxy http://127.0.0.1:1939 --openviking http://127.0.0.1:1934 --worker-status D:/OpenVikingData/_work/p59-shadow/status.json   # 只读栈检查；生产未切换时 proxy/publisher generation 差异为 warning
 node test/contract/replay.mjs test/fixtures/turns/basic.json   # 冻结轨迹回放
 ```

@@ -152,6 +152,12 @@ applicability 单独保留为 `applicabilitySignature`，只用于适用性复�
   - coverage/format 29/29。
 - full live：**678 tests / 678 pass / 0 skip / 0 fail**。本轮启动隔离 Fact API 1940/1945/1946（只读、独立 registry/KSC 快照），OpenViking 实时查询走现有 1934；未改生产配置，跑完已停止隔离服务。证据 `docs/evidence/tests-live-p1p2-20261205.txt`（51,722 B，SHA256 `31E825EA95F6FF62AEDC2BC97A122453D5E3B0F1E6D82A33D600B3217FCC0FBB`）。
 
+### 8.1 P3 阶段补充的多阶段与补查证据（2026-12-06）
+
+- `eval/p1-multistage.mjs` 在同一进程内跑 11 个检查：无 Need discovery 不注入、共享对象复用 0 后端、工具观察新对象 discovery、任务切换清池、迟到结果不合并、一次有界补查、无效预取不注入、soft cap 淘汰；11/11，总后端调用 3。输出 `docs/P1_MULTISTAGE_EVALUATION.json`。
+- I3 的真实 DSH tool-error 场景实测是 1 次任务 discovery + 1 次工具恢复召回（共 2 次），旧断言 `ovCalls===1` 会误判；`eval/dsh-request-observation.mjs` 已改为允许 1..2 且要求至少一次非 discovery 查询。I0–I3 重跑后 6 项关键检查全 true。
+- 因此本节新增的是“同进程多阶段 + 有界补查”证据，不改变 §9 的跨进程池、真实模型收益和资源压测仍未闭合的结论。
+
 ## 9. 仍未闭合
 
 1. 真实模型认知收益：脚本化 provider 固定回答，不评估答案正确性。

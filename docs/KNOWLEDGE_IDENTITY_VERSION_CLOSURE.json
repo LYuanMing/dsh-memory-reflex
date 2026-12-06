@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "kind": "knowledge-identity-version-closure-v1",
+  "generatedAt": "2026-12-06T04:35:40.841Z",
+  "code": {
+    "head": "0bfd2dec8d0793222e179f88228fae474b2af5c6",
+    "branch": "joint/m14964-integration",
+    "dirty": true
+  },
+  "contract": {
+    "stableId": "canonical assertion identity; same id is not permission to overwrite",
+    "legalReplacement": "only an explicit supersedesRevision/previousRevision/supersedes equal to the stored revision",
+    "revisionOnly": "same assertion + same source; evidence may merge",
+    "generation": "older generation is stale; newer generation with a different assertion requires registry reset",
+    "nativeId": "same source+nativeId with a different assertion is an identity conflict"
+  },
+  "cases": [
+    {
+      "name": "same id+revision, different statement",
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "reason": "revision_mismatch",
+        "code": "same_revision_different_assertion"
+      },
+      "got": {
+        "ok": false,
+        "reason": "revision_mismatch",
+        "code": "same_revision_different_assertion"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "F001",
+          "code": "same_revision_different_assertion",
+          "reason": "revision_mismatch",
+          "existingRevision": "r1",
+          "incomingRevision": "r1",
+          "existingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "incomingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "statementChanged": true,
+          "conditionsChanged": false,
+          "keptExisting": true,
+          "at": 1796531740825
+        }
+      ]
+    },
+    {
+      "name": "bare revision bump, different proposition",
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "reason": "identity_conflict",
+        "code": "same_id_different_assertion"
+      },
+      "got": {
+        "ok": false,
+        "reason": "identity_conflict",
+        "code": "same_id_different_assertion"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "F001",
+          "code": "same_id_different_assertion",
+          "reason": "identity_conflict",
+          "existingRevision": "r1",
+          "incomingRevision": "r2",
+          "existingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "incomingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "statementChanged": true,
+          "conditionsChanged": false,
+          "keptExisting": true,
+          "at": 1796531740826
+        }
+      ]
+    },
+    {
+      "name": "same assertion, revision bump",
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "status": "revision_only",
+        "revision": "r2"
+      },
+      "got": {
+        "ok": true,
+        "status": "revision_only",
+        "revision": "r2"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r2",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "name": "same assertion+revision, new evidence",
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "status": "evidence_only",
+        "evidence": "verified"
+      },
+      "got": {
+        "ok": true,
+        "status": "evidence_only",
+        "evidence": "verified"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "name": "explicit predecessor permits replacement",
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "status": "updated_contract",
+        "lineage": "r1"
+      },
+      "got": {
+        "ok": true,
+        "status": "updated_contract",
+        "lineage": "r1"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r2",
+          "statement": "固件 v1.5 需要串口 COM16。",
+          "conditions": [],
+          "lineage": [
+            "r1"
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "name": "late older revision",
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "reason": "stale_revision"
+      },
+      "got": {
+        "ok": false,
+        "reason": "stale_revision"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r3",
+          "statement": "固件 v1.6 需要串口 COM17。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "F001",
+          "code": "late_older_revision",
+          "reason": "stale_revision",
+          "existingRevision": "r3",
+          "incomingRevision": "r1",
+          "existingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "incomingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "statementChanged": true,
+          "conditionsChanged": false,
+          "keptExisting": true,
+          "at": 1796531740826
+        }
+      ]
+    },
+    {
+      "name": "late older source order",
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "reason": "stale_revision"
+      },
+      "got": {
+        "ok": false,
+        "reason": "stale_revision"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "F001",
+          "code": "late_older_source_order",
+          "reason": "stale_revision",
+          "existingRevision": "r1",
+          "incomingRevision": "r2",
+          "existingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "incomingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "statementChanged": true,
+          "conditionsChanged": false,
+          "keptExisting": true,
+          "at": 1796531740826
+        }
+      ]
+    },
+    {
+      "name": "late older registry generation",
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "reason": "stale_generation"
+      },
+      "got": {
+        "ok": false,
+        "reason": "stale_generation"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r9",
+          "statement": "固件 v1.6 需要串口 COM17。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "F001",
+          "code": "late_older_generation",
+          "reason": "stale_generation",
+          "existingRevision": "r9",
+          "incomingRevision": "r10",
+          "existingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "incomingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "statementChanged": true,
+          "conditionsChanged": false,
+          "keptExisting": true,
+          "at": 1796531740826
+        }
+      ]
+    },
+    {
+      "name": "new generation, different assertion",
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "reason": "identity_conflict",
+        "code": "generation_boundary_conflict"
+      },
+      "got": {
+        "ok": false,
+        "reason": "identity_conflict",
+        "code": "generation_boundary_conflict"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "F001",
+          "code": "generation_boundary_conflict",
+          "reason": "identity_conflict",
+          "existingRevision": "r1",
+          "incomingRevision": "r2",
+          "existingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "incomingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "statementChanged": true,
+          "conditionsChanged": false,
+          "keptExisting": true,
+          "at": 1796531740826
+        }
+      ]
+    },
+    {
+      "name": "same factUid, different assertion",
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "reason": "identity_conflict",
+        "code": "same_fact_uid_different_assertion"
+      },
+      "got": {
+        "ok": false,
+        "reason": "identity_conflict",
+        "code": "same_fact_uid_different_assertion"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "F999",
+          "code": "same_fact_uid_different_assertion",
+          "reason": "identity_conflict",
+          "existingRevision": "r1",
+          "incomingRevision": "r1",
+          "existingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "incomingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "statementChanged": true,
+          "conditionsChanged": false,
+          "keptExisting": true,
+          "at": 1796531740826
+        }
+      ]
+    },
+    {
+      "name": "same source+nativeId, different assertion",
+      "pass": true,
+      "expected": {
+        "ok": false,
+        "reason": "identity_conflict",
+        "code": "same_native_id_different_assertion"
+      },
+      "got": {
+        "ok": false,
+        "reason": "identity_conflict",
+        "code": "same_native_id_different_assertion"
+      },
+      "size": 1,
+      "kept": [
+        {
+          "id": "F001",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [],
+          "lineage": null
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "Fcollision",
+          "code": "same_native_id_different_assertion",
+          "reason": "identity_conflict",
+          "existingRevision": "r1",
+          "incomingRevision": "r9",
+          "existingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "incomingSource": "viking://user/admin/memories/topics/test-project/device.md",
+          "statementChanged": true,
+          "conditionsChanged": false,
+          "keptExisting": true,
+          "at": 1796531740826
+        }
+      ]
+    },
+    {
+      "name": "same statement, different conditions, different ids",
+      "pass": true,
+      "expected": {
+        "ok": true,
+        "size": 2
+      },
+      "got": {
+        "ok": true,
+        "size": 2
+      },
+      "size": 2,
+      "kept": [
+        {
+          "id": "Fon",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [
+            "仅在 VLM 启用时"
+          ],
+          "lineage": null
+        },
+        {
+          "id": "Foff",
+          "revision": "r1",
+          "statement": "固件 v1.4 需要串口 COM15。",
+          "conditions": [
+            "仅在 VLM 关闭时"
+          ],
+          "lineage": null
+        }
+      ],
+      "conflicts": []
+    }
+  ],
+  "frozen": {
+    "facts": 1360,
+    "collisionGroups": 1,
+    "checks": [
+      {
+        "name": "real same-source native-id collision exists",
+        "pass": true,
+        "count": 1,
+        "keys": [
+          "viking://user/admin/memories/topics/openviking/topic-memory-schema.md#F015"
+        ]
+      },
+      {
+        "name": "collision is refused and the first statement is kept",
+        "pass": true
+      },
+      {
+        "name": "F046 is one proposition at multiple revisions",
+        "pass": true,
+        "revisions": [
+          "f17c22a309fdab0c77d7d4f7d359a86fa01e730f",
+          "d2104f11e5546140ba5ef0128836ce29871ebede"
+        ]
+      },
+      {
+        "name": "F058/F059 reuse across topic documents is allowed",
+        "pass": true
+      }
+    ]
+  },
+  "summary": {
+    "cases": 12,
+    "pass": 12,
+    "frozenPass": 4
+  },
+  "limitations": [
+    "Definition of legal replacement is syntactic (declared predecessor), not semantic.",
+    "A collision is kept for audit; the losing record is not persisted.",
+    "The registry is in-process and does not write back to OpenViking."
+  ],
+  "pass": true
+}

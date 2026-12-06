@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { SessionKnowledge } from "../../core/state/session-knowledge.mjs";
 import { canonicalAssertionKey } from "../../core/facts/identity.mjs";
-import { coverageSignature } from "../../core/facts/coverage.mjs";
+import { coverageSignature, renderedCoverageSignature } from "../../core/facts/coverage.mjs";
 import { ContextKnowledge, contextUnitsFromMessages } from "../../core/context/awareness.mjs";
 
 function fact(over = {}) {
@@ -138,6 +138,36 @@ test("an evicted ledger entry is unknown, not silently absent", () => {
   assert.equal(assessed.coverage, "visibility_unknown");
   assert.equal(assessed.reason, "ledger_evicted");
   assert.equal(knowledge.summary().evicted, 1);
+});
+
+test("omitted statement and conditions are not counted as rendered coverage", () => {
+  const full = fact({ conditions: ["cold boot", "battery only"], exceptions: ["not rev 2"] });
+  const rendered = renderedCoverageSignature(full, {
+    statementVisible: false,
+    conditions: ["cold boot"],
+    exceptions: [],
+    evidenceLevel: true,
+    evidenceStatus: true,
+    lifecycleStatus: true
+  });
+  assert.equal(rendered.statement, "");
+  assert.deepEqual(rendered.conditions, ["cold boot"]);
+  assert.deepEqual(rendered.exceptions, []);
+});
+
+test("a candidate with conditions that were not rendered is not fully known", () => {
+  const knowledge = new SessionKnowledge({ sessionId: "s1" });
+  const full = fact({ conditions: ["cold boot", "battery only"] });
+  // The injected message rendered only the first condition. The second one was
+  // in the fact metadata but never visible to the model.
+  knowledge.add({ id: "t1", facts: [{ ...full, renderedCoverage: {
+    statementVisible: true, conditions: ["cold boot"], exceptions: [],
+    evidenceLevel: true, evidenceStatus: true, lifecycleStatus: true
+  } }] });
+  const assessed = knowledge.assess(full);
+  assert.equal(assessed.known, false);
+  assert.equal(assessed.coverage, "condition_missing");
+  assert.equal(assessed.reason, "conditions_changed");
 });
 
 test("the semantic signature is stable and ignores revision", () => {

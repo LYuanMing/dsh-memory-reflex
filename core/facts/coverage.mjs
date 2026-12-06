@@ -62,6 +62,26 @@ export function applicabilitySignature(fact) {
   };
 }
 
+/**
+ * Coverage from what formatInjection actually rendered, not from the candidate's
+ * full metadata. A delta may omit the statement (already visible) or render only
+ * the missing conditions/exceptions; those omitted parts must not count as Known.
+ * Without rendered metadata this is exactly coverageSignature(fact).
+ */
+export function renderedCoverageSignature(fact, rendered = fact?.renderedCoverage ?? null) {
+  const full = coverageSignature(fact);
+  if (!rendered) return full;
+  return {
+    statement: rendered.statementVisible === false ? "" : full.statement,
+    assertionType: full.assertionType,
+    conditions: uniqueSorted(listOf(rendered.conditions ?? [])),
+    exceptions: uniqueSorted(listOf(rendered.exceptions ?? [])),
+    evidenceLevel: rendered.evidenceLevel === false ? "" : full.evidenceLevel,
+    evidenceStatus: rendered.evidenceStatus === false ? "" : full.evidenceStatus,
+    lifecycleStatus: rendered.lifecycleStatus === false ? "" : full.lifecycleStatus
+  };
+}
+
 export function coverageHash(signature) {
   return sha1(JSON.stringify(signature ?? {})).slice(0, 20);
 }

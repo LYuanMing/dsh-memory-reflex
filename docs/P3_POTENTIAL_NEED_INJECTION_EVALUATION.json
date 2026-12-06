@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "kind": "p3-potential-need-injection-evaluation-v1",
+  "generatedAt": "2026-12-06T04:35:39.247Z",
+  "code": {
+    "head": "0bfd2dec8d0793222e179f88228fae474b2af5c6",
+    "branch": "joint/m14964-integration",
+    "dirty": true
+  },
+  "policy": {
+    "defaultAuthority": "proposal_only",
+    "activeIsolated": "isolated evaluation only; production not approved",
+    "admission": [
+      "accepted adjudication",
+      "authority=active_isolated",
+      "detector admits",
+      "pool match"
+    ],
+    "injection": "one pre-step block; no tool blocking"
+  },
+  "boundaries": [
+    {
+      "name": "missing condition -> proposal",
+      "proposals": 1,
+      "reason": "condition_gap",
+      "authority": "proposal_only",
+      "pass": true
+    },
+    {
+      "name": "condition visible -> no proposal",
+      "proposals": 0,
+      "reason": null,
+      "authority": null,
+      "pass": true
+    },
+    {
+      "name": "exception not visible -> proposal",
+      "proposals": 1,
+      "reason": "exception_gap",
+      "authority": "proposal_only",
+      "pass": true
+    },
+    {
+      "name": "exception visible -> no proposal",
+      "proposals": 0,
+      "reason": null,
+      "authority": null,
+      "pass": true
+    },
+    {
+      "name": "no decision binding -> no proposal",
+      "proposals": 0,
+      "reason": null,
+      "authority": null,
+      "pass": true
+    },
+    {
+      "name": "open need already covers -> no proposal",
+      "proposals": 0,
+      "reason": null,
+      "authority": null,
+      "pass": true
+    },
+    {
+      "name": "max per turn is honored",
+      "proposals": 1,
+      "reason": "condition_gap",
+      "authority": "proposal_only",
+      "pass": true
+    }
+  ],
+  "injectionCases": [
+    {
+      "name": "active_isolated accepts and injects a cue",
+      "pass": true,
+      "turn1Block": false,
+      "turn2Block": true,
+      "proposal": {
+        "reason": "condition_gap",
+        "authority": "active_isolated",
+        "adjudication": {
+          "proposalId": "potential-2f37405b-6a70-4984-b494-a340577f39b0",
+          "status": "accepted",
+          "reason": "conditional_knowledge_as_cue",
+          "usage": "cueing",
+          "reliability": "high",
+          "applicability": "conditional",
+          "delta": 0.833,
+          "basis": [
+            "来源可绑定",
+            "来源标注为已验证",
+            "未发现反证或语义损失",
+            "condition_not_confirmed"
+          ],
+          "limitations": []
+        },
+        "delta": {
+          "needed": true,
+          "fullyKnown": false,
+          "increment": 0.833,
+          "reason": "full_fact",
+          "statement": true,
+          "conditions": 1,
+          "exceptions": 0,
+          "evidence": true,
+          "lifecycle": false,
+          "background": false
+        },
+        "reliability": "high",
+        "applicability": "conditional"
+      },
+      "admitted": [
+        {
+          "id": "need-7b38ec1b-e007-4eba-aaf9-63824e441251",
+          "kind": "counterevidence",
+          "conditions": [
+            "仅当 VLM 遥测已启用"
+          ],
+          "source": {
+            "type": "potential-need",
+            "potential": true,
+            "proposalId": "potential-2f37405b-6a70-4984-b494-a340577f39b0",
+            "implementation": "active_isolated"
+          }
+        }
+      ],
+      "state": {
+        "injections": 1,
+        "pending": 0,
+        "ledger": 1
+      },
+      "persisted": {
+        "requestEvidence": "surface_inferred",
+        "needIds": [
+          "need-7b38ec1b-e007-4eba-aaf9-63824e441251"
+        ],
+        "facts": [
+          {
+            "id": "F010",
+            "renderedCoverage": {
+              "statementVisible": false,
+              "conditions": [
+                "仅当 VLM 遥测已启用"
+              ],
+              "exceptions": [],
+              "evidenceLevel": true,
+              "evidenceStatus": true,
+              "lifecycleStatus": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "proposal_only records adjudication without injection",
+      "pass": true,
+      "turn1Block": false,
+      "turn2Block": false,
+      "proposal": {
+        "reason": "condition_gap",
+        "authority": "proposal_only",
+        "adjudication": {
+          "proposalId": "potential-d8537633-e4d1-455f-bc92-60d550a41ff4",
+          "status": "accepted",
+          "reason": "conditional_knowledge_as_cue",
+          "usage": "cueing",
+          "reliability": "high",
+          "applicability": "conditional",
+          "delta": 0.833,
+          "basis": [
+            "来源可绑定",
+            "来源标注为已验证",
+            "未发现反证或语义损失",
+            "condition_not_confirmed"
+          ],
+          "limitations": []
+        },
+        "delta": {
+          "needed": true,
+          "fullyKnown": false,
+          "increment": 0.833,
+          "reason": "full_fact",
+          "statement": true,
+          "conditions": 1,
+          "exceptions": 0,
+          "evidence": true,
+          "lifecycle": false,
+          "background": false
+        },
+        "reliability": "high",
+        "applicability": "conditional"
+      },
+      "admitted": [],
+      "state": {
+        "injections": 0,
+        "pending": 0,
+        "ledger": 0
+      },
+      "persisted": null
+    },
+    {
+      "name": "low reliability never becomes an admitted potential need",
+      "pass": true,
+      "turn1Block": false,
+      "turn2Block": false,
+      "proposal": {
+        "reason": "condition_gap",
+        "authority": "active_isolated",
+        "adjudication": {
+          "proposalId": "potential-1bd1be22-72b8-4d6d-b07c-8363e87754db",
+          "status": "uncertain",
+          "reason": "reliability_below_threshold",
+          "usage": null,
+          "reliability": "low",
+          "applicability": "conditional",
+          "delta": 0.833,
+          "basis": [
+            "来源可绑定",
+            "condition_not_confirmed"
+          ],
+          "limitations": [
+            "evidence_status_weak",
+            "reported_not_independently_verified"
+          ]
+        },
+        "delta": {
+          "needed": true,
+          "fullyKnown": false,
+          "increment": 0.833,
+          "reason": "full_fact",
+          "statement": true,
+          "conditions": 1,
+          "exceptions": 0,
+          "evidence": true,
+          "lifecycle": false,
+          "background": false
+        },
+        "reliability": "low",
+        "applicability": "conditional"
+      },
+      "admitted": [],
+      "state": {
+        "injections": 0,
+        "pending": 0,
+        "ledger": 0
+      },
+      "persisted": null
+    }
+  ],
+  "summary": {
+    "boundaryCases": 7,
+    "boundaryPass": 7,
+    "injectionCases": 3,
+    "injectionPass": 3
+  },
+  "notMeasured": [
+    "model decision quality",
+    "production authority",
+    "unseen semantic gaps",
+    "cross-session potential memory"
+  ],
+  "unresolved": [
+    {
+      "case": "ACK 门控语义",
+      "why": "词法规则无法判断它是任务前置条件、实现细节还是已满足的环境事实；P3 只把它作为 condition gap 并标记 conditional。"
+    },
+    {
+      "case": "NO_ROUTE 失败 vs 控制流",
+      "why": "同一错误码可能是错误路径也可能是预期控制流；当前只作为 failure/cue 线索，不判定根因。"
+    },
+    {
+      "case": "同对象新增条件",
+      "why": "新条件可能替代旧范围，也可能只是补充；当前 proposal 不决定 supersede/add。"
+    },
+    {
+      "case": "真实请求最终可见性",
+      "why": "SessionKnowledge 的 requestEvidence 仍是 surface_inferred；没有生产环境最终请求的 verified 观察。"
+    }
+  ],
+  "pass": true
+}

@@ -105,12 +105,18 @@ export function assessGapCoverage({ need, facts, config }) {
     // signal. Grounding (focus entity + gap in the same clause) stays the hard
     // gate; a user-question need keeps the lexical floor.
     const machineQuestion = need.source?.type === "tool-result";
+    // A P3 potential need is synthesized from an activated fact and its own
+    // condition/dependency wording; its "question" is not a user utterance.
+    // P3 adjudication already bound it to the current decision, so the lexical
+    // floor would reject the exact fact that raised the gap by construction.
+    // Grounding, scope, assertion and delta gates still apply.
+    const syntheticQuestion = machineQuestion || need.source?.type === "potential-need";
     // A "use the default timeout" instruction names an action, not a fact's
     // wording; its lexical overlap with "timeout must be 300" is legitimately
     // low. The default-parameter need keeps the grounding hard gate but skips
     // the lexical floor, which was built for natural-language questions.
     const defaultParameterNeed = need.structure?.defaultParameter === true;
-    if (!machineQuestion && !defaultParameterNeed && relevance < config.select.minRelevance) {
+    if (!syntheticQuestion && !defaultParameterNeed && relevance < config.select.minRelevance) {
       rejected.push({ fact, confidence: 0, method: "low_relevance", reason: "low_relevance", relevance });
       continue;
     }

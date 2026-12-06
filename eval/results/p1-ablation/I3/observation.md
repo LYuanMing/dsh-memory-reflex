@@ -1,13 +1,13 @@
 # DSH real request observation
 
-- Generated: 2026-12-05T15:00:32.269Z
+- Generated: 2026-12-06T04:22:18.875Z
 - DSH CLI: `D:/DSHarness/resources/runtime/cli/bin/dsh.cmd`
-- Local provider ports: OpenViking mock 62828, LLM mock 62829
+- Local provider ports: OpenViking mock 63948, LLM mock 63949
 
 ## first-user-turn
 
 Prompt: `fixture 设备的 commitTokenThreshold 是多少？`
-Session: `session-c0c2b0e8-3f3b-4020-af43-06aa8bb955ef`; exit 0; OpenViking calls 2
+Session: `session-9ce84347-5022-49a3-a0b4-a13594427767`; exit 0; OpenViking calls 2
 
 | request | kind | messages | memory blocks | unique blocks |
 | --- | --- | ---: | ---: | ---: |
@@ -19,7 +19,7 @@ OpenViking queries: `fixture 设备的 commitTokenThreshold 是多少？ fixture
 ## resume-same-session
 
 Prompt: `再确认一次：fixture 设备的 commitTokenThreshold 是多少？`
-Session: `session-c0c2b0e8-3f3b-4020-af43-06aa8bb955ef`; exit 0; OpenViking calls 1
+Session: `session-9ce84347-5022-49a3-a0b4-a13594427767`; exit 0; OpenViking calls 1
 
 | request | kind | messages | memory blocks | unique blocks |
 | --- | --- | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ OpenViking queries: `当前任务语义发生变化。任务：fixture 设备的
 ## new-session-same-question
 
 Prompt: `fixture 设备的 commitTokenThreshold 是多少？`
-Session: `session-cdad6add-f463-4ccb-bf32-e4b00134223f`; exit 0; OpenViking calls 2
+Session: `session-b310249d-7626-49a9-a4ce-a807d4df6142`; exit 0; OpenViking calls 2
 
 | request | kind | messages | memory blocks | unique blocks |
 | --- | --- | ---: | ---: | ---: |
@@ -42,7 +42,7 @@ OpenViking queries: `fixture 设备的 commitTokenThreshold 是多少？ fixture
 ## tool-error-next-step
 
 Prompt: `触发工具错误：请读取 fixture 的缺失文件，然后说明失败原因。`
-Session: `session-8eda2628-f8d0-4801-8b5a-38aa48679883`; exit 0; OpenViking calls 2
+Session: `session-0f69b17a-d0ad-4a86-b312-f56ac7d5b5fc`; exit 0; OpenViking calls 2
 
 | request | kind | messages | memory blocks | unique blocks |
 | --- | --- | ---: | ---: | ---: |
@@ -55,7 +55,7 @@ OpenViking queries: `当前任务语义发生变化。任务：触发工具错�
 ## unrelated-new-session
 
 Prompt: `记录：这是一条测试笔记。`
-Session: `session-86102f63-3539-491e-9103-58df6ae36b63`; exit 0; OpenViking calls 0
+Session: `session-5dd4395b-5ecb-4343-9803-297e73353588`; exit 0; OpenViking calls 0
 
 | request | kind | messages | memory blocks | unique blocks |
 | --- | --- | ---: | ---: | ---: |

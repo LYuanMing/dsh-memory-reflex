@@ -281,7 +281,8 @@ const checks = {
   firstRequestHasOneBlock: firstMain.reduce((n, r) => n + r.blockCount, 0) === 1,
   resumeReusesHistoryWithoutNewBlock: secondMain.every((r) => r.uniqueBlocks <= 1) && secondMain.reduce((n, r) => n + r.blockCount, 0) === 1,
   newSessionReinjects: freshMain.some((r) => r.blockTexts.some((t) => t.includes("commitTokenThreshold"))),
-  toolErrorTriggeredBoundedRecall: toolError.ovCalls === 1 && toolMain.length >= 2,
+  toolErrorTriggeredBoundedRecall: (arm === "I0" ? toolError.ovCalls === 0 : (toolError.ovCalls >= 1 && toolError.ovCalls <= 2)) && toolMain.length >= 2
+    && (arm === "I0" || (toolError.ovQueries ?? []).some((q) => !/当前任务语义发生变化|当前工具观察/.test(String(q)))),
   toolErrorAbstainedSafely: toolMain.every((r) => r.blockCount === 0),
   unrelatedNoInjection: unrelatedMain.every((r) => r.blockCount === 0),
   unrelatedNoBackendCall: unrelated.ovCalls === 0

@@ -1,5 +1,5 @@
 import { canonicalFactRecord, statementHash } from "../facts/identity.mjs";
-import { coverageSignature, coverageHash, compareCoverage, coverageStateFor } from "../facts/coverage.mjs";
+import { coverageSignature, renderedCoverageSignature, coverageHash, compareCoverage, coverageStateFor } from "../facts/coverage.mjs";
 
 const NEGATIVE_CONTEXT_STATES = new Set([
   "partially_known", "condition_missing", "evidence_insufficient", "conflicted", "outdated"
@@ -50,7 +50,7 @@ export class SessionKnowledge {
     // is a surface inference and must not leak into a verified report.
     if (requestEvidence === "verified" && meta.verifiedEvidence !== true) requestEvidence = "surface_inferred";
     const visible = meta.visible ?? (requestEvidence !== "unverified");
-    const semantic = coverageSignature(fact);
+    const semantic = renderedCoverageSignature(fact, fact.renderedCoverage);
     return {
       ...identity,
       sessionId: this.sessionId,
@@ -241,7 +241,7 @@ export class SessionKnowledge {
     // Identity says "same assertion"; coverage asks whether the injected text
     // already carried the current conditions, exceptions, evidence and
     // lifecycle. A revision-only edit has an equal signature and stays known.
-    const semantic = coverageSignature(fact);
+    const semantic = renderedCoverageSignature(fact, fact.renderedCoverage);
     const comparison = compareCoverage(entry.semantic, semantic);
     if (comparison.changed && comparison.substantive) {
       const mapped = coverageStateFor(comparison.changes);

@@ -1661,3 +1661,17 @@ E2 原来只有单事实 recall，本轮用真实 topics 的 `见 Fxxx` 引用�
 - P2：知识驱动潜在 Need 11/11 用例符合预期（5 proposal / 6 abstain），覆盖 condition/exception/dependency/conflict/failure gap 与已覆盖/无绑定/neutral/无候选/关闭；proposal 只写 `potentialNeeds`，不 admit、不注入、不阻塞工具。`docs/P2_NEED_PERCEPTION_EVALUATION.json`。
 - 测试：标准 678 / 660 pass / 0 fail / 18 skipped（`docs/evidence/tests-p1p2-20261205.txt`，51,816 B，SHA256 `93A5A212…CA31F`）；full live 678/678、0 skip（`docs/evidence/tests-live-p1p2-20261205.txt`，51,722 B，SHA256 `31E825EA…CC0FBB`），隔离 1940/1945/1946 本轮启动后停止，生产配置未改。
 - 限制：受控检索是固定 mock；真实 DSH 每个 scenario 新进程，池不跨进程；池命中后候选被后续资格门丢弃时首请求安全 abstain，不二次补查；后台 refresh 未执行；未做高并发资源压力。生产仍 shadow。
+
+### 2.116 P3 可信认知支持、Knowledge Delta 与 Registry 收尾（2026-12-06，机制级）
+
+- 性质：受控 App（固定 router）+ 真实 DSH Agent Loop/Session（本地脚本化 OpenAI-compatible provider，不调用模型）。评估的是选择、裁决、可见内容、事务和请求序列，不是模型答案正确率或认知收益。
+- P3 统一路径：Need/proposal -> validity -> necessity -> grounding -> context awareness -> reliability/applicability -> Knowledge Delta -> marginal gain -> pack/budget/transaction；Need-driven 与 Knowledge-driven 共用同一控制器，不建平行评分器。
+- 可靠性/适用性：`assessReliability` 按证据基数、来源绑定、弱证据、回声（reflex-injection 上限 0.30）、独立证据和 lineage 计算；`assessApplicability` 输出 applicable/conditional/not_applicable/unknown/conflicted 五态，并把当前观察冲突与条件缺口保留为可提示而非硬套用。trust 9/9、direct 6/6。
+- Knowledge Delta：按实际渲染内容计算，不把未渲染元数据算作 Known；`renderedCoverageSignature` 让 SessionKnowledge 只记录真正可见的 statement/conditions/exceptions/evidence/lifecycle。delta 省略 statement 时只补缺失条件，statement 已见但证据标签未见时仍补证据限定。
+- Marginal Gain：扩展现有 `scoreGroup` 的 B-rent-risk，加入 reliability/applicability/delta 因子和检索/核验/延迟/误用/锚定成本；受控对比 base 0.9825、full 0.9025、deltaOnly 0.4586、noDelta 0.2881、echo 0.5925、inapplicable -0.0575，单调性成立，回声低于完整可信输入。
+- 潜在 Need：proposal 必须经 `adjudicatePotentialNeed`，输出 accepted/uncertain/observe/no_need/covered/not_applicable/insufficient_gain；`proposal_only` 只记录，`active_isolated` 才生成 P3-POTENTIAL Need 并进入统一注入事务。边界 7/7、注入 3/3：cueing 在第二 turn 可见，proposal_only 同裁决但无注入，低可靠性不注入。
+- Registry 身份版本：同 id 同 revision 不同断言拒绝；同断言 revision bump 仅合并证据；旧 generation/晚到 revision 拒绝；同 factUid/nativeId 不同断言记 identity_conflict，不静默覆盖。契约 12/12；冻结 hybrid-cases 4/4（唯一同源 nativeId 冲突 F015）。
+- P1 残余：同进程多阶段 11/11，覆盖无 Need 发现、共享对象复用 0 后端、工具观察新对象、任务切换清池、迟到结果隔离、一次有界补查、无效预取不注入、soft cap 淘汰；总后端调用 3。I3 的 tool-error 断言已改为允许 1 次 discovery + 1 次恢复召回，不再用 `ovCalls===1` 误判真实 2 次。
+- 真实 DSH：4 个 scenario、8/8 检查；首请求恰好 1 个 P3 块、来源声明/usage=cueing/条件性适用/条件原文可见；同 Session 恢复 0 后端且历史块保留；新 Session 重新注入；无关笔记 0 后端/0 块。事务证据 `txn-f269…`、`seq=14`、373 tokens、`requestEvidence=surface_inferred`，renderedCoverage 记录 statementVisible=true 和条件。
+- 测试：标准 722 / 704 pass / 0 fail / 18 skipped（`docs/evidence/tests-p3-20261206.txt`，55,087 B，SHA256 `EBB3EE7A…C107`）；full live 722/722、0 skip、0 fail（`docs/evidence/tests-live-p3-20261206.txt`，54,984 B，SHA256 `A04BE421…DF08`）。live 使用隔离 Fact API 1940/1945/1946 和 OpenViking 1934 直连；生产 1934/1939 配置未改，隔离服务跑后停止。
+- 限制：P3 仍是规则/词法/启发式，不是语义理解；脚本化 provider 不证明模型用了记忆或答得更对；本地 1939 proxy 未运行，live 用 `OPENVIKING_BASE=http://127.0.0.1:1934`，不等于生产代理链路验收；P4 的 B0–B6/I0–I3/D0–D3/C0–C3 配对仍未执行；生产 Active/Tier2/PotentialNeed 继续关闭。

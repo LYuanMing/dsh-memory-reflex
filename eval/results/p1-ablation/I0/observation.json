@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-05T15:00:02.347Z",
+  "generatedAt": "2026-12-06T04:21:47.979Z",
   "arm": "I0",
   "cli": "D:/DSHarness/resources/runtime/cli/bin/dsh.cmd",
   "observerPorts": {
-    "ov": 62751,
-    "llm": 62752
+    "ov": 56101,
+    "llm": 56102
   },
   "scenarios": [
     {
       "name": "first-user-turn",
       "prompt": "fixture 设备的 commitTokenThreshold 是多少？",
       "requestedSessionId": null,
-      "sessionId": "session-5729d6af-6d4e-45c6-a7bb-b709ffdc1d47",
+      "sessionId": "session-c2ea965a-55a5-4160-b9c7-a11139c14d56",
       "exitCode": 0,
       "signal": null,
       "ovCalls": 0,
@@ -19,7 +19,7 @@
       "lmLRequests": [
         {
           "index": 1,
-          "at": "2026-12-05T15:00:04.265Z",
+          "at": "2026-12-06T04:21:50.084Z",
           "kind": "main",
           "messageCount": 4,
           "blockCount": 0,
@@ -33,7 +33,7 @@
         },
         {
           "index": 2,
-          "at": "2026-12-05T15:00:04.267Z",
+          "at": "2026-12-06T04:21:50.086Z",
           "kind": "title",
           "messageCount": 2,
           "blockCount": 0,
@@ -50,8 +50,8 @@
     {
       "name": "resume-same-session",
       "prompt": "再确认一次：fixture 设备的 commitTokenThreshold 是多少？",
-      "requestedSessionId": "session-5729d6af-6d4e-45c6-a7bb-b709ffdc1d47",
-      "sessionId": "session-5729d6af-6d4e-45c6-a7bb-b709ffdc1d47",
+      "requestedSessionId": "session-c2ea965a-55a5-4160-b9c7-a11139c14d56",
+      "sessionId": "session-c2ea965a-55a5-4160-b9c7-a11139c14d56",
       "exitCode": 0,
       "signal": null,
       "ovCalls": 0,
@@ -59,7 +59,7 @@
       "lmLRequests": [
         {
           "index": 1,
-          "at": "2026-12-05T15:00:06.246Z",
+          "at": "2026-12-06T04:21:51.894Z",
           "kind": "main",
           "messageCount": 6,
           "blockCount": 0,
@@ -80,7 +80,7 @@
       "name": "new-session-same-question",
       "prompt": "fixture 设备的 commitTokenThreshold 是多少？",
       "requestedSessionId": null,
-      "sessionId": "session-a6449db6-ade1-44f2-a783-5cec949d1991",
+      "sessionId": "session-0a268646-ac83-4abb-bb98-0540dae70112",
       "exitCode": 0,
       "signal": null,
       "ovCalls": 0,
@@ -88,7 +88,7 @@
       "lmLRequests": [
         {
           "index": 1,
-          "at": "2026-12-05T15:00:08.072Z",
+          "at": "2026-12-06T04:21:53.595Z",
           "kind": "main",
           "messageCount": 4,
           "blockCount": 0,
@@ -102,7 +102,7 @@
         },
         {
           "index": 2,
-          "at": "2026-12-05T15:00:08.072Z",
+          "at": "2026-12-06T04:21:53.596Z",
           "kind": "title",
           "messageCount": 2,
           "blockCount": 0,
@@ -120,7 +120,7 @@
       "name": "tool-error-next-step",
       "prompt": "触发工具错误：请读取 fixture 的缺失文件，然后说明失败原因。",
       "requestedSessionId": null,
-      "sessionId": "session-df942e48-57b4-437c-b074-d2305c0e4a72",
+      "sessionId": "session-2c94222b-9ebc-4bea-977d-3f4c419be17c",
       "exitCode": 0,
       "signal": null,
       "ovCalls": 0,
@@ -128,7 +128,7 @@
       "lmLRequests": [
         {
           "index": 1,
-          "at": "2026-12-05T15:00:09.973Z",
+          "at": "2026-12-06T04:21:55.923Z",
           "kind": "main",
           "messageCount": 4,
           "blockCount": 0,
@@ -142,7 +142,7 @@
         },
         {
           "index": 2,
-          "at": "2026-12-05T15:00:09.973Z",
+          "at": "2026-12-06T04:21:55.923Z",
           "kind": "title",
           "messageCount": 2,
           "blockCount": 0,
@@ -154,7 +154,7 @@
         },
         {
           "index": 3,
-          "at": "2026-12-05T15:00:10.034Z",
+          "at": "2026-12-06T04:21:55.990Z",
           "kind": "main",
           "messageCount": 6,
           "blockCount": 0,
@@ -174,7 +174,7 @@
       "name": "unrelated-new-session",
       "prompt": "记录：这是一条测试笔记。",
       "requestedSessionId": null,
-      "sessionId": "session-930d21a5-9161-4a50-b816-909f6b6a70f0",
+      "sessionId": "session-4fe16dc5-4a3c-48b8-ae1f-fa1240fffe50",
       "exitCode": 0,
       "signal": null,
       "ovCalls": 0,
@@ -182,7 +182,7 @@
       "lmLRequests": [
         {
           "index": 1,
-          "at": "2026-12-05T15:00:12.085Z",
+          "at": "2026-12-06T04:21:58.064Z",
           "kind": "main",
           "messageCount": 4,
           "blockCount": 0,
@@ -196,7 +196,7 @@
         },
         {
           "index": 2,
-          "at": "2026-12-05T15:00:12.085Z",
+          "at": "2026-12-06T04:21:58.065Z",
           "kind": "title",
           "messageCount": 2,
           "blockCount": 0,
@@ -216,7 +216,7 @@
     "firstRequestHasOneBlock": false,
     "resumeReusesHistoryWithoutNewBlock": false,
     "newSessionReinjects": false,
-    "toolErrorTriggeredBoundedRecall": false,
+    "toolErrorTriggeredBoundedRecall": true,
     "toolErrorAbstainedSafely": true,
     "unrelatedNoInjection": true,
     "unrelatedNoBackendCall": true

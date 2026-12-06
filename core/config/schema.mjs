@@ -153,7 +153,14 @@ export const DEFAULT_CONFIG = Object.freeze({
     minRelevance: 0.25,
     minActivation: 0,
     requireDecisionBinding: true,
-    injectionAuthority: "proposal_only"
+    // proposal_only is the production contract. active_isolated exists only
+    // for a fully scripted, isolated evaluation and grants no production
+    // authority even when mode=active.
+    injectionAuthority: "proposal_only",
+    minReliability: "medium",
+    minDelta: 0.05,
+    allowCueing: true,
+    allowHighUncertainty: false
   },
   initialRecall: {
     // P1: a real new user turn may spend one shared bounded synchronous recall
@@ -258,6 +265,18 @@ export const DEFAULT_CONFIG = Object.freeze({
       unknownPolicy: "conditional", // conditional | abstain
       allowConditional: true,
       maxRiskLevel: "high"
+    },
+    // P3 trust: reliability and applicability are judged after hard validity
+    // gates and before Memory Gain. Default off keeps the frozen B0 path.
+    trust: {
+      enabled: false,
+      minReliability: "medium",
+      allowCueing: true,
+      visibleTextChars: 16000
+    },
+    knowledgeDelta: {
+      enabled: false,
+      minIncrement: 0.05
     },
     // Legacy cap used only when group generation is disabled. The selector now
     // enumerates bounded seed groups; seedCap=1 is kept for old configs and
@@ -628,19 +647,48 @@ export function normalizeConfig(user = {}) {
   if (cfg.initialRecall.enabled && !cfg.initialRecall.useBoundedSync) {
     throw new ConfigError("initialRecall.enabled=true requires useBoundedSync=true", {});
   }
+  const trust = cfg.select?.trust;
+  if (trust) {
+    if (typeof trust.enabled !== "boolean") throw new ConfigError("select.trust.enabled must be boolean", {});
+    if (!["high", "medium", "low", "unknown"].includes(trust.minReliability)) {
+      throw new ConfigError("select.trust.minReliability is invalid", { value: trust.minReliability });
+    }
+    if (typeof trust.allowCueing !== "boolean") throw new ConfigError("select.trust.allowCueing must be boolean", {});
+    if (!Number.isInteger(trust.visibleTextChars) || trust.visibleTextChars < 1000 || trust.visibleTextChars > 200000) {
+      throw new ConfigError("select.trust.visibleTextChars must be an integer within [1000, 200000]", { value: trust.visibleTextChars });
+    }
+  }
+  const delta = cfg.select?.knowledgeDelta;
+  if (delta) {
+    if (typeof delta.enabled !== "boolean") throw new ConfigError("select.knowledgeDelta.enabled must be boolean", {});
+    if (!Number.isFinite(delta.minIncrement) || delta.minIncrement < 0 || delta.minIncrement > 1) {
+      throw new ConfigError("select.knowledgeDelta.minIncrement must be within [0, 1]", { value: delta.minIncrement });
+    }
+  }
   const potential = cfg.potentialNeed;
   if (typeof potential.enabled !== "boolean") throw new ConfigError("potentialNeed.enabled must be boolean", {});
-  if (potential.injectionAuthority !== "proposal_only") {
-    throw new ConfigError("potentialNeed.injectionAuthority must be proposal_only; P2 has no injection authority", { value: potential.injectionAuthority });
+  if (!["proposal_only", "active_isolated"].includes(potential.injectionAuthority)) {
+    throw new ConfigError("potentialNeed.injectionAuthority must be proposal_only or active_isolated", { value: potential.injectionAuthority });
+  }
+  if (potential.injectionAuthority === "active_isolated" && potential.enabled !== true) {
+    throw new ConfigError("potentialNeed.active_isolated requires potentialNeed.enabled", {});
+  }
+  if (!["high", "medium", "low", "unknown"].includes(potential.minReliability)) {
+    throw new ConfigError("potentialNeed.minReliability is invalid", { value: potential.minReliability });
   }
   for (const key of ["maxPerTurn"]) {
     if (!Number.isInteger(potential[key]) || potential[key] < 0 || potential[key] > 16) {
       throw new ConfigError("potentialNeed." + key + " must be an integer within [0, 16]", { value: potential[key] });
     }
   }
-  for (const key of ["minRelevance", "minActivation"]) {
+  for (const key of ["minRelevance", "minActivation", "minDelta"]) {
     if (!Number.isFinite(potential[key]) || potential[key] < 0 || potential[key] > 1) {
       throw new ConfigError("potentialNeed." + key + " must be within [0, 1]", { value: potential[key] });
+    }
+  }
+  for (const key of ["allowCueing", "allowHighUncertainty"]) {
+    if (typeof potential[key] !== "boolean") {
+      throw new ConfigError("potentialNeed." + key + " must be boolean", {});
     }
   }
   if (typeof potential.requireDecisionBinding !== "boolean") {

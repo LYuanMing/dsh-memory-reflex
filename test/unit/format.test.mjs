@@ -62,6 +62,27 @@ test("missing supporting evidence is marked in the block", () => {
   assert.match(out.text, /F099/);
 });
 
+test("a delta renders only the missing parts and records exactly what was visible", () => {
+  const config = makeConfig();
+  const fact = makeFact({ conditions: ["cold boot", "battery only"], exceptions: ["not rev 2"] });
+  fact.p3 = { delta: {
+    includeStatement: false,
+    statementVisible: true,
+    conditions: ["cold boot"],
+    exceptions: ["not rev 2"]
+  } };
+  const out = formatInjection({ groups: [{ need: makeNeed(), facts: [fact], contradictions: [], trust: { reliability: { level: "high", basis: [] }, applicability: "conditional" }, usage: "cueing" }], config, messageId: "reflex-d" });
+  assert.equal(out.ok, true);
+  assert.doesNotMatch(out.text, /固件 v1\.4 需要串口 COM15。/);
+  assert.match(out.text, /仅补充缺失部分/);
+  assert.match(out.text, /条件：cold boot/);
+  assert.doesNotMatch(out.text, /条件：battery only/);
+  assert.match(out.text, /例外：not rev 2/);
+  assert.equal(fact.renderedCoverage.statementVisible, true);
+  assert.deepEqual(fact.renderedCoverage.conditions, ["cold boot"]);
+  assert.deepEqual(fact.renderedCoverage.exceptions, ["not rev 2"]);
+});
+
 test("recovery format does not point at an omitted statement", () => {
   const config = makeConfig();
   const fact = makeFact({ conditions: ["原文含条件/前提，见 statement 与证据"] });

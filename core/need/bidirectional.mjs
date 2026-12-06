@@ -41,16 +41,21 @@ function openNeedCovers(fact, openNeeds) {
   return false;
 }
 
+function visibleIn(text, detail) {
+  const hay = normalizeSpace(text);
+  const needle = normalizeSpace(detail);
+  if (!needle) return true;
+  return hay.includes(needle) || bigramContainment(hay, needle) >= 0.55;
+}
+
 function conditionGap(fact, contextText, taskText) {
   const conditions = (fact?.conditions ?? []).map((c) => normalizeSpace(String(c))).filter(Boolean);
   if (!conditions.length) return null;
-  const hay = (contextText + " " + taskText).toLowerCase();
+  const hay = contextText + " " + taskText;
   for (const condition of conditions) {
-    const tokens = condition.toLowerCase().split(/[^a-z0-9\u4e00-\u9fff_.-]+/).filter((t) => t.length >= 3);
-    if (!tokens.length) continue;
-    // A condition is present only if its distinctive tokens appear; a bare
-    // keyword match on one generic word is not coverage.
-    if (!tokens.some((t) => hay.includes(t))) return condition;
+    // The whole condition must be effectively present. A single shared keyword
+    // such as "ACK" is not confirmation that "ACK 门控已确认" holds.
+    if (!visibleIn(hay, condition)) return condition;
   }
   return null;
 }
@@ -58,11 +63,13 @@ function conditionGap(fact, contextText, taskText) {
 function reasonFor({ fact, contextKnowledge, contextText, taskText, intent }) {
   const condition = conditionGap(fact, contextText, taskText);
   if (condition) return { type: "condition_gap", detail: condition, impact: "缺失条件可能改变当前决定" };
-  if ((fact?.exceptions ?? []).length) {
-    return { type: "exception_gap", detail: String(fact.exceptions[0]), impact: "历史例外可能否定当前计划" };
+  const exception = (fact?.exceptions ?? []).map(String).find((e) => !visibleIn(contextText + " " + taskText, e));
+  if (exception) {
+    return { type: "exception_gap", detail: exception, impact: "历史例外可能否定当前计划" };
   }
-  if ((fact?.dependsOn ?? []).length) {
-    return { type: "dependency_gap", detail: String(fact.dependsOn[0]?.id ?? fact.dependsOn[0]), impact: "必要依赖尚未确认" };
+  const dependency = (fact?.dependsOn ?? []).map((d) => String(d?.id ?? d)).find((d) => !visibleIn(contextText + " " + taskText, d));
+  if (dependency) {
+    return { type: "dependency_gap", detail: dependency, impact: "必要依赖尚未确认" };
   }
   if (contextKnowledge) {
     const verdict = contextKnowledge.classify(fact);
@@ -125,8 +132,10 @@ export function derivePotentialNeeds({
       reason: reason.type,
       impact: reason.impact,
       uncertainty: "medium",
-      risk: "潜在知识未经 P3 可靠性/适用性契约验证，只能作为提案",
-      authority: "proposal_only",
+      risk: (config.injectionAuthority ?? "proposal_only") === "proposal_only"
+        ? "潜在知识未经 P3 可靠性/适用性契约验证，只能作为提案"
+        : "潜在知识仍需 P3 可靠性/适用性裁决，未裁决前不得注入",
+      authority: config.injectionAuthority ?? "proposal_only",
       step,
       createdAt: Date.now()
     });

@@ -1687,3 +1687,15 @@
 - 全量标准：678 tests / 660 pass / 0 fail / 18 skipped，exit 0，`tests-p1p2-20261205.txt`（51,816 B，SHA256 `93A5A21241A7FDD0B97F4BCF469CC2EC291F05DFFA28C0A7365E74DCD01CA31F`）。
 - full live：678 tests / 678 pass / 0 skip / 0 fail，`tests-live-p1p2-20261205.txt`（51,722 B，SHA256 `31E825EA95F6FF62AEDC2BC97A122453D5E3B0F1E6D82A33D600B3217FCC0FBB`）。本轮启动隔离 Fact API 1940/1945/1946（只读、独立 registry/KSC 快照），OpenViking 实时查询走现有 1934；未改生产配置，跑完已停止隔离服务。
 - 限制：受控检索是固定 mock router；真实 DSH provider 是脚本化 endpoint，不调用模型；不证明认知收益。CLI 每 scenario 新进程，池不跨进程；池命中后候选被后续资格门丢弃时首请求安全 abstain，不二次补查；后台 refresh 未执行；未做高并发资源压力。
+
+## 177. P3 可信认知支持、Knowledge Delta 与 Registry 收尾（2026-12-06）
+
+- 代码：HEAD `41add25` 之上的未提交工作树；实现 `core/knowledge/{reliability,applicability,delta,adjudicate}.mjs`、`core/select/groups.mjs` 的 P3 扩展、`core/inject/format.mjs` 的来源声明/可靠性/适用性/cueing、`core/state/session-knowledge.mjs` 的 renderedCoverage、`core/facts/registry.mjs` 的 identity/revision/generation 契约。
+- P3 Delta/Gain：trust 9/9、direct 6/6、gain 单调；base 0.9825、full 0.9025、deltaOnly 0.4586、noDelta 0.2881、echo 0.5925、inapplicable -0.0575。`docs/P3_KNOWLEDGE_DELTA_AND_GAIN_EVALUATION.json`。
+- P3 潜在 Need 注入：边界 7/7、注入 3/3；proposal_only 不注入，active_isolated cueing 注入且 `renderedCoverage.statementVisible=true`、conditions 可见。`docs/P3_POTENTIAL_NEED_INJECTION_EVALUATION.json`。
+- Registry：契约 12/12、冻结 hybrid-cases 4/4；同 id/revision 不同断言、同 factUid/nativeId 不同断言拒绝覆盖；旧 generation/晚到 revision 拒绝。`docs/KNOWLEDGE_IDENTITY_VERSION_CLOSURE.json`。
+- P1 多阶段：11/11；无 Need discovery、共享对象复用 0 后端、工具观察新对象、任务切换清池、迟到隔离、一次有界补查、无效预取不注入、soft cap 淘汰；总后端调用 3。`docs/P1_MULTISTAGE_EVALUATION.json`。
+- 真实 DSH：4 scenario、8/8；首请求 1 个 P3 块、来源声明/cueing/条件性适用/条件原文可见；恢复 0 后端；新 Session 重注入；无关 0/0。序列化请求 `P3-DSH-SERIALIZED-REQUESTS-20261206.jsonl`（112,711 B，SHA256 `3E8FCC0E59DE83BABA5B34E6141115138EE04EBD188952B45714A8478C7E1899`），审计决策 `P3-DSH-AUDIT-DECISIONS-20261206.jsonl`（16,426 B，SHA256 `B3669411DB9770487C22CF3570DBC11A42E0AB574DEF78E35DCCADA647B4A254`），注入账本 `P3-DSH-INJECTION-LEDGER-20261206.jsonl`（2,918 B，SHA256 `A56959144E693B07A76F950395E88FDA58743C59EBCCA7BB89044592819161F2`）。
+- 事务：`txn-f269…`、`seq=14`、messageId `reflex-858…`、373 tokens、`requestEvidence=surface_inferred`；恢复时 `state_recovered_from_surface`（injections=1/facts=1/seqs=[14]）。
+- 测试：标准 722 / 704 pass / 0 fail / 18 skipped（`tests-p3-20261206.txt`，55,087 B，SHA256 `EBB3EE7A3F8091FC2976BFED40A33A573E874CE9E387EF45B63EADE0E003C107`）；full live 722/722、0 skip、0 fail（`tests-live-p3-20261206.txt`，54,984 B，SHA256 `A04BE42142709880E1055D5990FF56DBF29CA415321F09E9025DF82EE924DF08`）。live 用隔离 1940/1945/1946 + 1934 直连，跑后停止隔离服务。
+- 限制：P3 是规则/启发式，不是语义理解；脚本化 provider 不证明模型使用或收益；live 未经过 1939 proxy；P4 配对未执行；生产仍 shadow。

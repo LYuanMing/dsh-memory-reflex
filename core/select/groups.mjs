@@ -4,6 +4,55 @@ import { checkApplicability } from "./applicability.mjs";
 import { resolveConflict, crossCandidateConflicts } from "./conflict.mjs";
 import { scoreGroup } from "./value.mjs";
 import { assessBinding } from "./binding.mjs";
+import { assessReliability, reliabilityMeets } from "../knowledge/reliability.mjs";
+import { assessApplicability } from "../knowledge/applicability.mjs";
+import { computeKnowledgeDelta } from "../knowledge/delta.mjs";
+
+function attachP3(fact, value) {
+  Object.defineProperty(fact, "p3", { value, enumerable: false, configurable: true, writable: true });
+  return value;
+}
+
+function cueLike(fact) {
+  return fact.assertionType === "counterexample" || fact.counterexample === true
+    || /(失败|反例|不行|报错|错误|NO_ROUTE|未验证|推翻|否证)/.test(String(fact.statement ?? ""));
+}
+
+function assessP3({ fact, need, verdict, runtimeFacts, config, isKnown }) {
+  const trust = runtimeFacts.p3Trust;
+  if (!trust?.enabled) return null;
+  const reliability = assessReliability(fact, {
+    config,
+    currentObservation: trust.currentObservation ?? "",
+    lineage: trust.lineage ?? []
+  });
+  const applicability = assessApplicability({
+    fact, taskText: trust.taskText ?? "", decisionFrame: runtimeFacts.decisionFrame,
+    runtimeFacts, config, currentObservation: trust.currentObservation ?? ""
+  });
+  const deltaEnabled = config.select?.knowledgeDelta?.enabled === true;
+  const contextKnown = verdict?.state === "fully_known" || isKnown(runtimeFacts, fact);
+  const delta = deltaEnabled
+    ? computeKnowledgeDelta({
+      fact, visibleText: trust.visibleText ?? "", known: isKnown(runtimeFacts, fact),
+      contextState: verdict?.state ?? null, coverage: verdict ?? null
+    })
+    // Trust without Delta keeps the pre-P3 context increment. It may still
+    // accept/reject on reliability and applicability, but it does not claim a
+    // fact-level Delta it did not compute.
+    : {
+      needed: !contextKnown, fullyKnown: contextKnown, increment: contextKnown ? 0 : 1,
+      reason: "delta_disabled", includeStatement: true, conditions: [...(fact.conditions ?? [])],
+      exceptions: [...(fact.exceptions ?? [])], includeEvidence: true, includeLifecycle: true,
+      background: false
+    };
+  let usage = null;
+  if (reliabilityMeets(reliability, trust.minReliability ?? "medium")) {
+    if (applicability.status === "applicable" && delta.needed) usage = "supplementation";
+    else if ((applicability.status === "conditional" || applicability.cueEligible || applicability.status === "conflicted") && trust.allowCueing !== false && delta.needed) usage = "cueing";
+  }
+  return { reliability, applicability, delta, usage };
+}
 
 function combinations(items, k) {
   const out = [];
@@ -75,22 +124,58 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     const merged = resolveConflict({ facts: app.facts, config });
     const verdicts = new Map();
     for (const fact of merged.facts) verdicts.set(candidateFactKey(fact), verdictFor(runtimeFacts, fact, need));
-    const freshFacts = merged.facts.filter((f) => {
+    const p3 = new Map();
+    if (runtimeFacts.p3Trust?.enabled) {
+      for (const fact of merged.facts) {
+        p3.set(candidateFactKey(fact), assessP3({ fact, need, verdict: verdicts.get(candidateFactKey(fact)), runtimeFacts, config, isKnown }));
+      }
+    }
+    let freshFacts = merged.facts.filter((f) => {
       if (isKnown(runtimeFacts, f)) return false;
       const v = verdicts.get(candidateFactKey(f));
-      return v.state !== "fully_known" && Number(v.increment ?? 1) > 0.05;
+      if (v.state === "fully_known" || Number(v.increment ?? 1) <= 0.05) return false;
+      if (runtimeFacts.p3Trust?.enabled && !p3.get(candidateFactKey(f))?.usage) return false;
+      return true;
     });
     const knownFacts = merged.facts.filter((f) => !freshFacts.includes(f));
     for (const f of knownDependencies) if (!knownFacts.includes(f)) knownFacts.push(f);
     if (!freshFacts.length) {
       const states = [...verdicts.values()].map((v) => v.state);
       const reason = states.length && states.every((s) => s === "outdated") ? "outdated_context" : "fully_known_context";
-      rejected.push({ seedIds: seedSet.map((f) => f.id), reason, contextStates: states });
+      rejected.push({ seedIds: seedSet.map((f) => f.id), reason, contextStates: states, trust: runtimeFacts.p3Trust?.enabled ? "no_reliable_applicable_delta" : null });
       continue;
     }
-    const knowledgeGain = 1 - freshFacts.reduce((p, f) => p * (1 - Math.max(0, Math.min(1, Number(verdicts.get(candidateFactKey(f)).increment ?? 1)))), 1);
+    let usage = runtimeFacts.p3Trust?.enabled ? "supplementation" : null;
+    if (runtimeFacts.p3Trust?.enabled) {
+      const usages = freshFacts.map((f) => p3.get(candidateFactKey(f))?.usage ?? "supplementation");
+      if (usages.every((u) => u === "cueing")) usage = "cueing";
+      else freshFacts = freshFacts.filter((f) => (p3.get(candidateFactKey(f))?.usage ?? "supplementation") === "supplementation");
+    }
+    if (!freshFacts.length) {
+      rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "trust_filtered", contextStates: [...verdicts.values()].map((v) => v.state) });
+      continue;
+    }
+    const knowledgeGain = runtimeFacts.p3Trust?.enabled
+      ? 1 - freshFacts.reduce((p, f) => p * (1 - Math.max(0, Math.min(1, Number(p3.get(candidateFactKey(f))?.delta?.increment ?? 1)))), 1)
+      : 1 - freshFacts.reduce((p, f) => p * (1 - Math.max(0, Math.min(1, Number(verdicts.get(candidateFactKey(f)).increment ?? 1)))), 1);
     const incomplete = closure.complete === false;
-    const risk = app.risk.reduce((n, r) => n + (r.penalty ?? 0.05), 0) + (incomplete ? 0.1 : 0);
+    let risk = app.risk.reduce((n, r) => n + (r.penalty ?? 0.05), 0) + (incomplete ? 0.1 : 0);
+    let reliabilityAvg = null;
+    let applicabilityWorst = null;
+    let deltaAvg = null;
+    if (runtimeFacts.p3Trust?.enabled) {
+      const trustItems = freshFacts.map((f) => p3.get(candidateFactKey(f)));
+      reliabilityAvg = {
+        level: trustItems.some((t) => t.reliability.level === "low") ? "low" : trustItems.every((t) => t.reliability.level === "high") ? "high" : "medium",
+        score: trustItems.reduce((n, t) => n + t.reliability.score, 0) / trustItems.length,
+        basis: trustItems.flatMap((t) => t.reliability.basis).slice(0, 3)
+      };
+      const rank = { unknown: 0, not_applicable: 1, conflicted: 2, conditional: 3, applicable: 4 };
+      applicabilityWorst = trustItems.map((t) => t.applicability.status).sort((a, b) => rank[a] - rank[b])[0] ?? "unknown";
+      deltaAvg = trustItems.reduce((n, t) => n + t.delta.increment, 0) / trustItems.length;
+      const riskTerms = trustItems.reduce((n, t) => n + (1 - t.reliability.score) * 0.12 + (t.applicability.status === "conditional" ? 0.04 : 0) + (usage === "cueing" ? 0.05 : 0), 0);
+      risk += riskTerms;
+    }
     const frame = runtimeFacts.decisionFrame ?? null;
     let decisionUtility = null;
     if (frame) {
@@ -118,7 +203,16 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     const score = scoreGroup({
       need, facts: freshFacts, gapCoverage, risk, binding,
       uniqueness: 1, config, extraTokens: merged.contradictions.length * 16,
-      decisionUtility, knowledgeGain
+      decisionUtility, knowledgeGain,
+      reliability: reliabilityAvg,
+      applicability: runtimeFacts.p3Trust?.enabled ? { status: usage === "cueing" ? "conditional" : applicabilityWorst } : null,
+      delta: deltaAvg == null ? null : { increment: deltaAvg },
+      retrievalCost: runtimeFacts.p3Trust?.enabled ? 0.02 : 0,
+      verificationCost: runtimeFacts.p3Trust?.enabled ? (usage === "cueing" ? 0.06 : 0.02) : 0,
+      errorRisk: runtimeFacts.p3Trust?.enabled ? (1 - (reliabilityAvg?.score ?? 0.5)) * 0.15 : 0,
+      misapplicationRisk: runtimeFacts.p3Trust?.enabled && applicabilityWorst !== "applicable" ? 0.05 : 0,
+      anchoringRisk: usage === "cueing" ? 0.05 : 0,
+      needUncertainty: need.source?.potential === true ? 0.05 : 0
     });
     const rank = score.v + (config.select.knowledgeWeight ?? 0) * knowledgeGain;
     const valueConflicts = crossCandidateConflicts({
@@ -127,12 +221,19 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       attributeHints,
       isKnown: (f) => isKnown(runtimeFacts, f)
     });
+    for (const fact of freshFacts) attachP3(fact, p3.get(candidateFactKey(fact)));
     groups.push({
       need, facts: freshFacts, closureFacts: merged.facts, knownFacts, knownDependencies, valueConflicts,
       score: { ...score, rank }, contradictions: merged.contradictions, dropped: merged.dropped,
       recovery: Boolean(need.recoveryOf), incomplete, missingOptional: closure.missingOptional,
       contextStates: freshFacts.map((f) => ({ id: f.id, ...verdicts.get(candidateFactKey(f)) })),
       seedIds: unclaimed.map((f) => f.id),
+      usage,
+      trust: reliabilityAvg ? {
+        reliability: reliabilityAvg,
+        applicability: applicabilityWorst === "conflicted" ? "conflicted" : usage === "cueing" ? "conditional" : applicabilityWorst,
+        delta: deltaAvg
+      } : null,
       semantics: { ownerMatch, update, modalityMatch, lifecycleMatch }
     });
   }

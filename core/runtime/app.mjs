@@ -32,6 +32,10 @@ import { activationSourceClass, finishDiscovery, isTaskLikeFrame, planDiscovery,
 import { assessGapCoverage } from "../select/necessity.mjs";
 import { assessGrounding } from "../select/grounding.mjs";
 import { derivePotentialNeeds, inferBehaviorIntent, summarizePotential } from "../need/bidirectional.mjs";
+import { assessReliability } from "../knowledge/reliability.mjs";
+import { assessApplicability } from "../knowledge/applicability.mjs";
+import { computeKnowledgeDelta, deltaSummary } from "../knowledge/delta.mjs";
+import { adjudicatePotentialNeed, summarizeAdjudication } from "../knowledge/adjudicate.mjs";
 import { createNeed } from "../need/model.mjs";
 import { candidateFactKey } from "../facts/identity.mjs";
 import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, isStatusOnlyOutput, novelEntities, resultSignature, successBindings, successDisclosure } from "../need/signals.mjs";
@@ -1163,7 +1167,21 @@ export class MemoryReflexApp {
     return intent;
   }
 
-  discoverPotentialNeeds({ state, view, open, contextKnowledge, mode }) {
+  visibleTextFor(payload, state) {
+    const limit = this.config.select?.trust?.visibleTextChars ?? 16000;
+    const parts = [];
+    for (const message of payload?.messages ?? []) {
+      if (typeof message?.content === "string") parts.push(message.content);
+      else if (Array.isArray(message?.content)) parts.push(message.content.map((p) => typeof p?.text === "string" ? p.text : "").join("\n"));
+    }
+    const records = this.mode === "shadow" ? state.shadowInjections : state.injections;
+    for (const rec of records) {
+      if (!rec?.compacted && rec?.text) parts.push(rec.text);
+    }
+    return normalizeSpace(parts.join("\n")).slice(0, limit);
+  }
+
+  discoverPotentialNeeds({ state, view, open, contextKnowledge, mode, visibleText = "" }) {
     if (!this.config.potentialNeed.enabled) return [];
     if (state.potentialThisTurn >= this.config.potentialNeed.maxPerTurn) return [];
     const pool = this.poolFor(state, mode);
@@ -1191,11 +1209,71 @@ export class MemoryReflexApp {
       state.potentialNeeds.set(p.id, p);
       if (p.provenance?.factKey) state.potentialFacts.add(p.provenance.factKey);
     }
+    const byKey = new Map([...this.poolFor(state, mode)?.entries.values() ?? []].map((entry) => [entry.key, entry.fact]));
+    const adjudications = [];
+    const activeIsolated = this.config.potentialNeed.injectionAuthority === "active_isolated";
+    for (const p of proposals) {
+      const fact = byKey.get(p.provenance?.factKey) ?? null;
+      const reliability = fact ? assessReliability(fact, { config: this.config, currentObservation: state.lastObservation?.text ?? "" }) : null;
+      const applicability = fact ? assessApplicability({
+        fact, taskText: state.taskFrame?.question ?? state.taskSummary ?? "",
+        decisionFrame: state.decisionFrame, runtimeFacts: {
+          platform: process.platform, allowedScopes: [this.config.scope.scopeUri], currentObservation: state.lastObservation?.text ?? ""
+        }, config: this.config
+      }) : null;
+      const delta = fact ? computeKnowledgeDelta({
+        fact, visibleText, known: false, contextState: contextKnowledge?.classify?.(fact, { need: p })?.state ?? null
+      }) : null;
+      const adjudication = adjudicatePotentialNeed({
+        proposal: p, fact, reliability, applicability, delta, openNeeds: open,
+        config: this.config.potentialNeed, decisionFrame: state.decisionFrame, mode
+      });
+      // Keep adjudication.delta numeric; the human-readable delta description
+      // is separate so downstream evaluation does not read an object as a score.
+      p.adjudication = adjudication;
+      p.delta = deltaSummary(delta);
+      p.reliability = reliability;
+      p.applicability = applicability;
+      adjudications.push(adjudication);
+      if (!activeIsolated || adjudication.status !== "accepted") continue;
+      const gapType = /failure/.test(p.reason) ? "failure_cause"
+        : /counterexample|conflict/.test(p.reason) ? "counterexample"
+        : /dependency/.test(p.reason) ? "definition" : "condition";
+      const need = createNeed({
+        id: state.nextId("need"), kind: adjudication.usage === "cueing" ? "counterevidence" : "knowledge",
+        question: p.question, entities: p.entities ?? [], gap: { type: gapType },
+        blocking: false, confidence: 0.6, ruleId: "P3-POTENTIAL", epoch: state.epoch, step: state.step,
+        scopeUri: this.config.scope.scopeUri, decision: state.decisionFrame,
+        structure: {
+          focus: p.binding?.focus ?? p.entities?.[0] ?? null,
+          requiredAttribute: gapType,
+          // A condition-gap proposal must carry the exact condition it wants
+          // checked; otherwise the grounding gate sees a condition need with no
+          // wanted condition and rejects the very fact that raised the gap.
+          conditions: p.binding?.conditions?.length ? p.binding.conditions : (p.gap?.description ? [p.gap.description] : []),
+          goal: state.decisionFrame?.objective ?? null,
+          decisionId: state.decisionFrame?.decisionKey ?? null
+        },
+        source: { type: "potential-need", potential: true, proposalId: p.id, implementation: "active_isolated" }
+      });
+      const admitted = this.detector.admit({
+        ...state, needs: state.needs, facts: view.facts, injections: state.injections,
+        step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state)
+      }, need);
+      if (admitted.admitted) {
+        open.push(need);
+        const matched = this.matchActivationPool({ state, view, need, mode });
+        this.loggers.decisions.write("potential_need_admitted", {
+          sessionId: state.sessionId, step: state.step, mode, proposal: p.id, need: need.id,
+          usage: adjudication.usage, poolMatches: matched.length
+        });
+      }
+    }
     this.loggers.decisions.write("potential_need_proposed", {
       sessionId: state.sessionId, step: state.step, mode,
-      summary: summarizePotential(proposals), proposals: proposals.map((p) => ({
+      summary: summarizePotential(proposals), adjudication: summarizeAdjudication(adjudications), proposals: proposals.map((p) => ({
         id: p.id, reason: p.reason, factId: p.provenance?.factId ?? null,
-        impact: p.impact, authority: p.authority
+        impact: p.impact, authority: p.authority, adjudication: p.adjudication?.status ?? null
       }))
     });
     return proposals;
@@ -1748,8 +1826,9 @@ export class MemoryReflexApp {
         this.loggers.failures.write("context_awareness_failed", { error: String(error?.message ?? error) });
       }
     }
+    const visibleText = this.visibleTextFor(payload, state);
     await this.supplementPoolInsufficiency({ state, view, open, mode, contextKnowledge });
-    this.discoverPotentialNeeds({ state, view, open, contextKnowledge, mode });
+    this.discoverPotentialNeeds({ state, view, open, contextKnowledge, mode, visibleText });
     const sessionDedup = this.config.sessionDedup.enabled;
     const sessionKnowledge = mode === "shadow" ? state.shadowKnowledge : state.sessionKnowledge;
     const runtimeFacts = {
@@ -1786,6 +1865,17 @@ export class MemoryReflexApp {
       // The current user request, used to revoke a fact whose stated condition
       // the task explicitly negates ("we are not running VLM").
       taskText: state.taskFrame?.question ?? state.decisionFrame?.question ?? "",
+      // P3 trust context. The text is the actual serialized request surface
+      // (current messages plus non-compacted injections), not candidate metadata.
+      p3Trust: {
+        enabled: this.config.select?.trust?.enabled === true,
+        taskText: state.taskFrame?.question ?? state.decisionFrame?.question ?? state.taskSummary ?? "",
+        visibleText,
+        currentObservation: state.lastObservation?.text ?? state.recentTools?.at(-1)?.text ?? "",
+        minReliability: this.config.select?.trust?.minReliability ?? "medium",
+        allowCueing: this.config.select?.trust?.allowCueing !== false,
+        lineage: [...injectedFactIds]
+      },
       now: Date.now()
     };
     const runSelection = () => select({
