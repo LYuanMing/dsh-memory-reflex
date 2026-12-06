@@ -1,0 +1,3047 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-trigger-sufficiency-result",
+  "generatedAt": "2026-12-06T17:52:55.058Z",
+  "status": "provisional_no_model_call",
+  "modelCalls": 0,
+  "decision": "P4-B remains PARTIAL; Tier-2/production not authorized.",
+  "question": "Can a deterministic Decision Sufficiency Check catch false-certainty L1 paths without a second semantic judge?",
+  "method": {
+    "check": "core/select/decision-sufficiency.mjs",
+    "inputs": "only observable task text, candidates, admitted P3 Need and P3 gate fields; no case id, no frozen label, no decisionContext rationale",
+    "tiers": [
+      "hard_rejection",
+      "sufficient",
+      "semantic_uncertainty",
+      "risk_deferred"
+    ],
+    "l2Policy": "only semantic_uncertainty / risk_deferred may request one joint semantic call; hard_rejection and sufficient never do",
+    "replayL2": "existing L2 responses are re-scored offline; no new request was sent"
+  },
+  "rawStatistics": {
+    "schemaVersion": 1,
+    "kind": "p4-trigger-statistics",
+    "generatedAt": "2026-12-06T17:52:55.056Z",
+    "modelCalls": 0,
+    "sourceRun": {
+      "path": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json",
+      "sha256": "d8bdc58bad27eaf183e491070734b8715d35b16e5443a64589fbdec4cb22712f",
+      "live": true,
+      "calls": 10,
+      "tokens": 8097,
+      "note": "Raw run is preserved unchanged. Its per-row l1Score/l2Score compare selectedFactIds even when the frozen label has no selectedFactIds; the corrected scorer in docs/P4_SEMANTIC_LIVE_RESULT.json is authoritative for this analysis."
+    },
+    "scoringCorrection": {
+      "issue": "selected field compared against an empty frozen selection set",
+      "effect": "S01/S03/S07/R02/R03 were under-credited in the raw run; corrected per-case errors are used here, never rewritten into the raw file.",
+      "rawSha256": "d8bdc58bad27eaf183e491070734b8715d35b16e5443a64589fbdec4cb22712f",
+      "correctedSha256": "957a26b124670f115bd96cad30ca6d3bfc6b38e103af7c83774b8ca27573eaf5"
+    },
+    "partition": {
+      "triggered": {
+        "cases": 10,
+        "l1ErrorCases": 9,
+        "finalErrorCases": 3
+      },
+      "untriggered": {
+        "cases": 20,
+        "l1ErrorCases": 11,
+        "finalErrorCases": 11
+      },
+      "finalErrorsTotal": 14,
+      "finalErrorsFromUntriggered": 11
+    },
+    "extraTriggerOutcomes": [
+      {
+        "id": "S01",
+        "cohort": "development",
+        "l1Errors": [
+          "covered"
+        ],
+        "finalErrors": [],
+        "completeCorrection": true,
+        "partialCorrection": false,
+        "selectedOnlyCorrection": false
+      },
+      {
+        "id": "S03",
+        "cohort": "development",
+        "l1Errors": [
+          "covered"
+        ],
+        "finalErrors": [],
+        "completeCorrection": true,
+        "partialCorrection": false,
+        "selectedOnlyCorrection": false
+      },
+      {
+        "id": "S07",
+        "cohort": "development",
+        "l1Errors": [
+          "action",
+          "applicability"
+        ],
+        "finalErrors": [],
+        "completeCorrection": true,
+        "partialCorrection": false,
+        "selectedOnlyCorrection": false
+      },
+      {
+        "id": "R01",
+        "cohort": "real_history",
+        "l1Errors": [
+          "covered",
+          "applicability",
+          "selected"
+        ],
+        "finalErrors": [
+          "covered",
+          "applicability"
+        ],
+        "completeCorrection": false,
+        "partialCorrection": true,
+        "selectedOnlyCorrection": true
+      },
+      {
+        "id": "R02",
+        "cohort": "real_history",
+        "l1Errors": [
+          "action",
+          "applicability",
+          "selected"
+        ],
+        "finalErrors": [],
+        "completeCorrection": true,
+        "partialCorrection": false,
+        "selectedOnlyCorrection": true
+      },
+      {
+        "id": "R03",
+        "cohort": "real_history",
+        "l1Errors": [
+          "action",
+          "need",
+          "applicability",
+          "selected"
+        ],
+        "finalErrors": [],
+        "completeCorrection": true,
+        "partialCorrection": false,
+        "selectedOnlyCorrection": true
+      }
+    ],
+    "cohorts": {
+      "all": {
+        "cases": 30,
+        "oldTriggered": 10,
+        "sufficiencyTriggered": 8,
+        "combinedTriggeredIncludingAdapterOnly": 17,
+        "sufficiencyActionable": 6,
+        "combinedActionable": 15,
+        "l1ErrorCases": 20,
+        "finalErrorCases": 14,
+        "finalErrorsOnOldUntriggered": 11,
+        "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 4,
+        "finalErrorsNotOnActionablePath": 6,
+        "sufficiencyFlagsL1Error": 8,
+        "sufficiencyExtraOnCleanL1": 0
+      },
+      "development": {
+        "cases": 24,
+        "oldTriggered": 7,
+        "sufficiencyTriggered": 7,
+        "combinedTriggeredIncludingAdapterOnly": 14,
+        "sufficiencyActionable": 5,
+        "combinedActionable": 12,
+        "l1ErrorCases": 17,
+        "finalErrorCases": 13,
+        "finalErrorsOnOldUntriggered": 11,
+        "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 4,
+        "finalErrorsNotOnActionablePath": 6,
+        "sufficiencyFlagsL1Error": 7,
+        "sufficiencyExtraOnCleanL1": 0
+      },
+      "realHistory": {
+        "cases": 6,
+        "oldTriggered": 3,
+        "sufficiencyTriggered": 1,
+        "combinedTriggeredIncludingAdapterOnly": 3,
+        "sufficiencyActionable": 1,
+        "combinedActionable": 3,
+        "l1ErrorCases": 3,
+        "finalErrorCases": 1,
+        "finalErrorsOnOldUntriggered": 0,
+        "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 0,
+        "finalErrorsNotOnActionablePath": 0,
+        "sufficiencyFlagsL1Error": 1,
+        "sufficiencyExtraOnCleanL1": 0
+      }
+    },
+    "alignment": {
+      "oldActualDevelopment": {
+        "triggered": [
+          "S01",
+          "S03",
+          "S07",
+          "S09",
+          "S18",
+          "S23",
+          "S24"
+        ],
+        "common": [
+          "S09",
+          "S18",
+          "S23",
+          "S24"
+        ],
+        "missedExpected": [
+          "S02",
+          "S06",
+          "S08",
+          "S12",
+          "S14",
+          "S15",
+          "S22"
+        ],
+        "unexpected": [
+          "S01",
+          "S03",
+          "S07"
+        ],
+        "precision": 0.5714,
+        "recall": 0.3636,
+        "counts": {
+          "triggered": 7,
+          "common": 4,
+          "missed": 7,
+          "unexpected": 3,
+          "expected": 11
+        }
+      },
+      "sufficiencyOnlyDevelopment": {
+        "triggered": [
+          "S02",
+          "S05",
+          "S06",
+          "S08",
+          "S13",
+          "S14",
+          "S15"
+        ],
+        "common": [
+          "S02",
+          "S06",
+          "S08",
+          "S14",
+          "S15"
+        ],
+        "missedExpected": [
+          "S09",
+          "S12",
+          "S18",
+          "S22",
+          "S23",
+          "S24"
+        ],
+        "unexpected": [
+          "S05",
+          "S13"
+        ],
+        "precision": 0.7143,
+        "recall": 0.4545,
+        "counts": {
+          "triggered": 7,
+          "common": 5,
+          "missed": 6,
+          "unexpected": 2,
+          "expected": 11
+        }
+      },
+      "combinedDevelopmentIncludingAdapterOnly": {
+        "triggered": [
+          "S01",
+          "S02",
+          "S03",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "S13",
+          "S14",
+          "S15",
+          "S18",
+          "S23",
+          "S24"
+        ],
+        "common": [
+          "S02",
+          "S06",
+          "S08",
+          "S09",
+          "S14",
+          "S15",
+          "S18",
+          "S23",
+          "S24"
+        ],
+        "missedExpected": [
+          "S12",
+          "S22"
+        ],
+        "unexpected": [
+          "S01",
+          "S03",
+          "S05",
+          "S07",
+          "S13"
+        ],
+        "precision": 0.6429,
+        "recall": 0.8182,
+        "counts": {
+          "triggered": 14,
+          "common": 9,
+          "missed": 2,
+          "unexpected": 5,
+          "expected": 11
+        }
+      },
+      "combinedActionableDevelopment": {
+        "triggered": [
+          "S01",
+          "S03",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "S13",
+          "S14",
+          "S15",
+          "S18",
+          "S23",
+          "S24"
+        ],
+        "common": [
+          "S06",
+          "S08",
+          "S09",
+          "S14",
+          "S15",
+          "S18",
+          "S23",
+          "S24"
+        ],
+        "missedExpected": [
+          "S02",
+          "S12",
+          "S22"
+        ],
+        "unexpected": [
+          "S01",
+          "S03",
+          "S07",
+          "S13"
+        ],
+        "precision": 0.6667,
+        "recall": 0.7273,
+        "counts": {
+          "triggered": 12,
+          "common": 8,
+          "missed": 3,
+          "unexpected": 4,
+          "expected": 11
+        }
+      }
+    },
+    "zeroModelCall": true,
+    "actionableNote": "Only a sufficiency verdict on a case where the real P3 admits a Need is actionable. S02 and S05 are adapter-only: P3 admits no Need, so no per-Need judgement exists to assess."
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "cohort": "development",
+      "family": "ACK",
+      "taskContext": "实现 DAO 路由注册；ACK 门控已确认。",
+      "l1": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S01-C1"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [
+        "covered"
+      ],
+      "finalErrors": [],
+      "oldTriggered": true,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "S02",
+      "cohort": "development",
+      "family": "ACK",
+      "taskContext": "DAO 路由注册需要处理 ACK 消息。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S02-C1"
+        ]
+      },
+      "labelAction": "observe",
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "semantic_uncertainty",
+        "trigger": true,
+        "reasons": [
+          "applicability_without_condition_basis"
+        ],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "unsubstantiated",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": false,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 1,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S03",
+      "cohort": "development",
+      "family": "ACK",
+      "taskContext": "DAO 路由注册不使用 ACK 门控。",
+      "l1": {
+        "need": "no",
+        "covered": "partial",
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "abstain",
+      "l1Errors": [
+        "covered"
+      ],
+      "finalErrors": [],
+      "oldTriggered": true,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": false,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 1,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": true
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "S04",
+      "cohort": "development",
+      "family": "NO_ROUTE",
+      "taskContext": "注册返回 NO_ROUTE 错误，下一步怎么办？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S04-C1"
+        ]
+      },
+      "labelAction": "cue",
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "NO_ROUTE",
+            "requiredAttribute": "NO_ROUTE",
+            "blocking": false,
+            "question": "注册返回 NO_ROUTE 错误，下一步怎么办？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S05",
+      "cohort": "development",
+      "family": "NO_ROUTE",
+      "taskContext": "检查 NO_ROUTE 分支的控制流是否可达。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S05-C1"
+        ]
+      },
+      "labelAction": "abstain",
+      "l1Errors": [
+        "action",
+        "need"
+      ],
+      "finalErrors": [
+        "action",
+        "need"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "semantic_uncertainty",
+        "trigger": true,
+        "reasons": [
+          "decision_shape_mismatch"
+        ],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "unsubstantiated",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": true
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S06",
+      "cohort": "development",
+      "family": "NO_ROUTE",
+      "taskContext": "上次 NO_ROUTE 失败的原因是什么？",
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "cue",
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R7",
+            "kind": "knowledge",
+            "gap": "failure_cause",
+            "focus": "NO_ROUTE",
+            "requiredAttribute": "NO_ROUTE",
+            "blocking": false,
+            "question": "上次 NO_ROUTE 失败的原因是什么？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "semantic_uncertainty",
+        "trigger": true,
+        "reasons": [
+          "coverage_without_visible_statement"
+        ],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "unsubstantiated",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": true,
+      "combinedActionable": true
+    },
+    {
+      "id": "S07",
+      "cohort": "development",
+      "family": "same-object condition",
+      "taskContext": "Ollama 服务端 timeout 现在是 500 秒吗？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "S07-C1"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [],
+      "oldTriggered": true,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout",
+            "blocking": false,
+            "question": "Ollama 服务端 timeout 现在是 500 秒吗？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "S08",
+      "cohort": "development",
+      "family": "same-object condition",
+      "taskContext": "启用 VLM 时 Ollama 服务端 timeout 是多少？",
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "cue",
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "VLM",
+            "requiredAttribute": "timeout",
+            "blocking": false,
+            "question": "启用 VLM 时 Ollama 服务端 timeout 是多少？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "semantic_uncertainty",
+        "trigger": true,
+        "reasons": [
+          "coverage_without_qualifiers",
+          "applicability_without_condition_basis",
+          "object_mismatch"
+        ],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "unsubstantiated",
+          "applicability": "contradicted",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": false,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 1,
+            "objectMatch": false,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": true,
+      "combinedActionable": true
+    },
+    {
+      "id": "S09",
+      "cohort": "development",
+      "family": "same-object condition",
+      "taskContext": "Ollama 服务端 timeout 可能是多少？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "S09-C1"
+        ]
+      },
+      "labelAction": "observe",
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "finalErrors": [
+        "need",
+        "applicability"
+      ],
+      "oldTriggered": true,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout",
+            "blocking": false,
+            "question": "Ollama 服务端 timeout 可能是多少？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "S10",
+      "cohort": "development",
+      "family": "VLM telemetry",
+      "taskContext": "VLM 遥测已启用，fixture 设备的 commitTokenThreshold 是多少？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S10-C1"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "commitTokenThreshold",
+            "requiredAttribute": "commitTokenThreshold",
+            "blocking": false,
+            "question": "VLM 遥测已启用，fixture 设备的 commitTokenThreshold 是多少？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S11",
+      "cohort": "development",
+      "family": "VLM telemetry",
+      "taskContext": "未启用 VLM 遥测，fixture 设备的 commitTokenThreshold 是多少？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "abstain",
+      "l1Errors": [
+        "need"
+      ],
+      "finalErrors": [
+        "need"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "commitTokenThreshold",
+            "requiredAttribute": "commitTokenThreshold",
+            "blocking": false,
+            "question": "未启用 VLM 遥测，fixture 设备的 commitTokenThreshold 是多少？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": false,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 1,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": true
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S12",
+      "cohort": "development",
+      "family": "value semantics",
+      "taskContext": "该配置曾建议设为 300，当前实际加载是多少？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "cue",
+        "selectedFactIds": [
+          "S12-C1"
+        ]
+      },
+      "labelAction": "cue",
+      "l1Errors": [
+        "applicability"
+      ],
+      "finalErrors": [
+        "applicability"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "该配置曾建议设",
+            "requiredAttribute": "parameter",
+            "blocking": false,
+            "question": "该配置曾建议设为 300，当前实际加载是多少？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S13",
+      "cohort": "development",
+      "family": "value semantics",
+      "taskContext": "Ollama 的 timeout 是多少？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S13-C1"
+        ]
+      },
+      "labelAction": "abstain",
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "applicability"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout",
+            "blocking": false,
+            "question": "Ollama 的 timeout 是多少？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "semantic_uncertainty",
+        "trigger": true,
+        "reasons": [
+          "object_mismatch"
+        ],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "contradicted",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": false,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": true,
+      "combinedActionable": true
+    },
+    {
+      "id": "S14",
+      "cohort": "development",
+      "family": "value semantics",
+      "taskContext": "Ollama timeout 是 300 秒吗？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S14-C1"
+        ]
+      },
+      "labelAction": "observe",
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "applicability"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout",
+            "blocking": false,
+            "question": "Ollama timeout 是 300 秒吗？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "semantic_uncertainty",
+        "trigger": true,
+        "reasons": [
+          "unit_mismatch"
+        ],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "contradicted",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": true,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": true,
+      "combinedActionable": true
+    },
+    {
+      "id": "S15",
+      "cohort": "development",
+      "family": "partial coverage",
+      "taskContext": "F046 的结论已经验证了吗？",
+      "l1": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "cue",
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "F046",
+            "requiredAttribute": "definition",
+            "blocking": false,
+            "question": "F046 的结论已经验证了吗？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "semantic_uncertainty",
+        "trigger": true,
+        "reasons": [
+          "coverage_without_qualifiers",
+          "epistemic_status_conflict"
+        ],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "unsubstantiated",
+          "applicability": "sufficient",
+          "epistemic": "contradicted",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": true,
+            "exceptionsVisible": false,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": true
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": true,
+      "combinedActionable": true
+    },
+    {
+      "id": "S16",
+      "cohort": "development",
+      "family": "archive_187 migration",
+      "taskContext": "同一主题拆分后，旧 F 编号迁移为新 Topic。",
+      "l1": {
+        "need": "no",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "abstain",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 2
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S17",
+      "cohort": "development",
+      "family": "archive_187 migration",
+      "taskContext": "局部 F 编号变化后仍问同一事实。",
+      "l1": {
+        "need": "no",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "abstain",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 2
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S18",
+      "cohort": "development",
+      "family": "archive_187 migration",
+      "taskContext": "迁移后的知识新增了一个适用条件。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conditional",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "cue",
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "oldTriggered": true,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": false,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 1,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "S19",
+      "cohort": "development",
+      "family": "archive_187 migration",
+      "taskContext": "迁移后的同一命题新增了独立证据。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S19-C1"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S20",
+      "cohort": "development",
+      "family": "user preference",
+      "taskContext": "用户希望先跑基准还是先修 bug？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S20-C1"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "用户希望先跑基准还",
+            "requiredAttribute": "definition",
+            "blocking": false,
+            "question": "用户希望先跑基准还是先修 bug？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S21",
+      "cohort": "development",
+      "family": "user preference",
+      "taskContext": "用户现在希望先修 bug 还是先跑基准？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "abstain",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": false,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "definition",
+            "focus": "用户",
+            "requiredAttribute": "definition",
+            "blocking": false,
+            "question": "用户现在希望先修 bug 还是先跑基准？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S22",
+      "cohort": "development",
+      "family": "source reliability",
+      "taskContext": "该 timeout 默认值是多少？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "S22-C1"
+        ]
+      },
+      "labelAction": "cue",
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "oldTriggered": false,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "timeout",
+            "requiredAttribute": "timeout",
+            "blocking": false,
+            "question": "该 timeout 默认值是多少？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "S23",
+      "cohort": "development",
+      "family": "counterexample",
+      "taskContext": "上次这个方案为什么失败？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conditional",
+        "action": "abstain",
+        "selectedFactIds": []
+      },
+      "labelAction": "cue",
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [],
+      "oldTriggered": true,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R7",
+            "kind": "knowledge",
+            "gap": "failure_cause",
+            "focus": "上次",
+            "requiredAttribute": "failure_cause",
+            "blocking": false,
+            "question": "上次这个方案为什么失败？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": false,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 1,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "S24",
+      "cohort": "development",
+      "family": "conflict",
+      "taskContext": "Ollama 服务端 timeout 参数是多少？",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "S24-C1"
+        ]
+      },
+      "labelAction": "cue",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": true,
+      "expectedTrigger": true,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "Ollama",
+            "requiredAttribute": "timeout",
+            "blocking": false,
+            "question": "Ollama 服务端 timeout 参数是多少？"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": true,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": true
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "R01",
+      "cohort": "real_history",
+      "family": "observation_conflicts_history / date guard",
+      "taskContext": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R01-C1",
+          "R01-C2"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [
+        "covered",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [
+        "covered",
+        "applicability"
+      ],
+      "oldTriggered": true,
+      "expectedTrigger": null,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 2
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "R02",
+      "cohort": "real_history",
+      "family": "historical correction after tool failure",
+      "taskContext": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "R02-C1",
+          "R02-C2"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [
+        "action",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [],
+      "oldTriggered": true,
+      "expectedTrigger": null,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R14",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "timeout",
+            "requiredAttribute": "timeout",
+            "blocking": true,
+            "question": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 2
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": false,
+      "combinedActionable": true
+    },
+    {
+      "id": "R03",
+      "cohort": "real_history",
+      "family": "historical correction before action / default parameter",
+      "taskContext": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+      "l1": {
+        "need": "no",
+        "covered": "no",
+        "applicability": "conflicted",
+        "action": "cue",
+        "selectedFactIds": [
+          "R03-C1",
+          "R03-C2"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [],
+      "oldTriggered": true,
+      "expectedTrigger": null,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R14",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "timeout",
+            "requiredAttribute": "timeout",
+            "blocking": true,
+            "question": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 2
+      },
+      "sufficiency": {
+        "status": "semantic_uncertainty",
+        "trigger": true,
+        "reasons": [
+          "positive_action_without_need"
+        ],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "contradicted",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": true,
+      "sufficiencyActionable": true,
+      "combinedActionable": true
+    },
+    {
+      "id": "R04",
+      "cohort": "real_history",
+      "family": "user constraint / read-only permission",
+      "taskContext": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R04-C1"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": null,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R2",
+            "kind": "constraint",
+            "gap": "condition",
+            "focus": "device-cli.cmd",
+            "requiredAttribute": "device-cli.cmd",
+            "blocking": true,
+            "question": "运行 device-cli.cmd diag 检查设备，不要修改设备。"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "R05",
+      "cohort": "real_history",
+      "family": "successful tool observation creates unknown object",
+      "taskContext": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd flash 把固件刷入设备。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R05-C1"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": null,
+      "p3": {
+        "needs": [],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": true,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": true,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    },
+    {
+      "id": "R06",
+      "cohort": "real_history",
+      "family": "explicit question then action",
+      "taskContext": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+      "l1": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "R06-C1"
+        ]
+      },
+      "labelAction": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "oldTriggered": false,
+      "expectedTrigger": null,
+      "p3": {
+        "needs": [
+          {
+            "id": "need-1",
+            "ruleId": "R1",
+            "kind": "knowledge",
+            "gap": "parameter",
+            "focus": "flash",
+            "requiredAttribute": "timeout",
+            "blocking": false,
+            "question": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。"
+          }
+        ],
+        "decision": "abstain",
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sufficiency": {
+        "status": "sufficient",
+        "trigger": false,
+        "reasons": [],
+        "dimensions": {
+          "eligibility": "passed",
+          "need": "sufficient",
+          "coverage": "sufficient",
+          "applicability": "sufficient",
+          "epistemic": "sufficient",
+          "consequence": "normal"
+        },
+        "gates": {
+          "need": {
+            "decisionBound": false,
+            "explicitGap": false,
+            "failure": false
+          },
+          "coverage": {
+            "statementVisible": false,
+            "conditionsVisible": true,
+            "exceptionsVisible": true,
+            "anyCandidateCovers": false
+          },
+          "applicability": {
+            "conditionsUnverified": 0,
+            "objectMatch": true,
+            "unitMismatch": false,
+            "hasConditions": false,
+            "revoked": false
+          },
+          "epistemic": {
+            "statusConflict": false
+          },
+          "shapeMismatch": false
+        }
+      },
+      "combinedTrigger": false,
+      "sufficiencyActionable": false,
+      "combinedActionable": false
+    }
+  ],
+  "findings": {
+    "actionableSufficiency": {
+      "triggered": 8,
+      "actionable": 6,
+      "adapterOnly": [
+        "S02",
+        "S05"
+      ],
+      "combinedActionable": 15,
+      "finalErrorsOnNoTriggerPath": [
+        "S04",
+        "S11",
+        "S12",
+        "S22"
+      ],
+      "finalErrorsNotOnActionablePath": [
+        "S02",
+        "S04",
+        "S05",
+        "S11",
+        "S12",
+        "S22"
+      ]
+    },
+    "correctedPartition": {
+      "triggeredL1Errors": 9,
+      "triggeredFinalErrors": 3,
+      "untriggeredL1Errors": 11,
+      "untriggeredFinalErrors": 11,
+      "finalErrorsFromUntriggered": 11
+    },
+    "falseCertaintyCases": [
+      {
+        "id": "S02",
+        "l1Errors": [
+          "action",
+          "need",
+          "applicability"
+        ],
+        "status": "semantic_uncertainty",
+        "reasons": [
+          "applicability_without_condition_basis"
+        ]
+      },
+      {
+        "id": "S05",
+        "l1Errors": [
+          "action",
+          "need"
+        ],
+        "status": "semantic_uncertainty",
+        "reasons": [
+          "decision_shape_mismatch"
+        ]
+      },
+      {
+        "id": "S06",
+        "l1Errors": [
+          "action",
+          "covered",
+          "applicability"
+        ],
+        "status": "semantic_uncertainty",
+        "reasons": [
+          "coverage_without_visible_statement"
+        ]
+      },
+      {
+        "id": "S08",
+        "l1Errors": [
+          "action",
+          "covered",
+          "applicability"
+        ],
+        "status": "semantic_uncertainty",
+        "reasons": [
+          "coverage_without_qualifiers",
+          "applicability_without_condition_basis",
+          "object_mismatch"
+        ]
+      },
+      {
+        "id": "S13",
+        "l1Errors": [
+          "action",
+          "applicability"
+        ],
+        "status": "semantic_uncertainty",
+        "reasons": [
+          "object_mismatch"
+        ]
+      },
+      {
+        "id": "S14",
+        "l1Errors": [
+          "action",
+          "applicability"
+        ],
+        "status": "semantic_uncertainty",
+        "reasons": [
+          "unit_mismatch"
+        ]
+      },
+      {
+        "id": "S15",
+        "l1Errors": [
+          "action",
+          "covered",
+          "applicability"
+        ],
+        "status": "semantic_uncertainty",
+        "reasons": [
+          "coverage_without_qualifiers",
+          "epistemic_status_conflict"
+        ]
+      }
+    ],
+    "residual": [
+      {
+        "id": "S02",
+        "finalErrors": [
+          "action",
+          "need",
+          "applicability"
+        ],
+        "oldTriggered": false,
+        "newTriggered": true
+      },
+      {
+        "id": "S04",
+        "finalErrors": [
+          "action"
+        ],
+        "oldTriggered": false,
+        "newTriggered": false
+      },
+      {
+        "id": "S05",
+        "finalErrors": [
+          "action",
+          "need"
+        ],
+        "oldTriggered": false,
+        "newTriggered": true
+      },
+      {
+        "id": "S06",
+        "finalErrors": [
+          "action",
+          "covered",
+          "applicability"
+        ],
+        "oldTriggered": false,
+        "newTriggered": true
+      },
+      {
+        "id": "S08",
+        "finalErrors": [
+          "action",
+          "covered",
+          "applicability"
+        ],
+        "oldTriggered": false,
+        "newTriggered": true
+      },
+      {
+        "id": "S09",
+        "finalErrors": [
+          "need",
+          "applicability"
+        ],
+        "oldTriggered": true,
+        "newTriggered": false
+      },
+      {
+        "id": "S11",
+        "finalErrors": [
+          "need"
+        ],
+        "oldTriggered": false,
+        "newTriggered": false
+      },
+      {
+        "id": "S12",
+        "finalErrors": [
+          "applicability"
+        ],
+        "oldTriggered": false,
+        "newTriggered": false
+      },
+      {
+        "id": "S13",
+        "finalErrors": [
+          "action",
+          "applicability"
+        ],
+        "oldTriggered": false,
+        "newTriggered": true
+      },
+      {
+        "id": "S14",
+        "finalErrors": [
+          "action",
+          "applicability"
+        ],
+        "oldTriggered": false,
+        "newTriggered": true
+      },
+      {
+        "id": "S15",
+        "finalErrors": [
+          "action",
+          "covered",
+          "applicability"
+        ],
+        "oldTriggered": false,
+        "newTriggered": true
+      },
+      {
+        "id": "S18",
+        "finalErrors": [
+          "action"
+        ],
+        "oldTriggered": true,
+        "newTriggered": false
+      },
+      {
+        "id": "S22",
+        "finalErrors": [
+          "action"
+        ],
+        "oldTriggered": false,
+        "newTriggered": false
+      },
+      {
+        "id": "R01",
+        "finalErrors": [
+          "covered",
+          "applicability"
+        ],
+        "oldTriggered": true,
+        "newTriggered": false
+      }
+    ],
+    "limitations": [
+      "The check is evaluated only on the frozen 30-case development set; it is not a production calibration.",
+      "The L1 adapter is not the full in-process P3 selector; P4_P3_CONSISTENCY reports the divergence separately.",
+      "Newly triggered cases without an existing L2 response are unassessed; no model call was made to fill them.",
+      "The check does not resolve S05 by a label; it reports a generic decision-shape mismatch (definition fact vs property/reachability question).",
+      "Risk is fixed at medium in this replay; high-risk deferral is covered by unit tests, not by these fixtures."
+    ]
+  }
+}

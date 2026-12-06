@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-trigger-statistics",
+  "generatedAt": "2026-12-06T17:52:55.056Z",
+  "modelCalls": 0,
+  "sourceRun": {
+    "path": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json",
+    "sha256": "d8bdc58bad27eaf183e491070734b8715d35b16e5443a64589fbdec4cb22712f",
+    "live": true,
+    "calls": 10,
+    "tokens": 8097,
+    "note": "Raw run is preserved unchanged. Its per-row l1Score/l2Score compare selectedFactIds even when the frozen label has no selectedFactIds; the corrected scorer in docs/P4_SEMANTIC_LIVE_RESULT.json is authoritative for this analysis."
+  },
+  "scoringCorrection": {
+    "issue": "selected field compared against an empty frozen selection set",
+    "effect": "S01/S03/S07/R02/R03 were under-credited in the raw run; corrected per-case errors are used here, never rewritten into the raw file.",
+    "rawSha256": "d8bdc58bad27eaf183e491070734b8715d35b16e5443a64589fbdec4cb22712f",
+    "correctedSha256": "957a26b124670f115bd96cad30ca6d3bfc6b38e103af7c83774b8ca27573eaf5"
+  },
+  "partition": {
+    "triggered": {
+      "cases": 10,
+      "l1ErrorCases": 9,
+      "finalErrorCases": 3
+    },
+    "untriggered": {
+      "cases": 20,
+      "l1ErrorCases": 11,
+      "finalErrorCases": 11
+    },
+    "finalErrorsTotal": 14,
+    "finalErrorsFromUntriggered": 11
+  },
+  "extraTriggerOutcomes": [
+    {
+      "id": "S01",
+      "cohort": "development",
+      "l1Errors": [
+        "covered"
+      ],
+      "finalErrors": [],
+      "completeCorrection": true,
+      "partialCorrection": false,
+      "selectedOnlyCorrection": false
+    },
+    {
+      "id": "S03",
+      "cohort": "development",
+      "l1Errors": [
+        "covered"
+      ],
+      "finalErrors": [],
+      "completeCorrection": true,
+      "partialCorrection": false,
+      "selectedOnlyCorrection": false
+    },
+    {
+      "id": "S07",
+      "cohort": "development",
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [],
+      "completeCorrection": true,
+      "partialCorrection": false,
+      "selectedOnlyCorrection": false
+    },
+    {
+      "id": "R01",
+      "cohort": "real_history",
+      "l1Errors": [
+        "covered",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [
+        "covered",
+        "applicability"
+      ],
+      "completeCorrection": false,
+      "partialCorrection": true,
+      "selectedOnlyCorrection": true
+    },
+    {
+      "id": "R02",
+      "cohort": "real_history",
+      "l1Errors": [
+        "action",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [],
+      "completeCorrection": true,
+      "partialCorrection": false,
+      "selectedOnlyCorrection": true
+    },
+    {
+      "id": "R03",
+      "cohort": "real_history",
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [],
+      "completeCorrection": true,
+      "partialCorrection": false,
+      "selectedOnlyCorrection": true
+    }
+  ],
+  "cohorts": {
+    "all": {
+      "cases": 30,
+      "oldTriggered": 10,
+      "sufficiencyTriggered": 8,
+      "combinedTriggeredIncludingAdapterOnly": 17,
+      "sufficiencyActionable": 6,
+      "combinedActionable": 15,
+      "l1ErrorCases": 20,
+      "finalErrorCases": 14,
+      "finalErrorsOnOldUntriggered": 11,
+      "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 4,
+      "finalErrorsNotOnActionablePath": 6,
+      "sufficiencyFlagsL1Error": 8,
+      "sufficiencyExtraOnCleanL1": 0
+    },
+    "development": {
+      "cases": 24,
+      "oldTriggered": 7,
+      "sufficiencyTriggered": 7,
+      "combinedTriggeredIncludingAdapterOnly": 14,
+      "sufficiencyActionable": 5,
+      "combinedActionable": 12,
+      "l1ErrorCases": 17,
+      "finalErrorCases": 13,
+      "finalErrorsOnOldUntriggered": 11,
+      "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 4,
+      "finalErrorsNotOnActionablePath": 6,
+      "sufficiencyFlagsL1Error": 7,
+      "sufficiencyExtraOnCleanL1": 0
+    },
+    "realHistory": {
+      "cases": 6,
+      "oldTriggered": 3,
+      "sufficiencyTriggered": 1,
+      "combinedTriggeredIncludingAdapterOnly": 3,
+      "sufficiencyActionable": 1,
+      "combinedActionable": 3,
+      "l1ErrorCases": 3,
+      "finalErrorCases": 1,
+      "finalErrorsOnOldUntriggered": 0,
+      "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 0,
+      "finalErrorsNotOnActionablePath": 0,
+      "sufficiencyFlagsL1Error": 1,
+      "sufficiencyExtraOnCleanL1": 0
+    }
+  },
+  "alignment": {
+    "oldActualDevelopment": {
+      "triggered": [
+        "S01",
+        "S03",
+        "S07",
+        "S09",
+        "S18",
+        "S23",
+        "S24"
+      ],
+      "common": [
+        "S09",
+        "S18",
+        "S23",
+        "S24"
+      ],
+      "missedExpected": [
+        "S02",
+        "S06",
+        "S08",
+        "S12",
+        "S14",
+        "S15",
+        "S22"
+      ],
+      "unexpected": [
+        "S01",
+        "S03",
+        "S07"
+      ],
+      "precision": 0.5714,
+      "recall": 0.3636,
+      "counts": {
+        "triggered": 7,
+        "common": 4,
+        "missed": 7,
+        "unexpected": 3,
+        "expected": 11
+      }
+    },
+    "sufficiencyOnlyDevelopment": {
+      "triggered": [
+        "S02",
+        "S05",
+        "S06",
+        "S08",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "common": [
+        "S02",
+        "S06",
+        "S08",
+        "S14",
+        "S15"
+      ],
+      "missedExpected": [
+        "S09",
+        "S12",
+        "S18",
+        "S22",
+        "S23",
+        "S24"
+      ],
+      "unexpected": [
+        "S05",
+        "S13"
+      ],
+      "precision": 0.7143,
+      "recall": 0.4545,
+      "counts": {
+        "triggered": 7,
+        "common": 5,
+        "missed": 6,
+        "unexpected": 2,
+        "expected": 11
+      }
+    },
+    "combinedDevelopmentIncludingAdapterOnly": {
+      "triggered": [
+        "S01",
+        "S02",
+        "S03",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S13",
+        "S14",
+        "S15",
+        "S18",
+        "S23",
+        "S24"
+      ],
+      "common": [
+        "S02",
+        "S06",
+        "S08",
+        "S09",
+        "S14",
+        "S15",
+        "S18",
+        "S23",
+        "S24"
+      ],
+      "missedExpected": [
+        "S12",
+        "S22"
+      ],
+      "unexpected": [
+        "S01",
+        "S03",
+        "S05",
+        "S07",
+        "S13"
+      ],
+      "precision": 0.6429,
+      "recall": 0.8182,
+      "counts": {
+        "triggered": 14,
+        "common": 9,
+        "missed": 2,
+        "unexpected": 5,
+        "expected": 11
+      }
+    },
+    "combinedActionableDevelopment": {
+      "triggered": [
+        "S01",
+        "S03",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S13",
+        "S14",
+        "S15",
+        "S18",
+        "S23",
+        "S24"
+      ],
+      "common": [
+        "S06",
+        "S08",
+        "S09",
+        "S14",
+        "S15",
+        "S18",
+        "S23",
+        "S24"
+      ],
+      "missedExpected": [
+        "S02",
+        "S12",
+        "S22"
+      ],
+      "unexpected": [
+        "S01",
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "precision": 0.6667,
+      "recall": 0.7273,
+      "counts": {
+        "triggered": 12,
+        "common": 8,
+        "missed": 3,
+        "unexpected": 4,
+        "expected": 11
+      }
+    }
+  },
+  "zeroModelCall": true,
+  "actionableNote": "Only a sufficiency verdict on a case where the real P3 admits a Need is actionable. S02 and S05 are adapter-only: P3 admits no Need, so no per-Need judgement exists to assess."
+}

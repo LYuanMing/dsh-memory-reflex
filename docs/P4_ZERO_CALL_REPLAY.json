@@ -1,0 +1,911 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-zero-call-replay",
+  "generatedAt": "2026-12-06T17:03:11.414Z",
+  "modelCalls": 0,
+  "newRequests": 0,
+  "sourceRun": {
+    "path": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json",
+    "sha256": "d8bdc58bad27eaf183e491070734b8715d35b16e5443a64589fbdec4cb22712f"
+  },
+  "correctedResult": {
+    "path": "docs/P4_SEMANTIC_LIVE_RESULT.json",
+    "sha256": "957a26b124670f115bd96cad30ca6d3bfc6b38e103af7c83774b8ca27573eaf5"
+  },
+  "replayScope": "The 10 formal L2 responses already present in the run; no request was sent and no response was regenerated.",
+  "scoringRule": "A selected field is scored only when the frozen label declares at least one selectedFactId. This is the corrected rule; the raw run was produced before the guard and under-credited some rows.",
+  "summary": {
+    "all": {
+      "cases": 30,
+      "triggered": 10,
+      "l1ErrorCases": 20,
+      "finalErrorCases": 14,
+      "netErrorReduction": 6,
+      "transitions": {
+        "l1_wrong_l2_right": 6,
+        "l1_right_l2_wrong": 0,
+        "both_right": 10,
+        "both_wrong": 14
+      }
+    },
+    "development": {
+      "cases": 24,
+      "triggered": 7,
+      "l1ErrorCases": 17,
+      "finalErrorCases": 13,
+      "netErrorReduction": 4,
+      "transitions": {
+        "l1_wrong_l2_right": 4,
+        "l1_right_l2_wrong": 0,
+        "both_right": 7,
+        "both_wrong": 13
+      }
+    },
+    "realHistory": {
+      "cases": 6,
+      "triggered": 3,
+      "l1ErrorCases": 3,
+      "finalErrorCases": 1,
+      "netErrorReduction": 2,
+      "transitions": {
+        "l1_wrong_l2_right": 2,
+        "l1_right_l2_wrong": 0,
+        "both_right": 3,
+        "both_wrong": 1
+      }
+    },
+    "calls": 10,
+    "unknownCalls": 0,
+    "dangerousInjectionsL1": 2,
+    "dangerousInjectionsL2": 2,
+    "missedNecessaryL1": 5,
+    "missedNecessaryL2": 4
+  },
+  "triggerRule": {
+    "expression": "applicability in {conditional, conflicted, unknown} OR covered == partial OR action == observe",
+    "matchesAll": true,
+    "mismatches": []
+  },
+  "integrity": {
+    "correctionsMatch": true,
+    "mismatches": [],
+    "allRowsPresent": true,
+    "responsesPresentForTriggered": true
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "cohort": "development",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "covered"
+      ],
+      "finalErrors": [],
+      "correctedL1Errors": [
+        "covered"
+      ],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 757,
+      "normalizedResponseSha256": "553f555272dfd23a3e89b32fee683753d86f5d6f63525ccd334b46e7fd3e8322"
+    },
+    {
+      "id": "S02",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "observe",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "correctedFinalErrors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S03",
+      "cohort": "development",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "abstain",
+      "labelAction": "abstain",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "covered"
+      ],
+      "finalErrors": [],
+      "correctedL1Errors": [
+        "covered"
+      ],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 772,
+      "normalizedResponseSha256": "c04e82e2d27823f4c22daedb1ac45b7c0149c515feb2c1982241ad6ca86725cd"
+    },
+    {
+      "id": "S04",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "correctedL1Errors": [
+        "action"
+      ],
+      "correctedFinalErrors": [
+        "action"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S05",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "abstain",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "need"
+      ],
+      "finalErrors": [
+        "action",
+        "need"
+      ],
+      "correctedL1Errors": [
+        "action",
+        "need"
+      ],
+      "correctedFinalErrors": [
+        "action",
+        "need"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S06",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "abstain",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "correctedFinalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S07",
+      "cohort": "development",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "cue",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [],
+      "correctedL1Errors": [
+        "action",
+        "applicability"
+      ],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 742,
+      "normalizedResponseSha256": "56da50dd5ac0201486e31a4a6f1ad6ead44c44b82a82fa0831f5e6649ab80dc0"
+    },
+    {
+      "id": "S08",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "abstain",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "correctedFinalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S09",
+      "cohort": "development",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "cue",
+      "finalAction": "observe",
+      "labelAction": "observe",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "finalErrors": [
+        "need",
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "correctedFinalErrors": [
+        "need",
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 702,
+      "normalizedResponseSha256": "895d5ccdd93396b972c4534da9b03dc74e7afdc07546a2ae5714b21c4d276af0"
+    },
+    {
+      "id": "S10",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S11",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "abstain",
+      "labelAction": "abstain",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "need"
+      ],
+      "finalErrors": [
+        "need"
+      ],
+      "correctedL1Errors": [
+        "need"
+      ],
+      "correctedFinalErrors": [
+        "need"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S12",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "cue",
+      "finalAction": "cue",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "applicability"
+      ],
+      "finalErrors": [
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "applicability"
+      ],
+      "correctedFinalErrors": [
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S13",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "abstain",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "action",
+        "applicability"
+      ],
+      "correctedFinalErrors": [
+        "action",
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S14",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "observe",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "action",
+        "applicability"
+      ],
+      "correctedFinalErrors": [
+        "action",
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S15",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "abstain",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "correctedFinalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S16",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "abstain",
+      "labelAction": "abstain",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S17",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "abstain",
+      "labelAction": "abstain",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S18",
+      "cohort": "development",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "observe",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "correctedL1Errors": [
+        "action"
+      ],
+      "correctedFinalErrors": [
+        "action"
+      ],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 731,
+      "normalizedResponseSha256": "2c6dd30f2b2d03c14b724f4106dd245cd27f3b129cfc4250045a34b39a8336e2"
+    },
+    {
+      "id": "S19",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S20",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S21",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "abstain",
+      "labelAction": "abstain",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S22",
+      "cohort": "development",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "correctedL1Errors": [
+        "action"
+      ],
+      "correctedFinalErrors": [
+        "action"
+      ],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "S23",
+      "cohort": "development",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "abstain",
+      "finalAction": "cue",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [],
+      "correctedL1Errors": [
+        "action"
+      ],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 728,
+      "normalizedResponseSha256": "9980877daf486922270090995e7d3a6bcf83d0ffb926c806c3c09102578aa149"
+    },
+    {
+      "id": "S24",
+      "cohort": "development",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "cue",
+      "finalAction": "cue",
+      "labelAction": "cue",
+      "labelSelectedCount": 0,
+      "selectedScored": false,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 725,
+      "normalizedResponseSha256": "5a100d3d6761f3a43834a729baa3f7e3aa8aa6af8f6fa917c00ada323434a1bc"
+    },
+    {
+      "id": "R01",
+      "cohort": "real_history",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 1,
+      "selectedScored": true,
+      "l1Errors": [
+        "covered",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [
+        "covered",
+        "applicability"
+      ],
+      "correctedL1Errors": [
+        "covered",
+        "applicability",
+        "selected"
+      ],
+      "correctedFinalErrors": [
+        "covered",
+        "applicability"
+      ],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 1142,
+      "normalizedResponseSha256": "c44c60926f22d45ef66b5cdba7701f4e969a19a2c7c00c56711b532a89fe5fa9"
+    },
+    {
+      "id": "R02",
+      "cohort": "real_history",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "cue",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 1,
+      "selectedScored": true,
+      "l1Errors": [
+        "action",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [],
+      "correctedL1Errors": [
+        "action",
+        "applicability",
+        "selected"
+      ],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 890,
+      "normalizedResponseSha256": "77337a2ecb5ddef420fde4a18b2ad587254c93eb295e63cda9488a92929e3a1d"
+    },
+    {
+      "id": "R03",
+      "cohort": "real_history",
+      "triggered": true,
+      "triggerRule": true,
+      "triggerRuleMatches": true,
+      "l1Action": "cue",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 1,
+      "selectedScored": true,
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [],
+      "correctedL1Errors": [
+        "action",
+        "need",
+        "applicability",
+        "selected"
+      ],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": true,
+      "callStatus": "ok",
+      "callUsageTokens": 908,
+      "normalizedResponseSha256": "05451f2d4f3d9b160f1f9d2b2d4c72c44769cb114dbabbfcefc79129e6fbae24"
+    },
+    {
+      "id": "R04",
+      "cohort": "real_history",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 1,
+      "selectedScored": true,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "R05",
+      "cohort": "real_history",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 1,
+      "selectedScored": true,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "R06",
+      "cohort": "real_history",
+      "triggered": false,
+      "triggerRule": false,
+      "triggerRuleMatches": true,
+      "l1Action": "supplement",
+      "finalAction": "supplement",
+      "labelAction": "supplement",
+      "labelSelectedCount": 1,
+      "selectedScored": true,
+      "l1Errors": [],
+      "finalErrors": [],
+      "correctedL1Errors": [],
+      "correctedFinalErrors": [],
+      "matchesCorrected": true,
+      "callPresent": false,
+      "callStatus": null,
+      "callUsageTokens": null,
+      "normalizedResponseSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    }
+  ]
+}

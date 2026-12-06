@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-baseline-recovery",
+  "generatedAt": "2026-12-06T17:22:26.854Z",
+  "modelCalls": 0,
+  "scope": "P4-C A/B/C/D pilot baseline availability; no production service used, no 1939 restore, no task run.",
+  "B": {
+    "arm": "official native recall (@openviking/dsh-memory-plugin)",
+    "plugin": {
+      "path": "D:/OpenVikingData/_work/g03/node_modules/@openviking/dsh-memory-plugin",
+      "version": "0.5.42",
+      "packageSha256": "c8c4f5950ee8e8038072d1d459f0f93ab21c628ce79635d275a2fa14141c4c04",
+      "main": "index.mjs",
+      "config": {
+        "path": "D:/OpenVikingData/_work/g03/node_modules/@openviking/dsh-memory-plugin/config.mjs",
+        "sha256": "61360efbb4875fb05287711b21ff95996cab63cb4a2b63a6ab1d63d6f033ce63"
+      }
+    },
+    "buildStatus": {
+      "installed": true,
+      "versionMatches": true,
+      "nodeCheck": "pass",
+      "evidence": "package.json version 0.5.42 equals PLUGIN_VERSION; index.mjs node --check exit 0"
+    },
+    "runtimeRequirements": {
+      "server": "OpenViking server with viking://~ home alias support",
+      "storage": "isolated OpenViking workspace and frozen corpus",
+      "mcp": "official stdio proxy servers/mcp-proxy.mjs",
+      "identity": "uid/peer scope separate from production"
+    },
+    "observedEnvironment": {
+      "listeningPorts": [
+        1934
+      ],
+      "port1939": "not_listening",
+      "port1949": "not_listening",
+      "ollama11434": "listening",
+      "productionServer": "127.0.0.1:1934 (must not be used)"
+    },
+    "blockedBy": [
+      "No isolated OpenViking server/store with the frozen P4 corpus exists.",
+      "The only live OpenViking server is production 1934; B must not point at it.",
+      "Starting an isolated server requires a copied store and corpus indexing; embedding calls would be new real model calls outside this round's zero-call authorization.",
+      "Restoring 1939 is explicitly disallowed as the experimental solution."
+    ],
+    "recoverableInIsolation": "conditionally_yes",
+    "recoveryExecuted": false,
+    "nextSteps": [
+      "Create an isolated workspace under eval/results/p4c-ov with a copied frozen topic corpus and separate credentials.",
+      "Start an isolated OpenViking server on a non-production port (not 1939).",
+      "Install the unmodified 0.5.42 plugin into a dedicated headless DSH profile with OPENVIKING_* pointing at that server.",
+      "Verify dump-config shows the official plugin and no production capture/commit; then run one smoke recall with a fixed query."
+    ],
+    "constraints": [
+      "Do not use 1934",
+      "Do not restore 1939",
+      "Do not manually preselect knowledge and call it official recall"
+    ]
+  },
+  "C": {
+    "arm": "frozen old Reflex Active",
+    "worktree": {
+      "path": "D:/OpenVikingData/_work/p4c-c-reflex-9a749c4",
+      "commit": "9a749c4a1ecfebf8cbba2abdce1980334f6713b1",
+      "packageVersion": "0.1.0",
+      "packageSha256": "0b248641f7372501f664c657d1f2106c171108162ac6cdfdc6102687fed509c4"
+    },
+    "buildStatus": {
+      "nodeCheck": "pass",
+      "unitTests": {
+        "command": "npm test",
+        "tests": 723,
+        "pass": 704,
+        "skip": 19,
+        "fail": 0,
+        "durationMs": 2963,
+        "verifiedAt": "2026-12-06T17:22:26.855Z"
+      }
+    },
+    "runtimeRequirements": {
+      "dshProfile": "dedicated headless profile",
+      "mode": "active",
+      "retrievalBackend": "OpenViking/Fact API or isolated stub",
+      "knowledgeSnapshot": "frozen P4 corpus"
+    },
+    "blockedBy": [
+      "Source and tests are reproducible, but this build is not installed in an isolated DSH profile.",
+      "An Active run needs an isolated retrieval backend and frozen knowledge snapshot; that backend is the same missing dependency as B.",
+      "P4-C task runs are not authorized in this zero-call round; installing and running would be a new experiment, not a baseline check.",
+      "mode=off must not be reported as old Reflex Active."
+    ],
+    "recoverableInIsolation": "source_yes_runtime_not_attempted",
+    "recoveryExecuted": false,
+    "nextSteps": [
+      "Build/install this exact worktree into a dedicated headless DSH profile.",
+      "Point it at the same isolated retrieval backend used by B.",
+      "Confirm dump-config mode=active and the frozen build fingerprint before any task run.",
+      "Run only the previously authorized T3/T6 A-D pilot after separate budget confirmation."
+    ],
+    "constraints": [
+      "Do not use mode=off as C",
+      "Do not hand-inject preselected facts",
+      "Do not claim four-arm results"
+    ]
+  },
+  "fourArmPilot": {
+    "executed": false,
+    "reason": "B and C runtime baselines unavailable; this round made zero model calls",
+    "approvedScale": "T3/T6 x A/B/C/D = 8 runs",
+    "notApproved": "48-run full experiment"
+  },
+  "reducedPlan": {
+    "available": true,
+    "arms": [
+      "A",
+      "D"
+    ],
+    "tasks": [
+      "T3",
+      "T6"
+    ],
+    "runs": 4,
+    "status": "requires separate authorization",
+    "notYetRun": true
+  },
+  "evidence": {
+    "officialPluginPackage": "c8c4f5950ee8e8038072d1d459f0f93ab21c628ce79635d275a2fa14141c4c04",
+    "oldReflexPackage": "0b248641f7372501f664c657d1f2106c171108162ac6cdfdc6102687fed509c4"
+  }
+}

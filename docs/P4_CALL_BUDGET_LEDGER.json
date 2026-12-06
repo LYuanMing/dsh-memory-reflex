@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-call-budget-ledger",
+  "generatedAt": "2026-12-06T17:12:46.984Z",
+  "policy": {
+    "maxCalls": 20,
+    "maxTokens": 150000,
+    "scope": "all real model calls in the P4-B experiment, including calibration, isolation smoke and headless orchestration"
+  },
+  "state": "EXCEEDED",
+  "stateReason": "28 observed real model calls vs cap 20",
+  "newCallsBlocked": true,
+  "totals": {
+    "calls": 28,
+    "observedTokens": 97915,
+    "semanticCalls": 18,
+    "semanticTokens": 12693,
+    "overByCalls": 8,
+    "remainingCalls": 0,
+    "totalUsageVerified": false
+  },
+  "breakdown": {
+    "semantic_calibration": {
+      "calls": 8,
+      "tokens": 4596,
+      "failed": 7,
+      "unknownTokens": 0
+    },
+    "semantic_formal": {
+      "calls": 10,
+      "tokens": 8097,
+      "failed": 0,
+      "unknownTokens": 0
+    },
+    "isolation_smoke": {
+      "calls": 1,
+      "tokens": 6455,
+      "failed": 0,
+      "unknownTokens": 0
+    },
+    "headless_orchestration": {
+      "calls": 9,
+      "tokens": 78767,
+      "failed": 0,
+      "unknownTokens": 0
+    }
+  },
+  "difference": {
+    "formalCap": 20,
+    "semanticOnly": {
+      "calls": 18,
+      "tokens": 12693,
+      "note": "18/20 is a subcategory, not a budget pass"
+    },
+    "fullObserved": {
+      "calls": 28,
+      "tokens": 97915
+    },
+    "callsOver": 8,
+    "explanation": "The authorized cap covered all real model calls. Calibration, isolation smoke and headless orchestration were real model calls and were not excluded by the authorization."
+  },
+  "unverified": [
+    "Title-generation model calls and any provider-side retries are not present in the four session stores; total_usage_not_verified.",
+    "Calibration failures have no recorded usage; each is carried at the observed estimate of 546 input tokens, never at zero.",
+    "Semantic calibration success reports a 774-token total without an input/output split.",
+    "Headless session totals are exact, but per-assistant-call splits are evenly estimated and marked allocationEstimated."
+  ],
+  "enforcement": {
+    "module": "eval/lib/call-budget.mjs",
+    "test": "test/unit/call-budget.test.mjs",
+    "behavior": "reserve() blocks at call cap and token cap; failed calls remain counted; duplicate ids rejected; unknown usage never becomes zero",
+    "evidence": "docs/evidence/tests-call-budget.txt",
+    "guardTests": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "evidence": {
+    "semanticRun": {
+      "path": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json",
+      "sha256": "d8bdc58bad27eaf183e491070734b8715d35b16e5443a64589fbdec4cb22712f"
+    },
+    "sessions": [
+      {
+        "path": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-27bff9dd-cded-4966-865b-3c5065882cc0.json",
+        "sha256": "5e98337eb9298391c61aaa48691ec7642cce5b5054f992cda3c883f9401898f1"
+      },
+      {
+        "path": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-b91e62aa-448a-434c-a406-878faad0b9af.json",
+        "sha256": "8af2c4304cb40fd0ffb572ad2721ac226618e3b49baa5713420776815dca8cf7"
+      },
+      {
+        "path": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-e28e5d2c-da17-42ce-86d0-45e8ffc1a34c.json",
+        "sha256": "f5570136777ab6db9525819f2153ebbda79eab8378971504f66ca32e936c57b3"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "id": "semantic-cal-01",
+      "kind": "semantic_calibration",
+      "status": "failed",
+      "tokens": {
+        "total": 546,
+        "unknown": false,
+        "estimated": true,
+        "allocationEstimated": false
+      },
+      "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md#calibration",
+      "detail": "json_truncation",
+      "at": null
+    },
+    {
+      "id": "semantic-cal-02",
+      "kind": "semantic_calibration",
+      "status": "failed",
+      "tokens": {
+        "total": 546,
+        "unknown": false,
+        "estimated": true,
+        "allocationEstimated": false
+      },
+      "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md#calibration",
+      "detail": "json_truncation",
+      "at": null
+    },
+    {
+      "id": "semantic-cal-03",
+      "kind": "semantic_calibration",
+      "status": "failed",
+      "tokens": {
+        "total": 546,
+        "unknown": false,
+        "estimated": true,
+        "allocationEstimated": false
+      },
+      "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md#calibration",
+      "detail": "malformed_confidence",
+      "at": null
+    },
+    {
+      "id": "semantic-cal-04",
+      "kind": "semantic_calibration",
+      "status": "failed",
+      "tokens": {
+        "total": 546,
+        "unknown": false,
+        "estimated": true,
+        "allocationEstimated": false
+      },
+      "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md#calibration",
+      "detail": "malformed_confidence",
+      "at": null
+    },
+    {
+      "id": "semantic-cal-05",
+      "kind": "semantic_calibration",
+      "status": "failed",
+      "tokens": {
+        "total": 546,
+        "unknown": false,
+        "estimated": true,
+        "allocationEstimated": false
+      },
+      "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md#calibration",
+      "detail": "empty_content_reasoning_budget",
+      "at": null
+    },
+    {
+      "id": "semantic-cal-06",
+      "kind": "semantic_calibration",
+      "status": "failed",
+      "tokens": {
+        "total": 546,
+        "unknown": false,
+        "estimated": true,
+        "allocationEstimated": false
+      },
+      "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md#calibration",
+      "detail": "fail_open_no_detail",
+      "at": null
+    },
+    {
+      "id": "semantic-cal-07",
+      "kind": "semantic_calibration",
+      "status": "failed",
+      "tokens": {
+        "total": 546,
+        "unknown": false,
+        "estimated": true,
+        "allocationEstimated": false
+      },
+      "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md#calibration",
+      "detail": "fail_open_no_detail",
+      "at": null
+    },
+    {
+      "id": "semantic-cal-08",
+      "kind": "semantic_calibration",
+      "status": "ok",
+      "tokens": {
+        "total": 774,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "docs/P4_SEMANTIC_JUDGMENT_RESULT.md#calibration",
+      "detail": "successful calibration; split input/output unavailable",
+      "at": null
+    },
+    {
+      "id": "semantic-S01",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 757,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#S01",
+      "detail": "prompt=650,completion=107",
+      "at": null
+    },
+    {
+      "id": "semantic-S03",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 772,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#S03",
+      "detail": "prompt=645,completion=127",
+      "at": null
+    },
+    {
+      "id": "semantic-S07",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 742,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#S07",
+      "detail": "prompt=642,completion=100",
+      "at": null
+    },
+    {
+      "id": "semantic-S09",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 702,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#S09",
+      "detail": "prompt=616,completion=86",
+      "at": null
+    },
+    {
+      "id": "semantic-S18",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 731,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#S18",
+      "detail": "prompt=634,completion=97",
+      "at": null
+    },
+    {
+      "id": "semantic-S23",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 728,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#S23",
+      "detail": "prompt=626,completion=102",
+      "at": null
+    },
+    {
+      "id": "semantic-S24",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 725,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#S24",
+      "detail": "prompt=626,completion=99",
+      "at": null
+    },
+    {
+      "id": "semantic-R01",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 1142,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#R01",
+      "detail": "prompt=977,completion=165",
+      "at": null
+    },
+    {
+      "id": "semantic-R02",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 890,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#R02",
+      "detail": "prompt=774,completion=116",
+      "at": null
+    },
+    {
+      "id": "semantic-R03",
+      "kind": "semantic_formal",
+      "status": "ok",
+      "tokens": {
+        "total": 908,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json#R03",
+      "detail": "prompt=792,completion=116",
+      "at": null
+    },
+    {
+      "id": "smoke-isolation-01",
+      "kind": "isolation_smoke",
+      "status": "ok",
+      "tokens": {
+        "total": 6455,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": false
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-081143fe-fb71-4923-bd41-81d1abbe8c9e.json",
+      "detail": "headless ISOLATION_OK smoke",
+      "at": null
+    },
+    {
+      "id": "headless-27bff9dd-1",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 10233,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-27bff9dd-cded-4966-865b-3c5065882cc0.json",
+      "detail": "session total 51168 split equally across 5 assistant calls",
+      "at": null
+    },
+    {
+      "id": "headless-27bff9dd-2",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 10233,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-27bff9dd-cded-4966-865b-3c5065882cc0.json",
+      "detail": "session total 51168 split equally across 5 assistant calls",
+      "at": null
+    },
+    {
+      "id": "headless-27bff9dd-3",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 10234,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-27bff9dd-cded-4966-865b-3c5065882cc0.json",
+      "detail": "session total 51168 split equally across 5 assistant calls",
+      "at": null
+    },
+    {
+      "id": "headless-27bff9dd-4",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 10234,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-27bff9dd-cded-4966-865b-3c5065882cc0.json",
+      "detail": "session total 51168 split equally across 5 assistant calls",
+      "at": null
+    },
+    {
+      "id": "headless-27bff9dd-5",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 10234,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-27bff9dd-cded-4966-865b-3c5065882cc0.json",
+      "detail": "session total 51168 split equally across 5 assistant calls",
+      "at": null
+    },
+    {
+      "id": "headless-b91e62aa-1",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 6833,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-b91e62aa-448a-434c-a406-878faad0b9af.json",
+      "detail": "session total 13666 split equally across 2 assistant calls",
+      "at": null
+    },
+    {
+      "id": "headless-b91e62aa-2",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 6833,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-b91e62aa-448a-434c-a406-878faad0b9af.json",
+      "detail": "session total 13666 split equally across 2 assistant calls",
+      "at": null
+    },
+    {
+      "id": "headless-e28e5d2c-1",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 6966,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-e28e5d2c-da17-42ce-86d0-45e8ffc1a34c.json",
+      "detail": "session total 13933 split equally across 2 assistant calls",
+      "at": null
+    },
+    {
+      "id": "headless-e28e5d2c-2",
+      "kind": "headless_orchestration",
+      "status": "ok",
+      "tokens": {
+        "total": 6967,
+        "unknown": false,
+        "estimated": false,
+        "allocationEstimated": true
+      },
+      "evidence": "eval/results/p4-isolation/home/storages/session_projcache/sessions/session-e28e5d2c-da17-42ce-86d0-45e8ffc1a34c.json",
+      "detail": "session total 13933 split equally across 2 assistant calls",
+      "at": null
+    }
+  ]
+}

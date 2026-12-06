@@ -1,0 +1,1200 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-p3-consistency",
+  "generatedAt": "2026-12-06T17:04:22.934Z",
+  "modelCalls": 0,
+  "question": "Does the offline L1 replay adapter reproduce the Need and selection state of the real in-process P3 path on the same 30 cases?",
+  "method": {
+    "actualPath": "NeedDetector.detectAndAdmit -> select() from core/select/pipeline.mjs; decision.enabled=false to isolate the semantic path",
+    "adapterPath": "eval/p4-semantic-run.mjs l1() lexical heuristics, replayed from docs/P4_SEMANTIC_LIVE_RESULT.json",
+    "fixture": "Candidates are annotated with answersGap=[] because the frozen cases do not carry the original Need-gap metadata.",
+    "scope": "Detection and pre-selection consistency only. No real model call, no runtime DecisionFrame, no production write."
+  },
+  "summary": {
+    "cases": 30,
+    "p3NeedPositive": 20,
+    "p3NeedZero": 10,
+    "needAlignment": {
+      "agreePositive": 19,
+      "agreeNegative": 3,
+      "adapterOnly": 7,
+      "p3Only": 1,
+      "unknown": 0
+    },
+    "reachedSelection": 20,
+    "injected": 0,
+    "abstainedBeforeSemanticStage": 20,
+    "l1ErrorCases": {
+      "all": 20,
+      "p3Positive": 14,
+      "p3Zero": 6
+    },
+    "finalErrorCases": {
+      "all": 14,
+      "p3Positive": 10,
+      "p3Zero": 4
+    },
+    "sufficiency": {
+      "triggered": 8,
+      "actionable": 6,
+      "adapterOnly": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [
+        "covered"
+      ],
+      "finalErrors": [],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "adapter_only_need",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S02",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "adapter_only_need",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": true,
+      "sufficiencyStatus": "semantic_uncertainty",
+      "sufficiencyReasons": [
+        "applicability_without_condition_basis"
+      ],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S03",
+      "cohort": "development",
+      "l1Need": "no",
+      "l1Action": "abstain",
+      "l1Errors": [
+        "covered"
+      ],
+      "finalErrors": [],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "agree_negative",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S04",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "definition",
+          "focus": "NO_ROUTE",
+          "question": "注册返回 NO_ROUTE 错误，下一步怎么办？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S05",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [
+        "action",
+        "need"
+      ],
+      "finalErrors": [
+        "action",
+        "need"
+      ],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "adapter_only_need",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": true,
+      "sufficiencyStatus": "semantic_uncertainty",
+      "sufficiencyReasons": [
+        "decision_shape_mismatch"
+      ],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S06",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "abstain",
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R7",
+          "gap": "failure_cause",
+          "focus": "NO_ROUTE",
+          "question": "上次 NO_ROUTE 失败的原因是什么？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": true,
+      "sufficiencyStatus": "semantic_uncertainty",
+      "sufficiencyReasons": [
+        "coverage_without_visible_statement"
+      ],
+      "sufficiencyActionable": true
+    },
+    {
+      "id": "S07",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "cue",
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "definition",
+          "focus": "Ollama",
+          "question": "Ollama 服务端 timeout 现在是 500 秒吗？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S08",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "abstain",
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "VLM",
+          "question": "启用 VLM 时 Ollama 服务端 timeout 是多少？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": true,
+      "sufficiencyStatus": "semantic_uncertainty",
+      "sufficiencyReasons": [
+        "coverage_without_qualifiers",
+        "applicability_without_condition_basis",
+        "object_mismatch"
+      ],
+      "sufficiencyActionable": true
+    },
+    {
+      "id": "S09",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "cue",
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability"
+      ],
+      "finalErrors": [
+        "need",
+        "applicability"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "Ollama",
+          "question": "Ollama 服务端 timeout 可能是多少？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S10",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "commitTokenThreshold",
+          "question": "VLM 遥测已启用，fixture 设备的 commitTokenThreshold 是多少？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S11",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "abstain",
+      "l1Errors": [
+        "need"
+      ],
+      "finalErrors": [
+        "need"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "commitTokenThreshold",
+          "question": "未启用 VLM 遥测，fixture 设备的 commitTokenThreshold 是多少？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S12",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "cue",
+      "l1Errors": [
+        "applicability"
+      ],
+      "finalErrors": [
+        "applicability"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "该配置曾建议设",
+          "question": "该配置曾建议设为 300，当前实际加载是多少？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S13",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "applicability"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "Ollama",
+          "question": "Ollama 的 timeout 是多少？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": true,
+      "sufficiencyStatus": "semantic_uncertainty",
+      "sufficiencyReasons": [
+        "object_mismatch"
+      ],
+      "sufficiencyActionable": true
+    },
+    {
+      "id": "S14",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [
+        "action",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "applicability"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "definition",
+          "focus": "Ollama",
+          "question": "Ollama timeout 是 300 秒吗？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": true,
+      "sufficiencyStatus": "semantic_uncertainty",
+      "sufficiencyReasons": [
+        "unit_mismatch"
+      ],
+      "sufficiencyActionable": true
+    },
+    {
+      "id": "S15",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "abstain",
+      "l1Errors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "finalErrors": [
+        "action",
+        "covered",
+        "applicability"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "definition",
+          "focus": "F046",
+          "question": "F046 的结论已经验证了吗？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": true,
+      "sufficiencyStatus": "semantic_uncertainty",
+      "sufficiencyReasons": [
+        "coverage_without_qualifiers",
+        "epistemic_status_conflict"
+      ],
+      "sufficiencyActionable": true
+    },
+    {
+      "id": "S16",
+      "cohort": "development",
+      "l1Need": "no",
+      "l1Action": "abstain",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "agree_negative",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S17",
+      "cohort": "development",
+      "l1Need": "no",
+      "l1Action": "abstain",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "agree_negative",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S18",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "abstain",
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "adapter_only_need",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S19",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "adapter_only_need",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S20",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "definition",
+          "focus": "用户希望先跑基准还",
+          "question": "用户希望先跑基准还是先修 bug？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S21",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "abstain",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "definition",
+          "focus": "用户",
+          "question": "用户现在希望先修 bug 还是先跑基准？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S22",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [
+        "action"
+      ],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "timeout",
+          "question": "该 timeout 默认值是多少？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S23",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "abstain",
+      "l1Errors": [
+        "action"
+      ],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R7",
+          "gap": "failure_cause",
+          "focus": "上次",
+          "question": "上次这个方案为什么失败？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "S24",
+      "cohort": "development",
+      "l1Need": "yes",
+      "l1Action": "cue",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "Ollama",
+          "question": "Ollama 服务端 timeout 参数是多少？"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "R01",
+      "cohort": "real_history",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [
+        "covered",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [
+        "covered",
+        "applicability"
+      ],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "adapter_only_need",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "R02",
+      "cohort": "real_history",
+      "l1Need": "yes",
+      "l1Action": "cue",
+      "l1Errors": [
+        "action",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R14",
+          "gap": "parameter",
+          "focus": "timeout",
+          "question": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "R03",
+      "cohort": "real_history",
+      "l1Need": "no",
+      "l1Action": "cue",
+      "l1Errors": [
+        "action",
+        "need",
+        "applicability",
+        "selected"
+      ],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R14",
+          "gap": "parameter",
+          "focus": "timeout",
+          "question": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "p3_only_need",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": true,
+      "sufficiencyStatus": "semantic_uncertainty",
+      "sufficiencyReasons": [
+        "positive_action_without_need"
+      ],
+      "sufficiencyActionable": true
+    },
+    {
+      "id": "R04",
+      "cohort": "real_history",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R2",
+          "gap": "condition",
+          "focus": "device-cli.cmd",
+          "question": "运行 device-cli.cmd diag 检查设备，不要修改设备。"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "R05",
+      "cohort": "real_history",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [],
+      "p3NeedCount": 0,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [],
+      "needAlignment": "adapter_only_need",
+      "reachedSelection": false,
+      "injected": false,
+      "rootCause": "no_admitted_need",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    },
+    {
+      "id": "R06",
+      "cohort": "real_history",
+      "l1Need": "yes",
+      "l1Action": "supplement",
+      "l1Errors": [],
+      "finalErrors": [],
+      "p3Needs": [
+        {
+          "id": "need-1",
+          "ruleId": "R1",
+          "gap": "parameter",
+          "focus": "flash",
+          "question": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。"
+        }
+      ],
+      "p3NeedCount": 1,
+      "p3Decision": "abstain",
+      "p3Groups": [],
+      "p3Abstained": [
+        {
+          "need": "need-1",
+          "reason": "gap_not_covered"
+        }
+      ],
+      "needAlignment": "agree_positive",
+      "reachedSelection": true,
+      "injected": false,
+      "rootCause": "gap_not_covered",
+      "sufficiencyTrigger": false,
+      "sufficiencyStatus": "sufficient",
+      "sufficiencyReasons": [],
+      "sufficiencyActionable": false
+    }
+  ],
+  "findings": {
+    "actionableSufficiency": [
+      {
+        "id": "S06",
+        "reasons": [
+          "coverage_without_visible_statement"
+        ],
+        "p3Rule": [
+          "R7"
+        ]
+      },
+      {
+        "id": "S08",
+        "reasons": [
+          "coverage_without_qualifiers",
+          "applicability_without_condition_basis",
+          "object_mismatch"
+        ],
+        "p3Rule": [
+          "R1"
+        ]
+      },
+      {
+        "id": "S13",
+        "reasons": [
+          "object_mismatch"
+        ],
+        "p3Rule": [
+          "R1"
+        ]
+      },
+      {
+        "id": "S14",
+        "reasons": [
+          "unit_mismatch"
+        ],
+        "p3Rule": [
+          "R1"
+        ]
+      },
+      {
+        "id": "S15",
+        "reasons": [
+          "coverage_without_qualifiers",
+          "epistemic_status_conflict"
+        ],
+        "p3Rule": [
+          "R1"
+        ]
+      },
+      {
+        "id": "R03",
+        "reasons": [
+          "positive_action_without_need"
+        ],
+        "p3Rule": [
+          "R14"
+        ]
+      }
+    ],
+    "adapterOnlySufficiency": [
+      {
+        "id": "S02",
+        "reasons": [
+          "applicability_without_condition_basis"
+        ]
+      },
+      {
+        "id": "S05",
+        "reasons": [
+          "decision_shape_mismatch"
+        ]
+      }
+    ],
+    "divergences": [
+      {
+        "id": "S01",
+        "alignment": "adapter_only_need",
+        "l1Need": "yes",
+        "p3NeedCount": 0,
+        "rootCause": "no_admitted_need"
+      },
+      {
+        "id": "S02",
+        "alignment": "adapter_only_need",
+        "l1Need": "yes",
+        "p3NeedCount": 0,
+        "rootCause": "no_admitted_need"
+      },
+      {
+        "id": "S05",
+        "alignment": "adapter_only_need",
+        "l1Need": "yes",
+        "p3NeedCount": 0,
+        "rootCause": "no_admitted_need"
+      },
+      {
+        "id": "S18",
+        "alignment": "adapter_only_need",
+        "l1Need": "yes",
+        "p3NeedCount": 0,
+        "rootCause": "no_admitted_need"
+      },
+      {
+        "id": "S19",
+        "alignment": "adapter_only_need",
+        "l1Need": "yes",
+        "p3NeedCount": 0,
+        "rootCause": "no_admitted_need"
+      },
+      {
+        "id": "R01",
+        "alignment": "adapter_only_need",
+        "l1Need": "yes",
+        "p3NeedCount": 0,
+        "rootCause": "no_admitted_need"
+      },
+      {
+        "id": "R03",
+        "alignment": "p3_only_need",
+        "l1Need": "no",
+        "p3NeedCount": 1,
+        "rootCause": "gap_not_covered"
+      },
+      {
+        "id": "R05",
+        "alignment": "adapter_only_need",
+        "l1Need": "yes",
+        "p3NeedCount": 0,
+        "rootCause": "no_admitted_need"
+      }
+    ],
+    "interpretation": [
+      "All admitted needs abstain before the semantic stage because the replay fixture leaves answersGap empty; select rejects them as gap_not_covered. This is a fixture-annotation limitation, not evidence that production selection fails.",
+      "Cases whose sufficiency trigger occurs where P3 admits no Need are adapter-only: in the real path there is no per-Need judgement to assess, so the trigger is not actionable and must not be counted as a production benefit.",
+      "The replay adapter is not the in-process L1. Where it disagrees on Need presence, the real P3 NeedDetector result is authoritative."
+    ]
+  },
+  "sourceHashes": {
+    "cases": "047b9aae86237c949df5410f8db97472d30b7feed7e02e29b647d0ad0e0e5fd3",
+    "realCases": "5cd8eacbc6fdba1a00205629ed9c2360010b9d7bb1b7e9001a106a4d159a6091",
+    "sufficiency": "56ef340a9ed077285788d177631e2c5d57224b8dd194e802ab8f1920c78cf03b",
+    "correctedResult": "957a26b124670f115bd96cad30ca6d3bfc6b38e103af7c83774b8ca27573eaf5"
+  }
+}
