@@ -438,9 +438,12 @@
     ]
   },
   "verification": {
-    "method": "After commit, read each path from git show <commit>:path and recompute SHA-256; compare to manifest.",
-    "finalCommit": null,
-    "identical": null,
-    "verifiedAt": null
+    "method": "Read each manifest path from the commit tree with git show and recompute SHA-256.",
+    "verifiedAgainstCommit": "e42040a247ce9f8fda525be91125203f120ed429",
+    "verifiedAt": "2026-12-06T08:30:08.832Z",
+    "checkedFiles": 82,
+    "identical": true,
+    "mismatches": [],
+    "note": "This commit changes code, tests and docs. Later docs-only commits do not modify the runtime tree; re-run the same manifest check at HEAD."
   }
 }
