@@ -25,6 +25,9 @@ function baseFact(overrides = {}) {
     statement: "Ollama 服务端 timeout=300 秒。",
     entities: ["Ollama", "timeout"], conditions: [], answersGap: ["parameter"],
     sourceUri: "viking://user/admin/memories/topics/test-project/ollama.md",
+    // This fixture models a fact whose evidence has actually been checked
+    // against the proposition, not just labelled "verified".
+    verification: { semanticSupport: true },
     ...overrides
   });
 }

@@ -1,0 +1,129 @@
+✔ active mode injects only via pre-step and commits only after persisted event (151.3758ms)
+✔ session knowledge suppresses the same assertion across turns (85.8502ms)
+✔ a fact already asserted in the visible context is not injected again (51.1247ms)
+✔ a stale Topic candidate gets KSC lifecycle before the validity gate (33.4774ms)
+✔ tool failure focuses on the device rather than the error class (43.9223ms)
+✔ async recall merges an independent fact-index result (52.8453ms)
+✔ missing persisted event releases budget on expiry (42.0643ms)
+✔ persisted snapshot restores facts, injections and ledger after restart (86.8255ms)
+✔ a duplicate persisted event does not charge the ledger or budget twice (33.6088ms)
+✔ a restored compaction range is visible-unknown, not silently known (67.2689ms)
+✔ shadow runs the algorithm but never injects or writes the real ledger (31.4327ms)
+✔ bounded graph expansion adds a contradicting fact only for allowed need kinds (14.464ms)
+✔ compaction replace bumps epoch and drops injected seqs (26.3487ms)
+✔ assistant message usage is accumulated exactly once (16.6861ms)
+✔ turn stopping records provider usage from tokenMeter.measure (16.6045ms)
+✔ prefetch on tool start does not touch the current tool or ledger (14.5464ms)
+✔ switching active to off stops new injections and preserves committed history (23.7311ms)
+✔ off mode does nothing (14.2786ms)
+✔ sessions are isolated: injection for one agent never leaks to another (26.0719ms)
+✔ a disposed agent releases pending reservations and state (19.3443ms)
+✔ subagent child is disabled by default and never injects (14.6184ms)
+✔ subagent child can be explicitly allowed with multiAgent.childMode=inherit (24.1831ms)
+✔ tokenMeter context window is read from the agent session (15.1843ms)
+✔ assistant reference creates feedback and closes a partially satisfied need (31.1979ms)
+✔ persistence restores ledger and avoids re-injecting the same fact (56.5516ms)
+✔ candidates expire at their availability step and are not selected later (14.5573ms)
+✔ compaction recovery re-injects only conditions and evidence, not the conclusion (27.1658ms)
+✔ recovery is limited to constraint/recovery needs and requires an entity in the summary (49.545ms)
+✔ tier2 verdict can admit a fact the rule gate would reject (30.4495ms)
+✔ tier2 negative verdict blocks a fact the rule gate would accept (26.657ms)
+✔ a blocking need admitted by a tool error gets the one bounded sync recall (17.4088ms)
+✔ recovers an injection whose snapshot was lost between publish and save (54.7557ms)
+✔ a tool error injects the failure-cause fact at the next step with no new user message (27.5466ms)
+✔ shadow coverage comparison records all modes without injecting (19.1834ms)
+✔ R5 passes only genuinely new technical entities from tool start (20.3545ms)
+✔ R5 ignores a bare action summary (13.5948ms)
+✔ R4 observes repeated tool failures, not repeated success (14.9107ms)
+✔ R11 detects a value contradiction with a visible injected fact (19.1712ms)
+✔ R13 only fires for a novel successful observation when explicitly enabled (15.8163ms)
+✔ a successful binding is admitted after the status guard runs (16.1363ms)
+✔ a delegated checkpoint is suppressed instead of becoming a task (16.1986ms)
+✔ supplemental recall is suppressed without new evidence (28.1562ms)
+✔ R9 turns a compaction into a condition need (19.7423ms)
+✔ a delegated task never creates a success-observation need (14.5433ms)
+✔ an exhausted sync budget is not retried for every blocking need (13.5702ms)
+✔ decision frame and fact ranking are actual pre-step inputs, not audit-only (16.3824ms)
+✔ multi-project recall reads the session scope and an allowlisted task-basis scope (29.0461ms)
+✔ feedback handoff records a persisted injection and a citation without write authority (46.4549ms)
+✔ pre-step revalidation refreshes backend revisions and fails closed on error (16.2513ms)
+✔ pre-step revalidation drops old fact-api candidates when the registry generation changes (15.1508ms)
+✔ async recall drops fact-api results from a previous generation (26.3486ms)
+✔ a blocking tool need is synchronously recalled even when another need already has candidates (16.4188ms)
+✔ pre-step revokes a cross-project scope on an explicit user prohibition (14.2416ms)
+✔ pre-step narrows an open need's effective scope when the task no longer names the project (19.94ms)
+✔ a selected stale FactIndex row is dropped before injection (20.4712ms)
+✔ dropping a stale selected fact retries selection with a current sibling (20.4188ms)
+✔ retry keeps another need's group when one selected fact is stale (18.9323ms)
+✔ a second stale selection still abstains after the single retry (16.8936ms)
+✔ a task-like turn with no admitted Need discovers one bounded candidate set without injecting (281.5283ms)
+✔ a tool observation with a new object triggers discovery without waiting for a user question (432.5795ms)
+✔ a repeated task fingerprint does not spend a second prefetch in the same turn (376.7785ms)
+✔ a late discovery result is discarded after the task boundary changes (469.2514ms)
+✔ shadow mode activates an isolated pool and never touches the primary ledger (17.9385ms)
+✔ discovery disabled performs no speculative backend call (198.7856ms)
+✔ a task switch clears the previous task's pool and bumps the generation (23.9317ms)
+✔ entry preserves a reject decision unchanged (66.5055ms)
+✔ entry returns the next decision when the reflex stage throws (38.5298ms)
+✔ all eight host events are registered exactly once (29.116ms)
+✔ an upstream next() failure propagates instead of being swallowed (28.5251ms)
+✔ fact api candidates can enter the pool when topic recall returns nothing (127.3322ms)
+✔ fact api failure falls back to topic recall without breaking the step (36.9687ms)
+✔ async knowledge recall also queries the fact api (40.8561ms)
+✔ a Fact API generation change purges old-registry facts and candidates (34.317ms)
+✔ async recall invalidates the old Fact API generation before merging (32.5841ms)
+﹣ live Fact API exposes the Memory Ops semantics projection (1.5336ms) # SKIP
+﹣ live Fact API resolution keeps identity separate from local F numbers (0.2564ms) # SKIP
+﹣ live fact api health is authenticated by a key and read-only (1.5293ms) # SKIP
+﹣ live fact api search returns in-scope fresh facts with matching identity (0.2428ms) # SKIP
+﹣ live fact api generation is pinned and mismatches are refused (0.1295ms) # SKIP
+﹣ live fact api rejects a request without a key (0.1037ms) # SKIP
+﹣ live fact api topic prefix keeps a sibling project out (0.1598ms) # SKIP
+﹣ live KSC v2 health is current and read-only (1.3736ms) # SKIP
+﹣ live KSC v2 search returns assertions with lifecycle and eligibility (0.5015ms) # SKIP
+﹣ live KSC v2 resolves a current assertion by knowledge key (0.2162ms) # SKIP
+﹣ live KSC v2 assertion relations and risk routes answer explicitly (0.1703ms) # SKIP
+﹣ live KSC v2 history and eligibility routes answer explicitly (0.1669ms) # SKIP
+﹣ live KSC v2 health is cached within the TTL (0.1567ms) # SKIP
+﹣ live KSC v2 successor resolution is explicit when the relation is incomplete (0.1528ms) # SKIP
+✔ a new non-blocking R1 question gets one bounded Initial Recall before the first request (146.8666ms)
+✔ a neutral new turn with no missing knowledge does not warm the pool (33.6722ms)
+✔ duplicate activation notes in one step do not compound (31.8099ms)
+✔ a later step in the same turn does not spend another Initial Recall budget (48.3067ms)
+✔ a pool hit answers the first request without a backend call (35.6792ms)
+✔ a synchronous result past the deadline is discarded, not injected (115.1615ms)
+✔ Initial Recall off keeps R1 asynchronous and does not use the sync budget (31.4155ms)
+✔ a real tool observation refreshes a matching pool entry without injecting (26.4183ms)
+﹣ live: find scoped topics, read files and parse facts (1.2346ms) # SKIP
+﹣ live: directory enumeration uses find context_type=memory (0.2344ms) # SKIP
+﹣ live: find read_content returns inline content (0.1205ms) # SKIP
+﹣ live: context mode rejects target_uri (0.1128ms) # SKIP
+✔ applicable high-reliability knowledge is injected as supplementation with a visible source declaration (137.6358ms)
+✔ a verified but inapplicable fact is not injected (50.164ms)
+✔ a conditional fact is framed as a historical cue, not as a current supplement (39.7098ms)
+✔ low-reliability reported knowledge is withheld from supplementation and cueing (32.7566ms)
+✔ a conflicting current observation keeps the conflict and is not silently overwritten (34.3139ms)
+✔ an already visible proposition is not injected again (36.4607ms)
+✔ an accepted potential need is admitted and reaches the request as a historical cue (438.8742ms)
+✔ proposal_only records the same adjudication without admitting or injecting (329.4382ms)
+✔ low-reliability knowledge stays uncertain and never becomes an active potential need (346.3281ms)
+✔ a sufficient pool candidate answers the first request with no backend call (126.5452ms)
+✔ a pool candidate that cannot answer the gap gets exactly one bounded backfill (52.1313ms)
+✔ a backend abstention does not block the turn and leaves an async supplement marker (47.4258ms)
+✔ a sufficient pool candidate dropped by final qualification gets one post-gate supplement (43.5758ms)
+✔ a backfill past the sync deadline is discarded and does not inject (184.8692ms)
+✔ activated knowledge with a missing condition becomes a proposal only, never an injection (286.7596ms)
+✔ a condition already present in the task text is not proposed again (195.9718ms)
+✔ a historical exception is surfaced even when no condition field exists (204.4205ms)
+✔ a neutral fact with no gap and no conflict yields no proposal (204.3352ms)
+✔ the same activated fact is proposed once, not on every later step (204.6751ms)
+✔ potential proposals are capped per turn (201.3384ms)
+✔ direct derivation refuses a proposal without a task/decision binding or a concrete gap (1.0519ms)
+ℹ tests 121
+ℹ suites 0
+ℹ pass 103
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 18
+ℹ todo 0
+ℹ duration_ms 2072.1765

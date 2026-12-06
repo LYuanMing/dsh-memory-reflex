@@ -11,10 +11,13 @@ const scope = "viking://user/admin/memories/topics/test-project/";
 const fact = (overrides = {}) => makeFact({ scopeUri: scope, ...overrides });
 const runtime = { platform: "win32", allowedScopes: [scope] };
 
-test("verified, source-bound knowledge is high reliability; a reported technical claim is medium", () => {
-  const high = assessReliability(fact());
-  assert.equal(high.level, "high");
-  assert.ok(high.basis.some((b) => b.includes("来源")));
+test("a verified label plus a URI is not high by itself; declared semantic support can reach high", () => {
+  const labelOnly = assessReliability(fact());
+  assert.equal(labelOnly.level, "medium");
+  assert.ok(labelOnly.limitations.includes("label_only_no_semantic_support"));
+  assert.ok(labelOnly.basis.some((b) => b.includes("来源")));
+  const supported = assessReliability(fact({ verification: { semanticSupport: true } }));
+  assert.equal(supported.level, "high");
   const reported = assessReliability(fact({
     evidenceLevel: "observation", evidenceStatus: "reported", tags: ["用户报告", "未独立核验"]
   }));
@@ -38,13 +41,19 @@ test("unbound or echoed knowledge is not treated as independent evidence", () =>
   assert.equal(echo.level, "low");
   assert.ok(echo.limitations.includes("memory_echo_not_independent_evidence"));
   const repeated = assessReliability(fact(), { lineage: ["F001"] });
-  assert.ok(repeated.score <= 0.5);
+  const baseline = assessReliability(fact());
+  assert.equal(repeated.score, baseline.score);
+  assert.ok(repeated.limitations.includes("same_lineage_already_visible"));
 });
 
-test("counterevidence lowers reliability without erasing the record", () => {
-  const out = assessReliability(fact({ counterexample: true }));
-  assert.equal(out.level, "low");
-  assert.ok(out.limitations.includes("counterevidence_or_conflict_present"));
+test("a historical counterexample is not demoted merely for being a counterexample", () => {
+  const base = assessReliability(fact());
+  const counter = assessReliability(fact({ counterexample: true, assertionType: "counterexample" }));
+  assert.equal(counter.score, base.score);
+  assert.ok(counter.basis.some((b) => b.includes("反例")));
+  const contradicted = assessReliability(fact({ contradicted: true }));
+  assert.equal(contradicted.level, "low");
+  assert.ok(contradicted.limitations.includes("record_contradicted_or_invalid"));
 });
 
 test("reliabilityMeets uses ordered levels, not truthiness", () => {
@@ -153,6 +162,6 @@ test("an exception or dependency already visible in the context produces no prop
 
 test("a revision-only or evidence-only change is not a reason to re-inject a visible proposition", () => {
   const f = fact({ revision: "r9", evidenceLevel: "verified", evidenceStatus: "verified" });
-  const out = computeKnowledgeDelta({ fact: f, visibleText: f.statement + " ACK 门控已确认", contextState: "fully_known" });
+  const out = computeKnowledgeDelta({ fact: f, visibleText: f.statement + " ACK 门控已确认\n已验证", contextState: "fully_known" });
   assert.equal(out.needed, false);
 });

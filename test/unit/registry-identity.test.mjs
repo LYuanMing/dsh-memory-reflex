@@ -81,28 +81,41 @@ test("only an explicit predecessor declaration permits replacement", () => {
   assert.deepEqual(r.get("F001").lineage, ["r1"]);
 });
 
-test("same factUid with a different assertion is an identity conflict", () => {
+test("one factUid may legally carry several assertion children", () => {
   const r = new FactRegistry({ scopeUri: scope });
-  r.upsert(f({ factUid: "uid-1" }));
+  r.upsert(f({ factUid: "uid-1", assertionId: "a-1" }));
   const out = r.upsert(f({
-    id: "F999", factUid: "uid-1", nativeId: "F999",
+    id: "F999", factUid: "uid-1", assertionId: "a-2", nativeId: "F999",
+    statement: "固件 v1.5 需要串口 COM16。"
+  }));
+  assert.equal(out.ok, true);
+  assert.equal(r.size, 2);
+  assert.equal(r.childrenOfFactUid("uid-1").length, 2);
+  assert.ok(r.identityNotes.some((n) => n.reason === "fact_uid_has_multiple_assertions"));
+});
+
+test("the same authoritative assertionId may not silently denote another proposition", () => {
+  const r = new FactRegistry({ scopeUri: scope });
+  r.upsert(f({ factUid: "uid-1", assertionId: "a-1" }));
+  const out = r.upsert(f({
+    id: "F999", factUid: "uid-1", assertionId: "a-1", nativeId: "F999",
     statement: "固件 v1.5 需要串口 COM16。"
   }));
   assert.equal(out.ok, false);
-  assert.equal(out.reason, "identity_conflict");
+  assert.equal(out.conflict.code, "assertion_id_different_assertion");
   assert.equal(r.size, 1);
 });
 
-test("same native id and source with a different proposition is a collision", () => {
+test("a source/native id reused for a legitimate child assertion is recorded, not rejected", () => {
   const r = new FactRegistry({ scopeUri: scope });
-  r.upsert(f({ nativeId: "F001" }));
+  r.upsert(f({ nativeId: "F001", assertionId: "a-1" }));
   const out = r.upsert(f({
-    id: "Fcollision", nativeId: "F001", factUid: null, revision: "r9",
+    id: "Fchild", nativeId: "F001", assertionId: "a-2", factUid: null, revision: "r9",
     statement: "固件 v1.5 需要串口 COM16。"
   }));
-  assert.equal(out.ok, false);
-  assert.equal(out.reason, "identity_conflict");
-  assert.equal(r.get("F001").statement, "固件 v1.4 需要串口 COM15。");
+  assert.equal(out.ok, true);
+  assert.equal(r.byUri("viking://user/admin/memories/topics/test-project/device.md").filter((x) => x.nativeId === "F001").length, 2);
+  assert.ok(r.identityNotes.some((n) => n.reason === "same_native_id_multiple_assertions"));
 });
 
 test("different ids carrying the same proposition are not silently collapsed", () => {

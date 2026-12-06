@@ -1876,7 +1876,13 @@ export class MemoryReflexApp {
         enabled: this.config.select?.trust?.enabled === true,
         taskText: state.taskFrame?.question ?? state.decisionFrame?.question ?? state.taskSummary ?? "",
         visibleText,
-        currentObservation: state.lastObservation?.text ?? state.recentTools?.at(-1)?.text ?? "",
+        // Prefer the latest independent tool observation over the user's own
+        // question: the request text cannot confirm or contradict a fact about
+        // what a tool returned. Fall back to the user message only when no tool
+        // observation exists yet.
+        currentObservation: state.lastObservation?.kind === "tool-result"
+          ? state.lastObservation.text
+          : (state.recentTools?.at(-1)?.text ?? state.lastObservation?.text ?? ""),
         minReliability: this.config.select?.trust?.minReliability ?? "medium",
         allowCueing: this.config.select?.trust?.allowCueing !== false,
         lineage: [...injectedFactIds]

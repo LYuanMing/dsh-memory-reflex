@@ -12,12 +12,17 @@ export function groupTokens(facts, config) {
  */
 function clamp01(value) { return Math.max(0, Math.min(1, Number(value))); }
 
-function applicabilityFactor(status) {
+function applicabilityFactor(status, cueing = false) {
   if (status === "applicable") return 1;
   if (status === "conditional") return 0.72;
   if (status === "unknown") return 0.4;
   if (status === "conflicted") return 0.55;
-  if (status === "not_applicable") return 0;
+  if (status === "not_applicable") {
+    // A currently inapplicable historical failure can still carry analogy
+    // value as a cue. This is not a licence to bypass a hard authority gate;
+    // the gate runs before scoring. As supplementation it remains worthless.
+    return cueing ? 0.35 : 0;
+  }
   return 1;
 }
 
@@ -32,7 +37,7 @@ function applicabilityFactor(status) {
 export function scoreGroup({
   need, facts, gapCoverage, risk = 0, uniqueness = 1, config, extraTokens = 0,
   decisionUtility = null, knowledgeGain = 1, binding = 0,
-  reliability = null, applicability = null, delta = null, retrievalCost = 0,
+  reliability = null, applicability = null, delta = null, cueing = false, retrievalCost = 0,
   verificationCost = 0, latencyCost = 0, errorRisk = 0, misapplicationRisk = 0,
   anchoringRisk = 0, needUncertainty = 0
 }) {
@@ -55,7 +60,7 @@ export function scoreGroup({
   if (hasP3) {
     const reliabilityScore = reliability && Number.isFinite(reliability.score) ? clamp01(reliability.score) : 0.5;
     const reliabilityFactor = 0.5 + 0.5 * reliabilityScore;
-    const appFactor = applicability?.status ? applicabilityFactor(applicability.status) : 1;
+    const appFactor = applicability?.status ? applicabilityFactor(applicability.status, cueing || applicability.cueing === true) : 1;
     const deltaIncrement = delta && Number.isFinite(delta.increment) ? clamp01(delta.increment) : 1;
     const deltaFactor = 0.6 + 0.4 * deltaIncrement;
     const noveltyFactor = 0.6 + 0.4 * clamp01(knowledgeGain);

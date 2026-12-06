@@ -1,0 +1,17 @@
+scenario exception-and-condition: exit=0 requests=3 blocks=2 ov=2
+scenario knowledge-driven-potential: exit=0 requests=3 blocks=1 ov=1
+scenario unrelated-negative-control: exit=0 requests=3 blocks=0 ov=0
+{
+  "exception_scenario_injected": true,
+  "exception_field_non_empty_in_request": true,
+  "exception_field_content_visible": true,
+  "potential_need_proposed": true,
+  "potential_need_accepted_as_cue": true,
+  "potential_need_admitted": true,
+  "potential_need_reaches_request": true,
+  "potential_need_selected": true,
+  "potential_need_persisted": true,
+  "exception_field_persisted": true,
+  "unrelated_no_injection": true
+}
+pass=true

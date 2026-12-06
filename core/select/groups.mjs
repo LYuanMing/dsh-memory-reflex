@@ -49,7 +49,10 @@ function assessP3({ fact, need, verdict, runtimeFacts, config, isKnown }) {
   let usage = null;
   if (reliabilityMeets(reliability, trust.minReliability ?? "medium")) {
     if (applicability.status === "applicable" && delta.needed) usage = "supplementation";
-    else if ((applicability.status === "conditional" || applicability.cueEligible || applicability.status === "conflicted") && trust.allowCueing !== false && delta.needed) usage = "cueing";
+    else if (delta.needed && trust.allowCueing !== false && !applicability.hardBlocked
+      && (applicability.status === "conditional" || applicability.status === "conflicted"
+        || (applicability.status === "not_applicable" && applicability.cueEligible)
+        || (applicability.cueEligible && applicability.status !== "applicable"))) usage = "cueing";
   }
   return { reliability, applicability, delta, usage };
 }
@@ -149,7 +152,10 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     if (runtimeFacts.p3Trust?.enabled) {
       const usages = freshFacts.map((f) => p3.get(candidateFactKey(f))?.usage ?? "supplementation");
       if (usages.every((u) => u === "cueing")) usage = "cueing";
-      else freshFacts = freshFacts.filter((f) => (p3.get(candidateFactKey(f))?.usage ?? "supplementation") === "supplementation");
+      else if (usages.every((u) => u === "supplementation")) usage = "supplementation";
+      else usage = "mixed";
+      // Keep both supplementation and cueing facts. Dropping cues from a mixed
+      // group would lose necessary exceptions, limits and counterexamples.
     }
     if (!freshFacts.length) {
       rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "trust_filtered", contextStates: [...verdicts.values()].map((v) => v.state) });
@@ -173,7 +179,9 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       const rank = { unknown: 0, not_applicable: 1, conflicted: 2, conditional: 3, applicable: 4 };
       applicabilityWorst = trustItems.map((t) => t.applicability.status).sort((a, b) => rank[a] - rank[b])[0] ?? "unknown";
       deltaAvg = trustItems.reduce((n, t) => n + t.delta.increment, 0) / trustItems.length;
-      const riskTerms = trustItems.reduce((n, t) => n + (1 - t.reliability.score) * 0.12 + (t.applicability.status === "conditional" ? 0.04 : 0) + (usage === "cueing" ? 0.05 : 0), 0);
+      // Cueing already carries an explicit anchoringRisk below. Do not charge
+      // the same anchoring hazard twice just because the group is a cue.
+      const riskTerms = trustItems.reduce((n, t) => n + (1 - t.reliability.score) * 0.12 + (t.applicability.status === "conditional" ? 0.04 : 0), 0);
       risk += riskTerms;
     }
     const frame = runtimeFacts.decisionFrame ?? null;
@@ -205,7 +213,7 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       uniqueness: 1, config, extraTokens: merged.contradictions.length * 16,
       decisionUtility, knowledgeGain,
       reliability: reliabilityAvg,
-      applicability: runtimeFacts.p3Trust?.enabled ? { status: usage === "cueing" ? "conditional" : applicabilityWorst } : null,
+      applicability: runtimeFacts.p3Trust?.enabled ? { status: applicabilityWorst, cueing: usage === "cueing" || usage === "mixed" } : null,
       delta: deltaAvg == null ? null : { increment: deltaAvg },
       retrievalCost: runtimeFacts.p3Trust?.enabled ? 0.02 : 0,
       verificationCost: runtimeFacts.p3Trust?.enabled ? (usage === "cueing" ? 0.06 : 0.02) : 0,
@@ -231,7 +239,7 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       usage,
       trust: reliabilityAvg ? {
         reliability: reliabilityAvg,
-        applicability: applicabilityWorst === "conflicted" ? "conflicted" : usage === "cueing" ? "conditional" : applicabilityWorst,
+        applicability: applicabilityWorst,
         delta: deltaAvg
       } : null,
       semantics: { ownerMatch, update, modalityMatch, lifecycleMatch }

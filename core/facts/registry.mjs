@@ -31,16 +31,12 @@ function revisionOrdinal(revision) {
 function generationRank(generation) {
   const text = String(generation ?? "").trim();
   if (!text) return null;
-  // Date generations must be parsed before the numeric-suffix rule: otherwise
-  // 2026-12-06 and 2026-12-10 get different prefixes and become incomparable.
   if (/^\d{4}-\d{2}-\d{2}/.test(text)) {
     const parsed = Date.parse(text);
     if (Number.isFinite(parsed)) return { prefix: "date", rank: parsed };
   }
   const trailing = text.match(/^(.*?)(\d+)$/);
   if (trailing) {
-    // Compare the numeric suffix only within the same prefix (g1/g2, gen-9/
-    // gen-10). String comparison would make gen-10 look older than gen-9.
     return { prefix: trailing[1].toLowerCase(), rank: Number(trailing[2]) };
   }
   return null;
@@ -71,6 +67,25 @@ function mergeEvidence(existing, fact) {
   return existing;
 }
 
+function sourceKey(fact) {
+  return normalizeUri(fact?.sourceUri ?? fact?.documentUri ?? fact?.topicUri ?? fact?.uri ?? "");
+}
+
+function assertionKey(fact) {
+  const id = fact?.assertionId ?? fact?.ksc?.assertionId ?? null;
+  if (!id) return null;
+  const source = sourceKey(fact);
+  return source ? source + "|" + id : null;
+}
+
+function aliasKey(fact) {
+  return fact?.identityAlias ?? fact?.migrationKey ?? fact?.ksc?.identityAlias ?? null;
+}
+
+function uidKey(fact) {
+  return fact?.factUid ?? null;
+}
+
 /**
  * Project-scoped atomic-fact registry.
  *
@@ -78,10 +93,16 @@ function mergeEvidence(existing, fact) {
  * view used by the fact-level index and selector; it never writes back to
  * OpenViking and refuses facts outside the configured topic scope.
  *
- * A fact id is stable across documents (F + hash(scope|uri|nativeId)); revision
- * changes when the source document revision or statement changes. The registry
- * treats "same id + same revision + different statement" as a contradiction,
- * not as a silent overwrite.
+ * Identity rules (P4):
+ * - A FactUid is a parent identity and may legitimately have several Assertion
+ *   children. Different fact ids sharing a factUid are not a collision.
+ * - An AssertionId is a child identity; the same AssertionId with a different
+ *   proposition is a real collision.
+ * - A source/native id may be reused after a legal Topic migration or split.
+ *   Multiple assertions under it are recorded, not rejected; an explicit
+ *   identityAlias preserves continuity for session dedup.
+ * - A bare same-id revision change is still not proof of a replacement; an
+ *   explicit predecessor is required.
  */
 export class FactRegistry {
   constructor({ scopeUri, maxFacts = 5000, now = () => Date.now() } = {}) {
@@ -92,8 +113,11 @@ export class FactRegistry {
     this.facts = new Map();
     this.bySource = new Map();
     this.byFactUid = new Map();
+    this.byAssertion = new Map();
+    this.byAlias = new Map();
     this.rejected = [];
     this.conflicts = [];
+    this.identityNotes = [];
   }
 
   get size() { return this.facts.size; }
@@ -107,6 +131,61 @@ export class FactRegistry {
     return { ok: true };
   }
 
+  _ids(map, key) {
+    if (!key) return new Set();
+    return map.get(String(key)) ?? new Set();
+  }
+
+  _add(map, key, id) {
+    if (!key) return;
+    let set = map.get(String(key));
+    if (!set) { set = new Set(); map.set(String(key), set); }
+    set.add(id);
+  }
+
+  _drop(map, key, id) {
+    if (!key) return;
+    const set = map.get(String(key));
+    if (!set) return;
+    set.delete(id);
+    if (!set.size) map.delete(String(key));
+  }
+
+  _note(fact, reason, prior = null) {
+    this.identityNotes.push({
+      id: fact?.id ?? null, reason,
+      priorId: prior?.id ?? null,
+      source: fact?.sourceUri ?? null,
+      nativeId: fact?.nativeId ?? null,
+      assertionId: fact?.assertionId ?? null,
+      factUid: fact?.factUid ?? null,
+      at: this.now()
+    });
+    while (this.identityNotes.length > 100) this.identityNotes.shift();
+  }
+
+  _removeIndexes(fact) {
+    this._drop(this.byFactUid, uidKey(fact), fact.id);
+    this._drop(this.byAssertion, assertionKey(fact), fact.id);
+    this._drop(this.byAlias, aliasKey(fact), fact.id);
+  }
+
+  _conflict(fact, existing, reason, code) {
+    const entry = {
+      id: fact.id, code, reason,
+      existingRevision: existing?.revision ?? null, incomingRevision: fact?.revision ?? null,
+      existingSource: existing?.sourceUri ?? null, incomingSource: fact?.sourceUri ?? null,
+      statementChanged: normalizeStatement(existing?.statement) !== normalizeStatement(fact?.statement),
+      conditionsChanged: normalizeList(existing?.conditions).join("|") !== normalizeList(fact?.conditions).join("|"),
+      keptExisting: true, at: this.now()
+    };
+    this.conflicts.push(entry);
+    while (this.conflicts.length > 100) this.conflicts.shift();
+    this.rejected.push({ id: fact?.id ?? null, reason });
+    while (this.rejected.length > 100) this.rejected.shift();
+    return { ok: false, reason, code, existing, fact, conflict: entry };
+  }
+
   upsert(fact) {
     const v = this.validate(fact);
     if (!v.ok) {
@@ -117,9 +196,6 @@ export class FactRegistry {
     const existing = this.facts.get(fact.id);
     if (existing) {
       const samePosition = sameAssertion(existing, fact);
-      // A registry generation is an authority boundary. An older generation may
-      // arrive late (slow HTTP, queued retry) after a newer one was observed; its
-      // higher local revision must not replace the newer view.
       const incomingGeneration = generationRank(fact.apiGeneration);
       const existingGeneration = generationRank(existing.apiGeneration);
       if (incomingGeneration != null && existingGeneration != null
@@ -145,19 +221,12 @@ export class FactRegistry {
         return this._conflict(fact, existing, "revision_mismatch", "same_revision_different_assertion");
       }
       if (samePosition && existing.sourceUri === fact.sourceUri) {
-        // A doc revision changed but the assertion did not: keep the newer
-        // revision so freshness checks update without rebuilding the index.
-        // New evidence attached to the same proposition is merged, not dropped.
         existing.revision = fact.revision;
         existing.docRevision = fact.docRevision ?? existing.docRevision;
         existing.fetchedAt = fact.fetchedAt ?? this.now();
         mergeEvidence(existing, fact);
         return { ok: true, status: "revision_only", fact: existing };
       }
-      // The same id may legitimately move to a new assertion only when the
-      // source declares the predecessor revision it replaces. A bare revision
-      // bump is not proof: it may be a late old record or a different
-      // proposition that collided on the local id.
       const declaredPredecessor = fact.supersedesRevision ?? fact.previousRevision ?? fact.supersedes ?? null;
       if (declaredPredecessor && String(declaredPredecessor) === String(existing.revision)) {
         const stored = this._store(fact, existing);
@@ -173,78 +242,99 @@ export class FactRegistry {
       }
       return this._conflict(fact, existing, "identity_conflict", "same_id_different_assertion");
     }
-    const uid = fact.factUid ?? fact.assertionId ?? null;
-    if (uid && this.byFactUid.has(String(uid))) {
-      const prior = this.facts.get(this.byFactUid.get(String(uid)));
+
+    // A child assertion has its own authority. The same AssertionId may not
+    // silently denote a different proposition.
+    const assertion = assertionKey(fact);
+    for (const id of this._ids(this.byAssertion, assertion)) {
+      const prior = this.facts.get(id);
       if (prior && !sameAssertion(prior, fact)) {
-        return this._conflict(fact, prior, "identity_conflict", "same_fact_uid_different_assertion");
+        return this._conflict(fact, prior, "identity_conflict", "assertion_id_different_assertion");
       }
     }
-    const native = fact.nativeId ? this.bySource.get(normalizeUri(fact.sourceUri ?? "") + "#" + fact.nativeId) : null;
+    // A migration alias is an explicit, reviewed mapping. It may span Topics,
+    // but it may not merge two different propositions.
+    const alias = aliasKey(fact);
+    let aliased = null;
+    for (const id of this._ids(this.byAlias, alias)) {
+      const prior = this.facts.get(id);
+      if (prior && !sameAssertion(prior, fact)) {
+        return this._conflict(fact, prior, "identity_conflict", "alias_assertion_conflict");
+      }
+      if (prior && !aliased) aliased = prior;
+    }
+    if (aliased && aliased.id !== fact.id) {
+      // Both records remain addressable for audit, but they share a semantic
+      // alias and must not be injected twice.
+      this._note(fact, "alias_points_to_existing_assertion", aliased);
+    }
+
+    const uid = uidKey(fact);
+    for (const id of this._ids(this.byFactUid, uid)) {
+      const prior = this.facts.get(id);
+      if (prior && assertionKey(prior) && assertionKey(fact) && assertionKey(prior) === assertionKey(fact) && !sameAssertion(prior, fact)) {
+        return this._conflict(fact, prior, "identity_conflict", "same_assertion_under_fact_uid");
+      }
+      if (prior && !sameAssertion(prior, fact)) {
+        // Legitimate parent/child relationship. Record it for audit; do not
+        // reject solely because a FactUid has several Assertions.
+        this._note(fact, "fact_uid_has_multiple_assertions", prior);
+      }
+    }
+
+    const native = fact.nativeId ? this.bySource.get(sourceKey(fact) + "#" + fact.nativeId) : null;
     if (native instanceof Set) {
       for (const id of native) {
         const prior = this.facts.get(id);
-        if (prior && !sameAssertion(prior, fact)) {
-          return this._conflict(fact, prior, "identity_conflict", "same_native_id_different_assertion");
+        if (!prior) continue;
+        if (sameAssertion(prior, fact)) {
+          return { ok: true, status: "duplicate_native_assertion", fact: prior };
         }
+        const priorAssertion = assertionKey(prior);
+        const factAssertion = assertionKey(fact);
+        if (priorAssertion && factAssertion && priorAssertion !== factAssertion) {
+          this._note(fact, "same_native_id_multiple_assertions", prior);
+          continue;
+        }
+        // Without authoritative child ids, a native id reused for a different
+        // statement is recorded rather than automatically rejected. A Topic
+        // split can legally renumber local F ids; the alias map is the proof.
+        this._note(fact, "same_native_id_different_assertion", prior);
       }
     }
     const stored = this._store(fact, null);
-    return { ok: true, status: "inserted", fact: stored };
-  }
-
-  _conflict(fact, existing, reason, code) {
-    const entry = {
-      id: fact.id, code, reason,
-      existingRevision: existing?.revision ?? null, incomingRevision: fact?.revision ?? null,
-      existingSource: existing?.sourceUri ?? null, incomingSource: fact?.sourceUri ?? null,
-      statementChanged: normalizeStatement(existing?.statement) !== normalizeStatement(fact?.statement),
-      conditionsChanged: normalizeList(existing?.conditions).join("|") !== normalizeList(fact?.conditions).join("|"),
-      keptExisting: true, at: this.now()
-    };
-    this.conflicts.push(entry);
-    while (this.conflicts.length > 100) this.conflicts.shift();
-    this.rejected.push({ id: fact?.id ?? null, reason });
-    while (this.rejected.length > 100) this.rejected.shift();
-    return { ok: false, reason, code, existing, fact, conflict: entry };
+    return { ok: true, status: aliased ? "inserted_alias" : "inserted", fact: stored };
   }
 
   _store(fact, previous) {
     const stored = { ...fact };
+    if (fact.identityAlias) {
+      Object.defineProperty(stored, "identityAlias", { value: fact.identityAlias, enumerable: false, configurable: true, writable: true });
+    }
     if (previous) {
       stored.lineage = [...new Set([...(previous.lineage ?? []), previous.revision].filter(Boolean))].slice(-8);
       stored.replaces = previous.revision ?? null;
-      const oldUid = previous.factUid ?? previous.assertionId ?? null;
-      const newUid = stored.factUid ?? stored.assertionId ?? null;
-      if (oldUid && String(oldUid) !== String(newUid) && this.byFactUid.get(String(oldUid)) === stored.id) {
-        this.byFactUid.delete(String(oldUid));
-      }
-      if (previous.nativeId && previous.nativeId !== stored.nativeId) {
-        const oldKey = normalizeUri(previous.sourceUri ?? "") + "#" + previous.nativeId;
-        const oldNative = this.bySource.get(oldKey);
-        if (oldNative) {
-          oldNative.delete(stored.id);
-          if (!oldNative.size) this.bySource.delete(oldKey);
+      this._removeIndexes(previous);
+      if (previous.sourceUri !== stored.sourceUri || previous.nativeId !== stored.nativeId) {
+        const oldUri = sourceKey(previous);
+        if (oldUri) {
+          const oldSource = this.bySource.get(oldUri);
+          if (oldSource) { oldSource.delete(stored.id); if (!oldSource.size) this.bySource.delete(oldUri); }
         }
-      }
-      if (previous.sourceUri && previous.sourceUri !== stored.sourceUri) {
-        const oldSource = this.bySource.get(normalizeUri(previous.sourceUri));
-        if (oldSource) {
-          oldSource.delete(stored.id);
-          if (!oldSource.size) this.bySource.delete(normalizeUri(previous.sourceUri));
+        if (previous.nativeId) {
+          const oldKey = oldUri + "#" + previous.nativeId;
+          const oldNative = this.bySource.get(oldKey);
+          if (oldNative) { oldNative.delete(stored.id); if (!oldNative.size) this.bySource.delete(oldKey); }
         }
       }
     }
     this.facts.set(stored.id, stored);
     this.indexSource(stored);
-    const uid = stored.factUid ?? stored.assertionId ?? null;
-    if (uid) this.byFactUid.set(String(uid), stored.id);
-    this.trim();
     return stored;
   }
 
   indexSource(fact) {
-    const uri = normalizeUri(fact.sourceUri ?? "");
+    const uri = sourceKey(fact);
     if (!uri) return;
     let set = this.bySource.get(uri);
     if (!set) { set = new Set(); this.bySource.set(uri, set); }
@@ -255,8 +345,9 @@ export class FactRegistry {
       if (!native) { native = new Set(); this.bySource.set(nativeKey, native); }
       native.add(fact.id);
     }
-    const uid = fact.factUid ?? fact.assertionId ?? null;
-    if (uid) this.byFactUid.set(String(uid), fact.id);
+    this._add(this.byFactUid, uidKey(fact), fact.id);
+    this._add(this.byAssertion, assertionKey(fact), fact.id);
+    this._add(this.byAlias, aliasKey(fact), fact.id);
   }
 
   get(id) { return this.facts.get(id) ?? null; }
@@ -266,12 +357,19 @@ export class FactRegistry {
     const ids = this.bySource.get(normalizeUri(uri)) ?? new Set();
     return [...ids].map((id) => this.facts.get(id)).filter(Boolean);
   }
+  childrenOfFactUid(uid) {
+    return [...this._ids(this.byFactUid, uid)].map((id) => this.facts.get(id)).filter(Boolean);
+  }
+  factsByAlias(alias) {
+    return [...this._ids(this.byAlias, alias)].map((id) => this.facts.get(id)).filter(Boolean);
+  }
 
   remove(id) {
     const fact = this.facts.get(id);
     if (!fact) return false;
     this.facts.delete(id);
-    const uri = normalizeUri(fact.sourceUri ?? "");
+    this._removeIndexes(fact);
+    const uri = sourceKey(fact);
     const set = this.bySource.get(uri);
     if (set) {
       set.delete(id);
@@ -282,19 +380,15 @@ export class FactRegistry {
       const native = this.bySource.get(nativeKey);
       if (native) { native.delete(id); if (!native.size) this.bySource.delete(nativeKey); }
     }
-    const uid = fact.factUid ?? fact.assertionId ?? null;
-    if (uid && this.byFactUid.get(String(uid)) === id) this.byFactUid.delete(String(uid));
     return true;
   }
 
-  /** Delete every fact from one source document; returns removed ids. */
   removeByUri(uri) {
     const ids = [...(this.bySource.get(normalizeUri(uri)) ?? new Set())];
     for (const id of ids) this.remove(id);
     return ids;
   }
 
-  /** Remove facts whose source document was superseded or whose TTL elapsed. */
   pruneExpired({ maxAgeMs = 0, now = this.now() } = {}) {
     const removed = [];
     for (const fact of this.facts.values()) {
@@ -318,6 +412,10 @@ export class FactRegistry {
       scopeUri: this.scopeUri,
       facts: this.facts.size,
       sources: this.bySource.size,
+      factUidGroups: this.byFactUid.size,
+      assertionIds: this.byAssertion.size,
+      aliases: this.byAlias.size,
+      identityNotes: this.identityNotes.length,
       rejected: this.rejected.length,
       conflicts: this.conflicts.length
     };

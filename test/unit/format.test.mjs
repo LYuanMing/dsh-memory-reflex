@@ -78,7 +78,8 @@ test("a delta renders only the missing parts and records exactly what was visibl
   assert.match(out.text, /条件：cold boot/);
   assert.doesNotMatch(out.text, /条件：battery only/);
   assert.match(out.text, /例外：not rev 2/);
-  assert.equal(fact.renderedCoverage.statementVisible, true);
+  assert.equal(fact.renderedCoverage.statementVisible, false);
+  assert.equal(fact.renderedCoverage.statementVisibleElsewhere, true);
   assert.deepEqual(fact.renderedCoverage.conditions, ["cold boot"]);
   assert.deepEqual(fact.renderedCoverage.exceptions, ["not rev 2"]);
 });

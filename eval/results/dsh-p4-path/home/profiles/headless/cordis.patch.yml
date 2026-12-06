@@ -1,0 +1,78 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      fixture:
+        api: openai-completions
+        baseURL: http://127.0.0.1:53239/v1
+        apiKeyEnv: FIXTURE_API_KEY
+        models:
+          - id: fixture-model
+            name: Fixture Model
+            contextWindow: 131072
+            maxTokens: 8192
+            input:
+              - text
+- id: agent-default-model
+  config:
+    provider: fixture
+    model: fixture-model
+- insert:
+    - id: dsh-memory-reflex
+      name: 'D:/OpenVikingData/dsh-memory-reflex/index.mjs'
+      config:
+        mode: active
+        scope:
+          project: fixture
+        retrieval:
+          route: find
+          maxTopics: 3
+          factApi:
+            enabled: false
+        openviking:
+          baseUrl: http://127.0.0.1:53238
+          apiKey: ''
+          apiKeyEnv: ''
+          timeoutMs: 2000
+        budgets:
+          syncBudgetMs: 800
+          syncBackendCalls: 1
+        select:
+          grounding: true
+          coverageMode: inferred
+          trust:
+            enabled: true
+            minReliability: medium
+            allowCueing: true
+          knowledgeDelta:
+            enabled: true
+            minIncrement: 0.05
+        sessionDedup:
+          enabled: false
+        activationPool:
+          enabled: true
+          shadowOnly: false
+          discovery:
+            enabled: true
+            maxPerTurn: 2
+          postGateSupplement:
+            enabled: true
+            maxPerTurn: 1
+        initialRecall:
+          enabled: true
+          useBoundedSync: true
+          syncBudgetMs: 800
+          syncBackendCalls: 1
+        potentialNeed:
+          enabled: true
+          maxPerTurn: 2
+          minRelevance: 0.25
+          minActivation: 0
+          requireDecisionBinding: true
+          injectionAuthority: active_isolated
+          minReliability: medium
+          minDelta: 0.05
+          allowCueing: true
+        persistence:
+          enabled: false
+        audit:
+          dir: 'D:/OpenVikingData/dsh-memory-reflex/eval/results/dsh-p4-path/audit'

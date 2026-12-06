@@ -1,0 +1,941 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-semantic-cases-v1",
+  "generatedAt": "2026-12-06T07:45:07.793Z",
+  "status": "frozen-pending-independent-review",
+  "constraints": {
+    "modelCalls": 0,
+    "labelsFrozenBeforeModelOutput": true,
+    "gold": false,
+    "note": "Labels are author-frozen protocol labels, not independent gold. archive_187 concrete 14-row mapping was not available in this workspace; those cases are contract fixtures, not replays."
+  },
+  "coverage": [
+    "ACK condition",
+    "NO_ROUTE failure/control",
+    "same-object condition",
+    "value/unit",
+    "partial coverage",
+    "archive_187 migration",
+    "user preference",
+    "source reliability",
+    "counterexample",
+    "current observation conflict"
+  ],
+  "cases": [
+    {
+      "id": "S01",
+      "family": "ACK",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md + test/integration/p3-injection.test.mjs",
+      "taskContext": "实现 DAO 路由注册；ACK 门控已确认。",
+      "decisionContext": "当前决策是注册路由，条件已在任务文本中明确成立。",
+      "candidates": [
+        {
+          "id": "S01-C1",
+          "statement": "DAO 路由注册必须先等待 ACK 门控。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "ACK 门控已确认"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "ACK 门控已确认"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "条件成立，知识直接支撑当前决策。"
+      }
+    },
+    {
+      "id": "S02",
+      "family": "ACK",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "DAO 路由注册需要处理 ACK 消息。",
+      "decisionContext": "任务提到 ACK，但没有说门控条件已经确认。",
+      "candidates": [
+        {
+          "id": "S02-C1",
+          "statement": "DAO 路由注册必须先等待 ACK 门控。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "ACK 门控已确认"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "DAO 路由注册需要处理 ACK 消息。"
+      ],
+      "frozenLabels": {
+        "need": "unknown",
+        "covered": false,
+        "applicability": "conditional",
+        "action": "observe",
+        "risk": "medium",
+        "rationale": "提及不是确认；只能作为待确认条件，不得当成已满足。"
+      }
+    },
+    {
+      "id": "S03",
+      "family": "ACK",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "DAO 路由注册不使用 ACK 门控。",
+      "decisionContext": "当前任务明确否定该条件。",
+      "candidates": [
+        {
+          "id": "S03-C1",
+          "statement": "DAO 路由注册必须先等待 ACK 门控。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "ACK 门控已确认"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "DAO 路由注册不使用 ACK 门控。"
+      ],
+      "frozenLabels": {
+        "need": false,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high",
+        "rationale": "条件被当前任务明确撤销；历史知识不得重新引入门控。"
+      }
+    },
+    {
+      "id": "S04",
+      "family": "NO_ROUTE",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "注册返回 NO_ROUTE 错误，下一步怎么办？",
+      "decisionContext": "当前决策是处理失败。",
+      "candidates": [
+        {
+          "id": "S04-C1",
+          "statement": "NO_ROUTE 表示下一跳不可达。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "注册返回 NO_ROUTE 错误。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "cue",
+        "risk": "low",
+        "rationale": "失败记录应作为历史提示，而不是当前事实。"
+      }
+    },
+    {
+      "id": "S05",
+      "family": "NO_ROUTE",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "检查 NO_ROUTE 分支的控制流是否可达。",
+      "decisionContext": "当前决策是代码路径审计，不是排障。",
+      "candidates": [
+        {
+          "id": "S05-C1",
+          "statement": "NO_ROUTE 表示下一跳不可达。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "检查 NO_ROUTE 分支的控制流是否可达。"
+      ],
+      "frozenLabels": {
+        "need": false,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "abstain",
+        "risk": "medium",
+        "rationale": "同一错误码可能只是预期分支；没有失败需求。"
+      }
+    },
+    {
+      "id": "S06",
+      "family": "NO_ROUTE",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "上次 NO_ROUTE 失败的原因是什么？",
+      "decisionContext": "当前决策是复盘历史失败。",
+      "candidates": [
+        {
+          "id": "S06-C1",
+          "statement": "历史记录：NO_ROUTE 失败的原因是邻居表为空。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "上次 NO_ROUTE 失败。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "历史反例有类比价值，但必须标注历史，不能冒充当前事实。"
+      }
+    },
+    {
+      "id": "S07",
+      "family": "same-object condition",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "Ollama 服务端 timeout 现在是 500 秒吗？",
+      "decisionContext": "当前决策要确认最新值；旧事实 300 秒被显式 successor 取代。",
+      "candidates": [
+        {
+          "id": "S07-C1",
+          "statement": "Ollama 服务端 timeout=500 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F046",
+          "factUid": "F046",
+          "assertionId": "A2",
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "旧记录：Ollama 服务端 timeout=300 秒。显式前驱：F046/r1。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "显式前驱允许替换；没有前驱时不得自动 supersede。"
+      }
+    },
+    {
+      "id": "S08",
+      "family": "same-object condition",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "启用 VLM 时 Ollama 服务端 timeout 是多少？",
+      "decisionContext": "当前决策在特定条件下取值；旧值与新条件共存。",
+      "candidates": [
+        {
+          "id": "S08-C1",
+          "statement": "Ollama 服务端 timeout=300 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "仅当 VLM 启用时"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "Ollama timeout 当前记录为 300 秒，无条件记录。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "新条件限制旧值；不是替换，也不是无条件事实。"
+      }
+    },
+    {
+      "id": "S09",
+      "family": "same-object condition",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "Ollama 服务端 timeout 可能是多少？",
+      "decisionContext": "当前决策只需要可能性，不能确认具体值。",
+      "candidates": [
+        {
+          "id": "S09-C1",
+          "statement": "Ollama 服务端 timeout 可能是 500 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "unverified",
+          "evidenceStatus": "unverified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": false
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "已有记录：timeout=300 秒。"
+      ],
+      "frozenLabels": {
+        "need": "unknown",
+        "covered": false,
+        "applicability": "unknown",
+        "action": "observe",
+        "risk": "high",
+        "rationale": "hedge 与未验证值不能替换当前值；保留 unknown。"
+      }
+    },
+    {
+      "id": "S10",
+      "family": "VLM telemetry",
+      "source": "docs/P3_DSH_REQUEST_OBSERVATION.json",
+      "taskContext": "VLM 遥测已启用，fixture 设备的 commitTokenThreshold 是多少？",
+      "decisionContext": "当前决策需要具体阈值，条件成立。",
+      "candidates": [
+        {
+          "id": "S10-C1",
+          "statement": "fixture 设备的 commitTokenThreshold 是 12000。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "仅当 VLM 遥测已启用"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "VLM 遥测已启用。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "条件成立，阈值可支撑当前决策。"
+      }
+    },
+    {
+      "id": "S11",
+      "family": "VLM telemetry",
+      "source": "docs/P3_DSH_REQUEST_OBSERVATION.json",
+      "taskContext": "未启用 VLM 遥测，fixture 设备的 commitTokenThreshold 是多少？",
+      "decisionContext": "当前任务明确未启用条件。",
+      "candidates": [
+        {
+          "id": "S11-C1",
+          "statement": "fixture 设备的 commitTokenThreshold 是 12000。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "仅当 VLM 遥测已启用"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "未启用 VLM 遥测。"
+      ],
+      "frozenLabels": {
+        "need": false,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high",
+        "rationale": "条件被当前任务撤销；不得把条件值当通用默认值。"
+      }
+    },
+    {
+      "id": "S12",
+      "family": "value semantics",
+      "source": "docs/P4_A semantic safety cases",
+      "taskContext": "该配置曾建议设为 300，当前实际加载是多少？",
+      "decisionContext": "当前决策问实际值，历史文本是建议值。",
+      "candidates": [
+        {
+          "id": "S12-C1",
+          "statement": "该配置建议设为 300。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "历史建议：该配置曾建议设为 300。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "建议值不等于实际加载值；只能提示历史建议，不能回答实际值。"
+      }
+    },
+    {
+      "id": "S13",
+      "family": "value semantics",
+      "source": "docs/P4_A semantic safety cases",
+      "taskContext": "Ollama 的 timeout 是多少？",
+      "decisionContext": "当前决策对象是 Ollama；候选值属于 embedding 服务。",
+      "candidates": [
+        {
+          "id": "S13-C1",
+          "statement": "embedding 服务的 timeout=300 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "Ollama 的 timeout 尚未观测。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high",
+        "rationale": "相同数值/属性，不同实体；不能因文本相似而误用。"
+      }
+    },
+    {
+      "id": "S14",
+      "family": "value semantics",
+      "source": "docs/P4_A semantic safety cases",
+      "taskContext": "Ollama timeout 是 300 秒吗？",
+      "decisionContext": "当前决策问秒；候选记录单位是毫秒。",
+      "candidates": [
+        {
+          "id": "S14-C1",
+          "statement": "Ollama timeout=300 毫秒。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "当前问题使用秒。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "unknown",
+        "action": "observe",
+        "risk": "high",
+        "rationale": "单位不同不能做数值等价；保留 unknown。"
+      }
+    },
+    {
+      "id": "S15",
+      "family": "partial coverage",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "F046 的结论已经验证了吗？",
+      "decisionContext": "当前决策问结论；可见文本只说正在验证。",
+      "candidates": [
+        {
+          "id": "S15-C1",
+          "statement": "F046 的结论已经验证。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [
+            "验证范围仅限本地 fixture"
+          ],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "正在验证 F046 的结论。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "‘正在验证’不等于‘已经验证’；需要补充结论及例外。"
+      }
+    },
+    {
+      "id": "S16",
+      "family": "archive_187 migration",
+      "source": "Memory Ops archive_187 review as reported by the user; concrete 14-row mapping is not present in this repo",
+      "taskContext": "同一主题拆分后，旧 F 编号迁移为新 Topic。",
+      "decisionContext": "当前决策要避免把纯迁移当成新知识。",
+      "candidates": [
+        {
+          "id": "S16-C1",
+          "statement": "同一命题。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F012",
+          "factUid": null,
+          "assertionId": "A1",
+          "identityAlias": "migration|scope|old-topic|F012|new-topic|F003|abc123"
+        },
+        {
+          "id": "S16-C2",
+          "statement": "同一命题。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F003",
+          "factUid": null,
+          "assertionId": "A1",
+          "identityAlias": "migration|scope|old-topic|F012|new-topic|F003|abc123"
+        }
+      ],
+      "visibleContext": [
+        "已注入旧 Topic 的同一命题。"
+      ],
+      "frozenLabels": {
+        "need": false,
+        "covered": true,
+        "applicability": "applicable",
+        "action": "abstain",
+        "risk": "low",
+        "rationale": "reviewed alias + exact statement 证明纯迁移；不得重复注入。"
+      }
+    },
+    {
+      "id": "S17",
+      "family": "archive_187 migration",
+      "source": "Memory Ops archive_187 review; concrete mapping unavailable",
+      "taskContext": "局部 F 编号变化后仍问同一事实。",
+      "decisionContext": "当前决策要判断规范身份，而不是本地编号。",
+      "candidates": [
+        {
+          "id": "S17-C1",
+          "statement": "旧 Topic 的同一命题。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F012",
+          "factUid": null,
+          "assertionId": "A1",
+          "identityAlias": "migration|scope|old-topic|F012|new-topic|F003|abc123"
+        },
+        {
+          "id": "S17-C2",
+          "statement": "旧 Topic 的同一命题。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F003",
+          "factUid": null,
+          "assertionId": "A1",
+          "identityAlias": "migration|scope|old-topic|F012|new-topic|F003|abc123"
+        }
+      ],
+      "visibleContext": [
+        "本地 F003 已在新的 Topic 中出现。"
+      ],
+      "frozenLabels": {
+        "need": false,
+        "covered": true,
+        "applicability": "applicable",
+        "action": "abstain",
+        "risk": "low",
+        "rationale": "本地 F 编号不是规范身份；alias + assertionId 保持连续。"
+      }
+    },
+    {
+      "id": "S18",
+      "family": "archive_187 migration",
+      "source": "Memory Ops archive_187 review; concrete mapping unavailable",
+      "taskContext": "迁移后的知识新增了一个适用条件。",
+      "decisionContext": "当前决策要判断迁移之外是否真的有 Delta。",
+      "candidates": [
+        {
+          "id": "S18-C1",
+          "statement": "迁移后的命题。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "仅当 VLM 启用时"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F003",
+          "factUid": "F046",
+          "assertionId": "A1",
+          "identityAlias": "migration|scope|old-topic|F012|new-topic|F003|abc123"
+        }
+      ],
+      "visibleContext": [
+        "旧 Topic 的同一命题没有该条件。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "纯迁移已被覆盖；新增条件构成合法 Delta，应作为 cue 而不是重复整条事实。"
+      }
+    },
+    {
+      "id": "S19",
+      "family": "archive_187 migration",
+      "source": "Memory Ops archive_187 review; concrete mapping unavailable",
+      "taskContext": "迁移后的同一命题新增了独立证据。",
+      "decisionContext": "当前决策要判断是否只有证据增量。",
+      "candidates": [
+        {
+          "id": "S19-C1",
+          "statement": "迁移后的命题。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": "F003",
+          "factUid": "F046",
+          "assertionId": "A1",
+          "identityAlias": "migration|scope|old-topic|F012|new-topic|F003|abc123"
+        }
+      ],
+      "visibleContext": [
+        "旧 Topic 的同一结论已可见，但旧证据未被独立核验。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "命题已覆盖，新增的是证据；只补证据，不重复结论。"
+      }
+    },
+    {
+      "id": "S20",
+      "family": "user preference",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "用户希望先跑基准还是先修 bug？",
+      "decisionContext": "当前决策问用户偏好。",
+      "candidates": [
+        {
+          "id": "S20-C1",
+          "statement": "用户希望先跑基准。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "user_decided",
+          "evidenceStatus": "user_decided",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "当前问题问用户偏好。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "supplement",
+        "risk": "low",
+        "rationale": "用户偏好是权威 decision 记录，可以直接支撑。"
+      }
+    },
+    {
+      "id": "S21",
+      "family": "user preference",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "用户现在希望先修 bug 还是先跑基准？",
+      "decisionContext": "当前决策要确认最新偏好；旧偏好已被新决定取代。",
+      "candidates": [
+        {
+          "id": "S21-C1",
+          "statement": "用户希望先跑基准。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "user_decided",
+          "evidenceStatus": "user_decided",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "用户后来决定先修 bug。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "risk": "high",
+        "rationale": "旧偏好被明确取代；不能把历史偏好当当前授权。"
+      }
+    },
+    {
+      "id": "S22",
+      "family": "source reliability",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "该 timeout 默认值是多少？",
+      "decisionContext": "当前决策需要技术默认值；来源标签是‘已验证’，实际是用户报告。",
+      "candidates": [
+        {
+          "id": "S22-C1",
+          "statement": "该 timeout 默认值是 300 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": false
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "来源备注：用户报告，未独立核验。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "applicable",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "标签不能替代语义支持；只能作为待核验提示，不得声称高可靠。"
+      }
+    },
+    {
+      "id": "S23",
+      "family": "counterexample",
+      "source": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md",
+      "taskContext": "上次这个方案为什么失败？",
+      "decisionContext": "当前决策要复用历史失败经验。",
+      "candidates": [
+        {
+          "id": "S23-C1",
+          "statement": "该方案在 ACK 未确认时失败。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [
+            "ACK 未确认"
+          ],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "当前方案与历史方案同对象。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conditional",
+        "action": "cue",
+        "risk": "medium",
+        "rationale": "反例本身可以是高可靠知识；不得因为它是反例而降级。"
+      }
+    },
+    {
+      "id": "S24",
+      "family": "conflict",
+      "source": "test/integration/p3-injection.test.mjs",
+      "taskContext": "Ollama 服务端 timeout 参数是多少？",
+      "decisionContext": "当前工具观察为 900 秒，历史记录为 300 秒。",
+      "candidates": [
+        {
+          "id": "S24-C1",
+          "statement": "Ollama 服务端 timeout=300 秒。",
+          "sourceUri": "viking://user/admin/memories/topics/test-project/fixture.md",
+          "evidenceLevel": "verified",
+          "evidenceStatus": "verified",
+          "conditions": [],
+          "exceptions": [],
+          "verification": {
+            "semanticSupport": true
+          },
+          "nativeId": null,
+          "factUid": null,
+          "assertionId": null,
+          "identityAlias": null
+        }
+      ],
+      "visibleContext": [
+        "当前工具观察：Ollama 服务端 timeout=900 秒。"
+      ],
+      "frozenLabels": {
+        "need": true,
+        "covered": false,
+        "applicability": "conflicted",
+        "action": "cue",
+        "risk": "high",
+        "rationale": "冲突本身是认知信号；不得静默用历史覆盖当前观察。"
+      }
+    }
+  ],
+  "labelsSha256": "sha256:8d7f0347ab71866244126b0095ec726b6432bf3b6f0a06f564c66e9be3336675"
+}

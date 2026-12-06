@@ -48,7 +48,7 @@ export function formatInjection({ groups, config, messageId }) {
       const basis = (g.trust.reliability.basis ?? []).slice(0, 2).join("；");
       lines.push(`  可靠性：${relLabel}${basis ? "（" + basis + "）" : ""}；适用性：${appLabel}。`);
     }
-    if (usage === "cueing") {
+    if (usage === "cueing" || usage === "mixed") {
       lines.push("  历史提示：以下为可能相关的历史经验或反例，不表示当前任务已经出现同样问题，也不构成必须执行的动作；请结合当前证据独立判断。");
     }
     if (g.trust?.applicability === "conflicted") {
@@ -57,6 +57,10 @@ export function formatInjection({ groups, config, messageId }) {
     for (const f of fresh) {
       const label = LEVEL_LABEL[f.evidenceLevel] ?? f.evidenceLevel;
       const delta = f.p3?.delta ?? null;
+      const factUsage = trustOn ? f.p3?.usage ?? null : null;
+      if (usage === "mixed" && factUsage) {
+        lines.push(`  本条用法：${factUsage === "cueing" ? "历史提示" : "知识补充"}`);
+      }
       // These two fields are part of the coverage signature. If they differ
       // from the short evidence label they must be visible in the injected
       // text; otherwise suppression would be based on unseen metadata.
@@ -105,14 +109,11 @@ export function formatInjection({ groups, config, messageId }) {
         lifecycleStatus: true,
         recovery: true
       } : {
-        // Prefer the delta's own visibility flag (the proposition may be
-        // visible elsewhere in the request); otherwise only count it when this
-        // block actually renders the statement or a background anchor.
-        statementVisible: !delta
-          ? true
-          : (typeof delta.statementVisible === "boolean"
-            ? delta.statementVisible
-            : Boolean(delta.includeStatement || delta.background)),
+        // Coverage must describe what this block actually rendered. A delta
+        // may say the proposition is visible elsewhere, but then this block did
+        // not render it and must not claim it as newly covered knowledge.
+        statementVisible: !delta ? true : Boolean(delta.includeStatement || delta.background),
+        statementVisibleElsewhere: delta?.statementVisible === true,
         conditions: [...conditions],
         exceptions: [...exceptions],
         evidenceLevel: true,

@@ -68,6 +68,7 @@ function baseFact(over = {}) {
     exceptions: [],
     sourceUri: scope + "ollama.md",
     scopeUri: scope,
+    verification: { semanticSupport: true },
     ...over
   });
 }

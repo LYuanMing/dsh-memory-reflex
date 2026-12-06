@@ -54,6 +54,9 @@ export function statementHash(statement) {
 
 export function canonicalAssertionKey(fact) {
   if (!fact) return null;
+  // A reviewed Topic-migration alias is an explicit continuity claim. It is
+  // applied by the loader and must never be inferred from a local F number.
+  if (fact.identityAlias || fact.migrationKey) return "alias:" + String(fact.identityAlias ?? fact.migrationKey);
   const source = canonicalSourceUri(fact);
   // Without a canonical source URI, F001 from two documents cannot be
   // distinguished. Return null instead of merging unbound knowledge.
@@ -76,6 +79,7 @@ export function canonicalFactRecord(fact) {
     nativeId: fact?.nativeId ?? null,
     factUid: fact?.factUid ?? null,
     assertionId: fact?.assertionId ?? fact?.ksc?.assertionId ?? null,
+    identityAlias: fact?.identityAlias ?? fact?.migrationKey ?? null,
     revision: fact?.revision ?? fact?.ksc?.assertionRevision ?? null
   };
 }

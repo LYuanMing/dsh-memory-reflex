@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "kind": "p3-safety-closure-v1",
+  "generatedAt": "2026-12-06T07:50:53.548Z",
+  "status": "closed_with_declared_residuals",
+  "baseline": {
+    "head": "9a749c4a1ecfebf8cbba2abdce1980334f6713b1",
+    "branch": "joint/m14964-integration",
+    "worktreeAtTestTime": "dirty",
+    "dirtyPolicy": "tested worktree is recorded as dirty; the final commit must contain the same runtime bytes, proven by per-file hashes",
+    "runtimeFingerprint": "sha256:74acb7b6429beb875c16cb42b85403cd2226203d5c7877d556a0eb94289a21d4",
+    "runtimeFiles": 82,
+    "pluginVersion": "0.1.0"
+  },
+  "scope": {
+    "changed": [
+      "core/knowledge/reliability.mjs",
+      "core/knowledge/applicability.mjs",
+      "core/knowledge/delta.mjs",
+      "core/knowledge/adjudicate.mjs",
+      "core/knowledge/semantics.mjs",
+      "core/select/groups.mjs",
+      "core/select/value.mjs",
+      "core/inject/format.mjs",
+      "core/facts/registry.mjs",
+      "core/facts/identity.mjs",
+      "core/facts/migration.mjs",
+      "core/runtime/app.mjs",
+      "eval/dsh-p4-path-observation.mjs"
+    ],
+    "notChanged": [
+      "production Active",
+      "production Tier2/L2",
+      "production sessionDedup / IR / Pool / Potential Need",
+      "DSH runtime",
+      "official @openviking/dsh-memory-plugin",
+      "production Topic/Registry/index",
+      "1934/1939 service configuration"
+    ]
+  },
+  "fixes": [
+    {
+      "id": "REL-1",
+      "severity": "high",
+      "issue": "A verification label plus a bindable URI could produce high reliability without semantic support.",
+      "change": "Add claim visibility/semantic-support dimensions; label-only is capped at 0.79 (medium); declared semanticSupport is required for high; authority ineligible is 0, not low.",
+      "status": "closed",
+      "evidence": [
+        "test/unit/p4-safety.test.mjs",
+        "test/unit/p3-trust.test.mjs",
+        "test/integration/p3-injection.test.mjs"
+      ]
+    },
+    {
+      "id": "REL-2",
+      "severity": "high",
+      "issue": "Counterexamples, current-observation conflicts and contradicted records were conflated under a single 0.42 cap.",
+      "change": "Counterexample assertion type no longer lowers reliability; current-observation conflict changes applicability only; contradicted/invalid lifecycle caps reliability at 0.42.",
+      "status": "closed",
+      "evidence": [
+        "test/unit/p4-safety.test.mjs",
+        "test/unit/p3-trust.test.mjs"
+      ]
+    },
+    {
+      "id": "REL-3",
+      "severity": "medium",
+      "issue": "Independent-evidence bonus could exceed weak-source or semantic-loss caps; repeated lineage could mechanically lower reliability.",
+      "change": "Apply the minimum cap after the +0.08 independent-evidence bonus; same lineage is recorded but does not lower the proposition's reliability.",
+      "status": "closed",
+      "evidence": [
+        "test/unit/p4-safety.test.mjs",
+        "test/unit/p3-trust.test.mjs"
+      ]
+    },
+    {
+      "id": "APP-1",
+      "severity": "high",
+      "issue": "Condition confirmation and statement coverage used bigram containment thresholds (0.55 / 0.92 / 0.65), so 'not confirmed' could equal 'confirmed'.",
+      "change": "Use exact claim visibility with external negation, correction and direction checks; high lexical similarity is only a candidate signal. Complex cases remain conditional/unknown.",
+      "status": "closed",
+      "evidence": [
+        "test/unit/p4-safety.test.mjs",
+        "test/unit/p3-trust.test.mjs",
+        "eval/p3-trust-evaluation.mjs"
+      ]
+    },
+    {
+      "id": "APP-2",
+      "severity": "high",
+      "issue": "Hard authority/lifecycle/scope gates and historical cue eligibility were mixed.",
+      "change": "Hard gates return hardBlocked and cannot be overridden by cueing; condition revocation and historical counterexamples remain cue-eligible without pretending to be current facts.",
+      "status": "closed",
+      "evidence": [
+        "test/unit/p4-safety.test.mjs",
+        "test/unit/semantic.test.mjs"
+      ]
+    },
+    {
+      "id": "DELTA-1",
+      "severity": "high",
+      "issue": "Rendered coverage could claim a statement was visible when only metadata or a condition was rendered.",
+      "change": "Rendered coverage now follows what the block actually renders; statementVisibleElsewhere is audit-only; only visible statement plus conditions/exceptions/evidence can be fullyKnown.",
+      "status": "closed",
+      "evidence": [
+        "test/unit/format.test.mjs",
+        "test/unit/p4-safety.test.mjs"
+      ]
+    },
+    {
+      "id": "CUE-1",
+      "severity": "high",
+      "issue": "Potential-need accepted paths could early-return before decision binding, reliability, uncertainty, Delta and final value checks.",
+      "change": "All cue paths pass the same final gate; not_applicable/conflicted no longer early-return accepted; invalid/revoked authority remains hard-blocked.",
+      "status": "closed",
+      "evidence": [
+        "test/unit/p4-safety.test.mjs",
+        "test/integration/p3-potential-injection.test.mjs"
+      ]
+    },
+    {
+      "id": "CUE-2",
+      "severity": "medium",
+      "issue": "A cue's anchoring risk was charged twice (risk term plus explicit anchoringRisk); a conflicted high-reliability cue could score non-positive and be silently dropped.",
+      "change": "Keep one explicit anchoringRisk; retain the applicability discount and misapplication risk; a conflicted cue with decision utility 1 now has positive value.",
+      "status": "closed",
+      "evidence": [
+        "test/integration/p3-injection.test.mjs",
+        "eval/p4-policy-regression.mjs"
+      ]
+    },
+    {
+      "id": "CUE-3",
+      "severity": "medium",
+      "issue": "Mixed supplementation/cueing groups could drop necessary exceptions or render one usage label for the whole group.",
+      "change": "Keep both fact usages; render per-fact usage; a mixed group no longer loses cueing facts or necessary exceptions.",
+      "status": "closed",
+      "evidence": [
+        "test/unit/p4-safety.test.mjs",
+        "test/unit/format.test.mjs"
+      ]
+    },
+    {
+      "id": "REG-1",
+      "severity": "high",
+      "issue": "Registry rejected every different id with the same factUid and a different assertion, conflicting with the legal one-to-many Fact/Assertion contract.",
+      "change": "Allow one-to-many factUid/assertion; reject only same assertionId or alias with a different proposition; record same-native-id multiple assertions instead of collapsing them.",
+      "status": "closed_for_contract",
+      "evidence": [
+        "test/unit/registry-identity.test.mjs",
+        "test/unit/p4-safety.test.mjs"
+      ]
+    },
+    {
+      "id": "REG-2",
+      "severity": "high",
+      "issue": "A reviewed Topic migration could lose canonical identity when local F numbers changed.",
+      "change": "Add reviewed migration alias support; canonical assertion key uses the alias; registry indexes by alias; pure migration is covered and produces no Delta.",
+      "status": "partial",
+      "reason": "The concrete archive_187 14-row mapping was not available in this workspace; only contract fixtures S16-S19 were frozen. No production identity mapping was written.",
+      "evidence": [
+        "core/facts/migration.mjs",
+        "test/unit/p4-safety.test.mjs",
+        "docs/P4_SEMANTIC_CASES.json"
+      ]
+    },
+    {
+      "id": "DSH-1",
+      "severity": "medium",
+      "issue": "Current-observation conflict was compared against the user's question because lastObservation was a user message.",
+      "change": "Prefer the latest tool observation for applicability conflict checks; fall back to the user message only when no tool result exists.",
+      "status": "closed",
+      "evidence": [
+        "test/integration/p3-injection.test.mjs",
+        "eval/dsh-p3-observation.mjs",
+        "docs/P4_DSH_PATH_EVIDENCE.json"
+      ]
+    }
+  ],
+  "regressions": {
+    "unit": {
+      "files": 88,
+      "tests": 603,
+      "pass": 603,
+      "fail": 0,
+      "skipped": 0,
+      "evidence": "docs/evidence/tests-p4-unit.txt"
+    },
+    "integration": {
+      "files": 13,
+      "tests": 121,
+      "pass": 103,
+      "fail": 0,
+      "skipped": 18,
+      "evidence": "docs/evidence/tests-p4-integration.txt"
+    },
+    "p3TrustEvaluation": {
+      "trustCases": "9/9",
+      "directCases": "6/6",
+      "potentialBoundary": "7/7",
+      "potentialInjection": "3/3",
+      "pass": true,
+      "evidence": "docs/evidence/p3-trust-eval-p4.txt"
+    },
+    "p4PolicyRegression": {
+      "runs": 45,
+      "uniqueScenarios": 9,
+      "arms": 5,
+      "pass": 26,
+      "falseCues": 7,
+      "misses": 3,
+      "wrongSuppressions": 8,
+      "framingErrors": 8,
+      "runtimeChecks": "6/6",
+      "note": "S4 is a negative control; 45 runs are not 45 independent semantic samples",
+      "evidence": "docs/evidence/p4-policy-regression.txt"
+    },
+    "realDshP3": {
+      "checks": "8/8",
+      "pass": true,
+      "evidence": "docs/P3_DSH_REQUEST_OBSERVATION.json"
+    },
+    "realDshPaths": {
+      "status": "pass_with_one_partial_path",
+      "evidence": "docs/P4_DSH_PATH_EVIDENCE.json",
+      "checks": "11/11",
+      "scope": "one DSH process, two model steps separated by a real tool result",
+      "paths": {
+        "nonEmptyException": "pass",
+        "potentialNeed": "pass_discovered_adjudicated_admitted_selected_injected_persisted",
+        "postGateBackfill": "partial_not_triggered"
+      }
+    }
+  },
+  "residualRisks": [
+    {
+      "id": "RES-1",
+      "status": "open",
+      "item": "Reliability scores are heuristic, not calibrated probabilities; heuristic=true is retained."
+    },
+    {
+      "id": "RES-2",
+      "status": "open",
+      "item": "Applicability/Delta semantics still rely on deterministic rules for unseen negation, modality, units, temporal order and cross-language cases."
+    },
+    {
+      "id": "RES-3",
+      "status": "partial",
+      "item": "Real DSH evidence now covers Need-driven conditional cueing, a non-empty exception rendered and persisted, and the Knowledge-driven potential-need chain in one process across two model steps. The post-gate backfill path remains in-process/partial."
+    },
+    {
+      "id": "RES-4",
+      "status": "partial",
+      "item": "Registry one-to-many contract is tested, but the concrete archive_187 14-row migration was not replayed; no production mapping was written."
+    },
+    {
+      "id": "RES-5",
+      "status": "open",
+      "item": "45-run regression has no conflict scenario in its nine-scenario corpus; only a runtime conflict-rendering check covers that path."
+    },
+    {
+      "id": "RES-6",
+      "status": "open",
+      "item": "Real semantic-model benefit and real-task causal benefit are NOT MEASURED."
+    },
+    {
+      "id": "RES-7",
+      "status": "open",
+      "item": "100 independent human blind reviews are not complete; 20/20 is the old release gate and 35/100 is reviewed coverage, not 100 blind reviews."
+    },
+    {
+      "id": "RES-8",
+      "status": "blocked",
+      "item": "Production Active requires a 14-day Shadow bound to the current runtime fingerprint; current window is 0.01/14 days, 92 decisions, fingerprintMatches=false."
+    }
+  ],
+  "productionIsolation": {
+    "mode": "shadow",
+    "tier2Enabled": false,
+    "sessionDedupEnabled": false,
+    "activationPoolEnabled": false,
+    "initialRecallEnabled": false,
+    "potentialNeedEnabled": false,
+    "productionActiveApproved": false,
+    "productionWriteCurbObserved": true,
+    "note": "No production Topic/Registry/index write and no 1934/1939 change was made in this closure."
+  },
+  "conclusion": "The finite safety gaps in reliability, applicability, Delta, cueing, rendering and Registry identity are closed or explicitly partial. Real DSH now demonstrates exception serialization and the potential-need chain through persistence; post-gate backfill remains partial. This is not a production cognitive-quality acceptance and does not establish that Memory Reflex improves real task decisions."
+}

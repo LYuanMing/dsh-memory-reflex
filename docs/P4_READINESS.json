@@ -1,13 +1,159 @@
 {
-  "schemaVersion": 1,
-  "kind": "p4-readiness",
-  "generatedAt": "2026-12-06T05:39:06Z",
+  "schemaVersion": 2,
+  "kind": "p4-readiness-v2",
+  "generatedAt": "2026-12-06T07:51:31.805Z",
   "code": {
-    "head": "b07ddcb",
+    "head": "9a749c4a1ecfebf8cbba2abdce1980334f6713b1",
     "branch": "joint/m14964-integration",
-    "dirty": true
+    "dirtyAtTestTime": true,
+    "runtimeFingerprint": "sha256:74acb7b6429beb875c16cb42b85403cd2226203d5c7877d556a0eb94289a21d4",
+    "runtimeFiles": 82,
+    "pluginVersion": "0.1.0"
   },
-  "status": "not_ready",
+  "decision": {
+    "p3Phase": "stage_implementation_accepted",
+    "productionActive": "not_approved",
+    "next": "isolated P4 evaluation; no production deployment",
+    "note": "P3 complete means the stage engineering task is complete, not that cognitive quality or production readiness is accepted."
+  },
+  "isolatedReadiness": {
+    "status": "ready_for_zero_model_regression",
+    "gates": {
+      "safetyClosure": {
+        "status": "pass_with_declared_residuals",
+        "evidence": "docs/P3_SAFETY_CLOSURE.json"
+      },
+      "deterministicPolicyRegression": {
+        "status": "executed",
+        "runs": 45,
+        "uniqueScenarios": 9,
+        "arms": 5,
+        "evidence": "docs/P4_DETERMINISTIC_POLICY_REGRESSION.json"
+      },
+      "p3TrustEvaluation": {
+        "status": "pass",
+        "trust": "9/9",
+        "direct": "6/6",
+        "potentialBoundary": "7/7",
+        "potentialInjection": "3/3",
+        "evidence": "docs/P3_KNOWLEDGE_DELTA_AND_GAIN_EVALUATION.json"
+      },
+      "tests": {
+        "status": "pass",
+        "tests": 724,
+        "pass": 706,
+        "fail": 0,
+        "skipped": 18,
+        "evidence": [
+          "docs/evidence/tests-p4-unit.txt",
+          "docs/evidence/tests-p4-integration.txt"
+        ]
+      },
+      "realDshP3Request": {
+        "status": "pass_single_path",
+        "checks": "8/8",
+        "evidence": "docs/P3_DSH_REQUEST_OBSERVATION.json",
+        "scope": "Need-driven conditional cueing"
+      },
+      "semanticProtocol": {
+        "status": "prepared_not_authorized",
+        "cases": 24,
+        "labelsSha256": "sha256:8d7f0347ab71866244126b0095ec726b6432bf3b6f0a06f564c66e9be3336675",
+        "evidence": [
+          "docs/P4_SEMANTIC_JUDGMENT_PROTOCOL.md",
+          "docs/P4_SEMANTIC_CASES.json"
+        ]
+      },
+      "taskCausalPlan": {
+        "status": "prepared_not_executed",
+        "tasks": 6,
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "evidence": "docs/P4_TASK_CAUSAL_EVALUATION_PLAN.md"
+      },
+      "dshSupplementPaths": {
+        "status": "partial_post_gate_only",
+        "evidence": "docs/P4_DSH_PATH_EVIDENCE.json",
+        "checks": "11/11",
+        "scope": "one DSH process, two model steps separated by a real tool result; not two user turns",
+        "potentialNeed": "pass_discovered_adjudicated_admitted_selected_injected_persisted",
+        "nonEmptyException": "pass_rendered_in_request_and_persisted",
+        "postGateBackfill": "partial_not_triggered",
+        "conflictCue": "runtime_checked_not_scenario"
+      },
+      "archive187Migration": {
+        "status": "partial",
+        "reason": "concrete 14-row mapping unavailable in workspace; only contract fixtures S16-S19",
+        "evidence": "docs/P4_SEMANTIC_CASES.json"
+      },
+      "realDshPathEvidence": {
+        "status": "pass_with_declared_limitations",
+        "evidence": "docs/P4_DSH_PATH_EVIDENCE.json",
+        "checks": "11/11",
+        "provider": "scripted, zero model calls"
+      }
+    },
+    "blockers": [
+      "no real semantic model call authorized",
+      "no real task causal runs executed",
+      "archive_187 concrete mapping unavailable",
+      "post-gate backfill remains in-process/partial"
+    ]
+  },
+  "productionReleaseReadiness": {
+    "status": "blocked",
+    "gates": {
+      "shadowWindow": {
+        "status": "blocked",
+        "days": 0.01,
+        "requiredDays": 14,
+        "decisions": 92,
+        "fingerprintMatches": false,
+        "note": "current window is not bound to the current complete P3 runtime"
+      },
+      "humanReview": {
+        "status": "partial",
+        "reviewed": 20,
+        "required": 100,
+        "note": "20/20 is the old release gate; 35/100 coverage review is not 100 independent blind reviews"
+      },
+      "coverageQuality": {
+        "status": "pass_with_scope",
+        "samples": 100,
+        "reviewed": 35,
+        "disagreements": 0,
+        "note": "not a 100-sample blind review"
+      },
+      "registryRealData": {
+        "status": "partial",
+        "note": "contract verified; all production data not covered; no production identity mapping written"
+      },
+      "productionIsolation": {
+        "status": "pass",
+        "mode": "shadow",
+        "productionFlags": {
+          "tier2": false,
+          "sessionDedup": false,
+          "activationPool": false,
+          "initialRecall": false,
+          "potentialNeed": false
+        }
+      },
+      "finalUserAuthorization": {
+        "status": "missing"
+      }
+    },
+    "blockers": [
+      "14-day Shadow on a matching runtime fingerprint",
+      "100 independent human blind reviews",
+      "no real semantic/task cognitive benefit measured",
+      "user final production authorization"
+    ]
+  },
   "productionFlags": {
     "mode": "shadow",
     "tier2": {
@@ -26,111 +172,26 @@
       "enabled": false
     }
   },
-  "gates": {
-    "shadowWindow": {
-      "status": "blocked",
-      "days": 0.01,
-      "requiredDays": 14,
-      "decisions": 92,
-      "windowFingerprint": "sha256:66988c516ec8ab9542d20ea15296588566e94fbada3267acd4c6e92f17ffcb66",
-      "currentFingerprint": "sha256:1070fa7f0038292f6c064ddfbbdda6c116cac8867a3707bec4c38b267700be1e",
-      "fingerprintMatches": false
-    },
-    "humanReview": {
-      "status": "pass",
-      "reviewed": 20,
-      "missing": 0,
-      "scope": "release-gate-20",
-      "note": "not a 100-sample full review"
-    },
-    "coverageQuality": {
-      "status": "pass",
-      "samples": 100,
-      "reviewed": 35,
-      "disagreements": 0
-    },
-    "tests": {
-      "status": "pass",
-      "tests": 723,
-      "pass": 705,
-      "fail": 0,
-      "skipped": 18,
-      "evidence": "docs/evidence/tests-p3-20261206b.txt"
-    },
-    "p1Multistage": {
-      "status": "pass",
-      "checks": "12/12",
-      "backendCalls": 3,
-      "injectedBlocks": 3,
-      "estimatedTokens": 474,
-      "evidence": "docs/P1_MULTISTAGE_EVALUATION.json"
-    },
-    "p1LedgerCoverage": {
-      "status": "pass",
-      "checks": "36/36",
-      "evidence": "docs/P1_LEDGER_AND_VISIBLE_COVERAGE.json"
-    },
-    "transactionRealDsh": {
-      "status": "pass",
-      "observation": "docs/P3_DSH_REQUEST_OBSERVATION.json",
-      "txnStates": [
-        "txn_prepared",
-        "txn_submitted",
-        "txn_persisted"
-      ],
-      "seq": 14,
-      "tokens": 373,
-      "note": "one scripted-provider scenario"
-    },
-    "registryRealData": {
-      "status": "partial",
-      "closure": "docs/KNOWLEDGE_IDENTITY_VERSION_CLOSURE.json",
-      "contracts": "12/12",
-      "frozen": "4/4",
-      "realConflict": "F015 rejected",
-      "silentOverwriteObserved": false,
-      "note": "not all production data"
-    },
-    "semanticExperiment": {
-      "status": "planned",
-      "cases": 3,
-      "variantsPerCase": 3,
-      "arms": [
-        "S0",
-        "S1",
-        "S2",
-        "S3",
-        "S4"
-      ],
-      "runsPlanned": 45,
-      "protocol": "docs/P3_TRUSTWORTHY_COGNITIVE_SUPPORT_IMPLEMENTATION.md#14"
-    }
-  },
-  "pairings": {
-    "B0_B6": {
-      "status": "frozen",
-      "note": "legacy baselines; not rerun in P3"
-    },
-    "I0_I3": {
-      "status": "run",
-      "note": "I0 is mode=off no memory, not legacy B0"
-    },
-    "D0_D3": {
-      "status": "planned",
-      "note": "Knowledge Delta off/on and threshold variants"
-    },
-    "C0_C3": {
-      "status": "planned",
-      "note": "cueing and conflict-cue policy variants"
-    }
-  },
-  "requiredBeforeP4": [
-    "14-day shadow window on the current runtime fingerprint",
-    "20 human-reviewed gate samples",
-    "coverage-quality gate pass",
-    "execute 45 semantic experiment runs and record false-cue/miss rates",
+  "requiredBeforeIsolatedSemanticRun": [
+    "explicit user authorization for model calls",
+    "endpoint and API key supplied outside the repo",
+    "independent review of frozen labels before any model output",
+    "no production writes or production knowledge capture"
+  ],
+  "requiredBeforeProductionActive": [
+    "14-day Shadow bound to the exact runtime fingerprint and configuration",
+    "100 independent human blind reviews",
+    "isolated semantic and real-task results show net benefit without safety regression",
     "no silent Registry overwrite on real data",
-    "transaction lifecycle reproducible in a real DSH request",
-    "freeze B0-B6/I0-I3/D0-D3/C0-C3 pairing before comparison"
-  ]
+    "production write curb and 1934/1939 state verified",
+    "user final authorization"
+  ],
+  "notMeasured": [
+    "whether a model understands or uses a cue",
+    "real task success, repeated failure, invalid exploration or resource cost",
+    "calibrated reliability probabilities",
+    "full production corpus quality",
+    "100 independent human blind review"
+  ],
+  "conclusion": "Isolated P4-A is executed and P4-B/C are prepared; real-DSH path evidence now covers exception serialization and the potential-need chain through persistence. Production Active remains blocked and is not implied by the P3 stage acceptance."
 }
