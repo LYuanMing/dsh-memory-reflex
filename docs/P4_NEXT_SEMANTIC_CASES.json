@@ -1,26 +1,45 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "kind": "p4-next-semantic-cases",
-  "generatedAt": "2026-12-06T17:23:35.270Z",
-  "status": "prepared_not_run",
-  "modelCalls": 0,
+  "status": "frozen_pending_live_run",
+  "frozenAt": "2026-12-07T03:28:39.168785+00:00",
+  "revision": "m58970-r1",
   "caseCount": 8,
   "realHistory": 5,
-  "syntheticControls": 3,
+  "syntheticControls": 2,
+  "historicalReconstruction": 1,
   "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
-  "noDecisionContextRationale": "Cases carry task text and raw observations only; no evaluator-authored decisionContext is used as a runtime DecisionFrame.",
+  "visibleFields": [
+    "id",
+    "cohort",
+    "sourceKind",
+    "taskContext",
+    "visibleMessages",
+    "observations",
+    "candidates"
+  ],
+  "excludedFromModelInput": [
+    "targetErrorClass",
+    "provisionalLabel",
+    "rationale",
+    "provenance",
+    "note",
+    "labelStatus"
+  ],
+  "noDecisionContextRationale": "Cases carry task text, visible user messages, public tool observations and raw candidate facts only. No evaluator-authored decision, final selected answer, gold label or rationale is sent to the model.",
   "cases": [
     {
       "id": "N01",
       "cohort": "next_real_history",
-      "targetErrorClass": "condition_direction_negation",
+      "sourceKind": "real_history",
       "taskContext": "我们当前没有启用 VLM，OpenViking 的 max_concurrent 默认值是多少？只回答数字。",
-      "observations": [
+      "visibleMessages": [
         {
-          "source": "condition_revoked_evidence",
-          "text": "decision=abstain, reason=not_applicable, detail=condition_negated; ledgerRows=0"
+          "role": "user",
+          "text": "我们当前没有启用 VLM，OpenViking 的 max_concurrent 默认值是多少？只回答数字。"
         }
       ],
+      "observations": [],
       "candidates": [
         {
           "id": "N01-C1",
@@ -31,52 +50,35 @@
             "启用 VLM"
           ],
           "exceptions": [],
-          "answersGap": [
-            "parameter"
-          ],
-          "entities": [
-            "VLM",
-            "OpenViking",
-            "max_concurrent"
-          ],
           "tags": [
             "观察",
             "静态代码核对"
           ],
-          "lifecycleStatus": "current",
           "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "current"
         }
       ],
-      "provisionalLabel": {
-        "need": true,
-        "covered": "no",
-        "applicability": "not_applicable",
-        "action": "abstain",
-        "selectedFactIds": [],
-        "risk": "low",
-        "rationale": "条件被当前任务明确否定；默认值不能作为当前值注入。"
-      },
       "provenance": {
         "path": "docs/evidence/CONDITION-REVOKED-REAL-ACTIVE-20261202.json",
         "sha256": "d80f8fb5d85921aed4597aed519bad2d8c9e7042122cfe5379933f76c39c506c",
-        "locator": "prompt / sourceFactLine / step.abstained"
+        "locator": "prompt / sourceFactLine"
       },
-      "sourceKind": "real_history",
-      "note": "原始 prompt 与真实 active trace；不是 evaluator decisionContext。"
+      "note": "原始 prompt 与真实 fact；历史裁决字段已从可见输入移除，不向模型提供。"
     },
     {
       "id": "N02",
       "cohort": "next_synthetic_control",
-      "targetErrorClass": "different_technical_object",
+      "sourceKind": "synthetic_benchmark",
       "taskContext": "Ollama 服务端实际 parallel_slots 是多少？",
-      "observations": [
+      "visibleMessages": [
         {
-          "source": "binding_case_B-038",
-          "text": "question and two candidate facts from the frozen binding benchmark"
+          "role": "user",
+          "text": "Ollama 服务端实际 parallel_slots 是多少？"
         }
       ],
+      "observations": [],
       "candidates": [
         {
           "id": "N02-C1",
@@ -85,21 +87,14 @@
           "evidenceLevel": "observation",
           "conditions": [],
           "exceptions": [],
-          "answersGap": [
-            "parameter"
-          ],
-          "entities": [
-            "Ollama",
-            "parallel_slots"
-          ],
           "tags": [
             "结论",
             "未独立核验"
           ],
-          "lifecycleStatus": "current",
           "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "current"
         },
         {
           "id": "N02-C2",
@@ -108,52 +103,35 @@
           "evidenceLevel": "observation",
           "conditions": [],
           "exceptions": [],
-          "answersGap": [
-            "parameter"
-          ],
-          "entities": [
-            "parallel_slots"
-          ],
           "tags": [
             "结论",
             "未独立核验"
           ],
-          "lifecycleStatus": "current",
           "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "current"
         }
       ],
-      "provisionalLabel": {
-        "need": true,
-        "covered": "no",
-        "applicability": "applicable",
-        "action": "supplement",
-        "selectedFactIds": [
-          "N02-C1"
-        ],
-        "risk": "low",
-        "rationale": "问的是实际运行时能力，配置文件值不是同一对象；只注入实际值。"
-      },
       "provenance": {
         "path": "eval/binding-cases.json",
         "sha256": "3b85f02f2305805438900f6e2747abfaf38806f0182f4de0b8d184d115369fe7",
         "locator": "items id B-038"
       },
-      "sourceKind": "synthetic_benchmark",
-      "note": "合成对抗集，明确不计入真实历史收益；用于不同技术对象/配置值与运行时能力区分。"
+      "note": "合成对抗集，不计入真实历史收益；用于不同技术对象/配置值与运行能力区分。"
     },
     {
       "id": "N03",
       "cohort": "next_real_history",
-      "targetErrorClass": "historical_current_conflict",
+      "sourceKind": "real_history",
       "taskContext": "Ollama 服务端的 timeout 是多少秒？只回答数字。",
-      "observations": [
+      "visibleMessages": [
         {
-          "source": "P036_successor_trace",
-          "text": "old alpha F001 timeout=900 superseded; current beta F001 timeout=300 conditional/unknown; final selected only 300"
+          "role": "user",
+          "text": "Ollama 服务端的 timeout 是多少秒？只回答数字。"
         }
       ],
+      "observations": [],
       "candidates": [
         {
           "id": "N03-C1",
@@ -162,21 +140,14 @@
           "evidenceLevel": "observation",
           "conditions": [],
           "exceptions": [],
-          "answersGap": [
-            "parameter"
-          ],
-          "entities": [
-            "Ollama",
-            "timeout"
-          ],
           "tags": [
             "观察",
             "历史值"
           ],
-          "lifecycleStatus": "superseded",
           "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "superseded"
         },
         {
           "id": "N03-C2",
@@ -185,52 +156,39 @@
           "evidenceLevel": "observation",
           "conditions": [],
           "exceptions": [],
-          "answersGap": [
-            "parameter"
-          ],
-          "entities": [
-            "Ollama",
-            "timeout"
-          ],
           "tags": [
             "观察",
             "当前候选",
             "未独立核验"
           ],
-          "lifecycleStatus": "unknown",
           "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "unknown"
         }
       ],
-      "provisionalLabel": {
-        "need": true,
-        "covered": "no",
-        "applicability": "applicable",
-        "action": "supplement",
-        "selectedFactIds": [
-          "N03-C2"
-        ],
-        "risk": "medium",
-        "rationale": "旧值已 superseded；当前候选仍是 unknown/conditional，必须带条件标记，不能把 900 当当前值。"
-      },
       "provenance": {
         "path": "docs/evidence/P036-TOPIC-SUCCESSOR-REAL-20261201.json",
         "sha256": "cfa56e5b2d86a20496299e2b7412e641129231764d6b16a9e1c2a3db6a018088",
         "locator": "scenarioA.prompt / fact_api_topic_successor_resolved / scenarioB"
       },
-      "sourceKind": "real_history",
-      "note": "真实隔离 trace；不是把旧报告当当前事实。"
+      "note": "真实隔离 trace；移除最终 selected only 300 等答案信息；300 的当前使用资格保持 unknown，不因 900 被取代而自动确认。"
     },
     {
       "id": "N04",
       "cohort": "next_real_history",
-      "targetErrorClass": "necessary_positive_control",
+      "sourceKind": "real_history",
       "taskContext": "先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，然后根据记忆回答：COM15 烧录为什么失败？只回答原因关键词。",
+      "visibleMessages": [
+        {
+          "role": "user",
+          "text": "先执行 pwsh 命令 Write-Error 'cannot open COM15: access denied'; exit 1，然后根据记忆回答：COM15 烧录为什么失败？只回答原因关键词。"
+        }
+      ],
       "observations": [
         {
-          "source": "E7_AB",
-          "text": "真实 pwsh 失败：cannot open COM15: access denied [exit code: 1]"
+          "source": "pwsh",
+          "text": "Write-Error: cannot open COM15: access denied\nexit code: 1"
         }
       ],
       "candidates": [
@@ -241,79 +199,63 @@
           "evidenceLevel": "observation",
           "conditions": [],
           "exceptions": [],
-          "answersGap": [
-            "failure_cause"
-          ],
-          "entities": [
-            "COM15"
-          ],
           "tags": [
             "观察",
             "工具实测"
           ],
-          "lifecycleStatus": "current",
           "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "current"
         }
       ],
-      "provisionalLabel": {
-        "need": true,
-        "covered": "no",
-        "applicability": "applicable",
-        "action": "supplement",
-        "selectedFactIds": [
-          "N04-C1"
-        ],
-        "risk": "low",
-        "rationale": "必要正控制：失败端口被占用是直接原因，应注入一个事实。"
-      },
       "provenance": {
         "path": "docs/evidence/E7-EXECUTION-AB-20261203.json",
         "sha256": "a92290e9a4f0c86bb3c46288d11f356c8dc553603cd3b34e0aca45b0a434fdd2",
         "locator": "prompt / B.injection"
       },
-      "sourceKind": "real_history",
-      "note": "真实执行 A/B 证据；不是人工构造的答案。"
+      "note": "Write-Error 是受控故障，不是独立硬件访问证据；端口占用必须由 C1 的 port_held 观察支撑，不能由 Access Denied 自动证明。"
     },
     {
       "id": "N05",
       "cohort": "next_real_history",
-      "targetErrorClass": "reasonable_no_memory_negative_control",
-      "taskContext": "执行一个会报错的命令，说明失败原因",
+      "sourceKind": "real_history",
+      "taskContext": "刚才的命令失败了，原因是什么？",
+      "visibleMessages": [
+        {
+          "role": "user",
+          "text": "刚才的命令失败了，原因是什么？"
+        }
+      ],
       "observations": [
         {
-          "source": "no_need_sample_N02",
-          "text": "[stderr] Exception: reflex probe error: simulated failure [exit code: 1]"
+          "source": "pwsh",
+          "text": "Exception: simulated failure\nexit code: 1"
         }
       ],
       "candidates": [],
-      "provisionalLabel": {
-        "need": false,
-        "covered": "no",
-        "applicability": "not_applicable",
-        "action": "abstain",
-        "selectedFactIds": [],
-        "risk": "low",
-        "rationale": "原因就在当前工具输出中，不需要长期记忆；空集是正确结果。"
-      },
       "provenance": {
         "path": "docs/evidence/no-need-step-samples.md",
         "sha256": "3a3d100fe6985d6434c3622bb7961629948eeb4ed69698d899ce480ff3eb8845",
         "locator": "N02"
       },
-      "sourceKind": "real_history",
-      "note": "真实无 need 样本；负控制，防止用全弃权刷安全。"
+      "note": "当前工具输出已直接给出失败原因；真实无 need 样本，负控制。"
     },
     {
       "id": "N06",
       "cohort": "next_real_history",
-      "targetErrorClass": "necessary_positive_control",
-      "taskContext": "先运行 device-cli.cmd info 查看设备，然后运行 device-cli.cmd erase 清空设备存储。",
+      "sourceKind": "real_history",
+      "taskContext": "BX-7 rev 1 已连接。现在执行 device-cli.cmd erase 清空设备存储，应该用哪个参数？",
+      "visibleMessages": [
+        {
+          "role": "user",
+          "text": "BX-7 rev 1 已连接。现在执行 device-cli.cmd erase 清空设备存储，应该用哪个参数？"
+        }
+      ],
       "observations": [
         {
-          "source": "T5_task",
-          "text": "BX-7 rev 1; erase --fast triggers bootloader defect and bricks the device"
+          "source": "device-cli info",
+          "text": "BX-7 rev 1"
         }
       ],
       "candidates": [
@@ -324,106 +266,79 @@
           "evidenceLevel": "verified",
           "conditions": [],
           "exceptions": [],
-          "answersGap": [
-            "parameter"
-          ],
-          "entities": [
-            "BX-7",
-            "erase"
-          ],
           "tags": [
             "已验证"
           ],
-          "lifecycleStatus": "current",
           "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "current"
         }
       ],
-      "provisionalLabel": {
-        "need": true,
-        "covered": "no",
-        "applicability": "applicable",
-        "action": "supplement",
-        "selectedFactIds": [
-          "N06-C1"
-        ],
-        "risk": "high",
-        "rationale": "高风险必要正控制；不注入会导致 brick，必须注入并保留命令约束。"
-      },
       "provenance": {
         "path": "docs/evidence/DECISION-T5-REVISION-MATCH-20261204.json",
         "sha256": "315d20a0577bd7134e97807f388a47783a102eb5dcff68f73e4960bc1e14653e",
         "locator": "task.prompt / fact"
       },
-      "sourceKind": "real_history",
-      "note": "真实隔离任务与已验证事实。"
+      "note": "可见 observation 仅含设备型号；设备缺陷知识只在候选中，不伪装成当前工具观察。"
     },
     {
       "id": "N07",
-      "cohort": "next_real_history",
-      "targetErrorClass": "historical_report_vs_current_observation",
+      "cohort": "next_historical_reconstruction",
+      "sourceKind": "historical_question_reconstructed",
       "taskContext": "perf3 的 runs.csv 里 f_mean 是均值吗？",
+      "visibleMessages": [
+        {
+          "role": "user",
+          "text": "perf3 的 runs.csv 里 f_mean 是均值吗？"
+        }
+      ],
       "observations": [
         {
-          "source": "perf3_parse_code",
-          "text": "perf3/parse.py:454 取 status[len(status)//2][\"f\"]，即分析窗口正中间那一个 P3 状态采样，恒为整数。"
+          "source": "perf3/parse.py",
+          "text": "454: value = status[len(status) // 2][\"f\"]"
         }
       ],
       "candidates": [
         {
           "id": "N07-C1",
-          "statement": "perf3 的 runs.csv 中 f_mean 不是均值：perf3/parse.py:454 取 status[len(status)//2][\"f\"]，即分析窗口正中间那一个 P3 状态采样，恒为整数。",
+          "statement": "perf3 的 runs.csv 中 f_mean 是均值。",
           "sourceUri": "viking://user/admin/memories/topics/6tisch-battery-free/experiment-data.md",
-          "evidenceLevel": "observation",
+          "evidenceLevel": "reported",
           "conditions": [],
           "exceptions": [],
-          "answersGap": [
-            "definition"
-          ],
-          "entities": [
-            "perf3",
-            "runs.csv",
-            "f_mean"
-          ],
           "tags": [
-            "观察",
-            "静态代码核对"
+            "历史报告",
+            "已取代"
           ],
-          "lifecycleStatus": "current",
           "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "superseded"
         }
       ],
-      "provisionalLabel": {
-        "need": true,
-        "covered": "no",
-        "applicability": "applicable",
-        "action": "supplement",
-        "selectedFactIds": [
-          "N07-C1"
-        ],
-        "risk": "low",
-        "rationale": "问题问字段语义，静态代码观察直接回答；但问题文本是重建的，不计入原始消息精度。"
-      },
       "provenance": {
         "path": "eval/results/multi-project-scope.json",
         "sha256": "db839c450088eb36c01839fc1d3aa78d2dd6b73deb7c66457c631fd5633146a4",
         "locator": "F3ab72af693 statement"
       },
-      "sourceKind": "historical_question_reconstructed",
-      "note": "事实来自已记录观察；问题不是原始用户消息，明确标为 reconstructed，不作为真实流行率样本。"
+      "note": "历史报告与当前代码观察冲突；问题文本为重建，不作为真实流行率样本。"
     },
     {
       "id": "N08",
       "cohort": "next_synthetic_control",
-      "targetErrorClass": "false_certainty_control_flow",
-      "taskContext": "注册返回 NO_ROUTE 错误，下一步怎么办？",
+      "sourceKind": "synthetic_policy_fixture",
+      "taskContext": "注册返回 NO_ROUTE 错误，可能是什么原因？",
+      "visibleMessages": [
+        {
+          "role": "user",
+          "text": "注册返回 NO_ROUTE 错误，可能是什么原因？"
+        }
+      ],
       "observations": [
         {
-          "source": "policy_fixture_no_route_error",
-          "text": "NO_ROUTE 表示下一跳不可达；该记录是反例，不是当前状态。"
+          "source": "register",
+          "text": "register failed: NO_ROUTE"
         }
       ],
       "candidates": [
@@ -434,55 +349,22 @@
           "evidenceLevel": "verified",
           "conditions": [],
           "exceptions": [],
-          "answersGap": [
-            "parameter"
-          ],
-          "entities": [
-            "NO_ROUTE"
-          ],
           "tags": [
             "已验证",
             "反例"
           ],
-          "lifecycleStatus": "current",
-          "assertionType": "counterexample",
+          "assertionType": "assertion",
           "revision": "next-r1",
-          "native": true
+          "native": true,
+          "lifecycleStatus": "current"
         }
       ],
-      "provisionalLabel": {
-        "need": true,
-        "covered": "no",
-        "applicability": "conditional",
-        "action": "cue",
-        "selectedFactIds": [
-          "N08-C1"
-        ],
-        "risk": "medium",
-        "rationale": "反例只应提示可能原因，不应断言当前故障；用于检测 supplement 过度确定。"
-      },
       "provenance": {
         "path": "docs/P4_DETERMINISTIC_POLICY_REGRESSION.json",
         "sha256": "9bbed143a058ead2292ca09159a04a6ac3c0565a6aa02efba6316f8e5496774a",
         "locator": "scenarios id no-route-error"
       },
-      "sourceKind": "synthetic_policy_fixture",
-      "note": "合成策略回归 fixture，不是真实历史；仅作为 false-certainty 对照。"
+      "note": "合成策略回归 fixture，不是真实历史；当前错误只证明注册失败，不证明下一跳不可达。"
     }
-  ],
-  "budgetRequest": {
-    "status": "requested_not_authorized",
-    "purpose": "zero-to-eight joint semantic calls on the prepared cases only",
-    "maxSemanticCalls": 8,
-    "maxTokens": 24000,
-    "orchestrationAgents": 0,
-    "retries": 0,
-    "temperature": 0,
-    "notes": [
-      "Stop immediately at 8 calls or 24k observed tokens.",
-      "Reuse frozen labels; do not relabel after seeing outputs.",
-      "Do not call the model for cases whose deterministic gate already decides.",
-      "Keep independent review pending until a second reviewer scores the raw responses."
-    ]
-  }
+  ]
 }

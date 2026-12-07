@@ -2,7 +2,10 @@ import { splitTags, detectCondition, detectException, detectHedge, detectNegatio
 import { factIdentity } from "./identity.mjs";
 import { classifyAssertion } from "./assertion.mjs";
 
-const FACT_LINE = /^\s*[-*]\s+(F\d{3,}|X[0-9a-f]{12})\s*[\[【]([^\]】]*)[\]】]\s*(.*)$/;
+// Native ids may carry a disambiguating suffix (F001a/F001b) when one
+// historical document was split into two independently citable assertions.
+// The numeric body stays the production id; the suffix is part of nativeId.
+const FACT_LINE = /^\s*[-*]\s+(F\d{3,}[a-z]?|X[0-9a-f]{12})\s*[\[【]([^\]】]*)[\]】]\s*(.*)$/;
 
 const TAG_LEVELS = {
   "已验证": "verified",

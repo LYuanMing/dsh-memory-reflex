@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-call-budget-ledger",
+  "policy": {
+    "maxCalls": 8,
+    "maxTokens": 24000
+  },
+  "createdAt": "2026-12-07T03:40:41.286Z",
+  "updatedAt": "2026-12-07T03:40:50.372Z",
+  "calls": [
+    {
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-01",
+      "kind": "semantic_joint",
+      "status": "ok",
+      "source": "N03",
+      "estimatedTokens": 2449,
+      "tokens": {
+        "total": 768,
+        "prompt": 696,
+        "completion": 72,
+        "unknown": false
+      },
+      "at": "2026-12-07T03:40:41.339Z",
+      "meta": {
+        "caseId": "N03",
+        "model": "deepseek-v4.1-flash",
+        "inputEstimate": 1449,
+        "maxOutput": 900,
+        "endpointHost": "opencode.ai"
+      },
+      "latencyMs": 2352,
+      "detail": null,
+      "finishedAt": "2026-12-07T03:40:43.692Z"
+    },
+    {
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-02",
+      "kind": "semantic_joint",
+      "status": "ok",
+      "source": "N04",
+      "estimatedTokens": 2523,
+      "tokens": {
+        "total": 886,
+        "prompt": 774,
+        "completion": 112,
+        "unknown": false
+      },
+      "at": "2026-12-07T03:40:43.696Z",
+      "meta": {
+        "caseId": "N04",
+        "model": "deepseek-v4.1-flash",
+        "inputEstimate": 1523,
+        "maxOutput": 900,
+        "endpointHost": "opencode.ai"
+      },
+      "latencyMs": 2251,
+      "detail": null,
+      "finishedAt": "2026-12-07T03:40:45.952Z"
+    },
+    {
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-03",
+      "kind": "semantic_joint",
+      "status": "ok",
+      "source": "N06",
+      "estimatedTokens": 2422,
+      "tokens": {
+        "total": 824,
+        "prompt": 727,
+        "completion": 97,
+        "unknown": false
+      },
+      "at": "2026-12-07T03:40:45.973Z",
+      "meta": {
+        "caseId": "N06",
+        "model": "deepseek-v4.1-flash",
+        "inputEstimate": 1422,
+        "maxOutput": 900,
+        "endpointHost": "opencode.ai"
+      },
+      "latencyMs": 2649,
+      "detail": null,
+      "finishedAt": "2026-12-07T03:40:48.623Z"
+    },
+    {
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-04",
+      "kind": "semantic_joint",
+      "status": "ok",
+      "source": "N08",
+      "estimatedTokens": 2333,
+      "tokens": {
+        "total": 727,
+        "prompt": 629,
+        "completion": 98,
+        "unknown": false
+      },
+      "at": "2026-12-07T03:40:48.637Z",
+      "meta": {
+        "caseId": "N08",
+        "model": "deepseek-v4.1-flash",
+        "inputEstimate": 1333,
+        "maxOutput": 900,
+        "endpointHost": "opencode.ai"
+      },
+      "latencyMs": 1728,
+      "detail": null,
+      "finishedAt": "2026-12-07T03:40:50.365Z"
+    }
+  ],
+  "verification": {
+    "totalUsageVerified": false,
+    "reason": "all_calls_have_observed_or_explicitly_estimated_usage"
+  },
+  "runId": "2026-12-07T03-40-41-285Z-live",
+  "finishedAt": "2026-12-07T03:40:50.384Z",
+  "events": [
+    {
+      "at": "2026-12-07T03:40:41.340Z",
+      "type": "reserve",
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-01",
+      "caseId": "N03",
+      "estimatedTokens": 2449,
+      "inputEstimate": 1449,
+      "maxOutput": 900
+    },
+    {
+      "at": "2026-12-07T03:40:43.693Z",
+      "type": "settle",
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-01",
+      "caseId": "N03",
+      "status": "ok",
+      "tokens": {
+        "total": 768,
+        "prompt": 696,
+        "completion": 72
+      },
+      "latencyMs": 2352,
+      "httpStatus": 200
+    },
+    {
+      "at": "2026-12-07T03:40:43.701Z",
+      "type": "reserve",
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-02",
+      "caseId": "N04",
+      "estimatedTokens": 2523,
+      "inputEstimate": 1523,
+      "maxOutput": 900
+    },
+    {
+      "at": "2026-12-07T03:40:45.953Z",
+      "type": "settle",
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-02",
+      "caseId": "N04",
+      "status": "ok",
+      "tokens": {
+        "total": 886,
+        "prompt": 774,
+        "completion": 112
+      },
+      "latencyMs": 2251,
+      "httpStatus": 200
+    },
+    {
+      "at": "2026-12-07T03:40:45.973Z",
+      "type": "reserve",
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-03",
+      "caseId": "N06",
+      "estimatedTokens": 2422,
+      "inputEstimate": 1422,
+      "maxOutput": 900
+    },
+    {
+      "at": "2026-12-07T03:40:48.624Z",
+      "type": "settle",
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-03",
+      "caseId": "N06",
+      "status": "ok",
+      "tokens": {
+        "total": 824,
+        "prompt": 727,
+        "completion": 97
+      },
+      "latencyMs": 2649,
+      "httpStatus": 200
+    },
+    {
+      "at": "2026-12-07T03:40:48.637Z",
+      "type": "reserve",
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-04",
+      "caseId": "N08",
+      "estimatedTokens": 2333,
+      "inputEstimate": 1333,
+      "maxOutput": 900
+    },
+    {
+      "at": "2026-12-07T03:40:50.366Z",
+      "type": "settle",
+      "id": "p4-next-2026-12-07T03-40-41-285Z-live-04",
+      "caseId": "N08",
+      "status": "ok",
+      "tokens": {
+        "total": 727,
+        "prompt": 629,
+        "completion": 98
+      },
+      "latencyMs": 1728,
+      "httpStatus": 200
+    }
+  ],
+  "summary": {
+    "calls": 4,
+    "remainingCalls": 4,
+    "observedTokens": 3205,
+    "reservedTokens": 0,
+    "committedTokens": 3205,
+    "unknownTokenCalls": 0,
+    "maxCalls": 8,
+    "maxTokens": 24000,
+    "totalUsageVerified": false
+  }
+}

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "p4-baseline-recovery",
-  "generatedAt": "2026-12-06T17:22:26.854Z",
+  "generatedAt": "2026-12-07T04:03:45.830Z",
   "modelCalls": 0,
-  "scope": "P4-C A/B/C/D pilot baseline availability; no production service used, no 1939 restore, no task run.",
+  "scope": "P4-C A/B/C/D pilot baseline availability; isolated p510-cas runtime smoke only; no production service, no 1939 restore, no task run, zero model calls.",
   "B": {
     "arm": "official native recall (@openviking/dsh-memory-plugin)",
     "plugin": {
@@ -20,7 +20,8 @@
       "installed": true,
       "versionMatches": true,
       "nodeCheck": "pass",
-      "evidence": "package.json version 0.5.42 equals PLUGIN_VERSION; index.mjs node --check exit 0"
+      "evidence": "package.json version 0.5.42 equals PLUGIN_VERSION; index.mjs node --check exit 0",
+      "runtimeSmoke": "pass"
     },
     "runtimeRequirements": {
       "server": "OpenViking server with viking://~ home alias support",
@@ -29,33 +30,59 @@
       "identity": "uid/peer scope separate from production"
     },
     "observedEnvironment": {
-      "listeningPorts": [
-        1934
-      ],
-      "port1939": "not_listening",
-      "port1949": "not_listening",
-      "ollama11434": "listening",
-      "productionServer": "127.0.0.1:1934 (must not be used)"
+      "isolatedServer": "http://127.0.0.1:1957",
+      "isolatedServerJob": "pwsh-c8907646c9134b36",
+      "embeddingStub": "http://127.0.0.1:1949/v1",
+      "embeddingStubJob": "pwsh-3c0c868351354ed7",
+      "productionServer": "127.0.0.1:1934 (not used)",
+      "port1939": "not_listening / not restored",
+      "store": "D:/OpenVikingData/_work/p510-cas/storage (CAS test topics, not P4 frozen corpus)"
     },
     "blockedBy": [
-      "No isolated OpenViking server/store with the frozen P4 corpus exists.",
-      "The only live OpenViking server is production 1934; B must not point at it.",
-      "Starting an isolated server requires a copied store and corpus indexing; embedding calls would be new real model calls outside this round's zero-call authorization.",
-      "Restoring 1939 is explicitly disallowed as the experimental solution."
+      "No P4 frozen corpus is mounted; the isolated p510-cas store contains CAS test topics and two P4-C smoke fixtures.",
+      "Official plugin recall is a global user-root recall, not a P4 scope-aware/need-aware selection.",
+      "The embedding endpoint is a deterministic 1024-d stub, so retrieval ranking is plumbing evidence, not quality evidence.",
+      "No DSH model turn ran; this is a zero-model-call runtime smoke, not a task baseline."
     ],
-    "recoverableInIsolation": "conditionally_yes",
-    "recoveryExecuted": false,
+    "recoverableInIsolation": "runtime_smoke_passed_isolated_p510_cas",
+    "recoveryExecuted": true,
     "nextSteps": [
-      "Create an isolated workspace under eval/results/p4c-ov with a copied frozen topic corpus and separate credentials.",
-      "Start an isolated OpenViking server on a non-production port (not 1939).",
-      "Install the unmodified 0.5.42 plugin into a dedicated headless DSH profile with OPENVIKING_* pointing at that server.",
-      "Verify dump-config shows the official plugin and no production capture/commit; then run one smoke recall with a fixed query."
+      "Mount a frozen P4 corpus with real or explicitly simulated embeddings before any quality comparison.",
+      "Run one controlled DSH model turn only after a separate budget authorization; do not treat this smoke as a task baseline.",
+      "Keep production 1934 out of every B path."
     ],
     "constraints": [
       "Do not use 1934",
       "Do not restore 1939",
       "Do not manually preselect knowledge and call it official recall"
-    ]
+    ],
+    "smoke": {
+      "ranAt": "2026-12-07T04:03:45.830Z",
+      "modelCalls": 0,
+      "dshProfile": "p4c-b-headless",
+      "dumpConfigExit": 0,
+      "dumpConfigShowsPlugin": true,
+      "config": {
+        "baseUrl": "http://127.0.0.1:1957",
+        "account": "default",
+        "user": "p510cas",
+        "peerId": "p510cas",
+        "autoRecallDefaultObserved": false,
+        "autoRecallEnabledBy": "OPENVIKING_AUTO_RECALL=true"
+      },
+      "recall": {
+        "buildRecallBlock": "ok",
+        "entries": 9,
+        "usedTokens": 378,
+        "rewrite": "off",
+        "includesP4cTimeout": true,
+        "runtimeRecallMessage": "non_null",
+        "logStages": [
+          "recall_context_assembled"
+        ]
+      },
+      "caveat": "The block included p4c-timeout.md but not p4c-com15.md; with the deterministic stub this is a plumbing result, not a relevance claim."
+    }
   },
   "C": {
     "arm": "frozen old Reflex Active",
@@ -75,7 +102,8 @@
         "fail": 0,
         "durationMs": 2963,
         "verifiedAt": "2026-12-06T17:22:26.855Z"
-      }
+      },
+      "runtimeSmoke": "pass"
     },
     "runtimeRequirements": {
       "dshProfile": "dedicated headless profile",
@@ -84,28 +112,45 @@
       "knowledgeSnapshot": "frozen P4 corpus"
     },
     "blockedBy": [
-      "Source and tests are reproducible, but this build is not installed in an isolated DSH profile.",
-      "An Active run needs an isolated retrieval backend and frozen knowledge snapshot; that backend is the same missing dependency as B.",
-      "P4-C task runs are not authorized in this zero-call round; installing and running would be a new experiment, not a baseline check.",
+      "No P4 frozen corpus is mounted; only two smoke fixtures were written under topics/p4c.",
+      "No DSH model turn ran; the smoke exercised the app lifecycle directly with a fake context.",
+      "No task-level success judge or frozen task workspace exists.",
       "mode=off must not be reported as old Reflex Active."
     ],
-    "recoverableInIsolation": "source_yes_runtime_not_attempted",
-    "recoveryExecuted": false,
+    "recoverableInIsolation": "runtime_smoke_passed_isolated_p510_cas",
+    "recoveryExecuted": true,
     "nextSteps": [
-      "Build/install this exact worktree into a dedicated headless DSH profile.",
-      "Point it at the same isolated retrieval backend used by B.",
-      "Confirm dump-config mode=active and the frozen build fingerprint before any task run.",
-      "Run only the previously authorized T3/T6 A-D pilot after separate budget confirmation."
+      "Mount a frozen P4 corpus / task workspace before any T3/T6 run.",
+      "Add an external success judge and a separately authorized model budget.",
+      "Do not substitute a P3 mode=off run for C."
     ],
     "constraints": [
       "Do not use mode=off as C",
       "Do not hand-inject preselected facts",
       "Do not claim four-arm results"
-    ]
+    ],
+    "smoke": {
+      "ranAt": "2026-12-07T04:03:45.830Z",
+      "modelCalls": 0,
+      "dshProfile": "p4c-headless",
+      "dumpConfigExit": 0,
+      "activeBuild": {
+        "fingerprint": "sha256:5f87e44c65a9a6d147f983169e5688a3fd6a3b54429b0eb1caa38db415f630a0",
+        "version": "0.1.0",
+        "files": 80
+      },
+      "agentCreated": true,
+      "toolFailure": "cannot open COM15: access denied",
+      "secondPreStepInjectedMessages": 1,
+      "needs": 2,
+      "candidates": 2,
+      "injectedSourceUri": "viking://user/p510cas/memories/topics/p4c/p4c-com15.md",
+      "injectionExcerpt": "<memory-reflex epoch=\"0\">...<need id=\"need-145...\" kind=\"knowledge\" gap=\"failure_cause\">- [F002｜观察] COM15 被占用（port_held=true），无法打开串口。</need>...</memory-reflex>"
+    }
   },
   "fourArmPilot": {
     "executed": false,
-    "reason": "B and C runtime baselines unavailable; this round made zero model calls",
+    "reason": "B and C runtime smoke now pass on isolated p510-cas with zero model calls, but no frozen P4 corpus, task workspace or success judge exists; the task pilot remains unexecuted.",
     "approvedScale": "T3/T6 x A/B/C/D = 8 runs",
     "notApproved": "48-run full experiment"
   },
@@ -121,10 +166,15 @@
     ],
     "runs": 4,
     "status": "requires separate authorization",
-    "notYetRun": true
+    "notYetRun": true,
+    "note": "Runtime smoke is available; 4-run A/D plan still requires frozen task fixtures and separate authorization."
   },
   "evidence": {
     "officialPluginPackage": "c8c4f5950ee8e8038072d1d459f0f93ab21c628ce79635d275a2fa14141c4c04",
-    "oldReflexPackage": "0b248641f7372501f664c657d1f2106c171108162ac6cdfdc6102687fed509c4"
+    "oldReflexPackage": "0b248641f7372501f664c657d1f2106c171108162ac6cdfdc6102687fed509c4",
+    "isolatedServer": "http://127.0.0.1:1957 (p510-cas; not P4 frozen corpus)",
+    "embeddingStub": "http://127.0.0.1:1949/v1 (deterministic 1024-d)",
+    "cSmoke": "docs/evidence/p4c-baseline-smoke-20261207.json",
+    "bSmoke": "docs/evidence/p4c-baseline-smoke-20261207.json"
   }
 }

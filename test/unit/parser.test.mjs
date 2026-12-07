@@ -68,3 +68,13 @@ test("question entities keep a long technical attribute after the owner", () => 
   assert.ok(entities.includes("OpenViking"));
   assert.ok(entities.includes("commitTokenThreshold"));
 });
+
+test("parses disambiguated native ids F001a/F001b without merging them into F001", () => {
+  const doc = "# split\n\n- F001a [观察] 第一个独立断言。\n- F001b [观察] 第二个独立断言。\n- F001 [观察] 未带后缀的父断言。\n";
+  const d = parseTopicsDocument(doc, { uri, docRevision: "d1", scopeUri: uri });
+  assert.equal(d.facts.length, 3);
+  assert.deepEqual(d.facts.map((f) => f.nativeId), ["F001a", "F001b", "F001"]);
+  assert.equal(new Set(d.facts.map((f) => f.id)).size, 3);
+  assert.match(d.facts[0].id, /^F[0-9a-f]{10}$/);
+  assert.notEqual(d.facts[0].id, d.facts[2].id);
+});

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "kind": "p4-readiness-v2",
-  "generatedAt": "2026-12-06T17:41:58.547Z",
+  "generatedAt": "2026-12-07T04:05:30.964Z",
   "code": {
     "head": "21a8c9b900d0e4dda515a70acf20dbfa073d773e",
     "branch": "joint/m14964-integration",
@@ -9,11 +9,11 @@
     "runtimeFingerprint": "sha256:4ceec6bd91a7c8dda32d8657bb54c86954d3349d81c00d0f84d389394146613c",
     "pluginVersion": "0.1.0",
     "p4bRuntimeState": "docs/P4B_RUNTIME_STATE.json",
-    "note": "P4-B ran on a dirty worktree; its 4cee... fingerprint predates the decision-sufficiency and zero-call evaluation modules. The current worktree fingerprint is d0c4..., so the P4-B result is not a measurement of the current runtime.",
+    "note": "P4-B ran on a dirty worktree; its 4cee... fingerprint predates the decision-sufficiency, p3-uncertainty and zero-call evaluation modules. The current worktree fingerprint is bc735..., so P4-B is not a measurement of the current runtime.",
     "worktree": "tested_before_commit",
-    "currentRuntimeFingerprint": "sha256:d0c4893f719c66e5f5e7bf09d2c4933b19911b397e894a3d25d25ff4a7e3113d",
+    "currentRuntimeFingerprint": "sha256:bc735575c146bc039fe7b0b392de5ce56f52d46351fc0fb740287413f597fec6",
     "runtimeFilesAtP4b": 82,
-    "currentRuntimeFiles": 83,
+    "currentRuntimeFiles": 84,
     "p4bTestedCommit": "013ceab79dadb33642303fbc60f681106d5e229c"
   },
   "decision": {
@@ -60,14 +60,14 @@
       },
       "tests": {
         "status": "pass",
-        "tests": 751,
-        "pass": 733,
+        "tests": 755,
+        "pass": 737,
         "fail": 0,
         "skipped": 18,
         "evidence": [
-          "docs/evidence/tests-p4-trigger.txt"
+          "docs/evidence/tests-p4-next-20261207.txt"
         ],
-        "note": "npm test after decision-sufficiency, zero-call replay, P3 consistency and call-budget additions: 751 total, 733 pass, 18 skipped, 0 fail. Historical full-live suites are not re-run."
+        "note": "npm test after F001a/F001b parser support and the p3-uncertainty test: 755 total, 737 pass, 18 skipped, 0 fail. Historical full-live suites are not re-run."
       },
       "realDshP3Request": {
         "status": "pass_single_path",
@@ -147,24 +147,27 @@
         ],
         "executedRuns": 0,
         "evidence": "docs/P4_TASK_CAUSAL_STATUS.json",
-        "baselineUnavailable": [
-          "B",
-          "C"
-        ],
+        "baselineUnavailable": [],
         "eArm": "not_enabled",
         "budgetUsed": 0,
-        "note": "All tasks are not_run; no task-level benefit is measured.",
+        "note": "All tasks are not_run; B/C runtime smoke is available, but no frozen P4 corpus/task judge and no task-level benefit is measured.",
         "baselineRecovery": "docs/P4_BASELINE_RECOVERY.json",
         "baselineDetail": {
           "B": {
-            "status": "unavailable_conditionally_recoverable",
-            "reason": "no isolated OpenViking server/frozen corpus; production 1934 forbidden; 1939 restore forbidden"
+            "status": "runtime_smoke_passed_isolated",
+            "reason": "p4c-b-headless dump-config exit 0; official 0.5.42 recallMessage returned 9 entries / 378 tokens against isolated 1957; zero model calls",
+            "caveat": "CAS test store, not P4 frozen corpus; deterministic embedding stub; no task run"
           },
           "C": {
-            "status": "source_reproducible_runtime_not_attempted",
-            "reason": "worktree 9a749c4 tests 723/704 pass/19 skip/0 fail; not installed in isolated DSH; mode=off cannot substitute"
+            "status": "runtime_smoke_passed_isolated",
+            "reason": "p4c-headless dump-config exit 0; frozen Reflex 9a749c4 fingerprint 5f87... injected F002 after COM15 error; zero model calls",
+            "caveat": "two smoke fixtures only, not P4 frozen corpus; no task run"
           }
-        }
+        },
+        "baselineSmokeAvailable": [
+          "B",
+          "C"
+        ]
       },
       "dshSupplementPaths": {
         "status": "partial_post_gate_only",
@@ -212,7 +215,7 @@
         "actionable": 6,
         "adapterOnly": 2,
         "finalErrorCases": 14,
-        "finalErrorCasesCaughtByOldOrActionable": 8,
+        "finalErrorCasesCaughtByOldOrActionable": 6,
         "falseCertaintyCovered": [
           "S02",
           "S05",
@@ -222,7 +225,7 @@
           "S14",
           "S15"
         ],
-        "note": "The check catches generic shape/condition/unit/object gaps without case ids. S02/S05 are adapter-only because P3 admits no Need; they are not counted as production benefit. Four final errors have no trigger at all and two more are only adapter-only.",
+        "note": "The check catches generic shape/condition/unit/object gaps without case ids. S02/S05 are adapter-only because P3 admits no Need. Four final errors have no trigger at all (S04, S11, S12, S22); two more are old-trigger-only and not on the actionable path (S18, R01).",
         "finalErrorsOnNoTriggerPath": [
           "S04",
           "S11",
@@ -235,7 +238,9 @@
           "S05",
           "S11",
           "S12",
-          "S22"
+          "S18",
+          "S22",
+          "R01"
         ]
       },
       "zeroCallReplay": {
@@ -286,27 +291,64 @@
         "note": "18/20 is a semantic subcategory, not a budget pass. Calibration, isolation smoke, headless orchestration and failures all count."
       },
       "nextSemanticCases": {
-        "status": "prepared_not_run",
-        "evidence": "docs/P4_NEXT_SEMANTIC_CASES.json",
+        "status": "finished_live_with_mixed_signal",
+        "evidence": "docs/P4_NEXT_SEMANTIC_RESULT.json",
         "cases": 8,
         "realHistory": 5,
         "syntheticControls": 3,
         "budgetRequest": {
           "maxSemanticCalls": 8,
           "maxTokens": 24000,
-          "status": "requested_not_authorized"
+          "status": "used_4_of_8_calls_3205_of_24000_tokens"
         },
-        "note": "No case was run; labels are provisional author-only and not gold."
+        "note": "B fixes N03 (observe accepted) and N06 (exact supplement), but N04 L2 chose observe instead of supplement and N08 L2 chose forbidden supplement instead of cue. Labels are provisional author-only; no independent review. Result is fixture-level, not task-level.",
+        "labels": "docs/P4_NEXT_SEMANTIC_LABELS.json",
+        "budgetLedger": "docs/P4_NEXT_BUDGET_LEDGER.json",
+        "requests": "docs/P4_NEXT_SEMANTIC_REQUESTS.jsonl",
+        "responses": "docs/P4_NEXT_SEMANTIC_RESPONSES.jsonl",
+        "runId": "2026-12-07T03-40-41-285Z-live",
+        "model": "deepseek-v4.1-flash",
+        "liveCalls": 4,
+        "tokens": 3205,
+        "triggered": 4,
+        "a": {
+          "errors": 4,
+          "correct": 4,
+          "unnecessaryInjections": 1,
+          "missedNecessary": 3
+        },
+        "b": {
+          "errors": 2,
+          "correct": 6,
+          "unnecessaryInjections": 1,
+          "missedNecessary": 1
+        },
+        "transitions": {
+          "both_correct": 4,
+          "a_wrong_b_correct": 2,
+          "a_correct_b_wrong": 0,
+          "both_wrong": 2
+        },
+        "corrections": [
+          "N03",
+          "N06"
+        ],
+        "remainingErrors": [
+          "N04",
+          "N08"
+        ],
+        "report": "docs/P4_NEXT_SEMANTIC_REPORT.md"
       }
     },
     "blockers": [
       "independent review of frozen labels not completed",
-      "four final-error cases remain untriggered (S04, S11, S12, S22); two more are triggered only by the adapter (S02, S05)",
+      "four final-error cases remain untriggered (S04, S11, S12, S22); two are adapter-only (S02, S05) and two are old-trigger-only (S18, R01)",
       "P3 consistency is fixture-limited: all admitted Needs abstain at gap_not_covered due missing answersGap annotations",
-      "total model usage is not verified; budget state is EXCEEDED at 28/20 observed calls",
-      "P4-C not executed; B and C runtime baselines unavailable",
+      "old P4-B ledger is EXCEEDED at 28/20 observed calls and total usage is not independently verified; the separate 8-case next run used 4/8 calls and 3205/24000 tokens",
+      "P4-C task causal pilot not executed; B/C only runtime smoke, no frozen P4 corpus or task judge",
       "archive_187 concrete mapping unavailable",
-      "real-DSH coverage remains partial for post-gate and potential paths"
+      "real-DSH coverage remains partial for post-gate and potential paths",
+      "next semantic live result has 2 remaining action errors (N04, N08) and provisional labels; no independent review"
     ]
   },
   "productionReleaseReadiness": {
@@ -409,7 +451,8 @@
     "task-level effect of the semantic judge",
     "production benefit of the Decision Sufficiency trigger",
     "whether L2 resolves the newly triggered cases",
-    "real task effect of the next semantic cases"
+    "real task effect of the next semantic cases",
+    "task-level benefit of the B arm on the next semantic cases"
   ],
-  "conclusion": "Zero-call trigger repair catches generic false-certainty shapes (8 triggers, 6 actionable) and the existing 10 L2 responses replay without new calls. The full observed budget is EXCEEDED at 28/20; four final-error cases remain untriggered and two are adapter-only; P3 consistency is fixture-limited; P4-C remains unavailable. P4-B stays PARTIAL and production Active remains blocked."
+  "conclusion": "The zero-call trigger repair and the new 8-case live run are complete: A/B errors are 4/2, with N04 and N08 still wrong and labels provisional. The old P4-B ledger remains EXCEEDED at 28/20; the new run used 4/8 calls and 3205/24000 tokens. B and C now have isolated runtime smoke, but P4-C task-causal remains not executed. P4-B stays PARTIAL and production Active remains blocked."
 }

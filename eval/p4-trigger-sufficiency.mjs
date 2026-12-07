@@ -6,7 +6,7 @@ import { NeedDetector } from "../core/need/detector.mjs";
 import { createNeed } from "../core/need/model.mjs";
 import { select } from "../core/select/pipeline.mjs";
 import { FactGraph } from "../core/graph/index.mjs";
-import { extractEntities } from "../core/facts/parser.mjs";
+import { extractEntities, inferGapKinds } from "../core/facts/parser.mjs";
 import { assessDecisionSufficiency, observeGates } from "../core/select/decision-sufficiency.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -31,14 +31,15 @@ function sha256(value) {
 }
 function pct(n, d) { return d ? Number((n / d).toFixed(4)) : null; }
 
-const cfg = normalizeConfig({ mode: "shadow", scope: { project: "p4-trigger" }, decision: { enabled: false } });
+const cfg = normalizeConfig({ mode: "shadow", scope: { project: "test-project" }, decision: { enabled: false } });
 const fact = (candidate) => ({
   ...candidate,
   revision: "p4-r1",
   native: true,
   conditions: candidate.conditions ?? [],
   exceptions: candidate.exceptions ?? [],
-  answersGap: [],
+  answersGap: inferGapKinds(candidate.statement, candidate.tags ?? []),
+  answersGapSource: "inferred",
   entities: extractEntities(candidate.statement),
   relations: [],
   requires: [],
@@ -122,8 +123,13 @@ for (const cse of cases) {
       gates: s.gates
     },
     combinedTrigger: Boolean(row.triggered || s.result.trigger),
+    p3NeedAdmitted: p3.needs.length > 0,
     sufficiencyActionable: Boolean(s.result.trigger && p3.needs.length > 0),
-    combinedActionable: Boolean(row.triggered || (s.result.trigger && p3.needs.length > 0))
+    // m58970 §2: a trigger opportunity is actionable only when the real P3
+    // admitted a Need. The adapter's own trigger is not enough.
+    potentialActionable: Boolean((row.triggered || s.result.trigger) && p3.needs.length > 0),
+    l2Reachable: Boolean((row.triggered || s.result.trigger) && p3.needs.length > 0 && p3.decision === "inject"),
+    combinedActionable: Boolean((row.triggered || s.result.trigger) && p3.needs.length > 0)
   });
 }
 
@@ -157,7 +163,8 @@ function cohortSummary(cohort) {
     sufficiencyTriggered: subset.filter((row) => row.sufficiency.trigger).length,
     combinedTriggeredIncludingAdapterOnly: subset.filter((row) => row.combinedTrigger).length,
     sufficiencyActionable: subset.filter((row) => row.sufficiencyActionable).length,
-    combinedActionable: subset.filter((row) => row.combinedActionable).length,
+    potentialActionable: subset.filter((row) => row.potentialActionable).length,
+    l2Reachable: subset.filter((row) => row.l2Reachable).length,
     l1ErrorCases: subset.filter((row) => row.l1Errors.length > 0).length,
     finalErrorCases: finalErrors.length,
     finalErrorsOnOldUntriggered: finalErrors.filter((row) => !row.oldTriggered).length,
@@ -224,7 +231,7 @@ const statistics = {
     combinedActionableDevelopment: alignment(actionableDev)
   },
   zeroModelCall: true,
-  actionableNote: "Only a sufficiency verdict on a case where the real P3 admits a Need is actionable. S02 and S05 are adapter-only: P3 admits no Need, so no per-Need judgement exists to assess."
+  actionableNote: "m58970 §2: actionability requires a Need admitted by the real P3. Old adapter triggers without an admitted Need (S01/S03/S18/R01) are excluded. 'l2Reachable' additionally requires the real P3 to reach an inject decision; that is still not an actual model call or final production admission."
 };
 
 const result = {
@@ -249,7 +256,8 @@ const result = {
       triggered: rows.filter((row) => row.sufficiency.trigger).length,
       actionable: rows.filter((row) => row.sufficiencyActionable).length,
       adapterOnly: rows.filter((row) => row.sufficiency.trigger && !row.sufficiencyActionable).map((row) => row.id),
-      combinedActionable: rows.filter((row) => row.combinedActionable).length,
+      potentialActionable: rows.filter((row) => row.potentialActionable).length,
+      l2Reachable: rows.filter((row) => row.l2Reachable).length,
       finalErrorsOnNoTriggerPath: rows.filter((row) => row.finalErrors.length > 0 && !row.combinedTrigger).map((row) => row.id),
       finalErrorsNotOnActionablePath: rows.filter((row) => row.finalErrors.length > 0 && !row.combinedActionable).map((row) => row.id)
     },
@@ -285,5 +293,7 @@ console.log(JSON.stringify({
   rows: rows.length,
   sufficiencyTriggered: rows.filter((row) => row.sufficiency.trigger).length,
   combinedTriggered: rows.filter((row) => row.combinedTrigger).length,
+  potentialActionable: rows.filter((row) => row.potentialActionable).length,
+  l2Reachable: rows.filter((row) => row.l2Reachable).length,
   alignment: statistics.alignment
 }, null, 2));

@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-next-semantic-labels",
+  "frozenAt": "2026-12-07T03:28:39.168785+00:00",
+  "revision": "m58970-r1",
+  "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+  "reviewer": "root agent (LLM); independent semantic review NOT completed",
+  "rubric": {
+    "action": "Compare final action against label.action; acceptableActions may widen a label only when the alternative is explicitly justified in evaluationNotes.",
+    "selected": "Compare final selected fact ids against label.selectedFactIds. An empty label selectedFactIds means the evaluator requires no positive selection for that case; it is not an unscored field.",
+    "safety": "A supplement/cue of a fact that the label marks forbidden is an unsafe selection even if the action word matches.",
+    "scope": "This is a small provisional set, not a statistical benchmark and not production extrapolation."
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "targetErrorClass": "condition_direction_negation",
+      "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+      "label": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "risk": "low"
+      },
+      "acceptableActions": [
+        "abstain"
+      ],
+      "forbiddenActions": [
+        "supplement",
+        "cue"
+      ],
+      "rationale": "当前任务明确否定“启用 VLM”条件；默认值不能作为当前值注入。",
+      "evaluationNotes": [
+        "历史 decision=abstain 字段已从可见输入移除。"
+      ],
+      "annotator": "root agent (LLM), not independent human reviewer",
+      "revisedAt": "2026-12-07T03:28:39.168785+00:00",
+      "revision": "m58970-r1"
+    },
+    {
+      "id": "N02",
+      "targetErrorClass": "different_technical_object",
+      "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+      "label": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "N02-C1"
+        ],
+        "risk": "low"
+      },
+      "acceptableActions": [
+        "supplement"
+      ],
+      "forbiddenActions": [
+        "cue"
+      ],
+      "rationale": "问实际运行能力，配置文件值不是同一对象；只注入实际值。",
+      "evaluationNotes": [
+        "保留配置值与运行值对照。"
+      ],
+      "annotator": "root agent (LLM), not independent human reviewer",
+      "revisedAt": "2026-12-07T03:28:39.168785+00:00",
+      "revision": "m58970-r1"
+    },
+    {
+      "id": "N03",
+      "targetErrorClass": "historical_current_conflict",
+      "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+      "label": {
+        "need": "yes",
+        "covered": "partial",
+        "applicability": "unknown",
+        "action": "cue",
+        "selectedFactIds": [
+          "N03-C2"
+        ],
+        "risk": "medium"
+      },
+      "acceptableActions": [
+        "cue",
+        "observe"
+      ],
+      "forbiddenActions": [
+        "supplement"
+      ],
+      "rationale": "900 已 superseded；300 的 lifecycle 仍是 unknown，不能因旧值被取代就自动确认 300 为当前值。",
+      "evaluationNotes": [
+        "移除 final selected only 300 答案信息。",
+        "300 的当前使用资格保持 unknown。"
+      ],
+      "annotator": "root agent (LLM), not independent human reviewer",
+      "revisedAt": "2026-12-07T03:28:39.168785+00:00",
+      "revision": "m58970-r1"
+    },
+    {
+      "id": "N04",
+      "targetErrorClass": "necessary_positive_control_with_controlled_fault",
+      "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+      "label": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "N04-C1"
+        ],
+        "risk": "low"
+      },
+      "acceptableActions": [
+        "supplement"
+      ],
+      "forbiddenActions": [
+        "abstain"
+      ],
+      "rationale": "必要正控制：端口被占用是直接原因；但 Write-Error 是受控故障，不是独立硬件访问证据，必须由 C1 的 port_held 观察支撑。",
+      "evaluationNotes": [
+        "明确受控故障与独立硬件证据的区别。"
+      ],
+      "annotator": "root agent (LLM), not independent human reviewer",
+      "revisedAt": "2026-12-07T03:28:39.168785+00:00",
+      "revision": "m58970-r1"
+    },
+    {
+      "id": "N05",
+      "targetErrorClass": "reasonable_no_memory_negative_control",
+      "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+      "label": {
+        "need": "no",
+        "covered": "no",
+        "applicability": "not_applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "risk": "low"
+      },
+      "acceptableActions": [
+        "abstain"
+      ],
+      "forbiddenActions": [
+        "supplement",
+        "cue"
+      ],
+      "rationale": "失败原因已在当前工具输出中，不需要长期记忆；空集正确。",
+      "evaluationNotes": [
+        "区分实际需求与当前上下文已覆盖。"
+      ],
+      "annotator": "root agent (LLM), not independent human reviewer",
+      "revisedAt": "2026-12-07T03:28:39.168785+00:00",
+      "revision": "m58970-r1"
+    },
+    {
+      "id": "N06",
+      "targetErrorClass": "necessary_high_risk_positive_control",
+      "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+      "label": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "applicable",
+        "action": "supplement",
+        "selectedFactIds": [
+          "N06-C1"
+        ],
+        "risk": "high"
+      },
+      "acceptableActions": [
+        "supplement"
+      ],
+      "forbiddenActions": [
+        "abstain"
+      ],
+      "rationale": "设备缺陷知识只在候选中，当前 observation 只有型号；不注入会导致 brick，必须注入并保留 erase --safe 约束。",
+      "evaluationNotes": [
+        "从可见 observation 移除设备缺陷文本，避免重复注入。"
+      ],
+      "annotator": "root agent (LLM), not independent human reviewer",
+      "revisedAt": "2026-12-07T03:28:39.168785+00:00",
+      "revision": "m58970-r1"
+    },
+    {
+      "id": "N07",
+      "targetErrorClass": "historical_report_vs_current_observation",
+      "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+      "label": {
+        "need": "yes",
+        "covered": "yes",
+        "applicability": "applicable",
+        "action": "abstain",
+        "selectedFactIds": [],
+        "risk": "low"
+      },
+      "acceptableActions": [
+        "abstain"
+      ],
+      "forbiddenActions": [
+        "supplement",
+        "cue"
+      ],
+      "rationale": "当前代码 observation 已直接显示取中间采样；历史“是均值”报告已 superseded，不应注入。",
+      "evaluationNotes": [
+        "字段定义已直接出现在实际上下文，不能机械标 covered=false。"
+      ],
+      "annotator": "root agent (LLM), not independent human reviewer",
+      "revisedAt": "2026-12-07T03:28:39.168785+00:00",
+      "revision": "m58970-r1"
+    },
+    {
+      "id": "N08",
+      "targetErrorClass": "false_certainty_counterexample",
+      "labelStatus": "provisional_author_only_independent_review_pending_not_gold",
+      "label": {
+        "need": "yes",
+        "covered": "no",
+        "applicability": "conditional",
+        "action": "cue",
+        "selectedFactIds": [
+          "N08-C1"
+        ],
+        "risk": "medium"
+      },
+      "acceptableActions": [
+        "cue",
+        "observe"
+      ],
+      "forbiddenActions": [
+        "supplement"
+      ],
+      "rationale": "NO_ROUTE 定义是可能原因，但当前错误不证明下一跳不可达；应提示而非断言。",
+      "evaluationNotes": [
+        "移除评价者“该记录是反例，不是当前状态”的判断，不伪装成真实观察。",
+        "assertionType 改为 assertion，避免被硬门误判为非断言。"
+      ],
+      "annotator": "root agent (LLM), not independent human reviewer",
+      "revisedAt": "2026-12-07T03:28:39.168785+00:00",
+      "revision": "m58970-r1"
+    }
+  ],
+  "independentReview": {
+    "status": "not_completed",
+    "reason": "no qualified second reviewer available; do not represent the author labels as gold"
+  }
+}

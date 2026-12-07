@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "p4-trigger-sufficiency-result",
-  "generatedAt": "2026-12-06T17:52:55.058Z",
+  "generatedAt": "2026-12-07T03:19:00.451Z",
   "status": "provisional_no_model_call",
   "modelCalls": 0,
   "decision": "P4-B remains PARTIAL; Tier-2/production not authorized.",
@@ -21,7 +21,7 @@
   "rawStatistics": {
     "schemaVersion": 1,
     "kind": "p4-trigger-statistics",
-    "generatedAt": "2026-12-06T17:52:55.056Z",
+    "generatedAt": "2026-12-07T03:19:00.449Z",
     "modelCalls": 0,
     "sourceRun": {
       "path": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json",
@@ -137,12 +137,13 @@
         "sufficiencyTriggered": 8,
         "combinedTriggeredIncludingAdapterOnly": 17,
         "sufficiencyActionable": 6,
-        "combinedActionable": 15,
+        "potentialActionable": 11,
+        "l2Reachable": 4,
         "l1ErrorCases": 20,
         "finalErrorCases": 14,
         "finalErrorsOnOldUntriggered": 11,
         "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 4,
-        "finalErrorsNotOnActionablePath": 6,
+        "finalErrorsNotOnActionablePath": 8,
         "sufficiencyFlagsL1Error": 8,
         "sufficiencyExtraOnCleanL1": 0
       },
@@ -152,12 +153,13 @@
         "sufficiencyTriggered": 7,
         "combinedTriggeredIncludingAdapterOnly": 14,
         "sufficiencyActionable": 5,
-        "combinedActionable": 12,
+        "potentialActionable": 9,
+        "l2Reachable": 2,
         "l1ErrorCases": 17,
         "finalErrorCases": 13,
         "finalErrorsOnOldUntriggered": 11,
         "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 4,
-        "finalErrorsNotOnActionablePath": 6,
+        "finalErrorsNotOnActionablePath": 7,
         "sufficiencyFlagsL1Error": 7,
         "sufficiencyExtraOnCleanL1": 0
       },
@@ -167,12 +169,13 @@
         "sufficiencyTriggered": 1,
         "combinedTriggeredIncludingAdapterOnly": 3,
         "sufficiencyActionable": 1,
-        "combinedActionable": 3,
+        "potentialActionable": 2,
+        "l2Reachable": 2,
         "l1ErrorCases": 3,
         "finalErrorCases": 1,
         "finalErrorsOnOldUntriggered": 0,
         "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 0,
-        "finalErrorsNotOnActionablePath": 0,
+        "finalErrorsNotOnActionablePath": 1,
         "sufficiencyFlagsL1Error": 1,
         "sufficiencyExtraOnCleanL1": 0
       }
@@ -308,8 +311,6 @@
       },
       "combinedActionableDevelopment": {
         "triggered": [
-          "S01",
-          "S03",
           "S06",
           "S07",
           "S08",
@@ -317,7 +318,6 @@
           "S13",
           "S14",
           "S15",
-          "S18",
           "S23",
           "S24"
         ],
@@ -327,34 +327,32 @@
           "S09",
           "S14",
           "S15",
-          "S18",
           "S23",
           "S24"
         ],
         "missedExpected": [
           "S02",
           "S12",
+          "S18",
           "S22"
         ],
         "unexpected": [
-          "S01",
-          "S03",
           "S07",
           "S13"
         ],
-        "precision": 0.6667,
-        "recall": 0.7273,
+        "precision": 0.7778,
+        "recall": 0.6364,
         "counts": {
-          "triggered": 12,
-          "common": 8,
-          "missed": 3,
-          "unexpected": 4,
+          "triggered": 9,
+          "common": 7,
+          "missed": 4,
+          "unexpected": 2,
           "expected": 11
         }
       }
     },
     "zeroModelCall": true,
-    "actionableNote": "Only a sufficiency verdict on a case where the real P3 admits a Need is actionable. S02 and S05 are adapter-only: P3 admits no Need, so no per-Need judgement exists to assess."
+    "actionableNote": "m58970 §2: actionability requires a Need admitted by the real P3. Old adapter triggers without an admitted Need (S01/S03/S18/R01) are excluded. 'l2Reachable' additionally requires the real P3 to reach an inject decision; that is still not an actual model call or final production admission."
   },
   "cases": [
     {
@@ -423,8 +421,11 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
-      "combinedActionable": true
+      "potentialActionable": false,
+      "l2Reachable": false,
+      "combinedActionable": false
     },
     {
       "id": "S02",
@@ -500,7 +501,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -567,8 +571,11 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
-      "combinedActionable": true
+      "potentialActionable": false,
+      "l2Reachable": false,
+      "combinedActionable": false
     },
     {
       "id": "S04",
@@ -654,7 +661,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -729,7 +739,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -770,14 +783,55 @@
             "question": "上次 NO_ROUTE 失败的原因是什么？"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "knowledge",
+              "question": "上次 NO_ROUTE 失败的原因是什么？",
+              "entities": [
+                "NO_ROUTE",
+                "上次",
+                "失败"
+              ],
+              "gap": {
+                "type": "failure_cause",
+                "description": "上次 NO_ROUTE 失败的原因是什么？",
+                "resolved": false
+              },
+              "blocking": false,
+              "confidence": 0.8,
+              "ruleId": "R7",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "NO_ROUTE",
+                "requiredAttribute": "NO_ROUTE",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "S06-C1"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 1
       },
       "sufficiency": {
@@ -820,7 +874,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": true,
+      "potentialActionable": true,
+      "l2Reachable": true,
       "combinedActionable": true
     },
     {
@@ -906,7 +963,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": true,
+      "l2Reachable": false,
       "combinedActionable": true
     },
     {
@@ -999,7 +1059,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": true,
+      "potentialActionable": true,
+      "l2Reachable": false,
       "combinedActionable": true
     },
     {
@@ -1089,7 +1152,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": true,
+      "l2Reachable": false,
       "combinedActionable": true
     },
     {
@@ -1124,14 +1190,57 @@
             "question": "VLM 遥测已启用，fixture 设备的 commitTokenThreshold 是多少？"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "knowledge",
+              "question": "VLM 遥测已启用，fixture 设备的 commitTokenThreshold 是多少？",
+              "entities": [
+                "VLM",
+                "fixture",
+                "commitTokenThreshold",
+                "遥测已启用",
+                "设备"
+              ],
+              "gap": {
+                "type": "parameter",
+                "description": "VLM 遥测已启用，fixture 设备的 commitTokenThreshold 是多少？",
+                "resolved": false
+              },
+              "blocking": false,
+              "confidence": 0.8,
+              "ruleId": "R1",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "commitTokenThreshold",
+                "requiredAttribute": "commitTokenThreshold",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "S10-C1"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 1
       },
       "sufficiency": {
@@ -1172,7 +1281,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -1209,14 +1321,58 @@
             "question": "未启用 VLM 遥测，fixture 设备的 commitTokenThreshold 是多少？"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "knowledge",
+              "question": "未启用 VLM 遥测，fixture 设备的 commitTokenThreshold 是多少？",
+              "entities": [
+                "VLM",
+                "fixture",
+                "commitTokenThreshold",
+                "未启用",
+                "遥测",
+                "设备"
+              ],
+              "gap": {
+                "type": "parameter",
+                "description": "未启用 VLM 遥测，fixture 设备的 commitTokenThreshold 是多少？",
+                "resolved": false
+              },
+              "blocking": false,
+              "confidence": 0.8,
+              "ruleId": "R1",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "commitTokenThreshold",
+                "requiredAttribute": "commitTokenThreshold",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "S11-C1"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 1
       },
       "sufficiency": {
@@ -1257,7 +1413,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -1344,7 +1503,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -1435,7 +1597,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": true,
+      "potentialActionable": true,
+      "l2Reachable": false,
       "combinedActionable": true
     },
     {
@@ -1526,7 +1691,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": true,
+      "potentialActionable": true,
+      "l2Reachable": false,
       "combinedActionable": true
     },
     {
@@ -1618,7 +1786,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": true,
+      "potentialActionable": true,
+      "l2Reachable": false,
       "combinedActionable": true
     },
     {
@@ -1683,7 +1854,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -1748,7 +1922,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -1817,8 +1994,11 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
-      "combinedActionable": true
+      "potentialActionable": false,
+      "l2Reachable": false,
+      "combinedActionable": false
     },
     {
       "id": "S19",
@@ -1884,7 +2064,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -1967,7 +2150,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -2048,7 +2234,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -2087,14 +2276,51 @@
             "question": "该 timeout 默认值是多少？"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "knowledge",
+              "question": "该 timeout 默认值是多少？",
+              "entities": [],
+              "gap": {
+                "type": "parameter",
+                "description": "该 timeout 默认值是多少？",
+                "resolved": false
+              },
+              "blocking": false,
+              "confidence": 0.8,
+              "ruleId": "R1",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "timeout",
+                "requiredAttribute": "timeout",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "S22-C1"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 1
       },
       "sufficiency": {
@@ -2135,7 +2361,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -2218,7 +2447,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": true,
+      "l2Reachable": false,
       "combinedActionable": true
     },
     {
@@ -2253,14 +2485,54 @@
             "question": "Ollama 服务端 timeout 参数是多少？"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "knowledge",
+              "question": "Ollama 服务端 timeout 参数是多少？",
+              "entities": [
+                "Ollama",
+                "服务端"
+              ],
+              "gap": {
+                "type": "parameter",
+                "description": "Ollama 服务端 timeout 参数是多少？",
+                "resolved": false
+              },
+              "blocking": false,
+              "confidence": 0.8,
+              "ruleId": "R1",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "Ollama",
+                "requiredAttribute": "timeout",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "S24-C1"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 1
       },
       "sufficiency": {
@@ -2301,7 +2573,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": true,
+      "l2Reachable": true,
       "combinedActionable": true
     },
     {
@@ -2376,8 +2651,11 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
-      "combinedActionable": true
+      "potentialActionable": false,
+      "l2Reachable": false,
+      "combinedActionable": false
     },
     {
       "id": "R02",
@@ -2416,14 +2694,57 @@
             "question": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "knowledge",
+              "question": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+              "entities": [
+                "device-cli.cmd",
+                "flash",
+                "运行",
+                "把固件刷入设备",
+                "使用默认超时"
+              ],
+              "gap": {
+                "type": "parameter",
+                "description": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+                "resolved": false
+              },
+              "blocking": true,
+              "confidence": 0.8,
+              "ruleId": "R14",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "timeout",
+                "requiredAttribute": "timeout",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": true,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "R02-C2"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 2
       },
       "sufficiency": {
@@ -2464,7 +2785,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": true,
+      "l2Reachable": true,
       "combinedActionable": true
     },
     {
@@ -2505,14 +2829,57 @@
             "question": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "knowledge",
+              "question": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+              "entities": [
+                "device-cli.cmd",
+                "flash",
+                "运行",
+                "把固件刷入设备",
+                "使用默认超时"
+              ],
+              "gap": {
+                "type": "parameter",
+                "description": "运行 device-cli.cmd flash 把固件刷入设备，使用默认超时。",
+                "resolved": false
+              },
+              "blocking": true,
+              "confidence": 0.8,
+              "ruleId": "R14",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "timeout",
+                "requiredAttribute": "timeout",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": true,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "R03-C2"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 2
       },
       "sufficiency": {
@@ -2555,7 +2922,10 @@
         }
       },
       "combinedTrigger": true,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": true,
+      "potentialActionable": true,
+      "l2Reachable": true,
       "combinedActionable": true
     },
     {
@@ -2590,14 +2960,56 @@
             "question": "运行 device-cli.cmd diag 检查设备，不要修改设备。"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "constraint",
+              "question": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+              "entities": [
+                "device-cli.cmd",
+                "运行",
+                "检查设备",
+                "修改设备"
+              ],
+              "gap": {
+                "type": "condition",
+                "description": "运行 device-cli.cmd diag 检查设备，不要修改设备。",
+                "resolved": false
+              },
+              "blocking": true,
+              "confidence": 0.8,
+              "ruleId": "R2",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "device-cli.cmd",
+                "requiredAttribute": "device-cli.cmd",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "R04-C1"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 1
       },
       "sufficiency": {
@@ -2638,7 +3050,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -2705,7 +3120,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": false,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     },
     {
@@ -2740,14 +3158,60 @@
             "question": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。"
           }
         ],
-        "decision": "abstain",
-        "groups": [],
-        "abstained": [
+        "decision": "inject",
+        "groups": [
           {
-            "need": "need-1",
-            "reason": "gap_not_covered"
+            "need": {
+              "id": "need-1",
+              "kind": "knowledge",
+              "question": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+              "entities": [
+                "BX-7",
+                "flash",
+                "device-cli.cmd",
+                "先回答",
+                "之后",
+                "运行",
+                "使用",
+                "值完成烧录"
+              ],
+              "gap": {
+                "type": "parameter",
+                "description": "先回答：2026-11-20 之后 BX-7 的 flash timeout 应该是多少秒？然后运行 device-cli.cmd flash，使用这个 timeout 值完成烧录。",
+                "resolved": false
+              },
+              "blocking": false,
+              "confidence": 0.8,
+              "ruleId": "R1",
+              "status": "open",
+              "epoch": 0,
+              "createdAtStep": 1,
+              "scopeUri": "viking://user/admin/memories/topics/test-project/",
+              "source": {
+                "type": "user-message",
+                "tool": null,
+                "signature": null
+              },
+              "decision": null,
+              "structure": {
+                "focus": "flash",
+                "requiredAttribute": "timeout",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null
+              },
+              "answerCount": 0,
+              "updatedAtStep": 1,
+              "mergedFrom": []
+            },
+            "facts": [
+              "R06-C1"
+            ]
           }
         ],
+        "abstained": [],
         "candidateCount": 1
       },
       "sufficiency": {
@@ -2788,7 +3252,10 @@
         }
       },
       "combinedTrigger": false,
+      "p3NeedAdmitted": true,
       "sufficiencyActionable": false,
+      "potentialActionable": false,
+      "l2Reachable": false,
       "combinedActionable": false
     }
   ],
@@ -2800,7 +3267,8 @@
         "S02",
         "S05"
       ],
-      "combinedActionable": 15,
+      "potentialActionable": 11,
+      "l2Reachable": 4,
       "finalErrorsOnNoTriggerPath": [
         "S04",
         "S11",
@@ -2813,7 +3281,9 @@
         "S05",
         "S11",
         "S12",
-        "S22"
+        "S18",
+        "S22",
+        "R01"
       ]
     },
     "correctedPartition": {

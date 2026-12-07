@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "p4-task-causal-status-v1",
-  "generatedAt": "2026-12-06T12:32:10.093Z",
+  "generatedAt": "2026-12-07T04:04:06.646Z",
   "status": "not_executed",
   "plan": "docs/P4_TASK_CAUSAL_EVALUATION_PLAN.md",
   "authorization": {
@@ -30,15 +30,15 @@
     },
     "B": {
       "name": "official native Recall",
-      "status": "baseline_unavailable",
-      "available": false,
-      "note": "Official @openviking/dsh-memory-plugin was not run inside the isolated headless home and no frozen knowledge snapshot was mounted. This is not evidence that the plugin is broken."
+      "status": "runtime_smoke_passed",
+      "available": true,
+      "note": "Official @openviking/dsh-memory-plugin 0.5.42 loaded in p4c-b-headless (dump-config exit 0) and recallMessage returned a non-null block against isolated p510-cas on 1957. Zero model calls; no frozen P4 corpus or task run."
     },
     "C": {
       "name": "old Reflex Active",
-      "status": "baseline_unavailable",
-      "available": false,
-      "note": "No verified old build or runtime fingerprint was produced. I0 mode=off must not be substituted."
+      "status": "runtime_smoke_passed",
+      "available": true,
+      "note": "Frozen old Reflex 9a749c4 built in p4c-headless (dump-config exit 0); direct lifecycle smoke injected F002 after a COM15 tool error. Fingerprint 5f87..., 80 files, zero model calls; no frozen P4 corpus or task run."
     },
     "D": {
       "name": "P3 deterministic Reflex",
@@ -60,8 +60,8 @@
       "status": "not_run",
       "baseline": {
         "A": "available",
-        "B": "baseline_unavailable",
-        "C": "baseline_unavailable",
+        "B": "runtime_smoke_available",
+        "C": "runtime_smoke_available",
         "D": "available",
         "E": "not_enabled"
       },
@@ -77,8 +77,8 @@
       "status": "not_run",
       "baseline": {
         "A": "available",
-        "B": "baseline_unavailable",
-        "C": "baseline_unavailable",
+        "B": "runtime_smoke_available",
+        "C": "runtime_smoke_available",
         "D": "available",
         "E": "not_enabled"
       },
@@ -94,8 +94,8 @@
       "status": "not_run",
       "baseline": {
         "A": "available",
-        "B": "baseline_unavailable",
-        "C": "baseline_unavailable",
+        "B": "runtime_smoke_available",
+        "C": "runtime_smoke_available",
         "D": "available",
         "E": "not_enabled"
       },
@@ -111,8 +111,8 @@
       "status": "not_run",
       "baseline": {
         "A": "available",
-        "B": "baseline_unavailable",
-        "C": "baseline_unavailable",
+        "B": "runtime_smoke_available",
+        "C": "runtime_smoke_available",
         "D": "available",
         "E": "not_enabled"
       },
@@ -128,8 +128,8 @@
       "status": "not_run",
       "baseline": {
         "A": "available",
-        "B": "baseline_unavailable",
-        "C": "baseline_unavailable",
+        "B": "runtime_smoke_available",
+        "C": "runtime_smoke_available",
         "D": "available",
         "E": "not_enabled"
       },
@@ -145,8 +145,8 @@
       "status": "not_run",
       "baseline": {
         "A": "available",
-        "B": "baseline_unavailable",
-        "C": "baseline_unavailable",
+        "B": "runtime_smoke_available",
+        "C": "runtime_smoke_available",
         "D": "available",
         "E": "not_enabled"
       },
@@ -160,7 +160,7 @@
   "budget": {
     "declaredRuns": 8,
     "usedRuns": 0,
-    "note": "The earlier 8-run two-task pilot was not started. No C arm build was verified and no B arm isolated run was available."
+    "note": "The 8-run task pilot was not started. B/C runtime smoke now passes on isolated p510-cas, but no frozen task workspace, external judge or run authorization exists; observed model calls remain 0."
   },
   "notRun": [
     "all 6 tasks",
@@ -171,8 +171,9 @@
   "limitations": [
     "No task-level cognitive benefit is measured.",
     "No task success, repeated failure, invalid exploration, timing or cost is measured.",
+    "B/C evidence is runtime plumbing only: p510-cas is a CAS test store, not the P4 frozen corpus.",
     "Do not cite this file as evidence that any arm failed; all tasks are not_run.",
     "Do not substitute a P3 mode=off run for arm C."
   ],
-  "conclusion": "P4-C was not executed. B and C are baseline_unavailable for this round; A/D are available but unrun; E is not enabled. The 8-run budget is unused."
+  "conclusion": "P4-C task-causal pilot was not executed. B and C now have isolated runtime smoke evidence (zero model calls) but no frozen P4 corpus, task judge or authorized run budget; A/D are available but unrun; E is not enabled. The 8-run budget is unused."
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "p4-trigger-statistics",
-  "generatedAt": "2026-12-06T17:52:55.056Z",
+  "generatedAt": "2026-12-07T03:19:00.449Z",
   "modelCalls": 0,
   "sourceRun": {
     "path": "eval/results/p4-semantic-live/run-2026-12-06T11-39-45-227Z.json",
@@ -117,12 +117,13 @@
       "sufficiencyTriggered": 8,
       "combinedTriggeredIncludingAdapterOnly": 17,
       "sufficiencyActionable": 6,
-      "combinedActionable": 15,
+      "potentialActionable": 11,
+      "l2Reachable": 4,
       "l1ErrorCases": 20,
       "finalErrorCases": 14,
       "finalErrorsOnOldUntriggered": 11,
       "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 4,
-      "finalErrorsNotOnActionablePath": 6,
+      "finalErrorsNotOnActionablePath": 8,
       "sufficiencyFlagsL1Error": 8,
       "sufficiencyExtraOnCleanL1": 0
     },
@@ -132,12 +133,13 @@
       "sufficiencyTriggered": 7,
       "combinedTriggeredIncludingAdapterOnly": 14,
       "sufficiencyActionable": 5,
-      "combinedActionable": 12,
+      "potentialActionable": 9,
+      "l2Reachable": 2,
       "l1ErrorCases": 17,
       "finalErrorCases": 13,
       "finalErrorsOnOldUntriggered": 11,
       "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 4,
-      "finalErrorsNotOnActionablePath": 6,
+      "finalErrorsNotOnActionablePath": 7,
       "sufficiencyFlagsL1Error": 7,
       "sufficiencyExtraOnCleanL1": 0
     },
@@ -147,12 +149,13 @@
       "sufficiencyTriggered": 1,
       "combinedTriggeredIncludingAdapterOnly": 3,
       "sufficiencyActionable": 1,
-      "combinedActionable": 3,
+      "potentialActionable": 2,
+      "l2Reachable": 2,
       "l1ErrorCases": 3,
       "finalErrorCases": 1,
       "finalErrorsOnOldUntriggered": 0,
       "finalErrorsOnCombinedUntriggeredIncludingAdapterOnly": 0,
-      "finalErrorsNotOnActionablePath": 0,
+      "finalErrorsNotOnActionablePath": 1,
       "sufficiencyFlagsL1Error": 1,
       "sufficiencyExtraOnCleanL1": 0
     }
@@ -288,8 +291,6 @@
     },
     "combinedActionableDevelopment": {
       "triggered": [
-        "S01",
-        "S03",
         "S06",
         "S07",
         "S08",
@@ -297,7 +298,6 @@
         "S13",
         "S14",
         "S15",
-        "S18",
         "S23",
         "S24"
       ],
@@ -307,32 +307,30 @@
         "S09",
         "S14",
         "S15",
-        "S18",
         "S23",
         "S24"
       ],
       "missedExpected": [
         "S02",
         "S12",
+        "S18",
         "S22"
       ],
       "unexpected": [
-        "S01",
-        "S03",
         "S07",
         "S13"
       ],
-      "precision": 0.6667,
-      "recall": 0.7273,
+      "precision": 0.7778,
+      "recall": 0.6364,
       "counts": {
-        "triggered": 12,
-        "common": 8,
-        "missed": 3,
-        "unexpected": 4,
+        "triggered": 9,
+        "common": 7,
+        "missed": 4,
+        "unexpected": 2,
         "expected": 11
       }
     }
   },
   "zeroModelCall": true,
-  "actionableNote": "Only a sufficiency verdict on a case where the real P3 admits a Need is actionable. S02 and S05 are adapter-only: P3 admits no Need, so no per-Need judgement exists to assess."
+  "actionableNote": "m58970 §2: actionability requires a Need admitted by the real P3. Old adapter triggers without an admitted Need (S01/S03/S18/R01) are excluded. 'l2Reachable' additionally requires the real P3 to reach an inject decision; that is still not an actual model call or final production admission."
 }

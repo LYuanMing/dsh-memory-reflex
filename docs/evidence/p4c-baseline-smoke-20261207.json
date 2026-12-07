@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "p4-baseline-smoke-evidence",
+  "generatedAt": "2026-12-07T04:03:27.512Z",
+  "modelCalls": 0,
+  "isolation": {
+    "server": "http://127.0.0.1:1957",
+    "serverProcessJob": "pwsh-c8907646c9134b36",
+    "embeddingStub": "http://127.0.0.1:1949/v1",
+    "embeddingStubJob": "pwsh-3c0c868351354ed7",
+    "productionPortsTouched": [
+      1934,
+      1939
+    ],
+    "note": "p510-cas store is an isolated CAS test store, not the P4 frozen corpus."
+  },
+  "C": {
+    "worktree": "D:/OpenVikingData/_work/p4c-c-reflex-9a749c4",
+    "commit": "9a749c4a1ecfebf8cbba2abdce1980334f6713b1",
+    "build": {
+      "fingerprint": "sha256:5f87e44c65a9a6d147f983169e5688a3fd6a3b54429b0eb1caa38db415f630a0",
+      "version": "0.1.0",
+      "files": 80
+    },
+    "dshProfile": "p4c-headless",
+    "dumpConfigExit": 0,
+    "activeSmoke": {
+      "agentCreated": true,
+      "toolFailure": "cannot open COM15: access denied",
+      "secondPreStepInjectedMessages": 1,
+      "needs": 2,
+      "candidates": 2,
+      "injectionText": "<memory-reflex epoch=\"0\">...<need id=\"need-145...\" kind=\"knowledge\" gap=\"failure_cause\">- [F002｜观察] COM15 被占用（port_held=true），无法打开串口。...来源：viking://user/p510cas/memories/topics/p4c/p4c-com15.md</need>...</memory-reflex>",
+      "sourceUri": "viking://user/p510cas/memories/topics/p4c/p4c-com15.md"
+    }
+  },
+  "B": {
+    "plugin": "D:/OpenVikingData/_work/g03/node_modules/@openviking/dsh-memory-plugin",
+    "version": "0.5.42",
+    "packageSha256": "c8c4f5950ee8e8038072d1d459f0f93ab21c628ce79635d275a2fa14141c4c04",
+    "dshProfile": "p4c-b-headless",
+    "dumpConfigExit": 0,
+    "dumpConfigPlugin": "file:///D:/OpenVikingData/_work/g03/node_modules/@openviking/dsh-memory-plugin/index.mjs",
+    "config": {
+      "baseUrl": "http://127.0.0.1:1957",
+      "account": "default",
+      "user": "p510cas",
+      "peerId": "p510cas",
+      "autoRecallDefaultObserved": false,
+      "autoRecallExplicitEnv": "OPENVIKING_AUTO_RECALL=true"
+    },
+    "recall": {
+      "buildRecallBlock": "ok",
+      "entries": 9,
+      "usedTokens": 378,
+      "rewrite": "off",
+      "includesP4cTimeout": true,
+      "runtimeRecallMessage": "non_null",
+      "logStages": [
+        "recall_context_assembled"
+      ]
+    }
+  },
+  "limitations": [
+    "B and C smoke used p510-cas CAS test topics, not the P4 frozen corpus.",
+    "The embedding stub returns deterministic 1024-d vectors, so retrieval ranking is a plumbing check, not a quality measurement.",
+    "No DSH model turn ran; no task-level baseline was measured.",
+    "B official plugin default autoRecall was false on this host; explicit OPENVIKING_AUTO_RECALL=true enabled recall for the smoke."
+  ]
+}
