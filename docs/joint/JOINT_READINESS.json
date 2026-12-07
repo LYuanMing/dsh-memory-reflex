@@ -1,6 +1,6 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-07T14:30:00Z",
+  "generatedAt": "2026-12-07T14:47:00Z",
   "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_PREPARED_NOT_STARTED__J3_NOT_AUTHORIZED",
   "stages": {
     "J0": {
@@ -24,10 +24,16 @@
     "reflex": {
       "commit": "2cf34a3372c2eaa29d57a51006bf4f4e6c8f5491",
       "branch": "joint/m14964-integration",
-      "workingTree": "modified (P2 grounding/URL + J2 docs uncommitted at measurement)",
+      "workingTree": "measured dirty tree; content committed as 3db37d1, base 2cf34a3",
       "fingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
       "files": 85,
-      "tests": "761 total / 743 pass / 18 skip / 0 fail"
+      "tests": "761 total / 743 pass / 18 skip / 0 fail",
+      "measuredContentCommit": "3db37d119bdfb77baed579faa261c8004037a6cf",
+      "fullFileList": {
+        "path": "JOINT_RUNTIME_FILES.json",
+        "bytes": 15102,
+        "sha256": "f27c3517c7166bd1b0dd7ee22834761137db2445bef478190f59791ddce5c128"
+      }
     },
     "memoryOps": {
       "version": "0.1.0",
@@ -134,9 +140,9 @@
   "p4b": "PARTIAL",
   "p4cTaskCausal": "prepared_not_executed",
   "nextMinimumWork": [
-    "Approve or reject the J2 embedding request, then build a real semantic index only if approved",
+    "Decide the 5-call local embedding request; build a real semantic index only if approved",
     "Run the 8-run J2 task pilot only after explicit start approval",
-    "Keep destructive/multi-topic operations in review; do not broaden the guard into a second conservation system",
-    "Commit and publish this round's evidence"
+    "Keep destructive delete/rename/move and multi-topic migration in review; no second conservation system",
+    "Obtain independent review of the packaged evidence"
   ]
 }

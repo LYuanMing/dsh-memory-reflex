@@ -76,6 +76,9 @@ N01-N08 案例投影仍是作者标签与 deterministic projection，不是本�
 
 ## 证据与边界
 
+完整 runtime 文件清单：docs/joint/JOINT_RUNTIME_FILES.json，85 个文件及逐个 SHA256，fingerprint sha256:82fa1673...；测量时工作树内容对应提交 3db37d1（base 2cf34a3），不是仅凭 git HEAD 识别。
+
+
 - 状态 JSON：RUNTIME_MANIFEST、ISOLATED_ENVIRONMENT、KNOWLEDGE_LIFECYCLE_E2E、IDENTITY_AND_EVIDENCE_REGRESSION、WRITE_PUBLICATION_SAFETY、COGNITIVE_PATH_REGRESSION、TASK_PILOT_READY、READINESS。
 - P0 证据：D:/OpenVikingData/_work/joint-p0；P1 证据：D:/OpenVikingData/_work/joint-p1；J2：docs/joint/j2。
 - 生产 1934/1939 未连接；未恢复 1939；未删除或重放 pending；未启用生产 Active/Tier2/L2/Canary/V4。

@@ -28,7 +28,7 @@
 | A 无记忆 | prepared | 无 OpenViking/Reflex 的 headless profile；未跑 |
 | B 原生 Recall | prepared_runtime_smoke_only | 0.5.42 曾在 p510-cas 做过零调用 recall smoke；不是本冻结语料结果 |
 | C 旧 Reflex Active | baseline_available_tests_pass_runtime_not_run | `2ad8d3e`，605 tests 通过；尚未在 J2 语料上启动 Active |
-| D 当前 P3 Reflex | prepared | `sha256:03e287...`，85 files，759/741/18/0；未跑 |
+| D 当前 P3 Reflex | prepared | `sha256:82fa1673...`，85 files，761/743/18/0；测量内容对应 `3db37d1`；未跑 |
 | E 语义裁决 | not_enabled | 不属于本次四臂 |
 
 ## 4. 启动条件
