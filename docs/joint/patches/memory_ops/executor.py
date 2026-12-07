@@ -32,7 +32,7 @@ from .proposal_validator import ProposalValidator
 
 SUPPORTED_OPERATIONS = {
     "DEDUP_FACT", "CROSS_TOPIC_DEDUP", "SUPERSEDE_FACT", "PARTIAL_SUPERSEDE",
-    "RESTORE_FACT", "UPDATE_STATUS",
+    "RESTORE_FACT", "UPDATE_STATUS", "ADD_EVIDENCE",
 }
 MANUAL_REVIEW_OPERATIONS = {
     "REPAIR_PROVENANCE", "REFRESH_ABSTRACT", "FLAG_CONFLICT", "RESOLVE_CONFLICT",
@@ -522,6 +522,23 @@ class Executor:
                     json.dumps(report, ensure_ascii=False, sort_keys=True)),
             })
             return new_text, details
+        if op == "ADD_EVIDENCE":
+            fid = str(change.get("fact_id") or "")
+            ref = str(change.get("evidence_ref") or "").strip()
+            if not fid or not ref or any(ch in ref for ch in "\n\r<>"):
+                raise ExecutorError("add-evidence requires fact_id and a safe evidence_ref")
+            found = _find_fact_line(text, fid)
+            if not found:
+                raise ExecutorError(f"fact not found: {fid}")
+            idx, line = found
+            if ref in line:
+                details["noop_reason"] = "evidence_ref already present"
+                return text, details
+            marker = f"〈证据：{ref}〉"
+            lines = text.splitlines()
+            lines[idx] = line.rstrip() + " " + marker
+            details.update({"fact_id": fid, "evidence_ref": ref})
+            return "\n".join(lines) + ("\n" if text.endswith("\n") else ""), details
         if op == "RESTORE_FACT":
             restore = _strip_fact_prefix(change.get("restore_text") or "")
             if not restore:
@@ -544,6 +561,19 @@ class Executor:
             raise ExecutorError(f"integrity failure: facts removed: {removed}")
         if before.splitlines()[:1] != after.splitlines()[:1]:
             raise ExecutorError("integrity failure: H1 changed")
+        if proposal.get("operation") == "ADD_EVIDENCE":
+            change = proposal.get("proposed_change") or {}
+            fid = str(change.get("fact_id") or "")
+            before_fact = bf.get(fid)
+            after_fact = af.get(fid)
+            if before_fact is None or after_fact is None:
+                raise ExecutorError("add-evidence fact missing after write")
+            # The proposition must be unchanged: only the evidence marker may differ.
+            def _proposition(core: str) -> str:
+                return common.normalize_space(
+                    re.sub(r"\s*〈证据：[^〉]*〉", "", core or ""))
+            if _proposition(before_fact.get("core") or "") != _proposition(after_fact.get("core") or ""):
+                raise ExecutorError("add-evidence changed the proposition core")
         if proposal.get("operation") == "UPDATE_STATUS":
             report = status_transition.build_from_proposal(proposal, before)
             post = status_transition.verify_post_write(before, after, report)

@@ -1,0 +1,119 @@
+{
+  "schema": "j2-task-state-v1",
+  "generatedAt": "2026-12-07T14:36:00Z",
+  "status": "prepared_not_started",
+  "authorization": {
+    "j2TaskRuns": false,
+    "j2EmbeddingBuild": false,
+    "j2Preparation": true,
+    "source": "m04866 section 25: prepare only; start only after a short ready report is confirmed"
+  },
+  "modelProvider": "J2_MODEL_PROVIDER.json",
+  "runtime": {
+    "reflexCommit": "2cf34a3",
+    "reflexWorktree": "current plus P2 uncommitted semantics/grounding/pipeline changes",
+    "runtimeFingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
+    "runtimeFiles": 85,
+    "tests": {
+      "total": 761,
+      "pass": 743,
+      "fail": 0,
+      "skipped": 18
+    }
+  },
+  "arms": {
+    "A": {
+      "name": "no memory",
+      "status": "prepared",
+      "runtime": "DSH headless profile without OpenViking or Reflex",
+      "model": "deepseek-v4.1-flash",
+      "j2Runs": 0
+    },
+    "B": {
+      "name": "official native Recall",
+      "status": "prepared_runtime_smoke_only",
+      "plugin": "@openviking/dsh-memory-plugin 0.5.42",
+      "j2Runs": 0,
+      "note": "Historical isolated recall smoke passed on p510-cas, but it is not a J2 frozen-corpus run."
+    },
+    "C": {
+      "name": "old Reflex Active before P0-P3",
+      "status": "baseline_available_tests_pass_runtime_not_run",
+      "commit": "2ad8d3e",
+      "tests": "605/586/19/0",
+      "evidence": "C_BASELINE.json",
+      "note": "9a749c4 is not used as C."
+    },
+    "D": {
+      "name": "current P3 deterministic Reflex",
+      "status": "prepared",
+      "commit": "2cf34a3 plus P2 changes",
+      "j2Runs": 0
+    },
+    "E": {
+      "name": "P3 + on-demand semantic judgment",
+      "status": "not_enabled",
+      "reason": "J2 is a four-arm pilot; E remains outside this authorization."
+    }
+  },
+  "tasks": {
+    "T3": {
+      "status": "prepared",
+      "judge": "pass_preflight",
+      "seed": "fails_as_expected",
+      "reference": "passes",
+      "knowledgeFactIds": [
+        "FJ2-001",
+        "FJ2-002",
+        "FJ2-003"
+      ]
+    },
+    "T6": {
+      "status": "prepared",
+      "judge": "pass_preflight",
+      "seed": "fails_as_expected",
+      "reference": "passes",
+      "knowledgeFactIds": [],
+      "negativeControl": true
+    }
+  },
+  "frozenCorpus": {
+    "status": "frozen_with_lexical_only_index",
+    "corpusId": "j2-dao-ack-v1",
+    "knowledgeCutoff": "2026-12-07T00:00:00Z",
+    "manifestSha256": "a1011f06b4cf0c195addc8c170150d62a196a3fe69f97120bff6c5509662a0be",
+    "semanticIndex": "unavailable",
+    "lexicalIndexIsSemantic": false,
+    "embeddingRequest": "J2_EMBEDDING_BUDGET_REQUEST.json"
+  },
+  "budget": {
+    "policy": "J2_BUDGET_POLICY.json",
+    "gate": "j2-budget.mjs",
+    "selftest": "pass",
+    "evidence": "evidence/J2_BUDGET_SELFTEST.txt",
+    "used": {
+      "runs": 0,
+      "calls": 0,
+      "tokens": 0,
+      "wallClockMs": 0
+    }
+  },
+  "preflight": {
+    "file": "J2_PREFLIGHT.json",
+    "status": "pass_with_declared_semantic_index_gap",
+    "sha256": "48fb87e0b6848803be359d7ef3b23e26eb5b3dd4f056e72404952cf1a6e8ce19"
+  },
+  "blockers": [
+    "Semantic embeddings for the frozen DAO corpus are not built; lexical index is explicitly not semantic.",
+    "No J2 task run is authorized.",
+    "No independent task-outcome review."
+  ],
+  "readyCondition": "Approve the 5-request/2000-token local embedding build; after the semantic index manifest passes, the four-arm pilot may be authorized separately.",
+  "notClaimed": [
+    "task success",
+    "memory benefit",
+    "C runtime success on the frozen corpus",
+    "B native recall quality",
+    "E arm"
+  ]
+}

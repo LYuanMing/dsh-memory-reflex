@@ -1,0 +1,25 @@
+{
+  "schema": "j2-model-provider-v1",
+  "confirmedAt": "2026-12-07T13:50:00Z",
+  "confirmation": "Read from the active DSH desktop profile and existing P4 semantic run records; no network probe and no completion call.",
+  "provider": "opencode-go-2",
+  "model": "deepseek-v4.1-flash",
+  "baseURL": "https://opencode.ai/inference/go/v1",
+  "apiKeyEnv": "OPENCODE_GO_2_API_KEY",
+  "profile": "C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml",
+  "profileObservation": {
+    "profileProvider": "opencode-go-2",
+    "profileModel": "deepseek-v4.1-flash",
+    "profileReasoningEffort": "max"
+  },
+  "j2RunSettings": {
+    "reasoningEffort": "none",
+    "temperature": 0,
+    "maxTokensPerCall": 4096,
+    "timeoutMs": 120000,
+    "retries": 0,
+    "concurrency": 1,
+    "note": "Reasoning effort is fixed to none for all four arms to keep the 160-call/480k-token budget auditable. This is a declared experimental setting, not a provider substitution."
+  },
+  "secretHandling": "Only the environment variable name is recorded; the key is never read, printed or written by J2 preparation."
+}

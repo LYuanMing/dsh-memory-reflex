@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "p4-task-causal-status-v1",
-  "generatedAt": "2026-12-07T04:04:06.646Z",
-  "status": "not_executed",
+  "generatedAt": "2026-12-07T14:30:00Z",
+  "status": "j2_prepared_not_executed",
   "plan": "docs/P4_TASK_CAUSAL_EVALUATION_PLAN.md",
   "authorization": {
     "realTaskRunsAuthorized": false,
-    "reason": "P4-B did not pass all six stage criteria; independent label review is incomplete. E arm is not enabled."
+    "preparationAuthorized": true,
+    "reason": "J2 preparation is allowed; starting the 8 task runs still needs explicit user start approval. E arm is not enabled."
   },
   "runs": {
     "plannedPerTaskArms": [
@@ -24,33 +25,36 @@
   "arms": {
     "A": {
       "name": "no memory",
-      "status": "not_run",
+      "status": "available",
       "available": true,
-      "note": "Headless profile without OpenViking exists; task workspaces and frozen success judges were not prepared."
+      "note": "Task workspace and hidden judge exist for T3/T6; no run."
     },
     "B": {
       "name": "official native Recall",
       "status": "runtime_smoke_passed",
       "available": true,
-      "note": "Official @openviking/dsh-memory-plugin 0.5.42 loaded in p4c-b-headless (dump-config exit 0) and recallMessage returned a non-null block against isolated p510-cas on 1957. Zero model calls; no frozen P4 corpus or task run."
+      "note": "Official 0.5.42 smoke passed on isolated store; no frozen-corpus task run."
     },
     "C": {
-      "name": "old Reflex Active",
-      "status": "runtime_smoke_passed",
+      "name": "old Reflex Active baseline",
+      "status": "baseline_available",
       "available": true,
-      "note": "Frozen old Reflex 9a749c4 built in p4c-headless (dump-config exit 0); direct lifecycle smoke injected F002 after a COM15 tool error. Fingerprint 5f87..., 80 files, zero model calls; no frozen P4 corpus or task run."
+      "commit": "2ad8d3e",
+      "worktree": "D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e",
+      "tests": "605/586/19/0",
+      "note": "B0-documented pre-P0 baseline. 9a749c4 is not C. No task run."
     },
     "D": {
       "name": "P3 deterministic Reflex",
-      "status": "not_run",
+      "status": "available",
       "available": true,
-      "note": "Current repository runtime; no frozen task workspace, external success judge or run harness was prepared."
+      "note": "Current runtime; no task run."
     },
     "E": {
       "name": "P3 + validated on-demand semantic judgment",
       "status": "not_enabled",
       "available": false,
-      "note": "Requires all P4-B criteria including independent review; not met."
+      "note": "Requires independent review; not met."
     }
   },
   "tasks": [
@@ -91,7 +95,7 @@
     {
       "id": "T3",
       "name": "implement DAO route registration with ACK condition",
-      "status": "not_run",
+      "status": "prepared_not_run",
       "baseline": {
         "A": "available",
         "B": "runtime_smoke_available",
@@ -100,10 +104,16 @@
         "E": "not_enabled"
       },
       "blockers": [
-        "no frozen workspace and test",
-        "no external success judge",
-        "no authorized run budget"
-      ]
+        "semantic index not built",
+        "8-run start approval pending"
+      ],
+      "prepared": {
+        "workspace": "docs/joint/j2/tasks/T3/workspace/dao.py",
+        "judge": "docs/joint/j2/judge/hidden/t3_hidden_test.py",
+        "seed": "7/7 fail",
+        "reference": "7/7 pass",
+        "knowledge": "frozen RFC 6550 DAO-ACK facts"
+      }
     },
     {
       "id": "T4",
@@ -142,7 +152,7 @@
     {
       "id": "T6",
       "name": "routine task with no long-term knowledge need",
-      "status": "not_run",
+      "status": "prepared_not_run",
       "baseline": {
         "A": "available",
         "B": "runtime_smoke_available",
@@ -151,29 +161,33 @@
         "E": "not_enabled"
       },
       "blockers": [
-        "no frozen workspace",
-        "no external success judge",
-        "no authorized run budget"
-      ]
+        "semantic index not built",
+        "8-run start approval pending"
+      ],
+      "prepared": {
+        "workspace": "docs/joint/j2/tasks/T6/workspace/slug.py",
+        "judge": "docs/joint/j2/judge/hidden/t6_hidden_test.py",
+        "seed": "6/6 fail",
+        "reference": "6/6 pass",
+        "knowledge": "none required (negative control)"
+      }
     }
   ],
   "budget": {
     "declaredRuns": 8,
     "usedRuns": 0,
-    "note": "The 8-run task pilot was not started. B/C runtime smoke now passes on isolated p510-cas, but no frozen task workspace, external judge or run authorization exists; observed model calls remain 0."
+    "note": "J2 T3/T6 prepared; no run, no model call. Budget guards exist in docs/joint/j2/j2-budget.mjs."
   },
   "notRun": [
-    "all 6 tasks",
-    "all 4 initial arms",
-    "both repeats",
+    "T3 and T6 task runs",
+    "all four arms on frozen corpus",
     "E arm"
   ],
   "limitations": [
     "No task-level cognitive benefit is measured.",
     "No task success, repeated failure, invalid exploration, timing or cost is measured.",
-    "B/C evidence is runtime plumbing only: p510-cas is a CAS test store, not the P4 frozen corpus.",
-    "Do not cite this file as evidence that any arm failed; all tasks are not_run.",
-    "Do not substitute a P3 mode=off run for arm C."
+    "The lexical fixture index is not a semantic index.",
+    "Do not cite this file as evidence that any arm failed; all runs are not_run."
   ],
-  "conclusion": "P4-C task-causal pilot was not executed. B and C now have isolated runtime smoke evidence (zero model calls) but no frozen P4 corpus, task judge or authorized run budget; A/D are available but unrun; E is not enabled. The 8-run budget is unused."
+  "conclusion": "J2 preparation is complete for T3/T6 but the pilot is not executed. C is now the documented 2ad8d3e baseline, not 9a749c4. No model call was made."
 }

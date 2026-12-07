@@ -1,6 +1,6 @@
 {
   "schema": "joint-isolated-environment-v1",
-  "generatedAt": "2026-12-07T10:30:00Z",
+  "generatedAt": "2026-12-07T14:30:00Z",
   "productionBoundary": {
     "production1934Used": false,
     "production1939Used": false,
@@ -11,13 +11,22 @@
     {
       "name": "openviking",
       "port": 1967,
+      "pid": 22492,
       "storage": "D:/OpenVikingData/_work/joint-j0/storage",
-      "mode": "strict pre-write guard + audit",
+      "mode": "strict pre-write guard + audit; legacy write path",
+      "production": false
+    },
+    {
+      "name": "fact-api",
+      "port": 1969,
+      "pid": 5488,
+      "mode": "read-only Fact API; currently loaded gen-d",
       "production": false
     },
     {
       "name": "replay-vlm",
       "port": 1968,
+      "status": "stopped",
       "mode": "recorded response injection",
       "production": false
     },
@@ -50,10 +59,21 @@
   },
   "limitations": [
     "The embedding stub and recorded VLM responses make this an integration environment, not a live semantic environment.",
-    "Worker execution is refused on this real-store path by Memory Ops isolation guard; only scan/queue succeeded."
+    "One controlled ADD_EVIDENCE Worker transaction executed through the isolated API; six natural events remained NOOP and destructive 054/070 writes are refused.",
+    "No production 1934/1939 connection or write."
   ],
   "workerState": "D:/OpenVikingData/_work/joint-j0/worker-state",
   "casState": "D:/OpenVikingData/_work/joint-j1/cas",
   "publicationState": "D:/OpenVikingData/_work/joint-j1/publication",
-  "productionConnection": false
+  "productionConnection": false,
+  "guard": {
+    "prewriteGuardSha256": "3145aa95df981467da5a85866c708fa49bc31d97b8865c9fd0c8871a292383cb",
+    "memoryUpdaterSha256": "ea3bc0d6d2b1f8466a813a4a17bce2a69cd305510a74e6eac5b34f97bdf377e3",
+    "strict": true,
+    "production": false
+  },
+  "activeGeneration": {
+    "registryGeneratedAt": "2026-12-07T14:03:34.708438Z",
+    "pointer": "gen-20261207T1403347-de1d7916"
+  }
 }

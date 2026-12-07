@@ -1,0 +1,50 @@
+{
+  "schema": "p1-reflex-fact-api-read-v1",
+  "health": {
+    "generation": "2026-12-07T13:30:51.166277Z",
+    "validated": true,
+    "readOnly": true,
+    "facts": 82,
+    "topics": 4
+  },
+  "query": "音叉校准值",
+  "found": {
+    "count": 1,
+    "refused": [],
+    "total": 1
+  },
+  "facts": [
+    {
+      "id": "F42fba8f9bf",
+      "nativeId": "F010",
+      "statement": "P1 受控音叉校准值为 440 Hz，来源为工作台记录。 〈证据：M911.P1〉",
+      "sourceUri": "viking://user/joint/memories/topics/p1/evidence.md",
+      "sourceStatus": "fresh",
+      "lifecycleStatus": "current",
+      "evidenceLevel": "observation",
+      "apiGeneration": "2026-12-07T13:30:51.166277Z"
+    }
+  ],
+  "needs": [
+    {
+      "id": "need-1",
+      "kind": "knowledge",
+      "gap": "parameter",
+      "focus": "受控音叉校准值",
+      "requiredAttribute": "parameter"
+    }
+  ],
+  "decision": "inject",
+  "groups": [
+    {
+      "need": "need-1",
+      "facts": [
+        {
+          "id": "F42fba8f9bf",
+          "statement": "P1 受控音叉校准值为 440 Hz，来源为工作台记录。 〈证据：M911.P1〉"
+        }
+      ]
+    }
+  ],
+  "abstained": []
+}

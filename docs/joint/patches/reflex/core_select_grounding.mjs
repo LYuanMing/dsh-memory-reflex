@@ -226,6 +226,43 @@ export function bindingValues(statement, entity) {
   return [...new Set(out)];
 }
 
+/** A URL carrying userinfo or a credential-shaped query parameter is not a
+ *  safe answer surface: it must not be treated as a grounded value. */
+function sensitiveUrl(value) {
+  const u = String(value ?? "");
+  if (/^https?:\/\/[^/\s@]+:[^/\s@]+@/i.test(u)) return true;
+  const q = u.indexOf("?");
+  if (q < 0) return false;
+  return /(?:^|[?&])(?:token|access_token|api[_-]?key|key|secret|password|passwd|auth|authorization|signature|sig|credential|session)=/i.test(u.slice(q));
+}
+
+/** Non-numeric scalar bindings (string, URL, enum, boolean).  These are used
+ *  only when the attribute is named and the value is syntactically bound
+ *  (assignment, quoted token, URL or boolean); a shared word alone is not a
+ *  match.  Credential-bearing URLs are omitted so grounding cannot select a
+ *  fact that would inject a secret. */
+export function scalarBindingValues(statement, entity, tokens = []) {
+  const text = normalizeSpace(statement ?? "").replace(/`/g, "");
+  const e = String(entity ?? "").trim();
+  if (!e) return [];
+  const out = [];
+  const push = (v) => { const s = String(v ?? "").trim(); if (s && !/^-?\d+(?:\.\d+)?$/.test(s)) out.push(s); };
+  for (const m of text.matchAll(/https?:\/\/[^\s，。；、)）`"']+/g)) {
+    const around = text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 20);
+    if ((entityIn(around, e) || tokens.some((t) => around.toLowerCase().includes(String(t).toLowerCase()))) && !sensitiveUrl(m[0])) push(m[0]);
+  }
+  for (const token of tokens) {
+    const t = escapeRegex(token);
+    for (const m of text.matchAll(new RegExp(t + "\\s*(?:=|:|：)\\s*([A-Za-z_][A-Za-z0-9_.\\-/:]*)", "gi"))) { if (!/^https?:\/\//i.test(m[1])) push(m[1]); }
+    for (const m of text.matchAll(new RegExp(t + "[^，。；\\n]{0,24}?[`\"]([^`\"]+)[`\"]", "gi"))) { if (!sensitiveUrl(m[1])) push(m[1]); }
+  }
+  for (const m of text.matchAll(/\b(true|false|yes|no|enabled|disabled|on|off)\b/gi)) {
+    const around = text.slice(Math.max(0, m.index - 36), m.index + m[0].length + 12);
+    if (entityIn(around, e) || tokens.some((t) => around.toLowerCase().includes(String(t).toLowerCase()))) push(m[1]);
+  }
+  return [...new Set(out)];
+}
+
 // A yes/no question can propose a concrete value ("X 应该设为 10 吗"). A fact
 // that merely reports the current value 10, or merely permits it ("可以设为
 // 10"), does not answer whether the proposal should be adopted. Require an
@@ -275,6 +312,7 @@ function parameterSupport(need, fact, entity) {
     if (!entityIn(c, entity)) return false;
     if (proposed !== null && !hasDeonticPolarity(c, proposed)) return false;
     const values = bindingValues(c, entity);
+    const scalars = values.length ? [] : scalarBindingValues(c, entity, tokens);
     if (tokens.length) {
       const namesAttribute = tokens.some((t) => c.toLowerCase().includes(t.toLowerCase()));
       if (!namesAttribute) return false;
@@ -282,11 +320,11 @@ function parameterSupport(need, fact, entity) {
       // stronger evidence than a bare limit word, but keep the old fallback
       // for facts that phrase the limit without an equals/colon.
       const attributeBound = tokens.some((t) => bindingValues(c, t).length > 0);
-      return values.length > 0 || attributeBound || (limitMarker.test(c) && /\d/.test(c));
+      return values.length > 0 || scalars.length > 0 || attributeBound || (limitMarker.test(c) && /\d/.test(c));
     }
     // Generic "取值/限制" question: require an actual value binding. A bare
     // limit word is usually an echo of the question.
-    return values.length > 0;
+    return values.length > 0 || scalars.length > 0;
   };
   for (const c of clauses(fact.statement)) if (clauseMatch(c)) return true;
   // A sentence often introduces the subject once and lists values in a later
@@ -373,9 +411,17 @@ function counterSupport(need, fact, entity) {
 }
 
 function definitionSupport(need, fact, entity) {
+  const text = normalizeSpace(fact.statement ?? "");
+  const asksCalculation = /(如何计算|怎么计算|计算方式|计算公式|如何算|怎么算|公式|算法)/.test(String(need?.question ?? ""));
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "definition")) continue;
     if (entityIn(c, entity) && DEF.test(c)) return true;
+    // "X 如何计算" is answered by a bound formula/expression, not only by the
+    // literal words "定义为". Require both the focus entity and a syntactic
+    // formula/assignment so a nearby numeric fact is not accepted.
+    if (asksCalculation && entityIn(text, entity) &&
+        /[A-Za-z_][A-Za-z0-9_.-]*\s*(?:=|:：)\s*[^，。；]{1,80}/.test(c) &&
+        /(?:=|ceil\s*\(|floor\s*\(|\bmax\s*\(|\bmin\s*\(|\d\s*[+*/\-]\s*\d)/i.test(c)) return true;
   }
   return false;
 }

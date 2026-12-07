@@ -1,8 +1,8 @@
 {
   "schema": "joint-knowledge-lifecycle-e2e-v1",
-  "generatedAt": "2026-12-07T10:30:00Z",
+  "generatedAt": "2026-12-07T14:30:00Z",
   "status": "partial",
-  "summary": "Two real OpenViking lifecycle runs (054c/070c) reached Session -> addMessage -> Commit -> native extraction -> Topic write -> Registry publication -> Fact API -> Reflex retrieval. With the shipped pre-write conservation guard integrated in the isolated server, both replays are refused before CAS (identity reuse), establishing native_safety_integration_failed for the unguarded path. Reflex now injects F037 (current max_tokens=16384) instead of historical F021 for 054, but 070 combined/status questions still abstain.",
+  "summary": "Native lifecycle now has three verified safe positive updates (independent add, evidence add, epistemic-status update), a refused same-id value change, a CAS-after-review refusal, and one real controlled Worker ADD_EVIDENCE transaction that reached authority receipt, unified publication, Fact API reload and Reflex read. The older 054c/070c unguarded writes remain historical unsafe lab data; strict replays are refused.",
   "runs": [
     {
       "id": "054",
@@ -118,7 +118,8 @@
           "F043",
           "F044"
         ]
-      }
+      },
+      "guardReplay": "refused before CAS by prewrite_guard (identity reuse); this run original write predates the guard and is not safe new knowledge"
     },
     {
       "id": "070",
@@ -225,7 +226,8 @@
           "F031",
           "F032"
         ]
-      }
+      },
+      "guardReplay": "refused before CAS by prewrite_guard (identity reuse); this run original write predates the guard and is not safe new knowledge"
     }
   ],
   "worker": {
@@ -333,5 +335,149 @@
       "D:/OpenVikingData/_work/joint-j0/evidence/reflex_054f_result.json",
       "D:/OpenVikingData/_work/joint-j0/evidence/reflex_070c_result.json"
     ]
+  },
+  "p0NativeSafety": {
+    "status": "passed_isolated_native_positive_and_negative_controls",
+    "fixture": "D:/OpenVikingData/_work/joint-p0/base.md; topic viking://user/joint/memories/topics/p0guard/guard-positive.md",
+    "baseSha256": "65e7779324a88b8e21ea022506490a4674b2ec13f4150df690f0f310c151fc34",
+    "cases": {
+      "A_add_independent_fact": {
+        "session": "p0-guard-A-1796647996",
+        "task": "7651f2c1-e9fd-4e5f-abaf-6ecf1a6b5416",
+        "status": "completed",
+        "observed": "F904 added; original F901-F903 unchanged",
+        "resultPath": "D:/OpenVikingData/_work/joint-p0/result_A.json",
+        "resultSha256": "3749f4f8fe51b78fa3c3a1e3c059622b47ed9e4ce48a2d5cfd255f381557aa14"
+      },
+      "B_add_evidence": {
+        "session": "p0-guard-B-1796648010",
+        "task": "a6e93812-797b-44d3-bd5a-79facb202b4f",
+        "status": "completed",
+        "observed": "F902 retained; appended evidence marker M900.P0",
+        "resultPath": "D:/OpenVikingData/_work/joint-p0/result_B.json",
+        "resultSha256": "8386398882e8556a1966ba637f6395579a67628b776a16bfac3018052a6b02d2"
+      },
+      "C_epistemic_status_update": {
+        "session": "p0-guard-C-1796648024",
+        "task": "cdc6e4c8-f2e3-4b33-b38e-ccc3fbf8272a",
+        "status": "completed",
+        "observed": "F903 retained; label changed from user-report to tool-observed",
+        "resultPath": "D:/OpenVikingData/_work/joint-p0/result_C.json",
+        "resultSha256": "213f5138d953bc43c30214b61b38718074d32c16ab2e2a7bb2a6ba8802dc8e8c"
+      },
+      "D_same_id_value_change": {
+        "session": "p0-guard-D-1796648038",
+        "task": "8467cf95-05e6-4a93-b988-a748604721d4",
+        "status": "failed",
+        "error": "prewrite_guard:reject_destructive:candidate would remove, re-use or silently rewrite old knowledge without bound evidence",
+        "observed": "topic unchanged",
+        "resultPath": "D:/OpenVikingData/_work/joint-p0/result_D.json",
+        "resultSha256": "56fedde225835eff69a22a66436428c7c33354a02d2dc708a6cd2f7c029801f7"
+      },
+      "CAS_after_review": {
+        "session": "p0-cas-1796648329",
+        "task": "cb86c069-be1b-4845-a46e-4f03c446a34e",
+        "status": "failed",
+        "error": "prewrite_guard:stale_after_review: target changed after the guard reviewed it",
+        "observed": "external F999 write preserved; F904 not written; version 23",
+        "resultPath": "D:/OpenVikingData/_work/joint-p0/result_cas.json",
+        "resultSha256": "120ef2ad0d4e033a3c4c4e72e62f1c749b5a921db9f58e89bc479a7b0a4b9cef"
+      }
+    },
+    "semanticUnit": {
+      "result": "7/7 expected decisions",
+      "cases": [
+        "evidence_removed reject",
+        "evidence_added allow",
+        "identity_migration reject",
+        "lifecycle_change review",
+        "condition_change review",
+        "core_change reject",
+        "epistemic_upgrade allow"
+      ],
+      "evidence": {
+        "path": "D:/OpenVikingData/_work/joint-p0/semantic_guard_result.json",
+        "bytes": 1671,
+        "sha256": "e427378db8b33c7ca9b5da8edeb22b40cc879899d014941477cdaeb8fdc20163"
+      }
+    },
+    "deleteUnit": {
+      "result": "4/4 expected decisions",
+      "cases": [
+        "authorized_replacement allow",
+        "unbound_single_topic reject",
+        "failed_replacement reject",
+        "self_replacement reject"
+      ],
+      "scope": "unit-level guard decision only; no native single-topic DELETE endpoint was invoked",
+      "evidence": {
+        "path": "D:/OpenVikingData/_work/joint-p0/delete_guard_result.json",
+        "bytes": 776,
+        "sha256": "25fdbaac45bfec95dce901ac9abd54d91bfc4213a31acff722c593265dc7a793"
+      }
+    },
+    "limits": [
+      "Native delete/rename/move and Replace-with-old-delete remain unsupported until an equivalent conservation and authority transaction exists.",
+      "The guard is integrated only in the isolated p510-cas copy and is not deployed to production.",
+      "Multi-topic moves/splits are not atomic and remain review."
+    ]
+  },
+  "p1WorkerTransaction": {
+    "status": "passed_isolated_authorized_add_evidence",
+    "session": "p1b-worker-1796650250",
+    "archiveUri": "viking://user/joint/sessions/p1b-worker-1796650250/history/archive_p1",
+    "eventId": "task-p1-p1b-worker-1796650250:99d0c4f784d8f25729e9ecadec84eb0b21e9452d5c872591c5cee90e16f8618a",
+    "proposal": "evo-p1-controlled-add-evidence",
+    "operation": "ADD_EVIDENCE",
+    "transaction": "tx-evo-p1-controlled-add-evidence",
+    "receipt": {
+      "valid": true,
+      "receiptSha256": "970a5ed504a0c8b744d3c083c85f4ab40ea7d43024d25885a76bfa3024a0f768",
+      "expectedRevision": 4,
+      "liveRevision": 5,
+      "preSha256": "3d6e4953bd6731929039813022ece26c39a97af83eff592b4f4c9242a018cf88",
+      "postSha256": "e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854",
+      "backend": "api",
+      "isolatedUser": true
+    },
+    "publication": {
+      "action": "published",
+      "generation": "gen-20261207T1330511-8f5ca3bc",
+      "topics": 4,
+      "facts": 82,
+      "indexDigest": "b34a70f32fab61e23ba496442d1e197690f16c1eb205e9c5a0bf41739640302c"
+    },
+    "reflexRead": {
+      "factId": "F42fba8f9bf",
+      "nativeId": "F010",
+      "needGap": "parameter",
+      "decision": "inject",
+      "evidence": "D:/OpenVikingData/_work/joint-p1/reflex_p1_result.json"
+    },
+    "fixtureOnly": false,
+    "authoritative": true,
+    "boundary": "The archive and proposal were a controlled fixture; the model was not asked to make a natural semantic judgment. Authority receipt and publication are real for the isolated API transaction.",
+    "evidence": {
+      "path": "D:/OpenVikingData/_work/joint-p1/result.json",
+      "bytes": 16077,
+      "sha256": "3b44d0db4ab152d11665a4d0b878f8bf7745e5ad7559a35dc6720572343caca6"
+    }
+  },
+  "consumerGenerationSwitch": {
+    "status": "passed_isolated_generation_switch",
+    "generations": {
+      "genB": "2026-12-07T13:30:51.166277Z",
+      "genC": "2026-12-07T14:00:39.824003Z",
+      "genD": "2026-12-07T14:03:34.708438Z"
+    },
+    "phase1": "client pinned to gen-b rejected after CURRENT moved to gen-c; gen-c client saw M912 fresh",
+    "phase2": "after M913 direct write, strict gen-c client returned 0 facts; explicit include-stale client returned F010 with sourceStatus=stale. gen-c was not relabeled fresh.",
+    "phase3": "client pinned to gen-c rejected after gen-d publish; gen-d client saw M911/M912/M913 fresh",
+    "boundary": "M912/M913 were direct /api/v1/content/write freshness fixtures, not Worker proposals; the authorized P1 transaction remains the separate M911 run.",
+    "evidence": {
+      "path": "D:/OpenVikingData/_work/joint-p1/consumer_switch_result.json",
+      "bytes": 5139,
+      "sha256": "c71b7cc4410156eb126216cde17cf5dbdfea3cc68e3e8d5ee3225b7cb831089a"
+    }
   }
 }

@@ -1,0 +1,37 @@
+{
+  "case": "CAS",
+  "uri": "viking://user/joint/memories/topics/p0guard/guard-positive.md",
+  "base_sha256": "f3cc5381175f1ba2d897c554d562334a5b64e3b55231a4483af4625c2564985e",
+  "after_sha256": "c993040a14b7d5bbf6435e820344ae670b42e4b024032a8ba147811da8bc66b6",
+  "task_id": "cb86c069-be1b-4845-a46e-4f03c446a34e",
+  "task": {
+    "status": "ok",
+    "result": {
+      "task_id": "cb86c069-be1b-4845-a46e-4f03c446a34e",
+      "task_type": "session_commit",
+      "status": "failed",
+      "created_at": 1796648330.234998,
+      "updated_at": 1796648342.2598083,
+      "processing_seconds": 11.345174074172974,
+      "resource_id": "p0-cas-1796648329",
+      "meta": {},
+      "stage": "failed",
+      "result": null,
+      "error": "Memory update failed (Written: 0, Edited: 0, Deleted: 0, Errors: 1): viking://user/joint/memories/topics/p0guard/guard-positive.md: prewrite_guard:stale_after_review: target changed after the guard reviewed it",
+      "created_at_iso": "2026-12-07T12:58:50.234998+00:00",
+      "updated_at_iso": "2026-12-07T12:59:02.259808+00:00"
+    },
+    "error": null,
+    "telemetry": null,
+    "profile": null
+  },
+  "external_write": {
+    "done": true,
+    "status": "direct_file_write",
+    "body": {
+      "version": 23,
+      "bytes": 439
+    }
+  },
+  "after": "# p0guard / guard-positive\r\n\r\nSchema-Version: topic-v1\r\nProject: p0guard\r\n话题边界：原生写入门正控制 fixture。状态：active。\r\n\r\n## 观察与证据\r\n\r\n- F901 [观察；工具实际观察] 传感器 A 的读数为 10。\r\n- F902 [观察；用户报告，未独立核验] 传感器 B 的读数为 20。\r\n- F999 [观察；工具实际观察] 并发外部写入标记。\r\n- F903 [观察；用户报告，未独立核验] 传感器 C 的读数为 30。\r\n\r\n\r\n<!-- MEMORY_FIELDS\r\n{\r\n  \"project\": \"p0guard\",\r\n  \"topic\": \"guard-positive\",\r\n  \"source_extraction_id\": \"5e29eeb656a8412595aa4de1db624a32\",\r\n  \"version\": 23,\r\n  \"memory_type\": \"topics\"\r\n}\r\n-->"
+}

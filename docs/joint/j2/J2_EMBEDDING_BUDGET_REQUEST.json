@@ -1,0 +1,27 @@
+{
+  "schema": "j2-embedding-budget-request-v1",
+  "status": "requested_not_executed",
+  "reason": "The DAO corpus has no real semantic embeddings. A deterministic lexical index exists only as a fixture and is not semantic evidence.",
+  "requestedAt": "2026-12-07T13:50:00Z",
+  "model": {
+    "name": "bge-m3",
+    "dimension": 1024,
+    "provider": "local Ollama",
+    "existingEvidence": "eval/results/embedding-model-comparison.json records bge-m3-8k for the 782-fact index"
+  },
+  "work": {
+    "factEmbeddings": 3,
+    "queryEmbeddings": 2,
+    "totalRequests": 5,
+    "estimatedInputTokens": 1200,
+    "estimatedTotalTokens": 2000,
+    "estimatedWallClockMs": 120000,
+    "externalApiCostUsd": 0
+  },
+  "activationCondition": "Embedding 3 facts + 2 queries, write index.embedding.json and a new manifest, then mark J2 semantic index ready. Do not start task runs in the same authorization.",
+  "notAuthorized": [
+    "any completion or task model call",
+    "any run of T3/T6",
+    "any use of production 1934/1939"
+  ]
+}

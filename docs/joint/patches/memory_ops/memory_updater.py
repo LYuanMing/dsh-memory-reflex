@@ -9,6 +9,7 @@ to the storage system.
 
 from __future__ import annotations
 
+import asyncio
 import errno
 import hashlib
 import json
@@ -1011,6 +1012,10 @@ class MemoryUpdater:
         # OPENVIKING_MEMORY_PREWRITE_GUARD is set, so production behavior is
         # unchanged.  In strict mode a refused operation never reaches CAS.
         guard_mode = os.environ.get("OPENVIKING_MEMORY_PREWRITE_GUARD", "off").strip().lower()
+        audit_path = os.environ.get(
+            "OPENVIKING_MEMORY_PREWRITE_AUDIT",
+            os.path.join(os.getcwd(), "results", "prewrite_guard_audit.jsonl"),
+        )
         blocked_ops = set()
         if guard_mode in ("strict", "observe") and applicable_upserts:
             from openviking.session.memory.prewrite_guard import check_operation
@@ -1019,10 +1024,6 @@ class MemoryUpdater:
                 async def read_file(self, uri: str) -> str:
                     return await viking_fs.read_file(uri, ctx=ctx)
 
-            audit_path = os.environ.get(
-                "OPENVIKING_MEMORY_PREWRITE_AUDIT",
-                os.path.join(os.getcwd(), "results", "prewrite_guard_audit.jsonl"),
-            )
             for candidate_op in applicable_upserts:
                 try:
                     decision = await check_operation(candidate_op, _CtxFS())
@@ -1056,6 +1057,8 @@ class MemoryUpdater:
                         )
                     logger.warning(
                         "prewrite guard refused %s: %s", candidate_op.uris, decision.action)
+                else:
+                    setattr(candidate_op, "_guard_reviewed", dict(decision.reviewed or {}))
 
         # Apply unified operations - _apply_edit returns True if edited, False if written
         uri_memory_type_map = {}
@@ -1157,6 +1160,37 @@ class MemoryUpdater:
                     "URI was upserted in the same batch (Replace-with-same-name treated as Update)"
                 )
                 continue
+            # Native delete guard (strict/observe only).  A delete may remove
+            # authoritative knowledge only when this same batch wrote a
+            # successful, explicitly bound replacement.  Everything else is
+            # refused: unbound single-topic delete, delete without a legal
+            # replacement relation, and any replacement whose write failed
+            # (handled above).
+            if guard_mode in ("strict", "observe"):
+                from openviking.session.memory.prewrite_guard import check_delete
+
+                delete_decision = check_delete(delete_uri, replacement_uri, upserted_uris)
+                delete_allowed = bool(delete_decision["allowed"])
+                delete_record = {
+                    "mode": guard_mode,
+                    "operation": "DELETE_CONTENT",
+                    "uris": [delete_uri],
+                    "source": "memory_updater.delete_file_contents",
+                    "decision": delete_decision,
+                }
+                try:
+                    os.makedirs(os.path.dirname(audit_path), exist_ok=True)
+                    with open(audit_path, "a", encoding="utf-8") as fh:
+                        fh.write(json.dumps(delete_record, ensure_ascii=False) + "\n")
+                except OSError as audit_exc:
+                    logger.warning("delete guard audit write failed: %s", audit_exc)
+                if guard_mode == "strict" and not delete_allowed:
+                    delete_error = ValueError(
+                        "prewrite_guard:reject_unbound_delete: delete has no successful bound replacement"
+                    )
+                    result.add_error(delete_uri, delete_error)
+                    tracer.error(f"Delete guard refused {delete_uri}: {delete_error}")
+                    continue
             if _same_batch_delete_conflict_key(delete_uri) in upserted_uri_keys:
                 tracer.info(
                     f"[apply_operations] skipping delete for {delete_uri}: "
@@ -1482,6 +1516,12 @@ class MemoryUpdater:
         uri_remap: Optional[Dict[str, str]] = None,
     ):
         """Apply upsert operation from a flat model."""
+        # Isolated test hook: open a deterministic window between the guard
+        # review and this apply so a concurrent writer can be injected.  It is
+        # inert unless explicitly set and a guard binding exists.
+        test_delay_ms = int(os.environ.get("OPENVIKING_MEMORY_GUARD_TEST_DELAY_MS", "0") or 0)
+        if test_delay_ms > 0 and getattr(resolved_op, "_guard_reviewed", None):
+            await asyncio.sleep(test_delay_ms / 1000.0)
         viking_fs = self._get_viking_fs()
 
         async def read_fresh_memory(uri: str):
@@ -1555,6 +1595,29 @@ class MemoryUpdater:
                 # Nothing was observed on disk for this URI: only a create (0) is
                 # a valid expectation.
                 fetched_version = 0
+
+            # A pre-write guard may have reviewed a specific revision.  Bind
+            # this apply to that exact state: a concurrent writer between
+            # review and apply must not be silently rebased over, even though
+            # this method re-read the file.  CAS below uses the reviewed
+            # revision, not the fresh one.
+            reviewed = (getattr(resolved_op, "_guard_reviewed", None) or {}).get(uri)
+            if reviewed:
+                actual_sha = hashlib.sha256(
+                    (old_content.plain_content() if old_content is not None else "").encode("utf-8")
+                ).hexdigest()
+                if reviewed.get("sha256") != actual_sha:
+                    raise ConflictError(
+                        "prewrite_guard:stale_after_review: target changed after the guard reviewed it",
+                        resource=uri,
+                    )
+                reviewed_revision = reviewed.get("revision")
+                if reviewed_revision is None:
+                    raise ConflictError(
+                        "prewrite_guard:unbound_revision: guard did not bind a target revision",
+                        resource=uri,
+                    )
+                fetched_version = int(reviewed_revision)
 
             metadata: Dict[str, Any] = {}
             if is_uri_migration:

@@ -1,24 +1,27 @@
 {
   "schema": "joint-runtime-manifest-v1",
-  "generatedAt": "2026-12-07T10:30:00Z",
-  "deliveryScope": "J0+J1",
+  "generatedAt": "2026-12-07T14:30:00Z",
+  "deliveryScope": "J0+J1+P0-P3 preparation",
   "reflex": {
-    "commit": "6d9307db8769c42052a7e709f5a6024c05c0033a",
+    "commit": "2cf34a3372c2eaa29d57a51006bf4f4e6c8f5491",
     "branch": "joint/m14964-integration",
-    "workingTree": "modified (uncommitted at measurement)",
-    "fingerprint": "sha256:85cc78e233a4f1cbb7599bf28d2ded066780dbbd54e24cc498c0b0fa68d46e65",
+    "workingTree": "modified (P2 grounding/URL + J2 docs uncommitted at measurement)",
+    "fingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
     "files": 85,
-    "tests": "759 total / 741 pass / 18 skip / 0 fail"
+    "tests": "761 total / 743 pass / 18 skip / 0 fail"
   },
   "memoryOps": {
     "version": "0.1.0",
     "git": null,
     "hashes": {
-      "executor.py": "e45d3a7d650401ba05d3b7de061b2a21328c835a06e0739ba971636a04f9b9dd",
-      "event_worker.py": "e192295e22f034766232f218143c065fd6ecb9020e1d95cd20ac7c786fdf074b",
-      "common.py": "39b0af29c99ed8c4ccf666b92565af69bbc21d8187f356d1d8092e3f789b2d98"
+      "executor.py": "7d7988406dce857d8cb1d054164d9122b2261b1e118f7a593d5c0df3f1f5b6fb",
+      "proposal_validator.py": "384b263bc616c0a050e06e242329813628bb846f4ea06a80aa7a11a447923adc",
+      "event_worker.py": "e48d69543956e06dddb0960263619ab7b1e900cccecf09d6f7291ef3ae098873",
+      "authority_gate.py": "26e00f133508c777c3206fd754b5eefa4e2f7c077ffe17449e871c74531dd819",
+      "common.py": "39b0af29c99ed8c4ccf666b92565af69bbc21d8187f356d1d8092e3f789b2d98",
+      "registry_sync.py": "9198cb18973e18c4e6420b0c804845bbf5534f53ff6f1a756e1d396f03e4ffa9"
     },
-    "note": "hashes are the actual files used in this round; executor/common changed for the Work isolation boundary and FACT_RE F001a fix"
+    "note": "Hashes are the actual files used in the P1 controlled ADD_EVIDENCE run and its tests. No git repository."
   },
   "openviking": {
     "version": "0.5.3",
@@ -33,7 +36,24 @@
     },
     "user": "joint",
     "apiKeyFingerprint": "sha256:f683727ae516152f3fe9ddc8a23a64d6638df5a275b6d6e85a4770add2c8da4a",
-    "keyValueStored": false
+    "keyValueStored": false,
+    "hashes": {
+      "prewrite_guard.py": "3145aa95df981467da5a85866c708fa49bc31d97b8865c9fd0c8871a292383cb",
+      "memory_updater.py": "ea3bc0d6d2b1f8466a813a4a17bce2a69cd305510a74e6eac5b34f97bdf377e3"
+    },
+    "guard": "strict isolated only; legacy write path; test delay env OPENVIKING_MEMORY_GUARD_TEST_DELAY_MS",
+    "processes": {
+      "isolatedApi": "1967 PID 22492",
+      "factApi": "1969 PID 5488",
+      "embedding": "1949",
+      "replay": "1968 stopped"
+    },
+    "activeGeneration": {
+      "registryGeneratedAt": "2026-12-07T14:03:34.708438Z",
+      "pointer": "gen-20261207T1403347-de1d7916",
+      "indexDir": "D:/OpenVikingData/_work/joint-p1/publication/generations/gen-20261207T1403347-de1d7916"
+    },
+    "p1TopicState": "viking://user/joint/memories/topics/p1/evidence.md contains F010 with M911.P1 (authorized Worker transaction) plus M912.P1C/M913.P1C (direct consumer-freshness fixtures)."
   },
   "replayProvider": {
     "port": 1968,
@@ -70,31 +90,41 @@
     "evidenceRefs": "partial",
     "semanticSupport": "partial",
     "lifecycleStatus": true,
-    "currentUseEligibility": "not_exposed_as_single_field",
+    "currentUseEligibility": "lifecycle_eligibility_only; trustedCurrentUse requires source authority",
     "authorityGeneration": "partial"
   },
   "limitations": [
-    "OpenViking source copy has no git metadata; version 0.5.3 plus path and config hash identify it.",
+    "OpenViking source copy has no git metadata; version 0.5.3 plus path and hashes identify it.",
     "Memory Ops has no git repository; hashes identify the delivered source.",
     "Embedding is a deterministic 1024-d stub; retrieval ordering is not semantic quality.",
-    "No production 1934/1939 connection or write."
+    "No production 1934/1939 connection or write.",
+    "The 054c/070c unguarded writes are historical lab data, not safe knowledge after the guard fix."
   ],
   "changedRuntimeFiles": [
     {
-      "path": "core/facts/values.mjs",
-      "sha256": "be87ea037588d822401e4dbeb51f1f129d02fef5fc09951ada57e3914ede3c9f"
-    },
-    {
       "path": "core/facts/semantics.mjs",
-      "sha256": "72aaf0ffaebc5d04cf54d16eeac11c286256eef858e61e62fde0e75c78ef0194"
+      "bytes": 16340,
+      "sha256": "9d8693f3da9e7478f8fd8c1b99742e87d569fd0146a34ac1b6e214185f918594"
     },
     {
-      "path": "core/select/groups.mjs",
-      "sha256": "b8777e4f0f29466de0ed7fee6ba91ded4fbee467fe5122c470e37f22f085a30f"
+      "path": "core/select/grounding.mjs",
+      "bytes": 27041,
+      "sha256": "ef044ed2714fff7a0102f6f32bd4684de7eb4dbf585b6c48e494acb29e80d79f"
     },
     {
-      "path": "core/select/conflict.mjs",
-      "sha256": "e9bffb7766aefc319d50445044d2e8a7e94ea724b8f88fdf00ece26abfaaff8e"
+      "path": "core/select/pipeline.mjs",
+      "bytes": 6603,
+      "sha256": "93c276aaeb97ba722ae42c1e7b124ff455d6ef04bcbd556a9646d37654683cc1"
+    },
+    {
+      "path": "test/unit/grounding.test.mjs",
+      "bytes": 26924,
+      "sha256": "1ef34d34b40c635ef424d2e702818501f67389c7e6f5ea0ae829d0b1eee753be"
+    },
+    {
+      "path": "docs/joint/j2/frozen_corpus/manifest.json",
+      "bytes": 1049,
+      "sha256": "a1011f06b4cf0c195addc8c170150d62a196a3fe69f97120bff6c5509662a0be"
     }
   ]
 }

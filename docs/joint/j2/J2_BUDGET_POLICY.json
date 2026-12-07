@@ -1,0 +1,25 @@
+{
+  "schema": "j2-budget-policy-v1",
+  "source": "m04866 J2 limits",
+  "overall": {
+    "maxRuns": 8,
+    "maxCalls": 160,
+    "maxTokens": 480000,
+    "maxWallClockMs": 5400000
+  },
+  "perRun": {
+    "maxCalls": 20,
+    "maxTokens": 60000,
+    "maxWallClockMs": 600000
+  },
+  "countingRules": [
+    "Every model or embedding request counts, including failed and unknown-usage calls.",
+    "A reservation is counted before the request is sent.",
+    "Missing usage is charged at the reserved estimate and marked unknown, never zero.",
+    "Exceeding any cap refuses the next request; it never truncates an in-flight request."
+  ],
+  "gate": "docs/joint/j2/j2-budget.mjs",
+  "selftest": "docs/joint/j2/j2-budget.selftest.mjs",
+  "ledger": "docs/joint/j2/evidence/J2_BUDGET_LEDGER.json",
+  "state": "prepared_zero_calls"
+}

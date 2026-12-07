@@ -1,0 +1,31 @@
+{
+  "schema": "j2-frozen-corpus-manifest-v1",
+  "corpusId": "j2-dao-ack-v1",
+  "frozenAt": "2026-12-07T13:47:00Z",
+  "knowledgeCutoff": "2026-12-07T00:00:00Z",
+  "files": [
+    {
+      "path": "corpus.json",
+      "bytes": 2766,
+      "sha256": "46f382f67282f173297e1deff57c1b8f9b25bedf199d3a4db309393c863f4261"
+    },
+    {
+      "path": "index.json",
+      "bytes": 624,
+      "sha256": "4f2362f666c9a6c3b503044994b0cc0e8935c5ed12dbda0eeb72acc34c54a8ec"
+    },
+    {
+      "path": "source/rfc6550-dao-excerpt.txt",
+      "bytes": 1940,
+      "sha256": "9a84dcb328330079164fc0fc79f830e9a50b8d3a758821ff2ab2c3aff8327797"
+    }
+  ],
+  "semanticIndex": {
+    "status": "unavailable",
+    "reason": "No embeddings were generated for the new DAO facts; zero new model/embedding calls were made.",
+    "lexicalIndex": "index.json",
+    "lexicalIndexIsSemantic": false
+  },
+  "embeddingRequest": "../J2_EMBEDDING_BUDGET_REQUEST.json",
+  "integrityRule": "Any mutation of corpus.json, index.json or the excerpt invalidates this manifest and the J2 run."
+}

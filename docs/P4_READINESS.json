@@ -1,17 +1,17 @@
 {
   "schemaVersion": 2,
   "kind": "p4-readiness-v2",
-  "generatedAt": "2026-12-07T10:30:00Z",
+  "generatedAt": "2026-12-07T14:30:00Z",
   "code": {
-    "head": "21a8c9b900d0e4dda515a70acf20dbfa073d773e",
+    "head": "2cf34a3372c2eaa29d57a51006bf4f4e6c8f5491",
     "branch": "joint/m14964-integration",
     "dirtyAtTestTime": true,
-    "runtimeFingerprint": "sha256:4ceec6bd91a7c8dda32d8657bb54c86954d3349d81c00d0f84d389394146613c",
+    "runtimeFingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
     "pluginVersion": "0.1.0",
     "p4bRuntimeState": "docs/P4B_RUNTIME_STATE.json",
-    "note": "P4-B remains a measurement of an older dirty worktree (4cee...). The current J1 worktree adds value-role/currentUse/conflict changes and is fingerprint 85cc..., 85 files. Tests 759/741/18/0.",
+    "note": "P4-B remains a measurement of an older dirty worktree (4cee...). The current post-P0/P1/P2 worktree has P2 grounding/URL changes and J2 docs uncommitted; fingerprint 82fa..., 85 files, tests 761/743/18/0.",
     "worktree": "tested_before_commit",
-    "currentRuntimeFingerprint": "sha256:85cc78e233a4f1cbb7599bf28d2ded066780dbbd54e24cc498c0b0fa68d46e65",
+    "currentRuntimeFingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
     "runtimeFilesAtP4b": 82,
     "currentRuntimeFiles": 85,
     "p4bTestedCommit": "013ceab79dadb33642303fbc60f681106d5e229c"
@@ -19,7 +19,7 @@
   "decision": {
     "p3Phase": "stage_implementation_accepted",
     "productionActive": "not_approved",
-    "next": "Keep P4-B PARTIAL and production blocked. J1 safety-critical gates are partially closed; next minimum work is a Worker-driven controlled proposal/publication and generic multi-fact coverage. No new model calls without separate authorization.",
+    "next": "Keep P4-B PARTIAL and production blocked. P0/P1 safety and one controlled publication are exercised; next is J2 preparation approval and real task benefit, not more local guard architecture.",
     "note": "P3 complete means the stage engineering task is complete, not that cognitive quality or production readiness is accepted."
   },
   "isolatedReadiness": {
@@ -60,14 +60,14 @@
       },
       "tests": {
         "status": "pass",
-        "tests": 759,
-        "pass": 741,
+        "tests": 761,
+        "pass": 743,
         "fail": 0,
         "skipped": 18,
         "evidence": [
           "docs/joint/JOINT_RUNTIME_MANIFEST.json"
         ],
-        "note": "npm test after currentUse/value-role fix: 759 total / 741 pass / 18 skip / 0 fail."
+        "note": "npm test after P2 grounding/URL changes: 761 total / 743 pass / 18 skip / 0 fail."
       },
       "realDshP3Request": {
         "status": "pass_single_path",
@@ -137,8 +137,12 @@
         "budgetStatus": "EXCEEDED"
       },
       "taskCausalPlan": {
-        "status": "not_executed",
-        "tasks": 6,
+        "status": "prepared_not_executed",
+        "tasks": 2,
+        "tasksPrepared": [
+          "T3",
+          "T6"
+        ],
         "arms": [
           "A",
           "B",
@@ -146,28 +150,16 @@
           "D"
         ],
         "executedRuns": 0,
-        "evidence": "docs/P4_TASK_CAUSAL_STATUS.json",
+        "evidence": "docs/joint/JOINT_TASK_PILOT_READY.json",
         "baselineUnavailable": [],
+        "C": {
+          "commit": "2ad8d3e",
+          "tests": "605/586/19/0",
+          "worktree": "D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e"
+        },
         "eArm": "not_enabled",
         "budgetUsed": 0,
-        "note": "All tasks are not_run; B/C runtime smoke is available, but no frozen P4 corpus/task judge and no task-level benefit is measured.",
-        "baselineRecovery": "docs/P4_BASELINE_RECOVERY.json",
-        "baselineDetail": {
-          "B": {
-            "status": "runtime_smoke_passed_isolated",
-            "reason": "p4c-b-headless dump-config exit 0; official 0.5.42 recallMessage returned 9 entries / 378 tokens against isolated 1957; zero model calls",
-            "caveat": "CAS test store, not P4 frozen corpus; deterministic embedding stub; no task run"
-          },
-          "C": {
-            "status": "runtime_smoke_passed_isolated",
-            "reason": "p4c-headless dump-config exit 0; frozen Reflex 9a749c4 fingerprint 5f87... injected F002 after COM15 error; zero model calls",
-            "caveat": "two smoke fixtures only, not P4 frozen corpus; no task run"
-          }
-        },
-        "baselineSmokeAvailable": [
-          "B",
-          "C"
-        ]
+        "note": "J2 T3/T6 workspaces, judges, frozen corpus and C baseline are prepared. Semantic index and start approval are missing; no task run or model call."
       },
       "dshSupplementPaths": {
         "status": "partial_post_gate_only",

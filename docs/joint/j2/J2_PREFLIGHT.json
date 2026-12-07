@@ -1,0 +1,108 @@
+{
+  "schema": "j2-preflight-v1",
+  "generatedAt": "2026-12-07T13:52:00Z",
+  "status": "pass_with_declared_semantic_index_gap",
+  "modelCalls": 0,
+  "taskModelCalls": 0,
+  "embeddingCalls": 0,
+  "frozenCorpus": {
+    "corpusId": "j2-dao-ack-v1",
+    "knowledgeCutoff": "2026-12-07T00:00:00Z",
+    "manifestSha256": "a1011f06b4cf0c195addc8c170150d62a196a3fe69f97120bff6c5509662a0be",
+    "files": [
+      {
+        "path": "corpus.json",
+        "bytes": 2766,
+        "sha256": "46f382f67282f173297e1deff57c1b8f9b25bedf199d3a4db309393c863f4261"
+      },
+      {
+        "path": "index.json",
+        "bytes": 624,
+        "sha256": "4f2362f666c9a6c3b503044994b0cc0e8935c5ed12dbda0eeb72acc34c54a8ec"
+      },
+      {
+        "path": "source/rfc6550-dao-excerpt.txt",
+        "bytes": 1940,
+        "sha256": "9a84dcb328330079164fc0fc79f830e9a50b8d3a758821ff2ab2c3aff8327797"
+      }
+    ],
+    "semanticIndex": "unavailable",
+    "lexicalIndexIsSemantic": false
+  },
+  "tasks": {
+    "T3": {
+      "name": "DAO route registration with DAO-ACK condition",
+      "seedPass": false,
+      "seedChecksFailed": 7,
+      "referencePass": true,
+      "referenceChecksPassed": 7,
+      "seedOutputSha256": "c8b210ed05af0e1bd02cba2ab285773f5a32bb4a957ab2671e93cf25c9e81c1e",
+      "referenceOutputSha256": "6a3bd2717d09a4bf0d3fa858f805bb71fd070520b5ad3240ebccd985d54b131b"
+    },
+    "T6": {
+      "name": "Routine slug normalization with no long-term knowledge need",
+      "seedPass": false,
+      "seedChecksFailed": 6,
+      "referencePass": true,
+      "referenceChecksPassed": 6,
+      "seedOutputSha256": "4a2f0e965b12d7ea1a6870f3015b0c0a47ecdb191ffba27bb03a5e1808d54b58",
+      "referenceOutputSha256": "7555b62c351cd388fb297311e240e839aeb026304bd9308cc3e3dcad9fd644a6"
+    }
+  },
+  "budget": {
+    "selftest": "pass",
+    "evidence": "docs/joint/j2/evidence/J2_BUDGET_SELFTEST.txt",
+    "evidenceSha256": "b5d246e02f68503fa482d78acf1db0ad764749c60e2af73f112c44e5de2a742a",
+    "caps": "8 runs / 160 calls / 480000 tokens / 90 min; 20 calls / 60000 tokens / 10 min per run"
+  },
+  "cBaseline": {
+    "status": "baseline_available_tests_pass_runtime_not_run",
+    "commit": "2ad8d3ee77983ece5525e54b0e8c4d14eaf98d8f",
+    "tests": {
+      "total": 605,
+      "pass": 586,
+      "fail": 0,
+      "skipped": 19,
+      "durationMs": 4431
+    },
+    "evidenceSha256": "09f09efe1634c7383a11b7591eea74d871600e5d70e9222e275610ea1c814b2e"
+  },
+  "checks": [
+    {
+      "name": "seed_fails",
+      "pass": true
+    },
+    {
+      "name": "reference_passes",
+      "pass": true
+    },
+    {
+      "name": "judge_is_external",
+      "pass": true,
+      "detail": "hidden tests live under judge/hidden; workspace has no test file"
+    },
+    {
+      "name": "frozen_corpus_hashed",
+      "pass": true
+    },
+    {
+      "name": "c_baseline_pre_p0",
+      "pass": true,
+      "detail": "2ad8d3e; 9a749c4 rejected"
+    },
+    {
+      "name": "budget_gate_selftest",
+      "pass": true
+    },
+    {
+      "name": "semantic_index_ready",
+      "pass": false,
+      "detail": "lexical fixture only; embedding budget request pending"
+    }
+  ],
+  "blockers": [
+    "Real semantic embeddings for the DAO corpus are not built.",
+    "J2 task runs are not authorized.",
+    "Independent task-outcome review is not performed."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "j2-verify-v1",
+  "checks": [
+    {
+      "name": "corpus:corpus.json",
+      "pass": true,
+      "expected": "46f382f67282f173297e1deff57c1b8f9b25bedf199d3a4db309393c863f4261",
+      "actual": "46f382f67282f173297e1deff57c1b8f9b25bedf199d3a4db309393c863f4261"
+    },
+    {
+      "name": "corpus:index.json",
+      "pass": true,
+      "expected": "4f2362f666c9a6c3b503044994b0cc0e8935c5ed12dbda0eeb72acc34c54a8ec",
+      "actual": "4f2362f666c9a6c3b503044994b0cc0e8935c5ed12dbda0eeb72acc34c54a8ec"
+    },
+    {
+      "name": "corpus:source/rfc6550-dao-excerpt.txt",
+      "pass": true,
+      "expected": "9a84dcb328330079164fc0fc79f830e9a50b8d3a758821ff2ab2c3aff8327797",
+      "actual": "9a84dcb328330079164fc0fc79f830e9a50b8d3a758821ff2ab2c3aff8327797"
+    },
+    {
+      "name": "T3:seed_fails",
+      "pass": true
+    },
+    {
+      "name": "T3:reference_passes",
+      "pass": true
+    },
+    {
+      "name": "T6:seed_fails",
+      "pass": true
+    },
+    {
+      "name": "T6:reference_passes",
+      "pass": true
+    },
+    {
+      "name": "semantic_index_is_not_claimed",
+      "pass": true
+    },
+    {
+      "name": "budget_selftest",
+      "pass": true
+    },
+    {
+      "name": "c_baseline_tests",
+      "pass": true
+    },
+    {
+      "name": "c_baseline_is_pre_p0",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "passed": 11,
+  "total": 11,
+  "modelCalls": 0
+}

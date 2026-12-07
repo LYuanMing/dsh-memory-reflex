@@ -75,7 +75,12 @@ export function select({ needs, candidatesFor, graph, runtimeFacts, config, logg
     }
     for (const fact of validity.usable) attachValidity(fact, validity.assessments.get(fact.id) ?? null);
     const gate = necessityGate({ need, facts: validity.usable, config, logger });
-    if (!gate.ok) { abstained.push({ need: need.id, reason: "gap_not_covered" }); continue; }
+    if (!gate.ok) {
+      // Keep the per-candidate reason so an abstention can be attributed without
+      // re-running the gate; this is diagnostic, never an injection bypass.
+      abstained.push({ need: need.id, reason: "gap_not_covered", rejected: (gate.rejected ?? []).slice(0, 12) });
+      continue;
+    }
     const freshCovered = gate.covered.filter((c) => !isKnown(runtimeFacts, c.fact));
     if (!freshCovered.length) { abstained.push({ need: need.id, reason: "already_injected" }); continue; }
     const unclaimed = freshCovered.filter((c) => !claimed.has(factKey(c.fact)));

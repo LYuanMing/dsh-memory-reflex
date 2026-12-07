@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-07T10:30:00Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_NOT_EXECUTED__J3_NOT_AUTHORIZED",
+  "generatedAt": "2026-12-07T14:30:00Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_PREPARED_NOT_STARTED__J3_NOT_AUTHORIZED",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -9,11 +9,11 @@
     },
     "J1": {
       "status": "partial",
-      "detail": "Lifecycle/evidence/identity/pre-write guard/Reflex read pass; CAS/idempotency/rollback/publication failure-recovery pass on controlled isolated fixtures; Worker scans and processes real events with zero proposals/writes; Worker-driven proposal/publication and 070 multi-fact use remain partial."
+      "detail": "P0 native positive/negative controls, CAS-after-review refusal, one controlled Worker ADD_EVIDENCE transaction with authority receipt and unified publication, Fact API generation switch and Reflex reads pass in isolation. Destructive/multi-topic migration remains review; production not connected."
     },
     "J2": {
-      "status": "not_executed",
-      "detail": "four-arm task pilot not run; frozen corpus absent"
+      "status": "prepared_not_started",
+      "detail": "T3/T6 workspaces, hidden judges, frozen RFC 6550 corpus, C=2ad8d3e baseline, provider and budget guards prepared; semantic index and start approval missing; zero task runs and zero model calls."
     },
     "J3": {
       "status": "not_authorized",
@@ -22,31 +22,40 @@
   },
   "sourceVersions": {
     "reflex": {
-      "commit": "6d9307db8769c42052a7e709f5a6024c05c0033a",
+      "commit": "2cf34a3372c2eaa29d57a51006bf4f4e6c8f5491",
       "branch": "joint/m14964-integration",
-      "fingerprint": "sha256:85cc78e233a4f1cbb7599bf28d2ded066780dbbd54e24cc498c0b0fa68d46e65",
+      "workingTree": "modified (P2 grounding/URL + J2 docs uncommitted at measurement)",
+      "fingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
       "files": 85,
-      "tests": "759/741/18/0"
+      "tests": "761 total / 743 pass / 18 skip / 0 fail"
     },
     "memoryOps": {
       "version": "0.1.0",
       "git": null,
       "commonSha256": "39b0af29c99ed8c4ccf666b92565af69bbc21d8187f356d1d8092e3f789b2d98",
-      "executorSha256": "e45d3a7d650401ba05d3b7de061b2a21328c835a06e0739ba971636a04f9b9dd",
-      "eventWorkerSha256": "e192295e22f034766232f218143c065fd6ecb9020e1d95cd20ac7c786fdf074b"
+      "executorSha256": "7d7988406dce857d8cb1d054164d9122b2261b1e118f7a593d5c0df3f1f5b6fb",
+      "proposalValidatorSha256": "384b263bc616c0a050e06e242329813628bb846f4ea06a80aa7a11a447923adc",
+      "eventWorkerSha256": "e48d69543956e06dddb0960263619ab7b1e900cccecf09d6f7291ef3ae098873",
+      "authorityGateSha256": "26e00f133508c777c3206fd754b5eefa4e2f7c077ffe17449e871c74531dd819",
+      "registrySyncSha256": "9198cb18973e18c4e6420b0c804845bbf5534f53ff6f1a756e1d396f03e4ffa9"
     },
     "openviking": {
       "version": "0.5.3",
-      "path": "D:/OpenVikingData/_work/p510-cas"
+      "path": "D:/OpenVikingData/_work/p510-cas",
+      "prewriteGuardSha256": "3145aa95df981467da5a85866c708fa49bc31d97b8865c9fd0c8871a292383cb",
+      "memoryUpdaterSha256": "ea3bc0d6d2b1f8466a813a4a17bce2a69cd305510a74e6eac5b34f97bdf377e3",
+      "guardMode": "strict in isolated 1967 only; not deployed to production"
     }
   },
   "lifecycle": {
     "realRuns": 2,
-    "topics": 2,
-    "facts": 77,
-    "registryGeneration": "joint-j0-v5",
-    "workerApply": "pass_no_actions",
-    "reflexInjection": "054 pass (F037); 070 abstain"
+    "topics": 4,
+    "facts": 82,
+    "registryGeneration": "gen-20261207T1403347-de1d7916",
+    "p0PositiveCases": 3,
+    "p0NegativeCases": 2,
+    "workerApply": "one controlled ADD_EVIDENCE completed",
+    "reflexInjection": "054 F037 pass; 054 api_base pass; 070 combined pass; 070 status abstain"
   },
   "identity": {
     "f001a": "pass",
@@ -57,25 +66,31 @@
   },
   "safety": {
     "productionWrites": 0,
-    "prewriteGuard": "passed_refused_both_real_commits",
+    "prewriteGuard": "passed_positive_and_negative_native_controls",
     "casRace": "pass_controlled",
+    "casAfterReview": "pass_refused_stale_after_review",
     "staleSnapshot": "pass",
     "multiTopicPartial": "pass_no_cross_topic_transaction",
     "idempotency": "pass",
     "rollback": "pass_conflict_refusal",
-    "publicationPointer": "pass_failure_recovery"
+    "publicationPointer": "pass_failure_recovery",
+    "deleteGuard": "unit_only_4/4_no_native_delete"
   },
   "worker": {
     "scan": "pass",
     "process": "pass_no_actions",
-    "writes": 0,
-    "proposalPublication": "not_exercised"
+    "writes": 1,
+    "proposalPublication": "passed_once_controlled_add_evidence",
+    "authorityReceipt": "valid_970a5ed5",
+    "unifiedPublisher": "passed_gen-20261207T1330511-8f5ca3bc"
   },
   "reflexReadPath": {
-    "positive": "054 max_tokens -> F037",
+    "positive": [
+      "054 max_tokens -> F037",
+      "054 api_base -> F037",
+      "070 combined -> F027"
+    ],
     "negative": [
-      "054 api_base",
-      "070 combined",
       "070 status"
     ],
     "newFactPrimarySelection": true
@@ -102,29 +117,26 @@
     "reason": "no current runtime matched shadow window"
   },
   "userAuthorization": {
-    "scope": "J0/J1 only",
-    "j2": false,
+    "scope": "J0/J1 plus P0-P3 preparation",
+    "j2Start": false,
     "j3": false
   },
   "releaseGate": {
     "status": "blocked",
     "blockers": [
-      "Worker-driven proposal/publication and checkpoint not exercised",
-      "070 multi-fact coverage still abstains",
-      "String/URL grounding unsupported",
-      "No real task benefit (J2 not run)",
-      "No frozen corpus",
-      "Independent review absent",
-      "Pre-write guard patch not deployed to production"
+      "Destructive delete/rename/move and multi-topic migration have no native conservation/authority transaction",
+      "P0 guard patch not deployed to production",
+      "070 status only abstains; partial historical state not surfaced",
+      "No task-level benefit (J2 prepared but not run)",
+      "Independent review absent"
     ]
   },
   "p4b": "PARTIAL",
-  "p4cTaskCausal": "not_executed",
+  "p4cTaskCausal": "prepared_not_executed",
   "nextMinimumWork": [
-    "Exercise a Worker-driven proposal on a controlled isolated archive and publish through the unified publisher",
-    "Implement generic multi-fact coverage for 070 without adding project keywords",
-    "Add string/URL/enum grounding or explicitly mark unsupported",
-    "Prepare J2 frozen corpus only after approval",
-    "Independent review of the fix and evidence"
+    "Approve or reject the J2 embedding request, then build a real semantic index only if approved",
+    "Run the 8-run J2 task pilot only after explicit start approval",
+    "Keep destructive/multi-topic operations in review; do not broaden the guard into a second conservation system",
+    "Commit and publish this round's evidence"
   ]
 }

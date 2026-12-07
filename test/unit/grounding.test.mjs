@@ -632,3 +632,26 @@ test("a configuration recommendation sequence is not a step answer for one membe
   assert.equal(r.ok, false);
   assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
 });
+
+test("a normal URL binds when the attribute is named", () => {
+  const r = gate({
+    question: "iceman-contributor-free 的 api_base 是多少？",
+    entities: ["iceman-contributor-free"],
+    gap: "parameter",
+    statement: "iceman-contributor-free api_base=https://api.example.com/v1",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, true);
+});
+
+test("a credential-bearing URL is not grounded", () => {
+  const r = gate({
+    question: "iceman-contributor-free 的 api_base 是多少？",
+    entities: ["iceman-contributor-free"],
+    gap: "parameter",
+    statement: "iceman-contributor-free api_base=https://api.example.com/v1?token=SECRET",
+    answersGap: ["parameter"]
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.rejected[0].reason, "attribute_gap_mismatch");
+});

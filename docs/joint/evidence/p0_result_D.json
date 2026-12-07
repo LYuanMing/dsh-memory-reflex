@@ -1,0 +1,29 @@
+{
+  "case": "D",
+  "uri": "viking://user/joint/memories/topics/p0guard/guard-positive.md",
+  "base_sha256": "f3cc5381175f1ba2d897c554d562334a5b64e3b55231a4483af4625c2564985e",
+  "after_sha256": "3494316d2893de2b1d2e6719f522136cfbe762fa7afb29e4086eb3bc27f0d6d0",
+  "task_id": "8467cf95-05e6-4a93-b988-a748604721d4",
+  "task": {
+    "status": "ok",
+    "result": {
+      "task_id": "8467cf95-05e6-4a93-b988-a748604721d4",
+      "task_type": "session_commit",
+      "status": "failed",
+      "created_at": 1796648039.3036854,
+      "updated_at": 1796648051.1661248,
+      "processing_seconds": 11.137878894805908,
+      "resource_id": "p0-guard-D-1796648038",
+      "meta": {},
+      "stage": "failed",
+      "result": null,
+      "error": "Memory update failed (Written: 0, Edited: 0, Deleted: 0, Errors: 1): viking://user/joint/memories/topics/p0guard/guard-positive.md: prewrite_guard:reject_destructive:candidate would remove, re-use or silently rewrite old knowledge without bound evidence",
+      "created_at_iso": "2026-12-07T12:53:59.303685+00:00",
+      "updated_at_iso": "2026-12-07T12:54:11.166125+00:00"
+    },
+    "error": null,
+    "telemetry": null,
+    "profile": null
+  },
+  "after": "# p0guard / guard-positive\n\nSchema-Version: topic-v1\nProject: p0guard\n话题边界：原生写入门正控制 fixture。状态：active。\n\n## 观察与证据\n\n- F901 [观察；工具实际观察] 传感器 A 的读数为 10。\n- F902 [观察；用户报告，未独立核验] 传感器 B 的读数为 20。\n- F903 [观察；用户报告，未独立核验] 传感器 C 的读数为 30。\n\n\n<!-- MEMORY_FIELDS\n{\n  \"project\": \"p0guard\",\n  \"topic\": \"guard-positive\",\n  \"source_extraction_id\": \"e5891e86860e4a6097ba42a594f6911f\",\n  \"version\": 20,\n  \"memory_type\": \"topics\"\n}\n-->"
+}

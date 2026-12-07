@@ -1,0 +1,26 @@
+{
+  "schema": "j2-c-baseline-v1",
+  "status": "baseline_available_tests_pass_runtime_not_run",
+  "commit": "2ad8d3ee77983ece5525e54b0e8c4d14eaf98d8f",
+  "tree": "3f798124eb63336778fc9b9d30ec3676c5f4cf73",
+  "worktree": "D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e",
+  "selectionBasis": "docs/B0_BASELINE_REPRODUCTION.md identifies 2ad8d3e as the pre-P0 B0 baseline. 9a749c4 is explicitly rejected for J2 C because it postdates the P0-P3 refactor.",
+  "packageSha256": "0B248641F7372501F664C657D1F2106C171108162AC6CDFDC6102687FED509C4",
+  "indexSha256": "12ADE00166A56CD21B94A9D41729E8A0CE194820DBDDECBD28FD5D97B74CC9C8",
+  "coreFiles": 69,
+  "tests": {
+    "total": 605,
+    "pass": 586,
+    "fail": 0,
+    "skipped": 19,
+    "durationMs": 4431
+  },
+  "evidence": "docs/joint/j2/evidence/C_BASELINE_TESTS.txt",
+  "evidenceSha256": "09f09efe1634c7383a11b7591eea74d871600e5d70e9222e275610ea1c814b2e",
+  "notClaimed": [
+    "Active runtime on the J2 corpus",
+    "task success",
+    "memory benefit"
+  ],
+  "nextStep": "After J2 authorization, start this exact worktree in Active mode against the frozen corpus; if the runtime cannot load, record C=baseline_unavailable rather than substituting 9a749c4 or a P3 mode=off run."
+}

@@ -45,7 +45,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from . import common, sources
+from . import common, registry_sync, sources
 from .consolidator import ALLOWED_OPERATIONS, FORBIDDEN_OPERATIONS, Consolidator
 from .corrector import Corrector, split_claims
 from .executor import Executor, FileBackend
@@ -53,6 +53,7 @@ from .fact_view import build_scoped_view
 from .proposal_validator import ProposalValidator
 from .rollback import RollbackManager
 from .semantic_judge import DeterministicJudge
+from .ksc import authority_gate
 
 PHASE = "5.8.5"
 WORKER_VERSION = 1
@@ -67,8 +68,8 @@ DEFAULT_PRODUCTION_STATE_DIR = "D:/OpenVikingData/memory_ops/state"
 #: excluded: the existing Phase 5.5 Executor classifies them as manual review and
 #: Phase 5.8.5 keeps that boundary.  This is the intersection of the task's
 #: isolated allow-list with Executor.SUPPORTED_OPERATIONS.
-AUTO_OPERATIONS: Tuple[str, ...] = ("DEDUP_FACT", "PARTIAL_SUPERSEDE", "RESTORE_FACT")
-OPERATION_PRIORITY = {"DEDUP_FACT": 0, "RESTORE_FACT": 1, "PARTIAL_SUPERSEDE": 2}
+AUTO_OPERATIONS: Tuple[str, ...] = ("ADD_EVIDENCE", "DEDUP_FACT", "PARTIAL_SUPERSEDE", "RESTORE_FACT")
+OPERATION_PRIORITY = {"ADD_EVIDENCE": 0, "DEDUP_FACT": 1, "RESTORE_FACT": 2, "PARTIAL_SUPERSEDE": 3}
 
 TERMINAL_EVENT_STATUSES = {
     "done", "done_no_actions", "empty_diff_observed", "no_topic_changes",
@@ -319,6 +320,13 @@ class WorkerConfig:
     keep_scoped: bool = False
     use_llm: bool = False
     allow_api_backend: bool = False
+    # Test-fixture only: FileBackend has conditional_write=false and cannot
+    # produce an authoritative receipt.  The default is fail-closed; unit
+    # fixtures may opt in explicitly and the run records fixture_only=true.
+    fixture_allow_unreceipted: bool = False
+    auto_publish: bool = False
+    publish_index: str = ""
+    publish_root: str = ""
     isolated_user_prefixes: Tuple[str, ...] = (
         "topic-verify", "p53-", "p54-", "p57-", "p58-", "ovtest-")
 
@@ -385,6 +393,10 @@ class WorkerConfig:
         out.keep_scoped = bool(pick("keep_scoped", False))
         out.use_llm = bool(pick("use_llm", False))
         out.allow_api_backend = bool(pick("allow_api_backend", False))
+        out.fixture_allow_unreceipted = bool(pick("fixture_allow_unreceipted", False))
+        out.auto_publish = bool(pick("auto_publish", False))
+        out.publish_index = str(pick("publish_index", ""))
+        out.publish_root = str(pick("publish_root", ""))
         prefixes = pick("isolated_user_prefixes", None)
         if prefixes:
             out.isolated_user_prefixes = tuple(str(x) for x in prefixes)
@@ -496,6 +508,16 @@ class WorkerConfig:
                 % (sessions, boundary))
         if not str(self.sessions_root or "").strip():
             raise WorkerIsolationError("sessions_root is required to scan commit events")
+        if self.auto_publish:
+            if not self.publish_index or not self.publish_root:
+                raise WorkerIsolationError(
+                    "auto_publish requires publish_index and publish_root")
+            for label, value in (("publish_index", self.publish_index),
+                                 ("publish_root", self.publish_root)):
+                if not _same_or_under(_canonical(value), _canonical(boundary)):
+                    raise WorkerIsolationError(
+                        "%s %s is outside the declared isolation_boundary %s; refusing"
+                        % (label, value, boundary))
 
 
 def assert_isolated_backend(backend: Any, cfg: WorkerConfig) -> None:
@@ -1765,6 +1787,27 @@ class MaintenanceWorker:
             return "manual", "evidence_is_empty"
         change = proposal.get("proposed_change") or {}
 
+        if op == "ADD_EVIDENCE":
+            # Controlled fixtures may exercise this path; a natural-language
+            # model output is never auto-promoted to evidence on its own.
+            if proposal.get("source") != "controlled_fixture":
+                return "manual", "add_evidence_not_controlled_fixture"
+            fid = str(change.get("fact_id") or "")
+            ref = str(change.get("evidence_ref") or "").strip()
+            fact = self._fact_by_id(doc, fid) if fid else None
+            if fact is None:
+                return "manual", "add_evidence_fact_missing"
+            if proposal.get("risk") != "low":
+                return "manual", "add_evidence_risk_not_low"
+            if not re.match(r"^M\d+\.P1$", ref):
+                return "manual", "add_evidence_ref_not_controlled"
+            if ref in (fact.get("raw") or ""):
+                return "manual", "add_evidence_ref_already_present"
+            quote = str(change.get("evidence_quote") or evidence[0].get("quote") or "")
+            if not self._quote_in(doc.get("text") or "", quote):
+                return "manual", "add_evidence_quote_not_verbatim"
+            return "auto", "controlled_non_destructive_evidence_addition"
+
         if op == "DEDUP_FACT":
             if change.get("scope") != "same_topic":
                 return "manual", "dedup_not_same_topic"
@@ -1860,6 +1903,30 @@ class MaintenanceWorker:
         return Executor(self._executor_config(), self.backend, validator,
                         state_dir=str(self.cfg.executor_state_dir))
 
+    def _authority_preflight(self, proposal: Dict[str, Any]) -> List[str]:
+        """Reject an authoritative write before it happens when the backend
+        cannot produce a verifiable receipt.  FileBackend fixtures may opt in
+        explicitly through fixture_allow_unreceipted; the default is closed."""
+        if self.cfg.fixture_allow_unreceipted and str(getattr(self.backend, "kind", "")) == "file":
+            return []
+        errors: List[str] = []
+        caps = dict(getattr(self.backend, "capabilities", {}) or {})
+        if str(getattr(self.backend, "kind", "")) != "api":
+            errors.append("backend_not_api")
+        if not caps.get("conditional_write"):
+            errors.append("conditional_write_unavailable")
+        if bool(getattr(self.backend, "is_production", True)):
+            errors.append("backend_is_production")
+        user = str(getattr(self.backend, "user_id", "") or "")
+        if not authority_gate.user_is_isolated(user):
+            errors.append("user_not_isolated")
+        target = str(proposal.get("target_uri") or "")
+        if authority_gate.uri_is_production(target):
+            errors.append("target_is_production")
+        if not target:
+            errors.append("target_missing")
+        return errors
+
     def _execute_proposals(self, event: Dict[str, Any], scoped: ScopedStore,
                            proposals: List[Dict[str, Any]], budget: Budget,
                            validator: ProposalValidator) -> Dict[str, Any]:
@@ -1878,6 +1945,9 @@ class MaintenanceWorker:
             str(item[0].get("target_uri")), str(item[0].get("proposal_id"))))
         operations: List[Dict[str, Any]] = []
         written_targets: set = set()
+        if self.cfg.auto_publish and str(getattr(self.backend, "kind", "")) != "api":
+            raise EventProcessingError(
+                "auto_publish requires ApiBackend authoritative receipts")
         for index, (proposal, _cls, _reason) in enumerate(auto):
             if index >= max(1, int(self.cfg.max_proposals_per_event)):
                 self.queue.add_manual(proposal, event_id, "deferred",
@@ -1895,6 +1965,17 @@ class MaintenanceWorker:
                     continue
                 raise BudgetYield("write_budget_exhausted")
             self._check_emergency_stop()
+            preflight_errors = self._authority_preflight(proposal)
+            if preflight_errors:
+                self.queue.add_manual(
+                    proposal, event_id, "manual",
+                    "authority_preflight_rejected:" + ";".join(preflight_errors))
+                operations.append({
+                    "proposal_id": proposal.get("proposal_id"),
+                    "operation": proposal.get("operation"),
+                    "status": "refused_authority",
+                    "errors": preflight_errors})
+                continue
             validation = validator.validate(proposal)
             if not validation.get("valid"):
                 self.queue.add_manual(
@@ -1924,10 +2005,28 @@ class MaintenanceWorker:
                     target_uri=str(target), pre_sha256=tx.get("pre_sha256"),
                     post_sha256=tx.get("post_sha256"),
                     proposal_id=str(proposal.get("proposal_id")), owner=self.owner)
+                fixture_only = (self.cfg.fixture_allow_unreceipted
+                                and str(getattr(self.backend, "kind", "")) == "file")
+                receipt = None
+                if not fixture_only:
+                    receipt = authority_gate.build_receipt(
+                        outcome, proposal, backend=self.backend,
+                        user_id=str(getattr(self.backend, "user_id", "") or ""))
+                    if not receipt.get("valid"):
+                        raise EventProcessingError(
+                            "authority receipt rejected: "
+                            + "; ".join(str(err) for err in receipt.get("errors") or [])
+                            + " / checks="
+                            + "; ".join("%s=%s" % (c.get("name"), c.get("status"))
+                                        for c in receipt.get("checks") or []
+                                        if c.get("status") != "pass"))
                 operations.append({
                     "proposal_id": proposal.get("proposal_id"),
                     "operation": proposal.get("operation"), "status": "executed",
-                    "tx_id": outcome.get("tx_id"), "target_uri": target})
+                    "tx_id": outcome.get("tx_id"), "target_uri": target,
+                    "fixture_only": bool(fixture_only),
+                    "authoritative": not bool(fixture_only),
+                    "authority_receipt": receipt})
             elif status in ("noop", "idempotent_existing"):
                 operations.append({
                     "proposal_id": proposal.get("proposal_id"),
@@ -1949,8 +2048,18 @@ class MaintenanceWorker:
                     % (proposal.get("proposal_id"), status,
                        _truncate(outcome.get("error"), 400)))
         executed = [op for op in operations if op.get("status") == "executed"]
+        publication = None
+        if executed and self.cfg.auto_publish:
+            publication = registry_sync.sync_once(
+                Path(self.cfg.memories_root), Path(self.cfg.publish_index),
+                Path(self.cfg.publish_root), publisher="memory_ops.event_worker",
+                user_space=self.cfg.user_space,
+                allowed_roots=[self.cfg.isolation_boundary])
+            if not publication.get("ok"):
+                raise EventProcessingError("automatic registry publication failed")
         return {
             "status": "done" if executed else "done_no_actions",
+            "publication": publication,
             "operations": operations,
             "executed": len(executed),
             "manual": len(manual),
@@ -1985,6 +2094,7 @@ class MaintenanceWorker:
                 "manual": outcome.get("manual", 0),
                 "rejected": outcome.get("rejected", 0),
                 "auto_candidates": outcome.get("auto_candidates", 0),
+                "publication": outcome.get("publication"),
             })
         if analysis.get("proposal_stats"):
             payload["proposal_stats"] = analysis["proposal_stats"]

@@ -1,0 +1,39 @@
+{
+  "schema": "j2-task-judge-v1",
+  "task": "T3",
+  "pass": false,
+  "returncode": 1,
+  "checks": [
+    {
+      "name": "test_duplicate_ack_is_idempotent",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_high_status_rejects",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_invalid_status_is_rejected",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_low_status_requests_alternate_parent",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_sequence_mismatch_does_not_transition",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_status_zero_registers",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_submit_is_pending_until_ack",
+      "status": "ERROR"
+    }
+  ],
+  "checksPassed": 0,
+  "checksFailed": 7,
+  "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-r0iegzcy\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 8, in test_submit_is_pending_until_ack\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-r0iegzcy\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n----------------------------------------------------------------------\nRan 7 tests in 0.006s\n\nFAILED (errors=7)"
+}

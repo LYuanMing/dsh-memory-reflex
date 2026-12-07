@@ -196,6 +196,16 @@ export function currentUseOf(lifecycle) {
   return null;
 }
 
+/** Explicit current-use eligibility from Memory Ops fields, if present.
+ *  Absence stays null: lifecycle alone never grants trusted current use. */
+export function trustedCurrentUseOf(fact) {
+  const raw = fact?.currentUseEligible ?? fact?.current_use_eligible ??
+    fact?.authority?.currentUse ?? fact?.authority?.current_use ?? null;
+  if (raw === true || raw === "true" || raw === "eligible") return true;
+  if (raw === false || raw === "false" || raw === "ineligible") return false;
+  return null;
+}
+
 function modalityOf(fact, text = "") {
   const statement = String(text ?? "");
   // Explicit advice in the statement outranks the coarse evidence level: a
@@ -248,7 +258,20 @@ export function factSemantics(fact) {
     unit: unitOf(statement),
     modality: modalityOf(fact, statement),
     lifecycle: lifecycleOf(fact, statement),
+    // Backward-compatible ranking signal: lifecycle eligibility only.  It is
+    // NOT a claim that the fact is currently trustworthy or authoritative.
+    lifecycleEligibility: currentUseOf(lifecycleOf(fact, statement)),
     currentUse: currentUseOf(lifecycleOf(fact, statement)),
+    currentUseContract: "lifecycle_eligibility_only",
+    trustedCurrentUse: trustedCurrentUseOf(fact),
+    currentUseBasis: {
+      lifecycle: lifecycleOf(fact, statement),
+      sourceFreshness: fact?.sourceFreshness ?? fact?.source_freshness ?? fact?.freshness ?? null,
+      semanticSupport: fact?.semanticSupport ?? fact?.semantic_support ?? null,
+      epistemicStatus: fact?.epistemicStatus ?? fact?.epistemic_status ?? fact?.evidenceLevel ?? fact?.evidence_level ?? null,
+      authority: fact?.authorityStatus ?? fact?.authority_status ?? fact?.authority?.status ?? null,
+      eligibilitySource: trustedCurrentUseOf(fact) === null ? "unknown" : "memory_ops_field"
+    },
     evidence: fact?.evidenceLevel ?? fact?.evidence_level ?? null,
     sourceRevision: fact?.revision ?? fact?.sourceRevision ?? null,
     conditions: Array.isArray(fact?.conditions) ? fact.conditions : [],

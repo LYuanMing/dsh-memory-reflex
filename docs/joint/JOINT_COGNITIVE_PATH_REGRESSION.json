@@ -1,8 +1,8 @@
 {
   "schema": "joint-cognitive-path-regression-v1",
-  "generatedAt": "2026-12-07T10:30:00Z",
+  "generatedAt": "2026-12-07T14:30:00Z",
   "status": "partial",
-  "summary": "After adding value roles/currentUse, 054 max_tokens injects current F037 rather than historical F021. 070 combined and status questions still abstain at gap_not_covered despite 32 candidates; RoW (string/URL) grounding remains unsupported.",
+  "summary": "Current Reflex injects 054 F037 for max_tokens, grounds 054 api_base as a URL scalar, and injects the 070 combined formula/metadata fact. The 070 status question still abstains, which is acceptable when completion is genuinely unknown. Multi-fact dynamic composition and answer synthesis remain unproven.",
   "cases": [
     {
       "id": "054-max-tokens",
@@ -19,12 +19,13 @@
       "conflictNote": null,
       "newFactF037Present": true,
       "newFactF037Selected": true,
-      "assessment": "passed: current-state value selected over change record",
+      "assessment": "passed_with_caveat: F037 is selected, but its body is a 2026-12-02 assistant configuration report; it is a conditional/historical reference, not proof that the live config is currently 16384.",
       "evidence": {
         "path": "D:/OpenVikingData/_work/joint-j0/evidence/reflex_054f_result.json",
         "bytes": 42800,
         "sha256": "7ebf506ad03fdc298d7d7fab9e4b0ce47e5f49dee0ca31367fa707430aaa2df7"
-      }
+      },
+      "caveat": "Do not claim the current configuration is 16384 from this injection alone."
     },
     {
       "id": "054-api-base",
@@ -35,10 +36,16 @@
         "gap": "definition"
       },
       "candidates": 45,
-      "injected": 0,
-      "decision": "abstain gap_not_covered",
-      "reason": "parameterSupport.bindingValues is numeric-only; URL string cannot ground",
-      "assessment": "product limitation, not fixed in this round"
+      "injected": 1,
+      "decision": "inject",
+      "reason": "URL scalar grounding (api_base=https://opencode.ai/zen/go/v1) now binds when the attribute is named",
+      "assessment": "passed: string/URL parameter support",
+      "injectedFact": "F037",
+      "evidence": {
+        "path": "D:/OpenVikingData/_work/joint-j0/evidence/reflex_054_api_result.json",
+        "bytes": 4474,
+        "sha256": "984d22ff044da50bfc7dd80439e79c1ed2c6f3a996ad5b971acc82a6bf0bc6d9"
+      }
     },
     {
       "id": "070-definition",
@@ -76,15 +83,17 @@
         "gap": "definition"
       },
       "candidates": 32,
-      "injected": 0,
-      "decision": "abstain gap_not_covered",
-      "reason": "top candidates (Fbc69ce3029, F95049f0579, Ff5d178d748) have gap=0/relatedGap=0; multi-fact combination is not selected",
-      "assessment": "combined coverage still absent",
+      "injected": 1,
+      "decision": "inject",
+      "reason": "definitionSupport accepts a bound formula for a calculation question; one fact already covers both the formula and run_meta output",
+      "assessment": "passed: the single top fact covers the combined formula/output need; this case does not prove multi-fact synthesis",
       "evidence": {
         "path": "D:/OpenVikingData/_work/joint-j0/evidence/reflex_070c_result.json",
         "bytes": 6566,
         "sha256": "45f26d0df6428c8db795c85acf8ba8c1284d2e0f2ebd8dcf8f5a14fb536ac188"
-      }
+      },
+      "injectedFact": "F027",
+      "injectedStatement": "p_run adds --scenario; computes slotframes=ceil(7200/1.01)+3600=10729 and writes scenario metadata to run_meta.json; non-scenario runs omit the key."
     },
     {
       "id": "070-status",
@@ -97,7 +106,7 @@
       "injected": 0,
       "decision": "abstain gap_not_covered",
       "reason": "candidate gap components are 0; no status/coverage match",
-      "assessment": "abstain is allowed but the known facts are not surfaced",
+      "assessment": "reasonable abstain: p_batch completion is genuinely unresolved; known facts do not establish now complete. Partial historical state could be surfaced in a future partial-coverage path, but no completion answer is forced.",
       "evidence": {
         "path": "D:/OpenVikingData/_work/joint-j0/evidence/reflex_070c_result.json",
         "sha256": "45f26d0df6428c8db795c85acf8ba8c1284d2e0f2ebd8dcf8f5a14fb536ac188"
@@ -110,7 +119,7 @@
     "evidenceLevel": true,
     "applicability": "partially evaluated",
     "conflictDetection": true,
-    "currentUseEligibility": "implemented as factSemantics.currentUse plus valueRoles; verified on 054 F021/F037"
+    "currentUseEligibility": "currentUse is lifecycle eligibility only; trustedCurrentUse is null unless the source exposes an explicit authority field. It must not be read as semantic support or current trust."
   },
   "statusDetail": {
     "reading": true,
@@ -118,6 +127,6 @@
     "eligibility": "partial",
     "applicability": "partial",
     "finalSerialization": "passed for one injection",
-    "knowledgeUtilization": "passed for 054 current value; 070 multi-fact still not utilized"
+    "knowledgeUtilization": "passed for 054 F037, 054 api_base URL and 070 combined formula; 070 status abstains"
   }
 }

@@ -1,0 +1,150 @@
+{
+  "schema": "p1-consumer-switch-result-v1",
+  "generatedAt": "2026-12-07T14:05:00Z",
+  "status": "pass_isolated_consumer_switch_with_direct_freshness_fixtures",
+  "modelCalls": 0,
+  "productionConnected": false,
+  "generations": {
+    "gen_b": {
+      "registryGeneratedAt": "2026-12-07T13:30:51.166277Z",
+      "pointer": "gen-20261207T1330511-8f5ca3bc",
+      "state": "loaded before switch"
+    },
+    "gen_c": {
+      "registryGeneratedAt": "2026-12-07T14:00:39.824003Z",
+      "pointer": "gen-20261207T1400398-a377374b",
+      "change": "M912 direct evidence marker"
+    },
+    "gen_d": {
+      "registryGeneratedAt": "2026-12-07T14:03:34.708438Z",
+      "pointer": "gen-20261207T1403347-de1d7916",
+      "change": "M913 direct evidence marker"
+    }
+  },
+  "phase1": {
+    "oldGenBPinned": {
+      "code": "retrieval_failed",
+      "message": "fact api registry generation mismatch"
+    },
+    "genCHealth": {
+      "apiVersion": "fact-api-v1",
+      "generation": "2026-12-07T14:00:39.824003Z",
+      "validated": true,
+      "readOnly": true,
+      "snapshotStatus": null,
+      "relationRevision": null,
+      "semanticCheckpoint": null,
+      "corpusCompleteness": null,
+      "assertions": null,
+      "riskRevision": null,
+      "capabilities": {
+        "assertionSearch": false,
+        "currentResolution": false,
+        "history": false,
+        "successor": false,
+        "eligibility": false,
+        "relations": false,
+        "risk": false,
+        "knowledgeValidity": false
+      },
+      "facts": 82,
+      "topics": 4,
+      "checkedAt": "2026-12-07T14:01:26.845Z"
+    },
+    "genCFreshSearch": [
+      {
+        "id": "F42fba8f9bf",
+        "nativeId": "F010",
+        "statement": "P1 受控音叉校准值为 440 Hz，来源为工作台记录。 〈证据：M911.P1〉 〈证据：M912.P1C〉",
+        "sourceStatus": "fresh",
+        "apiGeneration": "2026-12-07T14:00:39.824003Z"
+      }
+    ]
+  },
+  "phase2": {
+    "genCStrictSearch": {
+      "facts": [],
+      "total": 0,
+      "refused": []
+    },
+    "genCLenientIncludeStale": [
+      {
+        "id": "F42fba8f9bf",
+        "nativeId": "F010",
+        "sourceStatus": "stale",
+        "statement": "P1 受控音叉校准值为 440 Hz，来源为工作台记录。 〈证据：M911.P1〉 〈证据：M912.P1C〉"
+      }
+    ],
+    "meaning": "Authoritative Topic changed after gen-c; gen-c was not relabeled fresh. A strict consumer returned no fact; an explicit include-stale query showed sourceStatus=stale."
+  },
+  "phase3": {
+    "oldGenCPinned": {
+      "code": "retrieval_failed",
+      "message": "fact api registry generation mismatch"
+    },
+    "genDHealth": {
+      "apiVersion": "fact-api-v1",
+      "generation": "2026-12-07T14:03:34.708438Z",
+      "validated": true,
+      "readOnly": true,
+      "snapshotStatus": null,
+      "relationRevision": null,
+      "semanticCheckpoint": null,
+      "corpusCompleteness": null,
+      "assertions": null,
+      "riskRevision": null,
+      "capabilities": {
+        "assertionSearch": false,
+        "currentResolution": false,
+        "history": false,
+        "successor": false,
+        "eligibility": false,
+        "relations": false,
+        "risk": false,
+        "knowledgeValidity": false
+      },
+      "facts": 82,
+      "topics": 4,
+      "checkedAt": "2026-12-07T14:04:29.540Z"
+    },
+    "genDFreshSearch": [
+      {
+        "id": "F42fba8f9bf",
+        "nativeId": "F010",
+        "statement": "P1 受控音叉校准值为 440 Hz，来源为工作台记录。 〈证据：M911.P1〉 〈证据：M912.P1C〉 〈证据：M913.P1C〉",
+        "sourceStatus": "fresh",
+        "apiGeneration": "2026-12-07T14:03:34.708438Z"
+      }
+    ],
+    "meaning": "After gen-d was published, a consumer pinned to gen-c was rejected; the gen-d consumer saw the current M913 evidence as fresh."
+  },
+  "mutation": {
+    "preRevision": 5,
+    "postRevision": 5,
+    "preSha256": "e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854",
+    "postSha256": "879c43318794c55333d96ee9d4d6cd35e0a32b9db4364de771194f28d20c42b1"
+  },
+  "boundary": {
+    "directWrite": "M912/M913 were written through /api/v1/content/write to create an authoritative Topic change and test consumer freshness. They are not Worker proposals and are not counted as the P1 authorized transaction.",
+    "workerTransaction": "The P1 Worker ADD_EVIDENCE transaction is the separate M911 run; its receipt and publication are recorded in result.json.",
+    "publicationFailureRecovery": "Already exercised in publication_fg_result.json; not repeated."
+  },
+  "files": {
+    "phase1.json": {
+      "bytes": 1175,
+      "sha256": "98c3ef4ea44ab42390ed92e1205df90064f0758ad77c936f7cd62978e6d429df"
+    },
+    "phase2.json": {
+      "bytes": 1065,
+      "sha256": "55f212dc01f118b99e0c4ac43bf4e743724a5d6b72a5fc8453215aff4ca1ce43"
+    },
+    "phase3.json": {
+      "bytes": 1199,
+      "sha256": "b63e239286644fe8b3a712c12ec978c5b49a684f62325dd71c51112c4e1599eb"
+    },
+    "consumer_mutation.json": {
+      "bytes": 1183,
+      "sha256": "62ddc7f9b695cd620d42b1484f91bfdb4512e20d8a81fe92fb09b32fa347c816"
+    }
+  }
+}

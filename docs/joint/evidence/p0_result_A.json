@@ -1,0 +1,71 @@
+{
+  "case": "A",
+  "uri": "viking://user/joint/memories/topics/p0guard/guard-positive.md",
+  "base_sha256": "f3cc5381175f1ba2d897c554d562334a5b64e3b55231a4483af4625c2564985e",
+  "after_sha256": "9295f3bcaf3e96eb191afa33f21c0177d19c90b79ea2d9c664bd6652d687d885",
+  "task_id": "7651f2c1-e9fd-4e5f-abaf-6ecf1a6b5416",
+  "task": {
+    "status": "ok",
+    "result": {
+      "task_id": "7651f2c1-e9fd-4e5f-abaf-6ecf1a6b5416",
+      "task_type": "session_commit",
+      "status": "completed",
+      "created_at": 1796647996.672414,
+      "updated_at": 1796648007.5688164,
+      "processing_seconds": 10.33682107925415,
+      "resource_id": "p0-guard-A-1796647996",
+      "meta": {},
+      "stage": "completed",
+      "result": {
+        "session_id": "p0-guard-A-1796647996",
+        "archive_uri": "viking://user/joint/sessions/p0-guard-A-1796647996/history/archive_001",
+        "memories_extracted": {
+          "memory_edit": 1
+        },
+        "session_skills_extracted": 0,
+        "session_skill_uris": [],
+        "memory_extraction": {
+          "skipped": 0,
+          "skipped_operations": []
+        },
+        "usage_events_extracted": 0,
+        "effective_memory_types": [
+          "entities",
+          "events",
+          "identity",
+          "preferences",
+          "profile",
+          "soul",
+          "topics"
+        ],
+        "agent_evolution_enabled": false,
+        "agent_memory_skip_reason": "agent_evolution_disabled",
+        "token_usage": {
+          "llm": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "embedding": {
+            "total_tokens": 51
+          },
+          "total": {
+            "total_tokens": 51,
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "memory_diff_uri": "viking://user/joint/sessions/p0-guard-A-1796647996/history/archive_001/memory_diff.json"
+      },
+      "error": null,
+      "created_at_iso": "2026-12-07T12:53:16.672414+00:00",
+      "updated_at_iso": "2026-12-07T12:53:27.568816+00:00"
+    },
+    "error": null,
+    "telemetry": null,
+    "profile": null
+  },
+  "after": "# p0guard / guard-positive\n\nSchema-Version: topic-v1\nProject: p0guard\n话题边界：原生写入门正控制 fixture。状态：active。\n\n## 观察与证据\n\n- F901 [观察；工具实际观察] 传感器 A 的读数为 10。\n- F902 [观察；用户报告，未独立核验] 传感器 B 的读数为 20。\n- F903 [观察；用户报告，未独立核验] 传感器 C 的读数为 30。\n- F904 [观察；工具实际观察] 传感器 D 的读数为 40。\n\n<!-- MEMORY_FIELDS\n{\n  \"project\": \"p0guard\",\n  \"topic\": \"guard-positive\",\n  \"source_extraction_id\": \"19cf00d1474c4baa9fbda271857f5384\",\n  \"version\": 18,\n  \"memory_type\": \"topics\"\n}\n-->"
+}

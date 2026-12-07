@@ -1,67 +1,154 @@
 {
   "schema": "joint-task-pilot-ready-v1",
-  "generatedAt": "2026-12-07T10:30:00Z",
-  "status": "prepared_not_executed",
+  "generatedAt": "2026-12-07T14:30:00Z",
+  "status": "prepared_not_started",
   "fourArm": {
     "A": {
       "status": "available",
-      "executed": false
+      "executed": false,
+      "definition": "no memory / no Reflex"
     },
     "B": {
-      "status": "runtime_smoke_passed_isolated",
-      "executed": false
+      "status": "available_runtime_smoke_isolated",
+      "executed": false,
+      "definition": "official OpenViking native Recall 0.5.42"
     },
     "C": {
-      "status": "runtime_smoke_passed_isolated",
-      "fingerprint": "sha256:5f87e44c65a9a6d147f983169e5688a3fd6a3b54429b0eb1caa38db415f630a0",
-      "executed": false
+      "status": "baseline_available",
+      "executed": false,
+      "commit": "2ad8d3e",
+      "worktree": "D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e",
+      "tests": "605 total / 586 pass / 19 skip / 0 fail",
+      "evidence": "docs/joint/j2/evidence/C_BASELINE_TESTS.txt",
+      "note": "9a749c4 was not the pre-P0 baseline and is not used as C"
     },
     "D": {
       "status": "available",
-      "executed": false
+      "executed": false,
+      "definition": "current P3 deterministic Reflex"
     }
   },
   "frozenCorpus": {
-    "status": "unavailable",
-    "reason": "No frozen P4 corpus with task judge; p510-cas/joint-j0 are integration stores, not frozen task corpora"
+    "status": "fixture_ready",
+    "path": "docs/joint/j2/frozen_corpus/corpus.json",
+    "facts": 3,
+    "topics": [
+      "RFC 6550 DAO-ACK"
+    ],
+    "knowledgeCutoff": "2026-12-07T00:00:00Z",
+    "manifestSha256": "a1011f06b4cf0c195addc8c170150d62a196a3fe69f97120bff6c5509662a0be",
+    "index": "lexical fixture only; semantic=false",
+    "limitation": "RFC 6550 contains a 127-vs-128 boundary ambiguity; the fixture decision is recorded, not presented as the RFC's single truth."
   },
   "tasks": {
-    "planned": 6,
+    "prepared": [
+      "T3",
+      "T6"
+    ],
     "executed": 0,
-    "status": "not_run",
-    "runs": 0,
+    "T3": {
+      "path": "docs/joint/j2/tasks/T3/workspace/dao.py",
+      "judge": "docs/joint/j2/judge/hidden/t3_hidden_test.py",
+      "seed": "7/7 fail",
+      "reference": "7/7 pass"
+    },
+    "T6": {
+      "path": "docs/joint/j2/tasks/T6/workspace/slug.py",
+      "judge": "docs/joint/j2/judge/hidden/t6_hidden_test.py",
+      "seed": "6/6 fail",
+      "reference": "6/6 pass"
+    },
+    "status": "prepared_not_run",
     "approvedPilotRuns": 8,
     "usedRuns": 0
   },
   "budgets": {
-    "newRealModelCalls": 0,
-    "newTokens": 0,
-    "historicalRecorded": true
+    "schema": "j2-budget-policy-v1",
+    "source": "m04866 J2 limits",
+    "overall": {
+      "maxRuns": 8,
+      "maxCalls": 160,
+      "maxTokens": 480000,
+      "maxWallClockMs": 5400000
+    },
+    "perRun": {
+      "maxCalls": 20,
+      "maxTokens": 60000,
+      "maxWallClockMs": 600000
+    },
+    "countingRules": [
+      "Every model or embedding request counts, including failed and unknown-usage calls.",
+      "A reservation is counted before the request is sent.",
+      "Missing usage is charged at the reserved estimate and marked unknown, never zero.",
+      "Exceeding any cap refuses the next request; it never truncates an in-flight request."
+    ],
+    "gate": "docs/joint/j2/j2-budget.mjs",
+    "selftest": "docs/joint/j2/j2-budget.selftest.mjs",
+    "ledger": "docs/joint/j2/evidence/J2_BUDGET_LEDGER.json",
+    "state": "prepared_zero_calls"
   },
   "eArm": {
     "status": "not_enabled"
   },
   "p4b": {
     "status": "PARTIAL",
-    "reason": "real task benefit and four-arm baseline are not established"
+    "reason": "no task-level benefit measured"
   },
   "j2": {
-    "status": "not_executed",
-    "authorized": false
+    "status": "prepared_not_started",
+    "authorizedToStart": false,
+    "reason": "semantic index absent and start approval not yet given"
   },
   "j3": {
     "status": "not_authorized"
   },
   "blockers": [
-    "No frozen corpus/task judge",
-    "No real task-benefit measurement",
-    "Worker apply path refused on isolated store",
-    "C requires isolated baseline and separate frozen copy",
+    "Semantic index not built; lexical fixture cannot substitute",
+    "Embedding budget request not approved",
+    "8 task runs not started; start approval pending",
     "Independent review not completed"
   ],
   "evidence": {
     "baselineRecovery": "docs/P4_BASELINE_RECOVERY.json",
     "taskCausal": "docs/P4_TASK_CAUSAL_STATUS.json"
   },
-  "detail": "J2 remains NOT_EXECUTED. No frozen corpus, no T3/T6 arm run, no model call. The previous readiness file is retained; this update only records that J2 was not started."
+  "detail": "J2 is executable in principle: T3/T6 workspaces, hidden external judges, frozen corpus, C=2ad8d3e baseline, model provider and budget guards exist. It is not executed. No model call was made.",
+  "mode": "J2 preparation only; zero model calls; no task run started",
+  "modelProvider": {
+    "schema": "j2-model-provider-v1",
+    "confirmedAt": "2026-12-07T13:50:00Z",
+    "confirmation": "Read from the active DSH desktop profile and existing P4 semantic run records; no network probe and no completion call.",
+    "provider": "opencode-go-2",
+    "model": "deepseek-v4.1-flash",
+    "baseURL": "https://opencode.ai/inference/go/v1",
+    "apiKeyEnv": "OPENCODE_GO_2_API_KEY",
+    "profile": "C:/Users/LYM/.dsh/profiles/desktop/cordis.patch.yml",
+    "profileObservation": {
+      "profileProvider": "opencode-go-2",
+      "profileModel": "deepseek-v4.1-flash",
+      "profileReasoningEffort": "max"
+    },
+    "j2RunSettings": {
+      "reasoningEffort": "none",
+      "temperature": 0,
+      "maxTokensPerCall": 4096,
+      "timeoutMs": 120000,
+      "retries": 0,
+      "concurrency": 1,
+      "note": "Reasoning effort is fixed to none for all four arms to keep the 160-call/480k-token budget auditable. This is a declared experimental setting, not a provider substitution."
+    },
+    "secretHandling": "Only the environment variable name is recorded; the key is never read, printed or written by J2 preparation."
+  },
+  "preflight": {
+    "path": "docs/joint/j2/J2_PREFLIGHT.json",
+    "sha256": "48fb87e0b6848803be359d7ef3b23e26eb5b3dd4f056e72404952cf1a6e8ce19",
+    "checks": "11/11",
+    "state": "prepared_not_started"
+  },
+  "embedding": {
+    "request": "docs/joint/j2/J2_EMBEDDING_BUDGET_REQUEST.json",
+    "status": "pending_user_approval",
+    "calls": 5,
+    "externalCostUsd": 0
+  }
 }

@@ -1,0 +1,63 @@
+{
+  "schema": "j2-frozen-corpus-v1",
+  "corpusId": "j2-dao-ack-v1",
+  "frozenAt": "2026-12-07T13:47:00Z",
+  "knowledgeCutoff": "2026-12-07T00:00:00Z",
+  "sourceSnapshot": {
+    "path": "source/rfc6550-dao-excerpt.txt",
+    "fullRfcDownloadedAt": "2026-12-07T13:47:00Z",
+    "note": "Full RFC was downloaded to _work/j2-rfc6550.txt only for excerpting; the repository keeps the excerpt and its manifest hash."
+  },
+  "facts": [
+    {
+      "id": "FJ2-001",
+      "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+      "source": {
+        "kind": "rfc",
+        "document": "RFC 6550",
+        "section": "6.5.1",
+        "uri": "https://www.rfc-editor.org/rfc/rfc6550.txt",
+        "excerpt": "source/rfc6550-dao-excerpt.txt",
+        "quote": "Status 0 is defined as unqualified acceptance ... 1-127: Not an outright rejection ... 127-255: Rejection"
+      },
+      "epistemicStatus": "external_spec_with_fixture_boundary_decision",
+      "lifecycleStatus": "current",
+      "conditions": [
+        "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "FJ2-002",
+      "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+      "source": {
+        "kind": "rfc",
+        "document": "RFC 6550",
+        "section": "9.3",
+        "uri": "https://www.rfc-editor.org/rfc/rfc6550.txt",
+        "excerpt": "source/rfc6550-dao-excerpt.txt",
+        "quote": "A node that sets the 'K' flag in a unicast DAO message but does not receive a DAO-ACK in response MAY reschedule the DAO message transmission for another attempt, up until an implementation-specific number of retries."
+      },
+      "epistemicStatus": "external_spec",
+      "lifecycleStatus": "current",
+      "conditions": [],
+      "exceptions": []
+    },
+    {
+      "id": "FJ2-003",
+      "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+      "source": {
+        "kind": "rfc",
+        "document": "RFC 6550",
+        "section": "6.5.1",
+        "uri": "https://www.rfc-editor.org/rfc/rfc6550.txt",
+        "excerpt": "source/rfc6550-dao-excerpt.txt",
+        "quote": "The DAOSequence is used to correlate a DAO message and a DAO ACK message and is not to be confused with the Transit Information option Path Sequence"
+      },
+      "epistemicStatus": "external_spec",
+      "lifecycleStatus": "current",
+      "conditions": [],
+      "exceptions": []
+    }
+  ]
+}

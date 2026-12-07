@@ -1,0 +1,43 @@
+RFC 6550: RPL -- IPv6 Routing Protocol for Low-Power and Lossy Networks
+Source: https://www.rfc-editor.org/rfc/rfc6550.txt
+Downloaded: 2026-12-07T13:47:00Z
+Purpose: local excerpt for the J2 frozen corpus. The full RFC is not reproduced.
+
+6.5. Destination Advertisement Object Acknowledgement (DAO-ACK)
+
+   The DAO-ACK message is sent as a unicast packet by a DAO recipient (a
+   DAO parent or DODAG root) in response to a unicast DAO message.
+
+6.5.1. Format of the DAO-ACK Base Object
+
+   DAOSequence: Incremented at each DAO message from a node, and echoed
+         in the DAO-ACK by the recipient.  The DAOSequence is used to
+         correlate a DAO message and a DAO ACK message and is not to be
+         confused with the Transit Information option Path Sequence that
+         is associated to a given Target Down the DODAG.
+
+   Status: Indicates the completion.  Status 0 is defined as unqualified
+         acceptance in this specification.  The remaining status values
+         are reserved.
+
+           0:  Unqualified acceptance (i.e., the node receiving the
+               DAO-ACK is not rejected).
+
+       1-127:  Not an outright rejection; the node sending the DAO-ACK
+               is willing to act as a parent, but the receiving node is
+               suggested to find and use an alternate parent instead.
+     127-255:  Rejection; the node sending the DAO-ACK is unwilling to
+               act as a parent.
+
+9.3. DAO Base Rules
+
+   3.  A node MAY set the 'K' flag in a unicast DAO message to solicit a
+       unicast DAO-ACK in response in order to confirm the attempt.
+
+   5.  A node that sets the 'K' flag in a unicast DAO message but does
+       not receive a DAO-ACK in response MAY reschedule the DAO message
+       transmission for another attempt, up until an implementation-
+       specific number of retries.
+
+6.  Nodes SHOULD ignore DAOs without newer sequence numbers and MUST
+       NOT process them further.

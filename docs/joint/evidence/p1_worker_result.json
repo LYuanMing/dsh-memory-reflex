@@ -1,0 +1,434 @@
+{
+  "schema": "p1-native-add-evidence-v1",
+  "uri": "viking://user/joint/memories/topics/p1/evidence.md",
+  "target_sha256": "3d6e4953bd6731929039813022ece26c39a97af83eff592b4f4c9242a018cf88",
+  "session_id": "p1b-worker-1796650250",
+  "archive_uri": "viking://user/joint/sessions/p1b-worker-1796650250/history/archive_p1",
+  "run": {
+    "status": "ok",
+    "processed": 1,
+    "events": [
+      {
+        "event_id": "task-p1-p1b-worker-1796650250:99d0c4f784d8f25729e9ecadec84eb0b21e9452d5c872591c5cee90e16f8618a",
+        "task_id": "task-p1-p1b-worker-1796650250",
+        "diff_sha256": "99d0c4f784d8f25729e9ecadec84eb0b21e9452d5c872591c5cee90e16f8618a",
+        "archive_uri": "viking://user/joint/sessions/p1b-worker-1796650250/history/archive_p1",
+        "status": "done",
+        "attempts": 1,
+        "analysis_round": 0,
+        "worker": {
+          "phase": "5.8.5",
+          "version": 1,
+          "owner": "p1-worker"
+        },
+        "finished_at": "2026-12-07T13:30:51.563800Z",
+        "scope": {
+          "changed_uris": [
+            "viking://user/joint/memories/topics/p1/evidence.md"
+          ],
+          "related_uris": [],
+          "known_changed_uris": [
+            "viking://user/joint/memories/topics/p1/evidence.md"
+          ],
+          "missing_uris": [],
+          "truncated": false,
+          "projects": [
+            "topics/p1"
+          ],
+          "topics_loaded": 1,
+          "copied_files": 1
+        },
+        "operations": [
+          {
+            "proposal_id": "evo-p1-controlled-add-evidence",
+            "operation": "ADD_EVIDENCE",
+            "status": "executed",
+            "tx_id": "tx-evo-p1-controlled-add-evidence",
+            "target_uri": "viking://user/joint/memories/topics/p1/evidence.md",
+            "fixture_only": false,
+            "authoritative": true,
+            "authority_receipt": {
+              "artifact": "ksc.authority_gate.v1",
+              "receipt_id": "ca4bf09685e2830f7d296f0a11b9e373",
+              "key_id": "ce8fefb06f300fd4",
+              "generated_at": "2026-12-07T13:30:50Z",
+              "authority": "isolated_authoritative_transaction",
+              "tx_id": "tx-evo-p1-controlled-add-evidence",
+              "proposal_id": "evo-p1-controlled-add-evidence",
+              "operation": "ADD_EVIDENCE",
+              "target_uri": "viking://user/joint/memories/topics/p1/evidence.md",
+              "backend": "api",
+              "capabilities": {
+                "backend": "api",
+                "conditional_write": true,
+                "atomic_write": "server_expected_revision",
+                "server_path_lock": true,
+                "snapshot_api": "/api/v1/content/read_snapshot",
+                "concurrency_control": "executor_local_lock + target_sha_precondition + server expected_revision CAS + post_write_readback",
+                "trailing_newline_stripped": true,
+                "isolation": "isolated_user"
+              },
+              "expected_revision": 4,
+              "post_sha256": "e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854",
+              "pre_sha256": "3d6e4953bd6731929039813022ece26c39a97af83eff592b4f4c9242a018cf88",
+              "server_snapshot": {
+                "revision": 4,
+                "generation": 0,
+                "content_sha256": "3d6e4953bd6731929039813022ece26c39a97af83eff592b4f4c9242a018cf88"
+              },
+              "live_snapshot": {
+                "revision": 5,
+                "generation": 0,
+                "content_sha256": "e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854"
+              },
+              "readback_sha256": "e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854",
+              "conservation": {
+                "required": false,
+                "verified": false,
+                "relation_id": null,
+                "relation": {},
+                "report_status": null
+              },
+              "isolation": {
+                "isolated_user": true,
+                "user_id": "joint",
+                "production_uri_rejected": true,
+                "production_backend_rejected": true
+              },
+              "checks": [
+                {
+                  "name": "authority_is_authoritative",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "isolated_authoritative_transaction"
+                },
+                {
+                  "name": "transaction_completed",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "completed"
+                },
+                {
+                  "name": "operation_supported",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "ADD_EVIDENCE"
+                },
+                {
+                  "name": "target_uri_present",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "viking://user/joint/memories/topics/p1/evidence.md"
+                },
+                {
+                  "name": "target_not_production",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "viking://user/joint/memories/topics/p1/evidence.md"
+                },
+                {
+                  "name": "backend_is_api",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "api"
+                },
+                {
+                  "name": "conditional_write_capability",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "conditional_write"
+                },
+                {
+                  "name": "expected_revision_integer",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "4"
+                },
+                {
+                  "name": "server_snapshot_revision_integer",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "4"
+                },
+                {
+                  "name": "expected_revision_matches_server_snapshot",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "4 != 4"
+                },
+                {
+                  "name": "target_matches_snapshot_uri",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "viking://user/joint/memories/topics/p1/evidence.md != viking://user/joint/memories/topics/p1/evidence.md"
+                },
+                {
+                  "name": "pre_sha_matches_server_snapshot",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "3d6e4953bd6731929039813022ece26c39a97af83eff592b4f4c9242a018cf88 != 3d6e4953bd6731929039813022ece26c39a97af83eff592b4f4c9242a018cf88"
+                },
+                {
+                  "name": "post_write_readback",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "True"
+                },
+                {
+                  "name": "post_sha256_present",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854"
+                },
+                {
+                  "name": "live_readback_matches_post_sha",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854 != e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854"
+                },
+                {
+                  "name": "server_revision_advanced",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "5 > 4"
+                },
+                {
+                  "name": "isolated_user",
+                  "status": "pass",
+                  "severity": "error",
+                  "detail": "joint"
+                }
+              ],
+              "valid": true,
+              "read_only": false,
+              "receipt_sha256": "970a5ed504a0c8b744d3c083c85f4ab40ea7d43024d25885a76bfa3024a0f768",
+              "receipt_signature": "d5286bffb7311172c11893253aa5167654d0ef99b389919d9fa37c8acc4506da"
+            }
+          }
+        ],
+        "executed": 1,
+        "manual": 0,
+        "rejected": 0,
+        "auto_candidates": 1,
+        "publication": {
+          "ok": true,
+          "schema_version": "p60-registry-sync-v1",
+          "action": "published",
+          "build": {
+            "mode": "full",
+            "resumed": false,
+            "added": [
+              "topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+              "topics/openviking/opencode-vlm-models.md",
+              "topics/p0guard/guard-positive.md",
+              "topics/p1/evidence.md"
+            ],
+            "changed": [],
+            "removed": [],
+            "unchanged": 0,
+            "topics": 4,
+            "facts": 82,
+            "retired": 0,
+            "corpus_digest": "59f43a87b260fb8f6e37fd4e19fb1750fe5ba61a5e8c1fab0603a46d5af9d185",
+            "facts_digest": "8f5ca3bc706a3307683eb817ec73f2a998595ce0e9ec7a113b2fbb379d8e8c78",
+            "index_digest": "b34a70f32fab61e23ba496442d1e197690f16c1eb205e9c5a0bf41739640302c",
+            "saved": true
+          },
+          "publication": {
+            "generation": "gen-20261207T1330511-8f5ca3bc",
+            "previous": null,
+            "published": true,
+            "index_digest": "b34a70f32fab61e23ba496442d1e197690f16c1eb205e9c5a0bf41739640302c"
+          }
+        },
+        "proposal_stats": {
+          "raw_proposals": 0,
+          "scope_kept": 0,
+          "dropped_out_of_scope": [],
+          "by_operation": {}
+        },
+        "analysis_stats": {
+          "consolidation": {
+            "proposals": 0,
+            "by_operation": {},
+            "decisions": 0,
+            "by_decision": {},
+            "llm_usage": {
+              "calls": 0,
+              "fallback_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "correction": {
+            "proposals": 0,
+            "by_operation": {},
+            "decisions": 0,
+            "by_decision": {},
+            "llm_usage": {
+              "calls": 0,
+              "fallback_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "consolidation_errors": [],
+          "correction_decisions": [],
+          "findings": {
+            "stale_candidates": 0,
+            "fact_loss_candidates": 0,
+            "condition_unknown_skipped": 0,
+            "evidence_incompatible_skipped": 0,
+            "numbers_compatible_skipped": 0
+          },
+          "changed": {
+            "topic_updates": 1,
+            "topic_adds": 0,
+            "topic_deletes_evidence_only": 0,
+            "skipped_other_type_operations": 0
+          },
+          "scope": {
+            "changed_uris": [
+              "viking://user/joint/memories/topics/p1/evidence.md"
+            ],
+            "related_uris": [],
+            "known_changed_uris": [
+              "viking://user/joint/memories/topics/p1/evidence.md"
+            ],
+            "missing_uris": [],
+            "truncated": false,
+            "projects": [
+              "topics/p1"
+            ],
+            "topics_loaded": 1,
+            "copied_files": 1
+          },
+          "registry": {
+            "source": "fact-registry-v2-projection",
+            "scope_topics": 1,
+            "facts": 1,
+            "by_status": {
+              "current": 1,
+              "hypothesis": 0,
+              "superseded": 0
+            },
+            "origin": "fact-registry-v2-builder"
+          }
+        },
+        "judge_usage": {
+          "calls": 0,
+          "fallback_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "cost_usd": 0.0
+        }
+      }
+    ],
+    "scan": {
+      "sessions_root": "D:\\OpenVikingData\\_work\\joint-p1\\sessions",
+      "archives": 1,
+      "terminal_archives": 1,
+      "incomplete_archives": 0,
+      "invalid": 0,
+      "duplicates": 0,
+      "enqueued": 1,
+      "enqueued_pending": 1,
+      "enqueued_self_generated": 0,
+      "finished_at": "2026-12-07T13:30:50.352135Z",
+      "queue": {
+        "db_path": "D:\\OpenVikingData\\_work\\joint-p1\\state\\p58-worker.sqlite3",
+        "total_events": 1,
+        "by_status": {
+          "pending": 1
+        },
+        "pending": 1,
+        "failed": 0,
+        "dead": 0,
+        "manual_pending": 0,
+        "maintenance_writes": 0,
+        "dead_letters": []
+      }
+    },
+    "budget": {
+      "events": 1,
+      "max_events": 1,
+      "writes": 1,
+      "max_writes": 10,
+      "llm_calls": 0,
+      "max_llm_calls": 20,
+      "tokens": 0,
+      "max_tokens": 60000,
+      "elapsed_seconds": 1.302,
+      "max_runtime_seconds": 60.0
+    },
+    "llm_usage": {
+      "calls": 0,
+      "fallback_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "queue": {
+      "db_path": "D:\\OpenVikingData\\_work\\joint-p1\\state\\p58-worker.sqlite3",
+      "total_events": 1,
+      "by_status": {
+        "done": 1
+      },
+      "pending": 0,
+      "failed": 0,
+      "dead": 0,
+      "manual_pending": 0,
+      "maintenance_writes": 1,
+      "dead_letters": []
+    },
+    "breaker": {
+      "open": false,
+      "open_until": null,
+      "consecutive_failures": 0
+    },
+    "run_id": "run-20261207T133050Z-20520-4c7373",
+    "phase": "5.8.5",
+    "worker_version": 1,
+    "owner": "p1-worker",
+    "started_at": "2026-12-07T13:30:51.624511Z",
+    "finished_at": "2026-12-07T13:30:51.624537Z",
+    "elapsed_seconds": 1.31,
+    "emergency_stop": null,
+    "production_write": false,
+    "run_report_path": "D:\\OpenVikingData\\_work\\joint-p1\\state\\runs\\run-20261207T133050Z-20520-4c7373.json"
+  },
+  "pre_snapshot": {
+    "uri": "viking://user/joint/memories/topics/p1/evidence.md",
+    "content": "# P1 Worker 授权事务\n\nProject: p1\n\n受控的非破坏性证据补充夹具。\n\n## 观察\n\n- F010 [观察] P1 受控音叉校准值为 440 Hz，来源为工作台记录。",
+    "revision": 4,
+    "generation": 0,
+    "managed": true,
+    "view": "visible",
+    "content_sha256": "3d6e4953bd6731929039813022ece26c39a97af83eff592b4f4c9242a018cf88",
+    "raw_sha256": "274a9ad489091830128d52d298f81452fa1bd408c0ec3eaca5b69bf53cf02143",
+    "size_chars": 94,
+    "returned_chars": 94,
+    "offset": 0,
+    "limit": -1
+  },
+  "post_snapshot": {
+    "uri": "viking://user/joint/memories/topics/p1/evidence.md",
+    "content": "# P1 Worker 授权事务\n\nProject: p1\n\n受控的非破坏性证据补充夹具。\n\n## 观察\n\n- F010 [观察] P1 受控音叉校准值为 440 Hz，来源为工作台记录。 〈证据：M911.P1〉",
+    "revision": 5,
+    "generation": 0,
+    "managed": true,
+    "view": "visible",
+    "content_sha256": "e617552f6a21ec2c9bc46d799853794fa461b253a855210b499d5e4557453854",
+    "raw_sha256": "1578f2fdd7d7de0e402091d482535e01e5066bfbda75638f6a0e6cafccc2ccc7",
+    "size_chars": 107,
+    "returned_chars": 107,
+    "offset": 0,
+    "limit": -1
+  }
+}

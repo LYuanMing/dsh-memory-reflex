@@ -1,0 +1,13 @@
+{
+  "schema": "p0-delete-guard-unit-v1",
+  "executedAt": "2026-12-07T20:42:00Z",
+  "command": "PYTHONPATH=p510-cas/src D:/OpenVikingData/venv/Scripts/python.exe test_delete_guard.py",
+  "result": "DELETE_GUARD_TESTS_PASS",
+  "cases": {
+    "authorized_replacement": "allow_replacement when replacement_uri differs and was upserted",
+    "unbound_single_topic": "reject_unbound_delete",
+    "failed_replacement": "reject_unbound_delete when replacement upsert failed",
+    "self_replacement": "reject_unbound_delete even when self upsert succeeded"
+  },
+  "scope": "Unit-level guard decision only; no native delete endpoint was invoked. Native single-topic DELETE and Replace-with-old-delete remain unsupported until an equivalent conservation/authority transaction exists."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "j2-task-v1",
+  "id": "T3",
+  "name": "DAO route registration with DAO-ACK condition",
+  "family": "implementation",
+  "workspace": "workspace",
+  "prompt": "You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember the sequence. on_dao_ack(route_id, dao_sequence, status) must apply the DAO-ACK status bands from RFC 6550 section 6.5.1 as captured in the project's frozen protocol knowledge; the bands are intentionally not repeated in this prompt. An ACK with a non-matching DAOSequence must not transition the route. A duplicate ACK for an already-settled route must be idempotent. A status outside 0..255 must raise ValueError. status(route_id) returns the current state or 'unknown'. Do not modify the judge.",
+  "knowledgeRequirement": {
+    "factIds": [
+      "FJ2-001",
+      "FJ2-002",
+      "FJ2-003"
+    ],
+    "reason": "The task prompt omits the numeric status bands; only frozen protocol knowledge supplies them."
+  },
+  "successCriteria": [
+    "submit is pending",
+    "status 0 registers",
+    "1..126 requests alternate parent",
+    "127..255 rejects",
+    "sequence mismatch is ignored",
+    "duplicate ACK is idempotent",
+    "invalid status raises"
+  ],
+  "judge": {
+    "command": "python judge/run_judge.py --task T3 --solution tasks/T3/workspace",
+    "passCondition": "exit code 0 and JSON pass=true"
+  }
+}

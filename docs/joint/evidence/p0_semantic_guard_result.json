@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "cases": {
+    "evidence_removed": {
+      "allowed": false,
+      "action": "reject_destructive",
+      "kinds": [
+        "evidence_ref_removed"
+      ],
+      "proposals": [
+        "REVIEW_SEMANTIC_CHANGE"
+      ]
+    },
+    "evidence_added": {
+      "allowed": true,
+      "action": "allow",
+      "kinds": [
+        "evidence_ref_added"
+      ]
+    },
+    "identity_migration": {
+      "allowed": false,
+      "action": "reject_destructive",
+      "migrations": [
+        {
+          "fact_id": "F901",
+          "new_fact_ids": [
+            "F905"
+          ],
+          "core": "传感器 A 的读数为 10。",
+          "raw": "- F901 [观察；工具实际观察] 传感器 A 的读数为 10。"
+        }
+      ],
+      "proposals": [
+        "REVIEW_IDENTITY_MIGRATION"
+      ]
+    },
+    "lifecycle_change": {
+      "allowed": false,
+      "action": "review_semantic",
+      "kinds": [
+        "epistemic_verification_changed",
+        "lifecycle_superseded_changed"
+      ]
+    },
+    "condition_change": {
+      "allowed": false,
+      "action": "review_semantic",
+      "kinds": [
+        "conditions_changed"
+      ]
+    },
+    "core_change": {
+      "allowed": false,
+      "action": "reject_destructive",
+      "identity_reuse": [
+        {
+          "fact_id": "F902",
+          "old_core": "传感器 B 的读数为 20。",
+          "new_core": "传感器 B 的读数为 200。"
+        }
+      ]
+    },
+    "epistemic_upgrade": {
+      "allowed": true,
+      "action": "allow",
+      "kinds": [
+        "epistemic_verification_changed"
+      ]
+    }
+  }
+}

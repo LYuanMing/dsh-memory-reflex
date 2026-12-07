@@ -1,84 +1,89 @@
 # J0/J1 联合交付报告
 
-生成时间：2026-12-07T10:30:00Z
+生成时间：2026-12-07T14:30:00Z
 
 ## 结论
 
-- J0：**通过（有明确限制）**。隔离 OpenViking 1967（strict pre-write guard）、确定性 embedding 1949、记录响应重放 1968 均可用；用户 joint、独立 storage、独立凭证。生产 1934/1939 未连接，生产写入 0，未重启用户 DSH。
-- J1：**部分通过**。真实 054c/070c 生命周期已走到 Topic → Registry → Fact API → Reflex。原生写入门审计发现原 MemoryUpdater.apply_operations 未接守恒 guard；把 shipped guard 接入隔离副本后，两笔真实 Commit 在写入前均被拒绝（identity reuse F006/F029、F020/F024），证明原路径的 native_safety_integration_failed，修复后不再静默覆盖。CAS 冲突、stale snapshot、多 Topic 部分失败、幂等、回滚冲突、Publication 失败/恢复均在隔离受控 fixture 上通过。
-- Reflex：054 max_tokens 已从历史 F021 改为注入当前 F037（16384）；070 的 combined/status 查询仍 32 候选、0 注入（gap_not_covered）。
-- Worker：对 6 个真实隔离事件完成 scan → 唯一 event id → 队列 → lease → 处理，status ok，writes 0，llm_calls 0；两笔 topic 事件均 done_no_actions，没有可执行 Proposal，因此 **Worker 驱动的 proposal 权限/checkpoint/统一 publication 仍未跑通**。
-- J2：**未执行**。J3：**未授权**。本轮新增真实模型调用 **0**。
+- J0：**通过（有明确限制）**。隔离 OpenViking 1967（strict pre-write guard）、1949 embedding、1969 Fact API 可用；用户 joint、独立 storage、独立凭证。生产 1934/1939 未连接，生产写入 0，未重启用户 DSH。
+- J1：**部分通过**。原生安全写入已有 3 个正控制和 2 个负控制；一个受控 ADD_EVIDENCE 事务真实走通 Commit → Worker → Proposal → Authority receipt → Executor → 统一发布 → Fact API 重载 → Reflex 读取。删除/迁移/多 Topic 原子性仍不支持。
+- P2：054 max_tokens 注入 F037；054 api_base 作为 URL 标量注入 F037；070 combined 注入 F027（含 slotframes 公式与 run_meta 字段）；070 status 合理 abstain。F037 正文是 2026-12-02 的 assistant 配置报告，不能据此断言生产当前就是 16384。
+- J2：**已准备、未启动**。T3/T6 工作区、隐藏判定、RFC 6550 冻结语料、C=2ad8d3e 基线、provider 与预算守卫已落盘；语义索引未建，8 次任务运行未获启动批准。
+- 本轮新增真实模型调用 **0**。J3 **未授权**。
 
-## 写入安全（P0）
+## 一、原生路径能否安全允许合法更新并拒绝不安全更新
 
-- 原路径：D:/OpenVikingData/_work/p510-cas/src/openviking/session/memory/memory_updater.py 的 apply_operations 直接逐 op 调 _apply_upsert，只在 viking_fs.write_file(expected_revision=...) 做 revision CAS；没有语义 Authority Gate 或守恒门。memory_diff.json 只有 before/after。
-- 离线复算：用精确 base + recorded patch 构造 054/070 的 ResolvedOperation，调用 shipped native_update_guard.check_operation：两笔均 allowed=false / reject_destructive / removed=0 / identity_reuse=2（054 F006/F029；070 F020/F024）。但未打补丁的 054c/070c 实际写入成功，故 native_safety_integration_failed 成立。
-- 隔离修复：新增 prewrite_guard.py，在 memory_updater.py 的 applicable_upserts 循环前做 strict/observe gate；strict 拒绝的 op 不进入 CAS。1967 以 strict+audit 重启后重放：
-  - 054：session joint-audit-054-1796635556，task 7931b45a…，failed，error prewrite_guard:reject_destructive；old 37 / candidate 45；写前写后 Topic SHA 相同，BASE_EQUAL=true。
-  - 070：session joint-audit-070-1796635721，task f9e2808e…，failed，同样 error；old 24 / candidate 32；写前写后 SHA 相同，BASE_EQUAL=true。
-- 证据：evidence/prewrite_guard_audit.jsonl（16,484 B，sha256 3e04d798…82d）、audit_054_run.json、audit_070_run.json。补丁见 patches/memory_ops/prewrite_guard.py 与 memory_updater.py；**未部署生产**。
+可以，限于已验证的非破坏操作。证据在 D:/OpenVikingData/_work/joint-p0。
 
-## CAS / 幂等 / 补偿 / Publication（P0）
+| 案例 | 操作 | 结果 | 证据 SHA256 |
+|---|---|---|---|
+| A | 新增独立事实 F904 | completed，F901-F903 保留 | 3749f4f8...aa14 |
+| B | 给 F902 追加证据 M900.P0 | completed，正文不变 | 83863988...02d2 |
+| C | F903 认识状态从用户报告改为工具观察 | completed，正文不变 | 213f5138...8e8c |
+| D | 同一 F902 把 20 改成 200 | failed：prewrite_guard:reject_destructive | 56fedde2...01f7 |
+| CAS | Guard 审查后外部写入 F999 | failed：prewrite_guard:stale_after_review；外部写入保留 | 120ef2ad...b9cef |
 
-受控隔离 fixture 使用真实 Executor/ProposalValidator/RollbackManager，证据 evidence/cas_af_result.json（sha256 6a05dded…019）：
+补充单元证据：
 
-| 场景 | 结果 |
-|---|---|
-| A 模型读后、执行前并发改 | refused_stale，并发值 157 ms 保留，未写入标记 |
-| B 校验后、条件写前并发改 | refused_conflict，revision 1→2，并发值 177 ms 保留，未写入 |
-| C 多 Topic 批次，第二个 stale | 第一个 completed，第二个 refused_stale；第一 Topic 已标记，第二 Topic 保留。execute_many 没有跨 Topic 事务，未宣称 all-or-nothing |
-| D 事务后并发新写再回滚 | rollback_conflict，新值 199 ms 保留 |
-| E 同 proposal 重试 | completed → idempotent_existing，仅 1 次写；不同目标的不同 proposal 正常 completed，未误合并 |
+- 语义守卫 7/7 符合预期：删证据拒绝、加证据允许、身份迁移拒绝、生命周期变更 review、条件变更 review、改 core 拒绝、认识状态升级允许。证据 semantic_guard_result.json，1,671 B，sha256 e427378d...0163。
+- 删除守卫 4/4 符合预期：有绑定替代允许；单 Topic 无替代、替代失败、自替代均拒绝。delete_guard_result.json，776 B，sha256 25fdbaac...a793。该测试只验证 GuardDecision，未调用原生单 Topic DELETE。
 
-限制：FileBackend 本身无 server CAS；B 使用带整数 revision 的条件后端 fixture，不是生产 API 的真实并发。
+限制：原生 delete/rename/move、Replace 伴随旧 Topic 删除仍无等价守恒与权威事务，保持 review；Guard 只在隔离 p510-cas 副本，未部署生产；多 Topic 迁移不宣称原子。
 
-Publication 失败/恢复（evidence/publication_fg_result.json，sha256 c411ad80…877）：gen-a → gen-b 成功；缺 facts.json 的 source 触发 PublicationError，CURRENT 保持 gen-b，resolve_current 仍返回完整 gen-b；恢复发布 gen-c 成功，previous=gen-b。未跑“活消费者持旧 generation”的场景；freshness 只由 CURRENT 指针定义。
+## 二、Worker 能否真实完成一个授权事务及统一发布
 
-## 054 / 070 生命周期
+可以，已对一个受控、非破坏、可验证的 ADD_EVIDENCE 事件完成一次真实隔离事务。
 
-- 054c：task 6d444930…，Topic 37→45 facts，新增 F037–F044；before 1610d650…，after ed2145f3…。
-- 070c：task cf62d481…，Topic 24→32 facts，新增 F025–F032；before 36409672…，after 0fbc5b53…。
-- 两次均为单 Topic 更新、removed=0；但“removed=0”不能证明守恒，真实证明是上面的 pre-write guard 拒绝。
-- Registry：generation joint-j0-v5，77 facts / 2 topics；Fact API F037=fact-7bcd732…（16384 tokens）、F001a=fact-482ce7b…。
-- F006/F029 已标 superseded，但 superseded_by 为空，文本仅有“见 Fxxx”；治理契约未确认前保持 status-only + review，不机械补关系。
-- 070 的 M 引用仍在 statement 文本，未全部提升为结构化 evidence_refs；保持 unresolved/historical_unverified，不伪造。
+- session p1b-worker-1796650250；event task-p1-p1b-worker-1796650250:99d0c4f7...8618a；proposal evo-p1-controlled-add-evidence；tx tx-evo-p1-controlled-add-evidence。
+- 目标 viking://user/joint/memories/topics/p1/evidence.md；pre sha 3d6e4953...cf88，expected revision 4；post sha e617552f...3854，live revision 5。
+- Authority receipt valid=true，receipt_sha256 970a5ed5...f768；checks 全 pass；backend api；isolated_user joint。
+- 自动发布 gen-20261207T1330511-8f5ca3bc，4 topics / 82 facts，index_digest b34a70f3...302c。
+- Fact API 重载后 Reflex 读到 F42fba8f9bf（native F010），need=parameter，decision=inject。结果 result.json，16,077 B，sha256 3b44d0db...aca6。
 
-## Reflex 认知路径（P2）
+消费者 generation 切换另行验证，证据 consumer_switch_result.json，5,139 B，sha256 c71b7cc4...089a：
 
-- 修复：新增 core/facts/values.mjs 的 valueRoles/currentValues，semantics.mjs 的 currentUse，groups.mjs 排序加入 currentUse，conflict.mjs 只对当前值做冲突、跳过历史/变化记录、owner 不交叠不冲突，grounding.mjs 优先用 currentValuesFor。
-- 测试：759 total / 741 pass / 18 skip / 0 fail（新增 4 条回归）。
-- 054 查询“OpenViking 当前 VLM 的 max_tokens 是多少？”：第二步 1 条注入，选中 F037（current, 16384），不再选 F021，不再产生 F021-vs-F037 假冲突。见 evidence/reflex_054f_result.json（sha256 7ebf506a…df7）。
-- 070 combined（“p_run 的 --scenario 如何计算 slotframes，run_meta.json 会写什么？”）：32 候选，top 为 Fbc69ce3029/F95049f0579/Ff5d178d748，但 gap=0/relatedGap=0，abstain gap_not_covered。070 status 同样 abstain。见 evidence/reflex_070c_result.json 与 reflex_070c_decisions.jsonl。
-- 限制：api_base 这类 URL/字符串仍无法 grounding；070 多命题组合覆盖仍未实现。没有为 F021/F037 或 G08/G09 加专用规则。
+1. CURRENT 从 gen-b 移到 gen-c 后，pinned gen-b 被拒；gen-c 客户端读到 M912。
+2. 直接写入 M913 后，严格 gen-c 客户端返回 0 事实；显式 include-stale 客户端返回 F010 且 sourceStatus=stale。gen-c 没有被改标 fresh。
+3. 发布 gen-d 后，pinned gen-c 被拒；gen-d 客户端读到 M911/M912/M913。
 
-## 身份与证据
+边界：M912/M913 是直接 /api/v1/content/write 的新鲜度 fixture，不是 Worker proposal；授权的 P1 事务仍是 M911 那一次。六次真实事件 NOOP 与 054/070 拒绝结果不变。
 
-- F001a/F001b 同一 fixture：Parser、Registry、Fact API、Reflex 当前 parser 均为 F001/F001a/F001b/F002 四个独立 ID；旧 Reflex 缓存是脏数据，已用当前 parser 重算并替换，cross_component_consistent=true，production writes 0。见 evidence 与 _work/m31535/f001a_reflex_result.current.json（sha256 4fc69a6f…9d6）。
-- archive_187：14 条映射、46/46 映射级检查，但仍是 candidate_only_not_authoritative，未接 Reflex，未写生产别名。
-- 054/070 的原始响应、适配后响应、原始 base、readback、实际 operations 均保留并分别标注哈希；本轮未覆盖原始证据。
+## 三、Reflex 能否正确使用直接覆盖/多命题/历史状态/非数值参数
 
-## Worker
+部分通过，且不再把 lifecycle eligibility 当作当前可信资格。
 
-- scan：archives=9（3 个 failed audit archive 无 memory_diff，incomplete=3），terminal=6，duplicates=6，enqueued=0，pending=6。
-- 6 个真实事件终态：054 empty_diff_observed；054b no_topic_changes；054c done_no_actions；070 empty_diff_observed；070b empty_diff_observed；070c done_no_actions。
-- run-20261207T100238Z-13960-202a50：processed 6，writes 0，llm_calls 0，pending 0，dead 0。见 evidence/worker_run_20261207.json（sha256 052a96c6…6f4）。
-- 054c 281 条/070c 244 条 consolidation decisions 未产生可执行 proposal；correction 全为 CONSERVATION_NOT_CONSERVED。故 proposal 权限/checkpoint/统一 publication/Fact API reload 未由 Worker 驱动跑通，**不把 NOOP 说成完整维护发布**。
+- 054 max_tokens：注入 F037，不再注入 F021，无假冲突。但 F037 是 2026-12-02 assistant 配置报告，输出标为条件化参考；不能宣称当前生产配置就是 16384。
+- 054 api_base：URL 标量绑定生效，注入 F037 的 https://opencode.ai/zen/go/v1。证据 reflex_054_api_result.json，sha256 984d22ff...c6d9。带 userinfo 或 token/key/secret/auth/signature 等查询参数的 URL 不作为 grounded 值。
+- 070 combined：注入 F027，正文包含 slotframes=ceil(7200/1.01)+3600=10729 和 run_meta.json 的 scenario 元数据。单条事实已覆盖公式与输出两个子需求，因此这个案例不证明多事实组合。
+- 070 status：仍 0 注入。p_batch 是否完成本来就未知，abstain 属于合理行为；未强制注入完成结论。
+- currentUse 只表示生命周期允许参与；trustedCurrentUse 只有来源明确给出 authority 字段时才赋值，缺失保持 null。来源新鲜度、语义支持、认识状态、权威资格分别记录。
 
-## 隔离环境
+N01-N08 案例投影仍是作者标签与 deterministic projection，不是本轮 live 语义验收。Reflex 全测 761 / 743 pass / 18 skip / 0 fail。
 
-1967（OpenViking 0.5.3，strict guard）、1968（recorded replay）、1949（deterministic embedding）均只服务 joint 隔离 storage；production 1934/1939 未连接。Worker state 在 _work/joint-j0/worker-state，CAS/publication fixture 在 _work/joint-j1/{cas,publication}。
+## 四、J2 是否有实际可执行任务、冻结语料及合法基线
+
+已有可执行准备，但未启动。
+
+- T3 docs/joint/j2/tasks/T3/workspace/dao.py：DAO 路由登记，seed 7/7 fail，reference 7/7 pass。
+- T6 docs/joint/j2/tasks/T6/workspace/slug.py：例行 slug，seed 6/6 fail，reference 6/6 pass。
+- 外部判定 docs/joint/j2/judge/run_judge.py，隐藏用例在 judge/hidden。
+- 冻结语料 3 条 RFC 6550 DAO-ACK 事实，knowledgeCutoff 2026-12-07T00:00:00Z，manifest sha256 a1011f06...a0be；127/128 边界歧义已标为 fixture decision。
+- index.json 是 lexical fixture，semantic=false，不能冒充语义索引。
+- C 基线 2ad8d3e，worktree D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e，605 tests / 586 pass / 19 skip / 0 fail。9a749c4 不是 C。
+- 预算：总 8 runs / 160 calls / 480k tokens / 90 min；每次 20 calls / 60k tokens / 10 min。model provider 已固定，未读 key、未发请求。
+- J2_PREFLIGHT 11/11；J2_TASK_STATE=prepared_not_started。
+
+缺口：真实语义索引需先批准 5 次本地 embedding；8 次任务运行需单独启动批准；独立复核未完成。
+
+## 证据与边界
+
+- 状态 JSON：RUNTIME_MANIFEST、ISOLATED_ENVIRONMENT、KNOWLEDGE_LIFECYCLE_E2E、IDENTITY_AND_EVIDENCE_REGRESSION、WRITE_PUBLICATION_SAFETY、COGNITIVE_PATH_REGRESSION、TASK_PILOT_READY、READINESS。
+- P0 证据：D:/OpenVikingData/_work/joint-p0；P1 证据：D:/OpenVikingData/_work/joint-p1；J2：docs/joint/j2。
+- 生产 1934/1939 未连接；未恢复 1939；未删除或重放 pending；未启用生产 Active/Tier2/L2/Canary/V4。
+- 054c/070c 的原写入发生在本轮 Guard 之前，其 Registry 只作历史实验数据，不作为安全修复后的新知识库。
 
 ## 阻塞与下一步
 
-1. Worker 真实写入路径：需要构造一个能通过 ProposalValidator 的受控隔离事件，跑 enqueue → proposal → checkpoint → 统一 publication → Fact API reload → Reflex；当前真实事件无可执行 proposal。
-2. 070 多命题组合覆盖与字符串/URL grounding 仍是产品缺口；不要加项目关键词或专用规则。
-3. J2 冻结语料/四臂任务未开始；需要单独授权与真实冻结索引。
-4. 独立复核未完成；作者自测、确定性脚本、外部 LLM、人工审查分开记录。
-5. Pre-write guard 仅存在隔离副本，生产未部署；生产仍只读。
-
-## 交付
-
-- 8 份状态 JSON：RUNTIME_MANIFEST、ISOLATED_ENVIRONMENT、KNOWLEDGE_LIFECYCLE_E2E、IDENTITY_AND_EVIDENCE_REGRESSION、WRITE_PUBLICATION_SAFETY、COGNITIVE_PATH_REGRESSION、TASK_PILOT_READY、READINESS。
-- JOINT_DELIVERY_SHA256.json 列出全部文件与聚合哈希；JOINT_J1_EVIDENCE.zip 为可审查包（状态、evidence、patches、报告）。
-- Memory Ops 源码修改见 patches/memory_ops/；Reflex 修改见 patches/reflex/。
+1. 批准或拒绝 J2 embedding 请求；批准后建语义索引，再单独批准 8 次任务运行。
+2. 删除/迁移/多 Topic 原子事务保持 review，不开发通用分布式事务。
+3. 独立复核仍未完成；作者自测、脚本、外部 LLM、人工审查分开记录。
+4. 提交并推送本轮 P0/P1/P2/P3 准备、文档和证据；生产继续只读。
