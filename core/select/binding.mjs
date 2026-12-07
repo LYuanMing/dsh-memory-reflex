@@ -86,6 +86,7 @@ export function assessBinding({ need, fact }) {
   const historicalQuestion = /历史|以前|曾经|过去|旧版本|当时的|最初|原来|旧值|沿革|演变/.test(String(need?.question ?? ""));
   const historicalFact = ["historical", "superseded", "outdated", "retired", "expired"].includes(String(factSem.lifecycle ?? "unknown"));
   const lifecycleMatch = historicalQuestion && historicalFact ? 1 : 0;
+  const currentUse = factSem.currentUse === true ? 1 : 0;
   const score = 0.3 * atomicity + 0.2 * direct + 0.15 * salience + 0.1 * qualifier + 0.15 * ownerMatch + 0.15 * update;
   return {
     score: Number(score.toFixed(6)),
@@ -98,6 +99,7 @@ export function assessBinding({ need, fact }) {
     ownerStatus: owner.status,
     ownerMatch,
     lifecycleMatch,
+    currentUse,
     modality: factSem.modality,
     modalityMatch
   };

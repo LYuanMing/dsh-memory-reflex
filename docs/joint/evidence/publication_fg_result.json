@@ -1,0 +1,38 @@
+{
+  "publish_a": {
+    "ok": true,
+    "published": true,
+    "generation": "gen-a",
+    "previous": null,
+    "counts": {
+      "facts": 1,
+      "topics": 1,
+      "retired": 0
+    }
+  },
+  "publish_b": {
+    "ok": true,
+    "published": true,
+    "generation": "gen-b",
+    "previous": "gen-a",
+    "counts": {
+      "facts": 2,
+      "topics": 1,
+      "retired": 0
+    }
+  },
+  "failure": {
+    "error": "PublicationError: source registry is missing facts.json: D:\\OpenVikingData\\_work\\joint-j1\\publication\\bad-source",
+    "current_generation_after_failure": "gen-b",
+    "resolved_dir": "gen-b",
+    "facts_sha256": "fd550f07db4d666a3e70c0bb1a85a236f78172c3d7985925708e1afe7075156e",
+    "old_pointer_kept": true
+  },
+  "recovery": {
+    "generation": "gen-c",
+    "current": "gen-c",
+    "resolved_dir": "gen-c",
+    "previous": "gen-b"
+  },
+  "note": "CURRENT.json is the only freshness pointer; consumers must resolve it and verify hashes. A failed publish leaves the last complete generation current; recovery atomically switches to a newly verified generation."
+}

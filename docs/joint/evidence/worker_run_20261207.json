@@ -1,0 +1,673 @@
+{
+  "status": "ok",
+  "processed": 6,
+  "events": [
+    {
+      "event_id": "37d25864-9598-4960-bf47-443d5a3b0f23:c0a30400c773a2420c009d5e0248be0773a5d417424c8b15c06a1b79855aba00",
+      "task_id": "37d25864-9598-4960-bf47-443d5a3b0f23",
+      "diff_sha256": "c0a30400c773a2420c009d5e0248be0773a5d417424c8b15c06a1b79855aba00",
+      "archive_uri": "viking://user/joint/sessions/joint-e2e-054/history/archive_001",
+      "status": "empty_diff_observed",
+      "attempts": 1,
+      "analysis_round": 0,
+      "worker": {
+        "phase": "5.8.5",
+        "version": 1,
+        "owner": "LYM-13960-0b166272"
+      },
+      "finished_at": "2026-12-07T10:02:38.539986Z",
+      "metrics": {
+        "counts": {
+          "adds": 0,
+          "updates": 0,
+          "deletes": 0,
+          "skipped": 0,
+          "empty": true,
+          "by_type": {},
+          "topic_adds": 0,
+          "topic_updates": 0,
+          "topic_deletes": 0,
+          "other_type_operations": 0
+        },
+        "note": "empty diff recorded, not treated as NOOP"
+      }
+    },
+    {
+      "event_id": "278898a2-b306-400f-8e22-8c7cc8b58a89:a01ad18e2532d9812a4a8c752869eb56ebb5212e3ad910528d4b9826d288e76f",
+      "task_id": "278898a2-b306-400f-8e22-8c7cc8b58a89",
+      "diff_sha256": "a01ad18e2532d9812a4a8c752869eb56ebb5212e3ad910528d4b9826d288e76f",
+      "archive_uri": "viking://user/joint/sessions/joint-e2e-054b/history/archive_001",
+      "status": "no_topic_changes",
+      "attempts": 1,
+      "analysis_round": 0,
+      "worker": {
+        "phase": "5.8.5",
+        "version": 1,
+        "owner": "LYM-13960-0b166272"
+      },
+      "finished_at": "2026-12-07T10:02:38.587981Z",
+      "metrics": {
+        "changed": {
+          "changed_uris": [],
+          "updates": [],
+          "adds": [],
+          "delete_evidence": [],
+          "skipped_other_type": 0,
+          "skipped_operations": 1,
+          "counts": {
+            "adds": 0,
+            "updates": 0,
+            "deletes": 0,
+            "topic_adds": 0,
+            "topic_updates": 0,
+            "topic_deletes": 0
+          }
+        },
+        "note": "diff has no topic add/update; non-topic operations are never acted on"
+      }
+    },
+    {
+      "event_id": "6d444930-042f-4315-a239-aca88a36da25:5135bebc71ead88018df6d31246296e1c561bfe80dd8e5d9d4e3fefff3e73474",
+      "task_id": "6d444930-042f-4315-a239-aca88a36da25",
+      "diff_sha256": "5135bebc71ead88018df6d31246296e1c561bfe80dd8e5d9d4e3fefff3e73474",
+      "archive_uri": "viking://user/joint/sessions/joint-e2e-054c/history/archive_001",
+      "status": "done_no_actions",
+      "attempts": 1,
+      "analysis_round": 0,
+      "worker": {
+        "phase": "5.8.5",
+        "version": 1,
+        "owner": "LYM-13960-0b166272"
+      },
+      "finished_at": "2026-12-07T10:02:38.818502Z",
+      "scope": {
+        "changed_uris": [
+          "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md"
+        ],
+        "related_uris": [],
+        "known_changed_uris": [
+          "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md"
+        ],
+        "missing_uris": [],
+        "truncated": false,
+        "projects": [
+          "topics/openviking"
+        ],
+        "topics_loaded": 1,
+        "copied_files": 1
+      },
+      "operations": [],
+      "executed": 0,
+      "manual": 0,
+      "rejected": 0,
+      "auto_candidates": 0,
+      "proposal_stats": {
+        "raw_proposals": 0,
+        "scope_kept": 0,
+        "dropped_out_of_scope": [],
+        "by_operation": {}
+      },
+      "analysis_stats": {
+        "consolidation": {
+          "proposals": 0,
+          "by_operation": {},
+          "decisions": 281,
+          "by_decision": {
+            "DIFFERENT_CONDITIONS": 199,
+            "DIFFERENT_POLARITY": 22,
+            "DIFFERENT_EVIDENCE_LEVEL": 60
+          },
+          "llm_usage": {
+            "calls": 0,
+            "fallback_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "correction": {
+          "proposals": 0,
+          "by_operation": {},
+          "decisions": 10,
+          "by_decision": {
+            "CONSERVATION_NOT_CONSERVED": 10
+          },
+          "llm_usage": {
+            "calls": 0,
+            "fallback_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "consolidation_errors": [],
+        "correction_decisions": [
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F015",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F001",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F001",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F015",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F017",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F015",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F027",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F015",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F034",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F015",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F015",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F017",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F015",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F027",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F035",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F033",
+            "status": "abstain",
+            "issues": [
+              "unknown_affected_sub_claims",
+              "successor_claim_not_covered",
+              "not_composite",
+              "no_affected_sub_claims"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F015",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F034",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+            "fact_id": "F033",
+            "replacement": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md#F035",
+            "status": "abstain",
+            "issues": [
+              "unknown_affected_sub_claims",
+              "successor_claim_not_covered",
+              "not_composite",
+              "no_affected_sub_claims"
+            ]
+          }
+        ],
+        "findings": {
+          "stale_candidates": 10,
+          "fact_loss_candidates": 0,
+          "condition_unknown_skipped": 0,
+          "evidence_incompatible_skipped": 1438,
+          "numbers_compatible_skipped": 48
+        },
+        "changed": {
+          "topic_updates": 1,
+          "topic_adds": 0,
+          "topic_deletes_evidence_only": 0,
+          "skipped_other_type_operations": 0
+        },
+        "scope": {
+          "changed_uris": [
+            "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md"
+          ],
+          "related_uris": [],
+          "known_changed_uris": [
+            "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md"
+          ],
+          "missing_uris": [],
+          "truncated": false,
+          "projects": [
+            "topics/openviking"
+          ],
+          "topics_loaded": 1,
+          "copied_files": 1
+        },
+        "registry": {
+          "source": "fact-registry-v2-projection",
+          "scope_topics": 1,
+          "facts": 45,
+          "by_status": {
+            "current": 34,
+            "hypothesis": 1,
+            "superseded": 10
+          },
+          "origin": "fact-registry-v2-builder"
+        }
+      },
+      "judge_usage": {
+        "calls": 0,
+        "fallback_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "cost_usd": 0.0
+      }
+    },
+    {
+      "event_id": "c52f23e5-4f12-42b4-89ed-a2a1b603a126:104951ff0810b654c1fb56f72bbdb905da00d4928bb035da6b3d7b22681ce7bf",
+      "task_id": "c52f23e5-4f12-42b4-89ed-a2a1b603a126",
+      "diff_sha256": "104951ff0810b654c1fb56f72bbdb905da00d4928bb035da6b3d7b22681ce7bf",
+      "archive_uri": "viking://user/joint/sessions/joint-e2e-070/history/archive_001",
+      "status": "empty_diff_observed",
+      "attempts": 1,
+      "analysis_round": 0,
+      "worker": {
+        "phase": "5.8.5",
+        "version": 1,
+        "owner": "LYM-13960-0b166272"
+      },
+      "finished_at": "2026-12-07T10:02:38.862881Z",
+      "metrics": {
+        "counts": {
+          "adds": 0,
+          "updates": 0,
+          "deletes": 0,
+          "skipped": 0,
+          "empty": true,
+          "by_type": {},
+          "topic_adds": 0,
+          "topic_updates": 0,
+          "topic_deletes": 0,
+          "other_type_operations": 0
+        },
+        "note": "empty diff recorded, not treated as NOOP"
+      }
+    },
+    {
+      "event_id": "eaea327d-c63d-4bc5-ae30-a6d3356d58ed:a83b2fa14d38e25aee2a9fbad83be5064aaf0e48ffdc4b87ac96103783d5333c",
+      "task_id": "eaea327d-c63d-4bc5-ae30-a6d3356d58ed",
+      "diff_sha256": "a83b2fa14d38e25aee2a9fbad83be5064aaf0e48ffdc4b87ac96103783d5333c",
+      "archive_uri": "viking://user/joint/sessions/joint-e2e-070b/history/archive_001",
+      "status": "empty_diff_observed",
+      "attempts": 1,
+      "analysis_round": 0,
+      "worker": {
+        "phase": "5.8.5",
+        "version": 1,
+        "owner": "LYM-13960-0b166272"
+      },
+      "finished_at": "2026-12-07T10:02:38.909534Z",
+      "metrics": {
+        "counts": {
+          "adds": 0,
+          "updates": 0,
+          "deletes": 0,
+          "skipped": 0,
+          "empty": true,
+          "by_type": {},
+          "topic_adds": 0,
+          "topic_updates": 0,
+          "topic_deletes": 0,
+          "other_type_operations": 0
+        },
+        "note": "empty diff recorded, not treated as NOOP"
+      }
+    },
+    {
+      "event_id": "cf62d481-e372-4e7b-ba84-25b31e35a5e1:8a1c317c17813b7c4a4475e6c9c3284a4c83c13720360b3b6e62fbdd2896bde4",
+      "task_id": "cf62d481-e372-4e7b-ba84-25b31e35a5e1",
+      "diff_sha256": "8a1c317c17813b7c4a4475e6c9c3284a4c83c13720360b3b6e62fbdd2896bde4",
+      "archive_uri": "viking://user/joint/sessions/joint-e2e-070c/history/archive_001",
+      "status": "done_no_actions",
+      "attempts": 1,
+      "analysis_round": 0,
+      "worker": {
+        "phase": "5.8.5",
+        "version": 1,
+        "owner": "LYM-13960-0b166272"
+      },
+      "finished_at": "2026-12-07T10:02:39.077830Z",
+      "scope": {
+        "changed_uris": [
+          "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md"
+        ],
+        "related_uris": [],
+        "known_changed_uris": [
+          "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md"
+        ],
+        "missing_uris": [],
+        "truncated": false,
+        "projects": [
+          "topics/6tisch-parallel-join"
+        ],
+        "topics_loaded": 1,
+        "copied_files": 1
+      },
+      "operations": [],
+      "executed": 0,
+      "manual": 0,
+      "rejected": 0,
+      "auto_candidates": 0,
+      "proposal_stats": {
+        "raw_proposals": 0,
+        "scope_kept": 0,
+        "dropped_out_of_scope": [],
+        "by_operation": {}
+      },
+      "analysis_stats": {
+        "consolidation": {
+          "proposals": 0,
+          "by_operation": {},
+          "decisions": 244,
+          "by_decision": {
+            "DIFFERENT_EVIDENCE_LEVEL": 122,
+            "DIFFERENT_CONDITIONS": 81,
+            "UNKNOWN_CONDITIONS": 22,
+            "DIFFERENT_POLARITY": 19
+          },
+          "llm_usage": {
+            "calls": 0,
+            "fallback_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "correction": {
+          "proposals": 0,
+          "by_operation": {},
+          "decisions": 6,
+          "by_decision": {
+            "CONSERVATION_NOT_CONSERVED": 6
+          },
+          "llm_usage": {
+            "calls": 0,
+            "fallback_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "consolidation_errors": [],
+        "correction_decisions": [
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+            "fact_id": "F022",
+            "replacement": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md#F021",
+            "status": "abstain",
+            "issues": [
+              "unknown_affected_sub_claims",
+              "successor_claim_not_covered",
+              "not_composite",
+              "no_affected_sub_claims"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+            "fact_id": "F023",
+            "replacement": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md#F021",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+            "fact_id": "F021",
+            "replacement": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md#F022",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_missing",
+              "successor_claim_not_covered",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+            "fact_id": "F023",
+            "replacement": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md#F022",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_missing",
+              "successor_claim_not_covered",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+            "fact_id": "F021",
+            "replacement": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md#F023",
+            "status": "abstain",
+            "issues": [
+              "identity_ambiguous",
+              "affected_claim_unchanged",
+              "not_composite",
+              "whole_claim_scope"
+            ]
+          },
+          {
+            "decision": "CONSERVATION_NOT_CONSERVED",
+            "uri": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+            "fact_id": "F022",
+            "replacement": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md#F023",
+            "status": "abstain",
+            "issues": [
+              "unknown_affected_sub_claims",
+              "successor_claim_not_covered",
+              "not_composite",
+              "no_affected_sub_claims"
+            ]
+          }
+        ],
+        "findings": {
+          "stale_candidates": 6,
+          "fact_loss_candidates": 0,
+          "condition_unknown_skipped": 61,
+          "evidence_incompatible_skipped": 856,
+          "numbers_compatible_skipped": 34
+        },
+        "changed": {
+          "topic_updates": 1,
+          "topic_adds": 0,
+          "topic_deletes_evidence_only": 0,
+          "skipped_other_type_operations": 0
+        },
+        "scope": {
+          "changed_uris": [
+            "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md"
+          ],
+          "related_uris": [],
+          "known_changed_uris": [
+            "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md"
+          ],
+          "missing_uris": [],
+          "truncated": false,
+          "projects": [
+            "topics/6tisch-parallel-join"
+          ],
+          "topics_loaded": 1,
+          "copied_files": 1
+        },
+        "registry": {
+          "source": "fact-registry-v2-projection",
+          "scope_topics": 1,
+          "facts": 32,
+          "by_status": {
+            "current": 31,
+            "hypothesis": 1,
+            "superseded": 0
+          },
+          "origin": "fact-registry-v2-builder"
+        }
+      },
+      "judge_usage": {
+        "calls": 0,
+        "fallback_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "cost_usd": 0.0
+      }
+    }
+  ],
+  "scan": {
+    "sessions_root": "D:/OpenVikingData/_work/joint-j0/storage/viking/default/user/joint/sessions",
+    "archives": 9,
+    "terminal_archives": 6,
+    "incomplete_archives": 3,
+    "invalid": 0,
+    "duplicates": 6,
+    "enqueued": 0,
+    "enqueued_pending": 0,
+    "enqueued_self_generated": 0,
+    "finished_at": "2026-12-07T10:02:38.515497Z",
+    "queue": {
+      "db_path": "D:\\OpenVikingData\\_work\\joint-j0\\worker-state\\p58-worker.sqlite3",
+      "total_events": 6,
+      "by_status": {
+        "pending": 6
+      },
+      "pending": 6,
+      "failed": 0,
+      "dead": 0,
+      "manual_pending": 0,
+      "maintenance_writes": 0,
+      "dead_letters": []
+    }
+  },
+  "budget": {
+    "events": 6,
+    "max_events": 20,
+    "writes": 0,
+    "max_writes": 10,
+    "llm_calls": 0,
+    "max_llm_calls": 20,
+    "tokens": 0,
+    "max_tokens": 60000,
+    "elapsed_seconds": 0.629,
+    "max_runtime_seconds": 120.0
+  },
+  "llm_usage": {
+    "calls": 0,
+    "fallback_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "queue": {
+    "db_path": "D:\\OpenVikingData\\_work\\joint-j0\\worker-state\\p58-worker.sqlite3",
+    "total_events": 6,
+    "by_status": {
+      "done_no_actions": 2,
+      "empty_diff_observed": 3,
+      "no_topic_changes": 1
+    },
+    "pending": 0,
+    "failed": 0,
+    "dead": 0,
+    "manual_pending": 0,
+    "maintenance_writes": 0,
+    "dead_letters": []
+  },
+  "breaker": {
+    "open": false,
+    "open_until": null,
+    "consecutive_failures": 0
+  },
+  "run_id": "run-20261207T100238Z-13960-202a50",
+  "phase": "5.8.5",
+  "worker_version": 1,
+  "owner": "LYM-13960-0b166272",
+  "started_at": "2026-12-07T10:02:39.119415Z",
+  "finished_at": "2026-12-07T10:02:39.119426Z",
+  "elapsed_seconds": 0.633,
+  "emergency_stop": null,
+  "production_write": false
+}

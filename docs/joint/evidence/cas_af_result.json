@@ -1,0 +1,38 @@
+{
+  "scenarios": {
+    "A_stale_snapshot": {
+      "status": "refused_stale",
+      "wrote": false,
+      "concurrent_value_preserved": true,
+      "expected": "b922cf68695372d8049e57798612f68749912b971fdb6ae5771e1bf33c51eddd",
+      "current": "6eacc339a2a0289459e362240a6f51201b7ea0095abf76cea58a31cdc50cffb6"
+    },
+    "B_cas_after_validation": {
+      "status": "refused_conflict",
+      "wrote": false,
+      "concurrent_value_preserved": true,
+      "revision": 2,
+      "tx_status": "refused_conflict"
+    },
+    "C_multi_topic_partial": {
+      "statuses": [
+        "completed",
+        "refused_stale"
+      ],
+      "alpha_marked": true,
+      "beta_preserved": true,
+      "note": "execute_many has no cross-topic transaction; first committed, second refused before write"
+    },
+    "D_rollback_conflict": {
+      "status": "rollback_conflict",
+      "newer_preserved": true
+    },
+    "E_idempotency": {
+      "first": "completed",
+      "second": "idempotent_existing",
+      "writes_same_tx": 1,
+      "different_proposal": "completed",
+      "note": "same proposal id is idempotent; a different proposal on a different target is a distinct event/transaction, not silently collapsed"
+    }
+  }
+}

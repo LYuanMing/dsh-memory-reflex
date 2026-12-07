@@ -1,80 +1,24 @@
 {
   "schema": "joint-runtime-manifest-v1",
-  "generatedAt": "2026-12-07T08:02:00Z",
+  "generatedAt": "2026-12-07T10:30:00Z",
   "deliveryScope": "J0+J1",
   "reflex": {
-    "repo": "D:/OpenVikingData/dsh-memory-reflex",
-    "branch": "joint/m14964-integration",
     "commit": "6d9307db8769c42052a7e709f5a6024c05c0033a",
-    "version": "0.1.0",
-    "runtimeFingerprint": "sha256:bc735575c146bc039fe7b0b392de5ce56f52d46351fc0fb740287413f597fec6",
-    "files": 84,
-    "gitCleanAtCapture": true,
-    "tests": {
-      "command": "npm test",
-      "total": 755,
-      "pass": 737,
-      "fail": 0,
-      "skipped": 18,
-      "evidence": {
-        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/reflex_tests_joint.txt",
-        "bytes": 57886,
-        "sha256": "ad0057187eecf21888046f78b18ac6a98ce824191f2c6a447d116e2ac8a848c8"
-      }
-    }
+    "branch": "joint/m14964-integration",
+    "workingTree": "modified (uncommitted at measurement)",
+    "fingerprint": "sha256:85cc78e233a4f1cbb7599bf28d2ded066780dbbd54e24cc498c0b0fa68d46e65",
+    "files": 85,
+    "tests": "759 total / 741 pass / 18 skip / 0 fail"
   },
   "memoryOps": {
-    "path": "D:/OpenVikingData/memory_ops",
     "version": "0.1.0",
     "git": null,
-    "note": "No git repository; source hashes below define this delivery snapshot.",
-    "patches": [
-      "FACT_RE accepts F001a/F001b suffix (common.py:18)",
-      "fact_core no longer strips a leading F024 cross-reference as an ID (common.py:689)"
-    ],
-    "sourceHashes": {
-      "common.py": {
-        "path": "D:/OpenVikingData/memory_ops/common.py",
-        "bytes": 39405,
-        "sha256": "39b0af29c99ed8c4ccf666b92565af69bbc21d8187f356d1d8092e3f789b2d98"
-      },
-      "fact_registry_v2.py": {
-        "path": "D:/OpenVikingData/memory_ops/fact_registry_v2.py",
-        "bytes": 55259,
-        "sha256": "8cd66d99ee968474a8d9683293252c22c9cb1d6918a7f1f1d206e1d886cb0152"
-      },
-      "registry_publish.py": {
-        "path": "D:/OpenVikingData/memory_ops/registry_publish.py",
-        "bytes": 22900,
-        "sha256": "53bf9dd8e070f5266829b1011764bbe839aa4c4a50d83f454219fafc18080b93"
-      },
-      "fact_api.py": {
-        "path": "D:/OpenVikingData/memory_ops/fact_api.py",
-        "bytes": 84315,
-        "sha256": "1923ef1d1abacef0d545be87d024ac917de492d3d8c84e4833b478d263b73f1d"
-      },
-      "event_worker.py": {
-        "path": "D:/OpenVikingData/memory_ops/event_worker.py",
-        "bytes": 104977,
-        "sha256": "4249f00b152a2b263d10968c1687e8f1c1a3f21f18350a7041b44e9dd915b2bd"
-      },
-      "executor.py": {
-        "path": "D:/OpenVikingData/memory_ops/executor.py",
-        "bytes": 35120,
-        "sha256": "27307fc27438ffd8afa693f554275947d43e386931cf1b58c988837926e9fcf8"
-      }
+    "hashes": {
+      "executor.py": "e45d3a7d650401ba05d3b7de061b2a21328c835a06e0739ba971636a04f9b9dd",
+      "event_worker.py": "e192295e22f034766232f218143c065fd6ecb9020e1d95cd20ac7c786fdf074b",
+      "common.py": "39b0af29c99ed8c4ccf666b92565af69bbc21d8187f356d1d8092e3f789b2d98"
     },
-    "tests": {
-      "command": "python -m unittest memory_ops.tests.test_fact_registry_v2 memory_ops.tests.test_registry_publish memory_ops.tests.test_fact_api",
-      "total": 68,
-      "pass": 68,
-      "fail": 0,
-      "evidence": {
-        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/memory_ops_targeted_tests.txt",
-        "bytes": 695,
-        "sha256": "bfeab2c4235cd3a91fd72f42c23fd0e89421cd3e7aff98443f77ac13c3bcc8e0"
-      }
-    }
+    "note": "hashes are the actual files used in this round; executor/common changed for the Work isolation boundary and FACT_RE F001a fix"
   },
   "openviking": {
     "version": "0.5.3",
@@ -134,5 +78,23 @@
     "Memory Ops has no git repository; hashes identify the delivered source.",
     "Embedding is a deterministic 1024-d stub; retrieval ordering is not semantic quality.",
     "No production 1934/1939 connection or write."
+  ],
+  "changedRuntimeFiles": [
+    {
+      "path": "core/facts/values.mjs",
+      "sha256": "be87ea037588d822401e4dbeb51f1f129d02fef5fc09951ada57e3914ede3c9f"
+    },
+    {
+      "path": "core/facts/semantics.mjs",
+      "sha256": "72aaf0ffaebc5d04cf54d16eeac11c286256eef858e61e62fde0e75c78ef0194"
+    },
+    {
+      "path": "core/select/groups.mjs",
+      "sha256": "b8777e4f0f29466de0ed7fee6ba91ded4fbee467fe5122c470e37f22f085a30f"
+    },
+    {
+      "path": "core/select/conflict.mjs",
+      "sha256": "e9bffb7766aefc319d50445044d2e8a7e94ea724b8f88fdf00ece26abfaaff8e"
+    }
   ]
 }

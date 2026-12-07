@@ -173,10 +173,27 @@ function lifecycleOf(fact, text) {
   if (declared) return declared;
   const tags = (fact?.tags ?? []).join(" ").toLowerCase();
   if (/superseded|已废弃|已过时|已被取代|过期/.test(tags) || /superseded|已废弃|已过时|已被取代/.test(text)) return "superseded";
+  // A change record is history even when the final value is still in force:
+  // "初始 4096，提高到 16384" must not be read as a current-state assertion.
+  // Conversely, "当前 ... 属后续状态" is a current readback with a transition
+  // note, so the historical marker must be specific, not the bare word 后续.
+  if (/(历史配置|历史状态|历史结论|历史决策|历史建议|历史策略|初始|曾为|曾经|此前|当时|旧版本|旧值|原来)/.test(text)) return "historical";
   if (/(→|->|改为|调整为|降到|提高到|更新为|降为|升为)/.test(text)) return "updated";
   if (/当前|现在|最新|仍为|仍使用/.test(text)) return "current";
   if (fact?.supersededBy || fact?.superseded_by) return "superseded";
   return "unknown";
+}
+
+const CURRENT_USE = new Set(["current", "active", "validated"]);
+const NON_CURRENT_USE = new Set(["updated", "historical", "superseded", "outdated", "retired", "expired", "invalid", "revoked"]);
+
+/** Whether a fact is eligible to be read as the current state. Unknown stays
+ * null: absence of a lifecycle marker is not evidence of currentness. */
+export function currentUseOf(lifecycle) {
+  const status = String(lifecycle ?? "").toLowerCase();
+  if (CURRENT_USE.has(status)) return true;
+  if (NON_CURRENT_USE.has(status)) return false;
+  return null;
 }
 
 function modalityOf(fact, text = "") {
@@ -231,6 +248,7 @@ export function factSemantics(fact) {
     unit: unitOf(statement),
     modality: modalityOf(fact, statement),
     lifecycle: lifecycleOf(fact, statement),
+    currentUse: currentUseOf(lifecycleOf(fact, statement)),
     evidence: fact?.evidenceLevel ?? fact?.evidence_level ?? null,
     sourceRevision: fact?.revision ?? fact?.sourceRevision ?? null,
     conditions: Array.isArray(fact?.conditions) ? fact.conditions : [],

@@ -33,3 +33,15 @@ test("does not report a candidate the model already knows", () => {
   });
   assert.deepEqual(out, []);
 });
+
+test("a change record does not create a false current conflict", () => {
+  const chosen = [fact("F_CURRENT", "当前 max_tokens=16384。")];
+  const covered = [...chosen, fact("F_CHANGE", "初始 max_tokens: 4096 导致截断，提高到 16384 后恢复。")];
+  assert.deepEqual(crossCandidateConflicts({ chosen, covered, attributeHints: ["max_tokens"] }), []);
+});
+
+test("different explicit owners do not create a value conflict", () => {
+  const chosen = [fact("F_OLLAMA", "Ollama 服务端 timeout=300 秒。")];
+  const covered = [...chosen, fact("F_VLM", "vlm 服务端 timeout=900 秒。")];
+  assert.deepEqual(crossCandidateConflicts({ chosen, covered, attributeHints: ["timeout"] }), []);
+});

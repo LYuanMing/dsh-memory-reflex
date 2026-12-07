@@ -1,6 +1,6 @@
 {
   "schema": "joint-isolated-environment-v1",
-  "generatedAt": "2026-12-07T08:02:00Z",
+  "generatedAt": "2026-12-07T10:30:00Z",
   "productionBoundary": {
     "production1934Used": false,
     "production1939Used": false,
@@ -9,55 +9,23 @@
   },
   "services": [
     {
-      "port": 1949,
-      "pid": 21072,
-      "process": "node.exe",
-      "command": "D:/OpenVikingData/_work/p4c-embed-stub.mjs",
-      "role": "deterministic embedding stub",
-      "health": {
-        "url": "http://127.0.0.1:1949/v1/models",
-        "status": 200
-      },
-      "limitation": "1024-d deterministic vectors; not semantic quality evidence"
-    },
-    {
+      "name": "openviking",
       "port": 1967,
-      "pid": 1480,
-      "process": "python.exe",
-      "command": "D:/OpenVikingData/_work/p510-cas/run_isolated.py",
-      "role": "isolated OpenViking 0.5.3 server",
-      "health": {
-        "url": "http://127.0.0.1:1967/api/v1/debug/health",
-        "status": 200
-      },
-      "config": "D:/OpenVikingData/_work/joint-j0/config/ov.joint.conf",
       "storage": "D:/OpenVikingData/_work/joint-j0/storage",
-      "auth": "X-API-Key user joint"
+      "mode": "strict pre-write guard + audit",
+      "production": false
     },
     {
+      "name": "replay-vlm",
       "port": 1968,
-      "pid": 31736,
-      "process": "node.exe",
-      "command": "D:/OpenVikingData/_work/joint-j0/replay/replay_vlm.mjs",
-      "role": "recorded-response provider",
-      "health": {
-        "url": "http://127.0.0.1:1968/health",
-        "status": 200
-      },
-      "currentResponseSha256": "acda74befed850dcb3331fb2cb497e9eb2afd8aea66b32cc4d119bab9c2b285b"
+      "mode": "recorded response injection",
+      "production": false
     },
     {
-      "port": 1970,
-      "pid": 11144,
-      "process": "python.exe",
-      "command": "python -m memory_ops.fact_api ... --port 1970 --allow-anonymous-loopback",
-      "role": "Fact API read-only",
-      "health": {
-        "url": "http://127.0.0.1:1970/v1/topics",
-        "status": 200
-      },
-      "registryGeneration": "joint-j0-v5",
-      "readOnly": true
+      "name": "embedding-stub",
+      "port": 1949,
+      "mode": "deterministic 1024-d",
+      "production": false
     }
   ],
   "userSpace": "joint",
@@ -83,5 +51,9 @@
   "limitations": [
     "The embedding stub and recorded VLM responses make this an integration environment, not a live semantic environment.",
     "Worker execution is refused on this real-store path by Memory Ops isolation guard; only scan/queue succeeded."
-  ]
+  ],
+  "workerState": "D:/OpenVikingData/_work/joint-j0/worker-state",
+  "casState": "D:/OpenVikingData/_work/joint-j1/cas",
+  "publicationState": "D:/OpenVikingData/_work/joint-j1/publication",
+  "productionConnection": false
 }

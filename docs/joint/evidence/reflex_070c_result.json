@@ -1,0 +1,134 @@
+{
+  "mode": "active",
+  "build": "current",
+  "cases": [
+    {
+      "case": "joint-reflex-070-combined",
+      "q": "p_run 的 --scenario 如何计算 slotframes，run_meta.json 会写什么？",
+      "first": {
+        "injectedMessages": 0
+      },
+      "second": {
+        "injectedMessages": 0,
+        "messages": []
+      },
+      "needs": [
+        {
+          "id": "need-2a3d5c30-de88-416d-8252-3e7208152ac2",
+          "kind": "knowledge",
+          "gap": "definition",
+          "status": "open",
+          "focus": null,
+          "requiredAttribute": null,
+          "candidateCount": 32,
+          "top": [
+            {
+              "id": "Fbc69ce3029",
+              "statement": "`p_run` 新增 `--scenario`，自动计算 `slotframes=ceil(7200/1.01)+3600=10729`，并在 `run_meta.json` 写入 scenario 元数据（mode/targets/window_sf/dwell_s/formation_max_s/manifest_sha256/path）；非场景 run 不加该键。〈证据：M44.P0,M45.P0〉",
+              "score": null
+            },
+            {
+              "id": "Ff5d178d748",
+              "statement": "`tests/test_g08g09_analysis.py` + `tests/test_g08g09_scenario.py` 15 passed；p_prov 场景/普通窗口与 p_run slotframes 计算符合预期。〈证据：M50.P0,M51.P0,M52.P0〉",
+              "score": null
+            },
+            {
+              "id": "F277bc17dea",
+              "statement": "合同与 schema 在 `research_plan/g08g09/`（语义、KPI 定义、G1–G7 门禁、批处理命名与窗口要求）；单例运行命令写在 `research_plan/g08g09/IMPLEMENTATION_STATUS.md`。来源不可用",
+              "score": null
+            },
+            {
+              "id": "F88308b8710",
+              "statement": "批处理/场景生成（WP6）未做：p_batch/p_run 接入 `--scenario`，G08 的 25/50/75% 几何中心目标集、G09 的 k_add(n)、run 命名与清单溯源。来源不可用",
+              "score": null
+            },
+            {
+              "id": "Fce89a1a16f",
+              "statement": "基线臂（WP3）取消：G08/G09 只做 Proposed 单臂；“基线”指 MSF 基线仓库（multi-PHY simulator），G05 为 M3 图非基线。`C_i` 保留 DAO-ACK 定义，根侧 `rpl.dao.rx` 仅作旁证。〈证据：M34.P0,M36.P0〉",
+              "score": null
+            },
+            {
+              "id": "F3a77580958",
+              "statement": "（2026-12-01 P0 部分处理，原始问题保留）冒烟与读代码记下的 5 处小修（camp 前必须）：1) `tsch.rxDone` 的 stale guard 直接 `return` 未清 `waitingFor`，丢正在等 ACK 的帧可能挂到超时；2) `activate()` 里 `radio._schedule_log_stats()` 可能与取消掉的 stats 事件重复挂载；3) `p_prov` 对场景 run 应取 manifest 的 `window_sf` 而非 `max(ends)`；4) `Scenario._fire` 结束事件只在 τ 触发后替换，`exec_numSlotframesPerRun < τ+window` 时配置结束会先到，须由 p_batch 自动算够；5) 分析器需区分「τ 未触发（NOT_FIRED）」与 censored。来源不可用",
+              "score": null
+            },
+            {
+              "id": "F1beabd5593",
+              "statement": "`p_prov` 修复：场景 run 窗口优先取 `run_meta.json` 的 `scenario.window_sf`（3600*1.01=3636.0s），普通 run 仍为 1200*1.01=1212.0s。〈证据：M42.P0,M43.P0〉",
+              "score": null
+            },
+            {
+              "id": "F95049f0579",
+              "statement": "`exec_numSlotframesPerRun` 须 ≥ `formation_max_s/1.01 + window_sf`（默认约 10729 SF），清单本身不会延长配置结束点。来源不可用",
+              "score": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "joint-reflex-070-status",
+      "q": "p_batch 接入 --scenario 了吗？现在完成了吗？",
+      "first": {
+        "injectedMessages": 0
+      },
+      "second": {
+        "injectedMessages": 0,
+        "messages": []
+      },
+      "needs": [
+        {
+          "id": "need-178248c3-321f-4dc4-a82f-9108514fad67",
+          "kind": "knowledge",
+          "gap": "definition",
+          "status": "open",
+          "focus": null,
+          "requiredAttribute": null,
+          "candidateCount": 32,
+          "top": [
+            {
+              "id": "F277bc17dea",
+              "statement": "合同与 schema 在 `research_plan/g08g09/`（语义、KPI 定义、G1–G7 门禁、批处理命名与窗口要求）；单例运行命令写在 `research_plan/g08g09/IMPLEMENTATION_STATUS.md`。来源不可用",
+              "score": null
+            },
+            {
+              "id": "Fce89a1a16f",
+              "statement": "基线臂（WP3）取消：G08/G09 只做 Proposed 单臂；“基线”指 MSF 基线仓库（multi-PHY simulator），G05 为 M3 图非基线。`C_i` 保留 DAO-ACK 定义，根侧 `rpl.dao.rx` 仅作旁证。〈证据：M34.P0,M36.P0〉",
+              "score": null
+            },
+            {
+              "id": "Fb01ff256c4",
+              "statement": "场景清单 schema `g08g09-scenario/1`，`rejoin`/`activate` 两模式；τ = 形成完成 + dwell（可 `tau_sf` 覆盖），到 τ+window 固定结束。来源不可用",
+              "score": null
+            },
+            {
+              "id": "F9150bd4c45",
+              "statement": "P0 仍未完成：合同/`M4_M5_PLAN.md` 单臂化文案、temp 仓库提交+`g08g09-p0` tag、全量 127 个既有测试。〈证据：M52.P0,M53.P0,M54.P0〉",
+              "score": null
+            },
+            {
+              "id": "F89828c608c",
+              "statement": "场景运行强制忽略 `exec_stopWhenAllJoined`。来源不可用",
+              "score": null
+            },
+            {
+              "id": "Fc3c31f7b1c",
+              "statement": "命令行 `bin/run_fastjoin_experiment.py` 新增 `--scenario PATH` → `exec_scenarioFile`。来源不可用",
+              "score": null
+            },
+            {
+              "id": "F95049f0579",
+              "statement": "`exec_numSlotframesPerRun` 须 ≥ `formation_max_s/1.01 + window_sf`（默认约 10729 SF），清单本身不会延长配置结束点。来源不可用",
+              "score": null
+            },
+            {
+              "id": "Fc4cfec08c1",
+              "statement": "开发位置：`E:\\Project\\6TiSCH\\faster_network_formation\\temp\\6TiSCH-Parallel-Join`，分支 `g08g09`，提交 `2729729`；全程未碰正在跑 M3 的主仓库。来源不可用",
+              "score": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

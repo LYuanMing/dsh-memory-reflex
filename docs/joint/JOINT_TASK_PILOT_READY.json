@@ -1,7 +1,7 @@
 {
   "schema": "joint-task-pilot-ready-v1",
-  "generatedAt": "2026-12-07T08:02:00Z",
-  "status": "not_executed",
+  "generatedAt": "2026-12-07T10:30:00Z",
+  "status": "prepared_not_executed",
   "fourArm": {
     "A": {
       "status": "available",
@@ -62,5 +62,6 @@
   "evidence": {
     "baselineRecovery": "docs/P4_BASELINE_RECOVERY.json",
     "taskCausal": "docs/P4_TASK_CAUSAL_STATUS.json"
-  }
+  },
+  "detail": "J2 remains NOT_EXECUTED. No frozen corpus, no T3/T6 arm run, no model call. The previous readiness file is retained; this update only records that J2 was not started."
 }

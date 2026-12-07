@@ -93,7 +93,7 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     // explicit owner matches the question. This keeps "900 -> 300" ahead of an
     // old readback while still preferring the Ollama-owned fact over a generic
     // max_concurrent value.
-    return (bb.modalityMatch - ba.modalityMatch) || (bb.lifecycleMatch - ba.lifecycleMatch) || (bb.update - ba.update) || (bb.ownerMatch - ba.ownerMatch) || (bb.score - ba.score)
+    return (bb.modalityMatch - ba.modalityMatch) || (bb.lifecycleMatch - ba.lifecycleMatch) || (bb.currentUse - ba.currentUse) || (bb.update - ba.update) || (bb.ownerMatch - ba.ownerMatch) || (bb.score - ba.score)
       || (b.c.confidence - a.c.confidence) || (a.c.fact.statement.length - b.c.fact.statement.length);
   });
   const pool = ranked.slice(0, maxSeeds).map(({ c }) => c);
@@ -208,6 +208,9 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     const lifecycleMatch = freshFacts.length
       ? bindingStats.reduce((n, b) => n + b.lifecycleMatch, 0) / freshFacts.length
       : 0;
+    const currentUse = freshFacts.length
+      ? bindingStats.reduce((n, b) => n + b.currentUse, 0) / freshFacts.length
+      : 0;
     const score = scoreGroup({
       need, facts: freshFacts, gapCoverage, risk, binding,
       uniqueness: 1, config, extraTokens: merged.contradictions.length * 16,
@@ -242,12 +245,13 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
         applicability: applicabilityWorst,
         delta: deltaAvg
       } : null,
-      semantics: { ownerMatch, update, modalityMatch, lifecycleMatch }
+      semantics: { ownerMatch, update, modalityMatch, lifecycleMatch, currentUse }
     });
   }
   groups.sort((a, b) =>
     (b.semantics.modalityMatch - a.semantics.modalityMatch)
     || (b.semantics.lifecycleMatch - a.semantics.lifecycleMatch)
+    || (b.semantics.currentUse - a.semantics.currentUse)
     || (b.semantics.update - a.semantics.update)
     || (b.semantics.ownerMatch - a.semantics.ownerMatch)
     || (b.score.rank - a.score.rank)

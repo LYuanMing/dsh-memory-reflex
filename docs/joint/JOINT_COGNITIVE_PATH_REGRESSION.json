@@ -1,8 +1,8 @@
 {
   "schema": "joint-cognitive-path-regression-v1",
-  "generatedAt": "2026-12-07T08:02:00Z",
+  "generatedAt": "2026-12-07T10:30:00Z",
   "status": "partial",
-  "summary": "The real Reflex Active path read the new Topic and produced one correct-shaped injection for max_tokens, but selected historical F021 rather than new F037. It abstained for an api_base string parameter and for both 070 queries.",
+  "summary": "After adding value roles/currentUse, 054 max_tokens injects current F037 rather than historical F021. 070 combined and status questions still abstain at gap_not_covered despite 32 candidates; RoW (string/URL) grounding remains unsupported.",
   "cases": [
     {
       "id": "054-max-tokens",
@@ -14,16 +14,16 @@
       },
       "candidates": 45,
       "injected": 1,
-      "injectedFact": "F021",
-      "injectedStatement": "initial max_tokens 4096; raised to 16384",
-      "conflictNote": "max_tokens: F021=4096 vs F037=16384; one injected",
+      "injectedFact": "F037",
+      "injectedStatement": "current vlm max_tokens=16384",
+      "conflictNote": null,
       "newFactF037Present": true,
-      "newFactF037Selected": false,
-      "assessment": "positive injection path, wrong primary selection",
+      "newFactF037Selected": true,
+      "assessment": "passed: current-state value selected over change record",
       "evidence": {
-        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/reflex_054c_result.json",
-        "bytes": 42727,
-        "sha256": "b728414299037740b4e4ec60dcaaaa368bd83eda66ea458b56078c6bbf1c18f6"
+        "path": "D:/OpenVikingData/_work/joint-j0/evidence/reflex_054f_result.json",
+        "bytes": 42800,
+        "sha256": "7ebf506ad03fdc298d7d7fab9e4b0ce47e5f49dee0ca31367fa707430aaa2df7"
       }
     },
     {
@@ -67,6 +67,41 @@
       "decision": "abstain gap_not_covered",
       "reason": "top lexical candidates did not pass grounding; no injection",
       "assessment": "new knowledge not injected"
+    },
+    {
+      "id": "070-combined",
+      "query": "p_run 的 --scenario 如何计算 slotframes，run_meta.json 会写什么？",
+      "need": {
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "candidates": 32,
+      "injected": 0,
+      "decision": "abstain gap_not_covered",
+      "reason": "top candidates (Fbc69ce3029, F95049f0579, Ff5d178d748) have gap=0/relatedGap=0; multi-fact combination is not selected",
+      "assessment": "combined coverage still absent",
+      "evidence": {
+        "path": "D:/OpenVikingData/_work/joint-j0/evidence/reflex_070c_result.json",
+        "bytes": 6566,
+        "sha256": "45f26d0df6428c8db795c85acf8ba8c1284d2e0f2ebd8dcf8f5a14fb536ac188"
+      }
+    },
+    {
+      "id": "070-status",
+      "query": "p_batch 接入 --scenario 了吗？现在完成了吗？",
+      "need": {
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "candidates": 32,
+      "injected": 0,
+      "decision": "abstain gap_not_covered",
+      "reason": "candidate gap components are 0; no status/coverage match",
+      "assessment": "abstain is allowed but the known facts are not surfaced",
+      "evidence": {
+        "path": "D:/OpenVikingData/_work/joint-j0/evidence/reflex_070c_result.json",
+        "sha256": "45f26d0df6428c8db795c85acf8ba8c1284d2e0f2ebd8dcf8f5a14fb536ac188"
+      }
     }
   ],
   "prerequisites": {
@@ -75,7 +110,7 @@
     "evidenceLevel": true,
     "applicability": "partially evaluated",
     "conflictDetection": true,
-    "currentUseEligibility": "not a single product field"
+    "currentUseEligibility": "implemented as factSemantics.currentUse plus valueRoles; verified on 054 F021/F037"
   },
   "statusDetail": {
     "reading": true,
@@ -83,6 +118,6 @@
     "eligibility": "partial",
     "applicability": "partial",
     "finalSerialization": "passed for one injection",
-    "knowledgeUtilization": "failed to prefer new current fact"
+    "knowledgeUtilization": "passed for 054 current value; 070 multi-fact still not utilized"
   }
 }

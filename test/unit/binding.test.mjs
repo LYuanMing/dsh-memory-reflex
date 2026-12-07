@@ -117,3 +117,16 @@ test("a recommendation question selects the recommendation over the current valu
   assert.equal(res.decision, "inject");
   assert.deepEqual(res.groups.flatMap((g) => g.facts.map((f) => f.id)), ["F_RECOMMENDED"]);
 });
+
+test("a change record answers with its after value, not its initial value", () => {
+  assert.deepEqual(bindingValues("初始 max_tokens: 4096 导致截断，提高到 16384 后恢复。", "max_tokens"), [16384]);
+});
+
+test("a current-state fact outranks a change record for a current value question", () => {
+  const n = need("OpenViking 当前 VLM 的 max_tokens 是多少？", "max_tokens");
+  const current = fact("F_CURRENT", "当前 max_tokens=16384。", { lifecycleStatus: "current" });
+  const change = fact("F_CHANGE", "初始 max_tokens: 4096 导致截断，提高到 16384 后恢复。");
+  const res = decide([change, current], n);
+  assert.equal(res.decision, "inject");
+  assert.deepEqual(res.groups.flatMap((g) => g.facts.map((f) => f.id)), ["F_CURRENT"]);
+});

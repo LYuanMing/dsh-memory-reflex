@@ -1,8 +1,8 @@
 {
   "schema": "joint-knowledge-lifecycle-e2e-v1",
-  "generatedAt": "2026-12-07T08:02:00Z",
+  "generatedAt": "2026-12-07T10:30:00Z",
   "status": "partial",
-  "summary": "Two real OpenViking lifecycle runs (054c and 070c) reached Session → addMessage → Commit → native extraction task → Topic write → Registry publication → Fact API → Reflex retrieval. Worker scan succeeded; Worker maintenance execution was refused by the product isolation guard. Reflex injected one 054 fact but selected historical F021 rather than new F037.",
+  "summary": "Two real OpenViking lifecycle runs (054c/070c) reached Session -> addMessage -> Commit -> native extraction -> Topic write -> Registry publication -> Fact API -> Reflex retrieval. With the shipped pre-write conservation guard integrated in the isolated server, both replays are refused before CAS (identity reuse), establishing native_safety_integration_failed for the unguarded path. Reflex now injects F037 (current max_tokens=16384) instead of historical F021 for 054, but 070 combined/status questions still abstain.",
   "runs": [
     {
       "id": "054",
@@ -82,8 +82,13 @@
         },
         {
           "stage": "reflex_injection",
-          "status": "failed_primary_selection",
-          "evidence": "injected F021 (max_tokens 4096->16384) with conflict note naming F037=16384; F037 not the injected primary. New knowledge is visible in candidates/conflict note but not selected."
+          "status": "passed_after_fix",
+          "evidence": "After the currentUse/change-event fix, F037 (current config, max_tokens=16384) is injected; F021 is no longer primary and no false F021-vs-F037 conflict note is emitted.",
+          "injection": {
+            "path": "D:/OpenVikingData/_work/joint-j0/evidence/reflex_054f_result.json",
+            "bytes": 42800,
+            "sha256": "7ebf506ad03fdc298d7d7fab9e4b0ce47e5f49dee0ca31367fa707430aaa2df7"
+          }
         }
       ],
       "replay": {
@@ -224,31 +229,30 @@
     }
   ],
   "worker": {
-    "status": "scan_passed_execution_refused",
-    "scan": {
-      "archives": 6,
-      "duplicates": 3,
-      "enqueued": 3,
-      "pending": 6,
-      "totalEvents": 6,
-      "dead": 0,
+    "status": "scan_and_process_passed_no_actions",
+    "run": "run-20261207T100238Z-13960-202a50",
+    "processed": 6,
+    "writes": 0,
+    "llmCalls": 0,
+    "detail": {
+      "scan": "passed: 9 archives, 3 incomplete (failed pre-write runs), 6 terminal, 6 duplicates, 0 enqueued, queue pending 6",
+      "execution": "passed_no_actions: run-20261207T100238Z-13960-202a50 processed 6 real events, writes 0, llm_calls 0, pending 0, dead 0",
+      "eventResults": {
+        "054": "empty_diff_observed",
+        "054b": "no_topic_changes",
+        "054c": "done_no_actions",
+        "070": "empty_diff_observed",
+        "070b": "empty_diff_observed",
+        "070c": "done_no_actions"
+      },
+      "proposalPath": "054c 281 consolidation decisions and 070c 244 decisions produced 0 executable proposals; correction decisions were all CONSERVATION_NOT_CONSERVED. Therefore proposal permission/checkpoint/publication/Fact API reload were NOT exercised from a Worker write in this round.",
       "maintenanceWrites": 0,
       "evidence": {
-        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/worker_scan.json",
-        "bytes": 717,
-        "sha256": "caddeb6068a0420c68e2f7bc0f36dacbb56d93c1c6d3a3d398243eb2e638a32f"
+        "path": "D:/OpenVikingData/_work/joint-j0/worker-state/runs/run-20261207T100238Z-13960-202a50.json",
+        "bytes": 22552,
+        "sha256": "052a96c611bba21717d35660069002419e791bf775702290cac4c0460dd0c6f4"
       }
-    },
-    "execution": {
-      "status": "refused",
-      "reason": "refusing a backend that reports production",
-      "evidence": {
-        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/worker_once_refused.json",
-        "bytes": 84,
-        "sha256": "8efaa0224bed5730153621df94e35b3458aaf3cb7537e6185533b07c20002de0"
-      }
-    },
-    "interpretation": "Memory Ops FileBackend classifies any root containing /viking/default/user/ as production, including this isolated store; no Worker maintenance write occurred. Topic remains authority; Registry is derived."
+    }
   },
   "registry": {
     "currentGeneration": "joint-j0-v5",
@@ -278,5 +282,56 @@
     "legal explicit rebase",
     "publication failure during live consumer reload",
     "concurrent CAS race"
-  ]
+  ],
+  "prewriteGuard": {
+    "status": "both_real_commits_refused",
+    "runs": {
+      "status": "native_integration_patched_and_enforced_in_isolated_server",
+      "patch": "D:/OpenVikingData/_work/p510-cas/src/openviking/session/memory/prewrite_guard.py + memory_updater.py pre-write gate (strict/observe; default off)",
+      "054": {
+        "session": "joint-audit-054-1796635556",
+        "task": "7931b45a-78dd-4509-9824-725fe56dfcef",
+        "status": "failed",
+        "error": "prewrite_guard:reject_destructive",
+        "old_facts": 37,
+        "candidate_facts": 45,
+        "identity_reuse": [
+          "F006",
+          "F029"
+        ],
+        "topic_sha_before_after_equal": true,
+        "base_equal": true
+      },
+      "070": {
+        "session": "joint-audit-070-1796635721",
+        "task": "f9e2808e-9c77-4d0e-917d-3b885d3f037d",
+        "status": "failed",
+        "error": "prewrite_guard:reject_destructive",
+        "old_facts": 24,
+        "candidate_facts": 32,
+        "identity_reuse": [
+          "F020",
+          "F024"
+        ],
+        "topic_sha_before_after_equal": true,
+        "base_equal": true
+      },
+      "meaning": "With the shipped pre-write conservation guard integrated, both real Commits are refused before CAS because they reuse existing fact identities; the unguarded native path had written them successfully, so native_safety_integration_failed is established and now remediated in the isolated copy.",
+      "evidence": {
+        "path": "D:/OpenVikingData/_work/joint-j1/audit/prewrite_guard_audit.jsonl",
+        "bytes": 16484,
+        "sha256": "3e04d7980d891fd78b45022808056bfa7473380a3b9e746f14e4d67695b9782d"
+      },
+      "production": "patch not deployed to production 1934"
+    },
+    "note": "These replays used the same isolated server and base snapshots; refusal happened before any write, so the original 054c/070c after states remain the recorded product states."
+  },
+  "reflexAfterFix": {
+    "054": "F037 injected, 1 message",
+    "070": "combined and status queries still abstain (32 candidates, gap_not_covered)",
+    "evidence": [
+      "D:/OpenVikingData/_work/joint-j0/evidence/reflex_054f_result.json",
+      "D:/OpenVikingData/_work/joint-j0/evidence/reflex_070c_result.json"
+    ]
+  }
 }

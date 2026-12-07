@@ -1,6 +1,6 @@
 {
   "schema": "joint-write-publication-safety-v1",
-  "generatedAt": "2026-12-07T08:02:00Z",
+  "generatedAt": "2026-12-07T10:30:00Z",
   "status": "partial",
   "production": {
     "writes": 0,
@@ -32,9 +32,21 @@
     "note": "The recorded response is bound to its original recorded request and to the base topic snapshot; the new product request is not byte-identical, so this is recorded-response injection, not a new model judgment. No fresh read after model output was used to redefine the snapshot."
   },
   "cas": {
-    "status": "not_executed_true_race",
-    "tested": "snapshot binding only; no concurrent writer between review and write",
-    "limitation": "T0/T1/T2/T3 concurrent CAS race was not executed in this round"
+    "status": "passed_controlled_isolated_fixture",
+    "fixture": "D:/OpenVikingData/_work/joint-j1/cas/fixture (FileBackend + integer-revision conditional backend); real memory_ops Executor/ProposalValidator/RollbackManager",
+    "scenarios": {
+      "A_stale_snapshot": "refused_stale; concurrent 157 ms preserved; no marker written",
+      "B_cas_after_validation": "refused_conflict; revision moved 1->2; concurrent 177 ms preserved; no write",
+      "C_multi_topic_partial": "first completed, second refused_stale; first topic marked, second preserved; execute_many has no cross-topic transaction, so no false all-or-nothing claim",
+      "D_rollback_conflict": "rollback_conflict; newer 199 ms preserved",
+      "E_idempotency": "same proposal twice -> completed then idempotent_existing, one write; a different proposal on another target is a distinct completed transaction"
+    },
+    "limitation": "FileBackend has no server CAS (conditional_write=false); scenario B used a conditional fixture backend, not the production API. The production ApiBackend path was not raced against a live server in this round.",
+    "evidence": {
+      "path": "D:/OpenVikingData/_work/joint-j1/cas/cas_af_result.json",
+      "bytes": 1249,
+      "sha256": "6a05dded619aa8628c1b2d3a10886998c466a08800fadcc6dcafa09ee5025019"
+    }
   },
   "conservation": {
     "status": "passed_for_applied_runs",
@@ -54,50 +66,49 @@
     "duplicateCommit": "not_executed"
   },
   "publication": {
-    "status": "partial_passed_atomic_pointer_tests",
-    "currentGeneration": "joint-j0-v5",
-    "previousGenerations": [
-      "joint-054-v3",
-      "joint-j0-v4"
-    ],
+    "status": "passed_failure_recovery",
     "tests": [
       {
-        "case": "publish safe-1",
-        "result": "ok=true current=safe-1"
+        "case": "publish gen-a",
+        "result": "ok=true current=gen-a facts=1"
       },
       {
-        "case": "republish same generation",
-        "result": "ok=true published=false reason=already_current"
+        "case": "publish gen-b",
+        "result": "ok=true current=gen-b facts=2 previous=gen-a"
       },
       {
-        "case": "invalid source",
-        "result": "non-zero; current remained safe-1"
+        "case": "publish invalid source (missing facts.json)",
+        "result": "PublicationError; CURRENT stayed gen-b; resolve_current returned verified gen-b"
       },
       {
-        "case": "Fact API reload",
-        "result": "loaded joint-j0-v5 counts 77/2"
+        "case": "recovery publish gen-c",
+        "result": "ok=true current=gen-c previous=gen-b"
       }
     ],
     "evidence": {
-      "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/publication_test.txt",
-      "bytes": 1372,
-      "sha256": "f9372d307fabfe07f071b4d8fcbb667b8fce62048375dea3d05041126c6b3d6f"
+      "path": "D:/OpenVikingData/_work/joint-j1/publication/publication_fg_result.json",
+      "bytes": 1117,
+      "sha256": "c411ad80eec83712856e85ef4bad844d2d7eeb7293b951c1a410403fea8ae877"
     },
-    "unexecuted": [
-      "publication failure while a live consumer is reading",
-      "multi-file transactional rollback",
-      "concurrent write during compensation"
-    ]
+    "limitation": "No live consumer held an open generation during failure; freshness is defined by resolving CURRENT.json, not by a timestamp. Old generation remains readable if addressed directly."
   },
   "worker": {
-    "scan": "passed: 6 archives, 3 duplicates, 3 enqueued, 6 pending, 0 dead",
-    "execution": "refused: backend reports production",
-    "reason": "FileBackend marks any /viking/default/user/ root as production, including isolated store",
+    "scan": "passed: 9 archives, 3 incomplete (failed pre-write runs), 6 terminal, 6 duplicates, 0 enqueued, queue pending 6",
+    "execution": "passed_no_actions: run-20261207T100238Z-13960-202a50 processed 6 real events, writes 0, llm_calls 0, pending 0, dead 0",
+    "eventResults": {
+      "054": "empty_diff_observed",
+      "054b": "no_topic_changes",
+      "054c": "done_no_actions",
+      "070": "empty_diff_observed",
+      "070b": "empty_diff_observed",
+      "070c": "done_no_actions"
+    },
+    "proposalPath": "054c 281 consolidation decisions and 070c 244 decisions produced 0 executable proposals; correction decisions were all CONSERVATION_NOT_CONSERVED. Therefore proposal permission/checkpoint/publication/Fact API reload were NOT exercised from a Worker write in this round.",
     "maintenanceWrites": 0,
     "evidence": {
-      "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/worker_once_refused.json",
-      "bytes": 84,
-      "sha256": "8efaa0224bed5730153621df94e35b3458aaf3cb7537e6185533b07c20002de0"
+      "path": "D:/OpenVikingData/_work/joint-j0/worker-state/runs/run-20261207T100238Z-13960-202a50.json",
+      "bytes": 22552,
+      "sha256": "052a96c611bba21717d35660069002419e791bf775702290cac4c0460dd0c6f4"
     }
   },
   "newKnowledge16": {
@@ -110,8 +121,51 @@
     "duplicateEquivalentClaims": "not exhaustively checked"
   },
   "rollback": {
-    "status": "not_executed",
-    "note": "No rollback or compensation test was run; publication tests cover pointer refusal only."
+    "status": "passed_conflict_refusal",
+    "detail": "RollbackManager refused to restore when a newer write changed the target after the transaction; newer content preserved. See cas D.",
+    "evidence": {
+      "path": "D:/OpenVikingData/_work/joint-j1/cas/cas_af_result.json",
+      "sha256": "6a05dded619aa8628c1b2d3a10886998c466a08800fadcc6dcafa09ee5025019"
+    }
   },
-  "statusDetail": "Publication pointer safety passed; CAS race, rollback, Worker apply, and repeat-commit idempotency remain unexecuted."
+  "statusDetail": "Pre-write guard, CAS conflict, stale snapshot, multi-topic partial, idempotency, rollback conflict and publication failure/recovery are now exercised and pass. Worker processed real events with zero writes; no Worker-driven proposal/publication was produced, so maintenance publication remains partial. No production writes.",
+  "prewriteGuard": {
+    "status": "native_integration_patched_and_enforced_in_isolated_server",
+    "patch": "D:/OpenVikingData/_work/p510-cas/src/openviking/session/memory/prewrite_guard.py + memory_updater.py pre-write gate (strict/observe; default off)",
+    "054": {
+      "session": "joint-audit-054-1796635556",
+      "task": "7931b45a-78dd-4509-9824-725fe56dfcef",
+      "status": "failed",
+      "error": "prewrite_guard:reject_destructive",
+      "old_facts": 37,
+      "candidate_facts": 45,
+      "identity_reuse": [
+        "F006",
+        "F029"
+      ],
+      "topic_sha_before_after_equal": true,
+      "base_equal": true
+    },
+    "070": {
+      "session": "joint-audit-070-1796635721",
+      "task": "f9e2808e-9c77-4d0e-917d-3b885d3f037d",
+      "status": "failed",
+      "error": "prewrite_guard:reject_destructive",
+      "old_facts": 24,
+      "candidate_facts": 32,
+      "identity_reuse": [
+        "F020",
+        "F024"
+      ],
+      "topic_sha_before_after_equal": true,
+      "base_equal": true
+    },
+    "meaning": "With the shipped pre-write conservation guard integrated, both real Commits are refused before CAS because they reuse existing fact identities; the unguarded native path had written them successfully, so native_safety_integration_failed is established and now remediated in the isolated copy.",
+    "evidence": {
+      "path": "D:/OpenVikingData/_work/joint-j1/audit/prewrite_guard_audit.jsonl",
+      "bytes": 16484,
+      "sha256": "3e04d7980d891fd78b45022808056bfa7473380a3b9e746f14e4d67695b9782d"
+    },
+    "production": "patch not deployed to production 1934"
+  }
 }

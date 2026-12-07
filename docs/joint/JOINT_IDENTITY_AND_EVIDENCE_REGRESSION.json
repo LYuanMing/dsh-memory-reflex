@@ -1,6 +1,6 @@
 {
   "schema": "joint-identity-and-evidence-regression-v1",
-  "generatedAt": "2026-12-07T08:02:00Z",
+  "generatedAt": "2026-12-07T10:30:00Z",
   "status": "partial",
   "f001a_f001b": {
     "fixtureSource": "D:/OpenVikingData/_work/m31535/f001a/memories/topics/identity/f001a.md",
@@ -178,5 +178,32 @@
     }
   },
   "crossComponentStatus": "F001a/F001b pass at fixture and F001a at real 054; archive_187 candidate-level only; 070/054 evolution pass with lifecycle-link and anchor-structuring gaps",
-  "productionWrites": 0
+  "productionWrites": 0,
+  "currentRecheck": {
+    "f001a": {
+      "parserIds": [
+        "F001",
+        "F001a",
+        "F001b",
+        "F002"
+      ],
+      "registryIdsIndependent": true,
+      "factApiByUidAll200": true,
+      "reflexIds": [
+        "F001",
+        "F001a",
+        "F001b",
+        "F002"
+      ],
+      "crossComponentConsistent": true,
+      "productionWrites": 0,
+      "evidence": {
+        "path": "D:/OpenVikingData/_work/m31535/f001a_reflex_result.current.json",
+        "bytes": 221,
+        "sha256": "4fc69a6f0961d25696060800fad9a586abce4f294635b629ba851541617109d6"
+      }
+    },
+    "note": "The earlier cached Reflex result was stale (F001/F002 only) and was replaced by a fresh parse of the same fixture; the regression script now passes cross_component_consistent=true.",
+    "archive187": "candidate_only_not_authoritative; 14 mappings not wired into Reflex in this round"
+  }
 }

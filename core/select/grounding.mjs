@@ -2,6 +2,7 @@ import { normalizeSpace } from "../util/text.mjs";
 import { GAP_TYPES } from "../need/model.mjs";
 import { assertionUsable } from "../facts/assertion.mjs";
 import { factSemantics, needSemantics, ownerRelation, unitForEntity } from "../facts/semantics.mjs";
+import { currentValuesFor } from "../facts/values.mjs";
 
 const STOP = new Set(["用户", "助手", "我们", "这里", "因此", "所以", "但是", "并且", "以及", "可以", "需要", "进行", "通过", "对于", "其中", "同时", "这个", "那个", "一个", "没有", "不是", "第一版", "第二版", "第三版"]);
 
@@ -211,6 +212,10 @@ function versionSupport(need, fact, entity) {
 export function bindingValues(statement, entity) {
   const e = String(entity ?? "").trim();
   if (!e) return [];
+  // Prefer the role-aware extractor: a change record such as
+  // "initial max_tokens: 4096 ... raised to 16384" answers 16384, not 4096.
+  const roleValues = currentValuesFor(statement, e);
+  if (roleValues.length) return roleValues;
   const text = normalizeSpace(statement ?? "").replace(/`/g, "");
   const escaped = escapeRegex(e);
   const out = [];

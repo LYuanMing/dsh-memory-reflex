@@ -1,4 +1,6 @@
 import { jaccardBigrams } from "../util/text.mjs";
+import { factSemantics } from "../facts/semantics.mjs";
+import { currentValues } from "../facts/values.mjs";
 
 /**
  * Redundancy removal and contradiction pairing. Contradictions are never
@@ -38,18 +40,18 @@ export function evidenceScore(level) {
   return ({ verified: 1, static: 0.85, config: 0.8, decision: 0.75, observation: 0.7, conclusion: 0.7, assumption: 0.5, reported: 0.45, unverified: 0.4, inference: 0.4 })[level] ?? 0.5;
 }
 
-const BINDING = /([A-Za-z_][\w.-]{1,})\s*(?:的)?\s*(?:当前|旧|实际)?\s*(?:值)?\s*(?:为|是|=|:|：|设为|改为|调整为|调整到|设置为)\s*(-?\d+(?:\.\d+)?)/g;
-
 function numericBindings(statement) {
   const out = [];
-  const text = String(statement ?? "");
-  for (const m of text.matchAll(BINDING)) {
-    const attr = m[1].toLowerCase();
-    const tail = text.slice((m.index ?? 0) + m[0].length);
-    const unit = tail.match(/^\s*(毫秒|ms|秒|s|分钟|min|字符|字节|bytes?|chars?|token|tokens|MB|GB|%)/i)?.[1]?.toLowerCase() ?? null;
-    out.push([attr, m[2], unit]);
+  for (const [attr, values] of currentValues(statement)) {
+    for (const v of values) out.push([attr, String(v.value), v.unit]);
   }
   return out;
+}
+
+function ownersDisjoint(a, b) {
+  const ao = factSemantics(a).owners ?? [];
+  const bo = factSemantics(b).owners ?? [];
+  return ao.length > 0 && bo.length > 0 && !ao.some((x) => bo.includes(x));
 }
 
 /**
@@ -66,11 +68,14 @@ export function crossCandidateConflicts({ chosen, covered, attributeHints = [], 
   const out = [];
   const seen = new Set();
   for (const fact of chosen) {
+    if (factSemantics(fact).currentUse === false) continue;
     for (const [attribute, value, unit] of numericBindings(fact.statement)) {
       if (!hints.some((h) => h === attribute || h.includes(attribute) || attribute.includes(h))) continue;
       for (const other of covered) {
         if (inGroup.has(other.id) || (other.nativeId && inGroup.has(other.nativeId))) continue;
         if (isKnown(other)) continue;
+        if (factSemantics(other).currentUse === false) continue;
+        if (ownersDisjoint(fact, other)) continue;
         for (const [oa, ov, ou] of numericBindings(other.statement)) {
           if (oa !== attribute) continue;
           if (Number(ov) === Number(value) && (!unit || !ou || unit === ou)) continue;

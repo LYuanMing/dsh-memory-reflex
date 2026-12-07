@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "kind": "p4-readiness-v2",
-  "generatedAt": "2026-12-07T04:05:30.964Z",
+  "generatedAt": "2026-12-07T10:30:00Z",
   "code": {
     "head": "21a8c9b900d0e4dda515a70acf20dbfa073d773e",
     "branch": "joint/m14964-integration",
@@ -9,17 +9,17 @@
     "runtimeFingerprint": "sha256:4ceec6bd91a7c8dda32d8657bb54c86954d3349d81c00d0f84d389394146613c",
     "pluginVersion": "0.1.0",
     "p4bRuntimeState": "docs/P4B_RUNTIME_STATE.json",
-    "note": "P4-B ran on a dirty worktree; its 4cee... fingerprint predates the decision-sufficiency, p3-uncertainty and zero-call evaluation modules. The current worktree fingerprint is bc735..., so P4-B is not a measurement of the current runtime.",
+    "note": "P4-B remains a measurement of an older dirty worktree (4cee...). The current J1 worktree adds value-role/currentUse/conflict changes and is fingerprint 85cc..., 85 files. Tests 759/741/18/0.",
     "worktree": "tested_before_commit",
-    "currentRuntimeFingerprint": "sha256:bc735575c146bc039fe7b0b392de5ce56f52d46351fc0fb740287413f597fec6",
+    "currentRuntimeFingerprint": "sha256:85cc78e233a4f1cbb7599bf28d2ded066780dbbd54e24cc498c0b0fa68d46e65",
     "runtimeFilesAtP4b": 82,
-    "currentRuntimeFiles": 84,
+    "currentRuntimeFiles": 85,
     "p4bTestedCommit": "013ceab79dadb33642303fbc60f681106d5e229c"
   },
   "decision": {
     "p3Phase": "stage_implementation_accepted",
     "productionActive": "not_approved",
-    "next": "close zero-call trigger repair, preserve P4-B partial, keep production blocked; no further model calls without a new authorization",
+    "next": "Keep P4-B PARTIAL and production blocked. J1 safety-critical gates are partially closed; next minimum work is a Worker-driven controlled proposal/publication and generic multi-fact coverage. No new model calls without separate authorization.",
     "note": "P3 complete means the stage engineering task is complete, not that cognitive quality or production readiness is accepted."
   },
   "isolatedReadiness": {
@@ -60,14 +60,14 @@
       },
       "tests": {
         "status": "pass",
-        "tests": 755,
-        "pass": 737,
+        "tests": 759,
+        "pass": 741,
         "fail": 0,
         "skipped": 18,
         "evidence": [
-          "docs/evidence/tests-p4-next-20261207.txt"
+          "docs/joint/JOINT_RUNTIME_MANIFEST.json"
         ],
-        "note": "npm test after F001a/F001b parser support and the p3-uncertainty test: 755 total, 737 pass, 18 skipped, 0 fail. Historical full-live suites are not re-run."
+        "note": "npm test after currentUse/value-role fix: 759 total / 741 pass / 18 skip / 0 fail."
       },
       "realDshP3Request": {
         "status": "pass_single_path",
@@ -349,7 +349,12 @@
       "archive_187 concrete mapping unavailable",
       "real-DSH coverage remains partial for post-gate and potential paths",
       "next semantic live result has 2 remaining action errors (N04, N08) and provisional labels; no independent review"
-    ]
+    ],
+    "j1JointStatus": {
+      "status": "partial",
+      "evidence": "docs/joint/JOINT_READINESS.json",
+      "note": "Pre-write guard, CAS, rollback and publication failure recovery pass; Worker writes 0, no Worker-driven proposal/publication; 070 multi-fact still abstains; production blocked."
+    }
   },
   "productionReleaseReadiness": {
     "status": "blocked",
