@@ -1,0 +1,121 @@
+{
+  "schema": "joint-readiness-v1",
+  "generatedAt": "2026-12-07T08:02:00Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_NOT_EXECUTED__J3_NOT_AUTHORIZED",
+  "stages": {
+    "J0": {
+      "status": "pass_with_limitations",
+      "detail": "isolated 1967/1949/1968/1970 environment, user joint, independent storage; no production connection"
+    },
+    "J1": {
+      "status": "partial",
+      "detail": "054c/070c lifecycle to Reflex read passed; Worker apply refused; Reflex selected F021 over F037; 070 injection absent"
+    },
+    "J2": {
+      "status": "not_executed",
+      "detail": "four-arm task pilot not run; frozen corpus absent"
+    },
+    "J3": {
+      "status": "not_authorized",
+      "detail": "production release not requested or approved"
+    }
+  },
+  "sourceVersions": {
+    "reflex": {
+      "commit": "6d9307db8769c42052a7e709f5a6024c05c0033a",
+      "branch": "joint/m14964-integration",
+      "fingerprint": "sha256:bc735575c146bc039fe7b0b392de5ce56f52d46351fc0fb740287413f597fec6",
+      "files": 84
+    },
+    "memoryOps": {
+      "version": "0.1.0",
+      "git": null,
+      "commonSha256": "39b0af29c99ed8c4ccf666b92565af69bbc21d8187f356d1d8092e3f789b2d98"
+    },
+    "openviking": {
+      "version": "0.5.3",
+      "path": "D:/OpenVikingData/_work/p510-cas"
+    }
+  },
+  "lifecycle": {
+    "realRuns": 2,
+    "topics": 2,
+    "facts": 77,
+    "registryGeneration": "joint-j0-v5",
+    "workerApply": "blocked",
+    "reflexInjection": "partial"
+  },
+  "identity": {
+    "f001a": "pass",
+    "f001b": "pass_in_fixture",
+    "archive187": "candidate_only",
+    "evolution070": "pass_with_textual_evidence",
+    "evolution054": "pass_with_unlinked_supersession"
+  },
+  "safety": {
+    "productionWrites": 0,
+    "casRace": "not_executed",
+    "publicationPointer": "pass",
+    "rollback": "not_executed"
+  },
+  "worker": {
+    "scan": "pass",
+    "apply": "refused",
+    "publicationStatus": "derived registry only"
+  },
+  "reflexReadPath": {
+    "positive": "054 max_tokens injection",
+    "negative": [
+      "054 api_base",
+      "070 definition",
+      "070 slotframes"
+    ],
+    "newFactPrimarySelection": false
+  },
+  "realTaskBenefit": {
+    "status": "not_established",
+    "runs": 0
+  },
+  "budget": {
+    "newRealModelCalls": 0,
+    "newTokens": 0,
+    "recordedResponses": 2,
+    "historicalTokens": 3205,
+    "totalUsageVerified": false
+  },
+  "independentReview": {
+    "status": "not_completed",
+    "author": "root agent (LLM)",
+    "externalLlm": false,
+    "human": false
+  },
+  "productionShadow": {
+    "status": "invalid",
+    "reason": "no current runtime matched shadow window"
+  },
+  "userAuthorization": {
+    "scope": "J0/J1 only",
+    "j2": false,
+    "j3": false
+  },
+  "releaseGate": {
+    "status": "blocked",
+    "blockers": [
+      "Worker apply isolation refusal",
+      "Reflex new-fact selection/grounding gaps",
+      "No real task benefit",
+      "No frozen corpus",
+      "Independent review absent",
+      "No valid production shadow window"
+    ]
+  },
+  "p4b": "PARTIAL",
+  "p4cTaskCausal": "not_executed",
+  "nextMinimumWork": [
+    "Resolve Worker isolated-store classification without weakening production guard",
+    "Make new current facts selectable over historical values with conflict provenance",
+    "Add string/non-numeric parameter grounding or explicitly mark unsupported",
+    "Build frozen corpus and run J2 only after approval",
+    "Independent review of labels/mechanism/results"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "joint-identity-and-evidence-regression-v1",
+  "generatedAt": "2026-12-07T08:02:00Z",
+  "status": "partial",
+  "f001a_f001b": {
+    "fixtureSource": "D:/OpenVikingData/_work/m31535/f001a/memories/topics/identity/f001a.md",
+    "fixtureFactIds": [
+      "F001",
+      "F001a",
+      "F001b",
+      "F002"
+    ],
+    "crossSystem": {
+      "topicParser": [
+        "F001",
+        "F001a",
+        "F001b",
+        "F002"
+      ],
+      "assertionProjection": "distinct",
+      "factRegistryV2": [
+        "F001a",
+        "F001b",
+        "F002",
+        "F001"
+      ],
+      "factApi": {
+        "F001": 200,
+        "F001a": 200,
+        "F001b": 200
+      },
+      "reflexNativeParser": [
+        "F001",
+        "F001a",
+        "F001b",
+        "F002"
+      ],
+      "retrieval": "fixture-level; not a live session",
+      "dedup": "distinct local IDs",
+      "injection": "fixture regression only"
+    },
+    "result": {
+      "parserDistinct": true,
+      "registryDistinct": true,
+      "f001aPresent": true,
+      "f001aNotTruncated": true,
+      "reflexF001aPresent": true,
+      "crossComponentConsistent": true
+    },
+    "productionReal054": {
+      "F001a": "fact-482ce7b5301056f1d639 (200, current, configuration:reported)",
+      "F001b": "404 expected: 054 base never contained F001b"
+    },
+    "fix": "Memory Ops common.py FACT_RE changed to r\"^\\s*[-*]\\s+(F\\d+[A-Za-z]?)(?![A-Za-z0-9])\\s*(.*)$\" (matches work-copy fix). Reflex parser already supported suffix IDs.",
+    "evidence": {
+      "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/f001a_identity_regression.json",
+      "bytes": 1269,
+      "sha256": "293532645334a3de37223f7aa7bc32c550d34cf6a2ae05d4f09816b223e8112e"
+    }
+  },
+  "archive187": {
+    "mappingFile": "D:/OpenVikingData/_work/p0-value-product/experiment/evidence-ab/m30471/IDENTITY_MAP.json",
+    "oldTopic": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+    "newTopic": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+    "mapped": 14,
+    "oldFacts": 15,
+    "newFacts": 18,
+    "genuinelyNew": [
+      "004",
+      "014",
+      "015",
+      "018"
+    ],
+    "checksPassed": 46,
+    "checksFailed": 0,
+    "identityStatus": "candidate_migration_text_equivalent",
+    "authority": "candidate_only_not_authoritative",
+    "productionAliasWritten": false,
+    "reflexVerification": "not_executed",
+    "evidence": {
+      "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/IDENTITY_E2E.json",
+      "bytes": 5318,
+      "sha256": "b23cee06adec3c60162ca2ed363282404d5c0cc1a9a866862e3d8087ba2ce849"
+    },
+    "limitation": "Mapping-level isolated harness; not wired into the live Reflex dedup path and not authoritative."
+  },
+  "evolution070": {
+    "topicUri": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+    "result": {
+      "F020": {
+        "before": "open question; user report",
+        "after": "decision; user decision",
+        "lifecycle": "current",
+        "uid": "fact-0b914d26c9ed7ecc6656",
+        "assessment": "legitimate epistemic upgrade to decision with M34/M36 evidence"
+      },
+      "F024": {
+        "before": "open question; user report",
+        "after": "open question; original issue retained; partial P0 processing note",
+        "lifecycle": "hypothesis",
+        "uid": "fact-f8ae8d7c716c11bc6fd7",
+        "assessment": "preserved as hypothesis, not promoted to confirmed current fact"
+      },
+      "newFacts": [
+        "F025",
+        "F026",
+        "F027",
+        "F028",
+        "F029",
+        "F030",
+        "F031",
+        "F032"
+      ],
+      "newFactCount": 8,
+      "removed": 0
+    },
+    "evidenceRefs": "F025-F032 statements retain textual 〈证据：Mxx.Px / Mxx.Tx.out〉 anchors; Registry does not expose those anchors as structured evidence_refs",
+    "evidence": {
+      "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/after_070c.md",
+      "bytes": 8563,
+      "sha256": "7ecaa32aa455edb5be8eeb20cb18feb8ceb4782820933cc20e5630a044cb2cf8"
+    }
+  },
+  "evolution054": {
+    "topicUri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+    "result": {
+      "F006": {
+        "lifecycle": "superseded",
+        "uid": "fact-da1b07bdd9f9b9a4d5ff",
+        "change": "text appends F037 successor reference; superseded_by empty"
+      },
+      "F029": {
+        "lifecycle": "superseded",
+        "uid": "fact-da7c037b25604248f6f9",
+        "change": "text appends F037 successor reference; superseded_by empty"
+      },
+      "F037": {
+        "lifecycle": "current",
+        "uid": "fact-7bcd73247e62f1ee1de8",
+        "assessment": "new current configuration statement; does not explicitly supersede F006/F029 in structured links"
+      },
+      "newFacts": [
+        "F037",
+        "F038",
+        "F039",
+        "F040",
+        "F041",
+        "F042",
+        "F043",
+        "F044"
+      ],
+      "newFactCount": 8,
+      "removed": 0
+    },
+    "gap": "F006/F029 are marked superseded and their text names F037, but Registry superseded_by is empty. This is a lifecycle-link gap, not a text-loss gap.",
+    "evidence": {
+      "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/fact_ids_v4.json",
+      "bytes": 8081,
+      "sha256": "92c217adeaf255dbc05ef4b5e2c088bd5edf25261946383811a9a0eb6569e945"
+    }
+  },
+  "evidenceBinding": {
+    "R0_actual_refs": "partial: 054/070 statements retain M-anchor text; Registry evidence_refs not populated with every M anchor",
+    "R1_structured_patch": "passed at native Topic write (recorded response blocks applied)",
+    "R2_proposition_support": "partial: parser/registry preserve statement and evidence level; no independent semantic verification",
+    "R3_safe_operation": "partial: application path is product-native, but model response is replay",
+    "R4_topic": "passed",
+    "registry_api_readback": "passed for F001a/F037/F020/F024/F025-F032",
+    "reflex_reliability": "partial: F037 visible in conflict note but not selected; 070 facts not injected",
+    "rules": {
+      "searchNotAltered": true,
+      "anchorMatchesVisibleEvidence": "textual only; not fully structured",
+      "toolInputIsNotObservation": "respected in 054/070 recorded tool parts",
+      "assistantReportIsNotNewEvidence": "respected in labels; F037 remains configuration:unspecified",
+      "memEchoNotNewEvidence": "not exercised",
+      "sourceFreshNotSemanticVerified": "respected",
+      "currentLifecycleNotCurrentUseEligible": "Respect for current-use is partial: Reflex selected F021 despite current conflict"
+    }
+  },
+  "crossComponentStatus": "F001a/F001b pass at fixture and F001a at real 054; archive_187 candidate-level only; 070/054 evolution pass with lifecycle-link and anchor-structuring gaps",
+  "productionWrites": 0
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "joint-write-publication-safety-v1",
+  "generatedAt": "2026-12-07T08:02:00Z",
+  "status": "partial",
+  "production": {
+    "writes": 0,
+    "connected": false,
+    "adminUserUsed": false,
+    "productionKeyCopied": false,
+    "userDshRestarted": false
+  },
+  "modelSnapshot": {
+    "status": "partial",
+    "evidence": [
+      {
+        "run": "054",
+        "baseTopicSha256": "1610d650d94c4461e7b0bdc5c8a29b35c10de7d72046bab195e1027c49e2fca4",
+        "requestSha256": "3755a55586064d8d76a11e7190414eddef02bd77c5844b676c22a9473032aef3",
+        "requestMessageCount": 6,
+        "responseSha256": "d87659e829af6f234106f448e92aab6bf9c9f5f7ba1c461d0533cb0a2eb6fa5b",
+        "recordedRequestMatch": false
+      },
+      {
+        "run": "070",
+        "baseTopicSha256": "364096721ee01a67653c5dc8d78a3f9358644e1394d214bc6238a202c767f826",
+        "requestSha256": "2886b68696f724301ff8eba0d5f9a3a9edd28d1ba8bb4dcff7310822f971ffb4",
+        "requestMessageCount": 7,
+        "responseSha256": "acda74befed850dcb3331fb2cb497e9eb2afd8aea66b32cc4d119bab9c2b285b",
+        "recordedRequestMatch": false
+      }
+    ],
+    "note": "The recorded response is bound to its original recorded request and to the base topic snapshot; the new product request is not byte-identical, so this is recorded-response injection, not a new model judgment. No fresh read after model output was used to redefine the snapshot."
+  },
+  "cas": {
+    "status": "not_executed_true_race",
+    "tested": "snapshot binding only; no concurrent writer between review and write",
+    "limitation": "T0/T1/T2/T3 concurrent CAS race was not executed in this round"
+  },
+  "conservation": {
+    "status": "passed_for_applied_runs",
+    "run054": {
+      "beforeFacts": 37,
+      "afterFacts": 45,
+      "added": 8,
+      "removed": 0
+    },
+    "run070": {
+      "beforeFacts": 24,
+      "afterFacts": 32,
+      "added": 8,
+      "removed": 0
+    },
+    "untargetedTopicsChanged": false,
+    "duplicateCommit": "not_executed"
+  },
+  "publication": {
+    "status": "partial_passed_atomic_pointer_tests",
+    "currentGeneration": "joint-j0-v5",
+    "previousGenerations": [
+      "joint-054-v3",
+      "joint-j0-v4"
+    ],
+    "tests": [
+      {
+        "case": "publish safe-1",
+        "result": "ok=true current=safe-1"
+      },
+      {
+        "case": "republish same generation",
+        "result": "ok=true published=false reason=already_current"
+      },
+      {
+        "case": "invalid source",
+        "result": "non-zero; current remained safe-1"
+      },
+      {
+        "case": "Fact API reload",
+        "result": "loaded joint-j0-v5 counts 77/2"
+      }
+    ],
+    "evidence": {
+      "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/publication_test.txt",
+      "bytes": 1419,
+      "sha256": "4e841b2ebea639e183b0cc5eaec736c840209dc23b1306c2207e1a94613f6bde"
+    },
+    "unexecuted": [
+      "publication failure while a live consumer is reading",
+      "multi-file transactional rollback",
+      "concurrent write during compensation"
+    ]
+  },
+  "worker": {
+    "scan": "passed: 6 archives, 3 duplicates, 3 enqueued, 6 pending, 0 dead",
+    "execution": "refused: backend reports production",
+    "reason": "FileBackend marks any /viking/default/user/ root as production, including isolated store",
+    "maintenanceWrites": 0,
+    "evidence": {
+      "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/worker_once_refused.json",
+      "bytes": 88,
+      "sha256": "7a1b57d26ddd5f8c6340946f32e2a2212fc721b3be9236f513aefb4452f95e9c"
+    }
+  },
+  "newKnowledge16": {
+    "count": 16,
+    "allHaveStatements": true,
+    "allHaveEvidenceLevel": true,
+    "structuredEvidenceRefs": "partial; textual M anchors preserved, not all promoted to evidence_refs",
+    "doubleCurrentConflict": "not found in sampled 054/070 facts",
+    "dependentOnRejectedOldWrite": "no evidence found; not independently proven",
+    "duplicateEquivalentClaims": "not exhaustively checked"
+  },
+  "rollback": {
+    "status": "not_executed",
+    "note": "No rollback or compensation test was run; publication tests cover pointer refusal only."
+  },
+  "statusDetail": "Publication pointer safety passed; CAS race, rollback, Worker apply, and repeat-commit idempotency remain unexecuted."
+}

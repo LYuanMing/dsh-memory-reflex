@@ -1,0 +1,282 @@
+{
+  "schema": "joint-knowledge-lifecycle-e2e-v1",
+  "generatedAt": "2026-12-07T08:02:00Z",
+  "status": "partial",
+  "summary": "Two real OpenViking lifecycle runs (054c and 070c) reached Session → addMessage → Commit → native extraction task → Topic write → Registry publication → Fact API → Reflex retrieval. Worker scan succeeded; Worker maintenance execution was refused by the product isolation guard. Reflex injected one 054 fact but selected historical F021 rather than new F037.",
+  "runs": [
+    {
+      "id": "054",
+      "sessionId": "joint-e2e-054c",
+      "topicUri": "viking://user/joint/memories/topics/openviking/opencode-vlm-models.md",
+      "sourceRecordedCall": "archive_054__B__e8c05b8145__c01",
+      "stages": [
+        {
+          "stage": "session_create",
+          "status": "passed",
+          "evidence": "POST /api/v1/sessions 200; session joint-e2e-054c"
+        },
+        {
+          "stage": "add_message",
+          "status": "passed",
+          "evidence": "user message + tool part; message_count 2"
+        },
+        {
+          "stage": "commit",
+          "status": "passed",
+          "evidence": "POST /api/v1/sessions/joint-e2e-054c/commit 200; task_id 6d444930-042f-4315-a239-aca88a36da25; archive_uri viking://user/joint/sessions/joint-e2e-054c/history/archive_001"
+        },
+        {
+          "stage": "native_extraction_task",
+          "status": "passed",
+          "evidence": "task completed; memories_extracted {memory_edit:1}; effective_memory_types includes topics; token_usage.llm=0 because replay usage is zero",
+          "task": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/task_054c.json",
+            "bytes": 1255,
+            "sha256": "0d9f4c148de2c217377d3962fe70b7e7e91dbbb805e2932697442fd623b9b340"
+          }
+        },
+        {
+          "stage": "topic_write",
+          "status": "passed",
+          "evidence": "before 5588 chars / sha256 1610d650d94c4461e7b0bdc5c8a29b35c10de7d72046bab195e1027c49e2fca4; after 7700 chars / sha256 ed2145f3a0746e798ac8400b5049d1b8fed2d7b84066a48b3bf9a7ae75d5f194; 8 new facts F037-F044",
+          "before": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/base_054.md",
+            "bytes": 9457,
+            "sha256": "1610d650d94c4461e7b0bdc5c8a29b35c10de7d72046bab195e1027c49e2fca4"
+          },
+          "after": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/after_054c.md",
+            "bytes": 12595,
+            "sha256": "538e784e40586a10f3bb44f8d7928a851a25476e95d20325a096319c9b96e976"
+          }
+        },
+        {
+          "stage": "registry_build",
+          "status": "passed",
+          "evidence": "first v2 44 facts; after production FACT_RE fix v3 45 facts; corpus_digest 7423267359d080f609e6cc7cc4a0eb04a4e55ad54e96706e756c07d47a4f71dc"
+        },
+        {
+          "stage": "registry_publication",
+          "status": "passed",
+          "evidence": "joint-054-v3 published; later joint-j0-v5 includes both topics"
+        },
+        {
+          "stage": "fact_api",
+          "status": "passed",
+          "evidence": "Fact API read-only; F037 resolves fact-7bcd73247e62f1ee1de8 with value 16384 tokens; F001a resolves fact-482ce7b5301056f1d639",
+          "fact": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/fact_f037.json",
+            "bytes": 3012,
+            "sha256": "9ff4565f1dff9da22b67d73e6825b3d700a28cb70d25d67f8f146e6f90db9cd9"
+          }
+        },
+        {
+          "stage": "reflex_read",
+          "status": "passed",
+          "evidence": "45 facts recalled; need gap=parameter; 1 injection",
+          "injection": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/reflex_054c_result.json",
+            "bytes": 42727,
+            "sha256": "b728414299037740b4e4ec60dcaaaa368bd83eda66ea458b56078c6bbf1c18f6"
+          }
+        },
+        {
+          "stage": "reflex_injection",
+          "status": "failed_primary_selection",
+          "evidence": "injected F021 (max_tokens 4096->16384) with conflict note naming F037=16384; F037 not the injected primary. New knowledge is visible in candidates/conflict note but not selected."
+        }
+      ],
+      "replay": {
+        "requestSha256": "3755a55586064d8d76a11e7190414eddef02bd77c5844b676c22a9473032aef3",
+        "requestMessageCount": 6,
+        "responseSha256": "d87659e829af6f234106f448e92aab6bf9c9f5f7ba1c461d0533cb0a2eb6fa5b",
+        "responseFile": {
+          "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/response_054_joint.json",
+          "bytes": 6633,
+          "sha256": "d87659e829af6f234106f448e92aab6bf9c9f5f7ba1c461d0533cb0a2eb6fa5b"
+        },
+        "recordedRequestMatch": false,
+        "mode": "recorded_response_injection"
+      },
+      "counts": {
+        "beforeFacts": 37,
+        "afterFacts": 45,
+        "added": 8,
+        "removed": 0,
+        "newFactIds": [
+          "F037",
+          "F038",
+          "F039",
+          "F040",
+          "F041",
+          "F042",
+          "F043",
+          "F044"
+        ]
+      }
+    },
+    {
+      "id": "070",
+      "sessionId": "joint-e2e-070c",
+      "topicUri": "viking://user/joint/memories/topics/6tisch-parallel-join/g08g09-engine-implementation.md",
+      "sourceRecordedCall": "archive_070__B__a931bcc24a__c01",
+      "stages": [
+        {
+          "stage": "session_create",
+          "status": "passed",
+          "evidence": "POST /api/v1/sessions 200; session joint-e2e-070c"
+        },
+        {
+          "stage": "add_message",
+          "status": "passed",
+          "evidence": "user message + tool part; message_count 2"
+        },
+        {
+          "stage": "commit",
+          "status": "passed",
+          "evidence": "POST commit 200; task_id cf62d481-e372-4e7b-ba84-25b31e35a5e1; archive joint-e2e-070c/history/archive_001"
+        },
+        {
+          "stage": "native_extraction_task",
+          "status": "passed",
+          "evidence": "task completed; memories_extracted {memory_edit:1}; token_usage.llm=0; embedding 78",
+          "task": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/task_070c.json",
+            "bytes": 1805,
+            "sha256": "48b97104e24d2b2c3fa3eb0e1bf291525b5744d6e07c98cf3d1c6ce81d83aadc"
+          }
+        },
+        {
+          "stage": "topic_write",
+          "status": "passed",
+          "evidence": "before 3959 chars / sha256 364096721ee01a67653c5dc8d78a3f9358644e1394d214bc6238a202c767f826; after 5340 chars / sha256 0fbc5b53ca60ce162755c3fd7b16e1054ddb72b06100b3cb19aad404aa1d13a4; F020 strengthened to decision, F024 retained as hypothesis, 8 new facts F025-F032",
+          "before": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/readback_070_base.md",
+            "bytes": 6530,
+            "sha256": "364096721ee01a67653c5dc8d78a3f9358644e1394d214bc6238a202c767f826"
+          },
+          "after": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/after_070c.md",
+            "bytes": 8563,
+            "sha256": "7ecaa32aa455edb5be8eeb20cb18feb8ceb4782820933cc20e5630a044cb2cf8"
+          }
+        },
+        {
+          "stage": "registry_build",
+          "status": "passed",
+          "evidence": "joint-j0-v4 77 facts / 2 topics; corpus_digest 7f003bde9800c4ff874df8c45d53b85e3353b3f11825174134d1cf02b94c8970"
+        },
+        {
+          "stage": "registry_publication",
+          "status": "passed",
+          "evidence": "joint-j0-v4 then v5; current pointer joint-j0-v5"
+        },
+        {
+          "stage": "fact_api",
+          "status": "passed",
+          "evidence": "F020 current decision; F024 hypothesis; F025-F032 current; F028/F029 preserve F024 cross-reference after fact_core fix",
+          "facts": {
+            "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/fact_ids_v4.json",
+            "bytes": 8081,
+            "sha256": "92c217adeaf255dbc05ef4b5e2c088bd5edf25261946383811a9a0eb6569e945"
+          }
+        },
+        {
+          "stage": "reflex_read",
+          "status": "passed",
+          "evidence": "32 facts recalled for the 070 topic scope"
+        },
+        {
+          "stage": "reflex_injection",
+          "status": "not_passed",
+          "evidence": "queries “G08/G09 的 P0 代码修复和剩余问题是什么？” and “p_run 的 slotframes 是多少？” both abstained no_gap_coverage despite 32 candidates; no injection"
+        }
+      ],
+      "replay": {
+        "requestSha256": "2886b68696f724301ff8eba0d5f9a3a9edd28d1ba8bb4dcff7310822f971ffb4",
+        "requestMessageCount": 7,
+        "responseSha256": "acda74befed850dcb3331fb2cb497e9eb2afd8aea66b32cc4d119bab9c2b285b",
+        "responseFile": {
+          "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/response_070_joint.json",
+          "bytes": 4166,
+          "sha256": "acda74befed850dcb3331fb2cb497e9eb2afd8aea66b32cc4d119bab9c2b285b"
+        },
+        "recordedRequestMatch": false,
+        "mode": "recorded_response_injection_with_target_binding_adaptation",
+        "adaptation": "added project/topic to the recorded topics[0] and set page_id=1001; no model content was changed"
+      },
+      "counts": {
+        "beforeFacts": 24,
+        "afterFacts": 32,
+        "added": 8,
+        "removed": 0,
+        "newFactIds": [
+          "F025",
+          "F026",
+          "F027",
+          "F028",
+          "F029",
+          "F030",
+          "F031",
+          "F032"
+        ]
+      }
+    }
+  ],
+  "worker": {
+    "status": "scan_passed_execution_refused",
+    "scan": {
+      "archives": 6,
+      "duplicates": 3,
+      "enqueued": 3,
+      "pending": 6,
+      "totalEvents": 6,
+      "dead": 0,
+      "maintenanceWrites": 0,
+      "evidence": {
+        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/worker_scan.json",
+        "bytes": 745,
+        "sha256": "1616129d2283aa8313ee9f9062f4afda0340ee4be1b204252f4e8c886473fff9"
+      }
+    },
+    "execution": {
+      "status": "refused",
+      "reason": "refusing a backend that reports production",
+      "evidence": {
+        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/worker_once_refused.json",
+        "bytes": 88,
+        "sha256": "7a1b57d26ddd5f8c6340946f32e2a2212fc721b3be9236f513aefb4452f95e9c"
+      }
+    },
+    "interpretation": "Memory Ops FileBackend classifies any root containing /viking/default/user/ as production, including this isolated store; no Worker maintenance write occurred. Topic remains authority; Registry is derived."
+  },
+  "registry": {
+    "currentGeneration": "joint-j0-v5",
+    "generationPath": "D:/OpenVikingData/_work/joint-j0/publication/generations/joint-j0-v5",
+    "facts": 77,
+    "topics": 2,
+    "retired": 0,
+    "factsDigest": "53b83782094f3e09296dde8afcd928110d4192fbc3f017c0e40c8ba4e46e0921",
+    "indexDigest": "ff4b11cf51afed289532feb02296c902f2e14aef2f0c99b619fb10c10e7df470"
+  },
+  "chainStatus": {
+    "session": true,
+    "addMessage": true,
+    "commit": true,
+    "nativeExtraction": true,
+    "topicWrite": true,
+    "worker": "partial_scan_only",
+    "registryPublication": true,
+    "factApi": true,
+    "reflexRead": true,
+    "reflexInjection": "partial"
+  },
+  "unexecuted": [
+    "Worker maintenance/apply path",
+    "repeated commit idempotency",
+    "multi-topic partial failure",
+    "legal explicit rebase",
+    "publication failure during live consumer reload",
+    "concurrent CAS race"
+  ]
+}

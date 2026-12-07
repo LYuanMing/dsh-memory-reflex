@@ -1,0 +1,66 @@
+{
+  "schema": "joint-task-pilot-ready-v1",
+  "generatedAt": "2026-12-07T08:02:00Z",
+  "status": "not_executed",
+  "fourArm": {
+    "A": {
+      "status": "available",
+      "executed": false
+    },
+    "B": {
+      "status": "runtime_smoke_passed_isolated",
+      "executed": false
+    },
+    "C": {
+      "status": "runtime_smoke_passed_isolated",
+      "fingerprint": "sha256:5f87e44c65a9a6d147f983169e5688a3fd6a3b54429b0eb1caa38db415f630a0",
+      "executed": false
+    },
+    "D": {
+      "status": "available",
+      "executed": false
+    }
+  },
+  "frozenCorpus": {
+    "status": "unavailable",
+    "reason": "No frozen P4 corpus with task judge; p510-cas/joint-j0 are integration stores, not frozen task corpora"
+  },
+  "tasks": {
+    "planned": 6,
+    "executed": 0,
+    "status": "not_run",
+    "runs": 0,
+    "approvedPilotRuns": 8,
+    "usedRuns": 0
+  },
+  "budgets": {
+    "newRealModelCalls": 0,
+    "newTokens": 0,
+    "historicalRecorded": true
+  },
+  "eArm": {
+    "status": "not_enabled"
+  },
+  "p4b": {
+    "status": "PARTIAL",
+    "reason": "real task benefit and four-arm baseline are not established"
+  },
+  "j2": {
+    "status": "not_executed",
+    "authorized": false
+  },
+  "j3": {
+    "status": "not_authorized"
+  },
+  "blockers": [
+    "No frozen corpus/task judge",
+    "No real task-benefit measurement",
+    "Worker apply path refused on isolated store",
+    "C requires isolated baseline and separate frozen copy",
+    "Independent review not completed"
+  ],
+  "evidence": {
+    "baselineRecovery": "docs/P4_BASELINE_RECOVERY.json",
+    "taskCausal": "docs/P4_TASK_CAUSAL_STATUS.json"
+  }
+}

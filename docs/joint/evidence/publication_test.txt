@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "published": true,
+  "generation": "safe-1",
+  "current": "safe-1",
+  "previous": null,
+  "path": "D:\\OpenVikingData\\_work\\joint-j0\\safety\\pubtest\\generations\\safe-1",
+  "published_at": "2026-12-07T07:59:59.682061Z",
+  "counts": {
+    "facts": 77,
+    "topics": 2,
+    "retired": 0
+  }
+}
+--- duplicate ---
+{
+  "ok": true,
+  "published": false,
+  "reason": "already_current",
+  "generation": "safe-1",
+  "current": "safe-1",
+  "path": "D:\\OpenVikingData\\_work\\joint-j0\\safety\\pubtest\\generations\\safe-1"
+}
+--- invalid ---
+[registry-publish] error: source registry is not a directory: D:\OpenVikingData\_work\joint-j0\does-not-exist
+--- current ---
+{
+  "schema_version": "p58-registry-publication-v1",
+  "generation": "safe-1",
+  "path": "generations/safe-1",
+  "published_at": "2026-12-07T07:59:59.682061Z",
+  "publisher": "joint-j0",
+  "registry": {
+    "schema_version": "p58-fact-registry-v2",
+    "generated_at": "2026-12-07T07:50:37.312883Z",
+    "corpus_digest": "7f003bde9800c4ff874df8c45d53b85e3353b3f11825174134d1cf02b94c8970",
+    "facts_digest": "53b83782094f3e09296dde8afcd928110d4192fbc3f017c0e40c8ba4e46e0921",
+    "index_digest": "ff4b11cf51afed289532feb02296c902f2e14aef2f0c99b619fb10c10e7df470",
+    "counts": {
+      "facts": 77,
+      "topics": 2,
+      "retired": 0
+    }
+  },
+  "previous": null,
+  "action": "publish"
+}

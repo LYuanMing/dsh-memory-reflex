@@ -1,0 +1,138 @@
+{
+  "schema": "joint-runtime-manifest-v1",
+  "generatedAt": "2026-12-07T08:02:00Z",
+  "deliveryScope": "J0+J1",
+  "reflex": {
+    "repo": "D:/OpenVikingData/dsh-memory-reflex",
+    "branch": "joint/m14964-integration",
+    "commit": "6d9307db8769c42052a7e709f5a6024c05c0033a",
+    "version": "0.1.0",
+    "runtimeFingerprint": "sha256:bc735575c146bc039fe7b0b392de5ce56f52d46351fc0fb740287413f597fec6",
+    "files": 84,
+    "gitCleanAtCapture": true,
+    "tests": {
+      "command": "npm test",
+      "total": 755,
+      "pass": 737,
+      "fail": 0,
+      "skipped": 18,
+      "evidence": {
+        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/reflex_tests_joint.txt",
+        "bytes": 58653,
+        "sha256": "1376f7517a1a6964e8e2b9692a3e65b910ae61da98c6a45b4e01b8c4c2398262"
+      }
+    }
+  },
+  "memoryOps": {
+    "path": "D:/OpenVikingData/memory_ops",
+    "version": "0.1.0",
+    "git": null,
+    "note": "No git repository; source hashes below define this delivery snapshot.",
+    "patches": [
+      "FACT_RE accepts F001a/F001b suffix (common.py:18)",
+      "fact_core no longer strips a leading F024 cross-reference as an ID (common.py:689)"
+    ],
+    "sourceHashes": {
+      "common.py": {
+        "path": "D:/OpenVikingData/memory_ops/common.py",
+        "bytes": 39405,
+        "sha256": "39b0af29c99ed8c4ccf666b92565af69bbc21d8187f356d1d8092e3f789b2d98"
+      },
+      "fact_registry_v2.py": {
+        "path": "D:/OpenVikingData/memory_ops/fact_registry_v2.py",
+        "bytes": 55259,
+        "sha256": "8cd66d99ee968474a8d9683293252c22c9cb1d6918a7f1f1d206e1d886cb0152"
+      },
+      "registry_publish.py": {
+        "path": "D:/OpenVikingData/memory_ops/registry_publish.py",
+        "bytes": 22900,
+        "sha256": "53bf9dd8e070f5266829b1011764bbe839aa4c4a50d83f454219fafc18080b93"
+      },
+      "fact_api.py": {
+        "path": "D:/OpenVikingData/memory_ops/fact_api.py",
+        "bytes": 84315,
+        "sha256": "1923ef1d1abacef0d545be87d024ac917de492d3d8c84e4833b478d263b73f1d"
+      },
+      "event_worker.py": {
+        "path": "D:/OpenVikingData/memory_ops/event_worker.py",
+        "bytes": 104977,
+        "sha256": "4249f00b152a2b263d10968c1687e8f1c1a3f21f18350a7041b44e9dd915b2bd"
+      },
+      "executor.py": {
+        "path": "D:/OpenVikingData/memory_ops/executor.py",
+        "bytes": 35120,
+        "sha256": "27307fc27438ffd8afa693f554275947d43e386931cf1b58c988837926e9fcf8"
+      }
+    },
+    "tests": {
+      "command": "python -m unittest memory_ops.tests.test_fact_registry_v2 memory_ops.tests.test_registry_publish memory_ops.tests.test_fact_api",
+      "total": 68,
+      "pass": 68,
+      "fail": 0,
+      "evidence": {
+        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/memory_ops_targeted_tests.txt",
+        "bytes": 703,
+        "sha256": "aa27cc33471c2c5c604c1a27d3482eb7904137748b7e2e71b05a40af74fe97cc"
+      }
+    }
+  },
+  "openviking": {
+    "version": "0.5.3",
+    "sourcePath": "D:/OpenVikingData/_work/p510-cas/src/openviking",
+    "launcher": "D:/OpenVikingData/_work/p510-cas/run_isolated.py",
+    "baseUrl": "http://127.0.0.1:1967",
+    "storageRoot": "D:/OpenVikingData/_work/joint-j0/storage",
+    "config": {
+      "path": "D:/OpenVikingData/_work/joint-j0/config/ov.joint.conf",
+      "bytes": 1381,
+      "sha256": "1b78ba91e5b7138f6e07e3ca5389ca8a4bb4326559e97d97a55155b6940395fa"
+    },
+    "user": "joint",
+    "apiKeyFingerprint": "sha256:f683727ae516152f3fe9ddc8a23a64d6638df5a275b6d6e85a4770add2c8da4a",
+    "keyValueStored": false
+  },
+  "replayProvider": {
+    "port": 1968,
+    "script": {
+      "path": "D:/OpenVikingData/_work/joint-j0/replay/replay_vlm.mjs",
+      "bytes": 2360,
+      "sha256": "00a9afa1e53f39c3ccf21087b2fb33773560b519c17674b53332b874132674a2"
+    },
+    "responses": {
+      "054": {
+        "path": "D:/OpenVikingData/_work/joint-j0/replay/response_054_joint.json",
+        "bytes": 6633,
+        "sha256": "d87659e829af6f234106f448e92aab6bf9c9f5f7ba1c461d0533cb0a2eb6fa5b"
+      },
+      "070": {
+        "path": "D:/OpenVikingData/_work/joint-j0/replay/response_070_joint.json",
+        "bytes": 4166,
+        "sha256": "acda74befed850dcb3331fb2cb497e9eb2afd8aea66b32cc4d119bab9c2b285b"
+      }
+    },
+    "requestLog": {
+      "path": "D:/OpenVikingData/_work/joint-j0/evidence/vlm_replay_requests.jsonl",
+      "bytes": 2874,
+      "sha256": "15adef089a9ea7cff683ff6f20aea7641bce7baf62e938a8485f8d27d87776f6"
+    },
+    "realModelCallsThisRound": 0,
+    "note": "Recorded-response injection; responses were bound to the recorded request and adapted only for page_id/project/topic transport metadata. No live model judgment is claimed."
+  },
+  "contract": {
+    "sourceUri": true,
+    "factUid": true,
+    "localFactId": true,
+    "assertionRevision": true,
+    "evidenceRefs": "partial",
+    "semanticSupport": "partial",
+    "lifecycleStatus": true,
+    "currentUseEligibility": "not_exposed_as_single_field",
+    "authorityGeneration": "partial"
+  },
+  "limitations": [
+    "OpenViking source copy has no git metadata; version 0.5.3 plus path and config hash identify it.",
+    "Memory Ops has no git repository; hashes identify the delivered source.",
+    "Embedding is a deterministic 1024-d stub; retrieval ordering is not semantic quality.",
+    "No production 1934/1939 connection or write."
+  ]
+}

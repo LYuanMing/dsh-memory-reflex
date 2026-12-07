@@ -1,0 +1,452 @@
+{
+  "schema": "ksc-m30471-identity-continuity-v1",
+  "old_topic": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+  "new_topic": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+  "old_before_sha256": "88d536d13446df434600de59b4ab31900b19fb56f7b91009b2e9eb8a1399ca64",
+  "old_after_sha256": "f4cd3806e7738c48a9e63778f0586b733e20d20e4fa0daba8ed47153cdff9398",
+  "new_topic_sha256": "e319bb8ffe46af581d727a22ecb5b36c0f7a7e26440c6b6cd0d357e843e4e0b8",
+  "mapping": [
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F005",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F001",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "R4393A 16 臂单字节探针（各一次启动，元素均 fetched=0x1C0C，基线 key=0x211 / m30=0x3CC / m0=0x0B / m1=0x01）：0x0000 改 0x05/0x07/0x0C → key=0、m30=0；0x0030 改 0x06/0x04 → key=0、m30=0x3C4；0x0004→0x34 或 0x0006→0xE5/0x00 → key=0、m30=0；0x0001→0x03、0x0002→0x01、0x0003→0x82 仍打键（key=0x211、m30=0x3CC）。来源不可用。",
+      "statement_sha256_old": "333ce2f2f341e7e9513c66134be91370cf22b7d56afd245b8bbb4b7006471d11",
+      "statement_sha256_new": "333ce2f2f341e7e9513c66134be91370cf22b7d56afd245b8bbb4b7006471d11",
+      "text_equivalent": true,
+      "evidence_old": "- F005 [观察；用户报告，未独立核验] R4393A 16 臂单字节探针（各一次启动，元素均 fetched=0x1C0C，基线 key=0x211 / m30=0x3CC / m0=0x0B / m1=0x01）：`0x0000` 改 0x05/0x07/0x0C → key=0、m30=0；`0x0030` 改 0x06/0x04 → key=0、m30=0x3C4；`0x0004`→0x34 或 `0x0006`→0xE5/0x00 → key=0、m30=0；`0x0001`→0x03、`0x0002`→0x01、`0x0003`→0x82 仍打键（key=0x211、m30=0x3CC）。来源不可用。",
+      "evidence_new": "- F001 [观察；用户报告，未独立核验] R4393A 16 臂单字节探针（各一次启动，元素均 fetched=0x1C0C，基线 key=0x211 / m30=0x3CC / m0=0x0B / m1=0x01）：`0x0000` 改 0x05/0x07/0x0C → key=0、m30=0；`0x0030` 改 0x06/0x04 → key=0、m30=0x3C4；`0x0004`→0x34 或 `0x0006`→0xE5/0x00 → key=0、m30=0；`0x0001`→0x03、`0x0002`→0x01、`0x0003`→0x82 仍打键（key=0x211、m30=0x3CC）。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-de2e31531f1d70603679",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F006",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F002",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "R4393A：清 0x30..0x3F 后 0x0010→0xC5 得 m30=0x3C5；0x0011→0x04 得 m30=0x4C4；把 0x0E（索引低字节）改成 0xC5 得 m30=0x140（而非 0x3C5）。来源不可用。",
+      "statement_sha256_old": "72b3df28372d0e787d6acf5a74890ccce8a0a4731a5de1df327e8402d515805d",
+      "statement_sha256_new": "72b3df28372d0e787d6acf5a74890ccce8a0a4731a5de1df327e8402d515805d",
+      "text_equivalent": true,
+      "evidence_old": "- F006 [观察；用户报告，未独立核验] R4393A：清 0x30..0x3F 后 `0x0010`→0xC5 得 m30=0x3C5；`0x0011`→0x04 得 m30=0x4C4；把 0x0E（索引低字节）改成 0xC5 得 m30=0x140（而非 0x3C5）。来源不可用。",
+      "evidence_new": "- F002 [观察；用户报告，未独立核验] R4393A：清 0x30..0x3F 后 `0x0010`→0xC5 得 m30=0x3C5；`0x0011`→0x04 得 m30=0x4C4；把 0x0E（索引低字节）改成 0xC5 得 m30=0x140（而非 0x3C5）。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-b460794836f719e64e8d",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F008",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F003",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "R4398A 审计新增读 0x594080CC（索引 0x0033 的目标）与 0x59408D88（索引 0x0362 的目标），基线打键臂两个都是 0；0x0E、0x03A2、0x03AA 的单字节改写与 0x08..0x2F 清零都仍能执行（排除校验和）。来源不可用。",
+      "statement_sha256_old": "44413cae4a5666e3f31fe7bb61522a3ebb42593c26cf31806eda8fb36cd8ac8c",
+      "statement_sha256_new": "44413cae4a5666e3f31fe7bb61522a3ebb42593c26cf31806eda8fb36cd8ac8c",
+      "text_equivalent": true,
+      "evidence_old": "- F008 [观察；用户报告，未独立核验] R4398A 审计新增读 `0x594080CC`（索引 0x0033 的目标）与 `0x59408D88`（索引 0x0362 的目标），基线打键臂两个都是 0；0x0E、0x03A2、0x03AA 的单字节改写与 0x08..0x2F 清零都仍能执行（排除校验和）。来源不可用。",
+      "evidence_new": "- F003 [观察；用户报告，未独立核验] R4398A 审计新增读 `0x594080CC`（索引 0x0033 的目标）与 `0x59408D88`（索引 0x0362 的目标），基线打键臂两个都是 0；0x0E、0x03A2、0x03AA 的单字节改写与 0x08..0x2F 清零都仍能执行（排除校验和）。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-c2e1adc427d30fdaa8f9",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F028",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F012",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "首部记录字段表（R4707A，已入 WINDOW_PROGRAM.md）：u16 #1（index）按 (index & 0x2000) ? 0x59002000 : 0x59408000 加 4*(index & 0x0FFF) 选地址；u16 #3（value）为写入值（R4705A 0x113→0x114）；u16 #2（field2）对 0x1A 记录无作用（R4706A 两臂 vs R4707A 基线三次读数全同）。详见 sparklink-eval/head-record-field2-inert。来源不可用。",
+      "statement_sha256_old": "201f894bb74b384000f201f25f7ea64e205d65d2eecf14a9528310b32c36d92f",
+      "statement_sha256_new": "201f894bb74b384000f201f25f7ea64e205d65d2eecf14a9528310b32c36d92f",
+      "text_equivalent": true,
+      "evidence_old": "- F028 [结论；用户报告，未独立核验] 首部记录字段表（R4707A，已入 WINDOW_PROGRAM.md）：u16 #1（index）按 `(index & 0x2000) ? 0x59002000 : 0x59408000` 加 `4*(index & 0x0FFF)` 选地址；u16 #3（value）为写入值（R4705A `0x113→0x114`）；u16 #2（field2）对 0x1A 记录无作用（R4706A 两臂 vs R4707A 基线三次读数全同）。详见 sparklink-eval/head-record-field2-inert。来源不可用。",
+      "evidence_new": "- F012 [结论；用户报告，未独立核验] 首部记录字段表（R4707A，已入 WINDOW_PROGRAM.md）：u16 #1（index）按 `(index & 0x2000) ? 0x59002000 : 0x59408000` 加 `4*(index & 0x0FFF)` 选地址；u16 #3（value）为写入值（R4705A `0x113→0x114`）；u16 #2（field2）对 0x1A 记录无作用（R4706A 两臂 vs R4707A 基线三次读数全同）。详见 sparklink-eval/head-record-field2-inert。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-3665eb88ff9f02e88417",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F029",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F013",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "首部程序只在发射路径上运行（接收臂 0x59408030=0，发射臂 0x3CC），M2 必须在发射臂上测，探针挂在 txpd after fetch 之后（R4707A）。来源不可用。",
+      "statement_sha256_old": "a08d8dd0cba12f87901440aa38a751a73038fd100c933ada17860806197acc03",
+      "statement_sha256_new": "a08d8dd0cba12f87901440aa38a751a73038fd100c933ada17860806197acc03",
+      "text_equivalent": true,
+      "evidence_old": "- F029 [结论；用户报告，未独立核验] 首部程序只在发射路径上运行（接收臂 `0x59408030=0`，发射臂 `0x3CC`），M2 必须在发射臂上测，探针挂在 `txpd after fetch` 之后（R4707A）。来源不可用。",
+      "evidence_new": "- F013 [结论；用户报告，未独立核验] 首部程序只在发射路径上运行（接收臂 `0x59408030=0`，发射臂 `0x3CC`），M2 必须在发射臂上测，探针挂在 `txpd after fetch` 之后（R4707A）。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-76b41b86336157b72d46",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F009",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F005",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "两个头首字节是操作码：头 A 必须恰好 0x06、头 B 必须恰好 0x05；头 B 改错会「部分执行」（写出 m30=0x3C4 但打不了键）。来源不可用。",
+      "statement_sha256_old": "e0bff91216562ad268d6ec88a6b403721b58e26af9492b886bd1a19eaaf61a57",
+      "statement_sha256_new": "e0bff91216562ad268d6ec88a6b403721b58e26af9492b886bd1a19eaaf61a57",
+      "text_equivalent": true,
+      "evidence_old": "- F009 [结论；用户报告，未独立核验] 两个头首字节是操作码：头 A 必须恰好 `0x06`、头 B 必须恰好 `0x05`；头 B 改错会「部分执行」（写出 m30=0x3C4 但打不了键）。来源不可用。",
+      "evidence_new": "- F005 [结论；用户报告，未独立核验] 两个头首字节是操作码：头 A 必须恰好 `0x06`、头 B 必须恰好 `0x05`；头 B 改错会「部分执行」（写出 m30=0x3C4 但打不了键）。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-42adc6f1d5eed258e04d",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F027",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F006",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "R4387A 审查：R4386A 实际改的是首字节 0x06 → 0x02（非 0x01 → 0x02），字节敏感性成立但不足以命名为 opcode；厂商代码会查找 0x4817 标记并修改其后八个功率参数（该区域在 148 B 内），记录呈现“数量、条目宽度”候选规律，可从紧凑块交叉核对，尚不能当作完整指令格式。来源不可用。",
+      "statement_sha256_old": "5f8ff8675d75ba1dbefdc7792104806fd5041f8f23b32ffb3077dd863ab7c458",
+      "statement_sha256_new": "5f8ff8675d75ba1dbefdc7792104806fd5041f8f23b32ffb3077dd863ab7c458",
+      "text_equivalent": true,
+      "evidence_old": "- F027 [结论；用户报告，未独立核验] R4387A 审查：R4386A 实际改的是首字节 `0x06 → 0x02`（非 `0x01 → 0x02`），字节敏感性成立但不足以命名为 opcode；厂商代码会查找 `0x4817` 标记并修改其后八个功率参数（该区域在 148 B 内），记录呈现“数量、条目宽度”候选规律，可从紧凑块交叉核对，尚不能当作完整指令格式。来源不可用。",
+      "evidence_new": "- F006 [结论；用户报告，未独立核验] R4387A 审查：R4386A 实际改的是首字节 `0x06 → 0x02`（非 `0x01 → 0x02`），字节敏感性成立但不足以命名为 opcode；厂商代码会查找 `0x4817` 标记并修改其后八个功率参数（该区域在 148 B 内），记录呈现“数量、条目宽度”候选规律，可从紧凑块交叉核对，尚不能当作完整指令格式。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-0354d09ce07727eec625",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F010",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F007",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "头 A 的 0x01..0x03 不是门禁，0x04..0x07 必须精确（0x0033/0x03E4）。来源不可用。",
+      "statement_sha256_old": "0a89f2db71c4675147f151948b56034fd9b3b5cfeb229dd2aaf3dc96376f5296",
+      "statement_sha256_new": "0a89f2db71c4675147f151948b56034fd9b3b5cfeb229dd2aaf3dc96376f5296",
+      "text_equivalent": true,
+      "evidence_old": "- F010 [结论；用户报告，未独立核验] 头 A 的 0x01..0x03 不是门禁，0x04..0x07 必须精确（0x0033/0x03E4）。来源不可用。",
+      "evidence_new": "- F007 [结论；用户报告，未独立核验] 头 A 的 0x01..0x03 不是门禁，0x04..0x07 必须精确（0x0033/0x03E4）。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-8d24722c411e6433d560",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F011",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F008",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "头部是顺序 (index,value) 对表：0x0E 处 (0x000C,0x03C4) 先执行，尾部 0x3A0 的 (0x000C,0x03CC) 后写覆盖；改 0x10/0x11 得 0x3C5/0x4C4 证实值字段；这解释了整窗为何停在 0x3CC。来源不可用。",
+      "statement_sha256_old": "34886e3eda54bfb2d4ecfa85a87e07f65076aa56c1fe4810beeb149a99f92945",
+      "statement_sha256_new": "34886e3eda54bfb2d4ecfa85a87e07f65076aa56c1fe4810beeb149a99f92945",
+      "text_equivalent": true,
+      "evidence_old": "- F011 [结论；用户报告，未独立核验] 头部是顺序 (index,value) 对表：0x0E 处 `(0x000C,0x03C4)` 先执行，尾部 0x3A0 的 `(0x000C,0x03CC)` 后写覆盖；改 0x10/0x11 得 0x3C5/0x4C4 证实值字段；这解释了整窗为何停在 0x3CC。来源不可用。",
+      "evidence_new": "- F008 [结论；用户报告，未独立核验] 头部是顺序 (index,value) 对表：0x0E 处 `(0x000C,0x03C4)` 先执行，尾部 0x3A0 的 `(0x000C,0x03CC)` 后写覆盖；改 0x10/0x11 得 0x3C5/0x4C4 证实值字段；这解释了整窗为何停在 0x3CC。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-f432143762eb1f6fbd0d",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F014",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F009",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "未解释一臂：把 0x0E 改成 0xC5 后 m30=0x140，说明头部不是固定偏移的简单对表，可能带分支/命令语义。来源不可用。",
+      "statement_sha256_old": "53e980c6d75b1c1d1c80f5fcebf7dec184179a63bfd938f0a7d528089a92bf9f",
+      "statement_sha256_new": "53e980c6d75b1c1d1c80f5fcebf7dec184179a63bfd938f0a7d528089a92bf9f",
+      "text_equivalent": true,
+      "evidence_old": "- F014 [结论；用户报告，未独立核验] 未解释一臂：把 0x0E 改成 0xC5 后 m30=0x140，说明头部不是固定偏移的简单对表，可能带分支/命令语义。来源不可用。",
+      "evidence_new": "- F009 [结论；用户报告，未独立核验] 未解释一臂：把 0x0E 改成 0xC5 后 m30=0x140，说明头部不是固定偏移的简单对表，可能带分支/命令语义。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-7383e6d9b5c0fd3473ac",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F015",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F010",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "R4398A：头 A 的 0x0033/0x03E4、头 B 的 0x0362/0x03E5 不是 (索引,值) 写对（目标地址事后读零），也不是校验和；但任何单字节改动都会停键，且两个值都落在块边界（0x03E4 = 0x3B4 块末端、0x0362 = 尾段起点+2）⇒ 记为引擎内部选择子 ，不再猜。来源不可用。",
+      "statement_sha256_old": "decaf07ce3f448b186f586512cb558297323807db3b5a3d5c9d1148b2a1e241a",
+      "statement_sha256_new": "decaf07ce3f448b186f586512cb558297323807db3b5a3d5c9d1148b2a1e241a",
+      "text_equivalent": true,
+      "evidence_old": "- F015 [结论；用户报告，未独立核验] R4398A：头 A 的 `0x0033/0x03E4`、头 B 的 `0x0362/0x03E5` 不是 (索引,值) 写对（目标地址事后读零），也不是校验和；但任何单字节改动都会停键，且两个值都落在块边界（0x03E4 = 0x3B4 块末端、0x0362 = 尾段起点+2）⇒ 记为引擎内部选择子 [U]，不再猜。来源不可用。",
+      "evidence_new": "- F010 [结论；用户报告，未独立核验] R4398A：头 A 的 `0x0033/0x03E4`、头 B 的 `0x0362/0x03E5` 不是 (索引,值) 写对（目标地址事后读零），也不是校验和；但任何单字节改动都会停键，且两个值都落在块边界（0x03E4 = 0x3B4 块末端、0x0362 = 尾段起点+2）⇒ 记为引擎内部选择子 [U]，不再猜。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-0c148f9ae2c3b3b5d11e",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F016",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F011",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "两个头相距 0x30，暗示「48 字节块 + 8 字节头」布局；但块 B 在 64 B 头处被截断，且清空 0x08–0x2F 不影响打键 ⇒ 仅记为假设，不作结论。来源不可用。",
+      "statement_sha256_old": "a294fa399f920473c558228f1adc9e1623f8b2a589204ff1364fd1ead702be36",
+      "statement_sha256_new": "a294fa399f920473c558228f1adc9e1623f8b2a589204ff1364fd1ead702be36",
+      "text_equivalent": true,
+      "evidence_old": "- F016 [结论；用户报告，未独立核验] 两个头相距 0x30，暗示「48 字节块 + 8 字节头」布局；但块 B 在 64 B 头处被截断，且清空 0x08–0x2F 不影响打键 ⇒ 仅记为假设，不作结论。来源不可用。",
+      "evidence_new": "- F011 [结论；用户报告，未独立核验] 两个头相距 0x30，暗示「48 字节块 + 8 字节头」布局；但块 B 在 64 B 头处被截断，且清空 0x08–0x2F 不影响打键 ⇒ 仅记为假设，不作结论。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-f1938ec79ff6a517636f",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F017",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F016",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "头部 64 B 不可拆半，切半即不打键，文法仍未解；下一步对 16 字节头逐字节改值（改值仍打键时观察哪个字跟着动）确认字段含义，再验证「去掉可选字节后 0x30–0x37 仍必需」。来源不可用。",
+      "statement_sha256_old": "95607c96b19580608b5c353d46b2aa9e383df7a71ac2865a462070560f1c622f",
+      "statement_sha256_new": "95607c96b19580608b5c353d46b2aa9e383df7a71ac2865a462070560f1c622f",
+      "text_equivalent": true,
+      "evidence_old": "- F017 [假设；未验证] 头部 64 B 不可拆半，切半即不打键，文法仍未解；下一步对 16 字节头逐字节改值（改值仍打键时观察哪个字跟着动）确认字段含义，再验证「去掉可选字节后 0x30–0x37 仍必需」。来源不可用。",
+      "evidence_new": "- F016 [假设；未验证] 头部 64 B 不可拆半，切半即不打键，文法仍未解；下一步对 16 字节头逐字节改值（改值仍打键时观察哪个字跟着动）确认字段含义，再验证「去掉可选字节后 0x30–0x37 仍必需」。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-b66b474e811b66eac2ae",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    },
+    {
+      "old_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md",
+        "local_fact_id": "F018",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-enable-set.md"
+      },
+      "new_locator": {
+        "topic_uri": "viking://user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md",
+        "local_fact_id": "F017",
+        "storage_path": "user/admin/memories/topics/sparklink-eval/tx-window-header-field-semantics.md"
+      },
+      "statement": "头部两个操作数（0x0033/0x03E4、0x0362/0x03E5）的含义未知，需更细的头部二分与字段对齐（以三条已知写为判据），目标是把 100 B 归约成可自有生成的表。来源不可用。",
+      "statement_sha256_old": "a31ac9b362af8fe128f2e173f8146ddb09068c949a517a5a4fbd7ab58426ad5c",
+      "statement_sha256_new": "a31ac9b362af8fe128f2e173f8146ddb09068c949a517a5a4fbd7ab58426ad5c",
+      "text_equivalent": true,
+      "evidence_old": "- F018 [待解问题] 头部两个操作数（0x0033/0x03E4、0x0362/0x03E5）的含义未知，需更细的头部二分与字段对齐（以三条已知写为判据），目标是把 100 B 归约成可自有生成的表。来源不可用。",
+      "evidence_new": "- F017 [待解问题] 头部两个操作数（0x0033/0x03E4、0x0362/0x03E5）的含义未知，需更细的头部二分与字段对齐（以三条已知写为判据），目标是把 100 B 归约成可自有生成的表。来源不可用。",
+      "conditions_old": null,
+      "conditions_new": null,
+      "discovered_at_old": null,
+      "discovered_at_new": null,
+      "date_status": "not_recorded_in_source_fact",
+      "identity_status": "candidate_migration_text_equivalent",
+      "canonical_identity_candidate": "kmig-a9d83044cb949a1f2267",
+      "identity_authority": "candidate_only_not_authoritative",
+      "requires_reflex_verification": true,
+      "migration_evidence": "archive_187 memory_diff: source removed and target added in same extraction"
+    }
+  ],
+  "identity_continuity": "candidate_mapping_only",
+  "facts_remaining_in_source": [
+    "F001",
+    "F002",
+    "F003",
+    "F004",
+    "F007",
+    "F012",
+    "F013",
+    "F019",
+    "F020",
+    "F021",
+    "F022",
+    "F023",
+    "F024",
+    "F025",
+    "F026"
+  ],
+  "genuinely_new_target_fact_ids": [
+    "F004",
+    "F014",
+    "F015",
+    "F018"
+  ],
+  "duplicate_statements_in_current_union": [],
+  "checks": {
+    "mapping_count_14": true,
+    "all_old_missing_ids_mapped": true,
+    "all_new_ids_present": true,
+    "old_ids_absent_from_target": true,
+    "new_locators_not_old_aliases": true,
+    "all_mapped_text_equivalent": true,
+    "no_duplicate_statement_in_union": true,
+    "source_remaining_facts_15": true,
+    "new_topic_facts_18": true,
+    "genuinely_new_target_facts": [
+      "F004",
+      "F014",
+      "F015",
+      "F018"
+    ],
+    "old_ids_not_reused_as_different_proposition": true
+  },
+  "limitations": [
+    "Candidate migration map, not an authoritative identity DB.",
+    "Dotted Fact IDs are local storage locators.",
+    "No original dates/conditions were recorded in these facts; no date was fabricated.",
+    "Reflex consumption is not exercised here; this map is the handoff input.",
+    "Do not write this map to production Topic, Registry, or identity metadata."
+  ]
+}

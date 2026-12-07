@@ -1,0 +1,88 @@
+{
+  "schema": "joint-cognitive-path-regression-v1",
+  "generatedAt": "2026-12-07T08:02:00Z",
+  "status": "partial",
+  "summary": "The real Reflex Active path read the new Topic and produced one correct-shaped injection for max_tokens, but selected historical F021 rather than new F037. It abstained for an api_base string parameter and for both 070 queries.",
+  "cases": [
+    {
+      "id": "054-max-tokens",
+      "scope": "viking://user/joint/memories/topics/openviking/",
+      "query": "OpenViking 当前 VLM 的 max_tokens 是多少？",
+      "need": {
+        "kind": "knowledge",
+        "gap": "parameter"
+      },
+      "candidates": 45,
+      "injected": 1,
+      "injectedFact": "F021",
+      "injectedStatement": "initial max_tokens 4096; raised to 16384",
+      "conflictNote": "max_tokens: F021=4096 vs F037=16384; one injected",
+      "newFactF037Present": true,
+      "newFactF037Selected": false,
+      "assessment": "positive injection path, wrong primary selection",
+      "evidence": {
+        "path": "D:/OpenVikingData/dsh-memory-reflex/docs/joint/evidence/reflex_054c_result.json",
+        "bytes": 42727,
+        "sha256": "b728414299037740b4e4ec60dcaaaa368bd83eda66ea458b56078c6bbf1c18f6"
+      }
+    },
+    {
+      "id": "054-api-base",
+      "scope": "viking://user/joint/memories/topics/openviking/",
+      "query": "iceman-contributor-free 的 api_base 是多少？",
+      "need": {
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "candidates": 45,
+      "injected": 0,
+      "decision": "abstain gap_not_covered",
+      "reason": "parameterSupport.bindingValues is numeric-only; URL string cannot ground",
+      "assessment": "product limitation, not fixed in this round"
+    },
+    {
+      "id": "070-definition",
+      "scope": "viking://user/joint/memories/topics/6tisch-parallel-join/",
+      "query": "G08/G09 的 P0 代码修复和剩余问题是什么？",
+      "need": {
+        "kind": "knowledge",
+        "gap": "definition"
+      },
+      "candidates": 32,
+      "injected": 0,
+      "decision": "abstain gap_not_covered",
+      "reason": "no candidate satisfied definition gap",
+      "assessment": "retrieval reached 32 facts but no injection"
+    },
+    {
+      "id": "070-slotframes",
+      "scope": "viking://user/joint/memories/topics/6tisch-parallel-join/",
+      "query": "p_run 的 slotframes 是多少？",
+      "need": {
+        "kind": "knowledge",
+        "gap": "parameter"
+      },
+      "candidates": 32,
+      "injected": 0,
+      "decision": "abstain gap_not_covered",
+      "reason": "top lexical candidates did not pass grounding; no injection",
+      "assessment": "new knowledge not injected"
+    }
+  ],
+  "prerequisites": {
+    "sourceUri": true,
+    "lifecycleStatus": true,
+    "evidenceLevel": true,
+    "applicability": "partially evaluated",
+    "conflictDetection": true,
+    "currentUseEligibility": "not a single product field"
+  },
+  "statusDetail": {
+    "reading": true,
+    "need": true,
+    "eligibility": "partial",
+    "applicability": "partial",
+    "finalSerialization": "passed for one injection",
+    "knowledgeUtilization": "failed to prefer new current fact"
+  }
+}
