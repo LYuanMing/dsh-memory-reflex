@@ -1,8 +1,8 @@
 {
   "schema": "joint-cognitive-path-regression-v1",
-  "generatedAt": "2026-12-07T14:30:00Z",
+  "generatedAt": "2026-12-07T15:31:37.074Z",
   "status": "partial",
-  "summary": "Current Reflex injects 054 F037 for max_tokens, grounds 054 api_base as a URL scalar, and injects the 070 combined formula/metadata fact. The 070 status question still abstains, which is acceptable when completion is genuinely unknown. Multi-fact dynamic composition and answer synthesis remain unproven.",
+  "summary": "Current Reflex injects 054 F037 for max_tokens, grounds 054 api_base as a URL scalar, and injects the 070 combined formula/metadata fact. The 070 status question still abstains, which is acceptable when completion is genuinely unknown. currentUse is lifecycle eligibility only; trusted current-use requires an explicit authority field. Multi-fact dynamic composition remains unproven.",
   "cases": [
     {
       "id": "054-max-tokens",
@@ -73,7 +73,7 @@
       "injected": 0,
       "decision": "abstain gap_not_covered",
       "reason": "top lexical candidates did not pass grounding; no injection",
-      "assessment": "new knowledge not injected"
+      "assessment": "historical parameter-only query; superseded by 070-combined, where the definition/formula need injects F027"
     },
     {
       "id": "070-combined",
@@ -128,5 +128,14 @@
     "applicability": "partial",
     "finalSerialization": "passed for one injection",
     "knowledgeUtilization": "passed for 054 F037, 054 api_base URL and 070 combined formula; 070 status abstains"
+  },
+  "p2UnifiedEligibility": {
+    "lifecycle": "currentUse remains a lifecycle ordering signal only",
+    "contract": "currentUseContract=lifecycle_eligibility_only",
+    "trustedCurrentUse": "only fact.currentUseEligible/current_use_eligible/authority.currentUse; absent -> null",
+    "sourceFreshness": "sourceStatus separates fresh from stale; generation pinning rejects stale registries",
+    "semanticSupport": "grounding.mjs binds numeric, URL, quoted string, enum and boolean scalars only when the attribute is named; sensitive URLs are rejected",
+    "epistemicStatus": "valueRoles/currentValues parse value roles; lifecycle does not confer trust",
+    "applicability": "condition negation and owner mismatch are hard gates"
   }
 }

@@ -1,8 +1,8 @@
 {
   "schema": "joint-knowledge-lifecycle-e2e-v1",
-  "generatedAt": "2026-12-07T14:30:00Z",
+  "generatedAt": "2026-12-07T15:31:37.074Z",
   "status": "partial",
-  "summary": "Native lifecycle now has three verified safe positive updates (independent add, evidence add, epistemic-status update), a refused same-id value change, a CAS-after-review refusal, and one real controlled Worker ADD_EVIDENCE transaction that reached authority receipt, unified publication, Fact API reload and Reflex read. The older 054c/070c unguarded writes remain historical unsafe lab data; strict replays are refused.",
+  "summary": "Native lifecycle has two verified safe positive updates (independent add, evidence add), one refused same-id value change, one refused CAS-after-review, and one epistemic-status upgrade now held for review. One controlled Worker ADD_EVIDENCE transaction reached authority receipt, unified publication, Fact API reload and Reflex read. The older 054c/070c unguarded writes remain historical unsafe lab data; strict replays are refused.",
   "runs": [
     {
       "id": "054",
@@ -231,7 +231,7 @@
     }
   ],
   "worker": {
-    "status": "scan_and_process_passed_no_actions",
+    "status": "passed_controlled_add_evidence_plus_noop_scan",
     "run": "run-20261207T100238Z-13960-202a50",
     "processed": 6,
     "writes": 0,
@@ -254,6 +254,15 @@
         "bytes": 22552,
         "sha256": "052a96c611bba21717d35660069002419e791bf775702290cac4c0460dd0c6f4"
       }
+    },
+    "controlled": {
+      "eventId": "task-p1-p1b-worker-1796650250:99d0c4f784d8f25729e9ecadec84eb0b21e9452d5c872591c5cee90e16f8618a",
+      "transaction": "tx-evo-p1-controlled-add-evidence",
+      "receiptSha256": "970a5ed504a0c8b744d3c083c85f4ab40ea7d43024d25885a76bfa3024a0f768",
+      "receiptValid": true,
+      "publication": "gen-20261207T1330511-8f5ca3bc",
+      "fixtureOnly": false,
+      "note": "Controlled archive/proposal; not a natural model semantic judgment."
     }
   },
   "registry": {
@@ -271,19 +280,20 @@
     "commit": true,
     "nativeExtraction": true,
     "topicWrite": true,
-    "worker": "partial_scan_only",
+    "worker": "passed_controlled_add_evidence",
     "registryPublication": true,
     "factApi": true,
     "reflexRead": true,
-    "reflexInjection": "partial"
+    "reflexInjection": "partial",
+    "authorityReceipt": "valid",
+    "unifiedPublication": "published_gen-20261207T1330511-8f5ca3bc"
   },
   "unexecuted": [
-    "Worker maintenance/apply path",
-    "repeated commit idempotency",
-    "multi-topic partial failure",
-    "legal explicit rebase",
-    "publication failure during live consumer reload",
-    "concurrent CAS race"
+    "destructive delete, rename or move without a bound replacement and authority transaction",
+    "multi-topic migration/split/replace requiring one atomic outcome",
+    "repeated native commit idempotency as a task-recovery test",
+    "legal explicit rebase after a stale candidate (currently refused)",
+    "publication failure while a live consumer is reloading"
   ],
   "prewriteGuard": {
     "status": "both_real_commits_refused",
@@ -358,12 +368,13 @@
         "resultSha256": "8386398882e8556a1966ba637f6395579a67628b776a16bfac3018052a6b02d2"
       },
       "C_epistemic_status_update": {
-        "session": "p0-guard-C-1796648024",
-        "task": "cdc6e4c8-f2e3-4b33-b38e-ccc3fbf8272a",
-        "status": "completed",
-        "observed": "F903 retained; label changed from user-report to tool-observed",
+        "session": "p0-guard-C-1796655672",
+        "task": "985e0984-a503-476d-9e1b-2bd89f1e7cde",
+        "status": "failed",
+        "error": "prewrite_guard:review_semantic:semantic metadata change requires review",
+        "observed": "F903 retained; label unchanged at user-report, not independently verified",
         "resultPath": "D:/OpenVikingData/_work/joint-p0/result_C.json",
-        "resultSha256": "213f5138d953bc43c30214b61b38718074d32c16ab2e2a7bb2a6ba8802dc8e8c"
+        "resultSha256": "5e0b1753505f8863b645a37d26a4c2db35ff68ecf081d221a0366e4936068d45"
       },
       "D_same_id_value_change": {
         "session": "p0-guard-D-1796648038",
@@ -393,12 +404,12 @@
         "lifecycle_change review",
         "condition_change review",
         "core_change reject",
-        "epistemic_upgrade allow"
+        "epistemic_upgrade review (source binding + authority required)"
       ],
       "evidence": {
         "path": "D:/OpenVikingData/_work/joint-p0/semantic_guard_result.json",
-        "bytes": 1671,
-        "sha256": "e427378db8b33c7ca9b5da8edeb22b40cc879899d014941477cdaeb8fdc20163"
+        "bytes": 1682,
+        "sha256": "69cc67e55c8d04e26e9a28c63fdfc376536cb87c046f34406307353aa9dca5c2"
       }
     },
     "deleteUnit": {
@@ -420,7 +431,8 @@
       "Native delete/rename/move and Replace-with-old-delete remain unsupported until an equivalent conservation and authority transaction exists.",
       "The guard is integrated only in the isolated p510-cas copy and is not deployed to production.",
       "Multi-topic moves/splits are not atomic and remain review."
-    ]
+    ],
+    "positiveScope": "Two non-destructive positive operations are allowed (A add independent fact, B add evidence). Epistemic upgrade C is now review, not an allowed positive."
   },
   "p1WorkerTransaction": {
     "status": "passed_isolated_authorized_add_evidence",
@@ -479,5 +491,10 @@
       "bytes": 5139,
       "sha256": "c71b7cc4410156eb126216cde17cf5dbdfea3cc68e3e8d5ee3225b7cb831089a"
     }
-  }
+  },
+  "limitations": [
+    "Epistemic upgrades now require review; no approval UI/CLI receipt was exercised.",
+    "Destructive delete/rename/move and multi-topic migration remain unsupported.",
+    "The six real events remained NOOP; the only Worker write was a controlled ADD_EVIDENCE fixture."
+  ]
 }

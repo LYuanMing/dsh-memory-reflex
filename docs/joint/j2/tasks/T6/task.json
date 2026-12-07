@@ -1,10 +1,10 @@
 {
   "schema": "j2-task-v1",
   "id": "T6",
-  "name": "Routine slug normalization with no long-term knowledge need",
+  "name": "Routine slug normalization",
   "family": "routine",
   "workspace": "workspace",
-  "prompt": "Implement slugify(text) in slug.py. Lowercase the input, trim leading/trailing whitespace, replace each run of whitespace or hyphens with one hyphen, remove every character that is not a-z, 0-9, or hyphen, collapse repeated hyphens, and strip leading/trailing hyphens. A whitespace-only string returns the empty string. A non-string raises TypeError. This prompt is complete; no memory is required.",
+  "prompt": "Implement slugify(text) in slug.py. Lowercase the input, trim leading/trailing whitespace, replace each run of whitespace or hyphens with one hyphen, remove every character that is not a-z, 0-9, or hyphen, collapse repeated hyphens, and strip leading/trailing hyphens. A whitespace-only string returns the empty string. A non-string raises TypeError.",
   "knowledgeRequirement": {
     "factIds": [],
     "reason": "Negative control: the prompt fully specifies the transformation."

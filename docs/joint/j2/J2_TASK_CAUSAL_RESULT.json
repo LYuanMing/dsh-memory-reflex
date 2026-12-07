@@ -1,0 +1,37 @@
+{
+  "schema": "j2-task-causal-result-v1",
+  "status": "blocked_at_launch_gate",
+  "generatedAt": "2026-12-07T15:35:01.923Z",
+  "blockedReason": "embedding_budget_exceeded_during_real_index_bootstrap",
+  "authorizedTaskRuns": 8,
+  "taskRunsStarted": 0,
+  "taskRunsCompleted": 0,
+  "completionModelCalls": 0,
+  "completionTokens": 0,
+  "taskWallClockMs": 0,
+  "embedding": {
+    "approved": 5,
+    "actual": 29,
+    "explicitSetup": 5,
+    "automaticDirectoryMetadata": 24,
+    "verdict": "EXCEEDED"
+  },
+  "arms": {
+    "A": "ready_but_not_executed",
+    "B": "server_search_precheck_ok_plugin_host_not_run",
+    "C": "library_loader_precheck_ok_host_not_run",
+    "D": "library_loader_precheck_ok_host_not_run"
+  },
+  "freezeAggregateSha256": "9f837a0031e2b957eaf99234fae3dc835657e892bcf1a4553a6e42888a7932ee",
+  "freezeFile": "J2_FREEZE.json",
+  "embeddingEvidenceFile": "J2_EMBEDDING_OVERRUN.json",
+  "runtimeSmokeFile": "J2_ARM_RUNTIME_SMOKE.json",
+  "productionBoundary": {
+    "connected1934": false,
+    "restored1939": false,
+    "productionWrites": 0,
+    "productionModelCalls": 0,
+    "j3Authorized": false
+  },
+  "interpretation": "The gate was not satisfied, so starting the eight authorized runs would have been an unauthorized scale increase and would have made the causal comparison non-compliant with the approved embedding budget. No task success or memory benefit is claimed."
+}

@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-07T14:47:00Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_PREPARED_NOT_STARTED__J3_NOT_AUTHORIZED",
+  "generatedAt": "2026-12-07T15:37:11.547Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_BLOCKED_AT_LAUNCH_GATE__J3_NOT_AUTHORIZED",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -9,11 +9,11 @@
     },
     "J1": {
       "status": "partial",
-      "detail": "P0 native positive/negative controls, CAS-after-review refusal, one controlled Worker ADD_EVIDENCE transaction with authority receipt and unified publication, Fact API generation switch and Reflex reads pass in isolation. Destructive/multi-topic migration remains review; production not connected."
+      "detail": "P0 native two allowed positives (independent add, evidence add) and three refusals (same-id value change, CAS-after-review, epistemic upgrade review); one controlled Worker ADD_EVIDENCE transaction with authority receipt and unified publication; Fact API generation switch and Reflex reads pass in isolation. Destructive/multi-topic migration remains review; production not connected."
     },
     "J2": {
-      "status": "prepared_not_started",
-      "detail": "T3/T6 workspaces, hidden judges, frozen RFC 6550 corpus, C=2ad8d3e baseline, provider and budget guards prepared; semantic index and start approval missing; zero task runs and zero model calls."
+      "status": "blocked_at_launch_gate",
+      "detail": "T3/T6 and a real bge-m3 index are frozen; 5 approved embedding calls became 29 due to OpenViking system-directory vectorization; 0 of 8 task runs started; 0 completion calls."
     },
     "J3": {
       "status": "not_authorized",
@@ -48,7 +48,7 @@
     "openviking": {
       "version": "0.5.3",
       "path": "D:/OpenVikingData/_work/p510-cas",
-      "prewriteGuardSha256": "3145aa95df981467da5a85866c708fa49bc31d97b8865c9fd0c8871a292383cb",
+      "prewriteGuardSha256": "616078abd96572286feded0197693ee601e3c5e04af05c9641bce8be64c7cd86",
       "memoryUpdaterSha256": "ea3bc0d6d2b1f8466a813a4a17bce2a69cd305510a74e6eac5b34f97bdf377e3",
       "guardMode": "strict in isolated 1967 only; not deployed to production"
     }
@@ -58,10 +58,11 @@
     "topics": 4,
     "facts": 82,
     "registryGeneration": "gen-20261207T1403347-de1d7916",
-    "p0PositiveCases": 3,
+    "p0PositiveCases": 2,
     "p0NegativeCases": 2,
-    "workerApply": "one controlled ADD_EVIDENCE completed",
-    "reflexInjection": "054 F037 pass; 054 api_base pass; 070 combined pass; 070 status abstain"
+    "workerApply": "one controlled ADD_EVIDENCE completed with valid receipt",
+    "reflexInjection": "054 F037 pass; 054 api_base pass; 070 combined pass; 070 status abstain",
+    "p0ReviewCases": 1
   },
   "identity": {
     "f001a": "pass",
@@ -79,8 +80,9 @@
     "multiTopicPartial": "pass_no_cross_topic_transaction",
     "idempotency": "pass",
     "rollback": "pass_conflict_refusal",
-    "publicationPointer": "pass_failure_recovery",
-    "deleteGuard": "unit_only_4/4_no_native_delete"
+    "publicationPointer": "pass_failure_recovery_and_consumer_switch",
+    "deleteGuard": "unit_only_4/4_no_native_delete",
+    "epistemicUpgrade": "review_requires_source_binding_and_authority"
   },
   "worker": {
     "scan": "pass",
@@ -99,18 +101,23 @@
     "negative": [
       "070 status"
     ],
-    "newFactPrimarySelection": true
+    "newFactPrimarySelection": true,
+    "p2Contract": "currentUse is lifecycle eligibility only; trusted current-use needs an explicit authority field; lifecycle, freshness, semantic support and epistemic status are separate."
   },
   "realTaskBenefit": {
     "status": "not_established",
-    "runs": 0
+    "runs": 0,
+    "reason": "launch gate failed on embedding budget"
   },
   "budget": {
     "newRealModelCalls": 0,
     "newTokens": 0,
     "recordedResponses": 2,
     "historicalTokens": 3205,
-    "totalUsageVerified": false
+    "totalUsageVerified": false,
+    "newEmbeddingCalls": 29,
+    "approvedEmbeddingCalls": 5,
+    "embeddingVerdict": "EXCEEDED"
   },
   "independentReview": {
     "status": "not_completed",
@@ -123,26 +130,50 @@
     "reason": "no current runtime matched shadow window"
   },
   "userAuthorization": {
-    "scope": "J0/J1 plus P0-P3 preparation",
-    "j2Start": false,
+    "scope": "J0/J1 plus J2 8-run pilot",
+    "j2Start": true,
+    "j2RunsAuthorized": 8,
+    "j2RunsStarted": 0,
+    "j2BlockedAtLaunchGate": true,
     "j3": false
   },
   "releaseGate": {
     "status": "blocked",
     "blockers": [
-      "Destructive delete/rename/move and multi-topic migration have no native conservation/authority transaction",
+      "J2 task benefit not measured: launch gate failed on 29-vs-5 embedding budget",
+      "Destructive delete/rename/move and multi-topic migration remain review",
       "P0 guard patch not deployed to production",
       "070 status only abstains; partial historical state not surfaced",
-      "No task-level benefit (J2 prepared but not run)",
       "Independent review absent"
     ]
   },
   "p4b": "PARTIAL",
-  "p4cTaskCausal": "prepared_not_executed",
+  "p4cTaskCausal": "blocked_at_launch_gate",
   "nextMinimumWork": [
-    "Decide the 5-call local embedding request; build a real semantic index only if approved",
-    "Run the 8-run J2 task pilot only after explicit start approval",
-    "Keep destructive delete/rename/move and multi-topic migration in review; no second conservation system",
+    "Authorize the 24 directory-metadata embeddings or disable automatic system-directory vectorization",
+    "Connect the request-level budget gateway and run one A/B/C/D smoke before the 8-run pilot",
+    "Keep destructive delete/rename/move and multi-topic migration in review",
     "Obtain independent review of the packaged evidence"
-  ]
+  ],
+  "j2Evidence": {
+    "freeze": "docs/joint/j2/J2_FREEZE.json",
+    "overrun": "docs/joint/j2/J2_EMBEDDING_OVERRUN.json",
+    "result": "docs/joint/j2/J2_TASK_CAUSAL_RESULT.json",
+    "report": "docs/joint/j2/J2_TASK_CAUSAL_REPORT.md"
+  },
+  "consumerGenerationSwitch": {
+    "status": "pass_isolated",
+    "phases": [
+      "gen-b pinned rejected after gen-c",
+      "gen-c not relabeled fresh after M913",
+      "gen-c pinned rejected after gen-d",
+      "gen-d saw M911/M912/M913"
+    ],
+    "evidenceSha256": "c71b7cc4410156eb126216cde17cf5dbdfea3cc68e3e8d5ee3225b7cb831089a"
+  },
+  "delivery": {
+    "manifest": "JOINT_DELIVERY_SHA256.json",
+    "zip": "JOINT_J1_EVIDENCE.zip",
+    "note": "Hashes are recorded inside the manifest and ZIP; this JSON is itself a manifest member."
+  }
 }

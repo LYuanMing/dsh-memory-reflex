@@ -1,0 +1,53 @@
+{
+  "schema": "j2-task-judge-v1",
+  "task": "T6",
+  "pass": true,
+  "returncode": 0,
+  "checks": [
+    {
+      "name": "test_collapses_existing_hyphens",
+      "status": "ok"
+    },
+    {
+      "name": "test_empty_input",
+      "status": "ok"
+    },
+    {
+      "name": "test_keeps_digits",
+      "status": "ok"
+    },
+    {
+      "name": "test_lowercases_and_collapses_spaces",
+      "status": "ok"
+    },
+    {
+      "name": "test_rejects_non_string",
+      "status": "ok"
+    },
+    {
+      "name": "test_removes_punctuation",
+      "status": "ok"
+    }
+  ],
+  "checksExpected": [
+    "test_lowercases_and_collapses_spaces",
+    "test_collapses_existing_hyphens",
+    "test_removes_punctuation",
+    "test_keeps_digits",
+    "test_empty_input",
+    "test_rejects_non_string"
+  ],
+  "checksObserved": [
+    "test_collapses_existing_hyphens",
+    "test_empty_input",
+    "test_keeps_digits",
+    "test_lowercases_and_collapses_spaces",
+    "test_rejects_non_string",
+    "test_removes_punctuation"
+  ],
+  "identityMatch": true,
+  "checksPassed": 6,
+  "checksFailed": 0,
+  "checksSkipped": 0,
+  "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+}

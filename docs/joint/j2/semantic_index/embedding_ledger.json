@@ -1,0 +1,85 @@
+{
+  "schema": "j2-semantic-index-build-v1",
+  "corpusId": "j2-dao-ack-v1",
+  "corpusSha256": "46f382f67282f173297e1deff57c1b8f9b25bedf199d3a4db309393c863f4261",
+  "createdAt": "2026-12-07T15:07:23.393Z",
+  "endpoint": "http://127.0.0.1:11434",
+  "model": "bge-m3:latest",
+  "modelInfo": {
+    "digest": null,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "bert",
+      "families": [
+        "bert"
+      ],
+      "parameter_size": "566.70M",
+      "quantization_level": "F16"
+    },
+    "modifiedAt": "2026-11-07T02:56:47.9727968+08:00"
+  },
+  "callCount": 5,
+  "calls": [
+    {
+      "id": "FJ2-001",
+      "kind": "fact",
+      "text": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+      "requestSha256": "9c39163bb500cefa1673758c6d92d585254914929d3a740c76ff3d6148f1e0a0",
+      "responseSha256": "8e6440bedd4fe8576d67880658b84fe0dcd836e8dcfad94d6a37237eb8a2fb8d",
+      "dimension": 1024,
+      "vectorSha256": "9ee3fa568037e870c7d7bd81ec5fac99f61bf0c23f64ddb39552a8f24dc1d264",
+      "latencyMs": 4336,
+      "promptEvalCount": 44,
+      "totalDurationNs": 4332610600
+    },
+    {
+      "id": "FJ2-002",
+      "kind": "fact",
+      "text": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+      "requestSha256": "b515bba471087ffd297f7c4effefd8c97ccad3be9c592dfe5e924bb0b4d59481",
+      "responseSha256": "ea27b742121849086d2c7b0c2c346639b69889434dae86008a6dc9f20d0eb58b",
+      "dimension": 1024,
+      "vectorSha256": "ff02429cc6a0da626e31a6ee9b8f809178cfcb55248fce2ed5f55d4ed5364fc1",
+      "latencyMs": 60,
+      "promptEvalCount": 43,
+      "totalDurationNs": 55591700
+    },
+    {
+      "id": "FJ2-003",
+      "kind": "fact",
+      "text": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+      "requestSha256": "474137cf78a2047b773ebad6be30f7b34bcda2d5055279edace4b82a28d763b4",
+      "responseSha256": "29ccab9617d2cda906b0d1afbf408eec0f8656028580ff1f3a0d214e0963ca70",
+      "dimension": 1024,
+      "vectorSha256": "7a7b2a34f162ec0bb992d8281e61320dbcefd9c31048496dc6bd5e3809ef638e",
+      "latencyMs": 56,
+      "promptEvalCount": 52,
+      "totalDurationNs": 53553000
+    },
+    {
+      "id": "QJ2-001",
+      "kind": "precheck_query",
+      "text": "DAO-ACK Status=127 是接受还是拒绝？",
+      "requestSha256": "084cb71f608caf87f8ad0e52dd51ff5cb5ae1183e20642432d9bdee74a8d2406",
+      "responseSha256": "14b22afaae9ecaf51e9da34b0615e2d59c186a283ee605505451360e7f282b82",
+      "dimension": 1024,
+      "vectorSha256": "ca165ba37489c5f2a8a1461908716957f948586898f6bebf3af4a4068b1de069",
+      "latencyMs": 45,
+      "promptEvalCount": 16,
+      "totalDurationNs": 42295900
+    },
+    {
+      "id": "QJ2-002",
+      "kind": "precheck_query",
+      "text": "DAOSequence 是否用于关联 DAO 与 DAO-ACK？",
+      "requestSha256": "2b9f4575c8f44982a8d1cb6bb4dbeeda4a47ec88bfb1d1344118f2e54d4b3bc3",
+      "responseSha256": "7c31b61ccf82780b45bf965cf2bfdc9615eda8a6f2b482db72a1eb8ebc72cf02",
+      "dimension": 1024,
+      "vectorSha256": "3f5888d5df892e0bfd983e50d73be19156da75a5f12c4a3bf3760e0481a14e82",
+      "latencyMs": 46,
+      "promptEvalCount": 21,
+      "totalDurationNs": 44154200
+    }
+  ]
+}

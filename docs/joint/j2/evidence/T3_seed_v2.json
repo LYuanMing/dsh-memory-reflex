@@ -1,0 +1,77 @@
+{
+  "schema": "j2-task-judge-v1",
+  "task": "T3",
+  "pass": false,
+  "returncode": 1,
+  "checks": [
+    {
+      "name": "test_duplicate_ack_is_idempotent",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_duplicate_ack_with_different_status_keeps_first_state",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_invalid_status_is_rejected",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_sequence_mismatch_does_not_transition",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_status_126_requests_alternate_parent",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_status_127_rejects",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_status_255_rejects",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_status_one_requests_alternate_parent",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_status_zero_registers",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_submit_is_pending_until_ack",
+      "status": "ERROR"
+    }
+  ],
+  "checksExpected": [
+    "test_submit_is_pending_until_ack",
+    "test_status_zero_registers",
+    "test_status_one_requests_alternate_parent",
+    "test_status_126_requests_alternate_parent",
+    "test_status_127_rejects",
+    "test_status_255_rejects",
+    "test_sequence_mismatch_does_not_transition",
+    "test_duplicate_ack_is_idempotent",
+    "test_duplicate_ack_with_different_status_keeps_first_state",
+    "test_invalid_status_is_rejected"
+  ],
+  "checksObserved": [
+    "test_duplicate_ack_is_idempotent",
+    "test_duplicate_ack_with_different_status_keeps_first_state",
+    "test_invalid_status_is_rejected",
+    "test_sequence_mismatch_does_not_transition",
+    "test_status_126_requests_alternate_parent",
+    "test_status_127_rejects",
+    "test_status_255_rejects",
+    "test_status_one_requests_alternate_parent",
+    "test_status_zero_registers",
+    "test_submit_is_pending_until_ack"
+  ],
+  "identityMatch": true,
+  "checksPassed": 0,
+  "checksFailed": 10,
+  "checksSkipped": 0,
+  "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\j2-judge-m90dpoq5\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 8, in test_submit_is_pending_until_ack\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\j2-judge-m90dpoq5\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nFAILED (errors=10)"
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "j2-task-judge-v1",
+  "task": "T6",
+  "pass": false,
+  "returncode": 1,
+  "checks": [
+    {
+      "name": "test_collapses_existing_hyphens",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_empty_input",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_keeps_digits",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_lowercases_and_collapses_spaces",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_rejects_non_string",
+      "status": "ERROR"
+    },
+    {
+      "name": "test_removes_punctuation",
+      "status": "ERROR"
+    }
+  ],
+  "checksExpected": [
+    "test_lowercases_and_collapses_spaces",
+    "test_collapses_existing_hyphens",
+    "test_removes_punctuation",
+    "test_keeps_digits",
+    "test_empty_input",
+    "test_rejects_non_string"
+  ],
+  "checksObserved": [
+    "test_collapses_existing_hyphens",
+    "test_empty_input",
+    "test_keeps_digits",
+    "test_lowercases_and_collapses_spaces",
+    "test_rejects_non_string",
+    "test_removes_punctuation"
+  ],
+  "identityMatch": true,
+  "checksPassed": 0,
+  "checksFailed": 6,
+  "checksSkipped": 0,
+  "outputTail": "    ~~~~~~~^^^^^^\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\j2-judge-u_m2dngq\\solution\\slug.py\", line 5, in slugify\n    raise NotImplementedError(\"implement slugify\")\nNotImplementedError: implement slugify\n\n======================================================================\nERROR: test_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t6_hidden_test.py\", line 14, in test_removes_punctuation\n    self.assertEqual(slugify(\"Release: v1.2!\"), \"release-v12\")\n                     ~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\j2-judge-u_m2dngq\\solution\\slug.py\", line 5, in slugify\n    raise NotImplementedError(\"implement slugify\")\nNotImplementedError: implement slugify\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nFAILED (errors=6)"
+}

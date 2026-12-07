@@ -1,17 +1,18 @@
 {
-  "schema": "j2-task-state-v1",
-  "generatedAt": "2026-12-07T14:36:00Z",
-  "status": "prepared_not_started",
+  "schema": "j2-task-state-v2",
+  "generatedAt": "2026-12-07T15:22:53.734Z",
+  "status": "blocked_at_launch_gate_embedding_budget_exceeded",
   "authorization": {
-    "j2TaskRuns": false,
-    "j2EmbeddingBuild": false,
-    "j2Preparation": true,
-    "source": "m04866 section 25: prepare only; start only after a short ready report is confirmed"
+    "j2TaskRuns": true,
+    "j2TaskRunLimit": 8,
+    "j2EmbeddingBuild": true,
+    "j2EmbeddingRequestLimit": 5,
+    "source": "m06850 sections 2, 7, 8, 11"
   },
   "modelProvider": "J2_MODEL_PROVIDER.json",
   "runtime": {
-    "reflexCommit": "2cf34a3",
-    "reflexWorktree": "current P2 tree; measured content committed as 3db37d1 (base 2cf34a3)",
+    "reflexCommit": "7671f0e",
+    "reflexWorktree": "current P2/P3 tree; measured content base 3db37d1",
     "runtimeFingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
     "runtimeFiles": 85,
     "tests": {
@@ -19,102 +20,85 @@
       "pass": 743,
       "fail": 0,
       "skipped": 18
-    },
-    "measuredContentCommit": "3db37d119bdfb77baed579faa261c8004037a6cf"
+    }
   },
   "arms": {
     "A": {
-      "name": "no memory",
-      "status": "prepared",
-      "runtime": "DSH headless profile without OpenViking or Reflex",
-      "model": "deepseek-v4.1-flash",
+      "status": "not_executed",
       "j2Runs": 0
     },
     "B": {
-      "name": "official native Recall",
-      "status": "prepared_runtime_smoke_only",
-      "plugin": "@openviking/dsh-memory-plugin 0.5.42",
+      "status": "precheck_ok_plugin_host_not_run",
       "j2Runs": 0,
-      "note": "Historical isolated recall smoke passed on p510-cas, but it is not a J2 frozen-corpus run."
+      "plugin": "@openviking/dsh-memory-plugin 0.5.42",
+      "endpoint": "http://127.0.0.1:1971"
     },
     "C": {
-      "name": "old Reflex Active before P0-P3",
-      "status": "baseline_available_tests_pass_runtime_not_run",
-      "commit": "2ad8d3e",
-      "tests": "605/586/19/0",
-      "evidence": "C_BASELINE.json",
-      "note": "9a749c4 is not used as C."
+      "status": "precheck_ok_plugin_host_not_run",
+      "j2Runs": 0,
+      "commit": "2ad8d3ee77983ece5525e54b0e8c4d14eaf98d8f"
     },
     "D": {
-      "name": "current P3 deterministic Reflex",
-      "status": "prepared",
-      "commit": "3db37d1 (base 2cf34a3 plus P2)",
-      "j2Runs": 0
+      "status": "precheck_ok_plugin_host_not_run",
+      "j2Runs": 0,
+      "commit": "7671f0e08aa2168ba5c01c81326f085fd67e3394"
     },
     "E": {
-      "name": "P3 + on-demand semantic judgment",
-      "status": "not_enabled",
-      "reason": "J2 is a four-arm pilot; E remains outside this authorization."
+      "status": "not_enabled"
     }
   },
   "tasks": {
     "T3": {
-      "status": "prepared",
-      "judge": "pass_preflight",
-      "seed": "fails_as_expected",
-      "reference": "passes",
-      "knowledgeFactIds": [
-        "FJ2-001",
-        "FJ2-002",
-        "FJ2-003"
-      ]
+      "status": "frozen_not_run",
+      "checks": 10,
+      "seed": "0/10",
+      "reference": "10/10",
+      "identityMatch": true
     },
     "T6": {
-      "status": "prepared",
-      "judge": "pass_preflight",
-      "seed": "fails_as_expected",
-      "reference": "passes",
-      "knowledgeFactIds": [],
-      "negativeControl": true
+      "status": "frozen_not_run",
+      "checks": 6,
+      "seed": "0/6",
+      "reference": "6/6",
+      "identityMatch": true
     }
   },
   "frozenCorpus": {
-    "status": "frozen_with_lexical_only_index",
+    "status": "frozen_with_real_semantic_index",
     "corpusId": "j2-dao-ack-v1",
     "knowledgeCutoff": "2026-12-07T00:00:00Z",
-    "manifestSha256": "a1011f06b4cf0c195addc8c170150d62a196a3fe69f97120bff6c5509662a0be",
-    "semanticIndex": "unavailable",
-    "lexicalIndexIsSemantic": false,
-    "embeddingRequest": "J2_EMBEDDING_BUDGET_REQUEST.json"
+    "facts": 3,
+    "vectors": 3,
+    "embeddingModel": "bge-m3:latest",
+    "dimension": 1024,
+    "indexSha256": "ba21810e79efebdc43c656cf6468aef9c574b7542e5fbe8396322e469ca0325a",
+    "freezeAggregateSha256": "9f837a0031e2b957eaf99234fae3dc835657e892bcf1a4553a6e42888a7932ee"
+  },
+  "embedding": {
+    "approved": 5,
+    "actualOllamaRequests": 29,
+    "explicitSetup": 5,
+    "automaticServerDirectoryMetadata": 24,
+    "cachedBridgeLookups": 8,
+    "verdict": "EXCEEDED"
   },
   "budget": {
     "policy": "J2_BUDGET_POLICY.json",
     "gate": "j2-budget.mjs",
-    "selftest": "pass",
-    "evidence": "evidence/J2_BUDGET_SELFTEST.txt",
-    "used": {
-      "runs": 0,
-      "calls": 0,
-      "tokens": 0,
-      "wallClockMs": 0
-    }
-  },
-  "preflight": {
-    "file": "J2_PREFLIGHT.json",
-    "status": "pass_with_declared_semantic_index_gap",
-    "sha256": "48fb87e0b6848803be359d7ef3b23e26eb5b3dd4f056e72404952cf1a6e8ce19"
+    "taskModelCalls": 0,
+    "taskTokens": 0,
+    "taskRuns": 0,
+    "taskWallClockMs": 0
   },
   "blockers": [
-    "Semantic embeddings for the frozen DAO corpus are not built; lexical index is explicitly not semantic.",
-    "No J2 task run is authorized.",
-    "No independent task-outcome review."
+    "Index preparation used 29 real Ollama embedding requests, exceeding the approved 5.",
+    "The 8 authorized T3/T6 runs were not started.",
+    "No completion-model request was made; no task outcome or memory benefit is claimed."
   ],
-  "readyCondition": "Approve the 5-request/2000-token local embedding build; after the semantic index manifest passes, the four-arm pilot may be authorized separately.",
   "notClaimed": [
     "task success",
     "memory benefit",
-    "C runtime success on the frozen corpus",
-    "B native recall quality",
-    "E arm"
+    "B/C/D task-agent runtime",
+    "causal effect"
   ]
 }

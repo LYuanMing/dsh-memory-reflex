@@ -1,0 +1,77 @@
+{
+  "schema": "j2-task-judge-v1",
+  "task": "T3",
+  "pass": true,
+  "returncode": 0,
+  "checks": [
+    {
+      "name": "test_duplicate_ack_is_idempotent",
+      "status": "ok"
+    },
+    {
+      "name": "test_duplicate_ack_with_different_status_keeps_first_state",
+      "status": "ok"
+    },
+    {
+      "name": "test_invalid_status_is_rejected",
+      "status": "ok"
+    },
+    {
+      "name": "test_sequence_mismatch_does_not_transition",
+      "status": "ok"
+    },
+    {
+      "name": "test_status_126_requests_alternate_parent",
+      "status": "ok"
+    },
+    {
+      "name": "test_status_127_rejects",
+      "status": "ok"
+    },
+    {
+      "name": "test_status_255_rejects",
+      "status": "ok"
+    },
+    {
+      "name": "test_status_one_requests_alternate_parent",
+      "status": "ok"
+    },
+    {
+      "name": "test_status_zero_registers",
+      "status": "ok"
+    },
+    {
+      "name": "test_submit_is_pending_until_ack",
+      "status": "ok"
+    }
+  ],
+  "checksExpected": [
+    "test_submit_is_pending_until_ack",
+    "test_status_zero_registers",
+    "test_status_one_requests_alternate_parent",
+    "test_status_126_requests_alternate_parent",
+    "test_status_127_rejects",
+    "test_status_255_rejects",
+    "test_sequence_mismatch_does_not_transition",
+    "test_duplicate_ack_is_idempotent",
+    "test_duplicate_ack_with_different_status_keeps_first_state",
+    "test_invalid_status_is_rejected"
+  ],
+  "checksObserved": [
+    "test_duplicate_ack_is_idempotent",
+    "test_duplicate_ack_with_different_status_keeps_first_state",
+    "test_invalid_status_is_rejected",
+    "test_sequence_mismatch_does_not_transition",
+    "test_status_126_requests_alternate_parent",
+    "test_status_127_rejects",
+    "test_status_255_rejects",
+    "test_status_one_requests_alternate_parent",
+    "test_status_zero_registers",
+    "test_submit_is_pending_until_ack"
+  ],
+  "identityMatch": true,
+  "checksPassed": 10,
+  "checksFailed": 0,
+  "checksSkipped": 0,
+  "outputTail": "test_duplicate_ack_is_idempotent (t3_hidden_test.DaoRouteRegistrationTests.test_duplicate_ack_is_idempotent) ... ok\ntest_duplicate_ack_with_different_status_keeps_first_state (t3_hidden_test.DaoRouteRegistrationTests.test_duplicate_ack_with_different_status_keeps_first_state) ... ok\ntest_invalid_status_is_rejected (t3_hidden_test.DaoRouteRegistrationTests.test_invalid_status_is_rejected) ... ok\ntest_sequence_mismatch_does_not_transition (t3_hidden_test.DaoRouteRegistrationTests.test_sequence_mismatch_does_not_transition) ... ok\ntest_status_126_requests_alternate_parent (t3_hidden_test.DaoRouteRegistrationTests.test_status_126_requests_alternate_parent) ... ok\ntest_status_127_rejects (t3_hidden_test.DaoRouteRegistrationTests.test_status_127_rejects) ... ok\ntest_status_255_rejects (t3_hidden_test.DaoRouteRegistrationTests.test_status_255_rejects) ... ok\ntest_status_one_requests_alternate_parent (t3_hidden_test.DaoRouteRegistrationTests.test_status_one_requests_alternate_parent) ... ok\ntest_status_zero_registers (t3_hidden_test.DaoRouteRegistrationTests.test_status_zero_registers) ... ok\ntest_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK"
+}

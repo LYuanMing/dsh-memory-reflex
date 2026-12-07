@@ -1,0 +1,79 @@
+{
+  "schema": "j2-b-official-search-precheck-v1",
+  "endpoint": "http://127.0.0.1:1971",
+  "generatedAt": "2026-12-07T15:20:00.161Z",
+  "results": [
+    {
+      "query": "DAO-ACK Status=127 是接受还是拒绝？",
+      "status": 200,
+      "result": {
+        "memories": [
+          {
+            "context_type": "memory",
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-1.md",
+            "level": 2,
+            "score": 0.8879027962684631,
+            "abstract": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+            "tags": []
+          },
+          {
+            "context_type": "memory",
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-2.md",
+            "level": 2,
+            "score": 0.7839022874832153,
+            "abstract": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+            "tags": []
+          },
+          {
+            "context_type": "memory",
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-3.md",
+            "level": 2,
+            "score": 0.7604615688323975,
+            "abstract": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+            "tags": []
+          }
+        ],
+        "resources": [],
+        "skills": [],
+        "total": 3
+      },
+      "ok": true
+    },
+    {
+      "query": "DAOSequence 是否用于关联 DAO 与 DAO-ACK？",
+      "status": 200,
+      "result": {
+        "memories": [
+          {
+            "context_type": "memory",
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-3.md",
+            "level": 2,
+            "score": 0.8732341527938843,
+            "abstract": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+            "tags": []
+          },
+          {
+            "context_type": "memory",
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-2.md",
+            "level": 2,
+            "score": 0.8097769618034363,
+            "abstract": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+            "tags": []
+          },
+          {
+            "context_type": "memory",
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-1.md",
+            "level": 2,
+            "score": 0.7845056056976318,
+            "abstract": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+            "tags": []
+          }
+        ],
+        "resources": [],
+        "skills": [],
+        "total": 3
+      },
+      "ok": true
+    }
+  ]
+}

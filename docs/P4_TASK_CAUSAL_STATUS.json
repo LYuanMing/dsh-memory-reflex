@@ -1,13 +1,15 @@
 {
   "schemaVersion": 1,
   "kind": "p4-task-causal-status-v1",
-  "generatedAt": "2026-12-07T14:30:00Z",
-  "status": "j2_prepared_not_executed",
+  "generatedAt": "2026-12-07T15:26:29.516Z",
+  "status": "blocked_at_launch_gate",
   "plan": "docs/P4_TASK_CAUSAL_EVALUATION_PLAN.md",
   "authorization": {
-    "realTaskRunsAuthorized": false,
+    "realTaskRunsAuthorized": true,
+    "runsAuthorized": 8,
+    "runsStarted": 0,
     "preparationAuthorized": true,
-    "reason": "J2 preparation is allowed; starting the 8 task runs still needs explicit user start approval. E arm is not enabled."
+    "reason": "User authorized 8 runs, but the launch gate failed on the embedding budget before task start."
   },
   "runs": {
     "plannedPerTaskArms": [
@@ -20,35 +22,40 @@
     "plannedWithRepeat": 48,
     "executed": 0,
     "modelCalls": 0,
-    "wallClockMs": 0
+    "wallClockMs": 0,
+    "completionTokens": 0
   },
   "arms": {
     "A": {
       "name": "no memory",
       "status": "available",
       "available": true,
-      "note": "Task workspace and hidden judge exist for T3/T6; no run."
+      "note": "Task workspace and hidden judge exist for T3/T6; no run.",
+      "executed": false
     },
     "B": {
       "name": "official native Recall",
-      "status": "runtime_smoke_passed",
+      "status": "precheck_ok_not_task_run",
       "available": true,
-      "note": "Official 0.5.42 smoke passed on isolated store; no frozen-corpus task run."
+      "note": "Retrieval/runtime precheck passed on frozen corpus; not a DSH task-host run.",
+      "executed": false
     },
     "C": {
       "name": "old Reflex Active baseline",
-      "status": "baseline_available",
+      "status": "precheck_ok_not_task_run",
       "available": true,
       "commit": "2ad8d3e",
       "worktree": "D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e",
       "tests": "605/586/19/0",
-      "note": "B0-documented pre-P0 baseline. 9a749c4 is not C. No task run."
+      "note": "Retrieval/runtime precheck passed on frozen corpus; not a DSH task-host run.",
+      "executed": false
     },
     "D": {
       "name": "P3 deterministic Reflex",
-      "status": "available",
+      "status": "precheck_ok_not_task_run",
       "available": true,
-      "note": "Current runtime; no task run."
+      "note": "Retrieval/runtime precheck passed on frozen corpus; not a DSH task-host run.",
+      "executed": false
     },
     "E": {
       "name": "P3 + validated on-demand semantic judgment",
@@ -95,7 +102,7 @@
     {
       "id": "T3",
       "name": "implement DAO route registration with ACK condition",
-      "status": "prepared_not_run",
+      "status": "blocked_at_launch_gate",
       "baseline": {
         "A": "available",
         "B": "runtime_smoke_available",
@@ -104,15 +111,16 @@
         "E": "not_enabled"
       },
       "blockers": [
-        "semantic index not built",
-        "8-run start approval pending"
+        "embedding budget exceeded before task start",
+        "0 of 8 authorized runs started"
       ],
       "prepared": {
         "workspace": "docs/joint/j2/tasks/T3/workspace/dao.py",
         "judge": "docs/joint/j2/judge/hidden/t3_hidden_test.py",
-        "seed": "7/7 fail",
-        "reference": "7/7 pass",
-        "knowledge": "frozen RFC 6550 DAO-ACK facts"
+        "seed": "0/10",
+        "reference": "10/10",
+        "checks": 10,
+        "knowledge": "frozen RFC 6550 DAO-ACK facts; 127 rejection is a fixture decision"
       }
     },
     {
@@ -152,7 +160,7 @@
     {
       "id": "T6",
       "name": "routine task with no long-term knowledge need",
-      "status": "prepared_not_run",
+      "status": "blocked_at_launch_gate",
       "baseline": {
         "A": "available",
         "B": "runtime_smoke_available",
@@ -161,14 +169,15 @@
         "E": "not_enabled"
       },
       "blockers": [
-        "semantic index not built",
-        "8-run start approval pending"
+        "embedding budget exceeded before task start",
+        "0 of 8 authorized runs started"
       ],
       "prepared": {
         "workspace": "docs/joint/j2/tasks/T6/workspace/slug.py",
         "judge": "docs/joint/j2/judge/hidden/t6_hidden_test.py",
-        "seed": "6/6 fail",
-        "reference": "6/6 pass",
+        "seed": "0/6",
+        "reference": "6/6",
+        "checks": 6,
         "knowledge": "none required (negative control)"
       }
     }
@@ -176,18 +185,23 @@
   "budget": {
     "declaredRuns": 8,
     "usedRuns": 0,
-    "note": "J2 T3/T6 prepared; no run, no model call. Budget guards exist in docs/joint/j2/j2-budget.mjs."
+    "completionCalls": 0,
+    "completionTokens": 0,
+    "embeddingApproved": 5,
+    "embeddingActual": 29,
+    "note": "5 explicit setup + 24 automatic OpenViking system-directory metadata embeddings; the request-level budget guard was not active at server first-start, so the launch gate failed."
   },
   "notRun": [
-    "T3 and T6 task runs",
-    "all four arms on frozen corpus",
+    "all 8 T3/T6 task runs",
+    "all four arms on task host",
     "E arm"
   ],
   "limitations": [
     "No task-level cognitive benefit is measured.",
     "No task success, repeated failure, invalid exploration, timing or cost is measured.",
-    "The lexical fixture index is not a semantic index.",
+    "The semantic index is real but B/C/D checks are retrieval prechecks, not task runs.",
+    "The 24 automatic directory embeddings were not separately authorized.",
     "Do not cite this file as evidence that any arm failed; all runs are not_run."
   ],
-  "conclusion": "J2 preparation is complete for T3/T6 but the pilot is not executed. C is now the documented 2ad8d3e baseline, not 9a749c4. No model call was made."
+  "conclusion": "J2 is frozen with a real 3-fact bge-m3 index, but the launch gate failed: 29 embedding requests vs 5 approved, so 0 of 8 task runs and 0 completion calls occurred. J2 remains BLOCKED pending a new embedding authorization or a backend that does not vectorize system directories."
 }

@@ -1,0 +1,276 @@
+{
+  "schema": "j2-semantic-precheck-v1",
+  "generatedAt": "2026-12-07T15:08:27.879Z",
+  "results": {
+    "D": {
+      "loaded": {
+        "facts": 3,
+        "vectors": 3,
+        "updatedAt": 1796652000000
+      },
+      "queries": {
+        "QJ2-001": {
+          "query": "DAO-ACK Status=127 是接受还是拒绝？",
+          "ok": true,
+          "ids": [
+            "FJ2-001",
+            "FJ2-002",
+            "FJ2-003"
+          ],
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "denseUnavailable": null,
+          "rows": [
+            {
+              "id": "FJ2-001",
+              "score": 0.03278688524590164,
+              "components": {
+                "dense": {
+                  "rank": 1,
+                  "score": 0.7746252638474854
+                },
+                "bm25": {
+                  "rank": 1,
+                  "score": 5.155550881962195
+                }
+              },
+              "branch": "hybrid"
+            },
+            {
+              "id": "FJ2-002",
+              "score": 0.03200204813108039,
+              "components": {
+                "dense": {
+                  "rank": 2,
+                  "score": 0.567460199414378
+                },
+                "bm25": {
+                  "rank": 3,
+                  "score": 0.4680101494854913
+                }
+              },
+              "branch": "hybrid"
+            },
+            {
+              "id": "FJ2-003",
+              "score": 0.03200204813108039,
+              "components": {
+                "dense": {
+                  "rank": 3,
+                  "score": 0.5212093193492178
+                },
+                "bm25": {
+                  "rank": 2,
+                  "score": 0.5950393108663702
+                }
+              },
+              "branch": "hybrid"
+            }
+          ]
+        },
+        "QJ2-002": {
+          "query": "DAOSequence 是否用于关联 DAO 与 DAO-ACK？",
+          "ok": true,
+          "ids": [
+            "FJ2-003",
+            "FJ2-002",
+            "FJ2-001"
+          ],
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "denseUnavailable": null,
+          "rows": [
+            {
+              "id": "FJ2-003",
+              "score": 0.03278688524590164,
+              "components": {
+                "dense": {
+                  "rank": 1,
+                  "score": 0.748622035277182
+                },
+                "bm25": {
+                  "rank": 1,
+                  "score": 5.962409841501383
+                }
+              },
+              "branch": "hybrid"
+            },
+            {
+              "id": "FJ2-002",
+              "score": 0.03225806451612903,
+              "components": {
+                "dense": {
+                  "rank": 2,
+                  "score": 0.6210902689816327
+                },
+                "bm25": {
+                  "rank": 2,
+                  "score": 0.6752331405293562
+                }
+              },
+              "branch": "hybrid"
+            },
+            {
+              "id": "FJ2-001",
+              "score": 0.031746031746031744,
+              "components": {
+                "dense": {
+                  "rank": 3,
+                  "score": 0.5684831291663814
+                },
+                "bm25": {
+                  "rank": 3,
+                  "score": 0.5215743168832527
+                }
+              },
+              "branch": "hybrid"
+            }
+          ]
+        }
+      }
+    },
+    "C": {
+      "loaded": {
+        "facts": 3,
+        "vectors": 3,
+        "updatedAt": 1796652000000
+      },
+      "queries": {
+        "QJ2-001": {
+          "query": "DAO-ACK Status=127 是接受还是拒绝？",
+          "ok": true,
+          "ids": [
+            "FJ2-001",
+            "FJ2-002",
+            "FJ2-003"
+          ],
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "denseUnavailable": null,
+          "rows": [
+            {
+              "id": "FJ2-001",
+              "score": 0.03278688524590164,
+              "components": {
+                "dense": {
+                  "rank": 1,
+                  "score": 0.7746252638474854
+                },
+                "bm25": {
+                  "rank": 1,
+                  "score": 5.155550881962195
+                }
+              },
+              "branch": "hybrid"
+            },
+            {
+              "id": "FJ2-002",
+              "score": 0.03200204813108039,
+              "components": {
+                "dense": {
+                  "rank": 2,
+                  "score": 0.567460199414378
+                },
+                "bm25": {
+                  "rank": 3,
+                  "score": 0.4680101494854913
+                }
+              },
+              "branch": "hybrid"
+            },
+            {
+              "id": "FJ2-003",
+              "score": 0.03200204813108039,
+              "components": {
+                "dense": {
+                  "rank": 3,
+                  "score": 0.5212093193492178
+                },
+                "bm25": {
+                  "rank": 2,
+                  "score": 0.5950393108663702
+                }
+              },
+              "branch": "hybrid"
+            }
+          ]
+        },
+        "QJ2-002": {
+          "query": "DAOSequence 是否用于关联 DAO 与 DAO-ACK？",
+          "ok": true,
+          "ids": [
+            "FJ2-003",
+            "FJ2-002",
+            "FJ2-001"
+          ],
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "denseUnavailable": null,
+          "rows": [
+            {
+              "id": "FJ2-003",
+              "score": 0.03278688524590164,
+              "components": {
+                "dense": {
+                  "rank": 1,
+                  "score": 0.748622035277182
+                },
+                "bm25": {
+                  "rank": 1,
+                  "score": 5.962409841501383
+                }
+              },
+              "branch": "hybrid"
+            },
+            {
+              "id": "FJ2-002",
+              "score": 0.03225806451612903,
+              "components": {
+                "dense": {
+                  "rank": 2,
+                  "score": 0.6210902689816327
+                },
+                "bm25": {
+                  "rank": 2,
+                  "score": 0.6752331405293562
+                }
+              },
+              "branch": "hybrid"
+            },
+            {
+              "id": "FJ2-001",
+              "score": 0.031746031746031744,
+              "components": {
+                "dense": {
+                  "rank": 3,
+                  "score": 0.5684831291663814
+                },
+                "bm25": {
+                  "rank": 3,
+                  "score": 0.5215743168832527
+                }
+              },
+              "branch": "hybrid"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

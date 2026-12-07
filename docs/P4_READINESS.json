@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
   "kind": "p4-readiness-v2",
-  "generatedAt": "2026-12-07T14:30:00Z",
+  "generatedAt": "2026-12-07T15:27:07.696Z",
   "code": {
-    "head": "2cf34a3372c2eaa29d57a51006bf4f4e6c8f5491",
+    "head": "7671f0e",
     "branch": "joint/m14964-integration",
     "dirtyAtTestTime": true,
     "runtimeFingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
     "pluginVersion": "0.1.0",
     "p4bRuntimeState": "docs/P4B_RUNTIME_STATE.json",
-    "note": "P4-B remains a measurement of an older dirty worktree (4cee...). The current post-P0/P1/P2 worktree has P2 grounding/URL changes and J2 docs uncommitted; fingerprint 82fa..., 85 files, tests 761/743/18/0.",
+    "note": "Post-P0/P1/P2 worktree with J2 docs uncommitted; fingerprint 82fa..., 85 files, tests 761/743/18/0. P4-B remains an older dirty-worktree measurement.",
     "worktree": "tested_before_commit",
     "currentRuntimeFingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
     "runtimeFilesAtP4b": 82,
@@ -19,7 +19,7 @@
   "decision": {
     "p3Phase": "stage_implementation_accepted",
     "productionActive": "not_approved",
-    "next": "Keep P4-B PARTIAL and production blocked. P0/P1 safety and one controlled publication are exercised; next is J2 preparation approval and real task benefit, not more local guard architecture.",
+    "next": "J2 is blocked at the launch gate on the embedding budget. Keep production blocked; do not start the 8 task runs until the embedding overrun is authorized or eliminated.",
     "note": "P3 complete means the stage engineering task is complete, not that cognitive quality or production readiness is accepted."
   },
   "isolatedReadiness": {
@@ -137,8 +137,19 @@
         "budgetStatus": "EXCEEDED"
       },
       "taskCausalPlan": {
-        "status": "prepared_not_executed",
-        "tasks": 2,
+        "status": "blocked_at_launch_gate",
+        "tasks": {
+          "T3": {
+            "checks": 10,
+            "seed": "0/10",
+            "reference": "10/10"
+          },
+          "T6": {
+            "checks": 6,
+            "seed": "0/6",
+            "reference": "6/6"
+          }
+        },
         "tasksPrepared": [
           "T3",
           "T6"
@@ -159,7 +170,22 @@
         },
         "eArm": "not_enabled",
         "budgetUsed": 0,
-        "note": "J2 T3/T6 workspaces, judges, frozen corpus and C baseline are prepared. Semantic index and start approval are missing; no task run or model call."
+        "note": "T3/T6 workspaces, judges, frozen corpus, real bge-m3 index and C baseline exist. The launch gate failed on embedding budget; no task run or completion call.",
+        "embeddingApproved": 5,
+        "embeddingActual": 29,
+        "semanticIndex": {
+          "status": "real_bge_m3",
+          "facts": 3,
+          "vectors": 3,
+          "dimension": 1024,
+          "manifestSha256": "ba21810e79efebdc43c656cf6468aef9c574b7542e5fbe8396322e469ca0325a",
+          "note": "Real semantic index; B/C/D checks are prechecks, not task runs."
+        },
+        "blockers": [
+          "29 embedding requests vs 5 approved before task start",
+          "0 of 8 task runs started",
+          "request-level budget guard not active at first server start"
+        ]
       },
       "dshSupplementPaths": {
         "status": "partial_post_gate_only",
@@ -346,6 +372,11 @@
       "status": "partial",
       "evidence": "docs/joint/JOINT_READINESS.json",
       "note": "Pre-write guard, CAS, rollback and publication failure recovery pass; Worker writes 0, no Worker-driven proposal/publication; 070 multi-fact still abstains; production blocked."
+    },
+    "realTaskBenefit": {
+      "status": "not_established",
+      "runs": 0,
+      "reason": "launch gate failed on embedding budget"
     }
   },
   "productionReleaseReadiness": {

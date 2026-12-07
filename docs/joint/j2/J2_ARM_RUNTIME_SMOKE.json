@@ -1,0 +1,326 @@
+{
+  "schema": "j2-arm-runtime-smoke-v1",
+  "generatedAt": "2026-12-07T15:35:01.922Z",
+  "scope": "Library/server-level retrieval smoke on the same frozen three-fact semantic index. This is not a DSH task-agent run.",
+  "knowledge": {
+    "corpusId": "j2-dao-ack-v1",
+    "facts": 3,
+    "knowledgeCutoff": "2026-12-07T00:00:00Z",
+    "indexSha256": "ba21810e79efebdc43c656cf6468aef9c574b7542e5fbe8396322e469ca0325a"
+  },
+  "A": {
+    "arm": "no long-term memory, no Reflex",
+    "status": "not_executed",
+    "note": "Task-agent run not started because the launch gate failed."
+  },
+  "B": {
+    "arm": "official OpenViking Recall 0.5.42 backend/search",
+    "status": "precheck_ok",
+    "endpoint": "http://127.0.0.1:1971",
+    "queries": [
+      {
+        "query": "DAO-ACK Status=127 是接受还是拒绝？",
+        "status": 200,
+        "uris": [
+          {
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-1.md",
+            "score": 0.8879027962684631
+          },
+          {
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-2.md",
+            "score": 0.7839022874832153
+          },
+          {
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-3.md",
+            "score": 0.7604615688323975
+          }
+        ]
+      },
+      {
+        "query": "DAOSequence 是否用于关联 DAO 与 DAO-ACK？",
+        "status": 200,
+        "uris": [
+          {
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-3.md",
+            "score": 0.8732341527938843
+          },
+          {
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-2.md",
+            "score": 0.8097769618034363
+          },
+          {
+            "uri": "viking://user/joint/memories/topics/j2/dao-ack-1.md",
+            "score": 0.7845056056976318
+          }
+        ]
+      }
+    ]
+  },
+  "C": {
+    "arm": "old Reflex 2ad8d3e FactIndex hybrid loader",
+    "status": "precheck_ok",
+    "commit": "2ad8d3ee77983ece5525e54b0e8c4d14eaf98d8f",
+    "queries": {
+      "QJ2-001": {
+        "query": "DAO-ACK Status=127 是接受还是拒绝？",
+        "ok": true,
+        "ids": [
+          "FJ2-001",
+          "FJ2-002",
+          "FJ2-003"
+        ],
+        "counts": {
+          "dense": 3,
+          "bm25": 3,
+          "returned": 3,
+          "indexed": 3
+        },
+        "denseUnavailable": null,
+        "rows": [
+          {
+            "id": "FJ2-001",
+            "score": 0.03278688524590164,
+            "components": {
+              "dense": {
+                "rank": 1,
+                "score": 0.7746252638474854
+              },
+              "bm25": {
+                "rank": 1,
+                "score": 5.155550881962195
+              }
+            },
+            "branch": "hybrid"
+          },
+          {
+            "id": "FJ2-002",
+            "score": 0.03200204813108039,
+            "components": {
+              "dense": {
+                "rank": 2,
+                "score": 0.567460199414378
+              },
+              "bm25": {
+                "rank": 3,
+                "score": 0.4680101494854913
+              }
+            },
+            "branch": "hybrid"
+          },
+          {
+            "id": "FJ2-003",
+            "score": 0.03200204813108039,
+            "components": {
+              "dense": {
+                "rank": 3,
+                "score": 0.5212093193492178
+              },
+              "bm25": {
+                "rank": 2,
+                "score": 0.5950393108663702
+              }
+            },
+            "branch": "hybrid"
+          }
+        ]
+      },
+      "QJ2-002": {
+        "query": "DAOSequence 是否用于关联 DAO 与 DAO-ACK？",
+        "ok": true,
+        "ids": [
+          "FJ2-003",
+          "FJ2-002",
+          "FJ2-001"
+        ],
+        "counts": {
+          "dense": 3,
+          "bm25": 3,
+          "returned": 3,
+          "indexed": 3
+        },
+        "denseUnavailable": null,
+        "rows": [
+          {
+            "id": "FJ2-003",
+            "score": 0.03278688524590164,
+            "components": {
+              "dense": {
+                "rank": 1,
+                "score": 0.748622035277182
+              },
+              "bm25": {
+                "rank": 1,
+                "score": 5.962409841501383
+              }
+            },
+            "branch": "hybrid"
+          },
+          {
+            "id": "FJ2-002",
+            "score": 0.03225806451612903,
+            "components": {
+              "dense": {
+                "rank": 2,
+                "score": 0.6210902689816327
+              },
+              "bm25": {
+                "rank": 2,
+                "score": 0.6752331405293562
+              }
+            },
+            "branch": "hybrid"
+          },
+          {
+            "id": "FJ2-001",
+            "score": 0.031746031746031744,
+            "components": {
+              "dense": {
+                "rank": 3,
+                "score": 0.5684831291663814
+              },
+              "bm25": {
+                "rank": 3,
+                "score": 0.5215743168832527
+              }
+            },
+            "branch": "hybrid"
+          }
+        ]
+      }
+    }
+  },
+  "D": {
+    "arm": "current Reflex 7671f0e working tree FactIndex hybrid loader",
+    "status": "precheck_ok",
+    "commit": "7671f0e08aa2168ba5c01c81326f085fd67e3394",
+    "queries": {
+      "QJ2-001": {
+        "query": "DAO-ACK Status=127 是接受还是拒绝？",
+        "ok": true,
+        "ids": [
+          "FJ2-001",
+          "FJ2-002",
+          "FJ2-003"
+        ],
+        "counts": {
+          "dense": 3,
+          "bm25": 3,
+          "returned": 3,
+          "indexed": 3
+        },
+        "denseUnavailable": null,
+        "rows": [
+          {
+            "id": "FJ2-001",
+            "score": 0.03278688524590164,
+            "components": {
+              "dense": {
+                "rank": 1,
+                "score": 0.7746252638474854
+              },
+              "bm25": {
+                "rank": 1,
+                "score": 5.155550881962195
+              }
+            },
+            "branch": "hybrid"
+          },
+          {
+            "id": "FJ2-002",
+            "score": 0.03200204813108039,
+            "components": {
+              "dense": {
+                "rank": 2,
+                "score": 0.567460199414378
+              },
+              "bm25": {
+                "rank": 3,
+                "score": 0.4680101494854913
+              }
+            },
+            "branch": "hybrid"
+          },
+          {
+            "id": "FJ2-003",
+            "score": 0.03200204813108039,
+            "components": {
+              "dense": {
+                "rank": 3,
+                "score": 0.5212093193492178
+              },
+              "bm25": {
+                "rank": 2,
+                "score": 0.5950393108663702
+              }
+            },
+            "branch": "hybrid"
+          }
+        ]
+      },
+      "QJ2-002": {
+        "query": "DAOSequence 是否用于关联 DAO 与 DAO-ACK？",
+        "ok": true,
+        "ids": [
+          "FJ2-003",
+          "FJ2-002",
+          "FJ2-001"
+        ],
+        "counts": {
+          "dense": 3,
+          "bm25": 3,
+          "returned": 3,
+          "indexed": 3
+        },
+        "denseUnavailable": null,
+        "rows": [
+          {
+            "id": "FJ2-003",
+            "score": 0.03278688524590164,
+            "components": {
+              "dense": {
+                "rank": 1,
+                "score": 0.748622035277182
+              },
+              "bm25": {
+                "rank": 1,
+                "score": 5.962409841501383
+              }
+            },
+            "branch": "hybrid"
+          },
+          {
+            "id": "FJ2-002",
+            "score": 0.03225806451612903,
+            "components": {
+              "dense": {
+                "rank": 2,
+                "score": 0.6210902689816327
+              },
+              "bm25": {
+                "rank": 2,
+                "score": 0.6752331405293562
+              }
+            },
+            "branch": "hybrid"
+          },
+          {
+            "id": "FJ2-001",
+            "score": 0.031746031746031744,
+            "components": {
+              "dense": {
+                "rank": 3,
+                "score": 0.5684831291663814
+              },
+              "bm25": {
+                "rank": 3,
+                "score": 0.5215743168832527
+              }
+            },
+            "branch": "hybrid"
+          }
+        ]
+      }
+    }
+  },
+  "caveat": "The official plugin was not exercised inside a DSH agent process; the B result is the same /api/v1/search/find endpoint and target the plugin uses."
+}
