@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "kind": "j2-call-budget-ledger",
+  "policy": {
+    "maxCalls": 40,
+    "maxTokens": 20000,
+    "maxWallClockMs": 600000,
+    "maxRuns": 1,
+    "perRunMaxCalls": 40,
+    "perRunMaxTokens": 20000,
+    "perRunMaxWallClockMs": 600000
+  },
+  "createdAt": "2026-12-07T17:58:10.016Z",
+  "updatedAt": "2026-12-07T18:33:41.928Z",
+  "runs": [
+    {
+      "id": "setup-recovery-m07420-active",
+      "status": "running",
+      "startedAt": "2026-12-07T17:58:10.016Z",
+      "endedAt": null,
+      "calls": 2,
+      "observedTokens": 108,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    }
+  ],
+  "calls": [
+    {
+      "id": "emb-1796666314194-1hkiww:miss",
+      "runId": "setup-recovery-m07420-active",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 51,
+      "tokens": {
+        "total": 54,
+        "prompt": 54,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T17:58:34.196Z",
+      "reservedAt": "2026-12-07T17:58:34.196Z",
+      "settledAt": "2026-12-07T17:58:39.122Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 4924,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T17:58:39.122Z"
+    },
+    {
+      "id": "emb-1796666314203-oqbmst:miss",
+      "runId": "setup-recovery-m07420-active",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 51,
+      "tokens": {
+        "total": 54,
+        "prompt": 54,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T17:58:34.204Z",
+      "reservedAt": "2026-12-07T17:58:34.204Z",
+      "settledAt": "2026-12-07T17:58:39.181Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 4975,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T17:58:39.181Z"
+    }
+  ],
+  "cacheHits": [
+    {
+      "id": "emb-1796666334285-p4yw0d:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-recovery-m07420-active"
+      },
+      "at": "2026-12-07T17:58:54.286Z"
+    },
+    {
+      "id": "emb-1796666334292-yx8lis:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-recovery-m07420-active"
+      },
+      "at": "2026-12-07T17:58:54.293Z"
+    },
+    {
+      "id": "emb-1796668421927-wq8oow:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-recovery-m07420-active"
+      },
+      "at": "2026-12-07T18:33:41.928Z"
+    }
+  ]
+}

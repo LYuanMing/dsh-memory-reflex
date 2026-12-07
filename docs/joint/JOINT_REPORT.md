@@ -7,8 +7,8 @@
 - J0：**通过（有明确限制）**。隔离 OpenViking 1967（strict pre-write guard）、1949 embedding、1969 Fact API 可用；用户 joint、独立 storage、独立凭证。生产 1934/1939 未连接，生产写入 0，未重启用户 DSH。
 - J1：**部分通过**。原生安全写入有两个允许的非破坏正控制（新增独立事实、追加证据）和三个拒绝/复核（同 ID 改值拒绝、审查后并发写拒绝、认识状态升级转 review）；一个受控 ADD_EVIDENCE 事务真实走通 Commit → Worker → Proposal → Authority receipt → Executor → 统一发布 → Fact API 重载 → Reflex 读取。删除/迁移/多 Topic 原子性仍不支持。
 - P2：054 max_tokens 注入 F037；054 api_base 作为 URL 标量注入 F037；070 combined 注入 F027（含 slotframes 公式与 run_meta 字段）；070 status 合理 abstain。F037 正文是 2026-12-02 的 assistant 配置报告，不能据此断言生产当前就是 16384。
-- J2：**启动门阻塞**。T3/T6、真实 bge-m3 索引、C=2ad8d3e 基线、provider 与预算守卫已就绪；批准 5 次 embedding，实际发生 29 次（5 显式 + 24 次 OpenViking 系统目录元数据），因此 8 次任务运行一次也没有启动，completion 调用为 0。
-- 本轮新增真实 completion 调用 **0**；新增 embedding 调用 29 次（超限）。J3 **未授权**。
+- J2：**已完成但控制失败**。8 次任务运行记录，7 次可用，1 次 T3 A 污染无效；70 次 completion、313,481 tokens。T6 A/B/C/D 全部 6/6 通过；T3 B/C/D 分别 0/10、1/10、0/10，C/D 在决策前零注入。两次超过每次 60k token 上限（T3 A 61,423；T3 C 63,688）。不据此宣称记忆收益或损害。
+- 本轮新增真实 completion 调用 **70**；新增 embedding 调用 29 次（历史超限）+ 恢复窗口 2 次；J3 **未授权**。
 
 ## 一、原生路径能否安全允许合法更新并拒绝不安全更新
 
@@ -61,17 +61,18 @@ N01-N08 案例投影仍是作者标签与 deterministic projection，不是本�
 
 ## 四、J2 是否有实际可执行任务、冻结语料及合法基线
 
-有可执行任务和真实语义索引，但启动门在任务前失败。
+有可执行任务、真实语义索引和合法 C 基线；8 次任务运行已执行。
 
-- T3 docs/joint/j2/tasks/T3/workspace/dao.py：DAO 路由登记，10 项隐藏检查，seed 0/10、reference 10/10。
-- T6 docs/joint/j2/tasks/T6/workspace/slug.py：例行 slug，6 项隐藏检查，seed 0/6、reference 6/6。
+- T3 docs/joint/j2/tasks/T3/workspace/dao.py：DAO 路由登记，10 项隐藏检查，seed 0/10、reference 10/10。实际 A(无效)/B/C/D = 0/10、0/10、1/10、0/10。任务 prompt 未给出 hidden 要求的返回 dict、sequence_mismatch reason、duplicate 语义，属于欠定任务，不足以评价记忆收益。
+- T6 docs/joint/j2/tasks/T6/workspace/slug.py：例行 slug，6 项隐藏检查，seed 0/6、reference 6/6；A/B/C/D 均 6/6。任务本身不需要记忆，因此只能证明无损害/无收益差异。
 - 外部判定 docs/joint/j2/judge/run_judge.py，隐藏用例在 judge/hidden；身份匹配、不允许 skipped。
 - 冻结语料 3 条 RFC 6550 DAO-ACK 事实，knowledgeCutoff 2026-12-07T00:00:00Z；127 归入拒绝是 fixture decision，不宣称 RFC 只有一种解读。
-- 真实语义索引：3 facts / 3 vectors / 1024 维 bge-m3，fact-index.json 40,864 B，manifest sha256 ba21810e...325a；不是 lexical fixture。B/C/D 预检查命中正确首选。
+- 真实语义索引：3 facts / 3 vectors / 1024 维 bge-m3；B/C/D 预检查命中正确首选。
 - C 基线 2ad8d3e，worktree D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e，605 tests / 586 pass / 19 skip / 0 fail。9a749c4 不是 C。
-- 预算：总 8 runs / 160 calls / 480k tokens / 90 min；每次 20 calls / 60k tokens / 10 min。model provider 已固定，未读 key、未发 completion 请求。
+- 预算：8 runs / 70 calls / 313,481 tokens；上限 160 calls / 480,000 tokens / 90 min。每次 60k token 上限未严格满足：T3 A 61,423、T3 C 63,688。T3 A 因读取冻结语料被判 invalid_contaminated，不重跑；7 次可用。
+- C/D 的 stage audit 均显示 `fact_index_query` 但 `pre_step_decision` 注入 0 条；B 的 T3 运行调用官方 `mcp__openviking__search/find` 得到正确分档，但在 60k 前未完成实现。
 
-阻塞：拒绝的 5 次 embedding 上限被 29 次真实请求突破。5 次是显式索引构建；24 次是 OpenViking 首次创建系统目录时自动为目录 abstract/overview 调用 Ollama。J2_PREFLIGHT 7 项中 embedding_budget_respected=false；8 次任务运行 0 次启动；completion 调用 0。J2_TASK_STATE=blocked_at_launch_gate_embedding_budget_exceeded。
+结论：本轮不能证明 Memory Reflex 提升任务质量或资源效率，也不能证明其损害；T6 全通过但不需要记忆，T3 欠定且 C/D 未注入。J2 状态为 completed_with_control_failures，不是 clean pass。历史 5 次 embedding 授权仍为 EXCEEDED（29 次）。
 
 ## 五、证据与边界
 

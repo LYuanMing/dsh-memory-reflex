@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-07T15:37:11.547Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_BLOCKED_AT_LAUNCH_GATE__J3_NOT_AUTHORIZED",
+  "generatedAt": "2026-12-07T18:49:11.276Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__J3_NOT_AUTHORIZED",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -12,8 +12,8 @@
       "detail": "P0 native two allowed positives (independent add, evidence add) and three refusals (same-id value change, CAS-after-review, epistemic upgrade review); one controlled Worker ADD_EVIDENCE transaction with authority receipt and unified publication; Fact API generation switch and Reflex reads pass in isolation. Destructive/multi-topic migration remains review; production not connected."
     },
     "J2": {
-      "status": "blocked_at_launch_gate",
-      "detail": "T3/T6 and a real bge-m3 index are frozen; 5 approved embedding calls became 29 due to OpenViking system-directory vectorization; 0 of 8 task runs started; 0 completion calls."
+      "status": "completed_with_control_failures",
+      "detail": "8 task run records, 7 usable, 1 invalid_contaminated (T3 A); 70 completion calls, 313,481 observed tokens; T6 A/B/C/D all passed 6/6; T3 B/C/D failed 0/10, 1/10, 0/10 with no Reflex injections in C/D; two runs exceeded the per-run 60,000-token ceiling (T3 A 61,423; T3 C 63,688)."
     },
     "J3": {
       "status": "not_authorized",
@@ -62,7 +62,10 @@
     "p0NegativeCases": 2,
     "workerApply": "one controlled ADD_EVIDENCE completed with valid receipt",
     "reflexInjection": "054 F037 pass; 054 api_base pass; 070 combined pass; 070 status abstain",
-    "p0ReviewCases": 1
+    "p0ReviewCases": 1,
+    "j2Runs": 8,
+    "j2UsableRuns": 7,
+    "j2InvalidRuns": 1
   },
   "identity": {
     "f001a": "pass",
@@ -105,19 +108,33 @@
     "p2Contract": "currentUse is lifecycle eligibility only; trusted current-use needs an explicit authority field; lifecycle, freshness, semantic support and epistemic status are separate."
   },
   "realTaskBenefit": {
-    "status": "not_established",
-    "runs": 0,
-    "reason": "launch gate failed on embedding budget"
+    "status": "not_established_due_task_validity_and_control_failure",
+    "runs": 8,
+    "usableRuns": 7,
+    "detail": "T6 was routine and all arms passed; T3 was underdetermined and all usable arms failed; C/D injected zero facts; no causal memory-benefit claim is allowed."
   },
   "budget": {
-    "newRealModelCalls": 0,
-    "newTokens": 0,
-    "recordedResponses": 2,
+    "newRealModelCalls": 70,
+    "newTokens": 313481,
+    "recordedResponses": 70,
     "historicalTokens": 3205,
     "totalUsageVerified": false,
     "newEmbeddingCalls": 29,
     "approvedEmbeddingCalls": 5,
-    "embeddingVerdict": "EXCEEDED"
+    "embeddingVerdict": "EXCEEDED",
+    "j2TaskCalls": 70,
+    "j2TaskTokens": 313481,
+    "j2PerRunTokenOverruns": [
+      {
+        "runId": "j2-t3-a-1796666663322",
+        "tokens": 61423
+      },
+      {
+        "runId": "j2-t3-c-1796668823792",
+        "tokens": 63688
+      }
+    ],
+    "j2StrictPerRunCapSatisfied": false
   },
   "independentReview": {
     "status": "not_completed",
@@ -133,14 +150,15 @@
     "scope": "J0/J1 plus J2 8-run pilot",
     "j2Start": true,
     "j2RunsAuthorized": 8,
-    "j2RunsStarted": 0,
-    "j2BlockedAtLaunchGate": true,
-    "j3": false
+    "j2RunsStarted": 8,
+    "j2BlockedAtLaunchGate": false,
+    "j3": false,
+    "j2CompletedWithControlFailures": true
   },
   "releaseGate": {
     "status": "blocked",
     "blockers": [
-      "J2 task benefit not measured: launch gate failed on 29-vs-5 embedding budget",
+      "J2 causal benefit not established; T3 task contract underdetermined and two per-run token caps exceeded",
       "Destructive delete/rename/move and multi-topic migration remain review",
       "P0 guard patch not deployed to production",
       "070 status only abstains; partial historical state not surfaced",
@@ -148,18 +166,21 @@
     ]
   },
   "p4b": "PARTIAL",
-  "p4cTaskCausal": "blocked_at_launch_gate",
+  "p4cTaskCausal": "completed_with_control_failures",
   "nextMinimumWork": [
-    "Authorize the 24 directory-metadata embeddings or disable automatic system-directory vectorization",
-    "Connect the request-level budget gateway and run one A/B/C/D smoke before the 8-run pilot",
+    "Redesign T3 with an explicit return contract and a task that genuinely requires the frozen knowledge",
+    "Make the per-run token ceiling a hard pre-request and settlement check with a safety margin",
     "Keep destructive delete/rename/move and multi-topic migration in review",
     "Obtain independent review of the packaged evidence"
   ],
   "j2Evidence": {
     "freeze": "docs/joint/j2/J2_FREEZE.json",
     "overrun": "docs/joint/j2/J2_EMBEDDING_OVERRUN.json",
+    "budget": "docs/joint/j2/evidence/J2_TASK_BUDGET.json",
+    "invalidRuns": "docs/joint/j2/evidence/J2_INVALID_RUNS.json",
     "result": "docs/joint/j2/J2_TASK_CAUSAL_RESULT.json",
-    "report": "docs/joint/j2/J2_TASK_CAUSAL_REPORT.md"
+    "report": "docs/joint/j2/J2_TASK_CAUSAL_REPORT.md",
+    "p0Correction": "docs/joint/evidence/P0_EVIDENCE_CORRECTION.json"
   },
   "consumerGenerationSwitch": {
     "status": "pass_isolated",
@@ -175,5 +196,15 @@
     "manifest": "JOINT_DELIVERY_SHA256.json",
     "zip": "JOINT_J1_EVIDENCE.zip",
     "note": "Hashes are recorded inside the manifest and ZIP; this JSON is itself a manifest member."
+  },
+  "j2Control": {
+    "isolation": "Node fs guard preload; hidden/credentials EACCES; shell and fs-search disabled; not an OS account boundary",
+    "runCount": 8,
+    "usableRuns": 7,
+    "invalidRuns": [
+      "j2-t3-a-1796666663322"
+    ],
+    "preflightFailures": 1,
+    "strictPerRunTokenCap": false
   }
 }

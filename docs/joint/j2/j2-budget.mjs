@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 export class J2BudgetExceeded extends Error {
@@ -21,30 +21,70 @@ export const J2_DEFAULT_POLICY = Object.freeze({
 });
 
 const iso = (ms) => new Date(ms).toISOString();
+const sleep = (ms) => {
+  const end = Date.now() + ms;
+  while (Date.now() < end) { /* bounded synchronous lock wait */ }
+};
 const emptyLedger = (policy, nowMs) => ({
-  schemaVersion: 1,
+  schemaVersion: 2,
   kind: "j2-call-budget-ledger",
   policy: { ...policy },
   createdAt: iso(nowMs),
   updatedAt: iso(nowMs),
   runs: [],
-  calls: []
+  calls: [],
+  cacheHits: []
 });
+
+function normalizeLedger(ledger, policy, nowMs) {
+  if (!ledger || typeof ledger !== "object") return emptyLedger(policy, nowMs);
+  if (!Array.isArray(ledger.runs) || !Array.isArray(ledger.calls)) {
+    throw new Error("invalid ledger: runs and calls must be arrays");
+  }
+  if (!Array.isArray(ledger.cacheHits)) ledger.cacheHits = [];
+  if (!ledger.policy || typeof ledger.policy !== "object") ledger.policy = { ...policy };
+  return ledger;
+}
 
 export class J2Budget {
   constructor(path, { policy = {}, ledger = null, now = () => Date.now() } = {}) {
     this.path = path;
     this.policy = { ...J2_DEFAULT_POLICY, ...policy };
     this.now = now;
-    this.ledger = ledger ?? emptyLedger(this.policy, this.now());
-    if (!Array.isArray(this.ledger.runs) || !Array.isArray(this.ledger.calls)) {
-      throw new Error("invalid ledger: runs and calls must be arrays");
-    }
+    this.ledger = normalizeLedger(ledger, this.policy, this.now());
+    this.lockWaitMs = 10000;
   }
 
   static load(path, options = {}) {
     if (!existsSync(path)) return new J2Budget(path, options);
     return new J2Budget(path, { ...options, ledger: JSON.parse(readFileSync(path, "utf8")) });
+  }
+
+  _locked(fn) {
+    if (!this.path) return fn();
+    const lockPath = this.path + ".lock";
+    let fd = null;
+    const started = Date.now();
+    while (fd === null) {
+      try {
+        fd = openSync(lockPath, "wx");
+      } catch (error) {
+        if (error?.code !== "EEXIST") throw error;
+        if (Date.now() - started > this.lockWaitMs) {
+          throw new J2BudgetExceeded("ledger_lock_timeout", "could not acquire J2 budget ledger lock");
+        }
+        sleep(5);
+      }
+    }
+    try {
+      if (existsSync(this.path)) {
+        this.ledger = normalizeLedger(JSON.parse(readFileSync(this.path, "utf8")), this.policy, this.now());
+      }
+      return fn();
+    } finally {
+      try { closeSync(fd); } catch { /* ignore */ }
+      try { unlinkSync(lockPath); } catch { /* ignore */ }
+    }
   }
 
   save() {
@@ -60,38 +100,42 @@ export class J2Budget {
 
   startRun(runId) {
     if (!runId) throw new Error("runId is required");
-    if (this.run(runId)) throw new J2BudgetExceeded("duplicate_run", "run id already recorded: " + runId);
-    if (this.ledger.runs.length >= this.policy.maxRuns) {
-      throw new J2BudgetExceeded("run_cap", "run budget blocked: run_cap", { runs: this.ledger.runs.length });
-    }
-    if (this.ledger.runs.some((run) => run.status === "running")) {
-      throw new J2BudgetExceeded("run_active", "another run is already active");
-    }
-    const run = {
-      id: runId,
-      status: "running",
-      startedAt: iso(this.now()),
-      endedAt: null,
-      calls: 0,
-      observedTokens: 0,
-      reservedTokens: 0,
-      unknownTokenCalls: 0
-    };
-    this.ledger.runs.push(run);
-    this._recountRun(run);
-    this.save();
-    return run;
+    return this._locked(() => {
+      if (this.run(runId)) throw new J2BudgetExceeded("duplicate_run", "run id already recorded: " + runId);
+      if (this.ledger.runs.length >= this.policy.maxRuns) {
+        throw new J2BudgetExceeded("run_cap", "run budget blocked: run_cap", { runs: this.ledger.runs.length });
+      }
+      if (this.ledger.runs.some((run) => run.status === "running")) {
+        throw new J2BudgetExceeded("run_active", "another run is already active");
+      }
+      const run = {
+        id: runId,
+        status: "running",
+        startedAt: iso(this.now()),
+        endedAt: null,
+        calls: 0,
+        observedTokens: 0,
+        reservedTokens: 0,
+        unknownTokenCalls: 0
+      };
+      this.ledger.runs.push(run);
+      this._recountRun(run);
+      this.save();
+      return run;
+    });
   }
 
   endRun(runId, status = "completed") {
-    const run = this.run(runId);
-    if (!run) throw new Error("unknown run id: " + runId);
-    if (!["completed", "failed"].includes(status)) throw new Error("invalid run status: " + status);
-    run.status = status;
-    run.endedAt = iso(this.now());
-    this._recountRun(run);
-    this.save();
-    return run;
+    return this._locked(() => {
+      const run = this.run(runId);
+      if (!run) throw new Error("unknown run id: " + runId);
+      if (!["completed", "failed"].includes(status)) throw new Error("invalid run status: " + status);
+      run.status = status;
+      run.endedAt = iso(this.now());
+      this._recountRun(run);
+      this.save();
+      return run;
+    });
   }
 
   totals() {
@@ -113,6 +157,7 @@ export class J2Budget {
       reservedTokens: reserved,
       committedTokens: observed + reserved,
       unknownTokenCalls: unknown,
+      cacheHits: this.ledger.cacheHits.reduce((sum, hit) => sum + (Number(hit.count) || 0), 0),
       maxRuns: this.policy.maxRuns,
       maxCalls: this.policy.maxCalls,
       maxTokens: this.policy.maxTokens,
@@ -124,7 +169,10 @@ export class J2Budget {
     const run = this.run(runId);
     if (!run) return { ok: false, code: "unknown_run" };
     if (run.status !== "running") return { ok: false, code: "run_not_running" };
-    const estimate = Math.max(0, Number(estimatedTokens) || 0);
+    const estimate = Number(estimatedTokens);
+    if (!Number.isFinite(estimate) || estimate <= 0) {
+      return { ok: false, code: "missing_estimate", detail: "estimatedTokens must be a positive finite number" };
+    }
     const totals = this.totals();
     const runCalls = this.ledger.calls.filter((call) => call.runId === runId);
     const runCommitted = runCalls.reduce((sum, call) => {
@@ -151,49 +199,73 @@ export class J2Budget {
     return check;
   }
 
-  reserve({ id, runId, kind, estimatedTokens = 0, source = null, meta = {} }) {
+  reserve({ id, runId, kind, estimatedTokens, source = null, meta = {} }) {
     if (!id || !kind) throw new Error("id and kind are required");
-    if (this.ledger.calls.some((call) => call.id === id)) {
-      throw new J2BudgetExceeded("duplicate_id", "call id already recorded: " + id);
+    if (!Number.isFinite(Number(estimatedTokens)) || Number(estimatedTokens) <= 0) {
+      throw new J2BudgetExceeded("missing_estimate", "reservation requires a positive estimatedTokens value");
     }
-    this.assertCanStart({ runId, estimatedTokens });
-    const call = {
-      id,
-      runId,
-      kind,
-      status: "reserved",
-      source,
-      estimatedTokens: Math.max(0, Number(estimatedTokens) || 0),
-      tokens: null,
-      at: iso(this.now()),
-      meta
-    };
-    this.ledger.calls.push(call);
-    this._recountRun(this.run(runId));
-    this.save();
-    return call;
+    return this._locked(() => {
+      if (this.ledger.calls.some((call) => call.id === id)) {
+        throw new J2BudgetExceeded("duplicate_id", "call id already recorded: " + id);
+      }
+      this.assertCanStart({ runId, estimatedTokens });
+      const call = {
+        id,
+        runId,
+        kind,
+        status: "reserved",
+        source,
+        estimatedTokens: Math.ceil(Number(estimatedTokens)),
+        tokens: null,
+        at: iso(this.now()),
+        reservedAt: iso(this.now()),
+        settledAt: null,
+        meta
+      };
+      this.ledger.calls.push(call);
+      this._recountRun(this.run(runId));
+      this.save();
+      return call;
+    });
   }
 
   record(id, { status, tokens = null, latencyMs = null, detail = null } = {}) {
-    const call = this.ledger.calls.find((item) => item.id === id);
-    if (!call) throw new Error("unknown call id: " + id);
     if (!["ok", "failed", "unknown"].includes(status)) throw new Error("invalid status: " + status);
-    call.status = status;
-    call.latencyMs = latencyMs;
-    call.detail = detail;
-    if (tokens && Number.isFinite(tokens.total)) {
-      call.tokens = { ...tokens, unknown: false };
-    } else {
+    return this._locked(() => {
+      const call = this.ledger.calls.find((item) => item.id === id);
+      if (!call) throw new Error("unknown call id: " + id);
+      if (call.status !== "reserved" || call.settledAt) {
+        throw new J2BudgetExceeded("already_settled", "call already settled: " + id, { status: call.status });
+      }
       const estimate = Number(call.estimatedTokens) || 0;
-      call.tokens = { total: estimate > 0 ? estimate : null, unknown: true, estimated: estimate > 0 };
-    }
-    call.finishedAt = iso(this.now());
-    this._recountRun(this.run(call.runId));
-    this.save();
-    return call;
+      const total = Number(tokens?.total);
+      if (Number.isFinite(total) && total > 0) {
+        call.tokens = { ...tokens, total, unknown: false };
+      } else {
+        call.tokens = { total: estimate, unknown: true, estimated: true };
+        if (status === "ok") call.usageMissing = true;
+      }
+      call.status = status;
+      call.latencyMs = latencyMs;
+      call.detail = detail;
+      call.finishedAt = iso(this.now());
+      call.settledAt = iso(this.now());
+      this._recountRun(this.run(call.runId));
+      this.save();
+      return call;
+    });
+  }
+
+  recordCacheHit({ id, kind, count = 1, source = null, meta = {} } = {}) {
+    return this._locked(() => {
+      this.ledger.cacheHits.push({ id: id ?? null, kind: kind ?? "cache", count, source, meta, at: iso(this.now()) });
+      this.save();
+      return this.ledger.cacheHits.at(-1);
+    });
   }
 
   _recountRun(run) {
+    if (!run) return;
     const calls = this.ledger.calls.filter((call) => call.runId === run.id);
     run.calls = calls.length;
     run.observedTokens = calls.reduce((sum, call) => sum + (Number.isFinite(call.tokens?.total) && !call.tokens?.unknown ? call.tokens.total : 0), 0);

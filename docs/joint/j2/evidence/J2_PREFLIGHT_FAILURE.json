@@ -1,0 +1,14 @@
+{
+  "kind": "j2-task-preflight-failure",
+  "recordedAt": "2026-12-07T18:03:34.626Z",
+  "runId": "j2-t6-a-1796666554769",
+  "reason": "proxy omitted x-opencode-session; upstream returned 400 MissingSessionID before any task completion. No task answer was produced; this is a harness configuration failure, not a task attempt. The two failed requests are retained in the total-call accounting.",
+  "calls": 2,
+  "estimatedTokens": 11116,
+  "ledgerSha256": "bc7c463c16b4232be3b579abd255a225f7566256037e90aa2d6b03a52acd1b15",
+  "remediation": "proxy now sends x-opencode-session; fresh task ledger caps reduced by the preflight consumption",
+  "newCaps": {
+    "maxCalls": 158,
+    "maxTokens": 468884
+  }
+}

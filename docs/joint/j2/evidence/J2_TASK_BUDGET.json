@@ -1,0 +1,2255 @@
+{
+  "schemaVersion": 2,
+  "kind": "j2-call-budget-ledger",
+  "policy": {
+    "maxCalls": 158,
+    "maxTokens": 468884,
+    "maxWallClockMs": 5400000,
+    "maxRuns": 8,
+    "perRunMaxCalls": 20,
+    "perRunMaxTokens": 60000,
+    "perRunMaxWallClockMs": 600000
+  },
+  "createdAt": "2026-12-07T18:03:46.065Z",
+  "updatedAt": "2026-12-07T18:45:32.507Z",
+  "runs": [
+    {
+      "id": "j2-t6-a-1796666626061",
+      "status": "completed",
+      "startedAt": "2026-12-07T18:03:46.066Z",
+      "endedAt": "2026-12-07T18:04:13.883Z",
+      "calls": 7,
+      "observedTokens": 22518,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    },
+    {
+      "id": "j2-t3-a-1796666663322",
+      "status": "failed",
+      "startedAt": "2026-12-07T18:04:23.326Z",
+      "endedAt": "2026-12-07T18:05:50.612Z",
+      "calls": 7,
+      "observedTokens": 61423,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    },
+    {
+      "id": "j2-t3-b-1796668747551",
+      "status": "failed",
+      "startedAt": "2026-12-07T18:39:11.070Z",
+      "endedAt": "2026-12-07T18:39:55.493Z",
+      "calls": 9,
+      "observedTokens": 52165,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    },
+    {
+      "id": "j2-t3-c-1796668823792",
+      "status": "completed",
+      "startedAt": "2026-12-07T18:40:24.061Z",
+      "endedAt": "2026-12-07T18:41:59.197Z",
+      "calls": 14,
+      "observedTokens": 63688,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    },
+    {
+      "id": "j2-t3-d-1796668961444",
+      "status": "failed",
+      "startedAt": "2026-12-07T18:42:41.714Z",
+      "endedAt": "2026-12-07T18:44:05.829Z",
+      "calls": 17,
+      "observedTokens": 49978,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    },
+    {
+      "id": "j2-t6-b-1796669057338",
+      "status": "completed",
+      "startedAt": "2026-12-07T18:44:20.978Z",
+      "endedAt": "2026-12-07T18:44:39.249Z",
+      "calls": 6,
+      "observedTokens": 39975,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    },
+    {
+      "id": "j2-t6-c-1796669089728",
+      "status": "completed",
+      "startedAt": "2026-12-07T18:44:49.995Z",
+      "endedAt": "2026-12-07T18:45:04.190Z",
+      "calls": 5,
+      "observedTokens": 7895,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    },
+    {
+      "id": "j2-t6-d-1796669111157",
+      "status": "completed",
+      "startedAt": "2026-12-07T18:45:11.436Z",
+      "endedAt": "2026-12-07T18:45:32.507Z",
+      "calls": 5,
+      "observedTokens": 15839,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0
+    }
+  ],
+  "calls": [
+    {
+      "id": "call-j2-t6-a-1796666626061-001-1796666627915",
+      "runId": "j2-t6-a-1796666626061",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6739,
+      "tokens": {
+        "total": 2772,
+        "prompt": 2711,
+        "completion": 61,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:03:47.916Z",
+      "reservedAt": "2026-12-07T18:03:47.916Z",
+      "settledAt": "2026-12-07T18:03:50.411Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2643,
+        "stream": true,
+        "messages": 3,
+        "tools": 8
+      },
+      "latencyMs": 2494,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 859
+      },
+      "finishedAt": "2026-12-07T18:03:50.411Z"
+    },
+    {
+      "id": "call-j2-t6-a-1796666626061-002-1796666627923",
+      "runId": "j2-t6-a-1796666626061",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4377,
+      "tokens": {
+        "total": 278,
+        "prompt": 241,
+        "completion": 37,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:03:47.924Z",
+      "reservedAt": "2026-12-07T18:03:47.924Z",
+      "settledAt": "2026-12-07T18:03:50.715Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 281,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 2791,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 778
+      },
+      "finishedAt": "2026-12-07T18:03:50.715Z"
+    },
+    {
+      "id": "call-j2-t6-a-1796666626061-003-1796666630648",
+      "runId": "j2-t6-a-1796666626061",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6879,
+      "tokens": {
+        "total": 2890,
+        "prompt": 2821,
+        "completion": 69,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:03:50.648Z",
+      "reservedAt": "2026-12-07T18:03:50.648Z",
+      "settledAt": "2026-12-07T18:03:52.606Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2783,
+        "stream": true,
+        "messages": 6,
+        "tools": 8
+      },
+      "latencyMs": 1957,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 822
+      },
+      "finishedAt": "2026-12-07T18:03:52.606Z"
+    },
+    {
+      "id": "call-j2-t6-a-1796666626061-004-1796666632635",
+      "runId": "j2-t6-a-1796666626061",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 7049,
+      "tokens": {
+        "total": 3605,
+        "prompt": 3002,
+        "completion": 603,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:03:52.636Z",
+      "reservedAt": "2026-12-07T18:03:52.636Z",
+      "settledAt": "2026-12-07T18:03:59.081Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2953,
+        "stream": true,
+        "messages": 8,
+        "tools": 8
+      },
+      "latencyMs": 6444,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 8019
+      },
+      "finishedAt": "2026-12-07T18:03:59.081Z"
+    },
+    {
+      "id": "call-j2-t6-a-1796666626061-005-1796666639141",
+      "runId": "j2-t6-a-1796666626061",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 7714,
+      "tokens": {
+        "total": 3888,
+        "prompt": 3652,
+        "completion": 236,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:03:59.141Z",
+      "reservedAt": "2026-12-07T18:03:59.141Z",
+      "settledAt": "2026-12-07T18:04:02.951Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3618,
+        "stream": true,
+        "messages": 10,
+        "tools": 8
+      },
+      "latencyMs": 3808,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 3888
+      },
+      "finishedAt": "2026-12-07T18:04:02.951Z"
+    },
+    {
+      "id": "call-j2-t6-a-1796666626061-006-1796666642980",
+      "runId": "j2-t6-a-1796666626061",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 8000,
+      "tokens": {
+        "total": 4252,
+        "prompt": 3986,
+        "completion": 266,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:04:02.980Z",
+      "reservedAt": "2026-12-07T18:04:02.980Z",
+      "settledAt": "2026-12-07T18:04:06.415Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3904,
+        "stream": true,
+        "messages": 12,
+        "tools": 8
+      },
+      "latencyMs": 3434,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 3838
+      },
+      "finishedAt": "2026-12-07T18:04:06.415Z"
+    },
+    {
+      "id": "call-j2-t6-a-1796666626061-007-1796666646441",
+      "runId": "j2-t6-a-1796666626061",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 8322,
+      "tokens": {
+        "total": 4833,
+        "prompt": 4350,
+        "completion": 483,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:04:06.442Z",
+      "reservedAt": "2026-12-07T18:04:06.442Z",
+      "settledAt": "2026-12-07T18:04:12.948Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 4226,
+        "stream": true,
+        "messages": 14,
+        "tools": 8
+      },
+      "latencyMs": 6505,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 7276
+      },
+      "finishedAt": "2026-12-07T18:04:12.948Z"
+    },
+    {
+      "id": "call-j2-t3-a-1796666663322-001-1796666665133",
+      "runId": "j2-t3-a-1796666663322",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6815,
+      "tokens": {
+        "total": 2890,
+        "prompt": 2785,
+        "completion": 105,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:04:25.134Z",
+      "reservedAt": "2026-12-07T18:04:25.134Z",
+      "settledAt": "2026-12-07T18:04:27.966Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2719,
+        "stream": true,
+        "messages": 3,
+        "tools": 8
+      },
+      "latencyMs": 2830,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 1418
+      },
+      "finishedAt": "2026-12-07T18:04:27.966Z"
+    },
+    {
+      "id": "call-j2-t3-a-1796666663322-002-1796666665141",
+      "runId": "j2-t3-a-1796666663322",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4453,
+      "tokens": {
+        "total": 327,
+        "prompt": 315,
+        "completion": 12,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:04:25.141Z",
+      "reservedAt": "2026-12-07T18:04:25.141Z",
+      "settledAt": "2026-12-07T18:04:27.050Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 357,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 1907,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 393
+      },
+      "finishedAt": "2026-12-07T18:04:27.050Z"
+    },
+    {
+      "id": "call-j2-t3-a-1796666663322-003-1796666668234",
+      "runId": "j2-t3-a-1796666663322",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 7048,
+      "tokens": {
+        "total": 3075,
+        "prompt": 2998,
+        "completion": 77,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:04:28.235Z",
+      "reservedAt": "2026-12-07T18:04:28.235Z",
+      "settledAt": "2026-12-07T18:04:30.335Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2952,
+        "stream": true,
+        "messages": 6,
+        "tools": 8
+      },
+      "latencyMs": 2099,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 978
+      },
+      "finishedAt": "2026-12-07T18:04:30.335Z"
+    },
+    {
+      "id": "call-j2-t3-a-1796666663322-004-1796666670355",
+      "runId": "j2-t3-a-1796666663322",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 7371,
+      "tokens": {
+        "total": 3960,
+        "prompt": 3325,
+        "completion": 635,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:04:30.356Z",
+      "reservedAt": "2026-12-07T18:04:30.356Z",
+      "settledAt": "2026-12-07T18:04:38.826Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3275,
+        "stream": true,
+        "messages": 8,
+        "tools": 8
+      },
+      "latencyMs": 8468,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 10547
+      },
+      "finishedAt": "2026-12-07T18:04:38.826Z"
+    },
+    {
+      "id": "call-j2-t3-a-1796666663322-005-1796666679237",
+      "runId": "j2-t3-a-1796666663322",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 8075,
+      "tokens": {
+        "total": 5210,
+        "prompt": 4107,
+        "completion": 1103,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:04:39.238Z",
+      "reservedAt": "2026-12-07T18:04:39.238Z",
+      "settledAt": "2026-12-07T18:04:51.675Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3979,
+        "stream": true,
+        "messages": 11,
+        "tools": 8
+      },
+      "latencyMs": 12436,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 16426
+      },
+      "finishedAt": "2026-12-07T18:04:51.675Z"
+    },
+    {
+      "id": "call-j2-t3-a-1796666663322-006-1796666712881",
+      "runId": "j2-t3-a-1796666663322",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 15381,
+      "tokens": {
+        "total": 13781,
+        "prompt": 13523,
+        "completion": 258,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:05:12.882Z",
+      "reservedAt": "2026-12-07T18:05:12.882Z",
+      "settledAt": "2026-12-07T18:05:17.042Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 11285,
+        "stream": true,
+        "messages": 15,
+        "tools": 8
+      },
+      "latencyMs": 4159,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 3288
+      },
+      "finishedAt": "2026-12-07T18:05:17.042Z"
+    },
+    {
+      "id": "call-j2-t3-a-1796666663322-007-1796666728726",
+      "runId": "j2-t3-a-1796666663322",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 30522,
+      "tokens": {
+        "total": 32180,
+        "prompt": 31987,
+        "completion": 193,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:05:28.727Z",
+      "reservedAt": "2026-12-07T18:05:28.727Z",
+      "settledAt": "2026-12-07T18:05:33.092Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 26426,
+        "stream": true,
+        "messages": 19,
+        "tools": 8
+      },
+      "latencyMs": 4363,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 2415
+      },
+      "finishedAt": "2026-12-07T18:05:33.092Z"
+    },
+    {
+      "id": "emb-1796668755454-ztx5i0:miss",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 235,
+      "tokens": {
+        "total": 190,
+        "prompt": 190,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:15.455Z",
+      "reservedAt": "2026-12-07T18:39:15.455Z",
+      "settledAt": "2026-12-07T18:39:18.413Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 2958,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:39:18.413Z"
+    },
+    {
+      "id": "call-j2-t3-b-1796668747551-001-1796668758533",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 12908,
+      "tokens": {
+        "total": 9392,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:18.534Z",
+      "reservedAt": "2026-12-07T18:39:18.534Z",
+      "settledAt": "2026-12-07T18:39:21.478Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 8812,
+        "stream": true,
+        "messages": 4,
+        "tools": 29
+      },
+      "latencyMs": 2944,
+      "detail": {
+        "exactUsage": false,
+        "outputEstimate": 580
+      },
+      "finishedAt": "2026-12-07T18:39:21.478Z"
+    },
+    {
+      "id": "call-j2-t3-b-1796668747551-002-1796668758543",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4453,
+      "tokens": {
+        "total": 325,
+        "prompt": 315,
+        "completion": 10,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:18.544Z",
+      "reservedAt": "2026-12-07T18:39:18.544Z",
+      "settledAt": "2026-12-07T18:39:20.466Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 357,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 1920,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 297
+      },
+      "finishedAt": "2026-12-07T18:39:20.466Z"
+    },
+    {
+      "id": "call-j2-t3-b-1796668747551-003-1796668761527",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 13066,
+      "tokens": {
+        "total": 9774,
+        "prompt": 9668,
+        "completion": 106,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:21.528Z",
+      "reservedAt": "2026-12-07T18:39:21.528Z",
+      "settledAt": "2026-12-07T18:39:23.310Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 8970,
+        "stream": true,
+        "messages": 7,
+        "tools": 29
+      },
+      "latencyMs": 1781,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 1065
+      },
+      "finishedAt": "2026-12-07T18:39:23.310Z"
+    },
+    {
+      "id": "call-j2-t3-b-1796668747551-004-1796668763379",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 13226,
+      "tokens": {
+        "total": 10008,
+        "prompt": 9817,
+        "completion": 191,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:23.380Z",
+      "reservedAt": "2026-12-07T18:39:23.380Z",
+      "settledAt": "2026-12-07T18:39:26.104Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 9130,
+        "stream": true,
+        "messages": 10,
+        "tools": 29
+      },
+      "latencyMs": 2722,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 2406
+      },
+      "finishedAt": "2026-12-07T18:39:26.104Z"
+    },
+    {
+      "id": "emb-1796668766124-mb2fcw:miss",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 31,
+      "tokens": {
+        "total": 17,
+        "prompt": 17,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:26.125Z",
+      "reservedAt": "2026-12-07T18:39:26.125Z",
+      "settledAt": "2026-12-07T18:39:26.186Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 60,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:39:26.186Z"
+    },
+    {
+      "id": "call-j2-t3-b-1796668747551-005-1796668766226",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 13600,
+      "tokens": {
+        "total": 10533,
+        "prompt": 10313,
+        "completion": 220,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:26.227Z",
+      "reservedAt": "2026-12-07T18:39:26.227Z",
+      "settledAt": "2026-12-07T18:39:29.224Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 9504,
+        "stream": true,
+        "messages": 13,
+        "tools": 29
+      },
+      "latencyMs": 2995,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 3172
+      },
+      "finishedAt": "2026-12-07T18:39:29.223Z"
+    },
+    {
+      "id": "call-j2-t3-b-1796668747551-006-1796668769288",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 14283,
+      "tokens": {
+        "total": 11902,
+        "prompt": 11120,
+        "completion": 782,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:29.289Z",
+      "reservedAt": "2026-12-07T18:39:29.289Z",
+      "settledAt": "2026-12-07T18:39:37.859Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 10187,
+        "stream": true,
+        "messages": 16,
+        "tools": 29
+      },
+      "latencyMs": 8568,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 12246
+      },
+      "finishedAt": "2026-12-07T18:39:37.859Z"
+    },
+    {
+      "id": "emb-1796668777876-zq1gx3:miss",
+      "runId": "j2-t3-b-1796668747551",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 47,
+      "tokens": {
+        "total": 24,
+        "prompt": 24,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:39:37.877Z",
+      "reservedAt": "2026-12-07T18:39:37.877Z",
+      "settledAt": "2026-12-07T18:39:37.943Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 65,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:39:37.943Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-001-1796668826561",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5447,
+      "tokens": {
+        "total": 1548,
+        "prompt": 1480,
+        "completion": 68,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:26.562Z",
+      "reservedAt": "2026-12-07T18:40:26.562Z",
+      "settledAt": "2026-12-07T18:40:28.523Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1351,
+        "stream": true,
+        "messages": 3,
+        "tools": 5
+      },
+      "latencyMs": 1961,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 862
+      },
+      "finishedAt": "2026-12-07T18:40:28.523Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-002-1796668826570",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4453,
+      "tokens": {
+        "total": 325,
+        "prompt": 315,
+        "completion": 10,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:26.571Z",
+      "reservedAt": "2026-12-07T18:40:26.571Z",
+      "settledAt": "2026-12-07T18:40:28.453Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 357,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 1881,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 298
+      },
+      "finishedAt": "2026-12-07T18:40:28.453Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-003-1796668828569",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5835,
+      "tokens": {
+        "total": 2048,
+        "prompt": 1842,
+        "completion": 206,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:28.570Z",
+      "reservedAt": "2026-12-07T18:40:28.570Z",
+      "settledAt": "2026-12-07T18:40:31.829Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1739,
+        "stream": true,
+        "messages": 6,
+        "tools": 5
+      },
+      "latencyMs": 3258,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 3145
+      },
+      "finishedAt": "2026-12-07T18:40:31.829Z"
+    },
+    {
+      "id": "emb-1796668831847-pkcw8a:miss",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 143,
+        "prompt": 143,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:31.848Z",
+      "reservedAt": "2026-12-07T18:40:31.848Z",
+      "settledAt": "2026-12-07T18:40:31.975Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 126,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:40:31.975Z"
+    },
+    {
+      "id": "emb-1796668831853-4vos8a:miss",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 143,
+        "prompt": 143,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:31.855Z",
+      "reservedAt": "2026-12-07T18:40:31.855Z",
+      "settledAt": "2026-12-07T18:40:32.061Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 204,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:40:32.061Z"
+    },
+    {
+      "id": "emb-1796668831883-hg0n6t:miss",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 143,
+        "prompt": 143,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:31.884Z",
+      "reservedAt": "2026-12-07T18:40:31.884Z",
+      "settledAt": "2026-12-07T18:40:32.141Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 255,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:40:32.141Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-004-1796668832166",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6278,
+      "tokens": {
+        "total": 2572,
+        "prompt": 2263,
+        "completion": 309,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:32.167Z",
+      "reservedAt": "2026-12-07T18:40:32.167Z",
+      "settledAt": "2026-12-07T18:40:35.855Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2182,
+        "stream": true,
+        "messages": 11,
+        "tools": 5
+      },
+      "latencyMs": 3687,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 4646
+      },
+      "finishedAt": "2026-12-07T18:40:35.855Z"
+    },
+    {
+      "id": "emb-1796668835877-hig467:miss",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 144,
+        "prompt": 144,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:35.879Z",
+      "reservedAt": "2026-12-07T18:40:35.879Z",
+      "settledAt": "2026-12-07T18:40:36.000Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 121,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:40:36.000Z"
+    },
+    {
+      "id": "emb-1796668835883-gjvgi0:miss",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 144,
+        "prompt": 144,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:35.884Z",
+      "reservedAt": "2026-12-07T18:40:35.884Z",
+      "settledAt": "2026-12-07T18:40:36.082Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 197,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:40:36.082Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-005-1796668835906",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6868,
+      "tokens": {
+        "total": 4000,
+        "prompt": 2837,
+        "completion": 1163,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:35.907Z",
+      "reservedAt": "2026-12-07T18:40:35.907Z",
+      "settledAt": "2026-12-07T18:40:46.737Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2772,
+        "stream": true,
+        "messages": 17,
+        "tools": 5
+      },
+      "latencyMs": 10828,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 17307
+      },
+      "finishedAt": "2026-12-07T18:40:46.737Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-006-1796668846785",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 8496,
+      "tokens": {
+        "total": 6189,
+        "prompt": 4520,
+        "completion": 1669,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:40:46.785Z",
+      "reservedAt": "2026-12-07T18:40:46.785Z",
+      "settledAt": "2026-12-07T18:41:00.654Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 4400,
+        "stream": true,
+        "messages": 28,
+        "tools": 5
+      },
+      "latencyMs": 13867,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 23333
+      },
+      "finishedAt": "2026-12-07T18:41:00.654Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-007-1796668860705",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 10517,
+      "tokens": {
+        "total": 9403,
+        "prompt": 6699,
+        "completion": 2704,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:41:00.705Z",
+      "reservedAt": "2026-12-07T18:41:00.705Z",
+      "settledAt": "2026-12-07T18:41:26.024Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 6421,
+        "stream": true,
+        "messages": 39,
+        "tools": 5
+      },
+      "latencyMs": 25317,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 39830
+      },
+      "finishedAt": "2026-12-07T18:41:26.024Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-008-1796668886108",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 14266,
+      "tokens": {
+        "total": 13059,
+        "prompt": 10480,
+        "completion": 2579,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:41:26.109Z",
+      "reservedAt": "2026-12-07T18:41:26.109Z",
+      "settledAt": "2026-12-07T18:41:50.581Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 10170,
+        "stream": true,
+        "messages": 60,
+        "tools": 5
+      },
+      "latencyMs": 24472,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 40109
+      },
+      "finishedAt": "2026-12-07T18:41:50.581Z"
+    },
+    {
+      "id": "call-j2-t3-c-1796668823792-009-1796668910631",
+      "runId": "j2-t3-c-1796668823792",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 17161,
+      "tokens": {
+        "total": 23827,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:41:50.632Z",
+      "reservedAt": "2026-12-07T18:41:50.632Z",
+      "settledAt": "2026-12-07T18:41:58.045Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 13065,
+        "stream": true,
+        "messages": 62,
+        "tools": 5
+      },
+      "latencyMs": 7411,
+      "detail": {
+        "exactUsage": false,
+        "outputEstimate": 10762
+      },
+      "finishedAt": "2026-12-07T18:41:58.045Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-001-1796668964216",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5447,
+      "tokens": {
+        "total": 1515,
+        "prompt": 1480,
+        "completion": 35,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:44.217Z",
+      "reservedAt": "2026-12-07T18:42:44.217Z",
+      "settledAt": "2026-12-07T18:42:46.566Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1351,
+        "stream": true,
+        "messages": 3,
+        "tools": 5
+      },
+      "latencyMs": 2347,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 494
+      },
+      "finishedAt": "2026-12-07T18:42:46.566Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-002-1796668964225",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4453,
+      "tokens": {
+        "total": 326,
+        "prompt": 315,
+        "completion": 11,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:44.226Z",
+      "reservedAt": "2026-12-07T18:42:44.226Z",
+      "settledAt": "2026-12-07T18:42:46.087Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 357,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 1857,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 347
+      },
+      "finishedAt": "2026-12-07T18:42:46.087Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-003-1796668966598",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5546,
+      "tokens": {
+        "total": 1627,
+        "prompt": 1558,
+        "completion": 69,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:46.599Z",
+      "reservedAt": "2026-12-07T18:42:46.599Z",
+      "settledAt": "2026-12-07T18:42:48.110Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1450,
+        "stream": true,
+        "messages": 5,
+        "tools": 5
+      },
+      "latencyMs": 1510,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 887
+      },
+      "finishedAt": "2026-12-07T18:42:48.110Z"
+    },
+    {
+      "id": "emb-1796668968135-2pc5wg:miss",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 143,
+        "prompt": 143,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:48.136Z",
+      "reservedAt": "2026-12-07T18:42:48.136Z",
+      "settledAt": "2026-12-07T18:42:48.258Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 121,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:42:48.258Z"
+    },
+    {
+      "id": "emb-1796668968141-z6y5b2:miss",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 143,
+        "prompt": 143,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:48.144Z",
+      "reservedAt": "2026-12-07T18:42:48.144Z",
+      "settledAt": "2026-12-07T18:42:48.340Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 194,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:42:48.340Z"
+    },
+    {
+      "id": "emb-1796668968164-bzb4n5:miss",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 143,
+        "prompt": 143,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:48.165Z",
+      "reservedAt": "2026-12-07T18:42:48.165Z",
+      "settledAt": "2026-12-07T18:42:48.420Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 253,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:42:48.420Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-004-1796668968445",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5924,
+      "tokens": {
+        "total": 2172,
+        "prompt": 1933,
+        "completion": 239,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:48.446Z",
+      "reservedAt": "2026-12-07T18:42:48.446Z",
+      "settledAt": "2026-12-07T18:42:51.481Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1828,
+        "stream": true,
+        "messages": 8,
+        "tools": 5
+      },
+      "latencyMs": 3033,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 4051
+      },
+      "finishedAt": "2026-12-07T18:42:51.481Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-005-1796668971516",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6283,
+      "tokens": {
+        "total": 2377,
+        "prompt": 2280,
+        "completion": 97,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:51.516Z",
+      "reservedAt": "2026-12-07T18:42:51.516Z",
+      "settledAt": "2026-12-07T18:42:53.047Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2187,
+        "stream": true,
+        "messages": 11,
+        "tools": 5
+      },
+      "latencyMs": 1529,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 1477
+      },
+      "finishedAt": "2026-12-07T18:42:53.047Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-006-1796668973082",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6490,
+      "tokens": {
+        "total": 2609,
+        "prompt": 2484,
+        "completion": 125,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:53.083Z",
+      "reservedAt": "2026-12-07T18:42:53.083Z",
+      "settledAt": "2026-12-07T18:42:55.165Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2394,
+        "stream": true,
+        "messages": 14,
+        "tools": 5
+      },
+      "latencyMs": 2080,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 1911
+      },
+      "finishedAt": "2026-12-07T18:42:55.165Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-007-1796668975203",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6745,
+      "tokens": {
+        "total": 3035,
+        "prompt": 2714,
+        "completion": 321,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:55.203Z",
+      "reservedAt": "2026-12-07T18:42:55.203Z",
+      "settledAt": "2026-12-07T18:42:58.769Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2649,
+        "stream": true,
+        "messages": 17,
+        "tools": 5
+      },
+      "latencyMs": 3564,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 4991
+      },
+      "finishedAt": "2026-12-07T18:42:58.769Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-008-1796668978807",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 7312,
+      "tokens": {
+        "total": 4059,
+        "prompt": 3256,
+        "completion": 803,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:42:58.807Z",
+      "reservedAt": "2026-12-07T18:42:58.807Z",
+      "settledAt": "2026-12-07T18:43:06.788Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3216,
+        "stream": true,
+        "messages": 22,
+        "tools": 5
+      },
+      "latencyMs": 7979,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 11955
+      },
+      "finishedAt": "2026-12-07T18:43:06.788Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-009-1796668986840",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 8450,
+      "tokens": {
+        "total": 6669,
+        "prompt": 4482,
+        "completion": 2187,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:43:06.841Z",
+      "reservedAt": "2026-12-07T18:43:06.841Z",
+      "settledAt": "2026-12-07T18:43:26.661Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 4354,
+        "stream": true,
+        "messages": 27,
+        "tools": 5
+      },
+      "latencyMs": 19819,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 32729
+      },
+      "finishedAt": "2026-12-07T18:43:26.661Z"
+    },
+    {
+      "id": "emb-1796669006684-cmj6sr:miss",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 143,
+        "prompt": 143,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:43:26.685Z",
+      "reservedAt": "2026-12-07T18:43:26.685Z",
+      "settledAt": "2026-12-07T18:43:26.814Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 127,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:43:26.814Z"
+    },
+    {
+      "id": "emb-1796669006692-oeyqjf:miss",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 143,
+      "tokens": {
+        "total": 143,
+        "prompt": 143,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:43:26.695Z",
+      "reservedAt": "2026-12-07T18:43:26.695Z",
+      "settledAt": "2026-12-07T18:43:26.906Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 209,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:43:26.906Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-010-1796669006739",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 10694,
+      "tokens": {
+        "total": 7191,
+        "prompt": 6971,
+        "completion": 220,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:43:26.740Z",
+      "reservedAt": "2026-12-07T18:43:26.740Z",
+      "settledAt": "2026-12-07T18:43:30.218Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 6598,
+        "stream": true,
+        "messages": 34,
+        "tools": 5
+      },
+      "latencyMs": 3476,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 3377
+      },
+      "finishedAt": "2026-12-07T18:43:30.218Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-011-1796669010246",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 11240,
+      "tokens": {
+        "total": 7738,
+        "prompt": 7483,
+        "completion": 255,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:43:30.247Z",
+      "reservedAt": "2026-12-07T18:43:30.247Z",
+      "settledAt": "2026-12-07T18:43:33.158Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 7144,
+        "stream": true,
+        "messages": 38,
+        "tools": 5
+      },
+      "latencyMs": 2909,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 3573
+      },
+      "finishedAt": "2026-12-07T18:43:33.158Z"
+    },
+    {
+      "id": "call-j2-t3-d-1796668961444-012-1796669013199",
+      "runId": "j2-t3-d-1796668961444",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 11818,
+      "tokens": {
+        "total": 9945,
+        "prompt": 8042,
+        "completion": 1903,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:43:33.200Z",
+      "reservedAt": "2026-12-07T18:43:33.200Z",
+      "settledAt": "2026-12-07T18:43:49.252Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 7722,
+        "stream": true,
+        "messages": 45,
+        "tools": 5
+      },
+      "latencyMs": 16050,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 27299
+      },
+      "finishedAt": "2026-12-07T18:43:49.252Z"
+    },
+    {
+      "id": "emb-1796669065530-hn6v9r:miss",
+      "runId": "j2-t6-b-1796669057338",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 133,
+      "tokens": {
+        "total": 102,
+        "prompt": 102,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:25.531Z",
+      "reservedAt": "2026-12-07T18:44:25.531Z",
+      "settledAt": "2026-12-07T18:44:25.628Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 96,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-07T18:44:25.628Z"
+    },
+    {
+      "id": "call-j2-t6-b-1796669057338-001-1796669065733",
+      "runId": "j2-t6-b-1796669057338",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 12832,
+      "tokens": {
+        "total": 9505,
+        "prompt": 9482,
+        "completion": 23,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:25.734Z",
+      "reservedAt": "2026-12-07T18:44:25.734Z",
+      "settledAt": "2026-12-07T18:44:28.193Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 8736,
+        "stream": true,
+        "messages": 4,
+        "tools": 29
+      },
+      "latencyMs": 2458,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 332
+      },
+      "finishedAt": "2026-12-07T18:44:28.193Z"
+    },
+    {
+      "id": "call-j2-t6-b-1796669057338-002-1796669065746",
+      "runId": "j2-t6-b-1796669057338",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4377,
+      "tokens": {
+        "total": 250,
+        "prompt": 241,
+        "completion": 9,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:25.746Z",
+      "reservedAt": "2026-12-07T18:44:25.746Z",
+      "settledAt": "2026-12-07T18:44:27.347Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 281,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 1599,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 345
+      },
+      "finishedAt": "2026-12-07T18:44:27.347Z"
+    },
+    {
+      "id": "call-j2-t6-b-1796669057338-003-1796669068224",
+      "runId": "j2-t6-b-1796669057338",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 12913,
+      "tokens": {
+        "total": 9588,
+        "prompt": 9548,
+        "completion": 40,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:28.225Z",
+      "reservedAt": "2026-12-07T18:44:28.225Z",
+      "settledAt": "2026-12-07T18:44:29.552Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 8817,
+        "stream": true,
+        "messages": 6,
+        "tools": 29
+      },
+      "latencyMs": 1325,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 512
+      },
+      "finishedAt": "2026-12-07T18:44:29.552Z"
+    },
+    {
+      "id": "call-j2-t6-b-1796669057338-004-1796669069584",
+      "runId": "j2-t6-b-1796669057338",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 13066,
+      "tokens": {
+        "total": 10004,
+        "prompt": 9704,
+        "completion": 300,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:29.585Z",
+      "reservedAt": "2026-12-07T18:44:29.585Z",
+      "settledAt": "2026-12-07T18:44:32.716Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 8970,
+        "stream": true,
+        "messages": 8,
+        "tools": 29
+      },
+      "latencyMs": 3129,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 4064
+      },
+      "finishedAt": "2026-12-07T18:44:32.716Z"
+    },
+    {
+      "id": "call-j2-t6-b-1796669057338-005-1796669072761",
+      "runId": "j2-t6-b-1796669057338",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 13417,
+      "tokens": {
+        "total": 10526,
+        "prompt": 10070,
+        "completion": 456,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:32.762Z",
+      "reservedAt": "2026-12-07T18:44:32.762Z",
+      "settledAt": "2026-12-07T18:44:38.102Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 9321,
+        "stream": true,
+        "messages": 10,
+        "tools": 29
+      },
+      "latencyMs": 5338,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 6261
+      },
+      "finishedAt": "2026-12-07T18:44:38.102Z"
+    },
+    {
+      "id": "call-j2-t6-c-1796669089728-001-1796669092481",
+      "runId": "j2-t6-c-1796669089728",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5371,
+      "tokens": {
+        "total": 1435,
+        "prompt": 1406,
+        "completion": 29,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:52.482Z",
+      "reservedAt": "2026-12-07T18:44:52.482Z",
+      "settledAt": "2026-12-07T18:44:54.298Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1275,
+        "stream": true,
+        "messages": 3,
+        "tools": 5
+      },
+      "latencyMs": 1814,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 439
+      },
+      "finishedAt": "2026-12-07T18:44:54.298Z"
+    },
+    {
+      "id": "call-j2-t6-c-1796669089728-002-1796669092491",
+      "runId": "j2-t6-c-1796669089728",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4377,
+      "tokens": {
+        "total": 250,
+        "prompt": 241,
+        "completion": 9,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:52.492Z",
+      "reservedAt": "2026-12-07T18:44:52.492Z",
+      "settledAt": "2026-12-07T18:44:54.307Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 281,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 1811,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 296
+      },
+      "finishedAt": "2026-12-07T18:44:54.307Z"
+    },
+    {
+      "id": "call-j2-t6-c-1796669089728-003-1796669094346",
+      "runId": "j2-t6-c-1796669089728",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5465,
+      "tokens": {
+        "total": 1879,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:54.346Z",
+      "reservedAt": "2026-12-07T18:44:54.346Z",
+      "settledAt": "2026-12-07T18:44:55.803Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1369,
+        "stream": true,
+        "messages": 5,
+        "tools": 5
+      },
+      "latencyMs": 1455,
+      "detail": {
+        "exactUsage": false,
+        "outputEstimate": 510
+      },
+      "finishedAt": "2026-12-07T18:44:55.803Z"
+    },
+    {
+      "id": "call-j2-t6-c-1796669089728-004-1796669095839",
+      "runId": "j2-t6-c-1796669089728",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5618,
+      "tokens": {
+        "total": 2089,
+        "prompt": 1634,
+        "completion": 455,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:44:55.840Z",
+      "reservedAt": "2026-12-07T18:44:55.840Z",
+      "settledAt": "2026-12-07T18:45:01.085Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1522,
+        "stream": true,
+        "messages": 7,
+        "tools": 5
+      },
+      "latencyMs": 5243,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 6449
+      },
+      "finishedAt": "2026-12-07T18:45:01.085Z"
+    },
+    {
+      "id": "call-j2-t6-c-1796669089728-005-1796669101141",
+      "runId": "j2-t6-c-1796669089728",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6146,
+      "tokens": {
+        "total": 2242,
+        "prompt": 2155,
+        "completion": 87,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:45:01.142Z",
+      "reservedAt": "2026-12-07T18:45:01.142Z",
+      "settledAt": "2026-12-07T18:45:03.051Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2050,
+        "stream": true,
+        "messages": 9,
+        "tools": 5
+      },
+      "latencyMs": 1907,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 1084
+      },
+      "finishedAt": "2026-12-07T18:45:03.051Z"
+    },
+    {
+      "id": "call-j2-t6-d-1796669111157-001-1796669113875",
+      "runId": "j2-t6-d-1796669111157",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5371,
+      "tokens": {
+        "total": 1446,
+        "prompt": 1406,
+        "completion": 40,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:45:13.877Z",
+      "reservedAt": "2026-12-07T18:45:13.877Z",
+      "settledAt": "2026-12-07T18:45:15.571Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1275,
+        "stream": true,
+        "messages": 3,
+        "tools": 5
+      },
+      "latencyMs": 1694,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 542
+      },
+      "finishedAt": "2026-12-07T18:45:15.571Z"
+    },
+    {
+      "id": "call-j2-t6-d-1796669111157-002-1796669113885",
+      "runId": "j2-t6-d-1796669111157",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4377,
+      "tokens": {
+        "total": 250,
+        "prompt": 241,
+        "completion": 9,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:45:13.886Z",
+      "reservedAt": "2026-12-07T18:45:13.886Z",
+      "settledAt": "2026-12-07T18:45:15.797Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 281,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 1909,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 296
+      },
+      "finishedAt": "2026-12-07T18:45:15.797Z"
+    },
+    {
+      "id": "call-j2-t6-d-1796669111157-003-1796669115611",
+      "runId": "j2-t6-d-1796669111157",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5470,
+      "tokens": {
+        "total": 1575,
+        "prompt": 1489,
+        "completion": 86,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:45:15.611Z",
+      "reservedAt": "2026-12-07T18:45:15.611Z",
+      "settledAt": "2026-12-07T18:45:17.593Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1374,
+        "stream": true,
+        "messages": 5,
+        "tools": 5
+      },
+      "latencyMs": 1980,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 1098
+      },
+      "finishedAt": "2026-12-07T18:45:17.593Z"
+    },
+    {
+      "id": "call-j2-t6-d-1796669111157-004-1796669117625",
+      "runId": "j2-t6-d-1796669111157",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5667,
+      "tokens": {
+        "total": 2319,
+        "prompt": 1691,
+        "completion": 628,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:45:17.625Z",
+      "reservedAt": "2026-12-07T18:45:17.625Z",
+      "settledAt": "2026-12-07T18:45:24.390Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1571,
+        "stream": true,
+        "messages": 7,
+        "tools": 5
+      },
+      "latencyMs": 6763,
+      "detail": {
+        "exactUsage": true,
+        "outputEstimate": 8884
+      },
+      "finishedAt": "2026-12-07T18:45:24.390Z"
+    },
+    {
+      "id": "call-j2-t6-d-1796669111157-005-1796669124425",
+      "runId": "j2-t6-d-1796669111157",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 6338,
+      "tokens": {
+        "total": 10249,
+        "unknown": false
+      },
+      "at": "2026-12-07T18:45:24.426Z",
+      "reservedAt": "2026-12-07T18:45:24.426Z",
+      "settledAt": "2026-12-07T18:45:31.381Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2242,
+        "stream": true,
+        "messages": 9,
+        "tools": 5
+      },
+      "latencyMs": 6954,
+      "detail": {
+        "exactUsage": false,
+        "outputEstimate": 8007
+      },
+      "finishedAt": "2026-12-07T18:45:31.381Z"
+    }
+  ],
+  "cacheHits": [],
+  "preflightFailures": [
+    {
+      "id": "j2-t3-b-1796668465145",
+      "status": "failed",
+      "startedAt": "2026-12-07T18:34:29.424Z",
+      "endedAt": "2026-12-07T18:34:45.076Z",
+      "calls": 0,
+      "observedTokens": 0,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "reason": "harness_preflight: proxy port 1973 occupied; 0 model calls, no task execution"
+    }
+  ],
+  "notes": [
+    {
+      "at": "2026-12-07T18:36:14.335Z",
+      "action": "moved_zero_call_preflight_failure_out_of_task_runs",
+      "runId": "j2-t3-b-1796668465145",
+      "reason": "not a task run; 0 calls and no completion"
+    }
+  ]
+}

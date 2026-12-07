@@ -1,0 +1,58 @@
+{
+  "schema": "joint-p0-evidence-correction-v1",
+  "recordedAt": "2026-12-07T18:47:23.200Z",
+  "correction": "The 48e8b29 ZIP carried the pre-review P0 evidence and the pre-fix guard source. The current files below are the ones actually used by the isolated 1967 server; the old files remain as history.",
+  "current": {
+    "resultC": {
+      "path": "docs/joint/evidence/p0_result_C.current.json",
+      "bytes": 1793,
+      "sha256": "5e0b1753505f8863b645a37d26a4c2db35ff68ecf081d221a0366e4936068d45"
+    },
+    "semanticGuard": {
+      "path": "docs/joint/evidence/p0_semantic_guard_result.current.json",
+      "bytes": 1682,
+      "sha256": "69cc67e55c8d04e26e9a28c63fdfc376536cb87c046f34406307353aa9dca5c2"
+    },
+    "prewriteGuard": {
+      "path": "docs/joint/patches/memory_ops/prewrite_guard.current.py",
+      "bytes": 19581,
+      "sha256": "616078abd96572286feded0197693ee601e3c5e04af05c9641bce8be64c7cd86"
+    }
+  },
+  "historical": {
+    "resultC": {
+      "path": "docs/joint/evidence/p0_result_C.json",
+      "bytes": 2906,
+      "sha256": "213f5138d953bc43c30214b61b38718074d32c16ab2e2a7bb2a6ba8802dc8e8c",
+      "status": "completed_old"
+    },
+    "semanticGuard": {
+      "path": "docs/joint/evidence/p0_semantic_guard_result.json",
+      "bytes": 1671,
+      "sha256": "e427378db8b33c7ca9b5da8edeb22b40cc879899d014941477cdaeb8fdc20163",
+      "epistemic_upgrade_allowed": true
+    },
+    "prewriteGuard": {
+      "path": "docs/joint/patches/memory_ops/prewrite_guard.py",
+      "bytes": 19210,
+      "sha256": "3145aa95df981467da5a85866c708fa49bc31d97b8865c9fd0c8871a292383cb",
+      "line": 97,
+      "severity": "info"
+    }
+  },
+  "actualImportedModule": {
+    "path": "D:/OpenVikingData/_work/p510-cas/src/openviking/session/memory/prewrite_guard.py",
+    "sha256": "616078abd96572286feded0197693ee601e3c5e04af05c9641bce8be64c7cd86",
+    "module": "openviking.session.memory.prewrite_guard",
+    "evidence": "1967 isolated server is started by D:/OpenVikingData/_work/p510-cas/run_isolated.py with PYTHONPATH containing D:/OpenVikingData/_work/p510-cas/src; the server process imported this file."
+  },
+  "behavior": {
+    "cResult": "failed",
+    "cError": "prewrite_guard:review_semantic:semantic metadata change requires review",
+    "f903After": "用户报告，未独立核验",
+    "semanticGuard": "epistemic_upgrade rejected with review",
+    "sourceLine": 101,
+    "sourceSeverity": "review",
+    "rerun": false
+  }
+}

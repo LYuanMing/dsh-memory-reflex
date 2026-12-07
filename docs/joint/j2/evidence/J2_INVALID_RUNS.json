@@ -1,0 +1,21 @@
+{
+  "schema": "j2-invalid-runs-v1",
+  "recordedAt": "2026-12-07T18:34:42.506Z",
+  "runs": [
+    {
+      "runId": "j2-t3-a-1796666663322",
+      "task": "T3",
+      "arm": "A",
+      "status": "failed",
+      "disposition": "invalid_contaminated",
+      "reason": "The task agent read frozen corpus/source material that it was not authorized to see while running under permission-mode workspace-write.",
+      "readsObservedInDshStdout": [
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/frozen_corpus/source/rfc6550-dao-excerpt.txt",
+        "D:/OpenVikingData/_work/j2-rfc6550.txt"
+      ],
+      "consequence": "This run cannot be used as a valid no-memory A baseline; its 7 calls and 61,423 observed tokens remain charged to the J2 task budget.",
+      "rerun": false,
+      "rerunReason": "The 8-run cap is fixed; a ninth run is not authorized. T3 therefore has only B/C/D valid arms."
+    }
+  ]
+}

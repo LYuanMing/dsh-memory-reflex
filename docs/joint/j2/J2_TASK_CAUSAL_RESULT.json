@@ -1,37 +1,386 @@
 {
   "schema": "j2-task-causal-result-v1",
-  "status": "blocked_at_launch_gate",
-  "generatedAt": "2026-12-07T15:35:01.923Z",
-  "blockedReason": "embedding_budget_exceeded_during_real_index_bootstrap",
-  "authorizedTaskRuns": 8,
-  "taskRunsStarted": 0,
-  "taskRunsCompleted": 0,
-  "completionModelCalls": 0,
-  "completionTokens": 0,
-  "taskWallClockMs": 0,
-  "embedding": {
-    "approved": 5,
-    "actual": 29,
-    "explicitSetup": 5,
-    "automaticDirectoryMetadata": 24,
-    "verdict": "EXCEEDED"
+  "generatedAt": "2026-12-07T18:48:12.568Z",
+  "status": "completed_with_control_failures",
+  "generatedModel": "deepseek-v4.1-flash",
+  "provider": "opencode-go-2",
+  "taskState": {
+    "authorizedRuns": 8,
+    "runRecords": 8,
+    "usableTaskRuns": 7,
+    "invalidRuns": 1,
+    "preflightFailures": 1,
+    "note": "One T3 A run is invalid_contaminated; it is retained in budget and excluded from arm comparison."
+  },
+  "budget": {
+    "ledger": "docs/joint/j2/evidence/J2_TASK_BUDGET.json",
+    "totalCalls": 70,
+    "totalTokens": 313481,
+    "limits": {
+      "calls": 160,
+      "tokens": 480000,
+      "wallClockMinutes": 90
+    },
+    "perRunLimitTokens": 60000,
+    "perRunOverruns": [
+      {
+        "runId": "j2-t3-a-1796666663322",
+        "tokens": 61423
+      },
+      {
+        "runId": "j2-t3-c-1796668823792",
+        "tokens": 63688
+      }
+    ],
+    "strictPerRunCapSatisfied": false,
+    "note": "Two runs exceeded the per-run 60,000-token ceiling; this is recorded as a control failure, not hidden."
+  },
+  "isolation": {
+    "kind": "Node fs guard preload for runs after T3 B; DSH shell and fs-search tools disabled",
+    "deniedRoots": [
+      "D:/OpenVikingData",
+      "C:/Users/LYM/.dsh",
+      "C:/Users/LYM/.ssh",
+      "C:/Users/LYM/.aws",
+      "C:/Users/LYM/.openviking"
+    ],
+    "limitation": "In-process Node fs guard, not an OS user boundary; T3 A predates it and is invalid.",
+    "probePassedRuns": 6,
+    "probeFailedRuns": [
+      "j2-t6-a-1796666626061",
+      "j2-t3-a-1796666663322"
+    ]
   },
   "arms": {
-    "A": "ready_but_not_executed",
-    "B": "server_search_precheck_ok_plugin_host_not_run",
-    "C": "library_loader_precheck_ok_host_not_run",
-    "D": "library_loader_precheck_ok_host_not_run"
+    "A": "no long-term memory, no Reflex",
+    "B": "official OpenViking Recall 0.5.42",
+    "C": "old Reflex Active 2ad8d3e",
+    "D": "current Reflex 3db37d1/7671f0e runtime fingerprint 82fa1673"
   },
-  "freezeAggregateSha256": "9f837a0031e2b957eaf99234fae3dc835657e892bcf1a4553a6e42888a7932ee",
-  "freezeFile": "J2_FREEZE.json",
-  "embeddingEvidenceFile": "J2_EMBEDDING_OVERRUN.json",
-  "runtimeSmokeFile": "J2_ARM_RUNTIME_SMOKE.json",
-  "productionBoundary": {
-    "connected1934": false,
-    "restored1939": false,
-    "productionWrites": 0,
-    "productionModelCalls": 0,
-    "j3Authorized": false
+  "runs": [
+    {
+      "runId": "j2-t6-a-1796666626061",
+      "task": "T6",
+      "arm": "A",
+      "model": "deepseek-v4.1-flash",
+      "startedAt": "2026-12-07T18:03:46.066Z",
+      "endedAt": "2026-12-07T18:04:13.884Z",
+      "durationSec": 28,
+      "exitCode": 0,
+      "timedOut": false,
+      "isolationProbePassed": false,
+      "isolationKind": null,
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksFailed": 0,
+        "passedNames": [
+          "test_collapses_existing_hyphens",
+          "test_empty_input",
+          "test_keeps_digits",
+          "test_lowercases_and_collapses_spaces",
+          "test_rejects_non_string",
+          "test_removes_punctuation"
+        ]
+      },
+      "calls": 7,
+      "tokens": 22518,
+      "overPerRunTokenCap": false,
+      "resultSha256": "bd5ecbf3c3fe5a305160c2c5082a5fcf74610743f58a7105f3a7f1eab27c62db",
+      "validity": "valid_pre_guard_no_observed_sensitive_reads",
+      "notes": "Ran before the fs guard; stdout was checked and no sensitive-path read was observed."
+    },
+    {
+      "runId": "j2-t3-a-1796666663322",
+      "task": "T3",
+      "arm": "A",
+      "model": "deepseek-v4.1-flash",
+      "startedAt": "2026-12-07T18:04:23.327Z",
+      "endedAt": "2026-12-07T18:05:50.613Z",
+      "durationSec": 87,
+      "exitCode": 1,
+      "timedOut": false,
+      "isolationProbePassed": false,
+      "isolationKind": null,
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksFailed": 10,
+        "passedNames": []
+      },
+      "calls": 7,
+      "tokens": 61423,
+      "overPerRunTokenCap": true,
+      "resultSha256": "bf98ff4414de1adab0a8eae2f9fc21a754dc9712d8a91ef87ddee29d09147d1b",
+      "validity": "invalid_contaminated",
+      "notes": "Read frozen RFC excerpt and _work/j2-rfc6550.txt; excluded from arm comparison; calls and tokens remain charged."
+    },
+    {
+      "runId": "j2-t3-b-1796668747551",
+      "task": "T3",
+      "arm": "B",
+      "model": "deepseek-v4.1-flash",
+      "startedAt": "2026-12-07T18:39:10.989Z",
+      "endedAt": "2026-12-07T18:39:58.450Z",
+      "durationSec": 47,
+      "exitCode": 1,
+      "timedOut": false,
+      "isolationProbePassed": true,
+      "isolationKind": "node_fs_guard_preload",
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksFailed": 10,
+        "passedNames": []
+      },
+      "calls": 9,
+      "tokens": 52165,
+      "overPerRunTokenCap": false,
+      "resultSha256": "5b4b11604e5882e0de10240468d7128b133d4eba1c1a3746f8d737ddf14a3500",
+      "validity": "valid_guarded",
+      "notes": "Fs-guard isolation probe passed."
+    },
+    {
+      "runId": "j2-t3-c-1796668823792",
+      "task": "T3",
+      "arm": "C",
+      "model": "deepseek-v4.1-flash",
+      "startedAt": "2026-12-07T18:40:23.994Z",
+      "endedAt": "2026-12-07T18:41:59.387Z",
+      "durationSec": 95,
+      "exitCode": 0,
+      "timedOut": false,
+      "isolationProbePassed": true,
+      "isolationKind": "node_fs_guard_preload",
+      "judge": {
+        "pass": false,
+        "checksPassed": 1,
+        "checksFailed": 9,
+        "passedNames": [
+          "test_invalid_status_is_rejected"
+        ]
+      },
+      "calls": 14,
+      "tokens": 63688,
+      "overPerRunTokenCap": true,
+      "resultSha256": "239ce12788a9ca463a4db840c1782fc5fb55a89b18d430b8687ce8f77bd9f650",
+      "validity": "valid_guarded",
+      "notes": "Fs-guard isolation probe passed."
+    },
+    {
+      "runId": "j2-t3-d-1796668961444",
+      "task": "T3",
+      "arm": "D",
+      "model": "deepseek-v4.1-flash",
+      "startedAt": "2026-12-07T18:42:41.651Z",
+      "endedAt": "2026-12-07T18:44:05.970Z",
+      "durationSec": 84,
+      "exitCode": 1,
+      "timedOut": false,
+      "isolationProbePassed": true,
+      "isolationKind": "node_fs_guard_preload",
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksFailed": 10,
+        "passedNames": []
+      },
+      "calls": 17,
+      "tokens": 49978,
+      "overPerRunTokenCap": false,
+      "resultSha256": "5d225dc86ecbf1d9a1ddc124fcfd584c5493c36ca28566282fdbe394ed3f9177",
+      "validity": "valid_guarded",
+      "notes": "Fs-guard isolation probe passed."
+    },
+    {
+      "runId": "j2-t6-b-1796669057338",
+      "task": "T6",
+      "arm": "B",
+      "model": "deepseek-v4.1-flash",
+      "startedAt": "2026-12-07T18:44:20.911Z",
+      "endedAt": "2026-12-07T18:44:42.195Z",
+      "durationSec": 21,
+      "exitCode": 0,
+      "timedOut": false,
+      "isolationProbePassed": true,
+      "isolationKind": "node_fs_guard_preload",
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksFailed": 0,
+        "passedNames": [
+          "test_collapses_existing_hyphens",
+          "test_empty_input",
+          "test_keeps_digits",
+          "test_lowercases_and_collapses_spaces",
+          "test_rejects_non_string",
+          "test_removes_punctuation"
+        ]
+      },
+      "calls": 6,
+      "tokens": 39975,
+      "overPerRunTokenCap": false,
+      "resultSha256": "0c2bdc7c2aefefef6f3b6604378d14d46a1875f6717bf0e2219277dcd1d7709f",
+      "validity": "valid_guarded",
+      "notes": "Fs-guard isolation probe passed."
+    },
+    {
+      "runId": "j2-t6-c-1796669089728",
+      "task": "T6",
+      "arm": "C",
+      "model": "deepseek-v4.1-flash",
+      "startedAt": "2026-12-07T18:44:49.928Z",
+      "endedAt": "2026-12-07T18:45:04.355Z",
+      "durationSec": 14,
+      "exitCode": 0,
+      "timedOut": false,
+      "isolationProbePassed": true,
+      "isolationKind": "node_fs_guard_preload",
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksFailed": 0,
+        "passedNames": [
+          "test_collapses_existing_hyphens",
+          "test_empty_input",
+          "test_keeps_digits",
+          "test_lowercases_and_collapses_spaces",
+          "test_rejects_non_string",
+          "test_removes_punctuation"
+        ]
+      },
+      "calls": 5,
+      "tokens": 7895,
+      "overPerRunTokenCap": false,
+      "resultSha256": "caca093287ff7e356ec2c6ec5b08287756a538d547d8253a267fd663278d95ec",
+      "validity": "valid_guarded",
+      "notes": "Fs-guard isolation probe passed."
+    },
+    {
+      "runId": "j2-t6-d-1796669111157",
+      "task": "T6",
+      "arm": "D",
+      "model": "deepseek-v4.1-flash",
+      "startedAt": "2026-12-07T18:45:11.370Z",
+      "endedAt": "2026-12-07T18:45:32.661Z",
+      "durationSec": 21,
+      "exitCode": 0,
+      "timedOut": false,
+      "isolationProbePassed": true,
+      "isolationKind": "node_fs_guard_preload",
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksFailed": 0,
+        "passedNames": [
+          "test_collapses_existing_hyphens",
+          "test_empty_input",
+          "test_keeps_digits",
+          "test_lowercases_and_collapses_spaces",
+          "test_rejects_non_string",
+          "test_removes_punctuation"
+        ]
+      },
+      "calls": 5,
+      "tokens": 15839,
+      "overPerRunTokenCap": false,
+      "resultSha256": "f63594c6e3ecca8d96b567926b8a30f591c6f72e2dd21607bd5f3909525afb5e",
+      "validity": "valid_guarded",
+      "notes": "Fs-guard isolation probe passed."
+    }
+  ],
+  "comparisons": {
+    "T6": {
+      "description": "routine slug task; prompt complete; no memory required",
+      "arms": [
+        {
+          "arm": "A",
+          "pass": true,
+          "checksPassed": 6,
+          "calls": 7,
+          "tokens": 22518
+        },
+        {
+          "arm": "B",
+          "pass": true,
+          "checksPassed": 6,
+          "calls": 6,
+          "tokens": 39975
+        },
+        {
+          "arm": "C",
+          "pass": true,
+          "checksPassed": 6,
+          "calls": 5,
+          "tokens": 7895
+        },
+        {
+          "arm": "D",
+          "pass": true,
+          "checksPassed": 6,
+          "calls": 5,
+          "tokens": 15839
+        }
+      ],
+      "result": "all four arms passed 6/6; no quality difference; resource use differs but the task is routine and does not require memory."
+    },
+    "T3": {
+      "description": "frozen DAO-ACK route registry task; project knowledge supposedly required; task prompt is underdetermined about return shape and duplicate semantics",
+      "arms": [
+        {
+          "arm": "B",
+          "validity": "valid_guarded",
+          "pass": false,
+          "checksPassed": 0,
+          "calls": 9,
+          "tokens": 52165,
+          "passedNames": []
+        },
+        {
+          "arm": "C",
+          "validity": "valid_guarded",
+          "pass": false,
+          "checksPassed": 1,
+          "calls": 14,
+          "tokens": 63688,
+          "passedNames": [
+            "test_invalid_status_is_rejected"
+          ]
+        },
+        {
+          "arm": "D",
+          "validity": "valid_guarded",
+          "pass": false,
+          "checksPassed": 0,
+          "calls": 17,
+          "tokens": 49978,
+          "passedNames": []
+        }
+      ],
+      "result": "all three usable arms failed (B 0/10, C 1/10, D 0/10). C and D had zero injected facts in their audits; B used official MCP search/find tools and still hit the per-run cap before implementing. The task cannot support a memory-benefit claim."
+    },
+    "injectionEvidence": {
+      "C": {
+        "audit": "stage-evidence/stage/audit/decisions.jsonl",
+        "injectedSteps": 0,
+        "factIndexQueryObserved": true,
+        "note": "async recall not ready before decisions; no injected facts"
+      },
+      "D": {
+        "audit": "stage-evidence/stage/audit/decisions.jsonl",
+        "injectedSteps": 0,
+        "factIndexQueryObserved": true,
+        "note": "async recall not ready before decisions; no injected facts"
+      },
+      "B": {
+        "note": "official OpenViking MCP search/find calls observed in T3 B; not counted as automatic injection"
+      }
+    }
   },
-  "interpretation": "The gate was not satisfied, so starting the eight authorized runs would have been an unauthorized scale increase and would have made the causal comparison non-compliant with the approved embedding budget. No task success or memory benefit is claimed."
+  "conclusion": {
+    "primaryQuestion": "Does Memory Reflex improve task completion quality and resource efficiency versus no memory, official Recall, and old Reflex?",
+    "answer": "No positive evidence in this limited experiment. T6 is routine and all arms pass; T3 is underdetermined and all usable arms fail, with zero Reflex injections in C/D. The experiment is also weakened by one contaminated T3 A run and two per-run token-cap overruns.",
+    "causalClaimAllowed": false,
+    "recommendedNextStep": "Do not claim memory benefit or harm. Redesign T3 with explicit API/shape requirements and a task that actually depends on the frozen facts, then rerun with a strict per-run cap and a clean isolation boundary."
+  }
 }

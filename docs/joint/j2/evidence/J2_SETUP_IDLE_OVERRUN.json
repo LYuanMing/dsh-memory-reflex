@@ -1,0 +1,18 @@
+{
+  "kind": "j2-setup-idle-window-overrun",
+  "recordedAt": "2026-12-07T17:58:10.016Z",
+  "run": {
+    "id": "setup-recovery-m07420",
+    "status": "running",
+    "startedAt": "2026-12-07T17:42:13.718Z",
+    "endedAt": null,
+    "calls": 0,
+    "observedTokens": 0,
+    "reservedTokens": 0,
+    "unknownTokenCalls": 0
+  },
+  "calls": 0,
+  "cacheHits": 9,
+  "reason": "embed bridge stayed up while the B/C runtime diagnostics were fixed; zero upstream embedding requests were sent, but the setup wall-clock window expired. A fresh active window is recorded separately; this is a startup wall-clock overrun, not a model-call overrun.",
+  "previousLedgerSha256": "7dba552b3dcf8c3b31a295f8eb6bb5ccf06502715f964dff6db84fa4c44575f5"
+}

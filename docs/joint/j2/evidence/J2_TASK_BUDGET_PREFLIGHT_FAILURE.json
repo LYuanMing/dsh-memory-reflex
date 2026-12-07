@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "kind": "j2-call-budget-ledger",
+  "policy": {
+    "maxCalls": 160,
+    "maxTokens": 480000,
+    "maxWallClockMs": 5400000,
+    "maxRuns": 8,
+    "perRunMaxCalls": 20,
+    "perRunMaxTokens": 60000,
+    "perRunMaxWallClockMs": 600000
+  },
+  "createdAt": "2026-12-07T18:02:34.772Z",
+  "updatedAt": "2026-12-07T18:02:38.409Z",
+  "runs": [
+    {
+      "id": "j2-t6-a-1796666554769",
+      "status": "failed",
+      "startedAt": "2026-12-07T18:02:34.773Z",
+      "endedAt": "2026-12-07T18:02:38.409Z",
+      "calls": 2,
+      "observedTokens": 0,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 2
+    }
+  ],
+  "calls": [
+    {
+      "id": "call-j2-t6-a-1796666554769-001-1796666556774",
+      "runId": "j2-t6-a-1796666554769",
+      "kind": "completion",
+      "status": "failed",
+      "source": "dsh-headless",
+      "estimatedTokens": 6739,
+      "tokens": {
+        "total": 6739,
+        "unknown": true,
+        "estimated": true
+      },
+      "at": "2026-12-07T18:02:36.775Z",
+      "reservedAt": "2026-12-07T18:02:36.775Z",
+      "settledAt": "2026-12-07T18:02:37.445Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 2643,
+        "stream": true,
+        "messages": 3,
+        "tools": 8
+      },
+      "latencyMs": 668,
+      "detail": {
+        "upstreamStatus": 400
+      },
+      "finishedAt": "2026-12-07T18:02:37.445Z"
+    },
+    {
+      "id": "call-j2-t6-a-1796666554769-002-1796666556784",
+      "runId": "j2-t6-a-1796666554769",
+      "kind": "completion",
+      "status": "failed",
+      "source": "dsh-headless",
+      "estimatedTokens": 4377,
+      "tokens": {
+        "total": 4377,
+        "unknown": true,
+        "estimated": true
+      },
+      "at": "2026-12-07T18:02:36.785Z",
+      "reservedAt": "2026-12-07T18:02:36.785Z",
+      "settledAt": "2026-12-07T18:02:37.590Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 281,
+        "stream": true,
+        "messages": 2,
+        "tools": 0
+      },
+      "latencyMs": 805,
+      "detail": {
+        "upstreamStatus": 400
+      },
+      "finishedAt": "2026-12-07T18:02:37.590Z"
+    }
+  ],
+  "cacheHits": []
+}

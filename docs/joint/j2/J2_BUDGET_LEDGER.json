@@ -1,19 +1,78 @@
 {
-  "schema": "j2-budget-ledger-v1",
-  "generatedAt": "2026-12-07T14:36:00Z",
-  "state": "prepared_zero_calls",
-  "limits": {
-    "maxRuns": 8,
-    "maxCalls": 160,
-    "maxTokens": 480000,
-    "maxWallClockMs": 5400000
+  "schema": "j2-budget-ledger-v3",
+  "revisedAt": "2026-12-07T18:50:17.145Z",
+  "note": "Layered accounting. Historical embedding preparation, recovery-window embedding, and formal task completion are separate. The legacy empty ledger is preserved as evidence/J2_BUDGET_LEDGER.prepared_zero.json.",
+  "historicalEmbeddingPreparation": {
+    "scope": "original bge-m3 index preparation before the m07420 recovery authorization",
+    "approvedRequests": 5,
+    "actualOllamaRequests": 29,
+    "explicitSetupRequests": 5,
+    "automaticServerDirectoryMetadataRequests": 24,
+    "inputTokens": 863,
+    "explicitInputTokens": 176,
+    "automaticInputTokens": 687,
+    "cacheHits": 8,
+    "cumulativeLatencySeconds": 5.942,
+    "verdict": "EXCEEDED",
+    "evidence": [
+      "docs/joint/j2/J2_EMBEDDING_OVERRUN.json",
+      "docs/joint/j2/semantic_index/embedding_ledger.json"
+    ]
   },
-  "used": {
-    "runs": 0,
-    "calls": 0,
-    "tokens": 0,
-    "wallClockMs": 0
+  "recoveryWindow": {
+    "runId": "setup-recovery-m07420-active",
+    "policy": {
+      "maxCalls": 40,
+      "maxTokens": 20000,
+      "maxWallClockMs": 600000
+    },
+    "actualCalls": 2,
+    "observedInputTokens": 108,
+    "cacheHits": 3,
+    "taskCompletionCalls": 0,
+    "verdict": "WITHIN_AUTHORIZATION",
+    "ledger": "docs/joint/j2/evidence/J2_SETUP_BUDGET.json"
   },
-  "events": [],
-  "note": "No model, embedding, or task run has been started. This ledger is intentionally empty; a missing usage value must not be treated as zero."
+  "formalTask": {
+    "runs": 8,
+    "usableRuns": 7,
+    "invalidRuns": 1,
+    "completionCalls": 70,
+    "completionTokens": 313481,
+    "embeddingCalls": 0,
+    "perRunTokenLimit": 60000,
+    "perRunOverruns": [
+      {
+        "runId": "j2-t3-a-1796666663322",
+        "tokens": 61423
+      },
+      {
+        "runId": "j2-t3-c-1796668823792",
+        "tokens": 63688
+      }
+    ],
+    "strictPerRunCapSatisfied": false,
+    "totalLimits": {
+      "runs": 8,
+      "calls": 160,
+      "tokens": 480000,
+      "wallClockMinutes": 90
+    },
+    "ledger": "docs/joint/j2/evidence/J2_TASK_BUDGET.json"
+  },
+  "cumulativeActual": {
+    "embeddingRequests": 31,
+    "embeddingInputTokens": 971,
+    "completionCalls": 70,
+    "completionTokens": 313481,
+    "allModelRequests": 101,
+    "allTokensIncludingEmbedding": 314452,
+    "cacheHits": 11,
+    "note": "Cache hits are counted separately and are not model requests."
+  },
+  "controlFailures": [
+    "Historical index preparation used 29 embedding requests against an approved 5; retained as EXCEEDED.",
+    "Two formal runs exceeded the per-run 60,000-token ceiling: T3 A 61,423 (also invalid_contaminated) and T3 C 63,688.",
+    "T3 A is excluded from causal comparison because it read frozen corpus material before the fs guard existed."
+  ]
 }

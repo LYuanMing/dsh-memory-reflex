@@ -1,13 +1,17 @@
 {
   "schema": "j2-task-state-v2",
-  "generatedAt": "2026-12-07T15:22:53.734Z",
-  "status": "blocked_at_launch_gate_embedding_budget_exceeded",
+  "generatedAt": "2026-12-07T18:49:38.018Z",
+  "status": "completed_with_control_failures",
   "authorization": {
     "j2TaskRuns": true,
     "j2TaskRunLimit": 8,
     "j2EmbeddingBuild": true,
     "j2EmbeddingRequestLimit": 5,
-    "source": "m06850 sections 2, 7, 8, 11"
+    "source": "m06850 sections 2, 7, 8, 11",
+    "j2TaskRunsStarted": 8,
+    "j2TaskRunsUsable": 7,
+    "j2TaskRunsInvalid": 1,
+    "j2PerRunCapViolations": 2
   },
   "modelProvider": "J2_MODEL_PROVIDER.json",
   "runtime": {
@@ -24,23 +28,24 @@
   },
   "arms": {
     "A": {
-      "status": "not_executed",
-      "j2Runs": 0
+      "status": "executed",
+      "j2Runs": 2,
+      "note": "T6 A valid; T3 A invalid_contaminated"
     },
     "B": {
-      "status": "precheck_ok_plugin_host_not_run",
-      "j2Runs": 0,
+      "status": "executed",
+      "j2Runs": 2,
       "plugin": "@openviking/dsh-memory-plugin 0.5.42",
       "endpoint": "http://127.0.0.1:1971"
     },
     "C": {
-      "status": "precheck_ok_plugin_host_not_run",
-      "j2Runs": 0,
+      "status": "executed",
+      "j2Runs": 2,
       "commit": "2ad8d3ee77983ece5525e54b0e8c4d14eaf98d8f"
     },
     "D": {
-      "status": "precheck_ok_plugin_host_not_run",
-      "j2Runs": 0,
+      "status": "executed",
+      "j2Runs": 2,
       "commit": "7671f0e08aa2168ba5c01c81326f085fd67e3394"
     },
     "E": {
@@ -49,18 +54,30 @@
   },
   "tasks": {
     "T3": {
-      "status": "frozen_not_run",
+      "status": "executed_task_underdetermined",
       "checks": 10,
       "seed": "0/10",
       "reference": "10/10",
-      "identityMatch": true
+      "identityMatch": true,
+      "results": {
+        "A": "invalid_contaminated 0/10",
+        "B": "0/10",
+        "C": "1/10",
+        "D": "0/10"
+      }
     },
     "T6": {
-      "status": "frozen_not_run",
+      "status": "executed_all_arms_pass",
       "checks": 6,
       "seed": "0/6",
       "reference": "6/6",
-      "identityMatch": true
+      "identityMatch": true,
+      "results": {
+        "A": "6/6",
+        "B": "6/6",
+        "C": "6/6",
+        "D": "6/6"
+      }
     }
   },
   "frozenCorpus": {
@@ -85,20 +102,34 @@
   "budget": {
     "policy": "J2_BUDGET_POLICY.json",
     "gate": "j2-budget.mjs",
-    "taskModelCalls": 0,
-    "taskTokens": 0,
-    "taskRuns": 0,
-    "taskWallClockMs": 0
+    "taskModelCalls": 70,
+    "taskTokens": 313481,
+    "taskRuns": 8,
+    "taskWallClockMs": 397000,
+    "perRunTokenCap": 60000,
+    "perRunOverruns": [
+      {
+        "runId": "j2-t3-a-1796666663322",
+        "tokens": 61423
+      },
+      {
+        "runId": "j2-t3-c-1796668823792",
+        "tokens": 63688
+      }
+    ],
+    "strictPerRunCapSatisfied": false
   },
   "blockers": [
-    "Index preparation used 29 real Ollama embedding requests, exceeding the approved 5.",
-    "The 8 authorized T3/T6 runs were not started.",
-    "No completion-model request was made; no task outcome or memory benefit is claimed."
+    "T3 prompt does not specify the exact return contract or duplicate/sequence semantics required by the hidden judge.",
+    "No Reflex facts were injected in C/D before decisions (zero injected facts in audits).",
+    "T3 A is invalid_contaminated; T3 C and T3 A exceeded the per-run 60,000-token ceiling.",
+    "T6 is routine and all arms pass, so it cannot demonstrate memory benefit."
   ],
   "notClaimed": [
-    "task success",
+    "task success advantage from memory",
     "memory benefit",
-    "B/C/D task-agent runtime",
-    "causal effect"
+    "causal effect",
+    "clean budget compliance",
+    "B/C/D task-agent benefit"
   ]
 }

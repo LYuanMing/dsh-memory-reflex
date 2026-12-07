@@ -1,32 +1,36 @@
 {
   "schema": "joint-task-pilot-ready-v1",
-  "generatedAt": "2026-12-07T15:37:22.764Z",
-  "status": "blocked_at_launch_gate_embedding_budget_exceeded",
+  "generatedAt": "2026-12-07T18:51:37.649Z",
+  "status": "completed_with_control_failures",
   "fourArm": {
     "A": {
-      "status": "available",
-      "executed": false,
-      "definition": "no memory / no Reflex"
+      "status": "executed",
+      "executed": true,
+      "definition": "no memory / no Reflex",
+      "j2Runs": 2
     },
     "B": {
-      "status": "precheck_ok_not_task_run",
-      "executed": false,
+      "status": "executed",
+      "executed": true,
       "definition": "official OpenViking native Recall 0.5.42",
-      "endpoint": "http://127.0.0.1:1971"
+      "endpoint": "http://127.0.0.1:1971",
+      "j2Runs": 2
     },
     "C": {
-      "status": "precheck_ok_not_task_run",
-      "executed": false,
+      "status": "executed",
+      "executed": true,
       "commit": "2ad8d3e",
       "worktree": "D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e",
       "tests": "605 total / 586 pass / 19 skip / 0 fail",
       "evidence": "docs/joint/j2/evidence/C_BASELINE_TESTS.txt",
-      "note": "9a749c4 was not the pre-P0 baseline and is not used as C"
+      "note": "9a749c4 was not the pre-P0 baseline and is not used as C",
+      "j2Runs": 2
     },
     "D": {
-      "status": "precheck_ok_not_task_run",
-      "executed": false,
-      "definition": "current P3 deterministic Reflex"
+      "status": "executed",
+      "executed": true,
+      "definition": "current P3 deterministic Reflex",
+      "j2Runs": 2
     }
   },
   "frozenCorpus": {
@@ -47,7 +51,7 @@
       "T3",
       "T6"
     ],
-    "executed": 0,
+    "executed": 8,
     "T3": {
       "path": "docs/joint/j2/tasks/T3/workspace/dao.py",
       "judge": "docs/joint/j2/judge/hidden/t3_hidden_test.py",
@@ -62,9 +66,27 @@
       "reference": "6/6",
       "checks": 6
     },
-    "status": "blocked_at_launch_gate",
+    "status": "executed_with_control_failures",
     "approvedPilotRuns": 8,
-    "usedRuns": 0
+    "usedRuns": 8,
+    "results": {
+      "T3": {
+        "A": "invalid_contaminated 0/10",
+        "B": "0/10",
+        "C": "1/10",
+        "D": "0/10"
+      },
+      "T6": {
+        "A": "6/6",
+        "B": "6/6",
+        "C": "6/6",
+        "D": "6/6"
+      }
+    },
+    "usableRuns": 7,
+    "invalidRuns": [
+      "j2-t3-a-1796666663322"
+    ]
   },
   "budgets": {
     "schema": "j2-budget-policy-v1",
@@ -89,13 +111,24 @@
     "gate": "docs/joint/j2/j2-budget.mjs",
     "selftest": "docs/joint/j2/j2-budget.selftest.mjs",
     "ledger": "docs/joint/j2/evidence/J2_BUDGET_LEDGER.json",
-    "state": "embedding_budget_exceeded_before_task_start",
+    "state": "executed_with_per_run_overruns",
     "used": {
       "embeddingCalls": 29,
       "approvedEmbeddingCalls": 5,
-      "modelCalls": 0,
-      "runs": 0,
-      "tokens": 0
+      "modelCalls": 70,
+      "runs": 8,
+      "tokens": 313481,
+      "perRunTokenOverruns": [
+        {
+          "runId": "j2-t3-a-1796666663322",
+          "tokens": 61423
+        },
+        {
+          "runId": "j2-t3-c-1796668823792",
+          "tokens": 63688
+        }
+      ],
+      "strictPerRunCapSatisfied": false
     }
   },
   "eArm": {
@@ -103,22 +136,25 @@
   },
   "p4b": {
     "status": "PARTIAL",
-    "reason": "no task-level benefit measured"
+    "reason": "task-level benefit inconclusive; T3 underdetermined, T6 routine, two per-run token overruns"
   },
   "j2": {
-    "status": "blocked_at_launch_gate",
-    "authorizedToStart": false,
+    "status": "completed_with_control_failures",
+    "authorizedToStart": true,
     "runsAuthorized": 8,
-    "runsStarted": 0,
-    "reason": "29 real embedding requests exceeded the approved 5; gate failed before any task run"
+    "runsStarted": 8,
+    "usableRuns": 7,
+    "invalidRuns": 1,
+    "reason": "T6 all arms 6/6; T3 B/C/D 0/10,1/10,0/10 with zero Reflex injections in C/D; T3 A invalid; two runs exceeded per-run token cap."
   },
   "j3": {
     "status": "not_authorized"
   },
   "blockers": [
-    "Embedding index preparation used 29 real Ollama requests vs 5 approved.",
-    "8 task runs were not started.",
-    "B/C/D are retrieval prechecks, not DSH task-host runs.",
+    "T3 task contract is underdetermined and does not fairly exercise the frozen knowledge.",
+    "Reflex C/D injected zero facts before decisions in T3 and T6.",
+    "Two runs exceeded the per-run 60,000-token ceiling.",
+    "T3 A is invalid_contaminated and excluded.",
     "Independent task-outcome review not performed."
   ],
   "evidence": {
@@ -127,8 +163,8 @@
     "overrun": "docs/joint/j2/J2_EMBEDDING_OVERRUN.json",
     "freeze": "docs/joint/j2/J2_FREEZE.json"
   },
-  "detail": "J2 is frozen and its semantic index is real, but the launch gate failed on the embedding budget. No task success or memory benefit is claimed.",
-  "mode": "J2 blocked at launch gate; zero completion calls",
+  "detail": "J2 ran 8 task records (7 usable) on the frozen corpus. T6 was routine and all arms passed; T3 failed across usable arms and does not support a memory-benefit claim. The experiment is not a clean pass because of one contaminated run and two per-run cap overruns.",
+  "mode": "J2 executed with control failures; no causal memory-benefit claim",
   "modelProvider": {
     "schema": "j2-model-provider-v1",
     "confirmedAt": "2026-12-07T13:50:00Z",
@@ -152,7 +188,7 @@
       "concurrency": 1,
       "note": "Reasoning effort is fixed to none for all four arms to keep the 160-call/480k-token budget auditable. This is a declared experimental setting, not a provider substitution."
     },
-    "secretHandling": "Only the environment variable name is recorded; the key is never read, printed or written by J2 preparation."
+    "secretHandling": "The API key was supplied to the proxy through an environment variable at run time; it was not printed or written, but the proxy necessarily read it in memory."
   },
   "preflight": {
     "path": "docs/joint/j2/J2_PREFLIGHT.json",
