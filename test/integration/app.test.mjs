@@ -40,6 +40,32 @@ test("active mode injects only via pre-step and commits only after persisted eve
   assert.equal(d2.messages.length, 1, "a satisfied need must not inject the same fact twice");
 });
 
+test("runtime injection OFF suppresses retrieval and the injection message, then ON uses the next pre-step", async () => {
+  let calls = 0;
+  const app = new MemoryReflexApp({ get: () => null }, makeConfig(), {
+    router: { recall: async () => { calls += 1; return { route: "B", items: [{ uri: fact.sourceUri }], documents: [{ parsed: { facts: [fact] } }], errors: [], degraded: false }; } }
+  });
+  await app.onAgentCreated(agent, "startup");
+  app.setRuntimeInjection("session-test", false, "test");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const off = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(off.messages.length, 1, "OFF must not add an injection message");
+  assert.equal(calls, 0, "OFF must not perform a backend recall");
+  const offStatus = app.runtimeStatus("session-test");
+  assert.equal(offStatus.enabled, false);
+  assert.equal(offStatus.latest.abstainReason, "runtime_off");
+  assert.equal(offStatus.stage, 0);
+
+  app.setRuntimeInjection("session-test", true, "test");
+  const on = await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [user] });
+  assert.equal(on.messages.length, 2, "ON must inject on the next pre-step");
+  assert.equal(calls, 1, "ON restores the normal recall path");
+  const onStatus = app.runtimeStatus("session-test");
+  assert.equal(onStatus.enabled, true);
+  assert.equal(onStatus.stage, 4);
+  assert.ok(onStatus.latest.injectedFactIds.includes(fact.id));
+});
+
 test("session knowledge suppresses the same assertion across turns", async () => {
   const app = makeApp({
     context: { awareness: { enabled: true } },
@@ -1334,4 +1360,34 @@ test("a second stale selection still abstains after the single retry", async () 
   assert.ok(retried, "the first stale selection must still trigger the single retry");
   assert.equal(retried.fields.remainingGroups, 0, "the second stale group must not be reported as remaining");
   assert.equal(captured.filter((row) => row.kind === "selection_retried").length, 1, "selection is retried at most once");
+});
+
+
+test("D0 keeps selection but withholds the injection message", async () => {
+  const app = makeApp({ experiment: { arm: "D0", injectKnowledge: false } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 1);
+  assert.equal(app.ledger.records.length, 0);
+  assert.equal(app.budget.pendingTokens("session-test"), 0);
+});
+
+test("D2 injects the supplied oracle fact without automatic retrieval", async () => {
+  const oracle = {
+    id: "ORACLE-ROUTE-A",
+    statement: "Project X Route-A threshold is 37.",
+    sourceUri: "viking://user/joint/memories/topics/kuv/oracle/route-a.md",
+    evidenceLevel: "verified",
+    lifecycleStatus: "current"
+  };
+  const app = makeApp({ experiment: { arm: "D2", oracleFact: oracle } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("Implement the Project X router.");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal(d.messages.length, 2);
+  assert.match(d.messages[1].content[0].text, /Route-A threshold is 37/);
+  assert.match(d.messages[1].content[0].text, /ORACLE-ROUTE-A/);
+  const d2 = await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(d2.messages.length, 0, "oracle injection happens once per session");
 });

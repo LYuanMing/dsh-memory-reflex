@@ -1,0 +1,159 @@
+{
+  "scenario": "E",
+  "exitCode": 0,
+  "stdout": "{\"type\":\"session\",\"sessionId\":\"session-c67ecd1d-c8e1-4955-9c32-2874ae985b7e\",\"cwd\":\"D:\\\\OpenVikingData\\\\_work\\\\reflex-toggle-home\\\\runs\\\\final-E\\\\workspace\"}\n{\"type\":\"status\",\"phase\":\"turn_start\",\"turn\":1}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":1}\n{\"type\":\"tool_call\",\"callId\":\"call_toggle_1\",\"tool\":\"read\",\"input\":{\"file_path\":\"NOTES.txt\"}}\n{\"type\":\"tool_result\",\"callId\":\"call_toggle_1\",\"status\":\"completed\",\"result\":\"<path>D:\\\\OpenVikingData\\\\_work\\\\reflex-toggle-home\\\\runs\\\\final-E\\\\workspace\\\\NOTES.txt</path>\\n<type>file</type>\\n<content>\\n1: Release notes: the build passed. No hardware was attached.\\n\\n(End of file - total 1 lines)\\n</content>\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":1,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":2}\n{\"type\":\"text\",\"text\":\"done\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":2,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":1,\"reason\":{\"kind\":\"completed\"}}\n{\"type\":\"final\",\"sessionId\":\"session-c67ecd1d-c8e1-4955-9c32-2874ae985b7e\",\"reason\":{\"kind\":\"completed\"},\"text\":\"done\"}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "file": "2026-12-08T14-25-08-372Z-7053c31b1515.json",
+      "index": 1,
+      "sha256": "7053c31b151581cff6a1a5c00c1ab518fc62e93edb6f1b6733d2508621326c2e",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T14-25-08-402Z-95e05673f45c.json",
+      "index": 2,
+      "sha256": "95e05673f45cc565f1d8d2ce3de648398539219a5e143f375be6f84c0d0fd3e8",
+      "agentRequest": false,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T14-25-08-463Z-048b1030c618.json",
+      "index": 3,
+      "sha256": "048b1030c6181614c00d4ac099819c1ed8a4f0fbd481de58fc29eec3fb8be753",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    }
+  ],
+  "audit": {
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "abstain",
+        "attempt": "no_selection",
+        "needs": [],
+        "abstained": [],
+        "runtimeInjection": {
+          "stage": 1,
+          "stageName": "retrieval_triggered",
+          "enabled": true,
+          "latest": {
+            "id": "runtime-1",
+            "sessionId": "session-c67ecd1d-c8e1-4955-9c32-2874ae985b7e",
+            "turn": 1,
+            "step": 1,
+            "mode": "active",
+            "enabled": true,
+            "startedAt": 1796739908263,
+            "updatedAt": 1796739908269,
+            "stage": 1,
+            "stageName": "retrieval_triggered",
+            "needIds": [],
+            "retrievedFactIds": [],
+            "passedFactIds": [],
+            "injectedFactIds": [],
+            "abstainReason": "abstain",
+            "requestSeq": null,
+            "requestHeaderAt": null,
+            "messageId": null,
+            "tokens": null,
+            "error": null,
+            "retrieval": {
+              "reason": "discovery",
+              "source": "discovery",
+              "sync": false,
+              "at": 1796739908267
+            },
+            "lastTriggerAt": 1796739908267,
+            "rejectedCount": 0,
+            "abstained": []
+          }
+        }
+      },
+      {
+        "step": 2,
+        "decision": "abstain",
+        "attempt": "no_selection",
+        "needs": [],
+        "abstained": [],
+        "runtimeInjection": {
+          "stage": 0,
+          "stageName": "idle",
+          "enabled": true,
+          "latest": {
+            "id": "runtime-2",
+            "sessionId": "session-c67ecd1d-c8e1-4955-9c32-2874ae985b7e",
+            "turn": 1,
+            "step": 2,
+            "mode": "active",
+            "enabled": true,
+            "startedAt": 1796739908454,
+            "updatedAt": 1796739908455,
+            "stage": 0,
+            "stageName": "idle",
+            "needIds": [],
+            "retrievedFactIds": [],
+            "passedFactIds": [],
+            "injectedFactIds": [],
+            "abstainReason": "abstain",
+            "requestSeq": 14,
+            "requestHeaderAt": 1796739908273,
+            "messageId": null,
+            "tokens": null,
+            "error": null,
+            "rejectedCount": 0,
+            "abstained": []
+          }
+        }
+      }
+    ],
+    "injected": [],
+    "runtimeDecisions": [],
+    "suppressed": [],
+    "kinds": {
+      "fact_index_loaded": 1,
+      "agent_created": 1,
+      "decision_frame": 2,
+      "cognitive_context": 2,
+      "activation_discovery_skipped": 1,
+      "pre_step_decision": 2,
+      "assistant_usage": 2,
+      "tool_result_observed": 1,
+      "behavior_intent": 1,
+      "token_pressure": 1,
+      "token_usage": 1,
+      "turn_stopping": 1
+    }
+  }
+}

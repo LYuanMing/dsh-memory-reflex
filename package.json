@@ -5,6 +5,22 @@
   "type": "module",
   "description": "Need-driven, fact-level memory reflex plugin for DeepSeek Harness",
   "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client/index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "engines": {
     "node": ">=22"
   },

@@ -1,0 +1,203 @@
+{
+  "scenario": "B",
+  "exitCode": 0,
+  "stdout": "{\"type\":\"session\",\"sessionId\":\"session-f6adb0fc-640e-4f5a-9498-c1e71fe805d7\",\"cwd\":\"D:\\\\OpenVikingData\\\\_work\\\\reflex-toggle-home\\\\runs\\\\suite-B2\\\\workspace\"}\n{\"type\":\"status\",\"phase\":\"turn_start\",\"turn\":1}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":1}\n{\"type\":\"tool_call\",\"callId\":\"call_toggle_1\",\"tool\":\"pwsh\",\"input\":{\"description\":\"Simulate the recorded COM15 failure\",\"command\":\"throw 'COM15 burn failed: access denied (E7)'\"}}\n{\"type\":\"tool_result\",\"callId\":\"call_toggle_1\",\"status\":\"completed\",\"result\":\"[stderr]\\nException: COM15 burn failed: access denied (E7)\\r\\n[exit code: 1]\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":1,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":2}\n{\"type\":\"text\",\"text\":\"done\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":2,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":1,\"reason\":{\"kind\":\"completed\"}}\n{\"type\":\"final\",\"sessionId\":\"session-f6adb0fc-640e-4f5a-9498-c1e71fe805d7\",\"reason\":{\"kind\":\"completed\"},\"text\":\"done\"}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "file": "2026-12-08T14-24-39-433Z-0fee6edb4a48.json",
+      "index": 1,
+      "sha256": "0fee6edb4a48ed3186f04c77d8751be83ab04dea108136973ea909a56667f1b0",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T14-24-39-461Z-10aae74b14f8.json",
+      "index": 2,
+      "sha256": "10aae74b14f84d03717d3303d207ea9cc01c67034beba89bca5eb7ec990853fa",
+      "agentRequest": false,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T14-24-40-370Z-3eea5a7b95ca.json",
+      "index": 3,
+      "sha256": "3eea5a7b95caec464cff5fc8040ee0ab6d8a1336e2d576c960e48242bf090bcf",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user",
+        "assistant",
+        "tool",
+        "user"
+      ],
+      "injectionMessages": 1,
+      "injectionBlocks": 1,
+      "injectionHasFact": true,
+      "factMentions": 1,
+      "injectionText": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-cb79facf-6ea2-4986-8cd0-fbda9dc54dfc\" kind=\"recovery\" gap=\"failure_cause\">\n- [FTOGGLE-001｜test_fixture｜生命周期:current] COM15 烧录失败 E7 的原因是串口被占用：先关闭占用 COM15 的进程，再重新烧录。\n  来源：viking://user/joint/memories/topics/j2/toggle-fixture.md\n</need>\n</memory-reflex>"
+    }
+  ],
+  "audit": {
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "abstain",
+        "attempt": "no_selection",
+        "needs": [],
+        "abstained": [],
+        "runtimeInjection": {
+          "stage": 1,
+          "stageName": "retrieval_triggered",
+          "enabled": true,
+          "latest": {
+            "id": "runtime-1",
+            "sessionId": "session-f6adb0fc-640e-4f5a-9498-c1e71fe805d7",
+            "turn": 1,
+            "step": 1,
+            "mode": "active",
+            "enabled": true,
+            "startedAt": 1796739879343,
+            "updatedAt": 1796739879349,
+            "stage": 1,
+            "stageName": "retrieval_triggered",
+            "needIds": [],
+            "retrievedFactIds": [],
+            "passedFactIds": [],
+            "injectedFactIds": [],
+            "abstainReason": "abstain",
+            "requestSeq": null,
+            "requestHeaderAt": null,
+            "messageId": null,
+            "tokens": null,
+            "error": null,
+            "retrieval": {
+              "reason": "discovery",
+              "source": "discovery",
+              "sync": false,
+              "at": 1796739879347
+            },
+            "lastTriggerAt": 1796739879347,
+            "rejectedCount": 0,
+            "abstained": []
+          }
+        }
+      },
+      {
+        "step": 2,
+        "decision": "inject",
+        "attempt": "inject",
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "COM15"
+          }
+        ],
+        "abstained": [],
+        "runtimeInjection": {
+          "stage": 3,
+          "stageName": "passed_filter",
+          "enabled": true,
+          "latest": {
+            "id": "runtime-2",
+            "sessionId": "session-f6adb0fc-640e-4f5a-9498-c1e71fe805d7",
+            "turn": 1,
+            "step": 2,
+            "mode": "active",
+            "enabled": true,
+            "startedAt": 1796739880347,
+            "updatedAt": 1796739880352,
+            "stage": 3,
+            "stageName": "passed_filter",
+            "needIds": [
+              "need-cb79facf-6ea2-4986-8cd0-fbda9dc54dfc"
+            ],
+            "retrievedFactIds": [
+              "FTOGGLE-001"
+            ],
+            "passedFactIds": [
+              "FTOGGLE-001"
+            ],
+            "injectedFactIds": [],
+            "abstainReason": null,
+            "requestSeq": 14,
+            "requestHeaderAt": 1796739879354,
+            "messageId": null,
+            "tokens": null,
+            "error": null,
+            "candidateSource": "pre-step",
+            "rejectedCount": 0,
+            "abstained": []
+          }
+        }
+      }
+    ],
+    "injected": [
+      {
+        "ts": "2026-12-08T14:24:40.355Z",
+        "kind": "runtime_injection_injected",
+        "sessionId": "session-f6adb0fc-640e-4f5a-9498-c1e71fe805d7",
+        "turn": 1,
+        "step": 2,
+        "messageId": "reflex-acfbb97d-4456-4daf-ae00-a66936dff411",
+        "factIds": [
+          "FTOGGLE-001"
+        ],
+        "needIds": [
+          "need-cb79facf-6ea2-4986-8cd0-fbda9dc54dfc"
+        ],
+        "stage": 4,
+        "stageName": "injected_into_request",
+        "requestSeq": 14
+      }
+    ],
+    "runtimeDecisions": [],
+    "suppressed": [],
+    "kinds": {
+      "fact_index_loaded": 1,
+      "agent_created": 1,
+      "decision_frame": 2,
+      "cognitive_context": 2,
+      "activation_discovery_skipped": 1,
+      "pre_step_decision": 2,
+      "assistant_usage": 2,
+      "tool_result_observed": 1,
+      "behavior_intent": 1,
+      "need_admitted": 1,
+      "recall_scheduled": 1,
+      "fact_index_query": 1,
+      "async_recall_partial": 2,
+      "fact_ranking": 2,
+      "activation_pool_upsert": 2,
+      "token_pressure": 1,
+      "txn_prepared": 1,
+      "runtime_injection_injected": 1,
+      "txn_submitted": 1,
+      "txn_persisted": 1,
+      "async_recall_ready": 1,
+      "recall_ready": 1,
+      "token_usage": 1,
+      "turn_stopping": 1
+    }
+  }
+}

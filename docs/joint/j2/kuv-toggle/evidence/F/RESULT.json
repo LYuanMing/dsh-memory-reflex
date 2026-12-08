@@ -1,0 +1,339 @@
+{
+  "scenario": "F",
+  "exitCode": 0,
+  "stdout": "{\"type\":\"session\",\"sessionId\":\"session-0516893a-cedc-4596-a2bc-77601d373c68\",\"cwd\":\"D:\\\\OpenVikingData\\\\_work\\\\reflex-toggle-home\\\\runs\\\\final-F\\\\workspace\"}\n{\"type\":\"status\",\"phase\":\"turn_start\",\"turn\":1}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":1}\n{\"type\":\"tool_call\",\"callId\":\"call_toggle_1\",\"tool\":\"pwsh\",\"input\":{\"description\":\"Simulate the recorded COM15 failure\",\"command\":\"throw 'COM15 burn failed: access denied (E7)'\"}}\n{\"type\":\"tool_result\",\"callId\":\"call_toggle_1\",\"status\":\"completed\",\"result\":\"[stderr]\\nException: COM15 burn failed: access denied (E7)\\r\\n[exit code: 1]\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":1,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":2}\n{\"type\":\"tool_call\",\"callId\":\"call_toggle_3\",\"tool\":\"pwsh\",\"input\":{\"description\":\"Repeat the recorded COM15 failure\",\"command\":\"throw 'COM15 burn failed: access denied (E7)'\"}}\n{\"type\":\"tool_result\",\"callId\":\"call_toggle_3\",\"status\":\"completed\",\"result\":\"[stderr]\\nException: COM15 burn failed: access denied (E7)\\r\\n[exit code: 1]\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":2,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":3}\n{\"type\":\"text\",\"text\":\"done\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":3,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":1,\"reason\":{\"kind\":\"completed\"}}\n{\"type\":\"final\",\"sessionId\":\"session-0516893a-cedc-4596-a2bc-77601d373c68\",\"reason\":{\"kind\":\"completed\"},\"text\":\"done\"}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "file": "2026-12-08T14-25-10-730Z-9a90d6047c13.json",
+      "index": 1,
+      "sha256": "9a90d6047c1342bea903c672cc9b42502eb1386eab253f72933a59b5a8c856e8",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T14-25-10-758Z-10aae74b14f8.json",
+      "index": 2,
+      "sha256": "10aae74b14f84d03717d3303d207ea9cc01c67034beba89bca5eb7ec990853fa",
+      "agentRequest": false,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T14-25-11-697Z-9e6e962323a9.json",
+      "index": 3,
+      "sha256": "9e6e962323a97ff30d82aac3f3be9123e1de4e1b2f5749bb640b141c97d05ba8",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user",
+        "assistant",
+        "tool",
+        "user"
+      ],
+      "injectionMessages": 1,
+      "injectionBlocks": 1,
+      "injectionHasFact": true,
+      "factMentions": 1,
+      "injectionText": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-ddf368ee-0b89-4a7e-8eab-ae823fbfaa8c\" kind=\"recovery\" gap=\"failure_cause\">\n- [FTOGGLE-001｜test_fixture｜生命周期:current] COM15 烧录失败 E7 的原因是串口被占用：先关闭占用 COM15 的进程，再重新烧录。\n  来源：viking://user/joint/memories/topics/j2/toggle-fixture.md\n</need>\n</memory-reflex>"
+    },
+    {
+      "file": "2026-12-08T14-25-12-519Z-a7a56c2e4c90.json",
+      "index": 4,
+      "sha256": "a7a56c2e4c904dd815f812aaa5cc544aba53c9d6679040d2cf3c3c822ed5ef9d",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user",
+        "assistant",
+        "tool",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "injectionMessages": 1,
+      "injectionBlocks": 1,
+      "injectionHasFact": true,
+      "factMentions": 1,
+      "injectionText": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-ddf368ee-0b89-4a7e-8eab-ae823fbfaa8c\" kind=\"recovery\" gap=\"failure_cause\">\n- [FTOGGLE-001｜test_fixture｜生命周期:current] COM15 烧录失败 E7 的原因是串口被占用：先关闭占用 COM15 的进程，再重新烧录。\n  来源：viking://user/joint/memories/topics/j2/toggle-fixture.md\n</need>\n</memory-reflex>"
+    }
+  ],
+  "audit": {
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "abstain",
+        "attempt": "no_selection",
+        "needs": [],
+        "abstained": [],
+        "runtimeInjection": {
+          "stage": 1,
+          "stageName": "retrieval_triggered",
+          "enabled": true,
+          "latest": {
+            "id": "runtime-1",
+            "sessionId": "session-0516893a-cedc-4596-a2bc-77601d373c68",
+            "turn": 1,
+            "step": 1,
+            "mode": "active",
+            "enabled": true,
+            "startedAt": 1796739910625,
+            "updatedAt": 1796739910632,
+            "stage": 1,
+            "stageName": "retrieval_triggered",
+            "needIds": [],
+            "retrievedFactIds": [],
+            "passedFactIds": [],
+            "injectedFactIds": [],
+            "abstainReason": "abstain",
+            "requestSeq": null,
+            "requestHeaderAt": null,
+            "messageId": null,
+            "tokens": null,
+            "error": null,
+            "retrieval": {
+              "reason": "discovery",
+              "source": "discovery",
+              "sync": false,
+              "at": 1796739910630
+            },
+            "lastTriggerAt": 1796739910630,
+            "rejectedCount": 0,
+            "abstained": []
+          }
+        }
+      },
+      {
+        "step": 2,
+        "decision": "inject",
+        "attempt": "inject",
+        "needs": [
+          {
+            "kind": "recovery",
+            "gap": "failure_cause",
+            "focus": "COM15"
+          }
+        ],
+        "abstained": [],
+        "runtimeInjection": {
+          "stage": 3,
+          "stageName": "passed_filter",
+          "enabled": true,
+          "latest": {
+            "id": "runtime-2",
+            "sessionId": "session-0516893a-cedc-4596-a2bc-77601d373c68",
+            "turn": 1,
+            "step": 2,
+            "mode": "active",
+            "enabled": true,
+            "startedAt": 1796739911680,
+            "updatedAt": 1796739911685,
+            "stage": 3,
+            "stageName": "passed_filter",
+            "needIds": [
+              "need-ddf368ee-0b89-4a7e-8eab-ae823fbfaa8c"
+            ],
+            "retrievedFactIds": [
+              "FTOGGLE-001"
+            ],
+            "passedFactIds": [
+              "FTOGGLE-001"
+            ],
+            "injectedFactIds": [],
+            "abstainReason": null,
+            "requestSeq": 14,
+            "requestHeaderAt": 1796739910636,
+            "messageId": null,
+            "tokens": null,
+            "error": null,
+            "candidateSource": "pre-step",
+            "rejectedCount": 0,
+            "abstained": []
+          }
+        }
+      },
+      {
+        "step": 3,
+        "decision": "abstain",
+        "attempt": "no_selection",
+        "needs": [
+          {
+            "kind": "counterevidence",
+            "gap": "counterexample",
+            "focus": "COM15"
+          }
+        ],
+        "abstained": [
+          {
+            "need": "need-2793d515-7cb1-478a-8725-d3ea11e62a29",
+            "reason": "gap_not_covered",
+            "rejected": [
+              {
+                "fact": {
+                  "id": "FTOGGLE-001",
+                  "statement": "COM15 烧录失败 E7 的原因是串口被占用：先关闭占用 COM15 的进程，再重新烧录。",
+                  "scopeUri": "viking://user/joint/memories/topics/j2/",
+                  "sourceUri": "viking://user/joint/memories/topics/j2/toggle-fixture.md",
+                  "sourceKind": "test_fixture",
+                  "nativeId": "FTOGGLE-001",
+                  "revision": 1,
+                  "sourceOrder": 1,
+                  "tags": [
+                    "com15",
+                    "burn",
+                    "failure",
+                    "serial",
+                    "e7"
+                  ],
+                  "lifecycleStatus": "current",
+                  "conditions": [],
+                  "exceptions": [],
+                  "evidenceLevel": "test_fixture",
+                  "assertionType": "assertion",
+                  "entities": [
+                    "COM15",
+                    "烧录失败",
+                    "串口被占用",
+                    "先关闭占用",
+                    "进程",
+                    "再重新烧录"
+                  ],
+                  "answersGap": [
+                    "parameter",
+                    "procedure",
+                    "failure_cause"
+                  ],
+                  "answersGapSource": "inferred",
+                  "fetchedAt": 1796736763227,
+                  "origin": "fact-index",
+                  "requires": [],
+                  "relations": []
+                },
+                "confidence": 0,
+                "method": "grounding",
+                "reason": "attribute_gap_mismatch",
+                "grounding": {
+                  "ok": false,
+                  "reason": "attribute_gap_mismatch",
+                  "entity": "COM15"
+                },
+                "relevance": 0.1935483870967742
+              }
+            ]
+          }
+        ],
+        "runtimeInjection": {
+          "stage": 2,
+          "stageName": "candidates_found",
+          "enabled": true,
+          "latest": {
+            "id": "runtime-3",
+            "sessionId": "session-0516893a-cedc-4596-a2bc-77601d373c68",
+            "turn": 1,
+            "step": 3,
+            "mode": "active",
+            "enabled": true,
+            "startedAt": 1796739912500,
+            "updatedAt": 1796739912503,
+            "stage": 2,
+            "stageName": "candidates_found",
+            "needIds": [
+              "need-2793d515-7cb1-478a-8725-d3ea11e62a29"
+            ],
+            "retrievedFactIds": [
+              "FTOGGLE-001"
+            ],
+            "passedFactIds": [],
+            "injectedFactIds": [],
+            "abstainReason": "gap_not_covered",
+            "requestSeq": 14,
+            "requestHeaderAt": 1796739910636,
+            "messageId": null,
+            "tokens": null,
+            "error": null,
+            "candidateSource": "pre-step",
+            "rejectedCount": 0,
+            "abstained": [
+              {
+                "need": "need-2793d515-7cb1-478a-8725-d3ea11e62a29",
+                "reason": "gap_not_covered"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "injected": [
+      {
+        "ts": "2026-12-08T14:25:11.687Z",
+        "kind": "runtime_injection_injected",
+        "sessionId": "session-0516893a-cedc-4596-a2bc-77601d373c68",
+        "turn": 1,
+        "step": 2,
+        "messageId": "reflex-eb7931bb-a3aa-48f1-a969-100aa77c6930",
+        "factIds": [
+          "FTOGGLE-001"
+        ],
+        "needIds": [
+          "need-ddf368ee-0b89-4a7e-8eab-ae823fbfaa8c"
+        ],
+        "stage": 4,
+        "stageName": "injected_into_request",
+        "requestSeq": 14
+      }
+    ],
+    "runtimeDecisions": [],
+    "suppressed": [],
+    "kinds": {
+      "fact_index_loaded": 1,
+      "agent_created": 1,
+      "decision_frame": 3,
+      "cognitive_context": 3,
+      "activation_discovery_skipped": 1,
+      "pre_step_decision": 3,
+      "assistant_usage": 3,
+      "tool_result_observed": 2,
+      "behavior_intent": 2,
+      "need_admitted": 2,
+      "recall_scheduled": 2,
+      "fact_index_query": 2,
+      "async_recall_partial": 4,
+      "fact_ranking": 4,
+      "activation_pool_upsert": 2,
+      "async_recall_ready": 2,
+      "recall_ready": 3,
+      "token_pressure": 2,
+      "txn_prepared": 1,
+      "runtime_injection_injected": 1,
+      "txn_submitted": 1,
+      "txn_persisted": 1,
+      "activation_pool_observed": 1,
+      "activation_discovery_scheduled": 1,
+      "abstain_no_gap_coverage": 1,
+      "activation_discovery_ready": 1,
+      "token_usage": 1,
+      "turn_stopping": 1
+    }
+  }
+}

@@ -14,6 +14,7 @@ import { InjectionTransactions } from "../inject/transaction.mjs";
 import { InjectionLedger } from "../inject/ledger.mjs";
 import { InjectionController } from "../inject/controller.mjs";
 import { RecallScheduler } from "./recall.mjs";
+import { RuntimeInjectionGate } from "./injection-gate.mjs";
 import { runtimeBuild } from "./build.mjs";
 import { factsFromDocuments, mergeRanked, rankFacts } from "../retrieval/rank.mjs";
 import { summarizeDecisionFrame, updateDecisionFrame } from "../need/decision-frame.mjs";
@@ -126,6 +127,9 @@ export class MemoryReflexApp {
       feedback: deps.feedbackLogger ?? mk(this.config.audit.feedbackLog ?? "feedback.jsonl")
     };
     this.store = deps.store ?? new StateStore(this.config);
+    this.runtimeInjection = deps.runtimeInjection ?? new RuntimeInjectionGate({
+      enabled: this.config.runtimeInjection.enabled && this.config.runtimeInjection.defaultEnabled
+    });
     this.budget = deps.budget ?? new BudgetController(this.config, { contextWindow: 100000 });
     this.client = deps.client ?? new OpenVikingClient(this.config, { redactor: this.redactor, fetchImpl: deps.fetchImpl });
     this.router = deps.router ?? new RetrievalRouter({ config: this.config, client: this.client, logger: (k, f) => this.loggers.failures.write(k, f), budget: this.budget });
@@ -731,6 +735,15 @@ export class MemoryReflexApp {
     }
   }
   async recallFor({ state, view, need, mode, reason, sync = false, budgetMs = null }) {
+    if (!this.runtimeEnabled(state)) {
+      this.loggers.decisions.write("runtime_injection_retrieval_suppressed", {
+        sessionId: state.sessionId, need: need?.id ?? null, reason, why: "runtime_off", sync
+      });
+      return { facts: [], result: { route: null, items: [], documents: [], errors: ["runtime_injection_off"], degraded: true } };
+    }
+    this.runtimeInjection.markRetrieval(this.runtimeGateKey(state), {
+      needId: need?.id ?? null, reason, source: "recall", sync
+    });
     const startedAt = Date.now();
     const { buildQuery } = await import("../need/query.mjs");
     const query = buildQuery(need, { decisionFrame: state.decisionFrame });
@@ -952,6 +965,8 @@ export class MemoryReflexApp {
   }
 
   warmActivationPool({ state, mode, taskText }) {
+    if (!this.runtimeEnabled(state)) return null;
+    this.runtimeInjection.markRetrieval(this.runtimeGateKey(state), { reason: "pool_warm", source: "pool", sync: false });
     const pool = this.poolFor(state, mode);
     if (!this.config.activationPool.enabled || !this.config.initialRecall.asyncPoolWarm || !pool) return null;
     const text = normalizeSpace(taskText ?? "");
@@ -987,6 +1002,8 @@ export class MemoryReflexApp {
    * need and never injects; only later qualification can use the candidates.
    */
   discoverActivation({ state, mode, trigger = "task", text = "", entities = [], objectText = "" }) {
+    if (!this.runtimeEnabled(state)) return null;
+    this.runtimeInjection.markRetrieval(this.runtimeGateKey(state), { reason: "discovery", source: "discovery", sync: false });
     const plan = planDiscovery({
       state, config: this.config, trigger, text, entities, objectText, mode,
       newUserTurn: false
@@ -1288,6 +1305,15 @@ export class MemoryReflexApp {
     this.loggers.decisions.write("fact_ranking", { sessionId: state.sessionId, need: need.id, decisionKey: state.decisionFrame?.decisionKey ?? null, candidates: facts.length, top });
   }
   scheduleRecall({ state, need, mode, reason }) {
+    if (!this.runtimeEnabled(state)) {
+      this.loggers.decisions.write("runtime_injection_retrieval_suppressed", {
+        sessionId: state.sessionId, need: need?.id ?? null, reason, why: "runtime_off"
+      });
+      return null;
+    }
+    this.runtimeInjection.markRetrieval(this.runtimeGateKey(state), {
+      needId: need?.id ?? null, reason, source: "schedule", sync: false
+    });
     const view = this.view(state, mode);
     // Capture the task boundary at scheduling time. A result that returns after
     // a task switch, context-epoch change or Agent replacement must not merge
@@ -1420,6 +1446,7 @@ export class MemoryReflexApp {
   async onAgentCreated(agent, source) {
     const state = this.store.ensure(agent?.id ?? "unknown");
     state.sessionId = agent?.id ?? state.sessionId;
+    this.runtimeInjection.ensure(state.sessionId);
     const child = childSessionInfo(agent);
     if (child.child && this.config.multiAgent.childMode === "disabled") {
       state.disabled = true;
@@ -1602,7 +1629,64 @@ export class MemoryReflexApp {
     state.step = payload.step;
     this.budget.startTurn(state.sessionId, payload.turn);
     const mode = this.mode;
-    if (mode === "off") return decision;
+    const runtimeGateKey = this.runtimeGateKey(state);
+    const runtimeGateEnabled = this.runtimeEnabled(state);
+    this.runtimeInjection.beginAttempt(runtimeGateKey, {
+      turn: payload.turn, step: payload.step, mode, enabled: runtimeGateEnabled
+    });
+    if (mode === "off") {
+      this.runtimeInjection.markAbstained(runtimeGateKey, "mode_off");
+      return decision;
+    }
+    if (!runtimeGateEnabled) {
+      this.runtimeInjection.markAbstained(runtimeGateKey, "runtime_off");
+    }
+    const experiment = this.config.experiment ?? {};
+    if (runtimeGateEnabled && experiment.oracleFact && !state.experimentOracleInjected) {
+      // D2 diagnostic: inject one known-correct private fact before automatic
+      // retrieval. This tests whether the model can use the correct memory,
+      // separately from whether Reflex can find it.
+      const oracle = experiment.oracleFact;
+      const need = {
+        id: "oracle-" + (state.turn ?? 0) + "-" + payload.step,
+        kind: oracle.needKind ?? "parameter",
+        gap: { type: oracle.gapType ?? "parameter" },
+        epoch: state.epoch ?? 0,
+        question: oracle.question ?? "oracle",
+        status: "open",
+        injectionCount: 0
+      };
+      const fact = {
+        id: oracle.id ?? "ORACLE-001",
+        nativeId: oracle.nativeId ?? oracle.id ?? "ORACLE-001",
+        statement: oracle.statement,
+        sourceUri: oracle.sourceUri ?? (this.config.scope.scopeUri + "oracle/" + (oracle.id ?? "ORACLE-001") + ".md"),
+        evidenceLevel: oracle.evidenceLevel ?? "verified",
+        evidenceStatus: oracle.evidenceStatus ?? oracle.evidenceLevel ?? "verified",
+        lifecycleStatus: oracle.lifecycleStatus ?? "current",
+        conditions: oracle.conditions ?? [],
+        exceptions: oracle.exceptions ?? [],
+        revision: oracle.revision ?? "oracle-1"
+      };
+      const selection = {
+        decision: "inject",
+        groups: [{ need, facts: [fact], score: { v: 1, rank: 1, tokens: 0 }, contextStates: [] }],
+        abstained: [],
+        rejected: []
+      };
+      const attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
+      this.loggers.decisions.write("experiment_oracle_injection", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step,
+        factIds: [fact.id], injected: Boolean(attempt.message), reason: attempt.reason
+      });
+      if (attempt.message) {
+        state.experimentOracleInjected = true;
+        for (const item of selection.groups[0].facts) item.lastUsedStep = payload.step;
+        transitionNeed(need, "partially_satisfied", { lastInjectedStep: payload.step, injectionCount: 1 });
+        this.transactions.submitted(attempt.message.id);
+        return { ...decision, messages: [...(decision.messages ?? []), attempt.message] };
+      }
+    }
     const view = this.view(state, mode);
     for (const expired of this.transactions.expire(payload.step)) this.controller.onExpired(expired, state);
     const stimuli = [];
@@ -1685,7 +1769,7 @@ export class MemoryReflexApp {
       // inside the per-need budget. Non-blocking needs stay async unless the
       // P1 Initial Recall path is explicitly enabled for this new user turn.
       if (n.blocking || initialQuestion) syncNeeds.push(n);
-      else this.scheduleRecall({ state, need: n, mode, reason: "stimulus" });
+      else if (runtimeGateEnabled) this.scheduleRecall({ state, need: n, mode, reason: "stimulus" });
     }
     if (this.config.provisional.enabled) {
       try {
@@ -1738,7 +1822,7 @@ export class MemoryReflexApp {
     // a blocking need unanswered.
     let initialRecallRan = false;
     const need = syncNeeds.find((n) => this.candidatesFor(view, n.id, state.step).length === 0);
-    if (need && this.config.retrieval.route !== "abstain") {
+    if (runtimeGateEnabled && need && this.config.retrieval.route !== "abstain") {
       initialRecallRan = need.initialRecall === true;
       if (state.syncTurnExhausted) {
         this.loggers.decisions.write("sync_turn_suppressed", { need: need.id, turn: payload.turn, why: "budget_exhausted" });
@@ -1784,7 +1868,7 @@ export class MemoryReflexApp {
     // through noteActivation. A second pool-warm request would duplicate the
     // same query; warm only when the first request has no Need-driven recall.
     let warmedPoolNeed = null;
-    if (newUserTurn && this.config.initialRecall.enabled && !initialRecallRan && stimuli.length && stimulusNeedCount === 0) {
+    if (runtimeGateEnabled && newUserTurn && this.config.initialRecall.enabled && !initialRecallRan && stimuli.length && stimulusNeedCount === 0) {
       warmedPoolNeed = this.warmActivationPool({ state, mode, taskText: state.taskFrame?.question ?? state.taskSummary });
     }
     // Candidate Discovery does not require an admitted Need. It is scheduled
@@ -1792,7 +1876,7 @@ export class MemoryReflexApp {
     // already issue the same speculative query.
     // A pool hit already answers this turn's first decision. Prefetching again
     // would spend a backend call for candidates the pool already holds.
-    if (newUserTurn && !warmedPoolNeed && state.poolHitNeedIds.size === 0 && this.config.activationPool.enabled) {
+    if (runtimeGateEnabled && newUserTurn && !warmedPoolNeed && state.poolHitNeedIds.size === 0 && this.config.activationPool.enabled) {
       this.discoverActivation({
         state, mode, trigger: "task",
         text: state.taskFrame?.question ?? state.taskSummary ?? "",
@@ -1801,6 +1885,23 @@ export class MemoryReflexApp {
     }
     this.expandGraphCandidates(view, state);
     this.applyKnowledgeValidity({ open, view, state });
+    for (const need of open) {
+      const facts = this.candidatesFor(view, need.id, state.step);
+      if (facts.length) this.runtimeInjection.markCandidates(runtimeGateKey, {
+        needId: need.id, factIds: facts.map((fact) => fact.id), source: "pre-step"
+      });
+    }
+    if (!runtimeGateEnabled) {
+      // The gate stops the retrieval/injection path, not Need or task-context
+      // maintenance. A later ON therefore starts from the latest observation.
+      this.runtimeInjection.markAbstained(runtimeGateKey, "runtime_off");
+      this.loggers.decisions.write("runtime_injection_decision", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step, mode,
+        enabled: false, decision: "off", needs: open.map((n) => n.id),
+        candidates: open.reduce((n, need) => n + this.candidatesFor(view, need.id, state.step).length, 0)
+      });
+      return decision;
+    }
     await this.assessSemantics({ open, view, state, turn: payload.turn });
     const injectedFactIds = new Set();
     const injectedNativeIds = new Set();
@@ -2036,6 +2137,17 @@ export class MemoryReflexApp {
         revalidatedDropped: retryRevalidated.dropped?.length ?? 0
       });
     }
+    const runtimePassedFacts = selection.groups.flatMap((group) => (group.facts ?? []).map((fact) => fact.id));
+    this.runtimeInjection.markPassed(runtimeGateKey, {
+      needId: selection.groups[0]?.need?.id ?? null,
+      factIds: runtimePassedFacts,
+      rejected: selection.rejected,
+      abstained: selection.abstained
+    });
+    if (!selection.groups.length) {
+      this.runtimeInjection.markAbstained(runtimeGateKey,
+        selection.abstained?.[0]?.reason ?? selection.decision ?? "no_selected_group");
+    }
     const alreadyInjectedNeeds = new Set(selection.abstained.filter((a) => a.reason === "already_injected" || a.reason === "fully_known_context").map((a) => a.need));
     for (const need of open) {
       if (need.status !== "open" || !alreadyInjectedNeeds.has(need.id)) continue;
@@ -2070,7 +2182,20 @@ export class MemoryReflexApp {
         lane: "task", source: "pre-step-selection"
       });
     }
-    const attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
+    let attempt;
+    if (this.config.experiment?.injectKnowledge === false) {
+      // D0 keeps Need admission, recall and selection active, but withholds the
+      // injection message. The selection is logged, never shown to the model.
+      attempt = { message: null, reason: "experiment_no_injection" };
+      this.runtimeInjection.markAbstained(runtimeGateKey, "experiment_no_injection");
+      this.loggers.decisions.write("experiment_injection_suppressed", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step, mode,
+        decision: selection.decision, groups: selection.groups.length,
+        factIds: selection.groups.flatMap((group) => (group.facts ?? []).map((fact) => fact.id))
+      });
+    } else {
+      attempt = this.controller.attempt({ state, selection, turn: payload.turn, step: payload.step, mode });
+    }
     this.loggers.decisions.write("pre_step_decision", {
       sessionId: state.sessionId, turn: payload.turn, step: payload.step, mode,
       decisionFrame: summarizeDecisionFrame(state.decisionFrame),
@@ -2083,6 +2208,7 @@ export class MemoryReflexApp {
       decision: selection.decision, groups: selection.groups.map((g) => ({ need: g.need.id, facts: g.facts.map((f) => f.id), v: g.score.v, rank: g.score.rank ?? g.score.v, tokens: g.score.tokens, decisionUtility: g.score.components?.decisionUtility ?? null, knowledgeGain: g.score.knowledgeGain ?? null, contextStates: g.contextStates ?? [] })),
       context: contextKnowledge ? contextKnowledge.summary() : null,
       abstained: selection.abstained, rejected: selection.rejected, attempt: attempt.reason,
+      runtimeInjection: this.runtimeInjection.snapshot(runtimeGateKey),
       validityRejected: selection.validityRejected ?? [],
       validityConditional: selection.groups.flatMap((g) => (g.facts ?? []).filter((f) => f.knowledgeValidity?.status === "conditional").map((f) => ({ id: f.id, reason: f.knowledgeValidity.reason })))
     });
@@ -2103,6 +2229,7 @@ export class MemoryReflexApp {
         for (const f of g.facts) f.lastUsedStep = payload.step;
         transitionNeed(g.need, "partially_satisfied", { lastInjectedStep: payload.step, injectionCount: (g.need.injectionCount ?? 0) + 1 });
       }
+      this.runtimeInjection.markAbstained(runtimeGateKey, "shadow_only");
       return decision;
     }
     if (attempt.message) {
@@ -2112,9 +2239,24 @@ export class MemoryReflexApp {
         // satisfied until a feedback signal or a later success closes it.
         transitionNeed(g.need, "partially_satisfied", { lastInjectedStep: payload.step, injectionCount: (g.need.injectionCount ?? 0) + 1 });
       }
+      this.runtimeInjection.markInjected(runtimeGateKey, {
+        messageId: attempt.message.id,
+        needId: selection.groups[0]?.need?.id ?? null,
+        factIds: runtimePassedFacts,
+        tokens: attempt.tokens ?? null
+      });
+      this.loggers.decisions.write("runtime_injection_injected", {
+        sessionId: state.sessionId, turn: payload.turn, step: payload.step,
+        messageId: attempt.message.id, factIds: runtimePassedFacts,
+        needIds: selection.groups.map((group) => group.need?.id).filter(Boolean),
+        stage: this.runtimeInjection.snapshot(runtimeGateKey).stage,
+        stageName: this.runtimeInjection.snapshot(runtimeGateKey).stageName,
+        requestSeq: this.runtimeInjection.snapshot(runtimeGateKey).requestSeq
+      });
       this.transactions.submitted(attempt.message.id);
       return { ...decision, messages: [...decision.messages, attempt.message] };
     }
+    this.runtimeInjection.markAbstained(runtimeGateKey, attempt.reason ?? "controller_abstained");
     return decision;
   }
   logAdmission(need, stimulus, state) {
@@ -2291,7 +2433,7 @@ export class MemoryReflexApp {
   }
   onPostExecute(exec, result) {
     const state = this.store.get(exec.agent?.id ?? "unknown");
-    if (!state || state.disabled || this.mode === "off") return;
+    if (!state || state.disabled || this.mode === "off" || !this.runtimeEnabled(state)) return;
     const view = this.view(state, this.mode);
     for (const need of view.needs.values()) {
       if (need.status !== "open") continue;
@@ -2332,6 +2474,11 @@ export class MemoryReflexApp {
   onSessionEvent(session, event) {
     const state = this.store.get(session?.id ?? session?.sessionId ?? "unknown") ?? this.store.get(session?.agentId ?? "");
     if (!state || state.disabled) return;
+    if (event?.type === "request/header") {
+      this.runtimeInjection.markRequestHeader(this.runtimeGateKey(state), {
+        seq: event.seq ?? null, at: event.time ?? Date.now()
+      });
+    }
     if (event?.type === "user/message") {
       const message = event.data ?? {};
       if (event.surfaceOp === "append" && message.id) {
@@ -2470,6 +2617,52 @@ export class MemoryReflexApp {
     }
     return created;
   }
+  runtimeGateKey(stateOrId) {
+    if (typeof stateOrId === "string") return stateOrId;
+    return stateOrId?.sessionId ?? stateOrId?.agentId ?? "unknown";
+  }
+
+  runtimeEnabled(state) {
+    if (!this.config.runtimeInjection.enabled) return false;
+    return this.runtimeInjection.isEnabled(this.runtimeGateKey(state));
+  }
+
+  runtimeStatus(sessionId) {
+    const key = this.runtimeGateKey(sessionId);
+    const gate = this.runtimeInjection.snapshot(key);
+    const configuredMode = this.mode;
+    const effective = configuredMode === "off"
+      ? "off"
+      : configuredMode === "shadow"
+        ? "shadow_only"
+        : (gate.enabled ? "active" : "disabled");
+    return {
+      ...gate,
+      configuredMode,
+      effective,
+      canInject: configuredMode === "active" && gate.enabled === true,
+      featureEnabled: this.config.runtimeInjection.enabled === true,
+      mode: "runtime"
+    };
+  }
+
+  setRuntimeInjection(sessionId, enabled, source = "api") {
+    const key = this.runtimeGateKey(sessionId);
+    if (!this.config.runtimeInjection.enabled) {
+      throw new Error("runtime injection feature is disabled by configuration");
+    }
+    const before = this.runtimeInjection.snapshot(key);
+    const changed = this.runtimeInjection.setEnabled(key, enabled === true, { source });
+    this.loggers.decisions.write("runtime_injection_toggled", {
+      sessionId: key,
+      enabled: changed.enabled,
+      previous: before.enabled,
+      source,
+      at: changed.lastToggleAt
+    });
+    return this.runtimeStatus(key);
+  }
+
   async onDisposed(agent) {
     const id = agent?.id ?? "unknown";
     this.disposed.add(id);

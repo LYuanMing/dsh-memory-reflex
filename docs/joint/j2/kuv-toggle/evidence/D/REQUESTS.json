@@ -1,0 +1,66 @@
+[
+  {
+    "index": 1,
+    "requestSha256": "a6b0d02c631eaa39afdf01b0af4c6cf5550e0ea21405d0ccf1ca3c3192bd2e39",
+    "agentRequest": true,
+    "roles": [
+      "system",
+      "user",
+      "user",
+      "user",
+      "user"
+    ],
+    "injectionBlocks": 0,
+    "factMentions": 0,
+    "injectionText": null
+  },
+  {
+    "index": 2,
+    "requestSha256": "c311b44833cd7025f02f23d4c948bbb236bb474062f65401953f066fe4247f07",
+    "agentRequest": false,
+    "roles": [
+      "system",
+      "user"
+    ],
+    "injectionBlocks": 0,
+    "factMentions": 0,
+    "injectionText": null
+  },
+  {
+    "index": 3,
+    "requestSha256": "967587b4069360e3710ae7a05f632ac6c605166c1fb4f495d4e87f23bd2a1acd",
+    "agentRequest": true,
+    "roles": [
+      "system",
+      "user",
+      "user",
+      "user",
+      "user",
+      "assistant",
+      "tool"
+    ],
+    "injectionBlocks": 0,
+    "factMentions": 0,
+    "injectionText": null
+  },
+  {
+    "index": 4,
+    "requestSha256": "f00250366800417f6c5dbf8e8e1a041f242fd229c5be46f55fc19c226c0764b7",
+    "agentRequest": true,
+    "roles": [
+      "system",
+      "user",
+      "user",
+      "user",
+      "user",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "user"
+    ],
+    "injectionBlocks": 1,
+    "factMentions": 1,
+    "injectionText": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-75ae7bea-db65-4f42-814d-7614612c60f1\" kind=\"recovery\" gap=\"failure_cause\">\n- [FTOGGLE-001｜test_fixture｜生命周期:current] COM15 烧录失败 E7 的原因是串口被占用：先关闭占用 COM15 的进程，再重新烧录。\n  来源：viking://user/joint/memories/topics/j2/toggle-fixture.md\n</need>\n</memory-reflex>"
+  }
+]

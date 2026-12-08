@@ -1,0 +1,81 @@
+{
+  "tool": "Runtime Reflex Injection toggle",
+  "status": "implemented_and_verified_isolated",
+  "generatedAt": "2026-12-08T14:29:23.026Z",
+  "commitBase": "e497271",
+  "branch": "joint/m14964-integration",
+  "verification": {
+    "checks": 26,
+    "failed": 0,
+    "ids": [
+      "A1_off_has_no_injection_message",
+      "A2_off_records_runtime_off",
+      "A3_off_suppresses_retrieval",
+      "A4_off_never_injected",
+      "B1_first_request_has_no_memory",
+      "B2_next_request_has_fact",
+      "B3_stage4_recorded",
+      "E1_irrelevant_tool_no_need",
+      "E2_no_need_admitted",
+      "F1_only_one_injection_event",
+      "F2_repeat_does_not_add_second_block",
+      "F3_repeat_never_duplicates_fact",
+      "C1_on_injects_before_switch",
+      "C2_on_stage4_status",
+      "C3_off_status",
+      "C4_off_stops_new_injection",
+      "C5_off_decision_and_suppression",
+      "C6_no_second_injection_event",
+      "D1_off_first_two_steps",
+      "D2_off_request_has_no_memory",
+      "D3_on_before_next_tool_injects",
+      "D4_on_stage4_status",
+      "D5_injection_event_step3",
+      "G1_serialized_provider_request_has_memory_block",
+      "G2_request_sha_matches_capture",
+      "G3_request_is_real_agent_request"
+    ]
+  },
+  "tests": {
+    "total": 766,
+    "pass": 748,
+    "fail": 0,
+    "skipped": 18
+  },
+  "modelCalls": {
+    "realCompletionCalls": 0,
+    "mockProviderCalls": "A/B/C/D/E/F",
+    "note": "deterministic local mock only; no external model or production OpenViking"
+  },
+  "behavior": {
+    "off": "Need and task context still update; retrieval and injection are suppressed; no new injection message",
+    "on": "existing selection/validity/grounding path runs after each tool result; only stage 4 counts",
+    "scope": "per-session, read on every pre-step and retrieval entry; no Agent restart",
+    "isolation": "isolated profile and fact index; production 1934/1939 untouched"
+  },
+  "evidence": {
+    "A/RESULT.json": "2c1a07bc0abb5ca705b95dd347a31ce1345e62642c526d0b0083a0afd7e0e86a",
+    "B/RESULT.json": "6bd27353242718bff1fa0571deeee6f4ed980a0449c8a95f063492e13be55a4b",
+    "E/RESULT.json": "58a6684401b21c77597615f725ae7b455406fc01f9673ae6158be4c25533f8ab",
+    "F/RESULT.json": "87d5a7d751aa99da04d9c4c0f511e948a322abb152089e049bfbaef37c5e2152",
+    "B/REQUEST_3_FULL_BODY.json": "dcdf2e7063276979c82f2cf89f5ba625eb85e51ef12456cad3f894b933c32dd1",
+    "C/REQUESTS.json": "6a30184f872d0fd104dd9aa2a7cf6e3f1c2f062ca5b14a3b2345b94306a02324",
+    "C/AUDIT.json": "8b0afd34bc561762c069ef7fdc6642025e1d31667feb0cdeedf3224202d2195b",
+    "C/STATUS_ON_STAGE4.json": "a48d6fe8774f8208a0b090298a0779fcc4ef4011dc934572fd1018b8cbd89ef5",
+    "C/STATUS_AFTER_OFF.json": "ec0ae7fabe4a8c91799eb69522f892a2bbb21b957a37edf5ab3cc25ee6db228a",
+    "D/REQUESTS.json": "2a53385d647c032cb612918d7e2848fbeef42807340dba12e57abf47408bc032",
+    "D/AUDIT.json": "9f13a4a169ae45d92179910e9a2e48385583ecfeb7176b7c5907e05e59015dc6",
+    "D/STATUS_AFTER_ON.json": "b6bdcb3dfff98bbf25579f4fc9a3c0f3b5bc0a185c46293dc7559acbf798dee5",
+    "VERIFICATION.json": "a4bba63521dc1663fe66fdc0b7129037074980f25dac828dd3b05707254e6ef4"
+  },
+  "screenshots": {
+    "on": "2abfb9d405e69faf7782e2090535a1ea068d6baf2ce7b272d74a34de84e671c4",
+    "off": "0cec5efe39a87a077293acb4b0a1b872edf7cc1c5361b67b76bd54b01f6d860b"
+  },
+  "limitations": [
+    "The formal A-G run uses a mock LLM provider; it proves request serialization and runtime control, not model benefit.",
+    "C/D were driven through the isolated web UI and local status/toggle API; they are live mid-run switches, but use the fixture fact index.",
+    "The headless runner needs --permission-mode danger-full-access because this Windows host denies the workspace ACL grant before the controlled pwsh failure; the tool itself only throws.",
+    "One fixture task/fact; not a holdout or production effectiveness estimate."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "scenario": "A",
+  "exitCode": 0,
+  "stdout": "{\"type\":\"session\",\"sessionId\":\"session-61937a4d-8041-4462-bc30-b312476d00cc\",\"cwd\":\"D:\\\\OpenVikingData\\\\_work\\\\reflex-toggle-home\\\\runs\\\\final-A\\\\workspace\"}\n{\"type\":\"status\",\"phase\":\"turn_start\",\"turn\":1}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":1}\n{\"type\":\"tool_call\",\"callId\":\"call_toggle_1\",\"tool\":\"pwsh\",\"input\":{\"description\":\"Simulate the recorded COM15 failure\",\"command\":\"throw 'COM15 burn failed: access denied (E7)'\"}}\n{\"type\":\"tool_result\",\"callId\":\"call_toggle_1\",\"status\":\"completed\",\"result\":\"[stderr]\\nException: COM15 burn failed: access denied (E7)\\r\\n[exit code: 1]\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":1,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":2}\n{\"type\":\"text\",\"text\":\"done\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":2,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":1,\"reason\":{\"kind\":\"completed\"}}\n{\"type\":\"final\",\"sessionId\":\"session-61937a4d-8041-4462-bc30-b312476d00cc\",\"reason\":{\"kind\":\"completed\"},\"text\":\"done\"}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "file": "2026-12-08T14-25-05-217Z-b7cad79f2d0f.json",
+      "index": 1,
+      "sha256": "b7cad79f2d0fa2483c42e962f0c667d3c39e70c009a07d0c386c5e264994dec5",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T14-25-05-245Z-10aae74b14f8.json",
+      "index": 2,
+      "sha256": "10aae74b14f84d03717d3303d207ea9cc01c67034beba89bca5eb7ec990853fa",
+      "agentRequest": false,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T14-25-06-124Z-4002e80d0037.json",
+      "index": 3,
+      "sha256": "4002e80d0037929d95f7a9e3d3cd52f51bb66ebccc7bf65f879128c51af2d203",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "injectionMessages": 0,
+      "injectionBlocks": 0,
+      "injectionHasFact": false,
+      "factMentions": 0,
+      "injectionText": null
+    }
+  ],
+  "audit": {
+    "decisions": [],
+    "injected": [],
+    "runtimeDecisions": [
+      {
+        "step": 1,
+        "enabled": false,
+        "decision": "off",
+        "needs": []
+      },
+      {
+        "step": 2,
+        "enabled": false,
+        "decision": "off",
+        "needs": [
+          "need-7801d08d-a078-4c36-9491-b84af67fd9b1"
+        ]
+      }
+    ],
+    "suppressed": [
+      {
+        "need": "need-7801d08d-a078-4c36-9491-b84af67fd9b1",
+        "reason": "tool_result",
+        "why": "runtime_off"
+      }
+    ],
+    "kinds": {
+      "fact_index_loaded": 1,
+      "agent_created": 1,
+      "decision_frame": 2,
+      "cognitive_context": 2,
+      "runtime_injection_decision": 2,
+      "assistant_usage": 2,
+      "tool_result_observed": 1,
+      "behavior_intent": 1,
+      "need_admitted": 1,
+      "runtime_injection_retrieval_suppressed": 1,
+      "token_pressure": 1,
+      "token_usage": 1,
+      "turn_stopping": 1
+    }
+  }
+}

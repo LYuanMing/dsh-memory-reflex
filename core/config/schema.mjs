@@ -3,6 +3,23 @@ import { HARD_LIMITS, POLICY_RANGES, assertWithinPolicy } from "./limits.mjs";
 
 export const DEFAULT_CONFIG = Object.freeze({
   mode: "shadow", // off | shadow | active
+  // J2-KUV ablation switch. The production defaults preserve D1 behavior.
+  // D0 keeps Need/recall/selection but suppresses the injection message;
+  // D2 injects one supplied oracle fact before automatic retrieval; D3 is off.
+  experiment: {
+    arm: "D1",
+    injectKnowledge: true,
+    oracleFact: null
+  },
+  // Live, per-session switch for runtime (tool-result driven) Reflex injection.
+  // "enabled" exposes the switch; "defaultEnabled" is the initial state of a
+  // newly created Agent. It never overrides mode=off or makes shadow inject.
+  runtimeInjection: {
+    enabled: true,
+    defaultEnabled: true,
+    statusPath: "/reflex/runtime/status",
+    togglePath: "/reflex/runtime/toggle"
+  },
   scope: {
     scopeUri: "",
     space: "admin",
@@ -458,6 +475,17 @@ export function normalizeConfig(user = {}) {
   if (!Number.isFinite(cfg.openviking.timeoutMs) || cfg.openviking.timeoutMs < 100) {
     throw new ConfigError("openviking.timeoutMs must be >= 100", { value: cfg.openviking.timeoutMs });
   }
+  const runtimeInjection = cfg.runtimeInjection;
+  if (!runtimeInjection || typeof runtimeInjection !== "object") throw new ConfigError("runtimeInjection must be an object", {});
+  if (typeof runtimeInjection.enabled !== "boolean") throw new ConfigError("runtimeInjection.enabled must be boolean", {});
+  if (typeof runtimeInjection.defaultEnabled !== "boolean") throw new ConfigError("runtimeInjection.defaultEnabled must be boolean", {});
+  for (const key of ["statusPath", "togglePath"]) {
+    const value = runtimeInjection[key];
+    if (typeof value !== "string" || !value.startsWith("/reflex/runtime/") || value.length > 120 || /[?#\s]/.test(value)) {
+      throw new ConfigError("runtimeInjection." + key + " must be a /reflex/runtime/... path", { value });
+    }
+  }
+  if (runtimeInjection.statusPath === runtimeInjection.togglePath) throw new ConfigError("runtimeInjection paths must differ", {});
   if (!["notice", "recall", "snapshot"].includes(cfg.injection.form)) {
     throw new ConfigError("injection.form must be notice|recall|snapshot", { value: cfg.injection.form });
   }
