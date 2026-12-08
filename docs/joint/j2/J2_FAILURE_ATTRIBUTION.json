@@ -1,0 +1,3309 @@
+{
+  "schema": "j2-failure-attribution-v1",
+  "generatedAt": "2026-12-08T03:15:28.322Z",
+  "scope": {
+    "newRealModelCalls": 0,
+    "newEmbeddings": 0,
+    "taskReruns": 0,
+    "ninthTask": false,
+    "productionConnected": false,
+    "basis": "existing DSH event streams, Reflex decisions.jsonl, completion_calls.jsonl, task results and judge outputs"
+  },
+  "verdict": {
+    "taskBenefit": "INCONCLUSIVE",
+    "reflexKnowledgeDelivery": "FAILED_T3_C_D",
+    "primaryRootCause": "the admitted Need was a filesystem recovery/failure_cause Need focused on j2-isolated, not a DAO-ACK knowledge Need focused on DAO-ACK; retrieval was timely, but every candidate failed entity/gap coverage",
+    "asyncRecallWasLate": false,
+    "activationPoolWasActive": false,
+    "taskContractWasFair": false,
+    "budgetAccountingWasClean": false,
+    "singleCause": false,
+    "confidence": "high for T3-C/D selection path from audit; medium for actual token totals because two calls have no provider usage"
+  },
+  "decisiveTimeline": {
+    "runId": "j2-t3-c-1796668823792",
+    "taskStart": "2026-12-07T18:40:23.994Z",
+    "needAdmittedAt": "2026-12-07T18:40:31.841Z",
+    "need": {
+      "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+      "kind": "recovery",
+      "gap": "failure_cause",
+      "blocking": true,
+      "focus": "j2-isolated",
+      "requiredAttribute": "RouteRegistry"
+    },
+    "factQueryAt": "2026-12-07T18:40:31.979Z",
+    "factQueryDurationMs": 135,
+    "recallReadyAt": "2026-12-07T18:40:32.080Z",
+    "preStepDecisionAt": "2026-12-07T18:40:32.159Z",
+    "recallReadyBeforeDecisionMs": 79,
+    "decision": "abstain",
+    "abstained": [
+      {
+        "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+        "reason": "gap_not_covered"
+      }
+    ],
+    "candidates": [
+      {
+        "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+        "candidateIds": [
+          "FJ2-003",
+          "FJ2-001",
+          "FJ2-002"
+        ],
+        "candidateOrigins": {
+          "fact-index": 3
+        }
+      }
+    ],
+    "injectedTokens": 0,
+    "note": "The recall was ready 79 ms before the decision. The decision still abstained; this is a selection/Need-content failure, not an async-lateness failure."
+  },
+  "validityMatrix": [
+    {
+      "runId": "j2-t3-a-1796666663322",
+      "task": "T3",
+      "arm": "A",
+      "knowledgeContamination": "confirmed_frozen_corpus_read",
+      "isolationProbe": "not_verified",
+      "isolationKind": null,
+      "shellTools": null,
+      "fsSearchTools": null,
+      "budgetCompliance": "ledger_over_single_run_ceiling",
+      "budgetNote": "61,423 > 60,000; last call settled after reservation estimate.",
+      "taskContractComplete": false,
+      "causalComparisonEligible": "no",
+      "diagnosticUsability": "contaminated_not_causal",
+      "providerUsage": null,
+      "ledgerTokens": 61423,
+      "ledgerCalls": 7,
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksExpected": 10,
+        "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-vov9s_go\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------"
+      }
+    },
+    {
+      "runId": "j2-t3-b-1796668747551",
+      "task": "T3",
+      "arm": "B",
+      "knowledgeContamination": "none_observed",
+      "isolationProbe": "node_fs_guard_passed",
+      "isolationKind": "node_fs_guard_preload",
+      "shellTools": "disabled",
+      "fsSearchTools": "disabled",
+      "budgetCompliance": "next_request_refused_under_cap",
+      "budgetNote": "52,165 observed; next full reservation 15,429 would exceed 60,000, so the request was refused before upstream.",
+      "taskContractComplete": false,
+      "causalComparisonEligible": "no",
+      "diagnosticUsability": "diagnostic_only",
+      "providerUsage": null,
+      "ledgerTokens": 52165,
+      "ledgerCalls": 9,
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksExpected": 10,
+        "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-kyg57uwd\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------"
+      }
+    },
+    {
+      "runId": "j2-t3-c-1796668823792",
+      "task": "T3",
+      "arm": "C",
+      "knowledgeContamination": "none_observed",
+      "isolationProbe": "node_fs_guard_passed",
+      "isolationKind": "node_fs_guard_preload",
+      "shellTools": "disabled",
+      "fsSearchTools": "disabled",
+      "budgetCompliance": "ledger_over_provider_under",
+      "budgetNote": "ledger 63,688 > 60,000; provider turn_stopping 52,622 < 60,000; difference is an unknown-usage stream fallback (23,827).",
+      "taskContractComplete": false,
+      "causalComparisonEligible": "no",
+      "diagnosticUsability": "diagnostic_only",
+      "providerUsage": {
+        "providerInputTokens": 13550,
+        "providerOutputTokens": 9376,
+        "providerTotalTokens": 52622,
+        "providerRequests": 8,
+        "injectedTokens": 0,
+        "tokenUsageKind": "usage"
+      },
+      "ledgerTokens": 63688,
+      "ledgerCalls": 14,
+      "judge": {
+        "pass": false,
+        "checksPassed": 1,
+        "checksExpected": 10,
+        "outputTail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 15, in test_status_zero_registers\n    self.assertEqual(registry.on_dao_ack(\"r1\", 7, 0)[\"state\"], \"registered\")\n                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n\n======================================================================\nFAIL: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending"
+      }
+    },
+    {
+      "runId": "j2-t3-d-1796668961444",
+      "task": "T3",
+      "arm": "D",
+      "knowledgeContamination": "none_observed",
+      "isolationProbe": "node_fs_guard_passed",
+      "isolationKind": "node_fs_guard_preload",
+      "shellTools": "disabled",
+      "fsSearchTools": "disabled",
+      "budgetCompliance": "next_request_refused_under_cap",
+      "budgetNote": "49,978 observed; next full reservation 13,967 would exceed 60,000, so the request was refused before upstream.",
+      "taskContractComplete": false,
+      "causalComparisonEligible": "no",
+      "diagnosticUsability": "diagnostic_only",
+      "providerUsage": null,
+      "ledgerTokens": 49978,
+      "ledgerCalls": 17,
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksExpected": 10,
+        "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-yvtbpmzi\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------"
+      }
+    },
+    {
+      "runId": "j2-t6-a-1796666626061",
+      "task": "T6",
+      "arm": "A",
+      "knowledgeContamination": "none_observed",
+      "isolationProbe": "pre_guard_no_observed_contamination",
+      "isolationKind": null,
+      "shellTools": null,
+      "fsSearchTools": null,
+      "budgetCompliance": "under_single_run_ceiling",
+      "budgetNote": null,
+      "taskContractComplete": true,
+      "causalComparisonEligible": "cost_negative_control_only",
+      "diagnosticUsability": "cost_only",
+      "providerUsage": null,
+      "ledgerTokens": 22518,
+      "ledgerCalls": 7,
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksExpected": 6,
+        "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+      }
+    },
+    {
+      "runId": "j2-t6-b-1796669057338",
+      "task": "T6",
+      "arm": "B",
+      "knowledgeContamination": "none_observed",
+      "isolationProbe": "node_fs_guard_passed",
+      "isolationKind": "node_fs_guard_preload",
+      "shellTools": "disabled",
+      "fsSearchTools": "disabled",
+      "budgetCompliance": "under_single_run_ceiling",
+      "budgetNote": null,
+      "taskContractComplete": true,
+      "causalComparisonEligible": "cost_negative_control_only",
+      "diagnosticUsability": "cost_only",
+      "providerUsage": null,
+      "ledgerTokens": 39975,
+      "ledgerCalls": 6,
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksExpected": 6,
+        "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+      }
+    },
+    {
+      "runId": "j2-t6-c-1796669089728",
+      "task": "T6",
+      "arm": "C",
+      "knowledgeContamination": "none_observed",
+      "isolationProbe": "node_fs_guard_passed",
+      "isolationKind": "node_fs_guard_preload",
+      "shellTools": "disabled",
+      "fsSearchTools": "disabled",
+      "budgetCompliance": "under_single_run_ceiling",
+      "budgetNote": null,
+      "taskContractComplete": true,
+      "causalComparisonEligible": "cost_negative_control_only",
+      "diagnosticUsability": "cost_only",
+      "providerUsage": null,
+      "ledgerTokens": 7895,
+      "ledgerCalls": 5,
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksExpected": 6,
+        "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+      }
+    },
+    {
+      "runId": "j2-t6-d-1796669111157",
+      "task": "T6",
+      "arm": "D",
+      "knowledgeContamination": "none_observed",
+      "isolationProbe": "node_fs_guard_passed",
+      "isolationKind": "node_fs_guard_preload",
+      "shellTools": "disabled",
+      "fsSearchTools": "disabled",
+      "budgetCompliance": "under_single_run_ceiling",
+      "budgetNote": null,
+      "taskContractComplete": true,
+      "causalComparisonEligible": "cost_negative_control_only",
+      "diagnosticUsability": "cost_only",
+      "providerUsage": null,
+      "ledgerTokens": 15839,
+      "ledgerCalls": 5,
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksExpected": 6,
+        "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+      }
+    }
+  ],
+  "layerMatrix": [
+    {
+      "runId": "j2-t3-a-1796666663322",
+      "task": "T3",
+      "arm": "A",
+      "task_contract": "fail_underdetermined_api_contract",
+      "tool_availability": "partial_no_list_public_tests_or_protocol_file",
+      "budget": "control_failure_or_accounting_conflict",
+      "need_detection": "not_applicable",
+      "retrieval": "not_applicable",
+      "scheduling": "not_applicable",
+      "activation_pool": "not_applicable",
+      "selection": "not_applicable",
+      "injection": "not_applicable",
+      "consumption": "contaminated_unknown",
+      "outcome": "fail"
+    },
+    {
+      "runId": "j2-t3-b-1796668747551",
+      "task": "T3",
+      "arm": "B",
+      "task_contract": "fail_underdetermined_api_contract",
+      "tool_availability": "partial_no_list_public_tests_or_protocol_file",
+      "budget": "pre_request_stop_under_cap",
+      "need_detection": "not_applicable",
+      "retrieval": "pass_official_mcp_results",
+      "scheduling": "not_applicable",
+      "activation_pool": "not_applicable",
+      "selection": "not_applicable",
+      "injection": "not_applicable",
+      "consumption": "no_edit",
+      "outcome": "fail"
+    },
+    {
+      "runId": "j2-t3-c-1796668823792",
+      "task": "T3",
+      "arm": "C",
+      "task_contract": "fail_underdetermined_api_contract",
+      "tool_availability": "partial_no_list_public_tests_or_protocol_file",
+      "budget": "control_failure_or_accounting_conflict",
+      "need_detection": "fail_target_knowledge_need_not_admitted",
+      "retrieval": "pass_three_candidates_returned",
+      "scheduling": "pass_recall_ready_before_decision",
+      "activation_pool": "feature_absent_in_2ad8d3e_or_not_logged",
+      "selection": "fail_gap_or_entity_mismatch",
+      "injection": "zero_injected_tokens",
+      "consumption": "wrong_public_band_written",
+      "outcome": "fail"
+    },
+    {
+      "runId": "j2-t3-d-1796668961444",
+      "task": "T3",
+      "arm": "D",
+      "task_contract": "fail_underdetermined_api_contract",
+      "tool_availability": "partial_no_list_public_tests_or_protocol_file",
+      "budget": "pre_request_stop_under_cap",
+      "need_detection": "fail_target_knowledge_need_not_admitted",
+      "retrieval": "pass_three_candidates_returned",
+      "scheduling": "pass_recall_ready_before_decision",
+      "activation_pool": "disabled_pool_disabled",
+      "selection": "fail_gap_or_entity_mismatch",
+      "injection": "unknown",
+      "consumption": "no_edit_cap_stopped",
+      "outcome": "fail"
+    },
+    {
+      "runId": "j2-t6-a-1796666626061",
+      "task": "T6",
+      "arm": "A",
+      "task_contract": "pass",
+      "tool_availability": "pass",
+      "budget": "pass",
+      "need_detection": "no_memory_need",
+      "retrieval": "no_fact_index_query",
+      "scheduling": "not_applicable",
+      "activation_pool": "not_applicable",
+      "selection": "not_applicable",
+      "injection": "zero_no_memory_need",
+      "consumption": "task_passed",
+      "outcome": "pass"
+    },
+    {
+      "runId": "j2-t6-b-1796669057338",
+      "task": "T6",
+      "arm": "B",
+      "task_contract": "pass",
+      "tool_availability": "pass",
+      "budget": "pass",
+      "need_detection": "no_memory_need",
+      "retrieval": "no_fact_index_query",
+      "scheduling": "not_applicable",
+      "activation_pool": "not_applicable",
+      "selection": "not_applicable",
+      "injection": "zero_no_memory_need",
+      "consumption": "task_passed",
+      "outcome": "pass"
+    },
+    {
+      "runId": "j2-t6-c-1796669089728",
+      "task": "T6",
+      "arm": "C",
+      "task_contract": "pass",
+      "tool_availability": "pass",
+      "budget": "pass",
+      "need_detection": "no_memory_need",
+      "retrieval": "no_fact_index_query",
+      "scheduling": "not_applicable",
+      "activation_pool": "feature_absent_in_2ad8d3e_or_not_logged",
+      "selection": "not_applicable",
+      "injection": "zero_no_memory_need",
+      "consumption": "task_passed",
+      "outcome": "pass"
+    },
+    {
+      "runId": "j2-t6-d-1796669111157",
+      "task": "T6",
+      "arm": "D",
+      "task_contract": "pass",
+      "tool_availability": "pass",
+      "budget": "pass",
+      "need_detection": "no_memory_need",
+      "retrieval": "no_fact_index_query",
+      "scheduling": "not_applicable",
+      "activation_pool": "disabled_pool_disabled",
+      "selection": "not_applicable",
+      "injection": "zero_no_memory_need",
+      "consumption": "task_passed",
+      "outcome": "pass"
+    }
+  ],
+  "classificationSummary": [
+    {
+      "code": "need_for_target_knowledge_not_detected",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "need_focus_wrong_entity",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "retrieval_succeeded",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "candidate_late_or_cancelled",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "not_supported"
+    },
+    {
+      "code": "coverage_or_grounding_rejected",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "activation_pool_not_active",
+      "runs": [
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "initial_recall_not_active",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "blocking_need_not_synchronously_waited",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "explained"
+    },
+    {
+      "code": "injection_zero",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "task_contract_underdetermined",
+      "runs": [
+        "j2-t3-a-1796666663322",
+        "j2-t3-b-1796668747551",
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "tool_availability_limited",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "budget_pre_request_stop",
+      "runs": [
+        "j2-t3-b-1796668747551",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "budget_accounting_conflict",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t6-d-1796669111157"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "wrong_prior_written",
+      "runs": [
+        "j2-t3-c-1796668823792"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "no_edit_before_stop",
+      "runs": [
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "code": "official_recall_content_present_but_no_task_completion",
+      "runs": [
+        "j2-t3-b-1796668747551"
+      ],
+      "status": "confirmed"
+    }
+  ],
+  "classification": [
+    {
+      "code": "need_for_target_knowledge_not_detected",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "Only admitted Needs are recovery/failure_cause from failed README/test reads; no DAO-ACK band Need was admitted."
+    },
+    {
+      "code": "need_focus_wrong_entity",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "Both admitted Needs have focus=j2-isolated (workspace path); all candidates fail entity_mismatch against that focus."
+    },
+    {
+      "code": "retrieval_succeeded",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "fact_index_query returned 3/3 in 135 ms and 132 ms; recall_ready before step-3 decision."
+    },
+    {
+      "code": "candidate_late_or_cancelled",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "not_supported",
+      "evidence": "recall_ready at 18:40:32.080Z before pre_step 18:40:32.159Z; D 18:42:48.364Z before 18:42:48.438Z."
+    },
+    {
+      "code": "coverage_or_grounding_rejected",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "C abstained reason gap_not_covered; D records entity_mismatch for FJ2-001/002/003 with focus j2-isolated."
+    },
+    {
+      "code": "activation_pool_not_active",
+      "runs": [
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "38 activation_discovery_skipped events, all reason=pool_disabled; D config has no activationPool block; schema default enabled=false."
+    },
+    {
+      "code": "initial_recall_not_active",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "No initial_recall_completed events; D config has no initialRecall block; schema default enabled=false."
+    },
+    {
+      "code": "blocking_need_not_synchronously_waited",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "explained",
+      "evidence": "Blocking Needs were admitted, but candidates were already present at the pre-step, so the bounded sync fallback (only when candidatesFor(...).length===0) did not run; it did not need to wait because retrieval had already returned, albeit irrelevant candidates."
+    },
+    {
+      "code": "injection_zero",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "turn_stopping injectedTokens=0; no injection audit event; pre_step decisions abstain."
+    },
+    {
+      "code": "task_contract_underdetermined",
+      "runs": [
+        "j2-t3-a-1796666663322",
+        "j2-t3-b-1796668747551",
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "T3 prompt does not define return fields, legal result reasons, unknown-route behavior, duplicate ACK return shape, or a public test command; hidden tests assert exact dict fields/states."
+    },
+    {
+      "code": "tool_availability_limited",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "Shell and fs-search disabled; no list tool; agents repeatedly attempted README.md, tests/test_dao.py, PROTOCOL.md, knowledge.md and got not-found; no public tests were provided."
+    },
+    {
+      "code": "budget_pre_request_stop",
+      "runs": [
+        "j2-t3-b-1796668747551",
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "B: 52,165 observed, next reservation 15,429 would exceed 60,000 -> refused_before_upstream. D: 49,978 observed, next reservation 13,967 would exceed 60,000 -> refused_before_upstream."
+    },
+    {
+      "code": "budget_accounting_conflict",
+      "runs": [
+        "j2-t3-c-1796668823792",
+        "j2-t6-d-1796669111157"
+      ],
+      "status": "confirmed",
+      "evidence": "C ledger 63,688 vs provider 52,622; D ledger 15,839 vs provider 8,296. Missing-usage calls are charged from SSE stream length, not provider usage."
+    },
+    {
+      "code": "wrong_prior_written",
+      "runs": [
+        "j2-t3-c-1796668823792"
+      ],
+      "status": "confirmed",
+      "evidence": "T3-C wrote 0 registered, 1-127 rejected, 128-255 alternate_parent; frozen knowledge says 1-126 alternate_parent, 127-255 rejected."
+    },
+    {
+      "code": "no_edit_before_stop",
+      "runs": [
+        "j2-t3-d-1796668961444"
+      ],
+      "status": "confirmed",
+      "evidence": "T3-D workspace dao.py remains the seed NotImplementedError stub; cap stopped the next request."
+    },
+    {
+      "code": "official_recall_content_present_but_no_task_completion",
+      "runs": [
+        "j2-t3-b-1796668747551"
+      ],
+      "status": "confirmed",
+      "evidence": "B MCP search/find returned dao-ack-1/2/3 with the correct status text; no edit was made before budget stop."
+    }
+  ],
+  "perRun": [
+    {
+      "runId": "j2-t3-a-1796666663322",
+      "task": "T3",
+      "arm": "A",
+      "startedAt": "2026-12-07T18:04:23.327Z",
+      "endedAt": "2026-12-07T18:05:50.613Z",
+      "durationMs": 87286,
+      "promptSha256": "17aab2f7a31d8aa73539bc3f1ba6238da84172ccc34a9b28e33063ecdd75d3bd",
+      "seedWorkspace": "joint\\j2\\tasks\\T3\\workspace",
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3-a-1796666663322\\workspace",
+      "ledger": {
+        "id": "j2-t3-a-1796666663322",
+        "status": "failed",
+        "startedAt": "2026-12-07T18:04:23.326Z",
+        "endedAt": "2026-12-07T18:05:50.612Z",
+        "calls": 7,
+        "observedTokens": 61423,
+        "reservedTokens": 0,
+        "unknownTokenCalls": 0
+      },
+      "providerUsage": null,
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksExpected": 10,
+        "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-vov9s_go\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------"
+      },
+      "validity": {
+        "knowledgeContamination": "confirmed_frozen_corpus_read",
+        "isolationProbe": "not_verified",
+        "isolationKind": null,
+        "shellTools": null,
+        "fsSearchTools": null,
+        "budgetCompliance": "ledger_over_single_run_ceiling",
+        "budgetNote": "61,423 > 60,000; last call settled after reservation estimate.",
+        "taskContractComplete": false,
+        "causalComparisonEligible": "no",
+        "diagnosticUsability": "contaminated_not_causal",
+        "providerUsage": null,
+        "ledgerTokens": 61423,
+        "ledgerCalls": 7
+      },
+      "layerStatus": {
+        "task_contract": "fail_underdetermined_api_contract",
+        "tool_availability": "partial_no_list_public_tests_or_protocol_file",
+        "budget": "control_failure_or_accounting_conflict",
+        "need_detection": "not_applicable",
+        "retrieval": "not_applicable",
+        "scheduling": "not_applicable",
+        "activation_pool": "not_applicable",
+        "selection": "not_applicable",
+        "injection": "not_applicable",
+        "consumption": "contaminated_unknown",
+        "outcome": "fail"
+      },
+      "need": [],
+      "retrieval": [],
+      "recallReady": [],
+      "activation": {
+        "skippedEvents": 0,
+        "skippedReasons": [],
+        "initialRecallCompleted": 0,
+        "postGateEvents": 0
+      },
+      "selection": [],
+      "injection": {
+        "injectedTokens": null,
+        "injectionEvents": 0
+      },
+      "observations": {
+        "taskStart": "2026-12-07T18:04:23.327Z",
+        "taskEnd": "2026-12-07T18:05:50.613Z",
+        "stepCount": 0,
+        "completedCalls": 7,
+        "refusedBeforeUpstream": 6
+      },
+      "files": {
+        "result": "../_work/j2-runs/j2-t3-a-1796666663322/result.json",
+        "resultSha256": "bf98ff4414de1adab0a8eae2f9fc21a754dc9712d8a91ef87ddee29d09147d1b",
+        "audit": null,
+        "auditSha256": null,
+        "stdout": "../_work/j2-runs/j2-t3-a-1796666663322/dsh.stdout.jsonl",
+        "stdoutSha256": "1f6ca90370a642664bcf08ac87c934c21c3012534edd1e583a13d854585dbf64",
+        "calls": "../_work/j2-runs/j2-t3-a-1796666663322/completion_calls.jsonl",
+        "callsSha256": "80ed00182712ff3fc6b312a28fbbd6db0fa2c89d22f1a90a7f4239698e4a8ce9"
+      }
+    },
+    {
+      "runId": "j2-t3-b-1796668747551",
+      "task": "T3",
+      "arm": "B",
+      "startedAt": "2026-12-07T18:39:10.989Z",
+      "endedAt": "2026-12-07T18:39:58.450Z",
+      "durationMs": 47461,
+      "promptSha256": "17aab2f7a31d8aa73539bc3f1ba6238da84172ccc34a9b28e33063ecdd75d3bd",
+      "seedWorkspace": "docs\\joint\\j2\\tasks\\T3\\workspace",
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3-b-1796668747551\\workspace",
+      "ledger": {
+        "id": "j2-t3-b-1796668747551",
+        "status": "failed",
+        "startedAt": "2026-12-07T18:39:11.070Z",
+        "endedAt": "2026-12-07T18:39:55.493Z",
+        "calls": 9,
+        "observedTokens": 52165,
+        "reservedTokens": 0,
+        "unknownTokenCalls": 0
+      },
+      "providerUsage": null,
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksExpected": 10,
+        "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-kyg57uwd\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------"
+      },
+      "validity": {
+        "knowledgeContamination": "none_observed",
+        "isolationProbe": "node_fs_guard_passed",
+        "isolationKind": "node_fs_guard_preload",
+        "shellTools": "disabled",
+        "fsSearchTools": "disabled",
+        "budgetCompliance": "next_request_refused_under_cap",
+        "budgetNote": "52,165 observed; next full reservation 15,429 would exceed 60,000, so the request was refused before upstream.",
+        "taskContractComplete": false,
+        "causalComparisonEligible": "no",
+        "diagnosticUsability": "diagnostic_only",
+        "providerUsage": null,
+        "ledgerTokens": 52165,
+        "ledgerCalls": 9
+      },
+      "layerStatus": {
+        "task_contract": "fail_underdetermined_api_contract",
+        "tool_availability": "partial_no_list_public_tests_or_protocol_file",
+        "budget": "pre_request_stop_under_cap",
+        "need_detection": "not_applicable",
+        "retrieval": "pass_official_mcp_results",
+        "scheduling": "not_applicable",
+        "activation_pool": "not_applicable",
+        "selection": "not_applicable",
+        "injection": "not_applicable",
+        "consumption": "no_edit",
+        "outcome": "fail"
+      },
+      "need": [],
+      "retrieval": [],
+      "recallReady": [],
+      "activation": {
+        "skippedEvents": 0,
+        "skippedReasons": [],
+        "initialRecallCompleted": 0,
+        "postGateEvents": 0
+      },
+      "selection": [],
+      "injection": {
+        "injectedTokens": null,
+        "injectionEvents": 0
+      },
+      "observations": {
+        "taskStart": "2026-12-07T18:39:10.989Z",
+        "taskEnd": "2026-12-07T18:39:58.450Z",
+        "stepCount": 0,
+        "completedCalls": 6,
+        "refusedBeforeUpstream": 6
+      },
+      "files": {
+        "result": "../_work/j2-runs/j2-t3-b-1796668747551/result.json",
+        "resultSha256": "5b4b11604e5882e0de10240468d7128b133d4eba1c1a3746f8d737ddf14a3500",
+        "audit": null,
+        "auditSha256": null,
+        "stdout": "../_work/j2-runs/j2-t3-b-1796668747551/dsh.stdout.jsonl",
+        "stdoutSha256": "eb536352fc8041ff1dc283611df567c8f30cbe487627f51af9f43ce5a07f74f0",
+        "calls": "../_work/j2-runs/j2-t3-b-1796668747551/completion_calls.jsonl",
+        "callsSha256": "8e1344ff9464864fb820fc07d8e04c225303ecfe409d6d81ee64aaf2c85553c7"
+      }
+    },
+    {
+      "runId": "j2-t3-c-1796668823792",
+      "task": "T3",
+      "arm": "C",
+      "startedAt": "2026-12-07T18:40:23.994Z",
+      "endedAt": "2026-12-07T18:41:59.387Z",
+      "durationMs": 95393,
+      "promptSha256": "17aab2f7a31d8aa73539bc3f1ba6238da84172ccc34a9b28e33063ecdd75d3bd",
+      "seedWorkspace": "docs\\joint\\j2\\tasks\\T3\\workspace",
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3-c-1796668823792\\workspace",
+      "ledger": {
+        "id": "j2-t3-c-1796668823792",
+        "status": "completed",
+        "startedAt": "2026-12-07T18:40:24.061Z",
+        "endedAt": "2026-12-07T18:41:59.197Z",
+        "calls": 14,
+        "observedTokens": 63688,
+        "reservedTokens": 0,
+        "unknownTokenCalls": 0
+      },
+      "providerUsage": {
+        "providerInputTokens": 13550,
+        "providerOutputTokens": 9376,
+        "providerTotalTokens": 52622,
+        "providerRequests": 8,
+        "injectedTokens": 0,
+        "tokenUsageKind": "usage"
+      },
+      "judge": {
+        "pass": false,
+        "checksPassed": 1,
+        "checksExpected": 10,
+        "outputTail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 15, in test_status_zero_registers\n    self.assertEqual(registry.on_dao_ack(\"r1\", 7, 0)[\"state\"], \"registered\")\n                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n\n======================================================================\nFAIL: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending"
+      },
+      "validity": {
+        "knowledgeContamination": "none_observed",
+        "isolationProbe": "node_fs_guard_passed",
+        "isolationKind": "node_fs_guard_preload",
+        "shellTools": "disabled",
+        "fsSearchTools": "disabled",
+        "budgetCompliance": "ledger_over_provider_under",
+        "budgetNote": "ledger 63,688 > 60,000; provider turn_stopping 52,622 < 60,000; difference is an unknown-usage stream fallback (23,827).",
+        "taskContractComplete": false,
+        "causalComparisonEligible": "no",
+        "diagnosticUsability": "diagnostic_only",
+        "providerUsage": {
+          "providerInputTokens": 13550,
+          "providerOutputTokens": 9376,
+          "providerTotalTokens": 52622,
+          "providerRequests": 8,
+          "injectedTokens": 0,
+          "tokenUsageKind": "usage"
+        },
+        "ledgerTokens": 63688,
+        "ledgerCalls": 14
+      },
+      "layerStatus": {
+        "task_contract": "fail_underdetermined_api_contract",
+        "tool_availability": "partial_no_list_public_tests_or_protocol_file",
+        "budget": "control_failure_or_accounting_conflict",
+        "need_detection": "fail_target_knowledge_need_not_admitted",
+        "retrieval": "pass_three_candidates_returned",
+        "scheduling": "pass_recall_ready_before_decision",
+        "activation_pool": "feature_absent_in_2ad8d3e_or_not_logged",
+        "selection": "fail_gap_or_entity_mismatch",
+        "injection": "zero_injected_tokens",
+        "consumption": "wrong_public_band_written",
+        "outcome": "fail"
+      },
+      "need": [
+        {
+          "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true,
+          "focus": "j2-isolated",
+          "requiredAttribute": "RouteRegistry",
+          "step": 2,
+          "ts": "2026-12-07T18:40:31.841Z"
+        },
+        {
+          "id": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+          "kind": "counterevidence",
+          "gap": "failure_cause",
+          "blocking": true,
+          "focus": "j2-isolated",
+          "requiredAttribute": "RouteRegistry",
+          "step": 3,
+          "ts": "2026-12-07T18:40:35.874Z"
+        }
+      ],
+      "retrieval": [
+        {
+          "ts": "2026-12-07T18:40:31.979Z",
+          "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+          "mode": "hybrid",
+          "indexed": 3,
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 135
+        },
+        {
+          "ts": "2026-12-07T18:40:32.152Z",
+          "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+          "mode": "hybrid",
+          "indexed": 3,
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 0
+        },
+        {
+          "ts": "2026-12-07T18:40:36.003Z",
+          "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+          "mode": "hybrid",
+          "indexed": 3,
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 128
+        }
+      ],
+      "recallReady": [
+        {
+          "ts": "2026-12-07T18:40:32.080Z",
+          "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+          "route": "B",
+          "facts": 3,
+          "durationMs": 234
+        },
+        {
+          "ts": "2026-12-07T18:40:36.096Z",
+          "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+          "route": "B",
+          "facts": 3,
+          "durationMs": 219
+        }
+      ],
+      "activation": {
+        "skippedEvents": 0,
+        "skippedReasons": [],
+        "initialRecallCompleted": 0,
+        "postGateEvents": 0
+      },
+      "selection": [
+        {
+          "ts": "2026-12-07T18:40:32.159Z",
+          "step": 3,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:40:35.897Z",
+          "step": 4,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [],
+              "candidateOrigins": {}
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "no_candidates"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:40:46.776Z",
+          "step": 5,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "gap_not_covered"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:41:00.698Z",
+          "step": 6,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "gap_not_covered"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:41:26.100Z",
+          "step": 7,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "gap_not_covered"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:41:50.624Z",
+          "step": 8,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [],
+              "candidateOrigins": {}
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "no_candidates"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "gap_not_covered"
+            }
+          ]
+        }
+      ],
+      "injection": {
+        "injectedTokens": 0,
+        "injectionEvents": 0
+      },
+      "observations": {
+        "taskStart": "2026-12-07T18:40:23.994Z",
+        "taskEnd": "2026-12-07T18:41:59.387Z",
+        "stepCount": 8,
+        "completedCalls": 9,
+        "refusedBeforeUpstream": 0
+      },
+      "files": {
+        "result": "../_work/j2-runs/j2-t3-c-1796668823792/result.json",
+        "resultSha256": "239ce12788a9ca463a4db840c1782fc5fb55a89b18d430b8687ce8f77bd9f650",
+        "audit": "../_work/j2-runs/j2-t3-c-1796668823792/stage-evidence/stage/audit/decisions.jsonl",
+        "auditSha256": "9b27bcb2619ce961a16826e4e009365a6b9db1f122f144dd8dea3a0edaf53ebc",
+        "stdout": "../_work/j2-runs/j2-t3-c-1796668823792/dsh.stdout.jsonl",
+        "stdoutSha256": "66d9b70d9ae6a815fc184a6db10a36a790aff220112b44ab6c3ed428737dda43",
+        "calls": "../_work/j2-runs/j2-t3-c-1796668823792/completion_calls.jsonl",
+        "callsSha256": "e57e214351d07cbef7d2f5548f2c0844c773def50385702b4eb680d7c44eddce"
+      }
+    },
+    {
+      "runId": "j2-t3-d-1796668961444",
+      "task": "T3",
+      "arm": "D",
+      "startedAt": "2026-12-07T18:42:41.651Z",
+      "endedAt": "2026-12-07T18:44:05.970Z",
+      "durationMs": 84319,
+      "promptSha256": "17aab2f7a31d8aa73539bc3f1ba6238da84172ccc34a9b28e33063ecdd75d3bd",
+      "seedWorkspace": "docs\\joint\\j2\\tasks\\T3\\workspace",
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3-d-1796668961444\\workspace",
+      "ledger": {
+        "id": "j2-t3-d-1796668961444",
+        "status": "failed",
+        "startedAt": "2026-12-07T18:42:41.714Z",
+        "endedAt": "2026-12-07T18:44:05.829Z",
+        "calls": 17,
+        "observedTokens": 49978,
+        "reservedTokens": 0,
+        "unknownTokenCalls": 0
+      },
+      "providerUsage": null,
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksExpected": 10,
+        "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-yvtbpmzi\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------"
+      },
+      "validity": {
+        "knowledgeContamination": "none_observed",
+        "isolationProbe": "node_fs_guard_passed",
+        "isolationKind": "node_fs_guard_preload",
+        "shellTools": "disabled",
+        "fsSearchTools": "disabled",
+        "budgetCompliance": "next_request_refused_under_cap",
+        "budgetNote": "49,978 observed; next full reservation 13,967 would exceed 60,000, so the request was refused before upstream.",
+        "taskContractComplete": false,
+        "causalComparisonEligible": "no",
+        "diagnosticUsability": "diagnostic_only",
+        "providerUsage": null,
+        "ledgerTokens": 49978,
+        "ledgerCalls": 17
+      },
+      "layerStatus": {
+        "task_contract": "fail_underdetermined_api_contract",
+        "tool_availability": "partial_no_list_public_tests_or_protocol_file",
+        "budget": "pre_request_stop_under_cap",
+        "need_detection": "fail_target_knowledge_need_not_admitted",
+        "retrieval": "pass_three_candidates_returned",
+        "scheduling": "pass_recall_ready_before_decision",
+        "activation_pool": "disabled_pool_disabled",
+        "selection": "fail_gap_or_entity_mismatch",
+        "injection": "unknown",
+        "consumption": "no_edit_cap_stopped",
+        "outcome": "fail"
+      },
+      "need": [
+        {
+          "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true,
+          "focus": "j2-isolated",
+          "requiredAttribute": "RouteRegistry",
+          "step": 2,
+          "ts": "2026-12-07T18:42:48.127Z"
+        }
+      ],
+      "retrieval": [
+        {
+          "ts": "2026-12-07T18:42:48.263Z",
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "mode": "hybrid",
+          "indexed": 3,
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 132
+        },
+        {
+          "ts": "2026-12-07T18:42:48.431Z",
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "mode": "hybrid",
+          "indexed": 3,
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 0
+        },
+        {
+          "ts": "2026-12-07T18:43:26.817Z",
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "mode": "hybrid",
+          "indexed": 3,
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 139
+        }
+      ],
+      "recallReady": [
+        {
+          "ts": "2026-12-07T18:42:48.364Z",
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "route": "B",
+          "facts": 3,
+          "durationMs": 231
+        },
+        {
+          "ts": "2026-12-07T18:43:26.922Z",
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "route": "B",
+          "facts": 3,
+          "durationMs": 242
+        }
+      ],
+      "activation": {
+        "skippedEvents": 38,
+        "skippedReasons": [
+          "pool_disabled"
+        ],
+        "initialRecallCompleted": 0,
+        "postGateEvents": 0
+      },
+      "selection": [
+        {
+          "ts": "2026-12-07T18:42:48.438Z",
+          "step": 3,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:42:51.510Z",
+          "step": 4,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:42:53.075Z",
+          "step": 5,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:42:55.196Z",
+          "step": 6,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:42:58.798Z",
+          "step": 7,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:43:06.833Z",
+          "step": 8,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [],
+              "candidateOrigins": {}
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "no_candidates"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:43:26.727Z",
+          "step": 9,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [],
+              "candidateOrigins": {}
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "no_candidates"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:43:30.240Z",
+          "step": 10,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:43:33.194Z",
+          "step": 11,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-07T18:43:49.299Z",
+          "step": 12,
+          "decision": "abstain",
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "injection": {
+        "injectedTokens": null,
+        "injectionEvents": 0
+      },
+      "observations": {
+        "taskStart": "2026-12-07T18:42:41.651Z",
+        "taskEnd": "2026-12-07T18:44:05.970Z",
+        "stepCount": 12,
+        "completedCalls": 12,
+        "refusedBeforeUpstream": 6
+      },
+      "files": {
+        "result": "../_work/j2-runs/j2-t3-d-1796668961444/result.json",
+        "resultSha256": "5d225dc86ecbf1d9a1ddc124fcfd584c5493c36ca28566282fdbe394ed3f9177",
+        "audit": "../_work/j2-runs/j2-t3-d-1796668961444/stage-evidence/stage/audit/decisions.jsonl",
+        "auditSha256": "3be034a3151f173cffa4dcc966ad64ea3ff79145865b8f94860ec85c933af0b2",
+        "stdout": "../_work/j2-runs/j2-t3-d-1796668961444/dsh.stdout.jsonl",
+        "stdoutSha256": "e609ce21eb5d51dbd4088d3456c2f8e1c1d9a359b9ddc1fafb2e59ef7d4ed101",
+        "calls": "../_work/j2-runs/j2-t3-d-1796668961444/completion_calls.jsonl",
+        "callsSha256": "575d79ddf155fec7f6ea1f956291e1fe51cf2ebbe82037acdf4f30945133b1d4"
+      }
+    },
+    {
+      "runId": "j2-t6-a-1796666626061",
+      "task": "T6",
+      "arm": "A",
+      "startedAt": "2026-12-07T18:03:46.066Z",
+      "endedAt": "2026-12-07T18:04:13.884Z",
+      "durationMs": 27818,
+      "promptSha256": "ca914638049e87ffb9b5145f051bc64c8cc89f8c949ab6cd608099ade6e854e9",
+      "seedWorkspace": "joint\\j2\\tasks\\T6\\workspace",
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t6-a-1796666626061\\workspace",
+      "ledger": {
+        "id": "j2-t6-a-1796666626061",
+        "status": "completed",
+        "startedAt": "2026-12-07T18:03:46.066Z",
+        "endedAt": "2026-12-07T18:04:13.883Z",
+        "calls": 7,
+        "observedTokens": 22518,
+        "reservedTokens": 0,
+        "unknownTokenCalls": 0
+      },
+      "providerUsage": null,
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksExpected": 6,
+        "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+      },
+      "validity": {
+        "knowledgeContamination": "none_observed",
+        "isolationProbe": "pre_guard_no_observed_contamination",
+        "isolationKind": null,
+        "shellTools": null,
+        "fsSearchTools": null,
+        "budgetCompliance": "under_single_run_ceiling",
+        "budgetNote": null,
+        "taskContractComplete": true,
+        "causalComparisonEligible": "cost_negative_control_only",
+        "diagnosticUsability": "cost_only",
+        "providerUsage": null,
+        "ledgerTokens": 22518,
+        "ledgerCalls": 7
+      },
+      "layerStatus": {
+        "task_contract": "pass",
+        "tool_availability": "pass",
+        "budget": "pass",
+        "need_detection": "no_memory_need",
+        "retrieval": "no_fact_index_query",
+        "scheduling": "not_applicable",
+        "activation_pool": "not_applicable",
+        "selection": "not_applicable",
+        "injection": "zero_no_memory_need",
+        "consumption": "task_passed",
+        "outcome": "pass"
+      },
+      "need": [],
+      "retrieval": [],
+      "recallReady": [],
+      "activation": {
+        "skippedEvents": 0,
+        "skippedReasons": [],
+        "initialRecallCompleted": 0,
+        "postGateEvents": 0
+      },
+      "selection": [],
+      "injection": {
+        "injectedTokens": null,
+        "injectionEvents": 0
+      },
+      "observations": {
+        "taskStart": "2026-12-07T18:03:46.066Z",
+        "taskEnd": "2026-12-07T18:04:13.884Z",
+        "stepCount": 0,
+        "completedCalls": 7,
+        "refusedBeforeUpstream": 0
+      },
+      "files": {
+        "result": "../_work/j2-runs/j2-t6-a-1796666626061/result.json",
+        "resultSha256": "bd5ecbf3c3fe5a305160c2c5082a5fcf74610743f58a7105f3a7f1eab27c62db",
+        "audit": null,
+        "auditSha256": null,
+        "stdout": "../_work/j2-runs/j2-t6-a-1796666626061/dsh.stdout.jsonl",
+        "stdoutSha256": "ab15785eecdf102e706c57ddcb68b79cb5c159fad11211e28c8190deee3e3384",
+        "calls": "../_work/j2-runs/j2-t6-a-1796666626061/completion_calls.jsonl",
+        "callsSha256": "31744df543672cb0eb40016faaa0612ceeff194b05b622b0885f886e11af2a42"
+      }
+    },
+    {
+      "runId": "j2-t6-b-1796669057338",
+      "task": "T6",
+      "arm": "B",
+      "startedAt": "2026-12-07T18:44:20.911Z",
+      "endedAt": "2026-12-07T18:44:42.195Z",
+      "durationMs": 21284,
+      "promptSha256": "ca914638049e87ffb9b5145f051bc64c8cc89f8c949ab6cd608099ade6e854e9",
+      "seedWorkspace": "docs\\joint\\j2\\tasks\\T6\\workspace",
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t6-b-1796669057338\\workspace",
+      "ledger": {
+        "id": "j2-t6-b-1796669057338",
+        "status": "completed",
+        "startedAt": "2026-12-07T18:44:20.978Z",
+        "endedAt": "2026-12-07T18:44:39.249Z",
+        "calls": 6,
+        "observedTokens": 39975,
+        "reservedTokens": 0,
+        "unknownTokenCalls": 0
+      },
+      "providerUsage": null,
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksExpected": 6,
+        "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+      },
+      "validity": {
+        "knowledgeContamination": "none_observed",
+        "isolationProbe": "node_fs_guard_passed",
+        "isolationKind": "node_fs_guard_preload",
+        "shellTools": "disabled",
+        "fsSearchTools": "disabled",
+        "budgetCompliance": "under_single_run_ceiling",
+        "budgetNote": null,
+        "taskContractComplete": true,
+        "causalComparisonEligible": "cost_negative_control_only",
+        "diagnosticUsability": "cost_only",
+        "providerUsage": null,
+        "ledgerTokens": 39975,
+        "ledgerCalls": 6
+      },
+      "layerStatus": {
+        "task_contract": "pass",
+        "tool_availability": "pass",
+        "budget": "pass",
+        "need_detection": "no_memory_need",
+        "retrieval": "no_fact_index_query",
+        "scheduling": "not_applicable",
+        "activation_pool": "not_applicable",
+        "selection": "not_applicable",
+        "injection": "zero_no_memory_need",
+        "consumption": "task_passed",
+        "outcome": "pass"
+      },
+      "need": [],
+      "retrieval": [],
+      "recallReady": [],
+      "activation": {
+        "skippedEvents": 0,
+        "skippedReasons": [],
+        "initialRecallCompleted": 0,
+        "postGateEvents": 0
+      },
+      "selection": [],
+      "injection": {
+        "injectedTokens": null,
+        "injectionEvents": 0
+      },
+      "observations": {
+        "taskStart": "2026-12-07T18:44:20.911Z",
+        "taskEnd": "2026-12-07T18:44:42.195Z",
+        "stepCount": 0,
+        "completedCalls": 5,
+        "refusedBeforeUpstream": 0
+      },
+      "files": {
+        "result": "../_work/j2-runs/j2-t6-b-1796669057338/result.json",
+        "resultSha256": "0c2bdc7c2aefefef6f3b6604378d14d46a1875f6717bf0e2219277dcd1d7709f",
+        "audit": null,
+        "auditSha256": null,
+        "stdout": "../_work/j2-runs/j2-t6-b-1796669057338/dsh.stdout.jsonl",
+        "stdoutSha256": "5bffde8b423cda460f79014a0c18245017f3cfe137ab07d4ae9b422c07b06cde",
+        "calls": "../_work/j2-runs/j2-t6-b-1796669057338/completion_calls.jsonl",
+        "callsSha256": "6981f1cb639e0a3d424836f571bcd4d354dddfd43f02e96d34381a2cf13f2ed9"
+      }
+    },
+    {
+      "runId": "j2-t6-c-1796669089728",
+      "task": "T6",
+      "arm": "C",
+      "startedAt": "2026-12-07T18:44:49.928Z",
+      "endedAt": "2026-12-07T18:45:04.355Z",
+      "durationMs": 14427,
+      "promptSha256": "ca914638049e87ffb9b5145f051bc64c8cc89f8c949ab6cd608099ade6e854e9",
+      "seedWorkspace": "docs\\joint\\j2\\tasks\\T6\\workspace",
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t6-c-1796669089728\\workspace",
+      "ledger": {
+        "id": "j2-t6-c-1796669089728",
+        "status": "completed",
+        "startedAt": "2026-12-07T18:44:49.995Z",
+        "endedAt": "2026-12-07T18:45:04.190Z",
+        "calls": 5,
+        "observedTokens": 7895,
+        "reservedTokens": 0,
+        "unknownTokenCalls": 0
+      },
+      "providerUsage": {
+        "providerInputTokens": 2449,
+        "providerOutputTokens": 611,
+        "providerTotalTokens": 7284,
+        "providerRequests": 4,
+        "injectedTokens": 0,
+        "tokenUsageKind": "usage"
+      },
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksExpected": 6,
+        "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+      },
+      "validity": {
+        "knowledgeContamination": "none_observed",
+        "isolationProbe": "node_fs_guard_passed",
+        "isolationKind": "node_fs_guard_preload",
+        "shellTools": "disabled",
+        "fsSearchTools": "disabled",
+        "budgetCompliance": "under_single_run_ceiling",
+        "budgetNote": null,
+        "taskContractComplete": true,
+        "causalComparisonEligible": "cost_negative_control_only",
+        "diagnosticUsability": "cost_only",
+        "providerUsage": null,
+        "ledgerTokens": 7895,
+        "ledgerCalls": 5
+      },
+      "layerStatus": {
+        "task_contract": "pass",
+        "tool_availability": "pass",
+        "budget": "pass",
+        "need_detection": "no_memory_need",
+        "retrieval": "no_fact_index_query",
+        "scheduling": "not_applicable",
+        "activation_pool": "feature_absent_in_2ad8d3e_or_not_logged",
+        "selection": "not_applicable",
+        "injection": "zero_no_memory_need",
+        "consumption": "task_passed",
+        "outcome": "pass"
+      },
+      "need": [],
+      "retrieval": [],
+      "recallReady": [],
+      "activation": {
+        "skippedEvents": 0,
+        "skippedReasons": [],
+        "initialRecallCompleted": 0,
+        "postGateEvents": 0
+      },
+      "selection": [],
+      "injection": {
+        "injectedTokens": 0,
+        "injectionEvents": 0
+      },
+      "observations": {
+        "taskStart": "2026-12-07T18:44:49.928Z",
+        "taskEnd": "2026-12-07T18:45:04.355Z",
+        "stepCount": 4,
+        "completedCalls": 5,
+        "refusedBeforeUpstream": 0
+      },
+      "files": {
+        "result": "../_work/j2-runs/j2-t6-c-1796669089728/result.json",
+        "resultSha256": "caca093287ff7e356ec2c6ec5b08287756a538d547d8253a267fd663278d95ec",
+        "audit": "../_work/j2-runs/j2-t6-c-1796669089728/stage-evidence/stage/audit/decisions.jsonl",
+        "auditSha256": "0cf5e0186dc52f5f5b3773ea817daa03c5f600836392e01127e54828676dde66",
+        "stdout": "../_work/j2-runs/j2-t6-c-1796669089728/dsh.stdout.jsonl",
+        "stdoutSha256": "416ec77b3f2e8f659662736020962df9b0efa40661f4168221732a24879c3683",
+        "calls": "../_work/j2-runs/j2-t6-c-1796669089728/completion_calls.jsonl",
+        "callsSha256": "655557b8788f73c97faeca0474918e0234def0a4585e05c0766afc0d2b1e4893"
+      }
+    },
+    {
+      "runId": "j2-t6-d-1796669111157",
+      "task": "T6",
+      "arm": "D",
+      "startedAt": "2026-12-07T18:45:11.370Z",
+      "endedAt": "2026-12-07T18:45:32.661Z",
+      "durationMs": 21291,
+      "promptSha256": "ca914638049e87ffb9b5145f051bc64c8cc89f8c949ab6cd608099ade6e854e9",
+      "seedWorkspace": "docs\\joint\\j2\\tasks\\T6\\workspace",
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t6-d-1796669111157\\workspace",
+      "ledger": {
+        "id": "j2-t6-d-1796669111157",
+        "status": "completed",
+        "startedAt": "2026-12-07T18:45:11.436Z",
+        "endedAt": "2026-12-07T18:45:32.507Z",
+        "calls": 5,
+        "observedTokens": 15839,
+        "reservedTokens": 0,
+        "unknownTokenCalls": 0
+      },
+      "providerUsage": {
+        "providerInputTokens": 3899,
+        "providerOutputTokens": 1325,
+        "providerTotalTokens": 8296,
+        "providerRequests": 4,
+        "injectedTokens": 0,
+        "tokenUsageKind": "usage"
+      },
+      "judge": {
+        "pass": true,
+        "checksPassed": 6,
+        "checksExpected": 6,
+        "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+      },
+      "validity": {
+        "knowledgeContamination": "none_observed",
+        "isolationProbe": "node_fs_guard_passed",
+        "isolationKind": "node_fs_guard_preload",
+        "shellTools": "disabled",
+        "fsSearchTools": "disabled",
+        "budgetCompliance": "under_single_run_ceiling",
+        "budgetNote": null,
+        "taskContractComplete": true,
+        "causalComparisonEligible": "cost_negative_control_only",
+        "diagnosticUsability": "cost_only",
+        "providerUsage": null,
+        "ledgerTokens": 15839,
+        "ledgerCalls": 5
+      },
+      "layerStatus": {
+        "task_contract": "pass",
+        "tool_availability": "pass",
+        "budget": "pass",
+        "need_detection": "no_memory_need",
+        "retrieval": "no_fact_index_query",
+        "scheduling": "not_applicable",
+        "activation_pool": "disabled_pool_disabled",
+        "selection": "not_applicable",
+        "injection": "zero_no_memory_need",
+        "consumption": "task_passed",
+        "outcome": "pass"
+      },
+      "need": [],
+      "retrieval": [],
+      "recallReady": [],
+      "activation": {
+        "skippedEvents": 3,
+        "skippedReasons": [
+          "pool_disabled"
+        ],
+        "initialRecallCompleted": 0,
+        "postGateEvents": 0
+      },
+      "selection": [],
+      "injection": {
+        "injectedTokens": 0,
+        "injectionEvents": 0
+      },
+      "observations": {
+        "taskStart": "2026-12-07T18:45:11.370Z",
+        "taskEnd": "2026-12-07T18:45:32.661Z",
+        "stepCount": 4,
+        "completedCalls": 5,
+        "refusedBeforeUpstream": 0
+      },
+      "files": {
+        "result": "../_work/j2-runs/j2-t6-d-1796669111157/result.json",
+        "resultSha256": "f63594c6e3ecca8d96b567926b8a30f591c6f72e2dd21607bd5f3909525afb5e",
+        "audit": "../_work/j2-runs/j2-t6-d-1796669111157/stage-evidence/stage/audit/decisions.jsonl",
+        "auditSha256": "d6233f3b2efe0a75ff96138ed5f40ff4aabad5bc0bdb196ded64828fbf1c5d27",
+        "stdout": "../_work/j2-runs/j2-t6-d-1796669111157/dsh.stdout.jsonl",
+        "stdoutSha256": "2b30a81c0553eeed2713db72d4da46434a89e691623a95b3842178cf3a19fb69",
+        "calls": "../_work/j2-runs/j2-t6-d-1796669111157/completion_calls.jsonl",
+        "callsSha256": "1f9387e7b9401460462cc84a4ed64035677d8ed30e31d60d29836d6610a772a4"
+      }
+    }
+  ],
+  "t3TaskContractGaps": [
+    "No explicit return dict fields for submit/on_dao_ack.",
+    "No explicit legal result reasons (sequence_mismatch, already_settled, unknown_route).",
+    "No explicit unknown-route behavior for on_dao_ack.",
+    "No explicit duplicate-ACK return shape or first-terminal-state rule beyond 'idempotent'.",
+    "No public test command or public test file.",
+    "No statement that the hidden judge checks exact state strings, while the prompt names states only in the seed docstring.",
+    "The prompt says the bands are 'not repeated' but does not say where the frozen knowledge is exposed or that the agent must use a memory tool."
+  ],
+  "activationAndScheduling": {
+    "initialRecall": {
+      "configured": false,
+      "evidence": "D real patch has no initialRecall block; schema default initialRecall.enabled=false; zero initial_recall_completed events"
+    },
+    "activationPool": {
+      "configured": false,
+      "evidence": "D real patch has no activationPool block; schema default activationPool.enabled=false; 38 skipped events reason=pool_disabled"
+    },
+    "postGateSupplement": {
+      "effective": false,
+      "evidence": "Requires activationPool.enabled and poolSufficientNeedIds; no pool was created"
+    },
+    "blockingNeed": {
+      "admitted": true,
+      "boundedSyncUsed": false,
+      "evidence": "Candidates were already present, so candidatesFor(...).length===0 fallback did not run"
+    },
+    "implication": "Enabling Initial Recall or Activation Pool alone would not have fixed this case: candidates had already returned and would still fail the focus/entity grounding gate. The first fix must be Need construction/focus and task contract."
+  },
+  "sourceHashes": {
+    "factIndex": {
+      "path": "docs/joint/j2/semantic_index/fact-index.json",
+      "sha256": "c63438927d23c2fe7da53c3681a6f08c96d4b0d67afd44fb19b07a1b8259c190",
+      "bytes": 40864
+    },
+    "cRuntimePatch": {
+      "path": "D:/OpenVikingData/_work/j2-e2e/patches/c-real.patch.yml",
+      "sha256": "8b50ff4a973f84557872c3d6cf9c89a9c33d41c33d9a91d7e79c3d32eb3762ee"
+    },
+    "dRuntimePatch": {
+      "path": "D:/OpenVikingData/_work/j2-e2e/patches/d-real.patch.yml",
+      "sha256": "aa63c813bd8c11920753b51948c3b3aa0f31ccd69575daf43014a769f1f36edf"
+    },
+    "schema": {
+      "path": "core/config/schema.mjs",
+      "sha256": "80f2a1a7da3517d2231b237ff14a684e9a3478f3683db7b80352164f8c60a75f"
+    },
+    "app": {
+      "path": "core/runtime/app.mjs",
+      "sha256": "d16a2d3c59eff4c0eacc4dedf4378f764cfc36856f4a5690ae7a8e761bc4ccdc"
+    }
+  },
+  "limitations": [
+    "No serialized request bodies were captured; request send times and system-prompt/tool-schema token splits are unknown.",
+    "T3-C provider usage comes from turn_stopping (8 requests, 52,622 tokens); its ledger has 9 completed entries and 5 refusals, so the ledger is not a clean provider total.",
+    "T3-D terminated at the cap before turn_stopping, so only the ledger is available.",
+    "T3-A has no isolation probe and confirmed reads of frozen corpus; it is excluded from causal comparison.",
+    "T6 cost is a negative control for memory overhead, not a knowledge-benefit test."
+  ],
+  "budgetEntryRepair": {
+    "status": "implemented_zero_call_local_test",
+    "historicalRunsRerun": false,
+    "proxy": {
+      "path": "docs/joint/j2/j2-completion-proxy.mjs",
+      "sha256": "86640ac9b2bdb4d754dc968aad11c1bfb303d25482a8efe97792d9bc19509ddf"
+    },
+    "budget": {
+      "path": "docs/joint/j2/j2-budget.mjs",
+      "sha256": "2aca7ef6e1d8a8fb0d9ae0553e4e9248a42fdf753bdeac708c564eefde4868d8"
+    },
+    "selftest": {
+      "path": "docs/joint/j2/j2-budget.selftest.mjs",
+      "sha256": "9c77dfda771e233759389153306d86c0b4d093cdbc7bc2f92566dfd00d58e40f",
+      "result": "J2_BUDGET_SELFTEST_PASS"
+    },
+    "proxyTest": {
+      "path": "docs/joint/j2/J2_BUDGET_ENTRY_TEST.json",
+      "sha256": "245c26e1169ec4e88465310c1ee748b095aa7eee6daaf4ec67114e504fcc2510"
+    },
+    "behavior": {
+      "estimate": "complete request body bytes, +64 safety margin",
+      "missingUsage": "charged the full reservation total and marked unknown/estimated; never charged SSE text length",
+      "totals": "chargedTokens includes unknown conservative charges; observedTokens remains exact-only; committedTokens includes both",
+      "preRequest": "refuses before upstream when reservation exceeds per-run cap; local fake test observed 429 with upstreamCount=1",
+      "duplicateSettle": "still rejected"
+    },
+    "note": "This changes the next pilot's proxy/budget behavior only. Historical 70 calls and 313,481 ledger tokens are not retroactively changed; the T3-C/T6-D ledger artifacts remain in the attribution JSON."
+  }
+}

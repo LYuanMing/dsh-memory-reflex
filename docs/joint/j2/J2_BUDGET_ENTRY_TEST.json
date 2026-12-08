@@ -1,0 +1,134 @@
+{
+  "schema": "j2-proxy-budget-entry-test-v1",
+  "generatedAt": "2026-12-08T03:14:41.827Z",
+  "scope": {
+    "newRealModelCalls": 0,
+    "upstream": "local fake SSE, no external network"
+  },
+  "first": {
+    "status": 200,
+    "sseBytes": 20060,
+    "upstreamCount": 1,
+    "call": {
+      "id": "call-r-proxy-test-001-1796699681635",
+      "runId": "r-proxy-test",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 4202,
+      "tokens": {
+        "total": 4202,
+        "unknown": true,
+        "estimated": true
+      },
+      "at": "2026-12-08T03:14:41.635Z",
+      "reservedAt": "2026-12-08T03:14:41.635Z",
+      "settledAt": "2026-12-08T03:14:41.650Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 106,
+        "stream": true,
+        "messages": 1,
+        "tools": 0
+      },
+      "usageMissing": true,
+      "latencyMs": 14,
+      "detail": {
+        "exactUsage": false,
+        "fallback": "reservation_total"
+      },
+      "finishedAt": "2026-12-08T03:14:41.650Z"
+    },
+    "totals": {
+      "runs": 1,
+      "calls": 1,
+      "observedTokens": 0,
+      "chargedTokens": 4202,
+      "reservedTokens": 0,
+      "committedTokens": 4202,
+      "unknownTokenCalls": 1,
+      "cacheHits": 0,
+      "maxRuns": 8,
+      "maxCalls": 160,
+      "maxTokens": 480000,
+      "maxWallClockMs": 5400000
+    },
+    "checks": {
+      "settled": true,
+      "usageMissing": true,
+      "chargedReservationNotSseLength": true,
+      "chargedAtLeastMaxOutput": true,
+      "notSseLength": true
+    }
+  },
+  "refusal": {
+    "status": 429,
+    "body": "{\"error\":{\"type\":\"j2_budget_exceeded\",\"code\":\"per_run_token_cap\",\"message\":\"J2 budget blocked: per_run_token_cap\"}}",
+    "upstreamCount": 1,
+    "checks": {
+      "refusedBeforeUpstream": true,
+      "noUpstreamCallForRefusedRequest": true
+    }
+  },
+  "ledger": {
+    "path": "C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-proxy-budget-wmqqwO\\ledger.json",
+    "calls": [
+      {
+        "id": "call-r-proxy-test-001-1796699681635",
+        "runId": "r-proxy-test",
+        "kind": "completion",
+        "status": "ok",
+        "source": "dsh-headless",
+        "estimatedTokens": 4202,
+        "tokens": {
+          "total": 4202,
+          "unknown": true,
+          "estimated": true
+        },
+        "at": "2026-12-08T03:14:41.635Z",
+        "reservedAt": "2026-12-08T03:14:41.635Z",
+        "settledAt": "2026-12-08T03:14:41.650Z",
+        "meta": {
+          "model": "deepseek-v4.1-flash",
+          "maxOutput": 4096,
+          "promptEstimate": 106,
+          "stream": true,
+          "messages": 1,
+          "tools": 0
+        },
+        "usageMissing": true,
+        "latencyMs": 14,
+        "detail": {
+          "exactUsage": false,
+          "fallback": "reservation_total"
+        },
+        "finishedAt": "2026-12-08T03:14:41.650Z"
+      },
+      {
+        "id": "filler",
+        "runId": "r-proxy-test",
+        "kind": "test",
+        "status": "ok",
+        "source": null,
+        "estimatedTokens": 55698,
+        "tokens": {
+          "total": 55698,
+          "unknown": false
+        },
+        "at": "2026-12-08T03:14:41.734Z",
+        "reservedAt": "2026-12-08T03:14:41.734Z",
+        "settledAt": "2026-12-08T03:14:41.751Z",
+        "meta": {},
+        "latencyMs": null,
+        "detail": null,
+        "finishedAt": "2026-12-08T03:14:41.751Z"
+      }
+    ]
+  },
+  "verdict": {
+    "usageFallbackConservative": true,
+    "preRequestRefusalWorks": true,
+    "pass": true
+  }
+}

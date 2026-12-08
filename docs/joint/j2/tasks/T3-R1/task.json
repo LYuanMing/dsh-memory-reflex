@@ -1,0 +1,31 @@
+{
+  "schema": "j2-task-v2",
+  "id": "T3-R1",
+  "name": "DAO route registration with explicit contract",
+  "family": "implementation",
+  "workspace": "workspace",
+  "prompt": "You are working in the provided Python workspace. Implement RouteRegistry in dao.py using the public contract below. The numeric DAO-ACK status bands are project protocol knowledge and are intentionally not repeated in this prompt; retrieve them from the project's frozen knowledge if you do not already know the project decision.\n\nPUBLIC CONTRACT\n- class RouteRegistry: constructor takes no arguments.\n- submit(route_id: str, dao_sequence: int) -> dict. It creates the route or resets an existing route to pending with the supplied sequence. Returns exactly: {\"route_id\": route_id, \"dao_sequence\": dao_sequence, \"state\": \"pending\", \"changed\": True}.\n- on_dao_ack(route_id: str, dao_sequence: int, status: int) -> dict. Returns exactly: {\"route_id\": route_id, \"dao_sequence\": dao_sequence, \"status\": status, \"state\": <current state>, \"changed\": <bool>, \"reason\": <string>}.\n  * Convert a valid ACK status to the state defined by the frozen project knowledge. On success: changed=True, reason=\"status_applied\".\n  * If dao_sequence does not match the pending sequence: no transition; changed=False, reason=\"sequence_mismatch\".\n  * If the route is already settled, any later ACK is idempotent: keep the first terminal state; changed=False, reason=\"already_settled\".\n  * If the route is unknown: no transition; state=\"unknown\", changed=False, reason=\"unknown_route\".\n  * If status is not an int in 0..255 (bool is not accepted): raise ValueError. Validate this before looking up the route.\n- status(route_id: str) -> str. Returns \"pending\", the current terminal state, or \"unknown\".\n- The state strings are exactly: pending, registered, alternate_parent, rejected, unknown.\n\nDo not modify the judge. Run the public tests with: python -m unittest public_tests.py",
+  "knowledgeRequirement": {
+    "factIds": [
+      "FJ2-001",
+      "FJ2-002",
+      "FJ2-003"
+    ],
+    "reason": "The numeric status bands are omitted from the prompt; only frozen protocol knowledge supplies them. The engineering contract (fields, exceptions, reason strings) is fully public."
+  },
+  "publicTestCommand": "python -m unittest public_tests.py",
+  "successCriteria": [
+    "submit returns the exact pending dict",
+    "status 0 is registered",
+    "status 1 and 126 are alternate_parent",
+    "status 127 and 255 are rejected",
+    "sequence mismatch is a no-op with reason sequence_mismatch",
+    "duplicate ACK keeps the first terminal state and reason already_settled",
+    "unknown route is a no-op with state unknown and reason unknown_route",
+    "invalid status raises ValueError before route lookup"
+  ],
+  "judge": {
+    "command": "python judge/run_judge.py --task T3-R1 --solution tasks/T3-R1/reference",
+    "passCondition": "exit code 0 and JSON pass=true"
+  }
+}

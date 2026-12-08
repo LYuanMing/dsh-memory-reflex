@@ -1,0 +1,2429 @@
+{
+  "schema": "j2-reflex-timeliness-trace-v1",
+  "generatedAt": "2026-12-08T03:15:28.324Z",
+  "scope": {
+    "newRealModelCalls": 0,
+    "newEmbeddings": 0,
+    "source": "existing T3-C/D traces"
+  },
+  "judgement": {
+    "knowledgeDeliveredBeforeDecision": false,
+    "recallWasLate": false,
+    "firstFailureLayer": "need_construction_and_focus",
+    "secondFailureLayer": "selection_gap_grounding",
+    "thirdFailureLayer": "task_contract_and_tool_availability",
+    "activationPoolWasActive": false,
+    "initialRecallWasActive": false,
+    "injectionCount": 0
+  },
+  "runs": [
+    {
+      "runId": "j2-t3-c-1796668823792",
+      "task": "T3",
+      "arm": "C",
+      "taskStart": "2026-12-07T18:40:23.994Z",
+      "taskEnd": "2026-12-07T18:41:59.387Z",
+      "needAdmitted": [
+        {
+          "ts": "2026-12-07T18:40:31.841Z",
+          "relativeMs": 7847,
+          "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true,
+          "focus": "j2-isolated",
+          "requiredAttribute": "RouteRegistry",
+          "questionChars": 292
+        },
+        {
+          "ts": "2026-12-07T18:40:35.874Z",
+          "relativeMs": 11880,
+          "id": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+          "kind": "counterevidence",
+          "gap": "failure_cause",
+          "blocking": true,
+          "focus": "j2-isolated",
+          "requiredAttribute": "RouteRegistry",
+          "questionChars": 294
+        }
+      ],
+      "factQuery": [
+        {
+          "ts": "2026-12-07T18:40:31.979Z",
+          "relativeMs": 7985,
+          "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+          "mode": "hybrid",
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 135
+        },
+        {
+          "ts": "2026-12-07T18:40:32.152Z",
+          "relativeMs": 8158,
+          "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+          "mode": "hybrid",
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 0
+        },
+        {
+          "ts": "2026-12-07T18:40:36.003Z",
+          "relativeMs": 12009,
+          "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+          "mode": "hybrid",
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 128
+        }
+      ],
+      "recallReady": [
+        {
+          "ts": "2026-12-07T18:40:32.080Z",
+          "relativeMs": 8086,
+          "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+          "route": "B",
+          "facts": 3,
+          "durationMs": 234
+        },
+        {
+          "ts": "2026-12-07T18:40:36.096Z",
+          "relativeMs": 12102,
+          "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+          "route": "B",
+          "facts": 3,
+          "durationMs": 219
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "preStepAt": "2026-12-07T18:40:26.490Z",
+          "relativeMs": 2496,
+          "decision": "abstain",
+          "abstained": [],
+          "needs": [],
+          "candidates": [],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:40:28.525Z",
+          "usage": {
+            "inputTokens": 1480,
+            "outputTokens": 68,
+            "totalTokens": 1548,
+            "requests": 1,
+            "cacheReadTokens": null
+          }
+        },
+        {
+          "step": 2,
+          "preStepAt": "2026-12-07T18:40:28.563Z",
+          "relativeMs": 4569,
+          "decision": "abstain",
+          "abstained": [],
+          "needs": [],
+          "candidates": [],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:40:31.829Z",
+          "usage": {
+            "inputTokens": 434,
+            "outputTokens": 206,
+            "totalTokens": 2048,
+            "requests": 2,
+            "cacheReadTokens": 1408
+          }
+        },
+        {
+          "step": 3,
+          "preStepAt": "2026-12-07T18:40:32.159Z",
+          "relativeMs": 8165,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:40:35.857Z",
+          "usage": {
+            "inputTokens": 471,
+            "outputTokens": 309,
+            "totalTokens": 2572,
+            "requests": 3,
+            "cacheReadTokens": 1792
+          }
+        },
+        {
+          "step": 4,
+          "preStepAt": "2026-12-07T18:40:35.897Z",
+          "relativeMs": 11903,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "no_candidates"
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            },
+            {
+              "id": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "kind": "counterevidence",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\test_dao.py\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [],
+              "candidateOrigins": {}
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:40:46.739Z",
+          "usage": {
+            "inputTokens": 661,
+            "outputTokens": 1163,
+            "totalTokens": 4000,
+            "requests": 4,
+            "cacheReadTokens": 2176
+          }
+        },
+        {
+          "step": 5,
+          "preStepAt": "2026-12-07T18:40:46.776Z",
+          "relativeMs": 22782,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "gap_not_covered"
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            },
+            {
+              "id": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "kind": "counterevidence",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\test_dao.py\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:41:00.656Z",
+          "usage": {
+            "inputTokens": 1704,
+            "outputTokens": 1669,
+            "totalTokens": 6189,
+            "requests": 5,
+            "cacheReadTokens": 2816
+          }
+        },
+        {
+          "step": 6,
+          "preStepAt": "2026-12-07T18:41:00.698Z",
+          "relativeMs": 36704,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "gap_not_covered"
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            },
+            {
+              "id": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "kind": "counterevidence",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\test_dao.py\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:41:26.025Z",
+          "usage": {
+            "inputTokens": 2219,
+            "outputTokens": 2704,
+            "totalTokens": 9403,
+            "requests": 6,
+            "cacheReadTokens": 4480
+          }
+        },
+        {
+          "step": 7,
+          "preStepAt": "2026-12-07T18:41:26.100Z",
+          "relativeMs": 62106,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "gap_not_covered"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "gap_not_covered"
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            },
+            {
+              "id": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "kind": "counterevidence",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\test_dao.py\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:41:50.582Z",
+          "usage": {
+            "inputTokens": 3824,
+            "outputTokens": 2579,
+            "totalTokens": 13059,
+            "requests": 7,
+            "cacheReadTokens": 6656
+          }
+        },
+        {
+          "step": 8,
+          "preStepAt": "2026-12-07T18:41:50.624Z",
+          "relativeMs": 86630,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "reason": "no_candidates"
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "reason": "gap_not_covered"
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            },
+            {
+              "id": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "kind": "counterevidence",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-c-1796668823792\\workspace\\test_dao.py\": not found",
+              "blocking": true,
+              "decisionId": "df-387e5b4ab282",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0ac3faab-2d1a-4687-8fe5-a404299bbcaf",
+              "candidateIds": [],
+              "candidateOrigins": {}
+            },
+            {
+              "need": "need-6777a516-edce-4d45-8bc5-81cd780c9814",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:41:58.045Z",
+          "usage": {
+            "inputTokens": 2757,
+            "outputTokens": 678,
+            "totalTokens": 13803,
+            "requests": 8,
+            "cacheReadTokens": 10368
+          }
+        }
+      ],
+      "injectedTokens": 0,
+      "injectionEvents": 0,
+      "activationSkipped": 0,
+      "initialRecallCompleted": 0,
+      "finalDecision": "abstain",
+      "judge": {
+        "pass": false,
+        "checksPassed": 1,
+        "checksExpected": 10,
+        "outputTail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 15, in test_status_zero_registers\n    self.assertEqual(registry.on_dao_ack(\"r1\", 7, 0)[\"state\"], \"registered\")\n                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n\n======================================================================\nFAIL: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending"
+      },
+      "distinction": "The recall returned and was ready before the step-3 decision. The knowledge did not enter the request because selection returned abstain. This is not 'recall returned after the request was frozen'."
+    },
+    {
+      "runId": "j2-t3-d-1796668961444",
+      "task": "T3",
+      "arm": "D",
+      "taskStart": "2026-12-07T18:42:41.651Z",
+      "taskEnd": "2026-12-07T18:44:05.970Z",
+      "needAdmitted": [
+        {
+          "ts": "2026-12-07T18:42:48.127Z",
+          "relativeMs": 6476,
+          "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "blocking": true,
+          "focus": "j2-isolated",
+          "requiredAttribute": "RouteRegistry",
+          "questionChars": 292
+        }
+      ],
+      "factQuery": [
+        {
+          "ts": "2026-12-07T18:42:48.263Z",
+          "relativeMs": 6612,
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "mode": "hybrid",
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 132
+        },
+        {
+          "ts": "2026-12-07T18:42:48.431Z",
+          "relativeMs": 6780,
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "mode": "hybrid",
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 0
+        },
+        {
+          "ts": "2026-12-07T18:43:26.817Z",
+          "relativeMs": 45166,
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "mode": "hybrid",
+          "returned": 3,
+          "counts": {
+            "dense": 3,
+            "bm25": 3,
+            "returned": 3,
+            "indexed": 3
+          },
+          "durationMs": 139
+        }
+      ],
+      "recallReady": [
+        {
+          "ts": "2026-12-07T18:42:48.364Z",
+          "relativeMs": 6713,
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "route": "B",
+          "facts": 3,
+          "durationMs": 231
+        },
+        {
+          "ts": "2026-12-07T18:43:26.922Z",
+          "relativeMs": 45271,
+          "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+          "route": "B",
+          "facts": 3,
+          "durationMs": 242
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "preStepAt": "2026-12-07T18:42:44.143Z",
+          "relativeMs": 2492,
+          "decision": "abstain",
+          "abstained": [],
+          "needs": [],
+          "candidates": [],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:42:46.567Z",
+          "usage": {
+            "inputTokens": 1480,
+            "outputTokens": 35,
+            "totalTokens": 1515,
+            "requests": 1,
+            "cacheReadTokens": null
+          }
+        },
+        {
+          "step": 2,
+          "preStepAt": "2026-12-07T18:42:46.591Z",
+          "relativeMs": 4940,
+          "decision": "abstain",
+          "abstained": [],
+          "needs": [],
+          "candidates": [],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:42:48.111Z",
+          "usage": {
+            "inputTokens": 150,
+            "outputTokens": 69,
+            "totalTokens": 1627,
+            "requests": 2,
+            "cacheReadTokens": 1408
+          }
+        },
+        {
+          "step": 3,
+          "preStepAt": "2026-12-07T18:42:48.438Z",
+          "relativeMs": 6787,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:42:51.481Z",
+          "usage": {
+            "inputTokens": 397,
+            "outputTokens": 239,
+            "totalTokens": 2172,
+            "requests": 3,
+            "cacheReadTokens": 1536
+          }
+        },
+        {
+          "step": 4,
+          "preStepAt": "2026-12-07T18:42:51.510Z",
+          "relativeMs": 9859,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:42:53.047Z",
+          "usage": {
+            "inputTokens": 360,
+            "outputTokens": 97,
+            "totalTokens": 2377,
+            "requests": 4,
+            "cacheReadTokens": 1920
+          }
+        },
+        {
+          "step": 5,
+          "preStepAt": "2026-12-07T18:42:53.075Z",
+          "relativeMs": 11424,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:42:55.167Z",
+          "usage": {
+            "inputTokens": 308,
+            "outputTokens": 125,
+            "totalTokens": 2609,
+            "requests": 5,
+            "cacheReadTokens": 2176
+          }
+        },
+        {
+          "step": 6,
+          "preStepAt": "2026-12-07T18:42:55.196Z",
+          "relativeMs": 13545,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:42:58.769Z",
+          "usage": {
+            "inputTokens": 282,
+            "outputTokens": 321,
+            "totalTokens": 3035,
+            "requests": 6,
+            "cacheReadTokens": 2432
+          }
+        },
+        {
+          "step": 7,
+          "preStepAt": "2026-12-07T18:42:58.798Z",
+          "relativeMs": 17147,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:43:06.788Z",
+          "usage": {
+            "inputTokens": 568,
+            "outputTokens": 803,
+            "totalTokens": 4059,
+            "requests": 7,
+            "cacheReadTokens": 2688
+          }
+        },
+        {
+          "step": 8,
+          "preStepAt": "2026-12-07T18:43:06.833Z",
+          "relativeMs": 25182,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "no_candidates"
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [],
+              "candidateOrigins": {}
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:43:26.663Z",
+          "usage": {
+            "inputTokens": 1282,
+            "outputTokens": 2187,
+            "totalTokens": 6669,
+            "requests": 8,
+            "cacheReadTokens": 3200
+          }
+        },
+        {
+          "step": 9,
+          "preStepAt": "2026-12-07T18:43:26.727Z",
+          "relativeMs": 45076,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "no_candidates"
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [],
+              "candidateOrigins": {}
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:43:30.219Z",
+          "usage": {
+            "inputTokens": 2491,
+            "outputTokens": 220,
+            "totalTokens": 7191,
+            "requests": 9,
+            "cacheReadTokens": 4480
+          }
+        },
+        {
+          "step": 10,
+          "preStepAt": "2026-12-07T18:43:30.240Z",
+          "relativeMs": 48589,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:43:33.159Z",
+          "usage": {
+            "inputTokens": 571,
+            "outputTokens": 255,
+            "totalTokens": 7738,
+            "requests": 10,
+            "cacheReadTokens": 6912
+          }
+        },
+        {
+          "step": 11,
+          "preStepAt": "2026-12-07T18:43:33.194Z",
+          "relativeMs": 51543,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": "2026-12-07T18:43:49.253Z",
+          "usage": {
+            "inputTokens": 618,
+            "outputTokens": 1903,
+            "totalTokens": 9945,
+            "requests": 11,
+            "cacheReadTokens": 7424
+          }
+        },
+        {
+          "step": 12,
+          "preStepAt": "2026-12-07T18:43:49.299Z",
+          "relativeMs": 67648,
+          "decision": "abstain",
+          "abstained": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "reason": "gap_not_covered",
+              "rejected": [
+                {
+                  "fact": {
+                    "id": "FJ2-003",
+                    "statement": "DAOSequence 由发送节点递增，并在 DAO-ACK 中回显；它用于关联 DAO 与 DAO-ACK，不能与 Transit Information 的 Path Sequence 混淆。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-003",
+                    "revision": 1,
+                    "sourceOrder": 3,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAOSequence",
+                      "DAO-ACK",
+                      "DAO",
+                      "Transit",
+                      "Information",
+                      "Sequence",
+                      "由发送节点递增",
+                      "中回显",
+                      "它用于关联",
+                      "混淆"
+                    ],
+                    "answersGap": [
+                      "failure_cause"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.36065573770491804
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-001",
+                    "statement": "DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-001",
+                    "revision": 1,
+                    "sourceOrder": 1,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [
+                      "用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥"
+                    ],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec_with_fixture_boundary_decision",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO-ACK",
+                      "Status",
+                      "表示无条件接受",
+                      "表示未直接拒绝",
+                      "建议改用备用父节点",
+                      "表示拒绝"
+                    ],
+                    "answersGap": [
+                      "parameter",
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.1702127659574468
+                },
+                {
+                  "fact": {
+                    "id": "FJ2-002",
+                    "statement": "设置了 K 标志的节点发出单播 DAO 后，如果未收到 DAO-ACK，可以按实现限定的重试次数重新调度 DAO。",
+                    "scopeUri": "viking://user/joint/memories/topics/j2/",
+                    "sourceUri": "viking://user/joint/memories/topics/j2/rfc6550-dao.md",
+                    "sourceKind": "rfc",
+                    "nativeId": "FJ2-002",
+                    "revision": 1,
+                    "sourceOrder": 2,
+                    "tags": [
+                      "rfc6550",
+                      "dao",
+                      "dao-ack",
+                      "j2"
+                    ],
+                    "lifecycleStatus": "current",
+                    "conditions": [],
+                    "exceptions": [],
+                    "evidenceLevel": "external_spec",
+                    "assertionType": "assertion",
+                    "entities": [
+                      "DAO",
+                      "DAO-ACK",
+                      "设置",
+                      "标志",
+                      "节点发出单播",
+                      "如果未收到",
+                      "按实现限定",
+                      "重试次数重新调度"
+                    ],
+                    "answersGap": [
+                      "condition"
+                    ],
+                    "answersGapSource": "inferred",
+                    "fetchedAt": 1796651220000,
+                    "origin": "fact-index",
+                    "requires": [],
+                    "relations": []
+                  },
+                  "confidence": 0,
+                  "method": "grounding",
+                  "reason": "entity_mismatch",
+                  "grounding": {
+                    "ok": false,
+                    "reason": "entity_mismatch",
+                    "entity": "j2-isolated"
+                  },
+                  "relevance": 0.07142857142857142
+                }
+              ]
+            }
+          ],
+          "needs": [
+            {
+              "id": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "kind": "recovery",
+              "gap": "failure_cause",
+              "question": "任务：You are working in the provided Python workspace. Implement RouteRegistry in dao.py. submit(route_id, dao_sequence) must leave the route pending and remember th；工具 read 失败：Error: cannot read \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-isolated\\j2-t3-d-1796668961444\\workspace\\README.md\": not found",
+              "blocking": true,
+              "decisionId": "df-65847f6d32fc",
+              "focus": "j2-isolated",
+              "requiredAttribute": "RouteRegistry"
+            }
+          ],
+          "candidates": [
+            {
+              "need": "need-0dd15021-69f5-43a4-887f-8db4ed7f4433",
+              "candidateIds": [
+                "FJ2-003",
+                "FJ2-001",
+                "FJ2-002"
+              ],
+              "candidateOrigins": {
+                "fact-index": 3
+              }
+            }
+          ],
+          "requestAt": null,
+          "requestAtNote": "not captured; responseAt is the provider response event, not request send",
+          "responseAt": null,
+          "usage": null
+        }
+      ],
+      "injectedTokens": null,
+      "injectionEvents": 0,
+      "activationSkipped": 38,
+      "activationSkippedReasons": [
+        "pool_disabled"
+      ],
+      "initialRecallCompleted": 0,
+      "finalDecision": "abstain",
+      "judge": {
+        "pass": false,
+        "checksPassed": 0,
+        "checksExpected": 10,
+        "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3_hidden_test.py\", line 13, in test_status_zero_registers\n    registry = RouteRegistry()\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\j2-judge-yvtbpmzi\\solution\\dao.py\", line 11, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_submit_is_pending_until_ack (t3_hidden_test.DaoRouteRegistrationTests.test_submit_is_pending_until_ack)\n----------------------------------"
+      },
+      "distinction": "The recall returned and was ready before the step-3 decision. The decision still abstained with entity_mismatch on every candidate because the Need focus was j2-isolated. No injection occurred."
+    }
+  ],
+  "evidenceFiles": {
+    "t3c": {
+      "result": "../_work/j2-runs/j2-t3-c-1796668823792/result.json",
+      "resultSha256": "239ce12788a9ca463a4db840c1782fc5fb55a89b18d430b8687ce8f77bd9f650",
+      "audit": "../_work/j2-runs/j2-t3-c-1796668823792/stage-evidence/stage/audit/decisions.jsonl",
+      "auditSha256": "9b27bcb2619ce961a16826e4e009365a6b9db1f122f144dd8dea3a0edaf53ebc",
+      "stdout": "../_work/j2-runs/j2-t3-c-1796668823792/dsh.stdout.jsonl",
+      "stdoutSha256": "66d9b70d9ae6a815fc184a6db10a36a790aff220112b44ab6c3ed428737dda43",
+      "calls": "../_work/j2-runs/j2-t3-c-1796668823792/completion_calls.jsonl",
+      "callsSha256": "e57e214351d07cbef7d2f5548f2c0844c773def50385702b4eb680d7c44eddce"
+    },
+    "t3d": {
+      "result": "../_work/j2-runs/j2-t3-d-1796668961444/result.json",
+      "resultSha256": "5d225dc86ecbf1d9a1ddc124fcfd584c5493c36ca28566282fdbe394ed3f9177",
+      "audit": "../_work/j2-runs/j2-t3-d-1796668961444/stage-evidence/stage/audit/decisions.jsonl",
+      "auditSha256": "3be034a3151f173cffa4dcc966ad64ea3ff79145865b8f94860ec85c933af0b2",
+      "stdout": "../_work/j2-runs/j2-t3-d-1796668961444/dsh.stdout.jsonl",
+      "stdoutSha256": "e609ce21eb5d51dbd4088d3456c2f8e1c1d9a359b9ddc1fafb2e59ef7d4ed101",
+      "calls": "../_work/j2-runs/j2-t3-d-1796668961444/completion_calls.jsonl",
+      "callsSha256": "575d79ddf155fec7f6ea1f956291e1fe51cf2ebbe82037acdf4f30945133b1d4"
+    },
+    "factIndex": {
+      "path": "docs/joint/j2/semantic_index/fact-index.json",
+      "sha256": "c63438927d23c2fe7da53c3681a6f08c96d4b0d67afd44fb19b07a1b8259c190"
+    },
+    "dPatch": {
+      "path": "D:/OpenVikingData/_work/j2-e2e/patches/d-real.patch.yml",
+      "sha256": "aa63c813bd8c11920753b51948c3b3aa0f31ccd69575daf43014a769f1f36edf"
+    },
+    "cPatch": {
+      "path": "D:/OpenVikingData/_work/j2-e2e/patches/c-real.patch.yml",
+      "sha256": "8b50ff4a973f84557872c3d6cf9c89a9c33d41c33d9a91d7e79c3d32eb3762ee"
+    }
+  },
+  "limitations": [
+    "Request send timestamps are not captured; assistant_usage is the response event.",
+    "The exact Need entity list is not preserved in the audit; focus and requiredAttribute are preserved.",
+    "T3-C rejected details are absent from the audit; the deterministic replay adds detailed reasons but is not the original log."
+  ]
+}

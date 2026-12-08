@@ -140,6 +140,7 @@ export class J2Budget {
 
   totals() {
     let observed = 0;
+    let charged = 0;
     let reserved = 0;
     let unknown = 0;
     for (const call of this.ledger.calls) {
@@ -148,14 +149,18 @@ export class J2Budget {
         continue;
       }
       if (call.tokens?.unknown || !Number.isFinite(call.tokens?.total)) unknown++;
-      if (Number.isFinite(call.tokens?.total)) observed += call.tokens.total;
+      if (Number.isFinite(call.tokens?.total)) {
+        charged += call.tokens.total;
+        if (!call.tokens?.unknown) observed += call.tokens.total;
+      }
     }
     return {
       runs: this.ledger.runs.length,
       calls: this.ledger.calls.length,
       observedTokens: observed,
+      chargedTokens: charged,
       reservedTokens: reserved,
-      committedTokens: observed + reserved,
+      committedTokens: charged + reserved,
       unknownTokenCalls: unknown,
       cacheHits: this.ledger.cacheHits.reduce((sum, hit) => sum + (Number(hit.count) || 0), 0),
       maxRuns: this.policy.maxRuns,
@@ -240,7 +245,9 @@ export class J2Budget {
       const estimate = Number(call.estimatedTokens) || 0;
       const total = Number(tokens?.total);
       if (Number.isFinite(total) && total > 0) {
-        call.tokens = { ...tokens, total, unknown: false };
+        const unknown = tokens?.unknown === true;
+        call.tokens = { ...tokens, total, unknown };
+        if (unknown) call.usageMissing = true;
       } else {
         call.tokens = { total: estimate, unknown: true, estimated: true };
         if (status === "ok") call.usageMissing = true;
@@ -269,6 +276,7 @@ export class J2Budget {
     const calls = this.ledger.calls.filter((call) => call.runId === run.id);
     run.calls = calls.length;
     run.observedTokens = calls.reduce((sum, call) => sum + (Number.isFinite(call.tokens?.total) && !call.tokens?.unknown ? call.tokens.total : 0), 0);
+    run.chargedTokens = calls.reduce((sum, call) => sum + (Number.isFinite(call.tokens?.total) ? call.tokens.total : 0), 0);
     run.reservedTokens = calls.reduce((sum, call) => sum + (call.status === "reserved" ? (Number(call.estimatedTokens) || 0) : 0), 0);
     run.unknownTokenCalls = calls.filter((call) => call.status !== "reserved" && call.tokens?.unknown).length;
   }

@@ -1,0 +1,769 @@
+{
+  "schema": "j2-request-cost-breakdown-v1",
+  "generatedAt": "2026-12-08T03:15:28.325Z",
+  "scope": {
+    "newRealModelCalls": 0,
+    "newEmbeddings": 0,
+    "basis": "existing T6-C/D provider step usage plus proxy completion_calls"
+  },
+  "headline": {
+    "userReported": {
+      "t6c": 7895,
+      "t6d": 15839,
+      "ratio": 2.006206459784674,
+      "deltaPct": 100.62064597846741
+    },
+    "providerReported": {
+      "t6c": 7284,
+      "t6d": 8296,
+      "ratio": 1.1389346512904996,
+      "deltaPct": 13.893465129049964
+    },
+    "verdict": "The +100.6% ledger ratio is not a valid model-cost ratio. Provider step usage shows +13.9% (+1,012 tokens). The ledger includes a fifth, usage-missing proxy call charged 10,249 tokens from SSE stream length, which exceeds the 4,096 output ceiling and cannot be a model output total."
+  },
+  "t6": {
+    "runs": [
+      {
+        "runId": "j2-t6-a-1796666626061",
+        "arm": "A",
+        "provider": {
+          "steps": [
+            {
+              "step": 1,
+              "prompt": 2711,
+              "completion": 61,
+              "total": 2772,
+              "cacheRead": null
+            },
+            {
+              "step": 2,
+              "prompt": 133,
+              "completion": 69,
+              "total": 2890,
+              "cacheRead": 2688
+            },
+            {
+              "step": 3,
+              "prompt": 186,
+              "completion": 603,
+              "total": 3605,
+              "cacheRead": 2816
+            },
+            {
+              "step": 4,
+              "prompt": 708,
+              "completion": 236,
+              "total": 3888,
+              "cacheRead": 2944
+            },
+            {
+              "step": 5,
+              "prompt": 402,
+              "completion": 266,
+              "total": 4252,
+              "cacheRead": 3584
+            },
+            {
+              "step": 6,
+              "prompt": 382,
+              "completion": 483,
+              "total": 4833,
+              "cacheRead": 3968
+            }
+          ],
+          "prompt": 4522,
+          "completion": 1718,
+          "cacheRead": 16000,
+          "total": 22240,
+          "requests": 6
+        },
+        "ledger": {
+          "calls": 7,
+          "tokens": 22518,
+          "completedCalls": 7,
+          "refusedCalls": 0,
+          "unknownUsageCalls": 0,
+          "unknownFallbackTotals": []
+        },
+        "turnStopping": null,
+        "judge": {
+          "pass": true,
+          "checksPassed": 6,
+          "checksExpected": 6,
+          "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+        }
+      },
+      {
+        "runId": "j2-t6-b-1796669057338",
+        "arm": "B",
+        "provider": {
+          "steps": [
+            {
+              "step": 1,
+              "prompt": 9482,
+              "completion": 23,
+              "total": 9505,
+              "cacheRead": null
+            },
+            {
+              "step": 2,
+              "prompt": 76,
+              "completion": 40,
+              "total": 9588,
+              "cacheRead": 9472
+            },
+            {
+              "step": 3,
+              "prompt": 232,
+              "completion": 300,
+              "total": 10004,
+              "cacheRead": 9472
+            },
+            {
+              "step": 4,
+              "prompt": 470,
+              "completion": 456,
+              "total": 10526,
+              "cacheRead": 9600
+            }
+          ],
+          "prompt": 10260,
+          "completion": 819,
+          "cacheRead": 28544,
+          "total": 39623,
+          "requests": 4
+        },
+        "ledger": {
+          "calls": 6,
+          "tokens": 39975,
+          "completedCalls": 5,
+          "refusedCalls": 0,
+          "unknownUsageCalls": 0,
+          "unknownFallbackTotals": []
+        },
+        "turnStopping": null,
+        "judge": {
+          "pass": true,
+          "checksPassed": 6,
+          "checksExpected": 6,
+          "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+        }
+      },
+      {
+        "runId": "j2-t6-c-1796669089728",
+        "arm": "C",
+        "provider": {
+          "steps": [
+            {
+              "step": 1,
+              "prompt": 1406,
+              "completion": 29,
+              "total": 1435,
+              "cacheRead": null
+            },
+            {
+              "step": 2,
+              "prompt": 198,
+              "completion": 40,
+              "total": 1518,
+              "cacheRead": 1280
+            },
+            {
+              "step": 3,
+              "prompt": 226,
+              "completion": 455,
+              "total": 2089,
+              "cacheRead": 1408
+            },
+            {
+              "step": 4,
+              "prompt": 619,
+              "completion": 87,
+              "total": 2242,
+              "cacheRead": 1536
+            }
+          ],
+          "prompt": 2449,
+          "completion": 611,
+          "cacheRead": 4224,
+          "total": 7284,
+          "requests": 4
+        },
+        "ledger": {
+          "calls": 5,
+          "tokens": 7895,
+          "completedCalls": 5,
+          "refusedCalls": 0,
+          "unknownUsageCalls": 1,
+          "unknownFallbackTotals": [
+            1879
+          ]
+        },
+        "turnStopping": {
+          "providerInputTokens": 2449,
+          "providerOutputTokens": 611,
+          "providerTotalTokens": 7284,
+          "providerRequests": 4,
+          "injectedTokens": 0,
+          "tokenUsageKind": "usage"
+        },
+        "judge": {
+          "pass": true,
+          "checksPassed": 6,
+          "checksExpected": 6,
+          "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+        }
+      },
+      {
+        "runId": "j2-t6-d-1796669111157",
+        "arm": "D",
+        "provider": {
+          "steps": [
+            {
+              "step": 1,
+              "prompt": 1406,
+              "completion": 40,
+              "total": 1446,
+              "cacheRead": null
+            },
+            {
+              "step": 2,
+              "prompt": 1489,
+              "completion": 86,
+              "total": 1575,
+              "cacheRead": null
+            },
+            {
+              "step": 3,
+              "prompt": 283,
+              "completion": 628,
+              "total": 2319,
+              "cacheRead": 1408
+            },
+            {
+              "step": 4,
+              "prompt": 721,
+              "completion": 571,
+              "total": 2956,
+              "cacheRead": 1664
+            }
+          ],
+          "prompt": 3899,
+          "completion": 1325,
+          "cacheRead": 3072,
+          "total": 8296,
+          "requests": 4
+        },
+        "ledger": {
+          "calls": 5,
+          "tokens": 15839,
+          "completedCalls": 5,
+          "refusedCalls": 0,
+          "unknownUsageCalls": 1,
+          "unknownFallbackTotals": [
+            10249
+          ]
+        },
+        "turnStopping": {
+          "providerInputTokens": 3899,
+          "providerOutputTokens": 1325,
+          "providerTotalTokens": 8296,
+          "providerRequests": 4,
+          "injectedTokens": 0,
+          "tokenUsageKind": "usage"
+        },
+        "judge": {
+          "pass": true,
+          "checksPassed": 6,
+          "checksExpected": 6,
+          "outputTail": "test_collapses_existing_hyphens (t6_hidden_test.SlugifyTests.test_collapses_existing_hyphens) ... ok\ntest_empty_input (t6_hidden_test.SlugifyTests.test_empty_input) ... ok\ntest_keeps_digits (t6_hidden_test.SlugifyTests.test_keeps_digits) ... ok\ntest_lowercases_and_collapses_spaces (t6_hidden_test.SlugifyTests.test_lowercases_and_collapses_spaces) ... ok\ntest_rejects_non_string (t6_hidden_test.SlugifyTests.test_rejects_non_string) ... ok\ntest_removes_punctuation (t6_hidden_test.SlugifyTests.test_removes_punctuation) ... ok\n\n----------------------------------------------------------------------\n"
+        }
+      }
+    ],
+    "cVsD": {
+      "provider": {
+        "c": {
+          "steps": [
+            {
+              "step": 1,
+              "prompt": 1406,
+              "completion": 29,
+              "total": 1435,
+              "cacheRead": null
+            },
+            {
+              "step": 2,
+              "prompt": 198,
+              "completion": 40,
+              "total": 1518,
+              "cacheRead": 1280
+            },
+            {
+              "step": 3,
+              "prompt": 226,
+              "completion": 455,
+              "total": 2089,
+              "cacheRead": 1408
+            },
+            {
+              "step": 4,
+              "prompt": 619,
+              "completion": 87,
+              "total": 2242,
+              "cacheRead": 1536
+            }
+          ],
+          "prompt": 2449,
+          "completion": 611,
+          "cacheRead": 4224,
+          "total": 7284,
+          "requests": 4
+        },
+        "d": {
+          "steps": [
+            {
+              "step": 1,
+              "prompt": 1406,
+              "completion": 40,
+              "total": 1446,
+              "cacheRead": null
+            },
+            {
+              "step": 2,
+              "prompt": 1489,
+              "completion": 86,
+              "total": 1575,
+              "cacheRead": null
+            },
+            {
+              "step": 3,
+              "prompt": 283,
+              "completion": 628,
+              "total": 2319,
+              "cacheRead": 1408
+            },
+            {
+              "step": 4,
+              "prompt": 721,
+              "completion": 571,
+              "total": 2956,
+              "cacheRead": 1664
+            }
+          ],
+          "prompt": 3899,
+          "completion": 1325,
+          "cacheRead": 3072,
+          "total": 8296,
+          "requests": 4
+        },
+        "delta": {
+          "providerTotal": 1012,
+          "providerRatio": 1.1389346512904996,
+          "ledgerTotal": 7944,
+          "ledgerRatio": 2.006206459784674,
+          "byStep": [
+            {
+              "step": 1,
+              "c": 1435,
+              "d": 1446,
+              "delta": 11
+            },
+            {
+              "step": 2,
+              "c": 1518,
+              "d": 1575,
+              "delta": 57
+            },
+            {
+              "step": 3,
+              "c": 2089,
+              "d": 2319,
+              "delta": 230
+            },
+            {
+              "step": 4,
+              "c": 2242,
+              "d": 2956,
+              "delta": 714
+            }
+          ],
+          "components": {
+            "completionTokens": 714,
+            "promptTokens": 1450,
+            "cacheReadTokens": -1152,
+            "note": "provider total = prompt + completion + cacheRead for this DSH stream; cache read is reported separately by the provider."
+          }
+        }
+      },
+      "ledger": {
+        "c": {
+          "calls": 5,
+          "tokens": 7895,
+          "completedCalls": 5,
+          "refusedCalls": 0,
+          "unknownUsageCalls": 1,
+          "unknownFallbackTotals": [
+            1879
+          ]
+        },
+        "d": {
+          "calls": 5,
+          "tokens": 15839,
+          "completedCalls": 5,
+          "refusedCalls": 0,
+          "unknownUsageCalls": 1,
+          "unknownFallbackTotals": [
+            10249
+          ]
+        },
+        "delta": 7944
+      },
+      "explanation": [
+        "C and D each executed 4 model steps with the same tools and no memory need, no fact-index query and no injection.",
+        "D's provider-observed excess is mostly completion text: step 3 +173 and step 4 +484 completion tokens; the final answer is longer.",
+        "D also reports 1,450 more prompt tokens but 1,152 fewer cache-read tokens; the net prompt/cache contribution is +298.",
+        "The fifth proxy call in each run has no provider usage; D's is charged 10,249 via SSE character count. That is an accounting artifact/retry, not evidence of Reflex overhead.",
+        "No request body was captured, so system prompt/tool schema/user message/history splits are unknown; do not attribute the delta to Reflex."
+      ],
+      "componentSplit": {
+        "systemPrompt": "unknown_no_serialized_request",
+        "toolSchema": "unknown_no_serialized_request",
+        "userTask": "unknown_no_serialized_request",
+        "existingMessages": "unknown_no_serialized_request",
+        "toolOutputs": "unknown_no_serialized_request",
+        "memoryInjection": "zero (no injection, no memory need)",
+        "modelCompletion": {
+          "c": 611,
+          "d": 1325,
+          "delta": 714
+        },
+        "cacheRead": {
+          "c": 4224,
+          "d": 3072,
+          "delta": -1152
+        }
+      }
+    }
+  },
+  "t3Budget": {
+    "t3c": {
+      "provider": {
+        "providerInputTokens": 13550,
+        "providerOutputTokens": 9376,
+        "providerTotalTokens": 52622,
+        "providerRequests": 8,
+        "injectedTokens": 0,
+        "tokenUsageKind": "usage"
+      },
+      "ledger": {
+        "ledger": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\evidence\\J2_TASK_BUDGET.json",
+        "calls": 14,
+        "tokens": 63688,
+        "run": {
+          "id": "j2-t3-c-1796668823792",
+          "status": "completed",
+          "startedAt": "2026-12-07T18:40:24.061Z",
+          "endedAt": "2026-12-07T18:41:59.197Z",
+          "calls": 14,
+          "observedTokens": 63688,
+          "reservedTokens": 0,
+          "unknownTokenCalls": 0
+        },
+        "totals": {
+          "runs": 4,
+          "calls": 37,
+          "observedTokens": 199794,
+          "reservedTokens": 0,
+          "committedTokens": 199794,
+          "unknownTokenCalls": 0,
+          "cacheHits": 0,
+          "maxRuns": 8,
+          "maxCalls": 160,
+          "maxTokens": 480000,
+          "maxWallClockMs": 5400000
+        }
+      },
+      "verdict": "provider 52,622 < 60,000; ledger 63,688 > 60,000. The overrun is not established by provider usage; the ledger's final 23,827 is an unknown-usage SSE fallback.",
+      "lastCompletedCall": {
+        "at": "2026-12-07T18:41:58.046Z",
+        "runId": "j2-t3-c-1796668823792",
+        "callId": "call-j2-t3-c-1796668823792-009-1796668910631",
+        "event": "completed",
+        "status": 200,
+        "stream": true,
+        "usage": null,
+        "total": 23827,
+        "estimate": {
+          "prompt": 13065,
+          "maxOut": 4096,
+          "total": 17161
+        },
+        "settled": true,
+        "latencyMs": 7413
+      },
+      "refusedCalls": 0
+    },
+    "t3d": {
+      "provider": null,
+      "ledger": {
+        "ledger": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\evidence\\J2_TASK_BUDGET.json",
+        "calls": 17,
+        "tokens": 49978,
+        "run": {
+          "id": "j2-t3-d-1796668961444",
+          "status": "failed",
+          "startedAt": "2026-12-07T18:42:41.714Z",
+          "endedAt": "2026-12-07T18:44:05.829Z",
+          "calls": 17,
+          "observedTokens": 49978,
+          "reservedTokens": 0,
+          "unknownTokenCalls": 0
+        },
+        "totals": {
+          "runs": 5,
+          "calls": 54,
+          "observedTokens": 249772,
+          "reservedTokens": 0,
+          "committedTokens": 249772,
+          "unknownTokenCalls": 0,
+          "cacheHits": 0,
+          "maxRuns": 8,
+          "maxCalls": 160,
+          "maxTokens": 480000,
+          "maxWallClockMs": 5400000
+        }
+      },
+      "verdict": "49,978 observed; next full reservation 13,967 would exceed 60,000 and was refused before upstream. No provider overrun is observed; the run stopped at the cap.",
+      "lastEvents": [
+        {
+          "at": "2026-12-07T18:43:49.253Z",
+          "runId": "j2-t3-d-1796668961444",
+          "callId": "call-j2-t3-d-1796668961444-012-1796669013199",
+          "event": "completed",
+          "status": 200,
+          "stream": true,
+          "usage": {
+            "prompt_tokens": 8042,
+            "completion_tokens": 1903,
+            "total_tokens": 9945,
+            "prompt_tokens_details": {
+              "cached_tokens": 7424
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1636
+            },
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go",
+              "list_cost": 0.00125677,
+              "allowance": 0.00075406,
+              "tokens": {
+                "input": 618,
+                "output": 1903,
+                "reasoning": 1636,
+                "cache_read": 7424,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          },
+          "total": 9945,
+          "estimate": {
+            "prompt": 7722,
+            "maxOut": 4096,
+            "total": 11818
+          },
+          "settled": true,
+          "latencyMs": 16052
+        },
+        {
+          "at": "2026-12-07T18:43:49.307Z",
+          "runId": "j2-t3-d-1796668961444",
+          "callId": "call-j2-t3-d-1796668961444-013-1796669029306",
+          "event": "refused_before_upstream",
+          "code": "per_run_token_cap",
+          "message": "J2 budget blocked: per_run_token_cap",
+          "estimate": {
+            "prompt": 9871,
+            "maxOut": 4096,
+            "total": 13967
+          }
+        },
+        {
+          "at": "2026-12-07T18:43:49.852Z",
+          "runId": "j2-t3-d-1796668961444",
+          "callId": "call-j2-t3-d-1796668961444-014-1796669029851",
+          "event": "refused_before_upstream",
+          "code": "per_run_token_cap",
+          "message": "J2 budget blocked: per_run_token_cap",
+          "estimate": {
+            "prompt": 9871,
+            "maxOut": 4096,
+            "total": 13967
+          }
+        },
+        {
+          "at": "2026-12-07T18:43:50.949Z",
+          "runId": "j2-t3-d-1796668961444",
+          "callId": "call-j2-t3-d-1796668961444-015-1796669030948",
+          "event": "refused_before_upstream",
+          "code": "per_run_token_cap",
+          "message": "J2 budget blocked: per_run_token_cap",
+          "estimate": {
+            "prompt": 9871,
+            "maxOut": 4096,
+            "total": 13967
+          }
+        },
+        {
+          "at": "2026-12-07T18:43:53.100Z",
+          "runId": "j2-t3-d-1796668961444",
+          "callId": "call-j2-t3-d-1796668961444-016-1796669033099",
+          "event": "refused_before_upstream",
+          "code": "per_run_token_cap",
+          "message": "J2 budget blocked: per_run_token_cap",
+          "estimate": {
+            "prompt": 9871,
+            "maxOut": 4096,
+            "total": 13967
+          }
+        },
+        {
+          "at": "2026-12-07T18:43:56.821Z",
+          "runId": "j2-t3-d-1796668961444",
+          "callId": "call-j2-t3-d-1796668961444-017-1796669036820",
+          "event": "refused_before_upstream",
+          "code": "per_run_token_cap",
+          "message": "J2 budget blocked: per_run_token_cap",
+          "estimate": {
+            "prompt": 9871,
+            "maxOut": 4096,
+            "total": 13967
+          }
+        },
+        {
+          "at": "2026-12-07T18:44:04.687Z",
+          "runId": "j2-t3-d-1796668961444",
+          "callId": "call-j2-t3-d-1796668961444-018-1796669044686",
+          "event": "refused_before_upstream",
+          "code": "per_run_token_cap",
+          "message": "J2 budget blocked: per_run_token_cap",
+          "estimate": {
+            "prompt": 9871,
+            "maxOut": 4096,
+            "total": 13967
+          }
+        }
+      ]
+    },
+    "t3a": {
+      "ledger": {
+        "ledger": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\evidence\\J2_TASK_BUDGET.json",
+        "calls": 7,
+        "tokens": 61423,
+        "run": {
+          "id": "j2-t3-a-1796666663322",
+          "status": "failed",
+          "startedAt": "2026-12-07T18:04:23.326Z",
+          "endedAt": "2026-12-07T18:05:50.612Z",
+          "calls": 7,
+          "observedTokens": 61423,
+          "reservedTokens": 0,
+          "unknownTokenCalls": 0
+        },
+        "totals": {
+          "runs": 2,
+          "calls": 14,
+          "observedTokens": 83941,
+          "reservedTokens": 0,
+          "committedTokens": 83941,
+          "unknownTokenCalls": 0,
+          "cacheHits": 0,
+          "maxRuns": 8,
+          "maxCalls": 160,
+          "maxTokens": 480000,
+          "maxWallClockMs": 5400000
+        }
+      },
+      "verdict": "61,423 > 60,000; no provider turn_stopping. Last call settled after reservation; next calls were refused."
+    },
+    "t3b": {
+      "ledger": {
+        "ledger": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\evidence\\J2_TASK_BUDGET.json",
+        "calls": 9,
+        "tokens": 52165,
+        "run": {
+          "id": "j2-t3-b-1796668747551",
+          "status": "failed",
+          "startedAt": "2026-12-07T18:39:11.070Z",
+          "endedAt": "2026-12-07T18:39:55.493Z",
+          "calls": 9,
+          "observedTokens": 52165,
+          "reservedTokens": 0,
+          "unknownTokenCalls": 0
+        },
+        "totals": {
+          "runs": 3,
+          "calls": 23,
+          "observedTokens": 136106,
+          "reservedTokens": 0,
+          "committedTokens": 136106,
+          "unknownTokenCalls": 0,
+          "cacheHits": 0,
+          "maxRuns": 8,
+          "maxCalls": 160,
+          "maxTokens": 480000,
+          "maxWallClockMs": 5400000
+        }
+      },
+      "verdict": "52,165 observed; next reservation 15,429 would exceed 60,000 and was refused before upstream."
+    }
+  },
+  "budgetEntryDefects": [
+    "When usage is missing, the proxy charges est.prompt + ceil(stream_text_length/4), which counts SSE framing and can exceed max_tokens; it is not a provider token count.",
+    "The proxy records a completed call per upstream request, but DSH providerRequests can be lower; retries/duplicate calls need an explicit retry/attempt identity.",
+    "The ledger and provider totals are not reconciled in the result; J2_TASK_CAUSAL_RESULT used ledger totals as observed tokens.",
+    "The cap is enforced before the request (good), but a call whose actual usage exceeds the remaining budget can settle after the fact; the next request is then refused. This is a post-settlement overrun, not a pre-request bypass."
+  ],
+  "sourceHashes": {
+    "t6cResult": "caca093287ff7e356ec2c6ec5b08287756a538d547d8253a267fd663278d95ec",
+    "t6cStdout": "416ec77b3f2e8f659662736020962df9b0efa40661f4168221732a24879c3683",
+    "t6cCalls": "655557b8788f73c97faeca0474918e0234def0a4585e05c0766afc0d2b1e4893",
+    "t6dResult": "f63594c6e3ecca8d96b567926b8a30f591c6f72e2dd21607bd5f3909525afb5e",
+    "t6dStdout": "2b30a81c0553eeed2713db72d4da46434a89e691623a95b3842178cf3a19fb69",
+    "t6dCalls": "1f9387e7b9401460462cc84a4ed64035677d8ed30e31d60d29836d6610a772a4",
+    "proxy": {
+      "path": "docs/joint/j2/j2-completion-proxy.mjs",
+      "sha256": "86640ac9b2bdb4d754dc968aad11c1bfb303d25482a8efe97792d9bc19509ddf"
+    }
+  },
+  "budgetEntryRepair": {
+    "status": "implemented_zero_call_local_test",
+    "historicalRunsRerun": false,
+    "proxy": {
+      "path": "docs/joint/j2/j2-completion-proxy.mjs",
+      "sha256": "86640ac9b2bdb4d754dc968aad11c1bfb303d25482a8efe97792d9bc19509ddf"
+    },
+    "budget": {
+      "path": "docs/joint/j2/j2-budget.mjs",
+      "sha256": "2aca7ef6e1d8a8fb0d9ae0553e4e9248a42fdf753bdeac708c564eefde4868d8"
+    },
+    "selftest": {
+      "path": "docs/joint/j2/j2-budget.selftest.mjs",
+      "sha256": "9c77dfda771e233759389153306d86c0b4d093cdbc7bc2f92566dfd00d58e40f",
+      "result": "J2_BUDGET_SELFTEST_PASS"
+    },
+    "proxyTest": {
+      "path": "docs/joint/j2/J2_BUDGET_ENTRY_TEST.json",
+      "sha256": "245c26e1169ec4e88465310c1ee748b095aa7eee6daaf4ec67114e504fcc2510"
+    },
+    "behavior": {
+      "estimate": "complete request body bytes, +64 safety margin",
+      "missingUsage": "charged the full reservation total and marked unknown/estimated; never charged SSE text length",
+      "totals": "chargedTokens includes unknown conservative charges; observedTokens remains exact-only; committedTokens includes both",
+      "preRequest": "refuses before upstream when reservation exceeds per-run cap; local fake test observed 429 with upstreamCount=1",
+      "duplicateSettle": "still rejected"
+    },
+    "note": "This changes the next pilot's proxy/budget behavior only. Historical 70 calls and 313,481 ledger tokens are not retroactively changed; the T3-C/T6-D ledger artifacts remain in the attribution JSON."
+  }
+}

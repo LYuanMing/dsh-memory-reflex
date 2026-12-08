@@ -1,0 +1,244 @@
+{
+  "schema": "j2-next-pilot-ready-v1",
+  "generatedAt": "2026-12-08T03:10:57.687Z",
+  "status": "PREPARED_NOT_STARTED",
+  "authorization": {
+    "newRealModelCalls": "not_granted_this_round",
+    "newEmbeddings": "not_granted_this_round",
+    "startGate": "requires user confirmation of independent budget and a zero-call Need trace on T3-R1",
+    "independentBudgetRequired": true,
+    "doNotReusePreviousUnusedBudget": true
+  },
+  "task": {
+    "id": "T3-R1",
+    "name": "DAO route registration with explicit contract",
+    "path": "docs/joint/j2/tasks/T3-R1/task.json",
+    "promptSha256": "6f7a76a0bf7e13b000ce5e0bd3db65786652cbc863711039b14ca97d44a91650",
+    "publicTestCommand": "python -m unittest public_tests.py",
+    "judgeCommand": "python judge/run_judge.py --task T3-R1 --solution <arm workspace>",
+    "knowledge": {
+      "factIds": [
+        "FJ2-001",
+        "FJ2-002",
+        "FJ2-003"
+      ],
+      "factIndexPath": "docs/joint/j2/semantic_index/fact-index.json",
+      "factIndexSha256": "c63438927d23c2fe7da53c3681a6f08c96d4b0d67afd44fb19b07a1b8259c190",
+      "knowledgeCutoff": "2026-12-07T00:00:00Z",
+      "whyNeeded": "The numeric DAO-ACK status bands are deliberately omitted from the public prompt; the engineering contract is fully public. The bands are project fixture knowledge with the 127 boundary decision recorded in FJ2-001 conditions.",
+      "whatIsNotHidden": "Return dict fields, exception type, reason strings, unknown-route behavior, duplicate behavior and public test command are all in the prompt."
+    },
+    "contract": {
+      "submit": "returns exactly {route_id, dao_sequence, state:'pending', changed:true}; re-submit resets to pending",
+      "on_dao_ack": "returns exactly {route_id, dao_sequence, status, state, changed, reason}",
+      "reasons": [
+        "status_applied",
+        "sequence_mismatch",
+        "already_settled",
+        "unknown_route"
+      ],
+      "terminalStates": [
+        "registered",
+        "alternate_parent",
+        "rejected"
+      ],
+      "invalidStatus": "ValueError for non-int or outside 0..255; bool rejected; validated before route lookup",
+      "duplicate": "first terminal state persists; later ACK changed=false reason=already_settled",
+      "unknownRoute": "state=unknown changed=false reason=unknown_route",
+      "statusMethod": "returns pending, terminal state, or unknown"
+    },
+    "freeze": {
+      "files": [
+        {
+          "path": "docs/joint/j2/tasks/T3-R1/task.json",
+          "bytes": 2978,
+          "sha256": "6f7a76a0bf7e13b000ce5e0bd3db65786652cbc863711039b14ca97d44a91650"
+        },
+        {
+          "path": "docs/joint/j2/tasks/T3-R1/workspace/dao.py",
+          "bytes": 597,
+          "sha256": "6fcf74f77811cd4cfe5ecbea7f2bc496dcc7b19118be29d6a8fc0285fb4ef2ac"
+        },
+        {
+          "path": "docs/joint/j2/tasks/T3-R1/workspace/public_tests.py",
+          "bytes": 2087,
+          "sha256": "0208f6fe742918e164ea326846c1c970a8731d928a3ed1bd9383fbb33ab263b0"
+        },
+        {
+          "path": "docs/joint/j2/tasks/T3-R1/reference/dao.py",
+          "bytes": 1781,
+          "sha256": "49553952700cc74257ff029587cf7e8857a4fb2f4025520d3ae97ff81a0c11d5"
+        },
+        {
+          "path": "docs/joint/j2/tasks/T3-R1/reference/public_tests.py",
+          "bytes": 2087,
+          "sha256": "0208f6fe742918e164ea326846c1c970a8731d928a3ed1bd9383fbb33ab263b0"
+        },
+        {
+          "path": "docs/joint/j2/tasks/T3-R1/hidden_test.py",
+          "bytes": 2481,
+          "sha256": "ca87d8934c79b97c2cd66c5a03851a487240aaff6b6e661753083a1a28386596"
+        }
+      ],
+      "judge": {
+        "path": "docs/joint/j2/judge/run_judge.py",
+        "sha256": "3ae89e99d8eb5776e501b129c33d105cc0807f2477dc7e97b1c2edafc8b8b1b8"
+      },
+      "hiddenJudge": {
+        "path": "docs/joint/j2/judge/hidden/t3r1_hidden_test.py",
+        "sha256": "ca87d8934c79b97c2cd66c5a03851a487240aaff6b6e661753083a1a28386596"
+      },
+      "aggregateSha256": "dfa07792977c46db982e6982777b30068ee575c3ad52e9f9131d5c0f9ea57ca5",
+      "aggregateFormula": "sha256 of sorted 'path:sha256' lines for task, workspace, reference, hidden and judge files"
+    },
+    "oracleCheck": {
+      "contractExecutable": true,
+      "seedNotSolved": true,
+      "hiddenJudgeIndependent": true,
+      "note": "This is an engineering executability control, not evidence that a base model can complete the task or that memory improves it."
+    },
+    "oracleEvidence": "docs/joint/j2/J2_T3R1_ORACLE.json"
+  },
+  "design": {
+    "arms": [
+      {
+        "arm": "A",
+        "label": "no long-term memory",
+        "implementation": "DSH with memory plugin disabled"
+      },
+      {
+        "arm": "B",
+        "label": "official OpenViking Recall 0.5.42",
+        "implementation": "real MCP search/find through the isolated OpenViking API; no preselected knowledge"
+      },
+      {
+        "arm": "C",
+        "label": "old Reflex 2ad8d3e",
+        "implementation": "worktree D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e"
+      },
+      {
+        "arm": "D",
+        "label": "current frozen Reflex plus necessary integration fix",
+        "implementation": "current runtime; existing initialRecall/activationPool enabled if the zero-call Need trace proves they are the missing path; no new memory module or DAO-specific rule"
+      }
+    ],
+    "runs": 4,
+    "task": "T3-R1 only; T6 remains a historical negative control and is not rerun",
+    "noNinthTask": true,
+    "noRerun": true,
+    "toolPolicy": {
+      "allArmsIdentical": true,
+      "allowed": [
+        "list task workspace files",
+        "read public seed files",
+        "edit task workspace",
+        "run public tests"
+      ],
+      "denied": [
+        "hidden judge",
+        "reference implementation",
+        "frozen answers",
+        "other arm workspaces",
+        "production memory",
+        "production credentials"
+      ],
+      "mechanism": "Node fs preload guard plus restricted tool proxy; not claimed as OS/account isolation",
+      "shell": "no unrestricted shell; a controlled process/tool whitelist for list/read/edit/run-public-tests",
+      "verifyBeforeFirstArm": "same policy active for A/B/C/D from run 1; do not change permissions between arms"
+    }
+  },
+  "budget": {
+    "perRunHardCap": {
+      "modelCalls": 20,
+      "tokens": 60000,
+      "wallMs": 600000,
+      "agentSteps": 20,
+      "tools": 25,
+      "recalls": 12,
+      "maxPromptTokens": 50000,
+      "maxCompletionTokens": 10000
+    },
+    "totalHardCap": {
+      "runs": 4,
+      "modelCalls": 80,
+      "tokens": 240000,
+      "wallMs": 2400000
+    },
+    "estimate": {
+      "callsPerRun": 12,
+      "totalCalls": 48,
+      "tokensPerRun": 55000,
+      "totalTokens": 220000,
+      "wallMinutesPerRun": 6,
+      "totalWallMinutes": 24
+    },
+    "note": "Estimates are planning figures, not authorization. New budget must be confirmed separately; previous unused budget is not carried over. Formal dynamic embedding calls count against the task budget and must be separately itemized.",
+    "preRequestGate": "implemented and locally tested: complete-body reservation, unknown usage charged conservatively, pre-request 429, no duplicate settle",
+    "entryRepair": {
+      "status": "implemented_zero_call_local_test",
+      "historicalRunsRerun": false,
+      "proxy": {
+        "path": "docs/joint/j2/j2-completion-proxy.mjs",
+        "sha256": "86640ac9b2bdb4d754dc968aad11c1bfb303d25482a8efe97792d9bc19509ddf"
+      },
+      "budget": {
+        "path": "docs/joint/j2/j2-budget.mjs",
+        "sha256": "2aca7ef6e1d8a8fb0d9ae0553e4e9248a42fdf753bdeac708c564eefde4868d8"
+      },
+      "selftest": {
+        "path": "docs/joint/j2/j2-budget.selftest.mjs",
+        "sha256": "9c77dfda771e233759389153306d86c0b4d093cdbc7bc2f92566dfd00d58e40f",
+        "result": "J2_BUDGET_SELFTEST_PASS"
+      },
+      "proxyTest": {
+        "path": "docs/joint/j2/J2_BUDGET_ENTRY_TEST.json",
+        "sha256": "245c26e1169ec4e88465310c1ee748b095aa7eee6daaf4ec67114e504fcc2510"
+      },
+      "behavior": {
+        "estimate": "complete request body bytes, +64 safety margin",
+        "missingUsage": "charged the full reservation total and marked unknown/estimated; never charged SSE text length",
+        "totals": "chargedTokens includes unknown conservative charges; observedTokens remains exact-only; committedTokens includes both",
+        "preRequest": "refuses before upstream when reservation exceeds per-run cap; local fake test observed 429 with upstreamCount=1",
+        "duplicateSettle": "still rejected"
+      },
+      "note": "This changes the next pilot's proxy/budget behavior only. Historical 70 calls and 313,481 ledger tokens are not retroactively changed; the T3-C/T6-D ledger artifacts remain in the attribution JSON."
+    }
+  },
+  "integrationFix": {
+    "status": "not_implemented",
+    "requiredBy": "D arm",
+    "observedGap": "T3-C/D admitted a recovery/failure_cause Need focused on j2-isolated because the agent failed to read README/tests; the DAO-ACK parameter Need was never constructed. Enabling activationPool/initialRecall alone did not change selection in the zero-call replay.",
+    "candidateFix": "Fix Need construction/decision-frame focus for an explicit protocol-knowledge task; reuse existing Initial Recall and Activation Pool, do not add a new recall module or DAO keyword special-case.",
+    "acceptance": "zero-call trace must show a Need with focus DAO-ACK/Status (or equivalent) and correct gap before any formal run; if not, D is not ready and the pilot must not start.",
+    "noClaim": "This fix is not yet implemented or validated; D must not be described as fixed."
+  },
+  "startGate": {
+    "independentBudgetConfirmed": false,
+    "zeroCallNeedTraceOnT3R1": false,
+    "fourArmRuntimeSmokeWithIdenticalTools": false,
+    "frozenTaskAndKnowledgeHashesVerified": true,
+    "judgeIsolationVerified": true,
+    "canStart": false
+  },
+  "evidence": {
+    "oracle": "docs/joint/j2/J2_T3R1_ORACLE.json",
+    "taskFreeze": "J2_NEXT_PILOT_READY.json#/task/freeze",
+    "factIndex": "docs/joint/j2/semantic_index/fact-index.json",
+    "cWorktree": "D:/OpenVikingData/_work/j2-c-reflex-2ad8d3e",
+    "dPatch": {
+      "path": "D:/OpenVikingData/_work/j2-e2e/patches/d-real.patch.yml",
+      "sha256": "aa63c813bd8c11920753b51948c3b3aa0f31ccd69575daf43014a769f1f36edf"
+    },
+    "cPatch": {
+      "path": "D:/OpenVikingData/_work/j2-e2e/patches/c-real.patch.yml",
+      "sha256": "8b50ff4a973f84557872c3d6cf9c89a9c33d41c33d9a91d7e79c3d32eb3762ee"
+    }
+  },
+  "limitations": [
+    "T3-R1 is a new task version; original T3 and all its results are preserved and are not called a rerun.",
+    "The D integration fix is not implemented; the pilot is not runnable until a zero-call Need trace proves the correct Need is constructed.",
+    "The public tests intentionally do not encode the status bands; hidden tests do. Passing the public tests alone does not prove the task.",
+    "Oracle check proves executability and judge independence, not model capability or memory benefit.",
+    "No new model calls, embeddings or task runs were made for this readiness package."
+  ]
+}

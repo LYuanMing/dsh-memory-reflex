@@ -28,6 +28,22 @@ TASKS = {
             "test_invalid_status_is_rejected",
         ],
     },
+    "T3-R1": {
+        "test": "t3r1_hidden_test",
+        "module": "dao",
+        "expected": [
+            "test_submit_contract",
+            "test_status_zero_registers",
+            "test_status_one_alternate",
+            "test_status_126_alternate",
+            "test_status_127_rejected",
+            "test_status_255_rejected",
+            "test_sequence_mismatch",
+            "test_duplicate_same_status",
+            "test_duplicate_different_status_keeps_first",
+            "test_unknown_route_and_invalid_status",
+        ],
+    },
     "T6": {
         "test": "t6_hidden_test",
         "module": "slug",

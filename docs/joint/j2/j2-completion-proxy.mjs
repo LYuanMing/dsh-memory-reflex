@@ -39,8 +39,11 @@ const append = (row) => fs.appendFileSync(CALL_LOG, JSON.stringify(row) + "\n");
 let seq = 0;
 
 function estimate(body) {
-  const chars = JSON.stringify(body.messages || []).length + JSON.stringify(body.tools || []).length;
-  const prompt = Math.max(1, Math.ceil(chars / 4) + 32);
+  // Reserve from the complete request body, not only messages+tools. This is
+  // still a character heuristic, but it includes response_format and every
+  // other field the upstream sees, plus a fixed safety margin.
+  const chars = JSON.stringify(body).length;
+  const prompt = Math.max(1, Math.ceil(chars / 4) + 64);
   const maxOut = Math.max(1, Math.min(MAX_OUTPUT, Number(body.max_tokens || body.max_completion_tokens || MAX_OUTPUT)));
   return { prompt, maxOut, total: prompt + maxOut };
 }
@@ -124,13 +127,19 @@ const server = http.createServer((req, res) => {
       const text = await upstream.text();
       let usage = null;
       try { usage = JSON.parse(text).usage || null; } catch { /* ignore */ }
-      const total = usage && Number.isFinite(Number(usage.total_tokens)) ? Number(usage.total_tokens)
-        : usage && Number.isFinite(Number(usage.prompt_tokens)) ? Number(usage.prompt_tokens) + Number(usage.completion_tokens || 0)
-        : null;
+      const exact = usage && (Number.isFinite(Number(usage.total_tokens)) || Number.isFinite(Number(usage.prompt_tokens)));
+      const total = exact && Number.isFinite(Number(usage.total_tokens)) ? Number(usage.total_tokens)
+        : exact ? Number(usage.prompt_tokens) + Number(usage.completion_tokens || 0)
+        : est.total;
       try {
-        budget.record(callId, { status: "ok", tokens: total ? { total, prompt: usage?.prompt_tokens ?? null, completion: usage?.completion_tokens ?? null } : null, latencyMs: Date.now() - started, detail: { exactUsage: Boolean(total) } });
+        budget.record(callId, {
+          status: "ok",
+          tokens: exact ? { total, prompt: usage?.prompt_tokens ?? null, completion: usage?.completion_tokens ?? null } : { total, unknown: true, estimated: true },
+          latencyMs: Date.now() - started,
+          detail: { exactUsage: Boolean(exact), fallback: exact ? null : "reservation_total" }
+        });
       } catch (error) { append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "settle_error", message: String(error?.message || error) }); }
-      append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "completed", status: 200, usage, total, estimate: est, latencyMs: Date.now() - started });
+      append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "completed", status: 200, usage, total, exactUsage: Boolean(exact), fallback: exact ? null : "reservation_total", estimate: est, latencyMs: Date.now() - started });
       res.writeHead(200, { "content-type": contentType });
       return res.end(text);
     }
@@ -162,17 +171,25 @@ const server = http.createServer((req, res) => {
     } catch (error) {
       append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "stream_error", message: String(error?.message || error).slice(0, 200) });
     } finally {
-      const outputTokens = Math.max(1, Math.ceil(text.length / 4));
-      const total = usage && Number.isFinite(Number(usage.total_tokens)) ? Number(usage.total_tokens)
-        : usage && Number.isFinite(Number(usage.prompt_tokens)) ? Number(usage.prompt_tokens) + Number(usage.completion_tokens || 0)
-        : est.prompt + outputTokens;
+      const exact = usage && (Number.isFinite(Number(usage.total_tokens)) || Number.isFinite(Number(usage.prompt_tokens)));
+      // Never derive billable tokens from SSE text length: it includes framing
+      // and can exceed max_tokens. Missing usage is charged the full reservation
+      // and marked unknown, so the next request cannot silently exceed the cap.
+      const total = exact && Number.isFinite(Number(usage.total_tokens)) ? Number(usage.total_tokens)
+        : exact ? Number(usage.prompt_tokens) + Number(usage.completion_tokens || 0)
+        : est.total;
       try {
-        budget.record(callId, { status: "ok", tokens: usage ? { total, prompt: usage.prompt_tokens ?? null, completion: usage.completion_tokens ?? null } : { total, unknown: true }, latencyMs: Date.now() - started, detail: { exactUsage: Boolean(usage), outputEstimate: outputTokens } });
+        budget.record(callId, {
+          status: "ok",
+          tokens: exact ? { total, prompt: usage.prompt_tokens ?? null, completion: usage.completion_tokens ?? null } : { total, unknown: true, estimated: true },
+          latencyMs: Date.now() - started,
+          detail: { exactUsage: Boolean(exact), fallback: exact ? null : "reservation_total" }
+        });
         settled = true;
       } catch (error) {
         append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "settle_error", message: String(error?.message || error) });
       }
-      append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "completed", status: 200, stream: true, usage, total, estimate: est, settled, latencyMs: Date.now() - started });
+      append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "completed", status: 200, stream: true, usage, total, exactUsage: Boolean(exact), fallback: exact ? null : "reservation_total", estimate: est, settled, latencyMs: Date.now() - started });
     }
   });
 });

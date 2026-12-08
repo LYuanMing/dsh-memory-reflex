@@ -96,6 +96,20 @@ const expectCode = (fn, code) => assert.throws(fn, (err) => err instanceof J2Bud
   rmSync(dir, { recursive: true, force: true });
 }
 
+// An explicitly unknown total is charged the supplied conservative total, not dropped.
+{
+  const { dir, path } = temp();
+  const budget = new J2Budget(path, { now: () => at("2026-12-07T00:00:00Z") });
+  budget.startRun("r1");
+  budget.reserve({ id: "unknown-total", runId: "r1", kind: "task", estimatedTokens: 120 });
+  budget.record("unknown-total", { status: "ok", tokens: { total: 120, unknown: true, estimated: true } });
+  assert.equal(budget.totals().observedTokens, 0);
+  assert.equal(budget.totals().chargedTokens, 120);
+  assert.equal(budget.totals().committedTokens, 120);
+  assert.equal(budget.totals().unknownTokenCalls, 1);
+  rmSync(dir, { recursive: true, force: true });
+}
+
 // A zero/absent estimate cannot reserve: the gate must know the maximum cost.
 {
   const { dir, path } = temp();

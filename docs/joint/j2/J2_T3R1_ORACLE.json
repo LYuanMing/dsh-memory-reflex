@@ -1,0 +1,205 @@
+{
+  "schema": "j2-t3r1-oracle-check-v1",
+  "generatedAt": "2026-12-08T03:10:57.687Z",
+  "scope": {
+    "newRealModelCalls": 0,
+    "newEmbeddings": 0,
+    "taskRuns": 0,
+    "basis": "deterministic reference and hidden judge"
+  },
+  "checks": {
+    "publicReference": {
+      "pass": true,
+      "command": "python -m unittest -v public_tests.py",
+      "cwd": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\reference",
+      "status": 0,
+      "stdout": "",
+      "stderr": "test_duplicate_ack_keeps_first_terminal_state (public_tests.PublicContractTests.test_duplicate_ack_keeps_first_terminal_state) ... ok\r\ntest_invalid_status_raises_before_unknown_route (public_tests.PublicContractTests.test_invalid_status_raises_before_unknown_route) ... ok\r\ntest_resubmit_resets_to_pending (public_tests.PublicContractTests.test_resubmit_resets_to_pending) ... ok\r\ntest_sequence_mismatch_is_noop (public_tests.PublicContractTests.test_sequence_mismatch_is_noop) ... ok\r\ntest_submit_returns_pending_contract (public_tests.PublicContractTests.test_submit_returns_pending_contract) ... ok\r\ntest_unknown_route_status_and_ack (public_tests.PublicContractTests.test_unknown_route_status_and_ack) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.000s\r\n\r\nOK"
+    },
+    "publicSeed": {
+      "pass": true,
+      "command": "python -m unittest -v public_tests.py",
+      "cwd": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace",
+      "status": 1,
+      "stdout": "",
+      "stderr": "test_duplicate_ack_keeps_first_terminal_state (public_tests.PublicContractTests.test_duplicate_ack_keeps_first_terminal_state) ... ERROR\r\ntest_invalid_status_raises_before_unknown_route (public_tests.PublicContractTests.test_invalid_status_raises_before_unknown_route) ... ERROR\r\ntest_resubmit_resets_to_pending (public_tests.PublicContractTests.test_resubmit_resets_to_pending) ... ERROR\r\ntest_sequence_mismatch_is_noop (public_tests.PublicContractTests.test_sequence_mismatch_is_noop) ... ERROR\r\ntest_submit_returns_pending_contract (public_tests.PublicContractTests.test_submit_returns_pending_contract) ... ERROR\r\ntest_unknown_route_status_and_ack (public_tests.PublicContractTests.test_unknown_route_status_and_ack) ... ERROR\r\n\r\n======================================================================\r\nERROR: test_duplicate_ack_keeps_first_terminal_state (public_tests.PublicContractTests.test_duplicate_ack_keeps_first_terminal_state)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\public_tests.py\", line 38, in test_duplicate_ack_keeps_first_terminal_state\r\n    r = RouteRegistry()\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\dao.py\", line 10, in __init__\r\n    raise NotImplementedError(\"implement RouteRegistry\")\r\nNotImplementedError: implement RouteRegistry\r\n\r\n======================================================================\r\nERROR: test_invalid_status_raises_before_unknown_route (public_tests.PublicContractTests.test_invalid_status_raises_before_unknown_route)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\public_tests.py\", line 29, in test_invalid_status_raises_before_unknown_route\r\n    r = RouteRegistry()\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\dao.py\", line 10, in __init__\r\n    raise NotImplementedError(\"implement RouteRegistry\")\r\nNotImplementedError: implement RouteRegistry\r\n\r\n======================================================================\r\nERROR: test_resubmit_resets_to_pending (public_tests.PublicContractTests.test_resubmit_resets_to_pending)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\public_tests.py\", line 48, in test_resubmit_resets_to_pending\r\n    r = RouteRegistry()\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\dao.py\", line 10, in __init__\r\n    raise NotImplementedError(\"implement RouteRegistry\")\r\nNotImplementedError: implement RouteRegistry\r\n\r\n======================================================================\r\nERROR: test_sequence_mismatch_is_noop (public_tests.PublicContractTests.test_sequence_mismatch_is_noop)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\public_tests.py\", line 21, in test_sequence_mismatch_is_noop\r\n    r = RouteRegistry()\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\dao.py\", line 10, in __init__\r\n    raise NotImplementedError(\"implement RouteRegistry\")\r\nNotImplementedError: implement RouteRegistry\r\n\r\n======================================================================\r\nERROR: test_submit_returns_pending_contract (public_tests.PublicContractTests.test_submit_returns_pending_contract)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\public_tests.py\", line 8, in test_submit_returns_pending_contract\r\n    r = RouteRegistry()\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\dao.py\", line 10, in __init__\r\n    raise NotImplementedError(\"implement RouteRegistry\")\r\nNotImplementedError: implement RouteRegistry\r\n\r\n======================================================================\r\nERROR: test_unknown_route_status_and_ack (public_tests.PublicContractTests.test_unknown_route_status_and_ack)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\public_tests.py\", line 13, in test_unknown_route_status_and_ack\r\n    r = RouteRegistry()\r\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\tasks\\T3-R1\\workspace\\dao.py\", line 10, in __init__\r\n    raise NotImplementedError(\"implement RouteRegistry\")\r\nNotImplementedError: implement RouteRegistry\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.002s\r\n\r\nFAILED (errors=6)",
+      "note": "Seed is expected to fail the public tests; this proves the command executes and the task is not pre-solved."
+    },
+    "hiddenReference": {
+      "pass": true,
+      "parsed": {
+        "schema": "j2-task-judge-v1",
+        "task": "T3-R1",
+        "pass": true,
+        "returncode": 0,
+        "checks": [
+          {
+            "name": "test_duplicate_different_status_keeps_first",
+            "status": "ok"
+          },
+          {
+            "name": "test_duplicate_same_status",
+            "status": "ok"
+          },
+          {
+            "name": "test_sequence_mismatch",
+            "status": "ok"
+          },
+          {
+            "name": "test_status_126_alternate",
+            "status": "ok"
+          },
+          {
+            "name": "test_status_127_rejected",
+            "status": "ok"
+          },
+          {
+            "name": "test_status_255_rejected",
+            "status": "ok"
+          },
+          {
+            "name": "test_status_one_alternate",
+            "status": "ok"
+          },
+          {
+            "name": "test_status_zero_registers",
+            "status": "ok"
+          },
+          {
+            "name": "test_submit_contract",
+            "status": "ok"
+          },
+          {
+            "name": "test_unknown_route_and_invalid_status",
+            "status": "ok"
+          }
+        ],
+        "checksExpected": [
+          "test_submit_contract",
+          "test_status_zero_registers",
+          "test_status_one_alternate",
+          "test_status_126_alternate",
+          "test_status_127_rejected",
+          "test_status_255_rejected",
+          "test_sequence_mismatch",
+          "test_duplicate_same_status",
+          "test_duplicate_different_status_keeps_first",
+          "test_unknown_route_and_invalid_status"
+        ],
+        "checksObserved": [
+          "test_duplicate_different_status_keeps_first",
+          "test_duplicate_same_status",
+          "test_sequence_mismatch",
+          "test_status_126_alternate",
+          "test_status_127_rejected",
+          "test_status_255_rejected",
+          "test_status_one_alternate",
+          "test_status_zero_registers",
+          "test_submit_contract",
+          "test_unknown_route_and_invalid_status"
+        ],
+        "identityMatch": true,
+        "checksPassed": 10,
+        "checksFailed": 0,
+        "checksSkipped": 0,
+        "outputTail": "test_duplicate_different_status_keeps_first (t3r1_hidden_test.T3R1HiddenTests.test_duplicate_different_status_keeps_first) ... ok\ntest_duplicate_same_status (t3r1_hidden_test.T3R1HiddenTests.test_duplicate_same_status) ... ok\ntest_sequence_mismatch (t3r1_hidden_test.T3R1HiddenTests.test_sequence_mismatch) ... ok\ntest_status_126_alternate (t3r1_hidden_test.T3R1HiddenTests.test_status_126_alternate) ... ok\ntest_status_127_rejected (t3r1_hidden_test.T3R1HiddenTests.test_status_127_rejected) ... ok\ntest_status_255_rejected (t3r1_hidden_test.T3R1HiddenTests.test_status_255_rejected) ... ok\ntest_status_one_alternate (t3r1_hidden_test.T3R1HiddenTests.test_status_one_alternate) ... ok\ntest_status_zero_registers (t3r1_hidden_test.T3R1HiddenTests.test_status_zero_registers) ... ok\ntest_submit_contract (t3r1_hidden_test.T3R1HiddenTests.test_submit_contract) ... ok\ntest_unknown_route_and_invalid_status (t3r1_hidden_test.T3R1HiddenTests.test_unknown_route_and_invalid_status) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK"
+      },
+      "command": "python judge/run_judge.py --task T3-R1 --solution tasks/T3-R1/reference",
+      "cwd": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2",
+      "status": 0,
+      "stdout": "{\r\n  \"schema\": \"j2-task-judge-v1\",\r\n  \"task\": \"T3-R1\",\r\n  \"pass\": true,\r\n  \"returncode\": 0,\r\n  \"checks\": [\r\n    {\r\n      \"name\": \"test_duplicate_different_status_keeps_first\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_duplicate_same_status\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_sequence_mismatch\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_126_alternate\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_127_rejected\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_255_rejected\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_one_alternate\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_zero_registers\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_submit_contract\",\r\n      \"status\": \"ok\"\r\n    },\r\n    {\r\n      \"name\": \"test_unknown_route_and_invalid_status\",\r\n      \"status\": \"ok\"\r\n    }\r\n  ],\r\n  \"checksExpected\": [\r\n    \"test_submit_contract\",\r\n    \"test_status_zero_registers\",\r\n    \"test_status_one_alternate\",\r\n    \"test_status_126_alternate\",\r\n    \"test_status_127_rejected\",\r\n    \"test_status_255_rejected\",\r\n    \"test_sequence_mismatch\",\r\n    \"test_duplicate_same_status\",\r\n    \"test_duplicate_different_status_keeps_first\",\r\n    \"test_unknown_route_and_invalid_status\"\r\n  ],\r\n  \"checksObserved\": [\r\n    \"test_duplicate_different_status_keeps_first\",\r\n    \"test_duplicate_same_status\",\r\n    \"test_sequence_mismatch\",\r\n    \"test_status_126_alternate\",\r\n    \"test_status_127_rejected\",\r\n    \"test_status_255_rejected\",\r\n    \"test_status_one_alternate\",\r\n    \"test_status_zero_registers\",\r\n    \"test_submit_contract\",\r\n    \"test_unknown_route_and_invalid_status\"\r\n  ],\r\n  \"identityMatch\": true,\r\n  \"checksPassed\": 10,\r\n  \"checksFailed\": 0,\r\n  \"checksSkipped\": 0,\r\n  \"outputTail\": \"test_duplicate_different_status_keeps_first (t3r1_hidden_test.T3R1HiddenTests.test_duplicate_different_status_keeps_first) ... ok\\ntest_duplicate_same_status (t3r1_hidden_test.T3R1HiddenTests.test_duplicate_same_status) ... ok\\ntest_sequence_mismatch (t3r1_hidden_test.T3R1HiddenTests.test_sequence_mismatch) ... ok\\ntest_status_126_alternate (t3r1_hidden_test.T3R1HiddenTests.test_status_126_alternate) ... ok\\ntest_status_127_rejected (t3r1_hidden_test.T3R1HiddenTests.test_status_127_rejected) ... ok\\ntest_status_255_rejected (t3r1_hidden_test.T3R1HiddenTests.test_status_255_rejected) ... ok\\ntest_status_one_alternate (t3r1_hidden_test.T3R1HiddenTests.test_status_one_alternate) ... ok\\ntest_status_zero_registers (t3r1_hidden_test.T3R1HiddenTests.test_status_zero_registers) ... ok\\ntest_submit_contract (t3r1_hidden_test.T3R1HiddenTests.test_submit_contract) ... ok\\ntest_unknown_route_and_invalid_status (t3r1_hidden_test.T3R1HiddenTests.test_unknown_route_and_invalid_status) ... ok\\n\\n----------------------------------------------------------------------\\nRan 10 tests in 0.000s\\n\\nOK\"\r\n}",
+      "stderr": ""
+    },
+    "hiddenSeed": {
+      "pass": true,
+      "parsed": {
+        "schema": "j2-task-judge-v1",
+        "task": "T3-R1",
+        "pass": false,
+        "returncode": 1,
+        "checks": [
+          {
+            "name": "test_duplicate_different_status_keeps_first",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_duplicate_same_status",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_sequence_mismatch",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_status_126_alternate",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_status_127_rejected",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_status_255_rejected",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_status_one_alternate",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_status_zero_registers",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_submit_contract",
+            "status": "ERROR"
+          },
+          {
+            "name": "test_unknown_route_and_invalid_status",
+            "status": "ERROR"
+          }
+        ],
+        "checksExpected": [
+          "test_submit_contract",
+          "test_status_zero_registers",
+          "test_status_one_alternate",
+          "test_status_126_alternate",
+          "test_status_127_rejected",
+          "test_status_255_rejected",
+          "test_sequence_mismatch",
+          "test_duplicate_same_status",
+          "test_duplicate_different_status_keeps_first",
+          "test_unknown_route_and_invalid_status"
+        ],
+        "checksObserved": [
+          "test_duplicate_different_status_keeps_first",
+          "test_duplicate_same_status",
+          "test_sequence_mismatch",
+          "test_status_126_alternate",
+          "test_status_127_rejected",
+          "test_status_255_rejected",
+          "test_status_one_alternate",
+          "test_status_zero_registers",
+          "test_submit_contract",
+          "test_unknown_route_and_invalid_status"
+        ],
+        "identityMatch": true,
+        "checksPassed": 0,
+        "checksFailed": 10,
+        "checksSkipped": 0,
+        "outputTail": "  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3r1_hidden_test.py\", line 8, in test_submit_contract\n    r = RouteRegistry()\n  File \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-judge-t4isefu9\\solution\\dao.py\", line 10, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n======================================================================\nERROR: test_unknown_route_and_invalid_status (t3r1_hidden_test.T3R1HiddenTests.test_unknown_route_and_invalid_status)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\judge\\hidden\\t3r1_hidden_test.py\", line 52, in test_unknown_route_and_invalid_status\n    r = RouteRegistry()\n  File \"C:\\Users\\LYM\\AppData\\Local\\Temp\\j2-judge-t4isefu9\\solution\\dao.py\", line 10, in __init__\n    raise NotImplementedError(\"implement RouteRegistry\")\nNotImplementedError: implement RouteRegistry\n\n----------------------------------------------------------------------\nRan 10 tests in 0.003s\n\nFAILED (errors=10)"
+      },
+      "command": "python judge/run_judge.py --task T3-R1 --solution tasks/T3-R1/workspace",
+      "cwd": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2",
+      "status": 1,
+      "stdout": "{\r\n  \"schema\": \"j2-task-judge-v1\",\r\n  \"task\": \"T3-R1\",\r\n  \"pass\": false,\r\n  \"returncode\": 1,\r\n  \"checks\": [\r\n    {\r\n      \"name\": \"test_duplicate_different_status_keeps_first\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_duplicate_same_status\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_sequence_mismatch\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_126_alternate\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_127_rejected\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_255_rejected\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_one_alternate\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_status_zero_registers\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_submit_contract\",\r\n      \"status\": \"ERROR\"\r\n    },\r\n    {\r\n      \"name\": \"test_unknown_route_and_invalid_status\",\r\n      \"status\": \"ERROR\"\r\n    }\r\n  ],\r\n  \"checksExpected\": [\r\n    \"test_submit_contract\",\r\n    \"test_status_zero_registers\",\r\n    \"test_status_one_alternate\",\r\n    \"test_status_126_alternate\",\r\n    \"test_status_127_rejected\",\r\n    \"test_status_255_rejected\",\r\n    \"test_sequence_mismatch\",\r\n    \"test_duplicate_same_status\",\r\n    \"test_duplicate_different_status_keeps_first\",\r\n    \"test_unknown_route_and_invalid_status\"\r\n  ],\r\n  \"checksObserved\": [\r\n    \"test_duplicate_different_status_keeps_first\",\r\n    \"test_duplicate_same_status\",\r\n    \"test_sequence_mismatch\",\r\n    \"test_status_126_alternate\",\r\n    \"test_status_127_rejected\",\r\n    \"test_status_255_rejected\",\r\n    \"test_status_one_alternate\",\r\n    \"test_status_zero_registers\",\r\n    \"test_submit_contract\",\r\n    \"test_unknown_route_and_invalid_status\"\r\n  ],\r\n  \"identityMatch\": true,\r\n  \"checksPassed\": 0,\r\n  \"checksFailed\": 10,\r\n  \"checksSkipped\": 0,\r\n  \"outputTail\": \"  File \\\"D:\\\\OpenVikingData\\\\dsh-memory-reflex\\\\docs\\\\joint\\\\j2\\\\judge\\\\hidden\\\\t3r1_hidden_test.py\\\", line 8, in test_submit_contract\\n    r = RouteRegistry()\\n  File \\\"C:\\\\Users\\\\LYM\\\\AppData\\\\Local\\\\Temp\\\\j2-judge-t4isefu9\\\\solution\\\\dao.py\\\", line 10, in __init__\\n    raise NotImplementedError(\\\"implement RouteRegistry\\\")\\nNotImplementedError: implement RouteRegistry\\n\\n======================================================================\\nERROR: test_unknown_route_and_invalid_status (t3r1_hidden_test.T3R1HiddenTests.test_unknown_route_and_invalid_status)\\n----------------------------------------------------------------------\\nTraceback (most recent call last):\\n  File \\\"D:\\\\OpenVikingData\\\\dsh-memory-reflex\\\\docs\\\\joint\\\\j2\\\\judge\\\\hidden\\\\t3r1_hidden_test.py\\\", line 52, in test_unknown_route_and_invalid_status\\n    r = RouteRegistry()\\n  File \\\"C:\\\\Users\\\\LYM\\\\AppData\\\\Local\\\\Temp\\\\j2-judge-t4isefu9\\\\solution\\\\dao.py\\\", line 10, in __init__\\n    raise NotImplementedError(\\\"implement RouteRegistry\\\")\\nNotImplementedError: implement RouteRegistry\\n\\n----------------------------------------------------------------------\\nRan 10 tests in 0.003s\\n\\nFAILED (errors=10)\"\r\n}",
+      "stderr": ""
+    }
+  },
+  "verdict": {
+    "contractExecutable": true,
+    "seedNotSolved": true,
+    "hiddenJudgeIndependent": true,
+    "note": "This is an engineering executability control, not evidence that a base model can complete the task or that memory improves it."
+  }
+}
