@@ -1,0 +1,59 @@
+{
+  "schema": "j2-t3r1-delivery-trace-v1",
+  "task": "T3-R1",
+  "arm": "D",
+  "runId": "j2-t3r1-d-1796715354835",
+  "need": {
+    "id": "need-52295fea-d863-4097-8366-dd478d58adc5",
+    "layer": "task",
+    "rule": "R15",
+    "gap": "parameter",
+    "focus": "DAO-ACK status"
+  },
+  "recall": {
+    "needId": "need-52295fea-d863-4097-8366-dd478d58adc5",
+    "facts": 3,
+    "elapsedMs": 173,
+    "route": "B"
+  },
+  "decision": {
+    "step": 1,
+    "decision": "inject",
+    "factIds": [
+      "FJ2-001"
+    ]
+  },
+  "request": {
+    "callId": "call-j2-t3r1-d-1796715354835-001-1796715358396",
+    "at": "2026-12-08T07:35:58.401Z",
+    "requestSha256": "9dfc3c159f3d5211815c8cf38246ba4dd8680de9774917575cbf4eb454adc4e4",
+    "responseSha256": "f0f103bced5c70afa081b26e118ca1a33cc0c049b125160e7e7ad45bddb48f58",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 0,
+    "maxTokens": 4096,
+    "reasoningEffort": "absent",
+    "messages": 4,
+    "tools": 6,
+    "usage": {
+      "total": 2936,
+      "prompt": 2855,
+      "completion": 81
+    },
+    "memoryBlock": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-52295fea-d863-4097-8366-dd478d58adc5\" kind=\"knowledge\" gap=\"parameter\">\n- [FJ2-001｜external_spec_with_fixture_boundary_decision｜生命周期:current] DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。\n  条件：用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥\n  来源：viking://user/joint/memories/topics/j2/rfc6550-dao.md\n</need>\n</memory-reflex>",
+    "memoryBlockSha256": "2edfdfe47607dd2daea77d8dfe04ed649b8ad0957545c56f205f7707a9bf1057",
+    "factIds": [
+      "FJ2-001"
+    ],
+    "note": "the first request's memory block contains only FJ2-001; FJ2-002/003 were retrieved as candidates but not selected for injection"
+  },
+  "judge": {
+    "pass": true,
+    "checksPassed": 10,
+    "checksFailed": 0
+  },
+  "budget": {
+    "runTokens": 23617,
+    "runCalls": 15,
+    "ledger": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\evidence\\J2_T3R1_BUDGET.json"
+  }
+}

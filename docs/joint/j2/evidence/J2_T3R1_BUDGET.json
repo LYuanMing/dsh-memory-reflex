@@ -1,0 +1,1416 @@
+{
+  "schemaVersion": 2,
+  "kind": "j2-call-budget-ledger",
+  "policy": {
+    "maxCalls": 80,
+    "maxTokens": 240000,
+    "maxWallClockMs": 2400000,
+    "maxRuns": 4,
+    "perRunMaxCalls": 20,
+    "perRunMaxTokens": 60000,
+    "perRunMaxWallClockMs": 600000
+  },
+  "createdAt": "2026-12-08T07:30:25.393Z",
+  "updatedAt": "2026-12-08T07:36:25.999Z",
+  "runs": [
+    {
+      "id": "j2-t3r1-a-1796715025082",
+      "status": "failed",
+      "startedAt": "2026-12-08T07:30:25.394Z",
+      "endedAt": "2026-12-08T07:32:09.725Z",
+      "calls": 8,
+      "observedTokens": 49236,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "chargedTokens": 49236
+    },
+    {
+      "id": "j2-t3r1-b-1796715163972",
+      "status": "failed",
+      "startedAt": "2026-12-08T07:32:48.099Z",
+      "endedAt": "2026-12-08T07:33:27.850Z",
+      "calls": 5,
+      "observedTokens": 50761,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "chargedTokens": 50761
+    },
+    {
+      "id": "j2-t3r1-c-1796715254576",
+      "status": "failed",
+      "startedAt": "2026-12-08T07:34:14.859Z",
+      "endedAt": "2026-12-08T07:35:30.615Z",
+      "calls": 8,
+      "observedTokens": 50000,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "chargedTokens": 50000
+    },
+    {
+      "id": "j2-t3r1-d-1796715354835",
+      "status": "completed",
+      "startedAt": "2026-12-08T07:35:55.188Z",
+      "endedAt": "2026-12-08T07:36:25.999Z",
+      "calls": 15,
+      "observedTokens": 23617,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "chargedTokens": 23617
+    }
+  ],
+  "calls": [
+    {
+      "id": "call-j2-t3r1-a-1796715025082-001-1796715027458",
+      "runId": "j2-t3r1-a-1796715025082",
+      "kind": "completion",
+      "status": "failed",
+      "source": "dsh-headless",
+      "estimatedTokens": 7677,
+      "tokens": {
+        "total": 2791,
+        "prompt": 2648,
+        "completion": 143,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:30:27.459Z",
+      "reservedAt": "2026-12-08T07:30:27.459Z",
+      "settledAt": "2026-12-08T07:30:31.076Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3581,
+        "stream": true,
+        "messages": 3,
+        "tools": 6,
+        "requestSha256": "9cc6419ebd5c815c5850683f0b5d61562a7450be93341ead867c35dc5303041d"
+      },
+      "latencyMs": 3615,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": true,
+        "timedOut": false,
+        "clientDisconnected": true,
+        "parseErrors": 0,
+        "streamError": "client_disconnected",
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "094e46ea34e062b9cef3f630b387c15e19783b0da2c3fc4a822ffc7cdd013df4"
+      },
+      "finishedAt": "2026-12-08T07:30:31.076Z"
+    },
+    {
+      "id": "call-j2-t3r1-a-1796715025082-002-1796715027470",
+      "runId": "j2-t3r1-a-1796715025082",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5456,
+      "tokens": {
+        "total": 694,
+        "prompt": 602,
+        "completion": 92,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:30:27.471Z",
+      "reservedAt": "2026-12-08T07:30:27.471Z",
+      "settledAt": "2026-12-08T07:30:30.487Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1360,
+        "stream": true,
+        "messages": 2,
+        "tools": 0,
+        "requestSha256": "1fffb67b21665d57de0d0b2beb5edd7b05cf9d101713a722c6bdde395a27b032"
+      },
+      "latencyMs": 3014,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "7eaa3d154907bd839da3bbaade792c403b15aa216c496d80c3a3799342e3fe85"
+      },
+      "finishedAt": "2026-12-08T07:30:30.487Z"
+    },
+    {
+      "id": "call-j2-t3r1-a-1796715025082-003-1796715031667",
+      "runId": "j2-t3r1-a-1796715025082",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 8164,
+      "tokens": {
+        "total": 3469,
+        "prompt": 3075,
+        "completion": 394,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:30:31.668Z",
+      "reservedAt": "2026-12-08T07:30:31.668Z",
+      "settledAt": "2026-12-08T07:30:37.408Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 4068,
+        "stream": true,
+        "messages": 6,
+        "tools": 6,
+        "requestSha256": "8a5bb5546ab00d1319241c8598865a727893a1e1e282c2befb72bd41674e0149"
+      },
+      "latencyMs": 5738,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "a7eec2b04a1d89ff6014d1b32c5fd0d71d0da5ef579d7e3299771710813e168b"
+      },
+      "finishedAt": "2026-12-08T07:30:37.408Z"
+    },
+    {
+      "id": "call-j2-t3r1-a-1796715025082-004-1796715037450",
+      "runId": "j2-t3r1-a-1796715025082",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 9582,
+      "tokens": {
+        "total": 5444,
+        "prompt": 4403,
+        "completion": 1041,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:30:37.451Z",
+      "reservedAt": "2026-12-08T07:30:37.451Z",
+      "settledAt": "2026-12-08T07:30:50.407Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 5486,
+        "stream": true,
+        "messages": 11,
+        "tools": 6,
+        "requestSha256": "83959d49bc0480bd98b8be5b578a7071c293a2ae21f11a79c12b110593331072"
+      },
+      "latencyMs": 12955,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "de0329a7f64778c87935d8c84a284cd52b8c4e69daec3f46be3cd9a74bfe7397"
+      },
+      "finishedAt": "2026-12-08T07:30:50.407Z"
+    },
+    {
+      "id": "call-j2-t3r1-a-1796715025082-005-1796715050440",
+      "runId": "j2-t3r1-a-1796715025082",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 11321,
+      "tokens": {
+        "total": 6514,
+        "prompt": 5894,
+        "completion": 620,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:30:50.440Z",
+      "reservedAt": "2026-12-08T07:30:50.440Z",
+      "settledAt": "2026-12-08T07:30:57.002Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 7225,
+        "stream": true,
+        "messages": 20,
+        "tools": 6,
+        "requestSha256": "e45739adf45489263eb12067a0afd2c63b3eb9b2959d232ab1cf947aa92a348c"
+      },
+      "latencyMs": 6560,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "ea2c5f266252e7e57ee6ac9590dedb06fa61d092a62ab3fc03890ea40f7e494e"
+      },
+      "finishedAt": "2026-12-08T07:30:57.002Z"
+    },
+    {
+      "id": "call-j2-t3r1-a-1796715025082-006-1796715057048",
+      "runId": "j2-t3r1-a-1796715025082",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 12460,
+      "tokens": {
+        "total": 7123,
+        "prompt": 6952,
+        "completion": 171,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:30:57.049Z",
+      "reservedAt": "2026-12-08T07:30:57.049Z",
+      "settledAt": "2026-12-08T07:31:01.642Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 8364,
+        "stream": true,
+        "messages": 29,
+        "tools": 6,
+        "requestSha256": "6636a21f16cc596c21446a425d9a127b8cdef7b6a06d243552337739a60916dc"
+      },
+      "latencyMs": 4592,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "c979e72033d3a7bb0f376e31ee83d1b23e7519233b3a111154e108d5a03d7d92"
+      },
+      "finishedAt": "2026-12-08T07:31:01.642Z"
+    },
+    {
+      "id": "call-j2-t3r1-a-1796715025082-007-1796715061666",
+      "runId": "j2-t3r1-a-1796715025082",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 12717,
+      "tokens": {
+        "total": 10529,
+        "prompt": 7168,
+        "completion": 3361,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:31:01.667Z",
+      "reservedAt": "2026-12-08T07:31:01.667Z",
+      "settledAt": "2026-12-08T07:31:38.992Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 8621,
+        "stream": true,
+        "messages": 31,
+        "tools": 6,
+        "requestSha256": "854ecaa7b71474dd87ad04998ecb18fd1113002807059f5e471ac148311199cc"
+      },
+      "latencyMs": 37323,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "1a37c1e01d819a17b96fbc05b8ccaf15c2e2c2f02a84d88376c54ea19c54a22f"
+      },
+      "finishedAt": "2026-12-08T07:31:38.992Z"
+    },
+    {
+      "id": "call-j2-t3r1-a-1796715025082-008-1796715099046",
+      "runId": "j2-t3r1-a-1796715025082",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 17859,
+      "tokens": {
+        "total": 12672,
+        "prompt": 11604,
+        "completion": 1068,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:31:39.046Z",
+      "reservedAt": "2026-12-08T07:31:39.046Z",
+      "settledAt": "2026-12-08T07:31:53.659Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 13763,
+        "stream": true,
+        "messages": 52,
+        "tools": 6,
+        "requestSha256": "a485813f48a48164aaea683ce8ea55ea860a4fe66b960d00583c2a9acf8b0328"
+      },
+      "latencyMs": 14611,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "8bfdf9eb5392a2d6a0cd2bd53c82f863123ca447c512a4925481b7159de75ac3"
+      },
+      "finishedAt": "2026-12-08T07:31:53.659Z"
+    },
+    {
+      "id": "call-j2-t3r1-b-1796715163972-001-1796715173667",
+      "runId": "j2-t3r1-b-1796715163972",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 16335,
+      "tokens": {
+        "total": 10891,
+        "prompt": 10724,
+        "completion": 167,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:32:53.668Z",
+      "reservedAt": "2026-12-08T07:32:53.669Z",
+      "settledAt": "2026-12-08T07:32:58.804Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 12239,
+        "stream": true,
+        "messages": 4,
+        "tools": 30,
+        "requestSha256": "4758a54b3e2da0287257c0bded8dac18816ff38e8883c858768a4c429478a5ac"
+      },
+      "latencyMs": 5134,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "b20f9b873b56be461c7221deed26a7b2e3f231ed6cbf43a52ee8efd552481d86"
+      },
+      "finishedAt": "2026-12-08T07:32:58.804Z"
+    },
+    {
+      "id": "call-j2-t3r1-b-1796715163972-002-1796715173691",
+      "runId": "j2-t3r1-b-1796715163972",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5456,
+      "tokens": {
+        "total": 719,
+        "prompt": 602,
+        "completion": 117,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:32:53.692Z",
+      "reservedAt": "2026-12-08T07:32:53.692Z",
+      "settledAt": "2026-12-08T07:32:57.166Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1360,
+        "stream": true,
+        "messages": 2,
+        "tools": 0,
+        "requestSha256": "1fffb67b21665d57de0d0b2beb5edd7b05cf9d101713a722c6bdde395a27b032"
+      },
+      "latencyMs": 3472,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "472fc4e0d992991b53b237bb5262a80dc660df8a7c93e4cfd4f67d7ad6e27595"
+      },
+      "finishedAt": "2026-12-08T07:32:57.166Z"
+    },
+    {
+      "id": "call-j2-t3r1-b-1796715163972-003-1796715179466",
+      "runId": "j2-t3r1-b-1796715163972",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 16580,
+      "tokens": {
+        "total": 11147,
+        "prompt": 10935,
+        "completion": 212,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:32:59.467Z",
+      "reservedAt": "2026-12-08T07:32:59.467Z",
+      "settledAt": "2026-12-08T07:33:02.453Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 12484,
+        "stream": true,
+        "messages": 6,
+        "tools": 30,
+        "requestSha256": "7984f032feed6aab798bbdd97e3d0c9310981b6f49d420fff97ce981e749ad67"
+      },
+      "latencyMs": 2983,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "8b014b0a2eb24ff3f63f98a8692a8a44d2b7c4391c29078680aa0cce16b2b4a6"
+      },
+      "finishedAt": "2026-12-08T07:33:02.453Z"
+    },
+    {
+      "id": "call-j2-t3r1-b-1796715163972-004-1796715183217",
+      "runId": "j2-t3r1-b-1796715163972",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 19437,
+      "tokens": {
+        "total": 13854,
+        "prompt": 13578,
+        "completion": 276,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:33:03.218Z",
+      "reservedAt": "2026-12-08T07:33:03.218Z",
+      "settledAt": "2026-12-08T07:33:07.681Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 15341,
+        "stream": true,
+        "messages": 10,
+        "tools": 30,
+        "requestSha256": "161457a587da974c444a1f3e56d674d15b8c8f9e1aec45b72d15980b3198d5db"
+      },
+      "latencyMs": 4461,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "8ab5d39afa414d05cdec1bbcd3676072d955e56abb814e11c569634907542a61"
+      },
+      "finishedAt": "2026-12-08T07:33:07.681Z"
+    },
+    {
+      "id": "call-j2-t3r1-b-1796715163972-005-1796715187735",
+      "runId": "j2-t3r1-b-1796715163972",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 19849,
+      "tokens": {
+        "total": 14150,
+        "prompt": 13948,
+        "completion": 202,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:33:07.737Z",
+      "reservedAt": "2026-12-08T07:33:07.737Z",
+      "settledAt": "2026-12-08T07:33:11.170Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 15753,
+        "stream": true,
+        "messages": 13,
+        "tools": 30,
+        "requestSha256": "23bfa8454d1d715e54143140337389f40fd5ef03dfa8dcc05e52b077c86196d9"
+      },
+      "latencyMs": 3431,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "3eb48dbcb095d61bd501f6f75bfa79f6a4cba977a3d491a5616314138e87efdb"
+      },
+      "finishedAt": "2026-12-08T07:33:11.170Z"
+    },
+    {
+      "id": "call-j2-t3r1-c-1796715254576-001-1796715257516",
+      "runId": "j2-t3r1-c-1796715254576",
+      "kind": "completion",
+      "status": "failed",
+      "source": "dsh-headless",
+      "estimatedTokens": 7677,
+      "tokens": {
+        "total": 2804,
+        "prompt": 2648,
+        "completion": 156,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:34:17.517Z",
+      "reservedAt": "2026-12-08T07:34:17.517Z",
+      "settledAt": "2026-12-08T07:34:21.502Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3581,
+        "stream": true,
+        "messages": 3,
+        "tools": 6,
+        "requestSha256": "e97b323d78c27d432972379c2c16cd40d9deb6e14c639398b9862703f6e662ea"
+      },
+      "latencyMs": 3983,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": true,
+        "timedOut": false,
+        "clientDisconnected": true,
+        "parseErrors": 0,
+        "streamError": "client_disconnected",
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "990ffd482930890dbace8e1d8916f72697fbcb7c0366a615894822cc9ead3231"
+      },
+      "finishedAt": "2026-12-08T07:34:21.502Z"
+    },
+    {
+      "id": "call-j2-t3r1-c-1796715254576-002-1796715257528",
+      "runId": "j2-t3r1-c-1796715254576",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5456,
+      "tokens": {
+        "total": 634,
+        "prompt": 602,
+        "completion": 32,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:34:17.529Z",
+      "reservedAt": "2026-12-08T07:34:17.529Z",
+      "settledAt": "2026-12-08T07:34:21.204Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1360,
+        "stream": true,
+        "messages": 2,
+        "tools": 0,
+        "requestSha256": "1fffb67b21665d57de0d0b2beb5edd7b05cf9d101713a722c6bdde395a27b032"
+      },
+      "latencyMs": 3674,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "92e1cdfe4b3a3b995b32b1c1f70e2131a7d2f01359772d09e0dfe22e6072c08e"
+      },
+      "finishedAt": "2026-12-08T07:34:21.204Z"
+    },
+    {
+      "id": "call-j2-t3r1-c-1796715254576-003-1796715262672",
+      "runId": "j2-t3r1-c-1796715254576",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 7959,
+      "tokens": {
+        "total": 3092,
+        "prompt": 2889,
+        "completion": 203,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:34:22.673Z",
+      "reservedAt": "2026-12-08T07:34:22.673Z",
+      "settledAt": "2026-12-08T07:34:26.650Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3863,
+        "stream": true,
+        "messages": 6,
+        "tools": 6,
+        "requestSha256": "487ffe0fa7335d6272df58aa332dfa8aa1a39111fb9ee058afc6fb230a555f2b"
+      },
+      "latencyMs": 3975,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "f45225387b427cc7bcb2c4d1b7e4ba6931a9b99ec076dc8486b8fdf216c3c8da"
+      },
+      "finishedAt": "2026-12-08T07:34:26.650Z"
+    },
+    {
+      "id": "call-j2-t3r1-c-1796715254576-004-1796715266709",
+      "runId": "j2-t3r1-c-1796715254576",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 9252,
+      "tokens": {
+        "total": 4488,
+        "prompt": 4104,
+        "completion": 384,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:34:26.709Z",
+      "reservedAt": "2026-12-08T07:34:26.709Z",
+      "settledAt": "2026-12-08T07:34:33.213Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 5156,
+        "stream": true,
+        "messages": 9,
+        "tools": 6,
+        "requestSha256": "d0c05d27fc5e45ab5cd45ffe954b94ee344383ed0f73734c2bcf974d2d8d4398"
+      },
+      "latencyMs": 6502,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "988f3b88bd52bcf2dcbb56e9b906eeb3675781f0b880b54b37f2d16f3d674299"
+      },
+      "finishedAt": "2026-12-08T07:34:33.213Z"
+    },
+    {
+      "id": "call-j2-t3r1-c-1796715254576-005-1796715273279",
+      "runId": "j2-t3r1-c-1796715254576",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 9929,
+      "tokens": {
+        "total": 5825,
+        "prompt": 4713,
+        "completion": 1112,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:34:33.280Z",
+      "reservedAt": "2026-12-08T07:34:33.280Z",
+      "settledAt": "2026-12-08T07:34:48.229Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 5833,
+        "stream": true,
+        "messages": 14,
+        "tools": 6,
+        "requestSha256": "11f594d74e9b202510060cda2b1ee4b8203abf707f4e123a4e365e45bb2fa7f5"
+      },
+      "latencyMs": 14947,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "d6f9cdba23232222d0d0bffca8dcb1084c20cff14006c70f770c409f10dbceaf"
+      },
+      "finishedAt": "2026-12-08T07:34:48.229Z"
+    },
+    {
+      "id": "call-j2-t3r1-c-1796715254576-006-1796715288293",
+      "runId": "j2-t3r1-c-1796715254576",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 11460,
+      "tokens": {
+        "total": 5960,
+        "prompt": 5893,
+        "completion": 67,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:34:48.293Z",
+      "reservedAt": "2026-12-08T07:34:48.293Z",
+      "settledAt": "2026-12-08T07:34:51.495Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 7364,
+        "stream": true,
+        "messages": 16,
+        "tools": 6,
+        "requestSha256": "89fa20b6d6b1e4c7196124903a422496eaf48542cab6493a02fa89fe7c093a9f"
+      },
+      "latencyMs": 3198,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "e0f51c95e633439bec12e8614ee45818f1074cab3ce98f59b5c6e54bd894e614"
+      },
+      "finishedAt": "2026-12-08T07:34:51.495Z"
+    },
+    {
+      "id": "call-j2-t3r1-c-1796715254576-007-1796715292539",
+      "runId": "j2-t3r1-c-1796715254576",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 16755,
+      "tokens": {
+        "total": 12560,
+        "prompt": 12454,
+        "completion": 106,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:34:52.540Z",
+      "reservedAt": "2026-12-08T07:34:52.540Z",
+      "settledAt": "2026-12-08T07:34:56.634Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 12659,
+        "stream": true,
+        "messages": 18,
+        "tools": 6,
+        "requestSha256": "9e78c128b304e5059de5719bd3645c032d85607b4514d9b05bc3db83675ae69a"
+      },
+      "latencyMs": 4093,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "b6284fea833ed38ba9648458edb7acb51f2f87b1e2ab445e1b063036a231b1c3"
+      },
+      "finishedAt": "2026-12-08T07:34:56.634Z"
+    },
+    {
+      "id": "call-j2-t3r1-c-1796715254576-008-1796715296676",
+      "runId": "j2-t3r1-c-1796715254576",
+      "kind": "completion",
+      "status": "failed",
+      "source": "dsh-headless",
+      "estimatedTokens": 17761,
+      "tokens": {
+        "total": 14637,
+        "prompt": 13367,
+        "completion": 1270,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:34:56.677Z",
+      "reservedAt": "2026-12-08T07:34:56.677Z",
+      "settledAt": "2026-12-08T07:35:13.603Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 13665,
+        "stream": true,
+        "messages": 20,
+        "tools": 6,
+        "requestSha256": "4df352503ebbc9b8e6ce8848492c73e5d6a53b65553636d4c6c106fc250d7fd0"
+      },
+      "latencyMs": 16924,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": true,
+        "timedOut": false,
+        "clientDisconnected": true,
+        "parseErrors": 0,
+        "streamError": "client_disconnected",
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "af2aa8c773366d12293662347f04f273b442f820e82e16c67e719764bd2b3574"
+      },
+      "finishedAt": "2026-12-08T07:35:13.603Z"
+    },
+    {
+      "id": "emb-1796715358142-bxo2rp:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 154,
+      "tokens": {
+        "total": 104,
+        "prompt": 104,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:35:58.144Z",
+      "reservedAt": "2026-12-08T07:35:58.144Z",
+      "settledAt": "2026-12-08T07:35:58.249Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 103,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:35:58.249Z"
+    },
+    {
+      "id": "call-j2-t3r1-d-1796715354835-001-1796715358396",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 7914,
+      "tokens": {
+        "total": 2936,
+        "prompt": 2855,
+        "completion": 81,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:35:58.397Z",
+      "reservedAt": "2026-12-08T07:35:58.397Z",
+      "settledAt": "2026-12-08T07:36:01.255Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 3818,
+        "stream": true,
+        "messages": 4,
+        "tools": 6,
+        "requestSha256": "9dfc3c159f3d5211815c8cf38246ba4dd8680de9774917575cbf4eb454adc4e4"
+      },
+      "latencyMs": 2856,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "f0f103bced5c70afa081b26e118ca1a33cc0c049b125160e7e7ad45bddb48f58"
+      },
+      "finishedAt": "2026-12-08T07:36:01.255Z"
+    },
+    {
+      "id": "call-j2-t3r1-d-1796715354835-002-1796715358417",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 5456,
+      "tokens": {
+        "total": 740,
+        "prompt": 602,
+        "completion": 138,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:35:58.417Z",
+      "reservedAt": "2026-12-08T07:35:58.417Z",
+      "settledAt": "2026-12-08T07:36:02.491Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 1360,
+        "stream": true,
+        "messages": 2,
+        "tools": 0,
+        "requestSha256": "1fffb67b21665d57de0d0b2beb5edd7b05cf9d101713a722c6bdde395a27b032"
+      },
+      "latencyMs": 4071,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "6a15fd0fc1fdc9d75933b329da9aad316e8c714fd8cebc7f0055e4eb5aca1eed"
+      },
+      "finishedAt": "2026-12-08T07:36:02.491Z"
+    },
+    {
+      "id": "emb-1796715361840-94qa7u:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 134,
+      "tokens": {
+        "total": 122,
+        "prompt": 122,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:01.842Z",
+      "reservedAt": "2026-12-08T07:36:01.842Z",
+      "settledAt": "2026-12-08T07:36:01.954Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 110,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:36:01.954Z"
+    },
+    {
+      "id": "emb-1796715361850-jfsdmw:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 133,
+      "tokens": {
+        "total": 126,
+        "prompt": 126,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:01.851Z",
+      "reservedAt": "2026-12-08T07:36:01.851Z",
+      "settledAt": "2026-12-08T07:36:02.050Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 198,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:36:02.050Z"
+    },
+    {
+      "id": "emb-1796715361853-36gpr6:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 134,
+      "tokens": {
+        "total": 122,
+        "prompt": 122,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:01.859Z",
+      "reservedAt": "2026-12-08T07:36:01.859Z",
+      "settledAt": "2026-12-08T07:36:02.136Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 275,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:36:02.136Z"
+    },
+    {
+      "id": "call-j2-t3r1-d-1796715354835-003-1796715361872",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 8131,
+      "tokens": {
+        "total": 3122,
+        "prompt": 3022,
+        "completion": 100,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:01.875Z",
+      "reservedAt": "2026-12-08T07:36:01.875Z",
+      "settledAt": "2026-12-08T07:36:04.549Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 4035,
+        "stream": true,
+        "messages": 7,
+        "tools": 6,
+        "requestSha256": "e00c469a887327acaef5bd77c3f01eb585934b8e6600758007e7c165270b82c0"
+      },
+      "latencyMs": 2673,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "f6a1f6b52a88175d12ebba4f27971fe4de30d52e860c60449e7e91d1b2787081"
+      },
+      "finishedAt": "2026-12-08T07:36:04.549Z"
+    },
+    {
+      "id": "emb-1796715364580-w1mlcw:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 125,
+      "tokens": {
+        "total": 115,
+        "prompt": 115,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:04.581Z",
+      "reservedAt": "2026-12-08T07:36:04.581Z",
+      "settledAt": "2026-12-08T07:36:04.685Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 102,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:36:04.685Z"
+    },
+    {
+      "id": "call-j2-t3r1-d-1796715354835-004-1796715364611",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 9323,
+      "tokens": {
+        "total": 5005,
+        "prompt": 4134,
+        "completion": 871,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:04.612Z",
+      "reservedAt": "2026-12-08T07:36:04.612Z",
+      "settledAt": "2026-12-08T07:36:15.481Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 5227,
+        "stream": true,
+        "messages": 10,
+        "tools": 6,
+        "requestSha256": "256946be2f03539a15c0e3c2ed9b4c62f093b85bb305373b3632d4a0d0996de3"
+      },
+      "latencyMs": 10867,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "e9b554fa8bacd8da86bdec1fbb10762d68dbeedcf5e9d6b6fa02197e3a00b2b8"
+      },
+      "finishedAt": "2026-12-08T07:36:15.481Z"
+    },
+    {
+      "id": "emb-1796715375517-st7niu:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 112,
+      "tokens": {
+        "total": 102,
+        "prompt": 102,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:15.518Z",
+      "reservedAt": "2026-12-08T07:36:15.518Z",
+      "settledAt": "2026-12-08T07:36:15.624Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 104,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:36:15.624Z"
+    },
+    {
+      "id": "emb-1796715375523-bci6g3:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 112,
+      "tokens": {
+        "total": 102,
+        "prompt": 102,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:15.527Z",
+      "reservedAt": "2026-12-08T07:36:15.527Z",
+      "settledAt": "2026-12-08T07:36:15.720Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 191,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:36:15.720Z"
+    },
+    {
+      "id": "call-j2-t3r1-d-1796715354835-005-1796715375550",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 10666,
+      "tokens": {
+        "total": 5138,
+        "prompt": 5073,
+        "completion": 65,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:15.551Z",
+      "reservedAt": "2026-12-08T07:36:15.551Z",
+      "settledAt": "2026-12-08T07:36:18.852Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 6570,
+        "stream": true,
+        "messages": 12,
+        "tools": 6,
+        "requestSha256": "9e02de4516e36893cd192382343f7267f41fc9d924b0ac3046668edd89299ba2"
+      },
+      "latencyMs": 3299,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "d6d8b12eabcd3b0acfbb1787ecab69aed1f56c429d2ced8a4492176b8a0bd037"
+      },
+      "finishedAt": "2026-12-08T07:36:18.852Z"
+    },
+    {
+      "id": "emb-1796715379570-53uppt:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 183,
+      "tokens": {
+        "total": 182,
+        "prompt": 182,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:19.571Z",
+      "reservedAt": "2026-12-08T07:36:19.571Z",
+      "settledAt": "2026-12-08T07:36:19.716Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 143,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:36:19.716Z"
+    },
+    {
+      "id": "emb-1796715379577-cj5ljs:miss",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 183,
+      "tokens": {
+        "total": 182,
+        "prompt": 182,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:19.582Z",
+      "reservedAt": "2026-12-08T07:36:19.582Z",
+      "settledAt": "2026-12-08T07:36:19.827Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 243,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:36:19.827Z"
+    },
+    {
+      "id": "call-j2-t3r1-d-1796715354835-006-1796715379598",
+      "runId": "j2-t3r1-d-1796715354835",
+      "kind": "completion",
+      "status": "ok",
+      "source": "dsh-headless",
+      "estimatedTokens": 11002,
+      "tokens": {
+        "total": 5519,
+        "prompt": 5377,
+        "completion": 142,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:36:19.600Z",
+      "reservedAt": "2026-12-08T07:36:19.600Z",
+      "settledAt": "2026-12-08T07:36:24.801Z",
+      "meta": {
+        "model": "deepseek-v4.1-flash",
+        "maxOutput": 4096,
+        "promptEstimate": 6906,
+        "stream": true,
+        "messages": 14,
+        "tools": 6,
+        "requestSha256": "6aef715091b4aceffa77258f9b350f2cb2b8611534ce5dd36403bd9a1ff9ee25"
+      },
+      "latencyMs": 5199,
+      "detail": {
+        "stream": true,
+        "streamCompleted": true,
+        "interrupted": false,
+        "timedOut": false,
+        "clientDisconnected": false,
+        "parseErrors": 0,
+        "streamError": null,
+        "exactUsage": true,
+        "fallback": null,
+        "responseSha256": "d07d105fc615b9fed153251592e784b2da171bff20dbf2e34eeaa5d103c97537"
+      },
+      "finishedAt": "2026-12-08T07:36:24.801Z"
+    }
+  ],
+  "cacheHits": [
+    {
+      "id": "emb-1796715358277-18t6i4:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "task",
+      "meta": {
+        "runId": "j2-t3r1-d-1796715354835"
+      },
+      "at": "2026-12-08T07:35:58.278Z"
+    }
+  ]
+}

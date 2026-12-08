@@ -1,0 +1,395 @@
+{
+  "schema": "j2-t3r1-formal-results-v1",
+  "task": "T3-R1",
+  "generatedAt": "2026-12-08T07:39:51.548Z",
+  "policy": {
+    "runs": 4,
+    "calls": 80,
+    "tokens": 240000,
+    "wallClockMs": 2400000,
+    "perRun": {
+      "calls": 20,
+      "tokens": 60000,
+      "wallClockMs": 600000
+    }
+  },
+  "model": "opencode-go-2/deepseek-v4.1-flash",
+  "temperature": 0,
+  "maxTokens": 4096,
+  "reasoningEffort": "none",
+  "runs": {
+    "A": {
+      "runId": "j2-t3r1-a-1796715025082",
+      "exitCode": 1,
+      "timedOut": false,
+      "judgePass": false,
+      "checksPassed": 0,
+      "checksFailed": 10,
+      "budget": {
+        "calls": 8,
+        "tokens": 49236,
+        "run": {
+          "id": "j2-t3r1-a-1796715025082",
+          "status": "failed",
+          "startedAt": "2026-12-08T07:30:25.394Z",
+          "endedAt": "2026-12-08T07:32:09.725Z",
+          "calls": 8,
+          "observedTokens": 49236,
+          "reservedTokens": 0,
+          "unknownTokenCalls": 0,
+          "chargedTokens": 49236
+        }
+      },
+      "memoryBlock": false,
+      "deliveredFactIds": [],
+      "audit": null,
+      "failure": "per_run_token_cap",
+      "firstRequest": {
+        "callId": "call-j2-t3r1-a-1796715025082-001-1796715027458",
+        "at": "2026-12-08T07:30:27.462Z",
+        "requestSha256": "9cc6419ebd5c815c5850683f0b5d61562a7450be93341ead867c35dc5303041d",
+        "model": "deepseek-v4.1-flash",
+        "effective": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0,
+          "maxTokens": 4096,
+          "reasoningEffort": "absent",
+          "stream": true
+        },
+        "usage": {
+          "total": 2791,
+          "prompt": 2648,
+          "completion": 143
+        },
+        "responseSha256": "094e46ea34e062b9cef3f630b387c15e19783b0da2c3fc4a822ffc7cdd013df4",
+        "messages": 3,
+        "tools": 6
+      },
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-a-1796715025082\\workspace"
+    },
+    "B": {
+      "runId": "j2-t3r1-b-1796715163972",
+      "exitCode": 1,
+      "timedOut": false,
+      "judgePass": false,
+      "checksPassed": 0,
+      "checksFailed": 10,
+      "budget": {
+        "calls": 5,
+        "tokens": 50761,
+        "run": {
+          "id": "j2-t3r1-b-1796715163972",
+          "status": "failed",
+          "startedAt": "2026-12-08T07:32:48.099Z",
+          "endedAt": "2026-12-08T07:33:27.850Z",
+          "calls": 5,
+          "observedTokens": 50761,
+          "reservedTokens": 0,
+          "unknownTokenCalls": 0,
+          "chargedTokens": 50761
+        }
+      },
+      "memoryBlock": true,
+      "deliveredFactIds": [
+        "FJ2-001",
+        "FJ2-002",
+        "FJ2-003"
+      ],
+      "audit": null,
+      "failure": "per_run_token_cap",
+      "firstRequest": {
+        "callId": "call-j2-t3r1-b-1796715163972-001-1796715173667",
+        "at": "2026-12-08T07:32:53.674Z",
+        "requestSha256": "4758a54b3e2da0287257c0bded8dac18816ff38e8883c858768a4c429478a5ac",
+        "model": "deepseek-v4.1-flash",
+        "effective": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0,
+          "maxTokens": 4096,
+          "reasoningEffort": "absent",
+          "stream": true
+        },
+        "usage": {
+          "total": 10891,
+          "prompt": 10724,
+          "completion": 167
+        },
+        "responseSha256": "b20f9b873b56be461c7221deed26a7b2e3f231ed6cbf43a52ee8efd552481d86",
+        "messages": 4,
+        "tools": 30
+      },
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-b-1796715163972\\workspace"
+    },
+    "C": {
+      "runId": "j2-t3r1-c-1796715254576",
+      "exitCode": 1,
+      "timedOut": false,
+      "judgePass": true,
+      "checksPassed": 10,
+      "checksFailed": 0,
+      "budget": {
+        "calls": 8,
+        "tokens": 50000,
+        "run": {
+          "id": "j2-t3r1-c-1796715254576",
+          "status": "failed",
+          "startedAt": "2026-12-08T07:34:14.859Z",
+          "endedAt": "2026-12-08T07:35:30.615Z",
+          "calls": 8,
+          "observedTokens": 50000,
+          "reservedTokens": 0,
+          "unknownTokenCalls": 0,
+          "chargedTokens": 50000
+        }
+      },
+      "memoryBlock": false,
+      "deliveredFactIds": [],
+      "audit": {
+        "needs": [
+          {
+            "id": "need-e8ff1726-c06d-4c08-accb-d25d595e112b",
+            "rule": "R3",
+            "gap": "failure_cause",
+            "focus": "j2-shim"
+          },
+          {
+            "id": "need-7e1d511f-d205-498b-95d9-b6cb76ef476a",
+            "rule": "R3",
+            "gap": "failure_cause",
+            "focus": "j2-isolated"
+          }
+        ],
+        "recalls": [],
+        "decisions": [
+          {
+            "step": 1,
+            "decision": "abstain",
+            "needs": 0,
+            "groups": []
+          },
+          {
+            "step": 2,
+            "decision": "abstain",
+            "needs": 1,
+            "groups": []
+          },
+          {
+            "step": 3,
+            "decision": "abstain",
+            "needs": 1,
+            "groups": []
+          },
+          {
+            "step": 4,
+            "decision": "abstain",
+            "needs": 2,
+            "groups": []
+          },
+          {
+            "step": 5,
+            "decision": "abstain",
+            "needs": 2,
+            "groups": []
+          },
+          {
+            "step": 6,
+            "decision": "abstain",
+            "needs": 2,
+            "groups": []
+          },
+          {
+            "step": 7,
+            "decision": "abstain",
+            "needs": 2,
+            "groups": []
+          },
+          {
+            "step": 8,
+            "decision": "abstain",
+            "needs": 2,
+            "groups": []
+          }
+        ],
+        "injectedFactIds": []
+      },
+      "failure": "per_run_token_cap",
+      "firstRequest": {
+        "callId": "call-j2-t3r1-c-1796715254576-001-1796715257516",
+        "at": "2026-12-08T07:34:17.520Z",
+        "requestSha256": "e97b323d78c27d432972379c2c16cd40d9deb6e14c639398b9862703f6e662ea",
+        "model": "deepseek-v4.1-flash",
+        "effective": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0,
+          "maxTokens": 4096,
+          "reasoningEffort": "absent",
+          "stream": true
+        },
+        "usage": {
+          "total": 2804,
+          "prompt": 2648,
+          "completion": 156
+        },
+        "responseSha256": "990ffd482930890dbace8e1d8916f72697fbcb7c0366a615894822cc9ead3231",
+        "messages": 3,
+        "tools": 6
+      },
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-c-1796715254576\\workspace"
+    },
+    "D": {
+      "runId": "j2-t3r1-d-1796715354835",
+      "exitCode": 0,
+      "timedOut": false,
+      "judgePass": true,
+      "checksPassed": 10,
+      "checksFailed": 0,
+      "budget": {
+        "calls": 15,
+        "tokens": 23617,
+        "run": {
+          "id": "j2-t3r1-d-1796715354835",
+          "status": "completed",
+          "startedAt": "2026-12-08T07:35:55.188Z",
+          "endedAt": "2026-12-08T07:36:25.999Z",
+          "calls": 15,
+          "observedTokens": 23617,
+          "reservedTokens": 0,
+          "unknownTokenCalls": 0,
+          "chargedTokens": 23617
+        }
+      },
+      "memoryBlock": true,
+      "deliveredFactIds": [
+        "FJ2-001"
+      ],
+      "audit": {
+        "needs": [
+          {
+            "id": "need-52295fea-d863-4097-8366-dd478d58adc5",
+            "layer": "task",
+            "rule": "R15",
+            "gap": "parameter",
+            "focus": "DAO-ACK status"
+          },
+          {
+            "id": "need-03212be6-22ea-4001-abc4-75838a2e6af1",
+            "layer": "local",
+            "rule": "R3",
+            "gap": "failure_cause",
+            "focus": "j2-shim"
+          },
+          {
+            "id": "need-418b80f9-6808-4a52-b66a-47eae9df4e40",
+            "layer": "local",
+            "rule": "R11",
+            "gap": "counterexample",
+            "focus": "You"
+          },
+          {
+            "id": "need-17ef4ca3-c18f-46a8-832a-08922c629679",
+            "layer": "local",
+            "rule": "R3",
+            "gap": "failure_cause",
+            "focus": "test_duplicate_ack_keeps_first_terminal_state"
+          }
+        ],
+        "recalls": [
+          {
+            "needId": "need-52295fea-d863-4097-8366-dd478d58adc5",
+            "facts": 3,
+            "elapsedMs": 173,
+            "route": "B"
+          }
+        ],
+        "decisions": [
+          {
+            "step": 1,
+            "decision": "inject",
+            "needs": 1,
+            "groups": [
+              "FJ2-001"
+            ]
+          },
+          {
+            "step": 2,
+            "decision": "abstain",
+            "needs": 1,
+            "groups": []
+          },
+          {
+            "step": 3,
+            "decision": "abstain",
+            "needs": 1,
+            "groups": []
+          },
+          {
+            "step": 4,
+            "decision": "abstain",
+            "needs": 2,
+            "groups": []
+          },
+          {
+            "step": 5,
+            "decision": "abstain",
+            "needs": 3,
+            "groups": []
+          }
+        ],
+        "injectedFactIds": [
+          "FJ2-001"
+        ]
+      },
+      "failure": "none",
+      "firstRequest": {
+        "callId": "call-j2-t3r1-d-1796715354835-001-1796715358396",
+        "at": "2026-12-08T07:35:58.401Z",
+        "requestSha256": "9dfc3c159f3d5211815c8cf38246ba4dd8680de9774917575cbf4eb454adc4e4",
+        "model": "deepseek-v4.1-flash",
+        "effective": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0,
+          "maxTokens": 4096,
+          "reasoningEffort": "absent",
+          "stream": true
+        },
+        "usage": {
+          "total": 2936,
+          "prompt": 2855,
+          "completion": 81
+        },
+        "responseSha256": "f0f103bced5c70afa081b26e118ca1a33cc0c049b125160e7e7ad45bddb48f58",
+        "messages": 4,
+        "tools": 6
+      },
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-d-1796715354835\\workspace",
+      "recalledCandidateIds": [
+        "FJ2-001",
+        "FJ2-002",
+        "FJ2-003"
+      ],
+      "note": "only FJ2-001 was selected and serialized in the first request; the other two were recall candidates"
+    }
+  },
+  "ledgerTotals": {
+    "runs": 4,
+    "calls": 36,
+    "tokens": 173614,
+    "policy": {
+      "maxCalls": 80,
+      "maxTokens": 240000,
+      "maxWallClockMs": 2400000,
+      "maxRuns": 4,
+      "perRunMaxCalls": 20,
+      "perRunMaxTokens": 60000,
+      "perRunMaxWallClockMs": 600000
+    },
+    "violation": null
+  },
+  "observations": [
+    "A and B hit the per-run 60k token cap before implementing; both are valid budget-terminated failures.",
+    "C passed the hidden judge 10/10 without any memory injection and hit the per-run cap after saving a correct solution; this is strong evidence that T3-R1 is partly solvable from model prior and weakens any claim that memory caused success.",
+    "D passed 10/10 with FJ2-001 injected before the first request; D used 23,617 tokens and 15 calls, lower than A/B/C, but C also passed without memory.",
+    "B's first request contained the official OpenViking recall block with FJ2-001/002/003; B then searched instead of editing and hit the cap.",
+    "D's first request contains the Reflex memory block and FJ2-001; the audit links R15 task Need -> initial recall (3 facts, 173 ms) -> step-1 inject FJ2-001."
+  ]
+}

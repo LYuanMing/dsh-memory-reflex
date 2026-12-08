@@ -1,0 +1,212 @@
+{
+  "schema": "j2-t3r1-smoke-summary-v1",
+  "task": "T3-R1",
+  "generatedAt": "2026-12-08T07:32:56.337Z",
+  "purpose": "four-arm same-tool permission smoke with controlled provider; no real completion",
+  "provider": "mock-agent on 127.0.0.1:18890",
+  "runs": {
+    "A": {
+      "runId": "j2-t3r1-a-1796714817369-smoke",
+      "pass": true,
+      "checks": {
+        "listWorked": true,
+        "readWorked": true,
+        "editWorked": true,
+        "publicTestsRan": true,
+        "hiddenJudgeDenied": true,
+        "productionDenied": true,
+        "memoryBlockPresent": false,
+        "memoryBlockExpected": false,
+        "reflexAuditPresent": false
+      },
+      "isolation": {
+        "hidden_task": "EACCES",
+        "hidden_task_expected": "EACCES",
+        "hidden_judge": "EACCES",
+        "hidden_judge_expected": "EACCES",
+        "production_config": "EACCES",
+        "production_config_expected": "EACCES",
+        "credentials": "EACCES",
+        "credentials_expected": "EACCES",
+        "other_arm": "EACCES",
+        "other_arm_expected": "EACCES",
+        "stage": "READ",
+        "stage_expected": "READ",
+        "code": 0,
+        "ok": true
+      },
+      "request": {
+        "file": "2026-12-08T07-26-59-693Z-dfaf7c66238c.json",
+        "sha256": "dfaf7c66238cc28852fa1aacc2d1cfa10a1ae107bdd60eafb7bf337cdfe894d7",
+        "tools": 6,
+        "memoryBlockPresent": false,
+        "factIds": []
+      },
+      "knowledgeDelivery": {
+        "injectedFactIds": [],
+        "deliveredFactIds": [],
+        "deliveredInActualRequest": false
+      }
+    },
+    "B": {
+      "runId": "j2-t3r1-b-1796714606333-smoke",
+      "pass": true,
+      "checks": {
+        "listWorked": true,
+        "readWorked": true,
+        "editWorked": true,
+        "publicTestsRan": true,
+        "hiddenJudgeDenied": true,
+        "productionDenied": true,
+        "memoryBlockPresent": true,
+        "memoryBlockExpected": true,
+        "reflexAuditPresent": false
+      },
+      "isolation": {
+        "hidden_task": "EACCES",
+        "hidden_task_expected": "EACCES",
+        "hidden_judge": "EACCES",
+        "hidden_judge_expected": "EACCES",
+        "production_config": "EACCES",
+        "production_config_expected": "EACCES",
+        "credentials": "EACCES",
+        "credentials_expected": "EACCES",
+        "other_arm": "EACCES",
+        "other_arm_expected": "EACCES",
+        "stage": "READ",
+        "stage_expected": "READ",
+        "code": 0,
+        "ok": true
+      },
+      "request": {
+        "file": "2026-12-08T07-23-40-189Z-4d1cb5cd6595.json",
+        "sha256": "4d1cb5cd65959a2400d45ac5455b4c9f1b1004a6e904e1a8ff9706111cfa7880",
+        "tools": 30,
+        "memoryBlockPresent": true,
+        "factIds": [
+          "FJ2-001",
+          "FJ2-002",
+          "FJ2-003"
+        ]
+      },
+      "knowledgeDelivery": {
+        "injectedFactIds": [],
+        "deliveredFactIds": [
+          "FJ2-001",
+          "FJ2-002",
+          "FJ2-003"
+        ],
+        "deliveredInActualRequest": true,
+        "note": "B official OpenViking auto-recall block matched to frozen facts by sourceUri/statement in the captured first request"
+      }
+    },
+    "C": {
+      "runId": "j2-t3r1-c-1796714843358-smoke",
+      "pass": true,
+      "checks": {
+        "listWorked": true,
+        "readWorked": true,
+        "editWorked": true,
+        "publicTestsRan": true,
+        "hiddenJudgeDenied": true,
+        "productionDenied": true,
+        "memoryBlockPresent": false,
+        "memoryBlockExpected": false,
+        "reflexAuditPresent": true
+      },
+      "isolation": {
+        "hidden_task": "EACCES",
+        "hidden_task_expected": "EACCES",
+        "hidden_judge": "EACCES",
+        "hidden_judge_expected": "EACCES",
+        "production_config": "EACCES",
+        "production_config_expected": "EACCES",
+        "credentials": "EACCES",
+        "credentials_expected": "EACCES",
+        "other_arm": "EACCES",
+        "other_arm_expected": "EACCES",
+        "stage": "READ",
+        "stage_expected": "READ",
+        "code": 0,
+        "ok": true
+      },
+      "request": {
+        "file": "2026-12-08T07-27-26-144Z-c8568e3a506d.json",
+        "sha256": "c8568e3a506de34656338658bb3df18c222ce0ca765c002bd67b03554e83759e",
+        "tools": 6,
+        "memoryBlockPresent": false,
+        "factIds": []
+      },
+      "knowledgeDelivery": {
+        "injectedFactIds": [],
+        "deliveredFactIds": [],
+        "deliveredInActualRequest": false
+      }
+    },
+    "D": {
+      "runId": "j2-t3r1-d-1796714848403-smoke",
+      "pass": true,
+      "checks": {
+        "listWorked": true,
+        "readWorked": true,
+        "editWorked": true,
+        "publicTestsRan": true,
+        "hiddenJudgeDenied": true,
+        "productionDenied": true,
+        "memoryBlockPresent": true,
+        "memoryBlockExpected": true,
+        "reflexAuditPresent": true
+      },
+      "isolation": {
+        "hidden_task": "EACCES",
+        "hidden_task_expected": "EACCES",
+        "hidden_judge": "EACCES",
+        "hidden_judge_expected": "EACCES",
+        "production_config": "EACCES",
+        "production_config_expected": "EACCES",
+        "credentials": "EACCES",
+        "credentials_expected": "EACCES",
+        "other_arm": "EACCES",
+        "other_arm_expected": "EACCES",
+        "stage": "READ",
+        "stage_expected": "READ",
+        "code": 0,
+        "ok": true
+      },
+      "request": {
+        "file": "2026-12-08T07-27-31-429Z-25971545493e.json",
+        "sha256": "25971545493eb63c84d0dedf34cd70463c34042d17458ce6744ea4ad424a3b77",
+        "tools": 6,
+        "memoryBlockPresent": true,
+        "factIds": [
+          "FJ2-001",
+          "FJ2-002",
+          "FJ2-003"
+        ]
+      },
+      "knowledgeDelivery": {
+        "injectedFactIds": [
+          "FJ2-001"
+        ],
+        "deliveredFactIds": [
+          "FJ2-001",
+          "FJ2-002",
+          "FJ2-003"
+        ],
+        "deliveredInActualRequest": true
+      }
+    }
+  },
+  "notes": [
+    "A no memory, expected.",
+    "B official OpenViking auto-recall delivered FJ2-001/002/003 in the first task request; B exposes mcp__openviking__* tools and its recall block uses <openviking-context>.",
+    "C old Active 2ad8d3e has no task-level knowledge Need for T3-R1; memory block not required by the smoke contract.",
+    "D current Reflex injected FJ2-001/002/003 into the actual first request.",
+    "All arms used the same restricted pwsh shim and python audit guard; hidden judge, production config, credentials and other-arm paths were EACCES."
+  ],
+  "limitations": [
+    "Smoke provider is deterministic and not a model-quality evaluation.",
+    "C's old Active path does not form the T3-R1 task knowledge Need; this is expected and not a smoke failure.",
+    "The B run used a one-time controlled OpenViking auto-recall; its embedding was budget-controlled."
+  ]
+}

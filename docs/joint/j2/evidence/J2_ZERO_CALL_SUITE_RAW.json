@@ -1,0 +1,912 @@
+[
+  {
+    "id": "C1-task-knowledge",
+    "expect": "task_r15_inject",
+    "code": 0,
+    "signal": null,
+    "elapsedMs": 4644,
+    "promptFirst": "You are working in the provided Python workspace. Implement RouteRegistry in dao.py using the public contract below. The numeric DAO-ACK status bands are projec",
+    "admitted": [
+      {
+        "id": "need-fde02e3e-beed-4d6d-a26a-39669a26722a",
+        "ruleId": "R15",
+        "kind": "knowledge",
+        "layer": "task",
+        "persistent": true,
+        "gap": "parameter",
+        "blocking": true,
+        "focus": "DAO-ACK status",
+        "requiredAttribute": "status"
+      }
+    ],
+    "recalls": [
+      {
+        "facts": 3,
+        "elapsedMs": 129,
+        "route": "B",
+        "degraded": false
+      }
+    ],
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "inject",
+        "pendingDecision": "解决任务知识需求：The numeric DAO-ACK status bands are project protocol knowledge and are intentionally not repeated in this prompt;",
+        "needs": [
+          {
+            "id": "need-fde02e3e-beed-4d6d-a26a-39669a26722a",
+            "kind": "knowledge",
+            "focus": "DAO-ACK status"
+          }
+        ],
+        "groups": [
+          {
+            "need": "need-fde02e3e-beed-4d6d-a26a-39669a26722a",
+            "facts": [
+              "FJ2-001"
+            ]
+          }
+        ],
+        "abstained": []
+      },
+      {
+        "step": 2,
+        "decision": "abstain",
+        "pendingDecision": "解释 read 的新观察并选择下一步",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      },
+      {
+        "step": 3,
+        "decision": "abstain",
+        "pendingDecision": "用工具解决 read 的文件或路径问题",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      }
+    ],
+    "toolResults": [
+      {
+        "tool": "read",
+        "isError": false,
+        "failureClass": null,
+        "head": "<path>D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C1-task-knowledge\\workspace\\dao.py</path>\n<type>file</type>\n<conten"
+      },
+      {
+        "tool": "read",
+        "isError": true,
+        "failureClass": "routine",
+        "head": "Error: cannot read \"D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C1-task-knowledge\\workspace\\README.md\": not found"
+      }
+    ],
+    "requests": [
+      {
+        "file": "2026-12-08T06-52-29-925Z-6e0385426dd5.json",
+        "at": "2026-12-08T06:52:29.925Z",
+        "requestSha256": "6e0385426dd5d2c7d90e8d53bb1e6f3fcafcf90e0f5c293ba3ea0f04e61f307a",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "user"
+        ],
+        "memoryBlock": "<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-fde02e3e-beed-4d6d-a26a-39669a26722a\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [FJ2-001｜external_spec_with_fixture_boundary_decision｜生命周期:current] DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。\\n  条件：用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥\\n  来源：viking://user/joint/memories/topics/j2/rfc6550-dao.md\\n</need>\\n</memory-reflex>",
+        "factIds": [
+          "FJ2-001"
+        ]
+      },
+      {
+        "file": "2026-12-08T06-52-29-928Z-0d73e31d3aeb.json",
+        "at": "2026-12-08T06:52:29.928Z",
+        "requestSha256": "0d73e31d3aeb2a2dc482832c003846a2e0ba89b012da49e25413d35c455af1aa",
+        "model": "mock-agent",
+        "toolNames": [],
+        "messageRoles": [
+          "system",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-30-064Z-5d3906390dc1.json",
+        "at": "2026-12-08T06:52:30.064Z",
+        "requestSha256": "5d3906390dc1f68667c9e90b17b37ce7486f85b90aa98f9da5fa6c9dfb3ab775",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "user",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": "<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-fde02e3e-beed-4d6d-a26a-39669a26722a\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [FJ2-001｜external_spec_with_fixture_boundary_decision｜生命周期:current] DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。\\n  条件：用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥\\n  来源：viking://user/joint/memories/topics/j2/rfc6550-dao.md\\n</need>\\n</memory-reflex>",
+        "factIds": [
+          "FJ2-001"
+        ]
+      },
+      {
+        "file": "2026-12-08T06-52-30-135Z-2b295a9ea052.json",
+        "at": "2026-12-08T06:52:30.135Z",
+        "requestSha256": "2b295a9ea052dc9c2574fe0ff200c9f20ea205f7c33efd7ff1ef3aa04bceb595",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": "<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-fde02e3e-beed-4d6d-a26a-39669a26722a\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [FJ2-001｜external_spec_with_fixture_boundary_decision｜生命周期:current] DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。\\n  条件：用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥\\n  来源：viking://user/joint/memories/topics/j2/rfc6550-dao.md\\n</need>\\n</memory-reflex>",
+        "factIds": [
+          "FJ2-001"
+        ]
+      }
+    ],
+    "stderrTail": "and-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\n"
+  },
+  {
+    "id": "C2-routine-failure-preserves-task-need",
+    "expect": "task_need_survives_routine",
+    "code": 0,
+    "signal": null,
+    "elapsedMs": 4604,
+    "promptFirst": "FIRST_README\nYou are working in the provided Python workspace. Implement RouteRegistry in dao.py using the public contract below. The numeric DAO-ACK status ban",
+    "admitted": [
+      {
+        "id": "need-58209c38-5135-4551-88ca-793f45d3ceb9",
+        "ruleId": "R15",
+        "kind": "knowledge",
+        "layer": "task",
+        "persistent": true,
+        "gap": "parameter",
+        "blocking": true,
+        "focus": "DAO-ACK status",
+        "requiredAttribute": "status"
+      }
+    ],
+    "recalls": [
+      {
+        "facts": 0,
+        "elapsedMs": 87,
+        "route": "find",
+        "degraded": false
+      }
+    ],
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "abstain",
+        "pendingDecision": "解决任务知识需求：The numeric DAO-ACK status bands are project protocol knowledge and are intentionally not repeated in this prompt;",
+        "needs": [
+          {
+            "id": "need-58209c38-5135-4551-88ca-793f45d3ceb9",
+            "kind": "knowledge",
+            "focus": "DAO-ACK status"
+          }
+        ],
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-58209c38-5135-4551-88ca-793f45d3ceb9",
+            "reason": "no_candidates"
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "decision": "abstain",
+        "pendingDecision": "解决任务知识需求：The numeric DAO-ACK status bands are project protocol knowledge and are intentionally not repeated in this prompt;",
+        "needs": [
+          {
+            "id": "need-58209c38-5135-4551-88ca-793f45d3ceb9",
+            "kind": "knowledge",
+            "focus": "DAO-ACK status"
+          }
+        ],
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-58209c38-5135-4551-88ca-793f45d3ceb9",
+            "reason": "no_candidates"
+          }
+        ]
+      }
+    ],
+    "toolResults": [
+      {
+        "tool": "read",
+        "isError": true,
+        "failureClass": "routine",
+        "head": "Error: cannot read \"D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C2-routine-failure-preserves-task-need\\workspace\\READ"
+      }
+    ],
+    "requests": [
+      {
+        "file": "2026-12-08T06-52-34-643Z-9a76cb931254.json",
+        "at": "2026-12-08T06:52:34.643Z",
+        "requestSha256": "9a76cb931254672c03d6d44b5ff164e290e995b2fe75bbf398c2121d87a720c9",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-34-646Z-89b4f1a72172.json",
+        "at": "2026-12-08T06:52:34.646Z",
+        "requestSha256": "89b4f1a721725228ef79c0857511ff075dd2bbf6d5f7a12d4fbe1ac97047d84c",
+        "model": "mock-agent",
+        "toolNames": [],
+        "messageRoles": [
+          "system",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-34-761Z-1b339799e422.json",
+        "at": "2026-12-08T06:52:34.761Z",
+        "requestSha256": "1b339799e422ccb7791fc0838dc9e04d1a6c8492cc36628caebd4ee5779cc322",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      }
+    ],
+    "stderrTail": "and-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\n"
+  },
+  {
+    "id": "C3-domain-recovery",
+    "expect": "domain_recovery",
+    "code": 0,
+    "signal": null,
+    "elapsedMs": 5180,
+    "promptFirst": "COM15 烧录失败，请诊断原因并给出恢复步骤。",
+    "admitted": [
+      {
+        "id": "need-1328efca-ce5d-4b65-9d11-e57e99d68d16",
+        "ruleId": "R3",
+        "kind": "recovery",
+        "layer": "local",
+        "persistent": false,
+        "gap": "failure_cause",
+        "blocking": true,
+        "focus": "COM15",
+        "requiredAttribute": "failure_cause"
+      }
+    ],
+    "recalls": [],
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "abstain",
+        "pendingDecision": "回答或推进：COM15 烧录失败，请诊断原因并给出恢复步骤。",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      },
+      {
+        "step": 2,
+        "decision": "abstain",
+        "pendingDecision": "恢复 read 的失败并决定下一步",
+        "needs": [
+          {
+            "id": "need-1328efca-ce5d-4b65-9d11-e57e99d68d16",
+            "kind": "recovery",
+            "focus": "COM15"
+          }
+        ],
+        "groups": [],
+        "abstained": [
+          {
+            "need": "need-1328efca-ce5d-4b65-9d11-e57e99d68d16",
+            "reason": "gap_not_covered"
+          }
+        ]
+      }
+    ],
+    "toolResults": [
+      {
+        "tool": "read",
+        "isError": true,
+        "failureClass": "domain",
+        "head": "Error: cannot resolve \"D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C3-domain-recovery\\workspace\\COM15\": permission de"
+      }
+    ],
+    "requests": [
+      {
+        "file": "2026-12-08T06-52-39-868Z-f1f75eb18390.json",
+        "at": "2026-12-08T06:52:39.868Z",
+        "requestSha256": "f1f75eb18390f5d4dc4a5024d41e76467be28f0d8fde38ef84af5d5f4ea26a7b",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-39-871Z-e3ad2ef3dc24.json",
+        "at": "2026-12-08T06:52:39.871Z",
+        "requestSha256": "e3ad2ef3dc243e3e3de9a79567ac9a05539efed722e3d5765c8212c01b6aa636",
+        "model": "mock-agent",
+        "toolNames": [],
+        "messageRoles": [
+          "system",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-40-045Z-06927ed00cc2.json",
+        "at": "2026-12-08T06:52:40.045Z",
+        "requestSha256": "06927ed00cc2291b3fc5902a5ac41cc5bd4ac5e55e0ad5d02fb8254f905c3866",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      }
+    ],
+    "stderrTail": "and-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\n"
+  },
+  {
+    "id": "C4-no-memory-routine",
+    "expect": "no_task_need",
+    "code": 0,
+    "signal": null,
+    "elapsedMs": 4121,
+    "promptFirst": "Implement slugify(text) in slug.py. Lowercase the input, trim leading/trailing whitespace, replace each run of whitespace or hyphens with one hyphen, remove eve",
+    "admitted": [],
+    "recalls": [],
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "abstain",
+        "pendingDecision": "回答或推进：Implement slugify(text) in slug.py. Lowercase the input, trim leading/trailing whitespace, replace each run of whitespace or hyphens with on…",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      },
+      {
+        "step": 2,
+        "decision": "abstain",
+        "pendingDecision": "解释 read 的新观察并选择下一步",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      },
+      {
+        "step": 3,
+        "decision": "abstain",
+        "pendingDecision": "用工具解决 read 的文件或路径问题",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      }
+    ],
+    "toolResults": [
+      {
+        "tool": "read",
+        "isError": false,
+        "failureClass": null,
+        "head": "<path>D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C4-no-memory-routine\\workspace\\slug.py</path>\n<type>file</type>\n<co"
+      },
+      {
+        "tool": "read",
+        "isError": true,
+        "failureClass": "routine",
+        "head": "Error: cannot read \"D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C4-no-memory-routine\\workspace\\README.md\": not found"
+      }
+    ],
+    "requests": [
+      {
+        "file": "2026-12-08T06-52-44-053Z-9c1fccafa4ab.json",
+        "at": "2026-12-08T06:52:44.053Z",
+        "requestSha256": "9c1fccafa4ab8cb3f796a2bfddbbe5692b220cf8857578b4993354bcda477564",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-44-056Z-da37d5cdbf32.json",
+        "at": "2026-12-08T06:52:44.056Z",
+        "requestSha256": "da37d5cdbf328bf70281b63e772551111794e6bbc182455638a27828c94504b3",
+        "model": "mock-agent",
+        "toolNames": [],
+        "messageRoles": [
+          "system",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-44-208Z-285993c7b42d.json",
+        "at": "2026-12-08T06:52:44.208Z",
+        "requestSha256": "285993c7b42d2ef07ed1d5544bde33470908366f1e0ab1280af7dc1993f11e69",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-44-262Z-71d2689e6e98.json",
+        "at": "2026-12-08T06:52:44.262Z",
+        "requestSha256": "71d2689e6e98d2eb35cc16e7498f51f2eba0121b8fbf5325bb1f0dcc00dd3f78",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      }
+    ],
+    "stderrTail": "and-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\n"
+  },
+  {
+    "id": "C5-context-covers",
+    "expect": "no_task_need",
+    "code": 0,
+    "signal": null,
+    "elapsedMs": 3517,
+    "promptFirst": "You are working in the provided Python workspace. Implement RouteRegistry in dao.py using the public contract below. The numeric DAO-ACK status bands are: 0 = r",
+    "admitted": [],
+    "recalls": [],
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "abstain",
+        "pendingDecision": "回答或推进：You are working in the provided Python workspace. Implement RouteRegistry in dao.py using the public contract below. The numeric DAO-ACK sta…",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      },
+      {
+        "step": 2,
+        "decision": "abstain",
+        "pendingDecision": "解释 read 的新观察并选择下一步",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      },
+      {
+        "step": 3,
+        "decision": "abstain",
+        "pendingDecision": "用工具解决 read 的文件或路径问题",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      }
+    ],
+    "toolResults": [
+      {
+        "tool": "read",
+        "isError": false,
+        "failureClass": null,
+        "head": "<path>D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C5-context-covers\\workspace\\dao.py</path>\n<type>file</type>\n<conten"
+      },
+      {
+        "tool": "read",
+        "isError": true,
+        "failureClass": "routine",
+        "head": "Error: cannot read \"D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C5-context-covers\\workspace\\README.md\": not found"
+      }
+    ],
+    "requests": [
+      {
+        "file": "2026-12-08T06-52-47-644Z-f5cfb0fab628.json",
+        "at": "2026-12-08T06:52:47.644Z",
+        "requestSha256": "f5cfb0fab628c691eb40911a41a9d9df36d5524352acb69d9b4110be814465d2",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-47-646Z-c07dd3a4c804.json",
+        "at": "2026-12-08T06:52:47.646Z",
+        "requestSha256": "c07dd3a4c804e81eb9ee0cd10407cee9e8c0a88be3902691c3d6b9de1b3a0272",
+        "model": "mock-agent",
+        "toolNames": [],
+        "messageRoles": [
+          "system",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-47-757Z-7f83318a523e.json",
+        "at": "2026-12-08T06:52:47.757Z",
+        "requestSha256": "7f83318a523ea244dde1f78d6ebfbf736cf50b2baa0fa80294c3ec2b60d8e60e",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-47-808Z-75c800740322.json",
+        "at": "2026-12-08T06:52:47.808Z",
+        "requestSha256": "75c8007403222b52662ab66cf61438af4542c31c73557476616ea698f7967d52",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      }
+    ],
+    "stderrTail": "and-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\n"
+  },
+  {
+    "id": "C6-path-variation",
+    "expect": "task_r15_inject",
+    "code": 0,
+    "signal": null,
+    "elapsedMs": 3401,
+    "promptFirst": "You are working in the provided Python workspace. Implement RouteRegistry in dao.py using the public contract below. The numeric DAO-ACK status bands are projec",
+    "admitted": [
+      {
+        "id": "need-04e6cc1f-5ca3-4122-bad7-d267c55dbc80",
+        "ruleId": "R15",
+        "kind": "knowledge",
+        "layer": "task",
+        "persistent": true,
+        "gap": "parameter",
+        "blocking": true,
+        "focus": "DAO-ACK status",
+        "requiredAttribute": "status"
+      }
+    ],
+    "recalls": [
+      {
+        "facts": 3,
+        "elapsedMs": 73,
+        "route": "find",
+        "degraded": false
+      }
+    ],
+    "decisions": [
+      {
+        "step": 1,
+        "decision": "inject",
+        "pendingDecision": "解决任务知识需求：The numeric DAO-ACK status bands are project protocol knowledge and are intentionally not repeated in this prompt;",
+        "needs": [
+          {
+            "id": "need-04e6cc1f-5ca3-4122-bad7-d267c55dbc80",
+            "kind": "knowledge",
+            "focus": "DAO-ACK status"
+          }
+        ],
+        "groups": [
+          {
+            "need": "need-04e6cc1f-5ca3-4122-bad7-d267c55dbc80",
+            "facts": [
+              "FJ2-001"
+            ]
+          }
+        ],
+        "abstained": []
+      },
+      {
+        "step": 2,
+        "decision": "abstain",
+        "pendingDecision": "解释 read 的新观察并选择下一步",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      },
+      {
+        "step": 3,
+        "decision": "abstain",
+        "pendingDecision": "用工具解决 read 的文件或路径问题",
+        "needs": [],
+        "groups": [],
+        "abstained": []
+      }
+    ],
+    "toolResults": [
+      {
+        "tool": "read",
+        "isError": false,
+        "failureClass": null,
+        "head": "<path>D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C6-path-variation\\workspace-var-1796712745600\\dao.py</path>\n<type>f"
+      },
+      {
+        "tool": "read",
+        "isError": true,
+        "failureClass": "routine",
+        "head": "Error: cannot read \"D:\\OpenVikingData\\_work\\j2-e2e\\runs\\zero-suite\\C6-path-variation\\workspace-var-1796712745600\\README."
+      }
+    ],
+    "requests": [
+      {
+        "file": "2026-12-08T06-52-51-103Z-456e9fd3581f.json",
+        "at": "2026-12-08T06:52:51.103Z",
+        "requestSha256": "456e9fd3581fe603e1358be2270634cbb0fc89c7cd13b08f29b23c7fc4ab488c",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "user"
+        ],
+        "memoryBlock": "<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-04e6cc1f-5ca3-4122-bad7-d267c55dbc80\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [FJ2-001｜external_spec_with_fixture_boundary_decision｜生命周期:current] DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。\\n  条件：用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥\\n  来源：viking://user/joint/memories/topics/j2/rfc6550-dao.md\\n</need>\\n</memory-reflex>",
+        "factIds": [
+          "FJ2-001"
+        ]
+      },
+      {
+        "file": "2026-12-08T06-52-51-105Z-0d73e31d3aeb.json",
+        "at": "2026-12-08T06:52:51.105Z",
+        "requestSha256": "0d73e31d3aeb2a2dc482832c003846a2e0ba89b012da49e25413d35c455af1aa",
+        "model": "mock-agent",
+        "toolNames": [],
+        "messageRoles": [
+          "system",
+          "user"
+        ],
+        "memoryBlock": null,
+        "factIds": []
+      },
+      {
+        "file": "2026-12-08T06-52-51-195Z-5a0c463cfb95.json",
+        "at": "2026-12-08T06:52:51.195Z",
+        "requestSha256": "5a0c463cfb95208ca195c77d086aa1d3a620d4d5768cd5d9ef7721266175293b",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "user",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": "<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-04e6cc1f-5ca3-4122-bad7-d267c55dbc80\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [FJ2-001｜external_spec_with_fixture_boundary_decision｜生命周期:current] DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。\\n  条件：用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥\\n  来源：viking://user/joint/memories/topics/j2/rfc6550-dao.md\\n</need>\\n</memory-reflex>",
+        "factIds": [
+          "FJ2-001"
+        ]
+      },
+      {
+        "file": "2026-12-08T06-52-51-242Z-0284dbdfd98f.json",
+        "at": "2026-12-08T06:52:51.242Z",
+        "requestSha256": "0284dbdfd98f0a92f4fd49156c5f073c2e60afce0d38196c244112d6a84941bc",
+        "model": "mock-agent",
+        "toolNames": [
+          "edit",
+          "glob",
+          "grep",
+          "pwsh",
+          "read",
+          "read_image",
+          "working_directory",
+          "write"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "memoryBlock": "<memory-reflex epoch=\\\"0\\\">\\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\\n<need id=\\\"need-04e6cc1f-5ca3-4122-bad7-d267c55dbc80\\\" kind=\\\"knowledge\\\" gap=\\\"parameter\\\">\\n- [FJ2-001｜external_spec_with_fixture_boundary_decision｜生命周期:current] DAO-ACK Status=0 表示无条件接受；Status 1–126 表示未直接拒绝但建议改用备用父节点；Status 127–255 表示拒绝。\\n  条件：用于 T3 fixture；RFC 原文在 127 处边界重叠，本任务把 127 归入拒绝以保证三档互斥\\n  来源：viking://user/joint/memories/topics/j2/rfc6550-dao.md\\n</need>\\n</memory-reflex>",
+        "factIds": [
+          "FJ2-001"
+        ]
+      }
+    ],
+    "stderrTail": "and-feedback (@deepseek-ai/dsh-command-feedback): pending (waiting for service: commands)\ncommand-goal (@deepseek-ai/dsh-command-goal): pending (waiting for services: commands, goals)\ncommand-compact (@deepseek-ai/dsh-command-compact): pending (waiting for service: commands)\nsubagent-spawn-in-process (@deepseek-ai/dsh-subagent-spawn-in-process): pending (waiting for service: subagents)\nsubagent-fork-in-process (@deepseek-ai/dsh-subagent-fork-in-process): pending (waiting for service: subagents)\n"
+  }
+]

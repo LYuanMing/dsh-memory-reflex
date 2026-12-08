@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-08T03:15:59.839Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__J3_NOT_AUTHORIZED",
+  "generatedAt": "2026-12-08T07:45:53.325Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -18,21 +18,25 @@
     "J3": {
       "status": "not_authorized",
       "detail": "production release not requested or approved"
+    },
+    "T3R1": {
+      "status": "dev_pilot_completed",
+      "detail": "Four serial formal runs (A/B/C/D) under the new 4-run budget. D formed the R15 task Need, recalled 3 facts in 173 ms, injected FJ2-001 into the actual first request, passed the hidden judge 10/10, and used 23,617 tokens/15 calls. C also passed 10/10 without any memory injection, so task benefit is not established. A and B hit the per-run token cap before implementing. This is a development pilot, not a holdout and not a statistical result."
     }
   },
   "sourceVersions": {
     "reflex": {
-      "commit": "2cf34a3372c2eaa29d57a51006bf4f4e6c8f5491",
+      "commit": "127faec",
       "branch": "joint/m14964-integration",
-      "workingTree": "clean at 6002379 before the zero-call attribution docs; runtime content unchanged from the measured 85-file manifest",
-      "fingerprint": "sha256:82fa1673fd8111fd35f12ad66d2ddd37c44bd11f56c1675bc6281443993612fc",
+      "workingTree": "clean; source, harness, T3-R1 results and this readiness file committed on joint/m14964-integration",
+      "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
-      "tests": "761 total / 743 pass / 18 skip / 0 fail",
-      "measuredContentCommit": "3db37d119bdfb77baed579faa261c8004037a6cf",
+      "tests": "639 unit tests pass",
+      "measuredContentCommit": "127faec",
       "fullFileList": {
         "path": "JOINT_RUNTIME_FILES.json",
-        "bytes": 15102,
-        "sha256": "f27c3517c7166bd1b0dd7ee22834761137db2445bef478190f59791ddce5c128"
+        "bytes": 15106,
+        "sha256": "800f0334b1fbe8120f1c1fd4bd16c3377d9a00ea1ed751b0966ed66351eed63e"
       },
       "attributionBaseCommit": "6002379"
     },
@@ -113,7 +117,14 @@
     "status": "inconclusive_floor_ceiling_and_control_failures",
     "runs": 8,
     "detail": "T3 floor effect (B/C/D 0/10,1/10,0/10) and T6 ceiling effect (A/B/C/D 6/6). T3-A contaminated; T3-C ledger/provider conflict; T6-A pre-guard. No causal memory-benefit claim. T6 remains usable for resource-overhead analysis, not knowledge benefit.",
-    "zeroReflexInjectionsInT3C_D": true
+    "zeroReflexInjectionsInT3C_D": true,
+    "t3r1": {
+      "status": "inconclusive_C_passed_without_memory",
+      "runs": 4,
+      "detail": "A 0/10 (cap), B 0/10 (cap, memory delivered), C 10/10 (no memory, cap after solution), D 10/10 (FJ2-001 delivered, 23,617 tokens). D demonstrates delivery and a successful run, not a causal memory benefit, because C also passed without memory.",
+      "dRun": "j2-t3r1-d-1796715354835",
+      "cRun": "j2-t3r1-c-1796715254576"
+    }
   },
   "budget": {
     "newRealModelCalls": 70,
@@ -145,7 +156,24 @@
     ],
     "j2StrictPerRunCapSatisfied": false,
     "t3cProviderUnderCap": true,
-    "budgetEntryDefects": "Missing usage is charged by SSE character count; proxy call count can exceed provider request count; ledger not reconciled with provider."
+    "budgetEntryDefects": "Historical J2 ledgers only: missing usage was charged from SSE character count, proxy call count could exceed provider request count, and ledger was not reconciled with provider. The T3-R1 proxy/budget path uses the repaired reservation/settlement code; historical ledgers are unchanged.",
+    "t3r1": {
+      "runs": 4,
+      "calls": 36,
+      "tokens": 173614,
+      "policy": {
+        "maxRuns": 4,
+        "maxCalls": 80,
+        "maxTokens": 240000,
+        "maxWallClockMs": 2400000,
+        "perRunMaxCalls": 20,
+        "perRunMaxTokens": 60000,
+        "perRunMaxWallClockMs": 600000
+      },
+      "verdict": "within_authorized_limits",
+      "embeddingChargedToTaskLedger": true,
+      "note": "D used one cached query embedding; no new stage-one embedding budget was consumed after the setup ledger cap."
+    }
   },
   "independentReview": {
     "status": "not_completed",
@@ -164,28 +192,36 @@
     "j2RunsStarted": 8,
     "j2BlockedAtLaunchGate": false,
     "j3": false,
-    "j2CompletedWithControlFailures": true
+    "j2CompletedWithControlFailures": true,
+    "t3r1": {
+      "authorizedRuns": 4,
+      "started": 4,
+      "completed": 4,
+      "realCompletions": true
+    }
   },
   "releaseGate": {
     "status": "blocked",
     "blockers": [
-      "J2 causal benefit inconclusive: T3 floor, T6 ceiling, T3-C/D zero injection; no 4-arm rerun yet",
-      "T3 task contract underdetermined; T3-R1 prepared but not executed and D integration fix not implemented",
-      "Per-run budget entry/ledger reconciliation not fixed; T3-A over cap and T3-C ledger/provider conflict",
+      "T3-R1 task benefit inconclusive: C passed 10/10 without memory, D passed 10/10 with FJ2-001; no causal claim",
+      "A and B hit the per-run 60k token cap before implementing; B's official recall delivered FJ2-001/002/003 but the agent searched instead of editing",
+      "T3-R1 is a development pilot already used for Need-error analysis; it is not an independent holdout",
+      "D formal runtime predates the final shim-refusal classifier fix; the run still created one local j2-shim Need but the task Need took precedence",
       "Destructive delete/rename/move and multi-topic migration remain review",
       "P0 guard patch not deployed to production",
       "070 status only abstains; partial historical state not surfaced",
-      "Independent review absent"
+      "Independent review absent",
+      "P4-B remains partial and J3 is not authorized"
     ]
   },
   "p4b": "PARTIAL",
   "p4cTaskCausal": "completed_with_control_failures",
   "nextMinimumWork": [
-    "Implement and zero-call-validate the Need construction/focus fix for T3-R1; do not start D until a Need focused on DAO-ACK/Status is observed",
-    "Fix budget usage settlement at the real proxy entry: unknown usage charged conservatively, no SSE-length artifact, no duplicate settle, explicit pre-request refusal and post-settlement stop",
-    "Run the four-arm T3-R1 pilot only after independent budget confirmation and identical tool isolation from run 1",
-    "Keep destructive/multi-topic operations in review and do not deploy the Guard",
-    "Obtain independent review of the packaged evidence"
+    "Do not rerun T3-R1 or relabel it as a holdout: C passed 10/10 without memory, so causal task benefit is not established",
+    "Resolve the A/B per-run 60k cap behavior before any new task pilot; B delivered FJ2-001/002/003 but searched instead of implementing",
+    "Rerun D only after the final routine-tool-refusal classifier is frozen, or explicitly accept that the recorded D run predates that classifier",
+    "Obtain independent review of the packaged T3-R1 evidence and the C-without-memory interpretation",
+    "Keep destructive/multi-topic operations in review; do not deploy the Guard; production and J3 remain unauthorized"
   ],
   "j2Evidence": {
     "freeze": "docs/joint/j2/J2_FREEZE.json",
@@ -205,7 +241,13 @@
     "oracle": "2110547e0c0b7e81d688e219b2d8d2c0626b3797d26ece258f0bc928262929b7",
     "correction": "docs/joint/j2/J2_TASK_CAUSAL_REPORT_CORRECTION.md",
     "budgetEntryTest": "docs/joint/j2/J2_BUDGET_ENTRY_TEST.json",
-    "attributionReadme": "docs/joint/j2/attribution/README.md"
+    "attributionReadme": "docs/joint/j2/attribution/README.md",
+    "t3r1FormalResults": "docs/joint/j2/evidence/J2_T3R1_FORMAL_RESULTS.json",
+    "t3r1DeliveryTrace": "docs/joint/j2/evidence/J2_T3R1_DELIVERY_TRACE.json",
+    "t3r1Smoke": "docs/joint/j2/evidence/J2_T3R1_SMOKE_SUMMARY.json",
+    "t3r1ZeroCallRegression": "docs/joint/j2/evidence/J2_T3R1_ZERO_CALL_REGRESSION.json",
+    "t3r1ZeroCallRaw": "docs/joint/j2/evidence/J2_ZERO_CALL_SUITE_RAW.json",
+    "t3r1Budget": "docs/joint/j2/evidence/J2_T3R1_BUDGET.json"
   },
   "consumerGenerationSwitch": {
     "status": "pass_isolated",
@@ -300,14 +342,15 @@
     "note": "B is config-enabled control, C is analyst Need-focus repair, D is oracle availability; none is claimed as an automatic runtime fix."
   },
   "j2NextPilot": {
-    "status": "PREPARED_NOT_STARTED",
+    "status": "DEV_PILOT_COMPLETED_NOT_A_HOLDOUT",
     "path": "docs/joint/j2/J2_NEXT_PILOT_READY.json",
     "sha256": "64d0c1ef615ca1d498502d5b535860da771546ba8a43a62aae98ad337b98837a",
     "taskId": "T3-R1",
     "taskAggregateSha256": "dfa07792977c46db982e6982777b30068ee575c3ad52e9f9131d5c0f9ea57ca5",
     "runsMax": 4,
-    "startGate": "independent budget plus zero-call Need trace on T3-R1; D integration fix not implemented",
-    "canStart": false
+    "startGate": "satisfied for the 2026-12-08 development pilot: zero-call Need regression 6/6, four-arm smoke 4/4, budget policy 4/80/240000/2400000; no rerun or holdout authorized",
+    "canStart": false,
+    "note": "The original J2_NEXT_PILOT_READY document remains the pre-run readiness record and is now historical."
   },
   "j2BudgetEntryRepair": {
     "status": "implemented_zero_call_local_test",

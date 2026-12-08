@@ -1,0 +1,329 @@
+{
+  "schema": "j2-t3r1-zero-call-regression-v1",
+  "generatedAt": "2026-12-08T07:45:14.274Z",
+  "task": "T3-R1",
+  "mode": {
+    "entry": "real DSH headless (D:/DSHarness/DeepSeek Harness.exe .../bin.js --profile headless --patch <d-zero.patch.yml> --permission-mode workspace-write --approval-policy never --json <prompt>)",
+    "provider": "controlled mock OpenAI-compatible provider on 127.0.0.1:18889",
+    "realModelCompletions": 0,
+    "retrieval": "isolated OpenViking 1971 plus frozen fact-index; embedding cache hits only",
+    "productionConnected": false
+  },
+  "source": {
+    "rawSummary": "docs/joint/j2/evidence/J2_ZERO_CALL_SUITE_RAW.json",
+    "rawSummarySha256": "992dae48a61173784e16a530ffd5ae8a8d81119b3fefa510e3cb62311a2a76d6",
+    "runner": "D:/OpenVikingData/_work/j2-e2e/run-zero-suite.mjs"
+  },
+  "cases": [
+    {
+      "id": "C1-task-knowledge",
+      "expectation": "task_r15_inject",
+      "exitCode": 0,
+      "elapsedMs": 4644,
+      "admitted": [
+        {
+          "ruleId": "R15",
+          "kind": "knowledge",
+          "layer": "task",
+          "persistent": true,
+          "gap": "parameter",
+          "focus": "DAO-ACK status",
+          "requiredAttribute": "status"
+        }
+      ],
+      "initialRecall": {
+        "facts": 3,
+        "elapsedMs": 129,
+        "route": "B",
+        "degraded": false
+      },
+      "step1": {
+        "decision": "inject",
+        "pendingDecision": "解决任务知识需求：The numeric DAO-ACK status bands are project protocol knowledge and are intentionally not repeated in this prompt;",
+        "needLayers": [
+          null
+        ],
+        "groupFacts": [
+          "FJ2-001"
+        ],
+        "abstainedReasons": []
+      },
+      "toolResults": [
+        {
+          "tool": "read",
+          "isError": false,
+          "failureClass": null
+        },
+        {
+          "tool": "read",
+          "isError": true,
+          "failureClass": "routine"
+        }
+      ],
+      "firstRequest": {
+        "at": "2026-12-08T06:52:29.925Z",
+        "requestSha256": "6e0385426dd5d2c7d90e8d53bb1e6f3fcafcf90e0f5c293ba3ea0f04e61f307a",
+        "memoryBlockPresent": true,
+        "factIds": [
+          "FJ2-001"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "user"
+        ]
+      },
+      "observedMatchesExpectation": true
+    },
+    {
+      "id": "C2-routine-failure-preserves-task-need",
+      "expectation": "task_need_survives_routine",
+      "exitCode": 0,
+      "elapsedMs": 4604,
+      "admitted": [
+        {
+          "ruleId": "R15",
+          "kind": "knowledge",
+          "layer": "task",
+          "persistent": true,
+          "gap": "parameter",
+          "focus": "DAO-ACK status",
+          "requiredAttribute": "status"
+        }
+      ],
+      "initialRecall": {
+        "facts": 0,
+        "elapsedMs": 87,
+        "route": "find",
+        "degraded": false
+      },
+      "step1": {
+        "decision": "abstain",
+        "pendingDecision": "解决任务知识需求：The numeric DAO-ACK status bands are project protocol knowledge and are intentionally not repeated in this prompt;",
+        "needLayers": [
+          null
+        ],
+        "groupFacts": [],
+        "abstainedReasons": [
+          "no_candidates"
+        ]
+      },
+      "toolResults": [
+        {
+          "tool": "read",
+          "isError": true,
+          "failureClass": "routine"
+        }
+      ],
+      "firstRequest": {
+        "at": "2026-12-08T06:52:34.643Z",
+        "requestSha256": "9a76cb931254672c03d6d44b5ff164e290e995b2fe75bbf398c2121d87a720c9",
+        "memoryBlockPresent": false,
+        "factIds": [],
+        "messageRoles": [
+          "system",
+          "user",
+          "user"
+        ]
+      },
+      "observedMatchesExpectation": true
+    },
+    {
+      "id": "C3-domain-recovery",
+      "expectation": "domain_recovery",
+      "exitCode": 0,
+      "elapsedMs": 5180,
+      "admitted": [
+        {
+          "ruleId": "R3",
+          "kind": "recovery",
+          "layer": "local",
+          "persistent": false,
+          "gap": "failure_cause",
+          "focus": "COM15",
+          "requiredAttribute": "failure_cause"
+        }
+      ],
+      "initialRecall": null,
+      "step1": {
+        "decision": "abstain",
+        "pendingDecision": "回答或推进：COM15 烧录失败，请诊断原因并给出恢复步骤。",
+        "needLayers": [],
+        "groupFacts": [],
+        "abstainedReasons": []
+      },
+      "toolResults": [
+        {
+          "tool": "read",
+          "isError": true,
+          "failureClass": "domain"
+        }
+      ],
+      "firstRequest": {
+        "at": "2026-12-08T06:52:39.868Z",
+        "requestSha256": "f1f75eb18390f5d4dc4a5024d41e76467be28f0d8fde38ef84af5d5f4ea26a7b",
+        "memoryBlockPresent": false,
+        "factIds": [],
+        "messageRoles": [
+          "system",
+          "user",
+          "user"
+        ]
+      },
+      "observedMatchesExpectation": true
+    },
+    {
+      "id": "C4-no-memory-routine",
+      "expectation": "no_task_need",
+      "exitCode": 0,
+      "elapsedMs": 4121,
+      "admitted": [],
+      "initialRecall": null,
+      "step1": {
+        "decision": "abstain",
+        "pendingDecision": "回答或推进：Implement slugify(text) in slug.py. Lowercase the input, trim leading/trailing whitespace, replace each run of whitespace or hyphens with on…",
+        "needLayers": [],
+        "groupFacts": [],
+        "abstainedReasons": []
+      },
+      "toolResults": [
+        {
+          "tool": "read",
+          "isError": false,
+          "failureClass": null
+        },
+        {
+          "tool": "read",
+          "isError": true,
+          "failureClass": "routine"
+        }
+      ],
+      "firstRequest": {
+        "at": "2026-12-08T06:52:44.053Z",
+        "requestSha256": "9c1fccafa4ab8cb3f796a2bfddbbe5692b220cf8857578b4993354bcda477564",
+        "memoryBlockPresent": false,
+        "factIds": [],
+        "messageRoles": [
+          "system",
+          "user",
+          "user"
+        ]
+      },
+      "observedMatchesExpectation": true
+    },
+    {
+      "id": "C5-context-covers",
+      "expectation": "no_task_need",
+      "exitCode": 0,
+      "elapsedMs": 3517,
+      "admitted": [],
+      "initialRecall": null,
+      "step1": {
+        "decision": "abstain",
+        "pendingDecision": "回答或推进：You are working in the provided Python workspace. Implement RouteRegistry in dao.py using the public contract below. The numeric DAO-ACK sta…",
+        "needLayers": [],
+        "groupFacts": [],
+        "abstainedReasons": []
+      },
+      "toolResults": [
+        {
+          "tool": "read",
+          "isError": false,
+          "failureClass": null
+        },
+        {
+          "tool": "read",
+          "isError": true,
+          "failureClass": "routine"
+        }
+      ],
+      "firstRequest": {
+        "at": "2026-12-08T06:52:47.644Z",
+        "requestSha256": "f5cfb0fab628c691eb40911a41a9d9df36d5524352acb69d9b4110be814465d2",
+        "memoryBlockPresent": false,
+        "factIds": [],
+        "messageRoles": [
+          "system",
+          "user",
+          "user"
+        ]
+      },
+      "observedMatchesExpectation": true
+    },
+    {
+      "id": "C6-path-variation",
+      "expectation": "task_r15_inject",
+      "exitCode": 0,
+      "elapsedMs": 3401,
+      "admitted": [
+        {
+          "ruleId": "R15",
+          "kind": "knowledge",
+          "layer": "task",
+          "persistent": true,
+          "gap": "parameter",
+          "focus": "DAO-ACK status",
+          "requiredAttribute": "status"
+        }
+      ],
+      "initialRecall": {
+        "facts": 3,
+        "elapsedMs": 73,
+        "route": "find",
+        "degraded": false
+      },
+      "step1": {
+        "decision": "inject",
+        "pendingDecision": "解决任务知识需求：The numeric DAO-ACK status bands are project protocol knowledge and are intentionally not repeated in this prompt;",
+        "needLayers": [
+          null
+        ],
+        "groupFacts": [
+          "FJ2-001"
+        ],
+        "abstainedReasons": []
+      },
+      "toolResults": [
+        {
+          "tool": "read",
+          "isError": false,
+          "failureClass": null
+        },
+        {
+          "tool": "read",
+          "isError": true,
+          "failureClass": "routine"
+        }
+      ],
+      "firstRequest": {
+        "at": "2026-12-08T06:52:51.103Z",
+        "requestSha256": "456e9fd3581fe603e1358be2270634cbb0fc89c7cd13b08f29b23c7fc4ab488c",
+        "memoryBlockPresent": true,
+        "factIds": [
+          "FJ2-001"
+        ],
+        "messageRoles": [
+          "system",
+          "user",
+          "user",
+          "user"
+        ]
+      },
+      "observedMatchesExpectation": true
+    }
+  ],
+  "verdict": {
+    "allSixPass": true,
+    "checks": {
+      "C1-task-knowledge": true,
+      "C2-routine-failure-preserves-task-need": true,
+      "C3-domain-recovery": true,
+      "C4-no-memory-routine": true,
+      "C5-context-covers": true,
+      "C6-path-variation": true
+    },
+    "totalCases": 6,
+    "passedCases": 6
+  }
+}
