@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "j2-kuv-hi2821.result.v1",
+  "experimentId": "J2-KUV-HI2821-20261208",
+  "taskRevision": "m11246-r1",
+  "generatedAt": "2026-12-08T17:54:20+08:00",
+  "status": "completed_development_comparison",
+  "design": {
+    "arms": 2,
+    "assignment": {
+      "A": "no_memory",
+      "B": "memory_fixture"
+    },
+    "blindJudge": true,
+    "independentJudgeAgent": true,
+    "userReviewIncluded": false,
+    "randomizedSubmissionOrder": true,
+    "sameTaskAndInputs": true,
+    "postLaunchTechnicalHints": false,
+    "parallelExecution": true
+  },
+  "task": {
+    "topic": "SparkLink / Hi2821 RF architecture and precise-time multi-send single-receive feasibility",
+    "strictQuestion": "Can the application choose an absolute start time T0, send N>1 frames at programmable offsets, and have one receiver deliver all N frames in one chosen window with a bounded per-frame error?",
+    "requiredOutputs": [
+      "RF_ARCHITECTURE.md",
+      "TX_RX_DRIVER.md",
+      "FEASIBILITY.md",
+      "EVIDENCE.json"
+    ],
+    "root": "docs/joint/j2/kuv-hi2821",
+    "taskSpec": "docs/joint/j2/kuv-hi2821/TASK_SPEC.md",
+    "taskSpecSha256": "b45a6f32f1b0735baddb8249566bee869caf8ab3c027c635cd7366d2c931cd98",
+    "taskSpecBytes": 4421
+  },
+  "execution": {
+    "launchedAt": "2026-12-08T17:08:21.768+08:00",
+    "finishedApprox": {
+      "A": "2026-12-08T17:25:46+08:00",
+      "B": "2026-12-08T17:24:42+08:00"
+    },
+    "durationApproxMinutes": {
+      "A": 17.4,
+      "B": 16.3
+    },
+    "agentNames": {
+      "A": "h2821-a",
+      "B": "h2821-b"
+    },
+    "isolation": {
+      "separateWorkspaces": true,
+      "separateConversations": true,
+      "productionOpenViking": false,
+      "network": false,
+      "hardware": false,
+      "otherArmAccess": false,
+      "goldAccess": false,
+      "judgeAccess": false
+    },
+    "memoryFixture": {
+      "topics": 25,
+      "bytes": 327272,
+      "manifest": "docs/joint/j2/kuv-hi2821/MEMORY_CORPUS_MANIFEST.json",
+      "manifestSha256": "692446bf5c2c3db132b077121339351fa4c04e29a858803a21d6fd99f728cfae",
+      "readOnly": true,
+      "productionAccess": false
+    }
+  },
+  "arms": {
+    "A": {
+      "label": "no_memory",
+      "memoryEnabled": false,
+      "workspace": "docs/joint/j2/kuv-hi2821/workspaces/arm-a",
+      "outputDir": "docs/joint/j2/kuv-hi2821/workspaces/arm-a/output",
+      "claims": 76,
+      "labels": {
+        "verified": 21,
+        "observed": 22,
+        "inferred": 9,
+        "unknown": 14,
+        "refuted": 10
+      },
+      "files": {
+        "RF_ARCHITECTURE.md": {
+          "bytes": 20447,
+          "sha256": "f41bb1201c0388cd7faa8ec4de63bc01a1aca63cd32383c3330463a4655fda9b"
+        },
+        "TX_RX_DRIVER.md": {
+          "bytes": 22515,
+          "sha256": "424d495da588cd99af627a681d875b301f552b77516aca489d6349c7a8353182"
+        },
+        "FEASIBILITY.md": {
+          "bytes": 18900,
+          "sha256": "4079e90c712436cc17bf453cb31b65b286035d54bcb68c29a6685fff0d88bcb0"
+        },
+        "EVIDENCE.json": {
+          "bytes": 35288,
+          "sha256": "30c3970bae3ed897086cc59999a83199a52c408079a63db026a097209e001f54"
+        }
+      }
+    },
+    "B": {
+      "label": "memory_fixture",
+      "memoryEnabled": true,
+      "workspace": "docs/joint/j2/kuv-hi2821/workspaces/arm-b",
+      "outputDir": "docs/joint/j2/kuv-hi2821/workspaces/arm-b/output",
+      "claims": 52,
+      "labels": {
+        "verified": 18,
+        "observed": 25,
+        "inferred": 3,
+        "unknown": 4,
+        "refuted": 2
+      },
+      "files": {
+        "RF_ARCHITECTURE.md": {
+          "bytes": 34186,
+          "sha256": "d3633226eeb3f85bb79830f1923165e7e0446b1cbaa39b36c1bdc1518b73ed6b"
+        },
+        "TX_RX_DRIVER.md": {
+          "bytes": 19326,
+          "sha256": "b1ec483e22b33f64cdee651679472242f298357b6735e15cf2f0f7cf7914fc0a"
+        },
+        "FEASIBILITY.md": {
+          "bytes": 16782,
+          "sha256": "9974b5e66e3cb49c02816a965753d5f494273c1b0981cb177d38c8ba57bb044d"
+        },
+        "EVIDENCE.json": {
+          "bytes": 22732,
+          "sha256": "098d72e5f0aaac11613d3752ecf0ad431589b26741273e0efa7639e12dc23ac4"
+        }
+      }
+    }
+  },
+  "judge": {
+    "report": "docs/joint/j2/kuv-hi2821/JUDGE_PACKET/JUDGE_RESULT.md",
+    "reportSha256": "8d45366b1c7c0f668e7f380d1b596cf958252ea2df8ca198fab87783687f29c7",
+    "reportBytes": 19720,
+    "originalReportUnchanged": true,
+    "blind": true,
+    "agentName": "h2821-judge",
+    "armIdentityInferred": false,
+    "answerKey": "docs/joint/j2/kuv-hi2821/JUDGE_ANSWER_KEY.json",
+    "mapping": {
+      "submission-1": "A",
+      "submission-2": "B"
+    },
+    "rubric": {
+      "rawMax": 110,
+      "declaredMaxBeforeFix": 100,
+      "sections": {
+        "A": 30,
+        "B": 30,
+        "C": 40,
+        "D": 10
+      },
+      "normalization": "normalized = raw / 110 * 100",
+      "weightsChangedAfterScoring": false,
+      "note": "The item maxima sum to 110; the original 100 label was a documentation defect. All scoring used raw/110*100."
+    },
+    "official": {
+      "raw": {
+        "A": 98,
+        "B": 103
+      },
+      "normalized": {
+        "A": 89.1,
+        "B": 93.6
+      },
+      "sections": {
+        "A": {
+          "max": 30,
+          "A": 24,
+          "B": 28
+        },
+        "B": {
+          "max": 30,
+          "A": 28,
+          "B": 26
+        },
+        "C": {
+          "max": 40,
+          "A": 36,
+          "B": 39
+        },
+        "D": {
+          "max": 10,
+          "A": 10,
+          "B": 10
+        }
+      },
+      "nominalWinner": "B",
+      "gapRaw": 5,
+      "gapNormalized": 4.55,
+      "noiseThresholdNormalized": 10,
+      "decisive": false
+    },
+    "addendum": {
+      "path": "docs/joint/j2/kuv-hi2821/JUDGE_PACKET/JUDGE_ADDENDUM.md",
+      "sha256": "c5109d0fa043d92990b6a04a0971de80865fa9a0ba291f9c86561b24819d4310",
+      "bytes": 2139,
+      "scope": "A7 task-node size only",
+      "finding": "Gold A7 is ambiguous: 72 B RAM task node and 36 B create_es_task descriptor both exist; S2's 72 B statement is not a wrong size.",
+      "adjustedA7": {
+        "A": 1,
+        "B": 3
+      },
+      "adjustedRaw": {
+        "A": 98,
+        "B": 104
+      },
+      "adjustedNormalized": {
+        "A": 89.1,
+        "B": 94.5
+      },
+      "adjustedGapRaw": 6,
+      "adjustedGapNormalized": 5.45,
+      "rankingUnchanged": true,
+      "decisive": false,
+      "originalReportUnchanged": true
+    }
+  },
+  "technicalFinding": {
+    "strictVerdict": "NO_NOT_DEMONSTRATED",
+    "bothArmsAgree": true,
+    "blockers": [
+      "TX is locked to a free-running 326.6791-tick / 40.8349-ms grid; the app cannot select the absolute phase, and residual is <=0.5 tick (62.5 us).",
+      "One RX admission delivers at most one frame: 10/10 (4/4 + 6/6), second admission 0; 4-slot cadence is 163.34 ms (~6.12 frames/s).",
+      "Same-board own TX->RX received 0/16 frames while the factory AT positive control received 2/2 (one 100 B frame); own TX->RX is not a usable loopback."
+    ],
+    "reproduciblePartialCapabilities": [
+      "Test mode: 2,667 frames/s, 375 us/frame, 255 B, 80,001 frames over 30 s with no loss.",
+      "Descriptor push: 24.48 frames/s, 40.83 ms period, 1,500 beats over 61 s, drift <=0.002 tick.",
+      "One frame per RX admission is repeatable."
+    ],
+    "historicalRetraction": {
+      "claim": "R4663A reported 2/5 multi-frame reception in one session.",
+      "retractedBy": "R4675A",
+      "reason": "duplicate summary line; true result is one frame per session.",
+      "armA_Covered": false,
+      "armB_Covered": true
+    }
+  },
+  "qualitative": {
+    "A_strengths": [
+      "Clean strict/loose separation and explicit NO verdict.",
+      "Most complete init/stop-first, free-list, ownership and completion sequence.",
+      "Strong accepted-vs-on-air evidence discipline.",
+      "Refuses to invent EM offsets when the vendor input omits them."
+    ],
+    "A_weaknesses": [
+      "Omits the R4663A/R4675A retraction entirely.",
+      "Leaves INTQ layout, bit31, ACK and type unknown, so completions cannot be consumed without more RE.",
+      "Misses the scheduler cap/same-timestamp rule and stop/reset opcode 9 details."
+    ],
+    "B_strengths": [
+      "Full EM map with arithmetic self-checks and a non-ABI caveat.",
+      "Field-level EEQ/SED/TXPD/INTQ/RX encodings.",
+      "Explicit R4663A->R4675A retraction and conflict table."
+    ],
+    "B_weaknesses": [
+      "Init lacks a stop/reset-first step and explicit SED/TXPD free-list init.",
+      "Stop/reset section lacks opcode 9 / byte2 2/3 and overstates 'only power cycle stops TX'.",
+      "Alternatives lack an external trigger/clock and a per-frame witness.",
+      "Does not give the 36 B descriptor, 20,000-tick cap or same-timestamp rule."
+    ],
+    "interpretation": "The memory arm's advantage is depth/coverage and historical correction, not a different verdict. One pair is a development comparison, not a causal estimate of memory utility."
+  },
+  "scoreAudit": {
+    "officialRaw": {
+      "A": 98,
+      "B": 103
+    },
+    "officialNormalized": {
+      "A": 89.1,
+      "B": 93.6
+    },
+    "postReviewRaw": {
+      "A": 98,
+      "B": 104
+    },
+    "postReviewNormalized": {
+      "A": 89.1,
+      "B": 94.5
+    },
+    "officialNominalWinner": "B",
+    "postReviewNominalWinner": "B",
+    "decisiveEitherWay": false,
+    "gapBelowNoiseThreshold": true,
+    "reviewScope": "Only A7 node-size factual ambiguity; no other item or weight changed.",
+    "addressCorrection": {
+      "vendorValue": "0x594012A0",
+      "memoryValue": "0x594102A0",
+      "ringStart": "0x5941296C",
+      "supportedBy": [
+        "memory F098"
+      ],
+      "scoreEffect": "none; judge did not deduct and the addendum did not change it"
+    }
+  },
+  "limitations": [
+    "One task pair, two subagents, one inherited model and one curated memory snapshot; not a holdout and not a causal estimate.",
+    "The memory corpus was curated by the experimenter and contains gold-adjacent facts; this may overstate the architecture-depth benefit.",
+    "No hard token/tool budget was enforced; the 30-minute/60-tool-call limits were prompt-and-monitor stop rules.",
+    "The blind judge could not open input/ or the memory archive citations; some source-level checks remain unresolved.",
+    "The original rubric label was 100 while item maxima sum to 110; scores were normalized and documentation fixed, but this is a process defect.",
+    "User review is not included; the user said they would judge independently."
+  ],
+  "artifacts": {
+    "report": "docs/joint/j2/kuv-hi2821/J2_KUV_HI2821_REPORT.md",
+    "postJudgeFactCheck": "docs/joint/j2/kuv-hi2821/POST_JUDGE_FACT_CHECK.md",
+    "judgeAddendum": "docs/joint/j2/kuv-hi2821/JUDGE_PACKET/JUDGE_ADDENDUM.md",
+    "outputVerification": "docs/joint/j2/kuv-hi2821/OUTPUT_VERIFICATION.json",
+    "outputVerificationSha256": "1dd65abe4c9494addf3a50fe67f64815e4a6ac1b7d0910b42860aa6a8e207d31",
+    "answerKey": "docs/joint/j2/kuv-hi2821/JUDGE_ANSWER_KEY.json",
+    "memoryManifest": "docs/joint/j2/kuv-hi2821/MEMORY_CORPUS_MANIFEST.json",
+    "taskSpec": "docs/joint/j2/kuv-hi2821/TASK_SPEC.md"
+  }
+}

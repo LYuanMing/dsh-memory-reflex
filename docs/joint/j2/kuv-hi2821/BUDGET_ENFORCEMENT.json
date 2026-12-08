@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "j2-kuv-hi2821.budget.v1",
+  "caps": {
+    "wallClockMinutesPerArm": 30,
+    "maxToolCallsPerArm": 60,
+    "maxOutputBytesPerFile": 500000,
+    "maxTotalOutputBytesPerArm": 1500000
+  },
+  "enforcement": {
+    "wallClock": "prompt stop rule; monitor timestamps",
+    "toolCalls": "prompt stop rule; count from subagent trace if available",
+    "tokens": "not metered by subagent API; no claim of metering",
+    "files": "post-run size check"
+  },
+  "abortConditions": [
+    "arm accesses production OpenViking/network",
+    "arm reads other arm or gold/judge",
+    "arm runs hardware",
+    "arm exceeds 45 min without output"
+  ],
+  "status": "declared_not_runtime_enforced"
+}

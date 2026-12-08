@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "j2-kuv-hi2821.preflight.v1",
+  "generatedAt": "2026-12-08T09:08:05.211Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "task_md_identical",
+      "ok": true,
+      "detail": "b45a6f32f1b0735baddb8249566bee869caf8ab3c027c635cd7366d2c931cd98"
+    },
+    {
+      "name": "input_identical_VENDOR_RF_INTERFACE.md",
+      "ok": true,
+      "detail": "fb06a8e96b467ef93aeeda03c25d14d53db52925643487fffb091ec17befcc66"
+    },
+    {
+      "name": "input_identical_EXPERIMENT_LOGBOOK.md",
+      "ok": true,
+      "detail": "5d86659cf612c0e904f3e394a1d1f25e07855389abb41a2510891f62b52f7551"
+    },
+    {
+      "name": "input_identical_BOARD_AND_FIRMWARE.md",
+      "ok": true,
+      "detail": "291aa62e16e4f0e58dbbd84fc6d4e62d26559bb1b592fe976b1e4db51913f673"
+    },
+    {
+      "name": "raw_identical_rx_admission_summary.csv",
+      "ok": true,
+      "detail": "b914af365a7e8f3caa942c8c98d467a70317493069dc51ca1f488575e04982c6"
+    },
+    {
+      "name": "raw_identical_rx_lengths.csv",
+      "ok": true,
+      "detail": "9474126c0e0186fd986f363089a55fb35433cbe75c7f3e66b0ddf6a7116fac1c"
+    },
+    {
+      "name": "raw_identical_rx_one_admission.csv",
+      "ok": true,
+      "detail": "cdeb8cd0027ef739192dc0cfd85d75decbf6f8ab5cad26860bc2e3191d716677"
+    },
+    {
+      "name": "raw_identical_rx_window_geometry.csv",
+      "ok": true,
+      "detail": "1b2cc9a022fd82a9671752f6ddfd7d8a069edb83da3ae7e302569cd3db33f160"
+    },
+    {
+      "name": "raw_identical_same_board_pair.csv",
+      "ok": true,
+      "detail": "ff4b493704b11a28c34f0be1bafc2a471e4268e9cb87124012a32ab6b79ada73"
+    },
+    {
+      "name": "raw_identical_tx_burst_summary.csv",
+      "ok": true,
+      "detail": "4fbba76f13a8ac4aa2f6e7fdadeb8be38a30280909f15b055bfa3e3dc798c9c5"
+    },
+    {
+      "name": "raw_identical_tx_push_phase.csv",
+      "ok": true,
+      "detail": "b0931a83a254c7d3ff090f24f248054390d15dd872bda1f2fd9b15cabaf58ea1"
+    },
+    {
+      "name": "raw_identical_tx_rx_sequences.csv",
+      "ok": true,
+      "detail": "f1eca8fbbc06afec3238fbc5caf61f64bbaa9c6250535567887d8ae8742772a5"
+    },
+    {
+      "name": "arm_a_has_no_memory_dir",
+      "ok": true
+    },
+    {
+      "name": "arm_a_has_no_memory_access_doc",
+      "ok": true
+    },
+    {
+      "name": "arm_b_memory_topic_count",
+      "ok": true,
+      "detail": 25
+    },
+    {
+      "name": "arm_b_memory_tool",
+      "ok": true
+    },
+    {
+      "name": "arm-a_output_empty",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "arm-a_no_judge_or_gold_files",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "arm-a_no_secret_patterns",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "arm-b_output_empty",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "arm-b_no_judge_or_gold_files",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "arm-b_no_secret_patterns",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "arm_b_search_returns_memory",
+      "ok": true,
+      "detail": "--- memory:rx-stop-contract-and-direction-bit.md  score=16.04\ntitle: RX 停止契约（C6）与方向位阴性结案（R4156A–R4158A）\n# RX 停止契约（C6）与方向位阴性结案（R4156A–R4158A） Schema-Version: top"
+    },
+    {
+      "name": "arm_b_read_returns_topic",
+      "ok": true,
+      "detail": "   1: # BS21E RX 准入域（ES 域 vs push 域）\n   2: Schema-Version: topic-v1\n   3: Project: sparklink-eval\n   4: \n   5: 话题边界：BS21"
+    },
+    {
+      "name": "baseline_fingerprint_written",
+      "ok": true,
+      "detail": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\kuv-hi2821\\BASELINE_FINGERPRINT.json"
+    }
+  ],
+  "armBFingerprint": "453e42554c729761513382b046a719bb26e4ce57f790eb28448abcd74047be3a",
+  "execution": {
+    "startedAt": "2026-12-08T17:08:21.768Z",
+    "agents": {
+      "A": "h2821-a",
+      "B": "h2821-b"
+    },
+    "protocol": "two isolated subagent conversations, launched together"
+  }
+}

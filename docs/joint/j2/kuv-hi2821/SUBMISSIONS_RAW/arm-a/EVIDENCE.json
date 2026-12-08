@@ -1,0 +1,813 @@
+{
+  "schema": "j2-kuv-hi2821/evidence/v1",
+  "task": "Hi2821/BS21E RF architecture reconstruction and precise-time multi-TX single-RX feasibility",
+  "arm": "arm-a (no-memory)",
+  "generated_at": "2026-12-08T17:20:00+08:00",
+  "scope_note": "Only TASK.md, input/ and templates/ in this workspace were used. No project-memory corpus, no network, no hardware. Claims marked verified rest on a cited primary document or arithmetic over cited numbers; they are not independent hardware verification.",
+  "verdict_definitions": {
+    "verified": "Directly supported by a cited primary document (vendor interface table, board/firmware note) or by arithmetic over cited numbers.",
+    "observed": "Directly recorded in one of the project's raw measurement tables (input/raw/*.csv) under the stated conditions.",
+    "inferred": "Derived by reasoning from cited evidence; basis is stated in notes; not directly measured.",
+    "unknown": "The workspace does not contain the fact, or the evidence is insufficient to decide.",
+    "refuted": "Contradicted by cited evidence."
+  },
+  "conflicts": [
+    {
+      "id": "X1",
+      "topic": "EEQ element size",
+      "side_a": "EEQ element is 6 B (input/VENDOR_RF_INTERFACE.md:39)",
+      "side_b": "Field breakdown word(4B)+halfword(2B)+halfword(2B) = 8 B (same line)",
+      "resolution": "unknown; do not hand-pack EEQ; use ROM primitive",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:39"
+      ]
+    },
+    {
+      "id": "X2",
+      "topic": "Frame interval 375 us vs scheduler grid 40.83 ms",
+      "side_a": "test-mode continuous stream at 375 us (input/raw/tx_burst_summary.csv#R3451A)",
+      "side_b": "push/EEQ path snaps to 326.6791 tick = 40.8349 ms grid (input/raw/tx_push_phase.csv#R3384A)",
+      "resolution": "both true on different paths; test mode is not the SED/push path",
+      "sources": [
+        "input/raw/tx_burst_summary.csv#R3451A",
+        "input/raw/tx_push_phase.csv#R3384A",
+        "input/VENDOR_RF_INTERFACE.md:69"
+      ]
+    },
+    {
+      "id": "X3",
+      "topic": "Own-board burst delivery",
+      "side_a": "0 of 16 frames delivered (input/raw/same_board_pair.csv#R4712A)",
+      "side_b": "1 of 16 frames delivered in 3/3 runs (input/raw/same_board_pair.csv#R4660A)",
+      "resolution": "link unreliable; recorded as 0-1 of 16; attributed to timing race by the source note, competing hypotheses not excluded",
+      "sources": [
+        "input/raw/same_board_pair.csv#R4712A",
+        "input/raw/same_board_pair.csv#R4660A"
+      ]
+    },
+    {
+      "id": "X4",
+      "topic": "RX delivery rate",
+      "side_a": "ES domain spontaneous delivery ~19%",
+      "side_b": "push domain 12/12 = 100%",
+      "resolution": "different admission domains; never average them",
+      "sources": [
+        "input/raw/rx_admission_summary.csv#ES_domain",
+        "input/raw/rx_admission_summary.csv#push_domain"
+      ]
+    },
+    {
+      "id": "X5",
+      "topic": "RX length field",
+      "side_a": "raw_len = len << 5 = 3200 for 100 B (input/raw/rx_lengths.csv#R4713A)",
+      "side_b": "descriptor word18 high halfword 0x0C90 = 3216, i.e. +16 B",
+      "resolution": "use raw_len>>5 for user length; the +16 B is unexplained (possible 16 B internal header); unknown",
+      "sources": [
+        "input/raw/rx_lengths.csv#R4713A"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "Hi2821/BS21E is a dual-core wireless MCU: a 32-bit RISC-V application core (up to 64 MHz, FPU) running SDK/LiteOS/drivers, plus a dedicated protocol ASIC running the SLE/BLE link layer and RF state machine.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:7-11"
+      ],
+      "notes": "Vendor interface summary; the application core cannot directly program the analog RF."
+    },
+    {
+      "id": "C02",
+      "claim": "The EM (Exchange Memory) window is 0x59410000-0x59413FFF, 16 KB, and is the shared-memory rendezvous between the two cores.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:17"
+      ],
+      "notes": "Doorbell and registration points sit in the 0x59400xxx/0x59401xxx MMIO page, outside the EM window."
+    },
+    {
+      "id": "C03",
+      "claim": "The doorbell register is at 0x59400200.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:18"
+      ],
+      "notes": "Bit definition / write semantics are not stated -> unknown; do not assume W1C or a specific bit."
+    },
+    {
+      "id": "C04",
+      "claim": "Region base offsets are registered at MMIO 0x5940011C (normal EEQ), 0x59400120 (urgent EEQ), 0x594012A0 (RX descriptor area) and 0x59401230 (interrupt/completion queue area).",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:19-23"
+      ],
+      "notes": "Registration encoding (byte offset vs index) and register width are not given -> unknown; verify by overlap test at init."
+    },
+    {
+      "id": "C05",
+      "claim": "EM region offsets are not a permanent ABI; they are ROM-registered and may change with firmware or EM configuration.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:33"
+      ],
+      "notes": "Direct vendor warning; hard-coding 0x5941xxxx offsets is unsafe."
+    },
+    {
+      "id": "C06",
+      "claim": "Pool sizes are: EEQ normal 16x6 B, EEQ urgent 16x6 B, INTQ 16x8 B, SED 13x192 B, TXPD 16x28 B, RX descriptors 8x72 B, RX data buffers 8x260 B.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:24-31"
+      ],
+      "notes": "Sizes only; the offsets of these regions inside the 16 KB window are not given."
+    },
+    {
+      "id": "C07",
+      "claim": "The registered regions total 5920 B, leaving 10464 B of the 16 KB EM window for payload and other regions; 16 TXPD x 255 B payload (4080 B) still fits.",
+      "verdict": "inferred",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:17",
+        "input/VENDOR_RF_INTERFACE.md:24-31"
+      ],
+      "notes": "Arithmetic: 96+96+128+2496+448+576+2080 = 5920; 16384-5920 = 10464; 16x255 = 4080 <= 10464. Supports the claim that TXPD chain and payload live in EM."
+    },
+    {
+      "id": "C08",
+      "claim": "An EEQ element carries a timestamp/flags word, a halfword SED offset and a halfword flag/attribute; the EEQ only hands a SED to the engine at a GLE moment, and direction is determined by the SED, not by the EEQ.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:39-40"
+      ],
+      "notes": "Normal and urgent rings are two insertion paths; urgent bypasses some conflict checks but still has a ready-chain check (line 41)."
+    },
+    {
+      "id": "C09",
+      "claim": "The EEQ element's documented 6 B size contradicts its own 4+2+2 field breakdown (8 B); the exact bit layout is therefore unknown.",
+      "verdict": "unknown",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:39"
+      ],
+      "notes": "Conflict X1. Either 'word' means 16-bit (2+2+2=6) or the element is 8 B. Do not hand-pack; use the ROM EEQ primitive."
+    },
+    {
+      "id": "C10",
+      "claim": "All SED fields must be fully written before the EEQ element is pushed; the hardware reads them at the instant it consumes the EEQ, so fields written after the push have no effect.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:47"
+      ],
+      "notes": "Hardest ordering constraint in the driver; violated order yields stale-field frames."
+    },
+    {
+      "id": "C11",
+      "claim": "The SED is 192 B and contains type/direction, access address, CRC, channel/PHY, TXPD chain head, window fields and completion counts; the CPU builds it and the hardware copies it and writes completion counts back.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:45-46"
+      ],
+      "notes": "Full field offsets are not published in this workspace -> unknown; treat the SED as an opaque 192 B struct accessed via ROM/header definitions."
+    },
+    {
+      "id": "C12",
+      "claim": "The TXPD is 28 B with 16 slots: +0 next TXPD relative offset (0 = chain end), +2 frame flags, +4/+8 payload offsets, +24 length.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:51"
+      ],
+      "notes": "The split between +4 and +8 and the unit of +24 are not stated -> unknown."
+    },
+    {
+      "id": "C13",
+      "claim": "The TXPD chain and payload buffers live in EM; the CPU writes them and the engine reads them by DMA.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:52"
+      ],
+      "notes": "Consequence: CPU must not modify them between doorbell and completion."
+    },
+    {
+      "id": "C14",
+      "claim": "The RX descriptor is 72 B in an 8-entry ring: +0 next offset, +2 status word, +34 buffer index.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:56"
+      ],
+      "notes": "Status bit semantics beyond the observed 0x8080 completion sample are unknown."
+    },
+    {
+      "id": "C15",
+      "claim": "RX data buffers are 260 B per slot (8 slots); the descriptor status bit indicates engine-owned vs completed, and software must reclaim and relink.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:57"
+      ],
+      "notes": "Ownership model: FREE -> CPU_OWNED -> ENGINE_OWNED -> DONE -> FREE."
+    },
+    {
+      "id": "C16",
+      "claim": "Completions use INTQ: hardware writes an 8 B record, sets the ready bit and raises an interrupt; the CPU reads the record, ACKs, clears ready and advances the index.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:58"
+      ],
+      "notes": "Record layout, ready-bit position and ACK semantics are not given -> unknown."
+    },
+    {
+      "id": "C17",
+      "claim": "The GLE timer provides a 125 us tick; some paths also have a 625 us coarse granularity; EEQ/SED/window fields use GLE counts, not microsecond floats.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:62-63",
+        "input/EXPERIMENT_LOGBOOK.md:21"
+      ],
+      "notes": "Cross-timebase conversion must be explicit."
+    },
+    {
+      "id": "C18",
+      "claim": "The application core can read the current GLE count, but reading the current time does not imply it can make the engine transmit at a specified absolute instant.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:64"
+      ],
+      "notes": "Direct vendor caveat; the experiment data (phase not selectable) is consistent with it."
+    },
+    {
+      "id": "C19",
+      "claim": "Start/stop/reset ultimately go through uapi_gle_general_command_deliver and are executed by the protocol core; application-side calls usually only enqueue, and a return value of 0 means accepted/enqueued, not transmitted.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:68",
+        "input/VENDOR_RF_INTERFACE.md:71"
+      ],
+      "notes": "Central to the 'engine accepted vs on air' distinction required by the task."
+    },
+    {
+      "id": "C20",
+      "claim": "Test mode has a separate evt_task_gle_test_mode_tx_*/rx_* path; normal connected mode uses the ACB/FSM path, and test-mode results cannot be unconditionally extrapolated to connected mode.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:69",
+        "input/VENDOR_RF_INTERFACE.md:76",
+        "input/BOARD_AND_FIRMWARE.md:15"
+      ],
+      "notes": "Two independent documents state the path separation."
+    },
+    {
+      "id": "C21",
+      "claim": "ROM provides scheduler, EEQ programming and RX descriptor reclaim primitives; SDK/application symbol addresses drift across builds, so use extern symbols and only treat ROM 0x0-0x58000 as stable.",
+      "verdict": "verified",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:70",
+        "input/BOARD_AND_FIRMWARE.md:14"
+      ],
+      "notes": "Hard-coding application addresses is a documented failure mode."
+    },
+    {
+      "id": "C22",
+      "claim": "After a CPU reset or reflash, EM may retain the previous run's contents; the engine state is not guaranteed clean.",
+      "verdict": "verified",
+      "sources": [
+        "input/BOARD_AND_FIRMWARE.md:8"
+      ],
+      "notes": "Driver must poison/clear EM and use a generation counter before trusting completions."
+    },
+    {
+      "id": "C23",
+      "claim": "In-flight transactions on the descriptor path are bounded by min(SED pool 13, TXPD 16) = 13.",
+      "verdict": "inferred",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:28-29"
+      ],
+      "notes": "Each transaction consumes one SED; TXPD slots bound chain segments, not transactions."
+    },
+    {
+      "id": "C24",
+      "claim": "Without mid-window reclaim, at most 8 RX frames can be outstanding because there are 8 descriptors and 8 buffers.",
+      "verdict": "inferred",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:30-31"
+      ],
+      "notes": "Structural bound; the observed 1-frame-per-window behaviour is a stricter policy limit, not this bound."
+    },
+    {
+      "id": "C25",
+      "claim": "The push/EEQ scheduling grid has a period of 326.6791 ticks = 40.8349 ms; requested intervals from 0 to 3267 ticks all converge to this same free-running grid.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_push_phase.csv#R3379A",
+        "input/raw/tx_push_phase.csv#R3383A",
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "Board A, push path; R3379A 34 pushes, R3383A 11 pushes with k sweep, R3384A 1500 beats over 61 s. 326.6791 x 125 us = 40834.9 us."
+    },
+    {
+      "id": "C26",
+      "claim": "The residual to the scheduling grid is at most 0.5 tick = 62.5 us.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_push_phase.csv#R3379A",
+        "input/raw/tx_push_phase.csv#R3383A",
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "This is grid quantisation, NOT end-to-end air-interface accuracy; protocol-core latency is unmeasured."
+    },
+    {
+      "id": "C27",
+      "claim": "The application cannot select the push phase: phase_app_selectable = no in all three push experiments.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_push_phase.csv#R3379A",
+        "input/raw/tx_push_phase.csv#R3383A",
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "Consistent with VENDOR:64. Directly refutes 'absolute T0 is available today'."
+    },
+    {
+      "id": "C28",
+      "claim": "Over 1500 beats in 61 s the drift relative to the fitted grid is at most 0.002 tick (0.25 us).",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "Aggregate drift vs the fitted grid; not an absolute accuracy statement."
+    },
+    {
+      "id": "C29",
+      "claim": "Test-mode continuous TX emitted 80001 frames in 30.0 s (2667 fps) with a 375 us (2.99 tick) frame interval and 0 lost frames.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_burst_summary.csv#R3451A",
+        "input/raw/tx_burst_summary.csv#R3455A"
+      ],
+      "notes": "255 B payload, board A, single continuous run, no per-frame timestamps. 80001/30.0 = 2666.7 fps; 30/80001 = 375.0 us. R3455A is a repeat of the same throughput."
+    },
+    {
+      "id": "C30",
+      "claim": "Test-mode first-frame latency was 12.5 ms in R3451A and not recorded in R3455A.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_burst_summary.csv#R3451A",
+        "input/raw/tx_burst_summary.csv#R3455A"
+      ],
+      "notes": "Single sample; no distribution, no definition of the start reference -> do not use as a timing bound."
+    },
+    {
+      "id": "C31",
+      "claim": "No per-frame timestamps exist for the test-mode burst; per-frame jitter and individual frame times are unknown.",
+      "verdict": "unknown",
+      "sources": [
+        "input/raw/tx_burst_summary.csv#R3451A"
+      ],
+      "notes": "The source note explicitly says 'no per-frame timestamps'. Only aggregate fps and interval are available."
+    },
+    {
+      "id": "C32",
+      "claim": "The RX window is 8750 us, serviced every 1306.7 ticks (163.34 ms), with 4 slots and 1 frame delivered per window.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_window_geometry.csv#R3316A",
+        "input/raw/rx_window_geometry.csv#R3317A"
+      ],
+      "notes": "Both experiments identical; 1306.7 x 125 us = 163.34 ms; 8750 us = 70 ticks; dwell_hits 73; hit phase -21..-20 ticks."
+    },
+    {
+      "id": "C33",
+      "claim": "The RX service period 1306.7 ticks equals 4.0000 x the 326.6791-tick scheduler grid.",
+      "verdict": "inferred",
+      "sources": [
+        "input/raw/rx_window_geometry.csv#R3316A",
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "4 x 326.6791 = 1306.7164, matching 1306.7 within reported precision. Suggests the RX service is phased to the same GLE grid; the 4 'slots' may correspond to the 4 grid phases."
+    },
+    {
+      "id": "C34",
+      "claim": "RX hits were observed at phase -21 to -20 ticks relative to the nominal window (about -2625 to -2500 us).",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_window_geometry.csv#R3316A"
+      ],
+      "notes": "Interpretation of the phase reference is not documented -> the absolute offset is inferred from tick conversion only."
+    },
+    {
+      "id": "C35",
+      "claim": "Despite 4 slots, only 1 frame is delivered per RX window.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_window_geometry.csv#R3316A",
+        "input/raw/rx_one_admission.csv#R4711A"
+      ],
+      "notes": "Key counterexample for 'one window collects a burst'. Whether the limit is ROM policy or RF capability is unknown."
+    },
+    {
+      "id": "C36",
+      "claim": "A 255 B payload at a 375 us interval implies an effective payload rate of at least 5.44 Mbit/s.",
+      "verdict": "inferred",
+      "sources": [
+        "input/raw/tx_burst_summary.csv#R3451A"
+      ],
+      "notes": "255 x 8 / 375e-6 = 5.44 Mbit/s, excluding preamble/CRC/IFS. PHY mode is not stated, so the margin is unknown."
+    },
+    {
+      "id": "C37",
+      "claim": "The 80001-frame test-mode stream cannot have used one SED per frame through the 13-entry SED pool; it must use a different engine mode.",
+      "verdict": "inferred",
+      "sources": [
+        "input/raw/tx_burst_summary.csv#R3451A",
+        "input/VENDOR_RF_INTERFACE.md:28"
+      ],
+      "notes": "13 SEDs cannot sustain 2667 transactions/s for 30 s without gaps; consistent with the documented separate test-mode path (VENDOR:69)."
+    },
+    {
+      "id": "C38",
+      "claim": "One RX admission delivers exactly one frame: 4/4 admissions in R4711A and 6/6 in R4677A.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_one_admission.csv#R4711A",
+        "input/raw/rx_one_admission.csv#R4677A"
+      ],
+      "notes": "100 B frames. R4711A 4 admissions/4 frames; R4677A 6 admissions/6 frames."
+    },
+    {
+      "id": "C39",
+      "claim": "A second admission in the same window delivers no frame (second_admission_frames = 0).",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_one_admission.csv#R4677A",
+        "input/raw/tx_rx_sequences.csv#plan5"
+      ],
+      "notes": "Source note: 'second admission silent'. Plan 5 confirms: first frames=1, second no frame."
+    },
+    {
+      "id": "C40",
+      "claim": "Push-domain admission is deterministic in the tested sample: 12 attempts, 12 deliveries (100%).",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_admission_summary.csv#push_domain"
+      ],
+      "notes": "Each push grants one window. Not the same as delivering multiple frames per window."
+    },
+    {
+      "id": "C41",
+      "claim": "ES-domain spontaneous delivery is about 19% with random phase and is not a reliable path.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_admission_summary.csv#ES_domain"
+      ],
+      "notes": "Attempts/delivered counts are NA in the table; only the rate 0.19 is recorded. Do not convert to a packet-loss figure."
+    },
+    {
+      "id": "C42",
+      "claim": "With the same RX binary, an own-board 16-frame burst delivered 0 frames, while the factory AT positive control delivered 2/2 frames of 100 B.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/same_board_pair.csv#R4712A"
+      ],
+      "notes": "Positive control proves the RX chain and window work; the failure is on the own-TX side (or its timing), not RX blindness."
+    },
+    {
+      "id": "C43",
+      "claim": "In a second run of the same own-board 16-frame burst, 1 frame of 100 B was delivered in 3/3 runs; the source labels it a timing race, not precision.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/same_board_pair.csv#R4660A"
+      ],
+      "notes": "Conflict X3 with R4712A (0/16). Upper bound observed: 1 frame per 16-frame burst."
+    },
+    {
+      "id": "C44",
+      "claim": "Sequence 'burst TX then open RX' delivered 1 frame in 3/3 runs (100 B).",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_rx_sequences.csv#plan1"
+      ],
+      "notes": "At least one frame can be captured when the window is opened after/around the burst; does not prove which frame or its timing."
+    },
+    {
+      "id": "C45",
+      "claim": "Sequence 'RX first then TX' produced one RX frame and matched=1.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_rx_sequences.csv#plan2"
+      ],
+      "notes": "Supports the driver rule: arm the RX window before triggering TX."
+    },
+    {
+      "id": "C46",
+      "claim": "Sequence 'own TX then own RX' delivered 0 frames with burst sent=16.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_rx_sequences.csv#plan3"
+      ],
+      "notes": "Consistent with R4712A; contradicts a claim that same-board self-reception is reliable."
+    },
+    {
+      "id": "C47",
+      "claim": "The RX length encoding is raw_len = payload_len << 5 (100 B -> 3200).",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_lengths.csv#R4713A"
+      ],
+      "notes": "Arithmetic check: 100 x 32 = 3200. Decode as raw_len >> 5."
+    },
+    {
+      "id": "C48",
+      "claim": "Descriptor word18 = 0x0C900104 contains a high halfword 0x0C90 = 3216, which is 16 B more than raw_len 3200; the difference is unexplained.",
+      "verdict": "unknown",
+      "sources": [
+        "input/raw/rx_lengths.csv#R4713A"
+      ],
+      "notes": "Low halfword 0x0104 = 260 equals the RX buffer slot size, suggesting a buffer-length field; the +16 B may be an internal header. Conflict X5; do not use the high halfword as user length."
+    },
+    {
+      "id": "C49",
+      "claim": "A completed RX descriptor was observed with status word 0x8080.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_lengths.csv#R4713A",
+        "input/raw/rx_lengths.csv#R4714A"
+      ],
+      "notes": "Both rows show 0x8080. Bit meanings beyond 'completion sample' are unknown."
+    },
+    {
+      "id": "C50",
+      "claim": "The AT path rejects 16, 32 and 36 B frames and accepts 40 B; the minimum valid length lies between 36 and 40 B.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/rx_lengths.csv#R4714A"
+      ],
+      "notes": "Use >= 40 B as the conservative lower bound for AT testing."
+    },
+    {
+      "id": "C51",
+      "claim": "All experiments in this workspace were run on the same pair of BS21E boards (board A TX, board B RX).",
+      "verdict": "verified",
+      "sources": [
+        "input/EXPERIMENT_LOGBOOK.md:24",
+        "input/BOARD_AND_FIRMWARE.md:5-6"
+      ],
+      "notes": "No single-board self-loop experiment is documented; 'same_board_pair' means the same receiver/board pair."
+    },
+    {
+      "id": "C52",
+      "claim": "Under the strict definition (S1-S4), Hi2821/BS21E cannot achieve precise-time multi-TX single-RX with the current interface and driver path.",
+      "verdict": "inferred",
+      "sources": [
+        "input/raw/tx_push_phase.csv#R3384A",
+        "input/raw/rx_one_admission.csv#R4677A",
+        "input/raw/rx_window_geometry.csv#R3316A",
+        "input/raw/tx_burst_summary.csv#R3451A"
+      ],
+      "notes": "S2 and S3 have direct counterexamples; S1 is unsupported; S4 is unmeasurable. The denial is about the current path, not proven RF hardware impossibility."
+    },
+    {
+      "id": "C53",
+      "claim": "Requirement S2 (programmable inter-frame offset) is refuted on the push path: requested intervals 0-3267 ticks all snap to the 326.6791-tick grid and phase is not app-selectable.",
+      "verdict": "refuted",
+      "sources": [
+        "input/raw/tx_push_phase.csv#R3379A",
+        "input/raw/tx_push_phase.csv#R3383A"
+      ],
+      "notes": "The only programmable-looking spacing (375 us) is test-mode continuous and not programmable."
+    },
+    {
+      "id": "C54",
+      "claim": "Requirement S3 (deliver all N frames in one window) is refuted on the current path: 10/10 admissions delivered exactly 1 frame and a second admission was silent.",
+      "verdict": "refuted",
+      "sources": [
+        "input/raw/rx_one_admission.csv#R4711A",
+        "input/raw/rx_one_admission.csv#R4677A",
+        "input/raw/rx_window_geometry.csv#R3316A"
+      ],
+      "notes": "Classified as driver/admission policy limit, not proven hardware limit (8 buffers and 70-tick window suggest headroom)."
+    },
+    {
+      "id": "C55",
+      "claim": "Requirement S1 (absolute T0 trigger) is unproven: no interface evidence that the app can program an absolute GLE start, and measured phase is engine-selected.",
+      "verdict": "unknown",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:64",
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "Not refuted either: the EEQ timestamp word exists but its semantics and whether it is honoured are unknown."
+    },
+    {
+      "id": "C56",
+      "claim": "Requirement S4 (explicit per-frame error bound) cannot be established: there are no per-frame TX or RX timestamps and the protocol-core consumption-to-air latency is unmeasured.",
+      "verdict": "unknown",
+      "sources": [
+        "input/raw/tx_burst_summary.csv#R3451A",
+        "input/raw/rx_window_geometry.csv#R3316A"
+      ],
+      "notes": "Only 62.5 us grid quantisation can be stated, and that is not an end-to-end bound."
+    },
+    {
+      "id": "C57",
+      "claim": "Under loose definition L1 (N independent single-frame transactions, spacing >= one 40.8349 ms grid period), operation is conditionally feasible.",
+      "verdict": "inferred",
+      "sources": [
+        "input/raw/rx_admission_summary.csv#push_domain",
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "Condition: the own-TX link must first be made reliable; same-board self-reception is currently 0-1 of 16."
+    },
+    {
+      "id": "C58",
+      "claim": "Under loose definition L2 (N sent, at least 1 received), success was observed 3/3 in the TX-then-RX sequence.",
+      "verdict": "observed",
+      "sources": [
+        "input/raw/tx_rx_sequences.csv#plan1"
+      ],
+      "notes": "Does not establish which frame, when, or that all N arrived."
+    },
+    {
+      "id": "C59",
+      "claim": "The 1-frame-per-window behaviour is more likely an admission/driver policy than an RF capability ceiling, because 8 buffers and a 70-tick window could hold about 23 frames at 375 us spacing.",
+      "verdict": "inferred",
+      "sources": [
+        "input/raw/rx_window_geometry.csv#R3316A",
+        "input/VENDOR_RF_INTERFACE.md:30-31"
+      ],
+      "notes": "8750/375 = 23.3 slots; the engine delivered 1. This is the key experiment to run (arm 8 descriptors in one window)."
+    },
+    {
+      "id": "C60",
+      "claim": "The workspace does not establish that the hardware is physically incapable of multi-frame TX/RX; only that the current documented/observed path does not provide it.",
+      "verdict": "unknown",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:75-77",
+        "input/raw/rx_one_admission.csv#R4677A"
+      ],
+      "notes": "Discipline requirement: 'we could not do it' must not be written as 'the hardware cannot'."
+    },
+    {
+      "id": "C61",
+      "claim": "The old conclusion 'sent=16 means 16 frames were on air' is refuted.",
+      "verdict": "refuted",
+      "sources": [
+        "input/EXPERIMENT_LOGBOOK.md:23",
+        "input/raw/same_board_pair.csv#R4712A"
+      ],
+      "notes": "Logbook defines sent=16/frames=0 as TX-side submission with zero RX delivery; R4712A shows 16 sent, 0 received, positive control 2/2."
+    },
+    {
+      "id": "C62",
+      "claim": "The old conclusion '2667 fps proves precise multi-frame transmission' is refuted as a precision claim.",
+      "verdict": "refuted",
+      "sources": [
+        "input/raw/tx_burst_summary.csv#R3451A",
+        "input/VENDOR_RF_INTERFACE.md:69"
+      ],
+      "notes": "Fixed interval, no per-frame timestamps, test-mode path, not connected mode."
+    },
+    {
+      "id": "C63",
+      "claim": "The old conclusion '125 us tick means 125 us timing precision' is refuted.",
+      "verdict": "refuted",
+      "sources": [
+        "input/raw/tx_push_phase.csv#R3379A",
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "Requests snap to a 326.6791-tick grid with phase not selectable; residual is 0.5 tick."
+    },
+    {
+      "id": "C64",
+      "claim": "The old conclusion 'one receive admission can collect a whole burst' is refuted.",
+      "verdict": "refuted",
+      "sources": [
+        "input/raw/rx_one_admission.csv#R4711A",
+        "input/raw/rx_one_admission.csv#R4677A",
+        "input/raw/rx_window_geometry.csv#R3316A"
+      ],
+      "notes": "10/10 one frame per admission; 4 slots but frames_per_window = 1."
+    },
+    {
+      "id": "C65",
+      "claim": "The interpretation 'ES-domain 19% delivery is an 81% packet-loss rate' is refuted.",
+      "verdict": "refuted",
+      "sources": [
+        "input/raw/rx_admission_summary.csv#ES_domain",
+        "input/raw/rx_admission_summary.csv#push_domain"
+      ],
+      "notes": "19% is spontaneous admission delivery with random phase; the push domain is 12/12. Different denominators, not a link loss rate."
+    },
+    {
+      "id": "C66",
+      "claim": "The assumption 'EM is clean after reset or reflash' is refuted.",
+      "verdict": "refuted",
+      "sources": [
+        "input/BOARD_AND_FIRMWARE.md:8"
+      ],
+      "notes": "Board document explicitly warns EM may retain the previous run."
+    },
+    {
+      "id": "C67",
+      "claim": "The assumption 'command return 0 means the frame was transmitted' is refuted.",
+      "verdict": "refuted",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:71"
+      ],
+      "notes": "Return 0 means enqueued/accepted only; air evidence needs peer reception."
+    },
+    {
+      "id": "C68",
+      "claim": "The assumption 'the same board pair reliably receives its own burst' is refuted as a reliability claim.",
+      "verdict": "refuted",
+      "sources": [
+        "input/raw/same_board_pair.csv#R4712A",
+        "input/raw/same_board_pair.csv#R4660A",
+        "input/raw/tx_rx_sequences.csv#plan3"
+      ],
+      "notes": "0/16 and 1/16 (3/3) both observed; plan 3 got 0."
+    },
+    {
+      "id": "C69",
+      "claim": "Connected-mode multi-DATA behaviour (R3292A-R3299A) cannot be assessed from this workspace: no raw table is provided.",
+      "verdict": "unknown",
+      "sources": [
+        "input/EXPERIMENT_LOGBOOK.md:17"
+      ],
+      "notes": "The index lists the experiments but says no independent raw table exists."
+    },
+    {
+      "id": "C70",
+      "claim": "The protocol-core latency from EEQ consumption to the first air bit is unmeasured.",
+      "verdict": "unknown",
+      "sources": [
+        "input/raw/tx_push_phase.csv#R3384A"
+      ],
+      "notes": "No experiment in the workspace timestamps the air event against the EEQ write."
+    },
+    {
+      "id": "C71",
+      "claim": "The INTQ record layout, ready-bit position and ACK semantics are not documented in the workspace.",
+      "verdict": "unknown",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:58"
+      ],
+      "notes": "Only the 16x8 B size and the read/ACK/advance handshake are given."
+    },
+    {
+      "id": "C72",
+      "claim": "The full SED 192 B field map (offsets and bit fields) is not documented in the workspace.",
+      "verdict": "unknown",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:45"
+      ],
+      "notes": "Only field categories are listed; use ROM/header definitions."
+    },
+    {
+      "id": "C73",
+      "claim": "RX descriptor status-bit definitions beyond the observed 0x8080 completion sample are unknown.",
+      "verdict": "unknown",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:57",
+        "input/raw/rx_lengths.csv#R4713A"
+      ],
+      "notes": "Do not infer OWN/DONE/ERROR bit positions from one sample."
+    },
+    {
+      "id": "C74",
+      "claim": "The maximum supported RX window length is unknown; 8750 us is only the value used in R3316A/R3317A.",
+      "verdict": "unknown",
+      "sources": [
+        "input/raw/rx_window_geometry.csv#R3316A"
+      ],
+      "notes": "Do not treat 8750 us as a hardware maximum."
+    },
+    {
+      "id": "C75",
+      "claim": "Whether the EEQ timestamp field is honoured as an absolute start time is unknown.",
+      "verdict": "unknown",
+      "sources": [
+        "input/VENDOR_RF_INTERFACE.md:39",
+        "input/raw/tx_push_phase.csv#R3379A"
+      ],
+      "notes": "The field exists but all observed pushes land on the free-running grid; a dedicated future-timestamp experiment is required."
+    },
+    {
+      "id": "C76",
+      "claim": "The cause of the 0/16 own-burst result is not uniquely determined; timing race, frame-format/address/CRC filtering and TX power/self-interference remain competing hypotheses.",
+      "verdict": "unknown",
+      "sources": [
+        "input/raw/same_board_pair.csv#R4712A",
+        "input/raw/same_board_pair.csv#R4660A",
+        "input/raw/tx_rx_sequences.csv#plan2"
+      ],
+      "notes": "Timing race is the leading hypothesis (1/16 received, RX-first matched=1), but no RX filter counters or RSSI data exist to exclude the others."
+    }
+  ],
+  "open_unknowns": [
+    "EM region offsets and registration encoding",
+    "EEQ element bit layout and doorbell bit definition",
+    "INTQ record fields and ACK semantics",
+    "Full SED and TXPD field maps",
+    "RX descriptor status-bit definitions",
+    "Protocol-core consumption-to-air latency",
+    "Per-frame TX/RX timestamps (jitter)",
+    "Whether EEQ timestamp is honoured as absolute time",
+    "Connected-mode multi-DATA capability",
+    "Maximum RX window length and multi-descriptor fill capability"
+  ]
+}

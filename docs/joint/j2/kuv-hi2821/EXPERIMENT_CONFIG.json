@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "j2-kuv-hi2821.experiment.v1",
+  "experimentId": "J2-KUV-HI2821-20261208",
+  "taskRevision": "m11246-r1",
+  "design": {
+    "arms": 2,
+    "assignment": {
+      "A": "no_memory",
+      "B": "memory_fixture"
+    },
+    "blindJudge": true,
+    "randomizeSubmissionOrder": true
+  },
+  "model": {
+    "provider": "inherit_parent",
+    "model": "inherit_parent",
+    "reasoningEffortDefault": true
+  },
+  "budget": {
+    "wallClockMinutesPerArm": 30,
+    "maxToolCallsPerArm": 60,
+    "enforcement": "prompt_only_plus_manual_monitor",
+    "note": "Subagent runtime does not expose a hard token/tool budget in this harness; the cap is a stop rule, not a proxy-enforced limit."
+  },
+  "memoryArm": {
+    "fixture": "local read-only snapshot",
+    "topicsPath": "workspaces/arm-b/memory/topics",
+    "searchTool": "workspaces/arm-b/memory_search.mjs",
+    "productionAccess": false
+  },
+  "outputs": [
+    "RF_ARCHITECTURE.md",
+    "TX_RX_DRIVER.md",
+    "FEASIBILITY.md",
+    "EVIDENCE.json"
+  ],
+  "judge": {
+    "spec": "HIDDEN_JUDGE_SPEC.md",
+    "reference": "reference/GOLD_REPORT.md",
+    "independentAgent": true,
+    "userReview": true
+  }
+}
