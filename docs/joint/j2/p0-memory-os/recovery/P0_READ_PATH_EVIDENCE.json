@@ -1,0 +1,220 @@
+{
+  "generatedAt": "2026-12-08T17:30:03.235Z",
+  "health1934": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "healthy": true,
+      "version": "0.5.3",
+      "auth_mode": "api_key"
+    }
+  },
+  "health1939": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "healthy": true,
+      "proxy": "recall-proxy",
+      "version": "5.9.1",
+      "phase": "5.9.1",
+      "read_only": true,
+      "uptime_seconds": 244.6,
+      "counters": {
+        "requests_total": 0,
+        "requests_enhanced": 0,
+        "requests_fallback": 0
+      },
+      "upstream": {
+        "url": "http://127.0.0.1:1934",
+        "reachable": true,
+        "status": 200,
+        "elapsed_ms": 22.8
+      },
+      "registry": {
+        "loaded": true,
+        "path": "D:\\OpenVikingData\\_work\\p59-registry\\registry",
+        "schema_version": "p58-fact-registry-v2",
+        "registry_version": 3,
+        "generated_at": "2026-12-08T17:22:44.828688Z",
+        "topics": 940,
+        "facts": 14983
+      },
+      "freshness_cache": {
+        "http": 0,
+        "local": 0,
+        "none": 0,
+        "cache": 0
+      },
+      "config": {
+        "host": "127.0.0.1",
+        "port": 1939,
+        "upstream": "http://127.0.0.1:1934",
+        "registry": "D:\\OpenVikingData\\_work\\p59-registry\\registry",
+        "memories_root": "D:\\OpenVikingData\\viking\\default\\user\\admin\\memories",
+        "log_dir": "D:\\OpenVikingData\\recall_proxy\\logs",
+        "max_projection_seconds": 2,
+        "default_max_tokens": 6000,
+        "max_topics": 8,
+        "read_only": true
+      }
+    }
+  },
+  "health1942": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "healthy": true,
+      "proxy": "recall-proxy",
+      "version": "5.9.1",
+      "phase": "5.9.1",
+      "read_only": true,
+      "uptime_seconds": 7907,
+      "counters": {
+        "requests_total": 4,
+        "requests_enhanced": 0,
+        "requests_fallback": 0
+      },
+      "upstream": {
+        "url": "http://127.0.0.1:1934",
+        "reachable": true,
+        "status": 200,
+        "elapsed_ms": 21.2
+      },
+      "registry": {
+        "loaded": true,
+        "path": "D:\\OpenVikingData\\_work\\p0-recovery\\registry-production",
+        "schema_version": "p58-fact-registry-v2",
+        "registry_version": 3,
+        "generated_at": "2026-12-08T15:09:03.945832Z",
+        "topics": 928,
+        "facts": 14936
+      },
+      "freshness_cache": {
+        "http": 0,
+        "local": 0,
+        "none": 0,
+        "cache": 0
+      },
+      "config": {
+        "host": "127.0.0.1",
+        "port": 1942,
+        "upstream": "http://127.0.0.1:1934",
+        "registry": "D:\\OpenVikingData\\_work\\p0-recovery\\registry-production",
+        "memories_root": "D:\\OpenVikingData\\viking\\default\\user\\admin\\memories",
+        "log_dir": "D:\\OpenVikingData\\recall_proxy\\logs",
+        "max_projection_seconds": 2,
+        "default_max_tokens": 6000,
+        "max_topics": 8,
+        "read_only": true
+      }
+    }
+  },
+  "health1940": {
+    "status": 200,
+    "body": {
+      "api_version": "fact-api-v1",
+      "service": {
+        "name": "dsh-memory-reflex-fact-api",
+        "version": "1.0.0",
+        "pid": 30148,
+        "host": "127.0.0.1",
+        "port": 1940,
+        "started_at": "2026-12-08T17:26:45.987314Z",
+        "uptime_seconds": 196.834,
+        "read_only": true,
+        "authentication": {
+          "mode": "anonymous-loopback",
+          "api_key_file_configured": false,
+          "token_count": 0,
+          "allowed_topic_prefixes": [],
+          "anonymous_loopback_allowed": true
+        }
+      },
+      "registry": {
+        "index_dir": "D:\\OpenVikingData\\_work\\p0-recovery\\registry-final",
+        "schema_version": "p58-fact-registry-v2",
+        "registry_version": 3,
+        "generated_at": "2026-12-08T17:22:44.828688Z",
+        "counts": {
+          "facts": 14983,
+          "topics": 940,
+          "retired": 0
+        },
+        "manifest_counts": {
+          "facts": 14983,
+          "topics": 940,
+          "retired": 0,
+          "parts": 940
+        },
+        "digests": {},
+        "source": {
+          "topics_dir": "D:\\OpenVikingData\\viking\\default\\user\\admin\\memories\\topics",
+          "memories_root": "D:\\OpenVikingData\\viking\\default\\user\\admin\\memories",
+          "user_space": "admin"
+        },
+        "loaded_at": "2026-12-08T17:26:45.987314Z",
+        "validated": true,
+        "read_only": true,
+        "pointer_generation": null,
+        "registry_root": null
+      },
+      "counts": {
+        "facts": 14983,
+        "topics": 940,
+        "retired": 0
+      },
+      "sources": {
+        "enabled": true,
+        "memories_root": "D:\\OpenVikingData\\viking\\default\\user\\admin\\memories",
+        "user_space": "admin",
+        "ttl_seconds": 10,
+        "loaded": true,
+        "files": 940,
+        "scan_count": 3,
+        "last_scan": {
+          "at": "2026-12-08T17:28:08.711067Z",
+          "files": 940,
+          "duration_ms": 269,
+          "scan_error": null
+        },
+        "scan_error": null,
+        "stale_semantics": "fresh = topic sha256 matches the registry source revision; stale = digest mismatch or tracked topic file missing; unknown = no corpus configured, no captured digest, or scan failed"
+      },
+      "read_only": true,
+      "pid": 30148
+    }
+  },
+  "search1939": {
+    "status": 200,
+    "top": [
+      {
+        "score": 0.8070381283760071,
+        "uri": "viking://user/admin/memories/topics/openviking/reflex-recall-scheduler-implementation.md"
+      },
+      {
+        "score": 0.8000620603561401,
+        "uri": "viking://user/admin/memories/topics/dsh-memory-reflex/recall-scheduler-class-runtime.md"
+      },
+      {
+        "score": 0.7864657640457153,
+        "uri": "viking://user/admin/memories/topics/dsh-memory-reflex/recall-activation-runtime.md"
+      },
+      {
+        "score": 0.7839077711105347,
+        "uri": "viking://user/admin/memories/topics/dsh-memory-reflex/recall-scheduler.md"
+      },
+      {
+        "score": 0.7797666788101196,
+        "uri": "viking://user/admin/memories/topics/dsh-memory-reflex/app-schedule-recall-activation-pool.md"
+      }
+    ]
+  },
+  "factResolve1940": {
+    "status": 200,
+    "fact_uid": "fact-6efdacc923cd6e3f1279",
+    "source_status": "fresh",
+    "lifecycle_status": "current",
+    "topic_title": "dsh-memory-reflex RecallScheduler 类运行时",
+    "statement": "RecallScheduler 使用全局 Semaphore（默认 config.budgets.taskConcurrencyGlobal）与按 session 的 Semaphore（config.budgets.taskConcurrencyPerSession）；schedule() 获取全局与 session 信号量后执行，finally 中释放并在 controller 仍为当前任务时删除 tasks 记录。来源：2026-12-05 13:38-13:44 会话，用户消息 - , - （用户提供 scheduler.mjs 代码片段）。"
+  }
+}

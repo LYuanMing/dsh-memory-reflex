@@ -1,0 +1,48 @@
+{
+  "phase": "5.9.3",
+  "mode": "production_read_only_shadow",
+  "state": "running",
+  "pid": 8060,
+  "started_at": "2026-12-08T05:11:22.870298Z",
+  "updated_at": "2026-12-08T15:56:20.472463Z",
+  "run_id": "run-20261208T051122Z",
+  "cycles": 3616,
+  "owner": "shadow-8060-763ad3",
+  "stop_reason": "",
+  "queue": {
+    "total_events": 1650,
+    "backlog": 0,
+    "unprocessed_events": 0,
+    "dead_letters": [],
+    "by_status": {
+      "done": 213,
+      "done_no_actions": 324,
+      "empty_diff_observed": 1113
+    }
+  },
+  "discovery_latency": {
+    "events_with_meta": 1650,
+    "events_with_report": 1650,
+    "bootstrap_samples_excluded": 375,
+    "samples": 1275,
+    "min_seconds": 0,
+    "mean_seconds": 7.264,
+    "p50_seconds": 6.695,
+    "p95_seconds": 15.4,
+    "max_seconds": 50.971,
+    "last_delay_seconds": 1.939
+  },
+  "proposal_metrics": {
+    "raw": 5163,
+    "valid": 5028,
+    "valid_rate": 0.9739,
+    "stale": 0,
+    "stale_ratio": 0
+  },
+  "last_cycle_at": "2026-12-08T15:56:20.247315Z",
+  "last_cycle_duration_seconds": 0.257,
+  "last_error": "tasks query failed with HTTP status 0",
+  "emergency_stop_file": "D:\\OpenVikingData\\_work\\p59-shadow\\EMERGENCY_STOP",
+  "stop_request_file": "D:\\OpenVikingData\\_work\\p59-shadow\\STOP_REQUEST",
+  "state_dir": "D:\\OpenVikingData\\_work\\p59-shadow"
+}

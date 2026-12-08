@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-08T15:39:35.013Z",
+  "purpose": "P0 live DSH Reflex injection against production OpenViking 1939 using real recalled production fact",
+  "on": {
+    "session": null,
+    "exitCode": 0,
+    "requests": [
+      {
+        "index": 1,
+        "agentRequest": true,
+        "injectionBlocks": 0,
+        "hasFact": false,
+        "sha256": "22e10289ad2de70ee11a77f9447a41d671cadad403274c5954b8bff1ed2b6930"
+      },
+      {
+        "index": 2,
+        "agentRequest": false,
+        "injectionBlocks": 0,
+        "hasFact": false,
+        "sha256": "22f77276fc966f015231913be5c9987c367a2cdff7d4f9d42a28b8869e9b98f4"
+      },
+      {
+        "index": 3,
+        "agentRequest": true,
+        "injectionBlocks": 1,
+        "hasFact": true,
+        "sha256": "dbbd38309c833a0e1756e5e7b471a49f9ad41e8df17b43f79aaf894cf6842f9c"
+      }
+    ],
+    "injected": [
+      {
+        "stage": 4,
+        "stageName": "injected_into_request",
+        "factIds": [
+          "F93e7294f4b"
+        ],
+        "needIds": [
+          "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d"
+        ],
+        "messageId": "reflex-0dcb3533-df52-4d58-96da-b10b5310463b",
+        "requestSeq": 14
+      }
+    ],
+    "finalText": "根据记忆 F034，不应直接杀进程后重烧。已交付的 burn_auto.py 流程是：先清理残留 BurnTool 进程（残留实例占端口会让工具报 setDataTerminalReady: device not open），再启动 BurnTool，轮询端口独占，提示按调试器电源/复位键，记录 rc 与耗时，并抓串口确认标记。",
+    "request3BodySha256": "dbbd38309c833a0e1756e5e7b471a49f9ad41e8df17b43f79aaf894cf6842f9c",
+    "request3FileSha256": "c6381714a2cf1a345d837aa63aeac6b28dc9c08ac16373fc0a054f2686f023ae"
+  },
+  "off": {
+    "exitCode": 0,
+    "requests": [
+      {
+        "index": 1,
+        "agentRequest": true,
+        "injectionBlocks": 0,
+        "sha256": "4f55e7262d07346d4d096260e869cb12a7761b17ea5c1e6501294fabeb752c90"
+      },
+      {
+        "index": 2,
+        "agentRequest": false,
+        "injectionBlocks": 0,
+        "sha256": "22f77276fc966f015231913be5c9987c367a2cdff7d4f9d42a28b8869e9b98f4"
+      },
+      {
+        "index": 3,
+        "agentRequest": true,
+        "injectionBlocks": 0,
+        "sha256": "831cde2dc5c3d4725d1219058c5dc6cf4931746eb2d14521f7412bb0ad057a00"
+      }
+    ],
+    "decisions": [
+      {
+        "step": 1,
+        "enabled": false,
+        "decision": "off"
+      },
+      {
+        "step": 2,
+        "enabled": false,
+        "decision": "off"
+      }
+    ],
+    "suppressed": [
+      {
+        "need": "need-03b765c4-a194-45d1-80bd-d3140c46b0d0",
+        "reason": "tool_result",
+        "why": "runtime_off"
+      }
+    ],
+    "finalText": "无法从当前上下文确定 COM6 重试的历史结果。"
+  },
+  "memory": {
+    "baseUrl": "http://127.0.0.1:1939",
+    "scope": "viking://user/admin/memories/topics/sparklink-eval/",
+    "selectedFactIds": [
+      "F93e7294f4b"
+    ],
+    "selectedTopic": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+    "modelProvider": "mock-agent (deterministic; not a real LLM)"
+  },
+  "caveat": "ON proves the real runtime, production memory retrieval, selection, and actual serialized request. The LLM was a deterministic mock that only answers when the injected fact is present, so this is not evidence of model reasoning quality."
+}

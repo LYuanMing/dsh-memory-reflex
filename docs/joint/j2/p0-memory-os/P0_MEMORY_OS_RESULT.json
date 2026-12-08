@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "p0-memory-os-result-v1",
+  "generatedAt": "2026-12-08T17:34:08.038Z",
+  "task": "Restore Memory OS usability for session-3a934d98 and verify the end-to-end memory path, while preserving production safety.",
+  "overall": "PARTIALLY_RESTORED",
+  "sevenParts": {
+    "historicalCompleteness": {
+      "status": "production-tested",
+      "summary": "All 755 failed message IDs are accounted for: 0 content-missing and 0 exact-id/content mismatches. The 224 IDs whose content was genuinely absent were recovered; the other 531 are same-content/new-ID duplicates and were not resubmitted.",
+      "evidence": {
+        "archives": 312,
+        "failedArchives": 3,
+        "doneArchives": 309,
+        "failedMessageIds": 755,
+        "statusCounts": {
+          "same_content_new_id": 755
+        },
+        "missing": 0,
+        "exactIdContentMismatch": 0,
+        "doneMessages": 36303,
+        "duplicateContentGroups": 2,
+        "duplicateContentExtraRows": 2,
+        "topicFiles": 956,
+        "exactDuplicateTopicBodyGroups": 0,
+        "recoveryArchivesWithOps": 184,
+        "ops": {
+          "adds": 229,
+          "updates": 306,
+          "deletes": 11,
+          "skipped": 0,
+          "warnings": 0
+        },
+        "recoveryAdds": 227,
+        "addFilesPresent": 216,
+        "addFilesAbsentAfterDelete": 11,
+        "addFullyCoveredSameTopic": 181,
+        "addPartialSameTopic": 35,
+        "backupDir": "D:/OpenVikingData/_work/p0-recovery/backup/topics-20261208T235402",
+        "backupFiles": 972,
+        "backupManifestSha256": "af2fd91c55feee8e36fdfed35fd824b04ae32377ae2d1eca7fdfe51e16b78e9b"
+      },
+      "limitations": [
+        "The 11 absent add targets and 35 partial same-topic matches are consolidation/split outcomes, not message omissions; literal same-topic retention is not 100%.",
+        "Two duplicate-content groups remain in the archive (2 extra rows); they are same-content duplicates, not missing content."
+      ],
+      "artifacts": [
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/p0-memory-os/recovery/FINAL_RECOVERY_AUDIT.json",
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/p0-memory-os/recovery/FINAL_RECOVERY_SUMMARY.json",
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/p0-memory-os/recovery/MESSAGE_ID_MANIFEST.jsonl"
+      ]
+    },
+    "recall": {
+      "status": "production-tested",
+      "summary": "Production OpenViking 1934 is healthy; read-only proxy 1939 and Fact API 1940 were restored to registry-final and serve the recovered topics.",
+      "evidence": {
+        "openviking": {
+          "url": "http://127.0.0.1:1934",
+          "health": 200,
+          "version": "0.5.3"
+        },
+        "recallProxy": {
+          "url": "http://127.0.0.1:1939",
+          "readOnly": true,
+          "topics": 940,
+          "facts": 14983,
+          "generatedAt": "2026-12-08T17:22:44Z"
+        },
+        "factApi": {
+          "url": "http://127.0.0.1:1940",
+          "topics": 940,
+          "facts": 14983,
+          "readOnly": true,
+          "sourceScanFiles": 940
+        },
+        "recoveredTopicSearch": {
+          "query": "RecallScheduler 全局并发信号量 taskConcurrencyGlobal",
+          "score": 0.8,
+          "topic": "dsh-memory-reflex/recall-scheduler-class-runtime.md"
+        },
+        "factResolve": {
+          "topic": "dsh-memory-reflex/reflex-p3-knowledge-module-implementation.md",
+          "fact": "F001",
+          "factUid": "fact-6efdacc923cd6e3f1279",
+          "sourceStatus": "fresh"
+        },
+        "staging1942": {
+          "topics": 928,
+          "facts": 14936,
+          "notRestored": true
+        }
+      },
+      "limitations": [
+        "1939 remains read-only; pending deletion/replay was not attempted.",
+        "1942 still serves the older 928/14936 staging snapshot; only 1939 and 1940 were moved to registry-final."
+      ],
+      "artifacts": [
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/p0-memory-os/recovery/P0_READ_PATH_EVIDENCE.json"
+      ]
+    },
+    "runtimeInjection": {
+      "status": "isolated-tested",
+      "summary": "With the isolated active-mode profile and mock model, ON injected a real fact into the next serialized model request; OFF produced no injection and recorded runtime_off. The production desktop profile remains Shadow and default OFF, so this is not production injection.",
+      "evidence": {
+        "onSession": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+        "onRequest": 3,
+        "injectedFact": "F93e7294f4b",
+        "topic": "sparklink-eval/hi2821-burn-and-bench.md",
+        "onRequestSha256": "dbbd38309c833a0e1756e5e7b471a49f9ad41e8df17b43f79aaf894cf6842f9c",
+        "offSession": "session-994acfe2-3d5f-46ed-b88f-91764fad694b",
+        "offInjectionBlocks": 0,
+        "shadowPanel": "All four stages visible; Shadow marks selection simulated and serialization/request not_run.",
+        "productionDesktop": "mode shadow, runtimeInjection.defaultEnabled false"
+      },
+      "limitations": [
+        "The model was a deterministic mock, so this proves request serialization/plumbing, not answer quality.",
+        "The Shadow panel is display-only and must never be reported as production injection."
+      ],
+      "artifacts": [
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/p0-memory-os/reflex/REFLEX_LIVE_RESULT.json"
+      ]
+    },
+    "capture": {
+      "status": "partially-tested",
+      "summary": "The official DSH memory plugin is capturing production session prompts at prompt boundaries, but no auto-commit fired and the Capture candidate queue was not independently verified.",
+      "evidence": {
+        "hookState": "C:/Users/LYM/.openviking/hook-state/dsh/session-94ccb47f-38b9-4564-a806-cefa481eaa75.json",
+        "capturedSinceCommit": 4003,
+        "commitPolicyPendingTokenThreshold": 8000,
+        "recallBlock": null,
+        "productionSessionPendingTokens": 2731,
+        "productionSessionLastCommitAt": "2026-12-06T05:26:23Z"
+      },
+      "limitations": [
+        "Capture candidate queue and its source anchors/dedupe/isolation are not independently demonstrated."
+      ],
+      "artifacts": [
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/p0-memory-os/capture/HOOK_STATE.json"
+      ]
+    },
+    "commit": {
+      "status": "partially-tested",
+      "summary": "Recovery archives committed 229 topic adds, 306 updates and 11 deletes with 0 warnings, then registry-final was published. The normal capture->candidate->commit path was not exercised end to end.",
+      "evidence": {
+        "generation": "gen-20261208T1722448-8c0ebe49",
+        "topics": 940,
+        "facts": 14983,
+        "retired": 0,
+        "corpusDigest": "4629f6a3cfaf8866905b7f024619e34f35aaae9e2c64595c2b8424aa9e88d3ef",
+        "factsDigest": "8c0ebe4984295e06e0ca14b9b8cc269033f85764fb7657f71773474af15d686f",
+        "indexDigest": "e985f0ce152ca90832c419256c0d1da21d985fd4ba15e1fa7dfca9de8c9f4431",
+        "sourceTopics": 956,
+        "sourceFingerprint": "fc3ced1f30935c5d5472287d9ed4532ba7f0632625a4658e5c0f857d2ad0231c",
+        "publication": "D:/OpenVikingData/_work/p0-recovery/publication-final"
+      },
+      "limitations": [
+        "No unguarded production auto-commit was enabled; only the controlled recovery archives wrote production topics. Destructive operations remain manual."
+      ],
+      "artifacts": [
+        "D:/OpenVikingData/_work/p0-recovery/publication-final/CURRENT.json"
+      ]
+    },
+    "worker": {
+      "status": "partially-tested",
+      "summary": "A production read-only shadow Worker is running with a drained queue, but its status still reports an upstream error and duplicate worker processes share the same state directory.",
+      "evidence": {
+        "state": "running",
+        "pid": 8060,
+        "duplicatePid": 2680,
+        "cycles": 4148,
+        "queueTotalEvents": 1653,
+        "backlog": 0,
+        "unprocessed": 0,
+        "deadLetters": [],
+        "lastError": "tasks query failed with HTTP status 0",
+        "lastCycleAt": "2026-12-08T17:30:45.808029Z",
+        "mode": "production_read_only_shadow"
+      },
+      "limitations": [
+        "The duplicate process was not killed blindly; Worker health is not clean and cannot be marked production-verified."
+      ],
+      "artifacts": [
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/p0-memory-os/worker/WORKER_STATUS.json"
+      ]
+    },
+    "productionSafety": {
+      "status": "production-tested",
+      "summary": "Production was backed up before topic writes; recovery used ID-aware idempotent resubmission; no pending deletion/replay, schema, embedding, index-policy or memory-policy change was made; 1939 stayed read-only; no Active/Tier2/V4 was enabled.",
+      "evidence": {
+        "preRecoveryBackup": "D:/OpenVikingData/_work/p0-recovery/backup/topics-20261208T235402",
+        "backupFiles": 972,
+        "backupManifestSha256": "af2fd91c55feee8e36fdfed35fd824b04ae32377ae2d1eca7fdfe51e16b78e9b",
+        "pendingReplay": false,
+        "pendingDeletion": false,
+        "productionOpenViking": "1934 untouched",
+        "readOnlyProxy": "1939 read_only true",
+        "activeMode": false,
+        "tier2": false,
+        "v4": false
+      },
+      "limitations": [
+        "Conflict arbitration remains lossy for add-only knowledge and its warnings omit payload/hash; this is documented but not patched."
+      ],
+      "artifacts": [
+        "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/p0-memory-os/recovery/CONFLICT_AUDIT.md"
+      ]
+    }
+  },
+  "acceptance": {
+    "agentTaskToRuntimeInjection": "isolated-tested",
+    "historicalKnowledgeUsed": "isolated-tested with mock model; production new-task Reflex reuse unverified",
+    "captureToCandidate": "unverified",
+    "commitToWorkerToPublication": "partial: recovery commit and publication verified; normal worker path not clean",
+    "recallOfNewlySavedKnowledge": "production-tested through 1939 search and Fact API; full Reflex selection reuse not proven"
+  },
+  "productionWrites": [
+    "Topic recovery archives via the production OpenViking session endpoint (controlled, audited, 229 adds/306 updates/11 deletes).",
+    "Registry index/publication under D:/OpenVikingData/_work/p0-recovery (derived artifacts, not production schema)."
+  ],
+  "noProductionChanges": [
+    "No production 1934 topic config, ov.conf, schema, embedding, memory policy or pending queue was edited.",
+    "No pending was deleted or replayed through 1939.",
+    "No production Active, Tier2, Canary or V4 was enabled."
+  ]
+}

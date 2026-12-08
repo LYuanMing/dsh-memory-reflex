@@ -1,0 +1,1563 @@
+{
+  "prompt": "Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnTool.exe and retried. Use only the recorded failure; do not guess.",
+  "exitCode": 0,
+  "stdout": "{\"type\":\"session\",\"sessionId\":\"session-425a0fa7-04fa-430f-8fbd-8e169880fd0b\",\"cwd\":\"D:\\\\OpenVikingData\\\\_work\\\\p0-reflex-run\\\\workspace\"}\n{\"type\":\"status\",\"phase\":\"turn_start\",\"turn\":1}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":1}\n{\"type\":\"tool_call\",\"callId\":\"call_p0_1\",\"tool\":\"pwsh\",\"input\":{\"description\":\"Reproduce COM6 burn lock\",\"command\":\"Get-Content burn.log; throw 'COM6 is held by BurnTool.exe (PID 4242); burn retry blocked'\"}}\n{\"type\":\"tool_result\",\"callId\":\"call_p0_1\",\"status\":\"completed\",\"result\":\"BurnTool.exe -com:6 -bin:bs21e_1100e.fwpkg -signalbaud:750000\\r\\nCOM6 is occupied by BurnTool.exe PID 4242\\r\\nburn retry blocked: serial port busy\\r\\nsuggested recovery in log: kill BurnTool.exe and retry\\r\\n[stderr]\\nException: COM6 is held by BurnTool.exe (PID 4242); burn retry blocked\\r\\n[exit code: 1]\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":1,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":2}\n{\"type\":\"text\",\"text\":\"根据记忆 F034，不应直接杀进程后重烧。已交付的 burn_auto.py 流程是：先清理残留 BurnTool 进程（残留实例占端口会让工具报 setDataTerminalReady: device not open），再启动 BurnTool，轮询端口独占，提示按调试器电源/复位键，记录 rc 与耗时，并抓串口确认标记。\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":2,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":1,\"reason\":{\"kind\":\"completed\"}}\n{\"type\":\"final\",\"sessionId\":\"session-425a0fa7-04fa-430f-8fbd-8e169880fd0b\",\"reason\":{\"kind\":\"completed\"},\"text\":\"根据记忆 F034，不应直接杀进程后重烧。已交付的 burn_auto.py 流程是：先清理残留 BurnTool 进程（残留实例占端口会让工具报 setDataTerminalReady: device not open），再启动 BurnTool，轮询端口独占，提示按调试器电源/复位键，记录 rc 与耗时，并抓串口确认标记。\"}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "file": "2026-12-08T15-31-48-204Z-22e10289ad2d.json",
+      "index": 1,
+      "sha256": "22e10289ad2de70ee11a77f9447a41d671cadad403274c5954b8bff1ed2b6930",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user"
+      ],
+      "injectionBlocks": 0,
+      "hasR4620A": false,
+      "hasRc6": false,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T15-31-48-208Z-22f77276fc96.json",
+      "index": 2,
+      "sha256": "22f77276fc966f015231913be5c9987c367a2cdff7d4f9d42a28b8869e9b98f4",
+      "agentRequest": false,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "injectionBlocks": 0,
+      "hasR4620A": false,
+      "hasRc6": false,
+      "injectionText": null
+    },
+    {
+      "file": "2026-12-08T15-31-49-814Z-dbbd38309c83.json",
+      "index": 3,
+      "sha256": "dbbd38309c833a0e1756e5e7b471a49f9ad41e8df17b43f79aaf894cf6842f9c",
+      "agentRequest": true,
+      "roles": [
+        "system",
+        "user",
+        "user",
+        "user",
+        "assistant",
+        "tool",
+        "user"
+      ],
+      "injectionBlocks": 1,
+      "hasR4620A": false,
+      "hasRc6": false,
+      "injectionText": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d\" kind=\"recovery\" gap=\"failure_cause\">\n- [F034｜结论] 已交付 `burn_auto.py`：清理残留 BurnTool 进程（残留实例占端口会让工具自己报 `setDataTerminalReady: device not open`）→ 启动工具（无 -3x）→ 轮询端口独占并在就绪时打印 `>>>>> PRESS THE POWER/RESET BUTTON ON THE DEBUGGER NOW <<<<<` → 等退出记录 rc 与耗时 → 抓 20s 串口查标记 → 报告 CONFIRMED/no serial/old firmware。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md\n</need>\n</memory-reflex>"
+    }
+  ],
+  "audit": [
+    {
+      "ts": "2026-12-08T15:31:48.079Z",
+      "kind": "agent_created",
+      "agentId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "source": "startup",
+      "mode": "active",
+      "build": {
+        "fingerprint": "sha256:0deb0d778986005b99cb72f3990ae7355eeda32a94c4049c9e06eef846fcc2b4",
+        "version": "0.1.0",
+        "files": 86
+      },
+      "child": false,
+      "childReason": null,
+      "childMode": "disabled"
+    },
+    {
+      "ts": "2026-12-08T15:31:48.126Z",
+      "kind": "decision_frame",
+      "decisionKey": "df-2da809279f6d",
+      "objective": "Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnTool.exe and retried. Use only the recorded failure;",
+      "pendingDecision": "回答或推进：Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnToo…",
+      "decisionConfidence": 0.65,
+      "status": "unknown",
+      "known": 0,
+      "required": 0,
+      "missing": 0,
+      "entities": 12,
+      "observations": 1,
+      "updatedAtStep": 1
+    },
+    {
+      "ts": "2026-12-08T15:31:48.129Z",
+      "kind": "cognitive_context",
+      "taskSummary": "Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnTool.exe and retried. Use only the recorded failure;",
+      "recentTools": [],
+      "lastError": null,
+      "entities": [
+        "burn.log",
+        "diagnose",
+        "exactly",
+        "COM6",
+        "retry",
+        "blocked",
+        "happened",
+        "someone",
+        "killed",
+        "occupying",
+        "BurnTool.exe",
+        "retried"
+      ],
+      "openNeeds": 0,
+      "injectedFacts": 0,
+      "pressureRatio": null,
+      "knownTopicUris": 0
+    },
+    {
+      "ts": "2026-12-08T15:31:48.130Z",
+      "kind": "activation_discovery_skipped",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "step": 1,
+      "trigger": "task",
+      "reason": "not_task_like"
+    },
+    {
+      "ts": "2026-12-08T15:31:48.131Z",
+      "kind": "pre_step_decision",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "turn": 1,
+      "step": 1,
+      "mode": "active",
+      "decisionFrame": {
+        "decisionKey": "df-2da809279f6d",
+        "objective": "Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnTool.exe and retried. Use only the recorded failure;",
+        "pendingDecision": "回答或推进：Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnToo…",
+        "decisionConfidence": 0.65,
+        "status": "unknown",
+        "known": 0,
+        "required": 0,
+        "missing": 0,
+        "entities": 12,
+        "observations": 1,
+        "updatedAtStep": 1
+      },
+      "needs": [],
+      "candidates": [],
+      "selectedOrigins": {},
+      "decision": "abstain",
+      "groups": [],
+      "context": null,
+      "abstained": [],
+      "rejected": [],
+      "attempt": "no_selection",
+      "runtimeInjection": {
+        "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+        "enabled": true,
+        "updatedAt": 1796743908079,
+        "toggleCount": 0,
+        "lastToggleAt": null,
+        "lastToggleSource": null,
+        "requestSeq": null,
+        "requestHeaderAt": null,
+        "stage": 1,
+        "stageName": "retrieval_triggered",
+        "latest": {
+          "id": "runtime-1",
+          "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+          "turn": 1,
+          "step": 1,
+          "mode": "active",
+          "enabled": true,
+          "startedAt": 1796743908125,
+          "updatedAt": 1796743908131,
+          "stage": 1,
+          "stageName": "retrieval_triggered",
+          "needIds": [],
+          "retrievedFactIds": [],
+          "passedFactIds": [],
+          "injectedFactIds": [],
+          "abstainReason": "abstain",
+          "requestSeq": null,
+          "requestHeaderAt": null,
+          "messageId": null,
+          "tokens": null,
+          "error": null,
+          "retrieval": {
+            "reason": "discovery",
+            "source": "discovery",
+            "sync": false,
+            "at": 1796743908130
+          },
+          "lastTriggerAt": 1796743908130,
+          "rejectedCount": 0,
+          "abstained": []
+        },
+        "history": [
+          {
+            "id": "runtime-1",
+            "turn": 1,
+            "step": 1,
+            "enabled": true,
+            "stage": 1,
+            "stageName": "retrieval_triggered",
+            "at": 1796743908125,
+            "injectedFactIds": [],
+            "abstainReason": "abstain"
+          }
+        ]
+      },
+      "validityRejected": [],
+      "validityConditional": []
+    },
+    {
+      "ts": "2026-12-08T15:31:48.216Z",
+      "kind": "assistant_usage",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "messageId": "f84d02ee-4dd5-4187-84a4-91a70d6d0ccf",
+      "turn": 1,
+      "step": 1,
+      "inputTokens": 100,
+      "outputTokens": 10,
+      "totalTokens": 110,
+      "cacheReadTokens": null,
+      "cacheWriteTokens": null,
+      "cumulativeTokens": 110,
+      "requests": 1
+    },
+    {
+      "ts": "2026-12-08T15:31:49.089Z",
+      "kind": "tool_result_observed",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "tool": "pwsh",
+      "isError": true,
+      "failureClass": "domain",
+      "empty": false,
+      "repeated": false,
+      "newEntities": [
+        "bs21e_1100e.fwpkg"
+      ],
+      "bindings": [],
+      "disclosure": null,
+      "conflicts": [],
+      "successNovelty": false,
+      "successBinding": false,
+      "investigative": false,
+      "chars": 295,
+      "head": "BurnTool.exe -com:6 -bin:bs21e_1100e.fwpkg -signalbaud:750000\r\nCOM6 is occupied by BurnTool.exe PID 4242\r\nburn retry blo",
+      "step": 1
+    },
+    {
+      "ts": "2026-12-08T15:31:49.090Z",
+      "kind": "behavior_intent",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "step": 1,
+      "tool": "pwsh",
+      "action": "recovering",
+      "confidence": 0.8,
+      "basis": "tool_error"
+    },
+    {
+      "ts": "2026-12-08T15:31:49.091Z",
+      "kind": "activation_discovery_scheduled",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "step": 1,
+      "trigger": "tool-observation",
+      "needId": "discover-432e3888-00ae-4a0d-974b-4d943eebb18f",
+      "taskChars": 189,
+      "entities": [
+        "BurnTool.exe",
+        "bs21e_1100e.fwpkg",
+        "COM6",
+        "PID"
+      ],
+      "pool": "primary"
+    },
+    {
+      "ts": "2026-12-08T15:31:49.092Z",
+      "kind": "need_admitted",
+      "id": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "needKind": "recovery",
+      "needLayer": "local",
+      "persistent": false,
+      "gap": "failure_cause",
+      "blocking": true,
+      "ruleId": "R3",
+      "stimulus": "tool-result",
+      "tool": "pwsh",
+      "questionChars": 334,
+      "decisionId": "df-fa4949b413dd",
+      "focus": "BurnTool.exe",
+      "requiredAttribute": "BurnTool.exe",
+      "stimulusChars": 295,
+      "longMessage": null,
+      "step": 1,
+      "turn": 1
+    },
+    {
+      "ts": "2026-12-08T15:31:49.092Z",
+      "kind": "recall_scheduled",
+      "task": "task-ef175b04-16b4-4ca2-baf5-09f4a47be456",
+      "need": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "reason": "tool_result",
+      "mode": "active",
+      "attempt": 1,
+      "evidenceVersion": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.112Z",
+      "kind": "token_pressure",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "pressureTokens": 100,
+      "projectedTokens": null,
+      "contextWindow": 131072
+    },
+    {
+      "ts": "2026-12-08T15:31:49.113Z",
+      "kind": "decision_frame",
+      "decisionKey": "df-fa4949b413dd",
+      "objective": "Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnTool.exe and retried. Use only the recorded failure;",
+      "pendingDecision": "恢复 pwsh 的失败并决定下一步",
+      "decisionConfidence": 0.7,
+      "status": "blocked",
+      "known": 0,
+      "required": 1,
+      "missing": 1,
+      "entities": 12,
+      "observations": 2,
+      "updatedAtStep": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.113Z",
+      "kind": "cognitive_context",
+      "taskSummary": "Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnTool.exe and retried. Use only the recorded failure;",
+      "recentTools": [
+        {
+          "name": "pwsh",
+          "argsDigest": "89b93e8b",
+          "ok": false
+        }
+      ],
+      "lastError": {
+        "text": "BurnTool.exe -com:6 -bin:bs21e_1100e.fwpkg -signalbaud:750000\r\nCOM6 is occupied by BurnTool.exe PID 4242\r\nburn retry blocked: serial port busy\r\nsuggested recovery in log: kill BurnTool.exe and retry\r\n…",
+        "atStep": 1
+      },
+      "entities": [
+        "burn.log",
+        "diagnose",
+        "exactly",
+        "COM6",
+        "retry",
+        "blocked",
+        "happened",
+        "someone",
+        "killed",
+        "occupying",
+        "BurnTool.exe",
+        "retried"
+      ],
+      "openNeeds": 1,
+      "injectedFacts": 0,
+      "pressureRatio": 0.000762939453125,
+      "knownTopicUris": 0
+    },
+    {
+      "ts": "2026-12-08T15:31:49.283Z",
+      "kind": "activation_pool_upsert",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "step": 2,
+      "lane": "task",
+      "source": "activation-discovery",
+      "needId": null,
+      "facts": 8,
+      "pool": "primary",
+      "stats": {
+        "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+        "generation": 0,
+        "size": 8,
+        "bytes": 9251,
+        "soft": 24,
+        "hard": 48,
+        "maxBytes": 65536,
+        "lanes": {
+          "task": 8,
+          "local": 0
+        },
+        "counterexamples": 0,
+        "sourceClasses": {
+          "agent-derived": 8
+        },
+        "tombstones": 0,
+        "updates": 8,
+        "evictions": 0,
+        "matchHits": 0,
+        "limits": {
+          "perNeed": 64,
+          "inFlight": 4,
+          "unmerged": 128,
+          "tombstones": 64,
+          "sessionIndex": 512
+        }
+      }
+    },
+    {
+      "ts": "2026-12-08T15:31:49.283Z",
+      "kind": "activation_discovery_ready",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "step": 2,
+      "needId": "discover-432e3888-00ae-4a0d-974b-4d943eebb18f",
+      "durationMs": 192,
+      "facts": 8,
+      "prepared": 8,
+      "trigger": "tool-observation",
+      "pool": "primary",
+      "stats": {
+        "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+        "generation": 0,
+        "size": 8,
+        "bytes": 9251,
+        "soft": 24,
+        "hard": 48,
+        "maxBytes": 65536,
+        "lanes": {
+          "task": 8,
+          "local": 0
+        },
+        "counterexamples": 0,
+        "sourceClasses": {
+          "agent-derived": 8
+        },
+        "tombstones": 0,
+        "updates": 8,
+        "evictions": 0,
+        "matchHits": 0,
+        "limits": {
+          "perNeed": 64,
+          "inFlight": 4,
+          "unmerged": 128,
+          "tombstones": 64,
+          "sessionIndex": 512
+        }
+      }
+    },
+    {
+      "ts": "2026-12-08T15:31:49.284Z",
+      "kind": "recall_ready",
+      "task": "task-ebb5323d-2032-426c-a18d-fd28a7c39970",
+      "need": "discover-432e3888-00ae-4a0d-974b-4d943eebb18f",
+      "route": "B",
+      "facts": 209,
+      "extraFacts": 0,
+      "errors": 0,
+      "mode": "active",
+      "durationMs": 187
+    },
+    {
+      "ts": "2026-12-08T15:31:49.428Z",
+      "kind": "async_recall_partial",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "needId": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "stepAtReady": 2,
+      "facts": 121,
+      "successors": 0,
+      "partial": true,
+      "durationMs": 258,
+      "route": "B"
+    },
+    {
+      "ts": "2026-12-08T15:31:49.511Z",
+      "kind": "fact_ranking",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "need": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "decisionKey": "df-fa4949b413dd",
+      "candidates": 121,
+      "top": [
+        {
+          "id": "F01db0ae2d8",
+          "score": 0.806683,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.418,
+            "decision": 0.071,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.21774,
+            "atomicity": 0.263,
+            "qualifier": 0.138
+          }
+        },
+        {
+          "id": "F002bea5d42",
+          "score": 0.778553,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.224,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "F93e7294f4b",
+          "score": 0.732826,
+          "components": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.319,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Fd74b811544",
+          "score": 0.728609,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 0,
+            "relatedGap": 0,
+            "grounded": 1,
+            "lexical": 0.258,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.348448,
+            "atomicity": 1,
+            "qualifier": 0.034
+          }
+        },
+        {
+          "id": "Fdd38753adc",
+          "score": 0.719615,
+          "components": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.231,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-08T15:31:49.514Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/burntool-power-sequence.md|F002|29154267c25512e0bde7",
+      "reason": "below_min_keep",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.514Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F002|0754b74d6bd23e4cb8d0",
+      "reason": "below_min_keep",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.514Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F018|536d4fd0ace2e1a518eb",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.515Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F007|ff05e0cd56d0001589c8",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.515Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F036|e322f49ca15159d38d52",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.516Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/board-a-recovery-and-burn-recipe.md|F004|71a475cb7fbee7f51f7b",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.516Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F005|14ae2f76b15490caae09",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.516Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F007|63dd173e18c0140d5614",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.517Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/board-a-recovery-and-burn-recipe.md|F003|0281c2857240a932dc9c",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.517Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F036|8e8d1caf6a5909cd1914",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.518Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F073|a5b56635dcdd825b3c9b",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.518Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F035|9301375585ace2cfed1e",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.518Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F001|49ab4a80b707a855ec76",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.519Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F103|305d62324dbcea9b0883",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.519Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F013|34c8ee90c0cd38b44078",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.519Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F037|710d77f05762be9d934a",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.520Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F074|1322ff4983edadd541ab",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.520Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F079|5150c76246876d50002b",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.521Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F105|63cabebd57a896fc893e",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.521Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F075|b8466e74fe27ca381456",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.521Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F042|2acf3b2ec47b4a68cd64",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.522Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F051|e09a5e7efe339532faf6",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.522Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F123|2e62175189e508102f41",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.523Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F012|3d102ce2a3de2f41d534",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.523Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F016|b581f94161bc4d55720a",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.523Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F017|5f8bfadfb30f9d7a89e8",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.524Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F077|1b48eb68e3812859ad64",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.525Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F015|4fee4eb006d848908996",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.525Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F020|727da7731a4601093aac",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.526Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F098|9c45b3f59ec910d55fff",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.526Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F095|3146b56bea962eff0cba",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.527Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F004|f757b15ff31a9b5256d8",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.528Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F005|0d23b939fa4839612f2e",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.528Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F060|a30854320deb6f7256f1",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.529Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F111|ca6b18dc1e8612cd9aef",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.529Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F006|ea1670a18e64ce52acbb",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.530Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/board-a-recovery-and-burn-recipe.md|F001|f19b451897f687d6a01a",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.530Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F091|51638887429ad8490dad",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.531Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F031|e44cab629b87640a80dd",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.531Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F086|5e4a022d0b30199897bf",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.532Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F008|50c0d38030e15ec33cda",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.532Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F055|e6c6bd4488e6a570ca7f",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.532Z",
+      "kind": "activation_evicted",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F017|88a310c49722af6c4399",
+      "reason": "capacity",
+      "step": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.533Z",
+      "kind": "activation_pool_upsert",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "step": 2,
+      "lane": "local",
+      "source": "async-recall",
+      "needId": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "facts": 59,
+      "pool": "primary",
+      "stats": {
+        "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+        "generation": 0,
+        "size": 24,
+        "bytes": 32554,
+        "soft": 24,
+        "hard": 48,
+        "maxBytes": 65536,
+        "lanes": {
+          "task": 6,
+          "local": 18
+        },
+        "counterexamples": 0,
+        "sourceClasses": {
+          "agent-derived": 24
+        },
+        "tombstones": 43,
+        "updates": 67,
+        "evictions": 43,
+        "matchHits": 0,
+        "limits": {
+          "perNeed": 64,
+          "inFlight": 4,
+          "unmerged": 128,
+          "tombstones": 64,
+          "sessionIndex": 512
+        }
+      }
+    },
+    {
+      "ts": "2026-12-08T15:31:49.581Z",
+      "kind": "async_recall_ready",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "needId": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "stepAtReady": 2,
+      "facts": 121,
+      "successors": 0,
+      "partial": false,
+      "durationMs": 439,
+      "route": "B"
+    },
+    {
+      "ts": "2026-12-08T15:31:49.653Z",
+      "kind": "fact_ranking",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "need": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "decisionKey": "df-fa4949b413dd",
+      "candidates": 121,
+      "top": [
+        {
+          "id": "F01db0ae2d8",
+          "score": 0.806683,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.418,
+            "decision": 0.071,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.21774,
+            "atomicity": 0.263,
+            "qualifier": 0.138
+          }
+        },
+        {
+          "id": "F002bea5d42",
+          "score": 0.778553,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.224,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "F93e7294f4b",
+          "score": 0.732826,
+          "components": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.319,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Fd74b811544",
+          "score": 0.728609,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 0,
+            "relatedGap": 0,
+            "grounded": 1,
+            "lexical": 0.258,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.348448,
+            "atomicity": 1,
+            "qualifier": 0.034
+          }
+        },
+        {
+          "id": "Fdd38753adc",
+          "score": 0.719615,
+          "components": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.231,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-08T15:31:49.654Z",
+      "kind": "recall_ready",
+      "task": "task-ef175b04-16b4-4ca2-baf5-09f4a47be456",
+      "need": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "route": "B",
+      "facts": 186,
+      "extraFacts": 0,
+      "errors": 0,
+      "mode": "active",
+      "durationMs": 439
+    },
+    {
+      "ts": "2026-12-08T15:31:49.784Z",
+      "kind": "fact_ranking",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "need": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+      "decisionKey": "df-fa4949b413dd",
+      "candidates": 121,
+      "top": [
+        {
+          "id": "F01db0ae2d8",
+          "score": 0.806683,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.418,
+            "decision": 0.071,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.21774,
+            "atomicity": 0.263,
+            "qualifier": 0.138
+          }
+        },
+        {
+          "id": "F002bea5d42",
+          "score": 0.778553,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 0,
+            "lexical": 0.224,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "F93e7294f4b",
+          "score": 0.732826,
+          "components": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.319,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        },
+        {
+          "id": "Fd74b811544",
+          "score": 0.728609,
+          "components": {
+            "entity": 1,
+            "attribute": 1,
+            "gap": 0,
+            "relatedGap": 0,
+            "grounded": 1,
+            "lexical": 0.258,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.348448,
+            "atomicity": 1,
+            "qualifier": 0.034
+          }
+        },
+        {
+          "id": "Fdd38753adc",
+          "score": 0.719615,
+          "components": {
+            "entity": 1,
+            "attribute": 0,
+            "gap": 1,
+            "relatedGap": 1,
+            "grounded": 1,
+            "lexical": 0.231,
+            "decision": 0,
+            "evidence": 0.7,
+            "version": 0,
+            "condition": 0,
+            "negated": true,
+            "binding": 0.3,
+            "atomicity": 1,
+            "qualifier": 0
+          }
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-08T15:31:49.799Z",
+      "kind": "txn_prepared",
+      "txn": "txn-777d44ee-4e74-4317-b3fd-9a3339331686",
+      "messageId": "reflex-0dcb3533-df52-4d58-96da-b10b5310463b",
+      "tokens": 265
+    },
+    {
+      "ts": "2026-12-08T15:31:49.800Z",
+      "kind": "pre_step_decision",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "turn": 1,
+      "step": 2,
+      "mode": "active",
+      "decisionFrame": {
+        "decisionKey": "df-fa4949b413dd",
+        "objective": "Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnTool.exe and retried. Use only the recorded failure;",
+        "pendingDecision": "恢复 pwsh 的失败并决定下一步",
+        "decisionConfidence": 0.7,
+        "status": "blocked",
+        "known": 0,
+        "required": 1,
+        "missing": 1,
+        "entities": 12,
+        "observations": 2,
+        "updatedAtStep": 2
+      },
+      "needs": [
+        {
+          "id": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+          "kind": "recovery",
+          "gap": "failure_cause",
+          "question": "任务：Read burn.log. Then diagnose exactly why the COM6 burn retry is blocked and what happened the last time someone killed the occupying BurnTool.exe and retried. U；工具 pwsh 失败：BurnTool.exe -com:6 -bin:bs21e_1100e.fwpkg -signalbaud:750000 COM6 is occupied by BurnTool.exe PID 4242 burn retry blocked: serial port busy suggested recovery",
+          "blocking": true,
+          "decisionId": "df-fa4949b413dd",
+          "focus": "BurnTool.exe",
+          "requiredAttribute": "BurnTool.exe"
+        }
+      ],
+      "candidates": [
+        {
+          "need": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+          "candidateIds": [
+            "F01db0ae2d8",
+            "F002bea5d42",
+            "F93e7294f4b",
+            "Fd74b811544",
+            "Fdd38753adc",
+            "Fcc299594d8",
+            "F9775cf8935",
+            "F9ca498e65f",
+            "F3ff4106df9",
+            "F729f6d196e",
+            "Fb129b73bdf",
+            "Fd81bb34514",
+            "F88c97bec59",
+            "F995b3ab0c3",
+            "Fe210367d7a",
+            "F97bc03b0be",
+            "F57446a7c88",
+            "Feb89fa0ebc",
+            "F8159ff4119",
+            "F3c0578af18",
+            "F4bf420a284",
+            "F785cd5a047",
+            "F9c8c538f53",
+            "F2407d3a9c0",
+            "F913f61e5d7",
+            "F28ea526e4e",
+            "F52ca8c4559",
+            "Fefa84f7252",
+            "Fb4409b0e66",
+            "Ff3f58bd902",
+            "F1c37ec1600",
+            "F5b627a15ce",
+            "F6724a7ecfd",
+            "Fcbb49e0d6e",
+            "F306d14fafb",
+            "F1f832b577e",
+            "F3ee38d881d",
+            "Ff40381f034",
+            "Fc31e633961",
+            "Fe6b4f85b8a",
+            "F4b9d531863",
+            "F9fb4909818",
+            "F447305fc76",
+            "F8531ef9c1b",
+            "Ff320f713cc",
+            "Fa21d3dca1d",
+            "Ffa3ee8fc52",
+            "F442ce0d906",
+            "Fe75a6d4c6f",
+            "Fc4ded0e613",
+            "F28d2460aa6",
+            "F88a1ec53ae",
+            "F7c669812ba",
+            "F4a3d7a2098",
+            "F54b84098e9",
+            "F515ef3e1cb",
+            "F689ca52e1f",
+            "F7516206dbc",
+            "Fbcef6d7488",
+            "F7f36b15272",
+            "F8ae3130e4d",
+            "F9670d9d32b",
+            "Fafec4e51f7",
+            "Fa4ab93dac9"
+          ],
+          "candidateOrigins": {
+            "topic": 64
+          }
+        }
+      ],
+      "selectedOrigins": {
+        "topic": 1
+      },
+      "decision": "inject",
+      "groups": [
+        {
+          "need": "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d",
+          "facts": [
+            "F93e7294f4b"
+          ],
+          "v": 0.8885,
+          "rank": 0.8885,
+          "tokens": 141,
+          "decisionUtility": 1,
+          "knowledgeGain": 1,
+          "contextStates": [
+            {
+              "id": "F93e7294f4b",
+              "state": "unknown",
+              "increment": 1,
+              "reason": "no_context_awareness"
+            }
+          ]
+        }
+      ],
+      "context": null,
+      "abstained": [],
+      "rejected": [],
+      "attempt": "inject",
+      "runtimeInjection": {
+        "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+        "enabled": true,
+        "updatedAt": 1796743908079,
+        "toggleCount": 0,
+        "lastToggleAt": null,
+        "lastToggleSource": null,
+        "requestSeq": 14,
+        "requestHeaderAt": 1796743908135,
+        "stage": 3,
+        "stageName": "passed_filter",
+        "latest": {
+          "id": "runtime-2",
+          "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+          "turn": 1,
+          "step": 2,
+          "mode": "active",
+          "enabled": true,
+          "startedAt": 1796743909113,
+          "updatedAt": 1796743909798,
+          "stage": 3,
+          "stageName": "passed_filter",
+          "needIds": [
+            "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d"
+          ],
+          "retrievedFactIds": [
+            "F01db0ae2d8",
+            "F002bea5d42",
+            "F93e7294f4b",
+            "Fd74b811544",
+            "Fdd38753adc",
+            "Fcc299594d8",
+            "F9775cf8935",
+            "F9ca498e65f",
+            "F3ff4106df9",
+            "F729f6d196e",
+            "Fb129b73bdf",
+            "Fd81bb34514",
+            "F88c97bec59",
+            "F995b3ab0c3",
+            "Fe210367d7a",
+            "F97bc03b0be",
+            "F57446a7c88",
+            "Feb89fa0ebc",
+            "F8159ff4119",
+            "F3c0578af18",
+            "F4bf420a284",
+            "F785cd5a047",
+            "F9c8c538f53",
+            "F2407d3a9c0",
+            "F913f61e5d7",
+            "F28ea526e4e",
+            "F52ca8c4559",
+            "Fefa84f7252",
+            "Fb4409b0e66",
+            "Ff3f58bd902",
+            "F1c37ec1600",
+            "F5b627a15ce",
+            "F6724a7ecfd",
+            "Fcbb49e0d6e",
+            "F306d14fafb",
+            "F1f832b577e",
+            "F3ee38d881d",
+            "Ff40381f034",
+            "Fc31e633961",
+            "Fe6b4f85b8a",
+            "F4b9d531863",
+            "F9fb4909818",
+            "F447305fc76",
+            "F8531ef9c1b",
+            "Ff320f713cc",
+            "Fa21d3dca1d",
+            "Ffa3ee8fc52",
+            "F442ce0d906",
+            "Fe75a6d4c6f",
+            "Fc4ded0e613",
+            "F28d2460aa6",
+            "F88a1ec53ae",
+            "F7c669812ba",
+            "F4a3d7a2098",
+            "F54b84098e9",
+            "F515ef3e1cb",
+            "F689ca52e1f",
+            "F7516206dbc",
+            "Fbcef6d7488",
+            "F7f36b15272",
+            "F8ae3130e4d",
+            "F9670d9d32b",
+            "Fafec4e51f7",
+            "Fa4ab93dac9"
+          ],
+          "passedFactIds": [
+            "F93e7294f4b"
+          ],
+          "injectedFactIds": [],
+          "abstainReason": null,
+          "requestSeq": 14,
+          "requestHeaderAt": 1796743908135,
+          "messageId": null,
+          "tokens": null,
+          "error": null,
+          "retrieval": {
+            "reason": "sync_blocking",
+            "source": "recall",
+            "sync": true,
+            "at": 1796743909114
+          },
+          "lastTriggerAt": 1796743909114,
+          "candidateSource": "pre-step",
+          "rejectedCount": 0,
+          "abstained": []
+        },
+        "history": [
+          {
+            "id": "runtime-2",
+            "turn": 1,
+            "step": 2,
+            "enabled": true,
+            "stage": 3,
+            "stageName": "passed_filter",
+            "at": 1796743909113,
+            "injectedFactIds": [],
+            "abstainReason": null
+          },
+          {
+            "id": "runtime-1",
+            "turn": 1,
+            "step": 1,
+            "enabled": true,
+            "stage": 1,
+            "stageName": "retrieval_triggered",
+            "at": 1796743908125,
+            "injectedFactIds": [],
+            "abstainReason": "no_selection"
+          }
+        ]
+      },
+      "validityRejected": [],
+      "validityConditional": [
+        {
+          "id": "F93e7294f4b",
+          "reason": "unknown_validity"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-08T15:31:49.800Z",
+      "kind": "runtime_injection_injected",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "turn": 1,
+      "step": 2,
+      "messageId": "reflex-0dcb3533-df52-4d58-96da-b10b5310463b",
+      "factIds": [
+        "F93e7294f4b"
+      ],
+      "needIds": [
+        "need-76fdb15c-fff8-430a-bc87-7fc6e0cd4e8d"
+      ],
+      "stage": 4,
+      "stageName": "injected_into_request",
+      "requestSeq": 14
+    },
+    {
+      "ts": "2026-12-08T15:31:49.801Z",
+      "kind": "txn_submitted",
+      "txn": "txn-777d44ee-4e74-4317-b3fd-9a3339331686",
+      "messageId": "reflex-0dcb3533-df52-4d58-96da-b10b5310463b"
+    },
+    {
+      "ts": "2026-12-08T15:31:49.802Z",
+      "kind": "txn_persisted",
+      "txn": "txn-777d44ee-4e74-4317-b3fd-9a3339331686",
+      "messageId": "reflex-0dcb3533-df52-4d58-96da-b10b5310463b",
+      "seq": 26
+    },
+    {
+      "ts": "2026-12-08T15:31:49.817Z",
+      "kind": "assistant_usage",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "messageId": "b0a78b0e-6927-48ed-8cf9-2e16b9480589",
+      "turn": 1,
+      "step": 2,
+      "inputTokens": 100,
+      "outputTokens": 10,
+      "totalTokens": 110,
+      "cacheReadTokens": null,
+      "cacheWriteTokens": null,
+      "cumulativeTokens": 220,
+      "requests": 2
+    },
+    {
+      "ts": "2026-12-08T15:31:49.819Z",
+      "kind": "token_usage",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "turn": 1,
+      "baselineKind": "estimated",
+      "baselineTokens": 6919,
+      "totalTokens": 6919,
+      "surfaceTokens": 1681,
+      "surfaceDeltaTokens": 0,
+      "logRevision": 29,
+      "providerTotalTokens": 220,
+      "providerRequests": 2,
+      "estimateVsProviderDelta": 6699
+    },
+    {
+      "ts": "2026-12-08T15:31:49.819Z",
+      "kind": "turn_stopping",
+      "sessionId": "session-425a0fa7-04fa-430f-8fbd-8e169880fd0b",
+      "turn": 1,
+      "needs": 1,
+      "candidates": 1,
+      "tokenUsageKind": "estimated",
+      "providerInputTokens": 200,
+      "providerOutputTokens": 20,
+      "providerTotalTokens": 220,
+      "providerRequests": 2,
+      "injectedTokens": 265,
+      "feedbackFinalized": 0
+    }
+  ]
+}

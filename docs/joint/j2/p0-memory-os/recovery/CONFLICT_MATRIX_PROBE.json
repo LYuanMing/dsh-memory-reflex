@@ -1,0 +1,72 @@
+{
+  "uri": "viking://user/admin/memories/topics/probe/conflict.md",
+  "cases": {
+    "add_update": {
+      "merged_upsert_count": 1,
+      "merged_delete_count": 0,
+      "facts_in_result": {
+        "F900": false,
+        "F901": true,
+        "F902": false,
+        "F903": false,
+        "F904": false,
+        "F905": false
+      },
+      "warnings": [
+        "[MemoryUpdater] conflicting kinds for 1 URI(s); dropped add ops: viking://user/admin/memories/topics/probe/conflict.md"
+      ]
+    },
+    "update_delete": {
+      "merged_upsert_count": 1,
+      "merged_delete_count": 0,
+      "facts_in_result": {
+        "F900": false,
+        "F901": false,
+        "F902": true,
+        "F903": false,
+        "F904": false,
+        "F905": false
+      },
+      "warnings": [
+        "[MemoryUpdater] conflicting kinds for 1 URI(s); dropped delete ops: viking://user/admin/memories/topics/probe/conflict.md"
+      ]
+    },
+    "add_delete": {
+      "merged_upsert_count": 1,
+      "merged_delete_count": 0,
+      "facts_in_result": {
+        "F900": false,
+        "F901": false,
+        "F902": false,
+        "F903": true,
+        "F904": false,
+        "F905": false
+      },
+      "warnings": [
+        "[MemoryUpdater] conflicting kinds for 1 URI(s); dropped delete ops: viking://user/admin/memories/topics/probe/conflict.md"
+      ]
+    },
+    "add_update_delete": {
+      "merged_upsert_count": 1,
+      "merged_delete_count": 0,
+      "facts_in_result": {
+        "F900": false,
+        "F901": false,
+        "F902": false,
+        "F903": false,
+        "F904": false,
+        "F905": true
+      },
+      "warnings": [
+        "[MemoryUpdater] conflicting kinds for 1 URI(s); dropped add ops: viking://user/admin/memories/topics/probe/conflict.md",
+        "[MemoryUpdater] conflicting kinds for 1 URI(s); dropped delete ops: viking://user/admin/memories/topics/probe/conflict.md"
+      ]
+    }
+  },
+  "verdict": {
+    "add_update": "add-only facts silently lost; update content kept",
+    "update_delete": "delete dropped; existing/updated knowledge kept, delete intent lost",
+    "add_delete": "delete dropped; add kept",
+    "add_update_delete": "update kept; add-only facts and delete intent lost"
+  }
+}
