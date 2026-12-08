@@ -14,6 +14,7 @@ function observationFromStimulus(stimulus) {
     kind: type,
     tool: stimulus.tool ?? null,
     isError: type === "tool-result" ? Boolean(stimulus.isError) : null,
+    failureClass: type === "tool-result" ? stimulus.failureClass ?? null : null,
     atStep: stimulus.step ?? null,
     summary: clip(text, 160),
     question: clip(stimulus.question ?? "", 200)
@@ -40,6 +41,15 @@ export function noteObservation(state, stimulus) {
 function estimatePendingDecision(state, stimulus, openNeeds) {
   const task = state.taskFrame ?? {};
   const last = state.lastObservation ?? observationFromStimulus(stimulus) ?? null;
+  // An unresolved task-level knowledge need is the overall decision. A local
+  // tool failure is evidence for the current step, not a replacement task.
+  const taskNeed = openNeeds.find((n) => (n.layer ?? "local") === "task" && n.status === "open");
+  if (taskNeed) {
+    return { pendingDecision: "解决任务知识需求：" + clip(taskNeed.question, 120), confidence: 0.8, status: "blocked" };
+  }
+  if (last?.kind === "tool-result" && last.isError && last.failureClass === "routine") {
+    return { pendingDecision: "用工具解决 " + (last.tool || "工具") + " 的文件或路径问题", confidence: 0.5, status: "uncertain" };
+  }
   if (last?.kind === "tool-result" && last.isError) {
     return { pendingDecision: "恢复 " + (last.tool || "工具") + " 的失败并决定下一步", confidence: 0.7, status: "blocked" };
   }
@@ -65,11 +75,14 @@ function estimatePendingDecision(state, stimulus, openNeeds) {
 
 function requiredKnowledgeFor(openNeeds) {
   const out = [];
-  for (const need of openNeeds) {
+  const ordered = [...openNeeds].sort((a, b) => Number((b.layer ?? "local") === "task") - Number((a.layer ?? "local") === "task"));
+  for (const need of ordered) {
     if (need.status !== "open") continue;
     const structure = need.structure ?? {};
     out.push({
       needId: need.id,
+      layer: need.layer ?? "local",
+      persistent: Boolean(need.persistent),
       entity: structure.focus ?? need.entities?.[0] ?? null,
       attribute: structure.requiredAttribute ?? need.gap?.type ?? "definition",
       conditions: structure.conditions ?? [],

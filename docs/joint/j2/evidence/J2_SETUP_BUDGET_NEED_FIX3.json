@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "kind": "j2-call-budget-ledger",
+  "policy": {
+    "maxCalls": 3,
+    "maxTokens": 3502,
+    "maxWallClockMs": 300000,
+    "maxRuns": 1,
+    "perRunMaxCalls": 3,
+    "perRunMaxTokens": 3502,
+    "perRunMaxWallClockMs": 300000
+  },
+  "createdAt": "2026-12-08T07:21:32.174Z",
+  "updatedAt": "2026-12-08T07:32:53.509Z",
+  "runs": [
+    {
+      "id": "setup-need-fix3-20261208",
+      "status": "running",
+      "startedAt": "2026-12-08T07:21:32.175Z",
+      "endedAt": null,
+      "calls": 3,
+      "observedTokens": 794,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "chargedTokens": 794
+    }
+  ],
+  "calls": [
+    {
+      "id": "emb-1796714526597-zrhasw:miss",
+      "runId": "setup-need-fix3-20261208",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 126,
+      "tokens": {
+        "total": 76,
+        "prompt": 76,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:22:06.599Z",
+      "reservedAt": "2026-12-08T07:22:06.599Z",
+      "settledAt": "2026-12-08T07:22:10.175Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 3575,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:22:10.175Z"
+    },
+    {
+      "id": "emb-1796714619714-y4ffjo:miss",
+      "runId": "setup-need-fix3-20261208",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 602,
+      "tokens": {
+        "total": 535,
+        "prompt": 535,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:23:39.716Z",
+      "reservedAt": "2026-12-08T07:23:39.716Z",
+      "settledAt": "2026-12-08T07:23:40.012Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 295,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:23:40.012Z"
+    },
+    {
+      "id": "emb-1796714750947-gg8jkv:miss",
+      "runId": "setup-need-fix3-20261208",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 183,
+      "tokens": {
+        "total": 183,
+        "prompt": 183,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T07:25:50.957Z",
+      "reservedAt": "2026-12-08T07:25:50.957Z",
+      "settledAt": "2026-12-08T07:25:51.149Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 190,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T07:25:51.148Z"
+    }
+  ],
+  "cacheHits": [
+    {
+      "id": "emb-1796714789588-qqj6ok:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix3-20261208"
+      },
+      "at": "2026-12-08T07:26:29.589Z"
+    },
+    {
+      "id": "emb-1796714847060-1tg1ex:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix3-20261208"
+      },
+      "at": "2026-12-08T07:27:27.061Z"
+    },
+    {
+      "id": "emb-1796714852382-fbdgl4:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix3-20261208"
+      },
+      "at": "2026-12-08T07:27:32.384Z"
+    },
+    {
+      "id": "emb-1796715173508-z6pe14:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix3-20261208"
+      },
+      "at": "2026-12-08T07:32:53.509Z"
+    }
+  ]
+}

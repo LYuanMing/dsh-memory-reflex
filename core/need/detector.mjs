@@ -1,5 +1,7 @@
 import { createNeed, mergeNeed, needKey } from "./model.mjs";
+import { extractKnowledgeGaps } from "./task-frame.mjs";
 import { isNonMemoryQuery, isStatusOnlyOutput } from "./signals.mjs";
+import { stripVolatilePaths } from "./subject.mjs";
 import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
 
 // "只回答数字" / "只调用一次" are output or execution format instructions, not
@@ -85,15 +87,15 @@ export function inferQuestionGap(text) {
 }
 
 const RULES = [
-  { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.isError === true },
-  { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.repeated && s.isError === true },
+  { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.isError === true && s.failureClass !== "routine" },
+  { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.repeated && s.isError === true && s.failureClass !== "routine" },
   { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(stripKnownClauses(s.text)) },
   { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
   { id: "R7", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && HISTORY.test(s.text) },
   { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) && !isNonMemoryQuery(s.text) && !(IMPERATIVE_CHECK.test(String(s.text ?? "").trim()) && !/[?？]/.test(String(s.text ?? ""))) },
   { id: "R14", kind: "knowledge", gap: "parameter", blocking: true, test: (s) => s.type === "user-message" && DEFAULT_PARAMETER.test(s.text) },
   { id: "R5", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-start" && (s.newEntities?.length ?? 0) > 0 },
-  { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty },
+  { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty && s.failureClass !== "routine" },
   { id: "R11", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "tool-result" && s.conflictsWithInjected },
   { id: "R9", kind: "recovery", gap: "condition", blocking: false, test: (s) => s.type === "compaction" },
   { id: "R13", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-result" && (s.successNovelty === true || s.successBinding === true) && !isStatusOnlyOutput(s.text) }
@@ -159,7 +161,9 @@ export class NeedDetector {
       if (!text && stimulus.type !== "compaction") continue;
       if (rule.kind === "knowledge" && !this.isNovel(st, text)) continue;
       const entities = stimulus.entities ?? [];
-      const question = stimulus.question ?? text.slice(0, 600);
+      // Workspace paths locate a file; they are not the knowledge subject and
+      // must not become a focus/attribute for a recovery or observation need.
+      const question = stripVolatilePaths(stimulus.question ?? text.slice(0, 600));
       const frame = st.decisionFrame ?? null;
       // A successful observation is not a question: its text is machine output
       // (source listings, skill bodies) and often contains words like "失败" or
@@ -226,6 +230,43 @@ export class NeedDetector {
       });
       drafts.push(need);
     }
+    // R15: an explicit task-level statement that a fact is omitted and must be
+    // retrieved. This is the same Need model, not a second memory agent. The
+    // task layer and persistent flag keep it from being displaced by an
+    // ordinary file-not-found recovery need later in the turn.
+    if (stimulus.type === "user-message") {
+      const gaps = stimulus.knowledgeGaps ?? extractKnowledgeGaps(stimulus.text);
+      const frame = st.decisionFrame ?? null;
+      for (const gap of gaps) {
+        const focus = gap.focus ?? null;
+        const entities = [...new Set([focus, ...(stimulus.entities ?? [])].filter(Boolean))].slice(0, 20);
+        drafts.push(createNeed({
+          id: st.nextId("need"),
+          kind: "knowledge",
+          question: gap.sentence,
+          entities,
+          gap: { type: gap.gap ?? "definition", description: gap.sentence.slice(0, 200) },
+          blocking: true,
+          confidence: 0.85,
+          ruleId: "R15",
+          epoch: st.epoch,
+          step: st.step,
+          scopeUri: this.config.scope.scopeUri,
+          decision: frame,
+          layer: "task",
+          persistent: true,
+          structure: {
+            focus,
+            requiredAttribute: gap.attribute ?? gap.gap ?? "definition",
+            conditions: frame?.constraints ?? [],
+            evidenceRequired: "answer",
+            goal: frame?.objective ?? null,
+            decisionId: frame?.decisionKey ?? null
+          },
+          source: { type: "user-message", explicitKnowledgeGap: true, gapSentence: gap.sentence }
+        }));
+      }
+    }
     return drafts;
   }
   admit(st, need) {
@@ -239,6 +280,7 @@ export class NeedDetector {
       for (const existing of st.needs.values()) {
         if (existing.status !== "open") continue;
         if (existing.kind !== need.kind) continue;
+        if ((existing.layer ?? "local") !== (need.layer ?? "local")) continue;
         const sameDecision = existing.structure?.decisionId === need.structure.decisionId;
         const sameGoal = Boolean(existing.structure?.goal) && existing.structure.goal === need.structure.goal;
         if (!sameDecision && !sameGoal) continue;

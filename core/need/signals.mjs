@@ -93,7 +93,9 @@ function sentenceAround(text, entity) {
 
 function numericPairs(text) {
   const pairs = new Map();
-  for (const m of String(text ?? "").matchAll(/([A-Za-z_][A-Za-z0-9_.-]{2,})[^0-9]{0,24}(\d{2,})/g)) {
+  // Require an explicit assignment/equality marker. A bare "key ... number"
+  // match turns code line numbers ("status ... 19:") into value conflicts.
+  for (const m of String(text ?? "").matchAll(/([A-Za-z_][A-Za-z0-9_.-]{2,})\s*(?:=|:|：|是|为|设置为|设为|默认值是|默认值为|默认值|默认)\s*(\d{2,})/g)) {
     pairs.set(m[1].toLowerCase(), m[2]);
   }
   return pairs;

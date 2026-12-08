@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "kind": "j2-call-budget-ledger",
+  "policy": {
+    "maxCalls": 8,
+    "maxTokens": 4000,
+    "maxWallClockMs": 300000,
+    "maxRuns": 1,
+    "perRunMaxCalls": 8,
+    "perRunMaxTokens": 4000,
+    "perRunMaxWallClockMs": 300000
+  },
+  "createdAt": "2026-12-08T06:18:02.578Z",
+  "updatedAt": "2026-12-08T07:06:52.330Z",
+  "runs": [
+    {
+      "id": "setup-need-fix2-20261208",
+      "status": "running",
+      "startedAt": "2026-12-08T06:18:02.581Z",
+      "endedAt": null,
+      "calls": 5,
+      "observedTokens": 498,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "chargedTokens": 498
+    }
+  ],
+  "calls": [
+    {
+      "id": "emb-1796710739173-cvwoox:miss",
+      "runId": "setup-need-fix2-20261208",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 154,
+      "tokens": {
+        "total": 104,
+        "prompt": 104,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T06:18:59.178Z",
+      "reservedAt": "2026-12-08T06:18:59.178Z",
+      "settledAt": "2026-12-08T06:19:08.072Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 8889,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T06:19:08.072Z"
+    },
+    {
+      "id": "emb-1796710740324-f7a8zt:miss",
+      "runId": "setup-need-fix2-20261208",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 154,
+      "tokens": {
+        "total": 104,
+        "prompt": 104,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T06:19:00.327Z",
+      "reservedAt": "2026-12-08T06:19:00.327Z",
+      "settledAt": "2026-12-08T06:19:08.188Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 7858,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T06:19:08.188Z"
+    },
+    {
+      "id": "emb-1796710740357-2050n5:miss",
+      "runId": "setup-need-fix2-20261208",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 154,
+      "tokens": {
+        "total": 104,
+        "prompt": 104,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T06:19:00.359Z",
+      "reservedAt": "2026-12-08T06:19:00.359Z",
+      "settledAt": "2026-12-08T06:19:08.291Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 7929,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T06:19:08.291Z"
+    },
+    {
+      "id": "emb-1796710740367-quktug:miss",
+      "runId": "setup-need-fix2-20261208",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 178,
+      "tokens": {
+        "total": 152,
+        "prompt": 152,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T06:19:00.384Z",
+      "reservedAt": "2026-12-08T06:19:00.384Z",
+      "settledAt": "2026-12-08T06:19:08.416Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 8028,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T06:19:08.416Z"
+    },
+    {
+      "id": "emb-1796710816114-ffuk8w:miss",
+      "runId": "setup-need-fix2-20261208",
+      "kind": "embedding",
+      "status": "ok",
+      "source": "embed_bridge",
+      "estimatedTokens": 59,
+      "tokens": {
+        "total": 34,
+        "prompt": 34,
+        "completion": 0,
+        "unknown": false
+      },
+      "at": "2026-12-08T06:20:16.117Z",
+      "reservedAt": "2026-12-08T06:20:16.117Z",
+      "settledAt": "2026-12-08T06:20:16.229Z",
+      "meta": {
+        "inputs": 1,
+        "cached": 0,
+        "model": "bge-m3:latest",
+        "modelDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      "latencyMs": 109,
+      "detail": {
+        "inputs": 1,
+        "exactUsage": true
+      },
+      "finishedAt": "2026-12-08T06:20:16.229Z"
+    }
+  ],
+  "cacheHits": [
+    {
+      "id": "emb-1796711247550-j1sdw4:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:27:27.553Z"
+    },
+    {
+      "id": "emb-1796711247601-82d0ej:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:27:27.603Z"
+    },
+    {
+      "id": "emb-1796711247999-2ssq0k:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:27:28.001Z"
+    },
+    {
+      "id": "emb-1796711342417-cqubeh:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:29:02.419Z"
+    },
+    {
+      "id": "emb-1796711342487-hr0pah:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:29:02.489Z"
+    },
+    {
+      "id": "emb-1796712041434-pj6yd5:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:40:41.437Z"
+    },
+    {
+      "id": "emb-1796712041508-auoy4i:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:40:41.510Z"
+    },
+    {
+      "id": "emb-1796712079695-np73yr:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:41:19.699Z"
+    },
+    {
+      "id": "emb-1796712266566-uww46g:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:44:26.569Z"
+    },
+    {
+      "id": "emb-1796712266618-33wrjh:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:44:26.621Z"
+    },
+    {
+      "id": "emb-1796712303917-dpxg52:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:45:03.919Z"
+    },
+    {
+      "id": "emb-1796712476771-vt6hyw:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:47:56.774Z"
+    },
+    {
+      "id": "emb-1796712476831-odq1cw:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:47:56.833Z"
+    },
+    {
+      "id": "emb-1796712514031-lv7iga:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:48:34.034Z"
+    },
+    {
+      "id": "emb-1796712749608-c0inkj:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:52:29.610Z"
+    },
+    {
+      "id": "emb-1796712749653-3ugqzo:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:52:29.654Z"
+    },
+    {
+      "id": "emb-1796712770928-ggh9s2:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T06:52:50.929Z"
+    },
+    {
+      "id": "emb-1796713592309-82qo2v:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T07:06:32.310Z"
+    },
+    {
+      "id": "emb-1796713592331-ya0ksk:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T07:06:32.332Z"
+    },
+    {
+      "id": "emb-1796713612312-rs3vsg:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T07:06:52.313Z"
+    },
+    {
+      "id": "emb-1796713612329-sw58dg:cache",
+      "kind": "embedding_cache",
+      "count": 1,
+      "source": "setup",
+      "meta": {
+        "runId": "setup-need-fix2-20261208"
+      },
+      "at": "2026-12-08T07:06:52.330Z"
+    }
+  ]
+}

@@ -20,6 +20,29 @@ export const J2_DEFAULT_POLICY = Object.freeze({
   perRunMaxWallClockMs: 10 * 60 * 1000
 });
 
+const POLICY_KEYS = ["maxCalls", "maxTokens", "maxWallClockMs", "maxRuns", "perRunMaxCalls", "perRunMaxTokens", "perRunMaxWallClockMs"];
+
+function normalizePolicy(policy) {
+  const out = {};
+  for (const key of POLICY_KEYS) {
+    const value = Number(policy?.[key]);
+    if (!Number.isFinite(value) || value <= 0) throw new Error("invalid J2 policy value: " + key);
+    out[key] = value;
+  }
+  return out;
+}
+
+// Every policy field is an upper bound. When an explicit policy conflicts with
+// the persisted policy, adopt the stricter value instead of silently widening
+// the authorization. A narrower policy is always safe to adopt mid-run.
+function stricterPolicy(a, b) {
+  const left = normalizePolicy(a);
+  const right = normalizePolicy(b);
+  const out = {};
+  for (const key of POLICY_KEYS) out[key] = Math.min(left[key], right[key]);
+  return out;
+}
+
 const iso = (ms) => new Date(ms).toISOString();
 const sleep = (ms) => {
   const end = Date.now() + ms;
@@ -43,21 +66,27 @@ function normalizeLedger(ledger, policy, nowMs) {
   }
   if (!Array.isArray(ledger.cacheHits)) ledger.cacheHits = [];
   if (!ledger.policy || typeof ledger.policy !== "object") ledger.policy = { ...policy };
+  ledger.policy = stricterPolicy({ ...policy, ...ledger.policy }, policy);
   return ledger;
 }
 
 export class J2Budget {
-  constructor(path, { policy = {}, ledger = null, now = () => Date.now() } = {}) {
+  constructor(path, { policy = null, ledger = null, now = () => Date.now() } = {}) {
     this.path = path;
-    this.policy = { ...J2_DEFAULT_POLICY, ...policy };
     this.now = now;
+    const saved = ledger?.policy && typeof ledger.policy === "object" ? ledger.policy : null;
+    const base = saved ? normalizePolicy(saved) : { ...J2_DEFAULT_POLICY };
+    this.policy = policy ? stricterPolicy(base, { ...base, ...policy }) : base;
+    this.policyConflict = Boolean(policy && saved && POLICY_KEYS.some((key) => policy[key] !== undefined && Number(policy[key]) !== Number(saved[key])));
+    this.violation = null;
     this.ledger = normalizeLedger(ledger, this.policy, this.now());
     this.lockWaitMs = 10000;
   }
 
   static load(path, options = {}) {
     if (!existsSync(path)) return new J2Budget(path, options);
-    return new J2Budget(path, { ...options, ledger: JSON.parse(readFileSync(path, "utf8")) });
+    const ledger = JSON.parse(readFileSync(path, "utf8"));
+    return new J2Budget(path, { ...options, ledger });
   }
 
   _locked(fn) {
@@ -78,7 +107,11 @@ export class J2Budget {
     }
     try {
       if (existsSync(this.path)) {
-        this.ledger = normalizeLedger(JSON.parse(readFileSync(this.path, "utf8")), this.policy, this.now());
+        const disk = JSON.parse(readFileSync(this.path, "utf8"));
+        // A concurrent writer may carry a narrower policy. Adopt it; never
+        // adopt a wider one.
+        if (disk?.policy && typeof disk.policy === "object") this.policy = stricterPolicy(this.policy, { ...this.policy, ...disk.policy });
+        this.ledger = normalizeLedger(disk, this.policy, this.now());
       }
       return fn();
     } finally {
@@ -138,6 +171,16 @@ export class J2Budget {
     });
   }
 
+  remainingMs(runId) {
+    const run = this.run(runId);
+    if (!run || run.status !== "running") return 0;
+    const now = this.now();
+    const first = this.ledger.runs.reduce((min, item) => Math.min(min, Date.parse(item.startedAt)), Infinity);
+    const overall = Number.isFinite(first) ? this.policy.maxWallClockMs - (now - first) : this.policy.maxWallClockMs;
+    const perRun = this.policy.perRunMaxWallClockMs - (now - Date.parse(run.startedAt));
+    return Math.max(0, Math.min(overall, perRun));
+  }
+
   totals() {
     let observed = 0;
     let charged = 0;
@@ -166,11 +209,14 @@ export class J2Budget {
       maxRuns: this.policy.maxRuns,
       maxCalls: this.policy.maxCalls,
       maxTokens: this.policy.maxTokens,
-      maxWallClockMs: this.policy.maxWallClockMs
+      maxWallClockMs: this.policy.maxWallClockMs,
+      policy: { ...this.policy },
+      budgetViolation: this.violation ?? null
     };
   }
 
   canStart({ runId, estimatedTokens = 0 } = {}) {
+    if (this.violation || this.ledger.budgetViolation) return { ok: false, code: "budget_violation", detail: this.violation ?? this.ledger.budgetViolation };
     const run = this.run(runId);
     if (!run) return { ok: false, code: "unknown_run" };
     if (run.status !== "running") return { ok: false, code: "run_not_running" };
@@ -258,6 +304,19 @@ export class J2Budget {
       call.finishedAt = iso(this.now());
       call.settledAt = iso(this.now());
       this._recountRun(this.run(call.runId));
+      // Save the real consumption even when it exceeds the reservation or an
+      // authorization cap. Compliance comes from stopping, not truncating.
+      const totals = this.totals();
+      const run = this.run(call.runId);
+      const violations = [];
+      if (Number.isFinite(total) && total > estimate) violations.push("reservation_exceeded");
+      if (totals.chargedTokens > this.policy.maxTokens) violations.push("overall_token_cap");
+      if (run && Number(run.chargedTokens) > this.policy.perRunMaxTokens) violations.push("per_run_token_cap");
+      if (violations.length) {
+        call.budgetViolation = violations;
+        this.violation = { callId: call.id, runId: call.runId, violations, chargedTokens: totals.chargedTokens, at: iso(this.now()) };
+        this.ledger.budgetViolation = this.violation;
+      }
       this.save();
       return call;
     });

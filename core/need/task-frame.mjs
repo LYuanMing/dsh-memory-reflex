@@ -66,8 +66,85 @@ export function extractTaskFrame(text) {
     deliverable,
     checkpoint: isCheckpointMessage(text),
     delegated: isDelegatedMessage(text),
+    knowledgeGaps: extractKnowledgeGaps(text),
     backgroundChars: Math.max(0, String(text ?? "").length - question.length)
   };
+}
+
+
+// An explicit statement that a fact is omitted from the prompt and must be
+// retrieved is a task-level knowledge gap. This is deliberately generic: it
+// recognizes the speech act, not any task id, fact id, or numeric band.
+const KNOWLEDGE_GAP_EN = /(?:\b(?:not|isn't|aren't|is not|are not)\s+(?:repeated|included|provided|listed|documented|given|spelled out)\b|\b(?:retrieve|look up|consult|search|check)\b[^.;]{0,100}\b(?:knowledge|memory|documentation|docs|project decision)\b|\bif you (?:do not|don't) (?:already )?know\b)/i;
+const KNOWLEDGE_GAP_ZH = /(?:(?:未|没有|不再|不)(?:在)?(?:本)?(?:提示|任务|消息|文档)?(?:中|里)?(?:重复|给出|提供|包含|列出|说明)|(?:请|可|需|应|可以)?(?:从|在|查|检索|查询)[^。；\n]{0,30}(?:知识|记忆|文档|资料|项目约定|项目知识)|(?:如果|如|若)(?:你)?(?:不|未)(?:确定|知道|了解))/;
+const GENERIC_GAP_FOCUS = /^(?:knowledge|information|project knowledge|protocol knowledge|project protocol|project decision|project convention|details?|values?|ranges?|bands?|rules?|conventions?|约定|知识|信息|数值|区间|范围|规则|细节|项目约定|项目知识|项目决策)$/i;
+
+function normalizeGapFocus(raw) {
+  let s = normalizeSpace(raw ?? "")
+    .replace(/\b\d+\b/g, " ")
+    .replace(/^(?:the|a|an|this|that|these|those|该|本|这个|这些|那些)\s+/i, "")
+    .replace(/\b(?:numeric|numerical|exact|specific|detailed|full|complete|precise|actual|concrete|particular|relevant)\b/gi, " ")
+    .replace(/(?:具体|详细|完整|精确|准确|实际|数值|数字|各个|所有|相关|上述)/g, " ")
+    .replace(/\s+(?:bands?|values?|ranges?|numbers?|thresholds?|limits?|details?|rules?|conventions?|knowledge|information|docs?|documentation|decisions?)\s*$/i, " ")
+    .replace(/(?:区间|范围|数值|值|数字|阈值|界限|边界|规则|约定|知识|信息|细节|内容|决定|决策)$/g, " ")
+    .replace(/[的\s,，;；:：\-]+$/g, "")
+    .trim();
+  if (!s || GENERIC_GAP_FOCUS.test(s) || s.length < 2) return null;
+  if (/(?:检索|查询|知识库|不确定|不知道|retrieve|search|consult)/i.test(s)) return null;
+  return s.slice(0, 80);
+}
+
+function gapFocusFromSentence(sentence) {
+  const s = normalizeSpace(sentence);
+  // Prefer the grammatical subject before the copula / "属于" / omission verb.
+  const subject = s.match(/^(.{2,180}?)(?:\s+(?:are|is|was|were)\b|(?:属于|是|为|作为|未|没有|不(?:再)?(?:重复|给出|提供|包含|列出|说明)))/i)?.[1]
+    ?? s.split(/[，,；;]/)[0];
+  return normalizeGapFocus(subject);
+}
+
+function gapAttribute(focus, gap) {
+  const tail = String(focus ?? "").match(/([A-Za-z][A-Za-z0-9_.-]{1,40})\s*$/)?.[1];
+  return tail ?? gap;
+}
+
+/**
+ * Detect explicit task-level knowledge gaps. Returns only sentences that say a
+ * fact was omitted and should be retrieved; ordinary task prose is ignored.
+ */
+export function extractKnowledgeGaps(text) {
+  const body = String(text ?? "").replace(/\r/g, "");
+  // English prose ends sentences with ". " while the shared splitter is tuned
+  // for CJK punctuation. Split both here without changing the task frame.
+  const sentences = body.split(/(?<=[。！？!?；;])\s*|\n+|(?<=\.)\s+(?=[A-Z])/).map((s) => normalizeSpace(s)).filter(Boolean);
+  const out = [];
+  const seen = new Set();
+  for (let i = 0; i < sentences.length; i++) {
+    const sentence = sentences[i];
+    const hit = KNOWLEDGE_GAP_EN.test(sentence) || KNOWLEDGE_GAP_ZH.test(sentence);
+    if (!hit) continue;
+    // "…not repeated; retrieve it from project knowledge" splits at the
+    // semicolon. The second sentence carries the retrieval verb but the first
+    // carries the subject, so use the preceding sentence when needed.
+    const retrievalOnly = /^(?:retrieve|look up|consult|search|check|请|可|需|应|从|在|查|检索|查询|如|若|如果)/i.test(sentence.trim());
+    const context = retrievalOnly && i > 0 ? sentences[i - 1] + "；" + sentence : sentence;
+    let focus = gapFocusFromSentence(context);
+    if (!focus && i > 0) focus = gapFocusFromSentence(sentences[i - 1]);
+    if (!focus) continue;
+    const gap = /(?:numeric|number|value|band|range|threshold|limit|取值|数值|区间|范围|阈值|边界|多少)/i.test(context)
+      ? "parameter"
+      : /(?:condition|when|适用|条件|前提)/i.test(context) ? "condition" : "definition";
+    const key = focus.toLowerCase() + "|" + gap;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      sentence: context.slice(0, 500),
+      focus,
+      gap,
+      attribute: gapAttribute(focus, gap),
+      explicit: true
+    });
+  }
+  return out;
 }
 
 export function toolQuestion({ taskSummary = "", tool = "", args = "", detail = "", outcome = "" } = {}) {

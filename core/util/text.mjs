@@ -10,7 +10,7 @@ export function normalizeSpace(input) {
   return String(input ?? "").replace(/[\s\u3000]+/g, " ").trim();
 }
 
-const NEGATION = /(尚未|未能|未证实|未验证|不能|不得|不应|没有|并非|不是|不|no|not|never|without|except|unless)/i;
+const NEGATION = /(尚未|未能|未(?!来)|未证实|未验证|不能|不得|不应|没有|并非|不是|不|no|not|never|without|except|unless)/i;
 const HEDGE = /(可能|也许|据称|据说|推测|大约|尚未|待验证|未独立核验)/;
 const CONDITION = /(如果|若|当|在.*情况下|前提|仅当|只有|unless|if|when|provided)/i;
 const EXCEPTION = /(除.*外|除了|例外|except|except for|unless)/i;

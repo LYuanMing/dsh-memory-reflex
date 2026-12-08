@@ -52,7 +52,7 @@ import { makeFactIndexFromConfig } from "../retrieval/fact-index.mjs";
 import { FactApiClient } from "../retrieval/fact-api.mjs";
 import { kscFromFact } from "../ksc/contract.mjs";
 import { resolveEffectiveScopes } from "../security/scope-policy.mjs";
-import { pickErrorFocusEntities } from "../need/subject.mjs";
+import { classifyToolFailure, pickErrorFocusEntities, stripVolatilePaths } from "../need/subject.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
 
@@ -1627,7 +1627,7 @@ export class MemoryReflexApp {
       noteUserText(state, frame.question || text, payload.step);
       stimuli.push({
         type: "user-message", text, entities: extractQuestionEntities(frame.question || text),
-        question: frame.question, taskFrame: frame, confidence: 0.7
+        question: frame.question, taskFrame: frame, knowledgeGaps: frame.knowledgeGaps, confidence: 0.7
       });
     }
     // A new task invalidates the previous task's candidate cache. Late async
@@ -1678,7 +1678,7 @@ export class MemoryReflexApp {
       }
       const initialQuestion = newUserTurn && this.config.initialRecall.enabled
         && this.config.initialRecall.answerQuestions
-        && ["R1", "R7", "R12", "R14"].includes(n.ruleId);
+        && ["R1", "R7", "R12", "R14", "R15"].includes(n.ruleId);
       n.initialRecall = Boolean(initialQuestion);
       // A blocking need is answered by the bounded synchronous path below;
       // launching an async task for the same need would duplicate HTTP calls
@@ -2119,7 +2119,7 @@ export class MemoryReflexApp {
   }
   logAdmission(need, stimulus, state) {
     this.loggers.decisions.write("need_admitted", {
-      id: need.id, needKind: need.kind, gap: need.gap?.type ?? null, blocking: Boolean(need.blocking),
+      id: need.id, needKind: need.kind, needLayer: need.layer ?? "local", persistent: Boolean(need.persistent), gap: need.gap?.type ?? null, blocking: Boolean(need.blocking),
       ruleId: need.ruleId ?? null, stimulus: stimulus.type, tool: stimulus.tool ?? null,
       questionChars: String(need.question ?? "").length,
       decisionId: need.decision?.id ?? null, focus: need.structure?.focus ?? null, requiredAttribute: need.structure?.requiredAttribute ?? null,
@@ -2187,12 +2187,13 @@ export class MemoryReflexApp {
     // entity list made every recovery need fail grounding with no_focus_entity.
     const errorEntities = pickErrorFocusEntities(text.slice(0, 800)).filter((e) => isIdentifierLike(e));
     const isError = Boolean(result?.isError) || looksLikeFailure(text);
+    const failureClass = isError ? classifyToolFailure(text) : null;
     const visible = this.mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     const conflicts = conflictsWithInjected({
       text, entities: [...new Set([...(state.entities ?? []), ...errorEntities])], injections: [...visible]
     });
     const known = new Set(state.entities ?? []);
-    const newEntities = novelEntities({ text: text.slice(0, 1200), known, max: 2 })
+    const newEntities = novelEntities({ text: stripVolatilePaths(text.slice(0, 1200)), known, max: 2 })
       .filter((e) => isIdentifierLike(e))
       .filter((e) => !/\.(mjs|js|cjs|ts|py|json|jsonl|md|txt|ya?ml|ps1|sh|log|csv|html)$/i.test(e));
     const investigative = isInvestigativeTask(state.taskFrame?.question ?? state.taskSummary);
@@ -2211,12 +2212,15 @@ export class MemoryReflexApp {
     if (conflicts.length || (isError && newEntities.length) || successNovelty || successBinding) state.bumpEvidence();
     // The failure's subject is in the error text, not the task title. Using the
     // task entities as the focus made every recovery need fail entity grounding.
+    // A routine file/path/command-location failure is solved with tools, not
+    // long-term memory. Keep the task entities as context but do not make a
+    // volatile path segment the focus of a blocking recovery need.
     const focusEntities = isError
-      ? (errorEntities.length ? errorEntities : [...(state.entities ?? [])])
+      ? (failureClass === "routine" ? [...(state.entities ?? [])] : errorEntities.length ? errorEntities : [...(state.entities ?? [])])
       : (newEntities.length ? newEntities : errorEntities);
     const stimulus = {
       type: "tool-result", text: text.slice(0, 1200), tool: exec.name,
-      isError, empty: !text.trim(), repeated,
+      isError, failureClass, empty: !text.trim(), repeated,
       entities: [...new Set(focusEntities)].slice(0, 8),
       newEntities, conflictsWithInjected: conflicts.length > 0 ? conflicts : null,
       successNovelty, successBinding, bindings, disclosure, investigative,
@@ -2242,7 +2246,7 @@ export class MemoryReflexApp {
       } catch (error) { this.recordFailure(error); }
     }
     this.loggers.decisions.write("tool_result_observed", {
-      sessionId: state.sessionId, tool: exec.name ?? null, isError, empty: stimulus.empty,
+      sessionId: state.sessionId, tool: exec.name ?? null, isError, failureClass, empty: stimulus.empty,
       repeated, newEntities, bindings, disclosure, conflicts: conflicts.map((c) => ({ factId: c.factId, reason: c.reason })),
       successNovelty, successBinding, investigative, chars: text.length, head: text.slice(0, 120), step: state.step
     });

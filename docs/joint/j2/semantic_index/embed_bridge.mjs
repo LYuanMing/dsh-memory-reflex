@@ -6,19 +6,26 @@ import { J2Budget, J2BudgetExceeded } from "../j2-budget.mjs";
 const ROOT = "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/semantic_index";
 const EVIDENCE = "D:/OpenVikingData/dsh-memory-reflex/docs/joint/j2/evidence";
 const SETUP_LEDGER = process.env.J2_SETUP_LEDGER || (EVIDENCE + "/J2_SETUP_BUDGET.json");
-const ACTIVE_POINTER = EVIDENCE + "/J2_ACTIVE_RUN.json";
+const ACTIVE_POINTERS = [
+  EVIDENCE + "/J2_ACTIVE_RUN.json",
+  EVIDENCE + "/J2_T3R1_ACTIVE_RUN.json",
+];
 const SETUP_RUN = process.env.J2_SETUP_RUN_ID || "setup-recovery-m07420";
 const UPSTREAM = process.env.J2_OLLAMA_URL || "http://127.0.0.1:11434";
 const MODEL = process.env.J2_EMBED_MODEL || "bge-m3:latest";
 const DIM = 1024;
+const envInt = (name, fallback) => {
+  const value = Number(process.env[name]);
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+};
 const SETUP_POLICY = Object.freeze({
-  maxCalls: 40,
-  maxTokens: 20000,
-  maxWallClockMs: 10 * 60 * 1000,
+  maxCalls: envInt("J2_SETUP_MAX_CALLS", 8),
+  maxTokens: envInt("J2_SETUP_MAX_TOKENS", 4000),
+  maxWallClockMs: envInt("J2_SETUP_MAX_WALL_MS", 5 * 60 * 1000),
   maxRuns: 1,
-  perRunMaxCalls: 40,
-  perRunMaxTokens: 20000,
-  perRunMaxWallClockMs: 10 * 60 * 1000
+  perRunMaxCalls: envInt("J2_SETUP_MAX_CALLS", 8),
+  perRunMaxTokens: envInt("J2_SETUP_MAX_TOKENS", 4000),
+  perRunMaxWallClockMs: envInt("J2_SETUP_MAX_WALL_MS", 5 * 60 * 1000)
 });
 const sha = (x) => crypto.createHash("sha256").update(x).digest("hex");
 const readJson = (path, fallback) => {
@@ -91,8 +98,9 @@ function context() {
   const now = Date.now();
   if (activeContext && now - activeContextCheckedAt < 1000) return activeContext;
   activeContextCheckedAt = now;
-  const pointer = readJson(ACTIVE_POINTER, null);
-  if (pointer?.ledgerPath && pointer?.runId && fs.existsSync(pointer.ledgerPath)) {
+  for (const pointerPath of ACTIVE_POINTERS) {
+    const pointer = readJson(pointerPath, null);
+    if (!pointer?.ledgerPath || !pointer?.runId || !fs.existsSync(pointer.ledgerPath)) continue;
     const budget = J2Budget.load(pointer.ledgerPath);
     if (budget.run(pointer.runId)?.status === "running") {
       activeContext = { kind: "task", budget, runId: pointer.runId, pointer };
