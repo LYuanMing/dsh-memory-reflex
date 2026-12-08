@@ -237,7 +237,7 @@
   "j2FailureAttribution": {
     "status": "completed_zero_call",
     "path": "docs/joint/j2/J2_FAILURE_ATTRIBUTION.json",
-    "sha256": "d3e1383323a96ab16f04852b7d6b2f6a890de06e45b789b07200366965477847",
+    "sha256": "72b68d2dac58f09476e3a17246adbeb7778f99d1f771f6116eabf429847b9034",
     "primaryRootCause": "admitted Need was failure_cause focused on j2-isolated; retrieval was timely; candidates failed gap/entity coverage",
     "asyncRecallWasLate": false,
     "activationPoolActive": false,
@@ -325,5 +325,58 @@
       "sha256": "245c26e1169ec4e88465310c1ee748b095aa7eee6daaf4ec67114e504fcc2510"
     },
     "note": "Local fake-upstream test only; no external model call. Historical ledgers are unchanged."
+  },
+  "j2TimeAccounting": {
+    "sumTaskDurationMs": 399279,
+    "sumTaskDurationSec": 399.279,
+    "firstStart": "2026-12-07T18:03:46.066Z",
+    "lastEnd": "2026-12-07T18:45:32.661Z",
+    "crossRunSpanMs": 2506595,
+    "crossRunSpanSec": 2506.595,
+    "runs": [
+      {
+        "runId": "j2-t3-a-1796666663322",
+        "durationMs": 87286,
+        "durationSec": 87.286
+      },
+      {
+        "runId": "j2-t3-b-1796668747551",
+        "durationMs": 47461,
+        "durationSec": 47.461
+      },
+      {
+        "runId": "j2-t3-c-1796668823792",
+        "durationMs": 95393,
+        "durationSec": 95.393
+      },
+      {
+        "runId": "j2-t3-d-1796668961444",
+        "durationMs": 84319,
+        "durationSec": 84.319
+      },
+      {
+        "runId": "j2-t6-a-1796666626061",
+        "durationMs": 27818,
+        "durationSec": 27.818
+      },
+      {
+        "runId": "j2-t6-b-1796669057338",
+        "durationMs": 21284,
+        "durationSec": 21.284
+      },
+      {
+        "runId": "j2-t6-c-1796669089728",
+        "durationMs": 14427,
+        "durationSec": 14.427
+      },
+      {
+        "runId": "j2-t6-d-1796669111157",
+        "durationMs": 21291,
+        "durationSec": 21.291
+      }
+    ],
+    "note": "397 s is the user-reviewed sum; recomputation from result startedAt/endedAt gives 399.279 s. The 2.279 s difference is timestamp-boundary/rounding, not a 41-minute span. Both are under 90 minutes. The cross-run span 2,506.595 s is exact from first start to last end.",
+    "userReportedSumSec": 397,
+    "recomputedSumSec": 399.279
   }
 }

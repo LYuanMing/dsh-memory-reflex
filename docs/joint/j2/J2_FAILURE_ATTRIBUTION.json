@@ -3305,5 +3305,58 @@
       "duplicateSettle": "still rejected"
     },
     "note": "This changes the next pilot's proxy/budget behavior only. Historical 70 calls and 313,481 ledger tokens are not retroactively changed; the T3-C/T6-D ledger artifacts remain in the attribution JSON."
+  },
+  "timeAccounting": {
+    "sumTaskDurationMs": 399279,
+    "sumTaskDurationSec": 399.279,
+    "firstStart": "2026-12-07T18:03:46.066Z",
+    "lastEnd": "2026-12-07T18:45:32.661Z",
+    "crossRunSpanMs": 2506595,
+    "crossRunSpanSec": 2506.595,
+    "runs": [
+      {
+        "runId": "j2-t3-a-1796666663322",
+        "durationMs": 87286,
+        "durationSec": 87.286
+      },
+      {
+        "runId": "j2-t3-b-1796668747551",
+        "durationMs": 47461,
+        "durationSec": 47.461
+      },
+      {
+        "runId": "j2-t3-c-1796668823792",
+        "durationMs": 95393,
+        "durationSec": 95.393
+      },
+      {
+        "runId": "j2-t3-d-1796668961444",
+        "durationMs": 84319,
+        "durationSec": 84.319
+      },
+      {
+        "runId": "j2-t6-a-1796666626061",
+        "durationMs": 27818,
+        "durationSec": 27.818
+      },
+      {
+        "runId": "j2-t6-b-1796669057338",
+        "durationMs": 21284,
+        "durationSec": 21.284
+      },
+      {
+        "runId": "j2-t6-c-1796669089728",
+        "durationMs": 14427,
+        "durationSec": 14.427
+      },
+      {
+        "runId": "j2-t6-d-1796669111157",
+        "durationMs": 21291,
+        "durationSec": 21.291
+      }
+    ],
+    "note": "397 s is the user-reviewed sum; recomputation from result startedAt/endedAt gives 399.279 s. The 2.279 s difference is timestamp-boundary/rounding, not a 41-minute span. Both are under 90 minutes. The cross-run span 2,506.595 s is exact from first start to last end.",
+    "userReportedSumSec": 397,
+    "recomputedSumSec": 399.279
   }
 }
