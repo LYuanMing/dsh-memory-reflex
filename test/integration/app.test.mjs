@@ -280,6 +280,15 @@ test("shadow runs the algorithm but never injects or writes the real ledger", as
   assert.ok(app.store.get("session-test").shadowView.needs.size >= 1);
   // Shadow audit is the review corpus for the gate; it must carry the question
   // that the need was raised for, not just opaque ids.
+  const explained = app.runtimeStatus("session-test").explain.latest;
+  assert.ok(explained && explained.needs.length >= 1, "shadow Need must be explained");
+  const explainedNeed = explained.needs[0];
+  assert.equal(explainedNeed.shadow, true);
+  assert.equal(explainedNeed.chain.selected, true);
+  assert.equal(explainedNeed.chain.serialized, false);
+  assert.equal(explainedNeed.chain.inRequest, false);
+  assert.ok(explainedNeed.candidates.length >= 1);
+  assert.ok(explainedNeed.selectedFactIds.length >= 1);
   const shadow = captured.find((entry) => entry.kind === "shadow_decision");
   assert.ok(shadow, "shadow decision must be audited");
   assert.equal(shadow.fields.sessionId, "session-test");
@@ -293,6 +302,12 @@ test("shadow runs the algorithm but never injects or writes the real ledger", as
   const { readFileSync } = await import("node:fs");
   const rows = readFileSync(shadowFile, "utf8").trim().split("\n").map((line) => JSON.parse(line));
   assert.ok(rows.some((row) => row.kind === "shadow_decision"), "shadow.logPath must receive the decision");
+  // The next step must carry the shadow-view Need into the new explain attempt;
+  // otherwise candidates/selection are missing from the panel.
+  await app.onPreStep({ agent, turn: 1, step: 2, messages: [user] }, { kind: "enter", messages: [user] });
+  const carried = app.runtimeStatus("session-test").explain.latest;
+  assert.ok(carried && carried.needs.length >= 1, "shadow-view Need must survive into the next explain attempt");
+  assert.equal(carried.needs[0].id, explainedNeed.id);
 });
 
 test("bounded graph expansion adds a contradicting fact only for allowed need kinds", async () => {

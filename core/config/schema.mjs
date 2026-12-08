@@ -16,7 +16,9 @@ export const DEFAULT_CONFIG = Object.freeze({
   // newly created Agent. It never overrides mode=off or makes shadow inject.
   runtimeInjection: {
     enabled: true,
-    defaultEnabled: true,
+    // Opt-in: the toggle defaults OFF. A user turns it on for the current run;
+    // shadow mode still never injects and reports simulated selection only.
+    defaultEnabled: false,
     statusPath: "/reflex/runtime/status",
     togglePath: "/reflex/runtime/toggle"
   },

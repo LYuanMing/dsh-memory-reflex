@@ -43,6 +43,7 @@ function configFor(mode, auditDir) {
     mode,
     scope: { project: "replay" },
     retrieval: { route: "find" },
+    runtimeInjection: { enabled: true, defaultEnabled: true },
     audit: { dir: auditDir },
     shadow: { logPath: join(auditDir, "shadow.jsonl") },
     persistence: { enabled: false }

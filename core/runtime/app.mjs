@@ -15,6 +15,7 @@ import { InjectionLedger } from "../inject/ledger.mjs";
 import { InjectionController } from "../inject/controller.mjs";
 import { RecallScheduler } from "./recall.mjs";
 import { RuntimeInjectionGate } from "./injection-gate.mjs";
+import { RuntimeExplainability } from "./explainability.mjs";
 import { runtimeBuild } from "./build.mjs";
 import { factsFromDocuments, mergeRanked, rankFacts } from "../retrieval/rank.mjs";
 import { summarizeDecisionFrame, updateDecisionFrame } from "../need/decision-frame.mjs";
@@ -130,6 +131,7 @@ export class MemoryReflexApp {
     this.runtimeInjection = deps.runtimeInjection ?? new RuntimeInjectionGate({
       enabled: this.config.runtimeInjection.enabled && this.config.runtimeInjection.defaultEnabled
     });
+    this.runtimeExplain = deps.runtimeExplain ?? new RuntimeExplainability();
     this.budget = deps.budget ?? new BudgetController(this.config, { contextWindow: 100000 });
     this.client = deps.client ?? new OpenVikingClient(this.config, { redactor: this.redactor, fetchImpl: deps.fetchImpl });
     this.router = deps.router ?? new RetrievalRouter({ config: this.config, client: this.client, logger: (k, f) => this.loggers.failures.write(k, f), budget: this.budget });
@@ -790,6 +792,11 @@ export class MemoryReflexApp {
       documents: result.documents.length, degraded: Boolean(result.degraded), errors: result.errors,
       timedOut, scopes: need.effectiveScopeUris, durationMs: Date.now() - startedAt
     });
+    this.runtimeExplain.recordRecall(this.runtimeGateKey(state), {
+      needId: need.id, need, reason, source: "recall", sync,
+      route: result.route ?? null, durationMs: Date.now() - startedAt,
+      error: Array.isArray(result.errors) && result.errors.length ? result.errors.join("; ") : null
+    });
     rememberTopicUris(state, result.items);
     let facts = factsFromDocuments(result.documents, { need, decisionFrame: state.decisionFrame, config: this.config });
     if (this.factIndex && !overBudget()) {
@@ -1300,7 +1307,10 @@ export class MemoryReflexApp {
 
   logFactRanking(need, facts, state) {
     if (!facts.length || this.config.retrieval.factRanking === false) return;
-    const top = rankFacts({ facts, need, decisionFrame: state.decisionFrame, config: this.config }).slice(0, 5)
+    const ranked = rankFacts({ facts, need, decisionFrame: state.decisionFrame, config: this.config });
+    // Annotate only for runtime explainability; selection uses its own score.
+    for (const row of ranked) { try { row.fact._relevance = row.score; } catch { /* frozen fact */ } }
+    const top = ranked.slice(0, 5)
       .map((r) => ({ id: r.fact.id, score: r.score, components: r.components }));
     this.loggers.decisions.write("fact_ranking", { sessionId: state.sessionId, need: need.id, decisionKey: state.decisionFrame?.decisionKey ?? null, candidates: facts.length, top });
   }
@@ -1313,6 +1323,9 @@ export class MemoryReflexApp {
     }
     this.runtimeInjection.markRetrieval(this.runtimeGateKey(state), {
       needId: need?.id ?? null, reason, source: "schedule", sync: false
+    });
+    this.runtimeExplain.recordRecall(this.runtimeGateKey(state), {
+      needId: need?.id ?? null, need, reason, source: "schedule", sync: false, route: null
     });
     const view = this.view(state, mode);
     // Capture the task boundary at scheduling time. A result that returns after
@@ -1410,6 +1423,12 @@ export class MemoryReflexApp {
           sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
           facts: rankedFacts.length, successors, partial, durationMs: durationMs ?? null, route: result?.route ?? null
         });
+        if (!partial) {
+          this.runtimeExplain.recordRecall(this.runtimeGateKey(state), {
+            needId: need.id, need, reason, source: "async_ready", sync: false,
+            route: result?.route ?? null, durationMs: durationMs ?? null
+          });
+        }
         this.indexFacts(view, rankedFacts);
         const existing = view.candidates.get(need.id)?.facts ?? [];
         const merged = mergeRanked(existing, rankedFacts, { max: this.config.limits.maxCandidates, need, decisionFrame: state.decisionFrame, config: this.config });
@@ -1631,9 +1650,21 @@ export class MemoryReflexApp {
     const mode = this.mode;
     const runtimeGateKey = this.runtimeGateKey(state);
     const runtimeGateEnabled = this.runtimeEnabled(state);
-    this.runtimeInjection.beginAttempt(runtimeGateKey, {
+    const gateAttempt = this.runtimeInjection.beginAttempt(runtimeGateKey, {
       turn: payload.turn, step: payload.step, mode, enabled: runtimeGateEnabled
     });
+    this.runtimeExplain.beginAttempt({
+      sessionId: runtimeGateKey,
+      attemptId: gateAttempt?.id ?? null,
+      turn: payload.turn, step: payload.step, mode, enabled: runtimeGateEnabled,
+      requestSeq: this.runtimeInjection.snapshot(runtimeGateKey).requestSeq ?? null
+    });
+    const explainNeeds = new Map();
+    for (const openNeed of state.needs?.values?.() ?? []) explainNeeds.set(openNeed.id, openNeed);
+    for (const openNeed of state.shadowView?.needs?.values?.() ?? []) explainNeeds.set(openNeed.id, openNeed);
+    for (const openNeed of explainNeeds.values()) {
+      this.runtimeExplain.recordNeed(runtimeGateKey, openNeed, state.needBasis?.get(openNeed.id) ?? null, state);
+    }
     if (mode === "off") {
       this.runtimeInjection.markAbstained(runtimeGateKey, "mode_off");
       return decision;
@@ -1752,6 +1783,9 @@ export class MemoryReflexApp {
       state.turnNewNeeds++;
       stimulusNeedCount++;
       this.logAdmission(n, s, state);
+      state.needBasis ??= new Map();
+      state.needBasis.set(n.id, { type: s?.type ?? null, tool: s?.tool ?? null, text: s?.text ?? "", isError: s?.isError === true, failureClass: s?.failureClass ?? null, step: state.step, turn: state.turn });
+      this.runtimeExplain.recordNeed(runtimeGateKey, n, state.needBasis.get(n.id), state);
       // P1: a pool candidate is checked before any backend call. Entering the
       // pool is not knowledge; selection still runs validity/context/gain.
       const poolMatched = this.matchActivationPool({ state, view, need: n, mode });
@@ -1889,6 +1923,9 @@ export class MemoryReflexApp {
       const facts = this.candidatesFor(view, need.id, state.step);
       if (facts.length) this.runtimeInjection.markCandidates(runtimeGateKey, {
         needId: need.id, factIds: facts.map((fact) => fact.id), source: "pre-step"
+      });
+      if (facts.length) this.runtimeExplain.recordCandidates(runtimeGateKey, {
+        needId: need.id, facts, source: "pre-step"
       });
     }
     if (!runtimeGateEnabled) {
@@ -2138,6 +2175,7 @@ export class MemoryReflexApp {
       });
     }
     const runtimePassedFacts = selection.groups.flatMap((group) => (group.facts ?? []).map((fact) => fact.id));
+    this.runtimeExplain.recordSelection(runtimeGateKey, { selection, needs: open });
     this.runtimeInjection.markPassed(runtimeGateKey, {
       needId: selection.groups[0]?.need?.id ?? null,
       factIds: runtimePassedFacts,
@@ -2229,10 +2267,19 @@ export class MemoryReflexApp {
         for (const f of g.facts) f.lastUsedStep = payload.step;
         transitionNeed(g.need, "partially_satisfied", { lastInjectedStep: payload.step, injectionCount: (g.need.injectionCount ?? 0) + 1 });
       }
+      this.runtimeExplain.recordShadow(runtimeGateKey, {
+        needIds: selection.groups.map((group) => group.need?.id).filter(Boolean),
+        factIds: runtimePassedFacts
+      });
       this.runtimeInjection.markAbstained(runtimeGateKey, "shadow_only");
       return decision;
     }
     if (attempt.message) {
+      this.runtimeExplain.recordSerialized(runtimeGateKey, {
+        needIds: selection.groups.map((group) => group.need?.id).filter(Boolean),
+        factIds: runtimePassedFacts,
+        messageId: attempt.message.id ?? null
+      });
       for (const g of selection.groups) {
         for (const f of g.facts) f.lastUsedStep = payload.step;
         // Injection is not satisfaction (§11.1). The need stays partially
@@ -2310,6 +2357,9 @@ export class MemoryReflexApp {
     this.emitFeedbackRows(state, toolStartRows, this.handoffObservation(args, { kind: "tool_start", tool: exec.name, outcome: "tool_start", step: state.step }));
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       this.logAdmission(need, stimulus, state);
+      state.needBasis ??= new Map();
+      state.needBasis.set(need.id, { type: stimulus?.type ?? null, tool: stimulus?.tool ?? null, text: stimulus?.text ?? "", isError: stimulus?.isError === true, failureClass: stimulus?.failureClass ?? null, step: state.step, turn: state.turn });
+      this.runtimeExplain.recordNeed(this.runtimeGateKey(state), need, state.needBasis.get(need.id), state);
       this.scheduleRecall({ state, need, mode: this.mode, reason: "predictive_prefetch" });
     }
   }
@@ -2428,6 +2478,9 @@ export class MemoryReflexApp {
     }
     for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
       this.logAdmission(need, stimulus, state);
+      state.needBasis ??= new Map();
+      state.needBasis.set(need.id, { type: stimulus?.type ?? null, tool: stimulus?.tool ?? null, text: stimulus?.text ?? "", isError: stimulus?.isError === true, failureClass: stimulus?.failureClass ?? null, step: state.step, turn: state.turn });
+      this.runtimeExplain.recordNeed(this.runtimeGateKey(state), need, state.needBasis.get(need.id), state);
       this.scheduleRecall({ state, need, mode: this.mode, reason: isError ? "tool_result" : "success_observation" });
     }
   }
@@ -2475,9 +2528,10 @@ export class MemoryReflexApp {
     const state = this.store.get(session?.id ?? session?.sessionId ?? "unknown") ?? this.store.get(session?.agentId ?? "");
     if (!state || state.disabled) return;
     if (event?.type === "request/header") {
-      this.runtimeInjection.markRequestHeader(this.runtimeGateKey(state), {
-        seq: event.seq ?? null, at: event.time ?? Date.now()
-      });
+      const runtimeKey = this.runtimeGateKey(state);
+      const at = event.time ?? Date.now();
+      this.runtimeInjection.markRequestHeader(runtimeKey, { seq: event.seq ?? null, at });
+      this.runtimeExplain.recordRequest(runtimeKey, { seq: event.seq ?? null, at });
     }
     if (event?.type === "user/message") {
       const message = event.data ?? {};
@@ -2552,6 +2606,9 @@ export class MemoryReflexApp {
             step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state)
           })) {
             this.logAdmission(need, stimulus, state);
+      state.needBasis ??= new Map();
+      state.needBasis.set(need.id, { type: stimulus?.type ?? null, tool: stimulus?.tool ?? null, text: stimulus?.text ?? "", isError: stimulus?.isError === true, failureClass: stimulus?.failureClass ?? null, step: state.step, turn: state.turn });
+      this.runtimeExplain.recordNeed(this.runtimeGateKey(state), need, state.needBasis.get(need.id), state);
             this.scheduleRecall({ state, need, mode: this.mode, reason: "compaction" });
           }
         }
@@ -2638,6 +2695,7 @@ export class MemoryReflexApp {
         : (gate.enabled ? "active" : "disabled");
     return {
       ...gate,
+      explain: this.runtimeExplain.snapshot(key),
       configuredMode,
       effective,
       canInject: configuredMode === "active" && gate.enabled === true,

@@ -5,6 +5,8 @@ export function makeConfig(overrides = {}) {
   const dir = `D:/OpenVikingData/_work/test-audit/${process.pid}-${++seq}`;
   const cfg = normalizeConfig({
     mode: "active",
+    // Existing integration tests exercise the ON path; production default is OFF.
+    runtimeInjection: { enabled: true, defaultEnabled: true },
     scope: { project: "test-project" },
     retrieval: { route: "find" },
     // Legacy tests target scheduling/injection mechanics with terse fixtures.
