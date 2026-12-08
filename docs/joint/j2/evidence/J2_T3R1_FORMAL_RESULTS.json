@@ -65,7 +65,28 @@
         "messages": 3,
         "tools": 6
       },
-      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-a-1796715025082\\workspace"
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-a-1796715025082\\workspace",
+      "subCapAudit": {
+        "completionRequests": 8,
+        "promptTokens": 42346,
+        "completionTokens": 6890,
+        "completionTotalTokens": 49236,
+        "toolCalls": 44,
+        "memoryToolCalls": 0,
+        "initialRecall": 0,
+        "limits": {
+          "promptTokens": 50000,
+          "completionTokens": 10000,
+          "totalTokens": 60000,
+          "modelRequests": 20,
+          "toolCalls": 25,
+          "memoryRetrievals": 12,
+          "agentSteps": 20
+        },
+        "exceeded": [
+          "tool_calls"
+        ]
+      }
     },
     "B": {
       "runId": "j2-t3r1-b-1796715163972",
@@ -118,7 +139,26 @@
         "messages": 4,
         "tools": 30
       },
-      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-b-1796715163972\\workspace"
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-b-1796715163972\\workspace",
+      "subCapAudit": {
+        "completionRequests": 5,
+        "promptTokens": 49787,
+        "completionTokens": 974,
+        "completionTotalTokens": 50761,
+        "toolCalls": 8,
+        "memoryToolCalls": 3,
+        "initialRecall": 1,
+        "limits": {
+          "promptTokens": 50000,
+          "completionTokens": 10000,
+          "totalTokens": 60000,
+          "modelRequests": 20,
+          "toolCalls": 25,
+          "memoryRetrievals": 12,
+          "agentSteps": 20
+        },
+        "exceeded": []
+      }
     },
     "C": {
       "runId": "j2-t3r1-c-1796715254576",
@@ -234,7 +274,26 @@
         "messages": 3,
         "tools": 6
       },
-      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-c-1796715254576\\workspace"
+      "workspace": "D:\\OpenVikingData\\_work\\j2-runs\\j2-t3r1-c-1796715254576\\workspace",
+      "subCapAudit": {
+        "completionRequests": 8,
+        "promptTokens": 46670,
+        "completionTokens": 3330,
+        "completionTotalTokens": 50000,
+        "toolCalls": 12,
+        "memoryToolCalls": 0,
+        "initialRecall": 0,
+        "limits": {
+          "promptTokens": 50000,
+          "completionTokens": 10000,
+          "totalTokens": 60000,
+          "modelRequests": 20,
+          "toolCalls": 25,
+          "memoryRetrievals": 12,
+          "agentSteps": 20
+        },
+        "exceeded": []
+      }
     },
     "D": {
       "runId": "j2-t3r1-d-1796715354835",
@@ -367,7 +426,26 @@
         "FJ2-002",
         "FJ2-003"
       ],
-      "note": "only FJ2-001 was selected and serialized in the first request; the other two were recall candidates"
+      "note": "only FJ2-001 was selected and serialized in the first request; the other two were recall candidates",
+      "subCapAudit": {
+        "completionRequests": 6,
+        "promptTokens": 21063,
+        "completionTokens": 1397,
+        "completionTotalTokens": 22460,
+        "toolCalls": 6,
+        "memoryToolCalls": 0,
+        "initialRecall": 1,
+        "limits": {
+          "promptTokens": 50000,
+          "completionTokens": 10000,
+          "totalTokens": 60000,
+          "modelRequests": 20,
+          "toolCalls": 25,
+          "memoryRetrievals": 12,
+          "agentSteps": 20
+        },
+        "exceeded": []
+      }
     }
   },
   "ledgerTotals": {
@@ -383,13 +461,104 @@
       "perRunMaxTokens": 60000,
       "perRunMaxWallClockMs": 600000
     },
-    "violation": null
+    "violation": null,
+    "completionRequests": 27,
+    "embeddingCalls": 9,
+    "completionTokens": 12591,
+    "embeddingTokens": 1157,
+    "completionTotalTokens": 172457,
+    "totalTokensCheck": 173614
   },
   "observations": [
-    "A and B hit the per-run 60k token cap before implementing; both are valid budget-terminated failures.",
+    "A and B hit the per-run 60k token cap before implementing. B is a clean budget-terminated failure; A is additionally confounded by 44 tool calls, over the 25-tool-call task limit.",
     "C passed the hidden judge 10/10 without any memory injection and hit the per-run cap after saving a correct solution; this is strong evidence that T3-R1 is partly solvable from model prior and weakens any claim that memory caused success.",
-    "D passed 10/10 with FJ2-001 injected before the first request; D used 23,617 tokens and 15 calls, lower than A/B/C, but C also passed without memory.",
+    "D passed 10/10 with FJ2-001 injected before the first request; D used 23,617 ledger tokens (6 model requests plus 9 local embedding calls), lower than A/B/C, but C also passed without memory.",
     "B's first request contained the official OpenViking recall block with FJ2-001/002/003; B then searched instead of editing and hit the cap.",
-    "D's first request contains the Reflex memory block and FJ2-001; the audit links R15 task Need -> initial recall (3 facts, 173 ms) -> step-1 inject FJ2-001."
-  ]
+    "D's first request contains the Reflex memory block and FJ2-001; the audit links R15 task Need -> initial recall (3 facts, 173 ms) -> step-1 inject FJ2-001.",
+    "A made 44 tool calls, exceeding the 25-tool-call task limit; this sub-cap was not enforced by the proxy. A's 0/10 is therefore not a clean budget-only failure.",
+    "Post-hoc sub-cap audit: B 8 tool calls / 3 memory tool calls / 1 auto-recall, C 12 / 0, D 6 / 0 / 1 initial recall; all prompt and completion token totals were under 50k/10k. Only A's tool-call count exceeded a task sub-cap."
+  ],
+  "subCapAudit": {
+    "note": "Post-hoc audit of the recorded runs. The proxy enforced per-run/overall model-call, token and wall-clock caps; it did not separately enforce the 25-tool-call, 12-memory-retrieval, 50k-prompt or 10k-completion sub-caps. Prompt/completion tokens are summed from exact provider usage.",
+    "runs": {
+      "A": {
+        "completionRequests": 8,
+        "promptTokens": 42346,
+        "completionTokens": 6890,
+        "completionTotalTokens": 49236,
+        "toolCalls": 44,
+        "memoryToolCalls": 0,
+        "initialRecall": 0,
+        "limits": {
+          "promptTokens": 50000,
+          "completionTokens": 10000,
+          "totalTokens": 60000,
+          "modelRequests": 20,
+          "toolCalls": 25,
+          "memoryRetrievals": 12,
+          "agentSteps": 20
+        },
+        "exceeded": [
+          "tool_calls"
+        ]
+      },
+      "B": {
+        "completionRequests": 5,
+        "promptTokens": 49787,
+        "completionTokens": 974,
+        "completionTotalTokens": 50761,
+        "toolCalls": 8,
+        "memoryToolCalls": 3,
+        "initialRecall": 1,
+        "limits": {
+          "promptTokens": 50000,
+          "completionTokens": 10000,
+          "totalTokens": 60000,
+          "modelRequests": 20,
+          "toolCalls": 25,
+          "memoryRetrievals": 12,
+          "agentSteps": 20
+        },
+        "exceeded": []
+      },
+      "C": {
+        "completionRequests": 8,
+        "promptTokens": 46670,
+        "completionTokens": 3330,
+        "completionTotalTokens": 50000,
+        "toolCalls": 12,
+        "memoryToolCalls": 0,
+        "initialRecall": 0,
+        "limits": {
+          "promptTokens": 50000,
+          "completionTokens": 10000,
+          "totalTokens": 60000,
+          "modelRequests": 20,
+          "toolCalls": 25,
+          "memoryRetrievals": 12,
+          "agentSteps": 20
+        },
+        "exceeded": []
+      },
+      "D": {
+        "completionRequests": 6,
+        "promptTokens": 21063,
+        "completionTokens": 1397,
+        "completionTotalTokens": 22460,
+        "toolCalls": 6,
+        "memoryToolCalls": 0,
+        "initialRecall": 1,
+        "limits": {
+          "promptTokens": 50000,
+          "completionTokens": 10000,
+          "totalTokens": 60000,
+          "modelRequests": 20,
+          "toolCalls": 25,
+          "memoryRetrievals": 12,
+          "agentSteps": 20
+        },
+        "exceeded": []
+      }
+    }
+  }
 }
