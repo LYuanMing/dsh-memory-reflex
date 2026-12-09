@@ -1,0 +1,50 @@
+{
+  "schema": "p0.worker-restart.evidence.v1",
+  "generated_at": "2026-12-09T02:05:14.941Z",
+  "state_dir": "D:/OpenVikingData/_work/p59-shadow",
+  "before_restart": {
+    "status_sha256": "a230eadbfd96d26b3317a8df13c8f86051967e9df43d912adac80edabf314731",
+    "pid": 8060,
+    "cycles": 7039,
+    "state": "running",
+    "last_error": "tasks query failed with HTTP status 0",
+    "had_last_scan": false
+  },
+  "after_restart": {
+    "status_sha256": "398439cdcff653793f1007639f3504de25f17bbe955c6c96cf4267c79f95e605",
+    "pid": 36524,
+    "cycles": 6,
+    "state": "running",
+    "last_error": null,
+    "last_error_at": null,
+    "last_error_scope": null,
+    "last_scan": {
+      "at": "2026-12-09T02:05:13.866408Z",
+      "ok": true,
+      "error": null,
+      "consecutive_failures": 0
+    }
+  },
+  "second_instance_probe": {
+    "exit_code": 4,
+    "message": "already running: another shadow worker is already running (pid 36524, lock ...)",
+    "status_sha256_before": "3655FF2BD935F80F457BA280ED05CD43BACCF17832269A4946041F27B1F39475",
+    "status_sha256_after": "3655FF2BD935F80F457BA280ED05CD43BACCF17832269A4946041F27B1F39475",
+    "status_unchanged": true
+  },
+  "tests": {
+    "file": "D:/OpenVikingData/memory_ops/tests/test_production_shadow_worker.py",
+    "passed": 23,
+    "failed": 0,
+    "checked_at": "2026-12-09T09:48:07+08:00"
+  },
+  "conclusions": {
+    "single_consumer": true,
+    "parent_child_are_launcher_and_worker": true,
+    "live_second_instance_status_safe": true,
+    "historical_error_cleared_after_successful_scan": true,
+    "last_scan_available": true,
+    "queue_backlog": 0,
+    "dead_letters": 0
+  }
+}

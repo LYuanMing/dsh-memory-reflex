@@ -1,0 +1,248 @@
+{
+  "schema": "p0.capture-commit.evidence.v1",
+  "generated_at": "2026-12-09T01:59:44.184Z",
+  "target": {
+    "base_url": "http://127.0.0.1:1971",
+    "isolated": true,
+    "config_path": "D:/OpenVikingData/_work/j2-e2e/ov.j2.conf"
+  },
+  "user": {
+    "user_id": "wp_capture_1796781584184",
+    "key_redacted": true
+  },
+  "sessions": {
+    "created": {
+      "A": {
+        "session_id": "wp-A-1796781584575",
+        "auto_commit_policy": {
+          "pending_token_threshold": 1000,
+          "message_count_threshold": 0,
+          "idle_timeout_seconds": 1800,
+          "keep_recent_count": 0,
+          "min_commit_interval_seconds": 0
+        }
+      },
+      "B": {
+        "session_id": "wp-B-1796781584575",
+        "auto_commit_policy": {
+          "pending_token_threshold": 1,
+          "message_count_threshold": 0,
+          "idle_timeout_seconds": 1800,
+          "keep_recent_count": 0,
+          "min_commit_interval_seconds": 0
+        }
+      },
+      "C": {
+        "session_id": "wp-C-1796781584575",
+        "auto_commit_policy": {
+          "pending_token_threshold": 1,
+          "message_count_threshold": 0,
+          "idle_timeout_seconds": 1800,
+          "keep_recent_count": 0,
+          "min_commit_interval_seconds": 0
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "step": "A_below_threshold",
+      "threshold": 1000,
+      "writes": [
+        {
+          "session_id": "wp-A-1796781584575",
+          "message_count": 1,
+          "pending_tokens": 20
+        },
+        {
+          "session_id": "wp-A-1796781584575",
+          "message_count": 2,
+          "pending_tokens": 41
+        }
+      ],
+      "session": {
+        "session_id": "wp-A-1796781584575",
+        "message_count": 2,
+        "commit_count": 0,
+        "pending_tokens": 41,
+        "last_commit_at": "",
+        "last_auto_commit_at": "",
+        "auto_commit_policy": {
+          "pending_token_threshold": 1000,
+          "message_count_threshold": 0,
+          "idle_timeout_seconds": 1800,
+          "keep_recent_count": 0,
+          "min_commit_interval_seconds": 0
+        }
+      },
+      "committed_tasks": 0,
+      "observed": true
+    },
+    {
+      "step": "B_independent_commit",
+      "threshold": 1,
+      "writes": [
+        {
+          "session_id": "wp-B-1796781584575",
+          "message_count": 1,
+          "pending_tokens": 19
+        }
+      ],
+      "session": {
+        "session_id": "wp-B-1796781584575",
+        "message_count": 0,
+        "commit_count": 1,
+        "pending_tokens": 0,
+        "last_commit_at": "2026-12-09T01:59:47.851Z",
+        "last_auto_commit_at": "2026-12-09T01:59:47.851Z",
+        "auto_commit_policy": {
+          "pending_token_threshold": 1,
+          "message_count_threshold": 0,
+          "idle_timeout_seconds": 1800,
+          "keep_recent_count": 0,
+          "min_commit_interval_seconds": 0
+        }
+      },
+      "committed_tasks": 1,
+      "observed": true
+    },
+    {
+      "step": "A_cross_positive_threshold",
+      "patched_policy": {
+        "session_id": "wp-A-1796781584575",
+        "auto_commit_policy": {
+          "pending_token_threshold": 1,
+          "message_count_threshold": 0,
+          "idle_timeout_seconds": 1800,
+          "keep_recent_count": 0,
+          "min_commit_interval_seconds": 0
+        },
+        "memory_extraction_config": {
+          "events": {
+            "tags": []
+          }
+        }
+      },
+      "writes": [
+        {
+          "session_id": "wp-A-1796781584575",
+          "message_count": 3,
+          "pending_tokens": 59
+        }
+      ],
+      "session": {
+        "session_id": "wp-A-1796781584575",
+        "message_count": 0,
+        "commit_count": 1,
+        "pending_tokens": 0,
+        "last_commit_at": "2026-12-09T01:59:49.031Z",
+        "last_auto_commit_at": "2026-12-09T01:59:49.031Z",
+        "auto_commit_policy": {
+          "pending_token_threshold": 1,
+          "message_count_threshold": 0,
+          "idle_timeout_seconds": 1800,
+          "keep_recent_count": 0,
+          "min_commit_interval_seconds": 0
+        }
+      },
+      "committed_tasks": 1,
+      "observed": true
+    },
+    {
+      "step": "archive_isolation",
+      "A": {
+        "archive_uri": "viking://user/wp_capture_1796781584184/sessions/wp-A-1796781584575/history/archive_001",
+        "contains_A1": true,
+        "contains_A2": true,
+        "contains_A3": true,
+        "contains_B1": false,
+        "messages": [
+          {
+            "uri": "viking://user/wp_capture_1796781584184/sessions/wp-A-1796781584575/history/archive_001/messages.jsonl",
+            "sha256": "79f3f9df363ee2e13412ae705361a03e3123e0f53c44f1fbeb93163fcee9dabc",
+            "bytes": 727,
+            "lines": 3
+          }
+        ]
+      },
+      "B": {
+        "archive_uri": "viking://user/wp_capture_1796781584184/sessions/wp-B-1796781584575/history/archive_001",
+        "contains_A1": false,
+        "contains_A2": false,
+        "contains_A3": false,
+        "contains_B1": true,
+        "messages": [
+          {
+            "uri": "viking://user/wp_capture_1796781584184/sessions/wp-B-1796781584575/history/archive_001/messages.jsonl",
+            "sha256": "c75aa79440349c6c63e81fa797bf5ac925f9b8501873bce731f3f9a63bd58bc6",
+            "bytes": 238,
+            "lines": 1
+          }
+        ]
+      },
+      "observed": true
+    },
+    {
+      "step": "duplicate_source_anchor",
+      "writes": [
+        {
+          "session_id": "wp-C-1796781584575",
+          "message_count": 1,
+          "pending_tokens": 16
+        },
+        {
+          "session_id": "wp-C-1796781584575",
+          "message_count": 1,
+          "pending_tokens": 16
+        }
+      ],
+      "source_message_ids": [
+        "src-dup-1"
+      ],
+      "session": {
+        "session_id": "wp-C-1796781584575",
+        "message_count": 0,
+        "commit_count": 2,
+        "pending_tokens": 0,
+        "last_commit_at": "2026-12-09T01:59:51.419Z",
+        "last_auto_commit_at": "2026-12-09T01:59:51.419Z",
+        "auto_commit_policy": {
+          "pending_token_threshold": 1,
+          "message_count_threshold": 0,
+          "idle_timeout_seconds": 1800,
+          "keep_recent_count": 0,
+          "min_commit_interval_seconds": 0
+        }
+      },
+      "committed_tasks": 2,
+      "observed_commits": 2,
+      "dedupe_observed": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "threshold_zero_means_disabled",
+      "detail": "auto_commit_policy.pending_token_threshold=0 is normalized to None by get_token_threshold, so a zero threshold does not mean 'commit after every message'. A positive threshold is required for message-write auto-commit."
+    },
+    {
+      "id": "production_8000_not_reached",
+      "detail": "Production session dsh-session-94ccb47f-38b9-4564-a806-cefa481eaa75 had pending_tokens=2731 against threshold=8000, and its idle scheduler is disabled by configuration. The lack of auto-commit is policy behavior, not capture loss."
+    },
+    {
+      "id": "duplicate_not_deduped_at_server_boundary",
+      "detail": "Sending the same content and source_message_ids twice to a positive-threshold session created a second commit; the OpenViking session API accepts source_message_ids but does not dedupe them at this boundary. Dedupe must happen in the capture/hook layer."
+    }
+  ],
+  "limitations": [
+    "Isolated OpenViking 1971 has extraction disabled, so archives contain raw messages and no memory facts.",
+    "The embedding circuit breaker was open during this run; auto-commit still completed because extraction was disabled.",
+    "No production service was contacted or modified."
+  ],
+  "summary": {
+    "A_below_threshold_no_commit": true,
+    "B_independent_commit": true,
+    "A_positive_threshold_commit": true,
+    "archive_isolation": true,
+    "duplicate_not_deduped": true
+  }
+}

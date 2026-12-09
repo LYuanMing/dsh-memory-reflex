@@ -1,0 +1,114 @@
+diff --git a/memory_ops/tests/test_production_shadow_worker.py b/memory_ops/tests/test_production_shadow_worker.py
+index 0a00000..1111111 100644
+--- a/memory_ops/tests/test_production_shadow_worker.py
++++ b/memory_ops/tests/test_production_shadow_worker.py
+@@ -27,6 +27,8 @@ from memory_ops.production_shadow_worker import (
+     EXIT_EMERGENCY,
+     EXIT_OK,
+     MODE,
++    AlreadyRunning,
++    ShadowError,
+     PHASE,
+     EmergencyStop,
+     NonGetRequestRejected,
+@@ -241,6 +243,13 @@ class ShadowWorkerTestBase(unittest.TestCase):
+         worker.startup()
+         return worker
+ 
++    def simulate_process_death(self, worker):
++        """Rewrite the live lock with a dead pid, as a crashed process would leave it."""
++        path = worker.cfg.lock_path
++        payload = json.loads(path.read_text(encoding="utf-8"))
++        payload["pid"] = 999999
++        path.write_text(json.dumps(payload), encoding="utf-8")
++
+     def add_topic_and_commit(self, worker, env, fact_old="阶段耗时基线为 28 秒。",
+                              fact_new="阶段耗时基线为 31 秒。", task_id=None,
+                              write_diff=True, rel="topics/testproj/topic-a.md"):
+@@ -310,6 +319,7 @@ class NewEventTests(ShadowWorkerTestBase):
+         self.assertEqual(len(second["processed"]), 0)
+         self.assertGreaterEqual(second["scan"]["duplicates"], 1)
+         self.assertEqual(worker.events_processed, 1)
++        self.simulate_process_death(worker)
+         worker2 = self.make_worker()
+         worker2.startup()
+         third = worker2.run_cycle()
+@@ -419,6 +429,7 @@ class NewEventTests(ShadowWorkerTestBase):
+         leased = worker.queue.claim_next(worker.owner, 120.0, 5)
+         self.assertIsNotNone(leased)
+         # simulate a crash mid-lease: a second worker finds the expired lease
++        self.simulate_process_death(worker)
+         worker2 = self.make_worker()
+         worker2.startup()
+         expired = common.iso(common.now_utc() - _dt.timedelta(seconds=60))
+@@ -449,6 +460,7 @@ class NewEventTests(ShadowWorkerTestBase):
+         scan = worker.scan_events()
+         self.assertEqual(scan["enqueued"], 2)
+         # no processing: process "dies" here
++        self.simulate_process_death(worker)
+         worker2 = self.make_worker()
+         worker2.startup()
+         cycle = worker2.run_cycle()
+@@ -476,6 +488,46 @@ class NewEventTests(ShadowWorkerTestBase):
+         self.assertEqual(evidence["executor_enabled"], False)
+ 
+ 
++class WorkerStatusTests(ShadowWorkerTestBase):
++    def test_scan_error_is_timestamped_and_cleared_by_success(self):
++        worker = self.start_worker()
++        original = worker.api.list_completed_commits
++
++        def fail(**kwargs):
++            raise ShadowError(
++                "tasks query failed with HTTP status 0: connection reset by peer")
++
++        worker.api.list_completed_commits = fail
++        worker.run_cycle()
++        self.assertFalse(worker.last_scan["ok"])
++        self.assertEqual(worker.last_scan["consecutive_failures"], 1)
++        self.assertEqual(worker.last_error_scope, "tasks_query")
++        first_at = worker.last_error_at
++        self.assertTrue(first_at)
++        self.assertIn("connection reset by peer", worker.last_error)
++
++        worker.api.list_completed_commits = original
++        cycle = worker.run_cycle()
++        self.assertTrue(worker.last_scan["ok"])
++        self.assertEqual(worker.last_scan["consecutive_failures"], 0)
++        self.assertEqual(worker.last_error_at, first_at)
++        self.assertEqual(worker.last_error_scope, "tasks_query")
++        worker.write_outputs(cycle)
++        status = json.loads(Path(worker.cfg.status_path).read_text(encoding="utf-8"))
++        self.assertTrue(status["last_scan"]["ok"])
++        self.assertEqual(status["last_error_at"], first_at)
++        self.assertEqual(status["last_error_scope"], "tasks_query")
++
++    def test_second_worker_cannot_acquire_live_lock(self):
++        worker = self.start_worker()
++        worker.write_outputs({})
++        before = Path(worker.cfg.status_path).read_bytes()
++        second = self.make_worker()
++        with self.assertRaises(AlreadyRunning):
++            second.run_once()
++        self.assertEqual(Path(worker.cfg.status_path).read_bytes(), before)
++
++
+ class ReadOnlyApiTests(unittest.TestCase):
+     def make_api(self):
+         api = ReadOnlyApi.__new__(ReadOnlyApi)
+@@ -537,6 +589,15 @@ class ReadOnlyApiTests(unittest.TestCase):
+         self.assertEqual(calls[0][1], "user-key")
+         self.assertEqual(api.write_requests, 0)
+ 
++    def test_tasks_query_failure_preserves_transport_detail(self):
++        api = self.make_api()
++        api._request = lambda path, key: (0, {"error": "connection reset by peer"})
++        with self.assertRaises(ShadowError) as ctx:
++            api.list_completed_commits(max_tasks=1, limit=1)
++        message = str(ctx.exception)
++        self.assertIn("HTTP status 0", message)
++        self.assertIn("connection reset by peer", message)
++
+ 
+ class ZeroWriteTests(ShadowWorkerTestBase):
+     def test_zero_write_and_no_executor_instantiation(self):

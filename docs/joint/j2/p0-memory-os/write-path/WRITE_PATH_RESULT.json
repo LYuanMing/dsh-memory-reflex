@@ -1,0 +1,108 @@
+{
+  "schema": "p0.write-path.result.v1",
+  "generated_at": "2026-12-09T02:06:49.641Z",
+  "task": "m15033 write-path recovery",
+  "overall": "PARTIAL_PASS_WITH_OPEN_END_TO_END",
+  "statuses": {
+    "worker": {
+      "status": "production-tested-readonly",
+      "single_consumer": true,
+      "parent_child_launcher": true,
+      "queue_events": 1653,
+      "queue_distinct_ids": 1653,
+      "queue_backlog": 0,
+      "dead_letters": 0,
+      "tests_passed": 23,
+      "tests_failed": 0,
+      "live_restart": true,
+      "second_instance_status_safe": true
+    },
+    "capture_commit": {
+      "status": "isolated-tested",
+      "below_threshold_no_commit": true,
+      "positive_threshold_commit": true,
+      "archive_session_isolation": true,
+      "duplicate_source_anchor_deduped": false,
+      "duplicate_commits": 2,
+      "production_root_cause": "pending 2731 < threshold 8000; idle scheduler disabled; no boundary"
+    },
+    "conflict": {
+      "status": "isolated-tested",
+      "production_logic_modified": false,
+      "tests_passed": 8,
+      "tests_failed": 0,
+      "loss_modes": [
+        "add-only content",
+        "delete intent",
+        "lossy warning without payload"
+      ]
+    },
+    "end_to_end": {
+      "status": "not_started",
+      "reason": "real research task acceptance still open"
+    }
+  },
+  "counts": {
+    "new_model_calls": 0,
+    "production_memory_writes": 0,
+    "production_pending_changes": 0,
+    "production_registry_changes": 0
+  },
+  "artifacts": {
+    "WRITE_PATH_RECOVERY_REPORT.md": {
+      "sha256": "21ca418db557e1825a6eccca28da1ebd23eacc49b275441f4b3df478a5002be2",
+      "bytes": 8084
+    },
+    "WORKER_RESTART_EVIDENCE.json": {
+      "sha256": "ecc099b05b9345b2b7164a561a0a5ff13e730f2a083c1788be1925714cac1a9f",
+      "bytes": 1646
+    },
+    "WORKER_QUEUE_EVIDENCE.json": {
+      "sha256": "00469b6fd8ae0835419d896ece84bf76da6a22a69f24285e70106d8e8fc780ff",
+      "bytes": 6342
+    },
+    "CAPTURE_COMMIT_EVIDENCE.json": {
+      "sha256": "97ad57056be307497f813f90ce6f87e0ac7ad08f345b187d2cabf25a6bbade74",
+      "bytes": 7834
+    },
+    "CONFLICT_RESOLUTION_EVIDENCE.json": {
+      "sha256": "8f3fef18f323b2ada16ca0caf91084c338b029d7ea65c53f52a09468b3b40bc4",
+      "bytes": 2326
+    },
+    "conflict_resolution_v2.py": {
+      "sha256": "fc05b37f651041591f838c6004bd1bb7e5b1fff752b6b505c51d51a6884d7cb8",
+      "bytes": 10237
+    },
+    "test_conflict_resolution_v2.py": {
+      "sha256": "c6c30a524195aef0a381bc7c022f9736fa14d4111f5a43903c6b1849bdca9c73",
+      "bytes": 6185
+    },
+    "capture_commit_evidence.mjs": {
+      "sha256": "6b68d265023fb9b6fb416268aedcccf95244acc4b079c312f1e08e92b2bd7af3",
+      "bytes": 12502
+    },
+    "inspect_worker_queue.py": {
+      "sha256": "1f48c6d648a981a8053f92a92a61e5e66a548cb4d17bf0f4a67123b0e903955f",
+      "bytes": 3122
+    },
+    "WORKER_STATUS_BEFORE_RESTART.json": {
+      "sha256": "a230eadbfd96d26b3317a8df13c8f86051967e9df43d912adac80edabf314731",
+      "bytes": 1333
+    },
+    "production_shadow_worker.patch": {
+      "sha256": "0d41e1796709019be3f454aca70b36a9f1e8ed79174cd76dfeb0e10c3a0d1919",
+      "bytes": 6743
+    },
+    "test_production_shadow_worker.patch": {
+      "sha256": "9c11bf330cdb16dbd02071d1eb6840bf454a1da154b51c2691d96c0690a3b2c9",
+      "bytes": 5122
+    }
+  },
+  "gaps": [
+    "real research task Capture->Commit->Recall->Reflex->Injection->Task Success not run",
+    "capture plugin source-anchor dedupe not proven end-to-end; server boundary does not dedupe",
+    "conflict resolver not integrated/persisted; production code untouched",
+    "worker queue is commit-event queue, not memory-extraction candidate review UI",
+    "no extraction/embedding in isolated capture test"
+  ]
+}

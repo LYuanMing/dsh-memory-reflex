@@ -1,0 +1,143 @@
+diff --git a/memory_ops/production_shadow_worker.py b/memory_ops/production_shadow_worker.py
+index cc1533e..247d231 100644
+--- a/memory_ops/production_shadow_worker.py
++++ b/memory_ops/production_shadow_worker.py
+@@ -640,7 +640,12 @@ class ReadOnlyApi(OvApi):
+                 params["cursor"] = cursor
+             status, data = self.request("GET", "/api/v1/tasks", params)
+             if status != 200:
+-                raise ShadowError("tasks query failed with HTTP status %s" % status)
++                detail = ""
++                if isinstance(data, dict):
++                    detail = str(data.get("error") or data.get("detail") or "").strip()
++                raise ShadowError(
++                    "tasks query failed with HTTP status %s%s"
++                    % (status, ((": " + detail) if detail else "")))
+             result = (data or {}).get("result")
+             if isinstance(result, dict):
+                 page = list(result.get("items") or [])
+@@ -791,7 +796,7 @@ class ShadowLock:
+         if self.path.exists():
+             self.previous = self.holder()
+             pid = int((self.previous or {}).get("pid") or 0)
+-            if pid and pid != os.getpid() and pid_alive(pid):
++            if pid and pid_alive(pid):
+                 raise AlreadyRunning(
+                     "another shadow worker is already running (pid %d, lock %s)"
+                     % (pid, self.path))
+@@ -1814,6 +1819,11 @@ class ShadowWorker:
+         self.after_fingerprint: Optional[Dict[str, Any]] = None
+         self.production_check: Dict[str, Any] = {}
+         self.last_error: Optional[str] = None
++        self.last_error_at: Optional[str] = None
++        self.last_error_scope: Optional[str] = None
++        self.last_scan: Dict[str, Any] = {
++            "at": None, "ok": None, "error": None, "consecutive_failures": 0,
++        }
+         self.last_cycle: Dict[str, Any] = {}
+         self.safety_violations_at_start = 0
+         self.fail_next = 0
+@@ -2002,10 +2012,24 @@ class ShadowWorker:
+             tasks = self.api.list_completed_commits(
+                 max_tasks=self.cfg.max_scan_tasks, limit=self.cfg.scan_limit)
+         except Exception as exc:
+-            stats["errors"].append("scan failed: %s" % exc)
++            previous = self.last_scan or {}
++            failures = int(previous.get("consecutive_failures") or 0) + 1
++            at = now_iso()
++            self.last_scan = {
++                "at": at, "ok": False, "error": str(exc),
++                "consecutive_failures": failures,
++            }
+             self.last_error = str(exc)
++            self.last_error_at = at
++            self.last_error_scope = "tasks_query"
++            stats["errors"].append("scan failed: %s" % exc)
++            self.logger.warning("scan failed (%d consecutive): %s", failures, exc)
+             stats["duration_seconds"] = round(time.time() - started, 3)
+             return stats
++        self.last_scan = {
++            "at": now_iso(), "ok": True, "error": None,
++            "consecutive_failures": 0,
++        }
+         stats["tasks_scanned"] = len(tasks)
+         for task in tasks:
+             try:
+@@ -2311,6 +2335,8 @@ class ShadowWorker:
+                 self.metrics_state.add(events_refused=1)
+                 self.metrics_state.save()
+                 self.last_error = str(exc)
++                self.last_error_at = now_iso()
++                self.last_error_scope = "event"
+                 self.logger.warning("event %s refused: %s", current_id, exc)
+             except Exception as exc:
+                 current_id = str(event.get("event_id") or event_id)
+@@ -2334,6 +2360,8 @@ class ShadowWorker:
+                 self.metrics_state.set(last_error=truncate(error, 1000))
+                 self.metrics_state.save()
+                 self.last_error = truncate(error, 1000)
++                self.last_error_at = now_iso()
++                self.last_error_scope = "event"
+             budget.spend_event()
+             processed.append(outcome)
+             if outcome.get("status") == "failed":
+@@ -2483,6 +2511,9 @@ class ShadowWorker:
+             },
+             "last_cycle": self.last_cycle,
+             "last_error": self.last_error,
++            "last_error_at": self.last_error_at,
++            "last_error_scope": self.last_error_scope,
++            "last_scan": self.last_scan,
+         }
+         return metrics
+ 
+@@ -2605,6 +2636,9 @@ class ShadowWorker:
+             "last_cycle_at": (run_summary or {}).get("finished_at"),
+             "last_cycle_duration_seconds": (run_summary or {}).get("duration_seconds"),
+             "last_error": self.last_error,
++            "last_error_at": self.last_error_at,
++            "last_error_scope": self.last_error_scope,
++            "last_scan": self.last_scan,
+             "emergency_stop_file": str(self.cfg.emergency_stop_path),
+             "stop_request_file": str(self.cfg.stop_request_path),
+             "state_dir": str(self.cfg.state_path),
+@@ -2622,6 +2656,22 @@ class ShadowWorker:
+ 
+     def shutdown(self, reason: str = "exit") -> None:
+         self.stop_reason = self.stop_reason or reason
++        if not self.initialized and not self.lock_taken:
++            # A second instance that lost the lock must not publish status,
++            # metrics, or evidence over the live worker's files.
++            owned = self.lock_taken
++            try:
++                if owned:
++                    self.lock.release()
++                    self.lock_taken = False
++            except Exception as exc:  # pragma: no cover - defensive
++                self.logger.warning("failed to release lock: %s", exc)
++            try:
++                if owned and self.cfg.pid_path.exists():
++                    self.cfg.pid_path.unlink()
++            except OSError:
++                pass
++            return
+         try:
+             after = fingerprint_tree(self.cfg.memories_root, sample=40,
+                                      label="production_memories_after")
+@@ -2661,6 +2711,7 @@ class ShadowWorker:
+             self.write_outputs(self.last_cycle or {}, state=state)
+         except Exception as exc:  # pragma: no cover - defensive
+             self.logger.error("failed to write final outputs: %s", exc)
++        owned_lock = self.lock_taken
+         try:
+             if self.lock_taken:
+                 self.lock.release()
+@@ -2668,7 +2719,7 @@ class ShadowWorker:
+         except Exception as exc:  # pragma: no cover - defensive
+             self.logger.warning("failed to release lock: %s", exc)
+         try:
+-            if self.cfg.pid_path.exists():
++            if owned_lock and self.cfg.pid_path.exists():
+                 self.cfg.pid_path.unlink()
+         except OSError:
+             pass
