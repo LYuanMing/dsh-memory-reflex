@@ -60,6 +60,12 @@ Principal findings:
 
 P0 itself was static/offline. No production service was queried.
 
+Note: `docs/joint/j2/reflex2/probes/COMPACTION_CONTRACT_PROBE.json` is the
+**pre-fix baseline** (`passed: true`, `defectConfirmed: true`). Re-running the probe against
+this commit is expected to print `passed: false` / `defectConfirmed: false` because the
+compaction defect no longer reproduces. That is post-fix behavior, not a new failure. The
+zero-call harness is the current pass/fail gate.
+
 ## 2. Implemented P1–P5 modules
 
 ### P1 — SessionTaskModel
@@ -272,7 +278,9 @@ Before any real-task experiment or production consideration, the next isolated s
 ## 8. Reproduction
 
     cd D:/OpenVikingData/dsh-memory-reflex
+    # historical pre-fix baseline: on this fixed commit it should report defectConfirmed=false
     node docs/joint/j2/reflex2/probes/compaction-contract-probe.mjs
+    # current pass/fail gate: 18/18 checks, exits non-zero on failure
     node docs/joint/j2/reflex2/zero-call/reflex2-zero-call.mjs
     npm test
 
