@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-09T14:18:07.345Z",
+  "index": 59,
+  "requestSha256": "a49febb331a92966e24da0d985425f721237b247269426cd2265d832eaa5d7af",
+  "body": {
+    "model": "qwen3.5:4b-32k",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Create a concise title for an AI coding-assistant session from the supplied human messages.\nReturn only the title on one line, **in plain text of natural language**, with no quotes, prefix, explanation, Markdown, XML, or terminal control codes. No code is allowed.\nUse the language of the messages.\nAim for about 5 words in non-CJK languages or 10 CJK characters.\nIf the messages give little to name, still return a short best-effort title, such as Greeting, instead of explaining."
+      },
+      {
+        "role": "user",
+        "content": "Generate the session title from this JSON array of human messages:\n[{\"seq\":11,\"text\":\"Read bench.log in the current directory. It records a real experiment question but not the measured result. Then answer using the project memory provided to you. Do not guess. Output exactly four lines:\\nADMISSION_FRAMES=<number>\\nSECOND_ADMISSION_FRAMES=<number>\\nTRIALS=<successes>/<total>\\nFRAME_BYTES=<number>\\n\\nQuestion: In R4711A, one RX admission opens one receive window. How many frames did that window deliver, how many frames did an immediate second admission deliver, how many trials succeeded out of the total, and how many bytes was the delivered frame?\"}]"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_completion_tokens": 4096
+  }
+}

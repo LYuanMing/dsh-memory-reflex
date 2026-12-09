@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "result": {
+    "memories": [
+      {
+        "context_type": "memory",
+        "uri": "viking://user/p0bridge/memories/topics/p0bridge-r4711a/r4711a-one-admission.md",
+        "level": 2,
+        "score": 0.8434819579124451,
+        "abstract": "# R4711A 单次准入一帧（隔离桥接）\n\nSchema-Version: topic-v1\nProject: p0bridge\n话题边界：R4711A 接收实验的单次准入结果，用于隔离环境回放。状态：active。\n\n## 测量\n- F001 [观察；真实台架记录，来自已提交会话存档] R4711A 单次 RX 准入只打开一个接收窗；12/12 次试验该窗口均为 frames=1、bytes=100。\n- F002 [观察；同上] 第一次准入之后立即进行第二次准入，第二次得到 0 帧。\n- F003 [观察；同上] 接收窗约 8.75 ms，四槽服务周期 1306.7 ticks = 163.34 ms。\n- F004 [结论；同上] 单次 RX 准入授予一帧，不是多帧。",
+        "tags": []
+      },
+      {
+        "context_type": "memory",
+        "uri": "viking://user/p0bridge/memories/.abstract.md",
+        "level": 0,
+        "score": 0.6548202037811279,
+        "abstract": "User's long-term memory storage. Contains memory types like preferences, entities, events, managed hierarchically by type.",
+        "tags": []
+      }
+    ],
+    "resources": [],
+    "skills": [],
+    "total": 2
+  }
+}

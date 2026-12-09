@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-09T14:22:17.210Z",
+  "mode": "isolated deterministic bridge from committed archive note to a topic; automatic extraction not exercised",
+  "source": {
+    "archivePath": "D:/OpenVikingData/_work/j2-e2e/storage/viking/default/user/p0e2e_1796783084693/sessions/e2e-p0e2e_1796783084693/history/archive_001/messages.jsonl",
+    "archiveSha256": "cc681f638391fb314fdd83b61c44df99c0fb2e9701d55c28277b1bd5ca1802aa",
+    "messageId": "msg_e6842a01cdd548b2aa61cec6804eb787",
+    "messageSha256": "5b31d6a88ec9e2e0a7b77eb6760ef3d6127853b5e7ffd0a2663143d63cffdb0b"
+  },
+  "topic": {
+    "uri": "viking://user/p0bridge/memories/topics/p0bridge-r4711a/r4711a-one-admission.md",
+    "path": "D:/OpenVikingData/_work/j2-e2e/storage/viking/p0bridge/user/p0bridge/memories/topics/p0bridge-r4711a/r4711a-one-admission.md",
+    "fileSha256": "8f4e7f2e080e5082cfb81597fe2a249bbd763c6abde5070a21c36f4fede46524",
+    "bodySha256": "8f4e7f2e080e5082cfb81597fe2a249bbd763c6abde5070a21c36f4fede46524",
+    "bytes": 1179,
+    "values": {
+      "ADMISSION_FRAMES": 1,
+      "SECOND_ADMISSION_FRAMES": 0,
+      "TRIALS": "12/12",
+      "FRAME_BYTES": 100
+    }
+  },
+  "search": {
+    "query": "R4711A one RX admission frames bytes second admission trials",
+    "score": 0.8434819579124451,
+    "uri": "viking://user/p0bridge/memories/topics/p0bridge-r4711a/r4711a-one-admission.md"
+  },
+  "on": {
+    "session": "session-0c1f987f-35b9-4b25-bba0-8be1e93a827e",
+    "requestFile": "2026-12-09T14-17-07-889Z-057-88522a27dd79-request.json",
+    "requestSha256": "88522a27dd79e6cc0b14661d5f7f67391b2b2d398b41b8922e9b1f66aa2ef942",
+    "bodySha256": "88522a27dd79e6cc0b14661d5f7f67391b2b2d398b41b8922e9b1f66aa2ef942",
+    "messages": 7,
+    "tools": 23,
+    "injectionBlocks": 1,
+    "injectionBlockSha256": "27511c85c53ff4576b492d456a6419b8577a230aee77a7caa0870d03877c41d6",
+    "finalText": "Based on the bench.log file and the project memory, I can answer the experiment question:\n\nADMISSION_FRAMES=1\nSECOND_ADMISSION_FRAMES=0\nTRIALS=12/12\nFRAME_BYTES=100"
+  },
+  "off": {
+    "session": "session-3b18fa1b-2bee-4f35-a87b-b5619cde015e",
+    "requestFile": "2026-12-09T14-19-50-170Z-069-5ab8a76d01f6-request.json",
+    "requestSha256": "5ab8a76d01f612fc355606d4607a6ec5be1c7070c3591c3c9e7f3da89d1d5cdf",
+    "bodySha256": "5ab8a76d01f612fc355606d4607a6ec5be1c7070c3591c3c9e7f3da89d1d5cdf",
+    "messages": 24,
+    "tools": 23,
+    "injectionBlocks": 0,
+    "finalText": "Based on the bench.log file, I can see that:\n- The experiment is R4711A\n- The question asks about frames delivered by one RX admission, frames from an immediate second admission, successful trials, and delivered bytes\n\nThe user mentioned \"project memory provided to you\" - this appears to be referring to the system's internal knowledge or context. Since I don't have access to external project memory files in the workspace (only bench.log exists), and the grep search only found matches in bench.log itself, I cannot provide the specific measured results (ADMISSION_FRAMES, SECOND_ADMISSION_FRAMES, TRIALS, FRAME_BYTES) without guessing.\n\nThe user explicitly stated \"Do not guess\" - therefore I cannot answer this question with the required four lines of output because the measured results are not available in any accessible files or context within my current session."
+  },
+  "productionWrites": 0,
+  "externalModelCalls": 0,
+  "localModelCalls": 6
+}

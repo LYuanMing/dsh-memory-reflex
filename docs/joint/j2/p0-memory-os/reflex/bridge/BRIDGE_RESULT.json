@@ -1,0 +1,73 @@
+{
+  "status": "PASS_ISOLATED_END_TO_END_DETERMINISTIC_BRIDGE",
+  "date": "2026-12-09",
+  "task": "Read bench.log, then answer R4711A one-admission values from project memory: ADMISSION_FRAMES, SECOND_ADMISSION_FRAMES, TRIALS, FRAME_BYTES.",
+  "source": {
+    "archivePath": "D:/OpenVikingData/_work/j2-e2e/storage/viking/default/user/p0e2e_1796783084693/sessions/e2e-p0e2e_1796783084693/history/archive_001/messages.jsonl",
+    "archiveSha256": "cc681f638391fb314fdd83b61c44df99c0fb2e9701d55c28277b1bd5ca1802aa",
+    "messageId": "msg_e6842a01cdd548b2aa61cec6804eb787",
+    "messageSha256": "5b31d6a88ec9e2e0a7b77eb6760ef3d6127853b5e7ffd0a2663143d63cffdb0b"
+  },
+  "bridge": {
+    "kind": "deterministic_template_from_committed_archive_note",
+    "topicUri": "viking://user/p0bridge/memories/topics/p0bridge-r4711a/r4711a-one-admission.md",
+    "topicSha256": "8f4e7f2e080e5082cfb81597fe2a249bbd763c6abde5070a21c36f4fede46524",
+    "bytes": 1179,
+    "automaticExtractionExercised": false
+  },
+  "recall": {
+    "query": "R4711A one RX admission frames bytes second admission trials",
+    "score": 0.8434819579124451,
+    "hit": true
+  },
+  "on": {
+    "session": "session-0c1f987f-35b9-4b25-bba0-8be1e93a827e",
+    "requestFile": "ON_CAPTURE/2026-12-09T14-17-07-889Z-057-88522a27dd79-request.json",
+    "requestSha256": "88522a27dd79e6cc0b14661d5f7f67391b2b2d398b41b8922e9b1f66aa2ef942",
+    "injectionBlocks": 1,
+    "needId": "need-baf2eb21-08f0-4c77-9895-82aa2e6bfcba",
+    "needGap": "definition",
+    "factNativeId": "F001",
+    "factId": "F72a041625b",
+    "stage": 4,
+    "stageName": "injected_into_request",
+    "output": {
+      "ADMISSION_FRAMES": 1,
+      "SECOND_ADMISSION_FRAMES": 0,
+      "TRIALS": "12/12",
+      "FRAME_BYTES": 100
+    }
+  },
+  "off": {
+    "session": "session-3b18fa1b-2bee-4f35-a87b-b5619cde015e",
+    "requestFile": "OFF_CAPTURE/2026-12-09T14-19-50-170Z-069-5ab8a76d01f6-request.json",
+    "requestSha256": "5ab8a76d01f612fc355606d4607a6ec5be1c7070c3591c3c9e7f3da89d1d5cdf",
+    "injectionBlocks": 0,
+    "inventedValues": false,
+    "answered": false
+  },
+  "verification": {
+    "file": "BRIDGE_VERIFICATION.json",
+    "passed": 25,
+    "failed": 0
+  },
+  "safety": {
+    "productionWrites": 0,
+    "externalModelCalls": 0,
+    "productionServicesTouched": [
+      "none"
+    ],
+    "isolatedServices": [
+      "OpenViking 127.0.0.1:1971",
+      "Ollama 127.0.0.1:11434",
+      "local OpenAI proxy 127.0.0.1:18931"
+    ]
+  },
+  "caveats": [
+    "Deterministic bridge, not automatic model extraction; automatic extraction remains unverified.",
+    "Single local-model task pair; not a population quality estimate.",
+    "The four values had to be combined into one fact because selection groups by fact and injected only one fact; this is an implementation lesson, not a product conclusion.",
+    "Production memory was not written; production Reflex remains shadow/default OFF.",
+    "The isolated topic file retained a v2 MEMORY_FIELDS block under the v3 block, and the 1971 search abstract stayed on the earlier observation text after reindex; Reflex injected the current full F001, so this is an index/metadata staleness limitation, not a failure of the injection path."
+  ]
+}

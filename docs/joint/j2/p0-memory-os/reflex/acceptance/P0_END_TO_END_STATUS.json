@@ -1,5 +1,5 @@
 {
-  "verdict": "PARTIAL_PASS_REFLEX_WITH_CAPTURE_GAP",
+  "verdict": "PARTIAL_PASS_DETERMINISTIC_BRIDGE_WITH_AUTOMATIC_EXTRACTION_GAP",
   "date": "2026-12-09",
   "components": {
     "worker": {
@@ -35,19 +35,27 @@
       "evidence": "PAIRED_AB_RESULT.json"
     },
     "newCaptureToTopicRecall": {
-      "status": "unverified",
-      "reason": "local qwen extraction produced empty topic / zero memory_diff; committed archive is not indexed as searchable memory and no deterministic bridge was applied"
+      "status": "isolated-tested-deterministic-bridge",
+      "evidence": "../bridge/BRIDGE_MANIFEST.json",
+      "reason": "committed archive note was bridged to an isolated topic by a deterministic template; 1971 search hit score 0.843; Reflex injected F001 stage 4; automatic model extraction remains unverified"
+    },
+    "bridge": {
+      "status": "isolated-tested-deterministic-bridge",
+      "evidence": "../bridge/BRIDGE_MANIFEST.json"
     }
   },
   "counts": {
     "productionWrites": 0,
     "externalModelCalls": 0,
     "localModelCalls": 2,
-    "tasks": 1
+    "tasks": 1,
+    "bridgeLocalModelRuns": 6
   },
   "artifacts": {
     "report": "REFLEX_LIVE_ACCEPTANCE.md",
     "verification": "VERIFICATION.json",
-    "paired": "PAIRED_AB_RESULT.json"
+    "paired": "PAIRED_AB_RESULT.json",
+    "bridgeReport": "../bridge/BRIDGE_REPORT.md",
+    "bridgeManifest": "../bridge/BRIDGE_MANIFEST.json"
   }
 }

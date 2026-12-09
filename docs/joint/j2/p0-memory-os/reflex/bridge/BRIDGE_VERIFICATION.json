@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-09T14:27:43.612Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "source archive hash",
+      "ok": true,
+      "detail": "cc681f638391fb314fdd83b61c44df99c0fb2e9701d55c28277b1bd5ca1802aa"
+    },
+    {
+      "name": "source note contains measured values",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source note message id matches",
+      "ok": true,
+      "detail": "msg_e6842a01cdd548b2aa61cec6804eb787"
+    },
+    {
+      "name": "topic hash",
+      "ok": true,
+      "detail": "8f4e7f2e080e5082cfb81597fe2a249bbd763c6abde5070a21c36f4fede46524"
+    },
+    {
+      "name": "topic has ADMISSION_FRAMES",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "topic has SECOND_ADMISSION_FRAMES",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "topic has TRIALS",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "topic has FRAME_BYTES",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "topic values",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "search hit",
+      "ok": true,
+      "detail": "viking://user/p0bridge/memories/topics/p0bridge-r4711a/r4711a-one-admission.md"
+    },
+    {
+      "name": "search score >= 0.8",
+      "ok": true,
+      "detail": 0.8434819579124451
+    },
+    {
+      "name": "ON request body hash",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ON request has one injection block",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ON injection has F001 and all values",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ON injection need gap definition",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ON request has 23 tools",
+      "ok": true,
+      "detail": 23
+    },
+    {
+      "name": "ON final exact values",
+      "ok": true,
+      "detail": "Based on the bench.log file and the project memory, I can answer the experiment question:\n\nADMISSION_FRAMES=1\nSECOND_ADMISSION_FRAMES=0\nTRIALS=12/12\nFRAME_BYTES=100"
+    },
+    {
+      "name": "OFF request has zero injection blocks",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "OFF final does not invent values",
+      "ok": true,
+      "detail": "Based on the bench.log file, I can see that:\n- The experiment is R4711A\n- The question asks about frames delivered by one RX admission, frames from an immediate second admission, successful trials, an"
+    },
+    {
+      "name": "audit has one stage-4 injection",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "audit fact id matches injected fact",
+      "ok": true,
+      "detail": "F72a041625b"
+    },
+    {
+      "name": "ON request sha matches capture",
+      "ok": true,
+      "detail": "88522a27dd79e6cc0b14661d5f7f67391b2b2d398b41b8922e9b1f66aa2ef942"
+    },
+    {
+      "name": "OFF request sha matches capture",
+      "ok": true,
+      "detail": "5ab8a76d01f612fc355606d4607a6ec5be1c7070c3591c3c9e7f3da89d1d5cdf"
+    },
+    {
+      "name": "no production writes declared",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no external model calls declared",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "passed": 25,
+  "failed": 0
+}
