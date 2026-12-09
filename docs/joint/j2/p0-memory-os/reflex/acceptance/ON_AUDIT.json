@@ -1,0 +1,5945 @@
+[
+  {
+    "ts": "2026-12-09T13:51:32.243Z",
+    "kind": "agent_created",
+    "agentId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "source": "startup",
+    "mode": "active",
+    "build": {
+      "fingerprint": "sha256:e0c803c74bb37d43943e6deac435fd2929ddde28ae4e9b4ca26f5c13c1878bd1",
+      "version": "0.1.0",
+      "files": 87
+    },
+    "child": false,
+    "childReason": null,
+    "childMode": "disabled"
+  },
+  {
+    "ts": "2026-12-09T13:51:32.346Z",
+    "kind": "decision_frame",
+    "decisionKey": "df-ab694ab8d4cb",
+    "objective": "这是一个真实的串口烧录故障任务。",
+    "pendingDecision": "回答或推进：之后系统会给出项目记忆，请只依据项目记忆解释原因。",
+    "decisionConfidence": 0.65,
+    "status": "unknown",
+    "known": 0,
+    "required": 0,
+    "missing": 0,
+    "entities": 5,
+    "observations": 1,
+    "updatedAtStep": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.349Z",
+    "kind": "need_admitted",
+    "id": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+    "needKind": "constraint",
+    "needLayer": "local",
+    "persistent": false,
+    "gap": "condition",
+    "blocking": true,
+    "ruleId": "R2",
+    "stimulus": "user-message",
+    "tool": null,
+    "questionChars": 42,
+    "decisionId": "df-ab694ab8d4cb",
+    "focus": "真实",
+    "requiredAttribute": "condition",
+    "stimulusChars": 195,
+    "longMessage": false,
+    "step": 1,
+    "turn": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.352Z",
+    "kind": "cognitive_context",
+    "taskSummary": "这是一个真实的串口烧录故障任务。；之后系统会给出项目记忆，请只依据项目记忆解释原因。",
+    "recentTools": [],
+    "lastError": null,
+    "entities": [
+      "真实",
+      "串口烧录故障任务",
+      "之后系统",
+      "给出项目记忆",
+      "只依据项目记忆解释原因"
+    ],
+    "openNeeds": 1,
+    "injectedFacts": 0,
+    "pressureRatio": null,
+    "knownTopicUris": 0
+  },
+  {
+    "ts": "2026-12-09T13:51:32.872Z",
+    "kind": "fact_ranking",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+    "decisionKey": "df-ab694ab8d4cb",
+    "candidates": 213,
+    "top": [
+      {
+        "id": "Fcd1b276eaf",
+        "score": 0.50799,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 0,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.059,
+          "decision": 0.042,
+          "evidence": 0.8,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.45,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "F55ee76c7b7",
+        "score": 0.492699,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 0,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.059,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.38875,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "Fbbb0176d37",
+        "score": 0.485912,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 0,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.029,
+          "decision": 0,
+          "evidence": 0.8,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.315,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "F32467fa7e0",
+        "score": 0.399412,
+        "components": {
+          "entity": 0,
+          "attribute": 1,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.029,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": true,
+          "binding": 0.3,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "F88c97bec59",
+        "score": 0.253578,
+        "components": {
+          "entity": 0,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.029,
+          "decision": 0.042,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.3,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      }
+    ]
+  },
+  {
+    "ts": "2026-12-09T13:51:32.882Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F023|0f9800cf338956e33bc8",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.883Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/tx-rx-progress-and-offline-mode.md|F196|94b1e09f8c8083b5fb92",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.884Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F072|e1259197f66626f7b8c7",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.885Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/board-a-burn-recipe-and-identity.md|F026|a602c538831929b74d21",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.886Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burn-verification-and-itcm-conflict.md|F008|f84272ed88f6b9cd4ad3",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.887Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F062|e2696c5893c23cfeda59",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.888Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F103|305d62324dbcea9b0883",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.889Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F004|f757b15ff31a9b5256d8",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.890Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F041|cb70fe6c0be8935a1775",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.892Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F074|1322ff4983edadd541ab",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.894Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md|F002|9122e094a75f0d07965f",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.895Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F022|ee613cee9892a480fa95",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.895Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F036|e322f49ca15159d38d52",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.896Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md|F006|d788faea4c43b3ed71f8",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.897Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F057|e66c02e58f3d33643798",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.898Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F059|4082e4e3f3504222205d",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.899Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F001|18eff706e799933243fe",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.900Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F005|0d23b939fa4839612f2e",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.901Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F121|2b3804d591170dcf1612",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.902Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F003|3a7519038e17d1af4d2f",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.903Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md|F005|d01c3c2a80bfc8190e0c",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.904Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F027|5f6fa6ed899cf6c75d9d",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.904Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F014|fe8138c830ea112b2aa4",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.905Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F028|abd57a2875526a89c086",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.906Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F051|e09a5e7efe339532faf6",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.907Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F011|410843d7e9761e4fcd42",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.908Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md|F009|87efa54c88d3b593a3bc",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.909Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F007|ba17da3f99acad95111b",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.910Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F036|8e8d1caf6a5909cd1914",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.911Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F043|74f5da4dd407186f9e56",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.912Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-phy-tx-on-air-witness.md|F003|829777cc0703afecf2eb",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.914Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F025|5a33db1287203c20c45f",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.915Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F107|b9668ca979984e2f294d",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.916Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F024|6a8cea540075f1b654a6",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.917Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F015|72ae1eede4acd89b25f3",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.918Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F120|aae1d6b38a55dc603be5",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.919Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/board-a-burn-recipe-and-identity.md|F004|2084b492c7fd8cdb0e76",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.920Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F034|98040e5f4e21abb2031d",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.922Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F028|fe9d5a2d6a0508c2ea7b",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.923Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-phy-tx-on-air-witness.md|F004|0e2430ef8a23cb66024c",
+    "reason": "capacity",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:32.924Z",
+    "kind": "activation_pool_upsert",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 1,
+    "lane": "task",
+    "source": "sync_blocking",
+    "needId": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+    "facts": 64,
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 29871,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 24,
+        "local": 0
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24
+      },
+      "tombstones": 40,
+      "updates": 64,
+      "evictions": 40,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:32.926Z",
+    "kind": "activation_discovery_scheduled",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 1,
+    "trigger": "task",
+    "needId": "discover-2a34c53b-0854-4842-a30d-2f0d42fcb1f4",
+    "taskChars": 42,
+    "entities": [],
+    "pool": "primary"
+  },
+  {
+    "ts": "2026-12-09T13:51:32.946Z",
+    "kind": "abstain_no_gap_coverage",
+    "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+    "gap": "condition",
+    "candidates": 64,
+    "candidateIds": [
+      "Fcd1b276eaf",
+      "F55ee76c7b7",
+      "Fbbb0176d37",
+      "F32467fa7e0",
+      "F88c97bec59",
+      "Fc64324069b",
+      "Fb9a0fd4e15",
+      "Fb3a18ccfdd",
+      "F1d45fdc89e",
+      "F103e9ef0f4",
+      "F0906a6919d",
+      "F29ed111f12",
+      "F86f729f8f6",
+      "F1d36672142",
+      "F52f06f009d",
+      "F5c3ad45017",
+      "F78f96e0485",
+      "Fcbb49e0d6e",
+      "F7c669812ba",
+      "Fcb27cd3338",
+      "F3ee38d881d",
+      "F8bc163dc7d",
+      "Fd373911e63",
+      "F30b0985ee6",
+      "Fb178b4fb8d",
+      "Fa9e1b8e5cd",
+      "F2eced45adb",
+      "F8adb0ada0d",
+      "F5b7e84b36e",
+      "Fae943de13a",
+      "Fbcef6d7488",
+      "F1c37ec1600",
+      "Fa4a0b516f7",
+      "F28d2460aa6",
+      "Fb3f77721ec",
+      "Fe210367d7a",
+      "F28ea526e4e",
+      "F4b9d531863",
+      "F4738e9167a",
+      "F19568e2d11",
+      "F926a0e1bc5",
+      "F4a3d7a2098",
+      "F66d9615e1b",
+      "F0f4bedbd05",
+      "Ff2eda1b432",
+      "F420fe172e2",
+      "F8beabcf7c2",
+      "F5f5f61b391",
+      "F729f6d196e",
+      "F0670fbdc9e",
+      "Ffbf69ac621",
+      "F2166ae5cc1",
+      "Ff3f58bd902",
+      "F0ae293c3a7",
+      "Ffb1f0fe285",
+      "F9c8c538f53",
+      "Fcff88f85fa",
+      "Fb22bc6e453",
+      "F8c8a0f5bb4",
+      "F89fcb614d7",
+      "Fc178fc70c2",
+      "F7d16445f1e",
+      "F8531ef9c1b",
+      "F4c927614d8"
+    ],
+    "mode": "inferred"
+  },
+  {
+    "ts": "2026-12-09T13:51:32.949Z",
+    "kind": "pre_step_decision",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "turn": 1,
+    "step": 1,
+    "mode": "active",
+    "decisionFrame": {
+      "decisionKey": "df-ab694ab8d4cb",
+      "objective": "这是一个真实的串口烧录故障任务。",
+      "pendingDecision": "回答或推进：之后系统会给出项目记忆，请只依据项目记忆解释原因。",
+      "decisionConfidence": 0.65,
+      "status": "uncertain",
+      "known": 0,
+      "required": 1,
+      "missing": 1,
+      "entities": 5,
+      "observations": 1,
+      "updatedAtStep": 1
+    },
+    "needs": [
+      {
+        "id": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "kind": "constraint",
+        "gap": "condition",
+        "question": "这是一个真实的串口烧录故障任务。；之后系统会给出项目记忆，请只依据项目记忆解释原因。",
+        "blocking": true,
+        "decisionId": "df-ab694ab8d4cb",
+        "focus": "真实",
+        "requiredAttribute": "condition"
+      }
+    ],
+    "candidates": [
+      {
+        "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "candidateIds": [
+          "Fcd1b276eaf",
+          "F55ee76c7b7",
+          "Fbbb0176d37",
+          "F32467fa7e0",
+          "F88c97bec59",
+          "Fc64324069b",
+          "Fb9a0fd4e15",
+          "Fb3a18ccfdd",
+          "F1d45fdc89e",
+          "F103e9ef0f4",
+          "F0906a6919d",
+          "F29ed111f12",
+          "F86f729f8f6",
+          "F1d36672142",
+          "F52f06f009d",
+          "F5c3ad45017",
+          "F78f96e0485",
+          "Fcbb49e0d6e",
+          "F7c669812ba",
+          "Fcb27cd3338",
+          "F3ee38d881d",
+          "F8bc163dc7d",
+          "Fd373911e63",
+          "F30b0985ee6",
+          "Fb178b4fb8d",
+          "Fa9e1b8e5cd",
+          "F2eced45adb",
+          "F8adb0ada0d",
+          "F5b7e84b36e",
+          "Fae943de13a",
+          "Fbcef6d7488",
+          "F1c37ec1600",
+          "Fa4a0b516f7",
+          "F28d2460aa6",
+          "Fb3f77721ec",
+          "Fe210367d7a",
+          "F28ea526e4e",
+          "F4b9d531863",
+          "F4738e9167a",
+          "F19568e2d11",
+          "F926a0e1bc5",
+          "F4a3d7a2098",
+          "F66d9615e1b",
+          "F0f4bedbd05",
+          "Ff2eda1b432",
+          "F420fe172e2",
+          "F8beabcf7c2",
+          "F5f5f61b391",
+          "F729f6d196e",
+          "F0670fbdc9e",
+          "Ffbf69ac621",
+          "F2166ae5cc1",
+          "Ff3f58bd902",
+          "F0ae293c3a7",
+          "Ffb1f0fe285",
+          "F9c8c538f53",
+          "Fcff88f85fa",
+          "Fb22bc6e453",
+          "F8c8a0f5bb4",
+          "F89fcb614d7",
+          "Fc178fc70c2",
+          "F7d16445f1e",
+          "F8531ef9c1b",
+          "F4c927614d8"
+        ],
+        "candidateOrigins": {
+          "topic": 64
+        }
+      }
+    ],
+    "selectedOrigins": {},
+    "decision": "abstain",
+    "groups": [],
+    "context": null,
+    "abstained": [
+      {
+        "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "reason": "gap_not_covered",
+        "rejected": [
+          {
+            "fact": {
+              "id": "Fcd1b276eaf",
+              "nativeId": "F004",
+              "revision": "1a2dc072c7f269c2efbdd2d9f6c78ae2376494f7",
+              "native": true,
+              "statement": "源里的 banner 必须被真实代码引用并打印，否则 `-Os` + gc-sections 照样丢掉；最终在 `sle_uart_server_init()` 打一行身份串，既保符号又给出「新镜像独有字符串」判据。",
+              "tags": [
+                "配置",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "comment",
+              "sourceOrder": 3,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "banner",
+                "gc-sections",
+                "sle_uart_server_init",
+                "源里",
+                "被真实代码引用",
+                "打印",
+                "否则",
+                "照样丢掉",
+                "最终",
+                "打一行身份串",
+                "既保符号又给出",
+                "新镜像独有字符串",
+                "判据"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.50799
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "F55ee76c7b7",
+              "nativeId": "F052",
+              "revision": "0d557583c5507dacdc9de05b0470293e89576528",
+              "native": true,
+              "statement": "受控无 NV 包由 `tools/make_controlled_package.py <tag> --apply` 出包（tag 必须含真实 `ROLE<n>`）；验戳：COM15 读串口 banner，COM20 用 `hi_dbg.py cmd \"mem8 …\"` 读 flash（`0x901826ED@ARCH_R2845A` 附近）。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 52,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "tools",
+                "make_controlled_package.py",
+                "apply",
+                "ROLE",
+                "COM15",
+                "banner",
+                "COM20",
+                "hi_dbg.py",
+                "mem8",
+                "flash",
+                "x901826ED",
+                "ARCH_R2845A",
+                "受控无",
+                "包由",
+                "出包",
+                "含真实",
+                "验戳",
+                "读串口",
+                "附近"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292636,
+              "_relevance": 0.492699
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "Fbbb0176d37",
+              "nativeId": "F002",
+              "revision": "50b03d44f84578257db4ae2f5bb36a62e7fbfee0",
+              "native": true,
+              "statement": "mkfw 要求 ELF 里存在字面量 `BUILD_STAMP <stamp>`；`set_stamp.py` 只改 modem_raw 的 `text_03.c`，且 `const char` 会被 gc-sections 丢掉、`#if` 常量比较会被折叠。可行写法：`const volatile char banner[] = \"BUILD_STAMP sle_uart_client\";` 并在真实代码路径里读一次。",
+              "tags": [
+                "配置",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "assertion",
+              "sourceOrder": 1,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "ELF",
+                "BUILD_STAMP",
+                "stamp",
+                "set_stamp.py",
+                "modem_raw",
+                "text_03.c",
+                "gc-sections",
+                "volatile",
+                "banner",
+                "sle_uart_client",
+                "里存",
+                "字面量",
+                "只改",
+                "丢掉",
+                "常量比较",
+                "被折叠",
+                "可行写法",
+                "真实代码路径里读一次"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.485912
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F32467fa7e0",
+              "nativeId": "F022",
+              "revision": "943a95e431d7c783e7883e7d5cb6bdadf96b2bbd",
+              "native": true,
+              "statement": "这块板不需要 BOOT 跳线或拨码开关，官方步骤只提\"按一下复位按键\"；\"拨码开关上拨到 000 烧录模式\"出自 BearPi-HM Micro，不适用于 H2821E。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 21,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "BOOT",
+                "BearPi-HM",
+                "Micro",
+                "H2821E",
+                "这块板不",
+                "跳线",
+                "拨码开关",
+                "官方步骤只提",
+                "按一下复位按键",
+                "拨码开关上拨到",
+                "烧录模式",
+                "出自",
+                "不适用于"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292633,
+              "_relevance": 0.399412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F88c97bec59",
+              "nativeId": "F036",
+              "revision": "7f0b82e7445770e105f31fe7566b7e8f5262cb36",
+              "native": true,
+              "statement": "启动后 1.0 s 送出「按下」动作：J-Link 的 `r`（SWD reset）→ 0.3 s 后 `reset system`；1 s 是实测值，3 s/6 s 都失败（连接窗口只有几百 ms）。之后等 BurnTool 自己退出（正常 60–90 s）。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 28,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "J-Link",
+                "SWD",
+                "reset",
+                "system",
+                "BurnTool",
+                "启动后",
+                "送出",
+                "按下",
+                "动作",
+                "实测值",
+                "失败",
+                "连接窗口只有几百",
+                "之后等",
+                "自己退出",
+                "正常"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "5455a2ae333f5fa692f5537df8a5c1de63b444cf",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292652,
+              "_relevance": 0.253578
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fc64324069b",
+              "nativeId": "F006",
+              "revision": "e743c502260e07be97db9a8229d579896056ff9d",
+              "native": true,
+              "statement": "板 A 烧录假绿（R3545A）：4 次 `burn_bg --com 6 … --verify` 全部 rc=0 / 33–41 s 并打印 `VERIFIED`，但回读仍是旧戳 R3299A，UART 仍只有旧镜像的 `[R3280]/[6t] R682/[Connected param update]`，新加的 R683 打印一次都没出现。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 5,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "R3545A",
+                "burn_bg",
+                "verify",
+                "VERIFIED",
+                "R3299A",
+                "UART",
+                "R3280",
+                "R682",
+                "Connected",
+                "param",
+                "update",
+                "R683",
+                "烧录假绿",
+                "全部",
+                "打印",
+                "回读仍",
+                "旧戳",
+                "仍只有旧镜像",
+                "新加",
+                "打印一次",
+                "没出现"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.249412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fb9a0fd4e15",
+              "nativeId": "F057",
+              "revision": "fe13aadd962d2c04c255fa54c4a1326cb3f2dcd9",
+              "native": true,
+              "statement": "仓库分支约定（用户 2026-11-14 指定）：sparklink-eval 的日常探索与提交只在 `explore-20261113`；`empty_template` 是冻结交付快照，仅在更新交付时从 explore 显式合并；`main` 只读参考；反编译/clean-room 归档仓库 sparklink-eval_bak20261113 只有 `main` 一个分支，提交就直接落在 main。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 57,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "sparklink-eval",
+                "explore-20261113",
+                "empty_template",
+                "explore",
+                "clean-room",
+                "sparklink-eval_bak20261113",
+                "仓库分支约定",
+                "用户",
+                "指定",
+                "日常探索",
+                "提交只",
+                "冻结交付快照",
+                "更新交付时从",
+                "显式合",
+                "只读参考",
+                "反编译",
+                "归档仓库",
+                "分支",
+                "提交",
+                "直接落"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292637,
+              "_relevance": 0.249412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fb3a18ccfdd",
+              "nativeId": "F023",
+              "revision": "2826f6cb7a58696575d59a3823ba0dbd10636c40",
+              "native": true,
+              "statement": "共享 cell 每 slotframe 只有一格，多节点同格齐发必全撞，需要概率门控（`openrandom & 0x3`）。见 `perf/docs/21_FORCED_DIO_AND_SHARED_ALOHA.md`。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 22,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "slotframe",
+                "openrandom",
+                "FORCED_DIO_AND_SHARED_ALOHA.md",
+                "共享",
+                "只有一格",
+                "多节点同格齐发必全撞",
+                "概率门控"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "5455a2ae333f5fa692f5537df8a5c1de63b444cf",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292651,
+              "_relevance": 0.245
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0
+          },
+          {
+            "fact": {
+              "id": "F1d45fdc89e",
+              "nativeId": "F019",
+              "revision": "912d15edd333b6e3cbaa4ae1bbe47a2c36fbf792",
+              "native": true,
+              "statement": "R4609A 轮末台架故障：恢复烧写工厂镜像连续三次 rc=1，最新烧写捕获只有 2–6 字节（板子完全没有串口输出）；`hi_dbg` 探测仍能选中 RV32 目标、J-Link 脚本能跑完 ⇒ 调试链路有响应，但 flash 写不进去。来源不可用。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 17,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "R4609A",
+                "hi_dbg",
+                "RV32",
+                "J-Link",
+                "flash",
+                "轮末台架故障",
+                "恢复烧写工厂镜像连续三次",
+                "最新烧写捕获只",
+                "字节",
+                "板子完全",
+                "串口输出",
+                "探测仍",
+                "选中",
+                "目标",
+                "脚本",
+                "跑完",
+                "调试链路有响应",
+                "写不进去",
+                "来源不可用"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/board-a-burn-recipe-and-identity.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "69edaf5c2420944e2683c5123a46860e74bf94dd",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292644,
+              "_relevance": 0.223824
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "F103e9ef0f4",
+              "nativeId": "F196",
+              "revision": "7ba76dd54b5d32aa0f549b535d97400db264cc02",
+              "native": true,
+              "statement": "离线优先级：① 槽号规则（描述符 `+34` 如何被引擎填写及与 `0x2BB4+idx*260` 的对应）；② `0x8081` 错误位按 `0x221F` 掩码返查；③ 命令表剩余缺口（只有下界的键、143 个 (A,子表) 零覆盖键）。来源不可用。",
+              "tags": [
+                "配置",
+                "用户报告"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "historical_question",
+              "sourceOrder": 3,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "x2BB4",
+                "x8081",
+                "x221F",
+                "离线优先级",
+                "槽号规则",
+                "描述符",
+                "被引擎填写",
+                "对应",
+                "错误位按",
+                "掩码返查",
+                "命令表剩余缺口",
+                "只有下界",
+                "子表",
+                "零覆盖键",
+                "来源不可用"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/tx-rx-progress-and-offline-mode.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "4d43529bbaab5b6fa36b1b1d2ad5ebd2bb90832b",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292630,
+              "_relevance": 0.22
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0
+          },
+          {
+            "fact": {
+              "id": "F0906a6919d",
+              "nativeId": "F059",
+              "revision": "69a7d9102e764a7a1d1e08d54aa7cc80040f9209",
+              "native": true,
+              "statement": "台架动作（构建/烧录/复位/J-Link/电源）由 Agent 自决，不必逐次请示；只有知识库判不了的未知或代价相当且不可逆的路线分歧才走 chatgpt-web-consult（runner 用法见 skill，调用前先核对 --chat URL）。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 59,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "J-Link",
+                "chatgpt-web-consult",
+                "runner",
+                "skill",
+                "URL",
+                "台架动作",
+                "构建",
+                "烧录",
+                "复位",
+                "电源",
+                "自决",
+                "不必逐次请示",
+                "只有知识库判不",
+                "未知",
+                "代价相当且不可逆",
+                "路线分",
+                "歧才走",
+                "用法见",
+                "调用前先核对"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292637,
+              "_relevance": 0.219412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F29ed111f12",
+              "nativeId": "F001",
+              "revision": "a61ad5add85936f0276c8919319ba6e6a75882f5",
+              "native": true,
+              "statement": "P13 按裁决执行（板 B 电源 off→on，2/2；无烧录、无 J-Link、无板 A 复位）：COM5 只有 `boot.` 反复出现（48 s 约 500 次），没有 flashboot banner、没有 `[VRX] arm`；按停止线未释放板 A（2026-11-10）。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 0,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "P13",
+                "J-Link",
+                "COM5",
+                "flashboot",
+                "banner",
+                "VRX",
+                "按裁决执行",
+                "电源",
+                "无烧录",
+                "无板",
+                "复位",
+                "反复出现",
+                "按停止线未释放板"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "8321eab8fcd358e83907912f6291403b99afccad",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292629,
+              "_relevance": 0.219412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "attempt": "no_selection",
+    "runtimeInjection": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "enabled": true,
+      "updatedAt": 1796824292242,
+      "toggleCount": 0,
+      "lastToggleAt": null,
+      "lastToggleSource": null,
+      "requestSeq": null,
+      "requestHeaderAt": null,
+      "stage": 2,
+      "stageName": "candidates_found",
+      "latest": {
+        "id": "runtime-1",
+        "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+        "turn": 1,
+        "step": 1,
+        "mode": "active",
+        "enabled": true,
+        "startedAt": 1796824292341,
+        "updatedAt": 1796824292949,
+        "stage": 2,
+        "stageName": "candidates_found",
+        "needIds": [
+          "need-079615e4-fb2c-4ce7-8377-546019e12e0c"
+        ],
+        "retrievedFactIds": [
+          "Fcd1b276eaf",
+          "F55ee76c7b7",
+          "Fbbb0176d37",
+          "F32467fa7e0",
+          "F88c97bec59",
+          "Fc64324069b",
+          "Fb9a0fd4e15",
+          "Fb3a18ccfdd",
+          "F1d45fdc89e",
+          "F103e9ef0f4",
+          "F0906a6919d",
+          "F29ed111f12",
+          "F86f729f8f6",
+          "F1d36672142",
+          "F52f06f009d",
+          "F5c3ad45017",
+          "F78f96e0485",
+          "Fcbb49e0d6e",
+          "F7c669812ba",
+          "Fcb27cd3338",
+          "F3ee38d881d",
+          "F8bc163dc7d",
+          "Fd373911e63",
+          "F30b0985ee6",
+          "Fb178b4fb8d",
+          "Fa9e1b8e5cd",
+          "F2eced45adb",
+          "F8adb0ada0d",
+          "F5b7e84b36e",
+          "Fae943de13a",
+          "Fbcef6d7488",
+          "F1c37ec1600",
+          "Fa4a0b516f7",
+          "F28d2460aa6",
+          "Fb3f77721ec",
+          "Fe210367d7a",
+          "F28ea526e4e",
+          "F4b9d531863",
+          "F4738e9167a",
+          "F19568e2d11",
+          "F926a0e1bc5",
+          "F4a3d7a2098",
+          "F66d9615e1b",
+          "F0f4bedbd05",
+          "Ff2eda1b432",
+          "F420fe172e2",
+          "F8beabcf7c2",
+          "F5f5f61b391",
+          "F729f6d196e",
+          "F0670fbdc9e",
+          "Ffbf69ac621",
+          "F2166ae5cc1",
+          "Ff3f58bd902",
+          "F0ae293c3a7",
+          "Ffb1f0fe285",
+          "F9c8c538f53",
+          "Fcff88f85fa",
+          "Fb22bc6e453",
+          "F8c8a0f5bb4",
+          "F89fcb614d7",
+          "Fc178fc70c2",
+          "F7d16445f1e",
+          "F8531ef9c1b",
+          "F4c927614d8"
+        ],
+        "passedFactIds": [],
+        "injectedFactIds": [],
+        "abstainReason": "gap_not_covered",
+        "requestSeq": null,
+        "requestHeaderAt": null,
+        "messageId": null,
+        "tokens": null,
+        "error": null,
+        "retrieval": {
+          "reason": "discovery",
+          "source": "discovery",
+          "sync": false,
+          "at": 1796824292925
+        },
+        "lastTriggerAt": 1796824292925,
+        "candidateSource": "pre-step",
+        "rejectedCount": 0,
+        "abstained": [
+          {
+            "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+            "reason": "gap_not_covered"
+          }
+        ]
+      },
+      "history": [
+        {
+          "id": "runtime-1",
+          "turn": 1,
+          "step": 1,
+          "enabled": true,
+          "stage": 2,
+          "stageName": "candidates_found",
+          "at": 1796824292341,
+          "injectedFactIds": [],
+          "abstainReason": "gap_not_covered"
+        }
+      ]
+    },
+    "validityRejected": [],
+    "validityConditional": []
+  },
+  {
+    "ts": "2026-12-09T13:51:33.318Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/decision-frame-runtime.md|F001|fff1ea442ab4742b39fa",
+    "reason": "below_min_keep",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:33.320Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/decision-frame-runtime.md|F002|5fcef6e73eff1b8cfe54",
+    "reason": "below_min_keep",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:33.321Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/decision-frame-runtime.md|F003|8c2aaa66f5767b545e2d",
+    "reason": "below_min_keep",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:33.322Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/decision-frame-runtime.md|F004|84b5271d07733c939347",
+    "reason": "below_min_keep",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:33.323Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burntool-power-sequence.md|F002|29154267c25512e0bde7",
+    "reason": "below_min_keep",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:33.324Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burntool-power-sequence.md|F003|f60171826b8882f88e7c",
+    "reason": "below_min_keep",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:33.326Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burntool-power-sequence.md|F004|9fcf6b36c2402d685c40",
+    "reason": "below_min_keep",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:33.326Z",
+    "kind": "activation_pool_upsert",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 1,
+    "lane": "task",
+    "source": "activation-discovery",
+    "needId": null,
+    "facts": 7,
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 29871,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 24,
+        "local": 0
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24
+      },
+      "tombstones": 47,
+      "updates": 71,
+      "evictions": 47,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:33.327Z",
+    "kind": "activation_discovery_ready",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 1,
+    "needId": "discover-2a34c53b-0854-4842-a30d-2f0d42fcb1f4",
+    "durationMs": 401,
+    "facts": 8,
+    "prepared": 7,
+    "trigger": "task",
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 29871,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 24,
+        "local": 0
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24
+      },
+      "tombstones": 47,
+      "updates": 71,
+      "evictions": 47,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:33.328Z",
+    "kind": "recall_ready",
+    "task": "task-0674a52e-7d7c-40a3-9909-0ba7c87c7687",
+    "need": "discover-2a34c53b-0854-4842-a30d-2f0d42fcb1f4",
+    "route": "B",
+    "facts": 95,
+    "extraFacts": 0,
+    "errors": 0,
+    "mode": "active",
+    "durationMs": 382
+  },
+  {
+    "ts": "2026-12-09T13:51:40.514Z",
+    "kind": "assistant_usage",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "messageId": "6f406e8f-8eca-4376-966e-3a5533b1495a",
+    "turn": 1,
+    "step": 1,
+    "inputTokens": 6628,
+    "outputTokens": 58,
+    "totalTokens": 6686,
+    "cacheReadTokens": null,
+    "cacheWriteTokens": null,
+    "cumulativeTokens": 6686,
+    "requests": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:41.861Z",
+    "kind": "tool_result_observed",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "tool": "pwsh",
+    "isError": true,
+    "failureClass": "domain",
+    "empty": false,
+    "repeated": false,
+    "newEntities": [],
+    "bindings": [],
+    "disclosure": null,
+    "conflicts": [],
+    "successNovelty": false,
+    "successBinding": false,
+    "investigative": true,
+    "chars": 73,
+    "head": "[stderr]\nException: COM15 burn failed: access denied (E7)\r\n[exit code: 1]",
+    "step": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:41.862Z",
+    "kind": "behavior_intent",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 1,
+    "tool": "pwsh",
+    "action": "recovering",
+    "confidence": 0.8,
+    "basis": "tool_error"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.869Z",
+    "kind": "activation_pool_observed",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 1,
+    "touched": 11,
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 29863,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 24,
+        "local": 0
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24,
+        "tool-observation": 11
+      },
+      "tombstones": 47,
+      "updates": 82,
+      "evictions": 47,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:41.870Z",
+    "kind": "need_admitted",
+    "id": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "needKind": "recovery",
+    "needLayer": "local",
+    "persistent": false,
+    "gap": "failure_cause",
+    "blocking": true,
+    "ruleId": "R3",
+    "stimulus": "tool-result",
+    "tool": "pwsh",
+    "questionChars": 129,
+    "decisionId": "df-a7a3c4eda377",
+    "focus": "COM15",
+    "requiredAttribute": "failure_cause",
+    "stimulusChars": 73,
+    "longMessage": null,
+    "step": 1,
+    "turn": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:41.871Z",
+    "kind": "recall_scheduled",
+    "task": "task-feb56bd0-cecc-49fa-a58b-8f8fdd6023f4",
+    "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "reason": "tool_result",
+    "mode": "active",
+    "attempt": 1,
+    "evidenceVersion": 1
+  },
+  {
+    "ts": "2026-12-09T13:51:41.906Z",
+    "kind": "token_pressure",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "pressureTokens": 6628,
+    "projectedTokens": null,
+    "contextWindow": 32768
+  },
+  {
+    "ts": "2026-12-09T13:51:41.909Z",
+    "kind": "decision_frame",
+    "decisionKey": "df-a7a3c4eda377",
+    "objective": "这是一个真实的串口烧录故障任务。",
+    "pendingDecision": "恢复 pwsh 的失败并决定下一步",
+    "decisionConfidence": 0.7,
+    "status": "blocked",
+    "known": 0,
+    "required": 2,
+    "missing": 2,
+    "entities": 9,
+    "observations": 2,
+    "updatedAtStep": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:41.922Z",
+    "kind": "fact",
+    "id": "F002bea5d42"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.927Z",
+    "kind": "fact",
+    "id": "F005b5cddf1"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.928Z",
+    "kind": "fact",
+    "id": "F00995e442d"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.936Z",
+    "kind": "fact",
+    "id": "F01db0ae2d8"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.936Z",
+    "kind": "fact",
+    "id": "F0250335a6a"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.950Z",
+    "kind": "fact",
+    "id": "F029e0237b2"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.951Z",
+    "kind": "fact",
+    "id": "F059ed9f1cb"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.952Z",
+    "kind": "fact",
+    "id": "F0670fbdc9e"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.952Z",
+    "kind": "fact",
+    "id": "F06d29c9390"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.953Z",
+    "kind": "fact",
+    "id": "F08c191b5c0"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.954Z",
+    "kind": "fact",
+    "id": "F0906a6919d"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.955Z",
+    "kind": "fact",
+    "id": "F0a4f9b4410"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.955Z",
+    "kind": "fact",
+    "id": "F0ae293c3a7"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.956Z",
+    "kind": "cognitive_context",
+    "taskSummary": "这是一个真实的串口烧录故障任务。；之后系统会给出项目记忆，请只依据项目记忆解释原因。",
+    "recentTools": [
+      {
+        "name": "pwsh",
+        "argsDigest": "85f4394c",
+        "ok": false
+      }
+    ],
+    "lastError": {
+      "text": "[stderr]\nException: COM15 burn failed: access denied (E7)\r\n[exit code: 1]",
+      "atStep": 1
+    },
+    "entities": [
+      "真实",
+      "串口烧录故障任务",
+      "之后系统",
+      "给出项目记忆",
+      "只依据项目记忆解释原因",
+      "description",
+      "Simulate",
+      "COM15",
+      "throw"
+    ],
+    "openNeeds": 2,
+    "injectedFacts": 0,
+    "pressureRatio": 0.2022705078125,
+    "knownTopicUris": 12
+  },
+  {
+    "ts": "2026-12-09T13:51:41.957Z",
+    "kind": "sync_budget_exhausted",
+    "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "turn": 1,
+    "limit": null
+  },
+  {
+    "ts": "2026-12-09T13:51:41.972Z",
+    "kind": "abstain_no_gap_coverage",
+    "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+    "gap": "condition",
+    "candidates": 64,
+    "candidateIds": [
+      "Fcd1b276eaf",
+      "F55ee76c7b7",
+      "Fbbb0176d37",
+      "F32467fa7e0",
+      "F88c97bec59",
+      "Fc64324069b",
+      "Fb9a0fd4e15",
+      "Fb3a18ccfdd",
+      "F1d45fdc89e",
+      "F103e9ef0f4",
+      "F0906a6919d",
+      "F29ed111f12",
+      "F86f729f8f6",
+      "F1d36672142",
+      "F52f06f009d",
+      "F5c3ad45017",
+      "F78f96e0485",
+      "Fcbb49e0d6e",
+      "F7c669812ba",
+      "Fcb27cd3338",
+      "F3ee38d881d",
+      "F8bc163dc7d",
+      "Fd373911e63",
+      "F30b0985ee6",
+      "Fb178b4fb8d",
+      "Fa9e1b8e5cd",
+      "F2eced45adb",
+      "F8adb0ada0d",
+      "F5b7e84b36e",
+      "Fae943de13a",
+      "Fbcef6d7488",
+      "F1c37ec1600",
+      "Fa4a0b516f7",
+      "F28d2460aa6",
+      "Fb3f77721ec",
+      "Fe210367d7a",
+      "F28ea526e4e",
+      "F4b9d531863",
+      "F4738e9167a",
+      "F19568e2d11",
+      "F926a0e1bc5",
+      "F4a3d7a2098",
+      "F66d9615e1b",
+      "F0f4bedbd05",
+      "Ff2eda1b432",
+      "F420fe172e2",
+      "F8beabcf7c2",
+      "F5f5f61b391",
+      "F729f6d196e",
+      "F0670fbdc9e",
+      "Ffbf69ac621",
+      "F2166ae5cc1",
+      "Ff3f58bd902",
+      "F0ae293c3a7",
+      "Ffb1f0fe285",
+      "F9c8c538f53",
+      "Fcff88f85fa",
+      "Fb22bc6e453",
+      "F8c8a0f5bb4",
+      "F89fcb614d7",
+      "Fc178fc70c2",
+      "F7d16445f1e",
+      "F8531ef9c1b",
+      "F4c927614d8"
+    ],
+    "mode": "inferred"
+  },
+  {
+    "ts": "2026-12-09T13:51:41.973Z",
+    "kind": "pre_step_decision",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "turn": 1,
+    "step": 2,
+    "mode": "active",
+    "decisionFrame": {
+      "decisionKey": "df-a7a3c4eda377",
+      "objective": "这是一个真实的串口烧录故障任务。",
+      "pendingDecision": "恢复 pwsh 的失败并决定下一步",
+      "decisionConfidence": 0.7,
+      "status": "blocked",
+      "known": 0,
+      "required": 2,
+      "missing": 2,
+      "entities": 9,
+      "observations": 2,
+      "updatedAtStep": 2
+    },
+    "needs": [
+      {
+        "id": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "kind": "constraint",
+        "gap": "condition",
+        "question": "这是一个真实的串口烧录故障任务。；之后系统会给出项目记忆，请只依据项目记忆解释原因。",
+        "blocking": true,
+        "decisionId": "df-ab694ab8d4cb",
+        "focus": "真实",
+        "requiredAttribute": "condition"
+      },
+      {
+        "id": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "question": "任务：这是一个真实的串口烧录故障任务。；之后系统会给出项目记忆，请只依据项目记忆解释原因。；工具 pwsh 失败：[stderr] Exception: COM15 burn failed: access denied (E7) [exit code: 1]",
+        "blocking": true,
+        "decisionId": "df-a7a3c4eda377",
+        "focus": "COM15",
+        "requiredAttribute": "failure_cause"
+      }
+    ],
+    "candidates": [
+      {
+        "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "candidateIds": [
+          "Fcd1b276eaf",
+          "F55ee76c7b7",
+          "Fbbb0176d37",
+          "F32467fa7e0",
+          "F88c97bec59",
+          "Fc64324069b",
+          "Fb9a0fd4e15",
+          "Fb3a18ccfdd",
+          "F1d45fdc89e",
+          "F103e9ef0f4",
+          "F0906a6919d",
+          "F29ed111f12",
+          "F86f729f8f6",
+          "F1d36672142",
+          "F52f06f009d",
+          "F5c3ad45017",
+          "F78f96e0485",
+          "Fcbb49e0d6e",
+          "F7c669812ba",
+          "Fcb27cd3338",
+          "F3ee38d881d",
+          "F8bc163dc7d",
+          "Fd373911e63",
+          "F30b0985ee6",
+          "Fb178b4fb8d",
+          "Fa9e1b8e5cd",
+          "F2eced45adb",
+          "F8adb0ada0d",
+          "F5b7e84b36e",
+          "Fae943de13a",
+          "Fbcef6d7488",
+          "F1c37ec1600",
+          "Fa4a0b516f7",
+          "F28d2460aa6",
+          "Fb3f77721ec",
+          "Fe210367d7a",
+          "F28ea526e4e",
+          "F4b9d531863",
+          "F4738e9167a",
+          "F19568e2d11",
+          "F926a0e1bc5",
+          "F4a3d7a2098",
+          "F66d9615e1b",
+          "F0f4bedbd05",
+          "Ff2eda1b432",
+          "F420fe172e2",
+          "F8beabcf7c2",
+          "F5f5f61b391",
+          "F729f6d196e",
+          "F0670fbdc9e",
+          "Ffbf69ac621",
+          "F2166ae5cc1",
+          "Ff3f58bd902",
+          "F0ae293c3a7",
+          "Ffb1f0fe285",
+          "F9c8c538f53",
+          "Fcff88f85fa",
+          "Fb22bc6e453",
+          "F8c8a0f5bb4",
+          "F89fcb614d7",
+          "Fc178fc70c2",
+          "F7d16445f1e",
+          "F8531ef9c1b",
+          "F4c927614d8"
+        ],
+        "candidateOrigins": {
+          "topic": 64
+        }
+      },
+      {
+        "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+        "candidateIds": [],
+        "candidateOrigins": {}
+      }
+    ],
+    "selectedOrigins": {},
+    "decision": "abstain",
+    "groups": [],
+    "context": null,
+    "abstained": [
+      {
+        "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "reason": "gap_not_covered",
+        "rejected": [
+          {
+            "fact": {
+              "id": "Fcd1b276eaf",
+              "nativeId": "F004",
+              "revision": "1a2dc072c7f269c2efbdd2d9f6c78ae2376494f7",
+              "native": true,
+              "statement": "源里的 banner 必须被真实代码引用并打印，否则 `-Os` + gc-sections 照样丢掉；最终在 `sle_uart_server_init()` 打一行身份串，既保符号又给出「新镜像独有字符串」判据。",
+              "tags": [
+                "配置",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "comment",
+              "sourceOrder": 3,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "banner",
+                "gc-sections",
+                "sle_uart_server_init",
+                "源里",
+                "被真实代码引用",
+                "打印",
+                "否则",
+                "照样丢掉",
+                "最终",
+                "打一行身份串",
+                "既保符号又给出",
+                "新镜像独有字符串",
+                "判据"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.50799
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "F55ee76c7b7",
+              "nativeId": "F052",
+              "revision": "0d557583c5507dacdc9de05b0470293e89576528",
+              "native": true,
+              "statement": "受控无 NV 包由 `tools/make_controlled_package.py <tag> --apply` 出包（tag 必须含真实 `ROLE<n>`）；验戳：COM15 读串口 banner，COM20 用 `hi_dbg.py cmd \"mem8 …\"` 读 flash（`0x901826ED@ARCH_R2845A` 附近）。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 52,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "tools",
+                "make_controlled_package.py",
+                "apply",
+                "ROLE",
+                "COM15",
+                "banner",
+                "COM20",
+                "hi_dbg.py",
+                "mem8",
+                "flash",
+                "x901826ED",
+                "ARCH_R2845A",
+                "受控无",
+                "包由",
+                "出包",
+                "含真实",
+                "验戳",
+                "读串口",
+                "附近"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292636,
+              "_relevance": 0.492699
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "Fbbb0176d37",
+              "nativeId": "F002",
+              "revision": "50b03d44f84578257db4ae2f5bb36a62e7fbfee0",
+              "native": true,
+              "statement": "mkfw 要求 ELF 里存在字面量 `BUILD_STAMP <stamp>`；`set_stamp.py` 只改 modem_raw 的 `text_03.c`，且 `const char` 会被 gc-sections 丢掉、`#if` 常量比较会被折叠。可行写法：`const volatile char banner[] = \"BUILD_STAMP sle_uart_client\";` 并在真实代码路径里读一次。",
+              "tags": [
+                "配置",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "assertion",
+              "sourceOrder": 1,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "ELF",
+                "BUILD_STAMP",
+                "stamp",
+                "set_stamp.py",
+                "modem_raw",
+                "text_03.c",
+                "gc-sections",
+                "volatile",
+                "banner",
+                "sle_uart_client",
+                "里存",
+                "字面量",
+                "只改",
+                "丢掉",
+                "常量比较",
+                "被折叠",
+                "可行写法",
+                "真实代码路径里读一次"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.485912
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F32467fa7e0",
+              "nativeId": "F022",
+              "revision": "943a95e431d7c783e7883e7d5cb6bdadf96b2bbd",
+              "native": true,
+              "statement": "这块板不需要 BOOT 跳线或拨码开关，官方步骤只提\"按一下复位按键\"；\"拨码开关上拨到 000 烧录模式\"出自 BearPi-HM Micro，不适用于 H2821E。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 21,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "BOOT",
+                "BearPi-HM",
+                "Micro",
+                "H2821E",
+                "这块板不",
+                "跳线",
+                "拨码开关",
+                "官方步骤只提",
+                "按一下复位按键",
+                "拨码开关上拨到",
+                "烧录模式",
+                "出自",
+                "不适用于"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292633,
+              "_relevance": 0.399412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F88c97bec59",
+              "nativeId": "F036",
+              "revision": "7f0b82e7445770e105f31fe7566b7e8f5262cb36",
+              "native": true,
+              "statement": "启动后 1.0 s 送出「按下」动作：J-Link 的 `r`（SWD reset）→ 0.3 s 后 `reset system`；1 s 是实测值，3 s/6 s 都失败（连接窗口只有几百 ms）。之后等 BurnTool 自己退出（正常 60–90 s）。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 28,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "J-Link",
+                "SWD",
+                "reset",
+                "system",
+                "BurnTool",
+                "启动后",
+                "送出",
+                "按下",
+                "动作",
+                "实测值",
+                "失败",
+                "连接窗口只有几百",
+                "之后等",
+                "自己退出",
+                "正常"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "5455a2ae333f5fa692f5537df8a5c1de63b444cf",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292652,
+              "_relevance": 0.253578
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fc64324069b",
+              "nativeId": "F006",
+              "revision": "e743c502260e07be97db9a8229d579896056ff9d",
+              "native": true,
+              "statement": "板 A 烧录假绿（R3545A）：4 次 `burn_bg --com 6 … --verify` 全部 rc=0 / 33–41 s 并打印 `VERIFIED`，但回读仍是旧戳 R3299A，UART 仍只有旧镜像的 `[R3280]/[6t] R682/[Connected param update]`，新加的 R683 打印一次都没出现。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 5,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "R3545A",
+                "burn_bg",
+                "verify",
+                "VERIFIED",
+                "R3299A",
+                "UART",
+                "R3280",
+                "R682",
+                "Connected",
+                "param",
+                "update",
+                "R683",
+                "烧录假绿",
+                "全部",
+                "打印",
+                "回读仍",
+                "旧戳",
+                "仍只有旧镜像",
+                "新加",
+                "打印一次",
+                "没出现"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.249412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fb9a0fd4e15",
+              "nativeId": "F057",
+              "revision": "fe13aadd962d2c04c255fa54c4a1326cb3f2dcd9",
+              "native": true,
+              "statement": "仓库分支约定（用户 2026-11-14 指定）：sparklink-eval 的日常探索与提交只在 `explore-20261113`；`empty_template` 是冻结交付快照，仅在更新交付时从 explore 显式合并；`main` 只读参考；反编译/clean-room 归档仓库 sparklink-eval_bak20261113 只有 `main` 一个分支，提交就直接落在 main。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 57,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "sparklink-eval",
+                "explore-20261113",
+                "empty_template",
+                "explore",
+                "clean-room",
+                "sparklink-eval_bak20261113",
+                "仓库分支约定",
+                "用户",
+                "指定",
+                "日常探索",
+                "提交只",
+                "冻结交付快照",
+                "更新交付时从",
+                "显式合",
+                "只读参考",
+                "反编译",
+                "归档仓库",
+                "分支",
+                "提交",
+                "直接落"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292637,
+              "_relevance": 0.249412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fb3a18ccfdd",
+              "nativeId": "F023",
+              "revision": "2826f6cb7a58696575d59a3823ba0dbd10636c40",
+              "native": true,
+              "statement": "共享 cell 每 slotframe 只有一格，多节点同格齐发必全撞，需要概率门控（`openrandom & 0x3`）。见 `perf/docs/21_FORCED_DIO_AND_SHARED_ALOHA.md`。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 22,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "slotframe",
+                "openrandom",
+                "FORCED_DIO_AND_SHARED_ALOHA.md",
+                "共享",
+                "只有一格",
+                "多节点同格齐发必全撞",
+                "概率门控"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "5455a2ae333f5fa692f5537df8a5c1de63b444cf",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292651,
+              "_relevance": 0.245
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0
+          },
+          {
+            "fact": {
+              "id": "F1d45fdc89e",
+              "nativeId": "F019",
+              "revision": "912d15edd333b6e3cbaa4ae1bbe47a2c36fbf792",
+              "native": true,
+              "statement": "R4609A 轮末台架故障：恢复烧写工厂镜像连续三次 rc=1，最新烧写捕获只有 2–6 字节（板子完全没有串口输出）；`hi_dbg` 探测仍能选中 RV32 目标、J-Link 脚本能跑完 ⇒ 调试链路有响应，但 flash 写不进去。来源不可用。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 17,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "R4609A",
+                "hi_dbg",
+                "RV32",
+                "J-Link",
+                "flash",
+                "轮末台架故障",
+                "恢复烧写工厂镜像连续三次",
+                "最新烧写捕获只",
+                "字节",
+                "板子完全",
+                "串口输出",
+                "探测仍",
+                "选中",
+                "目标",
+                "脚本",
+                "跑完",
+                "调试链路有响应",
+                "写不进去",
+                "来源不可用"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/board-a-burn-recipe-and-identity.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "69edaf5c2420944e2683c5123a46860e74bf94dd",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292644,
+              "_relevance": 0.223824
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "F103e9ef0f4",
+              "nativeId": "F196",
+              "revision": "7ba76dd54b5d32aa0f549b535d97400db264cc02",
+              "native": true,
+              "statement": "离线优先级：① 槽号规则（描述符 `+34` 如何被引擎填写及与 `0x2BB4+idx*260` 的对应）；② `0x8081` 错误位按 `0x221F` 掩码返查；③ 命令表剩余缺口（只有下界的键、143 个 (A,子表) 零覆盖键）。来源不可用。",
+              "tags": [
+                "配置",
+                "用户报告"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "historical_question",
+              "sourceOrder": 3,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "x2BB4",
+                "x8081",
+                "x221F",
+                "离线优先级",
+                "槽号规则",
+                "描述符",
+                "被引擎填写",
+                "对应",
+                "错误位按",
+                "掩码返查",
+                "命令表剩余缺口",
+                "只有下界",
+                "子表",
+                "零覆盖键",
+                "来源不可用"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/tx-rx-progress-and-offline-mode.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "4d43529bbaab5b6fa36b1b1d2ad5ebd2bb90832b",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292630,
+              "_relevance": 0.22
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0
+          },
+          {
+            "fact": {
+              "id": "F0906a6919d",
+              "nativeId": "F059",
+              "revision": "69a7d9102e764a7a1d1e08d54aa7cc80040f9209",
+              "native": true,
+              "statement": "台架动作（构建/烧录/复位/J-Link/电源）由 Agent 自决，不必逐次请示；只有知识库判不了的未知或代价相当且不可逆的路线分歧才走 chatgpt-web-consult（runner 用法见 skill，调用前先核对 --chat URL）。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 59,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "J-Link",
+                "chatgpt-web-consult",
+                "runner",
+                "skill",
+                "URL",
+                "台架动作",
+                "构建",
+                "烧录",
+                "复位",
+                "电源",
+                "自决",
+                "不必逐次请示",
+                "只有知识库判不",
+                "未知",
+                "代价相当且不可逆",
+                "路线分",
+                "歧才走",
+                "用法见",
+                "调用前先核对"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292637,
+              "_relevance": 0.219412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F29ed111f12",
+              "nativeId": "F001",
+              "revision": "a61ad5add85936f0276c8919319ba6e6a75882f5",
+              "native": true,
+              "statement": "P13 按裁决执行（板 B 电源 off→on，2/2；无烧录、无 J-Link、无板 A 复位）：COM5 只有 `boot.` 反复出现（48 s 约 500 次），没有 flashboot banner、没有 `[VRX] arm`；按停止线未释放板 A（2026-11-10）。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 0,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "P13",
+                "J-Link",
+                "COM5",
+                "flashboot",
+                "banner",
+                "VRX",
+                "按裁决执行",
+                "电源",
+                "无烧录",
+                "无板",
+                "复位",
+                "反复出现",
+                "按停止线未释放板"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "8321eab8fcd358e83907912f6291403b99afccad",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292629,
+              "_relevance": 0.219412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          }
+        ]
+      },
+      {
+        "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+        "reason": "no_candidates"
+      }
+    ],
+    "rejected": [],
+    "attempt": "no_selection",
+    "runtimeInjection": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "enabled": true,
+      "updatedAt": 1796824292242,
+      "toggleCount": 0,
+      "lastToggleAt": null,
+      "lastToggleSource": null,
+      "requestSeq": 14,
+      "requestHeaderAt": 1796824292960,
+      "stage": 2,
+      "stageName": "candidates_found",
+      "latest": {
+        "id": "runtime-2",
+        "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+        "turn": 1,
+        "step": 2,
+        "mode": "active",
+        "enabled": true,
+        "startedAt": 1796824301908,
+        "updatedAt": 1796824301973,
+        "stage": 2,
+        "stageName": "candidates_found",
+        "needIds": [
+          "need-079615e4-fb2c-4ce7-8377-546019e12e0c"
+        ],
+        "retrievedFactIds": [
+          "Fcd1b276eaf",
+          "F55ee76c7b7",
+          "Fbbb0176d37",
+          "F32467fa7e0",
+          "F88c97bec59",
+          "Fc64324069b",
+          "Fb9a0fd4e15",
+          "Fb3a18ccfdd",
+          "F1d45fdc89e",
+          "F103e9ef0f4",
+          "F0906a6919d",
+          "F29ed111f12",
+          "F86f729f8f6",
+          "F1d36672142",
+          "F52f06f009d",
+          "F5c3ad45017",
+          "F78f96e0485",
+          "Fcbb49e0d6e",
+          "F7c669812ba",
+          "Fcb27cd3338",
+          "F3ee38d881d",
+          "F8bc163dc7d",
+          "Fd373911e63",
+          "F30b0985ee6",
+          "Fb178b4fb8d",
+          "Fa9e1b8e5cd",
+          "F2eced45adb",
+          "F8adb0ada0d",
+          "F5b7e84b36e",
+          "Fae943de13a",
+          "Fbcef6d7488",
+          "F1c37ec1600",
+          "Fa4a0b516f7",
+          "F28d2460aa6",
+          "Fb3f77721ec",
+          "Fe210367d7a",
+          "F28ea526e4e",
+          "F4b9d531863",
+          "F4738e9167a",
+          "F19568e2d11",
+          "F926a0e1bc5",
+          "F4a3d7a2098",
+          "F66d9615e1b",
+          "F0f4bedbd05",
+          "Ff2eda1b432",
+          "F420fe172e2",
+          "F8beabcf7c2",
+          "F5f5f61b391",
+          "F729f6d196e",
+          "F0670fbdc9e",
+          "Ffbf69ac621",
+          "F2166ae5cc1",
+          "Ff3f58bd902",
+          "F0ae293c3a7",
+          "Ffb1f0fe285",
+          "F9c8c538f53",
+          "Fcff88f85fa",
+          "Fb22bc6e453",
+          "F8c8a0f5bb4",
+          "F89fcb614d7",
+          "Fc178fc70c2",
+          "F7d16445f1e",
+          "F8531ef9c1b",
+          "F4c927614d8"
+        ],
+        "passedFactIds": [],
+        "injectedFactIds": [],
+        "abstainReason": "gap_not_covered",
+        "requestSeq": 14,
+        "requestHeaderAt": 1796824292960,
+        "messageId": null,
+        "tokens": null,
+        "error": null,
+        "candidateSource": "pre-step",
+        "rejectedCount": 0,
+        "abstained": [
+          {
+            "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+            "reason": "gap_not_covered"
+          },
+          {
+            "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+            "reason": "no_candidates"
+          }
+        ]
+      },
+      "history": [
+        {
+          "id": "runtime-2",
+          "turn": 1,
+          "step": 2,
+          "enabled": true,
+          "stage": 2,
+          "stageName": "candidates_found",
+          "at": 1796824301908,
+          "injectedFactIds": [],
+          "abstainReason": "gap_not_covered"
+        },
+        {
+          "id": "runtime-1",
+          "turn": 1,
+          "step": 1,
+          "enabled": true,
+          "stage": 2,
+          "stageName": "candidates_found",
+          "at": 1796824292341,
+          "injectedFactIds": [],
+          "abstainReason": "no_selection"
+        }
+      ]
+    },
+    "validityRejected": [],
+    "validityConditional": []
+  },
+  {
+    "ts": "2026-12-09T13:51:42.390Z",
+    "kind": "async_recall_partial",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "needId": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "stepAtReady": 2,
+    "facts": 223,
+    "successors": 0,
+    "partial": true,
+    "durationMs": 379,
+    "route": "B"
+  },
+  {
+    "ts": "2026-12-09T13:51:42.534Z",
+    "kind": "fact_ranking",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "decisionKey": "df-a7a3c4eda377",
+    "candidates": 223,
+    "top": [
+      {
+        "id": "Fe6b4f85b8a",
+        "score": 0.76,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 1,
+          "lexical": 0.2,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.45,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "F8531ef9c1b",
+        "score": 0.742911,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 1,
+          "lexical": 0.258,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.191471,
+          "atomicity": 0.588,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "Fa4ab93dac9",
+        "score": 0.602642,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.151,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": true,
+          "binding": 0.45,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "F515ef3e1cb",
+        "score": 0.577414,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.124,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": true,
+          "binding": 0.23875,
+          "atomicity": 0.417,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "Fd74b811544",
+        "score": 0.543021,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 0,
+          "relatedGap": 0,
+          "grounded": 1,
+          "lexical": 0.146,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": true,
+          "binding": 0.461111,
+          "atomicity": 1,
+          "qualifier": 0.111
+        }
+      }
+    ]
+  },
+  {
+    "ts": "2026-12-09T13:51:42.535Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-phy-tx-on-air-witness.md|F001|bd4f5594dc1465c43ca6",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.536Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F033|6714645690be9dae2b00",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.538Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F073|a5b56635dcdd825b3c9b",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.539Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F100|e9a645cb74802ce25e8e",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.540Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F098|9c45b3f59ec910d55fff",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.541Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F053|31f44b343f6971ffdc4e",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.544Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F032|dc566ebe79c90e7fa7d7",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.545Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F091|51638887429ad8490dad",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.546Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F097|44d36c08ebdb27f49245",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.547Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/board-a-burn-recipe-and-identity.md|F019|1de9c3effbb8246dfa16",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.548Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F070|d5ad729ec95b82d7aa66",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.549Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burntool-power-sequence.md|F001|adf9e0e7f854fcf0fd8f",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.550Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/bench-uart-baudrate-and-board-online-check.md|F005|826207468a840393361d",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.552Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F006|ea1670a18e64ce52acbb",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.553Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F028|fe9d5a2d6a0508c2ea7b",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.554Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F017|88a310c49722af6c4399",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.554Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F111|ca6b18dc1e8612cd9aef",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.555Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F042|2acf3b2ec47b4a68cd64",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.557Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F004|f2ba8808b2b47151da65",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.559Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F120|aae1d6b38a55dc603be5",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.560Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-phy-tx-on-air-witness.md|F005|1ddc71f44ce79c978786",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.561Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/blank-template-boot-loop-debug.md|F008|365e3f6ec25ea0cb460e",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.562Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burn-verification-and-itcm-conflict.md|F015|eb986586a1538aabff92",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.563Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F103|305d62324dbcea9b0883",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.564Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F005|4a6bb50d767c9ce14105",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.565Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F046|a4890b746befb780ae8d",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.567Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F003|30665460c5ee25504900",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.568Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/tx-rx-progress-and-offline-mode.md|F199|8290ba44385a17037b2b",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.569Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-firmware-and-rom.md|F018|56eabc31bbe1269a6cd9",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.570Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burntool-power-sequence.md|F002|29154267c25512e0bde7",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.571Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-firmware-and-rom.md|F008|4d05f497d5b0190ef78d",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.573Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F051|e09a5e7efe339532faf6",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.575Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F056|74859fec3ab47b1ff781",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.576Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/a-board-burn-recovery-and-modem4-experiment.md|F005|5dc9331332228b70a4db",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.578Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F005|0d23b939fa4839612f2e",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.579Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F012|3d102ce2a3de2f41d534",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.580Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F069|fe42df225662e5ccf673",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.581Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F026|8e90f8cee6949fe6316f",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.582Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F015|4fee4eb006d848908996",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.583Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-firmware-and-rom.md|F013|b32d52535975111e0de5",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.584Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md|F004|f757b15ff31a9b5256d8",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.585Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F106|1986611f80476beecdfb",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.587Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F079|5150c76246876d50002b",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.588Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F060|a30854320deb6f7256f1",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.590Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/a-board-burn-recovery-and-modem4-experiment.md|F001|b9c031b0bbf487c22638",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.592Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F036|e322f49ca15159d38d52",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.593Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-firmware-and-rom.md|F020|5ff2a466b9d6b66a1b0b",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.594Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/board-a-burn-recipe-and-identity.md|F025|90894bbdc13d0f408ba8",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.594Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F068|13cacc63a3f71ba1c663",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.595Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F098|9c45b3f59ec910d55fff",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.596Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/a-board-burn-recovery-and-modem4-experiment.md|F002|210a4db269e021ba9c86",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.597Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F071|98f379142769e779edb1",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.598Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burn-verification-and-itcm-conflict.md|F003|c4140c0c7738210321cf",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.599Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F077|1b48eb68e3812859ad64",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.600Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/tx-rx-progress-and-offline-mode.md|F195|ff5388638ebba1ff8af4",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.601Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F124|71108fa056ced7f79d57",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.602Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burn-verification-and-itcm-conflict.md|F007|0f1e3d2d62f862101f99",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.603Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burntool-power-sequence.md|F004|9fcf6b36c2402d685c40",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.604Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/burn-verification-and-itcm-conflict.md|F017|a028a1fdf90c9cabe6d4",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.605Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F031|e44cab629b87640a80dd",
+    "reason": "capacity",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:42.606Z",
+    "kind": "activation_pool_upsert",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 2,
+    "lane": "local",
+    "source": "async-recall",
+    "needId": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "facts": 64,
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 32446,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 11,
+        "local": 13
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24,
+        "tool-observation": 11
+      },
+      "tombstones": 64,
+      "updates": 146,
+      "evictions": 107,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:42.692Z",
+    "kind": "async_recall_ready",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "needId": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "stepAtReady": 2,
+    "facts": 223,
+    "successors": 0,
+    "partial": false,
+    "durationMs": 735,
+    "route": "B"
+  },
+  {
+    "ts": "2026-12-09T13:51:42.845Z",
+    "kind": "fact_ranking",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "decisionKey": "df-a7a3c4eda377",
+    "candidates": 223,
+    "top": [
+      {
+        "id": "Fe6b4f85b8a",
+        "score": 0.76,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 1,
+          "lexical": 0.2,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.45,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "F8531ef9c1b",
+        "score": 0.742911,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 1,
+          "lexical": 0.258,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": false,
+          "binding": 0.191471,
+          "atomicity": 0.588,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "Fa4ab93dac9",
+        "score": 0.602642,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.151,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": true,
+          "binding": 0.45,
+          "atomicity": 1,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "F515ef3e1cb",
+        "score": 0.577414,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 1,
+          "relatedGap": 1,
+          "grounded": 0,
+          "lexical": 0.124,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": true,
+          "binding": 0.23875,
+          "atomicity": 0.417,
+          "qualifier": 0
+        }
+      },
+      {
+        "id": "Fd74b811544",
+        "score": 0.543021,
+        "components": {
+          "entity": 1,
+          "attribute": 0,
+          "gap": 0,
+          "relatedGap": 0,
+          "grounded": 1,
+          "lexical": 0.146,
+          "decision": 0,
+          "evidence": 0.7,
+          "version": 0,
+          "condition": 0,
+          "negated": true,
+          "binding": 0.461111,
+          "atomicity": 1,
+          "qualifier": 0.111
+        }
+      }
+    ]
+  },
+  {
+    "ts": "2026-12-09T13:51:42.847Z",
+    "kind": "recall_ready",
+    "task": "task-feb56bd0-cecc-49fa-a58b-8f8fdd6023f4",
+    "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+    "route": "B",
+    "facts": 288,
+    "extraFacts": 0,
+    "errors": 0,
+    "mode": "active",
+    "durationMs": 735
+  },
+  {
+    "ts": "2026-12-09T13:51:47.052Z",
+    "kind": "assistant_usage",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "messageId": "43176ee0-0034-4a88-bda8-bee16a4f5397",
+    "turn": 1,
+    "step": 2,
+    "inputTokens": 6725,
+    "outputTokens": 26,
+    "totalTokens": 6751,
+    "cacheReadTokens": null,
+    "cacheWriteTokens": null,
+    "cumulativeTokens": 13437,
+    "requests": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:47.063Z",
+    "kind": "tool_result_observed",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "tool": "read",
+    "isError": false,
+    "failureClass": null,
+    "empty": false,
+    "repeated": false,
+    "newEntities": [],
+    "bindings": [],
+    "disclosure": {
+      "key": "COM15",
+      "statement": "\\bench.log</path> <type>file</type> <content> 1: experiment=COM15_burn\\nresult=FAILED\\ntool=BurnTool.exe -com:15 -bin:bs21_all.fwpkg\\nerror=access denied (E7)\\nnote=the exact cause is stored in project memory, not in this log\\nquestion=why did the COM15 burn fail?\\n (End of file"
+    },
+    "conflicts": [],
+    "successNovelty": false,
+    "successBinding": true,
+    "investigative": true,
+    "chars": 364,
+    "head": "<path>D:\\OpenVikingData\\_work\\p0-e2e-local\\run\\workspace\\bench.log</path>\n<type>file</type>\n<content>\n1: experiment=COM1",
+    "step": 2
+  },
+  {
+    "ts": "2026-12-09T13:51:47.063Z",
+    "kind": "behavior_intent",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 2,
+    "tool": "read",
+    "action": "implementing",
+    "confidence": 0.55,
+    "basis": "tool_and_task"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.073Z",
+    "kind": "activation_pool_observed",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 2,
+    "touched": 21,
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 32435,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 11,
+        "local": 13
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24,
+        "tool-observation": 21
+      },
+      "tombstones": 64,
+      "updates": 167,
+      "evictions": 107,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:47.074Z",
+    "kind": "activation_discovery_scheduled",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 2,
+    "trigger": "tool-observation",
+    "needId": "discover-7d245387-dcc0-4c4b-9978-81a5b625a995",
+    "taskChars": 42,
+    "entities": [
+      "COM15_burn",
+      "bs21_all.fwpkg",
+      "COM15"
+    ],
+    "pool": "primary"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.118Z",
+    "kind": "token_pressure",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "pressureTokens": 6725,
+    "projectedTokens": null,
+    "contextWindow": 32768
+  },
+  {
+    "ts": "2026-12-09T13:51:47.119Z",
+    "kind": "decision_frame",
+    "decisionKey": "df-4f8c08011f67",
+    "objective": "这是一个真实的串口烧录故障任务。",
+    "pendingDecision": "解释 read 的新观察并选择下一步",
+    "decisionConfidence": 0.5,
+    "status": "uncertain",
+    "known": 0,
+    "required": 2,
+    "missing": 2,
+    "entities": 11,
+    "observations": 3,
+    "updatedAtStep": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.120Z",
+    "kind": "fact",
+    "id": "F002bea5d42"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.121Z",
+    "kind": "fact",
+    "id": "F005b5cddf1"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.121Z",
+    "kind": "fact",
+    "id": "F00995e442d"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.121Z",
+    "kind": "fact",
+    "id": "F01db0ae2d8"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.122Z",
+    "kind": "fact",
+    "id": "F0250335a6a"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.122Z",
+    "kind": "fact",
+    "id": "F029e0237b2"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.122Z",
+    "kind": "fact",
+    "id": "F06d29c9390"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.122Z",
+    "kind": "fact",
+    "id": "F08c191b5c0"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.124Z",
+    "kind": "fact",
+    "id": "F0906a6919d"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.124Z",
+    "kind": "fact",
+    "id": "F0a4f9b4410"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.125Z",
+    "kind": "fact",
+    "id": "F0c3a459540"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.125Z",
+    "kind": "fact",
+    "id": "F0c72714775"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.125Z",
+    "kind": "fact",
+    "id": "F0eda3a75e7"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.126Z",
+    "kind": "fact",
+    "id": "F0f4bedbd05"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.126Z",
+    "kind": "fact",
+    "id": "F103e9ef0f4"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.127Z",
+    "kind": "fact",
+    "id": "F12f5f9cab8"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.132Z",
+    "kind": "fact",
+    "id": "F14273300f4"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.132Z",
+    "kind": "fact",
+    "id": "F148ff4e89f"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.133Z",
+    "kind": "fact",
+    "id": "F16106890e4"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.133Z",
+    "kind": "fact",
+    "id": "F169d2f41cd"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.133Z",
+    "kind": "fact",
+    "id": "F181a548d9b"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.134Z",
+    "kind": "fact",
+    "id": "F19568e2d11"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.134Z",
+    "kind": "fact",
+    "id": "F1c37ec1600"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.134Z",
+    "kind": "fact",
+    "id": "F1d0303a77a"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.135Z",
+    "kind": "fact",
+    "id": "F1d36672142"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.135Z",
+    "kind": "fact",
+    "id": "F1d45fdc89e"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.136Z",
+    "kind": "fact",
+    "id": "F1f832b577e"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.136Z",
+    "kind": "fact",
+    "id": "F20cdffd87a"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.136Z",
+    "kind": "fact",
+    "id": "F20ed56ee6f"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.137Z",
+    "kind": "fact",
+    "id": "F2166ae5cc1"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.137Z",
+    "kind": "fact",
+    "id": "F22a2143fe6"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.137Z",
+    "kind": "fact",
+    "id": "F23a941635e"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.138Z",
+    "kind": "fact",
+    "id": "F23c5b3ece8"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.138Z",
+    "kind": "fact",
+    "id": "F2407d3a9c0"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.139Z",
+    "kind": "fact",
+    "id": "F240e7e9795"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.139Z",
+    "kind": "fact",
+    "id": "F24cfb73c6a"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.140Z",
+    "kind": "fact",
+    "id": "F282d2fe070"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.140Z",
+    "kind": "fact",
+    "id": "F28d2460aa6"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.140Z",
+    "kind": "fact",
+    "id": "F28ea526e4e"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.141Z",
+    "kind": "fact",
+    "id": "F297d707a88"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.141Z",
+    "kind": "fact",
+    "id": "F29ed111f12"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.143Z",
+    "kind": "fact",
+    "id": "F2c240b5627"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.143Z",
+    "kind": "fact",
+    "id": "F2c4b38f2f3"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.144Z",
+    "kind": "fact",
+    "id": "F2d20a19fb3"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.144Z",
+    "kind": "fact",
+    "id": "F2eced45adb"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.144Z",
+    "kind": "fact",
+    "id": "F30b0985ee6"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.144Z",
+    "kind": "fact",
+    "id": "F32467fa7e0"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.145Z",
+    "kind": "fact",
+    "id": "F33276fe72c"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.145Z",
+    "kind": "fact",
+    "id": "F333d53ba38"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.145Z",
+    "kind": "fact",
+    "id": "F336d946952"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.146Z",
+    "kind": "fact",
+    "id": "F33ec15e643"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.146Z",
+    "kind": "fact",
+    "id": "F3538408061"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.147Z",
+    "kind": "fact",
+    "id": "F359662d822"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.147Z",
+    "kind": "fact",
+    "id": "F36316335f0"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.147Z",
+    "kind": "fact",
+    "id": "F365726b2bc"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.148Z",
+    "kind": "fact",
+    "id": "F38cda44105"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.148Z",
+    "kind": "fact",
+    "id": "F3b8e67befe"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.148Z",
+    "kind": "fact",
+    "id": "F3c0578af18"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.148Z",
+    "kind": "fact",
+    "id": "F3ee38d881d"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.149Z",
+    "kind": "fact",
+    "id": "F3ff4106df9"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.149Z",
+    "kind": "fact",
+    "id": "F420fe172e2"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.149Z",
+    "kind": "fact",
+    "id": "F430f99b8c3"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.150Z",
+    "kind": "fact",
+    "id": "F431fdf2db8"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.150Z",
+    "kind": "fact",
+    "id": "F432df26bd4"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.150Z",
+    "kind": "fact",
+    "id": "F442ce0d906"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.150Z",
+    "kind": "fact",
+    "id": "F447305fc76"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.151Z",
+    "kind": "fact",
+    "id": "F4738e9167a"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.151Z",
+    "kind": "fact",
+    "id": "F4885f87be9"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.151Z",
+    "kind": "fact",
+    "id": "F48d8c10892"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.152Z",
+    "kind": "cognitive_context",
+    "taskSummary": "这是一个真实的串口烧录故障任务。；之后系统会给出项目记忆，请只依据项目记忆解释原因。",
+    "recentTools": [
+      {
+        "name": "pwsh",
+        "argsDigest": "85f4394c",
+        "ok": false
+      },
+      {
+        "name": "read",
+        "argsDigest": "576ed7cd",
+        "ok": true
+      }
+    ],
+    "lastError": {
+      "text": "[stderr]\nException: COM15 burn failed: access denied (E7)\r\n[exit code: 1]",
+      "atStep": 1
+    },
+    "entities": [
+      "真实",
+      "串口烧录故障任务",
+      "之后系统",
+      "给出项目记忆",
+      "只依据项目记忆解释原因",
+      "description",
+      "Simulate",
+      "COM15",
+      "throw",
+      "file_path",
+      "bench.log"
+    ],
+    "openNeeds": 2,
+    "injectedFacts": 0,
+    "pressureRatio": 0.205230712890625,
+    "knownTopicUris": 14
+  },
+  {
+    "ts": "2026-12-09T13:51:47.164Z",
+    "kind": "abstain_no_gap_coverage",
+    "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+    "gap": "condition",
+    "candidates": 64,
+    "candidateIds": [
+      "Fcd1b276eaf",
+      "F55ee76c7b7",
+      "Fbbb0176d37",
+      "F32467fa7e0",
+      "F88c97bec59",
+      "Fc64324069b",
+      "Fb9a0fd4e15",
+      "Fb3a18ccfdd",
+      "F1d45fdc89e",
+      "F103e9ef0f4",
+      "F0906a6919d",
+      "F29ed111f12",
+      "F86f729f8f6",
+      "F1d36672142",
+      "F52f06f009d",
+      "F5c3ad45017",
+      "F78f96e0485",
+      "Fcbb49e0d6e",
+      "F7c669812ba",
+      "Fcb27cd3338",
+      "F3ee38d881d",
+      "F8bc163dc7d",
+      "Fd373911e63",
+      "F30b0985ee6",
+      "Fb178b4fb8d",
+      "Fa9e1b8e5cd",
+      "F2eced45adb",
+      "F8adb0ada0d",
+      "F5b7e84b36e",
+      "Fae943de13a",
+      "Fbcef6d7488",
+      "F1c37ec1600",
+      "Fa4a0b516f7",
+      "F28d2460aa6",
+      "Fb3f77721ec",
+      "Fe210367d7a",
+      "F28ea526e4e",
+      "F4b9d531863",
+      "F4738e9167a",
+      "F19568e2d11",
+      "F926a0e1bc5",
+      "F4a3d7a2098",
+      "F66d9615e1b",
+      "F0f4bedbd05",
+      "Ff2eda1b432",
+      "F420fe172e2",
+      "F8beabcf7c2",
+      "F5f5f61b391",
+      "F729f6d196e",
+      "F0670fbdc9e",
+      "Ffbf69ac621",
+      "F2166ae5cc1",
+      "Ff3f58bd902",
+      "F0ae293c3a7",
+      "Ffb1f0fe285",
+      "F9c8c538f53",
+      "Fcff88f85fa",
+      "Fb22bc6e453",
+      "F8c8a0f5bb4",
+      "F89fcb614d7",
+      "Fc178fc70c2",
+      "F7d16445f1e",
+      "F8531ef9c1b",
+      "F4c927614d8"
+    ],
+    "mode": "inferred"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.182Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md|F006|ea1670a18e64ce52acbb",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.183Z",
+    "kind": "activation_pool_upsert",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 3,
+    "lane": "task",
+    "source": "pre-step-selection",
+    "needId": null,
+    "facts": 1,
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 32435,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 11,
+        "local": 13
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24,
+        "tool-observation": 21
+      },
+      "tombstones": 64,
+      "updates": 168,
+      "evictions": 108,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:47.185Z",
+    "kind": "txn_prepared",
+    "txn": "txn-ab304a36-3928-42f0-9f1e-85ae57adf5e8",
+    "messageId": "reflex-5ec8707e-90b1-4c31-8cc2-1632d4f7d253",
+    "tokens": 175
+  },
+  {
+    "ts": "2026-12-09T13:51:47.186Z",
+    "kind": "pre_step_decision",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "turn": 1,
+    "step": 3,
+    "mode": "active",
+    "decisionFrame": {
+      "decisionKey": "df-4f8c08011f67",
+      "objective": "这是一个真实的串口烧录故障任务。",
+      "pendingDecision": "解释 read 的新观察并选择下一步",
+      "decisionConfidence": 0.5,
+      "status": "uncertain",
+      "known": 0,
+      "required": 2,
+      "missing": 2,
+      "entities": 11,
+      "observations": 3,
+      "updatedAtStep": 3
+    },
+    "needs": [
+      {
+        "id": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "kind": "constraint",
+        "gap": "condition",
+        "question": "这是一个真实的串口烧录故障任务。；之后系统会给出项目记忆，请只依据项目记忆解释原因。",
+        "blocking": true,
+        "decisionId": "df-ab694ab8d4cb",
+        "focus": "真实",
+        "requiredAttribute": "condition"
+      },
+      {
+        "id": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+        "kind": "recovery",
+        "gap": "failure_cause",
+        "question": "任务：这是一个真实的串口烧录故障任务。；之后系统会给出项目记忆，请只依据项目记忆解释原因。；工具 pwsh 失败：[stderr] Exception: COM15 burn failed: access denied (E7) [exit code: 1]",
+        "blocking": true,
+        "decisionId": "df-a7a3c4eda377",
+        "focus": "COM15",
+        "requiredAttribute": "failure_cause"
+      }
+    ],
+    "candidates": [
+      {
+        "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "candidateIds": [
+          "Fcd1b276eaf",
+          "F55ee76c7b7",
+          "Fbbb0176d37",
+          "F32467fa7e0",
+          "F88c97bec59",
+          "Fc64324069b",
+          "Fb9a0fd4e15",
+          "Fb3a18ccfdd",
+          "F1d45fdc89e",
+          "F103e9ef0f4",
+          "F0906a6919d",
+          "F29ed111f12",
+          "F86f729f8f6",
+          "F1d36672142",
+          "F52f06f009d",
+          "F5c3ad45017",
+          "F78f96e0485",
+          "Fcbb49e0d6e",
+          "F7c669812ba",
+          "Fcb27cd3338",
+          "F3ee38d881d",
+          "F8bc163dc7d",
+          "Fd373911e63",
+          "F30b0985ee6",
+          "Fb178b4fb8d",
+          "Fa9e1b8e5cd",
+          "F2eced45adb",
+          "F8adb0ada0d",
+          "F5b7e84b36e",
+          "Fae943de13a",
+          "Fbcef6d7488",
+          "F1c37ec1600",
+          "Fa4a0b516f7",
+          "F28d2460aa6",
+          "Fb3f77721ec",
+          "Fe210367d7a",
+          "F28ea526e4e",
+          "F4b9d531863",
+          "F4738e9167a",
+          "F19568e2d11",
+          "F926a0e1bc5",
+          "F4a3d7a2098",
+          "F66d9615e1b",
+          "F0f4bedbd05",
+          "Ff2eda1b432",
+          "F420fe172e2",
+          "F8beabcf7c2",
+          "F5f5f61b391",
+          "F729f6d196e",
+          "F0670fbdc9e",
+          "Ffbf69ac621",
+          "F2166ae5cc1",
+          "Ff3f58bd902",
+          "F0ae293c3a7",
+          "Ffb1f0fe285",
+          "F9c8c538f53",
+          "Fcff88f85fa",
+          "Fb22bc6e453",
+          "F8c8a0f5bb4",
+          "F89fcb614d7",
+          "Fc178fc70c2",
+          "F7d16445f1e",
+          "F8531ef9c1b",
+          "F4c927614d8"
+        ],
+        "candidateOrigins": {
+          "topic": 64
+        }
+      },
+      {
+        "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+        "candidateIds": [
+          "Fe6b4f85b8a",
+          "F8531ef9c1b",
+          "Fa4ab93dac9",
+          "F515ef3e1cb",
+          "Fd74b811544",
+          "F638e5f3392",
+          "F28ea526e4e",
+          "F30b0985ee6",
+          "F55ee76c7b7",
+          "F964db64546",
+          "F89fcb614d7",
+          "Fefa84f7252",
+          "Fc6b677a5eb",
+          "F7cd52895b7",
+          "F24cfb73c6a",
+          "F8bb4490207",
+          "Fcbb49e0d6e",
+          "F55934bde4a",
+          "F5556cbf52a",
+          "F002bea5d42",
+          "Fdd511a27c8",
+          "F805f956f97",
+          "Ff40381f034",
+          "F38cda44105",
+          "Fc31e633961",
+          "F33ec15e643",
+          "F729f6d196e",
+          "F88c97bec59",
+          "F447305fc76",
+          "F4b9d531863",
+          "Fa21d3dca1d",
+          "F28d2460aa6",
+          "Fbad362fc6f",
+          "Fe9fd8b2d61",
+          "F88a1ec53ae",
+          "Fee8f4f8720",
+          "F58c143c149",
+          "Fc4ded0e613",
+          "F4a3d7a2098",
+          "Ff320f713cc",
+          "F9fb4909818",
+          "Fbcef6d7488",
+          "Ff31d6b212e",
+          "Ffe5a150bf0",
+          "F7c669812ba",
+          "Fe2e7d21ffa",
+          "F93e7294f4b",
+          "F54b84098e9",
+          "F995b3ab0c3",
+          "Fac5b566cb1",
+          "F36316335f0",
+          "F62bc613651",
+          "F777a96a597",
+          "Fc1b8c188b9",
+          "F181a548d9b",
+          "F689ca52e1f",
+          "F6f513fa3d2",
+          "F442ce0d906",
+          "F57446a7c88",
+          "F8159ff4119",
+          "F7c01b61e22",
+          "Fdd38753adc",
+          "Feab14d1e3e",
+          "Fe75a6d4c6f"
+        ],
+        "candidateOrigins": {
+          "topic": 64
+        }
+      }
+    ],
+    "selectedOrigins": {
+      "topic": 1
+    },
+    "decision": "inject",
+    "groups": [
+      {
+        "need": "need-6a80bb0d-05b3-48c1-a644-588860980ab8",
+        "facts": [
+          "Fe6b4f85b8a"
+        ],
+        "v": 0.9309199999999999,
+        "rank": 0.9309199999999999,
+        "tokens": 51,
+        "decisionUtility": 0.8,
+        "knowledgeGain": 1,
+        "contextStates": [
+          {
+            "id": "Fe6b4f85b8a",
+            "state": "unknown",
+            "increment": 1,
+            "reason": "no_context_awareness"
+          }
+        ]
+      }
+    ],
+    "context": null,
+    "abstained": [
+      {
+        "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+        "reason": "gap_not_covered",
+        "rejected": [
+          {
+            "fact": {
+              "id": "Fcd1b276eaf",
+              "nativeId": "F004",
+              "revision": "1a2dc072c7f269c2efbdd2d9f6c78ae2376494f7",
+              "native": true,
+              "statement": "源里的 banner 必须被真实代码引用并打印，否则 `-Os` + gc-sections 照样丢掉；最终在 `sle_uart_server_init()` 打一行身份串，既保符号又给出「新镜像独有字符串」判据。",
+              "tags": [
+                "配置",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "comment",
+              "sourceOrder": 3,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "banner",
+                "gc-sections",
+                "sle_uart_server_init",
+                "源里",
+                "被真实代码引用",
+                "打印",
+                "否则",
+                "照样丢掉",
+                "最终",
+                "打一行身份串",
+                "既保符号又给出",
+                "新镜像独有字符串",
+                "判据"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.50799
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "F55ee76c7b7",
+              "nativeId": "F052",
+              "revision": "0d557583c5507dacdc9de05b0470293e89576528",
+              "native": true,
+              "statement": "受控无 NV 包由 `tools/make_controlled_package.py <tag> --apply` 出包（tag 必须含真实 `ROLE<n>`）；验戳：COM15 读串口 banner，COM20 用 `hi_dbg.py cmd \"mem8 …\"` 读 flash（`0x901826ED@ARCH_R2845A` 附近）。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 52,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "tools",
+                "make_controlled_package.py",
+                "apply",
+                "ROLE",
+                "COM15",
+                "banner",
+                "COM20",
+                "hi_dbg.py",
+                "mem8",
+                "flash",
+                "x901826ED",
+                "ARCH_R2845A",
+                "受控无",
+                "包由",
+                "出包",
+                "含真实",
+                "验戳",
+                "读串口",
+                "附近"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292636,
+              "_relevance": 0.492699
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "Fbbb0176d37",
+              "nativeId": "F002",
+              "revision": "50b03d44f84578257db4ae2f5bb36a62e7fbfee0",
+              "native": true,
+              "statement": "mkfw 要求 ELF 里存在字面量 `BUILD_STAMP <stamp>`；`set_stamp.py` 只改 modem_raw 的 `text_03.c`，且 `const char` 会被 gc-sections 丢掉、`#if` 常量比较会被折叠。可行写法：`const volatile char banner[] = \"BUILD_STAMP sle_uart_client\";` 并在真实代码路径里读一次。",
+              "tags": [
+                "配置",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "assertion",
+              "sourceOrder": 1,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "ELF",
+                "BUILD_STAMP",
+                "stamp",
+                "set_stamp.py",
+                "modem_raw",
+                "text_03.c",
+                "gc-sections",
+                "volatile",
+                "banner",
+                "sle_uart_client",
+                "里存",
+                "字面量",
+                "只改",
+                "丢掉",
+                "常量比较",
+                "被折叠",
+                "可行写法",
+                "真实代码路径里读一次"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.485912
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F32467fa7e0",
+              "nativeId": "F022",
+              "revision": "943a95e431d7c783e7883e7d5cb6bdadf96b2bbd",
+              "native": true,
+              "statement": "这块板不需要 BOOT 跳线或拨码开关，官方步骤只提\"按一下复位按键\"；\"拨码开关上拨到 000 烧录模式\"出自 BearPi-HM Micro，不适用于 H2821E。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 21,
+              "conditions": [],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "BOOT",
+                "BearPi-HM",
+                "Micro",
+                "H2821E",
+                "这块板不",
+                "跳线",
+                "拨码开关",
+                "官方步骤只提",
+                "按一下复位按键",
+                "拨码开关上拨到",
+                "烧录模式",
+                "出自",
+                "不适用于"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292633,
+              "_relevance": 0.399412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F88c97bec59",
+              "nativeId": "F036",
+              "revision": "7f0b82e7445770e105f31fe7566b7e8f5262cb36",
+              "native": true,
+              "statement": "启动后 1.0 s 送出「按下」动作：J-Link 的 `r`（SWD reset）→ 0.3 s 后 `reset system`；1 s 是实测值，3 s/6 s 都失败（连接窗口只有几百 ms）。之后等 BurnTool 自己退出（正常 60–90 s）。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 28,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "J-Link",
+                "SWD",
+                "reset",
+                "system",
+                "BurnTool",
+                "启动后",
+                "送出",
+                "按下",
+                "动作",
+                "实测值",
+                "失败",
+                "连接窗口只有几百",
+                "之后等",
+                "自己退出",
+                "正常"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "5455a2ae333f5fa692f5537df8a5c1de63b444cf",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292652,
+              "_relevance": 0.253578
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fc64324069b",
+              "nativeId": "F006",
+              "revision": "e743c502260e07be97db9a8229d579896056ff9d",
+              "native": true,
+              "statement": "板 A 烧录假绿（R3545A）：4 次 `burn_bg --com 6 … --verify` 全部 rc=0 / 33–41 s 并打印 `VERIFIED`，但回读仍是旧戳 R3299A，UART 仍只有旧镜像的 `[R3280]/[6t] R682/[Connected param update]`，新加的 R683 打印一次都没出现。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 5,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "R3545A",
+                "burn_bg",
+                "verify",
+                "VERIFIED",
+                "R3299A",
+                "UART",
+                "R3280",
+                "R682",
+                "Connected",
+                "param",
+                "update",
+                "R683",
+                "烧录假绿",
+                "全部",
+                "打印",
+                "回读仍",
+                "旧戳",
+                "仍只有旧镜像",
+                "新加",
+                "打印一次",
+                "没出现"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/sle-uart-build-and-flash-discipline.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "044c76e5e02d90de147f527f7cfc1cfe0916becc",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292647,
+              "_relevance": 0.249412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fb9a0fd4e15",
+              "nativeId": "F057",
+              "revision": "fe13aadd962d2c04c255fa54c4a1326cb3f2dcd9",
+              "native": true,
+              "statement": "仓库分支约定（用户 2026-11-14 指定）：sparklink-eval 的日常探索与提交只在 `explore-20261113`；`empty_template` 是冻结交付快照，仅在更新交付时从 explore 显式合并；`main` 只读参考；反编译/clean-room 归档仓库 sparklink-eval_bak20261113 只有 `main` 一个分支，提交就直接落在 main。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 57,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "sparklink-eval",
+                "explore-20261113",
+                "empty_template",
+                "explore",
+                "clean-room",
+                "sparklink-eval_bak20261113",
+                "仓库分支约定",
+                "用户",
+                "指定",
+                "日常探索",
+                "提交只",
+                "冻结交付快照",
+                "更新交付时从",
+                "显式合",
+                "只读参考",
+                "反编译",
+                "归档仓库",
+                "分支",
+                "提交",
+                "直接落"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292637,
+              "_relevance": 0.249412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "Fb3a18ccfdd",
+              "nativeId": "F023",
+              "revision": "2826f6cb7a58696575d59a3823ba0dbd10636c40",
+              "native": true,
+              "statement": "共享 cell 每 slotframe 只有一格，多节点同格齐发必全撞，需要概率门控（`openrandom & 0x3`）。见 `perf/docs/21_FORCED_DIO_AND_SHARED_ALOHA.md`。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 22,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "slotframe",
+                "openrandom",
+                "FORCED_DIO_AND_SHARED_ALOHA.md",
+                "共享",
+                "只有一格",
+                "多节点同格齐发必全撞",
+                "概率门控"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "5455a2ae333f5fa692f5537df8a5c1de63b444cf",
+              "span": null,
+              "negation": false,
+              "hedge": false,
+              "fetchedAt": 1796824292651,
+              "_relevance": 0.245
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0
+          },
+          {
+            "fact": {
+              "id": "F1d45fdc89e",
+              "nativeId": "F019",
+              "revision": "912d15edd333b6e3cbaa4ae1bbe47a2c36fbf792",
+              "native": true,
+              "statement": "R4609A 轮末台架故障：恢复烧写工厂镜像连续三次 rc=1，最新烧写捕获只有 2–6 字节（板子完全没有串口输出）；`hi_dbg` 探测仍能选中 RV32 目标、J-Link 脚本能跑完 ⇒ 调试链路有响应，但 flash 写不进去。来源不可用。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 17,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "R4609A",
+                "hi_dbg",
+                "RV32",
+                "J-Link",
+                "flash",
+                "轮末台架故障",
+                "恢复烧写工厂镜像连续三次",
+                "最新烧写捕获只",
+                "字节",
+                "板子完全",
+                "串口输出",
+                "探测仍",
+                "选中",
+                "目标",
+                "脚本",
+                "跑完",
+                "调试链路有响应",
+                "写不进去",
+                "来源不可用"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/board-a-burn-recipe-and-identity.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "69edaf5c2420944e2683c5123a46860e74bf94dd",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292644,
+              "_relevance": 0.223824
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.058823529411764705
+          },
+          {
+            "fact": {
+              "id": "F103e9ef0f4",
+              "nativeId": "F196",
+              "revision": "7ba76dd54b5d32aa0f549b535d97400db264cc02",
+              "native": true,
+              "statement": "离线优先级：① 槽号规则（描述符 `+34` 如何被引擎填写及与 `0x2BB4+idx*260` 的对应）；② `0x8081` 错误位按 `0x221F` 掩码返查；③ 命令表剩余缺口（只有下界的键、143 个 (A,子表) 零覆盖键）。来源不可用。",
+              "tags": [
+                "配置",
+                "用户报告"
+              ],
+              "evidenceLevel": "config",
+              "evidenceLevels": [
+                "config",
+                "reported"
+              ],
+              "evidenceStatus": "config",
+              "assertionType": "historical_question",
+              "sourceOrder": 3,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "parameter",
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "x2BB4",
+                "x8081",
+                "x221F",
+                "离线优先级",
+                "槽号规则",
+                "描述符",
+                "被引擎填写",
+                "对应",
+                "错误位按",
+                "掩码返查",
+                "命令表剩余缺口",
+                "只有下界",
+                "子表",
+                "零覆盖键",
+                "来源不可用"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/tx-rx-progress-and-offline-mode.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "4d43529bbaab5b6fa36b1b1d2ad5ebd2bb90832b",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292630,
+              "_relevance": 0.22
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0
+          },
+          {
+            "fact": {
+              "id": "F0906a6919d",
+              "nativeId": "F059",
+              "revision": "69a7d9102e764a7a1d1e08d54aa7cc80040f9209",
+              "native": true,
+              "statement": "台架动作（构建/烧录/复位/J-Link/电源）由 Agent 自决，不必逐次请示；只有知识库判不了的未知或代价相当且不可逆的路线分歧才走 chatgpt-web-consult（runner 用法见 skill，调用前先核对 --chat URL）。",
+              "tags": [
+                "结论",
+                "未独立核验"
+              ],
+              "evidenceLevel": "conclusion",
+              "evidenceLevels": [
+                "conclusion",
+                "unverified"
+              ],
+              "evidenceStatus": "conclusion",
+              "assertionType": "assertion",
+              "sourceOrder": 59,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition",
+                "failure_cause"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "J-Link",
+                "chatgpt-web-consult",
+                "runner",
+                "skill",
+                "URL",
+                "台架动作",
+                "构建",
+                "烧录",
+                "复位",
+                "电源",
+                "自决",
+                "不必逐次请示",
+                "只有知识库判不",
+                "未知",
+                "代价相当且不可逆",
+                "路线分",
+                "歧才走",
+                "用法见",
+                "调用前先核对"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "d9ba177f881573837ce0545f3dc105a4699f4b5e",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292637,
+              "_relevance": 0.219412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          },
+          {
+            "fact": {
+              "id": "F29ed111f12",
+              "nativeId": "F001",
+              "revision": "a61ad5add85936f0276c8919319ba6e6a75882f5",
+              "native": true,
+              "statement": "P13 按裁决执行（板 B 电源 off→on，2/2；无烧录、无 J-Link、无板 A 复位）：COM5 只有 `boot.` 反复出现（48 s 约 500 次），没有 flashboot banner、没有 `[VRX] arm`；按停止线未释放板 A（2026-11-10）。",
+              "tags": [
+                "观察",
+                "用户报告",
+                "未独立核验"
+              ],
+              "evidenceLevel": "observation",
+              "evidenceLevels": [
+                "observation",
+                "reported",
+                "unverified"
+              ],
+              "evidenceStatus": "observation",
+              "assertionType": "assertion",
+              "sourceOrder": 0,
+              "conditions": [
+                "原文含条件/前提，见 statement 与证据"
+              ],
+              "exceptions": [],
+              "answersGap": [
+                "procedure",
+                "condition"
+              ],
+              "answersGapSource": "inferred",
+              "entities": [
+                "P13",
+                "J-Link",
+                "COM5",
+                "flashboot",
+                "banner",
+                "VRX",
+                "按裁决执行",
+                "电源",
+                "无烧录",
+                "无板",
+                "复位",
+                "反复出现",
+                "按停止线未释放板"
+              ],
+              "relations": [],
+              "requires": [],
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/r3184a-burn-bringup.md",
+              "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+              "docRevision": "8321eab8fcd358e83907912f6291403b99afccad",
+              "span": null,
+              "negation": true,
+              "hedge": false,
+              "fetchedAt": 1796824292629,
+              "_relevance": 0.219412
+            },
+            "confidence": 0,
+            "method": "low_relevance",
+            "reason": "low_relevance",
+            "relevance": 0.029411764705882353
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "attempt": "inject",
+    "runtimeInjection": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "enabled": true,
+      "updatedAt": 1796824292242,
+      "toggleCount": 0,
+      "lastToggleAt": null,
+      "lastToggleSource": null,
+      "requestSeq": 14,
+      "requestHeaderAt": 1796824292960,
+      "stage": 3,
+      "stageName": "passed_filter",
+      "latest": {
+        "id": "runtime-3",
+        "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+        "turn": 1,
+        "step": 3,
+        "mode": "active",
+        "enabled": true,
+        "startedAt": 1796824307119,
+        "updatedAt": 1796824307182,
+        "stage": 3,
+        "stageName": "passed_filter",
+        "needIds": [
+          "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+          "need-6a80bb0d-05b3-48c1-a644-588860980ab8"
+        ],
+        "retrievedFactIds": [
+          "Fcd1b276eaf",
+          "F55ee76c7b7",
+          "Fbbb0176d37",
+          "F32467fa7e0",
+          "F88c97bec59",
+          "Fc64324069b",
+          "Fb9a0fd4e15",
+          "Fb3a18ccfdd",
+          "F1d45fdc89e",
+          "F103e9ef0f4",
+          "F0906a6919d",
+          "F29ed111f12",
+          "F86f729f8f6",
+          "F1d36672142",
+          "F52f06f009d",
+          "F5c3ad45017",
+          "F78f96e0485",
+          "Fcbb49e0d6e",
+          "F7c669812ba",
+          "Fcb27cd3338",
+          "F3ee38d881d",
+          "F8bc163dc7d",
+          "Fd373911e63",
+          "F30b0985ee6",
+          "Fb178b4fb8d",
+          "Fa9e1b8e5cd",
+          "F2eced45adb",
+          "F8adb0ada0d",
+          "F5b7e84b36e",
+          "Fae943de13a",
+          "Fbcef6d7488",
+          "F1c37ec1600",
+          "Fa4a0b516f7",
+          "F28d2460aa6",
+          "Fb3f77721ec",
+          "Fe210367d7a",
+          "F28ea526e4e",
+          "F4b9d531863",
+          "F4738e9167a",
+          "F19568e2d11",
+          "F926a0e1bc5",
+          "F4a3d7a2098",
+          "F66d9615e1b",
+          "F0f4bedbd05",
+          "Ff2eda1b432",
+          "F420fe172e2",
+          "F8beabcf7c2",
+          "F5f5f61b391",
+          "F729f6d196e",
+          "F0670fbdc9e",
+          "Ffbf69ac621",
+          "F2166ae5cc1",
+          "Ff3f58bd902",
+          "F0ae293c3a7",
+          "Ffb1f0fe285",
+          "F9c8c538f53",
+          "Fcff88f85fa",
+          "Fb22bc6e453",
+          "F8c8a0f5bb4",
+          "F89fcb614d7",
+          "Fc178fc70c2",
+          "F7d16445f1e",
+          "F8531ef9c1b",
+          "F4c927614d8",
+          "Fe6b4f85b8a",
+          "Fa4ab93dac9",
+          "F515ef3e1cb",
+          "Fd74b811544",
+          "F638e5f3392",
+          "F964db64546",
+          "Fefa84f7252",
+          "Fc6b677a5eb",
+          "F7cd52895b7",
+          "F24cfb73c6a",
+          "F8bb4490207",
+          "F55934bde4a",
+          "F5556cbf52a",
+          "F002bea5d42",
+          "Fdd511a27c8",
+          "F805f956f97",
+          "Ff40381f034",
+          "F38cda44105",
+          "Fc31e633961",
+          "F33ec15e643",
+          "F447305fc76",
+          "Fa21d3dca1d",
+          "Fbad362fc6f",
+          "Fe9fd8b2d61",
+          "F88a1ec53ae",
+          "Fee8f4f8720",
+          "F58c143c149",
+          "Fc4ded0e613",
+          "Ff320f713cc",
+          "F9fb4909818",
+          "Ff31d6b212e",
+          "Ffe5a150bf0",
+          "Fe2e7d21ffa",
+          "F93e7294f4b",
+          "F54b84098e9",
+          "F995b3ab0c3",
+          "Fac5b566cb1",
+          "F36316335f0",
+          "F62bc613651",
+          "F777a96a597",
+          "Fc1b8c188b9",
+          "F181a548d9b",
+          "F689ca52e1f",
+          "F6f513fa3d2",
+          "F442ce0d906",
+          "F57446a7c88",
+          "F8159ff4119",
+          "F7c01b61e22",
+          "Fdd38753adc",
+          "Feab14d1e3e",
+          "Fe75a6d4c6f"
+        ],
+        "passedFactIds": [
+          "Fe6b4f85b8a"
+        ],
+        "injectedFactIds": [],
+        "abstainReason": null,
+        "requestSeq": 14,
+        "requestHeaderAt": 1796824292960,
+        "messageId": null,
+        "tokens": null,
+        "error": null,
+        "candidateSource": "pre-step",
+        "rejectedCount": 0,
+        "abstained": [
+          {
+            "need": "need-079615e4-fb2c-4ce7-8377-546019e12e0c",
+            "reason": "gap_not_covered"
+          }
+        ]
+      },
+      "history": [
+        {
+          "id": "runtime-3",
+          "turn": 1,
+          "step": 3,
+          "enabled": true,
+          "stage": 3,
+          "stageName": "passed_filter",
+          "at": 1796824307119,
+          "injectedFactIds": [],
+          "abstainReason": null
+        },
+        {
+          "id": "runtime-2",
+          "turn": 1,
+          "step": 2,
+          "enabled": true,
+          "stage": 2,
+          "stageName": "candidates_found",
+          "at": 1796824301908,
+          "injectedFactIds": [],
+          "abstainReason": "no_selection"
+        },
+        {
+          "id": "runtime-1",
+          "turn": 1,
+          "step": 1,
+          "enabled": true,
+          "stage": 2,
+          "stageName": "candidates_found",
+          "at": 1796824292341,
+          "injectedFactIds": [],
+          "abstainReason": "no_selection"
+        }
+      ]
+    },
+    "validityRejected": [],
+    "validityConditional": [
+      {
+        "id": "Fe6b4f85b8a",
+        "reason": "unknown_validity"
+      }
+    ]
+  },
+  {
+    "ts": "2026-12-09T13:51:47.188Z",
+    "kind": "runtime_injection_injected",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "turn": 1,
+    "step": 3,
+    "messageId": "reflex-5ec8707e-90b1-4c31-8cc2-1632d4f7d253",
+    "factIds": [
+      "Fe6b4f85b8a"
+    ],
+    "needIds": [
+      "need-6a80bb0d-05b3-48c1-a644-588860980ab8"
+    ],
+    "stage": 4,
+    "stageName": "injected_into_request",
+    "requestSeq": 14
+  },
+  {
+    "ts": "2026-12-09T13:51:47.188Z",
+    "kind": "txn_submitted",
+    "txn": "txn-ab304a36-3928-42f0-9f1e-85ae57adf5e8",
+    "messageId": "reflex-5ec8707e-90b1-4c31-8cc2-1632d4f7d253"
+  },
+  {
+    "ts": "2026-12-09T13:51:47.197Z",
+    "kind": "txn_persisted",
+    "txn": "txn-ab304a36-3928-42f0-9f1e-85ae57adf5e8",
+    "messageId": "reflex-5ec8707e-90b1-4c31-8cc2-1632d4f7d253",
+    "seq": 31
+  },
+  {
+    "ts": "2026-12-09T13:51:47.403Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F001|49ab4a80b707a855ec76",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.405Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F002|0b7e260160c8c34a01d6",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.427Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F003|9ee8713dc689dc9f9895",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.428Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F004|f2ba8808b2b47151da65",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.429Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F005|4a6bb50d767c9ce14105",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.430Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F006|45d74a5c05bf398c305f",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.431Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F007|ba17da3f99acad95111b",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.432Z",
+    "kind": "activation_evicted",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "key": "native:viking://user/admin/memories/topics/sparklink-eval/hardware-bench-operations.md|F008|50f1da9a14fce8f11bc6",
+    "reason": "below_min_keep",
+    "step": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:47.433Z",
+    "kind": "activation_pool_upsert",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 3,
+    "lane": "task",
+    "source": "activation-discovery",
+    "needId": null,
+    "facts": 8,
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 32435,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 11,
+        "local": 13
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24,
+        "tool-observation": 21
+      },
+      "tombstones": 64,
+      "updates": 176,
+      "evictions": 116,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:47.441Z",
+    "kind": "activation_discovery_ready",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "step": 3,
+    "needId": "discover-7d245387-dcc0-4c4b-9978-81a5b625a995",
+    "durationMs": 367,
+    "facts": 8,
+    "prepared": 8,
+    "trigger": "tool-observation",
+    "pool": "primary",
+    "stats": {
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "generation": 0,
+      "size": 24,
+      "bytes": 32435,
+      "soft": 24,
+      "hard": 48,
+      "maxBytes": 65536,
+      "lanes": {
+        "task": 11,
+        "local": 13
+      },
+      "counterexamples": 0,
+      "sourceClasses": {
+        "agent-derived": 24,
+        "tool-observation": 21
+      },
+      "tombstones": 64,
+      "updates": 176,
+      "evictions": 116,
+      "matchHits": 0,
+      "limits": {
+        "perNeed": 64,
+        "inFlight": 4,
+        "unmerged": 128,
+        "tombstones": 64,
+        "sessionIndex": 512
+      }
+    }
+  },
+  {
+    "ts": "2026-12-09T13:51:47.442Z",
+    "kind": "recall_ready",
+    "task": "task-355482c8-aede-4604-9a02-ed04dfa89eea",
+    "need": "discover-7d245387-dcc0-4c4b-9978-81a5b625a995",
+    "route": "B",
+    "facts": 261,
+    "extraFacts": 0,
+    "errors": 0,
+    "mode": "active",
+    "durationMs": 324
+  },
+  {
+    "ts": "2026-12-09T13:51:56.734Z",
+    "kind": "assistant_usage",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "messageId": "99e24855-9da7-4865-95e6-4312e9c02d3f",
+    "turn": 1,
+    "step": 3,
+    "inputTokens": 7091,
+    "outputTokens": 26,
+    "totalTokens": 7117,
+    "cacheReadTokens": null,
+    "cacheWriteTokens": null,
+    "cumulativeTokens": 20554,
+    "requests": 3
+  },
+  {
+    "ts": "2026-12-09T13:51:56.738Z",
+    "kind": "token_usage",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "turn": 1,
+    "baselineKind": "usage",
+    "baselineTokens": 7117,
+    "totalTokens": 7117,
+    "surfaceTokens": 1654,
+    "surfaceDeltaTokens": 0,
+    "logRevision": 34,
+    "providerTotalTokens": 20554,
+    "providerRequests": 3,
+    "estimateVsProviderDelta": -13437
+  },
+  {
+    "ts": "2026-12-09T13:51:56.738Z",
+    "kind": "turn_stopping",
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "turn": 1,
+    "needs": 2,
+    "candidates": 2,
+    "tokenUsageKind": "usage",
+    "providerInputTokens": 20444,
+    "providerOutputTokens": 110,
+    "providerTotalTokens": 20554,
+    "providerRequests": 3,
+    "injectedTokens": 175,
+    "feedbackFinalized": 0
+  }
+]

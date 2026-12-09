@@ -1,0 +1,39 @@
+{
+  "task": "COM15 burn failure cause",
+  "knowledge": "production topic sparklink-eval/hi2821-burn-and-bench.md F006: port_held('COM15')=True",
+  "model": "qwen3.5:4b-32k local Ollama",
+  "on": {
+    "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+    "requestSha256": "de25533e48fa5b1a3528dbd2016f4c1410776ef34d6937a912dacd430f637a34",
+    "injection": true,
+    "answer": "CAUSE=COM15 端口被占用或权限不足导致烧录工具无法访问（access denied E7）",
+    "checks": {
+      "exitZero": true,
+      "request8HasBlock": true,
+      "blockHasPortHeld": true,
+      "blockHasFactF006": true,
+      "blockHasSource": true,
+      "auditStage4": true,
+      "answerMentionsPortOccupied": true,
+      "answerMentionsCOM15": true
+    }
+  },
+  "off": {
+    "sessionId": "session-00471434-4ed8-4efb-9949-02db78df94b3",
+    "requestSha256": "c897e0c153a76633752daa29a035445a534b923cb0b4a68468237a6f5bad3c50",
+    "injection": false,
+    "answer": "CAUSE=COM15 burn failed due to access denied (E7) error",
+    "checks": {
+      "exitZero": true,
+      "noInjection": true,
+      "answerLacksPortOccupied": true,
+      "answerMentionsAccessDenied": true
+    }
+  },
+  "verdict": {
+    "injectionChangesAnswer": true,
+    "onAnswerUsesMemory": true,
+    "offAnswerUsesOnlyObservedError": true,
+    "caveat": "ON answer also mentions permission; the memory-grounded cause (port occupied) is stated first and absent from OFF."
+  }
+}

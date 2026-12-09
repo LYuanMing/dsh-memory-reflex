@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "onRequestHashMatches": true,
+    "onRawHashMatches": true,
+    "offRequestHashMatches": true,
+    "offRawHashMatches": true,
+    "onBlockCountOne": true,
+    "onBlockHasPortHeld": true,
+    "onBlockHasFactF006": true,
+    "onBlockHasSource": true,
+    "onAuditStage4": true,
+    "onAnswerMentionsPortOccupied": true,
+    "offHasNoInjection": true,
+    "offAnswerLacksPortOccupied": true,
+    "offAnswerMentionsAccessDenied": true,
+    "pairedInjectionChangesAnswer": true,
+    "bothExitZero": true,
+    "noCredentialLikeString": true
+  },
+  "failed": [],
+  "verdict": "PASS_WITH_CAVEAT",
+  "caveats": [
+    "ON answer says port occupied first but also mentions permission; OFF says only access denied.",
+    "Knowledge F006 is an existing production topic observation (unverified), not a newly captured note; Capture->Commit was proven separately in isolation, not for this same note.",
+    "Local qwen3.5:4b model; no external model calls.",
+    "One task pair; not a holdout or causal estimate."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "source": "local Ollama qwen3.5:4b-32k via local OpenAI proxy 18931; production read-only OpenViking 1939; Reflex active; no external model calls",
+  "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+  "exitCode": 0,
+  "request8": {
+    "file": "2026-12-09T13-51-47-213Z-008-de25533e48fa-request.json",
+    "rawSha256": "c2b716b7448f14535e40f63f7588060a94028c3ec4f3f0a6ed1679b5f5f407a8",
+    "bodySha256": "de25533e48fa5b1a3528dbd2016f4c1410776ef34d6937a912dacd430f637a34",
+    "messageCount": 9,
+    "toolCount": 23,
+    "hasInjection": true,
+    "injectionBlock": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-6a80bb0d-05b3-48c1-a644-588860980ab8\" kind=\"recovery\" gap=\"failure_cause\">\n- [F006｜观察] 实测工具跑 COM15 时 `port_held('COM15')=True`、`COM18=False`，1 秒内判出。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/sparklink-eval/hi2821-burn-and-bench.md\n</need>\n</memory-reflex>"
+  },
+  "injectionAudit": [
+    {
+      "ts": "2026-12-09T13:51:47.188Z",
+      "kind": "runtime_injection_injected",
+      "sessionId": "session-562b4429-adcf-453e-a7df-4c2ed3c402f7",
+      "turn": 1,
+      "step": 3,
+      "messageId": "reflex-5ec8707e-90b1-4c31-8cc2-1632d4f7d253",
+      "factIds": [
+        "Fe6b4f85b8a"
+      ],
+      "needIds": [
+        "need-6a80bb0d-05b3-48c1-a644-588860980ab8"
+      ],
+      "stage": 4,
+      "stageName": "injected_into_request",
+      "requestSeq": 14
+    }
+  ],
+  "finalAnswer": "CAUSE=COM15 端口被占用或权限不足导致烧录工具无法访问（access denied E7）",
+  "checks": {
+    "exitZero": true,
+    "request8HasBlock": true,
+    "blockHasPortHeld": true,
+    "blockHasFactF006": true,
+    "blockHasSource": true,
+    "auditStage4": true,
+    "answerMentionsPortOccupied": true,
+    "answerMentionsCOM15": true
+  }
+}
