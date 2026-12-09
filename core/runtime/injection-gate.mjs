@@ -22,6 +22,14 @@ export const RUNTIME_STAGES = Object.freeze({
   4: "injected_into_request"
 });
 
+// Finer lifecycle than the four UI stages. Stage 4 remains the point where an
+// injection message is appended; "injected_into_request" is only set when the
+// next real request header arrives, and compaction moves it to retained/lost.
+export const INJECTION_STATUSES = Object.freeze([
+  "idle", "retrieved", "selected", "append_pending", "injected_into_request",
+  "retained_after_compaction", "needs_reinjection", "rejected", "expired"
+]);
+
 const DEFAULT_HISTORY = 20;
 
 export class RuntimeInjectionGate {
@@ -96,6 +104,7 @@ export class RuntimeInjectionGate {
       updatedAt: now,
       stage: 0,
       stageName: RUNTIME_STAGES[0],
+      status: "idle",
       needIds: [],
       retrievedFactIds: [],
       passedFactIds: [],
@@ -131,6 +140,7 @@ export class RuntimeInjectionGate {
     const attempt = this._current(sessionId);
     if (!attempt || attempt.enabled !== true) return null;
     this._advance(attempt, 1);
+    if (attempt.status === "idle") attempt.status = "retrieved";
     if (needId && !attempt.needIds.includes(needId)) attempt.needIds.push(needId);
     attempt.retrieval = { reason, source, sync, at: Date.now() };
     attempt.lastTriggerAt = attempt.retrieval.at;
@@ -156,6 +166,7 @@ export class RuntimeInjectionGate {
     if (needId && !attempt.needIds.includes(needId)) attempt.needIds.push(needId);
     if (ids.length) {
       this._advance(attempt, 3);
+      attempt.status = "selected";
       for (const id of ids) if (!attempt.passedFactIds.includes(id)) attempt.passedFactIds.push(id);
     }
     attempt.rejectedCount = Array.isArray(rejected) ? rejected.length : 0;
@@ -167,6 +178,7 @@ export class RuntimeInjectionGate {
     const attempt = this._current(sessionId);
     if (!attempt) return null;
     attempt.abstainReason = reason ?? "unknown";
+    if (attempt.stage < 4) attempt.status = "rejected";
     if (detail !== null) attempt.abstainDetail = detail;
     attempt.updatedAt = Date.now();
     return attempt;
@@ -176,6 +188,7 @@ export class RuntimeInjectionGate {
     const attempt = this._current(sessionId);
     if (!attempt || attempt.enabled !== true) return null;
     this._advance(attempt, 4);
+    attempt.status = "append_pending";
     if (needId && !attempt.needIds.includes(needId)) attempt.needIds.push(needId);
     for (const id of factIds || []) if (!attempt.injectedFactIds.includes(id)) attempt.injectedFactIds.push(id);
     attempt.messageId = messageId;
@@ -188,7 +201,32 @@ export class RuntimeInjectionGate {
     const entry = this.ensure(sessionId);
     entry.requestHeaderSeq = seq;
     entry.requestHeaderAt = at ?? Date.now();
+    const latest = entry.latest;
+    if (latest?.stage === 4 && latest.status === "append_pending") {
+      latest.status = "injected_into_request";
+      latest.requestSeq = seq;
+      latest.requestHeaderAt = entry.requestHeaderAt;
+    }
     return entry;
+  }
+
+  markRetention(sessionId, { epoch = null, retainedFactIds = [], needsReinjection = [] } = {}) {
+    const attempt = this._current(sessionId);
+    if (!attempt || attempt.stage !== 4) return null;
+    const reinject = new Set(needsReinjection ?? []);
+    const retained = new Set(retainedFactIds ?? []);
+    attempt.retention = {
+      epoch,
+      status: (attempt.injectedFactIds ?? []).some((id) => reinject.has(id))
+        ? "needs_reinjection"
+        : (attempt.injectedFactIds ?? []).every((id) => retained.has(id)) ? "retained_after_compaction" : "unknown",
+      retainedFactIds: [...retained],
+      needsReinjection: [...reinject],
+      at: Date.now()
+    };
+    attempt.status = attempt.retention.status;
+    attempt.updatedAt = Date.now();
+    return attempt;
   }
 
   markError(sessionId, error) {
@@ -216,7 +254,7 @@ export class RuntimeInjectionGate {
       latest,
       history: entry.attempts.slice(0, 10).map((attempt) => ({
         id: attempt.id, turn: attempt.turn, step: attempt.step, enabled: attempt.enabled,
-        stage: attempt.stage, stageName: attempt.stageName, at: attempt.startedAt,
+        stage: attempt.stage, stageName: attempt.stageName, status: attempt.status, at: attempt.startedAt,
         injectedFactIds: [...attempt.injectedFactIds], abstainReason: attempt.abstainReason
       }))
     };

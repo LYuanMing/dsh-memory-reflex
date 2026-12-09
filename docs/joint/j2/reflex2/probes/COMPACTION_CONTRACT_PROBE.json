@@ -1,0 +1,154 @@
+{
+  "schema": "reflex2.compaction-contract-probe.v1",
+  "generatedAt": "2026-12-09T15:19:07.992Z",
+  "mode": "zero-call; no production service; no model call",
+  "contract": {
+    "source": "D:/OpenVikingData/_work/dsh-core-src/dsh/node_modules/@deepseek-ai/dsh-compaction/src/types.ts",
+    "summaryEvent": "compaction/summary carries shadowedSeqs (authoritative) and shadowedRange (surface positions; start may be greater than end)",
+    "checkpointEvent": "user/message replace carries surfaceOp startSeq/endSeq plus sourceEventSeqs"
+  },
+  "observations": {
+    "reversedRange": {
+      "input": [
+        20,
+        10
+      ],
+      "compactedCount": 0,
+      "record15": {
+        "id": "rec-15",
+        "messageId": "m15",
+        "seq": 15,
+        "contextEpoch": 0,
+        "facts": [
+          {
+            "id": "F15"
+          }
+        ],
+        "compacted": false
+      },
+      "seq15StillInjected": true
+    },
+    "nonContiguousRange": {
+      "input": [
+        5,
+        12
+      ],
+      "injectedSeqs": [
+        6,
+        15
+      ],
+      "compactedCount": 1,
+      "record15": {
+        "id": "rec-15",
+        "messageId": "m15",
+        "seq": 15,
+        "contextEpoch": 0,
+        "facts": [
+          {
+            "id": "F15"
+          }
+        ],
+        "compacted": false
+      },
+      "seq15StillInjected": true
+    },
+    "contextUnits": {
+      "seq6": {
+        "seq": 6,
+        "visibility": "visible",
+        "text": "reflex injected F6",
+        "messageId": "m6"
+      },
+      "seq15": {
+        "seq": 15,
+        "visibility": "visible",
+        "text": "reflex injected F15: compaction probe value is 300 ms",
+        "messageId": "m15"
+      },
+      "summarySeq30": {
+        "visibility": "summary",
+        "text": "<compacted-summary> older turns were summarized </compacted-summary>"
+      }
+    },
+    "effectiveContext": {
+      "contractShadowedSeqs": [
+        6,
+        15
+      ],
+      "knownAfterCompaction": true,
+      "assess": {
+        "known": true,
+        "coverage": "fully_known",
+        "reason": "visible_exact_assertion",
+        "key": "uid:viking://user/probe/memories/topics/probe/compaction.md|fact-probe-15|ac932fc2cb0f78fcacbb",
+        "entry": {
+          "key": "uid:viking://user/probe/memories/topics/probe/compaction.md|fact-probe-15|ac932fc2cb0f78fcacbb",
+          "statementHash": "ac932fc2cb0f78fcacbb",
+          "sourceUri": "viking://user/probe/memories/topics/probe/compaction.md",
+          "scopeUri": null,
+          "nativeId": "F15",
+          "factUid": "fact-probe-15",
+          "assertionId": null,
+          "identityAlias": null,
+          "revision": "rev-1",
+          "sessionId": "compaction-probe",
+          "txnId": "rec-15",
+          "messageId": "m15",
+          "seq": 15,
+          "needId": null,
+          "needIds": [],
+          "turn": null,
+          "step": null,
+          "contextEpoch": 0,
+          "requestEvidence": "surface_inferred",
+          "visible": true,
+          "compacted": false,
+          "semantic": {
+            "statement": "compaction probe value is 300 ms",
+            "assertionType": "assertion",
+            "conditions": [
+              "[object Object]"
+            ],
+            "exceptions": [],
+            "evidenceLevel": "observed",
+            "evidenceStatus": "verified",
+            "lifecycleStatus": "current"
+          },
+          "semanticHash": "f1ac20402f9dbba181d4",
+          "coverage": "fully_known",
+          "at": "2026-12-09T15:19:07.985Z"
+        },
+        "source": "session_ledger+context",
+        "contextState": "fully_known"
+      },
+      "defectConfirmed": true
+    },
+    "epoch": {
+      "before": {
+        "epoch": 0,
+        "candidates": 2
+      },
+      "after": {
+        "epoch": 1,
+        "candidates": 0
+      }
+    }
+  },
+  "checks": {
+    "reversed_range_marks_zero": true,
+    "reversed_range_keeps_seq_15": true,
+    "reversed_range_keeps_record_15_uncompacted": true,
+    "noncontiguous_range_marks_only_seq_6": true,
+    "noncontiguous_range_misses_seq_15": true,
+    "noncontiguous_keeps_record_15_uncompacted": true,
+    "reversed_range_leaves_both_units_visible": true,
+    "noncontiguous_range_leaves_seq_15_visible": true,
+    "summary_event_is_summary_unit": true,
+    "contract_says_seq_15_shadowed": true,
+    "runtime_still_treats_fact_15_as_known": true,
+    "runtime_still_reports_fully_known": true,
+    "bump_epoch_clears_all_candidates": true
+  },
+  "passed": true,
+  "conclusion": "The current compaction path does not consume the real contract: shadowedRange reversed marks zero, shadowedSeqs are ignored, a shadowed injection remains visible, and SessionKnowledge still reports it fully_known. This would suppress re-injection after compaction."
+}

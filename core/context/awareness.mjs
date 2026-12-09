@@ -72,12 +72,25 @@ function textOf(message) {
 export function contextUnitsFromLog(log, { injectionSourceKind = "plugin:dsh-memory-reflex", includeUnknown = true } = {}) {
   const events = Array.isArray(log) ? log : [];
   const removed = new Set();
+  const shadowed = new Set();
+  for (const e of events) {
+    if (e?.type !== "compaction/summary") continue;
+    for (const seq of e?.data?.shadowedSeqs ?? []) if (Number.isInteger(seq)) shadowed.add(seq);
+  }
+  // Real DSH compaction names the authoritative shadowed seqs. surfaceOp ranges
+  // are surface positions (and may be reversed), so use them only as a fallback
+  // for older/synthetic logs that carry no compaction summary.
   for (const e of events) {
     const op = e?.surfaceOp;
     if (op && typeof op === "object" && op.op === "replace") {
-      for (let s = op.startSeq; s <= op.endSeq; s++) removed.add(s);
+      if (shadowed.size > 0) continue;
+      const start = Number(op.startSeq);
+      const end = Number(op.endSeq);
+      if (!Number.isInteger(start) || !Number.isInteger(end) || start > end) continue;
+      for (let s = start; s <= end; s++) removed.add(s);
     }
   }
+  for (const seq of shadowed) removed.add(seq);
   const units = [];
   for (let i = 0; i < events.length; i++) {
     const e = events[i];
@@ -429,4 +442,3 @@ export async function analyzeContext({ messages = [], log = null, injectionSourc
   await ctx.prepare();
   return ctx;
 }
-

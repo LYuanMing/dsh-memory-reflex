@@ -21,6 +21,10 @@ export class AgentState {
     // Bounded compaction history so a restored SessionKnowledge can tombstone
     // records older than the 256-entry injection snapshot.
     this.compactedRanges = [];
+    this.compactionEpochs = [];
+    this.lastCompactionEpoch = null;
+    this.compactionTracker = null;
+    this.taskModel = null;
     // P0: real and counterfactual knowledge are separate objects. A shadow
     // decision must never suppress a real need in active mode.
     this.sessionKnowledge = new SessionKnowledge({ sessionId: agentId, maxRecords: config?.sessionDedup?.ledgerWindow ?? 256, pressureUnknownRatio: config?.sessionDedup?.pressureUnknownRatio ?? 0.85 });

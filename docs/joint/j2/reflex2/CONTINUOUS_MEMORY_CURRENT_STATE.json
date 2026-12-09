@@ -1,0 +1,440 @@
+{
+  "schema": "reflex2.current-state.v1",
+  "generatedAt": "2026-12-09T15:19:39.056Z",
+  "task": "Reflex 2.0 P0 architecture audit",
+  "repo": {
+    "path": "D:/OpenVikingData/dsh-memory-reflex",
+    "branch": "joint/m14964-integration",
+    "commit": "ae73018",
+    "commitSubject": "test(memory-os): prove isolated capture-to-reflex bridge for R4711A",
+    "worktree": "dirty with deliberately unrelated budget/proxy/Kestrel/e2e files; no Reflex 2.0 code"
+  },
+  "audit": {
+    "mode": "static source audit + zero-call probe; no production service contacted; no model or embedding call",
+    "productionServicesContacted": [],
+    "modelCalls": 0,
+    "embeddingCalls": 0,
+    "probe": {
+      "script": "docs/joint/j2/reflex2/probes/compaction-contract-probe.mjs",
+      "result": "docs/joint/j2/reflex2/probes/COMPACTION_CONTRACT_PROBE.json",
+      "checksPassed": 13,
+      "checksFailed": 0,
+      "defectConfirmed": true,
+      "conclusion": "Real compaction shadowedRange reversed marks zero records, shadowedSeqs are ignored, a shadowed injection remains visible, and SessionKnowledge still reports it fully_known."
+    }
+  },
+  "overall": {
+    "status": "PARTIAL",
+    "summary": "The existing Reflex is a Need-driven, request-boundary fact injector with a per-session gate, deterministic selection, injection ledger and a bounded ActivationPool. It is not yet the Session-aware Continuous Memory architecture: there is no SessionTaskModel, no task-start predictive Need generation, no rolling candidate pool with origin/status/epoch, no real compaction lifecycle ingestion, and no retention/reinjection decision after compaction.",
+    "implementedRuntimeVerified": [
+      "agent/pre-step Need -> recall -> select -> format -> append",
+      "per-session ON/OFF and Shadow/Active separation",
+      "Need detector with routine-failure filtering",
+      "deterministic validity/necessity/grounding gates",
+      "InjectionController and injection ledger",
+      "ActivationPool as bounded candidate activation cache",
+      "RuntimeInjectionGate four-stage observability",
+      "effective-context dedup via SessionKnowledge + ContextKnowledge (partial; compaction defect)",
+      "Fact API v1/v2 read-only consumer"
+    ],
+    "implementedNotFullyVerified": [
+      "DecisionFrame as a 3-observation working frame",
+      "predictive potential Needs derived only from existing pool entries",
+      "context epoch bump and candidate clear",
+      "Fact API v2 history/relations/risk/eligibility endpoints",
+      "cross-session knowledge access via raw topic/session archives"
+    ],
+    "missing": [
+      "SessionTaskModel with goal/subgoals/plan/currentStep/entities/constraints/openQuestions/history",
+      "task-start full-session understanding (not one user message)",
+      "Predictive Need generation from task/plan/entities/history",
+      "RollingCandidatePool with origin/subgoal/relevance/status/epoch/eviction/dedupe",
+      "real compaction/start|summary|end consumption and shadowedSeqs retention",
+      "retained/partial/condition_lost/evidence_lost/lost/unknown assessment and reinjection",
+      "Epoch records with compactionId and per-fact retention",
+      "full injection status taxonomy beyond four stages",
+      "structured cross-session provenance and authorized session archive adapter",
+      "Reflex 2.0 zero-call A/B/C/D scenario harness",
+      "task-level metrics (coverage, precision, duplicate/stale/condition violation, token overhead)"
+    ]
+  },
+  "runtimePath": {
+    "entry": "index.mjs apply(ctx, config) registers agent/created, agent/pre-step, tools/pre-execute, tools/result, tools/post-execute, agent/turn-stopping, session/event, agent/disposed",
+    "preStep": [
+      {
+        "step": "gate.beginAttempt",
+        "file": "core/runtime/app.mjs",
+        "line": "1653"
+      },
+      {
+        "step": "mode off early return",
+        "file": "core/runtime/app.mjs",
+        "line": "1668"
+      },
+      {
+        "step": "user-message TaskFrame extraction",
+        "file": "core/runtime/app.mjs",
+        "line": "1724-1746"
+      },
+      {
+        "step": "task-boundary pool reset",
+        "file": "core/runtime/app.mjs",
+        "line": "1752-1778"
+      },
+      {
+        "step": "Need detection",
+        "file": "core/runtime/app.mjs",
+        "line": "1782"
+      },
+      {
+        "step": "initial recall",
+        "file": "core/runtime/app.mjs",
+        "line": "1797-1805"
+      },
+      {
+        "step": "sync recall",
+        "file": "core/runtime/app.mjs",
+        "line": "1859-1897"
+      },
+      {
+        "step": "pool warm",
+        "file": "core/runtime/app.mjs",
+        "line": "1905-1907"
+      },
+      {
+        "step": "discoverActivation",
+        "file": "core/runtime/app.mjs",
+        "line": "1913-1919"
+      },
+      {
+        "step": "validity gate",
+        "file": "core/runtime/app.mjs",
+        "line": "1921"
+      },
+      {
+        "step": "runtime OFF return",
+        "file": "core/runtime/app.mjs",
+        "line": "1931-1940"
+      },
+      {
+        "step": "semantic assessment",
+        "file": "core/runtime/app.mjs",
+        "line": "1942"
+      },
+      {
+        "step": "build ContextKnowledge",
+        "file": "core/runtime/app.mjs",
+        "line": "1964-1971"
+      },
+      {
+        "step": "predictive potential Needs",
+        "file": "core/runtime/app.mjs",
+        "line": "1974"
+      },
+      {
+        "step": "runtimeFacts",
+        "file": "core/runtime/app.mjs",
+        "line": "1977-2029"
+      },
+      {
+        "step": "select",
+        "file": "core/runtime/app.mjs",
+        "line": "2030-2037"
+      },
+      {
+        "step": "Fact API qualification",
+        "file": "core/runtime/app.mjs",
+        "line": "2047-2078"
+      },
+      {
+        "step": "revalidate",
+        "file": "core/runtime/app.mjs",
+        "line": "2082-2093"
+      },
+      {
+        "step": "post-gate supplement",
+        "file": "core/runtime/app.mjs",
+        "line": "2099-2175"
+      },
+      {
+        "step": "markPassed",
+        "file": "core/runtime/app.mjs",
+        "line": "2179"
+      },
+      {
+        "step": "controller.attempt",
+        "file": "core/runtime/app.mjs",
+        "line": "2235"
+      },
+      {
+        "step": "shadow return",
+        "file": "core/runtime/app.mjs",
+        "line": "2253-2275"
+      },
+      {
+        "step": "markInjected + append message",
+        "file": "core/runtime/app.mjs",
+        "line": "2277-2304"
+      }
+    ],
+    "sessionEvent": [
+      {
+        "step": "request/header requestSeq",
+        "file": "core/runtime/app.mjs",
+        "line": "2530"
+      },
+      {
+        "step": "injection user/message append, ledger commit, contextEpoch",
+        "file": "core/runtime/app.mjs",
+        "line": "2536-2562"
+      },
+      {
+        "step": "assistant/tool feedback",
+        "file": "core/runtime/app.mjs",
+        "line": "2564-2573"
+      },
+      {
+        "step": "compaction detection by surfaceOp.op === replace only",
+        "file": "core/runtime/app.mjs",
+        "line": "2575-2616"
+      },
+      {
+        "step": "recoverAfterCompaction (constraint/recovery only)",
+        "file": "core/runtime/app.mjs",
+        "line": "2630-2676"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "task-frame",
+      "file": "core/need/task-frame.mjs",
+      "lines": "32-72",
+      "status": "IMPLEMENTED_TESTED",
+      "role": "Extractive TaskFrame from one user message",
+      "limitation": "No session history, plan, subgoals, current step or cross-session context."
+    },
+    {
+      "id": "decision-frame",
+      "file": "core/need/decision-frame.mjs",
+      "lines": "115-170",
+      "status": "IMPLEMENTED_TESTED",
+      "role": "DecisionFrame from last 3 observations, taskFrame, open Needs, known facts",
+      "limitation": "MAX_OBSERVATIONS=3; no executionPlan, openQuestions, versioned history, currentStep, task phases."
+    },
+    {
+      "id": "working-memory-tasks",
+      "file": "core/state/working-memory.mjs",
+      "lines": "43-48",
+      "status": "IMPLEMENTED_TESTED",
+      "role": "Task nodes in state.tasks (scheduled/running/ready/consumed)",
+      "limitation": "Not a SessionTaskModel; task nodes are working-memory bookkeeping, not a persistent task understanding."
+    },
+    {
+      "id": "need-detector",
+      "file": "core/need/detector.mjs",
+      "lines": "89-101",
+      "status": "IMPLEMENTED_RUNTIME_VERIFIED",
+      "role": "Rules R1-R15; R3/R4/R10 filter routine failures; R9 compaction condition Need",
+      "limitation": "No Predictive Need from task/plan; R9 is a recovery condition Need, not retention/reinjection."
+    },
+    {
+      "id": "activation-pool",
+      "file": "core/activation/pool.mjs",
+      "lines": "whole module; match() 241+",
+      "status": "IMPLEMENTED_TESTED",
+      "role": "Bounded session candidate cache with lanes, activation, lexical/entity matching, TTL, memory budget",
+      "limitation": "No origin/predictive/active/recovery, no subgoal, no status, no contextEpoch, no why-entered or relevance history; it is an activation cache."
+    },
+    {
+      "id": "selection-pipeline",
+      "file": "core/select/pipeline.mjs",
+      "lines": "55-130",
+      "status": "IMPLEMENTED_RUNTIME_VERIFIED",
+      "role": "validity -> necessity/gap -> known dedup -> group generation -> dependency validation -> pack",
+      "limitation": "Consumes existing candidates and current open Needs; no task plan/predictive candidate refresh."
+    },
+    {
+      "id": "effective-context-dedup",
+      "file": "core/state/session-knowledge.mjs + core/context/awareness.mjs",
+      "lines": "session-knowledge 183-269; awareness 72-100, 273-405",
+      "status": "PARTIAL",
+      "role": "Combines injection ledger with deterministic surface-context units; negative context verdict wins",
+      "limitation": "Context units are built from the session log; compaction units are only classified 'summary' -> visibility_unknown; no per-fact retention or condition/evidence preservation."
+    },
+    {
+      "id": "injection-controller",
+      "file": "core/inject/controller.mjs",
+      "lines": "18-68",
+      "status": "IMPLEMENTED_RUNTIME_VERIFIED",
+      "role": "Reserve budget, create transaction, append message, commit after persistence",
+      "limitation": "One injection message per attempt; no append_pending/request-observed distinction beyond gate stages."
+    },
+    {
+      "id": "injection-ledger",
+      "file": "core/inject/ledger.mjs",
+      "lines": "whole module",
+      "status": "IMPLEMENTED_RUNTIME_VERIFIED",
+      "role": "Records txnId/sessionId/needId/seq/contextEpoch/requestEvidence/tokens/facts",
+      "limitation": "No retained_after_compaction, needs_reinjection, rejected, expired status."
+    },
+    {
+      "id": "runtime-gate",
+      "file": "core/runtime/injection-gate.mjs",
+      "lines": "17-23, 175, 187, 202",
+      "status": "IMPLEMENTED_RUNTIME_VERIFIED",
+      "role": "Per-session ON/OFF and four stages idle/retrieval_triggered/candidates_found/passed_filter/injected_into_request",
+      "limitation": "No retrieved/qualified/selected/append_pending/request-observed/retained/reinject/expired taxonomy."
+    },
+    {
+      "id": "compaction",
+      "file": "core/runtime/app.mjs + core/state/working-memory.mjs",
+      "lines": "app 2575-2676; working-memory 56-67",
+      "status": "PARTIAL_INCORRECT_FOR_REAL_DSH",
+      "role": "Detects any surfaceOp replace; numeric range markCompacted; bumps epoch only if compacted>0; recovery Needs",
+      "limitation": "Does not consume compaction/start|summary|end, compactionId, shadowedSeqs or sourceEventSeqs; reversed range marks zero; non-contiguous seqs missed; summary retention not assessed."
+    },
+    {
+      "id": "cross-session",
+      "file": "core/retrieval/client.mjs, fact-api.mjs",
+      "lines": "n/a",
+      "status": "MISSING",
+      "role": "Raw topic/session archive access only if URI is known",
+      "limitation": "No structured session provenance in Topic/Fact; no session archive adapter; no authorized cross-session candidate source."
+    },
+    {
+      "id": "fact-api-v2",
+      "file": "core/retrieval/fact-api.mjs",
+      "lines": "408-475",
+      "status": "IMPLEMENTED_CLIENT_TEST_ONLY",
+      "role": "search/resolve/assertion/assertionCurrent/assertionHistory/assertionRelations/assertionRisk/assertionEligibility",
+      "limitation": "Runtime selection only uses assertionCurrent for successor resolution; history/relations/risk/eligibility not consumed."
+    },
+    {
+      "id": "toggle-ui",
+      "file": "client/index.js + index.mjs",
+      "lines": "client whole; index routes",
+      "status": "IMPLEMENTED_RUNTIME_VERIFIED",
+      "role": "Per-session ON/OFF pill, four stage chips, loopback status/toggle",
+      "limitation": "In-memory gate resets on DSH restart; UI is observability, not the injection authority."
+    }
+  ],
+  "dshCompactionContract": {
+    "package": "D:/OpenVikingData/_work/dsh-core-src/dsh/node_modules/@deepseek-ai/dsh-compaction",
+    "types": "src/types.ts:17-90",
+    "commitBody": "dsh-compaction-basic/src/region.ts:471-521",
+    "events": [
+      "compaction/start {compactionId, sourceCommandId?, turn}",
+      "compaction/summary {compactionId, summary, shadowedRange, shadowedSeqs, shadowedTokenCount, provider, model}",
+      "compaction/end {compactionId, error?}",
+      "compaction/prune {shadowedRange, shadowedSeqs, shadowedTokenCount}"
+    ],
+    "checkpoint": "user/message with surfaceOp {op:'replace', startSeq, endSeq} and sourceEventSeqs [startEvent.seq, summaryEvent.seq, ...shadowedSeqs]",
+    "criticalFacts": [
+      "compaction events are log-only and have no surfaceOp",
+      "shadowedRange endpoints are surface positions; start may be greater than end",
+      "shadowedSeqs is the authoritative shadowed set",
+      "runtime-context also appends system/message with a single-seq replace; surfaceOp alone is not compaction"
+    ],
+    "currentGap": "app.mjs 2575 treats any surfaceOp replace as compaction; it never listens for compaction/start|summary|end and never reads shadowedSeqs."
+  },
+  "memoryOsInterfaces": {
+    "productionContacted": false,
+    "sessionRoutes": {
+      "create": "POST /api/v1/sessions",
+      "list": "GET /api/v1/sessions",
+      "get": "GET /api/v1/sessions/{session_id}",
+      "context": "GET /api/v1/sessions/{id}/context",
+      "archives": "GET /api/v1/sessions/{id}/archives/{archive_id}",
+      "toolResults": "GET /api/v1/sessions/{id}/tool-results",
+      "commit": "POST /api/v1/sessions/{id}/commit",
+      "messages": "POST /api/v1/sessions/{id}/messages",
+      "noMessageHistoryGet": true
+    },
+    "search": [
+      "POST /api/v1/search/find",
+      "POST /api/v1/search/search",
+      "POST /api/v1/search/grep",
+      "POST /api/v1/search/glob"
+    ],
+    "fs": [
+      "GET /api/v1/fs/ls",
+      "GET /api/v1/fs/tree",
+      "GET /api/v1/fs/stat"
+    ],
+    "content": [
+      "GET /api/v1/content/read",
+      "GET /api/v1/content/read_snapshot",
+      "GET /api/v1/content/abstract"
+    ],
+    "factApiV1": [
+      "/v1/health",
+      "/v1/facts/{uid}",
+      "/v1/facts/resolve",
+      "/v1/facts",
+      "/v1/topics"
+    ],
+    "factApiV2": [
+      "/v2/health",
+      "/v2/assertions",
+      "/v2/assertions/{id}",
+      "/v2/assertions/resolve",
+      "/v2/assertions/current",
+      "/v2/assertions/history",
+      "/v2/assertions/relations",
+      "/v2/assertions/risk",
+      "/v2/eligibility",
+      "/v2/keys/{knowledge_key}",
+      "/v2/topics"
+    ],
+    "factFields": [
+      "fact_uid",
+      "topic_uri",
+      "local_fact_id",
+      "statement",
+      "status",
+      "conditions",
+      "condition_status",
+      "condition_unknown",
+      "evidence_level",
+      "evidence_base",
+      "evidence_verification",
+      "source_revision",
+      "supersedes",
+      "superseded_by",
+      "revision",
+      "project"
+    ],
+    "topicFields": [
+      "topic_uri",
+      "rel_path",
+      "title",
+      "project",
+      "schema_version",
+      "version",
+      "doc_sha256",
+      "fact_count",
+      "facts"
+    ],
+    "sessionProvenance": "absent from Fact and Topic records; only source_revision.topic_uri and text. Cross-session mapping requires a read-only archive adapter."
+  },
+  "tests": {
+    "currentCompactionTests": [
+      "test/integration/app.test.mjs:329 uses assistant/message replace 5..12",
+      "test/integration/app.test.mjs:530 uses synthetic user/message source.kind=compaction replace 9..21",
+      "test/integration/app.test.mjs:877 R9 compaction test"
+    ],
+    "gap": "No test consumes real compaction/start|summary|end, shadowedSeqs, reversed shadowedRange, or verifies retention/reinjection.",
+    "zeroCallProbe": "docs/joint/j2/reflex2/probes/COMPACTION_CONTRACT_PROBE.json"
+  },
+  "sourceHashes": {
+    "core/runtime/app.mjs": "1d5e1bece409e2099892dc2a03edccc390e5eb83650fda95ca31e632507869bf",
+    "core/state/working-memory.mjs": "e6aef89bbee27d06e6a021b9ba033ed6cfcc8615901fcf98f22a2e541f8eff86",
+    "core/context/awareness.mjs": "35ff825ad22a8a1ab0d5e13a7aaca0565a2f4e977c503729319108733297c483",
+    "core/state/session-knowledge.mjs": "236dd6d2b39a9f5e76dabb45139b8ddc99cdc5fafa0eda0b8affd45ff2057ccb",
+    "core/activation/pool.mjs": "dcdf5f3a3d654a5dfe804080c1a76ac99bed2c41e641c319eb3984477af90a48",
+    "core/select/pipeline.mjs": "93c276aaeb97ba722ae42c1e7b124ff455d6ef04bcbd556a9646d37654683cc1",
+    "core/need/task-frame.mjs": "ebb6a85fd87e8baa3367ee211b8f3d4b1170beae3144ea9108b3fbf353821dae",
+    "core/need/detector.mjs": "1c95737178210e73caf813fda3b736795f128e0e6434f5e5549f159f49865941"
+  }
+}

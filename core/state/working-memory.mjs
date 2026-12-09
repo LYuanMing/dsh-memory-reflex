@@ -66,6 +66,19 @@ export function markCompacted(state, startSeq, endSeq) {
   return compacted;
 }
 
+export function markCompactedSeqs(state, seqs) {
+  const set = seqs instanceof Set ? seqs : new Set(seqs ?? []);
+  let compacted = 0;
+  for (const [messageId, seq] of state.injectedSeqs) {
+    if (!set.has(seq)) continue;
+    const rec = [...state.injections.values()].find((r) => r.messageId === messageId);
+    if (rec) rec.compacted = true;
+    state.injectedSeqs.delete(messageId);
+    compacted++;
+  }
+  return compacted;
+}
+
 export function recoverableNeeds(state) {
   return [...state.needs.values()].filter((n) => n.status === "open" || n.status === "partially_satisfied");
 }

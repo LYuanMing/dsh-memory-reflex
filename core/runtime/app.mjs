@@ -46,7 +46,11 @@ import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
 import { FeedbackHandoff } from "../feedback/handoff.mjs";
 import { sha256 } from "../util/hash.mjs";
-import { injectionMemoryId, markCompacted, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
+import { injectionMemoryId, markCompacted, markCompactedSeqs, transitionNeed, trimWorkingMemory } from "../state/working-memory.mjs";
+import { CompactionTracker } from "../session/context-epoch.mjs";
+import { SessionTaskModel } from "../session/task-model.mjs";
+import { generatePredictiveNeeds } from "../session/predictive-needs.mjs";
+import { RollingCandidatePool } from "../session/candidate-pool.mjs";
 import { recoverSurfaceInjections } from "../state/recover.mjs";
 import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, declarativeUserText, mergeContextUnits } from "../context/awareness.mjs";
 import { BgeEmbeddingClient } from "../retrieval/embedding.mjs";
@@ -79,6 +83,10 @@ export function isRealUserMessage(message) {
 function contentText(message) {
   if (!Array.isArray(message?.content)) return "";
   return message.content.map((p) => (typeof p?.text === "string" ? p.text : "")).join("\n");
+}
+
+function isAssistantTextMessage(message) {
+  return message?.role === "assistant" && Boolean(contentText(message).trim());
 }
 
 function eventText(event) {
@@ -880,7 +888,106 @@ export class MemoryReflexApp {
     };
   }
 
+  reflex2On() {
+    return this.config.reflex2?.enabled === true;
+  }
+  observeTaskModelUser(state, text, messageId = null) {
+    if (!this.reflex2On() || !state?.taskModel) return null;
+    const body = normalizeSpace(text);
+    if (!body || body === state.reflex2LastUserText) return null;
+    state.reflex2LastUserText = body;
+    const snapshot = state.taskModel.applyUserMessage(body, { messageId, at: new Date().toISOString() });
+    this.loggers.decisions.write("reflex2_task_model_user", {
+      sessionId: state.sessionId, version: snapshot.version, goalChars: snapshot.primaryGoal.length,
+      entities: snapshot.entities.length, openQuestions: snapshot.openQuestions.length
+    });
+    return snapshot;
+  }
+  observeTaskModelAssistant(state, message, plan = null) {
+    if (!this.reflex2On() || !state?.taskModel) return null;
+    const snapshot = state.taskModel.applyAssistantMessage(message, { messageId: message?.id ?? null, plan });
+    this.loggers.decisions.write("reflex2_task_model_assistant", {
+      sessionId: state.sessionId, version: snapshot.version, planSteps: snapshot.executionPlan.length,
+      currentStep: snapshot.currentStep.slice(0, 120)
+    });
+    return snapshot;
+  }
+  ingestRollingCandidates(state, facts = [], { origin = "active", needId = null, step = 0, epoch = 0, source = "recall" } = {}) {
+    if (!this.reflex2On() || !state?.rollingPool) return 0;
+    let added = 0;
+    for (const fact of facts) {
+      if (!fact?.statement) continue;
+      const relevance = needId
+        ? Math.max(0.2, bigramContainment(state.needs.get(needId)?.question ?? "", fact.statement))
+        : 0.2;
+      const entry = state.rollingPool.add(fact, {
+        origin, needId, relevance, status: "retrieved", contextEpoch: epoch,
+        why: source, step, at: new Date().toISOString()
+      });
+      if (entry) added++;
+    }
+    return added;
+  }
+  addPredictiveNeeds(state, view, { step = 0, epoch = 0, mode = this.mode, runtimeGateEnabled = false } = {}) {
+    if (!this.reflex2On() || !this.config.reflex2.predictiveNeeds || !state?.taskModel) return [];
+    const version = state.taskModel.version;
+    if (state.predictiveVersion === version) return [];
+    state.predictiveVersion = version;
+    const generated = generatePredictiveNeeds({
+      taskModel: state.taskModel,
+      step, epoch,
+      maxNeeds: this.config.reflex2.maxPredictiveNeeds
+    });
+    const added = [];
+    for (const need of generated) {
+      if (state.needs.has(need.id)) continue;
+      state.needs.set(need.id, need);
+      state.needBasis ??= new Map();
+      state.needBasis.set(need.id, { type: "predictive", tool: null, text: need.question ?? "", isError: false, failureClass: null, step, turn: state.turn });
+      this.runtimeExplain.recordNeed(this.runtimeGateKey(state), need, state.needBasis.get(need.id), state);
+      added.push(need);
+      this.loggers.decisions.write("reflex2_predictive_need", {
+        sessionId: state.sessionId, needId: need.id, kind: need.kind, question: need.question,
+        taskVersion: version, epoch, step
+      });
+      if (runtimeGateEnabled && mode !== "off") {
+        this.scheduleRecall({ state, need, mode, reason: "predictive_task_model" });
+      }
+    }
+    if (added.length) {
+      this.loggers.decisions.write("reflex2_predictive_batch", {
+        sessionId: state.sessionId, count: added.length, taskVersion: version, step
+      });
+    }
+    return added;
+  }
+  applyRollingCandidates(state, view, open = [], step = 0) {
+    if (!this.reflex2On() || !state?.rollingPool) return 0;
+    let applied = 0;
+    for (const need of open) {
+      if (this.candidatesFor(view, need.id, step).length) continue;
+      const matches = state.rollingPool.candidatesForNeed(need, { limit: Math.min(8, this.config.limits.maxCandidates) });
+      if (!matches.length) continue;
+      const facts = matches.map((item) => item.fact).filter(Boolean);
+      if (!facts.length) continue;
+      this.indexFacts(view, facts);
+      view.candidates.set(need.id, { facts, source: "rolling_pool", expiresAtStep: step + 2 });
+      applied++;
+      this.loggers.decisions.write("reflex2_pool_served", {
+        sessionId: state.sessionId, needId: need.id, facts: facts.map((fact) => fact.id), step
+      });
+    }
+    return applied;
+  }
   noteActivation({ state, facts = [], need = null, mode, lane = "local", source = "unknown", evidenceId = null }) {
+    if (mode !== "off" && this.reflex2On()) {
+      const origin = /initial|predictive|pool-warm/i.test(source)
+        ? "predictive"
+        : need?.source?.kind === "recovery" || need?.kind === "recovery" ? "recovery" : "active";
+      this.ingestRollingCandidates(state, facts, {
+        origin, needId: need?.id ?? null, step: state.step, epoch: state.epoch, source
+      });
+    }
     const pool = this.poolFor(state, mode);
     if (!this.config.activationPool.enabled || !pool || mode === "off") return 0;
     let added = 0;
@@ -1465,6 +1572,18 @@ export class MemoryReflexApp {
   async onAgentCreated(agent, source) {
     const state = this.store.ensure(agent?.id ?? "unknown");
     state.sessionId = agent?.id ?? state.sessionId;
+    if (this.config.reflex2.enabled) {
+      state.taskModel ??= new SessionTaskModel({
+        sessionId: state.sessionId,
+        scopeUri: this.config.scope.scopeUri ?? ""
+      });
+      state.rollingPool ??= new RollingCandidatePool({
+        sessionId: state.sessionId,
+        softLimit: this.config.reflex2.poolSoftLimit,
+        hardLimit: this.config.reflex2.poolHardLimit,
+        ttlSteps: this.config.reflex2.poolTtlSteps
+      });
+    }
     this.runtimeInjection.ensure(state.sessionId);
     const child = childSessionInfo(agent);
     if (child.child && this.config.multiAgent.childMode === "disabled") {
@@ -1719,6 +1838,12 @@ export class MemoryReflexApp {
       }
     }
     const view = this.view(state, mode);
+    if (this.reflex2On()) {
+      for (const m of payload.messages ?? []) {
+        if (isRealUserMessage(m)) this.observeTaskModelUser(state, contentText(m), m.id ?? null);
+        else if (isAssistantTextMessage(m)) this.observeTaskModelAssistant(state, m);
+      }
+    }
     for (const expired of this.transactions.expire(payload.step)) this.controller.onExpired(expired, state);
     const stimuli = [];
     for (const m of (payload.messages ?? []).filter(isRealUserMessage)) {
@@ -1821,6 +1946,21 @@ export class MemoryReflexApp {
     }
     this.refreshDecisionFrame(state, stimuli.at(-1) ?? null, view);
     trimWorkingMemory(state, this.config, (k, f) => this.loggers.decisions.write(k, f));
+    if (this.reflex2On()) {
+      this.addPredictiveNeeds(state, view, {
+        step: payload.step, epoch: state.epoch, mode, runtimeGateEnabled
+      });
+      state.rollingPool?.evaluate({
+        taskModel: state.taskModel ?? null,
+        needs: [...view.needs.values()],
+        contextEpoch: state.epoch,
+        step: payload.step
+      });
+      this.loggers.decisions.write("reflex2_pool_evaluated", {
+        sessionId: state.sessionId, step: payload.step, epoch: state.epoch,
+        stats: state.rollingPool?.stats() ?? null
+      });
+    }
     const open = [...view.needs.values()].filter((n) => n.status === "open");
     // Recompute the effective scope of every open need from the current task
     // text. A cross-project permission granted on an earlier turn must not
@@ -1918,6 +2058,7 @@ export class MemoryReflexApp {
       });
     }
     this.expandGraphCandidates(view, state);
+    if (this.reflex2On()) this.applyRollingCandidates(state, view, open, payload.step);
     this.applyKnowledgeValidity({ open, view, state });
     for (const need of open) {
       const facts = this.candidatesFor(view, need.id, state.step);
@@ -2380,6 +2521,10 @@ export class MemoryReflexApp {
     const errorEntities = pickErrorFocusEntities(text.slice(0, 800)).filter((e) => isIdentifierLike(e));
     const isError = Boolean(result?.isError) || looksLikeFailure(text);
     const failureClass = isError ? classifyToolFailure(text) : null;
+    state.taskModel?.applyToolResult({
+      tool: exec.name, args, outcome: isError ? "error" : "success", text, failureClass,
+      at: new Date().toISOString()
+    });
     const visible = this.mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
     const conflicts = conflictsWithInjected({
       text, entities: [...new Set([...(state.entities ?? []), ...errorEntities])], injections: [...visible]
@@ -2524,6 +2669,109 @@ export class MemoryReflexApp {
     for (const expired of this.transactions.expire(state.step + 1)) this.controller.onExpired(expired, state);
     state.turnNewNeeds = 0;
   }
+  handleCompactionLifecycle(state, event) {
+    const type = String(event?.type ?? "");
+    if (!type.startsWith("compaction/") && type !== "user/message") return false;
+    state.compactionTracker ??= new CompactionTracker({ sessionId: state.sessionId });
+    const tracker = state.compactionTracker;
+    if (type === "compaction/start" || type === "compaction/summary") {
+      tracker.observe(event);
+      return true;
+    }
+    if (type === "compaction/end") {
+      tracker.observe(event);
+      return false;
+    }
+    if (type !== "user/message" || !tracker.active) return false;
+    const sourceSeqs = event?.sourceEventSeqs ?? event?.data?.sourceEventSeqs ?? [];
+    const surfaceOp = event?.surfaceOp ?? event?.data?.surfaceOp ?? null;
+    const isCheckpoint = surfaceOp?.op === "replace" || Array.isArray(sourceSeqs);
+    if (!isCheckpoint) return false;
+    tracker.observe(event);
+    const records = [...state.injections.values()];
+    const epoch = tracker.finalize({ records, taskModel: state.taskModel ?? null });
+    if (!epoch) return false;
+    const compactedRecords = records.filter((record) => Number.isInteger(record.seq) && epoch.shadowedSeqs.includes(record.seq) && !record.compacted);
+    const retainedFull = new Set(epoch.retention.filter((item) => item.retention === "retained_full").map((item) => item.seq));
+    const compactedSeqs = epoch.shadowedSeqs.filter((seq) => !retainedFull.has(seq));
+    const compacted = markCompactedSeqs(state, compactedSeqs);
+    state.bumpEpoch();
+    state.compactionEpochs.push(epoch);
+    while (state.compactionEpochs.length > 32) state.compactionEpochs.shift();
+    state.lastCompactionEpoch = epoch;
+    state.compactedRanges.push({ seqs: [...epoch.shadowedSeqs], contextEpoch: state.epoch, compactionId: epoch.compactionId, at: epoch.createdAt });
+    while (state.compactedRanges.length > 64) state.compactedRanges.shift();
+    if (this.config.sessionDedup.enabled) {
+      state.sessionKnowledge.markCompactedSeqs(compactedSeqs, state.epoch);
+      state.shadowKnowledge.markCompactedSeqs(compactedSeqs, state.epoch);
+    }
+    const retention = epoch.retention.reduce((acc, item) => {
+      acc[item.retention] = (acc[item.retention] ?? 0) + 1;
+      return acc;
+    }, {});
+    this.loggers.decisions.write("compaction_epoch", {
+      sessionId: state.sessionId, epoch: state.epoch, compactionId: epoch.compactionId,
+      epochId: epoch.epochId, shadowedSeqs: epoch.shadowedSeqs, compactedSeqs, compacted,
+      retention, needsReinjection: epoch.needsReinjection, summarySeq: epoch.summarySeq
+    });
+    this.runtimeInjection.markRetention(this.runtimeGateKey(state), {
+      epoch: state.epoch,
+      retainedFactIds: epoch.retention.filter((item) => item.retention === "retained_full").map((item) => item.factId),
+      needsReinjection: epoch.needsReinjection
+    });
+    state.taskModel?.applyCompactionSummary(epoch.summaryText, { compactionId: epoch.compactionId });
+    if (this.reflex2On() && this.config.reflex2.retentionRecovery) {
+      this.seedRetentionRecovery(state, epoch, records, state.step);
+    } else if (compactedRecords.length && epoch.summaryText) {
+      this.recoverAfterCompaction(state, compactedRecords, epoch.summaryText, state.step);
+    }
+    this.persistState(state, "after_compaction_epoch");
+    return true;
+  }
+  seedRetentionRecovery(state, epoch, records, step) {
+    const items = (epoch.retention ?? []).filter((item) => item.needsReinjection);
+    if (!items.length) return [];
+    const factById = new Map();
+    for (const record of records) for (const fact of record.facts ?? []) if (fact?.id) factById.set(fact.id, fact);
+    const created = [];
+    for (const item of items) {
+      const fact = factById.get(item.factId);
+      if (!fact) continue;
+      const oldNeed = (item.needIds ?? []).map((id) => state.needs.get(id)).find(Boolean);
+      if (!oldNeed) continue;
+      const duplicate = [...state.needs.values()].some((need) => need.recoveryOf === oldNeed.id
+        && (need.status === "open" || need.status === "partially_satisfied"));
+      if (duplicate) continue;
+      const need = {
+        ...oldNeed,
+        id: state.nextId("need"),
+        status: "open",
+        recoveryOf: oldNeed.id,
+        recoveryReason: "compaction_retention",
+        recoveryFactId: fact.id,
+        createdAtStep: step,
+        epoch: state.epoch,
+        injectionCount: 0,
+        lastInjectedStep: null,
+        closedAtStep: null,
+        closedBy: null,
+        source: { ...(oldNeed.source ?? {}), kind: "recovery", reason: "compaction_retention" }
+      };
+      state.needs.set(need.id, need);
+      state.candidates.set(need.id, {
+        facts: [fact],
+        expiresAtStep: step + (this.config.memory.recoveryTtlSteps ?? 2),
+        source: "compaction_retention"
+      });
+      state.rollingPool?.mark(fact, "qualified", "compaction_needs_reinjection");
+      created.push(need.id);
+      this.loggers.decisions.write("compaction_retention_recovery", {
+        sessionId: state.sessionId, oldNeed: oldNeed.id, newNeed: need.id,
+        fact: fact.id, retention: item.retention, epoch: state.epoch
+      });
+    }
+    return created;
+  }
   onSessionEvent(session, event) {
     const state = this.store.get(session?.id ?? session?.sessionId ?? "unknown") ?? this.store.get(session?.agentId ?? "");
     if (!state || state.disabled) return;
@@ -2561,8 +2809,10 @@ export class MemoryReflexApp {
         }
       }
     }
+    if (this.handleCompactionLifecycle(state, event)) return;
     if (event?.type === "assistant/message") {
       const inner = event.data?.message ?? event.data ?? {};
+      state.taskModel?.applyAssistantMessage(inner, { messageId: inner.id ?? null });
       this.recordProviderUsage(state, event);
       const assistantRows = this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "assistant" });
       this.emitFeedbackRows(state, assistantRows, this.handoffObservation(contentText(inner), { kind: "assistant_message", outcome: "assistant", step: event.data?.step ?? state.step }));
@@ -2572,7 +2822,7 @@ export class MemoryReflexApp {
       const toolMessageRows = this.feedback.observe({ state, text: contentText(inner), step: event.data?.step ?? state.step, outcome: "tool" });
       this.emitFeedbackRows(state, toolMessageRows, this.handoffObservation(contentText(inner), { kind: "tool_message", outcome: "tool", step: event.data?.step ?? state.step }));
     }
-    if (event?.surfaceOp && typeof event.surfaceOp === "object" && event.surfaceOp.op === "replace") {
+    if (event?.type !== "system/message" && event?.surfaceOp && typeof event.surfaceOp === "object" && event.surfaceOp.op === "replace") {
       const { startSeq, endSeq } = event.surfaceOp;
       const compactedRecords = [...state.injections.values()].filter((r) =>
         Number.isInteger(r.seq) && r.seq >= startSeq && r.seq <= endSeq && !r.compacted
@@ -2693,8 +2943,24 @@ export class MemoryReflexApp {
       : configuredMode === "shadow"
         ? "shadow_only"
         : (gate.enabled ? "active" : "disabled");
+    const state = this.store.get(key);
+    const reflex2 = state && this.reflex2On() ? {
+      enabled: true,
+      taskModel: state.taskModel?.snapshot() ?? null,
+      candidatePool: state.rollingPool?.snapshot() ?? null,
+      candidateStats: state.rollingPool?.stats() ?? null,
+      compactionEpochs: (state.compactionEpochs ?? []).length,
+      latestCompaction: state.lastCompactionEpoch ? {
+        epoch: state.lastCompactionEpoch.epoch,
+        compactionId: state.lastCompactionEpoch.compactionId,
+        shadowedSeqs: state.lastCompactionEpoch.shadowedSeqs,
+        needsReinjection: state.lastCompactionEpoch.needsReinjection,
+        retention: state.lastCompactionEpoch.retention
+      } : null
+    } : null;
     return {
       ...gate,
+      reflex2,
       explain: this.runtimeExplain.snapshot(key),
       configuredMode,
       effective,

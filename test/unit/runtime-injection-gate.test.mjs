@@ -18,6 +18,19 @@ test("runtime gate advances only through real stages and records the injected fa
   assert.equal(snapshot.latest.messageId, "m1");
 });
 
+test("runtime gate distinguishes append_pending from the real request header", () => {
+  const gate = new RuntimeInjectionGate({ enabled: true });
+  gate.beginAttempt("s4", { turn: 1, step: 1 });
+  gate.markRetrieval("s4", { needId: "n1" });
+  gate.markPassed("s4", { needId: "n1", factIds: ["f1"] });
+  gate.markInjected("s4", { messageId: "m1", needId: "n1", factIds: ["f1"] });
+  assert.equal(gate.snapshot("s4").latest.status, "append_pending");
+  gate.markRequestHeader("s4", { seq: 12 });
+  const latest = gate.snapshot("s4").latest;
+  assert.equal(latest.status, "injected_into_request");
+  assert.equal(latest.requestSeq, 12);
+});
+
 test("turning the gate off between attempts blocks a new attempt without losing history", () => {
   const gate = new RuntimeInjectionGate({ enabled: true });
   gate.beginAttempt("s2", { turn: 1, step: 1 });

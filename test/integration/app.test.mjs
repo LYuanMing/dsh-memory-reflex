@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { makeConfig, makeFact, makeNeed } from "../helpers.mjs";
+import { contextUnitsFromLog } from "../../core/context/awareness.mjs";
 
 const agent = { id: "session-test" };
 const msg = (text) => ({ id: "m-" + Math.random(), role: "user", source: { kind: "user" }, content: [{ type: "text", text }] });
@@ -336,6 +337,165 @@ test("compaction replace bumps epoch and drops injected seqs", async () => {
   app.onSessionEvent({ id: "session-test" }, { type: "assistant/message", surfaceOp: { op: "replace", startSeq: 5, endSeq: 12 }, data: {} });
   assert.equal(app.store.get("session-test").epoch, 1);
   assert.equal(app.store.get("session-test").injectedSeqs.size, 0);
+});
+
+test("real DSH compaction consumes shadowedSeqs and records retention", async () => {
+  const app = makeApp({ context: { awareness: { enabled: true } }, sessionDedup: { enabled: true } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const injection = d.messages[1];
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id } });
+  assert.equal(app.ledger.records.length, 1);
+
+  app.onSessionEvent({ id: "session-test" }, { type: "compaction/start", seq: 30, data: { compactionId: "c-real", turn: 1 } });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "compaction/summary", seq: 31,
+    data: {
+      compactionId: "c-real", summary: [{ type: "text", text: "无关摘要，不包含那条事实。" }],
+      shadowedRange: { start: 20, end: 10 }, shadowedSeqs: [9], shadowedTokenCount: 50,
+      provider: "mock", model: "mock"
+    }
+  });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "user/message", seq: 32, surfaceOp: { op: "replace", startSeq: 20, endSeq: 10 },
+    sourceEventSeqs: [30, 31], data: { id: "checkpoint-real" }
+  });
+  app.onSessionEvent({ id: "session-test" }, { type: "compaction/end", seq: 33, data: { compactionId: "c-real" } });
+
+  const state = app.store.get("session-test");
+  assert.equal(state.epoch, 1, "the real checkpoint advances the epoch exactly once");
+  assert.equal(state.injectedSeqs.size, 0, "the shadowed injection is removed");
+  assert.equal([...state.injections.values()][0].compacted, true);
+  assert.equal(state.compactionEpochs.length, 1);
+  assert.equal(state.lastCompactionEpoch.compactionId, "c-real");
+  assert.deepEqual(state.lastCompactionEpoch.shadowedSeqs, [9]);
+  assert.equal(state.lastCompactionEpoch.retention[0].retention, "lost");
+  assert.ok(state.lastCompactionEpoch.needsReinjection.includes(fact.id));
+});
+
+test("a runtime-context system replace is not treated as compaction", async () => {
+  const app = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  app.onSessionEvent({ id: "session-test" }, { type: "system/message", seq: 4, surfaceOp: { op: "replace", startSeq: 4, endSeq: 4 }, data: {} });
+  assert.equal(app.store.get("session-test").epoch, 0);
+});
+
+test("context awareness uses shadowedSeqs instead of a reversed range", () => {
+  const log = [
+    { type: "user/message", seq: 6, data: { role: "user", content: [{ type: "text", text: "six visible" }] } },
+    { type: "user/message", seq: 9, data: { role: "user", content: [{ type: "text", text: "nine hidden" }] } },
+    { type: "user/message", seq: 15, data: { role: "user", content: [{ type: "text", text: "fifteen visible" }] } },
+    { type: "compaction/summary", seq: 31, data: { summary: [{ type: "text", text: "summary" }], shadowedSeqs: [9] } },
+    { type: "user/message", seq: 32, surfaceOp: { op: "replace", startSeq: 20, endSeq: 10 }, data: { role: "user", content: [{ type: "text", text: "checkpoint" }] } }
+  ];
+  const units = contextUnitsFromLog(log);
+  const bySeq = new Map(units.map((unit) => [unit.seq, unit]));
+  assert.equal(bySeq.get(6).visibility, "visible");
+  assert.equal(bySeq.get(9).visibility, "unknown");
+  assert.equal(bySeq.get(15).visibility, "visible", "a non-contiguous seq outside shadowedSeqs stays visible");
+});
+
+test("Reflex 2.0 builds a task model and predictive Needs at task start", async () => {
+  const app = makeApp({ reflex2: { enabled: true } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("调查 HI2821 的射频能力，分析它能否支持 TSCH 协议。");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const state = app.store.get("session-test");
+  assert.match(state.taskModel.primaryGoal, /HI2821/);
+  const predictive = [...state.needs.values()].filter((need) => need.source?.kind === "predictive");
+  assert.ok(predictive.length >= 2, "feasibility and timing/protocol gaps become predictive Needs");
+  assert.ok(predictive.every((need) => need.ruleId === "P1-predictive" && need.blocking === false));
+  assert.ok(state.rollingPool);
+});
+
+test("Reflex 2.0 takes an assistant plan into the task model and predictive Needs", async () => {
+  const app = makeApp({ reflex2: { enabled: true } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("调查 HI2821 的射频能力，分析它能否支持 TSCH 协议。");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "assistant/message", seq: 2,
+    data: { message: { role: "assistant", content: [{ type: "text", text: "计划\n1. 阅读芯片手册\n2. 分析射频时序\n3. 测量 RX/TX 切换" }] } }
+  });
+  const before = app.store.get("session-test");
+  const version = before.taskModel.version;
+  assert.deepEqual(before.taskModel.executionPlan.map((item) => item.text), ["阅读芯片手册", "分析射频时序", "测量 RX/TX 切换"]);
+  await app.onPreStep({ agent, turn: 1, step: 2, messages: [] }, { kind: "enter", messages: [] });
+  const state = app.store.get("session-test");
+  assert.equal(state.taskModel.version, version);
+  assert.ok([...state.needs.values()].filter((need) => need.source?.kind === "predictive").length >= 3);
+});
+
+test("rolling candidates keep task origin and can be served to a Need", async () => {
+  const app = makeApp({ reflex2: { enabled: true } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get("session-test");
+  app.noteActivation({ state, facts: [fact], need: null, mode: "active", lane: "task", source: "initial-recall" });
+  const entry = state.rollingPool.snapshot().find((item) => item.statement === fact.statement);
+  assert.equal(entry.origin, "predictive");
+  assert.ok(entry.whyEntered.includes("initial-recall"));
+  const need = makeNeed({ id: "need-pool", question: "固件版本和 COM15 有关吗", entities: ["COM15"] });
+  state.needs.set(need.id, need);
+  const view = app.view(state, "active");
+  const applied = app.applyRollingCandidates(state, view, [need], 1);
+  assert.equal(applied, 1);
+  assert.equal(app.candidatesFor(view, need.id, 1).length, 1);
+});
+
+test("retention recovery creates a new Need only for a lost fact", async () => {
+  const app = makeApp({ reflex2: { enabled: true } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const injection = d.messages[1];
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id } });
+  app.onSessionEvent({ id: "session-test" }, { type: "compaction/start", seq: 30, data: { compactionId: "c-r2", turn: 1 } });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "compaction/summary", seq: 31,
+    data: { compactionId: "c-r2", summary: [{ type: "text", text: "这段摘要完全不包含固件串口相关的任何信息，只是压缩说明。" }], shadowedSeqs: [9], shadowedRange: { start: 20, end: 10 } }
+  });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "user/message", seq: 32, surfaceOp: { op: "replace", startSeq: 20, endSeq: 10 },
+    sourceEventSeqs: [30, 31], data: { id: "checkpoint-r2" }
+  });
+  const state = app.store.get("session-test");
+  assert.equal(state.compactionEpochs.length, 1);
+  assert.equal(state.lastCompactionEpoch.retention[0].retention, "lost");
+  const recovered = [...state.needs.values()].filter((need) => need.recoveryReason === "compaction_retention");
+  assert.equal(recovered.length, 1);
+  assert.equal(recovered[0].recoveryFactId, fact.id);
+  assert.equal(state.candidates.get(recovered[0].id).facts[0].id, fact.id);
+  const step3 = await app.onPreStep({ agent, turn: 1, step: 3, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(step3.messages.length, 1, "a lost fact is re-injected after compaction");
+  assert.match(JSON.stringify(step3.messages[0].content), /FREF2-001|COM15/);
+});
+
+test("a fully retained fact does not create a recovery Need", async () => {
+  const app = makeApp({ reflex2: { enabled: true } });
+  await app.onAgentCreated(agent, "startup");
+  const user = msg("必须用 COM15 烧录，固件版本是多少？");
+  const d = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const injection = d.messages[1];
+  app.onSessionEvent({ id: "session-test" }, { type: "user/message", seq: 9, surfaceOp: "append", data: { id: injection.id } });
+  app.onSessionEvent({ id: "session-test" }, { type: "compaction/start", seq: 30, data: { compactionId: "c-r3", turn: 1 } });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "compaction/summary", seq: 31,
+    data: {
+      compactionId: "c-r3",
+      summary: [{ type: "text", text: fact.statement + " 来源 " + fact.sourceUri }],
+      shadowedSeqs: [9], shadowedRange: { start: 20, end: 10 }
+    }
+  });
+  app.onSessionEvent({ id: "session-test" }, {
+    type: "user/message", seq: 32, surfaceOp: { op: "replace", startSeq: 20, endSeq: 10 },
+    sourceEventSeqs: [30, 31], data: { id: "checkpoint-r3" }
+  });
+  const state = app.store.get("session-test");
+  assert.equal(state.lastCompactionEpoch.retention[0].retention, "retained_full");
+  assert.equal([...state.needs.values()].filter((need) => need.recoveryReason === "compaction_retention").length, 0);
+  const step3 = await app.onPreStep({ agent, turn: 1, step: 3, messages: [] }, { kind: "enter", messages: [] });
+  assert.equal(step3.messages.length, 0, "a fully retained fact is not re-injected");
 });
 
 test("assistant message usage is accumulated exactly once", async () => {

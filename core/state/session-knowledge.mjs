@@ -141,6 +141,20 @@ export class SessionKnowledge {
     return changed;
   }
 
+  markCompactedSeqs(seqs, contextEpoch = null) {
+    const set = seqs instanceof Set ? seqs : new Set(seqs ?? []);
+    let changed = 0;
+    for (const entry of this.records) {
+      if (!Number.isInteger(entry.seq) || !set.has(entry.seq)) continue;
+      entry.compacted = true;
+      entry.visible = false;
+      entry.coverage = "visibility_unknown";
+      if (contextEpoch != null) entry.contextEpoch = contextEpoch;
+      changed++;
+    }
+    return changed;
+  }
+
   _contextVerdict(fact, contextKnowledge) {
     if (!contextKnowledge || typeof contextKnowledge.classify !== "function") return null;
     let cache = this._contextCache.get(contextKnowledge);

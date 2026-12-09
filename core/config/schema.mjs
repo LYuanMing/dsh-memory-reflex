@@ -22,6 +22,19 @@ export const DEFAULT_CONFIG = Object.freeze({
     statusPath: "/reflex/runtime/status",
     togglePath: "/reflex/runtime/toggle"
   },
+  // Reflex 2.0 (Session-aware Continuous Memory) is opt-in and isolated.
+  // The existing Need -> Recall -> Select -> Inject path remains the default.
+  reflex2: {
+    enabled: false,
+    sessionTaskModel: true,
+    predictiveNeeds: true,
+    candidatePool: true,
+    retentionRecovery: true,
+    maxPredictiveNeeds: 6,
+    poolSoftLimit: 32,
+    poolHardLimit: 64,
+    poolTtlSteps: 24
+  },
   scope: {
     scopeUri: "",
     space: "admin",
@@ -488,6 +501,15 @@ export function normalizeConfig(user = {}) {
     }
   }
   if (runtimeInjection.statusPath === runtimeInjection.togglePath) throw new ConfigError("runtimeInjection paths must differ", {});
+  const reflex2 = cfg.reflex2;
+  if (!reflex2 || typeof reflex2 !== "object") throw new ConfigError("reflex2 must be an object", {});
+  for (const key of ["enabled", "sessionTaskModel", "predictiveNeeds", "candidatePool", "retentionRecovery"]) {
+    if (typeof reflex2[key] !== "boolean") throw new ConfigError("reflex2." + key + " must be boolean", {});
+  }
+  for (const key of ["maxPredictiveNeeds", "poolSoftLimit", "poolHardLimit", "poolTtlSteps"]) {
+    if (!Number.isInteger(reflex2[key]) || reflex2[key] < 1) throw new ConfigError("reflex2." + key + " must be a positive integer", { value: reflex2[key] });
+  }
+  if (reflex2.poolSoftLimit > reflex2.poolHardLimit) throw new ConfigError("reflex2.poolSoftLimit must be <= poolHardLimit", {});
   if (!["notice", "recall", "snapshot"].includes(cfg.injection.form)) {
     throw new ConfigError("injection.form must be notice|recall|snapshot", { value: cfg.injection.form });
   }

@@ -1,0 +1,21 @@
+{
+  "model": "mock-agent",
+  "messages": [
+    {
+      "id": "reflex-62a0390a-f72c-423c-896d-19bc294ef1e7",
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-60a7cb20-39a9-4abf-9f57-4a6a0b01e707\" kind=\"knowledge\" gap=\"definition\">\n- [FREF2-001｜已验证] HI2821 的射频由协议核管理，应用核通过 EM 描述符发送；TX 固定网格为 40.8349 ms，RX 每次 admission 最多交付一帧，因此不能由应用选择精确发送时刻。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/test-project/rf.md\n</need>\n</memory-reflex>"
+        }
+      ],
+      "source": {
+        "kind": "plugin:dsh-memory-reflex",
+        "plugin": "dsh-memory-reflex",
+        "form": "notice",
+        "summary": "本次回忆：1 条必要事实（213 tokens）"
+      }
+    }
+  ]
+}

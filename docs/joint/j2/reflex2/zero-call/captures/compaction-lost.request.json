@@ -1,0 +1,21 @@
+{
+  "model": "mock-agent",
+  "messages": [
+    {
+      "id": "reflex-5aac6baa-19fa-45ca-b6a7-ced3aa8d0336",
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"need-a7aff6d6-1b99-4f9c-9260-009b76405e1f\" kind=\"knowledge\" gap=\"parameter\">\n- [FREF2-002｜已验证] 固件 v1.4 需要串口 COM15。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/test-project/device.md\n</need>\n</memory-reflex>"
+        }
+      ],
+      "source": {
+        "kind": "plugin:dsh-memory-reflex",
+        "plugin": "dsh-memory-reflex",
+        "form": "notice",
+        "summary": "本次回忆：1 条必要事实（157 tokens）"
+      }
+    }
+  ]
+}

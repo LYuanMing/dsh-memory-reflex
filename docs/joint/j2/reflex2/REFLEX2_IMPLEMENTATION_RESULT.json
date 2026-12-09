@@ -1,0 +1,177 @@
+{
+  "schema": "reflex2.implementation-result.v1",
+  "generatedAt": "2026-12-09T16:01:20.960Z",
+  "task": "Reflex 2.0 P0-P5 isolated implementation and zero-call validation",
+  "branch": "joint/m14964-integration",
+  "baseCommit": "ae73018",
+  "overall": "P0_P5_ISOLATED_ZERO_CALL_PASS_WITH_LIMITATIONS",
+  "phases": {
+    "P0": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "detail": "Static audit of Reflex, DSH compaction contract and Memory OS read-only interfaces; production not contacted."
+    },
+    "P1": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "detail": "SessionTaskModel implemented with user/assistant/tool/compaction events, message-id dedupe, correction history and bounded snapshots; extractive not semantic."
+    },
+    "P2": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "detail": "Predictive Needs generated from task model; existing Active/Recovery Need paths preserved; templates are lexical."
+    },
+    "P3": {
+      "status": "PARTIAL",
+      "detail": "RollingCandidatePool implemented with origins, relevance, status, epoch, whyEntered, TTL and bounds; no cross-session provenance."
+    },
+    "P4": {
+      "status": "PARTIAL",
+      "detail": "Gate states append_pending/injected_into_request implemented; serialized mock request proves content, real provider wire not captured."
+    },
+    "P5": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "detail": "Real DSH compaction lifecycle consumed; shadowedSeqs authoritative; retention and recovery replay pass; retention is text/evidence heuristic."
+    },
+    "P6": {
+      "status": "NOT_IMPLEMENTED",
+      "detail": "Cross-session SessionArchive adapter deferred."
+    },
+    "P7": {
+      "status": "NOT_VERIFIED",
+      "detail": "Real-task A/B/C/D experiment deliberately not run; requires approval and budget."
+    }
+  },
+  "tests": {
+    "command": "npm test",
+    "total": 800,
+    "passed": 781,
+    "failed": 0,
+    "skipped": 19,
+    "exitCode": 0
+  },
+  "zeroCall": {
+    "harness": "docs/joint/j2/reflex2/zero-call/reflex2-zero-call.mjs",
+    "result": "docs/joint/j2/reflex2/zero-call/REFLEX2_ZERO_CALL_RESULT.json",
+    "resultSha256": "42f296ee14940df14b6c842cf8a7383fda2571551b0ef75b869315d7284c4122",
+    "passed": true,
+    "checks": 18,
+    "failed": [],
+    "scenarios": {
+      "taskStart": {
+        "step1Injection": false,
+        "step2Injection": true,
+        "step3Injection": null,
+        "requestHasFact": true,
+        "retention": null,
+        "recoveryNeeds": null,
+        "statusAfterHeader": "injected_into_request"
+      },
+      "planChange": {
+        "step1Injection": null,
+        "step2Injection": true,
+        "step3Injection": null,
+        "requestHasFact": null,
+        "retention": null,
+        "recoveryNeeds": null,
+        "statusAfterHeader": null
+      },
+      "noMemoryControl": {
+        "step1Injection": false,
+        "step2Injection": false,
+        "step3Injection": null,
+        "requestHasFact": null,
+        "retention": null,
+        "recoveryNeeds": null,
+        "statusAfterHeader": null
+      },
+      "compactionLost": {
+        "step1Injection": null,
+        "step2Injection": null,
+        "step3Injection": true,
+        "requestHasFact": true,
+        "retention": [
+          {
+            "factId": "FREF2-002",
+            "retention": "lost",
+            "needsReinjection": true
+          }
+        ],
+        "recoveryNeeds": 1,
+        "statusAfterHeader": null
+      },
+      "compactionRetained": {
+        "step1Injection": null,
+        "step2Injection": null,
+        "step3Injection": false,
+        "requestHasFact": false,
+        "retention": [
+          {
+            "factId": "FREF2-002",
+            "retention": "retained_full",
+            "needsReinjection": false
+          }
+        ],
+        "recoveryNeeds": 0,
+        "statusAfterHeader": null
+      }
+    },
+    "captures": {
+      "taskStart": {
+        "path": "docs/joint/j2/reflex2/zero-call/captures/task-start.request.json",
+        "sha256": "abd271dac9bfff8d15d3f9d45a09e220cf8e40249623a71e74c9c046b1394fad"
+      },
+      "compactionLost": {
+        "path": "docs/joint/j2/reflex2/zero-call/captures/compaction-lost.request.json",
+        "sha256": "cb40ec5e88d14bfd1138eaa6a40297421cb3f8a5e03aa365ee59c2d8089a8ba3"
+      },
+      "compactionRetained": {
+        "path": "docs/joint/j2/reflex2/zero-call/captures/compaction-retained.request.json",
+        "sha256": "4e87c9c73234f146af7867dcf2a6a27e512980b001e7882f2340726ada227c28"
+      }
+    }
+  },
+  "artifacts": {
+    "report": {
+      "path": "docs/joint/j2/reflex2/REFLEX2_IMPLEMENTATION_REPORT.md",
+      "sha256": "9fa811b50ca4d626cd6591a3a5aa1193fce99726ceab3bc662805f387963c124"
+    },
+    "p0Audit": {
+      "path": "docs/joint/j2/reflex2/CONTINUOUS_MEMORY_ARCHITECTURE_AUDIT.md",
+      "sha256": "98a2ca72db56734b448714e559ba81346dfd28e3fc576bd5215e5a713c15e0a5"
+    },
+    "p0State": {
+      "path": "docs/joint/j2/reflex2/CONTINUOUS_MEMORY_CURRENT_STATE.json",
+      "sha256": "41275022c5c7a075e4f417cbd1b18989df5f357fcef8e70ecb989d7b0fa9aae1"
+    },
+    "p0Gaps": {
+      "path": "docs/joint/j2/reflex2/CONTINUOUS_MEMORY_GAP_ANALYSIS.md",
+      "sha256": "76bb92e0c039080b9b01cb63194d7c8ce8a9f5c9452c50c169baa22d15e74eb9"
+    },
+    "probe": {
+      "path": "docs/joint/j2/reflex2/probes/COMPACTION_CONTRACT_PROBE.json",
+      "sha256": "0b68aec8a4f5d0a9e52b999f19ea029c76446bc9f2501d89d31d593e59a6ed33"
+    }
+  },
+  "safety": {
+    "productionOpenVikingConnected": false,
+    "production1939Restored": false,
+    "productionPendingReplayed": false,
+    "productionSchemaPolicyEmbeddingIndexChanged": false,
+    "productionActiveTier2L2CanaryV4Enabled": false,
+    "autoCaptureChanged": false,
+    "dshRestarted": false,
+    "realCompletionCalls": 0,
+    "realEmbeddingCalls": 0,
+    "conservationGatesBypassed": false,
+    "casBypassed": false,
+    "newGuardDeployed": false
+  },
+  "limitations": [
+    "SessionTaskModel and RollingCandidatePool are not yet included in SessionPersistence; DSH restart loses them.",
+    "Task model is deterministic/extractive; no semantic planner and goal switching relies on explicit correction language.",
+    "Predictive Needs are lexical templates and may be noisy; injection still requires the old deterministic gates.",
+    "Rolling pool has no authorized cross-session provenance (P6).",
+    "Zero-call request evidence is a serialized mock body, not a captured provider wire request.",
+    "Retention classification is summary-text/evidence-marker based, not a semantic summary verifier.",
+    "No real-task experiment or task-benefit claim."
+  ],
+  "nextGate": "User approval required before persistence hardening, P6 read-only cross-session adapter, DSH headless mock request capture, or any real-model budget."
+}
