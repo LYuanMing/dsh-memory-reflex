@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
   "generatedAt": "2026-12-08T07:45:53.325Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P5_ISOLATED_PASS_WITH_LIMITATIONS",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -22,6 +22,10 @@
     "T3R1": {
       "status": "dev_pilot_completed",
       "detail": "Four serial formal runs (A/B/C/D) under the new 4-run budget. D formed the R15 task Need, recalled 3 facts in 173 ms, injected FJ2-001 into the actual first request, passed the hidden judge 10/10, and used 23,617 ledger tokens/6 model requests. C also passed 10/10 without any memory injection, so task benefit is not established. A and B hit the per-run token cap before implementing; A also made 44 tool calls, over the 25-call task limit (not enforced). This is a development pilot, not a holdout and not a statistical result."
+    },
+    "REFLEX2": {
+      "status": "p0_p5_isolated_pass_with_limitations",
+      "detail": "P0 audit plus isolated P1-P5 implementation and zero-call validation. SessionTaskModel, predictive Needs, RollingCandidatePool, gate append/request-header states and real compaction lifecycle retention are implemented. Production not connected; no real completion/embedding calls; no Active/Tier2/V4. P6/P7 not done."
     }
   },
   "sourceVersions": {
@@ -456,5 +460,70 @@
     "note": "397 s is the user-reviewed sum; recomputation from result startedAt/endedAt gives 399.279 s. The 2.279 s difference is timestamp-boundary/rounding, not a 41-minute span. Both are under 90 minutes. The cross-run span 2,506.595 s is exact from first start to last end.",
     "userReportedSumSec": 397,
     "recomputedSumSec": 399.279
+  },
+  "reflex2": {
+    "status": "p0_p5_isolated_pass_with_limitations",
+    "commit": "a5b93c8",
+    "baseCommit": "ae73018",
+    "branch": "joint/m14964-integration",
+    "runtimeFingerprint": "sha256:2b72fc1a4d836432695bfb718c3ace8d2b1a22466f32f4da0fb22c9be1aa8376",
+    "runtimeFileCount": 91,
+    "tests": {
+      "total": 800,
+      "passed": 781,
+      "failed": 0,
+      "skipped": 19,
+      "exitCode": 0,
+      "command": "npm test"
+    },
+    "zeroCall": {
+      "passed": true,
+      "checks": 18,
+      "failed": 0,
+      "result": "docs/joint/j2/reflex2/zero-call/REFLEX2_ZERO_CALL_RESULT.json",
+      "resultSha256": "42f296ee14940df14b6c842cf8a7383fda2571551b0ef75b869315d7284c4122"
+    },
+    "report": {
+      "path": "docs/joint/j2/reflex2/REFLEX2_IMPLEMENTATION_REPORT.md",
+      "sha256": "9fa811b50ca4d626cd6591a3a5aa1193fce99726ceab3bc662805f387963c124"
+    },
+    "result": {
+      "path": "docs/joint/j2/reflex2/REFLEX2_IMPLEMENTATION_RESULT.json",
+      "sha256": "f184604577fbc0bd0a35e6fc34847859682d9efa8ff81a58cfc81ce140a69f10"
+    },
+    "sha256Manifest": {
+      "path": "docs/joint/j2/reflex2/REFLEX2_SHA256.json",
+      "sha256": "d2f12e0ca7f8b736a646ca9773c1f6f2d68edfdc1c67b401b1ad298553c9f14c"
+    },
+    "phaseStatus": {
+      "P0": "PASS_WITH_LIMITATIONS",
+      "P1": "PASS_WITH_LIMITATIONS",
+      "P2": "PASS_WITH_LIMITATIONS",
+      "P3": "PARTIAL",
+      "P4": "PARTIAL",
+      "P5": "PASS_WITH_LIMITATIONS",
+      "P6": "NOT_IMPLEMENTED",
+      "P7": "NOT_VERIFIED"
+    },
+    "safety": {
+      "productionConnected": false,
+      "production1939Restored": false,
+      "pendingReplayed": false,
+      "schemaPolicyEmbeddingChanged": false,
+      "activeTier2V4Enabled": false,
+      "autoCaptureChanged": false,
+      "dshRestarted": false,
+      "realCompletionCalls": 0,
+      "realEmbeddingCalls": 0
+    },
+    "limitations": [
+      "SessionTaskModel and RollingCandidatePool are not yet persisted across DSH restart.",
+      "Task model is deterministic/extractive, not a semantic planner.",
+      "Predictive Needs are lexical templates; injection still uses the old deterministic gates.",
+      "Rolling pool has no authorized cross-session provenance (P6).",
+      "Zero-call request evidence is a serialized mock body, not a provider wire capture.",
+      "Retention is summary-text/evidence-marker based, not semantic verification.",
+      "No real-task experiment or task-benefit claim."
+    ]
   }
 }
