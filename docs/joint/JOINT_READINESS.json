@@ -1,6 +1,6 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-10T15:09:26.851Z",
+  "generatedAt": "2026-12-10T15:10:56.559Z",
   "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_REAL_AB_BUDGET_STOPPED_NO_ANSWER",
   "stages": {
     "J0": {
@@ -720,8 +720,8 @@
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_REPORT.md",
-        "bytes": 14384,
-        "sha256": "1601897fe809404604f054e9c5f816961c55e3a493da523331bbd9a4e8bb703f"
+        "bytes": 14825,
+        "sha256": "579a3f799f26187d651f0b372a2179ce1b9938ea0fcf46337e3f8f989f500cfa"
       },
       {
         "path": "docs/joint/j2/reflex2/real-ab/REFLEX2_REAL_AB_EVIDENCE.json",
@@ -762,7 +762,8 @@
       "The panel fixture is generated from a real persisted runtime snapshot and audit, but Need explainability shows unavailable where the runtime did not record it.",
       "The task-spec-complete negative-control result depends on deterministic statement visibility; it is not a general semantic proof of completeness.",
       "No independent external review has been completed.",
-      "P7 real-task A/B was executed serially and stopped on real token caps; both arms produced no complete answer, B injected 0 knowledge, and quality is NOT_EVALUABLE."
+      "P7 real-task A/B was executed serially and stopped on real token caps; both arms produced no complete answer, B injected 0 knowledge, and quality is NOT_EVALUABLE.",
+      "Non-zero epoch recovery is proven on the persistence restore path by the schema-2 unit round trip (epoch 3); no live second-process restart was performed, and the zero-call restart scenario remains an in-process restore at epoch 0."
     ],
     "zeroCallSuite": {
       "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",

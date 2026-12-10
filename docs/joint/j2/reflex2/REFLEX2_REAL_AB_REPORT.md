@@ -128,7 +128,7 @@
 
 - 零调用 suite：11/11 通过。`sameEpochDedup` 现在有真实 injection ledger：注入 1 条，`F-P6-COM15-A/B` 等 factIds 非空且唯一，`appendPendingCount=0`；step 4 不再重复注入。结果 `docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json`。
 - 历史 suite 保留为 `REFLEX2_ZERO_CALL_SUITE.historical-33aaa30.json`，SHA256 `5a6981ba…`，并明确不同运行批次，不覆盖历史。
-- 持久化：schema-2 测试验证 epoch 3、`compactionEpochs`、`lastCompactionEpoch`、injection `contextEpoch=3`、`appendPendingRestored=false`；17/17 通过。
+- 持久化：schema-2 测试先写入 epoch 3 的快照（含 `compactionEpochs`、`lastCompactionEpoch`、injection `contextEpoch=3`），再从快照 restore，断言 epoch/compaction/injection epoch 全部保留且 `appendPendingRestored=false`；17/17 通过。这是 store/persistence restore 路径上的非零 Epoch 证明；零调用 `restart` 场景仍是同进程恢复（epoch 0），本轮没有启动第二个进程做 live restart，两者不混同。
 - 归档关联：新增 `associationIsOriginalEvidence=false` 与独立 `factEvidence`；Topic 关联只作为发现线索，不冒充 Fact 原始证据。
 - 候选池/运行时状态：候选行暴露 `factEvidence` 与 `associationIsOriginalEvidence`；面板把“池内资格 / 当前 Need 选择 / 上下文覆盖 / 实际交付”分开显示，历史关联与 Fact 原始证据分开显示；归档快照有独立提示，不再笼统显示“还没有运行时记录”。
 - 预算加载与子上限：`j2-budget` 允许 `perRunMaxMemoryRetrievals=0`；保存的 4/80/240000/2400000 策略加载时不会被默认值放宽。`J2_BUDGET_SELFTEST_PASS`、`J2_PROXY_SELFTEST_PASS`、`J2_PROXY_CAPS_SELFTEST_PASS`——模型请求数、并发、tool/memory/prompt/completion 子上限在 proxy 入口实际拒绝（本轮 A/B 中 `concurrent_call_cap` 的 429 就是该入口生效的证据，不是事后审计）。
@@ -147,7 +147,7 @@
 - 未证明 B 的任务收益，也未证明 A 更好；没有答案。
 - 未证明注入会导致模型正确使用知识；注入数为 0。
 - 未证明选择器会拒绝/接受真实正确知识；F120/F124/F086 是人工对照，不是运行时评审。
-- 未证明跨重启、跨压缩的 Epoch 行为；本轮无 compaction，ContextEpoch=0。
+- 未做 live 进程重启：非零 Epoch 恢复只在 schema-2 单测的 restore 路径证明；零调用 restart 场景是同进程恢复且 epoch=0。本轮无 compaction，ContextEpoch=0，因此也没有跨压缩 Epoch 样本。
 - 没有逐候选 enter/update/reject/reopen/evict 日志，只有聚合统计。
 - 资料是冻结历史 Topic，不是当前 SDK/驱动源码，也不是硬件实测。
 
