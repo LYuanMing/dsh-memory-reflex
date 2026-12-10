@@ -1,6 +1,6 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-10T15:08:13.803Z",
+  "generatedAt": "2026-12-10T15:09:26.851Z",
   "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_REAL_AB_BUDGET_STOPPED_NO_ANSWER",
   "stages": {
     "J0": {
@@ -40,7 +40,7 @@
     "reflex": {
       "commit": "33aaa30",
       "branch": "joint/m14964-integration",
-      "workingTree": "P6 minimal fixes and the frozen HI2821 A/B delivery are committed together; unrelated dirty budget/proxy/e2e files are excluded",
+      "workingTree": "clean for tracked delivery files at 62cd3f1; unrelated pre-existing ledger/e2e files are excluded",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
       "tests": "820 tests: 801 pass, 0 fail, 19 skipped",
@@ -53,7 +53,8 @@
       "attributionBaseCommit": "6002379",
       "p6Baseline": "2e85a77",
       "testsDetail": "Full npm test after P6. The original 800 tests remain; 20 new P6 regression tests were added without weakening an existing security gate.",
-      "baseCommit": "33aaa30"
+      "baseCommit": "33aaa30",
+      "deliveryCommit": "62cd3f1"
     },
     "memoryOps": {
       "version": "0.1.0",
