@@ -76,6 +76,12 @@ export class AgentState {
     this.taskFrame = null;
     this.decisionFrame = null;
     this.observations = [];
+    // P1/P3: execution observations and candidate opportunities are separate
+    // from the generic tool-observation list above. None of them is a Need.
+    this.executionObservations = [];
+    this.opportunities = [];
+    this.activeRecall = new Map();
+    this.activeRecallCalls = new Map();
     this.lastObservation = null;
     this.provisionalMeta = new Map();
     this.provisionalThisTurn = 0;

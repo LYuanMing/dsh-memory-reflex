@@ -81,6 +81,33 @@ export class RollingCandidatePool {
     this.createdAt = new Date().toISOString();
     this.generation = 0;
     this.changes = { added: 0, merged: 0, reopened: 0, rejected: 0, expired: 0, evicted: 0 };
+    // P5: one bounded per-candidate trail. Counters say *how much* churn a step
+    // produced; these events say *why* for each candidate.
+    this.events = [];
+  }
+
+  _event(entry, action, { step = 0, reason = null, needId = null } = {}) {
+    if (!entry) return null;
+    const event = {
+      at: new Date().toISOString(), step: Number(step) || 0, action,
+      candidateId: entry.candidateId, factUid: entry.factUid ?? null,
+      localFactId: entry.localFactId ?? null,
+      reason: reason ?? null, needId: needId ?? entry.relatedNeedIds?.[0] ?? null,
+      status: entry.status, relevance: entry.relevance ?? null
+    };
+    this.events.push(event);
+    while (this.events.length > 512) this.events.shift();
+    return event;
+  }
+
+  snapshotEvents(limit = 128) {
+    return this.events.slice(-Math.max(0, limit)).map((event) => ({ ...event }));
+  }
+
+  /** One batch enforcement instead of one pass per candidate. */
+  enforce(step = 0) {
+    this._enforce(step);
+    return this.stats();
   }
 
   _key(fact) {
@@ -92,7 +119,7 @@ export class RollingCandidatePool {
     status = "retrieved", contextEpoch = 0, why = null, step = 0,
     at = new Date().toISOString(), protected: protectedFlag = false,
     historicalSources = [], factEvidence = null, associationIsOriginalEvidence = null,
-    taskGeneration = this.taskGeneration
+    taskGeneration = this.taskGeneration, enforce = true
   } = {}) {
     if (!fact) return null;
     const key = this._key(fact);
@@ -126,13 +153,29 @@ export class RollingCandidatePool {
         existing.rejectReason = why ?? existing.rejectReason ?? "rejected";
         existing.hardRejected = Boolean(existing.hardRejected || protectedFlag === "hard");
       }
+      const newOrigin = !existing.origins.includes(origin);
+      const newNeed = Boolean(needId) && !existing.relatedNeedIds.includes(needId);
+      const relevanceChanged = Number(relevance) > 0 && Math.abs(Number(existing.relevance ?? 0) - Number(relevance)) >= 0.03;
+      const statusChanged = reopen || STATUS_RANK[status] < STATUS_RANK[existing.status] || existing.status === "expired";
+      const evidenceChanged = existing.revision !== (fact.revision ?? existing.revision);
       existing.fact = fact;
       existing.lifecycle = fact.lifecycleStatus ?? fact.status ?? existing.lifecycle;
       existing.conditions = fact.conditions ?? existing.conditions;
       existing.evidence = fact.evidence ?? fact.evidenceLevel ?? existing.evidence;
       existing.revision = fact.revision ?? existing.revision;
+      const changed = newOrigin || newNeed || relevanceChanged || statusChanged || evidenceChanged;
+      if (!changed) {
+        // Re-observing the same candidate is not churn: no merge counter, no
+        // enforcement pass, no event. Only the touch time moves.
+        existing.lastTouchedStep = Math.max(existing.lastTouchedStep ?? 0, step);
+        return existing;
+      }
       this.changes.merged++;
-      this._enforce(step);
+      if (reopen) this.changes.reopened++;
+      this._event(existing, reopen ? "reopened" : "updated", {
+        step, reason: reopen ? "soft_rejection_reopened" : (why ?? "merged"), needId
+      });
+      if (enforce) this._enforce(step);
       return existing;
     }
     const entry = {
@@ -172,7 +215,8 @@ export class RollingCandidatePool {
     };
     this.entries.set(key, entry);
     this.changes.added++;
-    this._enforce(step);
+    this._event(entry, "entered", { step, reason: why ?? origin, needId });
+    if (enforce) this._enforce(step);
     return entry;
   }
 
@@ -187,6 +231,7 @@ export class RollingCandidatePool {
     if (!STATUS_RANK[status]) throw new Error("invalid candidate status: " + status);
     entry.status = status;
     entry.lastEvaluatedAt = at;
+    this._event(entry, status === "rejected" ? "rejected" : "status", { step: entry.lastTouchedStep ?? 0, reason });
     if (status === "rejected") {
       entry.rejectReason = reason ?? "rejected";
       entry.hardRejected = false;
@@ -212,6 +257,7 @@ export class RollingCandidatePool {
     entry.lastEvaluatedAt = at;
     entry.whyEntered = unique(entry.whyEntered, reason);
     this.changes.rejected++;
+    this._event(entry, "rejected", { step: entry.lastTouchedStep ?? 0, reason });
     return entry;
   }
 
@@ -335,11 +381,13 @@ export class RollingCandidatePool {
         entry.whyEntered = unique(entry.whyEntered, "soft_limit_eviction");
         entry.expiredAt = new Date().toISOString();
         this.changes.expired++;
+        this._event(entry, "expired", { step, reason: "soft_limit_eviction" });
       }
     }
     while (this.entries.size > hardLimit) {
       const victim = this._victim();
       if (!victim) break;
+      this._event(victim, "evicted", { step, reason: "hard_limit" });
       this.entries.delete(this._key(victim.fact));
       this.changes.evicted++;
     }
@@ -347,6 +395,7 @@ export class RollingCandidatePool {
     while (bytes > maxBytes) {
       const victim = this._victim();
       if (!victim) break;
+      this._event(victim, "evicted", { step, reason: "max_bytes" });
       this.entries.delete(this._key(victim.fact));
       this.changes.evicted++;
       bytes = bytesOf(this.snapshot());
@@ -455,6 +504,7 @@ export class RollingCandidatePool {
       generation: this.generation,
       taskGeneration: this.taskGeneration,
       changes: { ...this.changes },
+      eventCount: this.events.length,
       protected: [...this.entries.values()].filter((entry) => entry.protected).length,
       reopenable: [...this.entries.values()].filter((entry) => entry.status === "rejected" && !entry.hardRejected).length
     };
@@ -469,6 +519,7 @@ export class RollingCandidatePool {
     this.taskGeneration = taskGeneration;
     this.generation++;
     this.changes = { added: 0, merged: 0, reopened: 0, rejected: 0, expired: 0, evicted: 0 };
+    this.events = [];
     return { reason, taskGeneration: this.taskGeneration, generation: this.generation };
   }
 }

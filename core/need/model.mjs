@@ -6,10 +6,18 @@ export const GAP_TYPES = Object.freeze(["parameter", "condition", "version", "st
 
 export const NEED_LAYERS = Object.freeze(["task", "local"]);
 
-export function createNeed({ id, kind, question, entities = [], gap, blocking = false, confidence = 0.7, ruleId = "manual", epoch = 0, step = 0, scopeUri = "", source = null, decision = null, structure = null, layer = "local", persistent = false }) {
+// Why a Need exists. Observation is deliberately not a Need (it is recorded in
+// the session observation ledger); an execution problem is a current failure
+// the agent must solve; a knowledge gap is explicit missing knowledge; a memory
+// opportunity is only a possibility that history could help. Only the first
+// three may block, and only with positive evidence.
+export const NEED_ORIGINS = Object.freeze(["execution_problem", "knowledge_gap", "memory_opportunity"]);
+
+export function createNeed({ id, kind, question, entities = [], gap, blocking = false, confidence = 0.7, ruleId = "manual", epoch = 0, step = 0, scopeUri = "", source = null, decision = null, structure = null, layer = "local", persistent = false, origin = null, memoryBasis = null, taskGeneration = 0 }) {
   if (!NEED_KINDS.includes(kind)) throw new Error(`invalid need kind: ${kind}`);
   if (!gap || !GAP_TYPES.includes(gap.type)) throw new Error(`invalid gap type: ${gap?.type}`);
   if (!NEED_LAYERS.includes(layer)) throw new Error(`invalid need layer: ${layer}`);
+  if (origin !== null && !NEED_ORIGINS.includes(origin)) throw new Error(`invalid need origin: ${origin}`);
   return {
     id,
     kind,
@@ -17,6 +25,11 @@ export function createNeed({ id, kind, question, entities = [], gap, blocking = 
     entities: [...new Set(entities)].slice(0, 20),
     gap: { type: gap.type, description: gap.description ?? "", resolved: false },
     blocking: Boolean(blocking),
+    // Distinguishes "the agent is stuck now" from "history might help later".
+    // Execution problems may block; memory opportunities never do.
+    origin: origin ?? (kind === "recovery" ? "execution_problem" : "knowledge_gap"),
+    memoryBasis: memoryBasis ? { ...memoryBasis } : null,
+    taskGeneration: Number.isInteger(taskGeneration) ? taskGeneration : 0,
     // A task-level need is about the overall objective and survives ordinary
     // local tool failures; a local need is about the current observation.
     layer,
@@ -36,10 +49,23 @@ export function createNeed({ id, kind, question, entities = [], gap, blocking = 
       evidenceRequired: structure.evidenceRequired ?? null,
       defaultParameter: structure.defaultParameter === true,
       goal: structure.goal ?? null,
-      decisionId: structure.decisionId ?? decision?.decisionKey ?? null
+      decisionId: structure.decisionId ?? decision?.decisionKey ?? null,
+      // P2: a task question is not always a definition. askKind records what the
+      // user is actually deciding (capability/mechanism/...), decisionObject is
+      // the concise object being judged, and uncertain marks a task whose gap
+      // could not be honestly reduced to a concrete answer shape.
+      askKind: structure.askKind ?? null,
+      decisionObject: structure.decisionObject ?? null,
+      uncertain: structure.uncertain === true
     } : null,
     answerCount: 0,
     updatedAtStep: step,
+    closedAtStep: null,
+    closedBy: null,
+    resolvedBy: null,
+    // One bounded lifecycle record shared by the audit, the runtime status and
+    // the panel. Admission is the first event; closure appends the reason.
+    events: [{ step, status: "open", reason: "admitted", ruleId, at: new Date().toISOString() }].slice(-32),
     mergedFrom: []
   };
 }

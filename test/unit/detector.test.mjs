@@ -19,13 +19,40 @@ function state(overrides = {}) {
   };
 }
 
-test("tool error creates a blocking recovery need", () => {
+test("a domain failure creates a blocking recovery need", () => {
   const det = new NeedDetector({ config: makeConfig() });
   const st = state();
-  const [need] = det.detectAndAdmit({ type: "tool-result", text: "ENOENT: flash tool missing", isError: true }, st);
+  const [need] = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true, failureClass: "domain" }, st);
   assert.equal(need.kind, "recovery");
   assert.equal(need.gap.type, "failure_cause");
   assert.equal(need.blocking, true);
+  assert.equal(need.origin, "execution_problem");
+  assert.equal(need.memoryBasis.kind, "domain_failure");
+});
+
+test("an ordinary code error is an observation, not a blocking memory need", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const admitted = det.detectAndAdmit({
+    type: "tool-result", tool: "run_code",
+    text: "TypeError: Cannot read properties of undefined (reading 'map')\n    at eval (eval at ...)",
+    isError: true, failureClass: "unknown"
+  }, st);
+  assert.equal(admitted.length, 0);
+});
+
+test("a repeated ordinary code error is only a non-blocking memory opportunity", () => {
+  const det = new NeedDetector({ config: makeConfig() });
+  const st = state();
+  const [need] = det.detectAndAdmit({
+    type: "tool-result", tool: "run_code",
+    text: "TypeError: Cannot read properties of undefined (reading 'map')",
+    isError: true, repeated: true, failureClass: "unknown"
+  }, st);
+  assert.equal(need.ruleId, "R17");
+  assert.equal(need.blocking, false);
+  assert.equal(need.origin, "memory_opportunity");
+  assert.equal(need.memoryBasis.blockingEvidence, false);
 });
 
 test("constraint words create a constraint need", () => {
@@ -83,29 +110,29 @@ test("non-blocking needs are throttled per turn", () => {
 test("a repeated identical tool failure does not create a second recovery need", () => {
   const det = new NeedDetector({ config: makeConfig() });
   const st = state();
-  const first = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true }, st);
+  const first = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true, failureClass: "domain" }, st);
   assert.equal(first.length, 1);
   // Simulate the first need being answered/injected: it is no longer "open",
   // so the ordinary debounce would not catch the repeat.
   first[0].status = "partially_satisfied";
   st.step = 2;
-  const second = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true }, st);
+  const second = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true, failureClass: "domain" }, st);
   assert.equal(second.length, 0);
   const rejected = [];
   // The reject reason is logged, not returned: assert via a fresh detector logger.
   det.logger = (kind, fields) => rejected.push({ kind, fields });
   st.step = 3;
-  det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true }, st);
+  det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "Exception: cannot open COM15: access denied", isError: true, failureClass: "domain" }, st);
   assert.equal(rejected.at(-1).fields.reason, "duplicate_failure");
 });
 
 test("different failures from the same tool are still separate needs", () => {
   const det = new NeedDetector({ config: makeConfig() });
   const st = state();
-  const first = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "cannot open COM15: access denied", isError: true }, st);
+  const first = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "cannot open COM15: access denied", isError: true, failureClass: "domain" }, st);
   first[0].status = "partially_satisfied";
   st.step = 2;
-  const second = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "operation timed out after 30 seconds", isError: true }, st);
+  const second = det.detectAndAdmit({ type: "tool-result", tool: "pwsh", text: "burn failed: checksum mismatch on device", isError: true, failureClass: "domain" }, st);
   assert.equal(second.length, 1);
 });
 

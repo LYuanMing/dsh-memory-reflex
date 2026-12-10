@@ -3,6 +3,7 @@ import { extractKnowledgeGaps } from "./task-frame.mjs";
 import { isNonMemoryQuery, isStatusOnlyOutput } from "./signals.mjs";
 import { stripVolatilePaths } from "./subject.mjs";
 import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
+import { classifyTaskAsk, taskQuestion } from "./task-intent.mjs";
 
 // "只回答数字" / "只调用一次" are output or execution format instructions, not
 // domain constraints. Keep the real constraint words (只能/只允许/必须/不能) while
@@ -87,15 +88,21 @@ export function inferQuestionGap(text) {
 }
 
 const RULES = [
-  { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.isError === true && s.failureClass !== "routine" },
-  { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.repeated && s.isError === true && s.failureClass !== "routine" },
+  // R3: a blocking recovery need requires positive evidence that the failure is
+  // domain-specific (device/protocol access), where project history plausibly
+  // holds the procedure. An ordinary code bug is an execution observation, not
+  // a knowledge gap; classifyToolFailure returns "unknown" for it and R17 below
+  // may raise a *non-blocking* memory opportunity when it repeats.
+  { id: "R3", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.isError === true && s.failureClass === "domain" },
+  { id: "R4", kind: "counterevidence", gap: "failure_cause", blocking: false, test: (s) => s.type === "tool-result" && s.repeated && s.isError === true && s.failureClass === "domain" },
+  { id: "R17", kind: "recovery", gap: "failure_cause", blocking: false, test: (s) => s.type === "tool-result" && s.repeated === true && s.isError === true && s.failureClass === "unknown" },
   { id: "R2", kind: "constraint", gap: "condition", blocking: true, test: (s) => s.type === "user-message" && CONSTRAINT.test(stripKnownClauses(s.text)) },
   { id: "R12", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "user-message" && CORRECTION.test(s.text) },
   { id: "R7", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && HISTORY.test(s.text) },
   { id: "R1", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "user-message" && QUESTION.test(s.text) && !isNonMemoryQuery(s.text) && !(IMPERATIVE_CHECK.test(String(s.text ?? "").trim()) && !/[?？]/.test(String(s.text ?? ""))) },
   { id: "R14", kind: "knowledge", gap: "parameter", blocking: true, test: (s) => s.type === "user-message" && DEFAULT_PARAMETER.test(s.text) },
   { id: "R5", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-start" && (s.newEntities?.length ?? 0) > 0 },
-  { id: "R10", kind: "recovery", gap: "failure_cause", blocking: true, test: (s) => s.type === "tool-result" && s.empty && s.failureClass !== "routine" },
+  { id: "R10", kind: "recovery", gap: "failure_cause", blocking: false, test: (s) => s.type === "tool-result" && s.empty && s.failureClass !== "routine" },
   { id: "R11", kind: "counterevidence", gap: "counterexample", blocking: false, test: (s) => s.type === "tool-result" && s.conflictsWithInjected },
   { id: "R9", kind: "recovery", gap: "condition", blocking: false, test: (s) => s.type === "compaction" },
   { id: "R13", kind: "knowledge", gap: "definition", blocking: false, test: (s) => s.type === "tool-result" && (s.successNovelty === true || s.successBinding === true) && !isStatusOnlyOutput(s.text) }
@@ -161,9 +168,18 @@ export class NeedDetector {
       if (!text && stimulus.type !== "compaction") continue;
       if (rule.kind === "knowledge" && !this.isNovel(st, text)) continue;
       const entities = stimulus.entities ?? [];
+      // P2: classify what the user is deciding. A capability/mechanism/decision
+      // question is not a request for a dictionary definition, and a long
+      // compound prompt with no honest decision object must not be forced into
+      // one (task-level uncertainty is allowed).
+      const intent = rule.id === "R1" ? classifyTaskAsk(text, st.decisionFrame ?? null) : null;
+      if (rule.id === "R1" && !intent?.askKind && text.length > 160) continue;
       // Workspace paths locate a file; they are not the knowledge subject and
       // must not become a focus/attribute for a recovery or observation need.
-      const question = stripVolatilePaths(stimulus.question ?? text.slice(0, 600));
+      const fallbackQuestion = stripVolatilePaths(stimulus.question ?? text.slice(0, 600));
+      const question = intent?.question
+        ? intent.question
+        : rule.id === "R1" ? (taskQuestion(st.decisionFrame, intent) || fallbackQuestion) : fallbackQuestion;
       const frame = st.decisionFrame ?? null;
       // A successful observation is not a question: its text is machine output
       // (source listings, skill bodies) and often contains words like "失败" or
@@ -171,7 +187,10 @@ export class NeedDetector {
       // the task objective instead, and keep the observation identifier as a
       // fallback only when no task subject exists.
       const gapSource = rule.id === "R13" && frame?.objective ? frame.objective : question;
-      const gapType = rule.id === "R14" ? "parameter" : rule.id === "R13" && /运行|执行|调用|刷|烧录|安装|部署/.test(String(frame?.objective ?? "")) ? "step" : rule.kind === "knowledge" ? inferQuestionGap(gapSource) : rule.gap;
+      const gapType = intent?.gap ? intent.gap
+        : rule.id === "R14" ? "parameter"
+          : rule.id === "R13" && /运行|执行|调用|刷|烧录|安装|部署/.test(String(frame?.objective ?? "")) ? "step"
+            : rule.kind === "knowledge" ? inferQuestionGap(gapSource) : rule.gap;
       // A technical attribute name is a more useful focus than a product or
       // project owner: "OpenViking 的 commitTokenThreshold 是多少" must look up
       // commitTokenThreshold, while OpenViking is only the owner.  Prefer the
@@ -200,12 +219,18 @@ export class NeedDetector {
       const focus = defaultParameter ?? bindingFocus ?? bindingKey ?? (rule.id === "R13" ? frame?.entities?.[0]?.value : null) ?? phaseEntity ?? technicalAttribute ?? questionAttributeName(question) ?? entities[0] ?? frame?.entities?.[0]?.value ?? null;
       const structure = {
         focus,
-        requiredAttribute: defaultParameter ?? (rule.id === "R13" ? gapType : questionAttributeKey(question) ?? gapType),
+        // A task intent owns the answer shape (e.g. capability -> condition).
+        // Never use the tool name or a stack-frame token as the attribute.
+        requiredAttribute: defaultParameter
+          ?? (intent?.askKind ? gapType : rule.id === "R13" ? gapType : questionAttributeKey(question) ?? gapType),
         conditions: frame?.constraints ?? [],
         evidenceRequired: rule.kind === "counterevidence" ? "counterexample" : rule.kind === "recovery" ? "failure_evidence" : "answer",
         defaultParameter: Boolean(defaultParameter),
         goal: frame?.objective ?? null,
-        decisionId: frame?.decisionKey ?? null
+        decisionId: frame?.decisionKey ?? null,
+        askKind: intent?.askKind ?? null,
+        decisionObject: intent?.decisionObject ?? null,
+        uncertain: Boolean(rule.id === "R1" && !intent?.askKind && !defaultParameter && text.length > 120)
       };
       const need = createNeed({
         id: st.nextId("need"),
@@ -221,6 +246,14 @@ export class NeedDetector {
         scopeUri: this.config.scope.scopeUri,
         decision: frame,
         structure,
+        origin: rule.id === "R17" || rule.id === "R4" ? "memory_opportunity"
+          : rule.id === "R1" || rule.id === "R7" || rule.id === "R12" || rule.id === "R14" ? "knowledge_gap"
+            : rule.id === "R2" ? "knowledge_gap" : "execution_problem",
+        memoryBasis: rule.id === "R3" || rule.id === "R4" ? { kind: "domain_failure", basis: stimulus.failureBasis ?? "device_access", blockingEvidence: true }
+          : rule.id === "R17" ? { kind: "repeated_unknown_failure", blockingEvidence: false, note: "repetition is a hint, not proof; no injection authority" }
+            : rule.id === "R10" ? { kind: "empty_observation", blockingEvidence: false }
+              : rule.id === "R1" || rule.id === "R15" ? { kind: "explicit_task_ask", askKind: intent?.askKind ?? null, blockingEvidence: false } : null,
+        taskGeneration: st.taskModel?.taskGeneration ?? st.taskGeneration ?? 0,
         source: {
           type: stimulus.type,
           tool: stimulus.tool ?? null,
@@ -240,12 +273,13 @@ export class NeedDetector {
       for (const gap of gaps) {
         const focus = gap.focus ?? null;
         const entities = [...new Set([focus, ...(stimulus.entities ?? [])].filter(Boolean))].slice(0, 20);
+        const gapIntent = classifyTaskAsk(gap.sentence, frame ?? null);
         drafts.push(createNeed({
           id: st.nextId("need"),
           kind: "knowledge",
-          question: gap.sentence,
+          question: gapIntent?.question ?? gap.sentence,
           entities,
-          gap: { type: gap.gap ?? "definition", description: gap.sentence.slice(0, 200) },
+          gap: { type: gapIntent?.gap ?? gap.gap ?? "definition", description: gap.sentence.slice(0, 200) },
           blocking: true,
           confidence: 0.85,
           ruleId: "R15",
@@ -257,12 +291,18 @@ export class NeedDetector {
           persistent: true,
           structure: {
             focus,
-            requiredAttribute: gap.attribute ?? gap.gap ?? "definition",
+            requiredAttribute: gapIntent?.askKind ? (gapIntent.gap ?? "condition") : gap.attribute ?? gap.gap ?? "definition",
             conditions: frame?.constraints ?? [],
             evidenceRequired: "answer",
             goal: frame?.objective ?? null,
-            decisionId: frame?.decisionKey ?? null
+            decisionId: frame?.decisionKey ?? null,
+            askKind: gapIntent?.askKind ?? null,
+            decisionObject: gapIntent?.decisionObject ?? null,
+            uncertain: Boolean(!gapIntent?.askKind)
           },
+          origin: "knowledge_gap",
+          memoryBasis: { kind: "explicit_task_ask", askKind: gapIntent?.askKind ?? null, blockingEvidence: false },
+          taskGeneration: st.taskModel?.taskGeneration ?? st.taskGeneration ?? 0,
           source: { type: "user-message", explicitKnowledgeGap: true, gapSentence: gap.sentence }
         }));
       }

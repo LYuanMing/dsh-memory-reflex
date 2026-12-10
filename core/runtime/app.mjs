@@ -41,6 +41,7 @@ import { adjudicatePotentialNeed, summarizeAdjudication } from "../knowledge/adj
 import { createNeed } from "../need/model.mjs";
 import { candidateFactKey } from "../facts/identity.mjs";
 import { conflictsWithInjected, isIdentifierLike, isInvestigativeTask, isStatusOnlyOutput, novelEntities, resultSignature, successBindings, successDisclosure } from "../need/signals.mjs";
+import { classifyTaskAsk } from "../need/task-intent.mjs";
 import { applyPolicy, loadPolicy } from "../policy/policy.mjs";
 import { SessionPersistence } from "../state/persistence.mjs";
 import { FeedbackRecorder } from "../feedback/signals.mjs";
@@ -59,7 +60,7 @@ import { makeFactIndexFromConfig } from "../retrieval/fact-index.mjs";
 import { FactApiClient } from "../retrieval/fact-api.mjs";
 import { kscFromFact } from "../ksc/contract.mjs";
 import { resolveEffectiveScopes } from "../security/scope-policy.mjs";
-import { classifyToolFailure, pickErrorFocusEntities, stripVolatilePaths } from "../need/subject.mjs";
+import { classifyToolFailure, classifyToolFailureDetail, pickErrorFocusEntities, stripVolatilePaths } from "../need/subject.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
 
@@ -940,18 +941,32 @@ export class MemoryReflexApp {
   }
   ingestRollingCandidates(state, facts = [], { origin = "active", needId = null, step = 0, epoch = 0, source = "recall" } = {}) {
     if (!this.reflex2On() || !state?.rollingPool) return 0;
-    let added = 0;
+    // P5: a recall result is a ranked batch, not a dump into a 32-entry cache.
+    // Rank first, take a bounded head, and enforce once at the end. Adding 64
+    // candidates one at a time ran the soft-limit eviction 64 times per query,
+    // which is where added/merged/expired/evicted churn came from.
+    const limit = Math.max(1, Number(this.config.reflex2?.poolIngestPerBatch ?? 8));
+    const question = state.needs.get(needId)?.question ?? "";
+    const scored = [];
+    const seen = new Set();
     for (const fact of facts) {
       if (!fact?.statement) continue;
-      const relevance = needId
-        ? Math.max(0.2, bigramContainment(state.needs.get(needId)?.question ?? "", fact.statement))
-        : 0.2;
+      const key = candidateFactKey(fact);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      const relevance = needId ? Math.max(0.2, bigramContainment(question, fact.statement)) : 0.2;
+      scored.push({ fact, relevance });
+    }
+    scored.sort((a, b) => b.relevance - a.relevance);
+    let added = 0;
+    for (const { fact, relevance } of scored.slice(0, limit)) {
       const entry = state.rollingPool.add(fact, {
         origin, needId, relevance, status: "retrieved", contextEpoch: epoch,
-        why: source, step, at: new Date().toISOString()
+        why: source, step, at: new Date().toISOString(), enforce: false
       });
       if (entry) added++;
     }
+    if (added) state.rollingPool.enforce(step);
     return added;
   }
   async associateHistoricalForTask(state, { step = 0 } = {}) {
@@ -1076,6 +1091,7 @@ export class MemoryReflexApp {
       if (!facts.length) continue;
       this.indexFacts(view, facts);
       view.candidates.set(need.id, { facts, source: "rolling_pool", expiresAtStep: step + 2 });
+      for (const fact of facts) state.rollingPool.mark(fact, "selected", "served:" + need.id);
       applied++;
       this.loggers.decisions.write("reflex2_pool_served", {
         sessionId: state.sessionId, needId: need.id, facts: facts.map((fact) => fact.id), step,
@@ -1085,6 +1101,51 @@ export class MemoryReflexApp {
     }
     return applied;
   }
+  /**
+   * P4: candidates can reveal knowledge the agent has not asked for yet:
+   * retracted conclusions, counter-evidence, stated limits and decision-relevant
+   * history. These are recorded as opportunities only. They are never a Need and
+   * never injection authority; selection still decides delivery.
+   */
+  observeCandidateOpportunities(state, open = [], step = 0) {
+    if (!this.reflex2On() || !state?.rollingPool) return 0;
+    const taskText = state.taskFrame?.question ?? state.taskSummary ?? "";
+    state.opportunities ??= [];
+    const seen = new Set(state.opportunities.map((row) => row.factKey));
+    let added = 0;
+    for (const entry of state.rollingPool.entries.values()) {
+      if (!["retrieved", "qualified", "selected"].includes(entry.status)) continue;
+      const fact = entry.fact ?? {};
+      const key = entry.factUid ?? entry.localFactId ?? entry.candidateId;
+      if (!key || seen.has(key)) continue;
+      const metadata = [...(fact.answersGap ?? []), ...(fact.tags ?? [])].join(" ");
+      const lifecycle = String(fact.lifecycleStatus ?? entry.lifecycle ?? "");
+      const retracted = ["superseded", "revoked", "expired", "retracted"].includes(lifecycle);
+      const counter = /反例|失败|限制|例外|推翻|counterexample|limitation/i.test(metadata);
+      const lexical = taskText ? bigramContainment(taskText, entry.statement ?? "") : 0;
+      if (!retracted && !counter && lexical < 0.25) continue;
+      const reason = retracted ? "retracted_or_updated" : counter ? "counterexample_or_limit" : "decision_relevant";
+      state.opportunities.push({
+        factKey: key, factId: fact.id ?? null, nativeId: fact.nativeId ?? null,
+        statement: String(entry.statement ?? "").slice(0, 240),
+        sourceUri: fact.sourceUri ?? null, lifecycleStatus: lifecycle || null,
+        reason, lexical: Number(lexical.toFixed(4)), step, at: new Date().toISOString()
+      });
+      seen.add(key);
+      added++;
+      if (added >= 4) break;
+    }
+    while (state.opportunities.length > 16) state.opportunities.shift();
+    if (added) {
+      this.loggers.decisions.write("candidate_opportunity", {
+        sessionId: state.sessionId, step, added,
+        reasons: state.opportunities.slice(-added).map((row) => ({ factId: row.factId, nativeId: row.nativeId, reason: row.reason })),
+        note: "proposal only; no Need and no injection authority"
+      });
+    }
+    return added;
+  }
+
   noteActivation({ state, facts = [], need = null, mode, lane = "local", source = "unknown", evidenceId = null }) {
     if (mode !== "off" && this.reflex2On()) {
       const origin = /initial|predictive|pool-warm/i.test(source)
@@ -1975,9 +2036,30 @@ export class MemoryReflexApp {
         if (oldNeed.source?.kind !== "predictive") continue;
         if ((oldNeed.taskGeneration ?? 0) === currentTaskGeneration) continue;
         transitionNeed(oldNeed, "expired", {
-          closedAtStep: payload.step, closedBy: "task_changed", taskGeneration: currentTaskGeneration
+          step: payload.step, closedAtStep: payload.step, closedBy: "task_changed", taskGeneration: currentTaskGeneration
         });
         state.candidates.delete(oldNeed.id);
+      }
+      // P3: a local Need belongs to the previous task's execution. The old code
+      // only expired predictive needs, so a stale recovery Need survived every
+      // task change and eventually filled maxOpen.
+      for (const oldNeed of state.needs.values()) {
+        if (oldNeed.status !== "open" && oldNeed.status !== "partially_satisfied") continue;
+        if ((oldNeed.layer ?? "local") !== "local") continue;
+        if ((oldNeed.taskGeneration ?? 0) === currentTaskGeneration) continue;
+        transitionNeed(oldNeed, "expired", {
+          step: payload.step, closedAtStep: payload.step, closedBy: "task_changed", taskGeneration: currentTaskGeneration
+        });
+        state.candidates.delete(oldNeed.id);
+        this.loggers.decisions.write("need_closed", {
+          sessionId: state.sessionId, need: oldNeed.id, step: payload.step, status: "expired", by: "task_changed",
+          origin: oldNeed.origin ?? null, ruleId: oldNeed.ruleId ?? null
+        });
+      }
+      for (const observation of state.executionObservations ?? []) {
+        if (observation.resolvedAtStep != null) continue;
+        observation.resolvedAtStep = payload.step;
+        observation.resolvedBy = "task_changed";
       }
       state.taskGeneration = currentTaskGeneration;
       state.historicalAssociation = null;
@@ -2210,6 +2292,7 @@ export class MemoryReflexApp {
     }
     this.expandGraphCandidates(view, state);
     if (this.reflex2On()) this.applyRollingCandidates(state, view, open, payload.step);
+    if (this.reflex2On()) this.observeCandidateOpportunities(state, open, payload.step);
     this.applyKnowledgeValidity({ open, view, state });
     for (const need of open) {
       const facts = this.candidatesFor(view, need.id, state.step);
@@ -2238,6 +2321,15 @@ export class MemoryReflexApp {
     const knownFactUids = new Set();
     const knownNativeStatements = new Map();
     const injectionRecords = mode === "shadow" ? state.shadowInjections.values() : state.injections.values();
+    // P6: facts returned by the agent's own memory_recall are in the request as
+    // tool output. They count as covered until compaction (state.activeRecall is
+    // cleared on compaction), so the automatic path must not inject them again.
+    for (const row of state.activeRecall?.values?.() ?? []) {
+      if (row?.factId) injectedFactIds.add(row.factId);
+      if (row?.nativeId) injectedNativeIds.add(row.nativeId);
+      if (row?.factUid) knownFactUids.add(row.factUid);
+      if (row?.nativeId && row?.statement) knownNativeStatements.set(row.nativeId, row.statement);
+    }
     for (const rec of injectionRecords) {
       // A compacted injection is no longer visible in the request: its facts may
       // be re-fetched by §11.3 recovery, so they must not count as "already known".
@@ -2604,14 +2696,71 @@ export class MemoryReflexApp {
   }
   logAdmission(need, stimulus, state) {
     this.loggers.decisions.write("need_admitted", {
+      sessionId: state.sessionId,
       id: need.id, needKind: need.kind, needLayer: need.layer ?? "local", persistent: Boolean(need.persistent), gap: need.gap?.type ?? null, blocking: Boolean(need.blocking),
+      origin: need.origin ?? null, memoryBasis: need.memoryBasis ?? null,
       ruleId: need.ruleId ?? null, stimulus: stimulus.type, tool: stimulus.tool ?? null,
+      question: String(need.question ?? "").slice(0, 600),
       questionChars: String(need.question ?? "").length,
       decisionId: need.decision?.id ?? null, focus: need.structure?.focus ?? null, requiredAttribute: need.structure?.requiredAttribute ?? null,
+      askKind: need.structure?.askKind ?? null, decisionObject: need.structure?.decisionObject ?? null,
+      uncertain: need.structure?.uncertain === true,
       stimulusChars: typeof stimulus.text === "string" ? stimulus.text.length : null,
       longMessage: stimulus.type === "user-message" ? String(stimulus.text ?? "").length > 800 : null,
       step: state.step, turn: state.turn
     });
+  }
+
+  /**
+   * P1: every tool failure is an execution observation first. Only a Need with
+   * positive memory evidence may be admitted above it. Observations are
+   * bounded history, never injection authority.
+   */
+  recordObservation({ state, tool, isError, detail, text, step, turn }) {
+    if (!isError || detail.failureClass === "routine") return null;
+    state.executionObservations ??= [];
+    const observation = {
+      id: "obs-" + String(state.executionObservations.length + 1) + "-" + step,
+      tool: tool ?? null, step, turn,
+      failureClass: detail.failureClass, basis: detail.basis,
+      signature: this.detector.failureSignature(text).slice(0, 200),
+      head: String(text ?? "").slice(0, 160),
+      chars: String(text ?? "").length,
+      memoryRelevant: detail.memoryRelevant === true,
+      needAdmitted: null,
+      reason: null,
+      resolvedAtStep: null, resolvedBy: null,
+      at: new Date().toISOString()
+    };
+    state.executionObservations.push(observation);
+    while (state.executionObservations.length > 64) state.executionObservations.shift();
+    return observation;
+  }
+
+  /** A successful call of the failing tool is the best local resolution proof. */
+  resolveNeedsForToolSuccess(state, { tool, step, turn }) {
+    if (!state?.needs) return 0;
+    let closed = 0;
+    for (const need of state.needs.values()) {
+      if (need.status !== "open" && need.status !== "partially_satisfied") continue;
+      if (need.kind !== "recovery") continue;
+      if ((need.source?.tool ?? null) !== tool) continue;
+      if (Number(need.createdAtStep ?? 0) >= Number(step)) continue;
+      transitionNeed(need, "satisfied", { step, closedBy: "resolved_by_tool", resolvedBy: tool });
+      state.candidates?.delete(need.id);
+      closed++;
+      this.loggers.decisions.write("need_resolved", {
+        sessionId: state.sessionId, need: need.id, step, turn, by: "tool_success", tool, ruleId: need.ruleId ?? null
+      });
+    }
+    for (const observation of state.executionObservations ?? []) {
+      if (observation.resolvedAtStep != null) continue;
+      if (observation.tool !== (tool ?? null)) continue;
+      if (Number(observation.step ?? 0) >= Number(step)) continue;
+      observation.resolvedAtStep = step;
+      observation.resolvedBy = "tool_success";
+    }
+    return closed;
   }
   async onToolStart(exec) {
     const state = this.store.get(exec.agent?.id ?? "unknown") ?? this.store.ensure(exec.agent?.id ?? "unknown");
@@ -2675,7 +2824,12 @@ export class MemoryReflexApp {
     // entity list made every recovery need fail grounding with no_focus_entity.
     const errorEntities = pickErrorFocusEntities(text.slice(0, 800)).filter((e) => isIdentifierLike(e));
     const isError = Boolean(result?.isError) || looksLikeFailure(text);
-    const failureClass = isError ? classifyToolFailure(text) : null;
+    const failureDetail = isError ? classifyToolFailureDetail(text) : { failureClass: null, basis: null, memoryRelevant: false };
+    const failureClass = failureDetail.failureClass;
+    // A successful call of the failing tool closes the local recovery Need
+    // before the new observation is admitted; otherwise the resolved error
+    // stays blocking for the rest of the session.
+    if (!isError) this.resolveNeedsForToolSuccess(state, { tool: exec.name ?? null, step: state.step, turn: state.turn });
     state.taskModel?.applyToolResult({
       tool: exec.name, args, outcome: isError ? "error" : "success", text, failureClass,
       at: new Date().toISOString()
@@ -2712,7 +2866,8 @@ export class MemoryReflexApp {
       : (newEntities.length ? newEntities : errorEntities);
     const stimulus = {
       type: "tool-result", text: text.slice(0, 1200), tool: exec.name,
-      isError, failureClass, empty: !text.trim(), repeated,
+      isError, failureClass, failureBasis: failureDetail.basis, memoryRelevant: failureDetail.memoryRelevant === true,
+      empty: !text.trim(), repeated,
       entities: [...new Set(focusEntities)].slice(0, 8),
       newEntities, conflictsWithInjected: conflicts.length > 0 ? conflicts : null,
       successNovelty, successBinding, bindings, disclosure, investigative,
@@ -2722,6 +2877,7 @@ export class MemoryReflexApp {
       }),
       confidence: isError ? 0.75 : 0.45
     };
+    const observation = this.recordObservation({ state, tool: exec.name ?? null, isError, detail: failureDetail, text, step: state.step, turn: state.turn });
     const view = this.view(state, this.mode);
     this.refreshDecisionFrame(state, stimulus, view);
     const toolResultRows = this.feedback.observe({
@@ -2776,12 +2932,28 @@ export class MemoryReflexApp {
       this.indexFacts(view, extracted);
       this.loggers.decisions.write("extraction", { callId: exec.callId ?? null, accepted: extracted.length });
     }
-    for (const need of this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) })) {
+    const admitted = this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) });
+    for (const need of admitted) {
       this.logAdmission(need, stimulus, state);
       state.needBasis ??= new Map();
       state.needBasis.set(need.id, { type: stimulus?.type ?? null, tool: stimulus?.tool ?? null, text: stimulus?.text ?? "", isError: stimulus?.isError === true, failureClass: stimulus?.failureClass ?? null, step: state.step, turn: state.turn });
       this.runtimeExplain.recordNeed(this.runtimeGateKey(state), need, state.needBasis.get(need.id), state);
       this.scheduleRecall({ state, need, mode: this.mode, reason: isError ? "tool_result" : "success_observation" });
+    }
+    if (observation) {
+      observation.needAdmitted = admitted.length > 0;
+      observation.reason = admitted.length ? "need_admitted" : (observation.memoryRelevant ? "memory_relevant_not_admitted" : "no_memory_basis");
+      observation.panelNote = observation.needAdmitted
+        ? "已记录工具错误，并建立了记忆需求。"
+        : "已记录工具错误，当前没有充分依据表明需要历史记忆。";
+      this.loggers.decisions.write("execution_observation", {
+        sessionId: state.sessionId, id: observation.id, step: state.step, turn: state.turn,
+        tool: observation.tool, failureClass: observation.failureClass, basis: observation.basis,
+        head: observation.head, chars: observation.chars, repeated,
+        needAdmitted: observation.needAdmitted, reason: observation.reason,
+        admittedNeedIds: admitted.map((need) => need.id),
+        panelNote: observation.panelNote
+      });
     }
   }
   onPostExecute(exec, result) {
@@ -2800,6 +2972,21 @@ export class MemoryReflexApp {
     const finalized = this.feedback.finalizeStale({ state, step: state.step });
     if (this.handoff && finalized.length) {
       try { this.handoff.recordIgnored({ state, rows: finalized }); } catch (error) { this.recordFailure(error); }
+    }
+    // P3: an open local Need that outlives its turn is stale. Without this a
+    // shadow/off session accumulates Needs forever (the observed TypeError Need
+    // survived ~100 steps). Task-level needs are exempt: they describe the task.
+    const maxAge = Number(this.config.need?.maxOpenAgeSteps ?? 40);
+    for (const need of state.needs.values()) {
+      if (need.status !== "open") continue;
+      if ((need.layer ?? "local") !== "local") continue;
+      if (Number(state.step) - Number(need.createdAtStep ?? 0) <= maxAge) continue;
+      transitionNeed(need, "expired", { step: state.step, closedAtStep: state.step, closedBy: "age" });
+      state.candidates?.delete(need.id);
+      this.loggers.decisions.write("need_closed", {
+        sessionId: state.sessionId, need: need.id, step: state.step, status: "expired", by: "age",
+        ageSteps: Number(state.step) - Number(need.createdAtStep ?? 0), origin: need.origin ?? null, ruleId: need.ruleId ?? null
+      });
     }
     for (const need of state.needs.values()) {
       if (need.status !== "partially_satisfied") continue;
@@ -2851,6 +3038,15 @@ export class MemoryReflexApp {
     const compactedSeqs = epoch.shadowedSeqs.filter((seq) => !retainedFull.has(seq));
     const compacted = markCompactedSeqs(state, compactedSeqs);
     state.bumpEpoch();
+    // P6: tool output is part of the surface. Once it is compacted the fact is
+    // no longer "already in context", so a later active recall may return it
+    // again; until then the mark prevents duplicate delivery.
+    if (state.activeRecall?.size) {
+      this.loggers.decisions.write("active_recall_cleared", {
+        sessionId: state.sessionId, epoch: state.epoch, count: state.activeRecall.size
+      });
+      state.activeRecall.clear();
+    }
     state.compactionEpochs.push(epoch);
     while (state.compactionEpochs.length > 32) state.compactionEpochs.shift();
     state.lastCompactionEpoch = epoch;
@@ -3089,6 +3285,126 @@ export class MemoryReflexApp {
     return this.runtimeInjection.isEnabled(this.runtimeGateKey(state));
   }
 
+  /**
+   * P6: agent-initiated, read-only recall. It is not a Need and never creates
+   * one; it shares the router, fact identity, rolling pool, context coverage,
+   * budget and ContextEpoch with the automatic path. Failures return an empty
+   * result instead of a recovery loop.
+   */
+  async activeRecall(state, { query, limit = 4, turn = null } = {}) {
+    const text = normalizeSpace(String(query ?? "")).slice(0, 400);
+    if (!text) return { status: "empty", reason: "empty_query", facts: [], alreadyInContext: 0 };
+    if (!this.config.activeRecall?.enabled) return { status: "unavailable", reason: "disabled", facts: [], alreadyInContext: 0 };
+    if (this.mode === "off") return { status: "unavailable", reason: "mode_off", facts: [], alreadyInContext: 0 };
+    state.activeRecallCalls ??= new Map();
+    const turnKey = String(turn ?? state.turn ?? "?");
+    const used = state.activeRecallCalls.get(turnKey) ?? 0;
+    const maxCalls = Math.max(1, Number(this.config.activeRecall.maxCallsPerTurn ?? 3));
+    if (used >= maxCalls) return { status: "budget", reason: "turn_call_cap", facts: [], alreadyInContext: 0, used, maxCalls };
+    state.activeRecallCalls.set(turnKey, used + 1);
+    const maxFacts = Math.max(1, Math.min(8, Number(limit) || Number(this.config.activeRecall.maxFacts ?? 4)));
+    const timeoutMs = Math.max(100, Number(this.config.activeRecall.timeoutMs ?? 4000));
+    const startedAt = Date.now();
+    const { buildQuery } = await import("../need/query.mjs");
+    const entities = extractQuestionEntities(text);
+    const synthetic = createNeed({
+      id: "active-recall-" + String(state.step) + "-" + String(Date.now()),
+      kind: "knowledge", question: text, entities,
+      gap: { type: "definition" }, ruleId: "ACTIVE-RECALL", epoch: state.epoch, step: state.step,
+      scopeUri: this.config.scope.scopeUri, layer: "local",
+      structure: { focus: entities[0] ?? null, requiredAttribute: "definition", goal: state.taskFrame?.question ?? null }
+    });
+    synthetic.structure.requiredAttribute = "definition";
+    const recallQuery = buildQuery(synthetic, { decisionFrame: state.decisionFrame });
+    let result;
+    try {
+      result = await this.router.recall({ query: recallQuery, sessionId: state.sessionId, needId: null, sync: true, timeoutMs });
+    } catch (error) {
+      this.loggers.failures.write("active_recall_failed", {
+        sessionId: state.sessionId, step: state.step, query: text.slice(0, 160), error: String(error?.message ?? error)
+      });
+      return { status: "unavailable", reason: "recall_failed", facts: [], alreadyInContext: 0, error: String(error?.message ?? error).slice(0, 200) };
+    }
+    let facts = factsFromDocuments(result?.documents ?? [], { need: synthetic, decisionFrame: state.decisionFrame, config: this.config });
+    if (!facts.length) {
+      this.loggers.decisions.write("active_recall", {
+        sessionId: state.sessionId, step: state.step, turn: state.turn, query: text.slice(0, 160),
+        returned: 0, delivered: 0, alreadyInContext: 0, status: "empty",
+        errors: (result?.errors ?? []).slice(0, 4), durationMs: Date.now() - startedAt
+      });
+      return { status: "empty", reason: "no_candidates", facts: [], alreadyInContext: 0, query: text };
+    }
+    // Context coverage: never return a fact the current request already carries.
+    const covered = new Set();
+    for (const row of state.activeRecall?.values?.() ?? []) {
+      if (row?.factId) covered.add(row.factId);
+      if (row?.factUid) covered.add(row.factUid);
+    }
+    for (const rec of [...state.injections.values()].filter((r) => !r.compacted)) {
+      for (const fact of rec.facts ?? []) { if (fact?.id) covered.add(fact.id); if (fact?.factUid) covered.add(fact.factUid); }
+    }
+    const visible = normalizeSpace((state.lastObservation?.text ?? "") + " " + String(state.taskFrame?.question ?? ""));
+    const delivered = [];
+    let already = 0;
+    for (const fact of facts) {
+      if (!fact?.statement) continue;
+      if (covered.has(fact.id) || covered.has(fact.factUid)) { already++; continue; }
+      // A statement already fully visible in the current context is covered too.
+      if (visible.length >= 200 && bigramContainment(visible, fact.statement) >= 0.9) { already++; continue; }
+      delivered.push(fact);
+      if (delivered.length >= maxFacts) break;
+    }
+    state.activeRecall ??= new Map();
+    for (const fact of delivered) {
+      state.activeRecall.set(fact.id ?? candidateFactKey(fact), {
+        factId: fact.id ?? null, factUid: fact.factUid ?? null, nativeId: fact.nativeId ?? null,
+        statement: String(fact.statement ?? "").slice(0, 400),
+        sourceUri: fact.sourceUri ?? null, topicUri: fact.topicUri ?? null,
+        evidenceStatus: fact.evidenceStatus ?? null, evidenceLevel: fact.evidenceLevel ?? null,
+        lifecycleStatus: fact.lifecycleStatus ?? fact.status ?? null,
+        epoch: state.epoch, step: state.step, turn: state.turn,
+        query: text.slice(0, 160), at: new Date().toISOString()
+      });
+    }
+    if (delivered.length) {
+      this.ingestRollingCandidates(state, delivered, { origin: "agent_recall", needId: null, step: state.step, epoch: state.epoch, source: "active_recall" });
+    }
+    this.loggers.decisions.write("active_recall", {
+      sessionId: state.sessionId, step: state.step, turn: state.turn, query: text.slice(0, 160),
+      returned: facts.length, delivered: delivered.length, alreadyInContext: already,
+      status: delivered.length ? "ok" : "covered", factIds: delivered.map((f) => f.id),
+      route: result?.route ?? null, durationMs: Date.now() - startedAt, errors: (result?.errors ?? []).slice(0, 4)
+    });
+    return {
+      status: delivered.length ? "ok" : "covered",
+      query: text, returned: facts.length, alreadyInContext: already,
+      facts: delivered.map((fact) => ({
+        factId: fact.id ?? null, nativeId: fact.nativeId ?? null, factUid: fact.factUid ?? null,
+        statement: String(fact.statement ?? "").slice(0, 400),
+        sourceUri: fact.sourceUri ?? null, topicUri: fact.topicUri ?? null,
+        evidenceStatus: fact.evidenceStatus ?? null, evidenceLevel: fact.evidenceLevel ?? null,
+        lifecycleStatus: fact.lifecycleStatus ?? fact.status ?? null,
+        revision: fact.revision ?? null,
+        conditions: fact.conditions ?? [], exceptions: fact.exceptions ?? []
+      }))
+    };
+  }
+
+  /** Adapter used by the model-facing tool. */
+  async activeRecallTool(args, exec) {
+    try {
+      const sessionId = exec?.agent?.session?.id ?? null;
+      if (!sessionId) return { status: "unavailable", reason: "no_session", facts: [] };
+      const state = this.store.get(sessionId);
+      if (!state || state.disabled) return { status: "unavailable", reason: "no_state", facts: [] };
+      const row = await this.activeRecall(state, { query: args?.query, limit: args?.limit, turn: state.turn });
+      return { ...row, sessionId };
+    } catch (error) {
+      this.recordFailure(error);
+      return { status: "unavailable", reason: "tool_error", facts: [], error: String(error?.message ?? error).slice(0, 200) };
+    }
+  }
+
   runtimeStatus(sessionId) {
     const key = this.runtimeGateKey(sessionId);
     const gate = this.runtimeInjection.snapshot(key);
@@ -3149,6 +3465,37 @@ export class MemoryReflexApp {
         taskModel: state.taskModel?.snapshot() ?? null,
         candidatePool,
         candidateStats: state.rollingPool?.stats() ?? null,
+        candidateEvents: state.rollingPool?.snapshotEvents?.(64) ?? [],
+        // P7: one lifecycle per Need, not one row per step.
+        needs: {
+          current: [...state.needs.values()]
+            .filter((need) => need.status === "open" || need.status === "partially_satisfied")
+            .map((need) => ({
+              id: need.id, kind: need.kind, origin: need.origin ?? null, layer: need.layer ?? "local",
+              gap: need.gap?.type ?? null, question: need.question, blocking: need.blocking === true,
+              focus: need.structure?.focus ?? null, requiredAttribute: need.structure?.requiredAttribute ?? null,
+              askKind: need.structure?.askKind ?? null, decisionObject: need.structure?.decisionObject ?? null,
+              uncertain: need.structure?.uncertain === true,
+              status: need.status, createdAtStep: need.createdAtStep ?? null,
+              closedAtStep: need.closedAtStep ?? null, closedBy: need.closedBy ?? null,
+              memoryBasis: need.memoryBasis ?? null, ruleId: need.ruleId ?? null,
+              injectionCount: need.injectionCount ?? 0, lastInjectedStep: need.lastInjectedStep ?? null,
+              events: (need.events ?? []).slice(-16)
+            })),
+          closed: [...state.needs.values()]
+            .filter((need) => need.status !== "open" && need.status !== "partially_satisfied")
+            .slice(-24)
+            .map((need) => ({
+              id: need.id, kind: need.kind, origin: need.origin ?? null, layer: need.layer ?? "local",
+              question: need.question, status: need.status,
+              createdAtStep: need.createdAtStep ?? null, closedAtStep: need.closedAtStep ?? null,
+              closedBy: need.closedBy ?? null, ruleId: need.ruleId ?? null,
+              events: (need.events ?? []).slice(-8)
+            }))
+        },
+        observations: (state.executionObservations ?? []).slice(-32).map((row) => ({ ...row })),
+        opportunities: (state.opportunities ?? []).slice(-12).map((row) => ({ ...row })),
+        activeRecall: [...(state.activeRecall?.values?.() ?? [])].slice(-32).map((row) => ({ ...row })),
         compactionEpochs: (state.compactionEpochs ?? []).length,
         contextEpoch: {
           current: currentEpoch,

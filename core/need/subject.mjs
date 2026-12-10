@@ -45,10 +45,18 @@ const ROUTINE_LOCATION = /(?:\bENOENT\b|\bEISDIR\b|\bENOTDIR\b|\bENOTEMPTY\b|not
 const DEVICE_CONTEXT = /(?:\bCOM\d+\b|\bLPT\d+\b|\/dev\/[A-Za-z0-9._-]+|\bUSB\b|\bserial(?:\s*port)?\b|\bdevice\b|\bport\b)/i;
 const ACCESS_FAILURE = /(?:access denied|permission denied|access is denied|access to the path[^.]{0,200}is denied|拒绝访问|无权限|权限不足|occupied|busy|in use|被占用)/i;
 
-export function classifyToolFailure(text) {
+export function classifyToolFailureDetail(text) {
   const s = String(text ?? "");
-  if (DEVICE_CONTEXT.test(s) && ACCESS_FAILURE.test(s)) return "domain";
-  if (ROUTINE_LOCATION.test(s)) return "routine";
-  if (ACCESS_FAILURE.test(s)) return "routine";
-  return "unknown";
+  if (DEVICE_CONTEXT.test(s) && ACCESS_FAILURE.test(s)) {
+    return { failureClass: "domain", basis: "device_access", memoryRelevant: true };
+  }
+  if (ROUTINE_LOCATION.test(s)) return { failureClass: "routine", basis: "location", memoryRelevant: false };
+  if (ACCESS_FAILURE.test(s)) return { failureClass: "routine", basis: "access", memoryRelevant: false };
+  // Unknown is the default for an ordinary code bug. It is an execution
+  // observation, not evidence that long-term memory holds the answer.
+  return { failureClass: "unknown", basis: "unclassified", memoryRelevant: false };
+}
+
+export function classifyToolFailure(text) {
+  return classifyToolFailureDetail(text).failureClass;
 }

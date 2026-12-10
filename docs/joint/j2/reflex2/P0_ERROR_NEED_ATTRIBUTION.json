@@ -1,0 +1,426 @@
+{
+  "schema": "reflex2.p0-error-need-attribution.v1",
+  "generatedAt": "2026-12-10T15:47:08.524Z",
+  "source": {
+    "auditDir": "D:/OpenVikingData/_work/reflex-shadow-window/audit",
+    "decisionFiles": [
+      {
+        "name": "decisions.jsonl",
+        "bytes": 61115
+      },
+      {
+        "name": "decisions.jsonl.2026-12-08T16-37-38-672Z",
+        "bytes": 8397567
+      },
+      {
+        "name": "decisions.jsonl.2026-12-10T04-19-47-602Z",
+        "bytes": 8388746
+      },
+      {
+        "name": "decisions.jsonl.2026-12-10T15-44-21-947Z",
+        "bytes": 8388680
+      }
+    ],
+    "failuresFile": {
+      "name": "failures.jsonl",
+      "bytes": 56490
+    },
+    "decisionsRowsCombined": 42845,
+    "failureRowsCombined": 364,
+    "note": "Combined and deduplicated across the live decisions.jsonl and its rotations; the audit rotates at ~8 MiB, so one file is not the whole history."
+  },
+  "session": {
+    "sessionId": "session-d41b064f-e52a-4ed4-b864-cad78fd69f4f",
+    "project": "D:/OpenVikingData",
+    "mode": "shadow",
+    "runtimeInjectionEnabled": true,
+    "runtimeInjectionDefaultEnabled": false
+  },
+  "need": {
+    "id": "need-e704829d-c4b1-44ce-bf5a-590c82328ddc",
+    "createdAt": "2026-12-10T15:14:08.424Z",
+    "createdStep": 41,
+    "createdTurn": 4,
+    "kind": "recovery",
+    "layer": "local",
+    "gap": "failure_cause",
+    "blocking": true,
+    "ruleId": "R3",
+    "stimulusType": "tool-result",
+    "tool": "run_code",
+    "focus": "process.processTicksAndRejections",
+    "requiredAttribute": "run_code",
+    "questionChars": 293,
+    "stimulusChars": 534,
+    "questionText": null,
+    "questionTextStatus": "unavailable_in_audit",
+    "questionTextDefect": "logAdmission records questionChars but not the question text and omits sessionId."
+  },
+  "creation": {
+    "stimulusEvent": {
+      "ts": "2026-12-10T15:14:08.422Z",
+      "kind": "tool_result_observed",
+      "sessionId": "session-d41b064f-e52a-4ed4-b864-cad78fd69f4f",
+      "tool": "run_code",
+      "isError": true,
+      "failureClass": "unknown",
+      "empty": false,
+      "repeated": false,
+      "newEntities": [
+        "TypeError"
+      ],
+      "bindings": [],
+      "disclosure": null,
+      "conflicts": [],
+      "successNovelty": false,
+      "successBinding": false,
+      "investigative": false,
+      "chars": 534,
+      "head": "Error: code run failed (exception): TypeError: Cannot read properties of undefined (reading 'map')\n    at eval (eval at ",
+      "step": 41
+    },
+    "eventSequence": [
+      {
+        "at": "2026-12-10T15:14:08.422Z",
+        "event": "tool_result_observed(step 41, run_code, isError=true, failureClass=unknown)"
+      },
+      {
+        "at": "2026-12-10T15:14:08.424Z",
+        "event": "need_admitted(R3, recovery, local, blocking=true, gap=failure_cause)"
+      },
+      {
+        "at": "2026-12-10T15:14:08.425Z",
+        "event": "runtime_injection_retrieval_suppressed(why=runtime_off)"
+      },
+      {
+        "at": "2026-12-10T15:14:08.474Z",
+        "event": "runtime_injection_decision(step 42, mode=shadow, enabled=false, decision=off)"
+      }
+    ]
+  },
+  "lifetime": {
+    "decisionRows": 78,
+    "firstDecision": "2026-12-10T15:14:08.474Z",
+    "lastDecision": "2026-12-10T15:46:28.710Z",
+    "lastTurn": 5,
+    "lastStep": 71,
+    "stepsByTurn": {
+      "4": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "5": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ]
+    },
+    "stillOpenAtLastDecision": true,
+    "openNeedsAtTurn5Step1": [
+      "need-e704829d-c4b1-44ce-bf5a-590c82328ddc",
+      "need-0c0ec8a8-271a-42dd-9659-f096e5347ac3",
+      "need-25a855a9-99b5-4225-8b8b-0cb8b27679b6",
+      "need-626f1a40-cdc0-4393-b40e-79a6baa74274"
+    ],
+    "closedEvent": "none observed; still in the open-needs list at the last decision row"
+  },
+  "resolution": {
+    "laterToolResults": [
+      {
+        "ts": "2026-12-10T15:14:20.356Z",
+        "step": 42,
+        "tool": "run_code",
+        "isError": false,
+        "failureClass": null,
+        "chars": 1703,
+        "head": "tool result 7 len 31571 31571 diffChars 14 firstDiff 71\n  A: \"<path>C:\\\\Users\\\\LYM\\\\AppData\\\\Local\\\\"
+      },
+      {
+        "ts": "2026-12-10T15:14:42.922Z",
+        "step": 43,
+        "tool": "run_code",
+        "isError": false,
+        "failureClass": null,
+        "chars": 317,
+        "head": "-001- toolMsgs 0 0 toolResultsNormalizedEqual true | systemEq true userEq true toolsEq true paramsEq"
+      },
+      {
+        "ts": "2026-12-10T15:15:10.573Z",
+        "step": 44,
+        "tool": "run_code",
+        "isError": false,
+        "failureClass": null,
+        "chars": 1009,
+        "head": "config differing keys: [ 'arm', 'runId', 'createdAt', 'flags', 'patchSha256' ] | flags: [ 'runtimeIn"
+      },
+      {
+        "ts": "2026-12-10T15:15:28.917Z",
+        "step": 45,
+        "tool": "run_code",
+        "isError": false,
+        "failureClass": null,
+        "chars": 41,
+        "head": "report 16157 symmetry 4763\nmismatches: []"
+      },
+      {
+        "ts": "2026-12-10T15:15:34.826Z",
+        "step": 46,
+        "tool": "read",
+        "isError": false,
+        "failureClass": null,
+        "chars": 1844,
+        "head": "<path>D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\reflex2\\REFLEX2_REAL_AB_REPORT.md</path>\n<ty"
+      },
+      {
+        "ts": "2026-12-10T15:15:34.889Z",
+        "step": 46,
+        "tool": "run_code",
+        "isError": false,
+        "failureClass": null,
+        "chars": 1650,
+        "head": "28: |---|---:|---:|\n29: | runId | `reflex2-hi2821-1796907345905-02e4021c` | `reflex2-hi2821-17969074"
+      },
+      {
+        "ts": "2026-12-10T15:15:54.621Z",
+        "step": 47,
+        "tool": "pwsh",
+        "isError": false,
+        "failureClass": null,
+        "chars": 860,
+        "head": "[joint/m14964-integration a4b517b] docs(reflex2): audit A/B arm symmetry from committed request capt"
+      },
+      {
+        "ts": "2026-12-10T15:15:54.680Z",
+        "step": 47,
+        "tool": "run_code",
+        "isError": false,
+        "failureClass": null,
+        "chars": 872,
+        "head": "[joint/m14964-integration a4b517b] docs(reflex2): audit A/B arm symmetry from committed request capt"
+      }
+    ],
+    "verdict": "run_code succeeded at the very next step (42) and at steps 43-47; no further run_code failure with this signature appeared. The execution error was transient.",
+    "limitation": "tool_result_observed keeps 120 chars of the head and no resolution link; the full result is in the DSH session transcript."
+  },
+  "rootCause": {
+    "admission": "core/need/detector.mjs R3: tool-result && isError && failureClass !== 'routine' => recovery, blocking=true.",
+    "classification": "core/need/subject.mjs classifyToolFailure: 'domain' only for device+access, 'routine' for path/location/access, 'unknown' otherwise. A TypeError is 'unknown' and therefore treated as durable.",
+    "focus": "questionAttributeName()/questionAttributeKey() picked 'process.processTicksAndRejections' (a Node stack frame) and 'run_code' (the tool name).",
+    "lifecycle": "No execution-resolution path: onTurnStopping closes only 'partially_satisfied' (app.mjs:2804-2813); task-change expiry only source.kind === 'predictive' (app.mjs:1973-1981); shadow/off returns at app.mjs:2223-2232 before selection/lifecycle.",
+    "shadow": "runtimeEnabled() is false in shadow by default, so scheduleRecall logs retrieval_suppressed and pre-step logs 'off' before re-evaluation. The Need is re-listed every step."
+  },
+  "pollution": {
+    "openNeedCountAtTurn5Step1": 4,
+    "maxOpen": 4,
+    "taskNeedsRejectedAtTurn5Start": [
+      {
+        "ts": "2026-12-10T15:27:22.011Z",
+        "need": "need-9660e8ba-a2d8-431c-87f0-32855b8e18ef",
+        "rule": "R1",
+        "reason": "merged"
+      },
+      {
+        "ts": "2026-12-10T15:27:22.012Z",
+        "need": "need-7b86ba23-ec88-4aa0-8eee-91ea9e9ef232",
+        "rule": "R15",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:27:22.012Z",
+        "need": "need-a8d6d745-3d2a-4546-b2fc-f1f0e39eeb85",
+        "rule": "R15",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:27:22.013Z",
+        "need": "need-669f661e-2b8a-43c0-90ed-aa07b05a8556",
+        "rule": "R15",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:27:22.013Z",
+        "need": "need-9fb7a898-84eb-4b2e-ad7c-269e2458ecc1",
+        "rule": "R15",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:27:22.014Z",
+        "need": "need-f38516c9-df8b-47b3-845a-71bcd2d6369e",
+        "rule": "R15",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:27:22.014Z",
+        "need": "need-76b8d15b-5c1b-4ca8-955e-3f30c28e3278",
+        "rule": "R15",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:27:22.015Z",
+        "need": "need-bb069ef3-47f6-498d-a9df-607e30872be1",
+        "rule": "R15",
+        "reason": "cap"
+      }
+    ],
+    "laterRecoveryRejected": [
+      {
+        "ts": "2026-12-10T15:28:51.907Z",
+        "need": "need-d7391e5a-09ad-410f-9727-a7bbb87d93d8",
+        "rule": "R3",
+        "reason": "cap"
+      }
+    ],
+    "capRejectionsTotal": 340,
+    "capRejectionsAfter1500": 32,
+    "rejectionsContinue": [
+      {
+        "ts": "2026-12-10T15:45:05.555Z",
+        "rule": "R2",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:05.556Z",
+        "rule": "R12",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:05.557Z",
+        "rule": "R1",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:15.837Z",
+        "rule": "R3",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:37.124Z",
+        "rule": "R3",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:38.651Z",
+        "rule": "R2",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:38.652Z",
+        "rule": "R12",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:38.652Z",
+        "rule": "R7",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:38.652Z",
+        "rule": "R1",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:45:54.235Z",
+        "rule": "R3",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:46:04.992Z",
+        "rule": "R3",
+        "reason": "cap"
+      },
+      {
+        "ts": "2026-12-10T15:46:05.050Z",
+        "rule": "R3",
+        "reason": "cap"
+      }
+    ],
+    "verdict": "The stale Need held one of four open slots for ~100 steps. Seven R15 task-level gaps and a new R3 were rejected with reason 'cap' at turn 5; cap rejections continued at every later step (340 across the audit, 32 after 15:00 today). In shadow no predictive recall ran, so the damage is Need-slot and task-state."
+  },
+  "answers": {
+    "q1_which_event_created": "The run_code tool-result stimulus at step 41 produced need_admitted R3 at 15:14:08.424Z.",
+    "q2_why_blocking_recovery": "R3 hard-codes blocking=true and fires whenever classifyToolFailure is not 'routine'. A TypeError is 'unknown', so an ordinary code error became a blocking recovery need; focus was a stack-frame token, attribute the tool name.",
+    "q3_why_pending_six_steps": "There is no local lifecycle path that re-evaluates an open recovery need. Rows at steps 42-48 and turn 5 steps 1-68 all list the same Need; they are not independent Needs.",
+    "q4_later_results_resolved": "Yes at execution level: run_code succeeded at steps 42-47 (isError=false) and the turn completed. The audit recorded no resolution link, which is the lifecycle defect.",
+    "q5_runtime_off_effect": "Yes. runtimeEnabled() was false (shadow + defaultEnabled=false); app.mjs returned after logging 'off' and never ran assessment, selection or lifecycle.",
+    "q6_pollution": "Yes. The stale Need held a maxOpen slot; seven R15 task needs and a later R3 were rejected with reason 'cap', and cap rejections continued every step. Shadow ran no predictive recall, so the pollution is Need-slot and task-state."
+  },
+  "limitations": [
+    "The Need question text is not in the audit (only questionChars).",
+    "tool_result_observed stores 120 chars of the result; the full transcript is in the session log.",
+    "The rows are one Need re-listed across steps, not multiple Needs.",
+    "No retrieval or injection occurred in shadow; these logs cannot prove selection behavior."
+  ]
+}

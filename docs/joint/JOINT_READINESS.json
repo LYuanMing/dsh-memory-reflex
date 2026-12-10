@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-10T15:15:28.843Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_REAL_AB_BUDGET_STOPPED_NO_ANSWER",
+  "generatedAt": "2026-12-10T16:21:23.436Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_REAL_AB_BUDGET_STOPPED_NO_ANSWER__P8_NEED_ADMISSION_LIFECYCLE_POOL_ACTIVE_RECALL_FIXED_ZERO_CALL",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -24,8 +24,8 @@
       "detail": "Four serial formal runs (A/B/C/D) under the new 4-run budget. D formed the R15 task Need, recalled 3 facts in 173 ms, injected FJ2-001 into the actual first request, passed the hidden judge 10/10, and used 23,617 ledger tokens/6 model requests. C also passed 10/10 without any memory injection, so task benefit is not established. A and B hit the per-run token cap before implementing; A also made 44 tool calls, over the 25-call task limit (not enforced). This is a development pilot, not a holdout and not a statistical result."
     },
     "REFLEX2": {
-      "status": "p0_p6_isolated_pass_with_limitations",
-      "detail": "P0 audit plus isolated P1-P6 implementation and zero-call/actual-DSH-mock validation. P6 is PASS_WITH_LIMITATIONS. The frozen HI2821 A/B was executed serially on 2026-12-10; both arms were stopped by the real token budget before answering and B injected no knowledge because every Need abstained. P7 real-task benefit remains NOT_VERIFIED. Production not connected; no Active/Tier2/L2/Canary/V4."
+      "status": "p0_p6_isolated_pass_with_limitations__p8_fixes_zero_call_verified",
+      "detail": "P0 audit, isolated P1-P6 implementation, and the P8 correction of real-use defects: ordinary tool errors are now execution observations, Needs have a close/expire lifecycle, task Needs keep capability/mechanism semantics, the candidate pool ingests ranked batches with per-candidate events, and a read-only memory_recall tool shares context coverage with the automatic path. P6 is PASS_WITH_LIMITATIONS. Real HI2821 A/B remains budget-stopped with no answer; P7 stays NOT_VERIFIED. Production untouched."
     },
     "P6": {
       "status": "pass_with_limitations",
@@ -33,17 +33,17 @@
     },
     "P7": {
       "status": "not_verified",
-      "detail": "Real A/B executed but no complete answer: A empty at per-run 60k cap; B 32-char interim text at overall 120k cap; B injection 0; rubric NOT_EVALUABLE."
+      "detail": "No new real run was authorized or executed in P8 (0 completion calls). The earlier HI2821 A/B remains budget-stopped with no complete answer; quality NOT_EVALUABLE. The next bounded task and estimate are prepared in docs/joint/j2/reflex2/P11_NEXT_REAL_TASK.md but not started."
     }
   },
   "sourceVersions": {
     "reflex": {
-      "commit": "33aaa30",
+      "commit": "a4b517b",
       "branch": "joint/m14964-integration",
-      "workingTree": "clean for tracked delivery files at 62cd3f1; unrelated pre-existing ledger/e2e files are excluded",
+      "workingTree": "P8 code, evidence and docs are committed together; unrelated ledger/e2e dirt excluded",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
-      "tests": "820 tests: 801 pass, 0 fail, 19 skipped",
+      "tests": "834 tests: 815 pass, 0 fail, 19 skipped",
       "measuredContentCommit": "127faec",
       "fullFileList": {
         "path": "JOINT_RUNTIME_FILES.json",
@@ -52,8 +52,8 @@
       },
       "attributionBaseCommit": "6002379",
       "p6Baseline": "2e85a77",
-      "testsDetail": "Full npm test after P6. The original 800 tests remain; 20 new P6 regression tests were added without weakening an existing security gate.",
-      "baseCommit": "33aaa30",
+      "testsDetail": "P8 added 12 admission/lifecycle/pool/active-recall tests and updated five legacy admission tests to the new contract. No existing security gate was weakened.",
+      "baseCommit": "a4b517b",
       "deliveryCommit": "62cd3f1"
     },
     "memoryOps": {
@@ -251,7 +251,10 @@
       "requestedBudgetPath": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_BUDGET_REQUEST.json",
       "executedRuns": 2,
       "executedTokens": 85500,
-      "verdict": "BOTH_RUNS_STOPPED_BEFORE_ANSWER"
+      "verdict": "BOTH_RUNS_STOPPED_BEFORE_ANSWER",
+      "newRealModelCallsThisRound": 0,
+      "newRealEmbeddingCallsThisRound": 0,
+      "note": "P8 made zero real completion and embedding calls."
     },
     "reflex2RealAB": {
       "policy": {
@@ -320,6 +323,12 @@
       "budgetApproved": true,
       "productionAccess": false,
       "noRerun": true
+    },
+    "reflex2P8": {
+      "realCompletions": false,
+      "realEmbeddings": false,
+      "productionAccess": false,
+      "zeroCall": true
     }
   },
   "releaseGate": {
@@ -624,12 +633,12 @@
     "realCompletionCalls": 0,
     "realEmbeddingCalls": 0,
     "fullSuite": {
-      "tests": 820,
-      "pass": 801,
+      "tests": 834,
+      "pass": 815,
       "fail": 0,
       "skipped": 19,
       "command": "npm test",
-      "durationMs": 4782.72
+      "durationMs": null
     },
     "checks": {
       "readOnlyArchiveAdapter": true,
@@ -651,7 +660,22 @@
       "panelViewsFromRuntimeEvents": true,
       "taskSpecAlreadyVisibleNotInjected": true,
       "budgetSubCapsEnforced": "J2_BUDGET_SELFTEST_PASS; J2_PROXY_SELFTEST_PASS; J2_PROXY_CAPS_SELFTEST_PASS (model-request, concurrent, tool, memory, prompt and completion caps rejected at the proxy entry)",
-      "armSymmetryAudited": "first request byte-identical after workspace-path normalization; system/task/tools/params equal; tool results equal under the same normalization"
+      "armSymmetryAudited": "first request byte-identical after workspace-path normalization; system/task/tools/params equal; tool results equal under the same normalization",
+      "ordinaryErrorIsObservation": true,
+      "repeatedErrorIsNonBlockingOpportunity": true,
+      "domainFailureIsBlockingRecovery": true,
+      "resolvedRecoveryCloses": true,
+      "taskChangeExpiresLocalNeeds": true,
+      "ageExpiryRunsInShadow": true,
+      "capabilityTaskNotDefinition": true,
+      "predictiveTemplateNoPromptGlue": true,
+      "poolBatchIngestBounded": true,
+      "poolNoMergeChurn": true,
+      "candidateEventsRecorded": true,
+      "activeRecallToolRegistered": true,
+      "activeRecallSharesContextCoverage": true,
+      "activeRecallFailureNoLoop": true,
+      "panelLifecycleAndObservationViews": true
     },
     "deliverables": [
       {
@@ -676,8 +700,8 @@
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",
-        "bytes": 20330,
-        "sha256": "e5808af846e8f2d098058e08760183684f892cecfc86aeee769fab68ef66c7bd"
+        "bytes": 20356,
+        "sha256": "e07bb80445b498dac100577e4d4141193a2fc86bd3d2ea034a09190174743f01"
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_READY.json",
@@ -711,8 +735,8 @@
       },
       {
         "path": "docs/joint/j2/reflex2/panel/index.html",
-        "bytes": 2263,
-        "sha256": "99a244f8913cd8a23372d67324d67c19d200244f21ee7a357011fc9c5124bcb3"
+        "bytes": 2456,
+        "sha256": "3a3f4f28ef56285e721ff2d6fdc844579739a37dbd75ec51e929e6a847158405"
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_RESULTS.json",
@@ -758,6 +782,51 @@
         "path": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_SYMMETRY.json",
         "bytes": 4763,
         "sha256": "1042ce4c1fc19f487d12d755dc21e7d4c750b6e1a2fcd074bd2db9ad52746d18"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P0_ERROR_NEED_ATTRIBUTION.json",
+        "bytes": 13383,
+        "sha256": "f91803c0e014c32ac76b33bd704a631ecedddc284cfcd5a40baf2412c8d12686"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P0_ERROR_NEED_ATTRIBUTION.md",
+        "bytes": 3817,
+        "sha256": "896b05cd515a7fa0cb65b41445865e18b8ae55d564b840fdc80e5bda0848e207"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P8_ZERO_CALL.md",
+        "bytes": 5054,
+        "sha256": "a2fa4b78d9baf8fcfd4a073f201befd9e39a1a90d94b707d2feb2eed2b7b3ded"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P8_REPLAY_RESULT.json",
+        "bytes": 5339,
+        "sha256": "2e608334c6db8c435ea5fa0c529438b01c688353edc4545e838675e82b2f486b"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_P8_REPORT.md",
+        "bytes": 7284,
+        "sha256": "f6e1e9400e73f19e710449ba0ca635a12ee7acc692a972378ae43896f5049001"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P11_NEXT_REAL_TASK.md",
+        "bytes": 2641,
+        "sha256": "0186db395b969eedb6db513d97945d8c3918ab36a917fe771fa81c2f285da8d5"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/status-p8.json",
+        "bytes": 64649,
+        "sha256": "3f56c7cf38efb3b3516797e2e13b5ada356d545a764ec5f07a3894914e126d25"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/p8-needs-actual.png",
+        "bytes": 108045,
+        "sha256": "c732f079816c265399264b9501a10d5a44a800441faff37b370590649b82088b"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/p8-pool-actual.png",
+        "bytes": 102901,
+        "sha256": "6a140a3e720c1cc1310f844d3e395c225bef4e3e176015b7e391f357dafe8ac8"
       }
     ],
     "limitations": [
@@ -769,15 +838,19 @@
       "The task-spec-complete negative-control result depends on deterministic statement visibility; it is not a general semantic proof of completeness.",
       "No independent external review has been completed.",
       "P7 real-task A/B was executed serially and stopped on real token caps; both arms produced no complete answer, B injected 0 knowledge, and quality is NOT_EVALUABLE.",
-      "Non-zero epoch recovery is proven on the persistence restore path by the schema-2 unit round trip (epoch 3); no live second-process restart was performed, and the zero-call restart scenario remains an in-process restore at epoch 0."
+      "Non-zero epoch recovery is proven on the persistence restore path by the schema-2 unit round trip (epoch 3); no live second-process restart was performed, and the zero-call restart scenario remains an in-process restore at epoch 0.",
+      "P8 fixes were verified with unit/integration tests, an actual headless DSH + mock provider, and an offline replay; no real completion call was made."
     ],
     "zeroCallSuite": {
       "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",
-      "sha256": "e5808af846e8f2d098058e08760183684f892cecfc86aeee769fab68ef66c7bd",
+      "sha256": "e07bb80445b498dac100577e4d4141193a2fc86bd3d2ea034a09190174743f01",
       "checks": 11,
       "passed": true,
       "historicalPath": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.historical-33aaa30.json",
-      "historicalSha256": "5a6981baa11a9543fd3c71920c20987cd3e11407cbb7caa58a4d3f2138cf17eb"
+      "historicalSha256": "5a6981baa11a9543fd3c71920c20987cd3e11407cbb7caa58a4d3f2138cf17eb",
+      "bytes": 20356,
+      "note": "Re-run under the P8 admission/lifecycle code; the historical 33aaa30 suite remains separate.",
+      "at": "2026-12-10T16:21:02.062Z"
     },
     "realAb": {
       "status": "budget_stopped_no_answer",
@@ -793,6 +866,88 @@
         "docs/joint/j2/reflex2/panel/context-epoch-actual.png"
       ],
       "symmetry": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_SYMMETRY.json"
+    },
+    "p8": {
+      "status": "zero_call_verified",
+      "realCompletionCalls": 0,
+      "realEmbeddingCalls": 0,
+      "p0Attribution": "docs/joint/j2/reflex2/P0_ERROR_NEED_ATTRIBUTION.json",
+      "p0AttributionMd": "docs/joint/j2/reflex2/P0_ERROR_NEED_ATTRIBUTION.md",
+      "zeroCallMatrix": "docs/joint/j2/reflex2/P8_ZERO_CALL.md",
+      "replay": {
+        "errorBlockingNeeds": 0,
+        "poolP8": {
+          "added": 56,
+          "merged": 0,
+          "reopened": 0,
+          "rejected": 0,
+          "expired": 24,
+          "evicted": 0
+        },
+        "poolRealB": {
+          "added": 558,
+          "merged": 594,
+          "reopened": 0,
+          "rejected": 0,
+          "expired": 862,
+          "evicted": 494
+        },
+        "checks": {
+          "noBlockingRecoveryFromReplayedError": true,
+          "errorRecordedAsObservation": true,
+          "poolIngestBoundedPerBatch": true,
+          "poolNoMergeChurn": true,
+          "poolEventsRecorded": true,
+          "capabilityNotDefinition": true,
+          "capabilityQuestionConcise": true
+        }
+      },
+      "report": "docs/joint/j2/reflex2/REFLEX2_P8_REPORT.md",
+      "nextTask": "docs/joint/j2/reflex2/P11_NEXT_REAL_TASK.md",
+      "unitRegression": {
+        "file": "test/unit/need-admission-lifecycle.test.mjs",
+        "cases": 12,
+        "pass": 12
+      },
+      "headlessMock": {
+        "harness": "test/e2e/need-admission-headless.mjs",
+        "error": {
+          "requests": 3,
+          "admitted": 0,
+          "observations": 1,
+          "injectionBlocks": [
+            0,
+            0,
+            0
+          ]
+        },
+        "capability": {
+          "requests": 3,
+          "admitted": 1,
+          "askKind": "capability",
+          "gap": "condition",
+          "recalls": 1,
+          "recallStatus": "empty",
+          "injectionBlocks": [
+            0,
+            0,
+            0
+          ]
+        },
+        "memoryRecallInToolList": true
+      },
+      "panel": [
+        "docs/joint/j2/reflex2/panel/status-p8.json",
+        "docs/joint/j2/reflex2/panel/p8-needs-actual.png",
+        "docs/joint/j2/reflex2/panel/p8-pool-actual.png"
+      ],
+      "limitations": [
+        "No real Active session validated the delivered knowledge or the active-recall benefit; P8 made zero model calls.",
+        "R17 memory opportunities are non-blocking and carry no injection authority.",
+        "Candidate opportunities are proposals (opportunities[]), not a new injection path.",
+        "The panel fixture is a replay of real stimuli, not a production session.",
+        "The P6 zero-call suite was regenerated by this code revision; its previous hash belongs to the earlier batch."
+      ]
     }
   }
 }

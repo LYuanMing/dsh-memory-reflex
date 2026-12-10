@@ -27,6 +27,16 @@ export function transitionNeed(need, next, fields = {}) {
   if (!allowed || !allowed.has(next)) throw new Error("illegal need transition " + need.status + " -> " + next);
   need.status = next;
   Object.assign(need, fields);
+  // Keep a bounded lifecycle trail so a panel or audit can show why a Need
+  // closed without inventing steps. The event is the state change itself.
+  if (!Array.isArray(need.events)) need.events = [];
+  need.events.push({
+    step: Number.isFinite(fields.step) ? fields.step : (need.updatedAtStep ?? need.createdAtStep ?? 0),
+    status: next,
+    reason: fields.closedBy ?? fields.reason ?? next,
+    at: new Date().toISOString()
+  });
+  while (need.events.length > 32) need.events.shift();
   return need;
 }
 

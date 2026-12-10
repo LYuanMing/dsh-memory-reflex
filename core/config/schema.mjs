@@ -31,6 +31,9 @@ export const DEFAULT_CONFIG = Object.freeze({
     candidatePool: true,
     retentionRecovery: true,
     maxPredictiveNeeds: 6,
+    // A recall batch enters the pool ranked and bounded; the soft limit is not
+    // re-run once per candidate.
+    poolIngestPerBatch: 8,
     poolSoftLimit: 32,
     poolHardLimit: 64,
     poolTtlSteps: 24,
@@ -215,6 +218,15 @@ export const DEFAULT_CONFIG = Object.freeze({
     allowCueing: true,
     allowHighUncertainty: false
   },
+  // P6: the agent-facing read-only recall tool. It shares the recall service,
+  // pool, context coverage and budget with the automatic path; it is not a
+  // second memory agent and never writes.
+  activeRecall: {
+    enabled: true,
+    maxCallsPerTurn: 3,
+    maxFacts: 6,
+    timeoutMs: 4000
+  },
   initialRecall: {
     // P1: a real new user turn may spend one shared bounded synchronous recall
     // before the first model request. It is separate from R1.blocking and is
@@ -278,6 +290,9 @@ export const DEFAULT_CONFIG = Object.freeze({
   need: {
     debounceSteps: 3,
     maxOpen: 4,
+    // A local Need that outlives this many steps is stale. Shadow/off sessions
+    // must not accumulate execution Needs forever.
+    maxOpenAgeSteps: 40,
     // Repeated identical tool failures must not create a new recovery need
     // (and a new injection) every step. 0 disables the check.
     failureDedupeSteps: 10,

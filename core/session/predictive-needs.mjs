@@ -1,5 +1,8 @@
 import { createNeed, needKey } from "../need/model.mjs";
 import { normalizeSpace } from "../util/text.mjs";
+import { feasibilityQuestion, extractDecisionObject } from "../need/task-intent.mjs";
+import { isIdentifierLike } from "../need/signals.mjs";
+import { isErrorMarkerEntity, isGenericSubject } from "../need/subject.mjs";
 import { shortHash } from "../util/hash.mjs";
 
 const FEASIBILITY = /(是否|能否|适合|支持|可行|可行性|能不能|whether|can\s|feasib)/i;
@@ -26,9 +29,18 @@ export function generatePredictiveNeeds({ taskModel, step = 0, epoch = 0, maxNee
   if (!taskModel) return [];
   const goal = clean(taskModel.primaryGoal);
   if (!goal) return [];
-  const entities = [...new Set((taskModel.entities ?? []).map(clean).filter((item) => item.length >= 2))].slice(0, 3);
+  // An error marker ("TypeError") or a generic word ("properties") is not a
+  // knowledge subject. Generative templates about them are noise, not Needs.
+  const entities = [...new Set((taskModel.entities ?? []).map(clean)
+    .filter((item) => item.length >= 2)
+    .filter((item) => isIdentifierLike(item))
+    .filter((item) => !isErrorMarkerEntity(item) && !isGenericSubject(item)))].slice(0, 3);
   const focusEntity = entities[0] || shortGoal(goal).slice(0, 40);
   const goalShort = shortGoal(goal);
+  // Never paste the whole prompt into a fixed template. Use the concise
+  // decision object when one can be extracted; otherwise fall back to the
+  // focus entity alone ("the conditions under which X can meet the task goal").
+  const decisionObject = extractDecisionObject(goal) ?? "";
   const needs = [];
   const seen = new Set();
 
@@ -68,7 +80,9 @@ export function generatePredictiveNeeds({ taskModel, step = 0, epoch = 0, maxNee
   };
 
   if (FEASIBILITY.test(goal)) {
-    add({ gap: "condition", question: "在什么条件下 " + focusEntity + " 可以支持 " + goalShort + "？", reason: "task asks feasibility; conditions and limits are likely needed before a conclusion", confidence: 0.7 });
+    const question = feasibilityQuestion(focusEntity, decisionObject)
+      ?? (focusEntity + " 在什么条件下可以满足任务目标？");
+    add({ gap: "condition", question, reason: "task asks feasibility; conditions and limits are likely needed before a conclusion", confidence: 0.7 });
   }
   if (TIMING.test(goal) || (taskModel.constraints ?? []).some((item) => TIMING.test(item))) {
     add({ gap: "parameter", question: focusEntity + " 的时序、时钟、同步和切换参数是什么？", reason: "task mentions timing/synchronization constraints", confidence: 0.65 });
@@ -93,6 +107,11 @@ export function generatePredictiveNeeds({ taskModel, step = 0, epoch = 0, maxNee
   }
   if (!needs.length) {
     add({ gap: "definition", question: focusEntity + " 的关键事实、限制和适用条件是什么？", reason: "fallback predictive gap for a task with no matched pattern", confidence: 0.35 });
+  }
+  // Drop templates whose question still embeds more than a short noun phrase of
+  // the user's prose: a glued prompt reads badly and pollutes grounding.
+  for (let i = needs.length - 1; i >= 0; i--) {
+    if (needs[i].question.length > 140) needs.splice(i, 1);
   }
   return needs.slice(0, Math.max(0, maxNeeds));
 }

@@ -815,7 +815,7 @@ test("a blocking need admitted by a tool error gets the one bounded sync recall"
   await app.onAgentCreated(agent, "startup");
   await app.onToolResult(
     { agent, name: "pwsh", callId: "call-1", arguments: "{}" },
-    { isError: true, content: [{ type: "text", text: "[stderr]\nException: simulated failure" }] }
+    { isError: true, content: [{ type: "text", text: "[stderr]\nException: cannot open COM15: access denied" }] }
   );
   const admitted = captured.filter((e) => e.kind === "need_admitted");
   assert.equal(admitted.length, 1);
@@ -831,7 +831,7 @@ test("a blocking need admitted by a tool error gets the one bounded sync recall"
 
   await app.onToolResult(
     { agent, name: "pwsh", callId: "call-2", arguments: "{}" },
-    { isError: true, content: [{ type: "text", text: "[stderr]\nException: second failure" }] }
+    { isError: true, content: [{ type: "text", text: "[stderr]\nException: burn failed: device busy" }] }
   );
   await app.onPreStep({ agent, turn: 1, step: 3, messages: [] }, { kind: "enter", messages: [] });
   assert.equal(syncCalls, 1, "the second sync attempt in the same turn must be refused by budget");
@@ -951,8 +951,8 @@ test("R4 observes repeated tool failures, not repeated success", async () => {
   const app = makeApp({}, { decisionLogger: { write: (kind, fields) => captured.push({ kind, fields }) } });
   await app.onAgentCreated(agent, "startup");
   const call = { agent, name: "pwsh", arguments: JSON.stringify({ command: "same" }) };
-  await app.onToolResult({ ...call, callId: "c1" }, { isError: true, content: [{ type: "text", text: "[stderr]\nException: alpha failure" }] });
-  await app.onToolResult({ ...call, callId: "c2" }, { isError: true, content: [{ type: "text", text: "[stderr]\nException: beta failure" }] });
+  await app.onToolResult({ ...call, callId: "c1" }, { isError: true, content: [{ type: "text", text: "[stderr]\nException: cannot open COM15: access denied" }] });
+  await app.onToolResult({ ...call, callId: "c2" }, { isError: true, content: [{ type: "text", text: "[stderr]\nException: cannot open COM15: access denied" }] });
   assert.ok(captured.some((e) => e.kind === "need_admitted" && e.fields.ruleId === "R4"));
 });
 

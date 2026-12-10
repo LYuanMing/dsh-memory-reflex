@@ -1,0 +1,238 @@
+{
+  "schema": "reflex2.p8-replay.v1",
+  "generatedAt": "2026-12-10T16:14:43.276Z",
+  "sources": {
+    "p0": "docs/joint/j2/reflex2/P0_ERROR_NEED_ATTRIBUTION.json",
+    "bRunResult": "docs/joint/j2/reflex2/real-ab/runs/B/result.json",
+    "factIndex": "reflex2-real-fact-index.json",
+    "factIndexSha256": "0c2a30c4937b1bd5138f86592a51ea69c95ebb93c24c7ba2e3ffccccf0364e26"
+  },
+  "errorReplay": {
+    "stimulus": "Error: code run failed (exception): TypeError: Cannot read properties of undefined (reading 'map')\n    at eval (eval at \n    at eval (eval at evaluate)",
+    "blockingNeeds": 0,
+    "totalNeeds": 0,
+    "observations": [
+      {
+        "tool": "run_code",
+        "failureClass": "unknown",
+        "reason": "no_memory_basis",
+        "needAdmitted": false
+      }
+    ],
+    "note": "已记录工具错误，当前没有充分依据表明需要历史记忆。"
+  },
+  "poolReplay": {
+    "batches": [
+      {
+        "round": 1,
+        "candidates": 64,
+        "added": 8,
+        "stats": {
+          "size": 8,
+          "changes": {
+            "added": 8,
+            "merged": 0,
+            "reopened": 0,
+            "rejected": 0,
+            "expired": 0,
+            "evicted": 0
+          }
+        }
+      },
+      {
+        "round": 2,
+        "candidates": 64,
+        "added": 8,
+        "stats": {
+          "size": 16,
+          "changes": {
+            "added": 16,
+            "merged": 0,
+            "reopened": 0,
+            "rejected": 0,
+            "expired": 0,
+            "evicted": 0
+          }
+        }
+      },
+      {
+        "round": 3,
+        "candidates": 64,
+        "added": 8,
+        "stats": {
+          "size": 24,
+          "changes": {
+            "added": 24,
+            "merged": 0,
+            "reopened": 0,
+            "rejected": 0,
+            "expired": 0,
+            "evicted": 0
+          }
+        }
+      },
+      {
+        "round": 4,
+        "candidates": 64,
+        "added": 8,
+        "stats": {
+          "size": 32,
+          "changes": {
+            "added": 32,
+            "merged": 0,
+            "reopened": 0,
+            "rejected": 0,
+            "expired": 0,
+            "evicted": 0
+          }
+        }
+      },
+      {
+        "round": 5,
+        "candidates": 64,
+        "added": 8,
+        "stats": {
+          "size": 40,
+          "changes": {
+            "added": 40,
+            "merged": 0,
+            "reopened": 0,
+            "rejected": 0,
+            "expired": 8,
+            "evicted": 0
+          }
+        }
+      },
+      {
+        "round": 6,
+        "candidates": 64,
+        "added": 8,
+        "stats": {
+          "size": 48,
+          "changes": {
+            "added": 48,
+            "merged": 0,
+            "reopened": 0,
+            "rejected": 0,
+            "expired": 16,
+            "evicted": 0
+          }
+        }
+      },
+      {
+        "round": 7,
+        "candidates": 64,
+        "added": 8,
+        "stats": {
+          "size": 56,
+          "changes": {
+            "added": 56,
+            "merged": 0,
+            "reopened": 0,
+            "rejected": 0,
+            "expired": 24,
+            "evicted": 0
+          }
+        }
+      }
+    ],
+    "ingested": 56,
+    "size": 56,
+    "changes": {
+      "added": 56,
+      "merged": 0,
+      "reopened": 0,
+      "rejected": 0,
+      "expired": 24,
+      "evicted": 0
+    },
+    "events": [
+      {
+        "action": "entered",
+        "reason": "replay",
+        "step": 7
+      },
+      {
+        "action": "entered",
+        "reason": "replay",
+        "step": 7
+      },
+      {
+        "action": "entered",
+        "reason": "replay",
+        "step": 7
+      },
+      {
+        "action": "entered",
+        "reason": "replay",
+        "step": 7
+      },
+      {
+        "action": "expired",
+        "reason": "soft_limit_eviction",
+        "step": 7
+      },
+      {
+        "action": "expired",
+        "reason": "soft_limit_eviction",
+        "step": 7
+      },
+      {
+        "action": "expired",
+        "reason": "soft_limit_eviction",
+        "step": 7
+      },
+      {
+        "action": "expired",
+        "reason": "soft_limit_eviction",
+        "step": 7
+      },
+      {
+        "action": "expired",
+        "reason": "soft_limit_eviction",
+        "step": 7
+      },
+      {
+        "action": "expired",
+        "reason": "soft_limit_eviction",
+        "step": 7
+      },
+      {
+        "action": "expired",
+        "reason": "soft_limit_eviction",
+        "step": 7
+      },
+      {
+        "action": "expired",
+        "reason": "soft_limit_eviction",
+        "step": 7
+      }
+    ],
+    "realBRun": {
+      "added": 558,
+      "merged": 594,
+      "reopened": 0,
+      "rejected": 0,
+      "expired": 862,
+      "evicted": 494
+    },
+    "realBRunSource": "B audit decisions step 2"
+  },
+  "capabilityReplay": {
+    "ruleId": "R1",
+    "gap": "condition",
+    "askKind": "capability",
+    "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
+    "questionChars": 29,
+    "requiredAttribute": "condition"
+  },
+  "checks": {
+    "noBlockingRecoveryFromReplayedError": true,
+    "errorRecordedAsObservation": true,
+    "poolIngestBoundedPerBatch": true,
+    "poolNoMergeChurn": true,
+    "poolEventsRecorded": true,
+    "capabilityNotDefinition": true,
+    "capabilityQuestionConcise": true
+  }
+}

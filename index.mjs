@@ -49,8 +49,78 @@ function readJsonBody(req, limit = 4096) {
   });
 }
 
+/**
+ * Register the model-facing, read-only recall tool. The host provides
+ * @deepseek-ai/dsh-tools at runtime; if it is unavailable (older host, unit
+ * tests), the plain definition is registered instead so the plugin still
+ * loads. A tool failure must never break the session hooks.
+ */
+async function installRecallTool(toolCtx, app) {
+  let define = (spec) => spec;
+  try {
+    const mod = await import("@deepseek-ai/dsh-tools");
+    if (typeof mod?.defineTool === "function") define = mod.defineTool;
+  } catch { /* host-provided package absent: register the plain definition */ }
+  const definition = define({
+    name: "memory_recall",
+    description: "Search this project's read-only memory for history that may change the next technical decision: prior decisions, earlier failures, limits, retracted conclusions and counter-evidence. Returns a few facts with ids and original sources. Use it when the current context may lack project-specific background; do not use it for facts already visible. Results become part of this request, and the automatic memory path will not deliver the same facts again.",
+    parameters: {
+      query: {
+        type: "string",
+        required: true,
+        description: "What to look up, in natural language (subject + decision + attribute)."
+      },
+      limit: {
+        type: "number",
+        description: "Maximum facts to return (1-8, default 4)."
+      }
+    },
+    output: {
+      schema: {
+        type: "object",
+        properties: {
+          status: { type: "string" },
+          facts: { type: "array" },
+          alreadyInContext: { type: "number" },
+          reason: { type: "string" }
+        }
+      },
+      render: (_args, value) => {
+        const rows = Array.isArray(value?.facts) ? value.facts : [];
+        if (!rows.length) {
+          return [{ type: "text", text: value?.status === "covered"
+            ? "memory_recall: every matching fact is already in the current context."
+            : `memory_recall: no facts returned (${value?.status ?? "empty"}${value?.reason ? ": " + value.reason : ""}).` }];
+        }
+        const text = rows.map((fact, index) => {
+          const id = fact.nativeId || fact.factId || "fact";
+          const source = fact.sourceUri ? ` source=${fact.sourceUri}` : "";
+          return `[${index + 1}] ${id} | ${fact.statement}${source}`;
+        }).join("\n");
+        return [{ type: "text", text: "memory_recall (read-only, already in this request):\n" + text }];
+      }
+    },
+    isConcurrencySafe: () => false,
+    execute: (args, exec) => app.activeRecallTool(args, exec)
+  });
+  if (typeof toolCtx.effect === "function") {
+    toolCtx.effect(() => {
+      const unregister = toolCtx.tools.register(definition);
+      return () => { try { unregister(); } catch { /* already gone */ } };
+    });
+  } else {
+    toolCtx.tools.register(definition);
+  }
+}
+
 export function apply(ctx, config = {}) {
   const app = new MemoryReflexApp(ctx, config);
+
+  if (config?.activeRecall?.enabled !== false && typeof ctx.inject === "function") {
+    ctx.inject(["tools"], (toolCtx) => {
+      installRecallTool(toolCtx, app).catch((error) => app.recordFailure(error));
+    });
+  }
 
   ctx.on("agent/created", async (payload) => {
     try { await app.onAgentCreated(payload?.agent, payload?.source); }

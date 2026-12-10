@@ -39,15 +39,15 @@
   <div class="stage">
     <div class="note">
       <h1>Reflex 2.0 运行时注入面板</h1>
-      <p>数据来自 2026-12-10 隔离 DSH headless 真实运行 B（runtime injection ON）；状态对象由该次运行的审计记录与冻结 fact index 重建，是历史快照。</p>
-      <p>当前示例：64 条候选已进入池并在 step 2 服务于 4 个预测 Need，但全部 abstain_no_gap_coverage；Epoch 0 实际交付 0 条。该次运行随后被每轮 60k token 预算截停。</p>
-      <p>使用上方标签切换 Session Task Model、RollingCandidatePool、Context Epoch。</p>
+      <p>数据是 P8 面板夹具：用真实 P0 TypeError 刺激与 HI2821 任务 Prompt 在新运行时上离线回放，候选事件来自上一轮 B 臂的真实候选快照；不是新的模型调用，也不代表生产状态。</p>
+      <p>面板区分：执行观察（不是记忆需求）、当前有效 Need、已满足/已关闭 Need、潜在记忆机会、候选池状态与逐候选事件、Agent 主动 Recall、实际自动注入。普通执行错误被抑制时显示“已记录工具错误，当前没有充分依据表明需要历史记忆。”</p>
+      <p>使用上方标签切换 Session Task Model、RollingCandidatePool、Context Epoch；“Need / 交付链”顶部是生命周期视图。</p>
     </div>
     <div class="dock" id="dock"></div>
   </div>
   <script>
     const root = ReactDOM.createRoot(document.getElementById("dock"));
-    root.render(React.createElement(window.ReflexPill, { sessionId: "session-890dd38e-c054-4ba2-bd02-239fb314633c" }));
+    root.render(React.createElement(window.ReflexPill, { sessionId: "session-p8-fixture" }));
   </script>
 </body>
 </html>
