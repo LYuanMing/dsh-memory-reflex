@@ -1,0 +1,242 @@
+{
+  "schema": "reflex2-p6-sha256-v1",
+  "generatedAt": "2026-12-10T10:04:46.987Z",
+  "root": "D:/OpenVikingData/dsh-memory-reflex",
+  "baseline": "2e85a77",
+  "fileCount": 42,
+  "aggregateFormula": "sha256 over sorted records of path + NUL + sha256 + LF, excluding this manifest",
+  "aggregateSha256": "be45071ea0554f466002ded1e0ac16545fd11562f25653a9803684ece4db47b3",
+  "delivery": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "p7": "NOT_VERIFIED",
+    "productionTouched": false,
+    "realCompletionCalls": 0,
+    "realEmbeddingCalls": 0
+  },
+  "tests": {
+    "tests": 820,
+    "pass": 801,
+    "fail": 0,
+    "skipped": 19,
+    "exitCode": 0
+  },
+  "categories": {
+    "source": 9,
+    "tests": 10,
+    "generators": 10,
+    "evidence": 12,
+    "readiness": 1
+  },
+  "files": [
+    {
+      "path": "client/index.js",
+      "bytes": 37502,
+      "sha256": "66a7eb738b8b8d92c0e0c6894fde7833dc11a5a7f4816a01dc865408a31eb54d"
+    },
+    {
+      "path": "core/config/schema.mjs",
+      "bytes": 44951,
+      "sha256": "b6f2a759421947cfe791fd8ba134fb09c4b8849c4ae141c3ee584cb0825b5d37"
+    },
+    {
+      "path": "core/runtime/app.mjs",
+      "bytes": 176745,
+      "sha256": "44935a3b1d7122602632c83492f3e5039280ae1e1ee4f9e0e016a73ad63348b8"
+    },
+    {
+      "path": "core/select/groups.mjs",
+      "bytes": 16450,
+      "sha256": "6ee066471e2942c0898a509d02ff8faa01b412c5f1503dd32a03f327cfeb148e"
+    },
+    {
+      "path": "core/session/candidate-pool.mjs",
+      "bytes": 20345,
+      "sha256": "f57e1d89ceadb1682c18083eeefeb03651b43dfe3d3cd97bfdf278fa229d894d"
+    },
+    {
+      "path": "core/session/context-epoch.mjs",
+      "bytes": 13700,
+      "sha256": "f74da8aba2c6d2a0a54556af8259820de9f851945fd83fca41b7628fdfe575bd"
+    },
+    {
+      "path": "core/session/session-archive.mjs",
+      "bytes": 17441,
+      "sha256": "cdfd13aa1550bb6bca917015787fcee18f040c22d797e6887987b58c438dcc15"
+    },
+    {
+      "path": "core/session/task-model.mjs",
+      "bytes": 17352,
+      "sha256": "933a3bad96ec6b94e72a39fe9cbcca326c59f01ff2ed34fabe1ab5a21abdfd58"
+    },
+    {
+      "path": "core/state/persistence.mjs",
+      "bytes": 9345,
+      "sha256": "df99e60b2df6d39268886f3cc055a48c9b33782a899216f53408666cd76927b1"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/panel/candidate-pool.png",
+      "bytes": 95770,
+      "sha256": "ace88de29b365d8eb0d1a3843970053fdc95f5fccbe56d78b33df4ad33fa7bcf"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/panel/context-epoch.png",
+      "bytes": 61122,
+      "sha256": "d2b3cded12dfd8f06d39d737074a89258ba16e6e3fc3fe345a3ef8eb7647419e"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/panel/index.html",
+      "bytes": 2158,
+      "sha256": "8fc316fa91df02a4992f6d801e907eb891e837099060367bb097db82d98a8121"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/panel/status.json",
+      "bytes": 9097,
+      "sha256": "b4802acccf576e8ebb450c77f886ee9ced27524b33ef603a20e500e9c41facb3"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/panel/task-model.png",
+      "bytes": 92538,
+      "sha256": "f4a74dc22151dcfa014582889e4899fa1971dafcd496909e0eb3b821fe439ea1"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/REFLEX2_COMPACTION_REGRESSION.json",
+      "bytes": 6471,
+      "sha256": "a6695f22decf095a8fedd48e4832ae9578c751361ddfd865802044d50a274658"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/REFLEX2_P6_SESSION_ASSOCIATION.json",
+      "bytes": 41234,
+      "sha256": "9bf4529efa703401dd8e9d765010981a4bf583fc9f2521656a24b85086895201"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/REFLEX2_PERSISTENCE_RESULT.json",
+      "bytes": 6393,
+      "sha256": "34550459e58b4876f0f41b0065b53d79d0c030bfd5804fb64fc14ba1d5608dd8"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_BUDGET_REQUEST.json",
+      "bytes": 1672,
+      "sha256": "6139b1a165153f0bb064bdb400d8a0e36c98128344d7c7c068db3fce5fd08b71"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_READY.json",
+      "bytes": 9760,
+      "sha256": "e41eeb53d1559e7cb5af225a81e2a1be04044f6be4c12e63cd6a934dc9b7f22c"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/REFLEX2_RUNTIME_DELIVERY_TRACE.json",
+      "bytes": 8019,
+      "sha256": "de450896e4c84d9c71191e854a6e33f77c70aa1edde2aaebee0938fabd5ad4d1"
+    },
+    {
+      "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",
+      "bytes": 18622,
+      "sha256": "5a6981baa11a9543fd3c71920c20987cd3e11407cbb7caa58a4d3f2138cf17eb"
+    },
+    {
+      "path": "docs/joint/JOINT_READINESS.json",
+      "bytes": 30825,
+      "sha256": "1eafb6e8082fd99e8b8ba1b634dd063113f52b117b530fdedc781d0f8e0ef55d"
+    },
+    {
+      "path": "eval/reflex2-compaction-regression.mjs",
+      "bytes": 6924,
+      "sha256": "f938efce483662bb5b2d4c92a7988b166c2bb4ec264dcdf7320e627a3bcb1ebe"
+    },
+    {
+      "path": "eval/reflex2-p6-association.mjs",
+      "bytes": 5070,
+      "sha256": "d5741facc318f6d611814718942c5f9a5b4e98c99b94e65c4dc265be1efc95c5"
+    },
+    {
+      "path": "eval/reflex2-p6-sha256.mjs",
+      "bytes": 3365,
+      "sha256": "854a8c3642b5e51f6f330aa166717a70830fdc609cc907586250d2eb40a2c503"
+    },
+    {
+      "path": "eval/reflex2-p6-zero-call.mjs",
+      "bytes": 20346,
+      "sha256": "d6989d0f023546f8ab6043e7cd433e64e7fbfd51f22b84b7ad4545632a3dd960"
+    },
+    {
+      "path": "eval/reflex2-panel-serve.mjs",
+      "bytes": 1051,
+      "sha256": "b1332d36c8f0532791ae5bf799881b916202eea5f1ce601aa549c4eb63db12c8"
+    },
+    {
+      "path": "eval/reflex2-panel-status.mjs",
+      "bytes": 3652,
+      "sha256": "d010fcfc3c45d0442c4be69c677e93a1c939b321d642fb941a7b08f4a6aee5d3"
+    },
+    {
+      "path": "eval/reflex2-persistence-result.mjs",
+      "bytes": 5578,
+      "sha256": "94f3d880eab54765d048872ac1f6da670ea77a509e7ccdfed0061407760bc22c"
+    },
+    {
+      "path": "eval/reflex2-readiness-update.mjs",
+      "bytes": 6894,
+      "sha256": "f8547baca569046e537969cafc48f59d3351d3491bccb4e3e92b077320e04978"
+    },
+    {
+      "path": "eval/reflex2-real-task-ready.mjs",
+      "bytes": 9853,
+      "sha256": "6c6544c4f4219bf7ccb71613924f2010c7689d1d9b8696ccfba926dda53d37a7"
+    },
+    {
+      "path": "eval/reflex2-runtime-delivery-trace.mjs",
+      "bytes": 8817,
+      "sha256": "143341a81e363053593d1919bd5488109a98631b966b56a7139db77deb8ef1a4"
+    },
+    {
+      "path": "test/e2e/reflex2-restart-live.mjs",
+      "bytes": 13624,
+      "sha256": "7fe713dd4734aac38773830ca0b3f756e44ca669e7879b5aa4204039364911de"
+    },
+    {
+      "path": "test/e2e/reflex2-runtime-live.mjs",
+      "bytes": 10426,
+      "sha256": "8b00f7e99f02ebf2650aa3c7767580d0a6fd853bc6e05473c7ddb9c5fc4c62e0"
+    },
+    {
+      "path": "test/integration/reflex2-compaction-recall.test.mjs",
+      "bytes": 2650,
+      "sha256": "eca78a37f68ef7e7807dbffd9c1389ceb8b0babf1b238b72582bd12ae4f581a2"
+    },
+    {
+      "path": "test/integration/reflex2-history.test.mjs",
+      "bytes": 3804,
+      "sha256": "cb893876d725ae25863529265b54b6b6e9865ed9378c79c32e63f7486fa485b9"
+    },
+    {
+      "path": "test/unit/compaction-regression.test.mjs",
+      "bytes": 4350,
+      "sha256": "bcc11f99390ca0d03c37a73a5417b2ec6b0dc984caf40c70ceed32754025e453"
+    },
+    {
+      "path": "test/unit/reflex2-continuous.test.mjs",
+      "bytes": 10871,
+      "sha256": "88faf924685262f3b7f5b1d602bee045ab3dec6931b31257c4fdb279aa9455af"
+    },
+    {
+      "path": "test/unit/reflex2-session-dynamics.test.mjs",
+      "bytes": 4286,
+      "sha256": "788d19cb0d4e4e28c67dd394d9ec1b6236b8c0625fbad7e0f2994ea6893b25aa"
+    },
+    {
+      "path": "test/unit/reflex2-visible-statement.test.mjs",
+      "bytes": 1535,
+      "sha256": "bd1cbbdb2a7cddbe412b5f4a79717d17c2b9e819d69bce8194439ae452e92012"
+    },
+    {
+      "path": "test/unit/session-archive.test.mjs",
+      "bytes": 5576,
+      "sha256": "ec03afdcbda588762e4aa0a879eda6cb9d444329509a9987d76eaf88f2e87ff7"
+    },
+    {
+      "path": "test/unit/session-persistence.test.mjs",
+      "bytes": 5002,
+      "sha256": "5d4041d587b48f1715824ddb7881f96112220ac1e93a8e34be8f81946f1cb4d0"
+    }
+  ]
+}

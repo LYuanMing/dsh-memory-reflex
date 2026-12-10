@@ -1,0 +1,210 @@
+{
+  "schema": "reflex2.runtime-delivery-trace.v1",
+  "generatedAt": "2026-12-10T09:56:54.751Z",
+  "status": "PASS_WITH_LIMITATIONS",
+  "task": "m17254 §8 actual DSH headless + local Mock Provider request closure",
+  "runtime": {
+    "harness": "test/e2e/reflex2-runtime-live.mjs",
+    "dshProfile": "headless",
+    "provider": "local mock OpenAI-compatible provider 127.0.0.1:18931",
+    "openviking": "local frozen stub 127.0.0.1:18932",
+    "productionTouched": false,
+    "exitCode": 0,
+    "sessionId": "session-6b36dc86-5fc9-4985-8668-fe895f714c27",
+    "agentId": "session-6b36dc86-5fc9-4985-8668-fe895f714c27",
+    "userTaskGeneration": 0,
+    "semanticVersion": 1,
+    "contextEpoch": 0
+  },
+  "requests": [
+    {
+      "captureIndex": 1,
+      "captureFile": "D:/OpenVikingData/_work/reflex2-runtime-live/capture/001-caae7ffe1243.json",
+      "at": "2026-12-10T09:56:40.926Z",
+      "kind": "agent_completion",
+      "messages": 4,
+      "tools": 23,
+      "requestSha256": "caae7ffe1243eecd05ba3a68e3b93b5f57867d0e6f15ff217e9f388c956b666f",
+      "bodySha256": "caae7ffe1243eecd05ba3a68e3b93b5f57867d0e6f15ff217e9f388c956b666f",
+      "memoryBlockCount": 0,
+      "memoryBlockSha256": [],
+      "needIds": [],
+      "factLabels": [],
+      "firstMessage": "You are an AI agent powered by DeepSeek Harness.\n\nYou are a coding agent powered"
+    },
+    {
+      "captureIndex": 2,
+      "captureFile": "D:/OpenVikingData/_work/reflex2-runtime-live/capture/002-44a7346c0d74.json",
+      "at": "2026-12-10T09:56:40.928Z",
+      "kind": "auxiliary",
+      "messages": 2,
+      "tools": 0,
+      "requestSha256": "44a7346c0d7483cf64cb4fc5880300c2c442724c20d39fabf5c754caefc5db39",
+      "bodySha256": "44a7346c0d7483cf64cb4fc5880300c2c442724c20d39fabf5c754caefc5db39",
+      "memoryBlockCount": 0,
+      "memoryBlockSha256": [],
+      "needIds": [],
+      "factLabels": [],
+      "firstMessage": "Create a concise title for an AI coding-assistant session from the supplied huma"
+    },
+    {
+      "captureIndex": 3,
+      "captureFile": "D:/OpenVikingData/_work/reflex2-runtime-live/capture/003-eacf9a7dd5d7.json",
+      "at": "2026-12-10T09:56:42.210Z",
+      "kind": "agent_completion",
+      "messages": 7,
+      "tools": 23,
+      "requestSha256": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d",
+      "bodySha256": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d",
+      "memoryBlockCount": 1,
+      "memoryBlockSha256": [
+        "f2368566480604ff2e1a9268c0ea7d3d0e3d276e7e9cca8131885a52a40d8879"
+      ],
+      "needIds": [
+        "need-b0c88ed3-f80b-425d-b25d-c62fd5971d7f"
+      ],
+      "factLabels": [
+        "F201"
+      ],
+      "firstMessage": "You are an AI agent powered by DeepSeek Harness.\n\nYou are a coding agent powered"
+    }
+  ],
+  "preInjectionRequest": {
+    "captureIndex": 1,
+    "captureFile": "D:/OpenVikingData/_work/reflex2-runtime-live/capture/001-caae7ffe1243.json",
+    "at": "2026-12-10T09:56:40.926Z",
+    "kind": "agent_completion",
+    "messages": 4,
+    "tools": 23,
+    "requestSha256": "caae7ffe1243eecd05ba3a68e3b93b5f57867d0e6f15ff217e9f388c956b666f",
+    "bodySha256": "caae7ffe1243eecd05ba3a68e3b93b5f57867d0e6f15ff217e9f388c956b666f",
+    "memoryBlockCount": 0,
+    "memoryBlockSha256": [],
+    "needIds": [],
+    "factLabels": [],
+    "firstMessage": "You are an AI agent powered by DeepSeek Harness.\n\nYou are a coding agent powered"
+  },
+  "deliveryRequest": {
+    "captureIndex": 3,
+    "captureFile": "D:/OpenVikingData/_work/reflex2-runtime-live/capture/003-eacf9a7dd5d7.json",
+    "at": "2026-12-10T09:56:42.210Z",
+    "kind": "agent_completion",
+    "messages": 7,
+    "tools": 23,
+    "requestSha256": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d",
+    "bodySha256": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d",
+    "memoryBlockCount": 1,
+    "memoryBlockSha256": [
+      "f2368566480604ff2e1a9268c0ea7d3d0e3d276e7e9cca8131885a52a40d8879"
+    ],
+    "needIds": [
+      "need-b0c88ed3-f80b-425d-b25d-c62fd5971d7f"
+    ],
+    "factLabels": [
+      "F201"
+    ],
+    "firstMessage": "You are an AI agent powered by DeepSeek Harness.\n\nYou are a coding agent powered"
+  },
+  "delivery": {
+    "selectedFactIds": [
+      "Fc0b5b7dc16"
+    ],
+    "selectedNativeIds": [
+      "F201"
+    ],
+    "needIds": [
+      "need-b0c88ed3-f80b-425d-b25d-c62fd5971d7f"
+    ],
+    "txnId": "txn-24dc104d-4310-4ad5-9dd0-63f6dd4e2609",
+    "messageId": "reflex-7f680998-1781-4ebb-b18a-47281df1123b",
+    "envelopeTokens": 180,
+    "planFactTokens": 58,
+    "tokenNote": "Envelope tokens include wrapper and presentation; plan fact tokens are the selection estimate.",
+    "observedNeedIds": [
+      "need-b0c88ed3-f80b-425d-b25d-c62fd5971d7f"
+    ],
+    "observedFactLabels": [
+      "F201"
+    ],
+    "observedMemoryBlockSha256": [
+      "f2368566480604ff2e1a9268c0ea7d3d0e3d276e7e9cca8131885a52a40d8879"
+    ],
+    "requestSha256": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d",
+    "bodySha256": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d"
+  },
+  "checks": {
+    "requestBytesObserved": true,
+    "blockInBody": true,
+    "selectedBeforeRequest": true,
+    "preparedBeforeRequest": true,
+    "needIdMatches": true,
+    "factIdObserved": true,
+    "injectedAuditMatchesSelected": true,
+    "submittedBeforeRequest": true,
+    "persistedBeforeRequest": true,
+    "preRequestHasNoBlock": true
+  },
+  "timeline": [
+    {
+      "stage": "selected",
+      "at": "2026-12-10T09:56:42.162Z",
+      "evidence": "audit pre_step_decision step 2 decision=inject",
+      "needIds": [
+        "need-b0c88ed3-f80b-425d-b25d-c62fd5971d7f"
+      ],
+      "factIds": [
+        "Fc0b5b7dc16"
+      ],
+      "planTokens": 58
+    },
+    {
+      "stage": "append_pending",
+      "at": "2026-12-10T09:56:42.161Z",
+      "evidence": "audit txn_prepared (message append transaction opened)",
+      "txnId": "txn-24dc104d-4310-4ad5-9dd0-63f6dd4e2609",
+      "messageId": "reflex-7f680998-1781-4ebb-b18a-47281df1123b",
+      "tokens": 180
+    },
+    {
+      "stage": "serialized",
+      "at": "2026-12-10T09:56:42.164Z",
+      "evidence": "audit runtime_injection_injected stage 4 injected_into_request",
+      "requestSeq": 14,
+      "note": "Serialization is established by the following captured request body containing the exact block; no standalone serialized event exists."
+    },
+    {
+      "stage": "submitted",
+      "at": "2026-12-10T09:56:42.165Z",
+      "evidence": "audit txn_submitted"
+    },
+    {
+      "stage": "persisted",
+      "at": "2026-12-10T09:56:42.168Z",
+      "evidence": "audit txn_persisted",
+      "seq": 26
+    },
+    {
+      "stage": "request_observed",
+      "at": "2026-12-10T09:56:42.210Z",
+      "evidence": "mock provider captured raw HTTP body and parsed messages",
+      "captureIndex": 3,
+      "requestSha256": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d",
+      "needIds": [
+        "need-b0c88ed3-f80b-425d-b25d-c62fd5971d7f"
+      ],
+      "factLabels": [
+        "F201"
+      ],
+      "memoryBlockSha256": [
+        "f2368566480604ff2e1a9268c0ea7d3d0e3d276e7e9cca8131885a52a40d8879"
+      ]
+    }
+  ],
+  "limitations": [
+    "The OpenAI-compatible request body has no provider requestId, sessionId or plugin requestSeq fields. Correlation uses the captured message content (need id, fact label), plugin requestSeq in audit, capture index and request sha256.",
+    "A request/header alone is not delivery evidence; this trace requires the captured body bytes and the memory-reflex block inside them.",
+    "Capture 2 is the DSH title-generation auxiliary request and carries no agent tools or memory block.",
+    "Only F201 was selected for need failure_cause; F202 was retrieved but rejected by low_relevance/attribute_gap_mismatch for this need. This is a real selection outcome, not test-specific expected content."
+  ],
+  "sha256": "f360935f4d61a6a803f09523c9c0207ed3f450331960a2918877fd9bfc1678e1"
+}

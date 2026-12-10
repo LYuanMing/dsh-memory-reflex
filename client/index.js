@@ -95,7 +95,16 @@ window.__ModuleLoader__.load({
       small: { fontSize: "10px", color: "var(--dsw-alias-label-tertiary)", overflowWrap: "anywhere" },
       details: { marginTop: "6px" },
       summary: { cursor: "pointer", color: "var(--dsw-alias-label-secondary)", fontSize: "10px", userSelect: "none" },
-      empty: { color: "var(--dsw-alias-label-tertiary)", fontSize: "11px", margin: "5px 0" }
+      empty: { color: "var(--dsw-alias-label-tertiary)", fontSize: "11px", margin: "5px 0" },
+      tabs: { display: "flex", gap: "4px", margin: "8px 0 2px", flexWrap: "wrap" },
+      tab: { border: "0.5px solid var(--dsw-alias-border-l2)", borderRadius: "4px", background: "transparent", color: "var(--dsw-alias-label-secondary)", font: "inherit", fontSize: "10px", padding: "3px 7px", cursor: "pointer" },
+      tabActive: { background: "color-mix(in srgb, var(--dsw-alias-accent, #2f9e44) 12%, transparent)", borderColor: "color-mix(in srgb, var(--dsw-alias-accent, #2f9e44) 50%, transparent)", color: "var(--dsw-alias-label-primary)" },
+      section: { borderTop: "0.5px solid var(--dsw-alias-border-l2)", padding: "8px 0", marginTop: "2px" },
+      sectionTitle: { color: "var(--dsw-alias-label-primary)", fontWeight: 600, fontSize: "11px", marginBottom: "5px" },
+      row: { display: "grid", gridTemplateColumns: "88px minmax(0, 1fr)", gap: "3px 8px", fontSize: "11px", margin: "3px 0" },
+      key: { color: "var(--dsw-alias-label-tertiary)" },
+      value: { color: "var(--dsw-alias-label-secondary)", minWidth: 0, overflowWrap: "anywhere", whiteSpace: "pre-wrap" },
+      list: { margin: "4px 0 0", paddingLeft: "16px", color: "var(--dsw-alias-label-secondary)", fontSize: "11px" }
     };
 
     function fmtTime(value) {
@@ -270,11 +279,138 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function valuesText(value, pick = (v) => v, fallback = "无") {
+      const picker = typeof pick === "function" ? pick : (v) => v;
+      const items = Array.isArray(value) ? value.map(picker).filter(present) : [];
+      return items.length ? items.join("、") : fallback;
+    }
+
+    function PanelRow({ label, children }) {
+      return h("div", { style: css.row },
+        h("div", { style: css.key }, label),
+        h("div", { style: css.value }, children)
+      );
+    }
+
+    function Unavailable({ what }) {
+      return h("div", { style: css.empty }, text(what, "该字段") + "：unavailable（运行时未记录；前端不推测补全）");
+    }
+
+    function TaskModelView({ reflex2, latestNeeds }) {
+      const task = reflex2 && reflex2.taskModel ? reflex2.taskModel : null;
+      if (!task) return h(Unavailable, { what: "Session Task Model" });
+      const needs = Array.isArray(latestNeeds) ? latestNeeds : [];
+      const transition = task.lastTransition || null;
+      const boundaries = Array.isArray(task.boundaryHistory) ? task.boundaryHistory.slice(-6) : [];
+      return h("div", { "data-reflex2-view": "task" },
+        h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "当前任务模型"),
+          h(PanelRow, { label: "Session" }, h("span", { style: css.mono }, text(task.sessionId))),
+          h(PanelRow, { label: "主要任务" }, text(task.primaryGoal, "unavailable（尚未从用户消息建立目标）")),
+          h(PanelRow, { label: "当前子任务" }, valuesText(task.subGoals, (g) => g && (g.text || g.title || g.goal || g.id), "无")),
+          h(PanelRow, { label: "实体" }, valuesText(task.entities, null, "无")),
+          h(PanelRow, { label: "约束" }, valuesText(task.constraints, null, "无")),
+          h(PanelRow, { label: "当前步骤" }, text(task.currentStep, "unavailable")),
+          h(PanelRow, { label: "未决问题" }, valuesText(task.openQuestions, (q) => q && (q.text || q.question || q), "无")),
+          h(PanelRow, { label: "版本 / 代" }, "semanticVersion " + text(task.semanticVersion ?? task.version) + " · taskGeneration " + text(task.taskGeneration) + " · updatedAt " + fmtTime(task.updatedAt || task.lastTransitionAt)),
+          transition ? h(PanelRow, { label: "最近变化" },
+            h("div", null,
+              h("div", null, text(transition.type) + " · " + (transition.material ? "实质变化" : "非实质变化") + " · " + fmtTime(transition.at)),
+              h("div", { style: css.small }, text(transition.summary || transition.reason, "原因 unavailable"))
+            )
+          ) : h(Unavailable, { what: "Task Model 变化依据" })
+        ),
+        h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "Need 状态（来自运行时 explainability）"),
+          needs.length ? needs.map((row) => h(PanelRow, { key: row.id, label: text(row.kind || row.gapType || "Need") },
+            h("div", null,
+              h("div", null, text(row.gapDescription || row.question, "unavailable"), " ", h(Badge, { tone: row.chain && row.chain.inRequest ? "done" : row.outcome === "runtime_off" || row.outcome === "pending" ? "not_run" : "empty" }, text(row.outcome, "unknown"))),
+              h("div", { style: css.small }, h("span", { style: css.mono }, text(row.id)), " · 关联任务 " + text(row.task) + " · 选中 " + listText(row.selectedFactIds, "无"))
+            )
+          )) : h(Unavailable, { what: "Predictive / Active / Recovery Need" })
+        ),
+        h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "任务边界记录"),
+          boundaries.length ? h("ul", { style: css.list }, boundaries.map((row, i) => h("li", { key: i }, text(row.type || row.kind) + " · " + text(row.summary || row.reason) + " · taskGeneration " + text(row.taskGeneration) + " · " + fmtTime(row.at)))) : h(Unavailable, { what: "任务边界历史" })
+        )
+      );
+    }
+
+    function CandidatePoolView({ reflex2 }) {
+      const rows = reflex2 && Array.isArray(reflex2.candidatePool) ? reflex2.candidatePool : null;
+      const stats = reflex2 && reflex2.candidateStats ? reflex2.candidateStats : null;
+      if (!rows) return h(Unavailable, { what: "RollingCandidatePool" });
+      const toneOf = (status) => status === "selected" || status === "qualified" ? "done" : status === "rejected" ? "rejected" : status === "expired" || status === "superseded" ? "not_run" : "empty";
+      return h("div", { "data-reflex2-view": "pool" },
+        h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "候选池统计"),
+          h(PanelRow, { label: "总数" }, text(stats && stats.size, String(rows.length)) + " · 字节 " + text(stats && stats.bytes) + " / " + text(stats && stats.maxBytes, "unavailable")),
+          h(PanelRow, { label: "状态计数" }, stats && stats.counts ? Object.keys(stats.counts).map((k) => k + " " + stats.counts[k]).join(" · ") : "unavailable"),
+          h(PanelRow, { label: "新增 / 合并" }, text(stats && stats.changes && stats.changes.added) + " / " + text(stats && stats.changes && stats.changes.merged)),
+          h(PanelRow, { label: "重开 / 拒绝" }, text(stats && stats.changes && stats.changes.reopened) + " / " + text(stats && stats.changes && stats.changes.rejected)),
+          h(PanelRow, { label: "淘汰 / 过期" }, text(stats && stats.changes && stats.changes.evicted) + " / " + text(stats && stats.changes && stats.changes.expired)),
+          h(PanelRow, { label: "保护 / 可重开" }, text(stats && stats.protected) + " / " + text(stats && stats.reopenable)),
+          h(PanelRow, { label: "容量 / 代" }, "soft " + text(stats && stats.softLimit) + " · hard " + text(stats && stats.hardLimit) + " · generation " + text(stats && stats.generation) + " · taskGeneration " + text(stats && stats.taskGeneration))
+        ),
+        h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "候选明细"),
+          rows.length ? rows.map((row) => h("div", { key: row.candidateId, style: css.need, "data-reflex2-candidate": row.candidateId },
+            h("div", { style: css.candHead },
+              h("div", { style: css.needTitle }, text(row.statement, "unavailable（无正文）")),
+              h(Badge, { tone: toneOf(row.status) }, text(row.status) + (row.inCurrentContext ? " · 已在上下文" : ""))
+            ),
+            h("div", { style: css.small }, h("span", { style: css.mono }, text(row.candidateId)), " · Fact " + text(row.nativeId || row.localFactId || row.factUid) + (present(row.revision) ? " · v" + text(row.revision) : "")),
+            h("div", { style: css.small }, "Topic: " + text(row.topicUri) + " · 来源: " + text(row.sourceUri)),
+            h("div", { style: css.small }, "证据: " + text(row.evidenceLevel || row.evidenceStatus) + " · 生命周期: " + text(row.lifecycle) + " · 相关性 " + fmtScore(row.relevance) + "（峰值 " + fmtScore(row.peakRelevance) + "）"),
+            row.whyEntered && row.whyEntered.length ? h("div", { style: css.small }, "进入原因: " + row.whyEntered.join(" · ")) : h(Unavailable, { what: "进入候选池原因" }),
+            h("div", { style: css.small }, "关联 Need: " + listText(row.relatedNeedIds, "无") + " · 子任务: " + listText(row.relatedSubGoalIds, "无")),
+            row.historicalSources && row.historicalSources.length ? h("div", { style: css.small }, "历史 Session: " + row.historicalSources.map((s) => text(s.sessionId) + (s.topicUri ? " (" + text(s.topicUri) + ")" : "")).join("；")) : null,
+            h("div", { style: css.small }, "条件: " + valuesText(row.conditions, null) + " · 例外: " + valuesText(row.exceptions, null)),
+            row.status === "rejected" || row.rejectReason ? h("div", { style: Object.assign({}, css.small, { color: "var(--dsw-alias-label-error, #c92a2a)" }) }, "拒绝原因: " + text(row.rejectReason) + (row.hardRejected ? " · 硬拒绝（不可因相关性重开）" : " · 软拒绝（相关性变化可重评）")) : null
+          )) : h(Unavailable, { what: "候选池条目" })
+        )
+      );
+    }
+
+    function ContextEpochView({ reflex2 }) {
+      const epoch = reflex2 && reflex2.contextEpoch ? reflex2.contextEpoch : null;
+      if (!epoch) return h(Unavailable, { what: "ContextEpoch" });
+      const retention = epoch.retention || null;
+      const delivered = Array.isArray(epoch.delivered) ? epoch.delivered : [];
+      const reinjected = Array.isArray(epoch.reinjected) ? epoch.reinjected : [];
+      return h("div", { "data-reflex2-view": "epoch" },
+        h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "当前上下文代"),
+          h(PanelRow, { label: "当前 Epoch" }, text(epoch.current)),
+          h(PanelRow, { label: "上次压缩" }, fmtTime(epoch.lastCompactedAt)),
+          h(PanelRow, { label: "本 Epoch 交付" }, delivered.length + " 条" + (epoch.deliveredFactCount != null ? " · 去重 Fact " + epoch.deliveredFactCount : "")),
+          h(PanelRow, { label: "重新注入" }, reinjected.length + " 条"),
+          delivered.length ? h("ul", { style: css.list }, delivered.map((row, i) => h("li", { key: i }, text(row.needId) + " → " + listText(row.factIds, "无") + (row.tokens != null ? " · " + row.tokens + " tokens" : "") + (row.compacted ? " · 已压缩" : "")))) : h(Unavailable, { what: "本 Epoch 实际交付知识" })
+        ),
+        h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "压缩保留判定"),
+          retention ? h("div", null,
+            h(PanelRow, { label: "压缩" }, text(retention.compactionId) + " · epoch " + text(retention.epoch) + " · shadowed " + listText(retention.shadowedSeqs, "无")),
+            h(PanelRow, { label: "完整保留" }, (retention.retainedFull || []).length + " 条"),
+            h(PanelRow, { label: "部分 / 条件" }, (retention.partial || []).length + " / " + (retention.conditionLost || []).length),
+            h(PanelRow, { label: "证据丢失" }, (retention.evidenceLost || []).length + " 条"),
+            h(PanelRow, { label: "丢失 / 未知" }, (retention.lost || []).length + " / " + (retention.unknown || []).length),
+            h(PanelRow, { label: "需重注入" }, listText(retention.needsReinjection, "无")),
+            retention.rows && retention.rows.length ? h("details", { style: css.details },
+              h("summary", { style: css.summary }, "逐条保留记录（" + retention.rows.length + "）"),
+              h("ul", { style: css.list }, retention.rows.map((row, i) => h("li", { key: i }, text(row.factId) + " · " + text(row.retention) + " · 条件保留 " + text(row.conditionsRetained) + " · 证据保留 " + text(row.evidenceRetained) + " · 任务相关 " + text(row.taskRelevant))))
+            ) : null
+          ) : h(Unavailable, { what: "压缩保留状态" })
+        )
+      );
+    }
+
     function RuntimeInjectionPill({ sessionId }) {
       const [status, setStatus] = React.useState(null);
       const [error, setError] = React.useState(null);
       const [busy, setBusy] = React.useState(false);
       const [open, setOpen] = React.useState(false);
+      const [view, setView] = React.useState("needs");
       const rootRef = React.useRef(null);
 
       React.useEffect(() => {
@@ -372,7 +508,15 @@ window.__ModuleLoader__.load({
             injected ? "已确认进入真实模型请求" : "尚未确认进入真实模型请求",
             " · 只有最后一步 Model Request 为“完成”才计为真实注入。"
           ) : null,
-          attempts.length ? attempts.map((attempt, index) => h(AttemptCard, { key: attempt.id, attempt, index })) : null,
+          status && status.reflex2 ? h("div", { style: css.tabs },
+            [["needs", "Need / 交付链"], ["task", "Session Task Model"], ["pool", "RollingCandidatePool"], ["epoch", "Context Epoch"]].map(([key, label]) =>
+              h("button", { key, type: "button", style: Object.assign({}, css.tab, view === key ? css.tabActive : {}), onClick: () => setView(key), "data-reflex-view": key }, label)
+            )
+          ) : null,
+          status && status.reflex2 && view === "task" ? h(TaskModelView, { reflex2: status.reflex2, latestNeeds }) : null,
+          status && status.reflex2 && view === "pool" ? h(CandidatePoolView, { reflex2: status.reflex2 }) : null,
+          status && status.reflex2 && view === "epoch" ? h(ContextEpochView, { reflex2: status.reflex2 }) : null,
+          view === "needs" && attempts.length ? attempts.map((attempt, index) => h(AttemptCard, { key: attempt.id, attempt, index })) : null,
           h("div", { style: Object.assign({}, css.hint, { marginTop: 8 }) },
             "数据来自运行时 explainability 记录；unavailable 表示运行时不记录该字段，前端不推测补全。Shadow 模拟永不计为真实注入。"
           )

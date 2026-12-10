@@ -7,10 +7,38 @@ import { assessBinding } from "./binding.mjs";
 import { assessReliability, reliabilityMeets } from "../knowledge/reliability.mjs";
 import { assessApplicability } from "../knowledge/applicability.mjs";
 import { computeKnowledgeDelta } from "../knowledge/delta.mjs";
+import { claimVisibility } from "../knowledge/semantics.mjs";
 
 function attachP3(fact, value) {
   Object.defineProperty(fact, "p3", { value, enumerable: false, configurable: true, writable: true });
   return value;
+}
+
+function conditionText(value) {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "object") return Object.values(value).map(conditionText).filter(Boolean).join(" ");
+  return String(value);
+}
+
+// A fact already stated in the visible request is not new knowledge. This is a
+// deterministic claim-visibility check, not semantic coverage: the statement
+// and every stated condition/exception must actually appear without negation.
+// It runs even when optional context awareness / P3 Delta are disabled, because
+// otherwise a complete task specification still receives a duplicate block.
+export function isStatementVisibleInRequest(fact, runtimeFacts) {
+  const text = String(runtimeFacts?.visibleText ?? runtimeFacts?.p3Trust?.visibleText ?? "");
+  const statement = String(fact?.statement ?? "");
+  if (text.length < 12 || statement.length < 12) return false;
+  const check = claimVisibility({ visibleText: text, claim: statement, similarityThreshold: 0.8 });
+  if (!check.visible || check.negated || check.correction) return false;
+  for (const value of [...(fact?.conditions ?? []), ...(fact?.exceptions ?? [])]) {
+    const claim = conditionText(value);
+    if (claim.length < 3) continue;
+    const c = claimVisibility({ visibleText: text, claim, similarityThreshold: 0.7 });
+    if (!c.visible || c.negated || c.correction) return false;
+  }
+  return true;
 }
 
 function cueLike(fact) {
@@ -108,7 +136,7 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     const key = seedSet.map((f) => candidateFactKey(f)).sort().join("|");
     if (seen.has(key)) continue;
     seen.add(key);
-    const unclaimed = seedSet.filter((f) => !claimed.has(candidateFactKey(f)) && !isKnown(runtimeFacts, f));
+    const unclaimed = seedSet.filter((f) => !claimed.has(candidateFactKey(f)) && !isKnown(runtimeFacts, f) && !isStatementVisibleInRequest(f, runtimeFacts));
     if (!unclaimed.length) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "already_selected" }); continue; }
     const closure = closeDependencies({ seeds: unclaimed, graph, maxFacts: config.injection.maxFactsPerBlock });
     if (!closure.ok) {
@@ -119,8 +147,8 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     // the target model's visible context, so injecting them again would charge
     // permanent rent for no new knowledge. Keep them out of the group while
     // preserving the closure record for audit.
-    const knownDependencies = closure.facts.filter((f) => isKnown(runtimeFacts, f) && !unclaimed.includes(f));
-    const unclaimedFacts = closure.facts.filter((f) => !claimed.has(candidateFactKey(f)) && !isKnown(runtimeFacts, f));
+    const knownDependencies = closure.facts.filter((f) => (isKnown(runtimeFacts, f) || isStatementVisibleInRequest(f, runtimeFacts)) && !unclaimed.includes(f));
+    const unclaimedFacts = closure.facts.filter((f) => !claimed.has(candidateFactKey(f)) && !isKnown(runtimeFacts, f) && !isStatementVisibleInRequest(f, runtimeFacts));
     if (!unclaimedFacts.length) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "already_selected" }); continue; }
     const app = checkApplicability({ facts: unclaimedFacts, runtimeFacts, config });
     if (!app.ok) { rejected.push({ seedIds: seedSet.map((f) => f.id), reason: "not_applicable", details: app.risk ?? [] }); continue; }
@@ -134,7 +162,7 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
       }
     }
     let freshFacts = merged.facts.filter((f) => {
-      if (isKnown(runtimeFacts, f)) return false;
+      if (isKnown(runtimeFacts, f) || isStatementVisibleInRequest(f, runtimeFacts)) return false;
       const v = verdicts.get(candidateFactKey(f));
       if (v.state === "fully_known" || Number(v.increment ?? 1) <= 0.05) return false;
       if (runtimeFacts.p3Trust?.enabled && !p3.get(candidateFactKey(f))?.usage) return false;
@@ -144,7 +172,9 @@ export function generateGroupCandidates({ need, covered, graph, runtimeFacts, co
     for (const f of knownDependencies) if (!knownFacts.includes(f)) knownFacts.push(f);
     if (!freshFacts.length) {
       const states = [...verdicts.values()].map((v) => v.state);
-      const reason = states.length && states.every((s) => s === "outdated") ? "outdated_context" : "fully_known_context";
+      const reason = states.length && states.every((s) => s === "outdated") ? "outdated_context"
+        : merged.facts.every((f) => isStatementVisibleInRequest(f, runtimeFacts)) ? "statement_visible_in_request"
+        : "fully_known_context";
       rejected.push({ seedIds: seedSet.map((f) => f.id), reason, contextStates: states, trust: runtimeFacts.p3Trust?.enabled ? "no_reliable_applicable_delta" : null });
       continue;
     }

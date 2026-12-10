@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reflex 2.0 Runtime Panel</title>
+<style>
+  body { margin: 0; font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f5f7; color: #222; }
+  .stage { min-height: 100vh; padding: 28px; box-sizing: border-box; }
+  .note { width: min(760px, 100%); background: #fff; border: 1px solid #e3e5e8; border-radius: 10px; padding: 16px 18px; margin-bottom: 260px; }
+  .note h1 { font-size: 16px; margin: 0 0 6px; }
+  .note p { margin: 4px 0; color: #555; }
+  .dock { position: fixed; right: 32px; bottom: 28px; z-index: 10; }
+</style>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script>
+  window.__ModuleLoader__ = {
+    load({ factory }) {
+      const mod = factory((name) => {
+        if (name === "react") return window.React;
+        throw new Error("unsupported module " + name);
+      });
+      let Pill = null;
+      const ctx = {
+        slots: {
+          inject(_name, cb) { cb(); },
+          register(_spec, component) { Pill = component; }
+        }
+      };
+      mod.apply(ctx);
+      window.ReflexPill = Pill;
+    }
+  };
+</script>
+<script src="/client.js"></script>
+</head>
+<body>
+  <div class="stage">
+    <div class="note">
+      <h1>Reflex 2.0 运行时注入面板</h1>
+      <p>数据来自隔离 DSH headless 运行与 Mock Provider 实际请求；状态对象由持久化快照和运行时审计记录生成。</p>
+      <p>当前示例：Need failure_cause 选中 F201，经 append_pending 进入实际模型请求；候选池 2 条，Epoch 0 已交付 1 条。</p>
+      <p>使用上方标签切换 Session Task Model、RollingCandidatePool、Context Epoch。</p>
+    </div>
+    <div class="dock" id="dock"></div>
+  </div>
+  <script>
+    const root = ReactDOM.createRoot(document.getElementById("dock"));
+    root.render(React.createElement(window.ReflexPill, { sessionId: "session-890dd38e-c054-4ba2-bd02-239fb314633c" }));
+  </script>
+</body>
+</html>

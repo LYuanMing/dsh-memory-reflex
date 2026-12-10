@@ -1,0 +1,48 @@
+{
+  "schema": "reflex2.real-task-budget-request.v1",
+  "status": "PENDING_USER_APPROVAL",
+  "requestedAt": "2026-12-10T09:54:23.466Z",
+  "taskId": "reflex2-real-hi2821-tsch-v1",
+  "taskSha256": "6287843412e3859a8cbd7f7951da1bb7b2872421e4f6159f45cd4700c53007cc",
+  "model": {
+    "provider": "opencode-go",
+    "model": "deepseek-v4.1-flash",
+    "endpoint": "https://opencode.ai/inference/go/v1/chat/completions",
+    "apiKeyEnv": "OPENCODE_GO_2_API_KEY",
+    "apiStyle": "openai",
+    "temperature": 0,
+    "maxOutputTokens": 4096,
+    "stream": true,
+    "reasoningEffort": "none"
+  },
+  "policy": {
+    "maxRuns": 2,
+    "maxCalls": 40,
+    "maxTokens": 120000,
+    "maxWallClockMs": 1800000,
+    "perRunMaxCalls": 20,
+    "perRunMaxTokens": 60000,
+    "perRunMaxWallClockMs": 900000,
+    "perRunMaxToolCalls": 40,
+    "maxEmbeddingCalls": 0,
+    "retries": 0,
+    "concurrency": 1
+  },
+  "accounting": {
+    "count": "every completion HTTP request, including retries, aborted or stream-truncated requests",
+    "tokenRule": "charge provider-reported usage; if usage is missing, charge the full reservation, never zero",
+    "stopRule": "stop before the next call when any policy or per-run cap would be exceeded",
+    "unknownUsage": "record unknown and charge reservation"
+  },
+  "approvalRequiredBecause": [
+    "real completion calls are outside the current zero-call authorization",
+    "the A/B run must use an isolated model budget and recording proxy",
+    "no production OpenViking 1934/1939 endpoint is allowed"
+  ],
+  "notRequested": [
+    "production deployment",
+    "Active/Tier2/L2/Canary/V4",
+    "real embedding",
+    "production pending replay"
+  ]
+}

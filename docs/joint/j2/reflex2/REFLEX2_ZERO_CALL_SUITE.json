@@ -1,0 +1,580 @@
+{
+  "schema": "reflex2.p6-zero-call.v1",
+  "at": "2026-12-10T09:43:48.879Z",
+  "modelCalls": 0,
+  "embeddingCalls": 0,
+  "scenarios": {
+    "taskStart": {
+      "modelCalls": 0,
+      "step1Injection": false,
+      "step2Injection": true,
+      "predictiveNeeds": [
+        {
+          "id": "pneed-8a3020363d19",
+          "question": "在什么条件下 HI2821 可以支持 调查 HI2821 的射频架构，判断它能否支持 TSCH 的精准定时收发。？"
+        },
+        {
+          "id": "pneed-8dabe39b2e79",
+          "question": "HI2821 的协议栈、调度机制和时隙结构是什么？"
+        },
+        {
+          "id": "pneed-345ad9426920",
+          "question": "HI2821 的架构、射频/基带分工和工作机制是什么？"
+        },
+        {
+          "id": "pneed-34b927a490d4",
+          "question": "HI2821 的关键能力、限制和适用条件是什么？"
+        },
+        {
+          "id": "pneed-47385affc098",
+          "question": "TSCH 的关键能力、限制和适用条件是什么？"
+        }
+      ],
+      "pool": [
+        {
+          "candidateId": "cand-cfafcc858376",
+          "nativeId": "F-P6-RF",
+          "statement": "HI2821 的射频由协议核管理，应用核通过 EM 描述符发送；TX 固定网格为 40.8349 ms，应用不能直接选择精确发送时刻。",
+          "status": "retrieved"
+        }
+      ],
+      "requestSha256": "0c6a531ee15ac804c99ebdd038106ece081aca610f1b8d412a9aae88a65cd14a",
+      "requestHasFact": true,
+      "latest": {
+        "id": "runtime-2",
+        "sessionId": "p6-start",
+        "turn": 1,
+        "step": 2,
+        "mode": "active",
+        "enabled": true,
+        "startedAt": 1796895829219,
+        "updatedAt": 1796895829237,
+        "stage": 4,
+        "stageName": "injected_into_request",
+        "status": "append_pending",
+        "needIds": [
+          "need-8fdd794f-bd22-453c-832b-43949b525874",
+          "pneed-8a3020363d19",
+          "pneed-8dabe39b2e79",
+          "pneed-345ad9426920",
+          "pneed-34b927a490d4",
+          "pneed-47385affc098"
+        ],
+        "retrievedFactIds": [
+          "F-P6-RF"
+        ],
+        "passedFactIds": [
+          "F-P6-RF"
+        ],
+        "injectedFactIds": [
+          "F-P6-RF"
+        ],
+        "abstainReason": null,
+        "requestSeq": null,
+        "requestHeaderAt": null,
+        "messageId": "reflex-3e505101-999d-4639-b4e5-06943959c031",
+        "tokens": null,
+        "error": null,
+        "candidateSource": "pre-step",
+        "rejectedCount": 0,
+        "abstained": [
+          {
+            "need": "pneed-8a3020363d19",
+            "reason": "gap_not_covered"
+          },
+          {
+            "need": "pneed-8dabe39b2e79",
+            "reason": "already_selected"
+          },
+          {
+            "need": "pneed-345ad9426920",
+            "reason": "already_selected"
+          },
+          {
+            "need": "pneed-34b927a490d4",
+            "reason": "already_selected"
+          },
+          {
+            "need": "pneed-47385affc098",
+            "reason": "gap_not_covered"
+          }
+        ],
+        "injectedAt": 1796895829237
+      }
+    },
+    "subtaskExpansion": {
+      "before": {
+        "semanticVersion": 1,
+        "subGoals": 0,
+        "pool": [
+          "cand-bb403b509b11"
+        ]
+      },
+      "after": {
+        "semanticVersion": 2,
+        "subGoals": [
+          {
+            "id": "sg-1",
+            "text": "另外，分析 HI2821 的 TSCH 时隙边界和定时调度。",
+            "status": "open"
+          }
+        ],
+        "taskGeneration": 0
+      },
+      "pool": [
+        {
+          "candidateId": "cand-bb403b509b11",
+          "nativeId": "F-P6-RF",
+          "statement": "HI2821 的射频由协议核管理，应用核通过 EM 描述符发送；TX 固定网格为 40.8349 ms，应用不能直接选择精确发送时刻。",
+          "status": "retrieved",
+          "relatedNeedIds": [
+            "need-dc4e371f-05e5-4542-a0c4-c59a2b126d78",
+            "pneed-d74177724783",
+            "pneed-ffcdfef674ef",
+            "pneed-eba819dbf4f3",
+            "pneed-e26090506eb8",
+            "pneed-9dbe2a1cf328",
+            "pneed-908bfd89935a"
+          ],
+          "relatedSubGoalIds": []
+        },
+        {
+          "candidateId": "cand-e000d6f4d1c3",
+          "nativeId": "F-P6-TIME",
+          "statement": "HI2821 的 TSCH 时隙边界由定时器 tick 与射频调度共同决定；应用可配置 125 us 边界，但 TX 起点仍受固定网格限制。",
+          "status": "qualified",
+          "relatedNeedIds": [
+            "pneed-908bfd89935a"
+          ],
+          "relatedSubGoalIds": []
+        }
+      ],
+      "timingPresent": true,
+      "taskStillSameGeneration": true
+    },
+    "softReopen": {
+      "rejectedBefore": true,
+      "taxEvaluation": [
+        {
+          "candidateId": "cand-98ddc661e74b",
+          "status": "rejected",
+          "relevance": 0
+        }
+      ],
+      "timingEvaluation": [
+        {
+          "candidateId": "cand-98ddc661e74b",
+          "status": "qualified",
+          "relevance": 0.8661,
+          "taskProtected": true
+        }
+      ],
+      "reopened": "qualified",
+      "changes": {
+        "added": 1,
+        "merged": 0,
+        "reopened": 1,
+        "rejected": 1,
+        "expired": 0,
+        "evicted": 0
+      }
+    },
+    "historicalAssociation": {
+      "scannedSessions": 112,
+      "selectedSessions": 6,
+      "facts": 16,
+      "firstFacts": [
+        {
+          "historicalSources": [
+            {
+              "sessionId": "dsh-mnemon-run-v1-f29e2af2-545e-45b9-a042-c9fbba70e032",
+              "archiveUri": "viking://user/admin/sessions/dsh-mnemon-run-v1-f29e2af2-545e-45b9-a042-c9fbba70e032/history/archive_002",
+              "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+              "score": 0.3139,
+              "relevance": 0.3063,
+              "anchor": "sha256:928aef86f57280f6d4018f44042418e463d36f98159af9d8cc467b28cdd772b2",
+              "at": "2026-11-27T15:53:29.117Z"
+            },
+            {
+              "sessionId": "dsh-session-f4b78316-c181-4a3a-a906-3f32bb345352-fix10200",
+              "archiveUri": null,
+              "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+              "score": 0.253,
+              "relevance": 0.2941,
+              "anchor": "sha256:6ea809c86658cb6a8bd0fdc581434438c08fdce6684924de44d35361a56f5c2d",
+              "at": "2026-11-27T20:08:47.869Z"
+            }
+          ]
+        },
+        {
+          "historicalSources": [
+            {
+              "sessionId": "dsh-mnemon-run-v1-f29e2af2-545e-45b9-a042-c9fbba70e032",
+              "archiveUri": "viking://user/admin/sessions/dsh-mnemon-run-v1-f29e2af2-545e-45b9-a042-c9fbba70e032/history/archive_002",
+              "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+              "score": 0.3139,
+              "relevance": 0.2715,
+              "anchor": "sha256:5ce8401635388086738c27596c7db76e57fbd98bdd43c32d3823b3392f2718e2",
+              "at": "2026-11-27T15:53:29.117Z"
+            },
+            {
+              "sessionId": "dsh-session-f4b78316-c181-4a3a-a906-3f32bb345352-fix10200",
+              "archiveUri": null,
+              "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+              "score": 0.253,
+              "relevance": 0.2593,
+              "anchor": "sha256:2c87b418794b8b2a2a39fdb08facb93c03367c549b3e6a2f3ea2e4152b5f93cb",
+              "at": "2026-11-27T20:08:47.869Z"
+            }
+          ]
+        },
+        {
+          "historicalSources": [
+            {
+              "sessionId": "dsh-mnemon-run-v1-f29e2af2-545e-45b9-a042-c9fbba70e032",
+              "archiveUri": "viking://user/admin/sessions/dsh-mnemon-run-v1-f29e2af2-545e-45b9-a042-c9fbba70e032/history/archive_002",
+              "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+              "score": 0.3139,
+              "relevance": 0.2715,
+              "anchor": "sha256:c4f657039776860b36c0f94b1812c41a7ebc633906d4ff094ee16d34a2d6368f",
+              "at": "2026-11-27T15:53:29.117Z"
+            },
+            {
+              "sessionId": "dsh-session-f4b78316-c181-4a3a-a906-3f32bb345352-fix10200",
+              "archiveUri": null,
+              "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+              "score": 0.253,
+              "relevance": 0.2593,
+              "anchor": "sha256:07fd00ac0eb41eed20979d81184561c4f77dabc69d76e8f418636f4328442daa",
+              "at": "2026-11-27T20:08:47.869Z"
+            }
+          ]
+        },
+        {
+          "historicalSources": [
+            {
+              "sessionId": "dsh-mnemon-run-v1-f29e2af2-545e-45b9-a042-c9fbba70e032",
+              "archiveUri": "viking://user/admin/sessions/dsh-mnemon-run-v1-f29e2af2-545e-45b9-a042-c9fbba70e032/history/archive_002",
+              "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+              "score": 0.3139,
+              "relevance": 0.2715,
+              "anchor": "sha256:4f894b3efbca5cd018b95fbc27900d0fd3fa6dae4fe5b391fb58cd820b3eda96",
+              "at": "2026-11-27T15:53:29.117Z"
+            },
+            {
+              "sessionId": "dsh-session-f4b78316-c181-4a3a-a906-3f32bb345352-fix10200",
+              "archiveUri": null,
+              "topicUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+              "score": 0.253,
+              "relevance": 0.2593,
+              "anchor": "sha256:4952700b82a4e802085807dd27604bb8334a7d31bab93f68b7301f1025f5bd2a",
+              "at": "2026-11-27T20:08:47.869Z"
+            }
+          ]
+        },
+        {
+          "historicalSources": [
+            {
+              "sessionId": "dsh-session-31613d54-7171-4ebb-a3f4-5556be7d20d4",
+              "archiveUri": "viking://user/admin/sessions/dsh-session-31613d54-7171-4ebb-a3f4-5556be7d20d4/history/archive_192",
+              "topicUri": "viking://user/admin/memories/topics/p0-value-product/fact-frame-evaluation-samples-and-artifacts.md",
+              "score": 0.2835,
+              "relevance": 0.2654,
+              "anchor": "sha256:cffe822135077df6179259aff4cdbf5a0efe0f0a55f4f064f846b074f2071ddb",
+              "at": "2026-12-08T12:47:21.579Z"
+            }
+          ]
+        }
+      ],
+      "allSourcesVerified": true,
+      "selectedIdsExist": true,
+      "limitations": [
+        "dsh-session-f4b78316-c181-4a3a-a906-3f32bb345352-fix10200:memory_diff_truncated_discovery_only:archive_003",
+        "dsh-session-f4b78316-c181-4a3a-a906-3f32bb345352-fix10200:memory_diff_truncated_discovery_only:archive_002"
+      ]
+    },
+    "sameEpochDedup": {
+      "epoch": 0,
+      "injectionsBefore": 0,
+      "injectionsAfterStep3": 0,
+      "injectionsAfterStep4": 0,
+      "step2Injection": true,
+      "step3Injection": false,
+      "step4Injection": false,
+      "factIds": [],
+      "uniqueFactIds": [],
+      "allFactsUnique": true
+    },
+    "compactionOnlyNeeded": {
+      "rows": [
+        {
+          "factId": "F-P6-TIME",
+          "retention": "lost",
+          "taskRelevant": true,
+          "needsReinjection": true
+        },
+        {
+          "factId": "F-P6-TAX",
+          "retention": "lost",
+          "taskRelevant": false,
+          "needsReinjection": false
+        }
+      ],
+      "relevantRecovered": true,
+      "irrelevantNotRecovered": true,
+      "compactionJsonSha256": "a6695f22decf095a8fedd48e4832ae9578c751361ddfd865802044d50a274658"
+    },
+    "taskSwitch": {
+      "before": [
+        "F-P6-TIME",
+        "F-P6-RF",
+        "F-P6-TAX"
+      ],
+      "beforeCandidateIds": [
+        "cand-bf09270d5a26",
+        "cand-608891d9db53",
+        "cand-d607f984d6f9"
+      ],
+      "resetSize": 1,
+      "after": [
+        {
+          "candidateId": "cand-2a77fa0a7101",
+          "nativeId": "F-P6-TAX",
+          "statement": "税务申报的截止日期是每月 15 日。",
+          "status": "retrieved"
+        }
+      ],
+      "oldCandidatesGone": true,
+      "taskGeneration": 1,
+      "goal": "另外还有一个完全无关的税务申报问题，帮我整理材料。",
+      "noRfInherited": true,
+      "step2HadRf": true
+    },
+    "restart": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "schemaVersion": null,
+      "stateRestored": null,
+      "newInjection": null,
+      "checks": {
+        "snapshotExists": true,
+        "schema2": true,
+        "taskModelPersisted": true,
+        "poolPersisted": true,
+        "historicalProvenancePersisted": true,
+        "restoreEventObserved": true,
+        "taskGenerationMatched": true,
+        "restoredFactsCount": true,
+        "noInFlightRequestRestored": true,
+        "defaultOffHonored": true,
+        "noAppendPendingAsDelivery": true,
+        "priorKnowledgeStillVisibleAsHistory": true,
+        "noNewMemoryBlock": true
+      },
+      "allChecksPass": true,
+      "fileSha256": "1ba8ade3b36478fe7e4d99840963b15439b9dd9cacdafa40c6842d0e1fee1601"
+    },
+    "actualDshRequest": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "sessionId": "session-1f64dd23-e7a3-422b-8693-9639c45398c1",
+      "preInjectionMemoryBlocks": 0,
+      "deliveryMemoryBlocks": 1,
+      "deliveryNeedIds": [
+        "need-ab6c4f0e-5ea5-4728-a67c-a82b4c2ef017"
+      ],
+      "deliveryFacts": [
+        "F201"
+      ],
+      "requestSha256": "fb684a41e081997d1e7a4c171895bc3f59bf18d9435c2625dd66bb17f7e8f219",
+      "checks": {
+        "requestBytesObserved": true,
+        "blockInBody": true,
+        "selectedBeforeRequest": true,
+        "preparedBeforeRequest": true,
+        "needIdMatches": true,
+        "factIdObserved": true,
+        "injectedAuditMatchesSelected": true,
+        "submittedBeforeRequest": true,
+        "persistedBeforeRequest": true,
+        "preRequestHasNoBlock": true
+      },
+      "allChecksPass": true,
+      "fileSha256": "b6a8f1f5145bfc124e0b3b5ddf89f1d415824ed49f097deb26799e1ab32affdd"
+    },
+    "negativeControl": {
+      "step1Injection": false,
+      "step2Injection": false,
+      "step1Block": null,
+      "step2Block": null,
+      "pool": [
+        {
+          "nativeId": "F-P6-COM15-B",
+          "status": "qualified",
+          "relevance": 0.8
+        },
+        {
+          "nativeId": "F-P6-COM15-A",
+          "status": "qualified",
+          "relevance": 0.8
+        }
+      ],
+      "injectedFacts": [],
+      "latestOutcome": null,
+      "latestAbstainReason": "no_selection"
+    }
+  },
+  "checks": [
+    {
+      "name": "1.task-start-predictive-needs",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "2.no-tool-failure-still-has-candidates-and-injection",
+      "ok": true,
+      "detail": {
+        "pool": 1,
+        "injection": true
+      }
+    },
+    {
+      "name": "3.subtask-updates-candidate-pool",
+      "ok": true,
+      "detail": {
+        "semanticVersion": 2,
+        "subGoals": [
+          {
+            "id": "sg-1",
+            "text": "另外，分析 HI2821 的 TSCH 时隙边界和定时调度。",
+            "status": "open"
+          }
+        ],
+        "taskGeneration": 0
+      }
+    },
+    {
+      "name": "4.soft-rejected-candidate-reopens",
+      "ok": true,
+      "detail": "qualified"
+    },
+    {
+      "name": "5.historical-association-keeps-real-source",
+      "ok": true,
+      "detail": 6
+    },
+    {
+      "name": "6.actual-dsh-request-contains-block",
+      "ok": true,
+      "detail": "fb684a41e081997d1e7a4c171895bc3f59bf18d9435c2625dd66bb17f7e8f219"
+    },
+    {
+      "name": "7.no-duplicate-in-same-epoch",
+      "ok": true,
+      "detail": {
+        "epoch": 0,
+        "injectionsBefore": 0,
+        "injectionsAfterStep3": 0,
+        "injectionsAfterStep4": 0,
+        "step2Injection": true,
+        "step3Injection": false,
+        "step4Injection": false,
+        "factIds": [],
+        "uniqueFactIds": [],
+        "allFactsUnique": true
+      }
+    },
+    {
+      "name": "8.compaction-recovers-only-needed",
+      "ok": true,
+      "detail": [
+        {
+          "factId": "F-P6-TIME",
+          "retention": "lost",
+          "taskRelevant": true,
+          "needsReinjection": true
+        },
+        {
+          "factId": "F-P6-TAX",
+          "retention": "lost",
+          "taskRelevant": false,
+          "needsReinjection": false
+        }
+      ]
+    },
+    {
+      "name": "9.task-switch-clears-unrelated",
+      "ok": true,
+      "detail": {
+        "before": [
+          "F-P6-TIME",
+          "F-P6-RF",
+          "F-P6-TAX"
+        ],
+        "beforeCandidateIds": [
+          "cand-bf09270d5a26",
+          "cand-608891d9db53",
+          "cand-d607f984d6f9"
+        ],
+        "resetSize": 1,
+        "after": [
+          {
+            "candidateId": "cand-2a77fa0a7101",
+            "nativeId": "F-P6-TAX",
+            "statement": "税务申报的截止日期是每月 15 日。",
+            "status": "retrieved"
+          }
+        ],
+        "oldCandidatesGone": true,
+        "taskGeneration": 1,
+        "goal": "另外还有一个完全无关的税务申报问题，帮我整理材料。",
+        "noRfInherited": true,
+        "step2HadRf": true
+      }
+    },
+    {
+      "name": "10.restart-restores-safely-without-new-injection",
+      "ok": true,
+      "detail": {
+        "snapshotExists": true,
+        "schema2": true,
+        "taskModelPersisted": true,
+        "poolPersisted": true,
+        "historicalProvenancePersisted": true,
+        "restoreEventObserved": true,
+        "taskGenerationMatched": true,
+        "restoredFactsCount": true,
+        "noInFlightRequestRestored": true,
+        "defaultOffHonored": true,
+        "noAppendPendingAsDelivery": true,
+        "priorKnowledgeStillVisibleAsHistory": true,
+        "noNewMemoryBlock": true
+      }
+    },
+    {
+      "name": "negative.task-spec-complete-no-unnecessary-injection",
+      "ok": true,
+      "detail": {
+        "step1Injection": false,
+        "step2Injection": false,
+        "step1Block": null,
+        "step2Block": null,
+        "pool": [
+          {
+            "nativeId": "F-P6-COM15-B",
+            "status": "qualified",
+            "relevance": 0.8
+          },
+          {
+            "nativeId": "F-P6-COM15-A",
+            "status": "qualified",
+            "relevance": 0.8
+          }
+        ],
+        "injectedFacts": [],
+        "latestOutcome": null,
+        "latestAbstainReason": "no_selection"
+      }
+    }
+  ],
+  "passed": true,
+  "failed": []
+}

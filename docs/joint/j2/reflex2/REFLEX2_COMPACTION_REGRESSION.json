@@ -1,0 +1,192 @@
+{
+  "schema": "reflex2.compaction-regression.v1",
+  "createdAt": "2026-12-10T08:25:59.651Z",
+  "status": "PASS_WITH_LIMITATIONS",
+  "retentionStates": [
+    "retained_full",
+    "retained_partial",
+    "condition_lost",
+    "evidence_lost",
+    "lost",
+    "unknown"
+  ],
+  "cases": [
+    {
+      "id": "A",
+      "description": "summary keeps the body but loses the condition",
+      "inputSummary": "timeout is 300 ms; verified at topic://F-A",
+      "result": {
+        "factId": "F-A",
+        "nativeId": "F-A",
+        "statement": "timeout is 300 ms",
+        "topicUri": "topic://F-A",
+        "needIds": [
+          "n-10"
+        ],
+        "seq": 10,
+        "retention": "condition_lost",
+        "retentionBasis": "exact_claim_condition_missing",
+        "conditions": [
+          "mode=cold"
+        ],
+        "conditionsRetained": false,
+        "evidenceRetained": true,
+        "visibility": "visible",
+        "similarity": 1,
+        "taskRelevant": true,
+        "needsReinjection": true
+      }
+    },
+    {
+      "id": "B",
+      "description": "summary keeps the body but loses source/evidence markers",
+      "inputSummary": "timeout is 300 ms",
+      "result": {
+        "factId": "F-B",
+        "nativeId": "F-B",
+        "statement": "timeout is 300 ms",
+        "topicUri": "topic://F-B",
+        "needIds": [
+          "n-10"
+        ],
+        "seq": 10,
+        "retention": "evidence_lost",
+        "retentionBasis": "exact_claim_evidence_marker_missing",
+        "conditions": [],
+        "conditionsRetained": true,
+        "evidenceRetained": false,
+        "visibility": "visible",
+        "similarity": 1,
+        "taskRelevant": true,
+        "needsReinjection": true
+      }
+    },
+    {
+      "id": "C",
+      "description": "different wording retains the complete proposition under the deterministic paraphrase guard",
+      "inputSummary": "For TSCH, the 125 us slot boundary plus guard interval is required; verified at topic://F-C.",
+      "result": {
+        "factId": "F-C",
+        "nativeId": "F-C",
+        "statement": "TSCH requires a 125 us slot boundary and guard interval",
+        "topicUri": "topic://F-C",
+        "needIds": [
+          "n-10"
+        ],
+        "seq": 10,
+        "retention": "retained_full",
+        "retentionBasis": "paraphrase_coverage_deterministic_not_semantic_proof",
+        "conditions": [],
+        "conditionsRetained": true,
+        "evidenceRetained": true,
+        "visibility": "mentioned",
+        "similarity": 0.833,
+        "taskRelevant": false,
+        "needsReinjection": false
+      }
+    },
+    {
+      "id": "D",
+      "description": "two consecutive compactions keep separate epoch decisions",
+      "result": {
+        "firstEpoch": 1,
+        "firstRetention": "retained_full",
+        "secondEpoch": 2,
+        "secondRetention": "condition_lost",
+        "latestEpoch": 2
+      }
+    },
+    {
+      "id": "E",
+      "description": "knowledge is not recovered when the current task no longer needs it",
+      "inputSummary": "TSCH timing uses 125 us slots",
+      "result": {
+        "factId": "F-E",
+        "nativeId": "F-E",
+        "statement": "TSCH requires a 125 us slot boundary and guard interval",
+        "topicUri": "topic://F-E",
+        "needIds": [
+          "n-10"
+        ],
+        "seq": 10,
+        "retention": "retained_partial",
+        "retentionBasis": "mentioned_only_or_paraphrase_below_guard",
+        "conditions": [],
+        "conditionsRetained": true,
+        "evidenceRetained": false,
+        "visibility": "mentioned",
+        "similarity": 0.667,
+        "taskRelevant": false,
+        "needsReinjection": false
+      }
+    },
+    {
+      "id": "G",
+      "description": "an unusable summary remains unknown and is not promoted",
+      "inputSummary": "hmm",
+      "result": {
+        "factId": "F-G",
+        "nativeId": "F-G",
+        "statement": "timeout is 300 ms",
+        "topicUri": "topic://F-G",
+        "needIds": [
+          "n-10"
+        ],
+        "seq": 10,
+        "retention": "unknown",
+        "retentionBasis": "summary_unavailable_or_too_short",
+        "conditions": [],
+        "conditionsRetained": true,
+        "evidenceRetained": false,
+        "visibility": "absent",
+        "similarity": 0,
+        "taskRelevant": true,
+        "needsReinjection": true
+      }
+    },
+    {
+      "id": "F",
+      "description": "an async recall completing after compaction cannot merge into the new ContextEpoch",
+      "test": "test/integration/reflex2-compaction-recall.test.mjs",
+      "status": "pass",
+      "assertions": [
+        "stale result does not create a candidate bucket",
+        "stale result is not indexed into facts",
+        "async_recall_stale reason task_boundary_changed is logged"
+      ]
+    }
+  ],
+  "testRun": {
+    "command": "--test test/unit/compaction-regression.test.mjs test/integration/reflex2-compaction-recall.test.mjs",
+    "exitCode": 0,
+    "pass": 7,
+    "fail": 0,
+    "stdoutTail": [
+      "✔ C a complete paraphrase is retained without exact string containment (0.5116ms)",
+      "✔ D two compactions retain separate epoch decisions (3.8902ms)",
+      "✔ E knowledge retained for one task is not reinjected after the task changes (0.5416ms)",
+      "✔ G an unusable summary stays unknown and does not claim retention (0.3394ms)",
+      "ℹ tests 7",
+      "ℹ suites 0",
+      "ℹ pass 7",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 273.9072"
+    ]
+  },
+  "limitations": [
+    "retained_full for a paraphrase is deterministic token/number/negation coverage, not independent semantic verification; the basis is recorded per row.",
+    "Summary quality is evaluated only against the delivered fact records known to the tracker; unknown summaries are not guessed.",
+    "This run uses synthetic compaction events and a fake async recall scheduler. It proves the state machine and stale-result guard, not production compaction policy."
+  ],
+  "sourceSha256": {
+    "core/session/context-epoch.mjs": "f74da8aba2c6d2a0a54556af8259820de9f851945fd83fca41b7628fdfe575bd",
+    "test/unit/compaction-regression.test.mjs": "bcc11f99390ca0d03c37a73a5417b2ec6b0dc984caf40c70ceed32754025e453",
+    "test/integration/reflex2-compaction-recall.test.mjs": "eca78a37f68ef7e7807dbffd9c1389ceb8b0babf1b238b72582bd12ae4f581a2"
+  },
+  "productionAccess": false,
+  "realModelCalls": 0,
+  "realEmbeddingCalls": 0
+}

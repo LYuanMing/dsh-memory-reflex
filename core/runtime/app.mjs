@@ -51,6 +51,7 @@ import { CompactionTracker } from "../session/context-epoch.mjs";
 import { SessionTaskModel } from "../session/task-model.mjs";
 import { generatePredictiveNeeds } from "../session/predictive-needs.mjs";
 import { RollingCandidatePool } from "../session/candidate-pool.mjs";
+import { SessionArchiveAdapter } from "../session/session-archive.mjs";
 import { recoverSurfaceInjections } from "../state/recover.mjs";
 import { ContextKnowledge, contextUnitsFromLog, contextUnitsFromMessages, declarativeUserText, mergeContextUnits } from "../context/awareness.mjs";
 import { BgeEmbeddingClient } from "../retrieval/embedding.mjs";
@@ -173,7 +174,29 @@ export class MemoryReflexApp {
         codeVersion: process.env.REFLEX_CODE_VERSION ?? null
       })
       : null);
-    this.persistence = deps.persistence ?? (this.config.persistence.enabled ? new SessionPersistence({ dir: this.config.persistence.dir, ttlSec: this.config.persistence.ttlSec, maxFacts: this.config.limits.maxFactsTracked }) : null);
+    this.persistence = deps.persistence ?? (this.config.persistence.enabled ? new SessionPersistence({
+      dir: this.config.persistence.dir,
+      ttlSec: this.config.persistence.ttlSec,
+      maxFacts: this.config.limits.maxFactsTracked,
+      maxCandidates: this.config.persistence.maxCandidates,
+      maxReflex2Bytes: this.config.persistence.maxReflex2Bytes
+    }) : null);
+    this.sessionArchive = deps.sessionArchive ?? (this.config.reflex2?.enabled && this.config.reflex2?.historical?.enabled
+      ? new SessionArchiveAdapter({
+        root: this.config.reflex2.historical.root,
+        user: this.config.reflex2.historical.user,
+        scopeUri: this.config.scope.scopeUri,
+        topicRoot: this.config.reflex2.historical.topicRoot || null,
+        maxSessions: this.config.reflex2.historical.maxSessions,
+        topSessions: this.config.reflex2.historical.topSessions,
+        maxArchivesPerSession: this.config.reflex2.historical.maxArchivesPerSession,
+        maxBytes: this.config.reflex2.historical.maxBytes,
+        maxCandidates: this.config.reflex2.historical.maxCandidates,
+        minScore: this.config.reflex2.historical.minScore,
+        cacheTtlMs: this.config.reflex2.historical.cacheTtlMs,
+        factProvider: deps.historicalFactProvider ?? null
+      })
+      : null);
     // Context awareness is computed from the visible session surface, never from
     // the injected ledger alone. Embeddings are optional and only guide
     // candidate discovery; equality is still decided by lexical/value checks.
@@ -898,7 +921,10 @@ export class MemoryReflexApp {
     state.reflex2LastUserText = body;
     const snapshot = state.taskModel.applyUserMessage(body, { messageId, at: new Date().toISOString() });
     this.loggers.decisions.write("reflex2_task_model_user", {
-      sessionId: state.sessionId, version: snapshot.version, goalChars: snapshot.primaryGoal.length,
+      sessionId: state.sessionId, version: snapshot.version,
+      semanticVersion: snapshot.semanticVersion ?? null,
+      taskGeneration: snapshot.taskGeneration ?? state.taskModel.taskGeneration ?? 0,
+      goalChars: snapshot.primaryGoal.length,
       entities: snapshot.entities.length, openQuestions: snapshot.openQuestions.length
     });
     return snapshot;
@@ -928,11 +954,80 @@ export class MemoryReflexApp {
     }
     return added;
   }
+  async associateHistoricalForTask(state, { step = 0 } = {}) {
+    if (!this.reflex2On() || !this.sessionArchive) return null;
+    const generation = state.taskModel?.taskGeneration ?? state.taskGeneration ?? 0;
+    if (state.historicalAssociation?.taskGeneration === generation) return state.historicalAssociation;
+    const task = state.taskModel;
+    const taskText = task?.taskText?.() ?? task?.primaryGoal ?? state.taskSummary ?? "";
+    const entities = [...(task?.entities ?? [])].slice(0, 16);
+    const project = this.config.scope.project ?? "";
+    let result = null;
+    try {
+      result = await this.sessionArchive.search({ taskText, entities, project, taskGeneration: generation, limit: this.config.reflex2.historical.topSessions });
+    } catch (error) {
+      state.historicalAssociation = {
+        schema: "reflex2.session-association.v1", status: "failed", taskGeneration: generation,
+        at: new Date().toISOString(), sessions: [], facts: [], unresolved: [], limitations: [String(error?.message ?? error)].slice(0, 4)
+      };
+      this.loggers.failures.write("reflex2_historical_association_failed", {
+        sessionId: state.sessionId, step, taskGeneration: generation, error: String(error?.message ?? error)
+      });
+      return state.historicalAssociation;
+    }
+    let added = 0;
+    let merged = 0;
+    const candidateIds = [];
+    for (const row of result.facts ?? []) {
+      const fact = row?.fact;
+      if (!fact?.statement) continue;
+      const lexical = bigramContainment(taskText, fact.statement);
+      const relevance = Math.max(0, Math.min(1, Math.max(Number(row.score) || 0, lexical)));
+      const existed = state.rollingPool?.get(fact) ?? null;
+      const entry = state.rollingPool?.add(fact, {
+        origin: "historical_session", needId: null, subGoalId: null,
+        relevance, status: "retrieved", contextEpoch: state.epoch,
+        why: "historical_session:" + (row.historicalSources?.[0]?.sessionId ?? "unknown"),
+        step, at: new Date().toISOString(), historicalSources: row.historicalSources ?? [],
+        taskGeneration: generation
+      });
+      if (entry) {
+        candidateIds.push(entry.candidateId);
+        if (existed) merged++;
+        else added++;
+      }
+    }
+    state.historicalAssociation = {
+      schema: result.schema, status: "ready", taskGeneration: generation, at: result.at,
+      scannedSessions: result.scannedSessions, selectedSessions: result.selectedSessions,
+      sessions: (result.sessions ?? []).map((row) => ({
+        sessionId: row.sessionId, score: row.score, title: row.title, updatedAt: row.updatedAt,
+        messageCount: row.messageCount, commitCount: row.commitCount,
+        archives: row.archives ?? [], topics: (row.topics ?? []).map((topic) => ({ topicUri: topic.topicUri, archiveUri: topic.archiveUri, facts: topic.facts }))
+      })),
+      candidateIds, candidateCount: candidateIds.length, added, merged,
+      unresolved: (result.unresolved ?? []).slice(0, 16),
+      limitations: (result.limitations ?? []).slice(0, 16),
+      facts: [] // The pool owns bounded fact snapshots; the status view only carries provenance.
+    };
+    this.loggers.decisions.write("reflex2_historical_association", {
+      sessionId: state.sessionId, step, taskGeneration: generation,
+      scanned: result.scannedSessions, selected: result.selectedSessions,
+      facts: candidateIds.length, added, merged, unresolved: result.unresolved?.length ?? 0,
+      limitations: result.limitations ?? []
+    });
+    return state.historicalAssociation;
+  }
   addPredictiveNeeds(state, view, { step = 0, epoch = 0, mode = this.mode, runtimeGateEnabled = false } = {}) {
     if (!this.reflex2On() || !this.config.reflex2.predictiveNeeds || !state?.taskModel) return [];
-    const version = state.taskModel.version;
-    if (state.predictiveVersion === version) return [];
-    state.predictiveVersion = version;
+    // Only a material task-model revision may regenerate predictive Needs.
+    // Tool steps and ordinary assistant messages advance version but must not
+    // trigger another full predictive recall.
+    const version = state.taskModel.semanticVersion ?? state.taskModel.version;
+    const generation = state.taskModel.taskGeneration ?? 0;
+    if (state.predictiveSemanticVersion === version && state.predictiveTaskGeneration === generation) return [];
+    state.predictiveSemanticVersion = version;
+    state.predictiveTaskGeneration = generation;
     const generated = generatePredictiveNeeds({
       taskModel: state.taskModel,
       step, epoch,
@@ -941,6 +1036,8 @@ export class MemoryReflexApp {
     const added = [];
     for (const need of generated) {
       if (state.needs.has(need.id)) continue;
+      need.taskGeneration = generation;
+      if (need.source && typeof need.source === "object") need.source.taskGeneration = generation;
       state.needs.set(need.id, need);
       state.needBasis ??= new Map();
       state.needBasis.set(need.id, { type: "predictive", tool: null, text: need.question ?? "", isError: false, failureClass: null, step, turn: state.turn });
@@ -950,7 +1047,12 @@ export class MemoryReflexApp {
         sessionId: state.sessionId, needId: need.id, kind: need.kind, question: need.question,
         taskVersion: version, epoch, step
       });
-      if (runtimeGateEnabled && mode !== "off") {
+      const poolMatch = state.rollingPool?.candidatesForNeed(need, { limit: 4 }) ?? [];
+      if (poolMatch.length) {
+        this.loggers.decisions.write("reflex2_predictive_pool_hit", {
+          sessionId: state.sessionId, needId: need.id, candidates: poolMatch.map((item) => item.candidateId), step
+        });
+      } else if (runtimeGateEnabled && mode !== "off") {
         this.scheduleRecall({ state, need, mode, reason: "predictive_task_model" });
       }
     }
@@ -974,7 +1076,9 @@ export class MemoryReflexApp {
       view.candidates.set(need.id, { facts, source: "rolling_pool", expiresAtStep: step + 2 });
       applied++;
       this.loggers.decisions.write("reflex2_pool_served", {
-        sessionId: state.sessionId, needId: need.id, facts: facts.map((fact) => fact.id), step
+        sessionId: state.sessionId, needId: need.id, facts: facts.map((fact) => fact.id), step,
+        taskGeneration: state.taskModel?.taskGeneration ?? state.taskGeneration ?? 0,
+        candidateEpoch: state.epoch
       });
     }
     return applied;
@@ -1443,6 +1547,7 @@ export class MemoryReflexApp {
       agentId: state.agentId,
       contextEpoch: state.epoch,
       taskKey: state.taskFrame?.question ?? state.taskSummary ?? null,
+      taskGeneration: state.taskModel?.taskGeneration ?? state.taskGeneration ?? 0,
       mode
     };
     const meta = state.recallMeta.get(need.id) ?? {
@@ -1474,16 +1579,18 @@ export class MemoryReflexApp {
     state.recallMeta.set(need.id, meta);
     const publishReady = async ({ facts, extraFacts = [], result, durationMs, partial = false }) => {
         const currentTask = state.taskFrame?.question ?? state.taskSummary ?? null;
+        const currentGeneration = state.taskModel?.taskGeneration ?? state.taskGeneration ?? 0;
         const stale = state.sessionId !== scope.sessionId
           || state.agentId !== scope.agentId
           || state.epoch !== scope.contextEpoch
+          || currentGeneration !== scope.taskGeneration
           || (scope.taskKey !== null && currentTask !== null && currentTask !== scope.taskKey)
           || this.mode !== scope.mode;
         if (stale) {
           this.loggers.decisions.write("async_recall_stale", {
             sessionId: state.sessionId, needId: need.id, stepAtReady: state.step,
             reason: "task_boundary_changed", partial, durationMs: durationMs ?? null,
-            scheduled: scope, current: { contextEpoch: state.epoch, taskKey: currentTask, mode: this.mode }
+            scheduled: scope, current: { contextEpoch: state.epoch, taskKey: currentTask, taskGeneration: currentGeneration, mode: this.mode }
           });
           return;
         }
@@ -1581,7 +1688,9 @@ export class MemoryReflexApp {
         sessionId: state.sessionId,
         softLimit: this.config.reflex2.poolSoftLimit,
         hardLimit: this.config.reflex2.poolHardLimit,
-        ttlSteps: this.config.reflex2.poolTtlSteps
+        ttlSteps: this.config.reflex2.poolTtlSteps,
+        maxBytes: this.config.reflex2.poolMaxBytes,
+        taskGeneration: state.taskModel.taskGeneration ?? 0
       });
     }
     this.runtimeInjection.ensure(state.sessionId);
@@ -1838,11 +1947,43 @@ export class MemoryReflexApp {
       }
     }
     const view = this.view(state, mode);
+    const taskGenerationBeforeObservation = state.taskModel?.taskGeneration ?? 0;
+    const transitionBeforeObservation = state.taskModel?.lastTransition?.at ?? null;
     if (this.reflex2On()) {
       for (const m of payload.messages ?? []) {
         if (isRealUserMessage(m)) this.observeTaskModelUser(state, contentText(m), m.id ?? null);
         else if (isAssistantTextMessage(m)) this.observeTaskModelAssistant(state, m);
       }
+    }
+    // A new independent task or a user correction invalidates the previous
+    // task's pool. This is deliberately narrower than "any new user message":
+    // continuing/subtask turns keep the pool and let relevance re-evaluate it.
+    const observedTransition = state.taskModel?.lastTransition ?? null;
+    const taskTransitionNew = Boolean(observedTransition && observedTransition.at !== transitionBeforeObservation);
+    if (taskTransitionNew) state.reflex2LastTransitionAt = observedTransition.at;
+    const currentTaskGeneration = state.taskModel?.taskGeneration ?? 0;
+    const taskBoundaryChanged = currentTaskGeneration !== taskGenerationBeforeObservation
+      || (taskTransitionNew && ["new_task", "correction"].includes(observedTransition?.type));
+    if (this.reflex2On() && (taskBoundaryChanged || currentTaskGeneration !== (state.taskGeneration ?? 0))) {
+      const reset = state.rollingPool?.reset("task_changed", { taskGeneration: currentTaskGeneration }) ?? null;
+      for (const oldNeed of state.needs.values()) {
+        if (!["open", "partially_satisfied"].includes(oldNeed.status)) continue;
+        if (oldNeed.source?.kind !== "predictive") continue;
+        if ((oldNeed.taskGeneration ?? 0) === currentTaskGeneration) continue;
+        transitionNeed(oldNeed, "expired", {
+          closedAtStep: payload.step, closedBy: "task_changed", taskGeneration: currentTaskGeneration
+        });
+        state.candidates.delete(oldNeed.id);
+      }
+      state.taskGeneration = currentTaskGeneration;
+      state.historicalAssociation = null;
+      this.loggers.decisions.write("reflex2_task_boundary", {
+        sessionId: state.sessionId, step: payload.step,
+        previousGeneration: taskGenerationBeforeObservation, taskGeneration: currentTaskGeneration,
+        transition: observedTransition?.type ?? null, poolReset: reset
+      });
+    } else if (currentTaskGeneration !== (state.taskGeneration ?? 0)) {
+      state.taskGeneration = currentTaskGeneration;
     }
     for (const expired of this.transactions.expire(payload.step)) this.controller.onExpired(expired, state);
     const stimuli = [];
@@ -1901,6 +2042,12 @@ export class MemoryReflexApp {
       state.postGateBackfillThisTurn = 0;
     }
     state.poolTaskKey = currentTaskKey;
+    if (this.reflex2On() && newUserTurn && this.sessionArchive) {
+      // P6 discovery is one bounded association per task generation, not a
+      // scan on every step/tool result. A late result is added to the unified
+      // pool and still passes every existing qualification/selection gate.
+      await this.associateHistoricalForTask(state, { step: payload.step });
+    }
     this.refreshDecisionFrame(state, stimuli.at(-1) ?? null, view, { log: true });
     const syncNeeds = [];
     let stimulusNeedCount = 0;
@@ -2149,6 +2296,10 @@ export class MemoryReflexApp {
       // The current user request, used to revoke a fact whose stated condition
       // the task explicitly negates ("we are not running VLM").
       taskText: state.taskFrame?.question ?? state.decisionFrame?.question ?? "",
+      // Deterministic visibility fallback: selection must not inject a fact the
+      // current request already states, even when optional context awareness/
+      // P3 Delta are off. p3Trust keeps the stricter qualifier-aware copy.
+      visibleText,
       // P3 trust context. The text is the actual serialized request surface
       // (current messages plus non-compacted injections), not candidate metadata.
       p3Trust: {
@@ -2944,20 +3095,79 @@ export class MemoryReflexApp {
         ? "shadow_only"
         : (gate.enabled ? "active" : "disabled");
     const state = this.store.get(key);
-    const reflex2 = state && this.reflex2On() ? {
-      enabled: true,
-      taskModel: state.taskModel?.snapshot() ?? null,
-      candidatePool: state.rollingPool?.snapshot() ?? null,
-      candidateStats: state.rollingPool?.stats() ?? null,
-      compactionEpochs: (state.compactionEpochs ?? []).length,
-      latestCompaction: state.lastCompactionEpoch ? {
-        epoch: state.lastCompactionEpoch.epoch,
-        compactionId: state.lastCompactionEpoch.compactionId,
-        shadowedSeqs: state.lastCompactionEpoch.shadowedSeqs,
-        needsReinjection: state.lastCompactionEpoch.needsReinjection,
-        retention: state.lastCompactionEpoch.retention
-      } : null
-    } : null;
+    let reflex2 = null;
+    if (state && this.reflex2On()) {
+      const currentEpoch = state.epoch ?? 0;
+      const records = [...state.injections.values()];
+      const delivered = records.filter((record) => record.contextEpoch === currentEpoch && !record.compacted).map((record) => ({
+        messageId: record.messageId ?? null,
+        needId: record.needId ?? null,
+        needIds: (record.needs ?? []).map((need) => need.id),
+        factIds: (record.facts ?? []).map((fact) => fact.id),
+        tokens: record.tokens ?? null,
+        contextEpoch: record.contextEpoch ?? null,
+        seq: record.seq ?? null,
+        source: record.need?.source?.kind ?? "active"
+      }));
+      const deliveredFactIds = new Set(delivered.flatMap((row) => row.factIds));
+      const pool = state.rollingPool?.snapshot({ includeFacts: true }) ?? [];
+      const candidatePool = pool.map((entry) => ({
+        ...entry,
+        fact: undefined,
+        statement: entry.fact?.statement ?? null,
+        nativeId: entry.fact?.nativeId ?? null,
+        topicUri: entry.fact?.topicUri ?? entry.fact?.sourceUri ?? null,
+        sourceUri: entry.fact?.sourceUri ?? null,
+        evidenceStatus: entry.fact?.evidenceStatus ?? null,
+        evidenceLevel: entry.fact?.evidenceLevel ?? null,
+        conditions: entry.fact?.conditions ?? [],
+        exceptions: entry.fact?.exceptions ?? [],
+        inCurrentContext: deliveredFactIds.has(entry.fact?.id)
+      }));
+      const reinjected = records.filter((record) => record.need?.source?.kind === "recovery"
+        || (record.needs ?? []).some((need) => need?.source?.kind === "recovery")).map((record) => ({
+        messageId: record.messageId ?? null,
+        needId: record.needId ?? null,
+        factIds: (record.facts ?? []).map((fact) => fact.id),
+        contextEpoch: record.contextEpoch ?? null,
+        recoveryOf: record.need?.recoveryOf ?? null,
+        reason: record.need?.recoveryReason ?? record.need?.source?.reason ?? null
+      }));
+      reflex2 = {
+        enabled: true,
+        taskModel: state.taskModel?.snapshot() ?? null,
+        candidatePool,
+        candidateStats: state.rollingPool?.stats() ?? null,
+        compactionEpochs: (state.compactionEpochs ?? []).length,
+        contextEpoch: {
+          current: currentEpoch,
+          lastCompactedAt: state.lastCompactionEpoch?.createdAt ?? null,
+          delivered,
+          reinjected,
+          deliveredFactCount: deliveredFactIds.size,
+          retention: state.lastCompactionEpoch ? {
+            epoch: state.lastCompactionEpoch.epoch,
+            compactionId: state.lastCompactionEpoch.compactionId,
+            shadowedSeqs: state.lastCompactionEpoch.shadowedSeqs,
+            needsReinjection: state.lastCompactionEpoch.needsReinjection,
+            rows: state.lastCompactionEpoch.retention,
+            retainedFull: state.lastCompactionEpoch.retention.filter((item) => item.retention === "retained_full"),
+            lost: state.lastCompactionEpoch.retention.filter((item) => item.retention === "lost"),
+            partial: state.lastCompactionEpoch.retention.filter((item) => item.retention === "retained_partial"),
+            conditionLost: state.lastCompactionEpoch.retention.filter((item) => item.retention === "condition_lost"),
+            evidenceLost: state.lastCompactionEpoch.retention.filter((item) => item.retention === "evidence_lost"),
+            unknown: state.lastCompactionEpoch.retention.filter((item) => item.retention === "unknown")
+          } : null
+        },
+        latestCompaction: state.lastCompactionEpoch ? {
+          epoch: state.lastCompactionEpoch.epoch,
+          compactionId: state.lastCompactionEpoch.compactionId,
+          shadowedSeqs: state.lastCompactionEpoch.shadowedSeqs,
+          needsReinjection: state.lastCompactionEpoch.needsReinjection,
+          retention: state.lastCompactionEpoch.retention
+        } : null
+      };
+    }
     return {
       ...gate,
       reflex2,

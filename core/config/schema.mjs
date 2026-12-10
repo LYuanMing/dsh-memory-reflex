@@ -33,7 +33,25 @@ export const DEFAULT_CONFIG = Object.freeze({
     maxPredictiveNeeds: 6,
     poolSoftLimit: 32,
     poolHardLimit: 64,
-    poolTtlSteps: 24
+    poolTtlSteps: 24,
+    poolMaxBytes: 131072,
+    // P6 is read-only and opt-in. The adapter reads bounded session metadata
+    // and memory_diff topic references, then resolves facts through an explicit
+    // frozen topic root or read-only fact provider. It never scans all sessions
+    // on every step and never treats archive text as a fact.
+    historical: {
+      enabled: false,
+      root: "",
+      user: "",
+      topicRoot: "",
+      maxSessions: 64,
+      topSessions: 4,
+      maxArchivesPerSession: 3,
+      maxBytes: 65536,
+      maxCandidates: 16,
+      minScore: 0.12,
+      cacheTtlMs: 30000
+    }
   },
   scope: {
     scopeUri: "",
@@ -364,7 +382,9 @@ export const DEFAULT_CONFIG = Object.freeze({
   persistence: {
     enabled: false,
     dir: "state/sessions",
-    ttlSec: 604800
+    ttlSec: 604800,
+    maxCandidates: 64,
+    maxReflex2Bytes: 262144
   },
   feedback: {
     enabled: true,
@@ -510,6 +530,31 @@ export function normalizeConfig(user = {}) {
     if (!Number.isInteger(reflex2[key]) || reflex2[key] < 1) throw new ConfigError("reflex2." + key + " must be a positive integer", { value: reflex2[key] });
   }
   if (reflex2.poolSoftLimit > reflex2.poolHardLimit) throw new ConfigError("reflex2.poolSoftLimit must be <= poolHardLimit", {});
+  if (!Number.isInteger(reflex2.poolMaxBytes) || reflex2.poolMaxBytes < 4096 || reflex2.poolMaxBytes > 1048576) {
+    throw new ConfigError("reflex2.poolMaxBytes must be within [4096, 1048576]", { value: reflex2.poolMaxBytes });
+  }
+  const historical = reflex2.historical;
+  if (!historical || typeof historical !== "object") throw new ConfigError("reflex2.historical must be an object", {});
+  if (typeof historical.enabled !== "boolean") throw new ConfigError("reflex2.historical.enabled must be boolean", {});
+  for (const key of ["root", "user", "topicRoot"]) {
+    if (typeof historical[key] !== "string") throw new ConfigError("reflex2.historical." + key + " must be a string", {});
+  }
+  if (historical.enabled && (!historical.root.trim() || !historical.user.trim())) {
+    throw new ConfigError("reflex2.historical requires root and user when enabled", {});
+  }
+  for (const key of ["maxSessions", "topSessions", "maxArchivesPerSession", "maxBytes", "maxCandidates"]) {
+    if (!Number.isInteger(historical[key]) || historical[key] < 1) throw new ConfigError("reflex2.historical." + key + " must be a positive integer", { value: historical[key] });
+  }
+  if (historical.topSessions > historical.maxSessions) throw new ConfigError("reflex2.historical.topSessions must be <= maxSessions", {});
+  if (historical.maxSessions > 512 || historical.topSessions > 16 || historical.maxCandidates > 64 || historical.maxBytes > 1048576) {
+    throw new ConfigError("reflex2.historical bounds exceeded", {});
+  }
+  if (!Number.isFinite(historical.minScore) || historical.minScore < 0 || historical.minScore > 1) {
+    throw new ConfigError("reflex2.historical.minScore must be within [0, 1]", { value: historical.minScore });
+  }
+  if (!Number.isFinite(historical.cacheTtlMs) || historical.cacheTtlMs < 0 || historical.cacheTtlMs > 600000) {
+    throw new ConfigError("reflex2.historical.cacheTtlMs must be within [0, 600000]", { value: historical.cacheTtlMs });
+  }
   if (!["notice", "recall", "snapshot"].includes(cfg.injection.form)) {
     throw new ConfigError("injection.form must be notice|recall|snapshot", { value: cfg.injection.form });
   }
@@ -524,6 +569,12 @@ export function normalizeConfig(user = {}) {
   }
   if (!Number.isFinite(cfg.persistence.ttlSec) || cfg.persistence.ttlSec < 0) {
     throw new ConfigError("persistence.ttlSec must be >= 0", { value: cfg.persistence.ttlSec });
+  }
+  if (!Number.isInteger(cfg.persistence.maxCandidates) || cfg.persistence.maxCandidates < 1 || cfg.persistence.maxCandidates > 256) {
+    throw new ConfigError("persistence.maxCandidates must be within [1, 256]", { value: cfg.persistence.maxCandidates });
+  }
+  if (!Number.isInteger(cfg.persistence.maxReflex2Bytes) || cfg.persistence.maxReflex2Bytes < 4096 || cfg.persistence.maxReflex2Bytes > 1048576) {
+    throw new ConfigError("persistence.maxReflex2Bytes must be within [4096, 1048576]", { value: cfg.persistence.maxReflex2Bytes });
   }
   if (!Number.isFinite(cfg.feedback.maxAgeSteps) || cfg.feedback.maxAgeSteps < 1 || cfg.feedback.maxAgeSteps > 10) {
     throw new ConfigError("feedback.maxAgeSteps must be within [1, 10]", { value: cfg.feedback.maxAgeSteps });

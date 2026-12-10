@@ -1,4 +1,4 @@
-import { normalizeSpace, bigramContainment } from "../util/text.mjs";
+import { normalizeSpace, bigramContainment, detectNegation } from "../util/text.mjs";
 import { claimVisibility } from "../knowledge/semantics.mjs";
 import { shortHash } from "../util/hash.mjs";
 
@@ -36,16 +36,103 @@ function flattenStrings(value, out = []) {
   return out;
 }
 
+function flattenConditionValue(value, prefix, out) {
+  if (value == null) return;
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    const text = normalizeSpace(String(value));
+    if (text) out.push(prefix ? prefix + "=" + text : text);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) flattenConditionValue(item, prefix, out);
+    return;
+  }
+  if (typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      flattenConditionValue(item, prefix ? prefix + "." + key : key, out);
+    }
+  }
+}
+
 function conditionStrings(fact) {
   const seen = new Set();
   const out = [];
-  for (const text of flattenStrings([fact?.conditions, fact?.renderedCoverage?.conditions, fact?.exceptions, fact?.renderedCoverage?.exceptions])) {
+  const raw = [];
+  flattenConditionValue(fact?.conditions, "", raw);
+  flattenConditionValue(fact?.renderedCoverage?.conditions, "", raw);
+  flattenConditionValue(fact?.exceptions, "", raw);
+  flattenConditionValue(fact?.renderedCoverage?.exceptions, "", raw);
+  for (const text of raw) {
     if (text.length < 3 || /^\[object Object\]$/.test(text)) continue;
     if (seen.has(text)) continue;
     seen.add(text);
     out.push(text);
   }
   return out.slice(0, 8);
+}
+
+function normalizedWords(text) {
+  return normalizeSpace(String(text ?? ""))
+    .toLowerCase()
+    .replace(/[=_]+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function numericTokens(text) {
+  return (String(text ?? "").match(/-?\d+(?:\.\d+)?/g) ?? []).map((item) => String(Number(item)));
+}
+
+function conditionRetained(summary, condition) {
+  const normalizedSummary = normalizedWords(summary).join(" ");
+  const normalizedCondition = normalizedWords(condition).join(" ");
+  if (!normalizedCondition) return true;
+  if (normalizedSummary.includes(normalizedCondition)) return true;
+  const wanted = normalizedWords(condition);
+  if (wanted.length < 2) return false;
+  const available = new Set(normalizedWords(summary));
+  if (!wanted.every((word) => available.has(word))) return false;
+  const wantedNumbers = numericTokens(condition);
+  const availableNumbers = new Set(numericTokens(summary));
+  return wantedNumbers.every((item) => availableNumbers.has(item));
+}
+
+const PARAPHRASE_STOP = new Set([
+  "the", "a", "an", "and", "or", "of", "to", "for", "in", "on", "at", "with", "plus",
+  "is", "are", "was", "were", "be", "been", "being", "this", "that", "these", "those",
+  "it", "its", "as", "by", "from", "should", "must", "can", "may", "might", "will",
+  "would", "could", "has", "have", "had", "支持", "需要", "必须", "可以", "能够",
+  "并且", "以及", "的", "了", "是", "和", "与", "在", "对", "为", "从", "中", "上",
+  "下", "一个"
+]);
+
+function contentStem(word) {
+  return word
+    .replace(/ies$/i, "y")
+    .replace(/(?:ed|ing|es|s)$/i, "")
+    .replace(/e$/i, "");
+}
+
+function contentTokens(text) {
+  return [...new Set(normalizedWords(text)
+    .filter((word) => !PARAPHRASE_STOP.has(word))
+    .map(contentStem)
+    .filter((word) => word.length >= 2))];
+}
+
+function deterministicParaphraseComplete(statement, summary, visibility) {
+  if (!visibility?.mentioned || Number(visibility?.similarity ?? 0) < 0.78) return false;
+  if (detectNegation(summary)) return false;
+  const wanted = contentTokens(statement);
+  if (wanted.length < 3) return false;
+  const available = new Set(contentTokens(summary));
+  const covered = wanted.filter((word) => available.has(word)).length;
+  if (covered / wanted.length < 0.9) return false;
+  const wantedNumbers = numericTokens(statement);
+  const availableNumbers = new Set(numericTokens(summary));
+  return wantedNumbers.every((item) => availableNumbers.has(item));
 }
 
 function evidenceMarkers(fact) {
@@ -193,19 +280,41 @@ export function evaluateRetention({ records = [], summaryText = "", shadowedSeqs
       const statement = normalizeSpace(fact?.statement ?? "");
       const visibility = statement ? claimVisibility({ visibleText: summary, claim: statement, similarityThreshold: 0.55 }) : { visible: false, exact: false, mentioned: false, similarity: 0 };
       const conditions = conditionStrings(fact);
-      const conditionsRetained = conditions.every((condition) => summary.toLowerCase().includes(condition.toLowerCase()) || bigramContainment(summary, condition) >= 0.8);
+      const conditionsRetained = conditions.every((condition) => conditionRetained(summary, condition));
       const markers = evidenceMarkers(fact);
       const evidenceRetained = markers.length === 0 || markers.some((marker) => summary.toLowerCase().includes(marker.toLowerCase()));
+      const paraphraseComplete = deterministicParaphraseComplete(statement, summary, visibility);
       let retention = "unknown";
+      let retentionBasis = "summary_unavailable_or_too_short";
       if (summary.length >= 8 && statement) {
         if (visibility.visible || visibility.exact) {
-          if (!conditionsRetained) retention = "condition_lost";
-          else if (!evidenceRetained) retention = "evidence_lost";
-          else retention = "retained_full";
+          if (!conditionsRetained) {
+            retention = "condition_lost";
+            retentionBasis = "exact_claim_condition_missing";
+          } else if (!evidenceRetained) {
+            retention = "evidence_lost";
+            retentionBasis = "exact_claim_evidence_marker_missing";
+          } else {
+            retention = "retained_full";
+            retentionBasis = "exact_claim";
+          }
+        } else if (paraphraseComplete) {
+          if (!conditionsRetained) {
+            retention = "condition_lost";
+            retentionBasis = "paraphrase_condition_missing";
+          } else if (!evidenceRetained) {
+            retention = "evidence_lost";
+            retentionBasis = "paraphrase_evidence_marker_missing";
+          } else {
+            retention = "retained_full";
+            retentionBasis = "paraphrase_coverage_deterministic_not_semantic_proof";
+          }
         } else if (visibility.mentioned) {
           retention = "retained_partial";
+          retentionBasis = "mentioned_only_or_paraphrase_below_guard";
         } else {
           retention = "lost";
+          retentionBasis = "claim_not_visible";
         }
       }
       const taskRelevant = !taskText || !statement || bigramContainment(taskText, statement) >= 0.08
@@ -218,6 +327,7 @@ export function evaluateRetention({ records = [], summaryText = "", shadowedSeqs
         needIds: [...new Set(record.needIds ?? (record.needId ? [record.needId] : []))],
         seq,
         retention,
+        retentionBasis,
         conditions: conditions,
         conditionsRetained,
         evidenceRetained,

@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-08T07:45:53.325Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P5_ISOLATED_PASS_WITH_LIMITATIONS",
+  "generatedAt": "2026-12-10T10:03:05.400Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_NOT_VERIFIED",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -24,25 +24,31 @@
       "detail": "Four serial formal runs (A/B/C/D) under the new 4-run budget. D formed the R15 task Need, recalled 3 facts in 173 ms, injected FJ2-001 into the actual first request, passed the hidden judge 10/10, and used 23,617 ledger tokens/6 model requests. C also passed 10/10 without any memory injection, so task benefit is not established. A and B hit the per-run token cap before implementing; A also made 44 tool calls, over the 25-call task limit (not enforced). This is a development pilot, not a holdout and not a statistical result."
     },
     "REFLEX2": {
-      "status": "p0_p5_isolated_pass_with_limitations",
-      "detail": "P0 audit plus isolated P1-P5 implementation and zero-call validation. SessionTaskModel, predictive Needs, RollingCandidatePool, gate append/request-header states and real compaction lifecycle retention are implemented. Production not connected; no real completion/embedding calls; no Active/Tier2/V4. P6/P7 not done."
+      "status": "p0_p6_isolated_pass_with_limitations",
+      "detail": "P0 audit plus isolated P1-P6 implementation and zero-call/actual-DSH-mock validation. SessionTaskModel, predictive/active/recovery Needs, RollingCandidatePool, incremental injection, real compaction retention, read-only historical Session association, schema-2 restart persistence, request-boundary delivery trace and explainability panel are implemented. P6 is PASS_WITH_LIMITATIONS; P7 real-task benefit is NOT_VERIFIED. Production not connected; no real completion/embedding calls; no Active/Tier2/L2/Canary/V4."
+    },
+    "P6": {
+      "status": "pass_with_limitations",
+      "detail": "Read-only historical Session association, unified RollingCandidatePool, task boundary handling, schema-2 persistence, compaction A-G and actual DSH Mock Provider request capture are implemented. P6 uses a local frozen archive/topic root; it does not call or modify production OpenViking."
     }
   },
   "sourceVersions": {
     "reflex": {
-      "commit": "127faec",
+      "commit": "2e85a77",
       "branch": "joint/m14964-integration",
-      "workingTree": "clean; source, harness, T3-R1 results and this readiness file committed on joint/m14964-integration",
+      "workingTree": "P6 source and evidence are uncommitted at this readiness write; unrelated dirty budget/proxy/e2e files are excluded from the delivery commit",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
-      "tests": "639 unit tests pass",
+      "tests": "820 tests: 801 pass, 0 fail, 19 skipped",
       "measuredContentCommit": "127faec",
       "fullFileList": {
         "path": "JOINT_RUNTIME_FILES.json",
         "bytes": 15106,
         "sha256": "800f0334b1fbe8120f1c1fd4bd16c3377d9a00ea1ed751b0966ed66351eed63e"
       },
-      "attributionBaseCommit": "6002379"
+      "attributionBaseCommit": "6002379",
+      "p6Baseline": "2e85a77",
+      "testsDetail": "Full npm test after P6. The original 800 tests remain; 20 new P6 regression tests were added without weakening an existing security gate."
     },
     "memoryOps": {
       "version": "0.1.0",
@@ -128,6 +134,17 @@
       "detail": "A 0/10 (token cap; also 44 tool calls, over the 25-call task limit), B 0/10 (cap, memory delivered), C 10/10 (no memory, cap after solution), D 10/10 (FJ2-001 delivered, 23,617 ledger tokens). D demonstrates delivery and a successful run, not a causal memory benefit, because C also passed without memory.",
       "dRun": "j2-t3r1-d-1796715354835",
       "cRun": "j2-t3r1-c-1796715254576"
+    },
+    "reflex2RealTask": {
+      "status": "PREPARED_NOT_STARTED",
+      "taskId": "reflex2-real-hi2821-tsch-v1",
+      "arms": [
+        "A runtime OFF",
+        "B runtime ON"
+      ],
+      "executionAuthorized": false,
+      "budgetApproved": false,
+      "note": "Two independent runs with the same task, frozen workspace, model and tools. This can test incremental delivery value, not superiority over old Reflex."
     }
   },
   "budget": {
@@ -210,6 +227,12 @@
           "completionTokens": 1397
         }
       }
+    },
+    "reflex2P6": {
+      "newRealModelCalls": 0,
+      "newRealEmbeddingCalls": 0,
+      "requestedRealTaskBudget": "PENDING_USER_APPROVAL",
+      "requestedBudgetPath": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_BUDGET_REQUEST.json"
     }
   },
   "independentReview": {
@@ -235,6 +258,13 @@
       "started": 4,
       "completed": 4,
       "realCompletions": true
+    },
+    "reflex2P6": {
+      "authorizedScope": "P1-P6 isolated implementation, zero-call regression, actual DSH headless with Mock Provider, read-only historical archive association",
+      "productionAccess": false,
+      "realCompletions": false,
+      "realEmbeddings": false,
+      "oldReflexComparison": false
     }
   },
   "releaseGate": {
@@ -250,7 +280,9 @@
       "P0 guard patch not deployed to production",
       "070 status only abstains; partial historical state not surfaced",
       "Independent review absent",
-      "P4-B remains partial and J3 is not authorized"
+      "P4-B remains partial and J3 is not authorized",
+      "P7 is NOT_VERIFIED: the HI2821 A/B task is prepared but has not run and its budget request is pending",
+      "The task-spec-complete negative control uses deterministic visible-statement coverage, not an independently validated semantic completeness judge"
     ]
   },
   "p4b": "PARTIAL",
@@ -260,7 +292,9 @@
     "Resolve the A/B per-run 60k cap behavior before any new task pilot; B delivered FJ2-001/002/003 but searched instead of implementing",
     "Rerun D only after the final routine-tool-refusal classifier is frozen, or explicitly accept that the recorded D run predates that classifier",
     "Obtain independent review of the packaged T3-R1 evidence and the C-without-memory interpretation",
-    "Keep destructive/multi-topic operations in review; do not deploy the Guard; production and J3 remain unauthorized"
+    "Keep destructive/multi-topic operations in review; do not deploy the Guard; production and J3 remain unauthorized",
+    "Run the prepared HI2821 A/B only after the separate real-call budget is approved; do not treat this pair as an old-Reflex comparison",
+    "Keep P7 NOT_VERIFIED until an independent reviewer checks both answers against the frozen evidence"
   ],
   "j2Evidence": {
     "freeze": "docs/joint/j2/J2_FREEZE.json",
@@ -524,6 +558,112 @@
       "Zero-call request evidence is a serialized mock body, not a provider wire capture.",
       "Retention is summary-text/evidence-marker based, not semantic verification.",
       "No real-task experiment or task-benefit claim."
+    ]
+  },
+  "reflex2P6": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "scope": "P6 historical Session association plus the P1-P5 dynamic behaviour needed for the runtime closure",
+    "p7": "NOT_VERIFIED",
+    "productionTouched": false,
+    "realCompletionCalls": 0,
+    "realEmbeddingCalls": 0,
+    "fullSuite": {
+      "tests": 820,
+      "pass": 801,
+      "fail": 0,
+      "skipped": 19
+    },
+    "checks": {
+      "readOnlyArchiveAdapter": true,
+      "authorizedUserAndSessionIdExact": true,
+      "noRawMessagesBecomeFacts": true,
+      "unifiedCandidatePoolNoThirdPool": true,
+      "softRejectsReopenHardGatesStay": true,
+      "taskSwitchClearsUnrelatedCandidates": true,
+      "multiNeedSharedCandidate": true,
+      "asyncLateResultIsolated": true,
+      "schema2RoundTrip": true,
+      "schema1MigrationNoInventedState": true,
+      "defaultOffAfterRestart": true,
+      "noAppendPendingAsDelivery": true,
+      "compactionAG": "7/7 PASS",
+      "zeroCallSuite": "11/11 PASS including task-spec-complete negative control",
+      "actualDshRequestObserved": true,
+      "blockInActualRequestBytes": true,
+      "panelViewsFromRuntimeEvents": true,
+      "taskSpecAlreadyVisibleNotInjected": true
+    },
+    "deliverables": [
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_P6_SESSION_ASSOCIATION.json",
+        "bytes": 41234,
+        "sha256": "9bf4529efa703401dd8e9d765010981a4bf583fc9f2521656a24b85086895201"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_PERSISTENCE_RESULT.json",
+        "bytes": 6393,
+        "sha256": "34550459e58b4876f0f41b0065b53d79d0c030bfd5804fb64fc14ba1d5608dd8"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_RUNTIME_DELIVERY_TRACE.json",
+        "bytes": 8019,
+        "sha256": "de450896e4c84d9c71191e854a6e33f77c70aa1edde2aaebee0938fabd5ad4d1"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_COMPACTION_REGRESSION.json",
+        "bytes": 6471,
+        "sha256": "a6695f22decf095a8fedd48e4832ae9578c751361ddfd865802044d50a274658"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",
+        "bytes": 18622,
+        "sha256": "5a6981baa11a9543fd3c71920c20987cd3e11407cbb7caa58a4d3f2138cf17eb"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_READY.json",
+        "bytes": 9760,
+        "sha256": "e41eeb53d1559e7cb5af225a81e2a1be04044f6be4c12e63cd6a934dc9b7f22c"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_BUDGET_REQUEST.json",
+        "bytes": 1672,
+        "sha256": "6139b1a165153f0bb064bdb400d8a0e36c98128344d7c7c068db3fce5fd08b71"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/task-model.png",
+        "bytes": 92538,
+        "sha256": "f4a74dc22151dcfa014582889e4899fa1971dafcd496909e0eb3b821fe439ea1"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/candidate-pool.png",
+        "bytes": 95770,
+        "sha256": "ace88de29b365d8eb0d1a3843970053fdc95f5fccbe56d78b33df4ad33fa7bcf"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/context-epoch.png",
+        "bytes": 61122,
+        "sha256": "d2b3cded12dfd8f06d39d737074a89258ba16e6e3fc3fe345a3ef8eb7647419e"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/status.json",
+        "bytes": 9097,
+        "sha256": "b4802acccf576e8ebb450c77f886ee9ced27524b33ef603a20e500e9c41facb3"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/index.html",
+        "bytes": 2158,
+        "sha256": "8fc316fa91df02a4992f6d801e907eb891e837099060367bb097db82d98a8121"
+      }
+    ],
+    "limitations": [
+      "The local Session archive has no reliable title/project metadata; discovery uses bounded metadata, recall-log anchors and at most two memory_diff anchors per session.",
+      "A 64 KiB truncated memory_diff is parsed for topic URIs only, not as a complete operation log.",
+      "P6 topic facts come from a local frozen topic root/provider, not from the production Fact API.",
+      "The actual request trace correlates a capture index/requestSeq and body bytes because the provider request body has no provider requestId or sessionId.",
+      "The panel fixture is generated from a real persisted runtime snapshot and audit, but Need explainability shows unavailable where the runtime did not record it.",
+      "The task-spec-complete negative-control result depends on deterministic statement visibility; it is not a general semantic proof of completeness.",
+      "No independent external review has been completed.",
+      "P7 real-task A/B is prepared but not executed; no budget approval yet."
     ]
   }
 }

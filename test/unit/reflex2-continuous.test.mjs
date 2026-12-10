@@ -120,6 +120,16 @@ test("RollingCandidatePool evaluates, serves, expires and separates sessions", (
   assert.equal(candidates[0].fact.id, "F001");
   const pruned = pool.prune({ step: 20, ttlSteps: 5 });
   assert.ok(pruned.expired >= 1);
+  // A candidate linked to an open Need is task-protected; an unrelated one is
+  // still expires. Clearing the need lets normal TTL apply to both.
+  const afterPrune = pool.snapshot();
+  assert.equal(afterPrune.find((entry) => entry.factUid === "uid-F001").status, "qualified");
+  assert.equal(afterPrune.find((entry) => entry.factUid === "uid-F002").status, "expired");
+  pool.evaluate({
+    taskModel: { primaryGoal: "调查 HI2821 的射频窗口", entities: ["HI2821"], subGoals: [], openQuestions: [], currentStep: "" },
+    needs: [], step: 21
+  });
+  pool.prune({ step: 22, ttlSteps: 5 });
   assert.ok(pool.snapshot().every((entry) => entry.status === "expired"));
   const other = new RollingCandidatePool({ sessionId: "s2" });
   assert.equal(other.stats().size, 0);

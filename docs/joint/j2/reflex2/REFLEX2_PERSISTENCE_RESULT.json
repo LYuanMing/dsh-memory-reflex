@@ -1,0 +1,207 @@
+{
+  "schema": "reflex2.persistence-result.v1",
+  "generatedAt": "2026-12-10T09:58:18.990Z",
+  "task": "m17254 §6 isolated DSH restart persistence",
+  "status": "PASS_WITH_LIMITATIONS",
+  "runtime": {
+    "isolated": true,
+    "productionServiceTouched": false,
+    "realModelCalls": 0,
+    "realEmbeddingCalls": 0,
+    "dshHome": "D:/OpenVikingData/_work/reflex2-restart-live/dsh-home",
+    "stateFile": "D:/OpenVikingData/_work/reflex2-restart-live/state/sessions/b0e11eb1e76948e631f5df24.json",
+    "snapshotSha256": "d4b92b983b49575e0f101f0fc984cb45a63a56e9f2cef422973e1003bd706817",
+    "snapshotSchema": 2,
+    "snapshotBytes": 17026
+  },
+  "processes": [
+    {
+      "run": "run1",
+      "exitCode": 0,
+      "sessionId": "session-a0757d3e-1b7a-4880-81fc-f97d142b893e",
+      "defaultEnabled": true
+    },
+    {
+      "run": "run2",
+      "exitCode": 0,
+      "sessionId": "session-a0757d3e-1b7a-4880-81fc-f97d142b893e",
+      "defaultEnabled": false,
+      "resumedWithSessionId": true
+    }
+  ],
+  "persisted": {
+    "taskGeneration": 0,
+    "semanticVersion": 3,
+    "taskGoal": "COM15 烧录为什么失败？",
+    "entities": [
+      "COM15",
+      "failure.log",
+      "烧录",
+      "失败",
+      "依据",
+      "已有知识给出安全恢复步骤",
+      "T07",
+      "occupied",
+      "BurnTool.exe",
+      "PID",
+      "recovery",
+      "occupying",
+      "process",
+      "without",
+      "checking",
+      "frozen",
+      "procedure",
+      "独占",
+      "按记忆中",
+      "安全顺序清理后重试",
+      "任务",
+      "只回答",
+      "否还",
+      "读取",
+      "重复恢复步骤"
+    ],
+    "poolRows": [
+      {
+        "candidateId": "cand-48e829814b2d",
+        "status": "qualified",
+        "statement": "COM15 被 BurnTool.exe PID 4242 独占；直接结束进程后重试会在 setDataTerminalReady 处失败。",
+        "topicUri": "viking://user/admin/memories/topics/test-project/frozen-rf.md",
+        "sessionId": "session-a0757d3e-1b7a-4880-81fc-f97d142b893e",
+        "relatedNeedIds": [
+          "need-5accbab3-9124-49f1-a29c-6302da15a798",
+          "pneed-fc70b922c858",
+          "pneed-f00aebc0e27a",
+          "pneed-4262604b27c6",
+          "pneed-a84eab799a67"
+        ],
+        "hardRejected": false,
+        "explicitProtected": false
+      },
+      {
+        "candidateId": "cand-be06ed84dfe9",
+        "status": "qualified",
+        "statement": "安全恢复顺序：先确认并清理残留 BurnTool.exe，再启动 BurnTool 并轮询 COM15 独占，最后按复位键重试。",
+        "topicUri": "viking://user/admin/memories/topics/test-project/frozen-rf.md",
+        "sessionId": "session-a0757d3e-1b7a-4880-81fc-f97d142b893e",
+        "relatedNeedIds": [
+          "need-5accbab3-9124-49f1-a29c-6302da15a798",
+          "pneed-fc70b922c858",
+          "pneed-f00aebc0e27a",
+          "pneed-4262604b27c6",
+          "pneed-a84eab799a67"
+        ],
+        "hardRejected": false,
+        "explicitProtected": false
+      }
+    ],
+    "contextEpoch": null,
+    "predictiveSemanticVersion": 3,
+    "injections": 1,
+    "appendPendingCount": 0
+  },
+  "restored": {
+    "ts": "2026-12-10T09:57:23.977Z",
+    "kind": "state_restored",
+    "sessionId": "session-a0757d3e-1b7a-4880-81fc-f97d142b893e",
+    "epoch": 0,
+    "facts": 2,
+    "injections": 1,
+    "ledger": 1
+  },
+  "decision": {
+    "ts": "2026-12-10T09:57:24.054Z",
+    "kind": "runtime_injection_decision",
+    "sessionId": "session-a0757d3e-1b7a-4880-81fc-f97d142b893e",
+    "turn": 2,
+    "step": 1,
+    "mode": "active",
+    "enabled": false,
+    "decision": "off",
+    "needs": [
+      "need-5f20ea9a-ff94-4fe1-ae71-3dc662594708",
+      "pneed-0cc21b9ece67",
+      "pneed-cc139c5c2b3f",
+      "pneed-6fef0e559e9f"
+    ],
+    "candidates": 4
+  },
+  "newInjectedCount": 0,
+  "captures": [
+    {
+      "run": "run1",
+      "index": 1,
+      "requestSha256": "1bf7cf9c744ddf26a6fbdda64e245f640e6e13325bcaf93a8c780391454c3d9d",
+      "messages": 4,
+      "tools": 23,
+      "injectionBlocks": 0,
+      "text": false
+    },
+    {
+      "run": "run1",
+      "index": 2,
+      "requestSha256": "44a7346c0d7483cf64cb4fc5880300c2c442724c20d39fabf5c754caefc5db39",
+      "messages": 2,
+      "tools": 0,
+      "injectionBlocks": 0,
+      "text": false
+    },
+    {
+      "run": "run1",
+      "index": 3,
+      "requestSha256": "542f71c8cb508177a3c9e17b84b31e8675cb64e06c4f4f3b0b6b3d29074360c7",
+      "messages": 7,
+      "tools": 23,
+      "injectionBlocks": 1,
+      "text": true
+    },
+    {
+      "run": "run2",
+      "index": 4,
+      "requestSha256": "2c10fcdc6c78439d1ef09fde32f4a0c6a08aee63a0cc7d59600203fbda117bb3",
+      "messages": 9,
+      "tools": 23,
+      "injectionBlocks": 1,
+      "text": true
+    }
+  ],
+  "checks": {
+    "snapshotExists": true,
+    "schema2": true,
+    "taskModelPersisted": true,
+    "poolPersisted": true,
+    "historicalProvenancePersisted": true,
+    "restoreEventObserved": true,
+    "taskGenerationMatched": true,
+    "restoredFactsCount": true,
+    "noInFlightRequestRestored": true,
+    "defaultOffHonored": true,
+    "noAppendPendingAsDelivery": true,
+    "priorKnowledgeStillVisibleAsHistory": true,
+    "noNewMemoryBlock": true
+  },
+  "timeline": [
+    {
+      "at": "2026-12-10T09:57:20.702Z",
+      "event": "run1 state_saved after_persisted"
+    },
+    {
+      "at": "2026-12-10T09:57:20.771Z",
+      "event": "run1 state_saved before_dispose"
+    },
+    {
+      "at": "2026-12-10T09:57:23.977Z",
+      "event": "run2 state_restored schema2"
+    },
+    {
+      "at": "2026-12-10T09:57:24.054Z",
+      "event": "run2 runtime_injection_decision off; no new injection"
+    }
+  ],
+  "limitations": [
+    "run2's captured request still contains the memory block delivered in run1 because the resumed DSH session includes prior conversation history. It is historical message content, not a new append or delivery.",
+    "The provider body has no sessionId; process correlation uses the DSH --session-id and the plugin audit sessionId.",
+    "This test verifies isolated restart and default-OFF behavior; it does not verify desktop DSH hot restart or production deployment.",
+    "The restored pool is bounded derived state, not a second knowledge base; fact eligibility is re-checked by the normal runtime gates when used."
+  ],
+  "sha256": "268dcd4e21de0538b380ad81f6a1b35a13fc91d05d03bdcc9985b83cfad1a29c"
+}
