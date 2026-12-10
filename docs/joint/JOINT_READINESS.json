@@ -1,6 +1,6 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-10T16:21:23.436Z",
+  "generatedAt": "2026-12-10T16:22:13.685Z",
   "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_REAL_AB_BUDGET_STOPPED_NO_ANSWER__P8_NEED_ADMISSION_LIFECYCLE_POOL_ACTIVE_RECALL_FIXED_ZERO_CALL",
   "stages": {
     "J0": {
@@ -40,7 +40,7 @@
     "reflex": {
       "commit": "a4b517b",
       "branch": "joint/m14964-integration",
-      "workingTree": "P8 code, evidence and docs are committed together; unrelated ledger/e2e dirt excluded",
+      "workingTree": "clean for tracked delivery files at 718bc58; unrelated pre-existing ledger/e2e files excluded",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
       "tests": "834 tests: 815 pass, 0 fail, 19 skipped",
@@ -54,7 +54,7 @@
       "p6Baseline": "2e85a77",
       "testsDetail": "P8 added 12 admission/lifecycle/pool/active-recall tests and updated five legacy admission tests to the new contract. No existing security gate was weakened.",
       "baseCommit": "a4b517b",
-      "deliveryCommit": "62cd3f1"
+      "deliveryCommit": "718bc58"
     },
     "memoryOps": {
       "version": "0.1.0",
