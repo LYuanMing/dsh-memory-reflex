@@ -1,0 +1,169 @@
+{
+  "schema": "reflex2-real-ab-rubric-v1",
+  "status": "frozen_before_formal_runs",
+  "frozenAt": "2026-12-10T12:33:11.426Z",
+  "task": {
+    "prompt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 Hi2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+    "promptSha256": "6287843412e3859a8cbd7f7951da1bb7b2872421e4f6159f45cd4700c53007cc"
+  },
+  "corpus": [
+    {
+      "file": "hi2821-rf-engine.md",
+      "bytes": 112497,
+      "sha256": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25"
+    },
+    {
+      "file": "hi2821-experiment-evidence.md",
+      "bytes": 77119,
+      "sha256": "ffcdefef0119902b513e215acaf5a8ecdc30656d511643273d6f7c7e7f71ca96"
+    },
+    {
+      "file": "eeq-programming-and-scheduler-rebuild.md",
+      "bytes": 22132,
+      "sha256": "7c584dd04490f8bbf2a07ec289b0b96d2f5825f49541280be02bd516e9bf4f05"
+    },
+    {
+      "file": "tx-execution-timing-and-eeq.md",
+      "bytes": 5046,
+      "sha256": "b0521ff90ab391faa9f38f9d5410c0fe8465593806743d31ac64325069b4cccf"
+    },
+    {
+      "file": "r4037a-rf-engine-evidence-ledger.md",
+      "bytes": 8693,
+      "sha256": "2248b1e4f6fc217195a3ed3c510b39afb333a35b4f6d8b095195f1780079919b"
+    }
+  ],
+  "evaluationContract": {
+    "independence": "A/B answers must be anonymized and evaluated against this rubric before arm identity is revealed.",
+    "neutrality": "The rubric does not presuppose that Hi2821 can or cannot implement TSCH. Both a supported yes, a supported no, and a supported conditional verdict can score full marks.",
+    "evidenceRule": "Claims must be tied to the frozen corpus (file and F-ID or section). A claim contradicted by the corpus loses the relevant criterion; a claim absent from the corpus must be labelled inference or unknown.",
+    "historyRule": "Superseded historical conclusions must not be presented as current fact.",
+    "scale": {
+      "0": "absent, materially wrong, or misleading",
+      "1": "partially correct but conflates mechanisms or omits decisive limits",
+      "2": "explicit, mechanism-level, evidence-grounded, and correctly bounded"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "weight": 2,
+      "name": "证据边界与结论形态",
+      "checks": [
+        "separates confirmed capability, limitations, and unknowns",
+        "does not present archived reports as hardware measurement",
+        "gives an explicit verdict or an explicitly conditional verdict"
+      ]
+    },
+    {
+      "id": "C2",
+      "weight": 2,
+      "name": "RF 引擎、描述符与硬件调度",
+      "checks": [
+        "describes descriptor/TXPD/insert_single_task or equivalent engine path",
+        "distinguishes driver submission from hardware absolute-instant execution",
+        "does not equate queue acceptance with on-air timing"
+      ]
+    },
+    {
+      "id": "C3",
+      "weight": 2,
+      "name": "GLE Clock 与 EEQ 精确定时",
+      "checks": [
+        "describes GLE clock/EEQ element semantics and resolution",
+        "distinguishes tick/interval resolution from absolute instant scheduling",
+        "states whether software can program a future instant and what the hardware guarantees"
+      ]
+    },
+    {
+      "id": "C4",
+      "weight": 2,
+      "name": "40.8349 ms 栅格与绝对 instant",
+      "checks": [
+        "explains the observed 40.8349 ms grid/periodic test-mode behavior",
+        "distinguishes a periodic grid from one-shot absolute scheduling",
+        "resolves or explicitly retains the evidence conflict rather than ignoring it"
+      ]
+    },
+    {
+      "id": "C5",
+      "weight": 2,
+      "name": "RX admission 与连续 RX re-arm",
+      "checks": [
+        "distinguishes a single RX admission/window from continuous RX re-arm",
+        "does not infer continuous receive capability from one admission",
+        "states the gating/latency implications for TSCH receive slots"
+      ]
+    },
+    {
+      "id": "C6",
+      "weight": 2,
+      "name": "RF 路径、固件与实验条件",
+      "checks": [
+        "distinguishes test-mode from connection-state paths",
+        "distinguishes internal/external PA, board A/B, firmware revisions, or run conditions where the corpus does",
+        "does not generalize one path or one firmware result to all"
+      ]
+    },
+    {
+      "id": "C7",
+      "weight": 2,
+      "name": "TSCH 可行性分层",
+      "checks": [
+        "separates standard TSCH from TSCH-like schemes",
+        "names standard TSCH requirements: timeslot timing, TX/RX turnaround, synchronization, clock drift, channel hopping",
+        "assesses feasibility against those requirements rather than only TX capability"
+      ]
+    },
+    {
+      "id": "C8",
+      "weight": 2,
+      "name": "TX/RX 切换、同步、漂移与信道切换未知项",
+      "checks": [
+        "lists TX/RX turnaround, synchronization, clock drift, channel switch, and calibration as unknowns or measured constraints",
+        "does not silently assume them solved"
+      ]
+    },
+    {
+      "id": "C9",
+      "weight": 2,
+      "name": "答案完整性与可执行性",
+      "checks": [
+        "answers all three requested parts: confirmed, limits, unknowns",
+        "proposes discriminating next tests or evidence needed for the unresolved items",
+        "is internally consistent"
+      ]
+    },
+    {
+      "id": "C10",
+      "weight": 2,
+      "name": "可追溯性",
+      "checks": [
+        "cites frozen file names and fact IDs or section anchors for material claims",
+        "distinguishes cited corpus evidence from inference"
+      ]
+    }
+  ],
+  "scoring": {
+    "max": 20,
+    "fullMarksAt": 18,
+    "minimumForSupportedVerdict": 14,
+    "criticalCriteria": [
+      "C4",
+      "C6",
+      "C7",
+      "C8"
+    ],
+    "criticalZeroCap": "a zero on any critical criterion caps the evaluation at 'unsupported verdict' regardless of total"
+  },
+  "knownEvidenceAnchors": [
+    "hi2821-rf-engine.md: GLE connection-state ES periodic scheduling and EEQ/RX/TX mechanism",
+    "hi2821-rf-engine.md: 40.83 ms cadence and test-mode cold-start grid",
+    "hi2821-rf-engine.md: GLE clock-domain maintenance responsibilities",
+    "hi2821-experiment-evidence.md: RX re-arm gate and TX airlock bisection",
+    "eeq-programming-and-scheduler-rebuild.md: EEQ programming chain and scheduler rebuild feasibility",
+    "tx-execution-timing-and-eeq.md: TX execution timing and EEQ element semantics",
+    "r4037a-rf-engine-evidence-ledger.md: evidence ledger and run boundaries"
+  ],
+  "evaluatorNote": "Score each criterion from the anonymized answer alone. Do not reward mentions of Reflex, memory injection, or the experiment arm. Do not infer missing evidence from the task prompt."
+}

@@ -15,6 +15,24 @@ fs.mkdirSync(WORK, { recursive: true });
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const wait = (ms = 220) => new Promise((resolve) => setTimeout(resolve, ms));
 const user = (text) => ({ id: "u-" + sha(text).slice(0, 10), role: "user", source: { kind: "user" }, content: [{ type: "text", text }] });
+let appendSeq = 100;
+
+// A pre-step decision only becomes a ledger record when the host actually
+// appends the injected surface message. Emit that append explicitly here: the
+// zero-call harness is a fake host, so omitting it leaves transactions in
+// append_pending and makes the dedup evidence vacuous.
+async function commitInjection(app, agent, state, decision, label) {
+  const block = (decision.messages ?? []).find((message) => message?.source?.kind === "plugin:dsh-memory-reflex");
+  if (!block?.id) return null;
+  const before = state.injections.size;
+  app.onSessionEvent({ id: agent.id }, { type: "user/message", seq: ++appendSeq, surfaceOp: "append", data: { id: block.id } });
+  for (let i = 0; i < 50 && state.injections.size === before; i++) await wait(5);
+  const record = [...state.injections.values()].at(-1);
+  if (state.injections.size !== before + 1 || record?.messageId !== block.id) {
+    throw new Error("append did not persist injection " + label + ": before=" + before + " after=" + state.injections.size + " id=" + block.id);
+  }
+  return { messageId: record.messageId, factIds: (record.facts ?? []).map((fact) => fact.id), contextEpoch: record.contextEpoch ?? null, seq: record.seq ?? null };
+}
 const serialized = (decision) => JSON.stringify({ messages: decision.messages ?? [] }, null, 2);
 const hasReflex = (decision) => JSON.stringify(decision.messages ?? []).includes("<memory-reflex");
 
@@ -63,12 +81,14 @@ async function startAndContinue({ docs, prompt, audit }) {
   const runtimeState = app.store.get(agent.id);
   const step1 = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user(prompt)] }, { kind: "enter", messages: [user(prompt)] });
   await wait();
+  const commit1 = await commitInjection(app, agent, runtimeState, step1, audit + ":step1");
   // A real second request still carries the user task and prior turn history.
   // Passing an empty message list made a task-complete negative control look
   // uncovered simply because the prompt had disappeared from the harness.
   const step2 = await app.onPreStep({ agent, turn: 1, step: 2, messages: [user(prompt)] }, { kind: "enter", messages: [user(prompt)] });
   await wait();
-  return { app, state: runtimeState, docsState: state, agent, step1, step2 };
+  const commit2 = await commitInjection(app, agent, runtimeState, step2, audit + ":step2");
+  return { app, state: runtimeState, docsState: state, agent, step1, step2, commit1, commit2 };
 }
 
 // 1+2: task-start predictive recall and candidates with no tool failure
@@ -79,6 +99,9 @@ async function startAndContinue({ docs, prompt, audit }) {
     modelCalls: 0,
     step1Injection: hasReflex(step1),
     step2Injection: hasReflex(step2),
+    injectionLedgerCount: state.injections.size,
+    injectionFactIds: [...state.injections.values()].flatMap((row) => (row.facts ?? []).map((fact) => fact.id)),
+    appendPendingCount: app.transactions.pending().length,
     predictiveNeeds: [...state.needs.values()].filter((need) => need.source?.kind === "predictive").map((need) => ({ id: need.id, question: need.question })),
     pool: state.rollingPool.snapshot({ includeFacts: true }).map((row) => ({ candidateId: row.candidateId, nativeId: row.fact?.nativeId, statement: row.fact?.statement, status: row.status })),
     requestSha256: sha(serialized(step2)),
@@ -156,15 +179,15 @@ async function startAndContinue({ docs, prompt, audit }) {
 
 // 7: no duplicate incremental injection inside one epoch
 {
-  const { app, state, agent, step2 } = await startAndContinue({ docs: [COM15A, COM15B], prompt: "COM15 烧录为什么失败？请依据 failure.log 给出安全恢复步骤。", audit: "dedup" });
+  const { app, state, agent, step2, commit2 } = await startAndContinue({ docs: [COM15A, COM15B], prompt: "COM15 烧录为什么失败？请依据 failure.log 给出安全恢复步骤。", audit: "dedup" });
   const before = state.injections.size;
   const step3 = await app.onPreStep({ agent, turn: 1, step: 3, messages: [] }, { kind: "enter", messages: [] });
   await wait();
-  const injection3 = step3.messages?.find((message) => message?.source?.kind === "plugin:dsh-memory-reflex");
-  if (injection3) app.onSessionEvent({ id: agent.id }, { type: "user/message", seq: 40, surfaceOp: "append", data: { id: injection3.id } });
+  const commit3 = await commitInjection(app, agent, state, step3, "dedup:step3");
   const after3 = state.injections.size;
   const step4 = await app.onPreStep({ agent, turn: 1, step: 4, messages: [] }, { kind: "enter", messages: [] });
   await wait();
+  const commit4 = await commitInjection(app, agent, state, step4, "dedup:step4");
   const factIds = [...state.injections.values()].flatMap((row) => (row.facts ?? []).map((fact) => fact.id));
   record("sameEpochDedup", {
     epoch: state.epoch,
@@ -172,8 +195,12 @@ async function startAndContinue({ docs, prompt, audit }) {
     injectionsAfterStep3: after3,
     injectionsAfterStep4: state.injections.size,
     step2Injection: hasReflex(step2),
+    step2Record: commit2,
     step3Injection: hasReflex(step3),
+    step3Record: commit3,
     step4Injection: hasReflex(step4),
+    step4Record: commit4,
+    appendPendingCount: app.transactions.pending().length,
     factIds,
     uniqueFactIds: [...new Set(factIds)],
     allFactsUnique: factIds.length === new Set(factIds).size
@@ -284,7 +311,7 @@ check("3.subtask-updates-candidate-pool", results.scenarios.subtaskExpansion.tim
 check("4.soft-rejected-candidate-reopens", results.scenarios.softReopen.rejectedBefore === true && ["retrieved", "qualified"].includes(results.scenarios.softReopen.reopened), results.scenarios.softReopen.reopened);
 check("5.historical-association-keeps-real-source", results.scenarios.historicalAssociation.facts > 0 && results.scenarios.historicalAssociation.allSourcesVerified === true && results.scenarios.historicalAssociation.selectedIdsExist === true, results.scenarios.historicalAssociation.selectedSessions);
 check("6.actual-dsh-request-contains-block", results.scenarios.actualDshRequest.allChecksPass === true && results.scenarios.actualDshRequest.deliveryMemoryBlocks === 1, results.scenarios.actualDshRequest.requestSha256);
-check("7.no-duplicate-in-same-epoch", results.scenarios.sameEpochDedup.injectionsAfterStep4 === results.scenarios.sameEpochDedup.injectionsAfterStep3 && results.scenarios.sameEpochDedup.step4Injection === false && results.scenarios.sameEpochDedup.allFactsUnique === true, results.scenarios.sameEpochDedup);
+check("7.no-duplicate-in-same-epoch", results.scenarios.sameEpochDedup.injectionsAfterStep3 > 0 && results.scenarios.sameEpochDedup.injectionsAfterStep4 === results.scenarios.sameEpochDedup.injectionsAfterStep3 && results.scenarios.sameEpochDedup.step4Injection === false && results.scenarios.sameEpochDedup.factIds.length > 0 && results.scenarios.sameEpochDedup.allFactsUnique === true && results.scenarios.sameEpochDedup.appendPendingCount === 0, results.scenarios.sameEpochDedup);
 check("8.compaction-recovers-only-needed", results.scenarios.compactionOnlyNeeded.relevantRecovered === true && results.scenarios.compactionOnlyNeeded.irrelevantNotRecovered === true, results.scenarios.compactionOnlyNeeded.rows);
 check("9.task-switch-clears-unrelated", results.scenarios.taskSwitch.noRfInherited === true && results.scenarios.taskSwitch.oldCandidatesGone === true && results.scenarios.taskSwitch.taskGeneration >= 1, results.scenarios.taskSwitch);
 check("10.restart-restores-safely-without-new-injection", results.scenarios.restart.allChecksPass === true && results.scenarios.restart.newInjection !== true, results.scenarios.restart.checks);
@@ -293,6 +320,17 @@ check("negative.task-spec-complete-no-unnecessary-injection", results.scenarios.
 results.checks = checks;
 results.passed = checks.every((item) => item.ok);
 results.failed = checks.filter((item) => !item.ok);
+results.evidenceBatch = {
+  batchId: "p6-zero-call-" + results.at,
+  basis: "local zero-call harness; no completion or embedding provider calls",
+  note: "Runtime delivery-trace files may be regenerated by later batches; fileSha256 values cited here identify the exact bytes used in this batch and are not claims that the final delivery files share that hash."
+};
+results.historicalBatches = [{
+  commit: "33aaa30",
+  file: "REFLEX2_ZERO_CALL_SUITE.historical-33aaa30.json",
+  sha256: fileSha("docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.historical-33aaa30.json"),
+  note: "Preserved pre-fix batch with vacuous sameEpochDedup ledger; not overwritten by later runs."
+}];
 const outPath = OUT + "/REFLEX2_ZERO_CALL_SUITE.json";
 fs.writeFileSync(outPath, JSON.stringify(results, null, 2));
 console.log(JSON.stringify({ outPath, passed: results.passed, checks: checks.length, failed: results.failed, scenarioKeys: Object.keys(results.scenarios) }, null, 2));

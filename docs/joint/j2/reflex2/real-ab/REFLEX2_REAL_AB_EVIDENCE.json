@@ -1,0 +1,611 @@
+{
+  "schema": "reflex2-real-ab-trace-v1",
+  "generatedAt": "2026-12-10T13:24:46.153Z",
+  "note": "Trace reconstructed from immutable run audit logs. Candidate statements are joined from the frozen fact index by fact id; join does not prove selection.",
+  "arms": {
+    "A": {
+      "runId": "reflex2-hi2821-1796907345905-02e4021c",
+      "resultFile": "runs/A/result.json",
+      "firstRequest": {
+        "callId": "call-reflex2-hi2821-1796907345905-02e4021c-001-1796907353396",
+        "sha256": "e5a05101076069c5aa9ccceae6676ac540327d231d1d3dd0ae98bc85461a2812",
+        "memoryBlockCount": 0,
+        "messages": 3,
+        "tools": 7
+      },
+      "requestHashes": [
+        {
+          "callId": "call-reflex2-hi2821-1796907345905-02e4021c-001-1796907353396",
+          "at": "2026-12-10T12:55:53.403Z",
+          "sha256": "e5a05101076069c5aa9ccceae6676ac540327d231d1d3dd0ae98bc85461a2812",
+          "memoryBlockCount": 0
+        },
+        {
+          "callId": "call-reflex2-hi2821-1796907345905-02e4021c-003-1796907357127",
+          "at": "2026-12-10T12:55:57.132Z",
+          "sha256": "212b717c51f2f5716140c3bf87c9b5edc8875a514fb3a2c2d5a70119dafc544e",
+          "memoryBlockCount": 0
+        },
+        {
+          "callId": "call-reflex2-hi2821-1796907345905-02e4021c-004-1796907360437",
+          "at": "2026-12-10T12:56:00.443Z",
+          "sha256": "c5dcfe3d585201de7c8c8f716831712d6438d2b3b5880337cae90635e104058b",
+          "memoryBlockCount": 0
+        }
+      ],
+      "needTrace": [],
+      "pool": [
+        {
+          "step": 1,
+          "stats": {
+            "size": 0,
+            "counts": {},
+            "bytes": 2,
+            "softLimit": 32,
+            "hardLimit": 64,
+            "maxBytes": 131072,
+            "generation": 0,
+            "taskGeneration": 0,
+            "changes": {
+              "added": 0,
+              "merged": 0,
+              "reopened": 0,
+              "rejected": 0,
+              "expired": 0,
+              "evicted": 0
+            },
+            "protected": 0,
+            "reopenable": 0
+          }
+        },
+        {
+          "step": 2,
+          "stats": {
+            "size": 0,
+            "counts": {},
+            "bytes": 2,
+            "softLimit": 32,
+            "hardLimit": 64,
+            "maxBytes": 131072,
+            "generation": 0,
+            "taskGeneration": 0,
+            "changes": {
+              "added": 0,
+              "merged": 0,
+              "reopened": 0,
+              "rejected": 0,
+              "expired": 0,
+              "evicted": 0
+            },
+            "protected": 0,
+            "reopenable": 0
+          }
+        },
+        {
+          "step": 3,
+          "stats": {
+            "size": 0,
+            "counts": {},
+            "bytes": 2,
+            "softLimit": 32,
+            "hardLimit": 64,
+            "maxBytes": 131072,
+            "generation": 0,
+            "taskGeneration": 0,
+            "changes": {
+              "added": 0,
+              "merged": 0,
+              "reopened": 0,
+              "rejected": 0,
+              "expired": 0,
+              "evicted": 0
+            },
+            "protected": 0,
+            "reopenable": 0
+          }
+        },
+        {
+          "step": 4,
+          "stats": {
+            "size": 0,
+            "counts": {},
+            "bytes": 2,
+            "softLimit": 32,
+            "hardLimit": 64,
+            "maxBytes": 131072,
+            "generation": 0,
+            "taskGeneration": 0,
+            "changes": {
+              "added": 0,
+              "merged": 0,
+              "reopened": 0,
+              "rejected": 0,
+              "expired": 0,
+              "evicted": 0
+            },
+            "protected": 0,
+            "reopenable": 0
+          }
+        }
+      ],
+      "served": [],
+      "injections": 0,
+      "injectedFactIds": [],
+      "runtimeInjected": 0,
+      "finalReason": {
+        "kind": "error",
+        "error": {
+          "message": "429: {\"type\":\"j2_budget_exceeded\",\"code\":\"per_run_token_cap\",\"message\":\"J2 budget blocked: per_run_token_cap\"}",
+          "code": "RATE_LIMIT"
+        }
+      },
+      "auditFile": "runs/A/audit/decisions.jsonl"
+    },
+    "B": {
+      "runId": "reflex2-hi2821-1796907428838-e915cd29",
+      "resultFile": "runs/B/result.json",
+      "firstRequest": {
+        "callId": "call-reflex2-hi2821-1796907428838-e915cd29-001-1796907436012",
+        "sha256": "b9910f1ed34542f439a67c5a0788a7ddb6a8f1cb39d996caef6667e2be2d3499",
+        "memoryBlockCount": 0,
+        "messages": 3,
+        "tools": 7
+      },
+      "requestHashes": [
+        {
+          "callId": "call-reflex2-hi2821-1796907428838-e915cd29-001-1796907436012",
+          "at": "2026-12-10T12:57:16.019Z",
+          "sha256": "b9910f1ed34542f439a67c5a0788a7ddb6a8f1cb39d996caef6667e2be2d3499",
+          "memoryBlockCount": 0
+        },
+        {
+          "callId": "call-reflex2-hi2821-1796907428838-e915cd29-003-1796907439109",
+          "at": "2026-12-10T12:57:19.113Z",
+          "sha256": "ec8be9739dc24421506a4d054622a71146025c9c47a0c94f344b2fbce155c3df",
+          "memoryBlockCount": 0
+        },
+        {
+          "callId": "call-reflex2-hi2821-1796907428838-e915cd29-004-1796907440959",
+          "at": "2026-12-10T12:57:20.965Z",
+          "sha256": "2e945c141d5f3f8b29df6cbf9048ce814aa40a991f96bdec4057b7bb1a4facd7",
+          "memoryBlockCount": 0
+        }
+      ],
+      "needTrace": [
+        {
+          "id": "need-898c070e-e5b9-4959-aee8-a6a9f6f44aeb",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "结合项目已有的射频驱动、定时器机制和实验记录，判断 Hi2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+          "requiredAttribute": "definition",
+          "candidateCount": 64,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": []
+        },
+        {
+          "id": "pneed-7e373952eb57",
+          "kind": "knowledge",
+          "gap": "condition",
+          "question": "在什么条件下 Hi2821 可以支持 结合项目已有的射频驱动、定时器机制和实验记录，判断 Hi2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。？",
+          "requiredAttribute": "condition",
+          "candidateCount": 64,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": []
+        },
+        {
+          "id": "pneed-b05fc240ff8a",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "Hi2821 的协议栈、调度机制和时隙结构是什么？",
+          "requiredAttribute": "definition",
+          "candidateCount": 64,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": []
+        },
+        {
+          "id": "pneed-7be85dbc2240",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "Hi2821 的架构、射频/基带分工和工作机制是什么？",
+          "requiredAttribute": "definition",
+          "candidateCount": 64,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": []
+        },
+        {
+          "id": "pneed-c0e1b815e82b",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "Hi2821 的关键能力、限制和适用条件是什么？",
+          "requiredAttribute": "definition",
+          "candidateCount": 64,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": []
+        },
+        {
+          "id": "pneed-5459a141ffc4",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "TSCH 的关键能力、限制和适用条件是什么？",
+          "requiredAttribute": "definition",
+          "candidateCount": 64,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": []
+        },
+        {
+          "id": "pneed-0f84880065ba",
+          "kind": "knowledge",
+          "gap": "condition",
+          "question": "在什么条件下 TSCH 可以支持 结合项目已有的射频驱动、定时器机制和实验记录，判断 Hi2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。？",
+          "requiredAttribute": "condition",
+          "candidateCount": 3,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": [
+            {
+              "id": "F793443dba0",
+              "nativeId": "F120",
+              "statement": "架构 (i)「保留 SLE 连接态、把 TSCH cell 叠在连接事件上」被硬件否掉：255 B 每事件恒 1 个 PDU（偶发 5–8），提供量 1/2/4/8 无差别，低时延档位 rc=0 也不变 ⇒ 只是应用层 TDMA 叠加，无线电调度权仍在控制器。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F17dba49c9e",
+              "nativeId": "F124",
+              "statement": "E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "Fba0173e3db",
+              "nativeId": "F086",
+              "statement": "对 TSCH 的直接后果：没有微秒/毫秒级的“停”就没有精确时隙边界，一个 cell 发完 DATA 想立刻转向收 ACK 做不到；这比“选不了发射时刻”更根本，是 E2/E3 之上真正的卡点。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            }
+          ]
+        },
+        {
+          "id": "pneed-2bc749d68538",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "TSCH 的协议栈、调度机制和时隙结构是什么？",
+          "requiredAttribute": "definition",
+          "candidateCount": 7,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": [
+            {
+              "id": "Fba0173e3db",
+              "nativeId": "F086",
+              "statement": "对 TSCH 的直接后果：没有微秒/毫秒级的“停”就没有精确时隙边界，一个 cell 发完 DATA 想立刻转向收 ACK 做不到；这比“选不了发射时刻”更根本，是 E2/E3 之上真正的卡点。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F793443dba0",
+              "nativeId": "F120",
+              "statement": "架构 (i)「保留 SLE 连接态、把 TSCH cell 叠在连接事件上」被硬件否掉：255 B 每事件恒 1 个 PDU（偶发 5–8），提供量 1/2/4/8 无差别，低时延档位 rc=0 也不变 ⇒ 只是应用层 TDMA 叠加，无线电调度权仍在控制器。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F6a8500c7f4",
+              "nativeId": "F214",
+              "statement": "第 15 轮边界定性（U-010）：该缺口不是配置问题（SED 实体、环播种、链结构、方向位、定时器、元素字段都已被逐一做对并排除），而是缺厂商 ES 调度器那一层；零厂商约束下 M4/P1 与 M6 不可达，已在 STATUS/UNKNOWNS 写明是「约束导致」不是「没做完」；文档整篇整理（STATUS 加 M3o、CONTRACTS C3 补 SED+22 语义、PLAN 重写、facts 追加 F-TXSED-003/004），`rf_doc_check.py` problems=0。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-experiment-evidence.md"
+            },
+            {
+              "id": "F17dba49c9e",
+              "nativeId": "F124",
+              "statement": "E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "Fa4eb9b1baf",
+              "nativeId": "F048",
+              "statement": "R4139A 至 R4149A 关键判读：厂商 RX 起点 memset 36 字节 ES 结构后交 `evt_sched_insert_single_task`，type==2 时补 node+48 为绝对到期时刻；`es_elt_insert` 全程不写 EEQ 环，环由细定时器中断翻出；R4139A-R4149A 直接写 B 环元素导致无任务节点、无绝对到期时刻。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F1045ec8ae9",
+              "nativeId": "F283",
+              "statement": "连接态发一个包没有启动字（四条证据）：① `evt_task_gle_acb_start` 0x901410E4 = get_env → create_es_task → 0x408C8(env,0)，152 行按 `5940` 过滤为空；② `evt_task_gle_acb_init_sed` 0x90140C3A 建链时一次性写 SED（含 +0x7C 上膛），之后不重写整个 SED；③ 每个连接事件只改几个字段：`evt_task_gle_acb_event_start_config_sed` 0x90142416 只写 SED 的 +0x02（子事件/序号）、+0x14、+0x4C、+0xA0/+0xA2（30 位窗口时间）、+0x52 清 bit15；④ 发包只改一个指针：`evt_task_gle_acb_prog_update_sed` 0x90140050 走 TX 队列找 node+10 bit7 未置位节点，把 SED+0x16 指向其 TXPD 下标。连接事件是周期任务（`evt_task_gle_acb_create_es_task` → `evt_task_comm_create_intv` → `evt_sched_insert_intv` 0x4749E 进 0x404B0 周期表），启动是时间驱动不是命令驱动。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F926657cdae",
+              "nativeId": "F272",
+              "statement": "三条入口对比：`evt_task_single_task_start` 进 0x404C8（或 0x404D4）、引用计数由内部维护、进 0x40514 定时链、触发 refresh；`evt_sched_insert_task` 进 0x404C8、引用计数 +1、不进 0x40514、触发 refresh；手工写 EEQ 元素三者全无。`program_eeq` 取元素时依赖 `elt[8]`（task node）、`node[52]` 引用计数、`0x40514` 定时链上下文做时间比较，手工构造的 6 B 元素绕过这三样，所以即使元素进环、`ring[13]` 在涨，引擎侧 `0x59400208` 仍恒 0。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            }
+          ]
+        },
+        {
+          "id": "pneed-5db5748121b0",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "TSCH 的架构、射频/基带分工和工作机制是什么？",
+          "requiredAttribute": "definition",
+          "candidateCount": 8,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": [
+            {
+              "id": "F793443dba0",
+              "nativeId": "F120",
+              "statement": "架构 (i)「保留 SLE 连接态、把 TSCH cell 叠在连接事件上」被硬件否掉：255 B 每事件恒 1 个 PDU（偶发 5–8），提供量 1/2/4/8 无差别，低时延档位 rc=0 也不变 ⇒ 只是应用层 TDMA 叠加，无线电调度权仍在控制器。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F17dba49c9e",
+              "nativeId": "F124",
+              "statement": "E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "Fba0173e3db",
+              "nativeId": "F086",
+              "statement": "对 TSCH 的直接后果：没有微秒/毫秒级的“停”就没有精确时隙边界，一个 cell 发完 DATA 想立刻转向收 ACK 做不到；这比“选不了发射时刻”更根本，是 E2/E3 之上真正的卡点。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F1045ec8ae9",
+              "nativeId": "F283",
+              "statement": "连接态发一个包没有启动字（四条证据）：① `evt_task_gle_acb_start` 0x901410E4 = get_env → create_es_task → 0x408C8(env,0)，152 行按 `5940` 过滤为空；② `evt_task_gle_acb_init_sed` 0x90140C3A 建链时一次性写 SED（含 +0x7C 上膛），之后不重写整个 SED；③ 每个连接事件只改几个字段：`evt_task_gle_acb_event_start_config_sed` 0x90142416 只写 SED 的 +0x02（子事件/序号）、+0x14、+0x4C、+0xA0/+0xA2（30 位窗口时间）、+0x52 清 bit15；④ 发包只改一个指针：`evt_task_gle_acb_prog_update_sed` 0x90140050 走 TX 队列找 node+10 bit7 未置位节点，把 SED+0x16 指向其 TXPD 下标。连接事件是周期任务（`evt_task_gle_acb_create_es_task` → `evt_task_comm_create_intv` → `evt_sched_insert_intv` 0x4749E 进 0x404B0 周期表），启动是时间驱动不是命令驱动。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F926657cdae",
+              "nativeId": "F272",
+              "statement": "三条入口对比：`evt_task_single_task_start` 进 0x404C8（或 0x404D4）、引用计数由内部维护、进 0x40514 定时链、触发 refresh；`evt_sched_insert_task` 进 0x404C8、引用计数 +1、不进 0x40514、触发 refresh；手工写 EEQ 元素三者全无。`program_eeq` 取元素时依赖 `elt[8]`（task node）、`node[52]` 引用计数、`0x40514` 定时链上下文做时间比较，手工构造的 6 B 元素绕过这三样，所以即使元素进环、`ring[13]` 在涨，引擎侧 `0x59400208` 仍恒 0。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "Fa4eb9b1baf",
+              "nativeId": "F048",
+              "statement": "R4139A 至 R4149A 关键判读：厂商 RX 起点 memset 36 字节 ES 结构后交 `evt_sched_insert_single_task`，type==2 时补 node+48 为绝对到期时刻；`es_elt_insert` 全程不写 EEQ 环，环由细定时器中断翻出；R4139A-R4149A 直接写 B 环元素导致无任务节点、无绝对到期时刻。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F6a8500c7f4",
+              "nativeId": "F214",
+              "statement": "第 15 轮边界定性（U-010）：该缺口不是配置问题（SED 实体、环播种、链结构、方向位、定时器、元素字段都已被逐一做对并排除），而是缺厂商 ES 调度器那一层；零厂商约束下 M4/P1 与 M6 不可达，已在 STATUS/UNKNOWNS 写明是「约束导致」不是「没做完」；文档整篇整理（STATUS 加 M3o、CONTRACTS C3 补 SED+22 语义、PLAN 重写、facts 追加 F-TXSED-003/004），`rf_doc_check.py` problems=0。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-experiment-evidence.md"
+            },
+            {
+              "id": "F4f71ede2ae",
+              "nativeId": "F033",
+              "statement": "落档：证据 `blank/evidence/R4173A/`（README + 四份抓包，含「没装派发器就开线」那份）；`docs/rf_engine/STATUS.md` §4 新增 R4173A 三条更正、N7 结案（bit4 机制记录）、新增 N8「让定时器触发一次真正的事务」；`BLOCKERS.md` B10 补相位 D/E 数值与新 unblock test；`BUILD_SYSTEM.md` §3.7 补 `--phases`、`--isr` 屏蔽阈值改 32。默认模板重建指纹不变（boot 1,216 B / app 104 B），`check_blank.py` 全过（探针镜像下因符号白名单报 1 条，属预期）；仍未提交，HEAD `a3605727`，工作区 36 项变更；板 A 上为 `--phases` 探针镜像。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/eeq-programming-and-scheduler-rebuild.md"
+            }
+          ]
+        },
+        {
+          "id": "pneed-0a114929a50d",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "TSCH 的关键能力、限制和适用条件是什么？",
+          "requiredAttribute": "definition",
+          "candidateCount": 8,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": [
+            {
+              "id": "Fba0173e3db",
+              "nativeId": "F086",
+              "statement": "对 TSCH 的直接后果：没有微秒/毫秒级的“停”就没有精确时隙边界，一个 cell 发完 DATA 想立刻转向收 ACK 做不到；这比“选不了发射时刻”更根本，是 E2/E3 之上真正的卡点。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F793443dba0",
+              "nativeId": "F120",
+              "statement": "架构 (i)「保留 SLE 连接态、把 TSCH cell 叠在连接事件上」被硬件否掉：255 B 每事件恒 1 个 PDU（偶发 5–8），提供量 1/2/4/8 无差别，低时延档位 rc=0 也不变 ⇒ 只是应用层 TDMA 叠加，无线电调度权仍在控制器。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F17dba49c9e",
+              "nativeId": "F124",
+              "statement": "E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F1045ec8ae9",
+              "nativeId": "F283",
+              "statement": "连接态发一个包没有启动字（四条证据）：① `evt_task_gle_acb_start` 0x901410E4 = get_env → create_es_task → 0x408C8(env,0)，152 行按 `5940` 过滤为空；② `evt_task_gle_acb_init_sed` 0x90140C3A 建链时一次性写 SED（含 +0x7C 上膛），之后不重写整个 SED；③ 每个连接事件只改几个字段：`evt_task_gle_acb_event_start_config_sed` 0x90142416 只写 SED 的 +0x02（子事件/序号）、+0x14、+0x4C、+0xA0/+0xA2（30 位窗口时间）、+0x52 清 bit15；④ 发包只改一个指针：`evt_task_gle_acb_prog_update_sed` 0x90140050 走 TX 队列找 node+10 bit7 未置位节点，把 SED+0x16 指向其 TXPD 下标。连接事件是周期任务（`evt_task_gle_acb_create_es_task` → `evt_task_comm_create_intv` → `evt_sched_insert_intv` 0x4749E 进 0x404B0 周期表），启动是时间驱动不是命令驱动。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "Fa4eb9b1baf",
+              "nativeId": "F048",
+              "statement": "R4139A 至 R4149A 关键判读：厂商 RX 起点 memset 36 字节 ES 结构后交 `evt_sched_insert_single_task`，type==2 时补 node+48 为绝对到期时刻；`es_elt_insert` 全程不写 EEQ 环，环由细定时器中断翻出；R4139A-R4149A 直接写 B 环元素导致无任务节点、无绝对到期时刻。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "Fa13bb07a12",
+              "nativeId": "F209",
+              "statement": "`start_cbk` 关键操作：`get_env` 0x40918 取连接环境；事件门控 `(env[164]-param[8])%env[91]` 非零则 `env[7]++` 并返回（`env[164]` 下一期望锚点、`param[8]` 实际事件时刻、`env[91]` latency）；检查 `env[108] bit0`、`env[467]` 等取消/异常条件；更新 `env[148]`、`env[160]`；调 `evt_task_gle_acb_event_start_config_sed` 0x90142416（末尾直接跳 `evt_task_gle_acb_rx_win_config` 0x901423B0，写 SED+0x14 窗口参数、+0xA0/+0xA2 30 位时间起点）；`evt_task_gle_acb_start_refresh_param` 0x90142CFA 推进 `env[164]` 并更新 LLCP 状态。只要通过门控进入 SED 配置路径，RX 窗口便会被配置，不依赖应用层是否有数据要发；异常/取消分支可提前退出。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F926657cdae",
+              "nativeId": "F272",
+              "statement": "三条入口对比：`evt_task_single_task_start` 进 0x404C8（或 0x404D4）、引用计数由内部维护、进 0x40514 定时链、触发 refresh；`evt_sched_insert_task` 进 0x404C8、引用计数 +1、不进 0x40514、触发 refresh；手工写 EEQ 元素三者全无。`program_eeq` 取元素时依赖 `elt[8]`（task node）、`node[52]` 引用计数、`0x40514` 定时链上下文做时间比较，手工构造的 6 B 元素绕过这三样，所以即使元素进环、`ring[13]` 在涨，引擎侧 `0x59400208` 仍恒 0。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md"
+            },
+            {
+              "id": "F6a8500c7f4",
+              "nativeId": "F214",
+              "statement": "第 15 轮边界定性（U-010）：该缺口不是配置问题（SED 实体、环播种、链结构、方向位、定时器、元素字段都已被逐一做对并排除），而是缺厂商 ES 调度器那一层；零厂商约束下 M4/P1 与 M6 不可达，已在 STATUS/UNKNOWNS 写明是「约束导致」不是「没做完」；文档整篇整理（STATUS 加 M3o、CONTRACTS C3 补 SED+22 语义、PLAN 重写、facts 追加 F-TXSED-003/004），`rf_doc_check.py` problems=0。来源不可用。",
+              "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-experiment-evidence.md"
+            }
+          ]
+        },
+        {
+          "id": "pneed-6d3a3c68a351",
+          "kind": "knowledge",
+          "gap": "definition",
+          "question": "结合项目已 的关键能力、限制和适用条件是什么？",
+          "requiredAttribute": "definition",
+          "candidateCount": 64,
+          "outcome": "abstain_no_gap_coverage",
+          "servedFacts": []
+        }
+      ],
+      "pool": [
+        {
+          "step": 1,
+          "stats": {
+            "size": 0,
+            "counts": {},
+            "bytes": 2,
+            "softLimit": 32,
+            "hardLimit": 64,
+            "maxBytes": 131072,
+            "generation": 0,
+            "taskGeneration": 0,
+            "changes": {
+              "added": 0,
+              "merged": 0,
+              "reopened": 0,
+              "rejected": 0,
+              "expired": 0,
+              "evicted": 0
+            },
+            "protected": 0,
+            "reopenable": 0
+          }
+        },
+        {
+          "step": 2,
+          "stats": {
+            "size": 64,
+            "counts": {
+              "qualified": 64
+            },
+            "bytes": 85428,
+            "softLimit": 32,
+            "hardLimit": 64,
+            "maxBytes": 131072,
+            "generation": 0,
+            "taskGeneration": 0,
+            "changes": {
+              "added": 558,
+              "merged": 594,
+              "reopened": 0,
+              "rejected": 0,
+              "expired": 862,
+              "evicted": 494
+            },
+            "protected": 64,
+            "reopenable": 0
+          }
+        },
+        {
+          "step": 3,
+          "stats": {
+            "size": 64,
+            "counts": {
+              "qualified": 64
+            },
+            "bytes": 86407,
+            "softLimit": 32,
+            "hardLimit": 64,
+            "maxBytes": 131072,
+            "generation": 0,
+            "taskGeneration": 0,
+            "changes": {
+              "added": 609,
+              "merged": 735,
+              "reopened": 0,
+              "rejected": 0,
+              "expired": 913,
+              "evicted": 545
+            },
+            "protected": 64,
+            "reopenable": 0
+          }
+        },
+        {
+          "step": 4,
+          "stats": {
+            "size": 64,
+            "counts": {
+              "qualified": 64
+            },
+            "bytes": 86411,
+            "softLimit": 32,
+            "hardLimit": 64,
+            "maxBytes": 131072,
+            "generation": 0,
+            "taskGeneration": 0,
+            "changes": {
+              "added": 609,
+              "merged": 735,
+              "reopened": 0,
+              "rejected": 0,
+              "expired": 913,
+              "evicted": 545
+            },
+            "protected": 64,
+            "reopenable": 0
+          }
+        }
+      ],
+      "served": [
+        {
+          "needId": "pneed-0f84880065ba",
+          "step": 2,
+          "facts": [
+            "F793443dba0",
+            "F17dba49c9e",
+            "Fba0173e3db"
+          ]
+        },
+        {
+          "needId": "pneed-2bc749d68538",
+          "step": 2,
+          "facts": [
+            "Fba0173e3db",
+            "F793443dba0",
+            "F6a8500c7f4",
+            "F17dba49c9e",
+            "Fa4eb9b1baf",
+            "F1045ec8ae9",
+            "F926657cdae"
+          ]
+        },
+        {
+          "needId": "pneed-5db5748121b0",
+          "step": 2,
+          "facts": [
+            "F793443dba0",
+            "F17dba49c9e",
+            "Fba0173e3db",
+            "F1045ec8ae9",
+            "F926657cdae",
+            "Fa4eb9b1baf",
+            "F6a8500c7f4",
+            "F4f71ede2ae"
+          ]
+        },
+        {
+          "needId": "pneed-0a114929a50d",
+          "step": 2,
+          "facts": [
+            "Fba0173e3db",
+            "F793443dba0",
+            "F17dba49c9e",
+            "F1045ec8ae9",
+            "Fa4eb9b1baf",
+            "Fa13bb07a12",
+            "F926657cdae",
+            "F6a8500c7f4"
+          ]
+        }
+      ],
+      "injections": 0,
+      "injectedFactIds": [],
+      "runtimeInjected": 0,
+      "finalReason": {
+        "kind": "error",
+        "error": {
+          "message": "429: {\"type\":\"j2_budget_exceeded\",\"code\":\"overall_token_cap\",\"message\":\"J2 budget blocked: overall_token_cap\"}",
+          "code": "RATE_LIMIT"
+        }
+      },
+      "auditFile": "runs/B/audit/decisions.jsonl"
+    }
+  }
+}

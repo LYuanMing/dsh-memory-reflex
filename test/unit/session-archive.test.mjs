@@ -78,6 +78,10 @@ test("SessionArchiveAdapter associates authorized session topics and deduplicate
   assert.equal(result.facts.length, 2);
   assert.equal(result.facts[0].historicalSources[0].sessionId, "dsh-session-good");
   assert.equal(result.facts[0].taskGeneration, 2);
+  assert.deepEqual(result.provenance, { associationIsOriginalEvidence: false, associationSourcesAreDiscoveryOnly: true, factEvidenceSeparate: true });
+  assert.equal(result.facts[0].associationIsOriginalEvidence, false);
+  assert.equal(result.facts[0].factEvidence.sourceUri, null);
+  assert.equal(result.facts[0].factEvidence.originalSourceAvailable, false);
   assert.equal(calls, 1);
   const again = await adapter.search({ taskText: "judge whether TSCH precise timing is supported", entities: ["TSCH"], project: "sparklink-eval", taskGeneration: 2 });
   assert.equal(again.cached, true);
@@ -107,6 +111,10 @@ test("SessionArchiveAdapter resolves a frozen topic root and reports unresolved 
   const result = await adapter.search({ taskText: "TSCH timing", entities: ["TSCH"], taskGeneration: 1 });
   assert.equal(result.facts.length, 2);
   assert.match(result.facts[0].fact.statement, /125 us|TSCH/);
+  assert.equal(result.facts[0].associationIsOriginalEvidence, false);
+  assert.equal(result.facts[0].factEvidence.sourceUri, topic);
+  assert.equal(result.facts[0].factEvidence.originalSourceAvailable, true);
+  assert.equal(result.facts[0].fact.topicUri, topic);
   const outside = await addSession(sessions, "dsh-session-escape", { recall: ["viking://user/admin/memories/topics/other/escape.md"], topicUri: "viking://user/admin/memories/topics/other/escape.md" });
   assert.ok(outside);
   const escaped = await adapter.search({ taskText: "escape missing topic", entities: [], taskGeneration: 3 });

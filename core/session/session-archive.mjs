@@ -351,8 +351,25 @@ export class SessionArchiveAdapter {
             }
             existing.score = Math.max(existing.score, relevance);
           } else {
+            const originalSourceUri = fact.sourceUri ?? null;
             factsByKey.set(key, {
+              // Association supplies discovery provenance. It must not be
+              // mistaken for the fact's original evidence source: the fact may
+              // have no sourceUri of its own, in which case the topic URI is a
+              // topic-level fallback only.
               fact: { ...fact, topicUri: fact.topicUri ?? topic.uri, sourceUri: fact.sourceUri ?? topic.uri },
+              associationIsOriginalEvidence: false,
+              factEvidence: {
+                nativeId: fact.nativeId ?? null,
+                factUid: fact.factUid ?? null,
+                sourceUri: originalSourceUri,
+                topicUri: fact.topicUri ?? null,
+                evidenceLevel: fact.evidenceLevel ?? null,
+                evidenceStatus: fact.evidenceStatus ?? fact.evidenceLevel ?? null,
+                docRevision: fact.docRevision ?? null,
+                statementHash: sha(fact.statement),
+                originalSourceAvailable: Boolean(originalSourceUri)
+              },
               historicalSources: [source],
               score: relevance,
               sessionScore: item.score,
@@ -387,6 +404,11 @@ export class SessionArchiveAdapter {
       selectedSessions: selected.length,
       sessions: selected,
       facts,
+      provenance: {
+        associationIsOriginalEvidence: false,
+        associationSourcesAreDiscoveryOnly: true,
+        factEvidenceSeparate: true
+      },
       unresolved,
       limitations: [...new Set([...limitations, ...(facts.length ? [] : ["no_associated_fact"])])].slice(0, 32)
     };

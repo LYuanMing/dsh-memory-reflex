@@ -47,7 +47,7 @@ const temp = mkdtempSync(join(tmpdir(), "j2-proxy-"));
 const ledgerPath = join(temp, "ledger.json");
 const callLog = join(temp, "calls.jsonl");
 const captureDir = join(temp, "capture");
-const budget = new J2Budget(ledgerPath, { policy: { maxRuns: 4, maxCalls: 80, maxTokens: 240000, maxWallClockMs: 2400000 } });
+const budget = new J2Budget(ledgerPath, { policy: { maxRuns: 4, maxCalls: 80, maxTokens: 240000, maxWallClockMs: 2400000, perRunMaxTokens: 600000, perRunMaxPromptTokens: 100000, perRunMaxCompletionTokens: 100000, perRunMaxToolCalls: 100, perRunMaxMemoryRetrievals: 50 } });
 budget.startRun("r1");
 budget.save();
 

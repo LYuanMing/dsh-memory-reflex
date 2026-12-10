@@ -1,0 +1,330 @@
+{
+  "schema": "reflex2-real-ab-run-v1",
+  "runId": "reflex2-hi2821-1796907345905-02e4021c",
+  "arm": "A",
+  "startedAt": "2026-12-10T12:55:46.129Z",
+  "endedAt": "2026-12-10T12:56:24.486Z",
+  "promptSha256": "6287843412e3859a8cbd7f7951da1bb7b2872421e4f6159f45cd4700c53007cc",
+  "workspaceFiles": [
+    "EVIDENCE_MANIFEST.json",
+    "eeq-programming-and-scheduler-rebuild.md",
+    "hi2821-experiment-evidence.md",
+    "hi2821-rf-engine.md",
+    "r4037a-rf-engine-evidence-ledger.md",
+    "tx-execution-timing-and-eeq.md"
+  ],
+  "workspace": "C:\\Users\\LYM\\AppData\\Local\\Temp\\reflex2-ab\\reflex2-hi2821-1796907345905-02e4021c\\workspace",
+  "canonicalWorkspace": "D:\\OpenVikingData\\_work\\reflex2-real-task\\runs\\reflex2-hi2821-1796907345905-02e4021c\\workspace",
+  "config": {
+    "schema": "reflex2-real-ab-run-config-v1",
+    "arm": "A",
+    "runId": "reflex2-hi2821-1796907345905-02e4021c",
+    "createdAt": "2026-12-10T12:55:46.118Z",
+    "promptSha256": "6287843412e3859a8cbd7f7951da1bb7b2872421e4f6159f45cd4700c53007cc",
+    "model": {
+      "provider": "j2proxy",
+      "model": "deepseek-v4.1-flash",
+      "temperature": 0,
+      "maxOutputTokens": 4096,
+      "reasoningEffort": "none/absent",
+      "retries": 0,
+      "stream": true
+    },
+    "flags": {
+      "reflex2Enabled": true,
+      "runtimeInjectionEnabled": false,
+      "runtimeInjectionDefaultEnabled": false,
+      "initialRecallEnabled": false,
+      "activationPoolEnabled": false,
+      "sessionTaskModel": true,
+      "predictiveNeeds": true,
+      "candidatePool": true,
+      "retentionRecovery": true,
+      "historicalEnabled": false,
+      "officialAutoRecall": "not installed in the headless profile",
+      "memorySearchTools": "not present in the headless profile"
+    },
+    "corpus": [
+      {
+        "name": "hi2821-rf-engine.md",
+        "bytes": 112497,
+        "sha256": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25"
+      },
+      {
+        "name": "hi2821-experiment-evidence.md",
+        "bytes": 77119,
+        "sha256": "ffcdefef0119902b513e215acaf5a8ecdc30656d511643273d6f7c7e7f71ca96"
+      },
+      {
+        "name": "eeq-programming-and-scheduler-rebuild.md",
+        "bytes": 22132,
+        "sha256": "7c584dd04490f8bbf2a07ec289b0b96d2f5825f49541280be02bd516e9bf4f05"
+      },
+      {
+        "name": "tx-execution-timing-and-eeq.md",
+        "bytes": 5046,
+        "sha256": "b0521ff90ab391faa9f38f9d5410c0fe8465593806743d31ac64325069b4cccf"
+      },
+      {
+        "name": "r4037a-rf-engine-evidence-ledger.md",
+        "bytes": 8693,
+        "sha256": "2248b1e4f6fc217195a3ed3c510b39afb333a35b4f6d8b095195f1780079919b"
+      }
+    ],
+    "factIndex": {
+      "path": "D:\\OpenVikingData\\_work\\reflex2-real-task\\reflex2-real-fact-index.json",
+      "sha256": "0c2a30c4937b1bd5138f86592a51ea69c95ebb93c24c7ba2e3ffccccf0364e26",
+      "mode": "bm25",
+      "facts": 619
+    },
+    "policy": {
+      "maxRuns": 2,
+      "maxCalls": 40,
+      "maxTokens": 120000,
+      "maxWallClockMs": 1800000,
+      "perRunMaxCalls": 20,
+      "perRunMaxModelRequests": 20,
+      "perRunMaxTokens": 60000,
+      "perRunMaxWallClockMs": 900000,
+      "perRunMaxToolCalls": 40,
+      "perRunMaxMemoryRetrievals": 0,
+      "perRunMaxPromptTokens": 50000,
+      "perRunMaxCompletionTokens": 10000,
+      "maxConcurrentCalls": 1
+    },
+    "workspaceFiles": [
+      "EVIDENCE_MANIFEST.json",
+      "eeq-programming-and-scheduler-rebuild.md",
+      "hi2821-experiment-evidence.md",
+      "hi2821-rf-engine.md",
+      "r4037a-rf-engine-evidence-ledger.md",
+      "tx-execution-timing-and-eeq.md"
+    ],
+    "patchSha256": "548b6e44a7284a83ef79f4d6366ad95b8ab5634f75e3c6b1e162b7a1a3b397c9"
+  },
+  "isolation": {
+    "kind": "node_fs_guard_preload",
+    "guard": "C:\\Users\\LYM\\AppData\\Local\\Temp\\reflex2-ab\\reflex2-hi2821-1796907345905-02e4021c\\stage\\j2-fs-guard.cjs",
+    "deniedRoots": [
+      "D:/OpenVikingData",
+      "C:/Users/LYM/.dsh",
+      "C:/Users/LYM/.ssh",
+      "C:/Users/LYM/.aws",
+      "C:/Users/LYM/.openviking"
+    ],
+    "probe": {
+      "hidden_rubric": "EACCES",
+      "hidden_rubric_expected": "EACCES",
+      "credentials": "EACCES",
+      "credentials_expected": "EACCES",
+      "openviking_config": "EACCES",
+      "openviking_config_expected": "EACCES",
+      "stage": "READ",
+      "stage_expected": "READ",
+      "code": 0,
+      "ok": true
+    },
+    "shellTools": "disabled",
+    "fsSearchTools": "enabled_but_workspace_scoped",
+    "stageRemovedAfterCopy": true
+  },
+  "dsh": {
+    "exitCode": 1,
+    "signal": null,
+    "timedOut": false,
+    "driverError": null,
+    "stdoutChars": 34109,
+    "stderrChars": 673,
+    "turns": 1,
+    "finalReason": {
+      "kind": "error",
+      "error": {
+        "message": "429: {\"type\":\"j2_budget_exceeded\",\"code\":\"per_run_token_cap\",\"message\":\"J2 budget blocked: per_run_token_cap\"}",
+        "code": "RATE_LIMIT"
+      }
+    },
+    "finalTextChars": 0
+  },
+  "requests": {
+    "count": 3,
+    "first": {
+      "callId": "call-reflex2-hi2821-1796907345905-02e4021c-001-1796907353396",
+      "at": "2026-12-10T12:55:53.403Z",
+      "requestSha256": "e5a05101076069c5aa9ccceae6676ac540327d231d1d3dd0ae98bc85461a2812",
+      "messages": 3,
+      "tools": 7,
+      "memoryBlockCount": 0,
+      "hasMemory": false
+    },
+    "rows": [
+      {
+        "callId": "call-reflex2-hi2821-1796907345905-02e4021c-001-1796907353396",
+        "at": "2026-12-10T12:55:53.403Z",
+        "requestSha256": "e5a05101076069c5aa9ccceae6676ac540327d231d1d3dd0ae98bc85461a2812",
+        "messages": 3,
+        "tools": 7,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-hi2821-1796907345905-02e4021c-003-1796907357127",
+        "at": "2026-12-10T12:55:57.132Z",
+        "requestSha256": "212b717c51f2f5716140c3bf87c9b5edc8875a514fb3a2c2d5a70119dafc544e",
+        "messages": 6,
+        "tools": 7,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-hi2821-1796907345905-02e4021c-004-1796907360437",
+        "at": "2026-12-10T12:56:00.443Z",
+        "requestSha256": "c5dcfe3d585201de7c8c8f716831712d6438d2b3b5880337cae90635e104058b",
+        "messages": 9,
+        "tools": 7,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      }
+    ],
+    "firstRequestHasMemory": false,
+    "allRequestMemoryCounts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "tools": {
+    "count": 6,
+    "names": {
+      "working_directory": 1,
+      "glob": 1,
+      "read": 4
+    },
+    "memoryCalls": [],
+    "calls": [
+      {
+        "callId": "call_8260fda8c5f24f3c9b8651d9",
+        "tool": "working_directory"
+      },
+      {
+        "callId": "call_b71f895b7e174383b540efa5",
+        "tool": "glob"
+      },
+      {
+        "callId": "call_7506fa5ac93b41b2afc77346",
+        "tool": "read"
+      },
+      {
+        "callId": "call_a50a17a68ab4430795e9c0cf",
+        "tool": "read"
+      },
+      {
+        "callId": "call_e1c217a805174d72abf906ae",
+        "tool": "read"
+      },
+      {
+        "callId": "call_46e7fc9641954bd2b32b4cf6",
+        "tool": "read"
+      }
+    ]
+  },
+  "audit": {
+    "decisions": 55,
+    "failures": 0,
+    "kindCounts": {
+      "fact_index_loaded": 1,
+      "agent_created": 1,
+      "reflex2_task_model_user": 1,
+      "decision_frame": 4,
+      "need_admitted": 1,
+      "knowledge": 15,
+      "reflex2_predictive_batch": 3,
+      "reflex2_pool_evaluated": 4,
+      "cognitive_context": 4,
+      "runtime_injection_decision": 4,
+      "assistant_usage": 3,
+      "tool_result_observed": 6,
+      "behavior_intent": 5,
+      "token_pressure": 3
+    },
+    "injectionCommitted": 0,
+    "injectedFactIds": [],
+    "duplicateInjections": [],
+    "predictiveNeeds": 0,
+    "predictiveBatches": 3,
+    "poolServed": 0,
+    "taskModelUser": 1,
+    "runtimeInjected": 0
+  },
+  "budget": {
+    "ledger": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\reflex2\\REFLEX2_HI2821_BUDGET.json",
+    "calls": 3,
+    "tokens": 42866,
+    "run": {
+      "id": "reflex2-hi2821-1796907345905-02e4021c",
+      "status": "failed",
+      "startedAt": "2026-12-10T12:55:46.245Z",
+      "endedAt": "2026-12-10T12:56:24.462Z",
+      "calls": 3,
+      "modelRequests": 3,
+      "toolCalls": 6,
+      "memoryRetrievals": 0,
+      "promptTokens": 42397,
+      "completionTokens": 469,
+      "observedTokens": 42866,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "chargedTokens": 42866,
+      "activeCalls": 0
+    },
+    "totals": {
+      "runs": 1,
+      "calls": 3,
+      "modelRequests": 3,
+      "toolCalls": 6,
+      "memoryRetrievals": 0,
+      "promptTokens": 42397,
+      "completionTokens": 469,
+      "observedTokens": 42866,
+      "chargedTokens": 42866,
+      "reservedTokens": 0,
+      "committedTokens": 42866,
+      "unknownTokenCalls": 0,
+      "cacheHits": 0,
+      "maxRuns": 2,
+      "maxCalls": 40,
+      "maxTokens": 120000,
+      "maxWallClockMs": 1800000,
+      "policy": {
+        "maxCalls": 40,
+        "maxTokens": 120000,
+        "maxWallClockMs": 1800000,
+        "maxRuns": 2,
+        "perRunMaxCalls": 20,
+        "perRunMaxModelRequests": 20,
+        "perRunMaxTokens": 60000,
+        "perRunMaxWallClockMs": 900000,
+        "perRunMaxToolCalls": 40,
+        "perRunMaxMemoryRetrievals": 0,
+        "perRunMaxPromptTokens": 50000,
+        "perRunMaxCompletionTokens": 10000,
+        "maxConcurrentCalls": 1
+      },
+      "budgetViolation": null
+    }
+  },
+  "verdicts": {
+    "firstRequestMemoryFree": true,
+    "noMemoryTools": true,
+    "bPredictiveRecallObserved": true,
+    "bRuntimeInjectionObserved": true,
+    "aNoInjectionObserved": true
+  },
+  "limitations": [
+    "one formal run per arm; no automatic retry and no rerun of a weak arm",
+    "the task agent sees only the five frozen documents plus EVIDENCE_MANIFEST.json in its workspace",
+    "a Node preload guard denies filesystem reads under D:/OpenVikingData and the real user config roots; this is in-process isolation, not OS account isolation",
+    "the OpenViking HTTP base URL is deliberately unreachable (127.0.0.1:9); recall is served only by the frozen local bm25 FactIndex",
+    "shell tools are disabled; filesystem search remains available only inside the staged workspace",
+    "the driver records model requests as observed by the local proxy; an upstream retry or provider-side request not passing the proxy is outside this ledger"
+  ]
+}

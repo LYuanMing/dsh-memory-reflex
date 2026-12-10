@@ -1,6 +1,6 @@
 {
   "schema": "reflex2.p6-zero-call.v1",
-  "at": "2026-12-10T09:43:48.879Z",
+  "at": "2026-12-10T13:25:12.827Z",
   "modelCalls": 0,
   "embeddingCalls": 0,
   "scenarios": {
@@ -8,6 +8,11 @@
       "modelCalls": 0,
       "step1Injection": false,
       "step2Injection": true,
+      "injectionLedgerCount": 1,
+      "injectionFactIds": [
+        "F-P6-RF"
+      ],
+      "appendPendingCount": 0,
       "predictiveNeeds": [
         {
           "id": "pneed-8a3020363d19",
@@ -32,13 +37,13 @@
       ],
       "pool": [
         {
-          "candidateId": "cand-cfafcc858376",
+          "candidateId": "cand-a21dc0e8a292",
           "nativeId": "F-P6-RF",
           "statement": "HI2821 的射频由协议核管理，应用核通过 EM 描述符发送；TX 固定网格为 40.8349 ms，应用不能直接选择精确发送时刻。",
           "status": "retrieved"
         }
       ],
-      "requestSha256": "0c6a531ee15ac804c99ebdd038106ece081aca610f1b8d412a9aae88a65cd14a",
+      "requestSha256": "dc6627816262bbe107ee908a3327e2cc742f7640673e9a06779fa3b74c06c7af",
       "requestHasFact": true,
       "latest": {
         "id": "runtime-2",
@@ -47,13 +52,13 @@
         "step": 2,
         "mode": "active",
         "enabled": true,
-        "startedAt": 1796895829219,
-        "updatedAt": 1796895829237,
+        "startedAt": 1796909113189,
+        "updatedAt": 1796909113218,
         "stage": 4,
         "stageName": "injected_into_request",
         "status": "append_pending",
         "needIds": [
-          "need-8fdd794f-bd22-453c-832b-43949b525874",
+          "need-f323d8d2-1536-4eb1-9d94-1ff5cda37106",
           "pneed-8a3020363d19",
           "pneed-8dabe39b2e79",
           "pneed-345ad9426920",
@@ -72,7 +77,7 @@
         "abstainReason": null,
         "requestSeq": null,
         "requestHeaderAt": null,
-        "messageId": "reflex-3e505101-999d-4639-b4e5-06943959c031",
+        "messageId": "reflex-b8914a78-8a6d-4bec-8945-875ded5b3424",
         "tokens": null,
         "error": null,
         "candidateSource": "pre-step",
@@ -99,7 +104,7 @@
             "reason": "gap_not_covered"
           }
         ],
-        "injectedAt": 1796895829237
+        "injectedAt": 1796909113218
       }
     },
     "subtaskExpansion": {
@@ -107,7 +112,7 @@
         "semanticVersion": 1,
         "subGoals": 0,
         "pool": [
-          "cand-bb403b509b11"
+          "cand-08ca415d3898"
         ]
       },
       "after": {
@@ -123,12 +128,12 @@
       },
       "pool": [
         {
-          "candidateId": "cand-bb403b509b11",
+          "candidateId": "cand-08ca415d3898",
           "nativeId": "F-P6-RF",
           "statement": "HI2821 的射频由协议核管理，应用核通过 EM 描述符发送；TX 固定网格为 40.8349 ms，应用不能直接选择精确发送时刻。",
-          "status": "retrieved",
+          "status": "qualified",
           "relatedNeedIds": [
-            "need-dc4e371f-05e5-4542-a0c4-c59a2b126d78",
+            "need-64527b3e-3767-4f10-99ec-7da70602308e",
             "pneed-d74177724783",
             "pneed-ffcdfef674ef",
             "pneed-eba819dbf4f3",
@@ -295,14 +300,32 @@
     },
     "sameEpochDedup": {
       "epoch": 0,
-      "injectionsBefore": 0,
-      "injectionsAfterStep3": 0,
-      "injectionsAfterStep4": 0,
+      "injectionsBefore": 1,
+      "injectionsAfterStep3": 1,
+      "injectionsAfterStep4": 1,
       "step2Injection": true,
+      "step2Record": {
+        "messageId": "reflex-2d43e5e7-e4dc-40f8-8795-d42a0fe0a7e7",
+        "factIds": [
+          "F-P6-COM15-A",
+          "F-P6-COM15-B"
+        ],
+        "contextEpoch": 0,
+        "seq": 103
+      },
       "step3Injection": false,
+      "step3Record": null,
       "step4Injection": false,
-      "factIds": [],
-      "uniqueFactIds": [],
+      "step4Record": null,
+      "appendPendingCount": 0,
+      "factIds": [
+        "F-P6-COM15-A",
+        "F-P6-COM15-B"
+      ],
+      "uniqueFactIds": [
+        "F-P6-COM15-A",
+        "F-P6-COM15-B"
+      ],
       "allFactsUnique": true
     },
     "compactionOnlyNeeded": {
@@ -371,20 +394,20 @@
         "noNewMemoryBlock": true
       },
       "allChecksPass": true,
-      "fileSha256": "1ba8ade3b36478fe7e4d99840963b15439b9dd9cacdafa40c6842d0e1fee1601"
+      "fileSha256": "34550459e58b4876f0f41b0065b53d79d0c030bfd5804fb64fc14ba1d5608dd8"
     },
     "actualDshRequest": {
       "status": "PASS_WITH_LIMITATIONS",
-      "sessionId": "session-1f64dd23-e7a3-422b-8693-9639c45398c1",
+      "sessionId": "session-6b36dc86-5fc9-4985-8668-fe895f714c27",
       "preInjectionMemoryBlocks": 0,
       "deliveryMemoryBlocks": 1,
       "deliveryNeedIds": [
-        "need-ab6c4f0e-5ea5-4728-a67c-a82b4c2ef017"
+        "need-b0c88ed3-f80b-425d-b25d-c62fd5971d7f"
       ],
       "deliveryFacts": [
         "F201"
       ],
-      "requestSha256": "fb684a41e081997d1e7a4c171895bc3f59bf18d9435c2625dd66bb17f7e8f219",
+      "requestSha256": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d",
       "checks": {
         "requestBytesObserved": true,
         "blockInBody": true,
@@ -398,7 +421,7 @@
         "preRequestHasNoBlock": true
       },
       "allChecksPass": true,
-      "fileSha256": "b6a8f1f5145bfc124e0b3b5ddf89f1d415824ed49f097deb26799e1ab32affdd"
+      "fileSha256": "de450896e4c84d9c71191e854a6e33f77c70aa1edde2aaebee0938fabd5ad4d1"
     },
     "negativeControl": {
       "step1Injection": false,
@@ -464,21 +487,39 @@
     {
       "name": "6.actual-dsh-request-contains-block",
       "ok": true,
-      "detail": "fb684a41e081997d1e7a4c171895bc3f59bf18d9435c2625dd66bb17f7e8f219"
+      "detail": "eacf9a7dd5d72e080da4cb8cc428a0af03811b4f4f10e4256fd90ee6476e408d"
     },
     {
       "name": "7.no-duplicate-in-same-epoch",
       "ok": true,
       "detail": {
         "epoch": 0,
-        "injectionsBefore": 0,
-        "injectionsAfterStep3": 0,
-        "injectionsAfterStep4": 0,
+        "injectionsBefore": 1,
+        "injectionsAfterStep3": 1,
+        "injectionsAfterStep4": 1,
         "step2Injection": true,
+        "step2Record": {
+          "messageId": "reflex-2d43e5e7-e4dc-40f8-8795-d42a0fe0a7e7",
+          "factIds": [
+            "F-P6-COM15-A",
+            "F-P6-COM15-B"
+          ],
+          "contextEpoch": 0,
+          "seq": 103
+        },
         "step3Injection": false,
+        "step3Record": null,
         "step4Injection": false,
-        "factIds": [],
-        "uniqueFactIds": [],
+        "step4Record": null,
+        "appendPendingCount": 0,
+        "factIds": [
+          "F-P6-COM15-A",
+          "F-P6-COM15-B"
+        ],
+        "uniqueFactIds": [
+          "F-P6-COM15-A",
+          "F-P6-COM15-B"
+        ],
         "allFactsUnique": true
       }
     },
@@ -576,5 +617,18 @@
     }
   ],
   "passed": true,
-  "failed": []
+  "failed": [],
+  "evidenceBatch": {
+    "batchId": "p6-zero-call-2026-12-10T13:25:12.827Z",
+    "basis": "local zero-call harness; no completion or embedding provider calls",
+    "note": "Runtime delivery-trace files may be regenerated by later batches; fileSha256 values cited here identify the exact bytes used in this batch and are not claims that the final delivery files share that hash."
+  },
+  "historicalBatches": [
+    {
+      "commit": "33aaa30",
+      "file": "REFLEX2_ZERO_CALL_SUITE.historical-33aaa30.json",
+      "sha256": "5a6981baa11a9543fd3c71920c20987cd3e11407cbb7caa58a4d3f2138cf17eb",
+      "note": "Preserved pre-fix batch with vacuous sameEpochDedup ledger; not overwritten by later runs."
+    }
+  ]
 }

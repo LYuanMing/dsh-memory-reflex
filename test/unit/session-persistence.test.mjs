@@ -35,10 +35,15 @@ test("schema 2 persists and restores task model, pool, epoch and provenance", as
   });
   const p = new SessionPersistence({ dir, ttlSec: 3600 });
   const state = stateFor("s1", config, model, pool);
+  state.injections.set("inj-epoch-3", { id: "inj-epoch-3", messageId: "m3", needId: "need-1", facts: [fact("F001", "TSCH requires a 125 us slot boundary")], tokens: 12, contextEpoch: 3, seq: 3 });
   p.save(state);
   const snapshot = p.load("s1");
   assert.equal(snapshot.schemaVersion, 2);
+  assert.equal(snapshot.epoch, 3);
+  assert.equal(snapshot.reflex2.compactionEpochs[0].id, "c1");
+  assert.equal(snapshot.reflex2.lastCompactionEpoch.id, "c1");
   assert.equal(snapshot.reflex2.rollingPool.length, 1);
+  assert.equal(snapshot.injections[0].contextEpoch, 3);
 
   const model2 = new SessionTaskModel({ sessionId: "s1" });
   const pool2 = new RollingCandidatePool({ sessionId: "s1" });
@@ -47,6 +52,10 @@ test("schema 2 persists and restores task model, pool, epoch and provenance", as
   assert.match(model2.primaryGoal, /HI2821/);
   assert.equal(model2.subGoals.length, 1);
   assert.equal(restored.taskGeneration, model.taskGeneration);
+  assert.equal(restored.epoch, 3);
+  assert.equal(restored.compactionEpochs[0].id, "c1");
+  assert.equal(restored.lastCompactionEpoch.id, "c1");
+  assert.equal(restored.injections.get("inj-epoch-3").contextEpoch, 3);
   assert.equal(restored.reflex2Restored.appendPendingRestored, false);
   const row = pool2.snapshot()[0];
   assert.equal(row.factUid, "uid-F001");

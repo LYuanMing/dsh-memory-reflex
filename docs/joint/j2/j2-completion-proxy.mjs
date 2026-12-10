@@ -147,6 +147,40 @@ class SseParser {
   }
 }
 
+function isMemoryTool(name) {
+  return /openviking/i.test(String(name || "")) || /(^|__)(memory|recall|remember)(__|$)/i.test(String(name || ""));
+}
+
+function addToolCall(map, call) {
+  if (!call || typeof call !== "object") return;
+  const index = Number.isInteger(call.index) ? call.index : map.size;
+  let item = map.get(index);
+  if (!item) {
+    item = { id: null, name: null };
+    map.set(index, item);
+  }
+  if (call.id) item.id = call.id;
+  const fn = call.function || call.function_call || {};
+  if (fn.name) {
+    const name = String(fn.name);
+    if (!item.name) item.name = name;
+    else if (!item.name.endsWith(name)) item.name += name;
+  }
+}
+
+function collectToolCalls(parsed, map) {
+  for (const choice of parsed?.choices ?? []) {
+    for (const call of choice?.delta?.tool_calls ?? []) addToolCall(map, call);
+    for (const call of choice?.message?.tool_calls ?? []) addToolCall(map, call);
+    const legacy = choice?.delta?.function_call ?? choice?.message?.function_call;
+    if (legacy) addToolCall(map, { function: legacy });
+  }
+}
+
+function toolCallNames(map) {
+  return [...map.values()].map((call) => ({ id: call.id, name: call.name }));
+}
+
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -180,9 +214,22 @@ const server = http.createServer((req, res) => {
       return sendJson(res, 400, { error: { type: "j2_config_error", code: "reasoning_not_none", message: "reasoning effort must be none" } });
     }
 
+    const existingViolation = budget.violation ?? budget.ledger.budgetViolation;
+    if (existingViolation) {
+      append({ at: new Date().toISOString(), runId: RUN_ID, event: "refused_before_upstream", code: "budget_violation", violation: existingViolation, requested });
+      return sendJson(res, 429, { error: { type: "j2_budget_exceeded", code: "budget_violation", message: "a prior budget violation already stopped this run" } });
+    }
+
     body.temperature = 0;
-    body.max_tokens = MAX_OUTPUT;
     delete body.max_completion_tokens;
+    const remainingCompletion = budget.remainingCompletionTokens(RUN_ID);
+    if (remainingCompletion < 1) {
+      append({ at: new Date().toISOString(), runId: RUN_ID, event: "refused_before_upstream", code: "per_run_completion_token_cap", requested });
+      return sendJson(res, 429, { error: { type: "j2_budget_exceeded", code: "per_run_completion_token_cap", message: "completion token budget is exhausted" } });
+    }
+    const requestedMax = Number(requested.maxTokens);
+    const boundedMax = Number.isFinite(requestedMax) && requestedMax > 0 ? Math.min(MAX_OUTPUT, requestedMax) : MAX_OUTPUT;
+    body.max_tokens = Math.max(1, Math.min(boundedMax, remainingCompletion));
     if (body.stream) body.stream_options = { ...(body.stream_options || {}), include_usage: true };
     const serialized = JSON.stringify(body);
     const requestSha = sha(serialized);
@@ -199,8 +246,10 @@ const server = http.createServer((req, res) => {
         runId: RUN_ID,
         kind: "completion",
         estimatedTokens: est.total,
+        estimatedPromptTokens: est.prompt,
+        estimatedCompletionTokens: est.maxOut,
         source: "dsh-headless",
-        meta: { model: MODEL, maxOutput: est.maxOut, promptEstimate: est.prompt, stream: Boolean(body.stream), messages: body.messages?.length ?? 0, tools: body.tools?.length ?? 0, requestSha256: requestSha }
+        meta: { model: MODEL, maxOutput: est.maxOut, promptEstimate: est.prompt, promptCap: budget.policy.perRunMaxPromptTokens, completionCap: budget.policy.perRunMaxCompletionTokens, stream: Boolean(body.stream), messages: body.messages?.length ?? 0, tools: body.tools?.length ?? 0, requestSha256: requestSha }
       });
     } catch (error) {
       append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "refused_before_upstream", code: error?.code || "budget", message: String(error?.message || error), estimate: est, requestSha256: requestSha, requested });
@@ -284,31 +333,38 @@ const server = http.createServer((req, res) => {
       try { parsed = JSON.parse(text); usage = parseUsage(parsed?.usage); } catch { /* invalid body */ }
       const exact = usage !== null;
       const total = exact ? usage.total : est.total;
+      const toolCalls = new Map();
+      if (parsed) collectToolCalls(parsed, toolCalls);
+      const gate = budget.observeToolCalls({ runId: RUN_ID, toolCalls: toolCallNames(toolCalls), source: "completion_proxy_non_stream" });
       try {
         budget.record(callId, {
           status: parsed ? "ok" : "failed",
-          tokens: exact ? { ...usage, unknown: false } : { total, unknown: true, estimated: true },
+          tokens: exact ? { ...usage, unknown: false } : { total, prompt: est.prompt, completion: est.maxOut, unknown: true, estimated: true },
           latencyMs: Date.now() - started,
-          detail: { exactUsage: exact, fallback: exact ? null : "reservation_total", timedOut, clientDisconnected, responseSha256: sha(text) }
+          detail: { exactUsage: exact, fallback: exact ? null : "reservation_total", timedOut, clientDisconnected, responseSha256: sha(text), toolCallCount: gate.toolCalls, memoryRetrievals: gate.memoryRetrievals, budgetBlocked: gate.ok ? null : gate.code }
         });
       } catch (error) {
         append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "settle_error", message: String(error?.message || error) });
       }
-      append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "completed", status: 200, stream: false, usage, total, exactUsage: exact, fallback: exact ? null : "reservation_total", estimate: est, settled: true, latencyMs: Date.now() - started, requestSha256: requestSha, responseSha256: sha(text) });
+      append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "completed", status: gate.ok ? 200 : 429, stream: false, usage, total, exactUsage: exact, fallback: exact ? null : "reservation_total", estimate: est, settled: true, latencyMs: Date.now() - started, requestSha256: requestSha, responseSha256: sha(text), toolCallCount: gate.toolCalls, memoryRetrievals: gate.memoryRetrievals, budgetBlocked: gate.ok ? null : gate.code });
       if (!res.headersSent && !res.destroyed) {
-        res.writeHead(200, { "content-type": contentType });
-        res.end(text);
+        if (!gate.ok) {
+          sendJson(res, 429, { error: { type: "j2_budget_exceeded", code: gate.code, message: "budget exceeded before tool execution" } });
+        } else {
+          res.writeHead(200, { "content-type": contentType });
+          res.end(text);
+        }
       }
       return;
     }
 
-    if (!res.headersSent) res.writeHead(200, { "content-type": contentType, "cache-control": "no-cache", connection: "keep-alive" });
     let text = "";
     let usage = null;
     let sawDone = false;
     let parseErrors = 0;
     let streamError = null;
     let readerDone = false;
+    const toolCalls = new Map();
     const parser = new SseParser((data) => {
       if (data === "[DONE]") { sawDone = true; return; }
       try {
@@ -316,6 +372,7 @@ const server = http.createServer((req, res) => {
         const next = parseUsage(parsed?.usage);
         if (next) usage = next;
         if (parsed?.error) streamError = String(parsed.error?.message || "upstream_stream_error").slice(0, 300);
+        collectToolCalls(parsed, toolCalls);
       } catch (error) {
         parseErrors++;
         if (parseErrors <= 5) streamError = "sse_json_parse_error";
@@ -330,38 +387,47 @@ const server = http.createServer((req, res) => {
         const piece = decoder.decode(value, { stream: true });
         text += piece;
         parser.push(piece);
-        if (!res.destroyed) res.write(piece);
       }
       const tail = decoder.decode();
-      if (tail) { text += tail; parser.push(tail); if (!res.destroyed) res.write(tail); }
+      if (tail) { text += tail; parser.push(tail); }
       parser.end();
-      if (!res.destroyed) res.end();
     } catch (error) {
       streamError = String(error?.message || error).slice(0, 300);
       append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "stream_error", message: streamError, timedOut, clientDisconnected });
-      if (!res.destroyed) res.end();
     } finally {
       clearTimeout(timer);
       activeControllers.delete(controller);
       const interrupted = timedOut || clientDisconnected || !readerDone;
       const exact = usage !== null;
       const total = exact ? usage.total : est.total;
-      const status = streamError || interrupted ? "failed" : "ok";
+      const gate = budget.observeToolCalls({ runId: RUN_ID, toolCalls: toolCallNames(toolCalls), source: "completion_proxy_stream" });
+      const status = gate.ok ? (streamError || interrupted ? "failed" : "ok") : "ok";
       try {
         budget.record(callId, {
           status,
-          tokens: exact ? { ...usage, unknown: false } : { total, unknown: true, estimated: true },
+          tokens: exact ? { ...usage, unknown: false } : { total, prompt: est.prompt, completion: est.maxOut, unknown: true, estimated: true },
           latencyMs: Date.now() - started,
-          detail: { stream: true, streamCompleted: sawDone, interrupted, timedOut, clientDisconnected, parseErrors, streamError, exactUsage: exact, fallback: exact ? null : "reservation_total", responseSha256: sha(text) }
+          detail: { stream: true, streamCompleted: sawDone, interrupted, timedOut, clientDisconnected, parseErrors, streamError, exactUsage: exact, fallback: exact ? null : "reservation_total", responseSha256: sha(text), toolCallCount: gate.toolCalls, memoryRetrievals: gate.memoryRetrievals, budgetBlocked: gate.ok ? null : gate.code }
         });
       } catch (error) {
         append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "settle_error", message: String(error?.message || error) });
       }
-      append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "completed", status: 200, stream: true, streamCompleted: sawDone, interrupted, usage, total, exactUsage: exact, fallback: exact ? null : "reservation_total", estimate: est, latencyMs: Date.now() - started, requestSha256: requestSha, responseSha256: sha(text) });
+      append({ at: new Date().toISOString(), runId: RUN_ID, callId, event: "completed", status: gate.ok ? 200 : 429, stream: true, streamCompleted: sawDone, interrupted, usage, total, exactUsage: exact, fallback: exact ? null : "reservation_total", estimate: est, latencyMs: Date.now() - started, requestSha256: requestSha, responseSha256: sha(text), toolCallCount: gate.toolCalls, memoryRetrievals: gate.memoryRetrievals, budgetBlocked: gate.ok ? null : gate.code });
       capture(callId, "response.sse", text);
-      capture(callId, "meta.json", JSON.stringify({ callId, requestSha256: requestSha, responseSha256: sha(text), usage, total, exact, estimate: est, streamCompleted: sawDone, interrupted, streamError, parseErrors, requested, effective: { model: body.model, temperature: body.temperature, maxTokens: body.max_tokens, reasoningEffort: requested.reasoningEffort ?? "absent" } }, null, 2));
+      capture(callId, "meta.json", JSON.stringify({ callId, requestSha256: requestSha, responseSha256: sha(text), usage, total, exact, estimate: est, streamCompleted: sawDone, interrupted, streamError, parseErrors, toolCallCount: gate.toolCalls, memoryRetrievals: gate.memoryRetrievals, budgetBlocked: gate.ok ? null : gate.code, requested, effective: { model: body.model, temperature: body.temperature, maxTokens: body.max_tokens, reasoningEffort: requested.reasoningEffort ?? "absent" } }, null, 2));
+      if (!res.destroyed && !res.headersSent) {
+        if (!gate.ok) {
+          sendJson(res, 429, { error: { type: "j2_budget_exceeded", code: gate.code, message: "budget exceeded before tool execution" } });
+        } else {
+          res.writeHead(200, { "content-type": contentType, "cache-control": "no-cache", connection: "keep-alive" });
+          res.end(text);
+        }
+      } else if (!res.destroyed && !gate.ok) {
+        res.end();
+      }
     }
   });
+
 });
 
 server.listen(PORT, "127.0.0.1", () => console.log("J2_COMPLETION_PROXY", PORT, RUN_ID, "upstream", UPSTREAM));

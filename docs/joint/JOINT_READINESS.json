@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-10T10:03:05.400Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_NOT_VERIFIED",
+  "generatedAt": "2026-12-10T15:08:13.803Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_REAL_AB_BUDGET_STOPPED_NO_ANSWER",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -25,18 +25,22 @@
     },
     "REFLEX2": {
       "status": "p0_p6_isolated_pass_with_limitations",
-      "detail": "P0 audit plus isolated P1-P6 implementation and zero-call/actual-DSH-mock validation. SessionTaskModel, predictive/active/recovery Needs, RollingCandidatePool, incremental injection, real compaction retention, read-only historical Session association, schema-2 restart persistence, request-boundary delivery trace and explainability panel are implemented. P6 is PASS_WITH_LIMITATIONS; P7 real-task benefit is NOT_VERIFIED. Production not connected; no real completion/embedding calls; no Active/Tier2/L2/Canary/V4."
+      "detail": "P0 audit plus isolated P1-P6 implementation and zero-call/actual-DSH-mock validation. P6 is PASS_WITH_LIMITATIONS. The frozen HI2821 A/B was executed serially on 2026-12-10; both arms were stopped by the real token budget before answering and B injected no knowledge because every Need abstained. P7 real-task benefit remains NOT_VERIFIED. Production not connected; no Active/Tier2/L2/Canary/V4."
     },
     "P6": {
       "status": "pass_with_limitations",
       "detail": "Read-only historical Session association, unified RollingCandidatePool, task boundary handling, schema-2 persistence, compaction A-G and actual DSH Mock Provider request capture are implemented. P6 uses a local frozen archive/topic root; it does not call or modify production OpenViking."
+    },
+    "P7": {
+      "status": "not_verified",
+      "detail": "Real A/B executed but no complete answer: A empty at per-run 60k cap; B 32-char interim text at overall 120k cap; B injection 0; rubric NOT_EVALUABLE."
     }
   },
   "sourceVersions": {
     "reflex": {
-      "commit": "2e85a77",
+      "commit": "33aaa30",
       "branch": "joint/m14964-integration",
-      "workingTree": "P6 source and evidence are uncommitted at this readiness write; unrelated dirty budget/proxy/e2e files are excluded from the delivery commit",
+      "workingTree": "P6 minimal fixes and the frozen HI2821 A/B delivery are committed together; unrelated dirty budget/proxy/e2e files are excluded",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
       "tests": "820 tests: 801 pass, 0 fail, 19 skipped",
@@ -48,7 +52,8 @@
       },
       "attributionBaseCommit": "6002379",
       "p6Baseline": "2e85a77",
-      "testsDetail": "Full npm test after P6. The original 800 tests remain; 20 new P6 regression tests were added without weakening an existing security gate."
+      "testsDetail": "Full npm test after P6. The original 800 tests remain; 20 new P6 regression tests were added without weakening an existing security gate.",
+      "baseCommit": "33aaa30"
     },
     "memoryOps": {
       "version": "0.1.0",
@@ -136,20 +141,30 @@
       "cRun": "j2-t3r1-c-1796715254576"
     },
     "reflex2RealTask": {
-      "status": "PREPARED_NOT_STARTED",
+      "status": "EXECUTED_BUDGET_STOPPED_NO_ANSWER",
       "taskId": "reflex2-real-hi2821-tsch-v1",
       "arms": [
         "A runtime OFF",
         "B runtime ON"
       ],
-      "executionAuthorized": false,
-      "budgetApproved": false,
-      "note": "Two independent runs with the same task, frozen workspace, model and tools. This can test incremental delivery value, not superiority over old Reflex."
+      "executionAuthorized": true,
+      "budgetApproved": true,
+      "runs": 2,
+      "serial": true,
+      "rerun": false,
+      "result": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_RESULTS.json",
+      "report": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_REPORT.md",
+      "answerStatus": "no_complete_answer",
+      "aStop": "per_run_token_cap",
+      "bStop": "overall_token_cap",
+      "bPredictiveRecall": "10 knowledge needs / 2 batches; pool 64; 4 pool serves; all abstain_no_gap_coverage; 0 injection",
+      "quality": "NOT_EVALUABLE_no_answer",
+      "note": "Tests predictive recall and pool reachability; it does not test delivered-knowledge benefit because injection was 0."
     }
   },
   "budget": {
-    "newRealModelCalls": 70,
-    "newTokens": 313481,
+    "newRealModelCalls": 76,
+    "newTokens": 398981,
     "recordedResponses": 70,
     "historicalTokens": 3205,
     "newEmbeddingCalls": 29,
@@ -229,17 +244,47 @@
       }
     },
     "reflex2P6": {
-      "newRealModelCalls": 0,
+      "newRealModelCalls": 6,
       "newRealEmbeddingCalls": 0,
-      "requestedRealTaskBudget": "PENDING_USER_APPROVAL",
-      "requestedBudgetPath": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_BUDGET_REQUEST.json"
-    }
+      "requestedRealTaskBudget": "APPROVED_AND_EXECUTED",
+      "requestedBudgetPath": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_BUDGET_REQUEST.json",
+      "executedRuns": 2,
+      "executedTokens": 85500,
+      "verdict": "BOTH_RUNS_STOPPED_BEFORE_ANSWER"
+    },
+    "reflex2RealAB": {
+      "policy": {
+        "maxRuns": 2,
+        "maxCalls": 40,
+        "maxTokens": 120000,
+        "maxWallClockMs": 1800000,
+        "perRunMaxCalls": 20,
+        "perRunMaxTokens": 60000,
+        "perRunMaxWallClockMs": 900000,
+        "perRunMaxToolCalls": 40,
+        "perRunMaxMemoryRetrievals": 0
+      },
+      "consumed": {
+        "runs": 2,
+        "modelRequests": 6,
+        "toolCalls": 12,
+        "tokens": 85500,
+        "wallClockMs": 72483,
+        "memoryRetrievals": 0,
+        "embeddingCalls": 0,
+        "retries": 0
+      },
+      "verdict": "WITHIN_AUTHORIZED_TOTAL__BOTH_RUNS_STOPPED_BEFORE_ANSWER",
+      "ledger": "docs/joint/j2/reflex2/REFLEX2_HI2821_BUDGET.json"
+    },
+    "note": "76 new real completion calls = 70 J2 task calls + 6 Reflex 2.0 HI2821 A/B calls; 398,981 tokens = 313,481 J2 + 85,500 A/B."
   },
   "independentReview": {
-    "status": "not_completed",
+    "status": "not_completed_no_answers",
     "author": "root agent (LLM)",
     "externalLlm": false,
-    "human": false
+    "human": false,
+    "reason": "The frozen rubric cannot score nonexistent A/B answers; no independent reviewer was engaged."
   },
   "productionShadow": {
     "status": "invalid",
@@ -265,6 +310,15 @@
       "realCompletions": false,
       "realEmbeddings": false,
       "oldReflexComparison": false
+    },
+    "reflex2RealAB": {
+      "authorizedRuns": 2,
+      "started": 2,
+      "completed": 2,
+      "realCompletions": true,
+      "budgetApproved": true,
+      "productionAccess": false,
+      "noRerun": true
     }
   },
   "releaseGate": {
@@ -281,8 +335,9 @@
       "070 status only abstains; partial historical state not surfaced",
       "Independent review absent",
       "P4-B remains partial and J3 is not authorized",
-      "P7 is NOT_VERIFIED: the HI2821 A/B task is prepared but has not run and its budget request is pending",
-      "The task-spec-complete negative control uses deterministic visible-statement coverage, not an independently validated semantic completeness judge"
+      "The task-spec-complete negative control uses deterministic visible-statement coverage, not an independently validated semantic completeness judge",
+      "Reflex 2.0 HI2821 A/B was actually run but both arms were budget-stopped with no complete answer; B injected 0 knowledge because all Needs abstained_no_gap_coverage",
+      "P7 remains NOT_VERIFIED; quality is NOT_EVALUABLE without answers and independent review"
     ]
   },
   "p4b": "PARTIAL",
@@ -293,8 +348,8 @@
     "Rerun D only after the final routine-tool-refusal classifier is frozen, or explicitly accept that the recorded D run predates that classifier",
     "Obtain independent review of the packaged T3-R1 evidence and the C-without-memory interpretation",
     "Keep destructive/multi-topic operations in review; do not deploy the Guard; production and J3 remain unauthorized",
-    "Run the prepared HI2821 A/B only after the separate real-call budget is approved; do not treat this pair as an old-Reflex comparison",
-    "Keep P7 NOT_VERIFIED until an independent reviewer checks both answers against the frozen evidence"
+    "Do not rerun HI2821 A/B or raise budget without a new user authorization; the observed stop is both a budget limit and a Need-focus/selection abstain",
+    "Before another real-task attempt, decide whether to fix Need focus/gap coverage (product behaviour change) or redesign the task corpus/budget; P7 stays NOT_VERIFIED until a complete answer is independently scored"
   ],
   "j2Evidence": {
     "freeze": "docs/joint/j2/J2_FREEZE.json",
@@ -571,7 +626,9 @@
       "tests": 820,
       "pass": 801,
       "fail": 0,
-      "skipped": 19
+      "skipped": 19,
+      "command": "npm test",
+      "durationMs": 4782.72
     },
     "checks": {
       "readOnlyArchiveAdapter": true,
@@ -591,7 +648,8 @@
       "actualDshRequestObserved": true,
       "blockInActualRequestBytes": true,
       "panelViewsFromRuntimeEvents": true,
-      "taskSpecAlreadyVisibleNotInjected": true
+      "taskSpecAlreadyVisibleNotInjected": true,
+      "budgetSubCapsEnforced": "J2_BUDGET_SELFTEST_PASS; J2_PROXY_SELFTEST_PASS; J2_PROXY_CAPS_SELFTEST_PASS (model-request, concurrent, tool, memory, prompt and completion caps rejected at the proxy entry)"
     },
     "deliverables": [
       {
@@ -616,8 +674,8 @@
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",
-        "bytes": 18622,
-        "sha256": "5a6981baa11a9543fd3c71920c20987cd3e11407cbb7caa58a4d3f2138cf17eb"
+        "bytes": 20330,
+        "sha256": "e5808af846e8f2d098058e08760183684f892cecfc86aeee769fab68ef66c7bd"
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_READY.json",
@@ -646,13 +704,53 @@
       },
       {
         "path": "docs/joint/j2/reflex2/panel/status.json",
-        "bytes": 9097,
-        "sha256": "b4802acccf576e8ebb450c77f886ee9ced27524b33ef603a20e500e9c41facb3"
+        "bytes": 274396,
+        "sha256": "a6b06df360df2213bc556feb7d81da6fc38e3d241e751d3c326f15ef3e980780"
       },
       {
         "path": "docs/joint/j2/reflex2/panel/index.html",
-        "bytes": 2158,
-        "sha256": "8fc316fa91df02a4992f6d801e907eb891e837099060367bb097db82d98a8121"
+        "bytes": 2263,
+        "sha256": "99a244f8913cd8a23372d67324d67c19d200244f21ee7a357011fc9c5124bcb3"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_RESULTS.json",
+        "bytes": 17845,
+        "sha256": "f81d3c593832bc8e30d9f964aa095d3d6146e3fb1734b171ffaad5cd8fd812d9"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_REPORT.md",
+        "bytes": 14384,
+        "sha256": "1601897fe809404604f054e9c5f816961c55e3a493da523331bbd9a4e8bb703f"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/real-ab/REFLEX2_REAL_AB_EVIDENCE.json",
+        "bytes": 31413,
+        "sha256": "10a4584223b9eac129cc15c2f0c23b4acb8300d28ce9c22139bc4e876c87ca92"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/real-ab/EVIDENCE_MANIFEST.json",
+        "bytes": 6607,
+        "sha256": "821a2083f0f4667d2fc921bd74e97f0fc253d8e74ce1cca042560ac6dd5ff52a"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_HI2821_BUDGET.json",
+        "bytes": 10466,
+        "sha256": "4d01ae9acd63d2a1b7bb50e25ea96f958477d99f9fba2104ac3ae777e2c6cd02"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/task-model-actual.png",
+        "bytes": 130965,
+        "sha256": "d7b41a5ab8f2e34aee6fbf6157b819252b803c34866aa93b6794fd79a13f972b"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/candidate-pool-actual.png",
+        "bytes": 111204,
+        "sha256": "e12dcb04a416e8f0a8989121a3c200497287b0f1ba8cb6814894616fda0dfabb"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/context-epoch-actual.png",
+        "bytes": 80123,
+        "sha256": "143155184414a7b2b6581905e8b9c2fc372ed950aeb41b9b6b4fe3bda37e76e0"
       }
     ],
     "limitations": [
@@ -663,7 +761,29 @@
       "The panel fixture is generated from a real persisted runtime snapshot and audit, but Need explainability shows unavailable where the runtime did not record it.",
       "The task-spec-complete negative-control result depends on deterministic statement visibility; it is not a general semantic proof of completeness.",
       "No independent external review has been completed.",
-      "P7 real-task A/B is prepared but not executed; no budget approval yet."
-    ]
+      "P7 real-task A/B was executed serially and stopped on real token caps; both arms produced no complete answer, B injected 0 knowledge, and quality is NOT_EVALUABLE."
+    ],
+    "zeroCallSuite": {
+      "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",
+      "sha256": "e5808af846e8f2d098058e08760183684f892cecfc86aeee769fab68ef66c7bd",
+      "checks": 11,
+      "passed": true,
+      "historicalPath": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.historical-33aaa30.json",
+      "historicalSha256": "5a6981baa11a9543fd3c71920c20987cd3e11407cbb7caa58a4d3f2138cf17eb"
+    },
+    "realAb": {
+      "status": "budget_stopped_no_answer",
+      "runs": 2,
+      "injection": 0,
+      "evaluation": "NOT_EVALUABLE",
+      "result": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_RESULTS.json",
+      "report": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_REPORT.md",
+      "evidence": "docs/joint/j2/reflex2/real-ab/EVIDENCE_MANIFEST.json",
+      "panel": [
+        "docs/joint/j2/reflex2/panel/task-model-actual.png",
+        "docs/joint/j2/reflex2/panel/candidate-pool-actual.png",
+        "docs/joint/j2/reflex2/panel/context-epoch-actual.png"
+      ]
+    }
   }
 }

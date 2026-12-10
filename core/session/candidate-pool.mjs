@@ -91,7 +91,8 @@ export class RollingCandidatePool {
     origin = "active", needId = null, subGoalId = null, relevance = 0,
     status = "retrieved", contextEpoch = 0, why = null, step = 0,
     at = new Date().toISOString(), protected: protectedFlag = false,
-    historicalSources = [], taskGeneration = this.taskGeneration
+    historicalSources = [], factEvidence = null, associationIsOriginalEvidence = null,
+    taskGeneration = this.taskGeneration
   } = {}) {
     if (!fact) return null;
     const key = this._key(fact);
@@ -102,6 +103,8 @@ export class RollingCandidatePool {
       if (needId) existing.relatedNeedIds = unique(existing.relatedNeedIds, needId);
       if (subGoalId) existing.relatedSubGoalIds = unique(existing.relatedSubGoalIds, subGoalId);
       existing.historicalSources = normalizedSources([...(existing.historicalSources ?? []), ...historicalSources]);
+      if (factEvidence && !existing.factEvidence) existing.factEvidence = factEvidence;
+      if (associationIsOriginalEvidence != null) existing.associationIsOriginalEvidence = associationIsOriginalEvidence === true;
       existing.peakRelevance = Math.max(existing.peakRelevance ?? existing.relevance ?? 0, Number(relevance) || 0);
       if (Number(relevance) > 0) existing.relevance = Math.max(0, Math.min(1, Number(relevance)));
       existing.whyEntered = unique(existing.whyEntered, why ?? origin);
@@ -146,6 +149,8 @@ export class RollingCandidatePool {
       origin,
       origins: [origin],
       historicalSources: normalizedSources(historicalSources),
+      factEvidence: factEvidence ?? null,
+      associationIsOriginalEvidence: associationIsOriginalEvidence === true ? true : false,
       relatedNeedIds: needId ? [needId] : [],
       relatedSubGoalIds: subGoalId ? [subGoalId] : [],
       relevance: Math.max(0, Math.min(1, Number(relevance) || 0)),
@@ -373,6 +378,8 @@ export class RollingCandidatePool {
       origin: entry.origin,
       origins: [...entry.origins],
       historicalSources: (entry.historicalSources ?? []).map((item) => ({ ...item })),
+      factEvidence: entry.factEvidence ? { ...entry.factEvidence } : null,
+      associationIsOriginalEvidence: entry.associationIsOriginalEvidence === true,
       relatedNeedIds: [...entry.relatedNeedIds],
       relatedSubGoalIds: [...entry.relatedSubGoalIds],
       relevance: entry.relevance,
@@ -415,6 +422,8 @@ export class RollingCandidatePool {
         step: row.lastTouchedStep ?? 0,
         protected: row.explicitProtected === true,
         historicalSources: row.historicalSources ?? [],
+        factEvidence: row.factEvidence ?? null,
+        associationIsOriginalEvidence: row.associationIsOriginalEvidence ?? null,
         taskGeneration: row.taskGeneration ?? this.taskGeneration
       });
       if (!entry) continue;

@@ -25,6 +25,8 @@ export class AgentState {
     this.lastCompactionEpoch = null;
     this.compactionTracker = null;
     this.taskModel = null;
+    this.snapshotRestored = false;
+    this.snapshotRestoredAt = null;
     // P0: real and counterfactual knowledge are separate objects. A shadow
     // decision must never suppress a real need in active mode.
     this.sessionKnowledge = new SessionKnowledge({ sessionId: agentId, maxRecords: config?.sessionDedup?.ledgerWindow ?? 256, pressureUnknownRatio: config?.sessionDedup?.pressureUnknownRatio ?? 0.85 });

@@ -989,6 +989,8 @@ export class MemoryReflexApp {
         relevance, status: "retrieved", contextEpoch: state.epoch,
         why: "historical_session:" + (row.historicalSources?.[0]?.sessionId ?? "unknown"),
         step, at: new Date().toISOString(), historicalSources: row.historicalSources ?? [],
+        factEvidence: row.factEvidence ?? null,
+        associationIsOriginalEvidence: row.associationIsOriginalEvidence ?? null,
         taskGeneration: generation
       });
       if (entry) {
@@ -1708,6 +1710,8 @@ export class MemoryReflexApp {
       try {
         const snap = this.persistence.load(state.sessionId);
         if (snap && this.persistence.restore(state, snap, this.ledger)) {
+          state.snapshotRestored = true;
+          state.snapshotRestoredAt = new Date().toISOString();
           const graph = this.graphFor(state, this.mode);
           for (const fact of state.facts.values()) graph.addFact(fact);
           this.loggers.decisions.write("state_restored", {
@@ -3122,6 +3126,8 @@ export class MemoryReflexApp {
         evidenceLevel: entry.fact?.evidenceLevel ?? null,
         conditions: entry.fact?.conditions ?? [],
         exceptions: entry.fact?.exceptions ?? [],
+        factEvidence: entry.factEvidence ?? null,
+        associationIsOriginalEvidence: entry.associationIsOriginalEvidence === true,
         inCurrentContext: deliveredFactIds.has(entry.fact?.id)
       }));
       const reinjected = records.filter((record) => record.need?.source?.kind === "recovery"
@@ -3135,6 +3141,11 @@ export class MemoryReflexApp {
       }));
       reflex2 = {
         enabled: true,
+        runtimeLifecycle: {
+          snapshotRestored: state.snapshotRestored === true,
+          restoredAt: state.snapshotRestoredAt ?? null,
+          live: state.snapshotRestored !== true
+        },
         taskModel: state.taskModel?.snapshot() ?? null,
         candidatePool,
         candidateStats: state.rollingPool?.stats() ?? null,

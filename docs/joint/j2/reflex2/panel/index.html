@@ -39,8 +39,8 @@
   <div class="stage">
     <div class="note">
       <h1>Reflex 2.0 运行时注入面板</h1>
-      <p>数据来自隔离 DSH headless 运行与 Mock Provider 实际请求；状态对象由持久化快照和运行时审计记录生成。</p>
-      <p>当前示例：Need failure_cause 选中 F201，经 append_pending 进入实际模型请求；候选池 2 条，Epoch 0 已交付 1 条。</p>
+      <p>数据来自 2026-12-10 隔离 DSH headless 真实运行 B（runtime injection ON）；状态对象由该次运行的审计记录与冻结 fact index 重建，是历史快照。</p>
+      <p>当前示例：64 条候选已进入池并在 step 2 服务于 4 个预测 Need，但全部 abstain_no_gap_coverage；Epoch 0 实际交付 0 条。该次运行随后被每轮 60k token 预算截停。</p>
       <p>使用上方标签切换 Session Task Model、RollingCandidatePool、Context Epoch。</p>
     </div>
     <div class="dock" id="dock"></div>

@@ -1,0 +1,95 @@
+{
+  "schema": "reflex2-real-ab-prerun-v1",
+  "createdAt": "2026-12-10T12:46:52.288Z",
+  "status": "frozen_before_formal_runs",
+  "taskPromptSha256": "6287843412e3859a8cbd7f7951da1bb7b2872421e4f6159f45cd4700c53007cc",
+  "rubric": {
+    "path": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_RUBRIC.json",
+    "sha256": "94fa3239961c8190a8d721d3e697e735390ca2f0d991ffab0843fa413f00739b"
+  },
+  "runner": {
+    "path": "eval/reflex2-real-ab-runner.mjs",
+    "sha256": "f70159146b9c840758915e8757b4af5714fb9cf04ee4d966ebc6d78dcb009a23"
+  },
+  "factIndex": {
+    "path": "D:/OpenVikingData/_work/reflex2-real-task/reflex2-real-fact-index.json",
+    "sha256": "0c2a30c4937b1bd5138f86592a51ea69c95ebb93c24c7ba2e3ffccccf0364e26",
+    "facts": 619
+  },
+  "corpus": [
+    {
+      "name": "hi2821-rf-engine.md",
+      "bytes": 112497,
+      "sha256": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25"
+    },
+    {
+      "name": "hi2821-experiment-evidence.md",
+      "bytes": 77119,
+      "sha256": "ffcdefef0119902b513e215acaf5a8ecdc30656d511643273d6f7c7e7f71ca96"
+    },
+    {
+      "name": "eeq-programming-and-scheduler-rebuild.md",
+      "bytes": 22132,
+      "sha256": "7c584dd04490f8bbf2a07ec289b0b96d2f5825f49541280be02bd516e9bf4f05"
+    },
+    {
+      "name": "tx-execution-timing-and-eeq.md",
+      "bytes": 5046,
+      "sha256": "b0521ff90ab391faa9f38f9d5410c0fe8465593806743d31ac64325069b4cccf"
+    },
+    {
+      "name": "r4037a-rf-engine-evidence-ledger.md",
+      "bytes": 8693,
+      "sha256": "2248b1e4f6fc217195a3ed3c510b39afb333a35b4f6d8b095195f1780079919b"
+    }
+  ],
+  "budgetPolicy": {
+    "maxRuns": 2,
+    "maxCalls": 40,
+    "maxTokens": 120000,
+    "maxWallClockMs": 1800000,
+    "perRunMaxCalls": 20,
+    "perRunMaxModelRequests": 20,
+    "perRunMaxTokens": 60000,
+    "perRunMaxWallClockMs": 900000,
+    "perRunMaxToolCalls": 40,
+    "perRunMaxMemoryRetrievals": 0,
+    "perRunMaxPromptTokens": 50000,
+    "perRunMaxCompletionTokens": 10000,
+    "maxConcurrentCalls": 1
+  },
+  "arms": {
+    "A": {
+      "reflex2": true,
+      "runtimeInjection": false,
+      "initialRecall": false,
+      "activationPool": false
+    },
+    "B": {
+      "reflex2": true,
+      "runtimeInjection": true,
+      "initialRecall": false,
+      "activationPool": false
+    }
+  },
+  "note": "Rubric frozen before formal runs. Two pre-model driver/config failures were archived; neither spawned DSH nor issued a model request, and neither consumes the two-run authorization. This manifest's runner hash is the version used for formal runs.",
+  "budgetModule": {
+    "path": "docs/joint/j2/j2-budget.mjs",
+    "sha256": "222fbc823737d991c9413e517ec4fbb4b5d68b07aeeca1be8295e5b5c65570b7",
+    "zeroMemoryRetrievalCapAccepted": true
+  },
+  "preModelAttempts": [
+    {
+      "attempt": 0,
+      "dir": "D:/OpenVikingData/_work/reflex2-real-task/attempts/attempt-0-pre-model-config-failure",
+      "modelRequests": 0,
+      "reason": "budget rejected perRunMaxMemoryRetrievals=0"
+    },
+    {
+      "attempt": 1,
+      "dir": "D:/OpenVikingData/_work/reflex2-real-task/attempts/attempt-1-pre-model-driver-failure",
+      "modelRequests": 0,
+      "reason": "runner wrote run-config before creating canonical run dir"
+    }
+  ]
+}
