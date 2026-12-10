@@ -42,6 +42,17 @@
 - 两臂各被拒绝 1 次 `concurrent_call_cap`（DSH 并行发起，未到 upstream），另各被预算拒绝 6 次。拒绝请求不产生 token，也不计为模型调用。
 - 账本：`docs/joint/j2/reflex2/REFLEX2_HI2821_BUDGET.json`。没有未知 usage，没有按 SSE 估费的调用。
 
+## 2.1 臂间对称性审计（运行后零调用复核）
+
+审计对象是两臂已提交的 `run-config.json` 与三个真实请求 capture，不新增运行、不消耗模型调用。
+
+- **配置**：除 `arm`、`runId`、`createdAt`、`patchSha256` 和两个 runtime injection 开关外，所有键相同；`corpus`（5 个 SHA256）、`factIndex`（`0c2a30c4…`）、`policy`、`model`、`workspaceFiles` 逐字节相同。`patchSha256` 不同仅因为 patch 内嵌了本臂的开关值。
+- **请求**：三次真实请求的 system prompt（673 字符）、任务 prompt（73 字符）、7 个工具定义、`model`/`temperature`/`max_tokens`/`stream` 全部相同。
+- **首个请求**：只归一化隔离工作区路径后，A/B 的请求体字节完全相同（归一化 SHA256 同为 `de9e5d1c7754349b…`）。
+- **工具结果**：同一归一化下，三个请求的全部 tool 消息相同；`read` 结果分别为 31,571 与 30,760 字符，差异只有 `<path>` 头里的 14 个 runId 字符。
+- **后续请求差异**：仅来自模型自己生成的内容/推理，以及它自己选择用绝对路径还是相对路径读取；这是模型行为差异，不是实验变量。
+- **结论**：两臂配置对称，本轮唯一自变量是 runtime injection；审计明细见 `REFLEX2_REAL_AB_SYMMETRY.json`。
+
 ## 3. A 臂轨迹（runtime injection OFF）
 
 - 首条用户消息建立任务模型：goal 71 字、11 个实体；任务 R1 Need 被 admitted。

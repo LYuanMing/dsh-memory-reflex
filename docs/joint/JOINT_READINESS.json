@@ -1,6 +1,6 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-10T15:10:56.559Z",
+  "generatedAt": "2026-12-10T15:15:28.843Z",
   "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P0_P6_ISOLATED_PASS_WITH_LIMITATIONS__P7_REAL_AB_BUDGET_STOPPED_NO_ANSWER",
   "stages": {
     "J0": {
@@ -650,7 +650,8 @@
       "blockInActualRequestBytes": true,
       "panelViewsFromRuntimeEvents": true,
       "taskSpecAlreadyVisibleNotInjected": true,
-      "budgetSubCapsEnforced": "J2_BUDGET_SELFTEST_PASS; J2_PROXY_SELFTEST_PASS; J2_PROXY_CAPS_SELFTEST_PASS (model-request, concurrent, tool, memory, prompt and completion caps rejected at the proxy entry)"
+      "budgetSubCapsEnforced": "J2_BUDGET_SELFTEST_PASS; J2_PROXY_SELFTEST_PASS; J2_PROXY_CAPS_SELFTEST_PASS (model-request, concurrent, tool, memory, prompt and completion caps rejected at the proxy entry)",
+      "armSymmetryAudited": "first request byte-identical after workspace-path normalization; system/task/tools/params equal; tool results equal under the same normalization"
     },
     "deliverables": [
       {
@@ -720,8 +721,8 @@
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_REPORT.md",
-        "bytes": 14825,
-        "sha256": "579a3f799f26187d651f0b372a2179ce1b9938ea0fcf46337e3f8f989f500cfa"
+        "bytes": 16157,
+        "sha256": "6ed440a0a0eb64ebc58cdf0650c7f88dae171c5a99b1669b6288934b614ad395"
       },
       {
         "path": "docs/joint/j2/reflex2/real-ab/REFLEX2_REAL_AB_EVIDENCE.json",
@@ -752,6 +753,11 @@
         "path": "docs/joint/j2/reflex2/panel/context-epoch-actual.png",
         "bytes": 80123,
         "sha256": "143155184414a7b2b6581905e8b9c2fc372ed950aeb41b9b6b4fe3bda37e76e0"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_SYMMETRY.json",
+        "bytes": 4763,
+        "sha256": "1042ce4c1fc19f487d12d755dc21e7d4c750b6e1a2fcd074bd2db9ad52746d18"
       }
     ],
     "limitations": [
@@ -785,7 +791,8 @@
         "docs/joint/j2/reflex2/panel/task-model-actual.png",
         "docs/joint/j2/reflex2/panel/candidate-pool-actual.png",
         "docs/joint/j2/reflex2/panel/context-epoch-actual.png"
-      ]
+      ],
+      "symmetry": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_SYMMETRY.json"
     }
   }
 }

@@ -1,0 +1,125 @@
+{
+  "schema": "reflex2-real-ab-symmetry-v1",
+  "generatedAt": "2026-12-10T15:15:10.502Z",
+  "frozen": {
+    "promptSha256": "6287843412e3859a8cbd7f7951da1bb7b2872421e4f6159f45cd4700c53007cc",
+    "rubric": "docs/joint/j2/reflex2/REFLEX2_REAL_AB_RUBRIC.json",
+    "runnerSha256": "f70159146b9c840758915e8757b4af5714fb9cf04ee4d966ebc6d78dcb009a23"
+  },
+  "arms": {
+    "A": "reflex2-hi2821-1796907345905-02e4021c",
+    "B": "reflex2-hi2821-1796907428838-e915cd29"
+  },
+  "config": {
+    "comparedKeys": [
+      "schema",
+      "arm",
+      "runId",
+      "createdAt",
+      "promptSha256",
+      "model",
+      "flags",
+      "corpus",
+      "factIndex",
+      "policy",
+      "workspaceFiles",
+      "patchSha256"
+    ],
+    "differingKeys": [
+      "arm",
+      "runId",
+      "createdAt",
+      "flags",
+      "patchSha256"
+    ],
+    "flagsDifferingKeys": [
+      "runtimeInjectionEnabled",
+      "runtimeInjectionDefaultEnabled"
+    ],
+    "normalization": "runId, arm label and creation timestamps are expected to differ; every experimental flag except the two runtime-injection switches is equal",
+    "corpusEqual": true,
+    "factIndexEqual": true,
+    "policyEqual": true,
+    "modelEqual": true,
+    "workspaceFilesEqual": true
+  },
+  "requests": {
+    "001": {
+      "aFile": "call-reflex2-hi2821-1796907345905-02e4021c-001-1796907353396.request.json",
+      "bFile": "call-reflex2-hi2821-1796907428838-e915cd29-001-1796907436012.request.json",
+      "aRawSha256": "54feb9326b4530006e9658d6b03d02d4079549ed85c2ff51da2b42f871fcada2",
+      "bRawSha256": "931d57bbfd6760180e5a8d23a94d5def5df5fe2dc522b214b677002e0e76350c",
+      "aNormalizedSha256": "de9e5d1c7754349bb7ac6d08dc227b0e22af1480b6b3b7eb3e38876e73c19666",
+      "bNormalizedSha256": "de9e5d1c7754349bb7ac6d08dc227b0e22af1480b6b3b7eb3e38876e73c19666",
+      "normalizedEqual": true,
+      "systemEqual": true,
+      "taskEqual": true,
+      "toolsEqual": true,
+      "paramsEqual": true,
+      "toolResultCount": 0,
+      "toolResultsNormalizedEqual": true,
+      "modelOutputDiffers": false
+    },
+    "003": {
+      "aFile": "call-reflex2-hi2821-1796907345905-02e4021c-003-1796907357127.request.json",
+      "bFile": "call-reflex2-hi2821-1796907428838-e915cd29-003-1796907439109.request.json",
+      "aRawSha256": "ea9d925022ff8dddf757d81e8d366f77e4a53ed249cc8dbdbc809015754a8a43",
+      "bRawSha256": "f5b5662dac5f1eb141ac8ed9bb90808ebe16ec2bafe5f7d4bdf530be77d85045",
+      "aNormalizedSha256": "f61d6a535bf123a15efccb77939adfe9e1552d37af71c6666e4b055610358d5b",
+      "bNormalizedSha256": "849d62663f22aab624410eed42d2abe2a8c0782cfa387b5d1f3a9c3572ba1471",
+      "normalizedEqual": false,
+      "systemEqual": true,
+      "taskEqual": true,
+      "toolsEqual": true,
+      "paramsEqual": true,
+      "toolResultCount": 2,
+      "toolResultsNormalizedEqual": true,
+      "modelOutputDiffers": false
+    },
+    "004": {
+      "aFile": "call-reflex2-hi2821-1796907345905-02e4021c-004-1796907360437.request.json",
+      "bFile": "call-reflex2-hi2821-1796907428838-e915cd29-004-1796907440959.request.json",
+      "aRawSha256": "c2e6b66502bdb8798af014ac3d3dd57f158dd238f4e657233afb871de65c1f7c",
+      "bRawSha256": "fe111c54c39fadf4703df06c47f0a95532278dfa8a18c11f319f6df7d7863f7c",
+      "aNormalizedSha256": "e0b3250a0bc6ba33d6d52a173a065043cc00526a1df3c258f12726e17e296086",
+      "bNormalizedSha256": "9e597664ef941cee0d8d87e5c3e607aa7805e0d401391104b20e01c910a3e2ec",
+      "normalizedEqual": false,
+      "systemEqual": true,
+      "taskEqual": true,
+      "toolsEqual": true,
+      "paramsEqual": true,
+      "toolResultCount": 4,
+      "toolResultsNormalizedEqual": true,
+      "modelOutputDiffers": false
+    }
+  },
+  "request4ToolResults": [
+    {
+      "index": 4,
+      "identical": false,
+      "chars": 90,
+      "differingChars": 14,
+      "differingField": "the isolated runId inside the <path> header"
+    },
+    {
+      "index": 5,
+      "identical": true,
+      "chars": 180
+    },
+    {
+      "index": 7,
+      "identical": false,
+      "chars": 31571,
+      "differingChars": 14,
+      "differingField": "the isolated runId inside the <path> header"
+    },
+    {
+      "index": 8,
+      "identical": false,
+      "chars": 30760,
+      "differingChars": 14,
+      "differingField": "the isolated runId inside the <path> header"
+    }
+  ],
+  "conclusion": "The arms are configuration-symmetric. The first provider request is byte-identical after normalizing only the isolated workspace path. All system prompts, task prompts, tool schemas, sampling params and tool results are identical under the same normalization. Later request differences are model-generated content/reasoning and the model's own choice of absolute vs relative read paths, not experimental variables."
+}
