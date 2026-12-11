@@ -58,12 +58,18 @@ export function answerShape(type, statement, entities = []) {
   return false;
 }
 
-function semanticHardGate(need, fact) {
+function semanticHardGate(need, fact, semantic = null) {
   const entity = primaryEntity(need);
   if (!entity) return { ok: false, reason: "no_focus_entity" };
+  // Scope and assertion are authority/identity gates: L2 may never bypass them.
   if (!scopeCompatible(need, fact)) return { ok: false, reason: "scope_mismatch" };
   if (!assertionUsable(fact.assertionType ?? "assertion", need)) return { ok: false, reason: "non_assertion_fact" };
-  if (!containsEntity(fact.statement ?? "", entity)) return { ok: false, reason: "entity_mismatch" };
+  // A lexical entity mismatch can be a wording problem, not an identity
+  // mismatch. Joint L2 may override this soft gate only when it explicitly
+  // selected the fact and recorded evidence; the audit keeps the override.
+  if (!containsEntity(fact.statement ?? "", entity) && semantic?.allowEntityOverride !== true) {
+    return { ok: false, reason: "entity_mismatch" };
+  }
   return { ok: true };
 }
 
@@ -87,7 +93,7 @@ export function assessGapCoverage({ need, facts, config }) {
     let method = "none";
     const semantic = fact.semanticCoverageByNeed?.[need.id];
     if (semantic?.covers === true) {
-      const hard = semanticHardGate(need, fact);
+      const hard = semanticHardGate(need, fact, semantic);
       if (!hard.ok) {
         rejected.push({ fact, confidence: 0, method: "tier2", reason: "tier2_" + hard.reason });
         continue;

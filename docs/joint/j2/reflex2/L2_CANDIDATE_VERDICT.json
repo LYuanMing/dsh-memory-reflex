@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-11T07:41:32.705Z",
+  "model": "deepseek-v4.1-flash",
+  "endpoint": "https://opencode.ai/inference/go/v1/chat/completions",
+  "caseId": "p13b-f124-f215-f023",
+  "verdict": {
+    "ok": true,
+    "need": "yes",
+    "covered": "partial",
+    "applicability": "conditional",
+    "action": "observe",
+    "selectedFactIds": [
+      "F0ec07f147e",
+      "F49767351ad"
+    ],
+    "targetNeedId": "need-844e",
+    "necessaryDelta": {
+      "statement": true,
+      "conditions": [
+        "控制器在元素到期前完成编程",
+        "GLE 时钟高位来源有效且未过期"
+      ],
+      "exceptions": [
+        "高位来源为空或过期时目标被算在过去而静默丢弃"
+      ],
+      "evidence": true
+    },
+    "risk": "medium",
+    "confidence": 0.55,
+    "evidence": [
+      {
+        "fact_id": "F0ec07f147e",
+        "quote": "若高位来源在我们这条路径上为空/过期，引擎会算出目标在「过去」而静默丢弃。"
+      },
+      {
+        "fact_id": "F49767351ad",
+        "quote": "应用指定 ES 时刻发射要求控制器在元素到期前完成编程，并依赖 GLE 时钟高位的有效来源。"
+      }
+    ],
+    "abstainReason": null,
+    "method": "tier2",
+    "cached": false,
+    "usage": {
+      "prompt_tokens": 1620,
+      "completion_tokens": 205,
+      "total_tokens": 1825,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "cost": 0,
+      "opencode": {
+        "billing_source": "go",
+        "list_cost": 0.000732,
+        "allowance": 0.0004392,
+        "tokens": {
+          "input": 1620,
+          "output": 205,
+          "reasoning": 0,
+          "cache_read": 0,
+          "cache_write_5m": 0,
+          "cache_write_1h": 0
+        }
+      }
+    },
+    "model": "deepseek-v4.1-flash"
+  }
+}

@@ -519,14 +519,22 @@ export function normalizeConfig(user = {}) {
   if (cfg.scope.mode === "multi-project" && !cfg.scope.allowCrossProject) {
     throw new ConfigError("scope.mode=multi-project requires scope.allowCrossProject=true", {});
   }
+  // Joint L2 is an explicitly experimental path: a real semantic request can
+  // exceed the legacy 1.5 s/4-per-turn deterministic-tier2 ceiling. Keep the
+  // production defaults untouched; only tier2.joint=true opens this range.
+  const jointL2 = cfg.tier2?.joint === true;
+  const jointRanges = { tier2PerTurn: [0, 20], tier2PerSession: [0, 100], tier2TimeoutMs: [0, 60000] };
+  const jointHard = { tier2PerTurn: 20, tier2PerSession: 100, tier2TimeoutMs: 60000 };
   for (const [key, value] of Object.entries(cfg.budgets)) {
-    if (key in POLICY_RANGES) assertWithinPolicy(key, value);
+    const range = jointL2 && jointRanges[key] ? jointRanges[key] : POLICY_RANGES[key];
+    if (range) assertWithinPolicy(key, value, range);
   }
   const ceil = (k, v) => {
-    if (v > HARD_LIMITS[k]) throw new ConfigError(`budget ${k} exceeds hard cap ${HARD_LIMITS[k]}`, { key: k, value: v });
+    const hard = jointL2 && jointHard[k] ? jointHard[k] : HARD_LIMITS[k];
+    if (v > hard) throw new ConfigError(`budget ${k} exceeds hard cap ${hard}`, { key: k, value: v });
     return v;
   };
-  for (const [k, v] of Object.entries(cfg.budgets)) if (k in HARD_LIMITS) ceil(k, v);
+  for (const [k, v] of Object.entries(cfg.budgets)) if (k in (jointL2 ? { ...HARD_LIMITS, ...jointHard } : HARD_LIMITS)) ceil(k, v);
   if (cfg.retrieval.maxTransportTokens < 64 || cfg.retrieval.maxTransportTokens > 32000) {
     throw new ConfigError("retrieval.maxTransportTokens must be within [64, 32000]", { value: cfg.retrieval.maxTransportTokens });
   }

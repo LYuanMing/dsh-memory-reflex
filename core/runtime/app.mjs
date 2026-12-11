@@ -530,7 +530,170 @@ export class MemoryReflexApp {
       });
     }
   }
-  expandGraphCandidates(view, state) {
+  /**
+   * Joint L2 adjudication at the real pre-request decision point. L1 is a
+   * provisional attempt, not ground truth: L2 sees all open Needs, the current
+   * task/plan/tool context, visible context, candidate facts with source and
+   * lifecycle, and L1's selection/rejection reasons. It may re-judge soft
+   * semantic rejections (entity/gap wording), but the hard gates still run
+   * afterwards; L2 never grants scope, authority or lifecycle.
+   */
+  async assessJointSemantics({ open, view, state, payload, selection }) {
+    if (!this.assessor?.enabled || this.config.tier2?.joint === false) return { changed: false, skipped: "disabled" };
+    const needs = open.filter((need) => need.status === "open");
+    if (!needs.length) return { changed: false, skipped: "no_open_need" };
+    const byId = new Map();
+    const addFact = (fact, needId = null) => {
+      if (!fact?.id || !fact.statement) return;
+      const row = byId.get(fact.id) ?? { fact, needIds: new Set() };
+      if (needId) row.needIds.add(needId);
+      byId.set(fact.id, row);
+    };
+    for (const need of needs) for (const fact of this.candidatesFor(view, need.id, state.step)) addFact(fact, need.id);
+    const poolFacts = state.rollingPool?.snapshot?.({ includeFacts: true }) ?? [];
+    for (const entry of poolFacts) {
+      if (entry.status === "expired" || entry.status === "superseded") continue;
+      addFact(entry.fact ?? entry, entry.needId ?? null);
+    }
+    for (const fact of state.opportunityFacts?.values?.() ?? []) addFact(fact, null);
+    for (const entry of selection?.abstained ?? []) {
+      for (const rejected of entry.rejected ?? []) addFact(rejected.fact ?? rejected, entry.need ?? null);
+    }
+    const all = [...byId.values()];
+    const keyEvidence = /反例|撤回|未验证|未证实|不能|无法|限制|仅当|前提|失败|不支持|冲突|否证|未知|上限|边界|栅格/.test(JSON.stringify(all.map((row) => row.fact.statement)));
+    all.sort((a, b) => {
+      const score = (row) => {
+        const text = String(row.fact.statement ?? "");
+        const lexical = bigramContainment(needs.map((n) => n.question).join(" "), text);
+        return lexical + (keyEvidence && /\u53cd\u4f8b|\u64a4\u56de|\u672a\u9a8c\u8bc1|\u4e0d\u80fd|\u65e0\u6cd5|\u9650\u5236|\u5931\u8d25|\u4e0d\u652f\u6301|\u51b2\u7a81|\u5426\u8bc1|\u4e0a\u9650|\u8fb9\u754c|\u6805\u683c/.test(text) ? 0.3 : 0);
+      };
+      return score(b) - score(a);
+    });
+    const selectedRows = all.slice(0, Math.max(8, Number(this.config.tier2?.jointMaxCandidates ?? 24)));
+    const candidates = selectedRows.map(({ fact, needIds }) => ({
+      ...fact,
+      needIds: [...needIds]
+    }));
+    const visibleContext = [];
+    for (const rec of state.injections?.values?.() ?? []) {
+      for (const fact of rec.facts ?? []) if (fact?.statement) visibleContext.push({ fact_id: fact.id, statement: fact.statement });
+    }
+    for (const row of state.activeRecall?.values?.() ?? []) {
+      if (row?.statement) visibleContext.push({ fact_id: row.factId ?? row.nativeId ?? null, statement: row.statement });
+    }
+    const caseRecord = {
+      id: [state.sessionId, payload.turn, payload.step, needs.map((n) => n.id).join(",")].join(":"),
+      taskContext: {
+        primary_goal: state.taskModel?.primaryGoal ?? state.taskSummary ?? "",
+        task_generation: state.taskModel?.taskGeneration ?? state.taskGeneration ?? 0,
+        current_step: state.taskModel?.currentStep ?? "",
+        plan: (state.taskModel?.executionPlan ?? []).slice(0, 8).map((row) => row.text),
+        recent_tools: (state.recentTools ?? []).slice(-5).map((row) => ({ tool: row.tool, outcome: row.outcome, summary: String(row.text ?? "").slice(0, 240) })),
+        constraints: state.taskModel?.constraints ?? []
+      },
+      decisionContext: state.decisionFrame ? {
+        objective: state.decisionFrame.objective,
+        pending: state.decisionFrame.pendingDecision,
+        status: state.decisionFrame.status,
+        known: state.decisionFrame.known,
+        missing: state.decisionFrame.missing
+      } : null,
+      visibleContext: visibleContext.slice(-12),
+      needs: needs.map((need) => ({
+        id: need.id, question: need.question, kind: need.kind, gap: need.gap?.type ?? null,
+        blocking: need.blocking === true, focus: need.structure?.focus ?? null,
+        requiredAttribute: need.structure?.requiredAttribute ?? null,
+        taskGeneration: need.taskGeneration ?? 0
+      })),
+      candidates,
+      l1: {
+        decision: selection?.decision ?? "unknown",
+        groups: (selection?.groups ?? []).map((group) => ({ need: group.need?.id ?? null, fact_ids: (group.facts ?? []).map((fact) => fact.id) })),
+        abstained: (selection?.abstained ?? []).slice(0, 8).map((row) => ({ need: row.need, reason: row.reason })),
+        rejected: (selection?.rejected ?? []).slice(0, 8).map((row) => ({ need: row.need ?? null, reason: row.reason ?? null }))
+      }
+    };
+    try {
+      this.budget.reserveTier2(state.sessionId, payload.turn, payload.step);
+    } catch (error) {
+      this.loggers.failures.write("tier2_joint_budget_exhausted", { sessionId: state.sessionId, error: String(error?.message ?? error) });
+      return { changed: false, skipped: "budget" };
+    }
+    const verdict = await this.assessor.assessJoint({ caseRecord });
+    const record = {
+      at: new Date().toISOString(), caseId: caseRecord.id, step: payload.step, turn: payload.turn,
+      l1: caseRecord.l1, verdict: verdict.ok === null ? { ok: null, reason: verdict.reason, detail: verdict.detail } : {
+        need: verdict.need, covered: verdict.covered, applicability: verdict.applicability,
+        action: verdict.action, selectedFactIds: verdict.selectedFactIds, targetNeedId: verdict.targetNeedId,
+        risk: verdict.risk, confidence: verdict.confidence, evidence: verdict.evidence,
+        abstainReason: verdict.abstainReason, method: verdict.method, usage: verdict.usage, cached: verdict.cached
+      },
+      selected: [], hardGate: null
+    };
+    state.jointAssessments ??= [];
+    state.jointAssessments.push(record);
+    while (state.jointAssessments.length > 32) state.jointAssessments.shift();
+    if (verdict.ok === null) {
+      this.loggers.decisions.write("tier2_joint_unknown", { sessionId: state.sessionId, caseId: caseRecord.id, reason: verdict.reason, detail: verdict.detail });
+      return { changed: false, record, skipped: "unknown" };
+    }
+    this.loggers.decisions.write("tier2_joint_assessed", {
+      sessionId: state.sessionId, caseId: caseRecord.id, step: payload.step, turn: payload.turn,
+      need: verdict.need, covered: verdict.covered, applicability: verdict.applicability,
+      action: verdict.action, selected: verdict.selectedFactIds, targetNeed: verdict.targetNeedId,
+      confidence: verdict.confidence, risk: verdict.risk, evidence: verdict.evidence,
+      abstainReason: verdict.abstainReason, l1Decision: selection?.decision ?? null,
+      l1Abstained: (selection?.abstained ?? []).map((row) => row.reason).slice(0, 6),
+      usage: verdict.usage ?? null
+    });
+    if (verdict.action === "abstain" && (verdict.need === "no" || verdict.covered === "yes") && selection?.groups?.length) {
+      this.loggers.decisions.write("tier2_joint_suppressed_l1", {
+        sessionId: state.sessionId, caseId: caseRecord.id, groups: selection.groups.length,
+        reason: verdict.abstainReason ?? "l2_abstain"
+      });
+      return { changed: true, record, suppress: true, skipped: null };
+    }
+    if (!["supplement", "cue"].includes(verdict.action) || !verdict.selectedFactIds.length) {
+      return { changed: false, record, skipped: "no_selection" };
+    }
+    for (const factId of verdict.selectedFactIds) {
+      const row = byId.get(factId);
+      if (!row) continue;
+      const fact = row.fact;
+      const targetIds = verdict.targetNeedId ? [verdict.targetNeedId] : [...row.needIds];
+      if (!targetIds.length && needs.length === 1) targetIds.push(needs[0].id);
+      for (const needId of targetIds) {
+        const need = needs.find((n) => n.id === needId);
+        if (!need) continue;
+        const coverage = {
+          covers: true, confidence: verdict.confidence, method: "tier2_joint",
+          allowEntityOverride: true, caseId: caseRecord.id,
+          evidence: verdict.evidence ?? [], risk: verdict.risk
+        };
+        fact.semanticCoverageByNeed = { ...(fact.semanticCoverageByNeed ?? {}), [needId]: coverage };
+        // The same logical fact can exist as different object instances in the
+        // pool and the per-need candidate list. Apply the L2 verdict to every
+        // instance, otherwise select() may keep the instance that has no coverage.
+        for (const candidateEntry of view.candidates.values()) {
+          for (const existing of candidateEntry.facts ?? []) {
+            if (existing.id !== fact.id) continue;
+            existing.semanticCoverageByNeed = { ...(existing.semanticCoverageByNeed ?? {}), [needId]: coverage };
+          }
+        }
+        const entry = view.candidates.get(needId) ?? { facts: [], source: "tier2_joint" };
+        if (!entry.facts.some((item) => item.id === fact.id)) entry.facts.push(fact);
+        view.candidates.set(needId, entry);
+      }
+      record.selected.push({ factId, needIds: targetIds });
+    }
+    this.loggers.decisions.write("tier2_joint_overlay", {
+      sessionId: state.sessionId, caseId: caseRecord.id, action: verdict.action,
+      selected: record.selected, targetNeed: verdict.targetNeedId
+    });
+    return { changed: true, record, suppress: false, skipped: null };
+  }
+
+    expandGraphCandidates(view, state) {
     const added = {};
     for (const need of view.needs.values()) {
       if (need.status !== "open") continue;
@@ -2497,7 +2660,9 @@ export class MemoryReflexApp {
       });
       return decision;
     }
-    await this.assessSemantics({ open, view, state, turn: payload.turn });
+    const canJointL2 = this.assessor?.enabled && this.config.tier2?.joint !== false
+      && typeof this.assessor.assessJoint === "function";
+    if (!canJointL2) await this.assessSemantics({ open, view, state, turn: payload.turn });
     this.verifyActiveRecallVisibility(state, payload.messages ?? [], payload.step);
     const injectedFactIds = new Set();
     const injectedNativeIds = new Set();
@@ -2611,6 +2776,29 @@ export class MemoryReflexApp {
       logger: (k, f) => this.loggers.decisions.write(k, f)
     });
     let selection = runSelection();
+    // Joint L2 runs after the provisional L1 selection and before qualification.
+    // L1 rejection reasons are part of the input; a soft semantic rejection may
+    // be reconsidered, but scope/authority/lifecycle gates still run below.
+    let joint = { changed: false };
+    if (canJointL2) {
+      joint = await this.assessJointSemantics({ open, view, state, payload, selection });
+      if (joint.suppress) {
+        selection = {
+          ...selection,
+          decision: "abstain",
+          groups: [],
+          abstained: [...(selection.abstained ?? []), { need: null, reason: "tier2_joint_abstain" }]
+        };
+      } else if (joint.changed) {
+        const before = selection.groups?.length ?? 0;
+        selection = runSelection();
+        this.loggers.decisions.write("tier2_joint_selection", {
+          sessionId: state.sessionId, step: payload.step, turn: payload.turn,
+          beforeGroups: before, afterGroups: selection.groups?.length ?? 0,
+          selected: joint.record?.selected ?? []
+        });
+      }
+    }
     // A FactIndex/Topic candidate carries no KSC lifecycle; resolve the selected
     // rows before they are injected, so an old assertion cannot slip through
     // merely because the selector saw only its text. This never replaces a
@@ -2665,6 +2853,32 @@ export class MemoryReflexApp {
         sessionId: state.sessionId, turn: payload.turn, step: payload.step,
         dropped: revalidated.dropped, annotated: revalidated.annotated, remainingGroups: revalidated.groups.length
       });
+    }
+    if (joint?.record?.selected?.length) {
+      const finalFactIds = new Set((selection.groups ?? []).flatMap((group) => (group.facts ?? []).map((fact) => fact.id)));
+      const dropped = joint.record.selected.filter((row) => !finalFactIds.has(row.factId));
+      joint.record.hardGate = dropped.length
+        ? { passed: false, dropped: dropped.map((row) => row.factId) }
+        : { passed: true };
+      if (dropped.length) {
+        const reasons = new Map();
+        for (const entry of selection.abstained ?? []) {
+          for (const rejected of entry.rejected ?? []) {
+            const factId = rejected.fact?.id ?? rejected.factId ?? rejected.id;
+            if (factId) reasons.set(factId, rejected.reason ?? rejected.method ?? "unknown");
+          }
+        }
+        this.loggers.decisions.write("tier2_joint_hard_gate_rejected", {
+          sessionId: state.sessionId, step: payload.step, turn: payload.turn,
+          dropped: dropped.map((row) => row.factId),
+          reasons: Object.fromEntries(dropped.map((row) => [row.factId, reasons.get(row.factId) ?? "not_in_candidate_set"]))
+        });
+      } else {
+        this.loggers.decisions.write("tier2_joint_hard_gate_passed", {
+          sessionId: state.sessionId, step: payload.step, turn: payload.turn,
+          facts: joint.record.selected.map((row) => row.factId)
+        });
+      }
     }
     // A pool candidate can be sufficient for the gap yet still be dropped by a
     // later validity/qualification gate. Spend at most one bounded synchronous
@@ -3928,6 +4142,7 @@ export class MemoryReflexApp {
         observations: (state.executionObservations ?? []).slice(-32).map((row) => ({ ...row })),
         opportunities: (state.opportunities ?? []).slice(-12).map((row) => ({ ...row })),
         activeRecall: [...(state.activeRecall?.values?.() ?? [])].slice(-32).map((row) => ({ ...row })),
+        jointAssessments: (state.jointAssessments ?? []).slice(-12).map((row) => ({ ...row })),
         compactionEpochs: (state.compactionEpochs ?? []).length,
         contextEpoch: {
           current: currentEpoch,

@@ -1,0 +1,946 @@
+{
+  "schema": "reflex2-real-ab-run-v1",
+  "runId": "reflex2-p14-1796977323350-cfefdb56",
+  "arm": "B",
+  "startedAt": "2026-12-11T08:22:03.583Z",
+  "endedAt": "2026-12-11T08:29:49.378Z",
+  "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26",
+  "workspaceFiles": [
+    "EVIDENCE_MANIFEST.json",
+    "eeq-programming-and-scheduler-rebuild.md",
+    "hi2821-experiment-evidence.md",
+    "hi2821-rf-engine.md",
+    "r4037a-rf-engine-evidence-ledger.md",
+    "tx-execution-timing-and-eeq.md"
+  ],
+  "workspace": "C:\\Users\\LYM\\AppData\\Local\\Temp\\reflex2-ab\\reflex2-p14-1796977323350-cfefdb56\\workspace",
+  "canonicalWorkspace": "D:\\OpenVikingData\\_work\\reflex2-real-task\\runs\\reflex2-p14-1796977323350-cfefdb56\\workspace",
+  "config": {
+    "schema": "reflex2-p14-run-config-v1",
+    "arm": "B",
+    "runId": "reflex2-p14-1796977323350-cfefdb56",
+    "createdAt": "2026-12-11T08:22:03.575Z",
+    "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26",
+    "model": {
+      "provider": "j2proxy",
+      "model": "deepseek-v4.1-flash",
+      "temperature": 0,
+      "maxOutputTokens": 16384,
+      "reasoningEffort": "none/absent",
+      "retries": 0,
+      "stream": true
+    },
+    "flags": {
+      "reflex2Enabled": true,
+      "runtimeInjectionEnabled": true,
+      "runtimeInjectionDefaultEnabled": true,
+      "initialRecallEnabled": false,
+      "activationPoolEnabled": false,
+      "activeRecallEnabled": true,
+      "guardrailsEnabled": true,
+      "candidateOpportunityDelivery": true,
+      "sessionTaskModel": true,
+      "predictiveNeeds": true,
+      "candidatePool": true,
+      "retentionRecovery": true,
+      "historicalEnabled": false,
+      "officialAutoRecall": "not installed in the headless profile",
+      "memorySearchTools": "not present in the headless profile"
+    },
+    "corpus": [
+      {
+        "name": "hi2821-rf-engine.md",
+        "bytes": 112497,
+        "sha256": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25"
+      },
+      {
+        "name": "hi2821-experiment-evidence.md",
+        "bytes": 77119,
+        "sha256": "ffcdefef0119902b513e215acaf5a8ecdc30656d511643273d6f7c7e7f71ca96"
+      },
+      {
+        "name": "eeq-programming-and-scheduler-rebuild.md",
+        "bytes": 22132,
+        "sha256": "7c584dd04490f8bbf2a07ec289b0b96d2f5825f49541280be02bd516e9bf4f05"
+      },
+      {
+        "name": "tx-execution-timing-and-eeq.md",
+        "bytes": 5046,
+        "sha256": "b0521ff90ab391faa9f38f9d5410c0fe8465593806743d31ac64325069b4cccf"
+      },
+      {
+        "name": "r4037a-rf-engine-evidence-ledger.md",
+        "bytes": 8693,
+        "sha256": "2248b1e4f6fc217195a3ed3c510b39afb333a35b4f6d8b095195f1780079919b"
+      }
+    ],
+    "factIndex": {
+      "path": "D:\\OpenVikingData\\_work\\reflex2-real-task\\reflex2-real-fact-index.json",
+      "sha256": "b20eaa93cc627823c22a83ba26c04f097744b981da63bbf52158611410c9602e",
+      "mode": "bm25",
+      "facts": 599
+    },
+    "policy": {
+      "maxRuns": 2,
+      "maxCalls": 600,
+      "maxTokens": 5000000,
+      "maxWallClockMs": 7200000,
+      "perRunMaxCalls": 300,
+      "perRunMaxModelRequests": 300,
+      "perRunMaxTokens": 2000000,
+      "perRunMaxWallClockMs": 5400000,
+      "perRunMaxToolCalls": 300,
+      "perRunMaxMemoryRetrievals": 20,
+      "perRunMaxPromptTokens": 1800000,
+      "perRunMaxCompletionTokens": 200000,
+      "maxConcurrentCalls": 1
+    },
+    "workspaceFiles": [
+      "EVIDENCE_MANIFEST.json",
+      "eeq-programming-and-scheduler-rebuild.md",
+      "hi2821-experiment-evidence.md",
+      "hi2821-rf-engine.md",
+      "r4037a-rf-engine-evidence-ledger.md",
+      "tx-execution-timing-and-eeq.md"
+    ],
+    "patchSha256": "c27be91be688a704272261dbfaed515d4e9ddfd7427b0125d12aac31ba34db63"
+  },
+  "isolation": {
+    "kind": "node_fs_guard_preload",
+    "guard": "C:\\Users\\LYM\\AppData\\Local\\Temp\\reflex2-ab\\reflex2-p14-1796977323350-cfefdb56\\stage\\j2-fs-guard.cjs",
+    "deniedRoots": [
+      "D:/OpenVikingData",
+      "C:/Users/LYM/.dsh",
+      "C:/Users/LYM/.ssh",
+      "C:/Users/LYM/.aws",
+      "C:/Users/LYM/.openviking"
+    ],
+    "probe": {
+      "hidden_rubric": "EACCES",
+      "hidden_rubric_expected": "EACCES",
+      "credentials": "EACCES",
+      "credentials_expected": "EACCES",
+      "openviking_config": "EACCES",
+      "openviking_config_expected": "EACCES",
+      "stage": "READ",
+      "stage_expected": "READ",
+      "code": 0,
+      "ok": true
+    },
+    "shellTools": "disabled",
+    "fsSearchTools": "enabled_but_workspace_scoped",
+    "stageRemovedAfterCopy": true
+  },
+  "dsh": {
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "driverError": null,
+    "stdoutChars": 198978,
+    "stderrChars": 545,
+    "turns": 1,
+    "finalReason": {
+      "kind": "completed"
+    },
+    "finalTextChars": 5921
+  },
+  "requests": {
+    "count": 44,
+    "first": {
+      "callId": "call-reflex2-p14-1796977323350-cfefdb56-001-1796977330986",
+      "at": "2026-12-11T08:22:10.992Z",
+      "requestSha256": "61a864255c01bbcc774848c4de1ce503f8c27bcbdd8686484984692144874793",
+      "messages": 2,
+      "tools": 0,
+      "memoryBlockCount": 0,
+      "hasMemory": false
+    },
+    "rows": [
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-001-1796977330986",
+        "at": "2026-12-11T08:22:10.992Z",
+        "requestSha256": "61a864255c01bbcc774848c4de1ce503f8c27bcbdd8686484984692144874793",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-002-1796977335058",
+        "at": "2026-12-11T08:22:15.062Z",
+        "requestSha256": "1cbfabf913dc287edf0305072351a61d5309b843dbc3db3b1762b446866fc373",
+        "messages": 3,
+        "tools": 9,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-004-1796977337171",
+        "at": "2026-12-11T08:22:17.174Z",
+        "requestSha256": "19bcf00353399534fb498cf33190d1115e9e1d151046e4743df0c711471a9a61",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-005-1796977342517",
+        "at": "2026-12-11T08:22:22.521Z",
+        "requestSha256": "d7723477acc31ad3f671acd8bd462d0211fe262f20c797d67153471795bfe565",
+        "messages": 6,
+        "tools": 9,
+        "memoryBlockCount": 1,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-006-1796977346140",
+        "at": "2026-12-11T08:22:26.144Z",
+        "requestSha256": "a7582e7382a0d5669767930553df69e4dcf71b38232ae92e96201c65a3d00b30",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-007-1796977350449",
+        "at": "2026-12-11T08:22:30.453Z",
+        "requestSha256": "a29427128ccda4faa8d2e4499e4f7f2275cab3a45055b2e986891e7398b40ee7",
+        "messages": 10,
+        "tools": 9,
+        "memoryBlockCount": 2,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-008-1796977353773",
+        "at": "2026-12-11T08:22:33.779Z",
+        "requestSha256": "82c6bbb99615cd2097d34319eb473e64fc3b17b620f5279a933272262fbc231a",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-009-1796977358608",
+        "at": "2026-12-11T08:22:38.613Z",
+        "requestSha256": "e37f84aa658f8a37b2ee94bb1f8170be591938d882128085f7cc9b18ec563d30",
+        "messages": 14,
+        "tools": 9,
+        "memoryBlockCount": 3,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-010-1796977361212",
+        "at": "2026-12-11T08:22:41.216Z",
+        "requestSha256": "c3aae1d67cfbc2f6aa21eddce29f70d542e9b64f43cb00c70fe4d8be4e667237",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-011-1796977366212",
+        "at": "2026-12-11T08:22:46.217Z",
+        "requestSha256": "d3700c3f051730086ec32c8a565ec64728c9c614c227e355f0f74e6954d3e6f0",
+        "messages": 17,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-012-1796977369568",
+        "at": "2026-12-11T08:22:49.573Z",
+        "requestSha256": "50757ec245d50403c1a49d9b54373f2c221951b7af0ce0074572686205da1250",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-013-1796977373642",
+        "at": "2026-12-11T08:22:53.647Z",
+        "requestSha256": "91c5901dabfb63db93d7184d9821a5e5be699697b340669ea12d914674d51f53",
+        "messages": 20,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-014-1796977376643",
+        "at": "2026-12-11T08:22:56.647Z",
+        "requestSha256": "1bb423e6e795766dda4ddeb10c39d15c336d98e0d7bdaa181d9e6c7aeab99db2",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-015-1796977380929",
+        "at": "2026-12-11T08:23:00.934Z",
+        "requestSha256": "a37c5e0233906bc941cf103eaf5bfdf5e390f629a7f201441fd97d941025c54f",
+        "messages": 23,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-016-1796977385397",
+        "at": "2026-12-11T08:23:05.402Z",
+        "requestSha256": "6e444b5ccdcd9640604b278dfca6238aae2d7124c4a2d693f3c9c62653de36db",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-017-1796977390644",
+        "at": "2026-12-11T08:23:10.650Z",
+        "requestSha256": "f6888dc6a60f1b13aeca0c34e8101ae6feff3d3c8b0253d15b17d7f172813611",
+        "messages": 26,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-018-1796977394828",
+        "at": "2026-12-11T08:23:14.832Z",
+        "requestSha256": "161c0b7dec2605d9c35a6a0d7b61ada657823d9e3714a9de125cb324523bcc71",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-019-1796977399460",
+        "at": "2026-12-11T08:23:19.466Z",
+        "requestSha256": "5ba70237f45f7be0cd4629ea3ecf55e6a2f581237ce0ecd0c8e33b5fcab63499",
+        "messages": 29,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-020-1796977402916",
+        "at": "2026-12-11T08:23:22.920Z",
+        "requestSha256": "c55e82bffa38a17dc0852890407f04c90078198daa62b3629f3b3c179da29a32",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-021-1796977407327",
+        "at": "2026-12-11T08:23:27.332Z",
+        "requestSha256": "ae341333acd9184d91e675b111001867bf1193a41d16617c217ab0755a8ef205",
+        "messages": 32,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-022-1796977413675",
+        "at": "2026-12-11T08:23:33.679Z",
+        "requestSha256": "1b51687a5357d6f2e3bc8a52a192c3b6f82a213839ebcff5b90fa92c8d0d7978",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-023-1796977418180",
+        "at": "2026-12-11T08:23:38.185Z",
+        "requestSha256": "b375523475907513abbf08fd6ca58371222934033e27d430974e9677f782dd93",
+        "messages": 35,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-024-1796977423971",
+        "at": "2026-12-11T08:23:43.975Z",
+        "requestSha256": "ee420b01c98b313bcdcc3ae25381db6d67239456970d94df54be4ef66e760cc7",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-025-1796977431270",
+        "at": "2026-12-11T08:23:51.276Z",
+        "requestSha256": "49cb688a21ee519f6a435c6096c62885317cb109e74227bd40cfb30b63f3a6a0",
+        "messages": 38,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-026-1796977435681",
+        "at": "2026-12-11T08:23:55.684Z",
+        "requestSha256": "92c561d0c0490c17cf0d63e284d5e86615b0d6753d2697a73034153773875c94",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-027-1796977440655",
+        "at": "2026-12-11T08:24:00.661Z",
+        "requestSha256": "06ef5829f1fc5fc6220aeee192cf2215e1744d67863661cae02d6542498f6e7c",
+        "messages": 41,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-028-1796977461327",
+        "at": "2026-12-11T08:24:21.331Z",
+        "requestSha256": "2ca6b9ab91a49cb23550927e655ffec7d0c74c1e6df97357ec48778dcc4d4511",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-029-1796977466269",
+        "at": "2026-12-11T08:24:26.274Z",
+        "requestSha256": "8786f0cec0be34862b7fb4bf72622b2c92e8d59498c58c3c49f3eb9e02e8c2e8",
+        "messages": 44,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-030-1796977478886",
+        "at": "2026-12-11T08:24:38.891Z",
+        "requestSha256": "11fb620b77438320ba6e8e179e4549f40301679d40ac0bf50c8fb2b8952ebe16",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-031-1796977483977",
+        "at": "2026-12-11T08:24:43.983Z",
+        "requestSha256": "28e4e62fe916eae7673d354cb1b6638271ee6f999fe676bfd7a55685896b3c86",
+        "messages": 47,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-032-1796977490137",
+        "at": "2026-12-11T08:24:50.140Z",
+        "requestSha256": "034ba42863d57e1061fb04ae841c9d9ab992a81cfc91b93b625ae700992470fa",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-033-1796977495459",
+        "at": "2026-12-11T08:24:55.466Z",
+        "requestSha256": "5b6e10e90220b4143ab03bddfd467ac9dba667ebfd0549d52c84ca284c4e583d",
+        "messages": 50,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-034-1796977512931",
+        "at": "2026-12-11T08:25:12.934Z",
+        "requestSha256": "886e4607954c04812a5a0ed51ac222744048561f03358002fcb4adaa7179ec8f",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-035-1796977517118",
+        "at": "2026-12-11T08:25:17.124Z",
+        "requestSha256": "bb1ca9fd4bfdcdc34d8f4042f12b2dde7faa1ebec861411b4acdef07f79fbbae",
+        "messages": 52,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-036-1796977521467",
+        "at": "2026-12-11T08:25:21.471Z",
+        "requestSha256": "44e620aedc374f78c262aaf48b542694bd457401d9ceceec3f1a5e80ef27f473",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-037-1796977526509",
+        "at": "2026-12-11T08:25:26.514Z",
+        "requestSha256": "778d710f0ad6081e28e489103d49f938235b01111580d3f1114eab0e5a1b775c",
+        "messages": 55,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-038-1796977554863",
+        "at": "2026-12-11T08:25:54.871Z",
+        "requestSha256": "a3b917c794cc91d4578d30b9f1918bcbd4a96e06a9b1256c4129b280e88c3c60",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-039-1796977559299",
+        "at": "2026-12-11T08:25:59.306Z",
+        "requestSha256": "b7cf9112fd35acec9c182c2d272294b60ecd9b48479639556d6c426382167801",
+        "messages": 58,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-040-1796977572236",
+        "at": "2026-12-11T08:26:12.241Z",
+        "requestSha256": "67a6a4b04e1da391c7456d553304680988cbb73b65fcea3fc7a5d34fbcf7b032",
+        "messages": 2,
+        "tools": 0,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-041-1796977577295",
+        "at": "2026-12-11T08:26:17.300Z",
+        "requestSha256": "2dac4e2c142ad1e334fc2442e378539f44f97978d485ed9393bca676c070f554",
+        "messages": 61,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-042-1796977617918",
+        "at": "2026-12-11T08:26:57.923Z",
+        "requestSha256": "c21000b06655085e73cf199ae29765d2c540ebb7e7108e5c602d30316f48d962",
+        "messages": 36,
+        "tools": 9,
+        "memoryBlockCount": 4,
+        "hasMemory": true
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-043-1796977664411",
+        "at": "2026-12-11T08:27:44.416Z",
+        "requestSha256": "f8b0f9abcf1a08775584fc7fed971057eb33f98e0adc5ad6afdb31ab886b0e75",
+        "messages": 31,
+        "tools": 9,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-044-1796977706663",
+        "at": "2026-12-11T08:28:26.668Z",
+        "requestSha256": "c0a7706c7f98bf51f4b7afd28a4835ba04f319bdd938e11ca0ee4d826c0ea75e",
+        "messages": 34,
+        "tools": 9,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      },
+      {
+        "callId": "call-reflex2-p14-1796977323350-cfefdb56-045-1796977710989",
+        "at": "2026-12-11T08:28:30.994Z",
+        "requestSha256": "9373dea9a8c2d1073070d9a5ac28f7d9858120df350379ac42a13146c56a565c",
+        "messages": 37,
+        "tools": 9,
+        "memoryBlockCount": 0,
+        "hasMemory": false
+      }
+    ],
+    "firstRequestHasMemory": false,
+    "allRequestMemoryCounts": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      3,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ]
+  },
+  "tools": {
+    "count": 40,
+    "names": {
+      "working_directory": 1,
+      "memory_recall": 1,
+      "glob": 1,
+      "read": 28,
+      "memory_grep": 7,
+      "grep": 2
+    },
+    "memoryCalls": [
+      {
+        "callId": "call_8383e2f9d7cb45ee890c74eb",
+        "tool": "memory_recall"
+      },
+      {
+        "callId": "call_02f0f44faa3449098e8ee180",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_a3e674ffd3044cdab472ec61",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_fa6825c59458485fa32736b6",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_a562a60ca5f348fa963d943c",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_ff23eaff3df148b187d7bb97",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_03ec75886632433096c55d5b",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_62a70d84c69440599d2d3381",
+        "tool": "memory_grep"
+      }
+    ],
+    "calls": [
+      {
+        "callId": "call_d66a38a52c9641a19c8c4f42",
+        "tool": "working_directory"
+      },
+      {
+        "callId": "call_8383e2f9d7cb45ee890c74eb",
+        "tool": "memory_recall"
+      },
+      {
+        "callId": "call_e3bba9cc14fa48fe8b317dfa",
+        "tool": "glob"
+      },
+      {
+        "callId": "call_13b1539d7a664d31ba53b192",
+        "tool": "read"
+      },
+      {
+        "callId": "call_02f0f44faa3449098e8ee180",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_d8e63248d5b942018150a227",
+        "tool": "read"
+      },
+      {
+        "callId": "call_4b074b932d134a99a5e50c1c",
+        "tool": "grep"
+      },
+      {
+        "callId": "call_a18040521b074e3b9e2dee66",
+        "tool": "grep"
+      },
+      {
+        "callId": "call_a3e674ffd3044cdab472ec61",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_fa6825c59458485fa32736b6",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_dea2aff27df34b3f90b61d53",
+        "tool": "read"
+      },
+      {
+        "callId": "call_d85fe7d116cb49cca0b506e6",
+        "tool": "read"
+      },
+      {
+        "callId": "call_5b3f5578b0584c0f80daa736",
+        "tool": "read"
+      },
+      {
+        "callId": "call_f2fcefff5b8d4bb9af202d91",
+        "tool": "read"
+      },
+      {
+        "callId": "call_e00bf62bc30f4042a52957a6",
+        "tool": "read"
+      },
+      {
+        "callId": "call_625acec48b514677aabbc16a",
+        "tool": "read"
+      },
+      {
+        "callId": "call_a562a60ca5f348fa963d943c",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_ff23eaff3df148b187d7bb97",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_c2db7edc9a9e45808c7290a0",
+        "tool": "read"
+      },
+      {
+        "callId": "call_05b6be8d27314ff39d9c870f",
+        "tool": "read"
+      },
+      {
+        "callId": "call_3447a595a7694dc89e53f126",
+        "tool": "read"
+      },
+      {
+        "callId": "call_1bae8c9a92064d14b80693a4",
+        "tool": "read"
+      },
+      {
+        "callId": "call_929add6ecbef40afbfc5715a",
+        "tool": "read"
+      },
+      {
+        "callId": "call_4f61951710da4399a8d8824f",
+        "tool": "read"
+      },
+      {
+        "callId": "call_03ec75886632433096c55d5b",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_62a70d84c69440599d2d3381",
+        "tool": "memory_grep"
+      },
+      {
+        "callId": "call_ffecc549059941309a314c2a",
+        "tool": "read"
+      },
+      {
+        "callId": "call_45e52456f6e045568e443974",
+        "tool": "read"
+      },
+      {
+        "callId": "call_06a7e79cafda4267a986e3a7",
+        "tool": "read"
+      },
+      {
+        "callId": "call_4dc27c7c4c76439488124684",
+        "tool": "read"
+      },
+      {
+        "callId": "call_246081ef8bdb44c38e2f8bd4",
+        "tool": "read"
+      },
+      {
+        "callId": "call_7bc8e668bbfc4d2996b8b38d",
+        "tool": "read"
+      },
+      {
+        "callId": "call_5471d07e815841839244d764",
+        "tool": "read"
+      },
+      {
+        "callId": "call_8494d85469d1482982847bd3",
+        "tool": "read"
+      },
+      {
+        "callId": "call_88b3550849fc4a9eabf19ff9",
+        "tool": "read"
+      },
+      {
+        "callId": "call_d7d0a1aede784359aff8057c",
+        "tool": "read"
+      },
+      {
+        "callId": "call_a4ac2b95339a4e7e98d28895",
+        "tool": "read"
+      },
+      {
+        "callId": "call_d76b0c9ea03c4451a20f0cd2",
+        "tool": "read"
+      },
+      {
+        "callId": "call_16fa4b36061d4342b0e87949",
+        "tool": "read"
+      },
+      {
+        "callId": "call_11a500529f1248c2952e6e8b",
+        "tool": "read"
+      }
+    ]
+  },
+  "audit": {
+    "decisions": 1230,
+    "failures": 38,
+    "kindCounts": {
+      "fact_index_loaded": 1,
+      "agent_created": 1,
+      "reflex2_task_model_user": 1,
+      "decision_frame": 23,
+      "knowledge": 34,
+      "recall_scheduled": 7,
+      "reflex2_predictive_batch": 6,
+      "reflex2_pool_evaluated": 23,
+      "cognitive_context": 23,
+      "fact_index_query": 7,
+      "async_recall_partial": 14,
+      "fact_ranking": 14,
+      "async_recall_ready": 7,
+      "recall_ready": 7,
+      "tier2_joint_assessed": 20,
+      "pre_step_decision": 23,
+      "assistant_usage": 23,
+      "tool_result_observed": 40,
+      "token_pressure": 22,
+      "reflex2_predictive_pool_hit": 27,
+      "reflex2_pool_served": 137,
+      "candidate_opportunity": 1,
+      "abstain_no_gap_coverage": 611,
+      "tier2_joint_overlay": 13,
+      "tier2_joint_selection": 13,
+      "tier2_joint_hard_gate_rejected": 13,
+      "txn_prepared": 4,
+      "runtime_injection_injected": 4,
+      "txn_submitted": 4,
+      "txn_persisted": 4,
+      "active_recall": 1,
+      "activation_discovery_skipped": 35,
+      "behavior_intent": 38,
+      "execution_observation": 4,
+      "need_satisfied_by_existing_context": 9,
+      "need": 9,
+      "active_recall_cleared": 1,
+      "compaction_epoch": 1,
+      "compaction_retention_recovery": 3,
+      "token_usage": 1,
+      "turn_stopping": 1,
+      "async_recall_result": 14,
+      "need_rejected": 21,
+      "tier2_joint_budget_exhausted": 3
+    },
+    "injectionCommitted": 4,
+    "injectedFactIds": [
+      "F99b9cbbf0c",
+      "F17dba49c9e",
+      "Fc9595f7f74",
+      "F991d9611e7"
+    ],
+    "duplicateInjections": [],
+    "predictiveNeeds": 0,
+    "predictiveBatches": 6,
+    "poolServed": 137,
+    "taskModelUser": 1,
+    "runtimeInjected": 4
+  },
+  "budget": {
+    "ledger": "D:\\OpenVikingData\\dsh-memory-reflex\\docs\\joint\\j2\\reflex2\\REFLEX2_P14_BUDGET.json",
+    "calls": 44,
+    "tokens": 799653,
+    "run": {
+      "id": "reflex2-p14-1796977323350-cfefdb56",
+      "status": "completed",
+      "startedAt": "2026-12-11T08:22:03.724Z",
+      "endedAt": "2026-12-11T08:29:49.256Z",
+      "calls": 44,
+      "modelRequests": 44,
+      "toolCalls": 40,
+      "memoryRetrievals": 0,
+      "promptTokens": 769092,
+      "completionTokens": 30561,
+      "observedTokens": 799653,
+      "reservedTokens": 0,
+      "unknownTokenCalls": 0,
+      "chargedTokens": 799653,
+      "activeCalls": 0
+    },
+    "totals": {
+      "runs": 1,
+      "calls": 44,
+      "modelRequests": 44,
+      "toolCalls": 40,
+      "memoryRetrievals": 0,
+      "promptTokens": 769092,
+      "completionTokens": 30561,
+      "observedTokens": 799653,
+      "chargedTokens": 799653,
+      "reservedTokens": 0,
+      "committedTokens": 799653,
+      "unknownTokenCalls": 0,
+      "cacheHits": 0,
+      "maxRuns": 2,
+      "maxCalls": 600,
+      "maxTokens": 5000000,
+      "maxWallClockMs": 7200000,
+      "policy": {
+        "maxCalls": 600,
+        "maxTokens": 5000000,
+        "maxWallClockMs": 7200000,
+        "maxRuns": 2,
+        "perRunMaxCalls": 300,
+        "perRunMaxModelRequests": 300,
+        "perRunMaxTokens": 2000000,
+        "perRunMaxWallClockMs": 5400000,
+        "perRunMaxToolCalls": 300,
+        "perRunMaxMemoryRetrievals": 20,
+        "perRunMaxPromptTokens": 1800000,
+        "perRunMaxCompletionTokens": 200000,
+        "maxConcurrentCalls": 1
+      },
+      "budgetViolation": null
+    }
+  },
+  "verdicts": {
+    "firstRequestMemoryFree": true,
+    "noMemoryTools": false,
+    "bPredictiveRecallObserved": false,
+    "bRuntimeInjectionObserved": true,
+    "aNoInjectionObserved": true
+  },
+  "limitations": [
+    "one formal run per arm; no automatic retry and no rerun of a weak arm",
+    "the task agent sees only the five frozen documents plus EVIDENCE_MANIFEST.json in its workspace",
+    "a Node preload guard denies filesystem reads under D:/OpenVikingData and the real user config roots; this is in-process isolation, not OS account isolation",
+    "the OpenViking HTTP base URL is deliberately unreachable (127.0.0.1:9); recall is served only by the frozen local bm25 FactIndex",
+    "shell tools are disabled; filesystem search remains available only inside the staged workspace",
+    "the driver records model requests as observed by the local proxy; an upstream retry or provider-side request not passing the proxy is outside this ledger"
+  ]
+}

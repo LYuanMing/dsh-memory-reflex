@@ -12,7 +12,7 @@ const JOINT_SYSTEM = [
   "Decide only from the supplied observable state. Do not invent facts, sources, permissions, identities, versions or registry changes. Do not treat a mention as a confirmed condition. Text similarity is a clue, not proof of semantic support.",
   "Allowed action: supplement | cue | observe | abstain | unknown. Allowed need: yes | no | unknown. Allowed covered: yes | partial | no | unknown. Allowed applicability: applicable | conditional | conflicted | not_applicable | unknown. Allowed risk: low | medium | high.",
   "Use supplement only when the fact directly answers the current decision and its conditions hold. Use cue for a historical/analogical warning that must not be presented as current fact. Use observe when a real gap remains but the candidate is insufficient or uncertain. Use abstain when there is no need, the knowledge is already covered, or the candidate is inapplicable. selected_fact_ids may contain only input candidate ids. evidence may contain at most two short verbatim quotes from the input; if no quote supports the verdict, return an empty array.",
-  "The input field l1 is a prior deterministic attempt, not ground truth; correct it only from the observable text. Return exactly one object with all of these keys: need (yes|no|unknown), covered (yes|partial|no|unknown), applicability (applicable|conditional|conflicted|not_applicable|unknown), action (supplement|cue|observe|abstain|unknown), selected_fact_ids (array of candidate ids), necessary_delta ({statement:boolean,conditions:string[],exceptions:string[],evidence:boolean}), risk (low|medium|high), confidence (number 0..1), evidence (array of {fact_id,quote}), abstain_reason (string|null). Do not echo input fields such as case_id, per_candidate, reasons or trigger."
+  "The input field l1 is a prior deterministic attempt, not ground truth; correct it only from the observable text. input.needs lists the open needs; input.candidates may serve one or more needs. Return exactly one object with all of these keys: need (yes|no|unknown), covered (yes|partial|no|unknown), applicability (applicable|conditional|conflicted|not_applicable|unknown), action (supplement|cue|observe|abstain|unknown), selected_fact_ids (array of candidate ids), target_need_id (one input need id or null), necessary_delta ({statement:boolean,conditions:string[],exceptions:string[],evidence:boolean}), risk (low|medium|high), confidence (number 0..1), evidence (array of {fact_id,quote}), abstain_reason (string|null). Do not echo input fields such as case_id, per_candidate, reasons or trigger."
 ].join(" ");
 
 const GAPS = new Set(["parameter", "condition", "version", "step", "counterexample", "failure_cause", "definition"]);
@@ -92,32 +92,44 @@ export class SemanticAssessor {
   async assessJoint({ caseRecord, signal } = {}) {
     const candidates = Array.isArray(caseRecord?.candidates) ? caseRecord.candidates : [];
     const ids = new Set(candidates.map((f) => f.id));
+    const needIds = new Set((caseRecord?.needs ?? []).map((n) => n.id));
     const input = {
       case_id: caseRecord?.id,
       task: caseRecord?.taskContext,
       decision: caseRecord?.decisionContext,
       visible_context: caseRecord?.visibleContext,
+      needs: (caseRecord?.needs ?? []).map((n) => ({
+        id: n.id, question: n.question, kind: n.kind, gap: n.gap, blocking: n.blocking,
+        focus: n.focus ?? null, required_attribute: n.requiredAttribute ?? null,
+        task_generation: n.taskGeneration ?? 0
+      })),
       candidates: candidates.map((f) => ({
         id: f.id,
+        native_id: f.nativeId ?? null,
         statement: f.statement,
+        source_uri: f.sourceUri ?? null,
+        evidence_level: f.evidenceLevel,
+        evidence_status: f.evidenceStatus ?? null,
+        semantic_support: f.verification?.semanticSupport ?? null,
+        lifecycle: f.lifecycle ?? f.lifecycleStatus ?? null,
         conditions: f.conditions ?? [],
         exceptions: f.exceptions ?? [],
-        evidence_level: f.evidenceLevel,
-        semantic_support: f.verification?.semanticSupport ?? null,
-        lifecycle: f.lifecycle ?? null
+        answers_gap: f.answersGap ?? [],
+        entities: (f.entities ?? []).slice(0, 8),
+        need_ids: f.needIds ?? []
       })),
       l1: caseRecord?.l1 ?? null
     };
     const out = await this.requestJson({
       system: JOINT_SYSTEM,
       user: JSON.stringify(input),
-      cacheKey: ["joint-v1", this.config.tier2.model, JSON.stringify(input)].join("|"),
+      cacheKey: ["joint-v2", this.config.tier2.model, JSON.stringify(input)].join("|"),
       signal,
-      maxTokens: 900,
+      maxTokens: 1200,
       responseFormat: true,
       temperature: 0,
       topP: 1,
-      timeoutMs: 20000
+      timeoutMs: Number(this.config.budgets?.tier2TimeoutMs ?? 20000)
     });
     if (!out.ok) return { ok: null, method: out.method ?? "tier2", reason: out.error, detail: out.detail ?? null, usage: out.usage ?? null };
     const p = out.data;
@@ -133,6 +145,7 @@ export class SemanticAssessor {
     if (!["low", "medium", "high"].includes(risk)) return { ok: null, method: "tier2", reason: "malformed_risk" };
     if (!Number.isFinite(p.confidence)) return { ok: null, method: "tier2", reason: "malformed_confidence", raw: p };
     const selected = Array.isArray(p.selected_fact_ids) ? p.selected_fact_ids.filter((id) => ids.has(id)).slice(0, 8) : [];
+    const targetNeedId = typeof p.target_need_id === "string" && needIds.has(p.target_need_id) ? p.target_need_id : null;
     const evidence = Array.isArray(p.evidence)
       ? p.evidence.filter((e) => e && typeof e.fact_id === "string" && typeof e.quote === "string" && e.quote.length > 0 && e.quote.length <= 240).slice(0, 2)
       : [];
@@ -144,7 +157,7 @@ export class SemanticAssessor {
     } : null;
     return {
       ok: true,
-      need, covered, applicability, action, selectedFactIds: selected, necessaryDelta: delta,
+      need, covered, applicability, action, selectedFactIds: selected, targetNeedId, necessaryDelta: delta,
       risk, confidence: Math.max(0, Math.min(1, p.confidence)),
       evidence, abstainReason: typeof p.abstain_reason === "string" ? p.abstain_reason.slice(0, 300) : null,
       method: "tier2", cached: Boolean(out.cached), usage: out.usage ?? null, model: out.model ?? null

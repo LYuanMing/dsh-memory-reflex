@@ -78,7 +78,7 @@ test("joint semantic assessment validates enums and never invents fact ids", asy
   assert.equal(out.action, "cue");
   assert.deepEqual(out.selectedFactIds, ["S01-C1"]);
   assert.equal(out.evidence.length, 2);
-  assert.equal(seen.max_tokens, 900);
+  assert.equal(seen.max_tokens, 1200);
   assert.equal(seen.temperature, 0);
   assert.equal(seen.top_p, 1);
   assert.deepEqual(seen.response_format, { type: "json_object" });

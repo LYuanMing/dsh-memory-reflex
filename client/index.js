@@ -479,6 +479,7 @@ window.__ModuleLoader__.load({
       const observations = reflex2 && Array.isArray(reflex2.observations) ? reflex2.observations : [];
       const opportunities = reflex2 && Array.isArray(reflex2.opportunities) ? reflex2.opportunities : [];
       const recalls = reflex2 && Array.isArray(reflex2.activeRecall) ? reflex2.activeRecall : [];
+      const joint = reflex2 && Array.isArray(reflex2.jointAssessments) ? reflex2.jointAssessments : [];
       if (!needs && !task && !observations.length && !opportunities.length && !recalls.length) return null;
       const current = needs && Array.isArray(needs.current) ? needs.current : [];
       const stale = needs && Array.isArray(needs.stale) ? needs.stale : [];
@@ -535,6 +536,18 @@ window.__ModuleLoader__.load({
           stale.map((row) => h("div", { key: row.id, style: css.need },
             h("div", { style: css.needTitle }, text(row.question)),
             h("div", { style: css.small }, "status " + text(row.status) + " · task gen " + text(row.taskGeneration) + " · 当前 gen " + text(task && task.generation, "0") + " · " + text(row.ruleId))
+          ))
+        ) : null,
+        joint.length ? h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "L2 联合语义判断（L1 之后、硬门前）"),
+          joint.slice(-6).reverse().map((row, i) => h("div", { key: row.caseId || i, style: css.row },
+            h("div", { style: css.key }, "step " + text(row.step) + " · " + text(row.verdict?.action, "unknown") + " · confidence " + text(row.verdict?.confidence)),
+            h("div", { style: css.value },
+              h("div", { style: css.small }, "L1: " + text(row.l1?.decision) + " · abstain " + ((row.l1?.abstained ?? []).map((x) => x.reason).join(",") || "none")),
+              h("div", { style: css.small }, row.verdict?.abstainReason ? "L2 理由: " + text(row.verdict.abstainReason) : "L2 选择: " + ((row.verdict?.selectedFactIds ?? []).join(",") || "none")),
+              h("div", { style: css.small }, "硬门: " + (row.hardGate ? (row.hardGate.passed ? "通过" : "拒绝 " + (row.hardGate.dropped ?? []).join(",")) : "未执行/未记录")),
+              row.verdict?.evidence?.length ? h("div", { style: css.small }, "证据: " + row.verdict.evidence.map((e) => e.fact_id + "「" + String(e.quote).slice(0, 80) + "」").join(" · ")) : null
+            )
           ))
         ) : null,
         observations.length ? h("div", { style: css.section },

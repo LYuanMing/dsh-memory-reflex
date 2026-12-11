@@ -57,8 +57,8 @@ export const POLICY_RANGES = Object.freeze({
   counterexampleTokens: [0, 200]
 });
 
-export function assertWithinPolicy(key, value) {
-  const range = POLICY_RANGES[key];
+export function assertWithinPolicy(key, value, rangeOverride = null) {
+  const range = rangeOverride ?? POLICY_RANGES[key];
   if (!range) throw new ConfigError(`unknown budget key: ${key}`, { key });
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new ConfigError(`budget ${key} must be a finite number`, { key, value });
