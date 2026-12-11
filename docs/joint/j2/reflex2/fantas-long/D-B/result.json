@@ -1,0 +1,84 @@
+{
+  "schema": "fantas-long-run-v1",
+  "scenario": "D",
+  "arm": "B",
+  "runId": "fantas-d-b-1796993768335-0d7d16e2",
+  "sessionId": "session-5b7b6128-1280-45d8-82ef-f5ba5dc32819",
+  "fatal": null,
+  "turns": [
+    {
+      "index": 1,
+      "code": 0,
+      "sessionId": "session-5b7b6128-1280-45d8-82ef-f5ba5dc32819",
+      "chars": 1554,
+      "finalReason": {
+        "kind": "completed"
+      },
+      "promptSha256": "509adf91fef52c5d066c76031c8629d123b993a22da33cc0b34922500906f479",
+      "answerFile": "turn-1.answer.md"
+    }
+  ],
+  "requests": 2,
+  "completed": 2,
+  "tools": 1,
+  "injections": 0,
+  "injectedFactIds": [],
+  "needsAdmitted": 0,
+  "taskFrames": [
+    {
+      "objective": "所有必要参数已由用户给出，不需要历史资料。",
+      "status": "unknown"
+    }
+  ],
+  "requestRows": [
+    {
+      "callId": "call-fantas-d-b-1796993768335-0d7d16e2-001-1796993773901",
+      "at": "2026-12-11T12:56:13.905Z",
+      "memoryBlockCount": 0,
+      "hasMemory": false
+    },
+    {
+      "callId": "call-fantas-d-b-1796993768335-0d7d16e2-002-1796993777001",
+      "at": "2026-12-11T12:56:17.004Z",
+      "memoryBlockCount": 0,
+      "hasMemory": false
+    }
+  ],
+  "budget": {
+    "runs": 1,
+    "calls": 2,
+    "modelRequests": 2,
+    "toolCalls": 0,
+    "memoryRetrievals": 0,
+    "promptTokens": 2873,
+    "completionTokens": 1304,
+    "observedTokens": 4177,
+    "chargedTokens": 4177,
+    "reservedTokens": 0,
+    "committedTokens": 4177,
+    "unknownTokenCalls": 0,
+    "cacheHits": 0,
+    "maxRuns": 2,
+    "maxCalls": 1200,
+    "maxTokens": 12000000,
+    "maxWallClockMs": 14400000,
+    "policy": {
+      "maxCalls": 1200,
+      "maxTokens": 12000000,
+      "maxWallClockMs": 14400000,
+      "maxRuns": 2,
+      "perRunMaxCalls": 800,
+      "perRunMaxModelRequests": 800,
+      "perRunMaxTokens": 8000000,
+      "perRunMaxWallClockMs": 10800000,
+      "perRunMaxToolCalls": 500,
+      "perRunMaxMemoryRetrievals": 60,
+      "perRunMaxPromptTokens": 7000000,
+      "perRunMaxCompletionTokens": 500000,
+      "maxConcurrentCalls": 1
+    },
+    "budgetViolation": null
+  },
+  "ledger": "D:\\OpenVikingData\\_work\\fantas-long\\ledger-fantas-d-b-1796993768335-0d7d16e2.json",
+  "canonical": "D:\\OpenVikingData\\_work\\fantas-long\\runs\\fantas-d-b-1796993768335-0d7d16e2"
+}

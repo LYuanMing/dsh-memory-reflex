@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-11T09:54:02.772Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE__LIFECYCLE_FIXED__P14_REAL_AB_COMPLETE_PROVISIONAL__P14_EVIDENCE_CORRECTED",
+  "generatedAt": "2026-12-11T13:12:20.985Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE__LIFECYCLE_FIXED__P14_REAL_AB_COMPLETE_PROVISIONAL__P14_EVIDENCE_CORRECTED__FANTAS_C_D_COMPLETE__B_LONG_SESSION_NOT_COMPLETED",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -24,8 +24,8 @@
       "detail": "Four serial formal runs (A/B/C/D) under the new 4-run budget. D formed the R15 task Need, recalled 3 facts in 173 ms, injected FJ2-001 into the actual first request, passed the hidden judge 10/10, and used 23,617 ledger tokens/6 model requests. C also passed 10/10 without any memory injection, so task benefit is not established. A and B hit the per-run token cap before implementing; A also made 44 tool calls, over the 25-call task limit (not enforced). This is a development pilot, not a holdout and not a statistical result."
     },
     "REFLEX2": {
-      "status": "p0_p6_isolated_pass__p8_zero_call_fixes__p12_compound_lifecycle_opportunity_coverage_recall_fixed__p13_real_runs_not_evaluable__lifecycle_fixed__p14_joint_l2_real_ab_complete_provisional",
-      "detail": "The P13 gates were verified and the two real runs executed. Both stopped on per_run_token_cap at the 9th model request, before a final answer: A used 47,205 tokens and B 44,535 tokens, each with 8 requests. A produced an empty answer; B produced only a preamble. B had one active memory_recall (4 facts delivered) but zero automatic injections; the automatic path served 74 candidates and abstained 218 times. The experiment is NOT_EVALUABLE; the failure is the final-answer reservation mechanism, not a Reflex result. Real desktop audit showed four Needs from one task book (R2/R12/R7 identical question + R15 instruction fragment), no task model/lifecycle because reflex2.enabled defaulted false, and old Needs still open after a new task. The lifecycle fix always creates the task model, parses long task books into sections, dedupes knowledge Needs, advances taskGeneration on acceptance/new task, expires old-generation Needs (task_closed), rebases the pool and drops stale recall; 12 new zero-call tests pass. P14 wired joint L2 after L1/before hard gates and completed real A/B HI2821 tasks; B delivered four L2-selected facts in actual requests and both arms produced complete answers. No independent evaluator; output-limit confound remains."
+      "status": "p0_p6_isolated_pass__p8_zero_call_fixes__p12_compound_lifecycle_opportunity_coverage_recall_fixed__p13_real_runs_not_evaluable__lifecycle_fixed__p14_joint_l2_real_ab_complete_provisional__fantas_c_d_complete__b_long_session_not_completed",
+      "detail": "The P13 gates were verified and the two real runs executed. Both stopped on per_run_token_cap at the 9th model request, before a final answer: A used 47,205 tokens and B 44,535 tokens, each with 8 requests. A produced an empty answer; B produced only a preamble. B had one active memory_recall (4 facts delivered) but zero automatic injections; the automatic path served 74 candidates and abstained 218 times. The experiment is NOT_EVALUABLE; the failure is the final-answer reservation mechanism, not a Reflex result. Real desktop audit showed four Needs from one task book (R2/R12/R7 identical question + R15 instruction fragment), no task model/lifecycle because reflex2.enabled defaulted false, and old Needs still open after a new task. The lifecycle fix always creates the task model, parses long task books into sections, dedupes knowledge Needs, advances taskGeneration on acceptance/new task, expires old-generation Needs (task_closed), rebases the pool and drops stale recall; 12 new zero-call tests pass. P14 wired joint L2 after L1/before hard gates and completed real A/B HI2821 tasks; B delivered four L2-selected facts in actual requests and both arms produced complete answers. No independent evaluator; output-limit confound remains. C historical-correction A/B and D negative control completed; B long session did not produce B1/B2/B3 answers due provider 502/hangs, and its follow-up changed the objective without advancing taskGeneration."
     },
     "P6": {
       "status": "pass_with_limitations",
@@ -1340,6 +1340,31 @@
         "path": "docs/joint/j2/reflex2/P14_EVIDENCE_CORRECTION.json",
         "bytes": 15636,
         "sha256": "07a0dd3e0d2e0cd629dc8b13269dcf76a8a209699cede0e19b34e81e9354e5c5"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/FANTAS_LONG_SESSION_REPORT.md",
+        "bytes": 6815,
+        "sha256": "6dad1dcd580eef93dc2412329f52aeedad05fb3a302baeb138a86fae0e8a013b"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/fantas-long/C-A/final-answer.md",
+        "bytes": 2704,
+        "sha256": "78344f2962512a0793c2e0701cd158d2ac598f0ec6928e9fd1e7c1b263481a64"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/fantas-long/C-B/final-answer.md",
+        "bytes": 3668,
+        "sha256": "1cc2f8e2bf7292861c6c8bb6c9a5be742eb60f58405718974fc14f9111128be7"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/fantas-long/D-B/answers.md",
+        "bytes": 1910,
+        "sha256": "e7d2f08605727e39c2e362ed50efa2ea2f66cda55d40865b8585b72920364436"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/fantas-long/B-attempt1-full-corpus/result.json",
+        "bytes": 14199,
+        "sha256": "cabf7e6f613f1c63ddbcbd953e110e02949339e8a0600244c0161c2184e7e846"
       }
     ],
     "limitations": [
@@ -1667,5 +1692,67 @@
   "p13": {
     "runtimeChangedAfterRun": true,
     "refreezeRequiredBeforeFutureRun": true
+  },
+  "fantasLongSession": {
+    "status": "partial__c_d_complete__b_not_completed",
+    "report": "docs/joint/j2/reflex2/FANTAS_LONG_SESSION_REPORT.md",
+    "C": {
+      "A": {
+        "assistantSteps": 11,
+        "injections": 0,
+        "chars": 1481,
+        "answer": "docs/joint/j2/reflex2/fantas-long/C-A/final-answer.md"
+      },
+      "B": {
+        "assistantSteps": 12,
+        "l2Calls": 13,
+        "injections": 3,
+        "injectedFactIds": [
+          "Fd9278dc186",
+          "F307890a69f",
+          "Ff9304781ae"
+        ],
+        "chars": 1918,
+        "answer": "docs/joint/j2/reflex2/fantas-long/C-B/final-answer.md"
+      }
+    },
+    "D": {
+      "requests": 2,
+      "l2Calls": 1,
+      "action": "abstain",
+      "injections": 0,
+      "needs": 0,
+      "correct": true,
+      "answer": "docs/joint/j2/reflex2/fantas-long/D-B/answers.md"
+    },
+    "B": {
+      "status": "not_completed",
+      "attempts": [
+        {
+          "runId": "fantas-b-b-1796982806026-0c027876",
+          "session": "session-ecb155e5-6e0a-4b0b-a2fe-7f3a5bfdc837",
+          "requests": 45,
+          "injections": 1,
+          "fatal": "502 j2_upstream_network",
+          "answer": false
+        },
+        {
+          "runId": "fantas-b-b-1796993452786-48edf68f",
+          "session": "session-389c20bd-3b95-43d7-a16b-6b8b027d5ca0",
+          "assistantSteps": 6,
+          "injections": 1,
+          "answer": false
+        },
+        {
+          "runId": "fantas-b-b-1796993532055-e1a1cf0b",
+          "session": "session-dc7e7c59-a9ed-4819-9e8e-e8925a085391",
+          "assistantSteps": 12,
+          "injections": 2,
+          "answer": false
+        }
+      ],
+      "taskGenerationObserved": 0,
+      "defect": "follow-up objective replaced; taskGeneration did not advance"
+    }
   }
 }

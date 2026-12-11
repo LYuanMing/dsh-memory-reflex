@@ -1,0 +1,178 @@
+{
+  "schema": "fantas-long-run-config-v1",
+  "scenario": "C",
+  "arm": "A",
+  "runId": "fantas-c-a-1796994176241-85ca0c71",
+  "createdAt": "2026-12-11T13:02:56.500Z",
+  "prompts": [
+    {
+      "index": 1,
+      "sha256": "d5fd1d8ace8882ca89b60c31bbb67e3de0e2c2ed5afed4ee82c4ae322f5fb599",
+      "text": "分析为什么简单扩大根节点队列容量未必能够改善密集网络的注册成功率，以及应当如何处理重复 DAO、ACK 积压和入网事务控制。请基于历史记录，区分实验观察、因果推断和当前未知；引用文件与 F-ID；不要虚构新实验。"
+    }
+  ],
+  "model": {
+    "provider": "j2proxy",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 0,
+    "maxOutputTokens": 16384,
+    "reasoning": "none/absent",
+    "retries": 0,
+    "stream": true
+  },
+  "corpus": [
+    {
+      "name": "join-queue-figure-g02m.md",
+      "bytes": 31384,
+      "sha256": "133558fc90fc89a4e90bcda1f24dac03d09a531c3dcaa320a82432d6cc3dc7b7"
+    },
+    {
+      "name": "g08-rejoin-registration-path-congestion.md",
+      "bytes": 5429,
+      "sha256": "2572d61cfd72b85a5d7ed66d376d1ce3b6e620dd73738b5053b3e93d1581ed15"
+    },
+    {
+      "name": "root-downlink-bottleneck-analysis.md",
+      "bytes": 17098,
+      "sha256": "38918c5de174c8495267c2e1d1a9c80ec277192d9daa37785fca685f426de460"
+    },
+    {
+      "name": "root-downlink-blocking-ruling.md",
+      "bytes": 6754,
+      "sha256": "016f404dba84f7827c7f766831b547e9607dc4ec54be1670c965e95c87bea0aa"
+    },
+    {
+      "name": "shared-cell-dio-capacity.md",
+      "bytes": 8262,
+      "sha256": "3efb7aa129d5ceaebb9f3c11390e3fd55474c6f8df69757daf5de48f4e6a60b6"
+    },
+    {
+      "name": "g08g09-calibration-and-issues.md",
+      "bytes": 8791,
+      "sha256": "d53b2796a1607422f33f7ca8070b41f175548ccafc48a776250b731904b33de5"
+    },
+    {
+      "name": "experiment-data.md",
+      "bytes": 20279,
+      "sha256": "8e2aa2f4f74f3ea2e3ddbf838c42ea9f2df905d5026956bf3fc2f20c98759121"
+    },
+    {
+      "name": "paper-draft-fm-sync.md",
+      "bytes": 26634,
+      "sha256": "7a5abf4b6bd4b59707e31914a54d1f11b9820320fe6183b8c298759833fedade"
+    },
+    {
+      "name": "fm-rerun-plan.md",
+      "bytes": 3541,
+      "sha256": "596599d5ad02688cff22c3c3e55b8ea6cc79076227a535aa30cb318f03366f2d"
+    },
+    {
+      "name": "sixp-uplink-pool-exhaustion.md",
+      "bytes": 3895,
+      "sha256": "f5f6bb5fe923cbf3ee068ef59b03aea0ec4a6420eb921df3bb98abde7f2d78fc"
+    },
+    {
+      "name": "merge-into-request-handling.md",
+      "bytes": 5538,
+      "sha256": "525e9c5010bfc5d073c5666415f66c8b7eeb071cbb8fd40c2ac25f3329d8932a"
+    },
+    {
+      "name": "merge-invitation-uplink.md",
+      "bytes": 3933,
+      "sha256": "0fe77e248858413f0bb5a01e08c9487be82bf4bbe577e7044053b6a717ade7ae"
+    },
+    {
+      "name": "subnet-merge-cross-grid-aiming-failure.md",
+      "bytes": 3313,
+      "sha256": "9529c221d56c5698f55ddfcebfba7c07cac156dc8564fc25b7f0fcbdb8fee349"
+    },
+    {
+      "name": "subnet-listen-window-alignment-and-registration.md",
+      "bytes": 3524,
+      "sha256": "0a5fa6b1572edf58d28f30e129708015de2f90eb905f88403b945705fcaba684"
+    },
+    {
+      "name": "sixp-base-link-over-join-reservation.md",
+      "bytes": 3354,
+      "sha256": "7cca8091d4cf985648cc404ebc82e6d9c59a0179da9fa1b8f7c24e8857710199"
+    },
+    {
+      "name": "join-temp-group-capacity-mechanics.md",
+      "bytes": 2787,
+      "sha256": "5a02bf218a16a33aa222ef0ca37e701bfbb99ca3b62f5ef6a0b9eea219824e6d"
+    },
+    {
+      "name": "temp-join-cell-lifecycle.md",
+      "bytes": 2863,
+      "sha256": "6fc3e01b43db45e9011585c3d1255f9cf501f685efa40aaed4a8f4d2fe71c068"
+    },
+    {
+      "name": "unified-admission-control.md",
+      "bytes": 11064,
+      "sha256": "935184f37fefec5a14e1f4a26d574906e4b692ca4dcda7e6e30e4f8621d43667"
+    },
+    {
+      "name": "protocol-figure-drawing.md",
+      "bytes": 2883,
+      "sha256": "8027ab7672bf300e99c4c21e7b0b012c207b6fd8ab92371efd808897787f2a06"
+    },
+    {
+      "name": "simulator.md",
+      "bytes": 17892,
+      "sha256": "107b0a70757b84f2461fe0037c33095bc64ac57411cbbc3d2c653264c22ba92d"
+    },
+    {
+      "name": "time-sync-hierarchy.md",
+      "bytes": 5832,
+      "sha256": "d572f63975dca6be7e468325e35507501a221985d41463f9b8346d6b553b8e50"
+    },
+    {
+      "name": "join-slot-group-geometry.md",
+      "bytes": 10036,
+      "sha256": "18f24d08b794037f7de2fb886259a73d4ca45e9fb7b9f052bab0d1e691fd8dbc"
+    },
+    {
+      "name": "join-slot-group-timing.md",
+      "bytes": 13080,
+      "sha256": "4d4594cd3a91bc90f1cf78f2db289f98694f6bac8fd03b0253408b300bfd8d38"
+    },
+    {
+      "name": "rpl-dao-ack-receive-round-handling.md",
+      "bytes": 3080,
+      "sha256": "d83c537d6c2e4e0a6e0df9d3d1ddafd339d898b291983f72e62ccb5d55f4bef1"
+    },
+    {
+      "name": "direct-admission.md",
+      "bytes": 33840,
+      "sha256": "dcded054fbdde8854e65d2bfcfe977cd16ddff9804698ec1be2ad963c889d943"
+    }
+  ],
+  "factIndex": {
+    "path": "D:\\OpenVikingData\\_work\\fantas-long\\fact-index.json",
+    "sha256": "ec2b39178ac9a9cd1e280d7a69c6507fd3c88ecfb53bc35d9d86761dd5246043",
+    "facts": 562
+  },
+  "flags": {
+    "runtimeInjection": false,
+    "candidateOpportunityDelivery": false,
+    "tier2Joint": false,
+    "activeRecall": true,
+    "sessionTaskModel": true
+  },
+  "policy": {
+    "maxRuns": 2,
+    "maxCalls": 1200,
+    "maxTokens": 12000000,
+    "maxWallClockMs": 14400000,
+    "perRunMaxCalls": 800,
+    "perRunMaxModelRequests": 800,
+    "perRunMaxTokens": 8000000,
+    "perRunMaxWallClockMs": 10800000,
+    "perRunMaxToolCalls": 500,
+    "perRunMaxMemoryRetrievals": 60,
+    "perRunMaxPromptTokens": 7000000,
+    "perRunMaxCompletionTokens": 500000,
+    "maxConcurrentCalls": 1
+  },
+  "patchSha256": "96e3132765d29389a89ce4e847c13b802164775b7e02105f58378a4cb140c190"
+}

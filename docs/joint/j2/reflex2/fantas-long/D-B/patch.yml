@@ -1,0 +1,148 @@
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- insert:
+    - id: llm-pi-ai
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          j2proxy:
+            api: openai-completions
+            baseURL: http://127.0.0.1:1973/v1
+            apiKeyEnv: J2_PROXY_KEY
+            models:
+              - id: deepseek-v4.1-flash
+                name: DeepSeek V4.1 Flash (isolated budget proxy)
+                contextWindow: 131072
+                maxTokens: 16384
+                reasoningEfforts: false
+- id: agent-default-model
+  config:
+    provider: j2proxy
+    model: deepseek-v4.1-flash
+- id: rea-mcp
+  disabled: true
+- id: skill
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: commands
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: subagent
+  disabled: true
+- id: agent-team
+  disabled: true
+- id: workflow-ptc
+  disabled: true
+- id: ptc-runtime
+  disabled: true
+- id: goal
+  disabled: true
+- id: goal-round-driver
+  disabled: true
+- id: plan-mode
+  disabled: true
+- id: mcp-resources
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-bash
+  disabled: true
+- insert:
+    - id: dsh-memory-reflex
+      name: 'file:///C:/Users/LYM/AppData/Local/Temp/fantas-long/fantas-d-b-1796993768335-0d7d16e2/stage/runtime/index.mjs'
+      config:
+        mode: active
+        scope:
+          scopeUri: 'viking://user/admin/memories/topics/6tisch-parallel-join/'
+          space: admin
+          project: 6tisch-parallel-join
+        retrieval:
+          route: find
+          maxTopics: 1
+          maxFactsPerTopic: 60
+          allowGlobalOverfetch: false
+          factIndex:
+            enabled: true
+            mode: bm25
+            statePath: 'C:/Users/LYM/AppData/Local/Temp/fantas-long/fantas-d-b-1796993768335-0d7d16e2/stage/fact-index.json'
+            budgetMs: 1500
+            pruneExpired: false
+          factApi:
+            enabled: false
+        activationPool:
+          enabled: false
+          shadowOnly: false
+        initialRecall:
+          enabled: false
+          useBoundedSync: true
+          answerQuestions: false
+          asyncPoolWarm: false
+        reflex2:
+          enabled: true
+          sessionTaskModel: true
+          predictiveNeeds: true
+          candidatePool: true
+          retentionRecovery: true
+          historical:
+            enabled: false
+          candidateOpportunity:
+            enabled: true
+            maxPerTurn: 1
+            delivery: true
+        activeRecall:
+          enabled: true
+          maxCallsPerTurn: 2
+          maxFacts: 4
+          permission: allowed
+        guardrails:
+          enabled: true
+          readMaxLines: 500
+          readMaxBytes: 32768
+          grepMaxMatches: 20
+          grepMaxBytes: 8192
+        tier2:
+          enabled: true
+          endpoint: http://127.0.0.1:1973/v1/chat/completions
+          model: deepseek-v4.1-flash
+          apiKeyEnv: ''
+          joint: true
+          jointMaxCandidates: 24
+          reasoningEffort: none
+        budgets:
+          maxRunRetrievals: 60
+          tier2PerStep: 1
+          tier2PerTurn: 20
+          tier2PerSession: 80
+          tier2TimeoutMs: 45000
+        runtimeInjection:
+          enabled: true
+          defaultEnabled: true
+        openviking:
+          baseUrl: http://127.0.0.1:9
+          apiKeyEnv: REFLEX2_UNUSED_KEY
+          credentialsFile: ''
+          timeoutMs: 200
+        audit:
+          dir: 'C:/Users/LYM/AppData/Local/Temp/fantas-long/fantas-d-b-1796993768335-0d7d16e2/stage/audit'

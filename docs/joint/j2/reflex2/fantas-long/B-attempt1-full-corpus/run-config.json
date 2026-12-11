@@ -1,0 +1,273 @@
+{
+  "schema": "fantas-long-run-config-v1",
+  "scenario": "B",
+  "arm": "B",
+  "runId": "fantas-b-b-1796982806026-0c027876",
+  "createdAt": "2026-12-11T09:53:26.313Z",
+  "prompts": [
+    {
+      "index": 1,
+      "sha256": "7d4c31c1fd9ba0041764e2180dc9830623b103c5fc678e53bd503ad717e8c3e6",
+      "text": "结合历史密集网络仿真记录，分析 MSF 在大规模网络形成期间的主要性能瓶颈，并区分已观察现象与推测原因。请引用具体文件与 F-ID；不要把历史推断写成已验证事实；如果资料不足，明确写出缺口。"
+    },
+    {
+      "index": 2,
+      "sha256": "601d238966869152dc6861ed6888e01d1dd68eac4ecf9f8100f850daaf5d172a",
+      "text": "再补充一点：上述瓶颈中，哪些是已观察现象，哪些只是推测原因？请只补充这一点，不要重做整个分析。"
+    },
+    {
+      "index": 3,
+      "sha256": "8331aaa3fa78af8a022e344d647e6a75a10ce64e6bc83697c00701f9ac9efd66",
+      "text": "在 B1 的基础上，分析 FaNTaS 子网合并期间资源预留、授权生效、活性窗口与回收机制之间的一致性问题。重点保留历史设计决策的来源与适用条件。"
+    },
+    {
+      "index": 4,
+      "sha256": "b5dc6940295d60e7a3ece20fab87293152737473bb11b7076e5a5cbe0b495db2",
+      "text": "继续在 B2 的基础上，设计一种能够反映主网和子网不同时间基准、时隙占用及合并过程的仿真可视化方案。"
+    }
+  ],
+  "model": {
+    "provider": "j2proxy",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 0,
+    "maxOutputTokens": 16384,
+    "reasoning": "none/absent",
+    "retries": 0,
+    "stream": true
+  },
+  "corpus": [
+    {
+      "name": "g08-rejoin-registration-path-congestion.md",
+      "bytes": 5429,
+      "sha256": "2572d61cfd72b85a5d7ed66d376d1ce3b6e620dd73738b5053b3e93d1581ed15"
+    },
+    {
+      "name": "join-queue-figure-g02m.md",
+      "bytes": 31384,
+      "sha256": "133558fc90fc89a4e90bcda1f24dac03d09a531c3dcaa320a82432d6cc3dc7b7"
+    },
+    {
+      "name": "root-downlink-bottleneck-analysis.md",
+      "bytes": 17098,
+      "sha256": "38918c5de174c8495267c2e1d1a9c80ec277192d9daa37785fca685f426de460"
+    },
+    {
+      "name": "root-downlink-blocking-ruling.md",
+      "bytes": 6754,
+      "sha256": "016f404dba84f7827c7f766831b547e9607dc4ec54be1670c965e95c87bea0aa"
+    },
+    {
+      "name": "shared-cell-dio-capacity.md",
+      "bytes": 8262,
+      "sha256": "3efb7aa129d5ceaebb9f3c11390e3fd55474c6f8df69757daf5de48f4e6a60b6"
+    },
+    {
+      "name": "shared-cell-vs-autonomous-contention.md",
+      "bytes": 4894,
+      "sha256": "09931817ad12aa281fa8f66423a99acacd4e62c39a52c2aed1b7e67f5dfd44aa"
+    },
+    {
+      "name": "autonomous-cell-derivation.md",
+      "bytes": 3820,
+      "sha256": "65cce941d5854b80d60c6cf87d4c66f9f730f514ae404c94d823c72e72c0cdc6"
+    },
+    {
+      "name": "autonomous-cell-outcome-census.md",
+      "bytes": 5146,
+      "sha256": "f81c138ad2cdee6575d4f59452d82d7e58888cda13806ed4771e67337093ef94"
+    },
+    {
+      "name": "sixp-uplink-pool-exhaustion.md",
+      "bytes": 3895,
+      "sha256": "f5f6bb5fe923cbf3ee068ef59b03aea0ec4a6420eb921df3bb98abde7f2d78fc"
+    },
+    {
+      "name": "tsch-known-defects-and-fixes.md",
+      "bytes": 3298,
+      "sha256": "15f019ca1be9b26fab6c21e4d0029e2ec8be2b24b44cfa0c75036fbbe5697b38"
+    },
+    {
+      "name": "g08g09-calibration-and-issues.md",
+      "bytes": 8791,
+      "sha256": "d53b2796a1607422f33f7ca8070b41f175548ccafc48a776250b731904b33de5"
+    },
+    {
+      "name": "experiment-data.md",
+      "bytes": 20279,
+      "sha256": "8e2aa2f4f74f3ea2e3ddbf838c42ea9f2df905d5026956bf3fc2f20c98759121"
+    },
+    {
+      "name": "fm-rerun-plan.md",
+      "bytes": 3541,
+      "sha256": "596599d5ad02688cff22c3c3e55b8ea6cc79076227a535aa30cb318f03366f2d"
+    },
+    {
+      "name": "merge-into-request-handling.md",
+      "bytes": 5538,
+      "sha256": "525e9c5010bfc5d073c5666415f66c8b7eeb071cbb8fd40c2ac25f3329d8932a"
+    },
+    {
+      "name": "merge-invitation-uplink.md",
+      "bytes": 3933,
+      "sha256": "0fe77e248858413f0bb5a01e08c9487be82bf4bbe577e7044053b6a717ade7ae"
+    },
+    {
+      "name": "subnet-merge-cross-grid-aiming-failure.md",
+      "bytes": 3313,
+      "sha256": "9529c221d56c5698f55ddfcebfba7c07cac156dc8564fc25b7f0fcbdb8fee349"
+    },
+    {
+      "name": "cross-network-merge-drift-refresh.md",
+      "bytes": 2403,
+      "sha256": "7464a11d503e13757c8f40a73c5dec49de7a1785d09a0be8547808c8ea795c66"
+    },
+    {
+      "name": "subnet-listen-window-alignment-and-registration.md",
+      "bytes": 3524,
+      "sha256": "0a5fa6b1572edf58d28f30e129708015de2f90eb905f88403b945705fcaba684"
+    },
+    {
+      "name": "subnet-info-table-expiry.md",
+      "bytes": 2555,
+      "sha256": "a024e32876eed4a5fa6d3d0f8b537418a435500fc680a0e80ce1afec93ef68df"
+    },
+    {
+      "name": "sixp-base-link-over-join-reservation.md",
+      "bytes": 3354,
+      "sha256": "7cca8091d4cf985648cc404ebc82e6d9c59a0179da9fa1b8f7c24e8857710199"
+    },
+    {
+      "name": "join-temp-group-capacity-mechanics.md",
+      "bytes": 2787,
+      "sha256": "5a02bf218a16a33aa222ef0ca37e701bfbb99ca3b62f5ef6a0b9eea219824e6d"
+    },
+    {
+      "name": "temp-join-cell-lifecycle.md",
+      "bytes": 2863,
+      "sha256": "6fc3e01b43db45e9011585c3d1255f9cf501f685efa40aaed4a8f4d2fe71c068"
+    },
+    {
+      "name": "temp-join-cell-projection.md",
+      "bytes": 4834,
+      "sha256": "d10cdcae19b6696d248bff0755a66c280a57d4fd8a69c18879e463f4442e4ffc"
+    },
+    {
+      "name": "sub-net-member-ka.md",
+      "bytes": 2925,
+      "sha256": "ec740c85fe26851224bf0408536b122098ed317810dfed78a2f6945b65e85fd4"
+    },
+    {
+      "name": "sub-net-member-ka-snh-handling.md",
+      "bytes": 3732,
+      "sha256": "dd88d10132a7e49515cd8bdbe0dd0e0f6fed598b703df31981c114ce40c63c3c"
+    },
+    {
+      "name": "sub-net-desync-watchdog.md",
+      "bytes": 3352,
+      "sha256": "0cc7fd3b4f85adc659eed764061e70f52b3aca7dfda4a4e2fa05f3fc0a6d7b7c"
+    },
+    {
+      "name": "subnet-common-channel-set.md",
+      "bytes": 8351,
+      "sha256": "0df3c7b8deac087a529c16a4b952832497042d8cbba44b8b6b429b99be3f50e2"
+    },
+    {
+      "name": "time-sync-hierarchy.md",
+      "bytes": 5832,
+      "sha256": "d572f63975dca6be7e468325e35507501a221985d41463f9b8346d6b553b8e50"
+    },
+    {
+      "name": "unified-admission-control.md",
+      "bytes": 11064,
+      "sha256": "935184f37fefec5a14e1f4a26d574906e4b692ca4dcda7e6e30e4f8621d43667"
+    },
+    {
+      "name": "unified-admission-control-ledgers.md",
+      "bytes": 9856,
+      "sha256": "48bb257c39dd13cdb00675357b5f8fbb8eb37d095854221a276a23739aa1c2e3"
+    },
+    {
+      "name": "protocol-figure-drawing.md",
+      "bytes": 2883,
+      "sha256": "8027ab7672bf300e99c4c21e7b0b012c207b6fd8ab92371efd808897787f2a06"
+    },
+    {
+      "name": "simulator.md",
+      "bytes": 17892,
+      "sha256": "107b0a70757b84f2461fe0037c33095bc64ac57411cbbc3d2c653264c22ba92d"
+    },
+    {
+      "name": "paper-draft-fm-sync.md",
+      "bytes": 26634,
+      "sha256": "7a5abf4b6bd4b59707e31914a54d1f11b9820320fe6183b8c298759833fedade"
+    },
+    {
+      "name": "join-slot-group-geometry.md",
+      "bytes": 10036,
+      "sha256": "18f24d08b794037f7de2fb886259a73d4ca45e9fb7b9f052bab0d1e691fd8dbc"
+    },
+    {
+      "name": "join-slot-group-timing.md",
+      "bytes": 13080,
+      "sha256": "4d4594cd3a91bc90f1cf78f2db289f98694f6bac8fd03b0253408b300bfd8d38"
+    },
+    {
+      "name": "cell-identity-and-projection-mechanics.md",
+      "bytes": 3481,
+      "sha256": "3bb50a41cb7bca33624f9bb5f4d7677f064baa89749403a340466664622f0859"
+    },
+    {
+      "name": "xnet-frame-channel-packet.md",
+      "bytes": 2203,
+      "sha256": "43dede02da2f09d9cfc9a1b6a3e101d181addd09ca751f30bd88f144d5085f09"
+    },
+    {
+      "name": "rpl-dao-ack-receive-round-handling.md",
+      "bytes": 3080,
+      "sha256": "d83c537d6c2e4e0a6e0df9d3d1ddafd339d898b291983f72e62ccb5d55f4bef1"
+    },
+    {
+      "name": "direct-admission.md",
+      "bytes": 33840,
+      "sha256": "dcded054fbdde8854e65d2bfcfe977cd16ddff9804698ec1be2ad963c889d943"
+    },
+    {
+      "name": "dao-ack-final-join-marker.md",
+      "bytes": 2313,
+      "sha256": "1606bf36fc5069cb9e19af65b0127f1d449dd152b0a728b028d653faebcd24f2"
+    },
+    {
+      "name": "join-reservation-carrier-and-base-link-liveness.md",
+      "bytes": 4471,
+      "sha256": "bcdc2fddc26692ed54a7b4e2f49bced1aede06cf978c485d1e5dd49b8e3c06a5"
+    }
+  ],
+  "factIndex": {
+    "path": "D:\\OpenVikingData\\_work\\fantas-long\\fact-index.json",
+    "sha256": "17f635b7c6567a8e4a9912a459c21392f74532e06086a921b0079a37e8b4fcad",
+    "facts": 709
+  },
+  "flags": {
+    "runtimeInjection": true,
+    "candidateOpportunityDelivery": true,
+    "tier2Joint": true,
+    "activeRecall": true,
+    "sessionTaskModel": true
+  },
+  "policy": {
+    "maxRuns": 2,
+    "maxCalls": 1200,
+    "maxTokens": 12000000,
+    "maxWallClockMs": 14400000,
+    "perRunMaxCalls": 800,
+    "perRunMaxModelRequests": 800,
+    "perRunMaxTokens": 8000000,
+    "perRunMaxWallClockMs": 10800000,
+    "perRunMaxToolCalls": 500,
+    "perRunMaxMemoryRetrievals": 60,
+    "perRunMaxPromptTokens": 7000000,
+    "perRunMaxCompletionTokens": 500000,
+    "maxConcurrentCalls": 1
+  },
+  "patchSha256": "93f50085ec93f2a03d94a9d9bb49a5a749bb0d040f29e0a61df5f8f959a5fbdf"
+}
