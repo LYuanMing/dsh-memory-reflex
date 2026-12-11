@@ -1,6 +1,6 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-11T05:47:49.203Z",
+  "generatedAt": "2026-12-11T05:48:27.069Z",
   "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_START_GATES_7_OF_7_VERIFIED_REAL_RUNS_NOT_STARTED",
   "stages": {
     "J0": {
@@ -40,7 +40,7 @@
     "reflex": {
       "commit": "f72e720",
       "branch": "joint/m14964-integration",
-      "workingTree": "P13 gate evidence committed; unrelated ledger/e2e dirt excluded",
+      "workingTree": "clean for tracked delivery files at c99d647; unrelated pre-existing ledger/e2e files excluded",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
       "tests": "841 tests: 822 pass, 0 fail, 19 skipped",
@@ -54,7 +54,7 @@
       "p6Baseline": "2e85a77",
       "testsDetail": "P13 added the headless guard and budget-simulation harnesses; no production behavior was changed by the gate work except the bounded memory_grep registration/path fix.",
       "baseCommit": "f72e720",
-      "deliveryCommit": "ed99cf7"
+      "deliveryCommit": "c99d647"
     },
     "memoryOps": {
       "version": "0.1.0",
