@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-11T07:18:03.284Z",
+  "commit": "db29926",
+  "package": "0.1.0",
+  "node": "v24.21.0",
+  "files": [
+    {
+      "path": "core/need/task-frame.mjs",
+      "sha256": "cd558a82aeb35489297800147b3c701a0aed6af72b30be2cf9adb9251db22bd0",
+      "bytes": 15634
+    },
+    {
+      "path": "core/session/task-model.mjs",
+      "sha256": "511e05413fd04bd879d9d3af97e9b74382edb3d56f6588e1e9b506c38732d9cf",
+      "bytes": 20633
+    },
+    {
+      "path": "core/runtime/app.mjs",
+      "sha256": "e6a2473590b0c20f1600359e6727f5c951ce1f969d9988777d5b53c033e5618c",
+      "bytes": 216000
+    },
+    {
+      "path": "core/need/detector.mjs",
+      "sha256": "0181763fc7155fdbbb09f28295f3090f2ff2ca436b9d7603bd216dbe5b499e2b",
+      "bytes": 28358
+    },
+    {
+      "path": "core/session/candidate-pool.mjs",
+      "sha256": "8cadb605fbf37e5a0594f9f53ba5f091dc7f11c73375a579e00dc510ef91a0ce",
+      "bytes": 25381
+    },
+    {
+      "path": "core/runtime/recall.mjs",
+      "sha256": "627ea21fc8c71d4a053894d210789b10c3e8e4ad9c8282faa7c5310dda1424f4",
+      "bytes": 8232
+    },
+    {
+      "path": "client/index.js",
+      "sha256": "df956d3dd4bb139d63e1590893170b55fbdeb071d562f4cdb0620480c25c35ef",
+      "bytes": 53905
+    },
+    {
+      "path": "package.json",
+      "sha256": "fe56df760378cee65660062684fa6f279ff352cc5d6945572472b8fbf82d6cf4",
+      "bytes": 5508
+    }
+  ],
+  "testSuite": {
+    "tests": 853,
+    "pass": 834,
+    "fail": 0,
+    "skipped": 19,
+    "command": "npm test"
+  },
+  "configInvariant": "task model/lifecycle exists even when reflex2.enabled=false; retrieval/pool still opt-in",
+  "modeObservedInRealDesktop": "shadow",
+  "realRunsConsumed": 2,
+  "realRunsStatus": "NOT_EVALUABLE_budget_stopped",
+  "p13RuntimeChanged": true,
+  "p13RefreezeRequiredBeforeAnyFutureRun": true
+}

@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-11T06:22:36.552Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_START_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE",
+  "generatedAt": "2026-12-11T07:18:22.480Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_START_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE__REFLEX2_LIFECYCLE_FIXED_ZERO_CALL",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -24,26 +24,26 @@
       "detail": "Four serial formal runs (A/B/C/D) under the new 4-run budget. D formed the R15 task Need, recalled 3 facts in 173 ms, injected FJ2-001 into the actual first request, passed the hidden judge 10/10, and used 23,617 ledger tokens/6 model requests. C also passed 10/10 without any memory injection, so task benefit is not established. A and B hit the per-run token cap before implementing; A also made 44 tool calls, over the 25-call task limit (not enforced). This is a development pilot, not a holdout and not a statistical result."
     },
     "REFLEX2": {
-      "status": "p0_p6_isolated_pass__p8_zero_call_fixes__p12_compound_lifecycle_opportunity_coverage_recall_fixed__p13_gates_verified__real_runs_budget_stopped_not_evaluable",
-      "detail": "The P13 gates were verified and the two real runs executed. Both stopped on per_run_token_cap at the 9th model request, before a final answer: A used 47,205 tokens and B 44,535 tokens, each with 8 requests. A produced an empty answer; B produced only a preamble. B had one active memory_recall (4 facts delivered) but zero automatic injections; the automatic path served 74 candidates and abstained 218 times. The experiment is NOT_EVALUABLE; the failure is the final-answer reservation mechanism, not a Reflex result."
+      "status": "p0_p6_isolated_pass__p8_zero_call_fixes__p12_compound_lifecycle_opportunity_coverage_recall_fixed__p13_gates_verified__real_runs_budget_stopped_not_evaluable__task_lifecycle_product_fix_zero_call",
+      "detail": "The P13 gates were verified and the two real runs executed. Both stopped on per_run_token_cap at the 9th model request, before a final answer: A used 47,205 tokens and B 44,535 tokens, each with 8 requests. A produced an empty answer; B produced only a preamble. B had one active memory_recall (4 facts delivered) but zero automatic injections; the automatic path served 74 candidates and abstained 218 times. The experiment is NOT_EVALUABLE; the failure is the final-answer reservation mechanism, not a Reflex result. Real desktop audit showed four Needs from one task book (R2/R12/R7 identical question + R15 instruction fragment), no task model/lifecycle because reflex2.enabled defaulted false, and old Needs still open after a new task. The lifecycle fix always creates the task model, parses long task books into sections, dedupes knowledge Needs, advances taskGeneration on acceptance/new task, expires old-generation Needs (task_closed), rebases the pool and drops stale recall; 12 new zero-call tests pass."
     },
     "P6": {
       "status": "pass_with_limitations",
       "detail": "Read-only historical Session association, unified RollingCandidatePool, task boundary handling, schema-2 persistence, compaction A-G and actual DSH Mock Provider request capture are implemented. P6 uses a local frozen archive/topic root; it does not call or modify production OpenViking."
     },
     "P7": {
-      "status": "not_evaluable_budget_stopped",
-      "detail": "Both authorized real runs were consumed but neither produced a complete answer. The two-run authorization is exhausted; no rerun is allowed. The research question remains unanswered."
+      "status": "not_evaluable_budget_stopped_runtime_changed_refreeze_required",
+      "detail": "Both authorized real runs were consumed but neither produced a complete answer. The two-run authorization is exhausted; no rerun is allowed. The research question remains unanswered. The runtime changed after P13 (task lifecycle fix); a future real run must re-freeze both arms with the same runtime/config."
     }
   },
   "sourceVersions": {
     "reflex": {
-      "commit": "c6f13b9",
+      "commit": "db29926",
       "branch": "joint/m14964-integration",
       "workingTree": "real-run evidence and report added; unrelated ledger/e2e dirt excluded",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
-      "tests": "841 tests: 822 pass, 0 fail, 19 skipped",
+      "tests": "853 tests: 834 pass, 0 fail, 19 skipped",
       "measuredContentCommit": "127faec",
       "fullFileList": {
         "path": "JOINT_RUNTIME_FILES.json",
@@ -52,7 +52,7 @@
       },
       "attributionBaseCommit": "6002379",
       "p6Baseline": "2e85a77",
-      "testsDetail": "No code changed after the P13 gate commit; the real-run failure is in the frozen runner/proxy final-answer reservation.",
+      "testsDetail": "Full npm test after the lifecycle fix; includes 12 new zero-call lifecycle regressions (A-K, real four-Need pattern, ten-task accumulation).",
       "baseCommit": "c6f13b9",
       "deliveryCommit": "c21cfe2"
     },
@@ -668,12 +668,12 @@
     "realCompletionCalls": 0,
     "realEmbeddingCalls": 0,
     "fullSuite": {
-      "tests": 841,
-      "pass": 822,
+      "tests": 853,
+      "pass": 834,
       "fail": 0,
       "skipped": 19,
       "command": "npm test",
-      "durationMs": null
+      "durationMs": 8595.9554
     },
     "checks": {
       "readOnlyArchiveAdapter": true,
@@ -1051,6 +1051,86 @@
         "path": "docs/joint/j2/reflex2/p13-runs/B/completion_calls.jsonl",
         "bytes": 15132,
         "sha256": "3db4a6e67b9df423af9ebfdd38ef5bc82eb8d3609d71066d4b6c021490100019"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/TASK_LIFECYCLE_FIX_REPORT.md",
+        "bytes": 8110,
+        "sha256": "2989dfd35c2f2618932e03dd5c32b8010ac11e28c1ae03476f4594328fe2dc41"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/LIFECYCLE_REPLAY.json",
+        "bytes": 4220,
+        "sha256": "8cabab49da7e9b7829bb7203f2bf4fb5230759a08adf91a795f5f61b52ce9e4a"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/RUNTIME_FINGERPRINT.json",
+        "bytes": 1819,
+        "sha256": "12dfdf43fb096f3475e0b100a0b37faeb65c327512731a4860abb1f6f3f150b6"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/lifecycle-panel.png",
+        "bytes": 91041,
+        "sha256": "0cc5946f8ec7713e40cce85aaa2c166626b551178f14b2c73d3723fa13e48051"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/lifecycle-panel-crop.png",
+        "bytes": 31030,
+        "sha256": "c3d279feb86ae2395171e7cd0d8727a3ba95bd304a390b15b712858a815d5f27"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/panel/status-lifecycle.json",
+        "bytes": 68255,
+        "sha256": "e4ffea89ce36849f3dd950d05badb274bb64a6686d238f0ed7023910f730190d"
+      },
+      {
+        "path": "eval/reflex2-lifecycle-replay.mjs",
+        "bytes": 6259,
+        "sha256": "c96d970fd5d68bde29040093ddcd37a368a17b36d5cf3820a2722d581c460103"
+      },
+      {
+        "path": "eval/reflex2-panel-status.mjs",
+        "bytes": 3914,
+        "sha256": "e1dc0308c63788d86a71a66fc4b878210f010dc791281d91b69e821e4f090447"
+      },
+      {
+        "path": "test/unit/task-lifecycle-product.test.mjs",
+        "bytes": 14338,
+        "sha256": "fbb606bbdc9378000c18d2a280c8506b5f719ff6c7b891ce0fc229af4555693d"
+      },
+      {
+        "path": "client/index.js",
+        "bytes": 53905,
+        "sha256": "df956d3dd4bb139d63e1590893170b55fbdeb071d562f4cdb0620480c25c35ef"
+      },
+      {
+        "path": "core/need/task-frame.mjs",
+        "bytes": 15634,
+        "sha256": "cd558a82aeb35489297800147b3c701a0aed6af72b30be2cf9adb9251db22bd0"
+      },
+      {
+        "path": "core/session/task-model.mjs",
+        "bytes": 20633,
+        "sha256": "511e05413fd04bd879d9d3af97e9b74382edb3d56f6588e1e9b506c38732d9cf"
+      },
+      {
+        "path": "core/runtime/app.mjs",
+        "bytes": 216000,
+        "sha256": "e6a2473590b0c20f1600359e6727f5c951ce1f969d9988777d5b53c033e5618c"
+      },
+      {
+        "path": "core/need/detector.mjs",
+        "bytes": 28358,
+        "sha256": "0181763fc7155fdbbb09f28295f3090f2ff2ca436b9d7603bd216dbe5b499e2b"
+      },
+      {
+        "path": "core/session/candidate-pool.mjs",
+        "bytes": 25381,
+        "sha256": "8cadb605fbf37e5a0594f9f53ba5f091dc7f11c73375a579e00dc510ef91a0ce"
+      },
+      {
+        "path": "core/runtime/recall.mjs",
+        "bytes": 8232,
+        "sha256": "627ea21fc8c71d4a053894d210789b10c3e8e4ad9c8282faa7c5310dda1424f4"
       }
     ],
     "limitations": [
@@ -1333,6 +1413,52 @@
         "The final-answer reservation did not trigger a forced answer before the proxy cap; DSH aborted on 429.",
         "The two-run authorization is exhausted; the experiment must not be rerun under the same runner."
       ]
+    },
+    "lifecycleFix": {
+      "status": "fixed_zero_call",
+      "baseline": "8bf802b",
+      "commit": "db29926",
+      "realSession": "session-d41b064f-e52a-4ed4-b864-cad78fd69f4f",
+      "before": {
+        "needsFromOneMessage": 4,
+        "rules": [
+          "R2",
+          "R12",
+          "R7",
+          "R15"
+        ],
+        "sameQuestionRules": [
+          "R2",
+          "R12",
+          "R7"
+        ],
+        "instructionFragment": "R15 focus = 这是本轮启动真实任务之前的必要条件。",
+        "taskGenerationEvents": 0,
+        "needClosedEvents": 0,
+        "oldNeedsOpenAfterNewTask": 4
+      },
+      "afterReplay": {
+        "realPatternNeeds": 0,
+        "duplicateQuestions": 0,
+        "acceptedNewTaskGeneration": 1,
+        "oldNeedStatus": "expired",
+        "oldNeedClosedBy": "task_closed",
+        "poolKeptRelevant": 1,
+        "poolExpiredIrrelevant": 1,
+        "tenTasksGeneration": 9,
+        "tenTasksHistory": 9,
+        "tenTasksOldOpen": 0
+      },
+      "evidence": [
+        "docs/joint/j2/reflex2/TASK_LIFECYCLE_FIX_REPORT.md",
+        "docs/joint/j2/reflex2/LIFECYCLE_REPLAY.json",
+        "docs/joint/j2/reflex2/panel/lifecycle-panel-crop.png"
+      ],
+      "runtimeFingerprint": "docs/joint/j2/reflex2/RUNTIME_FINGERPRINT.json"
     }
+  },
+  "p13": {
+    "runtimeChangedAfterRun": true,
+    "refreezeRequiredBeforeFutureRun": true
   }
 }
